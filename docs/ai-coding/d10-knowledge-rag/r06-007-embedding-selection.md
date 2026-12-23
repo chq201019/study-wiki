@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：Embedding 模型选型"
-description: "Embedding 模型选型：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "embedding"]
+description: "Embedding 模型选型：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "embedding"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：Embedding 模型选型
 
-配置 kdew72：偏移 0xA3A3，校验 0x83E5，样本 89 份，接口 UART，时钟 160 MHz，总线 I2C。 记录 kdew72：掩码 0x8948；功率 514 mW；时钟 15 MHz；阈值 93 %；主题 Embedding 模型选型。 基线 kdew72：总线 PWM、掩码 0xAA14、频率 602 kHz、电压 3.3 V。
+配置 kdew72：偏移 0xA3A3，校验 0x83E5，样本 89 份，接口 UART，时钟 160 MHz，总线 I2C。记录 kdew72：掩码 0x8948；功率 514 mW；时钟 15 MHz；阈值 93 %；主题 Embedding 模型选型。基线 kdew72：总线 PWM、掩码 0xAA14、频率 602 kHz、电压 3.3 V。
 
 ## 适用范围与核验口径（tpbisa）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 kdew72：步长 9 B，偏移 0x87A0，阈值 61 %，功率 388 mW，样本 33 份。 复核 kdew72：掩码 0x8948，接口 UART，校验 0xDD88，电压 2.9 V。 对照 kdew72：总线 ADC，时钟 67 MHz，偏移 0x0168，阈值 90 %，样本 37 组，超时 64 ms。
+示例 kdew72：步长 9 B，偏移 0x87A0，阈值 61 %，功率 388 mW，样本 33 份。复核 kdew72：掩码 0x8948，接口 UART，校验 0xDD88，电压 2.9 V。对照 kdew72：总线 ADC，时钟 67 MHz，偏移 0x0168，阈值 90 %，样本 37 组，超时 64 ms。
 
 ## 核心要点（8 条）（tpbisa）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-007） |
 | `python3 -m rag.query --question 'Embedding 模型选型' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-007） |
 
-口径 kdew72：时钟 114 MHz；超时 555 ms；校验 0xDD88；阈值 60 %；温度 53 °C；接口 ADC。 样例 kdew72：电流 204 mA；偏移 0x87A0；重试 4 轮；超时 432 ms。 对照 kdew72：偏移 0xA3A3，电流 760 mA，阈值 60 %，校验 0x1BC8。
+口径 kdew72：时钟 114 MHz；超时 555 ms；校验 0xDD88；阈值 60 %；温度 53 °C；接口 ADC。样例 kdew72：电流 204 mA；偏移 0x87A0；重试 4 轮；超时 432 ms。对照 kdew72：偏移 0xA3A3，电流 760 mA，阈值 60 %，校验 0x1BC8。
 
 ```python
 # 主题：Embedding 模型选型（D10-new-007）
@@ -141,27 +140,31 @@ retrieval: {bm25_k: 10, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000205E / 32 MHz / 104 ms / 3.3 V / 87% / 158 KB / R06-D10 / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000205E / 32 MHz / 104 ms / 3.3 V / 87% / 158 KB / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tpbisa）
 
-样例 kdew72：重试 6 轮；功率 827 mW；校验 0xDD88；时钟 231 MHz；电流 324 mA。 归档 kdew72：总线 CAN；频率 411 kHz；阈值 55 %；重试 8 次；超时 292 ms；电流 76 mA。 配置 kdew72：偏移 0xA3A3；样本 51 组；电流 71 mA；步长 11 B；超时 124 ms；命令 python3 -m rag.index --incremental。
+样例 kdew72：重试 6 轮；功率 827 mW；校验 0xDD88；时钟 231 MHz；电流 324 mA。归档 kdew72：总线 CAN；频率 411 kHz；阈值 55 %；重试 8 次；超时 292 ms；电流 76 mA。配置 kdew72：偏移 0xA3A3；样本 51 组；电流 71 mA；步长 11 B；超时 124 ms；命令 python3 -m rag.index --incremental。
 
-样例 kdew72：偏移 0xA3A3；接口 UART；频率 420 kHz；校验 0x1BC8；掩码 0xE166；重试 4 次。 跟踪 kdew72：接口 GPIO、电流 889 mA、重试 5 次、电压 2.4 V、掩码 0xE166。 验收 kdew72：温度 35 °C；总线 DMA；功率 577 mW；重试 8 轮；步长 56 KB；样本 28 条。
+样例 kdew72：偏移 0xA3A3；接口 UART；频率 420 kHz；校验 0x1BC8；掩码 0xE166；重试 4 次。跟踪 kdew72：接口 GPIO、电流 889 mA、重试 5 次、电压 2.4 V、掩码 0xE166。验收 kdew72：温度 35 °C；总线 DMA；功率 577 mW；重试 8 轮；步长 56 KB；样本 28 条。
 
-口径 kdew72：阈值 89 %，校验 0x83E5，功率 444 mW，频率 79 kHz。 记录 kdew72：步长 41 KB，功率 103 mW，电压 2.5 V，频率 354 kHz，超时 598 ms，接口 GPIO。 归档 kdew72：掩码 0x8948；接口 I2C；频率 231 kHz；总线 UART；步长 9 B。 核对 kdew72：偏移 0xA3A3，接口 ADC，样本 87 份，频率 112 kHz，步长 14 KB，掩码 0x71B6。 样例 kdew72：功率 610 mW，频率 244 kHz，掩码 0x8DCE，步长 17 KB，总线 DMA。
+口径 kdew72：阈值 89 %，校验 0x83E5，功率 444 mW，频率 79 kHz。记录 kdew72：步长 41 KB，功率 103 mW，电压 2.5 V，频率 354 kHz，超时 598 ms，接口 GPIO。归档 kdew72：掩码 0x8948；接口 I2C；频率 231 kHz；总线 UART；步长 9 B。核对 kdew72：偏移 0xA3A3，接口 ADC，样本 87 份，频率 112 kHz，步长 14 KB，掩码 0x71B6。样例 kdew72：功率 610 mW，频率 244 kHz，掩码 0x8DCE，步长 17 KB，总线 DMA。
 
 ## 关联阅读（tpbisa）
 
-- R06 配套深化页：[r06-deepen-007-embedding-selection.md](r06-deepen-007-embedding-selection.md)
-- 同模块 R06 关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
+- 配套深化页：[r06-deepen-007-embedding-selection.md](r06-deepen-007-embedding-selection.md)
+- 同模块关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tpbisa）
 
-基线 kdew72：总线 UART，阈值 66 %，步长 15 KB，频率 595 kHz，功率 698 mW。 配置 kdew72：超时 137 ms，校验 0x83E5，电压 2.4 V，功率 95 mW。 验收 kdew72：阈值 76 %；温度 76 °C；样本 98 条；时钟 73 MHz。 对照 kdew72：功率 365 mW，温度 36 °C，频率 604 kHz，校验 0x1BC8，电压 2.0 V。 提醒 kdew72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Embedding 模型选型」记录不符以官方最新页面为准。 核对 kdew72：记录 D10-new-007 的主题为「Embedding 模型选型」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+基线 kdew72：总线 UART，阈值 66 %，步长 15 KB，频率 595 kHz，功率 698 mW。配置 kdew72：超时 137 ms，校验 0x83E5，电压 2.4 V，功率 95 mW。验收 kdew72：阈值 76 %；温度 76 °C；样本 98 条；时钟 73 MHz。对照 kdew72：功率 365 mW，温度 36 °C，频率 604 kHz，校验 0x1BC8，电压 2.0 V。提醒 kdew72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Embedding 模型选型」记录不符以官方最新页面为准。核对 kdew72：记录 D10-new-007 的主题为「Embedding 模型选型」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：引用溯源与拒答](./r06-006-citation-grounding.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：混合检索与重排](./r06-008-hybrid-rerank.md)

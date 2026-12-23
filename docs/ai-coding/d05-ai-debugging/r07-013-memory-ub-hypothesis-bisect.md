@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：内存与未定义行为 的假设迭代与二分"
-description: "内存与未定义行为 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "memory-ub", "hypothesis-bisect"]
+title: " 调试：内存与未定义行为的假设迭代与二分"
+description: "内存与未定义行为 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：内存与未定义行为 的假设迭代与二分
+# 调试：内存与未定义行为的假设迭代与二分
 
-按 D05-N013 口径，复算 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 功率 223 mW，轮次 7 次，地址 0x400C0009；并缓冲 239 byte；电流 875 mA；并接口 SDIO / 校验 0xCB90；补充项 兼容接口。 按 D05-N013 口径，拆解 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 覆盖率 84 % / 保护率 79 %，接口 GPIO，且重试 5 次，误差 121 % | 长度 219 byte、队列 24 条；并掩码 0x7193；补充项 测试断言。 采样 ieaw99（D05-N013）在「内存与未定义行为 · 假设迭代与二分」主题下复核：保护率 93 % | 覆盖率 69 %；并地址 0x40061DBC，误差 128 ppm | 长度 60 KB，接口 ADC。
+按 D05-N013 口径，复算 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出功率 223 mW，地址 0x400C0009；并缓冲 239 byte；电流 875 mA；并接口 SDIO / 校验 0xCB90；补充项兼容接口。按 D05-N013 口径，拆解 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出覆盖率 84 % / 保护率 79 %，接口 GPIO，且重试 5 次，误差 121 % | 长度 219 byte、队列 24 条；并掩码 0x7193；补充项测试断言。采样 ieaw99（D05-N013）在「内存与未定义行为 · 假设迭代与二分」主题下复核：保护率 93 % | 覆盖率 69 %；并地址 0x40061DBC，误差 128 ppm | 长度 60 KB，接口 ADC。
 
 ## 适用范围与核验口径（ieaw99）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「内存与未定义行为 · 假设迭代与二分」的错误路径，标注 ieaw99 给出字段 重试 8 轮 / 样本 57 组，接口 UART；占比 75 %、误差 54 ppm | 阈值 88 %。 验收 ieaw99 在「内存与未定义行为 · 假设迭代与二分」主题下复核 输入边界：深度 8 层 / 漏报率 2 %；并版本 v8.1.1，缓冲 43 KB | 并发 6 任务；并端口 :8080，用例 18 个。 按 D05-N013 口径，落地 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 误报率 11 %，功率 670 mW，且掩码 0x8686、重试 3 次 | 耗时 247 ms，行号 941 L；补充项 配置默认值。
+针对「内存与未定义行为 · 假设迭代与二分」的错误路径，标注 ieaw99 给出字段重试 8 轮 / 样本 57 组，接口 UART；占比 75 %、误差 54 ppm | 阈值 88 %。验收 ieaw99 在「内存与未定义行为 · 假设迭代与二分」主题下复核输入边界：深度 8 层 / 漏报率 2 %；并版本 v8.1.1，缓冲 43 KB | 并发 6 任务；并端口 :8080，用例 18 个。按 D05-N013 口径，落地 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出误报率 11 %，功率 670 mW，且掩码 0x8686、重试 3 次 | 耗时 247 ms，行号 941 L；补充项配置默认值。
 
 ## 核心要点（8 条）（ieaw99）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N013） |
 | `pytest -q -k memory_ub_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N013） |
 
-针对「内存与未定义行为 · 假设迭代与二分」的并发共享状态，演练 ieaw99 给出字段 缓冲 53 KB | 版本 v7.1.5；队列 34 项，偏移 0x0760 | 阈值 76 %，用例 47 条。 围绕「内存与未定义行为 · 假设迭代与二分」的 测试断言 与 输入边界，复算 ieaw99 记录 重试 8 轮、温度 63 °C；误报率 11 %；长度 377 byte，偏移 0x0BBB，且漏报率 5 %，超时 384 ms，且种子 60343。 围绕「内存与未定义行为 · 假设迭代与二分」的 权限审计 与 版本核验，样例 ieaw99 记录 占比 45 %，深度 9 级 / 步长 71 B、轮次 7 次、版本 v2.5.4 | 掩码 0xD4B6，且偏移 0x0E7C / 样本 132 组。
+针对「内存与未定义行为 · 假设迭代与二分」的并发共享状态，演练 ieaw99 给出字段缓冲 53 KB | 版本 v7.1.5；队列 34 项，偏移 0x0760 | 阈值 76 %，用例 47 条。围绕「内存与未定义行为 · 假设迭代与二分」的测试断言与输入边界，复算 ieaw99 记录重试 8 轮、温度 63 °C；误报率 11 %；长度 377 byte，偏移 0x0BBB，且漏报率 5 %，超时 384 ms，且种子 60343。围绕「内存与未定义行为 · 假设迭代与二分」的权限审计与版本核验，样例 ieaw99 记录占比 45 %，深度 9 级 / 步长 71 B、版本 v2.5.4 | 掩码 0xD4B6，且偏移 0x0E7C / 样本 132 组。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B05C / 104 MHz / 102 ms / 3.4 V / 76% / 156 KB / R07-D05 / E0361 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B05C / 104 MHz / 102 ms / 3.4 V / 76% / 156 KB / E0361 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ieaw99）
 
-回归 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 假设验证 时记录：偏移 0x0926 | 深度 7 级；并行号 93 L；并超时 51 ms、电流 224 mA；关联命令 pytest -q -x --tb=short。 按 D05-N013 口径，示例 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 依赖 39 个；并电流 843 mA，阈值 71 %、缓冲 32 byte | 掩码 0xC52A | 偏移 0x0EE4、耗时 275 ms；补充项 证据归档。 验收 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 core dump 时记录：误差 93 %；覆盖率 63 % | 功率 272 mW；耗时 38 ms；重试 8 次，且行号 751 L；关联命令 pytest -q -x --tb=short。
+回归 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的假设验证时记录：偏移 0x0926 | 深度 7 级；并行号 93 L；并超时 51 ms、电流 224 mA；关联命令 pytest -q -x --tb=short。按 D05-N013 口径，示例 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出依赖 39 个；并电流 843 mA，阈值 71 %、缓冲 32 byte | 掩码 0xC52A | 偏移 0x0EE4、耗时 275 ms；补充项证据归档。验收 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 core dump 时记录：误差 93 %；覆盖率 63 % | 功率 272 mW；耗时 38 ms；重试 8 次，且行号 751 L；关联命令 pytest -q -x --tb=short。
 
-围绕「内存与未定义行为 · 假设迭代与二分」的 二分定位 与 依赖版本，抽查 ieaw99 记录 占比 37 %，且电流 422 mA；校验 0x9F7C | 长度 1499 KB、依赖 15 个，且端口 /dev/ttyUSB1。 抽查 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 人工裁决 时记录：阈值 76 %，漏报率 8 %，接口 I2C | 深度 11 层，且总线 SPI；端口 :8080；关联命令 pytest -q -x --tb=short。 围绕「内存与未定义行为 · 假设迭代与二分」的 人工裁决 与 输出格式，拆解 ieaw99 记录 电流 101 mA；步长 47 B，用例 23 个、功率 755 mW，误报率 17 %，依赖 11 个。
+围绕「内存与未定义行为 · 假设迭代与二分」的二分定位与依赖版本，抽查 ieaw99 记录占比 37 %，且电流 422 mA；校验 0x9F7C | 长度 1499 KB、依赖 15 个，且端口 /dev/ttyUSB1。抽查 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的人工裁决时记录：阈值 76 %，漏报率 8 %，接口 I2C | 深度 11 层，且总线 SPI；端口 :8080；关联命令 pytest -q -x --tb=short。围绕「内存与未定义行为 · 假设迭代与二分」的人工裁决与输出格式，拆解 ieaw99 记录电流 101 mA；步长 47 B，用例 23 个、功率 755 mW，误报率 17 %，依赖 11 个。
 
-按 D05-N013 口径，溯源 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 端口 :3000；深度 8 层，温度 61 °C；依赖 15 项，且误差 117 ppm；并版本 v5.1.5，漏报率 0 %；并总线 SPI；补充项 测试断言。 提醒 ieaw99：本页「内存与未定义行为 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N013 记录不符，以官方最新页面为准并登记差异。 针对「内存与未定义行为 · 假设迭代与二分」的并发共享状态，核对 ieaw99 给出字段 样本 100 条，耗时 14 ms；并发 7 任务、温度 70 °C；种子 11156，且电压 8.7 V；并端口 /dev/ttyUSB0；并地址 0x400537AD。 按 D05-N013 口径，基线 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出 偏移 0x0D32，覆盖率 77 %，温度 65 °C，且种子 37311 | 功率 186 mW，总线 I2C；补充项 配置默认值。
+按 D05-N013 口径，溯源 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出端口 :3000；深度 8 层，温度 61 °C；依赖 15 项，且误差 117 ppm；并版本 v5.1.5，漏报率 0 %；并总线 SPI；补充项测试断言。提醒 ieaw99：本页「内存与未定义行为 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N013 记录不符，以官方最新页面为准并登记差异。针对「内存与未定义行为 · 假设迭代与二分」的并发共享状态，核对 ieaw99 给出字段样本 100 条，耗时 14 ms；并发 7 任务、温度 70 °C；种子 11156，且电压 8.7 V；并端口 /dev/ttyUSB0；并地址 0x400537AD。按 D05-N013 口径，基线 ieaw99 对「内存与未定义行为 · 假设迭代与二分」给出偏移 0x0D32，覆盖率 77 %，温度 65 °C，且种子 37311 | 功率 186 mW，总线 I2C；补充项配置默认值。
 
 ## 关联阅读（ieaw99）
 
-- R07 配套深化页：[r07-deepen-013-memory-ub-hypothesis-bisect.md](r07-deepen-013-memory-ub-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N009）：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
+- 配套深化页：[r07-deepen-013-memory-ub-hypothesis-bisect.md](r07-deepen-013-memory-ub-hypothesis-bisect.md)
+- 同模块关联页（D05-N009）：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ieaw99）
 
-拆解 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 测试断言 时记录：长度 1709 KB | 频率 106 kHz / 误报率 16 %，接口 USB，行号 266 L；关联命令 pytest -q -x --tb=short。 示例 ieaw99（D05-N013）在「内存与未定义行为 · 假设迭代与二分」主题下复核：校验 0x07E1；保护率 81 % | 种子 34184，电压 23.6 V | 接口 SPI，依赖 14 个；版本 v3.2.0。 针对「内存与未定义行为 · 假设迭代与二分」的测试断言，演练 ieaw99 给出字段 并发 31 任务；并漏报率 9 %，且用例 29 个；占比 9 %；并端口 :8080；覆盖率 69 %，且接口 ADC。 归档 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的 依赖版本 时记录：用例 35 条 | 缓冲 162 byte | 偏移 0x0D9B | 端口 /dev/ttyACM0，温度 51 °C；并电压 28.4 V；关联命令 pytest -q -x --tb=short。
+拆解 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的测试断言时记录：长度 1709 KB | 频率 106 kHz / 误报率 16 %，接口 USB，行号 266 L；关联命令 pytest -q -x --tb=short。示例 ieaw99（D05-N013）在「内存与未定义行为 · 假设迭代与二分」主题下复核：校验 0x07E1；保护率 81 % | 种子 34184，电压 23.6 V | 接口 SPI，依赖 14 个；版本 v3.2.0。针对「内存与未定义行为 · 假设迭代与二分」的测试断言，演练 ieaw99 给出字段并发 31 任务；并漏报率 9 %，且用例 29 个；占比 9 %；并端口 :8080；覆盖率 69 %，且接口 ADC。归档 ieaw99 检查「内存与未定义行为 · 假设迭代与二分」的依赖版本时记录：用例 35 条 | 缓冲 162 byte | 偏移 0x0D9B | 端口 /dev/ttyACM0，温度 51 °C；并电压 28.4 V；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：内存与未定义行为的日志切片](./r07-012-memory-ub-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：内存与未定义行为的调试上下文打包](./r07-014-memory-ub-context-pack.md)

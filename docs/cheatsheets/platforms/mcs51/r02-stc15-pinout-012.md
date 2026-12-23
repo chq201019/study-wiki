@@ -1,18 +1,16 @@
 ---
-title: "STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STC15W4K58S4 · R02-012）"
-description: "STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口；适用 STC15W4K58S4 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STC15W4K58S4）"
+description: "STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口；适用 STC15W4K58S4 与 STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
   - "series/stc15"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "stc15"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC15 / STC15W4K58S4 / STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC15 协议支持）"
 ---
 
-# STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STC15W4K58S4 · R02-012）
+# STC15 引脚映射速查表：USB/SWD/JTAG/ISP 调试接口（STC15W4K58S4）
 
-> **适用型号/版本**：STC15（代表：STC15W4K58S4）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：STC15（代表：STC15W4K58S4）｜ **SDK/工具链**：STC-ISP v6.9x / SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC15 协议） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择（USB/SWD/JTAG/ISP 调试接口）**：旋转编码器 EC11（INT0/INT1 或查询）、PWM 调光 LED（PCA/PWM 输出，P1.0 或 P3.7）、舵机 SG90（Timer0 1T 软件/PCA PWM，P1.0） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V 或 3.3 V（按 STC15 子型号，如 STC15W4K 为 2.5–5.5 V） 设计电平与限流。
 9. **USB/SWD/JTAG/ISP 调试接口｜低功耗与定时引脚约束**：Power-down（掉电模式，仅外部中断/低压检测/看门狗等唤醒）；低功耗唤醒引脚需来自 IE/IE2 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **USB/SWD/JTAG/ISP 调试接口 / 封装/板卡/版本差异**：同系列不同封装或板卡（STC15F104W、STC15W204S）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验 · USB/SWD/JTAG/ISP 调试接口**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **核验与来源（USB/SWD/JTAG/ISP 调试接口）**：核验日期 2026-12-16；基于 STC-ISP v6.9x 下载说明与时钟/选项设定 与 STC15 定时器/PCA/PWM/ADC/串口章节；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
+11. **迁移与原理图复用查验 · USB/SWD/JTAG/ISP 调试接口**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+12. **核验与来源（USB/SWD/JTAG/ISP 调试接口）**：核验日期 2026-12-16；基于 STC-ISP v6.9x 下载说明与时钟/选项设定与 STC15 定时器/PCA/PWM/ADC/串口章节；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) UART · STC15 · STC15W4K58S4 · R02-012
+/* SDCC 4.4.0 (mcs51) UART · STC15 · STC15W4K58S4 · 
  * 主题: USB/SWD/JTAG/ISP 调试接口 | 焦点: P3.6/INT2、P3.7/PCA（按型号复用表） */
 #include <8051.h>
 void uart_isr(void) __interrupt(4) { if (RI) { RI = 0; } if (TI) { TI = 0; } }
@@ -76,7 +74,7 @@ void r02_uart_init(void) {
 
 ## 使用与核验建议
 
-本页面向 STC15（STC15W4K58S4）的「USB/SWD/JTAG/ISP 调试接口」场景，先锁定焦点资源 P3.6/INT2、P3.7/PCA（按型号复用表） 与 P5.4/P5.5（按型号），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STC15（STC15W4K58S4）的「USB/SWD/JTAG/ISP 调试接口」场景，先锁定焦点资源 P3.6/INT2、P3.7/PCA（按型号复用表） 与 P5.4/P5.5（按型号），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -90,21 +88,21 @@ void r02_uart_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「USB/SWD/JTAG/ISP 调试接口」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（STC15W4K58S4）：围绕「USB/SWD/JTAG/ISP 调试接口」在 P3.6/INT2、P3.7/PCA（按型号复用表） 上搭建最小复验，记录 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 的输出，并复核 `P4/P5 及 P4M0/P4M1 等（按型号）` 的读回值。
-- 任务 B：以 P5.4/P5.5（按型号） 作交叉查验，对照 `T2CON（按型号）` 与 `Timer1（001BH）` 查验周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 P5.4/P5.5（按型号） 作交叉查验，对照 `T2CON（按型号）` 与 `Timer1（001BH）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「中断不进（EA/各使能位/IP 优先级/IPH 设定错）」边界场景，按本页定位步骤排查并用 `STC-ISP GUI：选择 STC15 型号/IRC 频率/PCA/PWM 选项/冷启动下载` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC15W4K58S4｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 STC15W4K58S4｜SDK STC-ISP v6.9x｜文档 STC15F2K60S2/STC15W4K 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | STC15 | STC15W4K58S4
+#  复核命令单 | STC15 | STC15W4K58S4
 # 主题: USB/SWD/JTAG/ISP 调试接口 | 焦点: P3.6/INT2、P3.7/PCA（按型号复用表）
 s51 -t 8051 firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -123,4 +121,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stc15-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-stc15-pinout-001.md)
+
+---
+
+**上一篇**：[STC15 引脚映射速查表：晶振与时钟引脚（STC15F2K60S2）](./r02-stc15-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC15 移植/验证速查表：从 STM32F1 迁到 STC15——引脚复用与启动约束迁移（S](./r02-stc15-porting-001.md)

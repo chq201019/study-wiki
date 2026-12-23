@@ -1,18 +1,16 @@
 ---
-title: "树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误（Raspberry Pi 4B · R02-017）"
-description: "树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误（Raspberry Pi 4B）"
+description: "树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误；适用 Raspberry Pi 4B 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/错误码"
   - "series/rpi"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rpi"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 4B / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误（Raspberry Pi 4B · R02-017）
+# 树莓派 3/4/5/Zero 错误码速查表：DMA/缓存一致性错误（Raspberry Pi 4B）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-017
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 4B）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · DMA/缓存一致性错误**：低功耗外设可用 GPIO 中断唤醒进程；唤醒失败查验唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发比对清单（DMA/缓存一致性错误）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 gpiodetect 的构建产物与日志用于比对。
 10. **DMA/缓存一致性错误｜与其他错误区分**：切勿把「DMA/缓存一致性错误」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **DMA/缓存一致性错误 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； SDK/芯片升级后重新复验 pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） 是否仍存在、gpioinfo 工具参数是否变化，并对比修改前后寄存器读值。
+11. **DMA/缓存一致性错误 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；SDK/芯片升级后重新复验 pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） 是否仍存在、gpioinfo 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · DMA/缓存一致性错误**：核验日期 2026-12-16；依据 Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验） 与 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | DMA/缓存一致性错误 相关现象/触发条件 | 查 sysfs /sys/class/gpio（已弃用） 与日志；I2C/SPI/UART 中断（Linux 驱动） | 先复核时钟/复位；参考 dtoverlay -l |
-| pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） | DMA/缓存一致性错误 相关现象/触发条件 | 查 BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN） 与日志；watchdog（bcm2835_wdt） | 回读状态寄存器；参考 vcgencmd measure_temp |
-| pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） | DMA/缓存一致性错误 相关现象/触发条件 | 查 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与日志；timerfd/posix timer（用户态定时） | 比对引脚复用；参考 gpiodetect |
-| 写 duty_cycle 报 EINVAL（period 未设或 duty > period） | DMA/缓存一致性错误 相关现象/触发条件 | 查 pinctrl-bcm2835 设备树节点 与日志；epoll 等待 GPIO fd | 清标志后重测；参考 gpioinfo |
-| config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） | DMA/缓存一致性错误 相关现象/触发条件 | 查 dtparam / dtoverlay（config.txt） 与日志；RP1 IRQ（Pi 5） | 对照勘误表；参考 gpioget -c gpiochip0 17 |
+| gpiochip0/4 not found（Pi 5 或 RP1 编号变化，需 gpiodetect） | DMA/缓存一致性错误相关现象/触发条件 | 查 sysfs /sys/class/gpio（已弃用） 与日志；I2C/SPI/UART 中断（Linux 驱动） | 先复核时钟/复位；参考 dtoverlay -l |
+| pinctrl 命令找不到（旧 OS 没有 raspi-utils，改用 raspi-gpio 或升级） | DMA/缓存一致性错误相关现象/触发条件 | 查 BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN） 与日志；watchdog（bcm2835_wdt） | 回读状态寄存器；参考 vcgencmd measure_temp |
+| pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） | DMA/缓存一致性错误相关现象/触发条件 | 查 Pi 5 RP1 pinctrl 驱动（设备树 /sys/kernel/debug/pinctrl） 与日志；timerfd/posix timer（用户态定时） | 比对引脚复用；参考 gpiodetect |
+| 写 duty_cycle 报 EINVAL（period 未设或 duty > period） | DMA/缓存一致性错误相关现象/触发条件 | 查 pinctrl-bcm2835 设备树节点与日志；epoll 等待 GPIO fd | 清标志后重测；参考 gpioinfo |
+| config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） | DMA/缓存一致性错误相关现象/触发条件 | 查 dtparam / dtoverlay（config.txt） 与日志；RP1 IRQ（Pi 5） | 对照勘误表；参考 gpioget -c gpiochip0 17 |
 
 ## 命令 / 代码片段
 
 ```bash
-# 树莓派 3/4/5/Zero · Raspberry Pi 4B · R02-017 | 主题: DMA/缓存一致性错误
+# 树莓派 3/4/5/Zero · Raspberry Pi 4B ·  | 主题: DMA/缓存一致性错误
 # 焦点: pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） | 工具版本: libgpiod 2.x / Linux 6.6+
 dtoverlay -l
 vcgencmd measure_temp
@@ -74,7 +72,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-处理 树莓派 3/4/5/Zero（Raspberry Pi 4B）的「DMA/缓存一致性错误」时，把 pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） 作为入口、config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-017 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理树莓派 3/4/5/Zero（Raspberry Pi 4B）的「DMA/缓存一致性错误」时，把 pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） 作为入口、config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ ls /sys/class/pwm/
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「DMA/缓存一致性错误」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-017）
+## 实作任务单
 
 - 任务 A（Raspberry Pi 4B）：围绕「DMA/缓存一致性错误」在 pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用） 上搭建最小复验，记录 `raspi-gpio get 18（旧 Pi）` 的输出，并复核 `BCM2711 GPIO 寄存器（GPFSEL/ GPSET/ GPCLR/ GPLEV/ GPEDS/ GPREN/ GPFEN/ GPHEN/ GPLEN）` 的读回值。
-- 任务 B：以 config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） 作交叉复核，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `gpio-keys 中断（设备树）` 复核周期、触发沿与标志清除，记录 R02-017 实测波形。
+- 任务 B：以 config.txt 修改不生效（Pi 5/Bookworm 路径应为 /boot/firmware/config.txt） 作交叉复核，对照 `config.txt dtoverlay=pwm-2chan（旧 Pi：GPIO12/13 或 GPIO18/19）` 与 `gpio-keys 中断（设备树）` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「设备树 overlay 与内核版本不匹配导致加载失败」边界场景，按本篇定位步骤排查并用 `cat /sys/kernel/debug/gpio` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-017｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 4B｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-017 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 4B
 # 主题: DMA/缓存一致性错误 | 焦点: pwmchip export 失败 EBUSY/EINVAL（overlay 未启用或通道已被占用）
 dtoverlay -l
 vcgencmd measure_temp
 gpiodetect
 gpioinfo
-echo 'verify R02-017 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-017 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-018（同系列同表型）](./r02-rpi-error-018.md)
+- [相关速查表：（同系列同表型）](./r02-rpi-error-018.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 错误码速查表：USB 枚举/下载失败（Raspberry Pi 5](./r02-rpi-error-016.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 错误码速查表：调试连接失败/芯片锁（Raspberry Pi 3B](./r02-rpi-error-018.md)

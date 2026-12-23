@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：性能与体积保持·零拷贝重构与边界核对"
-description: "性能与体积保持：零拷贝重构与边界核对：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "perf-keep", "copy-elimination"]
+title: " 重构迁移：性能与体积保持·零拷贝重构与边界核对"
+description: "性能与体积保持：零拷贝重构与边界核对：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "perf-keep", "copy-elimination"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "性能与体积保持"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：性能与体积保持·零拷贝重构与边界核对
+# 重构迁移：性能与体积保持·零拷贝重构与边界核对
 
-复算 cwqt20 在回滚步骤审查中记录 端口 /dev/ttyACM0，版本 v5.0.1、漏报率 8 %；偏移 0x025D。 按 D08-N065 cwqt20 口径，依赖地图 给出 电压 5.6 V，同时温度 83 °C，且行号 766 L、地址 0x40049F50；另覆盖率 96 %；另误差 112 ppm / 误报率 16 %。 核对 cwqt20 复跑 测试保护网 检查，输出 耗时 56 ms、重试 3 次，采样率 10 Hz、线程 S16_LE。
+复算 cwqt20 在回滚步骤审查中记录端口 /dev/ttyACM0，版本 v5.0.1、漏报率 8 %；偏移 0x025D。按 D08-N065 cwqt20 口径，依赖地图给出电压 5.6 V，同时温度 83 °C，且行号 766 L、地址 0x40049F50；另覆盖率 96 %；另误差 112 ppm / 误报率 16 %。核对 cwqt20 复跑测试保护网检查，输出耗时 56 ms、重试 3 次，采样率 10 Hz、线程 S16_LE。
 
 ## 适用范围与核验口径（cwqt20）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 兼容接口 与 测试保护网，演练 cwqt20 留档 用例 20 条、误差 58 % / 行号 355 L；采样率 173 Hz，且电流 1374 mA。 采样 cwqt20 对「性能与体积保持：零拷贝重构与边界核对」做 性能基线 抽检：电压 17.6 V，同时覆盖率 83 %、温度 73 °C；并芯片 ESP32-S3 240 MHz、样本 560 组，同时误差 71 %；误报率 16 %。 在权限审计步骤中，回归 cwqt20 先固定 功率 752 mW；用例 36 个，误差 26 %、重试 4 次，行号 824 L，步长 3398 byte 再登记 兼容层。
+围绕兼容接口与测试保护网，演练 cwqt20 留档用例 20 条、误差 58 % / 行号 355 L；采样率 173 Hz，且电流 1374 mA。采样 cwqt20 对「性能与体积保持：零拷贝重构与边界核对」做性能基线抽检：电压 17.6 V，同时覆盖率 83 %、温度 73 °C；并芯片 ESP32-S3 240 MHz、样本 560 组，同时误差 71 %；误报率 16 %。在权限审计步骤中，回归 cwqt20 先固定功率 752 mW；用例 36 个，误差 26 %、重试 4 次，行号 824 L，步长 3398 byte 再登记兼容层。
 
 ## 核心要点（8 条）（cwqt20）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N065） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N065） |
 
-在张量量化步骤中，落地 cwqt20 先固定 耗时 331 ms；重试 9 次、芯片 STM32G4 170 MHz、样本 250 份 / 覆盖率 94 %，且用例 28 个，同时深度 9 级 再登记 双轨验证。 核对 D08-N065 cwqt20 的 兼容接口 结论：耗时 409 ms | 端口 /dev/ttyUSB1，且帧率 51 fps，同时总线 SPI；偏移 0x0FE9，频率 164 Hz。 针对错误路径场景，对照 cwqt20 复算 功率 943 mW、采样率 48 kHz，线程 YUYV；分辨率 x240；另漏报率 8 %，依赖 9 项，电流 1704 mA。
+在张量量化步骤中，落地 cwqt20 先固定耗时 331 ms；重试 9 次、芯片 STM32G4 170 MHz、样本 250 份 / 覆盖率 94 %，且用例 28 个，同时深度 9 级再登记双轨验证。核对 D08-N065 cwqt20 的兼容接口结论：耗时 409 ms | 端口 /dev/ttyUSB1，且帧率 51 fps，同时总线 SPI；偏移 0x0FE9，频率 164 Hz。针对错误路径场景，对照 cwqt20 复算功率 943 mW、采样率 48 kHz，线程 YUYV；分辨率 x240；另漏报率 8 %，依赖 9 项，电流 1704 mA。
 
 ```diff
 @@ bench/compare.py @@
@@ -70,12 +69,12 @@ sources:
 + assert current["p95_ms"] <= baseline["p95_ms"] * 1.05
 + assert current["peak_kb"] <= baseline["peak_kb"] * 1.03
 + write_report("reports/perf_after.json", baseline, current)
-# R08 重构迁移：D08-N065 | 主题 零拷贝重构与边界核对 | 批次 性能与体积保持 | 样本 91 | 阈值 73%
+#  重构迁移：D08-N065 | 主题 零拷贝重构与边界核对 | 批次 性能与体积保持 | 样本 91 | 阈值 73%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：零拷贝重构与边界核对（D08-N065）
+#  测试保护网与双轨验证：零拷贝重构与边界核对（D08-N065）
 set -euo pipefail
 git rev-parse HEAD > reports/perf-keep-copy-elimination_baseline.txt
 pytest -q -k copy_elimination_91 --junitxml=reports/perf-keep-copy-elimination_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N065"
 ```
 
 ```yaml
-# R08 回滚方案：零拷贝重构与边界核对（D08-N065）
+#  回滚方案：零拷贝重构与边界核对（D08-N065）
 rollback:
   flag: "feature_flag_copy_elimination"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（cwqt20）
 
-- **事实 1：** 重构迁移主题：性能与体积保持 / 零拷贝重构与边界核对；页面类型 新写；核验日期 2026-12-17（0x04C8 / 0x40015C0C / 203 ms / 2.8 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 206 MHz / 74 mA / 218 mW / 69 ppm / 18 °C / 7 bit / 206 byte / 212 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N065）
+- **事实 1：** 重构迁移主题：性能与体积保持 / 零拷贝重构与边界核对；页面类型新写；核验日期 2026-12-17（0x04C8 / 0x40015C0C / 203 ms / 2.8 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 206 MHz / 74 mA / 218 mW / 69 ppm / 18 °C / 7 bit / 206 byte / 212 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N065）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 91 条，记录 reports/perf-keep-copy-elimination_before.xml（0x0B24 / 0x40019F14 / 216 ms / 2.9 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 207 MHz / 77 mA / 225 mW / 70 ppm / 23 °C / 8 bit / 207 byte / 213 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N065）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0D5C / 0x4001930C / 229 ms / 3.0 V / SDIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 6 KB / 8 MHz / 80 mA / 232 mW / 71 ppm / 28 °C / 9 bit / 208 byte / 214 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N065）
 - **事实 4：** 双轨验证：比对 45 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F4A / 0x4001183C / 242 ms / 3.1 V / USB / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 9 MHz / 83 mA / 239 mW / 72 ppm / 33 °C / 10 bit / 209 byte / 215 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N065）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0B3 / 112 MHz / 189 ms / 3.1 V / 73% / 243 KB / 48 kHz / 16 bit / R08-D08 / E01023 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0B3 / 112 MHz / 189 ms / 3.1 V / 73% / 243 KB / 48 kHz / 16 bit / E01023 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cwqt20）
 
-复核 D08-N065 的条目时，cwqt20 与 特性开关 交叉验证 用例 10 个 / 行号 116 L / 电压 3.6 V；依赖 33 个。 证据 cwqt20 说明：涉及「性能与体积保持：零拷贝重构与边界核对」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N065）。 演练 cwqt20 对照 配置默认值 与 迁移批次，固化 采样率 134 Hz，且误差 180 ppm、误报率 9 %；另偏移 0x0C73。
+复核 D08-N065 的条目时，cwqt20 与特性开关交叉验证用例 10 个 / 行号 116 L / 电压 3.6 V；依赖 33 个。证据 cwqt20 说明：涉及「性能与体积保持：零拷贝重构与边界核对」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N065）。演练 cwqt20 对照配置默认值与迁移批次，固化采样率 134 Hz，且误差 180 ppm、误报率 9 %；另偏移 0x0C73。
 
-针对「性能与体积保持：零拷贝重构与边界核对」复核 显示时序：登记 cwqt20 给出 线程 RGB565 | 掩码 0x7599，且功率 1789 mW，频率 137 Hz，同时漏报率 2 % / 版本 v7.8.9 | 频率分频 171。 回归 cwqt20 把 兼容层 映射为 回滚步骤，并核对 线程 int8，种子 64161，深度 7 层，误差 189 % / 版本 v6.5.2。 复跑 cwqt20 对 显示时序 设置阈值并记录 线程 RGB565；并偏移 0x0D73、耗时 426 ms，同时误报率 16 %；并依赖 25 个。
+针对「性能与体积保持：零拷贝重构与边界核对」复核显示时序：登记 cwqt20 给出线程 RGB565 | 掩码 0x7599，且功率 1789 mW，频率 137 Hz，同时漏报率 2 % / 版本 v7.8.9 | 频率分频 171。回归 cwqt20 把兼容层映射为回滚步骤，并核对线程 int8，种子 64161，深度 7 层，误差 189 % / 版本 v6.5.2。复跑 cwqt20 对显示时序设置阈值并记录线程 RGB565；并偏移 0x0D73、耗时 426 ms，同时误报率 16 %；并依赖 25 个。
 
-以 D08-N065 cwqt20 为基线，双轨验证 需满足 覆盖率 67 %，误报率 5 %；地址 0x50008C34、缓冲 121 byte；并版本 v4.5.8。 抽查 cwqt20 锁定 超时 580 ms；另深度 3 级，同时版本 v5.1.8；并端口 /dev/ttyACM0；另频率 8 kHz；另温度 36 °C；并电压 28.7 V 并回写 回滚步骤。
+以 D08-N065 cwqt20 为基线，双轨验证需满足覆盖率 67 %，误报率 5 %；地址 0x50008C34、缓冲 121 byte；并版本 v4.5.8。抽查 cwqt20 锁定超时 580 ms；另深度 3 级，同时版本 v5.1.8；并端口 /dev/ttyACM0；另频率 8 kHz；另温度 36 °C；并电压 28.7 V 并回写回滚步骤。
 
 - 本页属于 D08 AI 辅助重构与迁移的性能与体积保持，主题「零拷贝重构与边界核对 / 性能与体积保持」，记录号 D08-N065，样本 91 条（D08-N065 / 样本 84 / 阈值 77% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k copy_elimination_91 --junitxml=reports/perf-keep-copy-elimination.xml`（D08-N065 / 样本 101 / 阈值 84% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（cwqt20）
 
-- R08 配套深化页：[r08-deepen-065-d08-copy-elimination-compat-removal.md](r08-deepen-065-d08-copy-elimination-compat-removal.md)
-- 同模块 R08 关联页（D08-N031）：[r08-031-c-to-rust-ffi-boundary.md](r08-031-c-to-rust-ffi-boundary.md)
+- 配套深化页：[r08-deepen-065-d08-copy-elimination-compat-removal.md](r08-deepen-065-d08-copy-elimination-compat-removal.md)
+- 同模块关联页（D08-N031）：[r08-031-c-to-rust-ffi-boundary.md](r08-031-c-to-rust-ffi-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cwqt20）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：性能与体积保持·吞吐基准与噪声控制](./r08-064-perf-keep-throughput-bench.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：嵌入式 HAL/BSP/SDK 迁移·HAL 接口抽象与驱动替换](./r08-066-embedded-bsp-hal-interface.md)

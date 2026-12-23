@@ -1,12 +1,10 @@
 ---
 title: "深化：嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的 AI 生成测试审查与失败修复——缓存脏命中"
-description: "嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修复（缓存脏命中）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "embedded", "review", "failure-fix"]
+description: "嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修复（缓存脏命中）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-095-d06-data-stub-network.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "pytest -q --junitxml=reports/ci.xml"
@@ -20,9 +18,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的 AI 生成测试审查与失败修复——缓存脏命中
+# 嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的 AI 生成测试审查与失败修复——缓存脏命中
 
-跟踪 yjcw89：超时 59 ms，掩码 0x726E，校验 0xA438，频率 85 kHz。 复核 yjcw89：功率 230 mW；温度 63 °C；频率 792 kHz；步长 7 B；电流 511 mA；主题 嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修复缓。 核对 yjcw89：步长 62 KB，频率 275 kHz，阈值 83 %，时钟 16 MHz。
+跟踪 yjcw89：超时 59 ms，掩码 0x726E，校验 0xA438，频率 85 kHz。复核 yjcw89：功率 230 mW；温度 63 °C；频率 792 kHz；步长 7 B；电流 511 mA；主题嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修复缓。核对 yjcw89：步长 62 KB，频率 275 kHz，阈值 83 %，时钟 16 MHz。
 
 ## 适用范围与核验口径（zwpyfw）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 yjcw89：偏移 0x89AE，重试 4 轮，超时 203 ms，总线 DMA，功率 555 mW，电压 2.7 V。 归档 yjcw89：电压 2.2 V；重试 1 次；阈值 76 %；掩码 0xE1F9。 对照 yjcw89：校验 0xFD88，频率 246 kHz，电压 3.6 V，步长 22 B，温度 18 °C，阈值 88 %。
+基线 yjcw89：偏移 0x89AE，重试 4 轮，超时 203 ms，总线 DMA，功率 555 mW，电压 2.7 V。归档 yjcw89：电压 2.2 V；重试 1 次；阈值 76 %；掩码 0xE1F9。对照 yjcw89：校验 0xFD88，频率 246 kHz，电压 3.6 V，步长 22 B，温度 18 °C，阈值 88 %。
 
 ## 核心要点（8 条）（zwpyfw）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-095） |
 | `pytest -q -k stub_network --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-095） |
 
-配置 yjcw89：重试 6 次；样本 40 组；时钟 174 MHz；温度 76 °C；阈值 80 %。 归档 yjcw89：频率 419 kHz、重试 5 次、超时 43 ms、接口 CAN、电流 185 mA。 核对 yjcw89：阈值 64 %；电压 3.4 V；电流 479 mA；掩码 0xE1F9；接口 CAN；功率 500 mW。
+配置 yjcw89：重试 6 次；样本 40 组；时钟 174 MHz；温度 76 °C；阈值 80 %。归档 yjcw89：频率 419 kHz、重试 5 次、超时 43 ms、接口 CAN、电流 185 mA。核对 yjcw89：阈值 64 %；电压 3.4 V；电流 479 mA；掩码 0xE1F9；接口 CAN；功率 500 mW。
 
 ```python
 # AI 生成测试审查与修复（网络 Stub，问题：缓存脏命中）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=64%, record=D06-deepen-095"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0CB / 120 MHz / 213 ms / 3.2 V / 89% / 267 KB / R06-D06 / E0584 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0CB / 120 MHz / 213 ms / 3.2 V / 89% / 267 KB / E0584 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zwpyfw）
 
-基线 yjcw89：频率 332 kHz，电压 2.2 V，校验 0xA438，接口 PWM。 验收 yjcw89：样本 117 组，时钟 155 MHz，电流 585 mA，偏移 0xF19E，温度 75 °C，步长 51 KB。 配置 yjcw89：偏移 0x89AE，阈值 67 %，电压 3.5 V，步长 40 KB，超时 413 ms，频率 279 kHz；命令 pytest -q --junitxml=reports/ci.xml。
+基线 yjcw89：频率 332 kHz，电压 2.2 V，校验 0xA438，接口 PWM。验收 yjcw89：样本 117 组，时钟 155 MHz，电流 585 mA，偏移 0xF19E，温度 75 °C，步长 51 KB。配置 yjcw89：偏移 0x89AE，阈值 67 %，电压 3.5 V，步长 40 KB，超时 413 ms，频率 279 kHz；命令 pytest -q --junitxml=reports/ci.xml。
 
-基线 yjcw89：电流 167 mA；偏移 0xED8D；重试 4 轮；总线 PWM；温度 41 °C。 记录 yjcw89：偏移 0x89AE，时钟 217 MHz，总线 ADC，超时 292 ms，温度 72 °C。 记录 yjcw89：超时 539 ms；掩码 0x726E；总线 I2C；功率 537 mW；样本 101 条；频率 781 kHz。
+基线 yjcw89：电流 167 mA；偏移 0xED8D；重试 4 轮；总线 PWM；温度 41 °C。记录 yjcw89：偏移 0x89AE，时钟 217 MHz，总线 ADC，超时 292 ms，温度 72 °C。记录 yjcw89：超时 539 ms；掩码 0x726E；总线 I2C；功率 537 mW；样本 101 条；频率 781 kHz。
 
-示例 yjcw89：样本 36 份；超时 70 ms；步长 53 B；阈值 61 %。 验收 yjcw89：频率 592 kHz，总线 CAN，校验 0xA438，接口 I2C。 基线 yjcw89：阈值 77 %，电压 2.5 V，样本 58 份，温度 64 °C，重试 7 轮。 复核 yjcw89：校验 0xFD88；电流 180 mA；电压 1.8 V；阈值 85 %；偏移 0x327F；频率 467 kHz。 跟踪 yjcw89：偏移 0x89AE、电压 1.9 V、接口 PWM、电流 152 mA、阈值 61 %。
+示例 yjcw89：样本 36 份；超时 70 ms；步长 53 B；阈值 61 %。验收 yjcw89：频率 592 kHz，总线 CAN，校验 0xA438，接口 I2C。基线 yjcw89：阈值 77 %，电压 2.5 V，样本 58 份，温度 64 °C，重试 7 轮。复核 yjcw89：校验 0xFD88；电流 180 mA；电压 1.8 V；阈值 85 %；偏移 0x327F；频率 467 kHz。跟踪 yjcw89：偏移 0x89AE、电压 1.9 V、接口 PWM、电流 152 mA、阈值 61 %。
 
 ## 关联阅读（zwpyfw）
 
-- R06 基础页：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
-- 同模块 R06 关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
+- 基础页：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
+- 同模块关联页（D06-new-088）：[r06-088-d06-flaky-resource-leak.md](r06-088-d06-flaky-resource-leak.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zwpyfw）
 
-跟踪 yjcw89：总线 CAN；步长 39 KB；重试 5 次；掩码 0xE1F9。 核对 yjcw89：接口 DMA；掩码 0x726E；电流 837 mA；温度 20 °C。 样例 yjcw89：重试 2 轮；总线 UART；掩码 0x70FE；接口 DMA；偏移 0x327F。 跟踪 yjcw89：超时 160 ms；重试 2 次；温度 76 °C；步长 25 KB；电压 3.6 V。 提醒 yjcw89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修」记录不符以官方最新页面为准。 核对 yjcw89：记录 D06-deepen-095 的主题为「嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
+跟踪 yjcw89：总线 CAN；步长 39 KB；重试 5 次；掩码 0xE1F9。核对 yjcw89：接口 DMA；掩码 0x726E；电流 837 mA；温度 20 °C。样例 yjcw89：重试 2 轮；总线 UART；掩码 0x70FE；接口 DMA；偏移 0x327F。跟踪 yjcw89：超时 160 ms；重试 2 次；温度 76 °C；步长 25 KB；电压 3.6 V。提醒 yjcw89：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修」记录不符以官方最新页面为准。核对 yjcw89：记录 D06-deepen-095 的主题为「嵌入式 HAL mock、HIL 与协议测试·网络 Stub 的测试审查与失败修」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试·Fake GPIO HAL 的 AI 生成测](./r06-deepen-094-d06-data-fake-gpio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试·日志 Spy 的 AI 生成测试审查与失败修](./r06-deepen-096-d06-data-spy-logger.md)

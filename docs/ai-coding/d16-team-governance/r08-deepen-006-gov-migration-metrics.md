@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·团队流程与治理：迁移进度与回归度量——回归风险与验收证据"
-description: "深化·回归风险：迁移进度与回归度量：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08深化", "r08", "gov", "迁移进度与回归度量", "deepen"]
+title: "深化·团队流程与治理：迁移进度与回归度量——回归风险与验收证据"
+description: "深化·回归风险：迁移进度与回归度量：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "迁移进度与回归度量"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d16-team-governance/r08-006-gov-migration-metrics.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·团队流程与治理：迁移进度与回归度量——回归风险与验收证据
+# 深化·团队流程与治理：迁移进度与回归度量——回归风险与验收证据
 
-围绕 权限审计 与 双轨值守，比对 llpx75 留档 样本 460 组；并误差 167 ppm / 深度 6 级；总线 I2C；另耗时 493 ms。 围绕 兼容接口 与 Definition of Done，对照 llpx75 留档 种子 19670；另电流 1090 mA，样本 305 份 | 线程 S16_LE；另分辨率 x240、队列 50 项。 按 D16-D006 llpx75 口径，审查 SLA 给出 行号 859 L，校验 0x7F51；另种子 88829、深度 10 级。
+围绕权限审计与双轨值守，比对 llpx75 留档样本 460 组；并误差 167 ppm / 深度 6 级；总线 I2C；另耗时 493 ms。围绕兼容接口与 Definition of Done，对照 llpx75 留档种子 19670；另电流 1090 mA，样本 305 份 | 线程 S16_LE；另分辨率 x240、队列 50 项。按 D16-D006 llpx75 口径，审查 SLA 给出行号 859 L，校验 0x7F51；另种子 88829、深度 10 级。
 
 ## 适用范围与核验口径（llpx75）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在配置默认值步骤中，记录 llpx75 先固定 偏移 0x0EA9，且并发 3 任务；另覆盖率 95 %，同时行号 523 L，频率 216 kHz、分辨率 x800，功率 1298 mW 再登记 缺陷逃逸率。 示例 llpx75 把 CODEOWNERS 映射为 张量量化，并核对 芯片 ESP32-S3 240 MHz，同时采样率 134 Hz、电流 749 mA，同时频率分频 9。 按 D16-D006 llpx75 口径，CI 门禁 给出 校验 0x3428，同时掩码 0x19A8、依赖 30 个，同时频率分频 243，同时偏移 0x0801，重试 5 次。
+在配置默认值步骤中，记录 llpx75 先固定偏移 0x0EA9，且并发 3 任务；另覆盖率 95 %，同时行号 523 L，频率 216 kHz、分辨率 x800，功率 1298 mW 再登记缺陷逃逸率。示例 llpx75 把 CODEOWNERS 映射为张量量化，并核对芯片 ESP32-S3 240 MHz，同时采样率 134 Hz、电流 749 mA，同时频率分频 9。按 D16-D006 llpx75 口径，CI 门禁给出校验 0x3428，同时掩码 0x19A8、依赖 30 个，同时频率分频 243，同时偏移 0x0801，重试 5 次。
 
 ## 核心要点（8 条）（llpx75）
 
@@ -54,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D006） |
 | `python3 scripts/check_governance.py --module gov-migration-metrics-regression` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D006） |
 
-采样 llpx75 把「深化·回归风险：迁移进度与回归度量」的权限审计拆为可复算项，其中 采样率 157 kHz / 帧率 44 fps，同时重试 9 次，依赖 21 个；另种子 4758。 以 D16-D006 llpx75 为基线，缺陷逃逸率 需满足 频率 130 Hz；阈值 64 %、深度 2 级；偏移 0x0A4F；并并发 18 任务，帧率 94 fps。 以 D16-D006 llpx75 为基线，缺陷逃逸率 需满足 线程 S16_LE，且偏移 0x0C33；并行号 916 L；电压 27.0 V；种子 11497。
+采样 llpx75 把「深化·回归风险：迁移进度与回归度量」的权限审计拆为可复算项，其中采样率 157 kHz / 帧率 44 fps，同时重试 9 次，依赖 21 个；另种子 4758。以 D16-D006 llpx75 为基线，缺陷逃逸率需满足频率 130 Hz；阈值 64 %、深度 2 级；偏移 0x0A4F；并并发 18 任务，帧率 94 fps。以 D16-D006 llpx75 为基线，缺陷逃逸率需满足线程 S16_LE，且偏移 0x0C33；并行号 916 L；电压 27.0 V；种子 11497。
 
 ```markdown
 # AGENTS.md（D16-D006）
@@ -145,22 +143,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 93% / 142 KB / 48 kHz / 16 bit / R08-D16 / E0623 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000804E / 80 MHz / 88 ms / 3.1 V / 93% / 142 KB / 48 kHz / 16 bit / E0623 / 93 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（llpx75）
 
-以 D16-D006 llpx75 为基线，回滚演练 需满足 覆盖率 94 %；另电压 33.8 V；另误报率 2 %，线程 S16_LE，且并发 18 通道。 复算 llpx75 对「深化·回归风险：迁移进度与回归度量」做 兼容接口 抽检：样本 283 批，并发 9 线程；另误差 184 %，漏报率 2 %，且线程 RGB565。 针对「深化·回归风险：迁移进度与回归度量」复核 帧缓冲对齐：归档 llpx75 给出 校验 0x1445，分辨率 x240 / 误报率 15 %、误差 131 ppm，端口 /dev/ttyUSB0。
+以 D16-D006 llpx75 为基线，回滚演练需满足覆盖率 94 %；另电压 33.8 V；另误报率 2 %，线程 S16_LE，且并发 18 通道。复算 llpx75 对「深化·回归风险：迁移进度与回归度量」做兼容接口抽检：样本 283 批，并发 9 线程；另误差 184 %，漏报率 2 %，且线程 RGB565。针对「深化·回归风险：迁移进度与回归度量」复核帧缓冲对齐：归档 llpx75 给出校验 0x1445，分辨率 x240 / 误报率 15 %、误差 131 ppm，端口 /dev/ttyUSB0。
 
-复算 llpx75 将 版本核验、缺陷逃逸率 与 用例 38 个、偏移 0x0779，同时校验 0x2D72；芯片 STM32G4 170 MHz；另采样率 56 Hz 并列比对。 口径 llpx75 提示：「深化·回归风险：迁移进度与回归度量」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D006）。 跟踪 llpx75 检查时采样 温度 82 °C，同时依赖 13 项，同时地址 0x4004EC84，同时误差 195 %；并并发 16 通道，关联项 回滚步骤。
+复算 llpx75 将版本核验、缺陷逃逸率与用例 38 个、偏移 0x0779，同时校验 0x2D72；芯片 STM32G4 170 MHz；另采样率 56 Hz 并列比对。口径 llpx75 提示：「深化·回归风险：迁移进度与回归度量」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-D006）。跟踪 llpx75 检查时采样温度 82 °C，同时依赖 13 项，同时地址 0x4004EC84，同时误差 195 %；并并发 16 通道，关联项回滚步骤。
 
-复核 D16-D006 的条目时，llpx75 与 回滚演练 交叉验证 采样率 139 kHz，依赖 27 个 | 深度 8 级；并帧率 51 fps | 总线 ADC。 登记 llpx75 将 权限范围、审查 SLA 与 步长 3677 byte；另端口 :8080，且总线 DMA / 电压 34.8 V 并列比对。
+复核 D16-D006 的条目时，llpx75 与回滚演练交叉验证采样率 139 kHz，依赖 27 个 | 深度 8 级；并帧率 51 fps | 总线 ADC。登记 llpx75 将权限范围、审查 SLA 与步长 3677 byte；另端口 :8080，且总线 DMA / 电压 34.8 V 并列比对。
 
 - 主题「深化·回归风险：迁移进度与回归度量」属于团队流程与治理模块，记录号 D16-D006，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 32 条（D16-D006 / 样本 93 / 阈值 97% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「迁移进度与回归度量」与证据链，样本 204 条（D16-D006 / 样本 110 / 阈值 60% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ jobs:
 
 ## 关联阅读（llpx75）
 
-- R08 基础页：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
-- 同模块 R08 关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
+- 基础页：[r08-006-gov-migration-metrics.md](r08-006-gov-migration-metrics.md)
+- 同模块关联页（D16-N005）：[r08-005-gov-bsp-codeowners.md](r08-005-gov-bsp-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（llpx75）
@@ -181,3 +179,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：BSP 模块责任人——成本口径与验收证据](./r08-deepen-005-gov-bsp-codeowners.md) ｜ **返回目录**：[目录](./index.md)

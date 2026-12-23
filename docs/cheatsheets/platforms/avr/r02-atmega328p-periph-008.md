@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATmega328P-PU（DIP-28） · R02-008）"
-description: "ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATmega328P-PU（DIP-28））"
+description: "ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega328p"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega328p"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU（DIP-28） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATmega328P-PU（DIP-28） · R02-008）
+# ATmega328P 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ATmega328P-PU（DIP-28））
 
-> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：TIMER0_OVF_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ATmega328P；analogWrite 无输出（OCR/TCCR COM 位或 DDR 未配） 是「ADC/比较器触发与采样寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：运用 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i、avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 或调试器读回 EICRA 与外设状态寄存器；结合 D7（PD7） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCICR（PCINT 使能） 等目标寄存器逐项复验。
+11. **迁移与兼容性查验 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCICR（PCINT 使能） 等目标寄存器逐项复验。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；基于 Microchip ATmega328P Silicon Errata DS80000835 与 Microchip ATmega328P Datasheet DS40002061（I/O Ports / External Interrupts / Timer0-2 / WDT / Sleep）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · ATmega328P-PU（DIP-28） · R02-008
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · ATmega328P-PU（DIP-28） · 
  * 主题: ADC/比较器触发与采样寄存器 | 焦点: EICRA */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,13 +78,13 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATmega328P（ATmega328P-PU（DIP-28））的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 EICRA 与 EIFR，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATmega328P（ATmega328P-PU（DIP-28））的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 EICRA 与 EIFR，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - analogWrite 无输出（OCR/TCCR COM 位或 DDR 未配）。
 - SRAM 不足/栈溢出（String 动态分配）。
-- avrdude: stk500_getsync(): not in sync: resp=0x00（串口/波特率/复位故障）。
+- avrdude: stk500_getsync: not in sync: resp=0x00（串口/波特率/复位故障）。
 - 边界：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「ADC/比较器触发与采样寄存器」结果，超出本篇手册范围的操作不得作为量产基于。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
@@ -94,21 +92,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ATmega328P-PU（DIP-28））：围绕「ADC/比较器触发与采样寄存器」在 EICRA 上搭建最小复验，记录 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 的输出，并查验 `PINB/PINC/PIND（输入/翻转）` 的读回值。
-- 任务 B：以 EIFR 作交叉排查，对照 `TCCR0A/TCCR0B` 与 `TIMER1_COMPA_vect` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 EIFR 作交叉排查，对照 `TCCR0A/TCCR0B` 与 `TIMER1_COMPA_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「WDT 复位循环（WDT 未关或喂狗超时）」边界场景，按本篇定位步骤排查并用 `arduino-cli compile --fqbn arduino:avr:uno` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
+#  复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: EICRA
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-atmega328p-periph-009.md)
+- [相关速查表：（同系列同表型）](./r02-atmega328p-periph-009.md)
+
+---
+
+**上一篇**：[ATmega328P 外设/寄存器速查表：ICP1 输入捕获与 Timer 编码（Arduino](./r02-atmega328p-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 外设/寄存器速查表：Timer2 异步与睡眠定时（ATmega328P-A](./r02-atmega328p-periph-009.md)

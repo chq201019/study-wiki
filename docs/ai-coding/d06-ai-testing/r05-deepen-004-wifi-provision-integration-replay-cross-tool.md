@@ -1,12 +1,10 @@
 ---
-title: "深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照"
-description: "跨工具同任务对照：围绕「从用例到证据：Wi-Fi 配网 集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "深化", "r05-独立深化", "wifi-provision", "topic/wifi"]
+title: "深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照"
+description: "跨工具同任务对照：围绕「从用例到证据：Wi-Fi 配网集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d06-ai-testing/r05-004-wifi-provision-integration-replay.md"
 sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,20 +14,20 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照
+# 从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照
 
-「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-004）。 本页按 集成测试与抓包回放 组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（补充：见「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照」）。」，核验日期 2026-12-16；算例口径 种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。
+「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-deepen-004）。本页按集成测试与抓包回放组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚（补充：见「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照」）。」，核验日期 2026-12-16；算例口径种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。
 
 ## 工程锚点表：深化：从用例到证据：Wi-Fi 配网…（D06-deepen-004）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D06-deepen-004 |
-| 主题焦点 | 跨工具同任务对照：围绕「从用例到证据：Wi-Fi 配网 集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档 · 记录 D06-deepen-004 |
+| 主题焦点 | 跨工具同任务对照：围绕「从用例到证据：Wi-Fi 配网集成测试与抓包回放」补边界/变异/弱网用例、稳定性复跑与证据归档 · 记录 D06-deepen-004 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D06-deepen-004 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D06-deepen-004 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py menuconfig` · 记录 D06-deepen-004 |
-| 验收指标 | 集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。 · 记录 D06-deepen-004 |
+| 验收指标 | 集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。· 记录 D06-deepen-004 |
 | 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D06-deepen-004 |
 
 ## 协议字段与现象速查：深化：从用例到证据：Wi-Fi 配网…（D06-deepen-004）
@@ -62,34 +60,34 @@ sources:
 
 ## 场景拆解与工程边界：深化：从用例到证据：Wi-Fi 配网…（D06-deepen-004）
 
-D06-deepen-004 记录的对象为 Wi-Fi STA/AP 配网与断连，主验证命令 `idf.py set-target esp32s3 && idf.py menuconfig`；本文用 集成测试与抓包回放 组织事实、操作与反例，种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。（记录 S6455-6312/1） 如果 ESP-IDF ESP32-S3 Wi-Fi 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S6455-6312/2）
+D06-deepen-004 记录的对象为 Wi-Fi STA/AP 配网与断连，主验证命令 `idf.py set-target esp32s3 && idf.py menuconfig`；本文用集成测试与抓包回放组织事实、操作与反例，种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。（记录 S6455-6312/1） 如果 ESP-IDF ESP32-S3 Wi-Fi 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S6455-6312/2）
 
-在 D06-deepen-004 的核查（编号 S6455-6312）中，2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D06-deepen-004）。 现场核对项（D06-deepen-004）：种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）（D06-deepen-004），同时保留 S6455-6312 的原始输出。 记录 D06-deepen-004 的关键前提：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()；对应 S6455-6312 的证据文件。
+在 D06-deepen-004 的核查（编号 S6455-6312）中，2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D06-deepen-004）。现场核对项（D06-deepen-004）：种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）（D06-deepen-004），同时保留 S6455-6312 的原始输出。记录 D06-deepen-004 的关键前提：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage；对应 S6455-6312 的证据文件。
 
-把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认），最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D06-deepen-004 / S6455-6312）（补充：见「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照」）。 另一条可核验信息：典型故障现象：sta 反复 disconnect reason=201/202；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D06-deepen-004 / S6455-6312）。 本页 S6455-6312 复算样例：0x6E07（CRC16）、103 B 载荷、-60 dBm、1 s、1175/335 token、USD 0.000754，记录于 D06-deepen-004。
+把上述事实落到 Wi-Fi STA/AP 配网与断连场景：认证 100–2,000 ms、DHCP 租约 T1=50%/T2=87.5%、重连退避 1/2/4/8/16/30 s、扫描窗口 30–120 ms、beacon 间隔 100 ms（默认），最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D06-deepen-004 / S6455-6312）（补充：见「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照」）。另一条可核验信息：典型故障现象：sta 反复 disconnect reason=201/202；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D06-deepen-004 / S6455-6312）。本页 S6455-6312 复算样例：0x6E07（CRC16）、103 B 载荷、-60 dBm、1 s、1175/335 token、USD 0.000754，记录于 D06-deepen-004。
 
-若日志或抓包与预期不符，先复核 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 与版本信息，再调整假设（D06-deepen-004）（补充：见「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照」）。（记录 S6455-6312/3） 最终交付包含：证据包、命令记录、种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 的预算说明、风险清单与验收签字。（记录 S6455-6312/4）
+若日志或抓包与预期不符，先复核 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 与版本信息，再调整假设（D06-deepen-004）（补充：见「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照」）。（记录 S6455-6312/3） 最终交付包含：证据包、命令记录、种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 的预算说明、风险清单与验收签字。（记录 S6455-6312/4）
 
-围绕 D06-deepen-004，典型故障现象：隐藏 SSID/中文 SSID 配网失败；该条对应记录编号 S6455-6312。 执行 集成测试与抓包回放 时注意：日志样例：I (1567) wifi:state: assoc -> run (0x0)；最终由 D06-deepen-004 的清单核验（S6455-6312）。 把以下内容写入 D06-deepen-004 的复现记录：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（S6455-6312）。 示例值核对行（D06-deepen-004 / S6455-6312）：103 B、CRC16=0x6E07、-60 dBm、退避 1 s、token 1175/335、费用 USD 0.000754。
+围绕 D06-deepen-004，典型故障现象：隐藏 SSID/中文 SSID 配网失败；该条对应记录编号 S6455-6312。执行集成测试与抓包回放时注意：日志样例：I (1567) wifi:state: assoc -> run (0x0)；最终由 D06-deepen-004 的清单核验（S6455-6312）。把以下内容写入 D06-deepen-004 的复现记录：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（S6455-6312）。示例值核对行（D06-deepen-004 / S6455-6312）：103 B、CRC16=0x6E07、-60 dBm、退避 1 s、token 1175/335、费用 USD 0.000754。
 
-本页 D06-deepen-004 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕 集成测试与抓包回放 收集可验证证据，种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。（记录 S6455-6312/5） 本页 S6455-6312 复算样例：0x6E07（CRC16）、103 B 载荷、-60 dBm、1 s、1175/335 token、USD 0.000754，记录于 D06-deepen-004。 记录 D06-deepen-004 的下一步：按 `idf.py set-target esp32s3 && idf.py menuconfig` 复跑并保存输出；若仍失败，把 集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互 写成最小反例。（记录 S6455-6312/6）
+本页 D06-deepen-004 的讨论边界限定在 Wi-Fi STA/AP 配网与断连：不做无关 refactor，只围绕集成测试与抓包回放收集可验证证据，种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。（记录 S6455-6312/5） 本页 S6455-6312 复算样例：0x6E07（CRC16）、103 B 载荷、-60 dBm、1 s、1175/335 token、USD 0.000754，记录于 D06-deepen-004。记录 D06-deepen-004 的下一步：按 `idf.py set-target esp32s3 && idf.py menuconfig` 复跑并保存输出；若仍失败，把集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互写成最小反例。（记录 S6455-6312/6）
 
-在 D06-deepen-004 的核查（编号 S6455-6312）中，密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）。 从 Wi-Fi STA/AP 配网与断连 的观测点出发，集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚；D06-deepen-004 的复跑结果记入 S6455-6312。 现场核对项（D06-deepen-004）：10 次上电自动重连 ≥9 次成功且 <15 s，同时保留 S6455-6312 的原始输出。
+在 D06-deepen-004 的核查（编号 S6455-6312）中，密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）。从 Wi-Fi STA/AP 配网与断连的观测点出发，集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚；D06-deepen-004 的复跑结果记入 S6455-6312。现场核对项（D06-deepen-004）：10 次上电自动重连 ≥9 次成功且 <15 s，同时保留 S6455-6312 的原始输出。
 
 ## 关键要点（8 条）（D06-deepen-004）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py set-target esp32s3 && idf.py menuconfig` 的退出码/摘要，再决定是否修改配置或代码。 记录 D06-deepen-004：对象 Wi-Fi STA/AP 配网与断连，方法 集成测试与抓包回放，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 wifi-provision-integration-replay-cross-tool，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 仅用于说明计算口径。 核验口径 D06-deepen-004：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `idf.py set-target esp32s3 && idf.py menuconfig` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D06-deepen-004：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。 与异常路径；保留 `idf.py set-target esp32s3 && idf.py menuconfig` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D06-deepen-004）：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D06-deepen-004）：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；次级风险 目标 AP 仅 5 GHz 或信道不在 1–13 范围。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D06-deepen-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D06-deepen-004）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `idf.py set-target esp32s3 && idf.py menuconfig` 的退出码/摘要，再决定是否修改配置或代码。记录 D06-deepen-004：对象 Wi-Fi STA/AP 配网与断连，方法集成测试与抓包回放，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 wifi-provision-integration-replay-cross-tool，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 仅用于说明计算口径。核验口径 D06-deepen-004：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `idf.py set-target esp32s3 && idf.py menuconfig` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D06-deepen-004：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。与异常路径；保留 `idf.py set-target esp32s3 && idf.py menuconfig` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D06-deepen-004）：集成测试覆盖真实协议栈/模组交互：连接、重连、QoS1 重传、TLS 握手、OTA 下载与回滚。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D06-deepen-004）：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互；次级风险目标 AP 仅 5 GHz 或信道不在 1–13 范围。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D06-deepen-004）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D06-deepen-004）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D06-deepen-004）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 集成测试与抓包回放 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-004）（补充：见「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工具同任务对照」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与集成测试与抓包回放的路径改写后执行，输出与版本需保存到证据目录（记录 D06-deepen-004）（补充：见「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工具同任务对照」）。
 
 ```bash
 idf.py set-target esp32s3 && idf.py menuconfig
@@ -140,11 +138,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 常见误区（D06-deepen-004）
 
-- **误区 1：** 把「集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-004）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-deepen-004）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D06-deepen-004）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D06-deepen-004）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D06-deepen-004）。 纠正：握手兼容性或信号弱导致 reason 15/204（记录 D06-deepen-004）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 仅作口径说明，上板需仪器与环境记录（D06-deepen-004）。 纠正：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（记录 D06-deepen-004）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-004）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-deepen-004）。
+- **误区 1：** 把「集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-deepen-004）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-deepen-004）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D06-deepen-004）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D06-deepen-004）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D06-deepen-004）。纠正：握手兼容性或信号弱导致 reason 15/204（记录 D06-deepen-004）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6455 示例：帧长 103 B、CRC16=0x6E07、RSSI -60 dBm、退避 1 s、输入约 1175 token/输出约 335 token（示例单价折算 USD 0.000754） 仅作口径说明，上板需仪器与环境记录（D06-deepen-004）。纠正：集成测试依赖公网 broker 导致不稳定；只断言最终状态不看协议交互（记录 D06-deepen-004）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-deepen-004）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D06-deepen-004）。
 
 ## 核对清单（D06-deepen-004）
 
@@ -155,13 +153,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] 获取 IP 后 DNS A 记录查询 rcode=0（D06-deepen-004）
 - [ ] SoftAP 页面 3 s 内返回 HTTP 200（D06-deepen-004）
 - [ ] 已保存 `idf.py set-target esp32s3 && idf.py menuconfig` 的原始输出、退出码与版本/日期（2026-12-16）（D06-deepen-004）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D06-deepen-004）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D06-deepen-004）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-deepen-004）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-deepen-004）
 
 ## 延伸阅读（D06-deepen-004）
 
-- R05 基础页：[r05-004-wifi-provision-integration-replay.md](r05-004-wifi-provision-integration-replay.md)
+- 基础页：[r05-004-wifi-provision-integration-replay.md](r05-004-wifi-provision-integration-replay.md)
 - 同模块关联：[r05-deepen-012-mqtt-tls-tdd-red-green-routing-context.md](r05-deepen-012-mqtt-tls-tdd-red-green-routing-context.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -170,10 +168,14 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与口径核对（D06-deepen-004）
 
-以下来源用于「深化：从用例到证据：Wi-Fi 配网 集成测试与抓包回放——跨工…」R05 口径核对（记录 D06-deepen-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：从用例到证据：Wi-Fi 配网集成测试与抓包回放——跨工…」 口径核对（记录 D06-deepen-004），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-004）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-004）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-004）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-004）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-deepen-004）
+
+---
+
+**上一篇**：[Wi-Fi STA/AP 配网与断连的属性测试与变异测试实战——版本升级回归](./r05-deepen-003-wifi-provision-property-mutation-upgrade-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wi-Fi 配网项目弱网与 Flaky 治理清单——失败案例复盘](./r05-deepen-005-wifi-provision-weaknet-flaky-failure-postmortem.md)

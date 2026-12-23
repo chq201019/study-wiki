@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 外设/寄存器速查表：ADC/比较器触发与采样寄存器（Raspberry Pi pinctrl/raspi-utils · R02-008）"
-description: "Linux pinmux/设备树/工具 外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 Raspberry Pi pinctrl/raspi-utils 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具外设/寄存器速查表：ADC/比较器触发与采样寄存器（Raspberry Pi pinctrl/raspi-utils）"
+description: "Linux pinmux/设备树/工具外设/寄存器速查表：ADC/比较器触发与采样寄存器；适用 Raspberry Pi pinctrl/raspi-utils 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/linux-tools"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "linux-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Raspberry Pi pinctrl/raspi-utils / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 外设/寄存器速查表：ADC/比较器触发与采样寄存器（Raspberry Pi pinctrl/raspi-utils · R02-008）
+# Linux pinmux/设备树/工具外设/寄存器速查表：ADC/比较器触发与采样寄存器（Raspberry Pi pinctrl/raspi-utils）
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Raspberry Pi pinctrl/raspi-utils）｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Raspberry Pi pinctrl/raspi-utils）｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,31 +39,31 @@ sources:
 1. **ADC/比较器触发与采样寄存器｜外设与寄存器总览**：Linux pinmux/设备树/工具（Raspberry Pi pinctrl/raspi-utils）运用 Linux 6.6 LTS；核心外设涵盖 GPIO、中断/定时器、PWM 与低功耗控制。本篇聚焦「ADC/比较器触发与采样寄存器」，寄存器名与位域以本页参考手册为准。
 2. **ADC/比较器触发与采样寄存器 / GPIO/引脚控制寄存器**：/dev/gpiochipN（字符设备）、gpioinfo 显示 line offset/name/direction/consumer、gpioset --mode=wait（保持输出直到被终止） 覆盖方向/复用/上下拉/数据；`gpionotify` 监听 line 状态变化；gpioset 进程退出会释放 line（除非 `--mode=wait`/`--mode=time`）。重点比对 gpioset --mode=wait（保持输出直到被终止） 的复位值与访问宽度。
 3. **中断控制器与标志清除 · ADC/比较器触发与采样寄存器**：内核驱动/设备树运用 `interrupt-parent` 与 `interrupts` 属性（gpio-keys 可带 `wakeup-source`）；典型向量/中断源 libgpiod gpiomon/gpionotify 边沿事件、DT gpio-keys 中断（IRQ_TYPE_EDGE_FALLING/RISING/BOTH）；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
-4. **定时器/PWM 寄存器（ADC/比较器触发与采样寄存器）**：POSIX timer / nanosleep（注意精度与信号）；PWM 资源：设备树中 `pwms = <&pwmX channel period polarity>` 供驱动引用（背光/风扇/蜂鸣器）；关键寄存器 timerfd_create()/timerfd_settime()、/sys/class/pwm/pwmchip0/export；定时控制与 GPIO 事件可用同一个 epoll 循环，以免多线程竞争；PWM sysfs 操作顺序：`echo N > export` → 写 `period`（ns）→ 写 `duty_cycle`（≤ period）→ `enable=1`
+4. **定时器/PWM 寄存器（ADC/比较器触发与采样寄存器）**：POSIX timer / nanosleep（注意精度与信号）；PWM 资源：设备树中 `pwms = <&pwmX channel period polarity>` 供驱动引用（背光/风扇/蜂鸣器）；关键寄存器 timerfd_create/timerfd_settime、/sys/class/pwm/pwmchip0/export；定时控制与 GPIO 事件可用同一个 epoll 循环，以免多线程竞争；PWM sysfs 操作顺序：`echo N > export` → 写 `period`（ns）→ 写 `duty_cycle`（≤ period）→ `enable=1`
 5. **ADC/比较器触发与采样寄存器｜低功耗控制寄存器**：Linux 低功耗：用户态关闭不必要服务/外设，`/sys/power/state` 查看支持状态（freeze/mem/disk），`rtcwake` 定时唤醒（若 RTC 支持），CPU idle/cpufreq 调频；相关寄存器 /sys/power/state、/sys/power/mem_sleep；进入前后按顺序设定唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
 6. **ADC/比较器触发与采样寄存器 / 时钟使能、复位与访问前提**：先比对 gpioset --mode=wait（保持输出直到被终止） 的外设时钟/复位是否已使能；ls /dev/gpiochip* 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **寄存器设定顺序（焦点 gpioset --mode=wait（保持输出直到被终止）） · ADC/比较器触发与采样寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 gpioset --mode=wait（保持输出直到被终止） 与 DT：gpio-line-names / gpio-keys / gpio-leds 校验写入生效。
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：epoll_wait 监听 GPIO fd 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 Linux pinmux/设备树/工具；sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用） 是「ADC/比较器触发与采样寄存器」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：使用 ls /sys/class/pwm/、echo 0 > /sys/class/pwm/pwmchip0/export 或调试器读回 gpioset --mode=wait（保持输出直到被终止） 与外设状态寄存器；结合 /dev/gpiochipN line（offset/name） 的实测波形/电平判断是设定异常还是电气异常。
-11. **迁移与兼容性比对 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 /dev/gpiochipN（字符设备） 等目标寄存器逐项测试。
+11. **迁移与兼容性比对 · ADC/比较器触发与采样寄存器**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 /dev/gpiochipN（字符设备） 等目标寄存器逐项测试。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；依据 Linux Kernel Documentation：GPIO（gpiolib/libgpiod v2）、PWM、pinctrl、Device Tree 与 libgpiod 2.1.x man pages（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本篇焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| /dev/gpiochipN（字符设备） | GPIO 模式/数据（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；libgpiod gpiomon/gpionotify 边沿事件 标志需按手册清除 |
+| /dev/gpiochipN（字符设备） | GPIO 模式/数据（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；libgpiod gpiomon/gpionotify 边沿事件标志需按手册清除 |
 | gpioinfo 显示 line offset/name/direction/consumer | 中断/复用设置（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前查明时钟已使能；DT gpio-keys 中断（IRQ_TYPE_EDGE_FALLING/RISING/BOTH） 标志需按手册清除 |
 | gpioset --mode=wait（保持输出直到被终止） | 定时器/PWM（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前查明时钟已使能；epoll_wait 监听 GPIO fd 标志需按手册清除 |
-| timerfd_create()/timerfd_settime() | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；PWM/定时器中断（驱动） 标志需按手册清除 |
-| clock_gettime(CLOCK_MONOTONIC) | 外设时钟/状态（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；watchdog 中断/复位 标志需按手册清除 |
-| /sys/power/state | 看门狗/复位（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前查明时钟已使能；I2C/SPI/UART 中断 标志需按手册清除 |
+| timerfd_create/timerfd_settime | 低功耗/唤醒（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；PWM/定时器中断（驱动） 标志需按手册清除 |
+| clock_gettime(CLOCK_MONOTONIC) | 外设时钟/状态（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前校验时钟已使能；watchdog 中断/复位标志需按手册清除 |
+| /sys/power/state | 看门狗/复位（ADC/比较器触发与采样寄存器） | gpioset --mode=wait（保持输出直到被终止） | 写前查明时钟已使能；I2C/SPI/UART 中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 · Raspberry Pi pinctrl/raspi-utils · R02-008 | 主题: ADC/比较器触发与采样寄存器
+# Linux pinmux/设备树/工具 · Raspberry Pi pinctrl/raspi-utils ·  | 主题: ADC/比较器触发与采样寄存器
 # 焦点: gpioset --mode=wait（保持输出直到被终止） | 工具版本: libgpiod 2.x / Linux 6.6+
 ls /dev/gpiochip*
 ls /sys/class/pwm/
@@ -75,7 +73,7 @@ cat /sys/kernel/debug/gpio
 
 ## 使用与核验建议
 
-本篇面向 Linux pinmux/设备树/工具（Raspberry Pi pinctrl/raspi-utils）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 gpioset --mode=wait（保持输出直到被终止） 与 DT：gpio-line-names / gpio-keys / gpio-leds，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 Linux pinmux/设备树/工具（Raspberry Pi pinctrl/raspi-utils）的「ADC/比较器触发与采样寄存器」场景，先锁定焦点资源 gpioset --mode=wait（保持输出直到被终止） 与 DT：gpio-line-names / gpio-keys / gpio-leds，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ cat /sys/kernel/debug/gpio
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「ADC/比较器触发与采样寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（Raspberry Pi pinctrl/raspi-utils）：围绕「ADC/比较器触发与采样寄存器」在 gpioset --mode=wait（保持输出直到被终止） 上搭建最小复验，记录 `gpiodetect` 的输出，并复核 `/dev/gpiochipN（字符设备）` 的读回值。
-- 任务 B：以 DT：gpio-line-names / gpio-keys / gpio-leds 作交叉查验，对照 `timerfd_create()/timerfd_settime()` 与 `I2C/SPI/UART 中断` 查验周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 DT：gpio-line-names / gpio-keys / gpio-leds 作交叉查验，对照 `timerfd_create()/timerfd_settime()` 与 `I2C/SPI/UART 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「权限不足写 /dev/mem/devmem2（需 root 且内核允许）」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 17` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Raspberry Pi pinctrl/raspi-utils｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi pinctrl/raspi-utils｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | Linux pinmux/设备树/工具 | Raspberry Pi pinctrl/raspi-utils
+#  复核命令单 | Linux pinmux/设备树/工具 | Raspberry Pi pinctrl/raspi-utils
 # 主题: ADC/比较器触发与采样寄存器 | 焦点: gpioset --mode=wait（保持输出直到被终止）
 gpioset --mode=wait -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 ls /dev/gpiochip*
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -113,7 +111,7 @@ echo 'verify R02-008 done'
 - Raspberry Pi / Rockchip / Allwinner 官方 Device Tree Overlay 指南
 - Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）
 
-- 口径说明：核验口径：Linux pinmux/设备树/工具 的 gpioset --mode=wait（保持输出直到被终止） 与 DT：gpio-line-names / gpio-keys / gpio-leds 相关数据来自 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages / Linux 6.6 LTS（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
+- 口径说明：核验口径：Linux pinmux/设备树/工具的 gpioset --mode=wait（保持输出直到被终止） 与 DT：gpio-line-names / gpio-keys / gpio-leds 相关数据来自 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages / Linux 6.6 LTS（2026-12-16 核验）；实板结果与手册冲突时以官方手册与实测条件复核。
 
 ## 相关速查表与入口
 
@@ -122,4 +120,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-linux-tools-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-linux-tools-periph-001.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具外设/寄存器速查表：gpiod 边沿计数与正交解码（Li](./r02-linux-tools-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具引脚映射速查表：GPIO 输入输出与上下拉（libgpi](./r02-linux-tools-pinout-001.md)

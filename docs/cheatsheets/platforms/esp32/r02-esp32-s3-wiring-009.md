@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取（ESP32-S3-Zero · R02-009）"
-description: "ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取（ESP32-S3-Zero）"
+description: "ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取；适用 ESP32-S3-Zero 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/模块接线"
   - "series/esp32-s3"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "模块接线"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-Zero / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取（ESP32-S3-Zero · R02-009）
+# ESP32-S3 模块接线速查表：模拟传感器 I2C/SPI 读取（ESP32-S3-Zero）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-Zero）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,8 +36,8 @@ sources:
 
 ## 12 个核心要点
 
-1. **模块与平台匹配（模拟传感器 I2C/SPI 获取）**：ESP32-S3（ESP32-S3-Zero）接「模拟传感器 I2C/SPI 获取」模块前，先校验模块供电/逻辑电平与 3.3 V；GPIO 非 5 V 耐压 一致；本篇以 I2C OLED（GPIO8 SDA / GPIO9 SCL） 作为信号/控制资源示例，接线以板级原理图和本页数据手册为准。
-2. **模拟传感器 I2C/SPI 获取｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 I2C OLED（GPIO8 SDA / GPIO9 SCL） 或 超声波 HC-SR04（TRIG=5，ECHO=6 分压）；以免占用启动/程序存储/USB/调试引脚；GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）、GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 可作候选但需查验复用。
+1. **模块与平台匹配（模拟传感器 I2C/SPI 获取）**：ESP32-S3（ESP32-S3-Zero）接「模拟传感器 I2C/SPI 获取」模块前，先校验模块供电/逻辑电平与 3.3 V；GPIO 非 5 V 耐压一致；本篇以 I2C OLED（GPIO8 SDA / GPIO9 SCL） 作为信号/控制资源示例，接线以板级原理图和本页数据手册为准。
+2. **模拟传感器 I2C/SPI 获取｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 I2C OLED（GPIO8 SDA / GPIO9 SCL） 或超声波 HC-SR04（TRIG=5，ECHO=6 分压）；以免占用启动/程序存储/USB/调试引脚；GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）、GPIO42/GPIO43/GPIO44（UART0 TX/RX/普通 IO） 可作候选但需查验复用。
 3. **模拟传感器 I2C/SPI 获取 / GPIO 设定与驱动方式**：GPIO_OUT_W1TC_REG 设定方向/上下拉/开漏/推挽；GPIO19/20 可作 USB 或普通 IO，需与 USB-OTG 设定一致；S3 支持数字 GPIO 0–48 与 RTC GPIO 0–21。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
 4. **中断与去抖接线 · 模拟传感器 I2C/SPI 读出**：GPIO 中断矩阵 + 双核 Xtensa 中断分发（PRO/APP CPU） 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 GPIO_INTR_LOW_LEVEL，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **定时器/PWM 接线（模拟传感器 I2C/SPI 读出）**：S3 另有 LP 定时器与 esp_timer；LEDC：4 个高速定时器 + 4 个低速定时器，8 路高速 + 8 路低速通道（共 16 路），支持 1–20 bit 占空比与相位/淡入淡出；将模块控制脚接到相应定时器/PWM 通道，复核频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
@@ -48,7 +46,7 @@ sources:
 8. **多模块引脚冲突规划 · 模拟传感器 I2C/SPI 读出**：无源蜂鸣器（GPIO17，LEDC/RMT） 与 WS2812 灯带（GPIO21，RMT TX） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；超声波 HC-SR04（TRIG=5，ECHO=6 分压） 与 I2C OLED（GPIO8 SDA / GPIO9 SCL） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验（模拟传感器 I2C/SPI 读出）**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；GPIO47/GPIO48（按模组与封装复核） 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **模拟传感器 I2C/SPI 读出｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 openocd -f board/esp32s3-builtin.cfg 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 TIMG_T1CONFIG_REG 设置与实测频率。
-11. **模拟传感器 I2C/SPI 读出 / 迁移与替换模块查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+11. **模拟传感器 I2C/SPI 读出 / 迁移与替换模块查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **来源与核验边界 · 模拟传感器 I2C/SPI 获取**：核验日期 2026-12-16；依据 Espressif ESP32-S3 Errata List（2026-12 核验） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -57,14 +55,14 @@ sources:
 | --- | --- | --- | --- |
 | 无源蜂鸣器（GPIO17，LEDC/RMT） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | 上拉/限流/去抖 | ESP32-S3-Zero：比对引脚复用与 GPIO_INTR_LOW_LEVEL 边界 |
 | WS2812 灯带（GPIO21，RMT TX） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | PWM 通道与频率 | ESP32-S3-Zero：查验引脚复用与 GPIO_INTR_HIGH_LEVEL 边界 |
-| 旋转编码器 EC11（GPIO40/41，注意 JTAG 复用） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | 独立供电共地 | ESP32-S3-Zero：复核引脚复用与 TWDT 任务看门狗 边界 |
+| 旋转编码器 EC11（GPIO40/41，注意 JTAG 复用） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | 独立供电共地 | ESP32-S3-Zero：复核引脚复用与 TWDT 任务看门狗边界 |
 | 红外接收头（GPIO38，RMT RX） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | 续流/电平转换 | ESP32-S3-Zero：比对引脚复用与 RTC WDT 边界 |
-| 继电器模块（GPIO7，经光耦） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | ADC 分压与参考 | ESP32-S3-Zero：复核引脚复用与 LP_GPIO 唤醒中断 边界 |
+| 继电器模块（GPIO7，经光耦） | I2C OLED（GPIO8 SDA / GPIO9 SCL） | ADC 分压与参考 | ESP32-S3-Zero：复核引脚复用与 LP_GPIO 唤醒中断边界 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-Zero · R02-009
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-Zero · 
 // 主题: 模拟传感器 I2C/SPI 读取 | 焦点: I2C OLED（GPIO8 SDA / GPIO9 SCL）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3（ESP32-S3-Zero）的「模拟传感器 I2C/SPI 获取」时，把 I2C OLED（GPIO8 SDA / GPIO9 SCL） 作为入口、超声波 HC-SR04（TRIG=5，ECHO=6 分压） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3（ESP32-S3-Zero）的「模拟传感器 I2C/SPI 获取」时，把 I2C OLED（GPIO8 SDA / GPIO9 SCL） 作为入口、超声波 HC-SR04（TRIG=5，ECHO=6 分压） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「模拟传感器 I2C/SPI 获取」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ESP32-S3-Zero）：围绕「模拟传感器 I2C/SPI 获取」在 I2C OLED（GPIO8 SDA / GPIO9 SCL） 上搭建最小测试，记录 `openocd -f board/esp32s3-builtin.cfg` 的输出，并复核 `GPIO_OUT_W1TS_REG` 的读回值。
-- 任务 B：以 超声波 HC-SR04（TRIG=5，ECHO=6 分压） 作交叉查验，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以超声波 HC-SR04（TRIG=5，ECHO=6 分压） 作交叉查验，对照 `LP_TIMER 相关寄存器（按 TRM）` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: Output is not enabled」边界场景，按本篇定位步骤排查并用 `idf.py flash` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-Zero｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ESP32-S3 | ESP32-S3-Zero
+#  复核命令单 | ESP32-S3 | ESP32-S3-Zero
 # 主题: 模拟传感器 I2C/SPI 读取 | 焦点: I2C OLED（GPIO8 SDA / GPIO9 SCL）
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-010（同系列同表型）](./r02-esp32-s3-wiring-010.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-wiring-010.md)
+
+---
+
+**上一篇**：[ESP32-S3 模块接线速查表：看门狗复位与外部复位电路（ESP32-S3-DevKitM-1](./r02-esp32-s3-wiring-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 模块接线速查表：RTC/时钟模块与唤醒接线（ESP32-S3-WROOM-1U](./r02-esp32-s3-wiring-010.md)

@@ -1,15 +1,13 @@
 ---
-title: "跨平台外设/寄存器对照 移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-006）"
-description: "跨平台外设/寄存器对照 移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与 官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台外设/寄存器对照移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）"
+description: "跨平台外设/寄存器对照移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 与官方 TRM / Reference Manual 2026-12 核验版。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台外设/寄存器对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 / 官方 TRM / Reference Manual 2026-12 核验版"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 跨平台外设/寄存器对照 移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 · R01-006）
+# 跨平台外设/寄存器对照移植/验证速查表：从 STM32F4 迁到 nRF52：DMA 与缓冲（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）
 
-> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台外设/寄存器对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568）｜ **SDK/工具链**：官方 TRM / Reference Manual 2026-12 核验版 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ west build -b nrf5340dk/nrf5340/cpunet app -- -DCONF_FILE=prj.conf
 
 ## 使用与核验建议
 
-用于 跨平台外设/寄存器对照 项目评审时，可按「从 STM32F4 迁到 nRF52：DMA 与缓冲」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于跨平台外设/寄存器对照项目评审时，可按「从 STM32F4 迁到 nRF52：DMA 与缓冲」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / RK3568 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：**引脚复用表与原理图核对**：源（STM32F4）STM32F4 引脚示例：PA0、PA1、PA2；目标（nRF52）nRF52 引脚示例：P0.00、P0.01、P0.02；迁移动作/验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台外设/寄存器对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台外设/寄存器对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 STM32F4 迁到 nRF52）
 
@@ -109,3 +107,7 @@ west build -b nrf5340dk/nrf5340/cpunet app -- -DCONF_FILE=prj.conf
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-cross-peripheral-porting-003](./r01-cross-peripheral-porting-003.md)
+
+---
+
+**上一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 nRF52 迁到 STM32F4：ADC/PWM](./r01-cross-peripheral-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台外设/寄存器对照移植/验证速查表：从 ATmega328P 迁到 STC8：低功耗与唤醒](./r01-cross-peripheral-porting-007.md)

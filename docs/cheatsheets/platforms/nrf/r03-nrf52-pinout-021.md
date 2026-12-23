@@ -1,18 +1,16 @@
 ---
-title: "nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚（nRF52832-DK · R03-021）"
-description: "nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚（nRF52832-DK）"
+description: "nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚；适用 nRF52832-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf52"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52832-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚（nRF52832-DK · R03-021）
+# nRF52 引脚映射速查表：CAN 位定时与采样点时钟源引脚（nRF52832-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-021
+> **适用型号/版本**：nRF52（代表：nRF52832-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 位定时与采样点时钟源引脚｜启动、调试与下载避让**：DEC1–DEC6 去耦电容引脚（按参考设计）、P0.00/P0.01（XL1/XL2，32.768 kHz 晶振或普通 IO） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 west --version。
 7. **CAN 位定时与采样点时钟源引脚｜四类总线交叉比对**：同页还需比对 I2C：TWIM0/TWIM1（EasyDMA）；SPI：nRF52832 按型号）；UART：UARTE0/UARTE1（nRF52840；防止同一引脚被多总线/多外设占用。
 8. **CAN 位定时与采样点时钟源引脚｜典型模块引脚选择**：超声波 HC-SR04（P0.05 TRIG/P0.06 ECHO 分压）、SAADC 光敏（AIN0/P0.02） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 位定时与采样点时钟源引脚｜中断/DMA 引脚限制**：mcp2515_reset()（外置驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 位定时与采样点时钟源引脚｜中断/DMA 引脚限制**：mcp2515_reset（外置驱动） 与 CANCTRL 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 位定时与采样点时钟源引脚｜封装/板卡差异**：同系列不同封装或板卡（nRF52833-DK 等）排针引出不同；以板级原理图和 nRF52840 Product Specification v1.11 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 位定时与采样点时钟源引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 位定时与采样点时钟源引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · R03-021
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · 
  * 主题: CAN 位定时与采样点时钟源引脚 | 适用: nRF52832-DK | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（nRF52832-DK）的「CAN 位定时与采样点时钟源引脚」场景，先锁定焦点资源 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与 P0.22–P0.27（SPI/I2C/TWIM 常用），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-021 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（nRF52832-DK）的「CAN 位定时与采样点时钟源引脚」场景，先锁定焦点资源 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 与 P0.22–P0.27（SPI/I2C/TWIM 常用），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 位定时与采样点时钟源引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-021）
+## 总线实作任务单
 
 - 任务 A（nRF52832-DK）：围绕「CAN 位定时与采样点时钟源引脚」在 SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） 上搭建最小测试，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并复核 `RXB0CTRL` 的读回值。
-- 任务 B：以 P0.22–P0.27（SPI/I2C/TWIM 常用） 作交叉排查，对照 `CANINTF` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 排查波形、电平与状态标志，记录 R03-021 实测数据。
+- 任务 B：以 P0.22–P0.27（SPI/I2C/TWIM 常用） 作交叉排查，对照 `CANINTF` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-021｜核验人/日期：______。
+- 验收记录：型号 nRF52832-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-021 复核命令单 | nRF52 | nRF52832-DK
+#  复核命令单 | nRF52 | nRF52832-DK
 # 主题: CAN 位定时与采样点时钟源引脚 | 总线: CAN | 焦点: SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
-echo 'verify R03-021 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） / P0.22–P0.27（SPI/I2C/TWIM 常用） 复用与电平核对 | R03-021-P696 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x39；按 nRF52840 Product Specification v1.11 读回 | R03-021-R573 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-021-T074 |
-| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 16 ms；清标志后重试并记录波形 | R03-021-E533 |
-| 复核命令与证据 | `nrfjprog --ids` | nRF52832-DK；保留日志/抓包/寄存器读回 | R03-021-C447 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） | SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） / P0.22–P0.27（SPI/I2C/TWIM 常用） 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x39；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 250 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 16 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | nRF52832-DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → RXB0CTRL → MCP2515 CANINTF.TX0IF/RX0IF 未清 → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-021-nrf52-can-2985；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x4AD DLC=8 E1 3B 35 87 C3` | CAN 2.0B 收发抓包比对 | R03-021-V397 |
-| V2 | `ID 0x4FD DLC=2 96 5B 5E 82 DA` | CAN 2.0B 收发抓包比对 | R03-021-V027 |
-| V3 | `ID 0x4CD DLC=6 A8 88 2C F9 7D` | CAN 2.0B 收发抓包比对 | R03-021-V852 |
-| V4 | `ID 0x3D9 DLC=2 A7 52 53 9A 36` | CAN 2.0B 收发抓包比对 | R03-021-V033 |
-| V5 | `ID 0x264 DLC=6 DC 80 4F 36 D7` | CAN 2.0B 收发抓包比对 | R03-021-V111 |
-| V6 | `ID 0x4DA DLC=8 54 37 88 E4 C3` | CAN 2.0B 收发抓包比对 | R03-021-V256 |
-| V7 | `ID 0x6B1 DLC=6 67 46 38 16 F8` | CAN 2.0B 收发抓包比对 | R03-021-V823 |
-| V8 | `ID 0x24E DLC=5 B2 E9 46 9F E4` | CAN 2.0B 收发抓包比对 | R03-021-V097 |
+| V1 | `ID 0x4AD DLC=8 E1 3B 35 87 C3` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x4FD DLC=2 96 5B 5E 82 DA` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x4CD DLC=6 A8 88 2C F9 7D` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x3D9 DLC=2 A7 52 53 9A 36` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x264 DLC=6 DC 80 4F 36 D7` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x4DA DLC=8 54 37 88 E4 C3` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x6B1 DLC=6 67 46 38 16 F8` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x24E DLC=5 B2 E9 46 9F E4` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-021 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x39; SPEED=300000; BITRATE=250k; SAMPLE=78; TIMEOUT_MS=16
-echo 'R03-021 can nrf52 414589'
+echo ' can nrf52 414589'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-021 can nrf52 414589'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-022（同系列同表型）](./r03-nrf52-pinout-022.md)
-- [上一轮同类速查表 R02](./r02-nrf52-pinout-021.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-pinout-022.md)
+- [上一轮同类速查表](./r02-nrf52-pinout-021.md)
+
+---
+
+**上一篇**：[nRF52 引脚映射速查表：CAN 隔离收发器与共模电感引脚（nRF52840 Dongle](./r03-nrf52-pinout-020.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用（nRF52833-DK](./r03-nrf52-pinout-022.md)

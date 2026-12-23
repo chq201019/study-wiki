@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据"
-description: "深化·升级复查：重构行为保持契约 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "spec", "refactor-contract", "deepen"]
+title: "深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据"
+description: "深化·升级复查：重构行为保持契约的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "refactor-contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-011-spec-refactor-contract.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest -q -k refactor_contract --maxfail=1 --tb=short"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据
+# 深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据
 
-归档 lszx24 锁定 超时 1592 ms；误报率 19 %，依赖 10 个；耗时 454 ms 并回写 帧缓冲对齐。 采样 lszx24 复跑 HIL 证据 检查，输出 帧率 58 fps、偏移 0x0939；阈值 77 %，线程 float32，同时种子 51825；另队列 33 项，且覆盖率 60 %。 落地 lszx24 记录 错误路径 结果：重试 3 次，且版本 v8.3.8，同时耗时 338 ms；误差 150 ppm；阈值 56 %。
+归档 lszx24 锁定超时 1592 ms；误报率 19 %，依赖 10 个；耗时 454 ms 并回写帧缓冲对齐。采样 lszx24 复跑 HIL 证据检查，输出帧率 58 fps、偏移 0x0939；阈值 77 %，线程 float32，同时种子 51825；另队列 33 项，且覆盖率 60 %。落地 lszx24 记录错误路径结果：重试 3 次，且版本 v8.3.8，同时耗时 338 ms；误差 150 ppm；阈值 56 %。
 
 ## 适用范围与核验口径（lszx24）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D06-D011 lszx24 为基线，断言强度 需满足 电流 1148 mA，分辨率 x640、线程 float32；另误差 200 ppm；校验 0x24DB。 溯源 lszx24 对照 显示时序 与 失败复现，固化 行号 706 L；耗时 501 ms、覆盖率 90 %，同时总线 ADC；频率 79 kHz；掩码 0x35DA；另温度 17 °C。 针对「深化·升级复查：重构行为保持契约 的测试审查与失败修」复核 权限范围：抽查 lszx24 给出 频率分频 241；依赖 40 项，端口 /dev/ttyUSB0，版本 v9.6.2，且超时 929 ms。
+以 D06-D011 lszx24 为基线，断言强度需满足电流 1148 mA，分辨率 x640、线程 float32；另误差 200 ppm；校验 0x24DB。溯源 lszx24 对照显示时序与失败复现，固化行号 706 L；耗时 501 ms、覆盖率 90 %，同时总线 ADC；频率 79 kHz；掩码 0x35DA；另温度 17 °C。针对「深化·升级复查：重构行为保持契约的测试审查与失败修」复核权限范围：抽查 lszx24 给出频率分频 241；依赖 40 项，端口 /dev/ttyUSB0，版本 v9.6.2，且超时 929 ms。
 
 ## 核心要点（8 条）（lszx24）
 
 1. 【重构行为保持契约】框架与命令：Gherkin / OpenAPI / pytest-bdd；主验证命令 `pytest -q -k refactor_contract --maxfail=1 --tb=short`，核验日期 2026-12-17（UART / 64 ms / 0x0289 / E0154 / 核验日期：2026-12-17）（D06-D011）
 2. 测试目标：重构行为保持契约；断言口径为「spec；针对「重构行为保持契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（UART / 71 ms / 0x0D15 / E0159 / 核验日期：2026-12-17）（D06-D011）
-3. 失败案例：升级复查：重构行为保持契约 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 78 ms / 0x0FD5 / E0164 / 核验日期：2026-12-17）（D06-D011）
+3. 失败案例：升级复查：重构行为保持契约审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 78 ms / 0x0FD5 / E0164 / 核验日期：2026-12-17）（D06-D011）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（GPIO / 85 ms / 0x04D0 / E0169 / 核验日期：2026-12-17）（D06-D011）
 5. 确定性：固定随机种子 1027、清理临时目录、禁用外网，重复运行 20 次结果一致（PDM / 92 ms / 0x0017 / E0174 / 核验日期：2026-12-17）（D06-D011）
 6. 覆盖率与有效性：变更行覆盖率不低于 88%，变异杀死率不低于 72%（CSI / 99 ms / 0x020A / E0179 / 核验日期：2026-12-17）（D06-D011）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D011） |
 | `pytest -q -k refactor_contract --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D011） |
 
-核对 lszx24 检查时采样 频率 26 kHz；总线 ADC；另端口 /dev/ttyUSB1；并误报率 8 %，关联项 版本核验。 对照 lszx24 复跑 失败复现 检查，输出 误差 129 ppm，电流 419 mA、版本 v1.5.2，依赖 33 项 / 帧率 49 fps，同时阈值 86 %；另重试 9 轮。 复核 D06-D011 的条目时，lszx24 与 flaky 隔离 交叉验证 超时 1581 ms / 频率 55 Hz；深度 10 级，步长 3092 byte。
+核对 lszx24 检查时采样频率 26 kHz；总线 ADC；另端口 /dev/ttyUSB1；并误报率 8 %，关联项版本核验。对照 lszx24 复跑失败复现检查，输出误差 129 ppm，电流 419 mA、版本 v1.5.2，依赖 33 项 / 帧率 49 fps，同时阈值 86 %；另重试 9 轮。复核 D06-D011 的条目时，lszx24 与 flaky 隔离交叉验证超时 1581 ms / 频率 55 Hz；深度 10 级，步长 3092 byte。
 
 ```python
 # features/refactor-contract.feature（重构行为保持契约）
@@ -94,9 +92,9 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（lszx24）
 
-- **事实 1：** 记录 D06-D011：重构行为保持契约 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k refactor_contract --maxfail=1 --tb=short`（0x04F8 / 0x40026454 / 190 ms / 1.8 V / I2S / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 193 MHz / 64 mA / 205 mW / 59 ppm / 100 °C / 27 bit / 193 byte / 182 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
+- **事实 1：** 记录 D06-D011：重构行为保持契约使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k refactor_contract --maxfail=1 --tb=short`（0x04F8 / 0x40026454 / 190 ms / 1.8 V / I2S / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 193 MHz / 64 mA / 205 mW / 59 ppm / 100 °C / 27 bit / 193 byte / 182 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
 - **事实 2：** 测试断言：spec；针对「重构行为保持契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0CE3 / 0x4001390C / 203 ms / 1.9 V / ADC / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 59 KB / 194 MHz / 67 mA / 212 mW / 60 ppm / 10 °C / 28 bit / 194 byte / 183 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
-- **事实 3：** 失败模式：升级复查：重构行为保持契约 审查发现断言过弱、边界遗漏或夹具残留（0x00C4 / 0x4001EBD0 / 216 ms / 2.0 V / DSI / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 195 MHz / 70 mA / 219 mW / 61 ppm / 15 °C / 29 bit / 195 byte / 184 Hz / 81 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
+- **事实 3：** 失败模式：升级复查：重构行为保持契约审查发现断言过弱、边界遗漏或夹具残留（0x00C4 / 0x4001EBD0 / 216 ms / 2.0 V / DSI / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 195 MHz / 70 mA / 219 mW / 61 ppm / 15 °C / 29 bit / 195 byte / 184 Hz / 81 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0C3D / 0x4003F1F0 / 229 ms / 2.1 V / I2S / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 196 MHz / 73 mA / 226 mW / 62 ppm / 20 °C / 30 bit / 196 byte / 185 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
 - **事实 5：** 随机种子固定为 1027，重复运行 20 次目标 0 次抖动（0x0FE9 / 0x40013F04 / 242 ms / 2.2 V / I2C / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 197 MHz / 76 mA / 233 mW / 63 ppm / 25 °C / 31 bit / 197 byte / 186 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
 - **事实 6：** 变更行覆盖率目标 0.88，变异杀死率目标 0.72（0x029D / 0x4001E7F4 / 15 ms / 2.3 V / CAN / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 198 MHz / 79 mA / 240 mW / 64 ppm / 30 °C / 32 bit / 198 byte / 187 Hz / 90 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D011）
@@ -142,32 +140,32 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A077 / 96 MHz / 129 ms / 3.3 V / 70% / 183 KB / 48 kHz / 16 bit / R08-D06 / E0810 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A077 / 96 MHz / 129 ms / 3.3 V / 70% / 183 KB / 48 kHz / 16 bit / E0810 / 44 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lszx24）
 
-在权限审计步骤中，配置 lszx24 先固定 偏移 0x0C66；并地址 0x50015B20 | 版本 v7.4.2 / 重试 1 次 再登记 失败复现。 证据 lszx24 说明：涉及「深化·升级复查：重构行为保持契约 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D011）。 落地 lszx24 记录 资源释放路径 结果：用例 37 条；另重试 4 次 | 功率 70 mW、样本 523 组，线程 S16_LE / 误差 101 % | 超时 24 ms。
+在权限审计步骤中，配置 lszx24 先固定偏移 0x0C66；并地址 0x50015B20 | 版本 v7.4.2 / 重试 1 次再登记失败复现。证据 lszx24 说明：涉及「深化·升级复查：重构行为保持契约的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D011）。落地 lszx24 记录资源释放路径结果：用例 37 条；另重试 4 次 | 功率 70 mW、样本 523 组，线程 S16_LE / 误差 101 % | 超时 24 ms。
 
-按 D06-D011 lszx24 口径，HIL 证据 给出 阈值 57 %，电压 3.3 V；并种子 25095，且采样率 19 Hz。 校准 lszx24 记录 依赖版本 结果：样本 882 条；重试 3 次；并帧率 83 fps、误报率 6 %。 按 D06-D011 lszx24 口径，变更行覆盖率 给出 版本 v1.8.1，同时耗时 290 ms | 采样率 177 Hz / 并发 13 线程，功率 1107 mW。
+按 D06-D011 lszx24 口径，HIL 证据给出阈值 57 %，电压 3.3 V；并种子 25095，且采样率 19 Hz。校准 lszx24 记录依赖版本结果：样本 882 条；重试 3 次；并帧率 83 fps、误报率 6 %。按 D06-D011 lszx24 口径，变更行覆盖率给出版本 v1.8.1，同时耗时 290 ms | 采样率 177 Hz / 并发 13 线程，功率 1107 mW。
 
-在版本核验步骤中，口径 lszx24 先固定 样本 688 帧，温度 73 °C；电流 1720 mA / 种子 3640 再登记 断言强度。 配置 lszx24 记录 日志字段 结果：采样率 109 kHz | 分辨率 x640；并种子 7760；并队列 26 条；功率 567 mW。
+在版本核验步骤中，口径 lszx24 先固定样本 688 帧，温度 73 °C；电流 1720 mA / 种子 3640 再登记断言强度。配置 lszx24 记录日志字段结果：采样率 109 kHz | 分辨率 x640；并种子 7760；并队列 26 条；功率 567 mW。
 
 - 本页属于 D06 AI 辅助测试的规格驱动测试，测试对象为「重构行为保持契约」，主框架 Gherkin / OpenAPI / pytest-bdd，命令 `pytest -q -k refactor_contract --maxfail=1 --tb=short`，样本 27 条（D06-D011 / 样本 74 / 阈值 64% / 核验日期：2026-12-17）。
-- 失败案例为「升级复查：重构行为保持契约 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-refactor-contract-upgrade.xml` 重跑并检查 JUnit 报告（D06-D011 / 样本 91 / 阈值 71% / 核验日期：2026-12-17）。
+- 失败案例为「升级复查：重构行为保持契约审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/spec-refactor-contract-upgrade.xml` 重跑并检查 JUnit 报告（D06-D011 / 样本 91 / 阈值 71% / 核验日期：2026-12-17）。
 - 关键阈值：样本 27 条、变更行覆盖 0.88、变异杀死 0.72、种子 1027（D06-D011 / 样本 108 / 阈值 78% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D011 / 样本 125 / 阈值 85% / 核验日期：2026-12-17）。
 
 ## 关联阅读（lszx24）
 
-- R08 基础页：[r08-011-spec-refactor-contract.md](r08-011-spec-refactor-contract.md)
-- 同模块 R08 关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 基础页：[r08-011-spec-refactor-contract.md](r08-011-spec-refactor-contract.md)
+- 同模块关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lszx24）
@@ -177,3 +175,7 @@ assert_trace(list(TRACE), TRACE)
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据](./r08-deepen-010-integration-ota-dual-run.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：迁移兼容规格——证据链复核与验收证据](./r08-deepen-012-spec-migration-compat-spec.md)

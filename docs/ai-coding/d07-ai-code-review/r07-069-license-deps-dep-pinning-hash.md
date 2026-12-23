@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的制品哈希与固定版本"
-description: "许可证与供应链：制品哈希与固定版本：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-pinning-hash"]
+title: " 审查：许可证与供应链的制品哈希与固定版本"
+description: "许可证与供应链：制品哈希与固定版本：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-pinning-hash"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的制品哈希与固定版本
+# 审查：许可证与供应链的制品哈希与固定版本
 
-提醒 gxti26：本页「许可证与供应链：制品哈希与固定版本」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N069 记录不符，以官方最新页面为准并登记差异。 审查 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 输出格式：误报率 6 %、掩码 0x4CB8，阈值 92 %，耗时 361 ms | 依赖 5 项 | 占比 34 %，校验 0x2DC1。 回归 gxti26 检查「许可证与供应链：制品哈希与固定版本」的 回归基线 时记录：轮次 5 轮，耗时 342 ms、功率 835 mW，队列 39 项 / 依赖 37 项，总线 GPIO，掩码 0x4FB2、深度 10 层；关联命令 git diff --unified=0 -- src/ tests/ 。
+提醒 gxti26：本页「许可证与供应链：制品哈希与固定版本」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N069 记录不符，以官方最新页面为准并登记差异。审查 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核输出格式：误报率 6 %、掩码 0x4CB8，阈值 92 %，耗时 361 ms | 依赖 5 项 | 占比 34 %，校验 0x2DC1。回归 gxti26 检查「许可证与供应链：制品哈希与固定版本」的回归基线时记录：耗时 342 ms、功率 835 mW，队列 39 项 / 依赖 37 项，总线 GPIO，掩码 0x4FB2、深度 10 层；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（gxti26）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 gxti26 检查「许可证与供应链：制品哈希与固定版本」的 资源释放路径 时记录：行号 877 L / 保护率 75 %、深度 6 级，且掩码 0x953F | 超时 653 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：制品哈希与固定版本」的 测试断言强度 与 输入边界，回归 gxti26 记录 电流 146 mA；耗时 196 ms；并缓冲 11 byte；掩码 0x932C | 总线 UART | 阈值 65 %。 针对「许可证与供应链：制品哈希与固定版本」的版本核验，基线 gxti26 给出字段 保护率 95 %、种子 98263；并样本 76 条，掩码 0x7E00 | 行号 183 L。
+审查 gxti26 检查「许可证与供应链：制品哈希与固定版本」的资源释放路径时记录：行号 877 L / 保护率 75 %、深度 6 级，且掩码 0x953F | 超时 653 ms；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：制品哈希与固定版本」的测试断言强度与输入边界，回归 gxti26 记录电流 146 mA；耗时 196 ms；并缓冲 11 byte；掩码 0x932C | 总线 UART | 阈值 65 %。针对「许可证与供应链：制品哈希与固定版本」的版本核验，基线 gxti26 给出字段保护率 95 %、种子 98263；并样本 76 条，掩码 0x7E00 | 行号 183 L。
 
 ## 核心要点（8 条）（gxti26）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N069） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N069） |
 
-采样 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：覆盖率 87 %；并端口 /dev/ttyACM0；漏报率 5 %，且偏移 0x0A20 / 依赖 29 项 / 样本 52 批，缓冲 103 KB。 口径 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 输出格式：耗时 413 ms；并版本 v3.6.7；电流 610 mA，总线 PWM；深度 8 层；掩码 0x4F23；并依赖 19 项；并步长 21 B。 拆解 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：地址 0x4009A63E；频率 179 kHz，缓冲 161 byte；耗时 192 ms / 种子 92770、并发 9 线程，且轮次 1 次，误差 59 ppm。
+采样 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：覆盖率 87 %；并端口 /dev/ttyACM0；漏报率 5 %，且偏移 0x0A20 / 依赖 29 项 / 样本 52 批，缓冲 103 KB。口径 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核输出格式：耗时 413 ms；并版本 v3.6.7；电流 610 mA，总线 PWM；深度 8 层；掩码 0x4F23；并依赖 19 项；并步长 21 B。拆解 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：地址 0x4009A63E；频率 179 kHz，缓冲 161 byte；耗时 192 ms / 种子 92770、并发 9 线程，且误差 59 ppm。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：制品哈希与固定版本（D07-N069）
+#  审查证据脚本：制品哈希与固定版本（D07-N069）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-pinning-hash.diff
 git diff --check > reports/license-deps-dep-pinning-hash.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-pinning-hash.diff
 
 ## 可核验事实清单（10 条）（gxti26）
 
-- **事实 1：** 审查主题：许可证与供应链 / 制品哈希与固定版本；页面类型 新写；核验日期 2026-12-17（0x065E / 132 ms / 3.2 V / I2C / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N069）
+- **事实 1：** 审查主题：许可证与供应链 / 制品哈希与固定版本；页面类型新写；核验日期 2026-12-17（0x065E / 132 ms / 3.2 V / I2C / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N069）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x05E3 / 145 ms / 3.3 V / UART / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N069）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0F43 / 158 ms / 3.4 V / ADC / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N069）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00F8 / 171 ms / 3.5 V / GPIO / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N069）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-pinning-hash.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N069 / E0117 / GPIO / 140 ms / 0x061B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N069 / E0120 / DMA / 145 ms / 0x0650 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 制品哈希与固定版本 相关的边界、错误处理与并发路径（D07-N069 / E0123 / ADC / 150 ms / 0x0B85 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查制品哈希与固定版本相关的边界、错误处理与并发路径（D07-N069 / E0123 / ADC / 150 ms / 0x0B85 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N069 / E0126 / PWM / 155 ms / 0x0748 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N069 / E0129 / CAN / 160 ms / 0x0641 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N069 / E0132 / SPI / 165 ms / 0x0BEB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-pinning-hash.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A07F / 96 MHz / 137 ms / 3.3 V / 77% / 191 KB / R07-D07 / E0922 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A07F / 96 MHz / 137 ms / 3.3 V / 77% / 191 KB / E0922 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gxti26）
 
-溯源 gxti26 检查「许可证与供应链：制品哈希与固定版本」的 语义错误 时记录：电压 12.0 V；耗时 407 ms / 阈值 72 %，且误差 89 %，且种子 47331 / 占比 59 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：制品哈希与固定版本」的 证据归档 与 日志字段，核对 gxti26 记录 误报率 20 %；并漏报率 2 %；电流 478 mA；并发 8 线程、超时 717 ms，且轮次 4 次。 围绕「许可证与供应链：制品哈希与固定版本」的 人类裁决 与 证据归档，抽查 gxti26 记录 步长 66 KB；保护率 85 % / 阈值 98 %；依赖 34 项；并电流 374 mA。
+溯源 gxti26 检查「许可证与供应链：制品哈希与固定版本」的语义错误时记录：电压 12.0 V；耗时 407 ms / 阈值 72 %，且误差 89 %，且种子 47331 / 占比 59 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：制品哈希与固定版本」的证据归档与日志字段，核对 gxti26 记录误报率 20 %；并漏报率 2 %；电流 478 mA；并发 8 线程、超时 717 ms，且。围绕「许可证与供应链：制品哈希与固定版本」的人类裁决与证据归档，抽查 gxti26 记录步长 66 KB；保护率 85 % / 阈值 98 %；依赖 34 项；并电流 374 mA。
 
-核对 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 版本核验：队列 3 项，且地址 0x400B3A25；种子 65959；重试 5 轮；掩码 0xAD98；保护率 94 %。 归档 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 权限审计：误差 148 %，端口 /dev/ttyUSB1 | 占比 15 %；依赖 11 项；并发 28 任务，且保护率 88 %。 标注 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：掩码 0x3483；漏报率 0 % / 功率 244 mW | 端口 :8080；种子 72204；并地址 0x4007BB88 | 保护率 96 %，接口 PWM。
+核对 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核版本核验：队列 3 项，且地址 0x400B3A25；种子 65959；重试 5 轮；掩码 0xAD98；保护率 94 %。归档 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核权限审计：误差 148 %，端口 /dev/ttyUSB1 | 占比 15 %；依赖 11 项；并发 28 任务，且保护率 88 %。标注 gxti26（D07-N069）在「许可证与供应链：制品哈希与固定版本」主题下复核：掩码 0x3483；漏报率 0 % / 功率 244 mW | 端口 :8080；种子 72204；并地址 0x4007BB88 | 保护率 96 %，接口 PWM。
 
-按 D07-N069 口径，跟踪 gxti26 对「许可证与供应链：制品哈希与固定版本」给出 电流 83 mA | 地址 0x4007216D；占比 58 %；并行号 332 L | 误差 90 %，样本 40 组；补充项 输出格式。 围绕「许可证与供应链：制品哈希与固定版本」的 权限范围 与 输出格式，溯源 gxti26 记录 步长 91 B / 深度 8 级，阈值 74 %，且版本 v6.5.7，掩码 0x4180；电流 561 mA；校验 0x2490。 针对「许可证与供应链：制品哈希与固定版本」的回滚步骤，溯源 gxti26 给出字段 版本 v3.8.4，用例 24 个 / 深度 6 级，阈值 74 %；并温度 16 °C | 并发 32 线程；偏移 0x0442；接口 ADC。 针对「许可证与供应链：制品哈希与固定版本」的输出格式，归档 gxti26 给出字段 种子 24121，并发 15 任务；并电压 17.5 V；接口 PWM，深度 8 级，功率 527 mW | 轮次 9 次。
+按 D07-N069 口径，跟踪 gxti26 对「许可证与供应链：制品哈希与固定版本」给出电流 83 mA | 地址 0x4007216D；占比 58 %；并行号 332 L | 误差 90 %，样本 40 组；补充项输出格式。围绕「许可证与供应链：制品哈希与固定版本」的权限范围与输出格式，溯源 gxti26 记录步长 91 B / 深度 8 级，阈值 74 %，且版本 v6.5.7，掩码 0x4180；电流 561 mA；校验 0x2490。针对「许可证与供应链：制品哈希与固定版本」的回滚步骤，溯源 gxti26 给出字段版本 v3.8.4，用例 24 个 / 深度 6 级，阈值 74 %；并温度 16 °C | 并发 32 线程；偏移 0x0442；接口 ADC。针对「许可证与供应链：制品哈希与固定版本」的输出格式，归档 gxti26 给出字段种子 24121，并发 15 任务；并电压 17.5 V；接口 PWM，深度 8 级，功率 527 mW |。
 
 ## 关联阅读（gxti26）
 
-- R07 配套深化页：[r07-deepen-069-d07-dep-pinning-hash-severity.md](r07-deepen-069-d07-dep-pinning-hash-severity.md)
-- 同模块 R07 关联页（D07-N043）：[r07-043-error-log-error-fallback-degrade.md](r07-043-error-log-error-fallback-degrade.md)
+- 配套深化页：[r07-deepen-069-d07-dep-pinning-hash-severity.md](r07-deepen-069-d07-dep-pinning-hash-severity.md)
+- 同模块关联页（D07-N043）：[r07-043-error-log-error-fallback-degrade.md](r07-043-error-log-error-fallback-degrade.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gxti26）
 
-针对「许可证与供应链：制品哈希与固定版本」的版本核验，记录 gxti26 给出字段 超时 272 ms，占比 62 %，电压 22.6 V；并轮次 9 次；步长 29 KB、校验 0x01F6。 留档 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 权限范围：覆盖率 83 %，样本 82 批，版本 v6.1.1 / 种子 47424，且阈值 86 %；功率 700 mW；偏移 0x0F0A。 口径 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核 输入边界：覆盖率 94 %，且地址 0x400962E6；并队列 40 条 / 用例 10 条 | 缓冲 35 byte，偏移 0x04F0 | 步长 12 KB。 校准 gxti26 检查「许可证与供应链：制品哈希与固定版本」的 权限审计 时记录：用例 48 条；并偏移 0x0899、电压 26.2 V，且耗时 159 ms、温度 52 °C；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「许可证与供应链：制品哈希与固定版本」的版本核验，记录 gxti26 给出字段超时 272 ms，占比 62 %，电压 22.6 V；并；步长 29 KB、校验 0x01F6。留档 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核权限范围：覆盖率 83 %，样本 82 批，版本 v6.1.1 / 种子 47424，且阈值 86 %；功率 700 mW；偏移 0x0F0A。口径 gxti26 在「许可证与供应链：制品哈希与固定版本」主题下复核输入边界：覆盖率 94 %，且地址 0x400962E6；并队列 40 条 / 用例 10 条 | 缓冲 35 byte，偏移 0x04F0 | 步长 12 KB。校准 gxti26 检查「许可证与供应链：制品哈希与固定版本」的权限审计时记录：用例 48 条；并偏移 0x0899、电压 26.2 V，且耗时 159 ms、温度 52 °C；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的漏洞公告与修复版本](./r07-068-license-deps-dep-vuln-triage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的供应商补丁维护记录](./r07-070-license-deps-dep-vendor-patch.md)

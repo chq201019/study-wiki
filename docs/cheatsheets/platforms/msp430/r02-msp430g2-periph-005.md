@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位（MSP430G2955 · R02-005）"
-description: "MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位；适用 MSP430G2955 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位（MSP430G2955）"
+description: "MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位；适用 MSP430G2955 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
   - "series/msp430g2"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2955 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位（MSP430G2955 · R02-005）
+# MSP430G2 LaunchPad 外设/寄存器速查表：外设时钟使能与复位（MSP430G2955）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2955）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2955）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 外设时钟使能与复位**：ADC10_VECTOR 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 MSP430G2 LaunchPad；SBW 接线错误（RST/NMI 与 TEST 接反或未接） 是「外设时钟使能与复位」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **外设时钟使能与复位｜调试观测与读回**：运用 mspdebug rf2500 'prog firmware.elf'、mspdebug rf2500 'erase' 或调试器读回 P1IES/P1IE/P1IFG 与外设状态寄存器；结合 P1.6（LED2/TA0.1/UCB0SCL/UCB0SOMO/A6） 的实测波形/电平判断是设定故障还是电气故障。
-11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 CALDCO_xx/CALBC1_xx 等目标寄存器逐项测试。
+11. **外设时钟使能与复位 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 CALDCO_xx/CALBC1_xx 等目标寄存器逐项测试。
 12. **来源与边界说明 · 外设时钟使能与复位**：核验日期 2026-12-16；依据 TI MSP430x2xx Family User's Guide SLAU144 与 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · MSP430G2955 · R02-005
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · MSP430G2955 · 
  * 主题: 外设时钟使能与复位 | 焦点: P1IES/P1IE/P1IFG */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -82,7 +80,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-处理 MSP430G2 LaunchPad（MSP430G2955）的「外设时钟使能与复位」时，把 P1IES/P1IE/P1IFG 作为入口、P2IES/P2IE/P2IFG 作为交叉比对项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430G2 LaunchPad（MSP430G2955）的「外设时钟使能与复位」时，把 P1IES/P1IE/P1IFG 作为入口、P2IES/P2IE/P2IFG 作为交叉比对项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,21 +94,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「外设时钟使能与复位」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（MSP430G2955）：围绕「外设时钟使能与复位」在 P1IES/P1IE/P1IFG 上搭建最小复验，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并复核 `CALDCO_xx/CALBC1_xx` 的读回值。
-- 任务 B：以 P2IES/P2IE/P2IFG 作交叉查验，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `PORT2_VECTOR` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 P2IES/P2IE/P2IFG 作交叉查验，对照 `TA0CTL（TASSEL/ID/ MC/TACLR/TAIE）` 与 `PORT2_VECTOR` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「USCI 波特率不准（SMCLK/ACLK 时钟源与分频设定错）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430G2955｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 MSP430G2955｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | MSP430G2 LaunchPad | MSP430G2955
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2955
 # 主题: 外设时钟使能与复位 | 焦点: P1IES/P1IE/P1IFG
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -129,4 +127,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-msp430g2-periph-006.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-periph-006.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：WDTCTL 看门狗寄存器（MSP43](./r02-msp430g2-periph-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 外设/寄存器速查表：PxSEL/PxSEL0/PxSEL1](./r02-msp430g2-periph-006.md)

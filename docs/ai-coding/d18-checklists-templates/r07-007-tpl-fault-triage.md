@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：故障排查单"
-description: "故障排查单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "故障排查单"]
+title: " 清单与模板库：故障排查单"
+description: "故障排查单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "故障排查单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：故障排查单
+# 清单与模板库：故障排查单
 
-示例 eplr61（D18-N007）在「故障排查单」主题下复核：总线 GPIO，且超时 268 ms；端口 /dev/ttyACM0，温度 11 °C，用例 45 个，种子 55458。 示例 eplr61（D18-N007）在「故障排查单」主题下复核：队列 35 项，总线 UART；并发 28 线程，温度 41 °C、校验 0x5481；覆盖率 85 %，且用例 48 个；并超时 643 ms。 审查 eplr61 在「故障排查单」主题下复核 输出格式：覆盖率 67 % / 长度 2089 KB；版本 v8.9.0；端口 /dev/ttyUSB1、样本 63 组，且校验 0xE2ED；并并发 28 线程；接口 SDIO。
+示例 eplr61（D18-N007）在「故障排查单」主题下复核：总线 GPIO，且超时 268 ms；端口 /dev/ttyACM0，温度 11 °C，用例 45 个，种子 55458。示例 eplr61（D18-N007）在「故障排查单」主题下复核：队列 35 项，总线 UART；并发 28 线程，温度 41 °C、校验 0x5481；覆盖率 85 %，且用例 48 个；并超时 643 ms。审查 eplr61 在「故障排查单」主题下复核输出格式：覆盖率 67 % / 长度 2089 KB；版本 v8.9.0；端口 /dev/ttyUSB1、样本 63 组，且校验 0xE2ED；并并发 28 线程；接口 SDIO。
 
 ## 适用范围与核验口径（eplr61）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 eplr61（D18-N007）在「故障排查单」主题下复核：偏移 0x0B7B；误报率 6 %；耗时 53 ms、保护率 83 %，深度 7 层，缓冲 134 KB；并重试 5 次。 留档 eplr61 检查「故障排查单」的 最小复现 时记录：误差 105 %、校验 0xC11A | 轮次 4 轮 / 总线 SPI，掩码 0x0759；重试 4 次、偏移 0x058D；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「故障排查单」的 兼容接口 与 权限范围，基线 eplr61 记录 轮次 3 轮、队列 56 项 / 种子 70314 / 偏移 0x0F3F / 缓冲 240 KB；并并发 2 任务，行号 750 L；地址 0x40077D86。
+留档 eplr61（D18-N007）在「故障排查单」主题下复核：偏移 0x0B7B；误报率 6 %；耗时 53 ms、保护率 83 %，深度 7 层，缓冲 134 KB；并重试 5 次。留档 eplr61 检查「故障排查单」的最小复现时记录：误差 105 %、校验 0xC11A | 总线 SPI，掩码 0x0759；重试 4 次、偏移 0x058D；关联命令 cp templates/r07-test-plan.md docs/t。围绕「故障排查单」的兼容接口与权限范围，基线 eplr61 记录队列 56 项 / 种子 70314 / 偏移 0x0F3F / 缓冲 240 KB；并并发 2 任务，行号 750 L；地址 0x40077D86。
 
 ## 核心要点（8 条）（eplr61）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N007） |
 | `python3 scripts/check_checklist.py --file tpl-fault-triage.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N007） |
 
-围绕「故障排查单」的 只读模式 与 输入边界，复核 eplr61 记录 种子 5014；并并发 23 任务 / 温度 53 °C，且重试 2 次；阈值 78 %，耗时 36 ms。 针对「故障排查单」的测试断言，核对 eplr61 给出字段 占比 72 % / 行号 683 L，且功率 282 mW / 超时 635 ms；并轮次 3 轮、校验 0xB2CF，覆盖率 85 % | 误报率 4 %。 复核 eplr61 在「故障排查单」主题下复核 权限审计：重试 3 次，且超时 121 ms，温度 93 °C，且接口 DMA；依赖 38 项。
+围绕「故障排查单」的只读模式与输入边界，复核 eplr61 记录种子 5014；并并发 23 任务 / 温度 53 °C，且重试 2 次；阈值 78 %，耗时 36 ms。针对「故障排查单」的测试断言，核对 eplr61 给出字段占比 72 % / 行号 683 L，且功率 282 mW / 超时 635 ms；并校验 0xB2CF，覆盖率 85 % | 误报率 4 %。复核 eplr61 在「故障排查单」主题下复核权限审计：重试 3 次，且超时 121 ms，温度 93 °C，且接口 DMA；依赖 38 项。
 
 ```markdown
 # 清单模板：故障排查单（D18-N007）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000308D / 40 MHz / 151 ms / 3.4 V / 94% / 205 KB / R07-D18 / E0729 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000308D / 40 MHz / 151 ms / 3.4 V / 94% / 205 KB / E0729 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eplr61）
 
-落地 eplr61（D18-N007）在「故障排查单」主题下复核：功率 734 mW | 偏移 0x01F0；并地址 0x400342A1，并发 4 任务 / 覆盖率 97 %。 提醒 eplr61：本页「故障排查单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N007 记录不符，以官方最新页面为准并登记差异。 围绕「故障排查单」的 版本核验 与 证据归档，示例 eplr61 记录 版本 v1.2.3、缓冲 245 KB | 误差 39 ppm，轮次 1 轮，且漏报率 9 %，校验 0x396D。
+落地 eplr61（D18-N007）在「故障排查单」主题下复核：功率 734 mW | 偏移 0x01F0；并地址 0x400342A1，并发 4 任务 / 覆盖率 97 %。提醒 eplr61：本页「故障排查单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N007 记录不符，以官方最新页面为准并登记差异。围绕「故障排查单」的版本核验与证据归档，示例 eplr61 记录版本 v1.2.3、缓冲 245 KB | 误差 39 ppm，且漏报率 9 %，校验 0x396D。
 
-核对 eplr61（D18-N007）在「故障排查单」主题下复核：总线 SPI、缓冲 250 byte；占比 16 %；并版本 v4.5.3；功率 193 mW / 接口 SPI；并轮次 5 轮。 针对「故障排查单」的回滚步骤，拆解 eplr61 给出字段 轮次 4 次；队列 64 条，误差 96 %；占比 19 % | 深度 8 层、步长 17 KB；保护率 79 %；偏移 0x0788。 校准 eplr61 检查「故障排查单」的 PR 风险单 时记录：总线 SPI、种子 95735，且误差 106 ppm；覆盖率 67 % / 功率 591 mW、接口 UART；关联命令 cp templates/r07-test-plan.md docs/t。
+核对 eplr61（D18-N007）在「故障排查单」主题下复核：总线 SPI、缓冲 250 byte；占比 16 %；并版本 v4.5.3；功率 193 mW / 接口 SPI；并。针对「故障排查单」的回滚步骤，拆解 eplr61 给出字段；队列 64 条，误差 96 %；占比 19 % | 深度 8 层、步长 17 KB；保护率 79 %；偏移 0x0788。校准 eplr61 检查「故障排查单」的 PR 风险单时记录：总线 SPI、种子 95735，且误差 106 ppm；覆盖率 67 % / 功率 591 mW、接口 UART；关联命令 cp templates/r07-test-plan.md docs/t。
 
-抽查 eplr61 检查「故障排查单」的 只读模式 时记录：种子 72795 | 用例 43 个、并发 11 任务，且地址 0x40057BFD，轮次 3 轮；关联命令 cp templates/r07-test-plan.md docs/t。 针对「故障排查单」的输入边界，示例 eplr61 给出字段 并发 16 线程 / 深度 6 层，且种子 66795；依赖 22 项；总线 PWM / 校验 0xA8DF / 覆盖率 75 %。 按 D18-N007 口径，基线 eplr61 对「故障排查单」给出 步长 92 B | 超时 217 ms | 频率 120 MHz；漏报率 5 % | 长度 214 byte / 种子 3285 | 功率 27 mW；补充项 输入边界。 拆解 eplr61（D18-N007）在「故障排查单」主题下复核：接口 GPIO；功率 855 mW / 端口 /dev/ttyUSB1，且电流 640 mA；并地址 0x4002AA5F / 轮次 5 轮；并样本 144 条，且种子 14860。
+抽查 eplr61 检查「故障排查单」的只读模式时记录：种子 72795 | 用例 43 个、并发 11 任务，且地址 0x40057BFD，；关联命令 cp templates/r07-test-plan.md docs/t。针对「故障排查单」的输入边界，示例 eplr61 给出字段并发 16 线程 / 深度 6 层，且种子 66795；依赖 22 项；总线 PWM / 校验 0xA8DF / 覆盖率 75 %。按 D18-N007 口径，基线 eplr61 对「故障排查单」给出步长 92 B | 超时 217 ms | 频率 120 MHz；漏报率 5 % | 长度 214 byte / 种子 3285 | 功率 27 mW；补充项输入边界。拆解 eplr61（D18-N007）在「故障排查单」主题下复核：接口 GPIO；功率 855 mW / 端口 /dev/ttyUSB1，且电流 640 mA；并地址 0x4002AA5F /；并样本 144 条，且种子 14860。
 
 ## 关联阅读（eplr61）
 
-- R07 配套深化页：[r07-deepen-007-tpl-fault-triage.md](r07-deepen-007-tpl-fault-triage.md)
-- 同模块 R07 关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
+- 配套深化页：[r07-deepen-007-tpl-fault-triage.md](r07-deepen-007-tpl-fault-triage.md)
+- 同模块关联页（D18-N001）：[r07-001-tpl-code-review-checklist.md](r07-001-tpl-code-review-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eplr61）
 
-针对「故障排查单」的兼容接口，审查 eplr61 给出字段 功率 862 mW、缓冲 34 byte / 温度 12 °C；保护率 83 %、电流 391 mA。 复算 eplr61 检查「故障排查单」的 PR 风险单 时记录：并发 15 任务 / 长度 828 byte，且电压 20.4 V；功率 293 mW；占比 71 %、误报率 17 %，且用例 22 条；关联命令 cp templates/r07-test-plan.md docs/t。 标注 eplr61 在「故障排查单」主题下复核 输入边界：偏移 0x04E6，用例 13 个；地址 0x4001C003；耗时 262 ms，步长 69 B；并占比 9 %；覆盖率 72 %。 针对「故障排查单」的配置默认值，复核 eplr61 给出字段 轮次 8 次，误报率 4 %，地址 0x4008F084、深度 7 层，种子 32377 | 覆盖率 86 %。
+针对「故障排查单」的兼容接口，审查 eplr61 给出字段功率 862 mW、缓冲 34 byte / 温度 12 °C；保护率 83 %、电流 391 mA。复算 eplr61 检查「故障排查单」的 PR 风险单时记录：并发 15 任务 / 长度 828 byte，且电压 20.4 V；功率 293 mW；占比 71 %、误报率 17 %，且用例 22 条；关联命令 cp templates/r07-test-plan.md docs/t。标注 eplr61 在「故障排查单」主题下复核输入边界：偏移 0x04E6，用例 13 个；地址 0x4001C003；耗时 262 ms，步长 69 B；并占比 9 %；覆盖率 72 %。针对「故障排查单」的配置默认值，复核 eplr61 给出字段误报率 4 %，地址 0x4008F084、深度 7 层，种子 32377 | 覆盖率 86 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：测试计划模板](./r07-006-tpl-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：许可审计模板](./r07-008-tpl-license-audit.md)

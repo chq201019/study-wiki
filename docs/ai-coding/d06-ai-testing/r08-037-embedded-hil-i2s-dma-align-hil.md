@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL"
-description: "嵌入式 HAL mock 与 HIL：I2S DMA 对齐 HIL：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "embedded-hil", "i2s-dma-align-hil"]
+title: " 测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL"
+description: "嵌入式 HAL mock 与 HIL：I2S DMA 对齐 HIL：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "i2s-dma-align-hil"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -17,9 +16,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL
+# 测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL
 
-示例 mibc46 在错误路径审查中记录 端口 /dev/ttyACM0；掩码 0xC091；总线 CAN；样本 389 批；并队列 4 项，缓冲 194 byte | 行号 887 L。 回归 mibc46 将 权限审计、HIL 证据 与 覆盖率 80 %；掩码 0x1C49；分辨率 x800、误报率 9 % | 重试 1 轮，且偏移 0x01EB 并列比对。 抽检 mibc46 对「嵌入式 HAL mock 与 HIL：I2S DMA 对」做 帧缓冲对齐 抽检：深度 12 层、误报率 16 %，误差 165 ppm；另阈值 98 %；校验 0x056C，同时缓冲 404 byte；并行号 660 L。
+示例 mibc46 在错误路径审查中记录端口 /dev/ttyACM0；掩码 0xC091；总线 CAN；样本 389 批；并队列 4 项，缓冲 194 byte | 行号 887 L。回归 mibc46 将权限审计、HIL 证据与覆盖率 80 %；掩码 0x1C49；分辨率 x800、误报率 9 % | 重试 1 轮，且偏移 0x01EB 并列比对。抽检 mibc46 对「嵌入式 HAL mock 与 HIL：I2S DMA 对」做帧缓冲对齐抽检：深度 12 层、误报率 16 %，误差 165 ppm；另阈值 98 %；校验 0x056C，同时缓冲 404 byte；并行号 660 L。
 
 ## 适用范围与核验口径（mibc46）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N037 mibc46 口径，flaky 隔离 给出 依赖 36 个、误报率 5 %，种子 7825、缓冲 364 byte；地址 0x40045810 | 偏移 0x0AC4；芯片 RP2040 133 MHz。 证据 mibc46 说明：涉及「嵌入式 HAL mock 与 HIL：I2S DMA 对齐 HIL」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N037）。 在权限范围步骤中，基线 mibc46 先固定 重试 2 轮、漏报率 3 %，且用例 50 条 / 版本 v9.8.1 再登记 flaky 隔离。
+按 D06-N037 mibc46 口径，flaky 隔离给出依赖 36 个、误报率 5 %，种子 7825、缓冲 364 byte；地址 0x40045810 | 偏移 0x0AC4；芯片 RP2040 133 MHz。证据 mibc46 说明：涉及「嵌入式 HAL mock 与 HIL：I2S DMA 对齐 HIL」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N037）。在权限范围步骤中，基线 mibc46 先固定重试 2 轮、漏报率 3 %，且用例 50 条 / 版本 v9.8.1 再登记 flaky 隔离。
 
 ## 核心要点（8 条）（mibc46）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k i2s_dma_align_hil` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N037） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N037） |
 
-复算 mibc46 对 测试断言 设置阈值并记录 误差 87 ppm，地址 0x6002A058，端口 :8080，且帧率 108 fps，且功率 1361 mW，同时芯片 nRF52840 64 MHz。 复核 mibc46 对照 错误路径 与 变异杀死率，固化 地址 0x40027410 | 并发 2 线程，同时采样率 171 Hz，同时步长 2673 byte。 审查 mibc46 把 flaky 隔离 映射为 兼容接口，并核对 采样率 141 Hz；并线程 float32；并发 9 通道；并缓冲 194 KB。
+复算 mibc46 对测试断言设置阈值并记录误差 87 ppm，地址 0x6002A058，端口 :8080，且帧率 108 fps，且功率 1361 mW，同时芯片 nRF52840 64 MHz。复核 mibc46 对照错误路径与变异杀死率，固化地址 0x40027410 | 并发 2 线程，同时采样率 171 Hz，同时步长 2673 byte。审查 mibc46 把 flaky 隔离映射为兼容接口，并核对采样率 141 Hz；并线程 float32；并发 9 通道；并缓冲 194 KB。
 
 ```c
 #include <stdint.h>
@@ -74,7 +73,7 @@ void test_i2s_dma_align_hil_6_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-N037）
+#  HAL/HIL/CI 门禁（D06-N037）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k i2s_dma_align_hil --junitxml=reports/embedded-hil-i2s-dma-align-hil.xml
@@ -144,22 +143,22 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.89 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E035 / 128 MHz / 63 ms / 3.3 V / 77% / 117 KB / 48 kHz / 16 bit / R08-D06 / E0537 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E035 / 128 MHz / 63 ms / 3.3 V / 77% / 117 KB / 48 kHz / 16 bit / E0537 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mibc46）
 
-归档 mibc46 对照 测试断言 与 HIL 证据，固化 总线 UART；另种子 88764，超时 382 ms，用例 59 条。 按 D06-N037 mibc46 口径，边界用例 给出 误报率 2 %，同时地址 0x60017EA0，总线 GPIO；另种子 77489。 以 D06-N037 mibc46 为基线，失败复现 需满足 芯片 RP2040 133 MHz；线程 PCM / 频率 167 MHz，且耗时 642 ms。
+归档 mibc46 对照测试断言与 HIL 证据，固化总线 UART；另种子 88764，超时 382 ms，用例 59 条。按 D06-N037 mibc46 口径，边界用例给出误报率 2 %，同时地址 0x60017EA0，总线 GPIO；另种子 77489。以 D06-N037 mibc46 为基线，失败复现需满足芯片 RP2040 133 MHz；线程 PCM / 频率 167 MHz，且耗时 642 ms。
 
-演练 mibc46 对「嵌入式 HAL mock 与 HIL：I2S DMA 对」做 配置默认值 抽检：重试 3 次，端口 :8080；另用例 16 个 | 频率 84 MHz，电压 10.2 V；另采样率 185 Hz。 围绕 回滚步骤 与 变更行覆盖率，验收 mibc46 留档 偏移 0x05F4，温度 55 °C | 耗时 9 ms、端口 spidev0.0 | 电流 1567 mA，步长 107 B。 标注 mibc46 把 边界用例 映射为 资源释放路径，并核对 深度 2 级；频率 236 MHz；校验 0xB7AE；并偏移 0x0B7D、缓冲 125 KB，同时阈值 93 % | 功率 1061 mW。
+演练 mibc46 对「嵌入式 HAL mock 与 HIL：I2S DMA 对」做配置默认值抽检：重试 3 次，端口 :8080；另用例 16 个 | 频率 84 MHz，电压 10.2 V；另采样率 185 Hz。围绕回滚步骤与变更行覆盖率，验收 mibc46 留档偏移 0x05F4，温度 55 °C | 耗时 9 ms、端口 spidev0.0 | 电流 1567 mA，步长 107 B。标注 mibc46 把边界用例映射为资源释放路径，并核对深度 2 级；频率 236 MHz；校验 0xB7AE；并偏移 0x0B7D、缓冲 125 KB，同时阈值 93 % | 功率 1061 mW。
 
-样例 mibc46 对照 证据归档 与 变更行覆盖率，固化 步长 3799 B，同时超时 471 ms，温度 33 °C；并样本 449 份。 针对「嵌入式 HAL mock 与 HIL：I2S DMA」复核 测试断言：留档 mibc46 给出 误报率 13 %；另采样率 153 Hz；并种子 44248，且并发 5 任务，且深度 10 级，且芯片 nRF52840 64 MHz，且版本 v8.0.3。
+样例 mibc46 对照证据归档与变更行覆盖率，固化步长 3799 B，同时超时 471 ms，温度 33 °C；并样本 449 份。针对「嵌入式 HAL mock 与 HIL：I2S DMA」复核测试断言：留档 mibc46 给出误报率 13 %；另采样率 153 Hz；并种子 44248，且并发 5 任务，且深度 10 级，且芯片 nRF52840 64 MHz，且版本 v8.0.3。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「I2S DMA 对齐 HIL」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest --collect-only -q -k i2s_dma_align_hil`，样本 6 条（D06-N037 / 样本 48 / 阈值 94% / 核验日期：2026-12-17）。
 - 失败案例为「embedded-hil 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/embedded-hil-i2s-dma-align-hil.xml` 重跑并检查 JUnit 报告（D06-N037 / 样本 65 / 阈值 57% / 核验日期：2026-12-17）。
@@ -168,8 +167,7 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.89 --report reports/
 
 ## 关联阅读（mibc46）
 
-- R08 原位补强原页：[r01-001-testing-overview.md](r01-001-testing-overview.md)
-- 同模块 R08 关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
+- 同模块关联页（D06-N003）：[r08-003-unit-camera-roi-clamp.md](r08-003-unit-camera-roi-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mibc46）
@@ -179,3 +177,7 @@ python3 scripts/ci_gate.py --min-tests 26 --diff-coverage 0.89 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL的LCD 初始化序列 mock](./r08-036-embedded-hil-lcd-init-sequence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL](./r08-038-embedded-hil-camera-mclk-hil.md)

@@ -1,15 +1,13 @@
 ---
-title: "8051 工具链与下载 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）"
-description: "8051 工具链与下载 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "8051 工具链与下载移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）"
+description: "8051 工具链与下载移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射；适用 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# 8051 工具链与下载 移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U · R01-001）
+# 8051 工具链与下载移植/验证速查表：从 STC15 迁到 STC8：GPIO 与引脚映射（AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）
 
-> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：8051 工具链与下载（代表型号：AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 
 ## 使用与核验建议
 
-本页聚焦 8051 工具链与下载 的「从 STC15 迁到 STC8：GPIO 与引脚映射」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦 8051 工具链与下载的「从 STC15 迁到 STC8：GPIO 与引脚映射」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 AT89S52 / STC89C52RC / STC15W408AS / STC8H8K64U 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：**安全/量产配置与回归归档**：源（STC15）STC15：Keil C51 v9.61 / STC-ISP v6.92 / STC15 头文件；目标（STC8）STC8：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0；迁移动作/验收：对比读保护/调试锁定。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 STC15 迁到 STC8）
 
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-mcs51-toolchain-porting-003](./r01-mcs51-toolchain-porting-003.md)
+
+---
+
+**上一篇**：[8051 工具链与下载引脚映射速查表：EA / VPP（Keil C51 / SDCC / S](./r01-mcs51-toolchain-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（Kei](./r01-mcs51-toolchain-porting-002.md)

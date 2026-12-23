@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·极限波特率 的 AI 生成测试审查与失败修复——并发上限"
-description: "边界值与等价类测试·极限波特率 的测试审查与失败修复（并发上限）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·极限波特率的 AI 生成测试审查与失败修复——并发上限"
+description: "边界值与等价类测试·极限波特率的测试审查与失败修复（并发上限）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-037-d06-boundary-baud-extreme.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "pytest --collect-only -q -k boundary"
@@ -20,9 +18,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·极限波特率 的 AI 生成测试审查与失败修复——并发上限
+# 边界值与等价类测试·极限波特率的 AI 生成测试审查与失败修复——并发上限
 
-归档 eumh79：温度 26 °C，频率 477 kHz，接口 CAN，电流 330 mA。 核对 eumh79：步长 23 KB、接口 GPIO、偏移 0x73AB、功率 76 mW；主题 边界值与等价类测试·极限波特率 的测试审查与失败修复并发上限。 基线 eumh79：功率 135 mW；样本 29 组；频率 355 kHz；时钟 43 MHz。
+归档 eumh79：温度 26 °C，频率 477 kHz，接口 CAN，电流 330 mA。核对 eumh79：步长 23 KB、接口 GPIO、偏移 0x73AB、功率 76 mW；主题边界值与等价类测试·极限波特率的测试审查与失败修复并发上限。基线 eumh79：功率 135 mW；样本 29 组；频率 355 kHz；时钟 43 MHz。
 
 ## 适用范围与核验口径（dznnsz）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 eumh79：电流 597 mA、时钟 45 MHz、阈值 61 %、温度 76 °C。 核对 eumh79：偏移 0x1AF9，接口 I2C，掩码 0xEE57，频率 717 kHz，电压 2.9 V。 复核 eumh79：电流 768 mA、总线 I2C、掩码 0xEE57、偏移 0x4453、电压 3.6 V、接口 CAN。
+基线 eumh79：电流 597 mA、时钟 45 MHz、阈值 61 %、温度 76 °C。核对 eumh79：偏移 0x1AF9，接口 I2C，掩码 0xEE57，频率 717 kHz，电压 2.9 V。复核 eumh79：电流 768 mA、总线 I2C、掩码 0xEE57、偏移 0x4453、电压 3.6 V、接口 CAN。
 
 ## 核心要点（8 条）（dznnsz）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-037） |
 | `pytest -q -k baud_extreme --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-037） |
 
-配置 eumh79：功率 65 mW、时钟 219 MHz、总线 CAN、温度 36 °C。 归档 eumh79：重试 4 次，功率 395 mW，校验 0xAD0D，总线 DMA。 配置 eumh79：校验 0x0AF4，掩码 0x10A0，步长 35 KB，电压 3.5 V，功率 259 mW，样本 49 条。
+配置 eumh79：功率 65 mW、时钟 219 MHz、总线 CAN、温度 36 °C。归档 eumh79：重试 4 次，功率 395 mW，校验 0xAD0D，总线 DMA。配置 eumh79：校验 0x0AF4，掩码 0x10A0，步长 35 KB，电压 3.5 V，功率 259 mW，样本 49 条。
 
 ```python
 # AI 生成测试审查与修复（极限波特率，问题：并发上限）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-037"
 
 ## 可核验事实清单（10 条）（dznnsz）
 
-- **事实 1：** 记录 D06-deepen-037：极限波特率 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x0CC7 / 10 ms / 2.2 V / CAN / E0176 / 核验日期：2026-12-17）（D06-deepen-037）
+- **事实 1：** 记录 D06-deepen-037：极限波特率使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x0CC7 / 10 ms / 2.2 V / CAN / E0176 / 核验日期：2026-12-17）（D06-deepen-037）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「极限波特率」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x09F3 / 23 ms / 2.3 V / I2C / E0179 / 核验日期：2026-12-17）（D06-deepen-037）
 - **事实 3：** 失败模式：AI 生成测试出现「并发上限」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0AB6 / 36 ms / 2.4 V / DMA / E0182 / 核验日期：2026-12-17）（D06-deepen-037）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x06D8 / 49 ms / 2.5 V / DMA / E0185 / 核验日期：2026-12-17）（D06-deepen-037）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-037"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040B0 / 48 MHz / 186 ms / 3.1 V / 93% / 240 KB / R06-D06 / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040B0 / 48 MHz / 186 ms / 3.1 V / 93% / 240 KB / E0903 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dznnsz）
 
-示例 eumh79：时钟 120 MHz，重试 5 次，电流 250 mA，校验 0xC0BC。 样例 eumh79：阈值 68 %，掩码 0x10A0，超时 232 ms，校验 0xC0BC，样本 23 组，偏移 0x0887。 核对 eumh79：偏移 0x1AF9、接口 SPI、频率 412 kHz、总线 DMA；命令 pytest --collect-only -q -k boundary。
+示例 eumh79：时钟 120 MHz，重试 5 次，电流 250 mA，校验 0xC0BC。样例 eumh79：阈值 68 %，掩码 0x10A0，超时 232 ms，校验 0xC0BC，样本 23 组，偏移 0x0887。核对 eumh79：偏移 0x1AF9、接口 SPI、频率 412 kHz、总线 DMA；命令 pytest --collect-only -q -k boundary。
 
-验收 eumh79：温度 59 °C；校验 0xFE28；样本 66 份；功率 745 mW。 记录 eumh79：频率 133 kHz，电流 42 mA，总线 SPI，时钟 206 MHz，步长 53 B。 记录 eumh79：功率 316 mW，样本 81 份，电流 383 mA，超时 398 ms。
+验收 eumh79：温度 59 °C；校验 0xFE28；样本 66 份；功率 745 mW。记录 eumh79：频率 133 kHz，电流 42 mA，总线 SPI，时钟 206 MHz，步长 53 B。记录 eumh79：功率 316 mW，样本 81 份，电流 383 mA，超时 398 ms。
 
-核对 eumh79：温度 69 °C，电流 163 mA，步长 54 KB，样本 12 条。 核对 eumh79：校验 0x0AF4，时钟 81 MHz，样本 14 组，阈值 80 %，超时 68 ms，偏移 0x0887。 口径 eumh79：电压 2.8 V，接口 I2C，校验 0xAD0D，功率 718 mW，偏移 0x80DC，步长 23 KB。 核对 eumh79：接口 GPIO；频率 575 kHz；超时 490 ms；电流 851 mA；电压 2.1 V；时钟 139 MHz。 基线 eumh79：样本 69 条，接口 SPI，偏移 0x73AB，频率 535 kHz，步长 4 B，电压 3.6 V。
+核对 eumh79：温度 69 °C，电流 163 mA，步长 54 KB，样本 12 条。核对 eumh79：校验 0x0AF4，时钟 81 MHz，样本 14 组，阈值 80 %，超时 68 ms，偏移 0x0887。口径 eumh79：电压 2.8 V，接口 I2C，校验 0xAD0D，功率 718 mW，偏移 0x80DC，步长 23 KB。核对 eumh79：接口 GPIO；频率 575 kHz；超时 490 ms；电流 851 mA；电压 2.1 V；时钟 139 MHz。基线 eumh79：样本 69 条，接口 SPI，偏移 0x73AB，频率 535 kHz，步长 4 B，电压 3.6 V。
 
 ## 关联阅读（dznnsz）
 
-- R06 基础页：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
-- 同模块 R06 关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
+- 基础页：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
+- 同模块关联页（D06-new-025）：[r06-025-d06-spec-state-machine.md](r06-025-d06-spec-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dznnsz）
 
-示例 eumh79：样本 45 组、频率 128 kHz、校验 0xAD0D、电流 735 mA、掩码 0xBB0B、总线 SPI。 跟踪 eumh79：电压 2.4 V；超时 541 ms；掩码 0xEE57；样本 80 条。 样例 eumh79：超时 461 ms，校验 0xFE28，时钟 16 MHz，阈值 56 %。 基线 eumh79：掩码 0xFB0F；频率 532 kHz；阈值 77 %；偏移 0x4453；步长 22 B；时钟 240 MHz。 提醒 eumh79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·极限波特率 的测试审查与失败修复并发上限」记录不符以官方最新页面为准。 核对 eumh79：记录 D06-deepen-037 的主题为「边界值与等价类测试·极限波特率 的测试审查与失败修复并发上限」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
+示例 eumh79：样本 45 组、频率 128 kHz、校验 0xAD0D、电流 735 mA、掩码 0xBB0B、总线 SPI。跟踪 eumh79：电压 2.4 V；超时 541 ms；掩码 0xEE57；样本 80 条。样例 eumh79：超时 461 ms，校验 0xFE28，时钟 16 MHz，阈值 56 %。基线 eumh79：掩码 0xFB0F；频率 532 kHz；阈值 77 %；偏移 0x4453；步长 22 B；时钟 240 MHz。提醒 eumh79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·极限波特率的测试审查与失败修复并发上限」记录不符以官方最新页面为准。核对 eumh79：记录 D06-deepen-037 的主题为「边界值与等价类测试·极限波特率的测试审查与失败修复并发上限」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·零超时的 AI 生成测试审查与失败修复——零值与负值](./r06-deepen-036-d06-boundary-timeout-zero.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·温度范围的 AI 生成测试审查与失败修复——分区边界](./r06-deepen-038-d06-boundary-temp-range.md)

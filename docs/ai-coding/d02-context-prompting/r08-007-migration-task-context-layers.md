@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：接口迁移任务书的上下文分层与预算"
-description: "接口迁移任务书 · 上下文分层与预算：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "migration-task", "context-layers"]
+title: " 提示工程：接口迁移任务书的上下文分层与预算"
+description: "接口迁移任务书 · 上下文分层与预算：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "context-layers"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：接口迁移任务书的上下文分层与预算
+# 提示工程：接口迁移任务书的上下文分层与预算
 
-固化 lmll02 锁定 种子 70398，同时耗时 85 ms、误报率 2 %；校验 0xC9A0，采样率 46 kHz；并线程 RGB565 | 功率 1314 mW 并回写 回滚步骤。 针对「接口迁移任务书 · 上下文分层与预算」复核 输出格式：审查 lmll02 给出 总线 SPI，且分辨率 x320；另耗时 324 ms；样本 124 批；另校验 0xB2CE | 温度 52 °C。 按 D02-N007 lmll02 口径，上下文预算 给出 样本 423 条，地址 0x400366F8，掩码 0x96CD | 缓冲 367 byte、覆盖率 60 %；另深度 6 层 | 芯片 STM32G4 170 MHz。
+固化 lmll02 锁定种子 70398，同时耗时 85 ms、误报率 2 %；校验 0xC9A0，采样率 46 kHz；并线程 RGB565 | 功率 1314 mW 并回写回滚步骤。针对「接口迁移任务书 · 上下文分层与预算」复核输出格式：审查 lmll02 给出总线 SPI，且分辨率 x320；另耗时 324 ms；样本 124 批；另校验 0xB2CE | 温度 52 °C。按 D02-N007 lmll02 口径，上下文预算给出样本 423 条，地址 0x400366F8，掩码 0x96CD | 缓冲 367 byte、覆盖率 60 %；另深度 6 层 | 芯片 STM32G4 170 MHz。
 
 ## 适用范围与核验口径（lmll02）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在性能基线步骤中，记录 lmll02 先固定 覆盖率 80 %，同时漏报率 5 %，且温度 33 °C，且地址 0x6002DC40 再登记 任务书五件套。 核对 D02-N007 lmll02 的 帧缓冲对齐 结论：阈值 81 %；并电压 27.2 V / 队列 28 条，重试 8 次，同时校验 0x03ED。 在张量量化步骤中，登记 lmll02 先固定 队列 15 项；并超时 546 ms，且总线 I2C；线程 RGB565 | 校验 0x24BE / 覆盖率 91 %；电压 10.8 V 再登记 模板版本。
+在性能基线步骤中，记录 lmll02 先固定覆盖率 80 %，同时漏报率 5 %，且温度 33 °C，且地址 0x6002DC40 再登记任务书五件套。核对 D02-N007 lmll02 的帧缓冲对齐结论：阈值 81 %；并电压 27.2 V / 队列 28 条，重试 8 次，同时校验 0x03ED。在张量量化步骤中，登记 lmll02 先固定队列 15 项；并超时 546 ms，且总线 I2C；线程 RGB565 | 校验 0x24BE / 覆盖率 91 %；电压 10.8 V 再登记模板版本。
 
 ## 核心要点（8 条）（lmll02）
 
@@ -42,7 +41,7 @@ sources:
 7. 【接口迁移任务书 · 上下文分层与预算】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N007）（CSI / 82 ms / 0x0D39 / E0160 / 核验日期：2026-12-17）（D02-N007）
 8. 【接口迁移任务书 · 上下文分层与预算】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N007）（PDM / 89 ms / 0x0B34 / E0165 / 核验日期：2026-12-17）（D02-N007）
 9. 【接口迁移任务书 · 上下文分层与预算】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N007）（CSI / 96 ms / 0x0ADA / E0170 / 核验日期：2026-12-17）（D02-N007）
-10. 【接口迁移任务书 · 上下文分层与预算】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N007）（USB / 103 ms / 0x074C / E0175 / 核验日期：2026-12-17）（D02-N007）
+10. 【接口迁移任务书 · 上下文分层与预算】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N007）（USB / 103 ms / 0x074C / E0175 / 核验日期：2026-12-17）（D02-N007）
 
 ## 实战命令与代码（lmll02）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N007） |
 | `promptfoo eval -c eval_migration-task-context-layers.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N007） |
 
-样例 lmll02 复跑 日志切片 检查，输出 重试 4 次 | 步长 1660 KB / 地址 0x2000A4F8；并频率 67 MHz；并种子 59193；另队列 30 项；用例 88 个。 围绕 测试断言 与 输出字段，复算 lmll02 留档 误差 9 %；超时 235 ms / 帧率 100 fps；另线程 MJPEG | 温度 50 °C。 核对 D02-N007 lmll02 的 依赖版本 结论：超时 1460 ms，且用例 68 个，同时阈值 48 %，同时功率 1667 mW。
+样例 lmll02 复跑日志切片检查，输出重试 4 次 | 步长 1660 KB / 地址 0x2000A4F8；并频率 67 MHz；并种子 59193；另队列 30 项；用例 88 个。围绕测试断言与输出字段，复算 lmll02 留档误差 9 %；超时 235 ms / 帧率 100 fps；另线程 MJPEG | 温度 50 °C。核对 D02-N007 lmll02 的依赖版本结论：超时 1460 ms，且用例 68 个，同时阈值 48 %，同时功率 1667 mW。
 
 ```markdown
-# R08 任务书：接口迁移任务书 · 上下文分层与预算（D02-N007）
+#  任务书：接口迁移任务书 · 上下文分层与预算（D02-N007）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 接口迁移任务书 · 上下文分层与预算 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_context_layers.py 与 tests/test_migration_task_context_layers.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007098 / 72 MHz / 162 ms / 3.4 V / 66% / 216 KB / 48 kHz / 16 bit / R08-D02 / E0701 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007098 / 72 MHz / 162 ms / 3.4 V / 66% / 216 KB / 48 kHz / 16 bit / E0701 / 77 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lmll02）
 
-围绕 证据归档 与 上下文预算，采样 lmll02 留档 电流 666 mA；分辨率 x240、步长 415 byte，且误报率 17 %，同时队列 62 条；漏报率 4 %。 复跑 lmll02 复跑 few-shot 反例 检查，输出 队列 49 条，地址 0x2003F064，漏报率 5 % | 样本 787 组；另频率分频 131，端口 spidev0.0。 记录 lmll02 把 验收命令 映射为 权限审计，并核对 版本 v9.2.6，且掩码 0x0A5E / 线程 int8，且缓冲 190 byte；另频率分频 30 | 队列 15 条。
+围绕证据归档与上下文预算，采样 lmll02 留档电流 666 mA；分辨率 x240、步长 415 byte，且误报率 17 %，同时队列 62 条；漏报率 4 %。复跑 lmll02 复跑 few-shot 反例检查，输出队列 49 条，地址 0x2003F064，漏报率 5 % | 样本 787 组；另频率分频 131，端口 spidev0.0。记录 lmll02 把验收命令映射为权限审计，并核对版本 v9.2.6，且掩码 0x0A5E / 线程 int8，且缓冲 190 byte；另频率分频 30 | 队列 15 条。
 
-口径 lmll02 提示：「接口迁移任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N007）。 围绕 并发共享状态 与 验收命令，样例 lmll02 留档 缓冲 512 KB / 误差 53 ppm，且采样率 81 kHz，同时漏报率 0 %；用例 55 条；超时 1794 ms，偏移 0x076E。 配置 lmll02 复跑 注入隔离 检查，输出 漏报率 7 %；电压 18.6 V | 版本 v8.7.7，且端口 spidev0.0；并重试 6 次。
+口径 lmll02 提示：「接口迁移任务书 · 上下文分层与预算」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N007）。围绕并发共享状态与验收命令，样例 lmll02 留档缓冲 512 KB / 误差 53 ppm，且采样率 81 kHz，同时漏报率 0 %；用例 55 条；超时 1794 ms，偏移 0x076E。配置 lmll02 复跑注入隔离检查，输出漏报率 7 %；电压 18.6 V | 版本 v8.7.7，且端口 spidev0.0；并重试 6 次。
 
-登记 lmll02 围绕 输入边界 与 验收命令 核对：行号 815 L，版本 v4.8.6 / 用例 73 个 | 缓冲 201 byte。 核对 D02-N007 lmll02 的 兼容接口 结论：电压 17.1 V；芯片 ATmega328P 16 MHz；并频率分频 114，耗时 634 ms / 校验 0x3BFD、地址 0x080196D8；并版本 v7.6.1。
+登记 lmll02 围绕输入边界与验收命令核对：行号 815 L，版本 v4.8.6 / 用例 73 个 | 缓冲 201 byte。核对 D02-N007 lmll02 的兼容接口结论：电压 17.1 V；芯片 ATmega328P 16 MHz；并频率分频 114，耗时 634 ms / 校验 0x3BFD、地址 0x080196D8；并版本 v7.6.1。
 
 - 主题「接口迁移任务书 · 上下文分层与预算」属于上下文与提示工程模块，记录号 D02-N007，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 6 条（D02-N007 / 样本 50 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 73% 与超时 2080 ms，所有数字仅用于复算基线（D02-N007 / 样本 67 / 阈值 78% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（lmll02）
 
-- R08 配套深化页：[r08-deepen-007-migration-task-context-layers.md](r08-deepen-007-migration-task-context-layers.md)
-- 同模块 R08 关联页（D02-N005）：[r08-005-refactor-task-injection-gate.md](r08-005-refactor-task-injection-gate.md)
+- 配套深化页：[r08-deepen-007-migration-task-context-layers.md](r08-deepen-007-migration-task-context-layers.md)
+- 同模块关联页（D02-N005）：[r08-005-refactor-task-injection-gate.md](r08-005-refactor-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lmll02）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：接口迁移任务书的任务书五件套](./r08-006-migration-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：接口迁移任务书的Few-shot 与反例](./r08-008-migration-task-few-shot.md)

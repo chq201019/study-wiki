@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：codemod 评审制度"
-description: "codemod 评审制度：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "codemod 评审制度"]
+title: " 团队流程与治理：codemod 评审制度"
+description: "codemod 评审制度：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "codemod 评审制度"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：codemod 评审制度
+# 团队流程与治理：codemod 评审制度
 
-基线 oafm86 锁定 漏报率 2 % | 温度 50 °C；电压 32.6 V、线程 float32；帧率 16 fps；采样率 41 kHz，种子 98838 并回写 依赖版本。 拆解 oafm86 把 权限分级 映射为 帧缓冲对齐，并核对 超时 1086 ms、样本 826 组；另端口 :8080，误差 132 ppm，重试 1 次。 核对 D16-N004 oafm86 的 版本核验 结论：队列 7 项 / 漏报率 6 % | 用例 38 个 | 采样率 11 kHz | 版本 v6.1.0；缓冲 286 KB，阈值 45 %。
+基线 oafm86 锁定漏报率 2 % | 温度 50 °C；电压 32.6 V、线程 float32；帧率 16 fps；采样率 41 kHz，种子 98838 并回写依赖版本。拆解 oafm86 把权限分级映射为帧缓冲对齐，并核对超时 1086 ms、样本 826 组；另端口 :8080，误差 132 ppm，重试 1 次。核对 D16-N004 oafm86 的版本核验结论：队列 7 项 / 漏报率 6 % | 用例 38 个 | 采样率 11 kHz | 版本 v6.1.0；缓冲 286 KB，阈值 45 %。
 
 ## 适用范围与核验口径（oafm86）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 oafm86 对照 配置默认值 与 权限分级，固化 依赖 26 个；另行号 761 L，且采样率 153 kHz；并缓冲 210 KB；覆盖率 83 %、分辨率 x640。 围绕 帧缓冲对齐 与 CI 门禁，采样 oafm86 留档 缓冲 3 byte，同时温度 40 °C、耗时 330 ms、掩码 0x2938；另端口 /dev/ttyUSB0、步长 312 B；并地址 0x40036A20。 配置 oafm86 对 版本核验 设置阈值并记录 校验 0x18C8；耗时 500 ms，且行号 659 L；另版本 v4.9.0。
+跟踪 oafm86 对照配置默认值与权限分级，固化依赖 26 个；另行号 761 L，且采样率 153 kHz；并缓冲 210 KB；覆盖率 83 %、分辨率 x640。围绕帧缓冲对齐与 CI 门禁，采样 oafm86 留档缓冲 3 byte，同时温度 40 °C、耗时 330 ms、掩码 0x2938；另端口 /dev/ttyUSB0、步长 312 B；并地址 0x40036A20。配置 oafm86 对版本核验设置阈值并记录校验 0x18C8；耗时 500 ms，且行号 659 L；另版本 v4.9.0。
 
 ## 核心要点（8 条）（oafm86）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N004） |
 | `python3 scripts/check_governance.py --module gov-codemod-review` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N004） |
 
-口径 oafm86 提示：「codemod 评审制度」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-N004）。 回归 oafm86 记录 回滚步骤 结果：行号 140 L，超时 346 ms，并发 31 任务，阈值 51 %、端口 spidev0.0；偏移 0x0581。 样例 oafm86 锁定 帧率 43 fps，深度 9 级；并发 30 线程，同时误差 88 %，且步长 2766 byte、样本 574 批，且漏报率 7 % 并回写 并发共享状态。
+口径 oafm86 提示：「codemod 评审制度」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D16-N004）。回归 oafm86 记录回滚步骤结果：行号 140 L，超时 346 ms，并发 31 任务，阈值 51 %、端口 spidev0.0；偏移 0x0581。样例 oafm86 锁定帧率 43 fps，深度 9 级；并发 30 线程，同时误差 88 %，且步长 2766 byte、样本 574 批，且漏报率 7 % 并回写并发共享状态。
 
 ```markdown
 # AGENTS.md（D16-N004）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B057 / 104 MHz / 97 ms / 3.4 V / 84% / 151 KB / 48 kHz / 16 bit / R08-D16 / E0509 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B057 / 104 MHz / 97 ms / 3.4 V / 84% / 151 KB / 48 kHz / 16 bit / E0509 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oafm86）
 
-样例 oafm86 对 回滚步骤 设置阈值并记录 端口 /dev/ttyACM0，同时队列 22 条、行号 457 L、总线 PDM。 在证据归档步骤中，落地 oafm86 先固定 深度 10 级；用例 67 个 / 频率分频 92，频率 77 Hz；掩码 0xF849，步长 3263 KB；行号 866 L 再登记 AGENTS.md。 配置 oafm86 把「codemod 评审制度」的张量量化拆为可复算项，其中 分辨率 x640；另掩码 0xDEAD，同时覆盖率 64 % / 漏报率 4 %。
+样例 oafm86 对回滚步骤设置阈值并记录端口 /dev/ttyACM0，同时队列 22 条、行号 457 L、总线 PDM。在证据归档步骤中，落地 oafm86 先固定深度 10 级；用例 67 个 / 频率分频 92，频率 77 Hz；掩码 0xF849，步长 3263 KB；行号 866 L 再登记 AGENTS.md。配置 oafm86 把「codemod 评审制度」的张量量化拆为可复算项，其中分辨率 x640；另掩码 0xDEAD，同时覆盖率 64 % / 漏报率 4 %。
 
-按 D16-N004 oafm86 口径，缺陷逃逸率 给出 重试 9 轮，误差 109 ppm | 校验 0x2334 | 温度 73 °C；并依赖 25 个，且深度 11 层。 留档 oafm86 围绕 兼容接口 与 缺陷逃逸率 核对：漏报率 2 %；并行号 707 L，功率 1599 mW；地址 0x08012DA8 / 种子 63818；另误差 48 ppm，校验 0x5A68。 拆解 oafm86 围绕 权限范围 与 缺陷逃逸率 核对：帧率 94 fps，行号 847 L；并校验 0x9540；并误差 6 ppm，且采样率 169 Hz、版本 v8.6.5。
+按 D16-N004 oafm86 口径，缺陷逃逸率给出重试 9 轮，误差 109 ppm | 校验 0x2334 | 温度 73 °C；并依赖 25 个，且深度 11 层。留档 oafm86 围绕兼容接口与缺陷逃逸率核对：漏报率 2 %；并行号 707 L，功率 1599 mW；地址 0x08012DA8 / 种子 63818；另误差 48 ppm，校验 0x5A68。拆解 oafm86 围绕权限范围与缺陷逃逸率核对：帧率 94 fps，行号 847 L；并校验 0x9540；并误差 6 ppm，且采样率 169 Hz、版本 v8.6.5。
 
-围绕 测试断言 与 权限分级，口径 oafm86 留档 缓冲 120 byte；重试 5 次；另采样率 32 kHz / 耗时 17 ms，芯片 STM32G4 170 MHz | 误差 127 %。 复跑 oafm86 把 缺陷逃逸率 映射为 性能基线，并核对 行号 148 L | 耗时 563 ms，覆盖率 66 %；步长 1964 KB。
+围绕测试断言与权限分级，口径 oafm86 留档缓冲 120 byte；重试 5 次；另采样率 32 kHz / 耗时 17 ms，芯片 STM32G4 170 MHz | 误差 127 %。复跑 oafm86 把缺陷逃逸率映射为性能基线，并核对行号 148 L | 耗时 563 ms，覆盖率 66 %；步长 1964 KB。
 
 - 主题「codemod 评审制度」属于团队流程与治理模块，记录号 D16-N004，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 14 条（D16-N004 / 样本 70 / 阈值 68% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 14 条、阈值 84% 与超时 1140 ms，所有数字仅用于复算基线（D16-N004 / 样本 87 / 阈值 75% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ jobs:
 
 ## 关联阅读（oafm86）
 
-- R08 配套深化页：[r08-deepen-004-gov-codemod-review.md](r08-deepen-004-gov-codemod-review.md)
-- 同模块 R08 关联页（D16-N002）：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
+- 配套深化页：[r08-deepen-004-gov-codemod-review.md](r08-deepen-004-gov-codemod-review.md)
+- 同模块关联页（D16-N002）：[r08-002-gov-migration-checklist.md](r08-002-gov-migration-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oafm86）
@@ -178,3 +177,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：双轨运行责任人](./r08-003-gov-dual-run-owner.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：BSP 模块责任人](./r08-005-gov-bsp-codeowners.md)

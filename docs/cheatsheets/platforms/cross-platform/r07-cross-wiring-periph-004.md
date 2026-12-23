@@ -1,6 +1,6 @@
 ---
-title: "跨平台模块接线｜ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器（ESP32-S3 ↔ RK3568 · R07-004）"
-description: "ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "跨平台模块接线｜ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器（ESP32-S3 ↔ RK3568）"
+description: "ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、双平台对照表与存储差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-wiring"
   - "topic/flash"
   - "flash"
-  - "round/r07"
   - "eeprom"
   - "ota"
   - "partition"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-wiring"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ RK3568 (RK3568（Rock 3A / 泰山派）) / R07 跨平台"
+applies_to: "ESP32-S3 (ESP32-S3-WROOM-1 N16R8) ↔ RK3568 (RK3568（Rock 3A / 泰山派）) / 跨平台"
 sources:
   - "Espressif ESP32-S3 Technical Reference Manual v1.7（SPI Flash/SPI 控制器/eFuse）"
   - "Rockchip RK3568 TRM 与 Rock 3A/泰山派硬件文档"
@@ -28,64 +26,64 @@ sources:
   - "Rockchip Linux SDK / U-Boot / rkdeveloptool / upgrade_tool 文档（2026-12 核验）"
 ---
 
-# 跨平台模块接线｜ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器（ESP32-S3 ↔ RK3568 · R07-004）
+# 跨平台模块接线｜ESP32-S3 ↔ RK3568 外设/寄存器速查表：写保护与状态寄存器（ESP32-S3 ↔ RK3568）
 
-> **适用型号/版本**：ESP32-S3 ↔ RK3568（代表：ESP32-S3 ↔ RK3568）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-004 ｜ **本页**：R07-004-cross-wiring-peripheral-flash
+> **适用型号/版本**：ESP32-S3 ↔ RK3568（代表：ESP32-S3 ↔ RK3568）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32-S3 ↔ RK3568（本页 R07-004-cross-wiring-peripheral-flash）
-- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / ARM64 RK3568 四核 Cortex-A55 2.0 GHz（本页 R07-004-cross-wiring-peripheral-flash）
-- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 1–8 GB LPDDR4/4X；ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x（本页 R07-004-cross-wiring-peripheral-flash）
-- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / Rockchip RK3568 TRM / 板级 Device Tree（2026-12 核验）（本页 R07-004-cross-wiring-peripheral-flash）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：写保护与状态寄存器（本页 R07-004-cross-wiring-peripheral-flash）
-- 能力口径 A：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页（本页 R07-004-cross-wiring-peripheral-flash）
-- 能力口径 B：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；MTD/块设备由 Linux 驱动枚举（本页 R07-004-cross-wiring-peripheral-flash）
-- 表型/平台组：外设/寄存器（cross-platform / cross-wiring）（本页 R07-004-cross-wiring-peripheral-flash）
-- 核验日期：2026-12-17（本页 R07-004-cross-wiring-peripheral-flash）
-- 本页编号：R07-004-cross-wiring-peripheral-flash
+- 适用型号：ESP32-S3 ↔ RK3568（本页）
+- 芯片/内核：Xtensa LX7 双核 240 MHz + AI 向量指令 / ARM64 RK3568 四核 Cortex-A55 2.0 GHz（本页）
+- 存储与 SDK：512 KB SRAM；模组典型 8/16 MB Flash，N16R8 含 8 MB Octal PSRAM / 1–8 GB LPDDR4/4X；ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x（本页）
+- 文档版本：ESP32-S3 Technical Reference Manual v1.7 / ESP32-S3 Series Datasheet v1.9 / Rockchip RK3568 TRM / 板级 Device Tree（2026-12 核验）（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 Flash 读写与擦除：写保护与状态寄存器（本页）
+- 能力口径 A：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页（本页）
+- 能力口径 B：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；MTD/块设备由 Linux 驱动枚举（本页）
+- 表型/平台组：外设/寄存器（cross-platform / cross-wiring）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「写保护与状态寄存器」，本篇对照 ESP32-S3 与 RK3568 的 Flash 读写与擦除 差异：ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM），RK3568 侧重 MTD/块设备由 Linux 驱动枚举；首先锁定焦点 SPI_MEM_SRAM_CMD 与 SPI NOR 控制器（spi-nor/MTD）（本篇 R07-004-cross-wiring-peripheral-flash）。
-2. ESP32-S3（ESP32-S3 ↔ RK3568）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 的 Flash 画像：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本表 R07-004-cross-wiring-peripheral-flash）。
-3. Flash 读写对照：ESP32-S3 采用 esp_flash_write() 并关注 ESP_ERR_FLASH_OP_FAIL；RK3568 采用 flashrom -p linux_spi:dev=/dev/spidev0.0 并关注 mmc0: Timeout waiting for hardware interrupt；对照两侧寄存器与状态位回读（本表 R07-004-cross-wiring-peripheral-flash）。
-4. EEPROM/设定存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准；RK3568 为 无片内 EEPROM；复核写入周期、掉电双备份与 CRC 校验（本篇 R07-004-cross-wiring-peripheral-flash） 复现向量：偏移 0x0B4000，长度 0x2000，标签 023D2C。（本页 R07-004-cross-wiring-peripheral-flash）。
-5. OTA/升级对照：ESP32-S3 为 双 OTA 槽 ota_0/ota_1 + otadata；RK3568 为 A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志；迁移时保留回滚槽并复验校验和与启动标志（本表 R07-004-cross-wiring-peripheral-flash）。
-6. 分区表/布局对照：ESP32-S3 为 分区表 0x8000，bootloader 0x0（S3 从 0 开始）；RK3568 为 GPT 或 Rockchip parameter.txt（CMDLINE mtdparts）：uboot、trust、misc、boot、recovery、rootfs A/B、userdata；逐项对齐偏移、标签与镜像大小（本表 R07-004-cross-wiring-peripheral-flash）。
-7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；RK3568 为 ext4 root（A/B 可读写数据分区）、FAT32 boot 分区、NAND 用 UBI/UBIFS；挂载点、块大小与掉电一致性测试需重跑（本表 R07-004-cross-wiring-peripheral-flash） 复现向量：校验 CRC16 0x8715，模式字 0x3E68AA8B。（本页 R07-004-cross-wiring-peripheral-flash）。
-8. 寄存器与状态回读：ESP32-S3 首先查 SPI_MEM_CTRL，RK3568 首先查 eMMC/SD 控制器（sdhci）；对照 esp_flash_erase_region() 与 mtdinfo -a /dev/mtd0 的返回值（本表 R07-004-cross-wiring-peripheral-flash） 复现向量：配置地址 0x480E，重试 1 次。（本页 R07-004-cross-wiring-peripheral-flash）。
-9. 可复现命令对照：ESP32-S3 执行 `esptool.py --chip esp32s3 flash_id`；RK3568 执行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINT`；留存两侧输出与版本号（本表 R07-004-cross-wiring-peripheral-flash）。
-10. 错误码对照：ESP32-S3 关注 ESP_ERR_FLASH_OP_TIMEOUT；RK3568 关注 spi-nor: JEDEC ID read failed；优先断电测电平/接线，再按日志或寄存器定位（本表 R07-004-cross-wiring-peripheral-flash） 复现向量：超时 1005 ms，块大小 1024 B，标签 023D2C。（本页 R07-004-cross-wiring-peripheral-flash）。
-11. 接线与引脚对照：ESP32-S3 比对 GPIO0/GPIO3/GPIO45/GPIO46（strapping，上电电平需注意）；RK3568 比对 microSD 卡槽（SDMMC）；注意电平、上拉与共地差异（本篇 R07-004-cross-wiring-peripheral-flash）。
-12. 验收：在 RK3568 侧按「写保护与状态寄存器」完成 Flash/EEPROM/OTA/分区表/文件系统 最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本篇 R07-004-cross-wiring-peripheral-flash）。
+1. 围绕「写保护与状态寄存器」，本篇对照 ESP32-S3 与 RK3568 的 Flash 读写与擦除差异：ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM），RK3568 侧重 MTD/块设备由 Linux 驱动枚举；首先锁定焦点 SPI_MEM_SRAM_CMD 与 SPI NOR 控制器（spi-nor/MTD）（本篇）。
+2. ESP32-S3（ESP32-S3 ↔ RK3568）的 Flash 画像：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 的 Flash 画像：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；两侧页扇区、擦除命令与写保护策略不可直接照搬（本表）。
+3. Flash 读写对照：ESP32-S3 采用 esp_flash_write 并关注 ESP_ERR_FLASH_OP_FAIL；RK3568 采用 flashrom -p linux_spi:dev=/dev/spidev0.0 并关注 mmc0: Timeout waiting for hardware interrupt；对照两侧寄存器与状态位回读（本表）。
+4. EEPROM/设定存储对照：ESP32-S3 为 NVS 键值分区（默认 0x9000 起）存设定、Wi-Fi 与校准；RK3568 为无片内 EEPROM；复核写入周期、掉电双备份与 CRC 校验（本篇） 复现向量：偏移 0x0B4000，长度 0x2000，标签 023D2C。（本页）。
+5. OTA/升级对照：ESP32-S3 为双 OTA 槽 ota_0/ota_1 + otadata；RK3568 为 A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志；迁移时保留回滚槽并复验校验和与启动标志（本表）。
+6. 分区表/布局对照：ESP32-S3 为分区表 0x8000，bootloader 0x0（S3 从 0 开始）；RK3568 为 GPT 或 Rockchip parameter.txt（CMDLINE mtdparts）：uboot、trust、misc、boot、recovery、rootfs A/B、userdata；逐项对齐偏移、标签与镜像大小（本表）。
+7. 文件系统对照：ESP32-S3 为 LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；RK3568 为 ext4 root（A/B 可读写数据分区）、FAT32 boot 分区、NAND 用 UBI/UBIFS；挂载点、块大小与掉电一致性测试需重跑（本表） 复现向量：校验 CRC16 0x8715，模式字 0x3E68AA8B。（本页）。
+8. 寄存器与状态回读：ESP32-S3 首先查 SPI_MEM_CTRL，RK3568 首先查 eMMC/SD 控制器（sdhci）；对照 esp_flash_erase_region 与 mtdinfo -a /dev/mtd0 的返回值（本表） 复现向量：配置地址 0x480E，重试 1 次。（本页）。
+9. 可复现命令对照：ESP32-S3 执行 `esptool.py --chip esp32s3 flash_id`；RK3568 执行 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINT`；留存两侧输出与版本号（本表）。
+10. 错误码对照：ESP32-S3 关注 ESP_ERR_FLASH_OP_TIMEOUT；RK3568 关注 spi-nor: JEDEC ID read failed；优先断电测电平/接线，再按日志或寄存器定位（本表） 复现向量：超时 1005 ms，块大小 1024 B，标签 023D2C。（本页）。
+11. 接线与引脚对照：ESP32-S3 比对 GPIO0/GPIO3/GPIO45/GPIO46（strapping，上电电平需注意）；RK3568 比对 microSD 卡槽（SDMMC）；注意电平、上拉与共地差异（本篇）。
+12. 验收：在 RK3568 侧按「写保护与状态寄存器」完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，并与 ESP32-S3 实测对比，记下 ESP32-S3 Technical Reference Manual v1.7 版本与波形/日志（本篇）。
 
 ## 对照表
 
 | 对照维度 | ESP32-S3 做法/事实 | RK3568 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| Flash/非易失控制器寄存器 | ESP32-S3：SPI_MEM_SRAM_CMD | RK3568：SPI NOR 控制器（spi-nor/MTD） | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
-| EEPROM/NVS 配置寄存器 | ESP32-S3：SPI_MEM_CTRL | RK3568：eMMC/SD 控制器（sdhci） | ESP32-S3 侧重 支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；RK3568 侧重 MTD/块设备由 Linux 驱动枚举；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
-| OTA/启动槽寄存器 | ESP32-S3：SPI_MEM_SRAM_CLK | RK3568：MTD 分区表 /proc/mtd | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
-| 分区/地址布局寄存器 | ESP32-S3：EFUSE_BLK0_RDATA3_REG | RK3568：dmesg mmc/spi 日志 | ESP32-S3 侧重 支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；RK3568 侧重 MTD/块设备由 Linux 驱动枚举；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
-| 文件系统/缓存配置 | ESP32-S3：SPI_MEM_SRAM_CMD | RK3568：SPI NOR 控制器（spi-nor/MTD） | ESP32-S3 侧重 模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
+| Flash/非易失控制器寄存器 | ESP32-S3：SPI_MEM_SRAM_CMD | RK3568：SPI NOR 控制器（spi-nor/MTD） | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
+| EEPROM/NVS 配置寄存器 | ESP32-S3：SPI_MEM_CTRL | RK3568：eMMC/SD 控制器（sdhci） | ESP32-S3 侧重支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；RK3568 侧重 MTD/块设备由 Linux 驱动枚举；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
+| OTA/启动槽寄存器 | ESP32-S3：SPI_MEM_SRAM_CLK | RK3568：MTD 分区表 /proc/mtd | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
+| 分区/地址布局寄存器 | ESP32-S3：EFUSE_BLK0_RDATA3_REG | RK3568：dmesg mmc/spi 日志 | ESP32-S3 侧重支持 QSPI/Octal SPI，4 KB 扇区、256 B 页；RK3568 侧重 MTD/块设备由 Linux 驱动枚举；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
+| 文件系统/缓存配置 | ESP32-S3：SPI_MEM_SRAM_CMD | RK3568：SPI NOR 控制器（spi-nor/MTD） | ESP32-S3 侧重模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；RK3568 侧重 RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；对照两侧寄存器/命令后再在 RK3568 侧跑最小验证（写保护与状态寄存器） |
 
 ## Flash/EEPROM/OTA/分区表/文件系统差异对照
 
 | 存储主题维度 | ESP32-S3 事实 | RK3568 事实 | 差异与验证动作 |
 | --- | --- | --- | --- |
-| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | RK3568：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；MTD/块设备由 Linux 驱动枚举 | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（写保护与状态寄存器，R07-004） |
-| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | RK3568：无片内 EEPROM；配置存 U-Boot 环境变量（env 分区）或外置 I2C EEPROM；MAC/序列号可存 vendor 分区 | 核对配置存储介质、写周期与掉电双备份方案（写保护与状态寄存器，R07-004） |
-| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | RK3568：A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（写保护与状态寄存器，R07-004） |
-| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | RK3568：GPT 或 Rockchip parameter.txt（CMDLINE mtdparts）：uboot、trust、misc、boot、recovery、rootfs A/B、userdata；分区偏移与镜像匹配 | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（写保护与状态寄存器，R07-004） |
-| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | RK3568：ext4 root（A/B 可读写数据分区）、FAT32 boot 分区、NAND 用 UBI/UBIFS；fstab 用 PARTUUID/LABEL；支持只读 root + overlay | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（写保护与状态寄存器，R07-004） |
+| Flash 读写与擦除 | ESP32-S3：模组典型 8/16 MB SPI NOR（ESP32-S3-WROOM-1 N16R8 为 16 MB Flash + 8 MB Octal PSRAM）；支持 QSPI/Octal SPI，4 KB 扇区、256 B 页 | RK3568：RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型）；MTD/块设备由 Linux 驱动枚举 | 把页/扇区大小、擦除命令与写保护策略迁移到目标侧并回读验证（写保护与状态寄存器） |
+| EEPROM/FRAM/NVS 配置 | ESP32-S3：NVS 键值分区（默认 0x9000 起）存配置、Wi-Fi 与校准；eFuse 与 otadata 存启动槽/加密标志，外置 AT24C 可选 | RK3568：无片内 EEPROM；配置存 U-Boot 环境变量（env 分区）或外置 I2C EEPROM；MAC/序列号可存 vendor 分区 | 核对配置存储介质、写周期与掉电双备份方案（写保护与状态寄存器） |
+| OTA/DFU/IAP 升级 | ESP32-S3：双 OTA 槽 ota_0/ota_1 + otadata；esp_ota_* 写入、回滚与签名校验；N16R8 模组需保证 OTA 分区不超过 16 MB Flash 规划 | RK3568：A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志 | 对照升级通道、镜像校验与回滚槽位，先跑一次失败回滚（写保护与状态寄存器） |
+| 分区表与启动布局 | ESP32-S3：分区表 0x8000，bootloader 0x0（S3 从 0 开始）；NVS 0x9000/0x6000、应用 0x10000 起；Octal PSRAM 模组避免把 GPIO33–37 分配给外部存储 | RK3568：GPT 或 Rockchip parameter.txt（CMDLINE mtdparts）：uboot、trust、misc、boot、recovery、rootfs A/B、userdata；分区偏移与镜像匹配 | 重排分区偏移/标签/大小并同步链接脚本与烧录脚本（写保护与状态寄存器） |
+| 文件系统与掉电一致性 | ESP32-S3：LittleFS（esp_littlefs，推荐）/ SPIFFS / FATFS（wear_levelling）/ NVS；VFS 挂载 /littlefs、/sdcard | RK3568：ext4 root（A/B 可读写数据分区）、FAT32 boot 分区、NAND 用 UBI/UBIFS；fstab 用 PARTUUID/LABEL；支持只读 root + overlay | 确认文件系统类型、挂载点与 fsync+rename 掉电测试（写保护与状态寄存器） |
 
 ## 命令 / 代码片段
 
 ### ESP32-S3 侧片段
 
 ```c
-/* R07-004-esp32-s3-peripheral-flash | 写保护与状态寄存器 */
+/*  | 写保护与状态寄存器 */
 #include "esp_flash.h"
 void r07_flash_probe(void) {
   uint32_t size = 0;
@@ -98,10 +96,10 @@ void r07_flash_probe(void) {
 ### ESP32-S3 侧片段
 
 ```bash
-# R07-004 | ESP32-S3 | flash | 写保护与状态寄存器
+#  | ESP32-S3 | flash | 写保护与状态寄存器
 esptool.py --chip esp32s3 flash_id
 esptool.py --chip esp32s3 read_flash 0x0 0x400000 dump.bin
-echo "R07-004 verify done"
+echo " verify done"
 
 ```
 
@@ -109,7 +107,7 @@ echo "R07-004 verify done"
 
 ```bash
 #!/bin/sh
-# R07-004 | RK3568 | 写保护与状态寄存器
+#  | RK3568 | 写保护与状态寄存器
 set -eu
 lsblk -o NAME,SIZE,TYPE,MOUNTPOINT
 flashrom -p linux_spi:dev=/dev/spidev0.0 --flash-name
@@ -119,44 +117,44 @@ rkdeveloptool ld
 
 ## 使用与核验建议
 
-阅读本表后可按 ESP32-S3 ↔ RK3568 的「写保护与状态寄存器」排查清单复核 eMMC（8-bit，板载） 与 spi-nor: JEDEC ID read failed，以免把其他系列或旧版 SDK 的分区偏移、擦写粒度与升级流程套用到本表对象（本表 R07-004-cross-wiring-peripheral-flash）。 本页为跨平台对照，涉及 ESP32-S3 与 RK3568；迁移前首先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步复验；推荐首先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R07-004 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号 R07-004-cross-wiring-peripheral-flash）。
+阅读本表后可按 ESP32-S3 ↔ RK3568 的「写保护与状态寄存器」排查清单复核 eMMC（8-bit，板载） 与 spi-nor: JEDEC ID read failed，以免把其他系列或旧版 SDK 的分区偏移、擦写粒度与升级流程套用到本表对象（本表）。本页为跨平台对照，涉及 ESP32-S3 与 RK3568；迁移前首先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步复验；推荐首先按适用范围与版本复核数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- mmc0: Timeout waiting for hardware interrupt（本篇 R07-004-cross-wiring-peripheral-flash 观察项）
-- spi-nor: JEDEC ID read failed（本篇 R07-004-cross-wiring-peripheral-flash 观察项）
-- MTD 分区与设备树不匹配（本篇 R07-004-cross-wiring-peripheral-flash 观察项）
-- 电气与存储边界：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RK3568：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/片选上拉、供电去耦与电平匹配都会影响「写保护与状态寄存器」结果，超出本篇手册范围的操作不得作为量产依据（本篇 R07-004-cross-wiring-peripheral-flash）
-- 版本边界：R07-004-cross-wiring-peripheral-flash 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R07-004-cross-wiring-peripheral-flash）
+- mmc0: Timeout waiting for hardware interrupt（本篇观察项）
+- spi-nor: JEDEC ID read failed（本篇观察项）
+- MTD 分区与设备树不匹配（本篇观察项）
+- 电气与存储边界：ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RK3568：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/片选上拉、供电去耦与电平匹配都会影响「写保护与状态寄存器」结果，超出本篇手册范围的操作不得作为量产依据（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32-S3 与 RK3568；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与电平，再按 5 步验证；本页 R07-004-cross-wiring-peripheral-flash 先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
+- 本表为跨平台对照，涉及 ESP32-S3 与 RK3568；迁移前先比较两侧 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与电平，再按 5 步验证；本页先完成两侧差异核对，再按下方 5 步执行并记录验证结果。
 
 ## 从 ESP32-S3 平台迁到 RK3568 平台（5 步）
 
-- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 RK3568 的引脚/调试接口/电平/供电，建立引脚对照表，标出 eMMC（8-bit，板载） 与 spi-nor: JEDEC ID read failed 的目标接口差异（R07-004-cross-wiring-peripheral-flash）。
-- 步骤 2（存储控制器/寄存器/写保护）：把源侧 SPI NOR 控制器（spi-nor/MTD） 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证（R07-004-cross-wiring-peripheral-flash）。
-- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 flashrom -p linux_spi:dev=/dev/spidev0.0 改写为目标侧 mtdinfo -a /dev/mtd0，重写擦写/升级/挂载流程与错误恢复（R07-004-cross-wiring-peripheral-flash）。
-- 步骤 4（工具链/实测/定位）：按目标侧 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINT` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复（R07-004-cross-wiring-peripheral-flash）。
-- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 RK3568 版本、实测数据与遗留差异（R07-004-cross-wiring-peripheral-flash）。
+- 步骤 1（引脚/调试/电平/供电）：核对 ESP32-S3 与 RK3568 的引脚/调试接口/电平/供电，建立引脚对照表，标出 eMMC（8-bit，板载） 与 spi-nor: JEDEC ID read failed 的目标接口差异。
+- 步骤 2（存储控制器/寄存器/写保护）：把源侧 SPI NOR 控制器（spi-nor/MTD） 改写为目标侧对应寄存器，重排页/扇区参数、分区偏移与写保护，并回读验证。
+- 步骤 3（Flash/EEPROM/OTA API 与命令）：把源侧 flashrom -p linux_spi:dev=/dev/spidev0.0 改写为目标侧 mtdinfo -a /dev/mtd0，重写擦写/升级/挂载流程与错误恢复。
+- 步骤 4（工具链/实测/定位）：按目标侧 `lsblk -o NAME,SIZE,TYPE,MOUNTPOINT` 构建/烧录/挂载，用串口日志/逻辑分析仪/示波器验证擦写、升级与掉电恢复。
+- 步骤 5（回归验收）：依次验证 Flash 擦写校验、EEPROM 配置回读、OTA 失败回滚、分区边界与文件系统掉电一致性，记录 RK3568 版本、实测数据与遗留差异。
 
-## R07 存储实作任务单（R07-004）
+## 存储实作任务单
 
-- 任务 A（ESP32-S3 ↔ RK3568）：围绕「写保护与状态寄存器」在 eMMC（8-bit，板载） 上搭建最小复验，留存 `cat /proc/mtd` 的输出，并回读 `dmesg mmc/spi 日志`（R07-004-cross-wiring-peripheral-flash）。
-- 任务 B：以 spi-nor: JEDEC ID read failed 作交叉核对，对照 `SPI NOR 控制器（spi-nor/MTD）` 与 `SPI NOR（FSPI，Boot 可选）` 核对电平/上拉/页扇区参数/写保护状态，记下 R07-004 实测数据与日志（R07-004-cross-wiring-peripheral-flash）。
-- 任务 C：构造「MTD 分区与设备树不匹配」边界场景，按本表定位步骤排查并用 `flashrom -p linux_spi:dev=/dev/spidev0.0 --flash-name` 复验，保留修改前后寄存器/日志/波形截图（R07-004-cross-wiring-peripheral-flash）。
-- 验收记下：型号 ESP32-S3 ↔ RK3568｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：Flash 读写与擦除（交叉五类存储主题）｜R07-004｜本篇 R07-004-cross-wiring-peripheral-flash｜核验人/日期：______。
+- 任务 A（ESP32-S3 ↔ RK3568）：围绕「写保护与状态寄存器」在 eMMC（8-bit，板载） 上搭建最小复验，留存 `cat /proc/mtd` 的输出，并回读 `dmesg mmc/spi 日志`。
+- 任务 B：以 spi-nor: JEDEC ID read failed 作交叉核对，对照 `SPI NOR 控制器（spi-nor/MTD）` 与 `SPI NOR（FSPI，Boot 可选）` 核对电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「MTD 分区与设备树不匹配」边界场景，按本表定位步骤排查并用 `flashrom -p linux_spi:dev=/dev/spidev0.0 --flash-name` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记下：型号 ESP32-S3 ↔ RK3568｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜主题：Flash 读写与擦除（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-004 复核命令单 | ESP32-S3 ↔ RK3568 | ESP32-S3 ↔ RK3568
+#  复核命令单 | ESP32-S3 ↔ RK3568 | ESP32-S3 ↔ RK3568
 # 主题: 写保护与状态寄存器 | 域: Flash 读写与擦除 | 焦点: eMMC（8-bit，板载）
 # 复现向量: off=0x0B4000 len=0x2000 crc=0x8715 tag=023D2C
 dmesg -T --level=err,warn
 cat /proc/mtd
 lsblk -o NAME,SIZE,TYPE,MOUNTPOINT
 flashrom -p linux_spi:dev=/dev/spidev0.0 --flash-name
-echo 'verify R07-004 023D2C done'
+echo 'verify  023D2C done'
 ```
 
 ## 存储核对卡与快照
@@ -164,23 +162,23 @@ echo 'verify R07-004 023D2C done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | ESP32-S3 ↔ RK3568 | 按 ESP32-S3 Technical Reference Manual v1.7 核对 |
-| 主题焦点 | Flash 读写与擦除：写保护与状态寄存器 | 页编号 R07-004-cross-wiring-peripheral-flash |
+| 主题焦点 | Flash 读写与擦除：写保护与状态寄存器 | 页编号 |
 | 关键寄存器/接口 | SPI NOR 控制器（spi-nor/MTD） | 读回 eMMC/SD 控制器（sdhci） |
 | 关键 API/命令 | flashrom -p linux_spi:dev=/dev/spidev0.0 | 对应命令 lsblk -o NAME,SIZE,TYPE,MOUNTPOINT |
 | 错误码/边界 | mmc0: Timeout waiting for hardware interrupt | 复核 spi-nor: JEDEC ID read failed |
-| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17（R07-004-cross-wiring-peripheral-flash） |
+| 来源版本 | ESP-IDF v5.5.x | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型） | R07-004 快照 1｜R07-004-cross-wiring-peripheral-flash |
-| EEPROM/NVS 配置存储 | 配置存 U-Boot 环境变量（env 分区）或外置 I2C EEPROM | R07-004 快照 2｜R07-004-cross-wiring-peripheral-flash |
-| OTA/DFU/IAP 固件升级 | A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志 | R07-004 快照 3｜R07-004-cross-wiring-peripheral-flash |
-| 分区表与启动布局 | 分区偏移与镜像匹配 | R07-004 快照 4｜R07-004-cross-wiring-peripheral-flash |
-| 文件系统与掉电一致性 | fstab 用 PARTUUID/LABEL | R07-004 快照 5｜R07-004-cross-wiring-peripheral-flash |
+| Flash 读写与擦除 | RK3568：eMMC + microSD + SPI NOR/NAND（Boot 介质按板型），支持 NVMe（按板型） | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 配置存 U-Boot 环境变量（env 分区）或外置 I2C EEPROM | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | A/B rootfs（RAUC/SWUpdate/U-Boot altbootcmd）+ update.img 整包烧录（rkdeveloptool/upgrade_tool）+ 回滚标志 | 快照 3｜ |
+| 分区表与启动布局 | 分区偏移与镜像匹配 | 快照 4｜ |
+| 文件系统与掉电一致性 | fstab 用 PARTUUID/LABEL | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x0B4000 / 0x2000 | 扇区对齐 0x1000（R07-004-cross-wiring-peripheral-flash） | 复现标签 023D2C-A |
+| Flash 偏移/长度 | 0x0B4000 / 0x2000 | 扇区对齐 0x1000 | 复现标签 023D2C-A |
 | Flash 校验向量 | CRC16 0x8715 | 模式字 0x3E68AA8B | 复现标签 023D2C-B |
 | EEPROM/配置地址 | 0x480E | 写周期/重试 5 ms | 复现标签 023D2C-C |
 | OTA/槽位参数 | 重试上限 1 次 | 超时 1005 ms | 复现标签 023D2C-D |
@@ -188,11 +186,11 @@ echo 'verify R07-004 023D2C done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 38a91ada12c9abe87455b7e02e82c072681444f8766fa3d6e1f23eb1593c68df | 校验 R07-004-cross-wiring-peripheral-flash 的页面指纹与 R07-004 记录 |
-| 向量指纹 | 17a8d55f62e49f12fc1372bd5114faf526bdf837735fcc25f3b33e4fb1d24cee | 校验 R07-004-cross-wiring-peripheral-flash 的向量指纹与 R07-004 记录 |
-| 参数指纹 | ea44d93ac195d1ece74cd73a18075b060c0d96cb494636a59c361c6294a58c76 | 校验 R07-004-cross-wiring-peripheral-flash 的参数指纹与 R07-004 记录 |
-| 命令指纹 | d986e5e9ea60a66b8e60c7f6664ccac7935769d1b5030c9660c51297d59598fa | 校验 R07-004-cross-wiring-peripheral-flash 的命令指纹与 R07-004 记录 |
-| 来源指纹 | 46ba7cd287ef360c2f5263fb58268dd24805450c941617b4d82e6b57f623fcdc | 校验 R07-004-cross-wiring-peripheral-flash 的来源指纹与 R07-004 记录 |
+| 页面指纹 | 38a91ada12c9abe87455b7e02e82c072681444f8766fa3d6e1f23eb1593c68df | 校验的页面指纹与记录 |
+| 向量指纹 | 17a8d55f62e49f12fc1372bd5114faf526bdf837735fcc25f3b33e4fb1d24cee | 校验的向量指纹与记录 |
+| 参数指纹 | ea44d93ac195d1ece74cd73a18075b060c0d96cb494636a59c361c6294a58c76 | 校验的参数指纹与记录 |
+| 命令指纹 | d986e5e9ea60a66b8e60c7f6664ccac7935769d1b5030c9660c51297d59598fa | 校验的命令指纹与记录 |
+| 来源指纹 | 46ba7cd287ef360c2f5263fb58268dd24805450c941617b4d82e6b57f623fcdc | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -201,7 +199,7 @@ echo 'verify R07-004 023D2C done'
 - ESP-IDF v5.5.x Programming Guide：Partition Tables / Over-the-Air Updates / NVS / SPIFFS & LittleFS / SPI Flash
 - Rockchip Linux SDK / U-Boot / rkdeveloptool / upgrade_tool 文档（2026-12 核验）
 
-- 口径说明（R07-004-cross-wiring-peripheral-flash）：适用 ESP32-S3 ↔ RK3568，主题「写保护与状态寄存器」，域 Flash 读写与擦除 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S3 ↔ RK3568，主题「写保护与状态寄存器」，域 Flash 读写与擦除与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -210,5 +208,9 @@ echo 'verify R07-004 023D2C done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-005（同系列同表型）](./r07-cross-wiring-periph-005.md)
-- [上一轮同类速查表 R06](./r06-cross-wiring-periph-004.md)
+- [相关速查表：（同系列同表型）](./r07-cross-wiring-periph-005.md)
+- [上一轮同类速查表](./r06-cross-wiring-periph-004.md)
+
+---
+
+**上一篇**：[跨平台模块接线｜ESP32-S3 ↔ 树莓派 5 外设/寄存器速查表：根文件系统与只读分区（ES](./r07-cross-wiring-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台模块接线｜ESP32-S3 ↔ 全志 H3 外设/寄存器速查表：I2C 地址偏移与 A2](./r07-cross-wiring-periph-005.md)

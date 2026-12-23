@@ -1,6 +1,6 @@
 ---
-title: "STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）（STM32H533RET6 · R04-005）"
-description: "STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）；适用 STM32H533RET6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）（STM32H533RET6）"
+description: "STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）；适用 STM32H533RET6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,12 +8,10 @@ tags:
   - "series/stm32-h5"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-h5"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H533RET6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -24,9 +22,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）（STM32H533RET6 · R04-005）
+# STM32H5 引脚映射速查表：PWM 调光与限流（引脚与电气）（STM32H533RET6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H533RET6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-005 ｜ **本页**：R04-005-stm32-h5-pinout-pwm
+> **适用型号/版本**：STM32H5（代表：STM32H533RET6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,19 +35,19 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 PWM/定时输出：TIM1/TIM8 高级互补 PWM、TIM2/TIM3/TIM4/TIM15/TIM17 通用 PWM
 - 表型/平台组：引脚映射（stm32 / stm32-h5）
 - 核验日期：2026-12-16
-- 本表编号：R04-005-stm32-h5-pinout-pwm
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 调光与限流（引脚与电气）**：STM32H5（适用 STM32H533RET6）以 STM32CubeH5 v1.4.x 为工具链，本篇聚焦「PWM 调光与限流（引脚与电气）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-005-stm32-h5-pinout-pwm。
-2. **PWM/定时输出 实例与引脚总览**：TIM1/TIM8 高级互补 PWM、TIM2/TIM3/TIM4/TIM15/TIM17 通用 PWM；焦点资源 PB13–PB15（TIM1_CH1N–3N），备用/交叉资源 PA6/PA7（TIM3_CH1/2）。先按 ST RM0481 STM32H563/562/503 Reference Manual 查明封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜PWM 调光与限流（引脚与电气）**：STM32H5（适用 STM32H533RET6）以 STM32CubeH5 v1.4.x 为工具链，本篇聚焦「PWM 调光与限流（引脚与电气）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **PWM/定时输出实例与引脚总览**：TIM1/TIM8 高级互补 PWM、TIM2/TIM3/TIM4/TIM15/TIM17 通用 PWM；焦点资源 PB13–PB15（TIM1_CH1N–3N），备用/交叉资源 PA6/PA7（TIM3_CH1/2）。先按 ST RM0481 STM32H563/562/503 Reference Manual 查明封装与引脚复用编号，再改原理图或板级连线。
 3. **PWM 调光与限流（引脚与电气）｜信号分组与方向**：PA0–PA3（TIM2_CH1–4）；PA6/PA7（TIM3_CH1/2）。比对每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **PWM 调光与限流（引脚与电气）｜电平、量程与去耦**：PWM 频率 = TIMxCLK / ((PSC+1)(ARR+1))；3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **PWM 调光与限流（引脚与电气）｜时钟与引脚复用约束**：写代码前先锁定 PB13–PB15（TIM1_CH1N–3N） 的外设时钟源与复用选择；TIM1_CCMR1 与 TIM1_BDTR 决定分频/模式；TIM1/TIM8 高级互补 PWM、TIM2/TIM3/TIM4/TIM15/TIM17 通用 PWM。
 6. **PWM 调光与限流（引脚与电气）｜启动、调试与下载避让**：PH0/PH1（HSE 晶振部分封装）、NRST/BOOT0 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg。
 7. **PWM 调光与限流（引脚与电气）｜五类主题交叉比对**：同页还需比对 ADC/模拟采样：ADC1/ADC2（12 位 SAR，按型号/封装通道数不同）与 DAC/OPAMP（按具体型号）；电源/低功耗：STM32H5 电源域：3.3V 主电源、VDDA/VREF+ 模拟电源、备份域 VBAT 与低功耗模式；电机/执行器：STM32H5 电机/执行器驱动：高级/通用定时器 PWM、死区刹车、编码器与 ADC 电流采样；电池/充电管理：STM32H5 电池供电与充电管理：ADC 分压采样、PVD 欠压保护、充电/保护板接口；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **PWM 调光与限流（引脚与电气）｜典型模块引脚选择**：超声波 HC-SR04（PB0/PB1 分压）、TrustZone 安全按键（GPIO_SECCFGR 保护） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **PWM 调光与限流（引脚与电气）｜中断/DMA/触发引脚限制**：__HAL_TIM_SET_COMPARE() 与 TIM2_CCMR1 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
+9. **PWM 调光与限流（引脚与电气）｜中断/DMA/触发引脚限制**：__HAL_TIM_SET_COMPARE 与 TIM2_CCMR1 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
 10. **PWM 调光与限流（引脚与电气）｜封装/板卡差异**：同系列不同封装或板卡（STM32H533RET6 等）排针引出不同；以板级原理图和 ST RM0481 STM32H563/562/503 Reference Manual 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **PWM 调光与限流（引脚与电气）｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—量程/去耦—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **PWM 调光与限流（引脚与电气）｜来源与核验边界**：核验日期 2026-12-16；依据 ST RM0481 STM32H563xx/562xx/503xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32H5 系列 Datasheet Pin Definitions 与 Alternate function 表；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H5 HAL TIM1 · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · R04-005
+/* STM32Cube STM32H5 HAL TIM1 · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · 
  * 主题: PWM 调光与限流（引脚与电气） | 适用: STM32H533RET6 | 高级定时器互补 PWM 需置 MOE */
 #include "stm32h5xx_hal.h"
 TIM_HandleTypeDef htim1;
@@ -87,80 +85,80 @@ void r04_pwm_start(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32H5（STM32H533RET6）的「PWM 调光与限流（引脚与电气）」场景，先锁定焦点资源 PB13–PB15（TIM1_CH1N–3N） 与 PA6/PA7（TIM3_CH1/2），再用对照表规划引脚、电平、寄存器与命令。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-005-stm32-h5-pinout-pwm）。
+本篇面向 STM32H5（STM32H533RET6）的「PWM 调光与限流（引脚与电气）」场景，先锁定焦点资源 PB13–PB15（TIM1_CH1N–3N） 与 PA6/PA7（TIM3_CH1/2），再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）（本篇 R04-005-stm32-h5-pinout-pwm 观察项）。
-- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本篇 R04-005-stm32-h5-pinout-pwm 观察项）。
-- 模拟引脚未设 analog 导致 ADC 读数异常（本页 R04-005-stm32-h5-pinout-pwm 观察项）。
-- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「PWM 调光与限流（引脚与电气）」结果，超出本页手册范围的操作不得作为量产依据。（本页 R04-005-stm32-h5-pinout-pwm）
-- 版本边界：R04-005-stm32-h5-pinout-pwm 以 STM32CubeH5 v1.4.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）（本篇观察项）。
+- PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解）（本篇观察项）。
+- 模拟引脚未设 analog 导致 ADC 读数异常（本页观察项）。
+- 电气边界：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「PWM 调光与限流（引脚与电气）」结果，超出本页手册范围的操作不得作为量产依据。（本页）
+- 版本边界：以 STM32CubeH5 v1.4.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-005-stm32-h5-pinout-pwm 迁移前先比对「PWM 调光与限流（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 PB13–PB15（TIM1_CH1N–3N） 与 PA6/PA7（TIM3_CH1/2）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「PWM 调光与限流（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 PB13–PB15（TIM1_CH1N–3N） 与 PA6/PA7（TIM3_CH1/2）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-005）
+## 模拟/功率实作任务单
 
 - 任务 A（STM32H533RET6）：围绕「PWM 调光与限流（引脚与电气）」在 PB13–PB15（TIM1_CH1N–3N） 上搭建最小测试，记录 `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` 的输出，并比对 `TIM1_CCMR1` 的读回值。
-- 任务 B：以 PA6/PA7（TIM3_CH1/2） 作交叉排查，对照 `TIM1_BDTR` 与 `PB13–PB15（TIM1_CH1N–3N）` 排查波形、电平与状态标志，记录 R04-005 实测数据。
+- 任务 B：以 PA6/PA7（TIM3_CH1/2） 作交叉排查，对照 `TIM1_BDTR` 与 `PB13–PB15（TIM1_CH1N–3N）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 STM32H533RET6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-005｜本页 R04-005-stm32-h5-pinout-pwm｜核验人/日期：______。
+- 验收记录：型号 STM32H533RET6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-005 复核命令单 | STM32H5 | STM32H533RET6
+#  复核命令单 | STM32H5 | STM32H533RET6
 # 主题: PWM 调光与限流（引脚与电气） | 域: PWM/定时输出 | 焦点: PB13–PB15（TIM1_CH1N–3N）
 STM32CubeMX -q project.ioc  # TIM/PWM 配置
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R04-005 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB13–PB15（TIM1_CH1N–3N）；PA6/PA7（TIM3_CH1/2） | PB13–PB15（TIM1_CH1N–3N） / PA6/PA7（TIM3_CH1/2） 复用与电平/量程核对 | R04-005-P785 |
-| 寄存器与标志 | TIM1_CCMR1 / TIM2_CCMR1 | 示例配置值 0x14；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | R04-005-R777 |
-| 时序/功率参数（示例） | PWM 示例 950 Hz；占空比 63%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-005-T535 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3396 mV；PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | 断电检查接线与极性后重试并记录波形 | R04-005-E843 |
-| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32H533RET6；保留日志/波形/寄存器读回 | R04-005-C315 |
+| 本页引脚组合 | PB13–PB15（TIM1_CH1N–3N）；PA6/PA7（TIM3_CH1/2） | PB13–PB15（TIM1_CH1N–3N） / PA6/PA7（TIM3_CH1/2） 复用与电平/量程核对 | |
+| 寄存器与标志 | TIM1_CCMR1 / TIM2_CCMR1 | 示例配置值 0x14；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 950 Hz；占空比 63%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3396 mV；PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32H533RET6；保留日志/波形/寄存器读回 | |
 
 - 本表比对顺序：PB13–PB15（TIM1_CH1N–3N） → TIM1_CCMR1 → PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） → `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-005-stm32-h5-pwm-2567；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-005-stm32-h5-pinout-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 PB13–PB15（TIM1_CH1N–3N）。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 PB13–PB15（TIM1_CH1N–3N）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM1_PSC | __HAL_TIM_SET_COMPARE() | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-005-stm32-h5-pinout-pwm-S1-0190 |
-| 快照 2（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-005-stm32-h5-pinout-pwm-S2-0666 |
-| 快照 3（PWM/定时输出） | PC6–PC9（TIM3/TIM8） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT() | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | R04-005-stm32-h5-pinout-pwm-S3-3328 |
-| 快照 4（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_BDTR | HAL_TIM_PWM_Stop() | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | R04-005-stm32-h5-pinout-pwm-S4-9368 |
-| 快照 5（PWM/定时输出） | PB13–PB15（TIM1_CH1N–3N） | TIM2_CCMR1 | HAL_TIM_PWM_Start() | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | R04-005-stm32-h5-pinout-pwm-S5-4509 |
-| 快照 6（PWM/定时输出） | PA0–PA3（TIM2_CH1–4） | TIM3_CCMR1 | HAL_TIM_PWM_Start_DMA() | 模拟引脚未设 analog 导致 ADC 读数异常 | R04-005-stm32-h5-pinout-pwm-S6-3314 |
-| 快照 7（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel() | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | R04-005-stm32-h5-pinout-pwm-S7-7021 |
-| 快照 8（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_PSC | __HAL_TIM_SET_COMPARE() | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | R04-005-stm32-h5-pinout-pwm-S8-8391 |
-| 快照 9（PWM/定时输出） | PC6–PC9（TIM3/TIM8） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD() | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | R04-005-stm32-h5-pinout-pwm-S9-4892 |
-| 快照 10（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT() | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | R04-005-stm32-h5-pinout-pwm-S10-9099 |
+| 快照 1（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM1_PSC | __HAL_TIM_SET_COMPARE | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 2（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
+| 快照 3（PWM/定时输出） | PC6–PC9（TIM3/TIM8） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT | HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清） | |
+| 快照 4（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_BDTR | HAL_TIM_PWM_Stop | PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0） | |
+| 快照 5（PWM/定时输出） | PB13–PB15（TIM1_CH1N–3N） | TIM2_CCMR1 | HAL_TIM_PWM_Start | PWM 频率偏差（PSC/ARR 按错误时钟计算或中心对齐模式误解） | |
+| 快照 6（PWM/定时输出） | PA0–PA3（TIM2_CH1–4） | TIM3_CCMR1 | HAL_TIM_PWM_Start_DMA | 模拟引脚未设 analog 导致 ADC 读数异常 | |
+| 快照 7（PWM/定时输出） | PA6/PA7（TIM3_CH1/2） | TIM1_CR1 | HAL_TIM_PWM_ConfigChannel | 电池电压测量偏差（分压电阻/采样时间/参考电压配置错） | |
+| 快照 8（PWM/定时输出） | PB6–PB9（TIM4_CH1–4） | TIM1_PSC | __HAL_TIM_SET_COMPARE | ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | |
+| 快照 9（PWM/定时输出） | PC6–PC9（TIM3/TIM8） | TIM1_ARR | __HAL_TIM_SET_AUTORELOAD | ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | |
+| 快照 10（PWM/定时输出） | PA8–PA11（TIM1_CH1–4） | TIM1_CCMR1 | HAL_TIM_Base_Start_IT | ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 1 PSC=26 ARR=4667 CCR=1379 0xAA` | PWM 频率/占空比计算模板 | R04-005-V872 |
-| V2 | `TIM/CH 2 PSC=53 ARR=928 CCR=850 0x25` | PWM 频率/占空比计算模板 | R04-005-V652 |
-| V3 | `TIM/CH 1 PSC=26 ARR=4299 CCR=578 0x60` | PWM 频率/占空比计算模板 | R04-005-V569 |
-| V4 | `TIM/CH 2 PSC=5 ARR=4327 CCR=566 0x4C` | PWM 频率/占空比计算模板 | R04-005-V000 |
-| V5 | `TIM/CH 1 PSC=33 ARR=4615 CCR=598 0x86` | PWM 频率/占空比计算模板 | R04-005-V530 |
-| V6 | `TIM/CH 1 PSC=1 ARR=2547 CCR=1382 0xA7` | PWM 频率/占空比计算模板 | R04-005-V177 |
-| V7 | `TIM/CH 1 PSC=45 ARR=1531 CCR=993 0x99` | PWM 频率/占空比计算模板 | R04-005-V339 |
-| V8 | `TIM/CH 1 PSC=53 ARR=2942 CCR=718 0xD4` | PWM 频率/占空比计算模板 | R04-005-V285 |
-| V9 | `TIM/CH 1 PSC=56 ARR=2667 CCR=972 0xF3` | PWM 频率/占空比计算模板 | R04-005-V305 |
-| V10 | `TIM/CH 4 PSC=37 ARR=1721 CCR=1024 0x15` | PWM 频率/占空比计算模板 | R04-005-V579 |
+| V1 | `TIM/CH 1 PSC=26 ARR=4667 CCR=1379 0xAA` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 2 PSC=53 ARR=928 CCR=850 0x25` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 1 PSC=26 ARR=4299 CCR=578 0x60` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 2 PSC=5 ARR=4327 CCR=566 0x4C` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 1 PSC=33 ARR=4615 CCR=598 0x86` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 1 PSC=1 ARR=2547 CCR=1382 0xA7` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 1 PSC=45 ARR=1531 CCR=993 0x99` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 1 PSC=53 ARR=2942 CCR=718 0xD4` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 1 PSC=56 ARR=2667 CCR=972 0xF3` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 4 PSC=37 ARR=1721 CCR=1024 0x15` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -169,7 +167,7 @@ echo 'verify R04-005 done'
 - ST STM32CubeH5 v1.4.x HAL/LL Drivers Documentation
 - ST STM32H5 系列 Errata（2026-12 核验）
 
-- 口径说明（R04-005-stm32-h5-pinout-pwm）：适用 STM32H533RET6，主题「PWM 调光与限流（引脚与电气）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32H533RET6，主题「PWM 调光与限流（引脚与电气）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -178,5 +176,9 @@ echo 'verify R04-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-006（同系列同表型）](./r04-stm32-h5-pinout-006.md)
-- [上一轮同类速查表 R03](./r03-stm32-h5-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r04-stm32-h5-pinout-006.md)
+- [上一轮同类速查表](./r03-stm32-h5-pinout-005.md)
+
+---
+
+**上一篇**：[STM32H5 引脚映射速查表：PWM 舵机 50Hz 控制（引脚与电气）（Nucleo-H56](./r04-stm32-h5-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 引脚映射速查表：PWM 输入捕获与编码器（引脚与电气）（STM32H563ZIT](./r04-stm32-h5-pinout-006.md)

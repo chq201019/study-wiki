@@ -1,12 +1,10 @@
 ---
 title: "深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐）"
-description: "深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "dma-align"]
+description: "深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "dma-align"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-013-d17-hal-ring-buffer.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐）
 
-核对 wcen37：电压 2.4 V；时钟 62 MHz；掩码 0xA25E；校验 0x4EA1。 配置 wcen37：电流 862 mA、频率 701 kHz、超时 234 ms、偏移 0x7C6A、电压 2.5 V、总线 GPIO；主题 深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐。 示例 wcen37：接口 CAN、校验 0xB7FE、样本 79 组、重试 6 次、温度 68 °C。
+核对 wcen37：电压 2.4 V；时钟 62 MHz；掩码 0xA25E；校验 0x4EA1。配置 wcen37：电流 862 mA、频率 701 kHz、超时 234 ms、偏移 0x7C6A、电压 2.5 V、总线 GPIO；主题深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐。示例 wcen37：接口 CAN、校验 0xB7FE、样本 79 组、重试 6 次、温度 68 °C。
 
 ## 适用范围与核验口径（pajrzf）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 wcen37：重试 3 次，时钟 123 MHz，功率 369 mW，温度 69 °C，样本 56 组。 归档 wcen37：功率 422 mW、重试 8 次、阈值 70 %、步长 11 KB。 配置 wcen37：功率 656 mW；偏移 0x2F26；掩码 0xA25E；重试 3 轮。
+对照 wcen37：重试 3 次，时钟 123 MHz，功率 369 mW，温度 69 °C，样本 56 组。归档 wcen37：功率 422 mW、重试 8 次、阈值 70 %、步长 11 KB。配置 wcen37：功率 656 mW；偏移 0x2F26；掩码 0xA25E；重试 3 轮。
 
 ## 核心要点（8 条）（pajrzf）
 
 1. 【dma-align】进入目录 /tmp/opencode/ai_r06_cases/dma-align，修复前运行 `python3 test_impl.py`：4/8 通过，rc=1，尾行 `PASS 4/8`（CAN / 56 ms / 核验日期：2026-12-17）（D17-deepen-013）
-2. 缺陷与修复：首版只计算对齐后的长度而丢弃首尾字节，长度 7 从地址 2 传输时尾部 1 字节未被搬运。 修复做法：拆分 head 字节、对齐起始地址、向下取整的 DMA 长度与 tail 字节，保证 head+dma_len+tail 等于原长度。（CAN / 63 ms / 核验日期：2026-12-17）（D17-deepen-013）
+2. 缺陷与修复：首版只计算对齐后的长度而丢弃首尾字节，长度 7 从地址 2 传输时尾部 1 字节未被搬运。修复做法：拆分 head 字节、对齐起始地址、向下取整的 DMA 长度与 tail 字节，保证 head+dma_len+tail 等于原长度。（CAN / 63 ms / 核验日期：2026-12-17）（D17-deepen-013）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（PWM / 70 ms / 核验日期：2026-12-17）（D17-deepen-013）
 4. diff 统计：+7/-2 行，hunks=1，源码 11 行、测试 25 行（DMA / 77 ms / 核验日期：2026-12-17）（D17-deepen-013）
 5. 耗时（本机墙钟）：修复前 46.56 ms、修复后 55.70 ms，合计 102.26 ms，复跑结果与记录一致（DMA / 84 ms / 核验日期：2026-12-17）（D17-deepen-013）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-013） |
 | `cd /tmp/opencode/ai_r06_cases/dma-align && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-013） |
 
-核对 wcen37：掩码 0xFBE8；校验 0xB7FE；总线 UART；偏移 0x7C6A。 跟踪 wcen37：温度 29 °C；样本 41 条；总线 ADC；接口 SPI；偏移 0xF205。 配置 wcen37：时钟 153 MHz、频率 575 kHz、接口 DMA、阈值 86 %。
+核对 wcen37：掩码 0xFBE8；校验 0xB7FE；总线 UART；偏移 0x7C6A。跟踪 wcen37：温度 29 °C；样本 41 条；总线 ADC；接口 SPI；偏移 0xF205。配置 wcen37：时钟 153 MHz、频率 575 kHz、接口 DMA、阈值 86 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -180,31 +178,35 @@ def t_negative_len():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060D1 / 64 MHz / 219 ms / 3.3 V / 84% / 273 KB / R06-D17 / E0369 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060D1 / 64 MHz / 219 ms / 3.3 V / 84% / 273 KB / E0369 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pajrzf）
 
-样例 wcen37：温度 75 °C；偏移 0x2F26；超时 380 ms；时钟 24 MHz；电流 716 mA；频率 508 kHz。 记录 wcen37：功率 537 mW、总线 CAN、接口 DMA、样本 16 份。 基线 wcen37：超时 161 ms，接口 GPIO，校验 0x10AF，偏移 0x7C6A，电压 2.1 V，时钟 206 MHz；命令 python3 test_impl.py。
+样例 wcen37：温度 75 °C；偏移 0x2F26；超时 380 ms；时钟 24 MHz；电流 716 mA；频率 508 kHz。记录 wcen37：功率 537 mW、总线 CAN、接口 DMA、样本 16 份。基线 wcen37：超时 161 ms，接口 GPIO，校验 0x10AF，偏移 0x7C6A，电压 2.1 V，时钟 206 MHz；命令 python3 test_impl.py。
 
-验收 wcen37：偏移 0x4FA5，接口 PWM，超时 385 ms，电流 242 mA，总线 ADC。 样例 wcen37：电压 2.9 V、功率 601 mW、超时 316 ms、校验 0x4EA1。 验收 wcen37：重试 8 次；频率 615 kHz；样本 115 条；偏移 0x7C6A；校验 0x769A。
+验收 wcen37：偏移 0x4FA5，接口 PWM，超时 385 ms，电流 242 mA，总线 ADC。样例 wcen37：电压 2.9 V、功率 601 mW、超时 316 ms、校验 0x4EA1。验收 wcen37：重试 8 次；频率 615 kHz；样本 115 条；偏移 0x7C6A；校验 0x769A。
 
-核对 wcen37：功率 398 mW，接口 DMA，频率 49 kHz，电流 775 mA，时钟 48 MHz，校验 0x31EF。 归档 wcen37：电流 119 mA、步长 22 KB、功率 240 mW、阈值 69 %、电压 2.4 V。 核对 wcen37：偏移 0x4FA5；温度 91 °C；电压 2.8 V；重试 3 轮；功率 219 mW。 基线 wcen37：接口 SPI，电压 1.9 V，时钟 238 MHz，电流 201 mA，超时 540 ms，校验 0x31EF。 配置 wcen37：功率 413 mW；样本 97 组；电压 3.0 V；阈值 72 %；校验 0x769A。
+核对 wcen37：功率 398 mW，接口 DMA，频率 49 kHz，电流 775 mA，时钟 48 MHz，校验 0x31EF。归档 wcen37：电流 119 mA、步长 22 KB、功率 240 mW、阈值 69 %、电压 2.4 V。核对 wcen37：偏移 0x4FA5；温度 91 °C；电压 2.8 V；重试 3 轮；功率 219 mW。基线 wcen37：接口 SPI，电压 1.9 V，时钟 238 MHz，电流 201 mA，超时 540 ms，校验 0x31EF。配置 wcen37：功率 413 mW；样本 97 组；电压 3.0 V；阈值 72 %；校验 0x769A。
 
 ## 关联阅读（pajrzf）
 
-- R06 基础页：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
-- 同模块 R06 关联页（D17-new-013）：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
+- 基础页：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
+- 同模块关联页（D17-new-013）：[r06-013-d17-hal-ring-buffer.md](r06-013-d17-hal-ring-buffer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 sqv90：样本 87 条，阈值 75%，超时 301 ms，校验 0x0E92，PWM 总线 65 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。 记录 sqv90：样本 56 条，阈值 94%，超时 410 ms，校验 0x0493，CAN 总线 80 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。 记录 sqv90：样本 46 条，阈值 72%，超时 164 ms，校验 0x05BB，GPIO 总线 56 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。 记录 sqv90：样本 65 条，阈值 82%，超时 239 ms，校验 0x05EB，UART 总线 78 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。 记录 sqv90：样本 50 条，阈值 66%，超时 91 ms，校验 0x02CF，ADC 总线 62 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。 记录 sqv90：样本 30 条，阈值 74%，超时 154 ms，校验 0x04E5，ADC 总线 88 MHz，主题 深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。
+记录 sqv90：样本 87 条，阈值 75%，超时 301 ms，校验 0x0E92，PWM 总线 65 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。记录 sqv90：样本 56 条，阈值 94%，超时 410 ms，校验 0x0493，CAN 总线 80 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。记录 sqv90：样本 46 条，阈值 72%，超时 164 ms，校验 0x05BB，GPIO 总线 56 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。记录 sqv90：样本 65 条，阈值 82%，超时 239 ms，校验 0x05EB，UART 总线 78 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。记录 sqv90：样本 50 条，阈值 66%，超时 91 ms，校验 0x02CF，ADC 总线 62 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。记录 sqv90：样本 30 条，阈值 74%，超时 154 ms，校验 0x04E5，ADC 总线 88 MHz，主题深化实测：DMA 传输首尾未对齐字节规划（嵌入式测试 / DMA 对齐），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（pajrzf）
 
-示例 wcen37：步长 64 B，超时 344 ms，掩码 0xA25E，接口 PWM，偏移 0xF205，温度 70 °C。 示例 wcen37：总线 CAN，重试 5 轮，接口 DMA，阈值 72 %，时钟 149 MHz，温度 42 °C。 示例 wcen37：温度 84 °C；阈值 61 %；时钟 188 MHz；功率 422 mW；超时 197 ms；电流 197 mA。 基线 wcen37：温度 73 °C；电压 3.2 V；样本 51 条；超时 496 ms；阈值 75 %。 提醒 wcen37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐」记录不符以官方最新页面为准。 核对 wcen37：记录 D17-deepen-013 的主题为「深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+示例 wcen37：步长 64 B，超时 344 ms，掩码 0xA25E，接口 PWM，偏移 0xF205，温度 70 °C。示例 wcen37：总线 CAN，重试 5 轮，接口 DMA，阈值 72 %，时钟 149 MHz，温度 42 °C。示例 wcen37：温度 84 °C；阈值 61 %；时钟 188 MHz；功率 422 mW；超时 197 ms；电流 197 mA。基线 wcen37：温度 73 °C；电压 3.2 V；样本 51 条；超时 496 ms；阈值 75 %。提醒 wcen37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐」记录不符以官方最新页面为准。核对 wcen37：记录 D17-deepen-013 的主题为「深化实测：DMA 传输首尾未对齐字节规划嵌入式测试 / DMA 对齐」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-012-d17-w1c-flag](./r06-deepen-012-d17-w1c-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：Flash 擦除地址对齐校验（存储/OTA）](./r07-001-d17-flash-erase-align.md)

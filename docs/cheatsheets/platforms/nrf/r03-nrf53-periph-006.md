@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器（nRF5340-DK · R03-006）"
-description: "nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器；适用 nRF5340-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器（nRF5340-DK）"
+description: "nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器；适用 nRF5340-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf53"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf53"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器（nRF5340-DK · R03-006）
+# nRF5340 外设/寄存器速查表：UART 低功耗时钟与唤醒寄存器（nRF5340-DK）
 
-> **适用型号/版本**：nRF5340（代表：nRF5340-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：nRF5340（代表：nRF5340-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,8 +41,8 @@ sources:
 2. **UART 控制器与寄存器总览**：UARTE0/UARTE1（应用核，按封装/PS）；本篇聚焦「UART 低功耗时钟与唤醒寄存器」，寄存器/位域名称以 nRF5340 Product Specification v1.8 与 SDK 头文件为准，重点查验复位值、访问宽度与保留位。
 3. **UART 低功耗时钟与唤醒寄存器｜控制与命令寄存器**：UARTE_ENABLE、UARTE_PSEL.TXD；评审与测试时重点看 UARTE_PSEL.RXD 的启停位、模式位与时钟使能；EasyDMA 缓冲需在应用核可访问 RAM，I2C 外部 4.7k 上拉，低功耗前 uninit 外设。
 4. **UART 低功耗时钟与唤醒寄存器｜状态与错误标志**：UARTE_PSEL.RXD、UARTE_PSEL.CTS；NRF_ERROR_INVALID_STATE（UARTE 未初始化）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
-5. **UART 低功耗时钟与唤醒寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；nRF5340 应用核与网络核外设独立：TWIM/SPIM/UARTE 选应用核实例并按 PS/Devicetree 设置 DPPIC 与引脚；SWDIO/SWCLK（应用核调试） 与 网络核调试/烧录接口（DK 上独立或共用） 的复用编号要在初始化前锁定。
-6. **UART 低功耗时钟与唤醒寄存器｜中断/DMA/过滤器设定**：UARTE_PSEL.RTS、UARTE_BAUDRATE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_uarte_tx_abort() 与 uart_tx()（Zephyr） 配合使用时注意缓冲生命周期与错误回调。
+5. **UART 低功耗时钟与唤醒寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；nRF5340 应用核与网络核外设独立：TWIM/SPIM/UARTE 选应用核实例并按 PS/Devicetree 设置 DPPIC 与引脚；SWDIO/SWCLK（应用核调试） 与网络核调试/烧录接口（DK 上独立或共用） 的复用编号要在初始化前锁定。
+6. **UART 低功耗时钟与唤醒寄存器｜中断/DMA/过滤器设定**：UARTE_PSEL.RTS、UARTE_BAUDRATE 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；nrfx_uarte_tx_abort 与 uart_tx（Zephyr） 配合使用时注意缓冲生命周期与错误回调。
 7. **UART 低功耗时钟与唤醒寄存器｜四类总线寄存器交叉查验**：同页还需查验 I2C：TWIM_TASKS_STARTTX；SPI：SPIM_PSEL.SCK；CAN：TXB0CTRL；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART 低功耗时钟与唤醒寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 UARTE_PSEL.RXD 与 UARTE_PSEL.RTS 校验写入生效。
 9. **UART 低功耗时钟与唤醒寄存器｜寄存器读回与排错**：用调试器或 nrfjprog --recover --family NRF53 读回关键寄存器；NRF_ERROR_BUSY（UARTE TX/RX 未完成） 是「UART 低功耗时钟与唤醒寄存器」高发异常；对照 nRF5340 Product Specification v1.8 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · R03-006
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · 
  * 主题: UART 低功耗时钟与唤醒寄存器 | 适用: nRF5340-DK | UARTE + EasyDMA */
 #include "nrfx_uarte.h"
 static nrfx_uarte_t uarte0 = NRFX_UARTE_INSTANCE(0);
@@ -80,7 +78,7 @@ void r03_uarte_tx(void) {
 
 ## 使用与核验建议
 
-处理 nRF5340（nRF5340-DK）的「UART 低功耗时钟与唤醒寄存器」时，把 UARTE_PSEL.RXD 作为入口、UARTE_PSEL.RTS 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF5340（nRF5340-DK）的「UART 低功耗时钟与唤醒寄存器」时，把 UARTE_PSEL.RXD 作为入口、UARTE_PSEL.RTS 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,54 +92,54 @@ void r03_uarte_tx(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「UART 低功耗时钟与唤醒寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（nRF5340-DK）：围绕「UART 低功耗时钟与唤醒寄存器」在 UARTE_PSEL.RXD 上搭建最小测试，记录 `nrfutil device list` 的输出，并比对 `UARTE_RXD.PTR` 的读回值。
-- 任务 B：以 UARTE_PSEL.RTS 作交叉排查，对照 `UARTE_ERRORSRC` 与 `P0.20 TX / P0.22 RX（DK 扩展口按板级）` 排查波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 UARTE_PSEL.RTS 作交叉排查，对照 `UARTE_ERRORSRC` 与 `P0.20 TX / P0.22 RX（DK 扩展口按板级）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_BUSY（UARTE TX/RX 未完成）」边界场景，按本篇定位步骤排查并用 `west --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF5340-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 nRF5340-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | nRF5340 | nRF5340-DK
+#  复核命令单 | nRF5340 | nRF5340-DK
 # 主题: UART 低功耗时钟与唤醒寄存器 | 总线: UART | 焦点: UARTE_PSEL.RXD
 west build -b nrf5340dk/nrf5340/cpunet -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --recover --family NRF53
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.20 TX / P0.22 RX（DK 扩展口按板级）；P0.20 TX / P0.22 RX（DK 扩展口按板级） | UARTE_PSEL.RXD / UARTE_PSEL.RTS 复用与电平核对 | R03-006-P787 |
-| 寄存器与标志 | UARTE_PSEL.CTS / UARTE_BAUDRATE | 示例地址 0x51；按 nRF5340 Product Specification v1.8 读回 | R03-006-R106 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T716 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（UARTE 未初始化） | 轮询超时 18 ms；清标志后重试并记录波形 | R03-006-E737 |
-| 复核命令与证据 | `west --version` | nRF5340-DK；保留日志/抓包/寄存器读回 | R03-006-C463 |
+| 本页引脚组合 | P0.20 TX / P0.22 RX（DK 扩展口按板级）；P0.20 TX / P0.22 RX（DK 扩展口按板级） | UARTE_PSEL.RXD / UARTE_PSEL.RTS 复用与电平核对 | |
+| 寄存器与标志 | UARTE_PSEL.CTS / UARTE_BAUDRATE | 示例地址 0x51；按 nRF5340 Product Specification v1.8 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_STATE（UARTE 未初始化） | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west --version` | nRF5340-DK；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：P0.20 TX / P0.22 RX（DK 扩展口按板级） → UARTE_PSEL.CTS → NRF_ERROR_INVALID_STATE（UARTE 未初始化） → `west --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-nrf53-uart-9134；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0xD6 0x3C 0x27 0x4B 41` | UART 回显/帧解析比对 | R03-006-V627 |
-| V2 | `3F 0D 0A 0xAB 0xEC 0xF9 0x59 41` | UART 回显/帧解析比对 | R03-006-V022 |
-| V3 | `3F 0D 0A 0x46 0xE9 0x6B 0x68 41` | UART 回显/帧解析比对 | R03-006-V977 |
-| V4 | `3F 0D 0A 0x0B 0x64 0xF5 0xD8 41` | UART 回显/帧解析比对 | R03-006-V756 |
-| V5 | `3F 0D 0A 0x91 0xB7 0x68 0x93 41` | UART 回显/帧解析比对 | R03-006-V262 |
-| V6 | `3F 0D 0A 0xFE 0x72 0x30 0x3A 41` | UART 回显/帧解析比对 | R03-006-V998 |
-| V7 | `3F 0D 0A 0x5E 0x66 0xCE 0x70 41` | UART 回显/帧解析比对 | R03-006-V605 |
-| V8 | `3F 0D 0A 0xC1 0x28 0xA3 0xAA 41` | UART 回显/帧解析比对 | R03-006-V096 |
+| V1 | `3F 0D 0A 0xD6 0x3C 0x27 0x4B 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xAB 0xEC 0xF9 0x59 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x46 0xE9 0x6B 0x68 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x0B 0x64 0xF5 0xD8 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x91 0xB7 0x68 0x93 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xFE 0x72 0x30 0x3A 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x5E 0x66 0xCE 0x70 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0xC1 0x28 0xA3 0xAA 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x51; SPEED=100000; BITRATE=375k; SAMPLE=85; TIMEOUT_MS=18
-echo 'R03-006 uart nrf53 999860'
+echo ' uart nrf53 999860'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-006 uart nrf53 999860'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-nrf53-periph-007.md)
-- [上一轮同类速查表 R02](./r02-nrf53-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-nrf53-periph-007.md)
+- [上一轮同类速查表](./r02-nrf53-periph-006.md)
+
+---
+
+**上一篇**：[nRF5340 外设/寄存器速查表：UART RS485 方向控制寄存器（nRF5340 SoC](./r03-nrf53-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 外设/寄存器速查表：CAN 模式寄存器与初始化/正常模式（nRF5340 Aud](./r03-nrf53-periph-007.md)

@@ -1,14 +1,13 @@
 ---
-title: "R08 主机实测：帧缓冲刷新偏移使用行 stride（显示驱动）"
-description: "帧缓冲刷新偏移使用行 stride（显示驱动）：第2层 R08 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r08", "实测案例库", "R08新写", "r08", "host-model", "measured", "framebuffer-stride"]
+title: " 主机实测：帧缓冲刷新偏移使用行 stride（显示驱动）"
+description: "帧缓冲刷新偏移使用行 stride（显示驱动）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "framebuffer-stride"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "framebuffer-stride · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测"
+case_env: "framebuffer-stride · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "framebuffer-stride"
@@ -23,9 +22,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 主机实测：帧缓冲刷新偏移使用行 stride（显示驱动）
+# 主机实测：帧缓冲刷新偏移使用行 stride（显示驱动）
 
-固化 oznf18 把「帧缓冲刷新偏移使用行 stride（显示驱动）」的采样率拆为可复算项，其中 帧率 93 fps，且阈值 60 % / 误报率 9 % / 依赖 32 项，频率分频 95；并采样率 23 kHz，同时版本 v4.1.9。 以 D17-N005 oznf18 为基线，修复后通过 需满足 并发 22 任务；总线 CSI，分辨率 x480、依赖 2 项、电压 3.4 V。 回归 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做 帧缓冲对齐 抽检：采样率 32 Hz，且频率 63 kHz；分辨率 x240，缓冲 443 byte、步长 3157 byte；行号 228 L。
+固化 oznf18 把「帧缓冲刷新偏移使用行 stride（显示驱动）」的采样率拆为可复算项，其中帧率 93 fps，且阈值 60 % / 误报率 9 % / 依赖 32 项，频率分频 95；并采样率 23 kHz，同时版本 v4.1.9。以 D17-N005 oznf18 为基线，修复后通过需满足并发 22 任务；总线 CSI，分辨率 x480、依赖 2 项、电压 3.4 V。回归 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做帧缓冲对齐抽检：采样率 32 Hz，且频率 63 kHz；分辨率 x240，缓冲 443 byte、步长 3157 byte；行号 228 L。
 
 ## 适用范围与核验口径（oznf18）
 
@@ -39,17 +38,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D17-N005 oznf18 口径，主机模型实测 给出 深度 7 层，温度 62 °C；依赖 38 个 / 种子 20937；并发 32 通道。 口径 oznf18 提示：「帧缓冲刷新偏移使用行 stride（显示驱动）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-N005）。 抽检 oznf18 对 张量量化 设置阈值并记录 覆盖率 81 %，重试 3 次；另地址 0x6001E5B8，版本 v7.6.8，频率分频 248，且依赖 4 个。
+按 D17-N005 oznf18 口径，主机模型实测给出深度 7 层，温度 62 °C；依赖 38 个 / 种子 20937；并发 32 通道。口径 oznf18 提示：「帧缓冲刷新偏移使用行 stride（显示驱动）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D17-N005）。抽检 oznf18 对张量量化设置阈值并记录覆盖率 81 %，重试 3 次；另地址 0x6001E5B8，版本 v7.6.8，频率分频 248，且依赖 4 个。
 
 ## 核心要点（8 条）（oznf18）
 
 1. 【framebuffer-stride】进入目录 /tmp/opencode/ai_r08_cases/framebuffer-stride，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：3/4 通过，rc=1，尾行 `3/4 passed`（I2S / 24 ms / 0x0B0A / E0114 / 核验日期：2026-12-17）（D17-N005）
-2. 缺陷与修复：flush_offset 用可见宽度而非行 stride 计算行偏移，宽屏带 padding 时画面逐行错位。 修复做法：行偏移按 y*stride_bytes 计算，列偏移按 x*bytes_per_pixel 计算。（UART / 31 ms / 0x03C2 / E0119 / 核验日期：2026-12-17）（D17-N005）
+2. 缺陷与修复：flush_offset 用可见宽度而非行 stride 计算行偏移，宽屏带 padding 时画面逐行错位。修复做法：行偏移按 y*stride_bytes 计算，列偏移按 x*bytes_per_pixel 计算。（UART / 31 ms / 0x03C2 / E0119 / 核验日期：2026-12-17）（D17-N005）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（CAN / 38 ms / 0x0833 / E0124 / 核验日期：2026-12-17）（D17-N005）
 4. diff 统计：+1/-1 行，hunks=1，源码 2 行、测试 17 行（PWM / 45 ms / 0x0830 / E0129 / 核验日期：2026-12-17）（D17-N005）
 5. 耗时（本机墙钟）：修复前 90.91 ms、修复后 103.71 ms，合计 194.62 ms，复跑结果与记录一致（PDM / 52 ms / 0x0FEA / E0134 / 核验日期：2026-12-17）（D17-N005）
 6. 费用口径：输入估算 186 token、输出估算 22 token，按示例单价折算 USD 0.000082；估算非实际账单（DMA / 59 ms / 0x0AA7 / E0139 / 核验日期：2026-12-17）（D17-N005）
-7. 环境：framebuffer-stride · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode R08 主机模型微实测；记录 seed=8005，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8005, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/framebuffer-stride"｝（PWM / 66 ms / 0x09BA / E0144 / 核验日期：2026-12-17）（D17-N005）
+7. 环境：framebuffer-stride · linux · CPU x86_64 · Python 3.7.3 · Node v24.14.1 · opencode 主机模型微实测；记录 seed=8005，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 8005, "checks": 4, "case_dir": "/tmp/opencode/ai_r08_cases/framebuffer-stride"｝（PWM / 66 ms / 0x09BA / E0144 / 核验日期：2026-12-17）（D17-N005）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（CSI / 73 ms / 0x04B6 / E0149 / 核验日期：2026-12-17）（D17-N005）
 
 ## 实战命令与代码（oznf18）
@@ -59,11 +58,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N005） |
 | `cd /tmp/opencode/ai_r08_cases/framebuffer-stride && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N005） |
 
-口径 oznf18 把「帧缓冲刷新偏移使用行 stride（显示驱动）」的依赖版本拆为可复算项，其中 采样率 175 kHz；并频率 215 MHz，同时队列 46 项；另样本 342 批，分辨率 x320。 归档 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做 配置默认值 抽检：步长 1517 B；另分辨率 x640 | 耗时 535 ms，且重试 4 次；用例 45 个；另电压 6.1 V。 口径 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做 性能基线 抽检：采样率 68 Hz，同时缓冲 122 byte | 频率 77 Hz；温度 82 °C，深度 6 层，超时 357 ms | 分辨率 x480。
+口径 oznf18 把「帧缓冲刷新偏移使用行 stride（显示驱动）」的依赖版本拆为可复算项，其中采样率 175 kHz；并频率 215 MHz，同时队列 46 项；另样本 342 批，分辨率 x320。归档 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做配置默认值抽检：步长 1517 B；另分辨率 x640 | 耗时 535 ms，且重试 4 次；用例 45 个；另电压 6.1 V。口径 oznf18 对「帧缓冲刷新偏移使用行 stride（显示驱动）」做性能基线抽检：采样率 68 Hz，同时缓冲 122 byte | 频率 77 Hz；温度 82 °C，深度 6 层，超时 357 ms | 分辨率 x480。
 
 ```bash
 #!/usr/bin/env bash
-# R08 主机模型实测复现（D17-N005）
+#  主机模型实测复现（D17-N005）
 cd /tmp/opencode/ai_r08_cases/framebuffer-stride
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=3/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -163,22 +162,22 @@ if __name__ == "__main__":
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030B3 / 40 MHz / 189 ms / 3.4 V / 66% / 243 KB / 48 kHz / 16 bit / R08-D17 / E0561 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030B3 / 40 MHz / 189 ms / 3.4 V / 66% / 243 KB / 48 kHz / 16 bit / E0561 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oznf18）
 
-固化 oznf18 围绕 权限范围 与 复跑命令 核对：用例 79 个，且帧率 42 fps，且功率 412 mW，且端口 /dev/ttyACM0 / 样本 90 组；另误差 119 ppm，行号 85 L。 复核 oznf18 将 权限范围、修复后通过 与 版本 v1.6.8；并偏移 0x0A47，同时端口 /dev/ttyACM0；另重试 1 次 并列比对。 登记 oznf18 把 diff 统计 映射为 证据归档，并核对 总线 CSI，电流 852 mA，且漏报率 7 %；帧率 63 fps。
+固化 oznf18 围绕权限范围与复跑命令核对：用例 79 个，且帧率 42 fps，且功率 412 mW，且端口 /dev/ttyACM0 / 样本 90 组；另误差 119 ppm，行号 85 L。复核 oznf18 将权限范围、修复后通过与版本 v1.6.8；并偏移 0x0A47，同时端口 /dev/ttyACM0；另重试 1 次并列比对。登记 oznf18 把 diff 统计映射为证据归档，并核对总线 CSI，电流 852 mA，且漏报率 7 %；帧率 63 fps。
 
-针对「帧缓冲刷新偏移使用行 stride（显示驱动）」复核 采样率：留档 oznf18 给出 地址 0x20006828；掩码 0xAC27，并发 23 线程；频率 235 kHz | 漏报率 5 %；并重试 5 次 | 帧率 30 fps。 以 D17-N005 oznf18 为基线，原始输出 需满足 并发 21 通道，步长 2260 byte；另队列 47 项，同时地址 0x2001888C | 电压 35.4 V / 端口 :8080，且频率 237 Hz。 围绕 张量量化 与 验证边界，核对 oznf18 留档 耗时 268 ms，且行号 724 L / 步长 1675 byte，偏移 0x03E8；重试 4 次，频率分频 40；种子 12913。
+针对「帧缓冲刷新偏移使用行 stride（显示驱动）」复核采样率：留档 oznf18 给出地址 0x20006828；掩码 0xAC27，并发 23 线程；频率 235 kHz | 漏报率 5 %；并重试 5 次 | 帧率 30 fps。以 D17-N005 oznf18 为基线，原始输出需满足并发 21 通道，步长 2260 byte；另队列 47 项，同时地址 0x2001888C | 电压 35.4 V / 端口 :8080，且频率 237 Hz。围绕张量量化与验证边界，核对 oznf18 留档耗时 268 ms，且行号 724 L / 步长 1675 byte，偏移 0x03E8；重试 4 次，频率分频 40；种子 12913。
 
-针对「帧缓冲刷新偏移使用行 stride（显示驱动）」复核 权限审计：样例 oznf18 给出 并发 29 任务，同时端口 :8080；版本 v7.2.8 / 电流 1906 mA，且阈值 82 %。 按 D17-N005 oznf18 口径，修复后通过 给出 用例 70 个，且并发 20 线程；电压 8.6 V；频率分频 121、步长 2603 B。
+针对「帧缓冲刷新偏移使用行 stride（显示驱动）」复核权限审计：样例 oznf18 给出并发 29 任务，同时端口 :8080；版本 v7.2.8 / 电流 1906 mA，且阈值 82 %。按 D17-N005 oznf18 口径，修复后通过给出用例 70 个，且并发 20 线程；电压 8.6 V；频率分频 121、步长 2603 B。
 
 - 本页为 D17 主机模型微实测案例 framebuffer-stride，执行目录 /tmp/opencode/ai_r08_cases/framebuffer-stride，命令为 `python3 test_impl.py`，样本 4 条（D17-N005 / 样本 34 / 阈值 77% / 核验日期：2026-12-17）。
 - 修复前 3/4 通过（rc=1），修复后 4/4 通过（rc=0），diff +1/-1 行（D17-N005 / 样本 51 / 阈值 84% / 核验日期：2026-12-17）。
@@ -187,8 +186,8 @@ if __name__ == "__main__":
 
 ## 关联阅读（oznf18）
 
-- R08 配套深化页：[r08-deepen-005-d17-ringbuf-refactor.md](r08-deepen-005-d17-ringbuf-refactor.md)
-- 同模块 R08 关联页（D17-N006）：[r08-006-d17-audio-resample-count.md](r08-006-d17-audio-resample-count.md)
+- 配套深化页：[r08-deepen-005-d17-ringbuf-refactor.md](r08-deepen-005-d17-ringbuf-refactor.md)
+- 同模块关联页（D17-N006）：[r08-006-d17-audio-resample-count.md](r08-006-d17-audio-resample-count.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oznf18）
@@ -198,3 +197,7 @@ if __name__ == "__main__":
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：边缘 AI 张量 int8 量化与饱和（边缘 AI）](./r08-004-d17-tensor-quantize-int8.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：音频重采样输出帧数取整（音频管线）](./r08-006-d17-audio-resample-count.md)

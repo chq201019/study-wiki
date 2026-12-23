@@ -1,18 +1,14 @@
 ---
-title: "C09 智能指针 r05-s09：Arc 与 RwLock 多读者路由表"
-description: "C09 智能指针 r05-s09：Arc 与 RwLock 多读者路由表：Arc 与 RwLock 多读者路由表（R05 第 2 层，智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C09 智能指针 Arc 与 RwLock 多读者路由表"
+description: "C09 智能指针 r05-s09：Arc 与 RwLock 多读者路由表：Arc 与 RwLock 多读者路由表（智能指针、错误处理与无线/网络/协议主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r05"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r05"
   - "chapter/c09"
   - "main-section"
   - "topic/smart-pointer"
   - "topic/ownership"
 category: "Rust 教程"
-round: "R05"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -26,7 +22,7 @@ sources:
   - "Rust 1.85.0 标准库文档：std::sync、std::cell、std::error、std::net（doc.rust-lang.org/1.85.0/std/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C09 智能指针 r05-s09：Arc 与 RwLock 多读者路由表
+# C09 智能指针 Arc 与 RwLock 多读者路由表
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C09 智能指针｜类型：主章节｜节号：r05-s09｜主题：Arc 与 RwLock 多读者路由表
 
@@ -42,33 +38,33 @@ verified_at: "2026-12-16"
 
 ## 原理拆解
 
-「Arc 与 RwLock 多读者路由表」聚焦于智能指针 的「Arc 与 RwLock 多读者路由表」相关规则，复盘「Arc 与 RwLock 多读者路由表」时，本节不罗列所有 API，而是把常用写法与边界讲透。「Arc 与 RwLock 多读者路由表」涉及智能指针 的「Arc 与 RwLock 多读者路由表」相关规则的常见决策点，从「Arc 与 RwLock 多读者路由表」出发，理解它有助于写出更稳定的 Rust 代码。分析「Arc 与 RwLock 多读者路由表」时先问数据在哪里分配、谁负责释放、错误如何向上传递，针对「Arc 与 RwLock 多读者路由表」，再读具体 API。「Arc 与 RwLock 多读者路由表」的验证命令按版本检查、编译检查与运行检查排序，按「Arc 与 RwLock 多读者路由表」的规则，便于定位失败阶段。如果要把「Arc 与 RwLock 多读者路由表」讲给同伴听，按「Arc 与 RwLock 多读者路由表」的规则，准备一个正常样例、一个失败变体和一个修复版本就足够。
+「Arc 与 RwLock 多读者路由表」聚焦于智能指针的「Arc 与 RwLock 多读者路由表」相关规则，复盘「Arc 与 RwLock 多读者路由表」时，本节不罗列所有 API，而是把常用写法与边界讲透。「Arc 与 RwLock 多读者路由表」涉及智能指针的「Arc 与 RwLock 多读者路由表」相关规则的常见决策点，从「Arc 与 RwLock 多读者路由表」出发，理解它有助于写出更稳定的 Rust 代码。分析「Arc 与 RwLock 多读者路由表」时先问数据在哪里分配、谁负责释放、错误如何向上传递，针对「Arc 与 RwLock 多读者路由表」，再读具体 API。「Arc 与 RwLock 多读者路由表」的验证命令按版本检查、编译检查与运行检查排序，按「Arc 与 RwLock 多读者路由表」的规则，便于定位失败阶段。如果要把「Arc 与 RwLock 多读者路由表」讲给同伴听，按「Arc 与 RwLock 多读者路由表」的规则，准备一个正常样例、一个失败变体和一个修复版本就足够。
 
-#### 概念地图：Arc 与 RwLock 多读者路由表 的输入、约束与输出
+#### 概念地图：Arc 与 RwLock 多读者路由表的输入、约束与输出
 
-### 要点 1：Arc 与 RwLock 多读者路由表 的回归策略
+### 要点 1：Arc 与 RwLock 多读者路由表的回归策略
 
-把「Arc 与 RwLock 多读者路由表 的回归策略」应用到「Arc 与 RwLock 多读者路由表」的最小例子，核对「Arc 与 RwLock 多读者路由表」时，先记录正常输入，再加入空值与错误分支。理解「Arc 与 RwLock 多读者路由表」时不能忽略，评估「Arc 与 RwLock 多读者路由表」边界时，Box 实现了 Deref 与 DerefMut，方法调用会自动解引用到内部值，但 Deref 强制转换只发生在引用传递与方法查找位置。把「Arc 与 RwLock 多读者路由表」的实现拆成输入校验、核心逻辑与输出三层，按「Arc 与 RwLock 多读者路由表」的规则，测试会更容易写。「Arc 与 RwLock 多读者路由表」的示例整理后可直接放进实验报告，运行「Arc 与 RwLock 多读者路由表」示例时，但请同时记录工具链版本。
+把「Arc 与 RwLock 多读者路由表的回归策略」应用到「Arc 与 RwLock 多读者路由表」的最小例子，核对「Arc 与 RwLock 多读者路由表」时，先记录正常输入，再加入空值与错误分支。理解「Arc 与 RwLock 多读者路由表」时不能忽略，评估「Arc 与 RwLock 多读者路由表」边界时，Box 实现了 Deref 与 DerefMut，方法调用会自动解引用到内部值，但 Deref 强制转换只发生在引用传递与方法查找位置。把「Arc 与 RwLock 多读者路由表」的实现拆成输入校验、核心逻辑与输出三层，按「Arc 与 RwLock 多读者路由表」的规则，测试会更容易写。「Arc 与 RwLock 多读者路由表」的示例整理后可直接放进实验报告，运行「Arc 与 RwLock 多读者路由表」示例时，但请同时记录工具链版本。
 
-### 要点 2：Arc 与 RwLock 多读者路由表 的运行期代价
+### 要点 2：Arc 与 RwLock 多读者路由表的运行期代价
 
-「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表 的运行期代价」适合用三行最小代码验证，回到「Arc 与 RwLock 多读者路由表」，通过后再扩展成完整函数。「Arc 与 RwLock 多读者路由表」相关的常见疑问，评审「Arc 与 RwLock 多读者路由表」改动时，大多可回到这条事实：Arc&lt;Mutex&lt;T>> 在 lock 后得到 MutexGuard，守卫未释放前其他线程阻塞，守卫跨 await 持有会因非 Send 而编译失败。「Arc 与 RwLock 多读者路由表」相关的日志字段建议包含输入摘要、关键分支与错误上下文，观察「Arc 与 RwLock 多读者路由表」的行为，便于复现。如果「Arc 与 RwLock 多读者路由表」涉及外部设备或网络，提示「Arc 与 RwLock 多读者路由表」的实现，请注明本页内容属于主机模型还是目标板验证。
+「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表的运行期代价」适合用三行最小代码验证，回到「Arc 与 RwLock 多读者路由表」，通过后再扩展成完整函数。「Arc 与 RwLock 多读者路由表」相关的常见疑问，评审「Arc 与 RwLock 多读者路由表」改动时，大多可回到这条事实：Arc&lt;Mutex&lt;T>> 在 lock 后得到 MutexGuard，守卫未释放前其他线程阻塞，守卫跨 await 持有会因非 Send 而编译失败。「Arc 与 RwLock 多读者路由表」相关的日志字段建议包含输入摘要、关键分支与错误上下文，观察「Arc 与 RwLock 多读者路由表」的行为，便于复现。如果「Arc 与 RwLock 多读者路由表」涉及外部设备或网络，提示「Arc 与 RwLock 多读者路由表」的实现，请注明本页内容属于主机模型还是目标板验证。
 
-### 要点 3：Arc 与 RwLock 多读者路由表 的工具链支撑
+### 要点 3：Arc 与 RwLock 多读者路由表的工具链支撑
 
-把「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表 的工具链支撑」写成三条检查项，在「Arc 与 RwLock 多读者路由表」场景里，能在代码评审时快速定位风险。「Arc 与 RwLock 多读者路由表」之所以这样工作，评审「Arc 与 RwLock 多读者路由表」改动时，底层原因在于：Cow&lt;str> 在只读时保持 Borrowed 借用，调用 to_mut 或 into_owned 才克隆为 Owned，适合配置覆盖与延迟规范化。把「Arc 与 RwLock 多读者路由表」的命令与预期输出保存为快照，复现「Arc 与 RwLock 多读者路由表」失败时，可快速发现工具链或依赖升级带来的差异。把「Arc 与 RwLock 多读者路由表」的失败日志保留原始字段，记录「Arc 与 RwLock 多读者路由表」结论时，二次加工时不要覆盖错误分类与错误码。
+把「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表的工具链支撑」写成三条检查项，在「Arc 与 RwLock 多读者路由表」场景里，能在代码评审时快速定位风险。「Arc 与 RwLock 多读者路由表」之所以这样工作，评审「Arc 与 RwLock 多读者路由表」改动时，底层原因在于：Cow&lt;str> 在只读时保持 Borrowed 借用，调用 to_mut 或 into_owned 才克隆为 Owned，适合配置覆盖与延迟规范化。把「Arc 与 RwLock 多读者路由表」的命令与预期输出保存为快照，复现「Arc 与 RwLock 多读者路由表」失败时，可快速发现工具链或依赖升级带来的差异。把「Arc 与 RwLock 多读者路由表」的失败日志保留原始字段，记录「Arc 与 RwLock 多读者路由表」结论时，二次加工时不要覆盖错误分类与错误码。
 
-### 要点 4：Arc 与 RwLock 多读者路由表 的验证顺序
+### 要点 4：Arc 与 RwLock 多读者路由表的验证顺序
 
-审视「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表 的验证顺序」时，从「Arc 与 RwLock 多读者路由表」出发，同时记录成功输出与失败诊断，便于对比规则差异。把「Arc 与 RwLock 多读者路由表」与文档对照时，梳理「Arc 与 RwLock 多读者路由表」的约束，重点核对这句描述：Weak 不增加强引用计数，用于打破父子或订阅关系的循环引用，通过 upgrade 获取临时强引用。在「Arc 与 RwLock 多读者路由表」的工程落地中，观察「Arc 与 RwLock 多读者路由表」的行为，把关键假设写成测试名或注释，方便后续维护。在「Arc 与 RwLock 多读者路由表」的示例旁标注数据所有权变化，复现「Arc 与 RwLock 多读者路由表」失败时，比只画控制流图更能避免误解。
+审视「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表的验证顺序」时，从「Arc 与 RwLock 多读者路由表」出发，同时记录成功输出与失败诊断，便于对比规则差异。把「Arc 与 RwLock 多读者路由表」与文档对照时，梳理「Arc 与 RwLock 多读者路由表」的约束，重点核对这句描述：Weak 不增加强引用计数，用于打破父子或订阅关系的循环引用，通过 upgrade 获取临时强引用。在「Arc 与 RwLock 多读者路由表」的工程落地中，观察「Arc 与 RwLock 多读者路由表」的行为，把关键假设写成测试名或注释，方便后续维护。在「Arc 与 RwLock 多读者路由表」的示例旁标注数据所有权变化，复现「Arc 与 RwLock 多读者路由表」失败时，比只画控制流图更能避免误解。
 
-### 要点 5：Arc 与 RwLock 多读者路由表 的常见误区
+### 要点 5：Arc 与 RwLock 多读者路由表的常见误区
 
-讨论「Arc 与 RwLock 多读者路由表」时把「Arc 与 RwLock 多读者路由表 的常见误区」单独做实验，整理「Arc 与 RwLock 多读者路由表」笔记时，比通读整段代码更容易发现理解偏差。把「Arc 与 RwLock 多读者路由表」教给别人时，围绕「Arc 与 RwLock 多读者路由表」，先解释这条事实最省力：在启用 alloc 的 no_std 固件里使用 Box 需要全局分配器，否则应改用 heapless 静态容器。围绕「Arc 与 RwLock 多读者路由表」重构时先补测试再调整实现，观察「Arc 与 RwLock 多读者路由表」的行为，能避免引入新的边界问题。围绕「Arc 与 RwLock 多读者路由表」做代码走查时，分析「Arc 与 RwLock 多读者路由表」数据流时，可用本页示例作基线，逐行核对类型与边界条件。
+讨论「Arc 与 RwLock 多读者路由表」时把「Arc 与 RwLock 多读者路由表的常见误区」单独做实验，整理「Arc 与 RwLock 多读者路由表」笔记时，比通读整段代码更容易发现理解偏差。把「Arc 与 RwLock 多读者路由表」教给别人时，围绕「Arc 与 RwLock 多读者路由表」，先解释这条事实最省力：在启用 alloc 的 no_std 固件里使用 Box 需要全局分配器，否则应改用 heapless 静态容器。围绕「Arc 与 RwLock 多读者路由表」重构时先补测试再调整实现，观察「Arc 与 RwLock 多读者路由表」的行为，能避免引入新的边界问题。围绕「Arc 与 RwLock 多读者路由表」做代码走查时，分析「Arc 与 RwLock 多读者路由表」数据流时，可用本页示例作基线，逐行核对类型与边界条件。
 
-### 要点 6：Arc 与 RwLock 多读者路由表 的性能边界
+### 要点 6：Arc 与 RwLock 多读者路由表的性能边界
 
-讲清「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表 的性能边界」，定位「Arc 与 RwLock 多读者路由表」诊断时，通常需要同时给出一个正确例子和一个反例。评审「Arc 与 RwLock 多读者路由表」相关代码时请核对，理解「Arc 与 RwLock 多读者路由表」后，Cell&lt;T> 不需要取内部引用，通过 get、set、replace 整体读写，适用于 Copy 小值与标志位。「Arc 与 RwLock 多读者路由表」的结论应能在另一台安装相同工具链的机器复现，迁移「Arc 与 RwLock 多读者路由表」到项目时，命令与版本都要写进笔记。把「Arc 与 RwLock 多读者路由表」与本章下一节的概念连接起来，在「Arc 与 RwLock 多读者路由表」场景里，可形成完整知识路径。
+讲清「Arc 与 RwLock 多读者路由表」的「Arc 与 RwLock 多读者路由表的性能边界」，定位「Arc 与 RwLock 多读者路由表」诊断时，通常需要同时给出一个正确例子和一个反例。评审「Arc 与 RwLock 多读者路由表」相关代码时请核对，理解「Arc 与 RwLock 多读者路由表」后，Cell&lt;T> 不需要取内部引用，通过 get、set、replace 整体读写，适用于 Copy 小值与标志位。「Arc 与 RwLock 多读者路由表」的结论应能在另一台安装相同工具链的机器复现，迁移「Arc 与 RwLock 多读者路由表」到项目时，命令与版本都要写进笔记。把「Arc 与 RwLock 多读者路由表」与本章下一节的概念连接起来，在「Arc 与 RwLock 多读者路由表」场景里，可形成完整知识路径。
 
 ### 本节关键事实核对（Arc 与 RwLock 多读者路由表）
 
@@ -79,7 +75,7 @@ verified_at: "2026-12-16"
 
 ## 示例与命令
 
-#### 验证 1：Arc 与 RwLock 多读者路由表 的主机程序
+#### 验证 1：Arc 与 RwLock 多读者路由表的主机程序
 
 ```rust
 // 主题：Arc 与 RwLock 多读者路由表（r05-009 示例 · edition 2024 · rustc 1.85）
@@ -101,7 +97,7 @@ fn main() {
 
 示例 1 用最少的语言特性呈现「Arc 与 RwLock 多读者路由表」，避免无关细节干扰判断。对照「Arc 与 RwLock 多读者路由表」的预期输出：`tag=r05-009 parent=r05-009-root strong_root=1`。
 
-#### 验证 2：Arc 与 RwLock 多读者路由表 的主机程序
+#### 验证 2：Arc 与 RwLock 多读者路由表的主机程序
 
 ```rust
 // 主题：Arc 与 RwLock 多读者路由表（r05-009 示例 · edition 2024 · rustc 1.85）
@@ -125,7 +121,7 @@ fn main() {
 
 围绕「Arc 与 RwLock 多读者路由表」的示例 2 不依赖平台外设，主机运行结果与页面说明一一对应。运行「Arc 与 RwLock 多读者路由表」后应看到：`tag=r05-009 sum=27 label=7`。
 
-#### 代码 3：Arc 与 RwLock 多读者路由表 的命令核验验证
+#### 代码 3：Arc 与 RwLock 多读者路由表的命令核验验证
 
 ```bash
 # 核验命令（r05-009 · Arc 与 RwLock 多读者路由表 · edition 2024 / rustc 1.85）
@@ -141,11 +137,11 @@ cargo test --all-targets
 
 1. 把「Arc 与 RwLock 多读者路由表」的失败案例整理进笔记时，请重点记录：把 Rc 或 RefCell 状态放进需要 Send 的线程闭包，触发 E0277 这比只抄结论更有复习价值。
 
-2. 如果「Arc 与 RwLock 多读者路由表」的实验结果异常，先检查是否踩中：在 RefCell 的 borrow 守卫仍存活时调用 borrow_mut，运行时 panic 且没有 try_borrow 的可恢复错误路径 记录完整报错再决定修复方式。
+2. 如果「Arc 与 RwLock 多读者路由表」的实验结果异常，先检查是否踩中：在 RefCell 的 borrow 守卫仍存活时调用 borrow_mut，运行时 panic 且没有 try_borrow 的可恢复错误路径记录完整报错再决定修复方式。
 
-3. 「Arc 与 RwLock 多读者路由表」的示例一旦改动输入，就要检查是否触发：两个 Rc 通过 RefCell 相互持有形成引用环，强引用计数永远不会归零 别只验证原有成功路径。
+3. 「Arc 与 RwLock 多读者路由表」的示例一旦改动输入，就要检查是否触发：两个 Rc 通过 RefCell 相互持有形成引用环，强引用计数永远不会归零别只验证原有成功路径。
 
-4. 与「Arc 与 RwLock 多读者路由表」相关的易错点是：在临时表达式里创建 Ref 或 MutexGuard 并让引用跨越语句，导致临时值提前释放 修复后补一条测试，避免相近写法再次触发。
+4. 与「Arc 与 RwLock 多读者路由表」相关的易错点是：在临时表达式里创建 Ref 或 MutexGuard 并让引用跨越语句，导致临时值提前释放修复后补一条测试，避免相近写法再次触发。
 
 围绕「Arc 与 RwLock 多读者路由表」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -171,13 +167,13 @@ cargo test --all-targets
 
 参考答案：说明「Arc 与 RwLock 多读者路由表」的验收边界时，要区分主机已证明部分与需要目标板或真实网络验证部分，并记录环境信息。记录「Arc 与 RwLock 多读者路由表」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：Arc 与 RwLock 多读者路由表 的代码审查
+### 练习 4（代码阅读与找错）：Arc 与 RwLock 多读者路由表的代码审查
 
 代码阅读题：指出「Arc 与 RwLock 多读者路由表」示例中哪个返回值可能表示失败，以及调用方应如何区分失败类型。
 
 参考答案：对照「Arc 与 RwLock 多读者路由表」的规则逐项检查输入、所有权与错误分支，修复后重跑示例与命令并核对预期输出。
 
-### 练习 5（编程与调试）：Arc 与 RwLock 多读者路由表 的落地任务
+### 练习 5（编程与调试）：Arc 与 RwLock 多读者路由表的落地任务
 
 调试任务：先复现一个与「Arc 与 RwLock 多读者路由表」相关的失败示例，记录完整错误信息与触发行号，再逐步修改使其通过检查，并解释每一步对应的规则依据。
 
@@ -205,3 +201,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：围绕「Arc 与 RwLock 多读者路由表」，本节参考页首 sources 所列的官方文档与标准库说明（核验日期 2026-12-16）。「Arc 与 RwLock 多读者路由表」的命令以 rustc 1.85 与 edition 2024 为准，涉及「Arc 与 RwLock 多读者路由表」目标板寄存器、引脚或时钟时，请另核对「Arc 与 RwLock 多读者路由表」对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C09 智能指针 Arc 与 Mutex 共享网关配置](./r05-s08-arc-mutex-gateway-config.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C09 智能指针 Weak 弱引用打破双向链表循环](./r05-s10-weak-break-linked-list-cycle.md)

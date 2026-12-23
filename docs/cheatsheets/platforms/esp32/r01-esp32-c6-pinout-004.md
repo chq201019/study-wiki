@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C6 引脚映射速查表：GPIO13（ESP32-C6-MINI-1 · R01-004）"
-description: "ESP32-C6 引脚映射速查表：GPIO13；适用 ESP32-C6-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C6 引脚映射速查表：GPIO13（ESP32-C6-MINI-1）"
+description: "ESP32-C6 引脚映射速查表：GPIO13；适用 ESP32-C6-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C6 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ESP32-C6 引脚映射速查表：GPIO13（ESP32-C6-MINI-1 · R01-004）
+# ESP32-C6 引脚映射速查表：GPIO13（ESP32-C6-MINI-1）
 
-> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **GPIO13**：复用/功能为 USB Serial/JTAG D+；电气与使用约束：USB D+；USB 枚举需 3.3V 与正确走线。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **ADC/模拟输入（ESP32-C6）**（12-bit SAR ADC1(7 通道：GPIO0–GPIO6)，无 DAC；USB Serial/JTAG（GPIO12/13））：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **GPIO22 / GPIO23** 支持 通用 GPIO / 外设复用（按型号模组）；边界条件：部分模组未引出，PCB 设计前核对模组 pin definitions；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **GPIO22 / GPIO23** 支持通用 GPIO / 外设复用（按型号模组）；边界条件：部分模组未引出，PCB 设计前核对模组 pin definitions；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **电源与去耦（ESP32-C6）**：复用/功能为 VDD/GND/VDDA/IO 电压域与去耦；电气与使用约束：3.3V 逻辑，GPIO 非 5V 容忍；LP GPIO0–GPIO7；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **GPIO14**（通用 GPIO / SPI 等复用）：以 ESP32-C6 Datasheet Pin Definitions 为准；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **GPIO11** 支持 通用 GPIO；边界条件：外接 5V 模块需电平转换；避免与 strapping 冲突；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **GPIO11** 支持通用 GPIO；边界条件：外接 5V 模块需电平转换；避免与 strapping 冲突；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **GPIO19**：复用/功能为 SPI MOSI / 通用 GPIO；电气与使用约束：SPI 主出从入。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **串口/总线默认引脚（ESP32-C6）**（UART TX=GPIO16、RX=GPIO17；I2C SDA=GPIO6、SCL=GPIO7；SPI MOSI=GPIO19、SCK=GPIO18）：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **GPIO21** 支持 SPI CS / 通用 GPIO；边界条件：片选；上电默认高阻，外接上拉可防误选；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **GPIO15**：复用/功能为 strapping（JTAG/启动配置）；电气与使用约束：strapping 引脚，上电默认电平需核对数据手册。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **GPIO17**（U0RXD）：UART0 默认 RX；接 USB-TTL TX；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-12. **GPIO10** 支持 通用 GPIO / PWM 常用；边界条件：可用于 LEDC 输出；驱动 LED 串电阻；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+12. **GPIO10** 支持通用 GPIO / PWM 常用；边界条件：可用于 LEDC 输出；驱动 LED 串电阻；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，R01）
+// ESP32-C6 GPIO / 外设初始化片段（ESP-IDF v5.5，）
 #include "driver/gpio.h"
 void board_pin_init(void) {
     gpio_config_t io = {
@@ -111,3 +109,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-esp32-c6-pinout-014](./r01-esp32-c6-pinout-014.md)
+
+---
+
+**上一篇**：[ESP32-C6 引脚映射速查表：ADC/模拟输入（ESP32-C6）（ESP32-C6-Dev](./r01-esp32-c6-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 引脚映射速查表：电源与去耦（ESP32-C6）（ESP32-C6-WROOM](./r01-esp32-c6-pinout-005.md)

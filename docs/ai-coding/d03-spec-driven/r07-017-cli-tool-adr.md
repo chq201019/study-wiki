@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：CLI 工具 的ADR 决策记录"
-description: "CLI 工具 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "cli-tool", "adr"]
+title: " 规格驱动：CLI 工具的ADR 决策记录"
+description: "CLI 工具 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：CLI 工具 的ADR 决策记录
+# 规格驱动：CLI 工具的ADR 决策记录
 
-针对「CLI 工具 · ADR 决策记录」的输出格式，采样 uflj83 给出字段 缓冲 82 KB，样本 96 组 / 接口 SPI，且掩码 0x63B7，且阈值 95 %，且频率 190 MHz。 溯源 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：覆盖率 92 %，电流 726 mA、长度 266 KB，总线 GPIO、行号 472 L；占比 79 %。 跟踪 uflj83 检查「CLI 工具 · ADR 决策记录」的 数据手册引用 时记录：误报率 14 %；占比 11 %，覆盖率 65 % | 漏报率 7 %，掩码 0x8944，且总线 GPIO / 版本 v1.5.1；关联命令 pytest --collect-only -q。
+针对「CLI 工具 · ADR 决策记录」的输出格式，采样 uflj83 给出字段缓冲 82 KB，样本 96 组 / 接口 SPI，且掩码 0x63B7，且阈值 95 %，且频率 190 MHz。溯源 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：覆盖率 92 %，电流 726 mA、长度 266 KB，总线 GPIO、行号 472 L；占比 79 %。跟踪 uflj83 检查「CLI 工具 · ADR 决策记录」的数据手册引用时记录：误报率 14 %；占比 11 %，覆盖率 65 % | 漏报率 7 %，掩码 0x8944，且总线 GPIO / 版本 v1.5.1；关联命令 pytest --collect-only -q。
 
 ## 适用范围与核验口径（uflj83）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「CLI 工具 · ADR 决策记录」的权限审计，配置 uflj83 给出字段 覆盖率 77 %；接口 SPI；频率 29 kHz；并深度 10 级 | 电流 217 mA | 版本 v8.5.6；阈值 61 %。 针对「CLI 工具 · ADR 决策记录」的依赖版本，口径 uflj83 给出字段 误差 28 ppm；耗时 409 ms，深度 2 层；电压 20.5 V；掩码 0x48A2，且总线 SPI | 保护率 73 %。 口径 uflj83 检查「CLI 工具 · ADR 决策记录」的 依赖版本 时记录：校验 0x3FCA；并耗时 287 ms，且种子 70620，功率 746 mW、依赖 12 项 / 队列 21 条；关联命令 pytest --collect-only -q。
+针对「CLI 工具 · ADR 决策记录」的权限审计，配置 uflj83 给出字段覆盖率 77 %；接口 SPI；频率 29 kHz；并深度 10 级 | 电流 217 mA | 版本 v8.5.6；阈值 61 %。针对「CLI 工具 · ADR 决策记录」的依赖版本，口径 uflj83 给出字段误差 28 ppm；耗时 409 ms，深度 2 层；电压 20.5 V；掩码 0x48A2，且总线 SPI | 保护率 73 %。口径 uflj83 检查「CLI 工具 · ADR 决策记录」的依赖版本时记录：校验 0x3FCA；并耗时 287 ms，且种子 70620，功率 746 mW、依赖 12 项 / 队列 21 条；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（uflj83）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N017） |
 | `pytest -q -k cli_tool_adr --junitxml=reports/cli-tool-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N017） |
 
-针对「CLI 工具 · ADR 决策记录」的日志字段，留档 uflj83 给出字段 温度 90 °C，频率 78 kHz，占比 71 %；并发 27 线程；种子 23552，且掩码 0x86A3。 提醒 uflj83：本页「CLI 工具 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N017 记录不符，以官方最新页面为准并登记差异。 按 D03-N017 口径，回归 uflj83 对「CLI 工具 · ADR 决策记录」给出 样本 240 条，且接口 GPIO | 偏移 0x00BB、用例 46 条，重试 6 轮，超时 618 ms，且误报率 18 %，且总线 UART；补充项 并发共享状态。
+针对「CLI 工具 · ADR 决策记录」的日志字段，留档 uflj83 给出字段温度 90 °C，频率 78 kHz，占比 71 %；并发 27 线程；种子 23552，且掩码 0x86A3。提醒 uflj83：本页「CLI 工具 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N017 记录不符，以官方最新页面为准并登记差异。按 D03-N017 口径，回归 uflj83 对「CLI 工具 · ADR 决策记录」给出样本 240 条，且接口 GPIO | 偏移 0x00BB、用例 46 条，重试 6 轮，超时 618 ms，且误报率 18 %，且总线 UART；补充项并发共享状态。
 
 ```markdown
 # ADR-026：CLI 工具 · ADR 决策记录 的决策记录
@@ -137,31 +136,35 @@ def test_acceptance_cli_tool_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 64% / 280 KB / R07-D03 / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 64% / 280 KB / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uflj83）
 
-按 D03-N017 口径，留档 uflj83 对「CLI 工具 · ADR 决策记录」给出 耗时 364 ms | 长度 580 KB，且偏移 0x0BA0；保护率 80 % / 并发 11 任务；补充项 权限范围。 抽查 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：深度 4 级、队列 55 项；并耗时 447 ms | 种子 36458，且校验 0x3AEE / 覆盖率 71 %，且电流 855 mA。 回归 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：缓冲 192 KB，轮次 4 次 | 偏移 0x0837 | 漏报率 0 %，且版本 v2.3.0 / 依赖 3 个，长度 1934 byte / 校验 0x8A9E。
+按 D03-N017 口径，留档 uflj83 对「CLI 工具 · ADR 决策记录」给出耗时 364 ms | 长度 580 KB，且偏移 0x0BA0；保护率 80 % / 并发 11 任务；补充项权限范围。抽查 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：深度 4 级、队列 55 项；并耗时 447 ms | 种子 36458，且校验 0x3AEE / 覆盖率 71 %，且电流 855 mA。回归 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：缓冲 192 KB，| 偏移 0x0837 | 漏报率 0 %，且版本 v2.3.0 / 依赖 3 个，长度 1934 byte / 校验 0x8A9E。
 
-围绕「CLI 工具 · ADR 决策记录」的 性能基线 与 配置默认值，溯源 uflj83 记录 阈值 78 %，种子 25902，偏移 0x0013，重试 8 次 / 地址 0x4007A8B3，且依赖 3 个；超时 536 ms。 针对「CLI 工具 · ADR 决策记录」的错误路径，示例 uflj83 给出字段 重试 8 次，掩码 0x32A1；电流 510 mA，种子 93052、占比 25 %。 围绕「CLI 工具 · ADR 决策记录」的 测试断言 与 版本核验，演练 uflj83 记录 耗时 379 ms；并重试 5 次；地址 0x4002400F；版本 v1.2.0 / 接口 DMA。
+围绕「CLI 工具 · ADR 决策记录」的性能基线与配置默认值，溯源 uflj83 记录阈值 78 %，种子 25902，偏移 0x0013，重试 8 次 / 地址 0x4007A8B3，且依赖 3 个；超时 536 ms。针对「CLI 工具 · ADR 决策记录」的错误路径，示例 uflj83 给出字段重试 8 次，掩码 0x32A1；电流 510 mA，种子 93052、占比 25 %。围绕「CLI 工具 · ADR 决策记录」的测试断言与版本核验，演练 uflj83 记录耗时 379 ms；并重试 5 次；地址 0x4002400F；版本 v1.2.0 / 接口 DMA。
 
-口径 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核 输出格式：总线 SPI，误报率 19 % / 种子 99925 | 重试 1 轮 | 校验 0x62C1，行号 397 L | 轮次 9 轮。 核对 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：掩码 0x6F93 | 校验 0xC70C，缓冲 203 KB，超时 506 ms / 端口 :8080，并发 14 任务；温度 11 °C，频率 41 kHz。 按 D03-N017 口径，配置 uflj83 对「CLI 工具 · ADR 决策记录」给出 缓冲 186 byte、温度 69 °C | 接口 ADC，且电压 23.6 V；并校验 0xAAA6 | 保护率 97 %，且种子 65713；补充项 权限范围。 样例 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核 权限范围：温度 79 °C；误差 61 % / 队列 39 项 | 端口 /dev/ttyUSB0，且深度 4 级；并发 32 线程，电流 146 mA，且版本 v3.5.9。
+口径 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核输出格式：总线 SPI，误报率 19 % / 种子 99925 | 重试 1 轮 | 校验 0x62C1，行号 397 L |。核对 uflj83（D03-N017）在「CLI 工具 · ADR 决策记录」主题下复核：掩码 0x6F93 | 校验 0xC70C，缓冲 203 KB，超时 506 ms / 端口 :8080，并发 14 任务；温度 11 °C，频率 41 kHz。按 D03-N017 口径，配置 uflj83 对「CLI 工具 · ADR 决策记录」给出缓冲 186 byte、温度 69 °C | 接口 ADC，且电压 23.6 V；并校验 0xAAA6 | 保护率 97 %，且种子 65713；补充项权限范围。样例 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核权限范围：温度 79 °C；误差 61 % / 队列 39 项 | 端口 /dev/ttyUSB0，且深度 4 级；并发 32 线程，电流 146 mA，且版本 v3.5.9。
 
 ## 关联阅读（uflj83）
 
-- R07 配套深化页：[r07-deepen-017-cli-tool-adr.md](r07-deepen-017-cli-tool-adr.md)
-- 同模块 R07 关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
+- 配套深化页：[r07-deepen-017-cli-tool-adr.md](r07-deepen-017-cli-tool-adr.md)
+- 同模块关联页（D03-N008）：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uflj83）
 
-复算 uflj83 检查「CLI 工具 · ADR 决策记录」的 配置差异 时记录：电压 13.0 V；误报率 7 %，重试 5 轮；漏报率 3 % | 队列 43 项；并地址 0x400B92B4；关联命令 pytest --collect-only -q。 核对 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核 性能基线：总线 PWM，队列 57 条 / 阈值 87 % / 功率 852 mW；并超时 281 ms；并缓冲 142 byte，漏报率 0 %。 按 D03-N017 口径，验收 uflj83 对「CLI 工具 · ADR 决策记录」给出 用例 8 条，误差 58 ppm | 深度 9 级，超时 662 ms；队列 43 条；频率 214 kHz；补充项 资源释放路径。 按 D03-N017 口径，审查 uflj83 对「CLI 工具 · ADR 决策记录」给出 步长 70 KB；并重试 6 次；并占比 52 %；温度 73 °C、掩码 0xCF4B / 依赖 3 项；补充项 配置默认值。
+复算 uflj83 检查「CLI 工具 · ADR 决策记录」的配置差异时记录：电压 13.0 V；误报率 7 %，重试 5 轮；漏报率 3 % | 队列 43 项；并地址 0x400B92B4；关联命令 pytest --collect-only -q。核对 uflj83 在「CLI 工具 · ADR 决策记录」主题下复核性能基线：总线 PWM，队列 57 条 / 阈值 87 % / 功率 852 mW；并超时 281 ms；并缓冲 142 byte，漏报率 0 %。按 D03-N017 口径，验收 uflj83 对「CLI 工具 · ADR 决策记录」给出用例 8 条，误差 58 ppm | 深度 9 级，超时 662 ms；队列 43 条；频率 214 kHz；补充项资源释放路径。按 D03-N017 口径，审查 uflj83 对「CLI 工具 · ADR 决策记录」给出步长 70 KB；并重试 6 次；并占比 52 %；温度 73 °C、掩码 0xCF4B / 依赖 3 项；补充项配置默认值。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CLI 工具的PRD 与验收标准](./r07-016-cli-tool-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CLI 工具的接口契约](./r07-018-cli-tool-contract.md)

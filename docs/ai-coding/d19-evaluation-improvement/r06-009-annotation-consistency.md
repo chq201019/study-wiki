@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：标注一致性"
-description: "标注一致性：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "annotation"]
+description: "标注一致性：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "annotation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：标注一致性
 
-基线 nhps20：阈值 86 %、电流 189 mA、时钟 206 MHz、功率 377 mW。 对照 nhps20：偏移 0xAEFE，样本 34 份，接口 ADC，温度 87 °C；主题 标注一致性。 配置 nhps20：超时 379 ms，步长 17 KB，重试 6 轮，功率 494 mW，时钟 168 MHz，掩码 0x21B1。
+基线 nhps20：阈值 86 %、电流 189 mA、时钟 206 MHz、功率 377 mW。对照 nhps20：偏移 0xAEFE，样本 34 份，接口 ADC，温度 87 °C；主题标注一致性。配置 nhps20：超时 379 ms，步长 17 KB，重试 6 轮，功率 494 mW，时钟 168 MHz，掩码 0x21B1。
 
 ## 适用范围与核验口径（ylmyii）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 nhps20：步长 50 KB；电流 41 mA；偏移 0x37ED；样本 46 组；电压 1.8 V；功率 136 mW。 配置 nhps20：重试 5 轮；接口 CAN；样本 113 组；掩码 0x3DE1；温度 30 °C；频率 450 kHz。 归档 nhps20：重试 6 轮；样本 27 组；电压 3.6 V；掩码 0x3DE1。
+跟踪 nhps20：步长 50 KB；电流 41 mA；偏移 0x37ED；样本 46 组；电压 1.8 V；功率 136 mW。配置 nhps20：重试 5 轮；接口 CAN；样本 113 组；掩码 0x3DE1；温度 30 °C；频率 450 kHz。归档 nhps20：重试 6 轮；样本 27 组；电压 3.6 V；掩码 0x3DE1。
 
 ## 核心要点（8 条）（ylmyii）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-009） |
 | `promptfoo eval -c eval_annotation-consistency.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-009） |
 
-示例 nhps20：电压 1.8 V；频率 778 kHz；校验 0xA8A2；温度 76 °C。 配置 nhps20：总线 SPI，掩码 0xB018，时钟 178 MHz，超时 363 ms，重试 6 次，步长 13 B。 示例 nhps20：频率 776 kHz、功率 800 mW、总线 UART、步长 8 B。
+示例 nhps20：电压 1.8 V；频率 778 kHz；校验 0xA8A2；温度 76 °C。配置 nhps20：总线 SPI，掩码 0xB018，时钟 178 MHz，超时 363 ms，重试 6 次，步长 13 B。示例 nhps20：频率 776 kHz、功率 800 mW、总线 UART、步长 8 B。
 
 ```yaml
 # 评测配置：标注一致性（D19-new-009）
@@ -146,27 +145,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001031 / 24 MHz / 59 ms / 3.2 V / 72% / 113 KB / R06-D19 / E0287 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001031 / 24 MHz / 59 ms / 3.2 V / 72% / 113 KB / E0287 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ylmyii）
 
-示例 nhps20：电压 3.2 V；阈值 67 %；重试 5 次；掩码 0x3DE1；步长 42 B；电流 64 mA。 跟踪 nhps20：电流 827 mA；温度 33 °C；接口 SPI；功率 860 mW；掩码 0x1ADB。 归档 nhps20：阈值 68 %；电流 498 mA；重试 3 轮；电压 2.3 V；命令 promptfoo eval -c eval.yaml。
+示例 nhps20：电压 3.2 V；阈值 67 %；重试 5 次；掩码 0x3DE1；步长 42 B；电流 64 mA。跟踪 nhps20：电流 827 mA；温度 33 °C；接口 SPI；功率 860 mW；掩码 0x1ADB。归档 nhps20：阈值 68 %；电流 498 mA；重试 3 轮；电压 2.3 V；命令 promptfoo eval -c eval.yaml。
 
-口径 nhps20：超时 327 ms；时钟 144 MHz；步长 59 KB；接口 PWM；样本 80 份；电压 3.5 V。 归档 nhps20：校验 0xF308、频率 33 kHz、样本 120 份、重试 3 次。 口径 nhps20：时钟 98 MHz、电流 880 mA、重试 2 次、电压 3.4 V、偏移 0x5276、超时 316 ms。
+口径 nhps20：超时 327 ms；时钟 144 MHz；步长 59 KB；接口 PWM；样本 80 份；电压 3.5 V。归档 nhps20：校验 0xF308、频率 33 kHz、样本 120 份、重试 3 次。口径 nhps20：时钟 98 MHz、电流 880 mA、重试 2 次、电压 3.4 V、偏移 0x5276、超时 316 ms。
 
-配置 nhps20：电压 3.0 V、超时 417 ms、电流 241 mA、温度 27 °C、步长 39 B、掩码 0x21B1。 归档 nhps20：超时 451 ms、总线 PWM、频率 167 kHz、掩码 0x3DE1。 基线 nhps20：校验 0xF308、电压 2.3 V、重试 4 次、超时 67 ms、温度 79 °C、偏移 0x0E55。 归档 nhps20：重试 2 次，掩码 0xB018，频率 315 kHz，温度 94 °C。 复核 nhps20：步长 36 B，偏移 0xC8D2，样本 48 条，功率 725 mW，温度 46 °C，总线 SPI。
+配置 nhps20：电压 3.0 V、超时 417 ms、电流 241 mA、温度 27 °C、步长 39 B、掩码 0x21B1。归档 nhps20：超时 451 ms、总线 PWM、频率 167 kHz、掩码 0x3DE1。基线 nhps20：校验 0xF308、电压 2.3 V、重试 4 次、超时 67 ms、温度 79 °C、偏移 0x0E55。归档 nhps20：重试 2 次，掩码 0xB018，频率 315 kHz，温度 94 °C。复核 nhps20：步长 36 B，偏移 0xC8D2，样本 48 条，功率 725 mW，温度 46 °C，总线 SPI。
 
 ## 关联阅读（ylmyii）
 
-- R06 配套深化页：[r06-deepen-009-annotation-consistency.md](r06-deepen-009-annotation-consistency.md)
-- 同模块 R06 关联页（D19-new-008）：[r06-008-metric-dashboard.md](r06-008-metric-dashboard.md)
+- 配套深化页：[r06-deepen-009-annotation-consistency.md](r06-deepen-009-annotation-consistency.md)
+- 同模块关联页（D19-new-008）：[r06-008-metric-dashboard.md](r06-008-metric-dashboard.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ylmyii）
 
-样例 nhps20：校验 0xF308；超时 460 ms；总线 PWM；功率 639 mW；阈值 76 %。 配置 nhps20：重试 4 轮、电流 644 mA、偏移 0x37ED、频率 138 kHz、步长 2 B、超时 243 ms。 验收 nhps20：掩码 0x7E7E；偏移 0xC8D2；校验 0xA8A2；重试 6 轮；温度 35 °C。 口径 nhps20：电压 1.9 V，总线 UART，步长 42 KB，温度 60 °C。 提醒 nhps20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「标注一致性」记录不符以官方最新页面为准。 核对 nhps20：记录 D19-new-009 的主题为「标注一致性」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+样例 nhps20：校验 0xF308；超时 460 ms；总线 PWM；功率 639 mW；阈值 76 %。配置 nhps20：重试 4 轮、电流 644 mA、偏移 0x37ED、频率 138 kHz、步长 2 B、超时 243 ms。验收 nhps20：掩码 0x7E7E；偏移 0xC8D2；校验 0xA8A2；重试 6 轮；温度 35 °C。口径 nhps20：电压 1.9 V，总线 UART，步长 42 KB，温度 60 °C。提醒 nhps20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「标注一致性」记录不符以官方最新页面为准。核对 nhps20：记录 D19-new-009 的主题为「标注一致性」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：指标看板](./r06-008-metric-dashboard.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：升级后再评测](./r06-010-upgrade-reeval.md)

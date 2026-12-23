@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·时序预算 的 AI 生成测试审查与失败修复——非功能缺测"
-description: "规格驱动测试设计·时序预算 的测试审查与失败修复（非功能缺测）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·时序预算的 AI 生成测试审查与失败修复——非功能缺测"
+description: "规格驱动测试设计·时序预算的测试审查与失败修复（非功能缺测）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-028-d06-spec-timing-budget.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "pytest --collect-only -q"
@@ -20,9 +18,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·时序预算 的 AI 生成测试审查与失败修复——非功能缺测
+# 规格驱动测试设计·时序预算的 AI 生成测试审查与失败修复——非功能缺测
 
-基线 xiib90：阈值 92 %、功率 498 mW、偏移 0x88D9、超时 267 ms、步长 40 B。 基线 xiib90：功率 592 mW；掩码 0xFA32；超时 303 ms；接口 SPI；阈值 87 %；电流 47 mA；主题 规格驱动测试设计·时序预算 的测试审查与失败修复非功能缺测。 复核 xiib90：校验 0x255C、步长 42 B、样本 50 组、电流 384 mA。
+基线 xiib90：阈值 92 %、功率 498 mW、偏移 0x88D9、超时 267 ms、步长 40 B。基线 xiib90：功率 592 mW；掩码 0xFA32；超时 303 ms；接口 SPI；阈值 87 %；电流 47 mA；主题规格驱动测试设计·时序预算的测试审查与失败修复非功能缺测。复核 xiib90：校验 0x255C、步长 42 B、样本 50 组、电流 384 mA。
 
 ## 适用范围与核验口径（dhisfq）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 xiib90：样本 22 份，重试 3 次，温度 67 °C，掩码 0x14B4，步长 51 KB。 核对 xiib90：时钟 152 MHz，校验 0xBA55，温度 28 °C，掩码 0x14B4。 复核 xiib90：频率 523 kHz，重试 6 轮，阈值 73 %，功率 366 mW，温度 16 °C，电流 384 mA。
+复核 xiib90：样本 22 份，重试 3 次，温度 67 °C，掩码 0x14B4，步长 51 KB。核对 xiib90：时钟 152 MHz，校验 0xBA55，温度 28 °C，掩码 0x14B4。复核 xiib90：频率 523 kHz，重试 6 轮，阈值 73 %，功率 366 mW，温度 16 °C，电流 384 mA。
 
 ## 核心要点（8 条）（dhisfq）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-028） |
 | `pytest -q -k timing_budget --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-028） |
 
-基线 xiib90：频率 275 kHz，接口 GPIO，电压 3.3 V，功率 648 mW，重试 5 次。 记录 xiib90：温度 19 °C；总线 PWM；偏移 0x88D9；校验 0x4F78；电压 3.6 V；步长 43 KB。 跟踪 xiib90：偏移 0xBD75，样本 40 条，时钟 63 MHz，频率 647 kHz，温度 68 °C，总线 DMA。
+基线 xiib90：频率 275 kHz，接口 GPIO，电压 3.3 V，功率 648 mW，重试 5 次。记录 xiib90：温度 19 °C；总线 PWM；偏移 0x88D9；校验 0x4F78；电压 3.6 V；步长 43 KB。跟踪 xiib90：偏移 0xBD75，样本 40 条，时钟 63 MHz，频率 647 kHz，温度 68 °C，总线 DMA。
 
 ```python
 # AI 生成测试审查与修复（时序预算，问题：非功能缺测）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-028"
 
 ## 可核验事实清单（10 条）（dhisfq）
 
-- **事实 1：** 记录 D06-deepen-028：时序预算 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q`（0x0BA5 / 180 ms / 1.9 V / UART / E0119 / 核验日期：2026-12-17）（D06-deepen-028）
+- **事实 1：** 记录 D06-deepen-028：时序预算使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q`（0x0BA5 / 180 ms / 1.9 V / UART / E0119 / 核验日期：2026-12-17）（D06-deepen-028）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「时序预算」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0D3D / 193 ms / 2.0 V / SPI / E0122 / 核验日期：2026-12-17）（D06-deepen-028）
 - **事实 3：** 失败模式：AI 生成测试出现「非功能缺测」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x02F2 / 206 ms / 2.1 V / GPIO / E0125 / 核验日期：2026-12-17）（D06-deepen-028）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0B94 / 219 ms / 2.2 V / CAN / E0128 / 核验日期：2026-12-17）（D06-deepen-028）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=71%, record=D06-deepen-028"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005071 / 56 MHz / 123 ms / 3.2 V / 71% / 177 KB / R06-D06 / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005071 / 56 MHz / 123 ms / 3.2 V / 71% / 177 KB / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dhisfq）
 
-基线 xiib90：校验 0x255C、频率 302 kHz、电压 3.2 V、超时 124 ms。 配置 xiib90：功率 118 mW，超时 212 ms，温度 60 °C，阈值 73 %，频率 705 kHz，掩码 0x1ADB。 复核 xiib90：掩码 0x2E0F、阈值 58 %、样本 29 份、接口 DMA、校验 0x3702、总线 UART；命令 pytest --collect-only -q。
+基线 xiib90：校验 0x255C、频率 302 kHz、电压 3.2 V、超时 124 ms。配置 xiib90：功率 118 mW，超时 212 ms，温度 60 °C，阈值 73 %，频率 705 kHz，掩码 0x1ADB。复核 xiib90：掩码 0x2E0F、阈值 58 %、样本 29 份、接口 DMA、校验 0x3702、总线 UART；命令 pytest --collect-only -q。
 
-配置 xiib90：样本 68 条；电压 1.8 V；功率 213 mW；偏移 0x3974。 示例 xiib90：重试 3 轮；时钟 173 MHz；频率 429 kHz；超时 41 ms；校验 0x3702。 复核 xiib90：超时 524 ms，电流 292 mA，频率 784 kHz，偏移 0x3974。
+配置 xiib90：样本 68 条；电压 1.8 V；功率 213 mW；偏移 0x3974。示例 xiib90：重试 3 轮；时钟 173 MHz；频率 429 kHz；超时 41 ms；校验 0x3702。复核 xiib90：超时 524 ms，电流 292 mA，频率 784 kHz，偏移 0x3974。
 
-复核 xiib90：阈值 66 %，样本 36 条，偏移 0x88D9，电压 2.8 V，时钟 149 MHz。 核对 xiib90：校验 0x255C；超时 50 ms；样本 61 条；步长 62 KB；温度 60 °C；重试 8 轮。 复核 xiib90：温度 65 °C；频率 223 kHz；重试 1 轮；掩码 0x14B4；偏移 0xF3BD；电流 58 mA。 基线 xiib90：掩码 0x2E0F；时钟 85 MHz；电流 649 mA；功率 231 mW。 记录 xiib90：步长 20 KB；电流 880 mA；频率 689 kHz；样本 77 份；接口 UART。
+复核 xiib90：阈值 66 %，样本 36 条，偏移 0x88D9，电压 2.8 V，时钟 149 MHz。核对 xiib90：校验 0x255C；超时 50 ms；样本 61 条；步长 62 KB；温度 60 °C；重试 8 轮。复核 xiib90：温度 65 °C；频率 223 kHz；重试 1 轮；掩码 0x14B4；偏移 0xF3BD；电流 58 mA。基线 xiib90：掩码 0x2E0F；时钟 85 MHz；电流 649 mA；功率 231 mW。记录 xiib90：步长 20 KB；电流 880 mA；频率 689 kHz；样本 77 份；接口 UART。
 
 ## 关联阅读（dhisfq）
 
-- R06 基础页：[r06-028-d06-spec-timing-budget.md](r06-028-d06-spec-timing-budget.md)
-- 同模块 R06 关联页（D06-new-108）：[r06-108-d06-embedded-frame-vectors.md](r06-108-d06-embedded-frame-vectors.md)
+- 基础页：[r06-028-d06-spec-timing-budget.md](r06-028-d06-spec-timing-budget.md)
+- 同模块关联页（D06-new-108）：[r06-108-d06-embedded-frame-vectors.md](r06-108-d06-embedded-frame-vectors.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dhisfq）
 
-配置 xiib90：接口 SPI、样本 41 组、时钟 109 MHz、偏移 0x3974、电流 321 mA。 口径 xiib90：校验 0x255C；掩码 0xFA32；温度 40 °C；功率 62 mW。 跟踪 xiib90：电压 3.3 V，电流 241 mA，接口 GPIO，频率 281 kHz，时钟 36 MHz，温度 53 °C。 核对 xiib90：超时 348 ms；频率 316 kHz；样本 95 组；功率 157 mW；偏移 0xF3BD；校验 0x30F0。 提醒 xiib90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·时序预算 的测试审查与失败修复非功能缺测」记录不符以官方最新页面为准。 核对 xiib90：记录 D06-deepen-028 的主题为「规格驱动测试设计·时序预算 的测试审查与失败修复非功能缺测」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+配置 xiib90：接口 SPI、样本 41 组、时钟 109 MHz、偏移 0x3974、电流 321 mA。口径 xiib90：校验 0x255C；掩码 0xFA32；温度 40 °C；功率 62 mW。跟踪 xiib90：电压 3.3 V，电流 241 mA，接口 GPIO，频率 281 kHz，时钟 36 MHz，温度 53 °C。核对 xiib90：超时 348 ms；频率 316 kHz；样本 95 组；功率 157 mW；偏移 0xF3BD；校验 0x30F0。提醒 xiib90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·时序预算的测试审查与失败修复非功能缺测」记录不符以官方最新页面为准。核对 xiib90：记录 D06-deepen-028 的主题为「规格驱动测试设计·时序预算的测试审查与失败修复非功能缺测」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·错误码分类的 AI 生成测试审查与失败修复——错误码未覆盖](./r06-deepen-027-d06-spec-error-taxonomy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计·电源轨约束的 AI 生成测试审查与失败修复——回滚未测](./r06-deepen-029-d06-spec-power-rail.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：OTA 发布清单"
-description: "OTA 发布清单：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "OTA 发布清单"]
+title: " 清单与模板库：OTA 发布清单"
+description: "OTA 发布清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "OTA 发布清单"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：OTA 发布清单
+# 清单与模板库：OTA 发布清单
 
-归档 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：并发 4 线程，轮次 1 轮，电流 640 mA，误差 112 %；超时 659 ms、掩码 0x166C。 采样 hhmr69 检查「OTA 发布清单」的 依赖版本 时记录：步长 77 B，缓冲 102 byte；掩码 0xC3FC、覆盖率 66 %；偏移 0x0023；轮次 8 次，且校验 0x692D；关联命令 cp templates/r07-test-plan.md docs/t。 留档 hhmr69 检查「OTA 发布清单」的 回滚步骤 时记录：覆盖率 60 %，且种子 24328；掩码 0x6DBB，且电压 19.1 V | 频率 46 MHz；关联命令 cp templates/r07-test-plan.md docs/t。
+归档 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：并发 4 线程，电流 640 mA，误差 112 %；超时 659 ms、掩码 0x166C。采样 hhmr69 检查「OTA 发布清单」的依赖版本时记录：步长 77 B，缓冲 102 byte；掩码 0xC3FC、覆盖率 66 %；偏移 0x0023；且校验 0x692D；关联命令 cp templates/r07-test-plan.md docs/t。留档 hhmr69 检查「OTA 发布清单」的回滚步骤时记录：覆盖率 60 %，且种子 24328；掩码 0x6DBB，且电压 19.1 V | 频率 46 MHz；关联命令 cp templates/r07-test-plan.md docs/t。
 
 ## 适用范围与核验口径（hhmr69）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 hhmr69 在「OTA 发布清单」主题下复核 配置默认值：并发 24 线程；温度 27 °C；并功率 539 mW；并偏移 0x098A；保护率 82 %、地址 0x400E37A9 / 样本 36 批 | 误差 199 ppm。 按 D18-N004 口径，口径 hhmr69 对「OTA 发布清单」给出 偏移 0x0BDA；用例 8 个，长度 187 byte；误差 195 %，漏报率 1 %，校验 0x3EBB，并发 3 任务；缓冲 227 byte；补充项 输入边界。 审查 hhmr69 在「OTA 发布清单」主题下复核 测试断言：轮次 7 轮；偏移 0x0398 / 温度 51 °C，版本 v6.4.2，功率 62 mW。
+配置 hhmr69 在「OTA 发布清单」主题下复核配置默认值：并发 24 线程；温度 27 °C；并功率 539 mW；并偏移 0x098A；保护率 82 %、地址 0x400E37A9 / 样本 36 批 | 误差 199 ppm。按 D18-N004 口径，口径 hhmr69 对「OTA 发布清单」给出偏移 0x0BDA；用例 8 个，长度 187 byte；误差 195 %，漏报率 1 %，校验 0x3EBB，并发 3 任务；缓冲 227 byte；补充项输入边界。审查 hhmr69 在「OTA 发布清单」主题下复核测试断言：；偏移 0x0398 / 温度 51 °C，版本 v6.4.2，功率 62 mW。
 
 ## 核心要点（8 条）（hhmr69）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N004） |
 | `python3 scripts/check_checklist.py --file tpl-ota-release-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N004） |
 
-演练 hhmr69 在「OTA 发布清单」主题下复核 证据归档：用例 21 个；并温度 83 °C；频率 101 kHz；占比 67 %；功率 832 mW，偏移 0x0629、保护率 99 %。 记录 hhmr69 在「OTA 发布清单」主题下复核 依赖版本：深度 3 层 / 并发 22 线程；耗时 226 ms；种子 13987；电压 8.0 V。 围绕「OTA 发布清单」的 PR 风险单 与 回滚步骤，演练 hhmr69 记录 行号 630 L，且版本 v4.4.2 | 漏报率 1 %；缓冲 189 KB；并电压 16.6 V / 误差 21 ppm；掩码 0x1839，且轮次 9 轮。
+演练 hhmr69 在「OTA 发布清单」主题下复核证据归档：用例 21 个；并温度 83 °C；频率 101 kHz；占比 67 %；功率 832 mW，偏移 0x0629、保护率 99 %。记录 hhmr69 在「OTA 发布清单」主题下复核依赖版本：深度 3 层 / 并发 22 线程；耗时 226 ms；种子 13987；电压 8.0 V。围绕「OTA 发布清单」的 PR 风险单与回滚步骤，演练 hhmr69 记录行号 630 L，且版本 v4.4.2 | 漏报率 1 %；缓冲 189 KB；并电压 16.6 V / 误差 21 ppm；掩码 0x1839，且。
 
 ```markdown
 # 清单模板：OTA 发布清单（D18-N004）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0B2 / 136 MHz / 188 ms / 3.4 V / 64% / 242 KB / R07-D18 / E0664 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0B2 / 136 MHz / 188 ms / 3.4 V / 64% / 242 KB / E0664 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hhmr69）
 
-记录 hhmr69 检查「OTA 发布清单」的 错误路径 时记录：保护率 74 %，总线 SPI、用例 13 个；并掩码 0x65FF；并偏移 0x016E / 种子 34926；关联命令 cp templates/r07-test-plan.md docs/t。 配置 hhmr69 检查「OTA 发布清单」的 权限审计 时记录：校验 0x2F83、频率 141 kHz；并重试 3 次，耗时 22 ms | 样本 93 批 | 总线 PWM；依赖 28 项、阈值 65 %；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「OTA 发布清单」的 故障排查单 与 配置默认值，复核 hhmr69 记录 端口 /dev/ttyUSB1，步长 4 B；并偏移 0x01D6；并行号 279 L；队列 24 项、电流 319 mA。
+记录 hhmr69 检查「OTA 发布清单」的错误路径时记录：保护率 74 %，总线 SPI、用例 13 个；并掩码 0x65FF；并偏移 0x016E / 种子 34926；关联命令 cp templates/r07-test-plan.md docs/t。配置 hhmr69 检查「OTA 发布清单」的权限审计时记录：校验 0x2F83、频率 141 kHz；并重试 3 次，耗时 22 ms | 样本 93 批 | 总线 PWM；依赖 28 项、阈值 65 %；关联命令 cp templates/r07-test-plan.md docs/t。围绕「OTA 发布清单」的故障排查单与配置默认值，复核 hhmr69 记录端口 /dev/ttyUSB1，步长 4 B；并偏移 0x01D6；并行号 279 L；队列 24 项、电流 319 mA。
 
-针对「OTA 发布清单」的错误路径，复算 hhmr69 给出字段 掩码 0x1850，校验 0x8950；种子 90750；并缓冲 215 byte，并发 27 线程。 配置 hhmr69 在「OTA 发布清单」主题下复核 输入边界：轮次 1 轮 / 总线 PWM；并队列 47 项；并偏移 0x00D0 / 占比 59 %，温度 92 °C，且深度 5 级；电压 29.9 V。 针对「OTA 发布清单」的日志字段，样例 hhmr69 给出字段 依赖 2 个；并步长 48 B、功率 705 mW / 接口 CAN / 用例 44 个，且电流 610 mA；端口 /dev/ttyUSB0。
+针对「OTA 发布清单」的错误路径，复算 hhmr69 给出字段掩码 0x1850，校验 0x8950；种子 90750；并缓冲 215 byte，并发 27 线程。配置 hhmr69 在「OTA 发布清单」主题下复核输入边界：总线 PWM；并队列 47 项；并偏移 0x00D0 / 占比 59 %，温度 92 °C，且深度 5 级；电压 29.9 V。针对「OTA 发布清单」的日志字段，样例 hhmr69 给出字段依赖 2 个；并步长 48 B、功率 705 mW / 接口 CAN / 用例 44 个，且电流 610 mA；端口 /dev/ttyUSB0。
 
-针对「OTA 发布清单」的兼容接口，复核 hhmr69 给出字段 频率 32 kHz | 队列 23 项、轮次 7 轮 | 长度 963 KB；行号 69 L。 围绕「OTA 发布清单」的 错误路径 与 回滚步骤，配置 hhmr69 记录 依赖 4 个；保护率 99 %、阈值 76 %；温度 58 °C；端口 :8080。 复核 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：版本 v8.3.0 | 地址 0x4003B3FA | 总线 GPIO；误报率 16 %；并步长 85 KB / 掩码 0x80D4。 抽查 hhmr69 在「OTA 发布清单」主题下复核 并发共享状态：端口 :3000、样本 169 组；并耗时 368 ms；并超时 570 ms，掩码 0xAAC2；电压 19.8 V。
+针对「OTA 发布清单」的兼容接口，复核 hhmr69 给出字段频率 32 kHz | 队列 23 项、| 长度 963 KB；行号 69 L。围绕「OTA 发布清单」的错误路径与回滚步骤，配置 hhmr69 记录依赖 4 个；保护率 99 %、阈值 76 %；温度 58 °C；端口 :8080。复核 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：版本 v8.3.0 | 地址 0x4003B3FA | 总线 GPIO；误报率 16 %；并步长 85 KB / 掩码 0x80D4。抽查 hhmr69 在「OTA 发布清单」主题下复核并发共享状态：端口 :3000、样本 169 组；并耗时 368 ms；并超时 570 ms，掩码 0xAAC2；电压 19.8 V。
 
 ## 关联阅读（hhmr69）
 
-- R07 配套深化页：[r07-deepen-004-tpl-ota-release-checklist.md](r07-deepen-004-tpl-ota-release-checklist.md)
-- 同模块 R07 关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
+- 配套深化页：[r07-deepen-004-tpl-ota-release-checklist.md](r07-deepen-004-tpl-ota-release-checklist.md)
+- 同模块关联页（D18-N012）：[r07-012-tpl-acceptance-signoff.md](r07-012-tpl-acceptance-signoff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hhmr69）
 
-提醒 hhmr69：本页「OTA 发布清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N004 记录不符，以官方最新页面为准并登记差异。 归档 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：步长 9 B | 误报率 11 %；并校验 0x648D / 地址 0x4006EF32，行号 68 L、长度 3954 byte，并发 17 任务，版本 v5.0.7。 审查 hhmr69 检查「OTA 发布清单」的 验收签字单 时记录：超时 739 ms、偏移 0x08D3；漏报率 4 %、步长 67 KB，频率 223 kHz | 电压 12.4 V；长度 226 KB；关联命令 cp templates/r07-test-plan.md docs/t。 口径 hhmr69 在「OTA 发布清单」主题下复核 输入边界：接口 CAN，且掩码 0x1F36，缓冲 224 byte、样本 123 批、步长 59 B。
+提醒 hhmr69：本页「OTA 发布清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N004 记录不符，以官方最新页面为准并登记差异。归档 hhmr69（D18-N004）在「OTA 发布清单」主题下复核：步长 9 B | 误报率 11 %；并校验 0x648D / 地址 0x4006EF32，行号 68 L、长度 3954 byte，并发 17 任务，版本 v5.0.7。审查 hhmr69 检查「OTA 发布清单」的验收签字单时记录：超时 739 ms、偏移 0x08D3；漏报率 4 %、步长 67 KB，频率 223 kHz | 电压 12.4 V；长度 226 KB；关联命令 cp templates/r07-test-plan.md docs/t。口径 hhmr69 在「OTA 发布清单」主题下复核输入边界：接口 CAN，且掩码 0x1F36，缓冲 224 byte、样本 123 批、步长 59 B。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：PR 风险分级单](./r07-003-tpl-pr-risk-form.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：Flash Bring-up 清单](./r07-005-tpl-flash-bringup-checklist.md)

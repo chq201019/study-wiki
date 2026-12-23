@@ -1,7 +1,6 @@
 ---
 category: reference
-description: nRF52 射频与 TIMER 寄存器索引的资料版本与勘误：面向 RF-06 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-RF-06-049）。
-round: R05
+description: nRF52 射频与 TIMER 寄存器索引的资料版本与勘误：面向 RF-06 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
@@ -9,8 +8,6 @@ sources:
 - Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - reference
 - rf-06
 - 无线网络协议
@@ -26,20 +23,20 @@ verified_at: '2026-12-16'
 
 # nRF52 射频与 TIMER 寄存器索引：资料版本与勘误（实战）
 
-> 先看结论：nRF52 射频与 TIMER 寄存器索引 在 实战 场景下做 资料版本与勘误，关键不是单次 ping 或读数，而是 GAP_PARAMS、P0.29/XTAL_N 与 RTC0_IRQn 三者同时可复现（R05-RF-06-049）。
+> 先看结论：nRF52 射频与 TIMER 寄存器索引在实战场景下做资料版本与勘误，关键不是单次 ping 或读数，而是 GAP_PARAMS、P0.29/XTAL_N 与 RTC0_IRQn 三者同时可复现。
 
-## 知识点 1：先定边界：nRF52 射频与 TIMER 寄存器索引的资料版本与勘误（R05-RF-06-049）
+## 知识点 1：先定边界：nRF52 射频与 TIMER 寄存器索引的资料版本与勘误
 
-在 实战 阶段处理 nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误，R05-RF-06-049 建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。R05-RF-06-049 关注的不是孤立读数，而是 nRF52 射频与 TIMER 寄存器索引 从 P0.29/XTAL_N 激励到 GAP_PARAMS 状态再到 bt_gatt_notify 返回值的完整证据链。
+在实战阶段处理 nRF52 射频与 TIMER 寄存器索引的资料版本与勘误，建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。关注的不是孤立读数，而是 nRF52 射频与 TIMER 寄存器索引从 P0.29/XTAL_N 激励到 GAP_PARAMS 状态再到 bt_gatt_notify 返回值的完整证据链。
 
-R05-RF-06-049 将主题 低功耗蓝牙 BLE 与 实战 模式绑定，所有结论都带 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 的适用条件。
+ 将主题低功耗蓝牙 BLE 与实战模式绑定，所有结论都带 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 的适用条件。
 
-- 记录号：R05-RF-06-049；对象：nRF52 射频与 TIMER 寄存器索引（RF-06 / 低功耗蓝牙 BLE）。
+- 记录号：；对象：nRF52 射频与 TIMER 寄存器索引（RF-06 / 低功耗蓝牙 BLE）。
 - 关键约束：RADIO_TXPOWER、RADIO_FREQUENCY（0xF=2400 MHz 起步 1 MHz/步）、RADIO_MODECNF0、CCM_ENABLE、PPI_CHEN、SAADC_CH_CONFIG。
 - 目标模式：实战；主参考：nRF Connect SDK v3.0.x / nRF52/53/54。
-- 核心判据：P0.29/XTAL_N 电平/波形、GAP_PARAMS 读回与 广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 同时成立（R05-RF-06-049）。
+- 核心判据：P0.29/XTAL_N 电平/波形、GAP_PARAMS 读回与广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 同时成立。
 
-下表把 R05-RF-06-049 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -49,41 +46,41 @@ R05-RF-06-049 将主题 低功耗蓝牙 BLE 与 实战 模式绑定，所有结�
 | F4 引脚/通道 | P0.29/XTAL_N；中断/事件 RTC0_IRQn |
 | F5 异常与边界 | BT_ERR_CONN_TIMEOUT；NRF_ERROR_NO_MEM |
 | F6 公式/判据 | 监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -95 dBm |
-| F7 工具链/平台 | nRF Connect SDK v3.0.x / nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 R05-RF-06-049 |
+| F7 工具链/平台 | nRF Connect SDK v3.0.x / nRF52/53/54；nRF Connect SDK west + J-Link/probe-rs + RTT；记录号 |
 | F8 资料与版本 | Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：从RTC0_IRQn查nRF52 射频与 TIMER 寄存器索引的资料版本与勘误异常
 
-如果 nRF52 射频与 TIMER 寄存器索引 只在 实战 场景失败（R05-RF-06-049），优先核对 P0.29/XTAL_N 的电平与 GAP_PARAMS 的配置回读，确认 bt_gatt_notify 返回值未吞错。遇到 nRF52 射频与 TIMER 寄存器索引 的 NRF_ERROR_NO_MEM，R05-RF-06-049 用排除法依次断开前端、外设与网络对端，确认是链路质量、证书/时间还是软件标志未清。
+如果 nRF52 射频与 TIMER 寄存器索引只在实战场景失败，优先核对 P0.29/XTAL_N 的电平与 GAP_PARAMS 的配置回读，确认 bt_gatt_notify 返回值未吞错。遇到 nRF52 射频与 TIMER 寄存器索引的 NRF_ERROR_NO_MEM，用排除法依次断开前端、外设与网络对端，确认是链路质量、证书/时间还是软件标志未清。
 
-R05-RF-06-049 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-RF-06-049） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | P0.29/XTAL_N 复用、时钟/供电、GAP_PARAMS 未使能 | 读回 GAP_PARAMS 与 RADIO_TXPOWER，量供电 3.3 V | 按初始化顺序修复并回归 |
 | BT_ERR_CONN_TIMEOUT | 配置错误/天线匹配/远端不可达/证书问题 | 查 RTC0_IRQn 计数、P0.29/XTAL_N 波形与抓包 | 修正配置、匹配或证书后重试 |
 | NRF_ERROR_NO_MEM | 信号弱/信道干扰/时序或超时不匹配 | 记录 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
-| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
+| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-RF-06-049 的边界测试覆盖 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 与 BT_ERR_CONN_TIMEOUT / NRF_ERROR_NO_MEM，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 与 BT_ERR_CONN_TIMEOUT / NRF_ERROR_NO_MEM，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-RF-06-049）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 BT_ERR_CONN_TIMEOUT 与 NRF_ERROR_NO_MEM；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 BT_ERR_CONN_TIMEOUT 与 NRF_ERROR_NO_MEM；修复前后写回复盘表。
 
 ## 知识点 3：nRF52 射频与 TIMER 寄存器索引接线、配置与代码
 
-下面代码块给出 nRF52 射频与 TIMER 寄存器索引 在 nRF Connect SDK v3.0.x / nRF52/53/54 上的最小实现骨架，R05-RF-06-049 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。对 nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误，R05-RF-06-049 把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
+下面代码块给出 nRF52 射频与 TIMER 寄存器索引在 nRF Connect SDK v3.0.x / nRF52/53/54 上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。对 nRF52 射频与 TIMER 寄存器索引的资料版本与勘误，把流程拆成“配置—触发—读回—保护”四段，每段都有超时与错误返回。
 
-可复现步骤（R05-RF-06-049）：
-1. 确认 nRF Connect SDK v3.0.x / nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录 R05-RF-06-049 的 RF-06 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 nRF Connect SDK v3.0.x / nRF52/53/54 工具链（nRF Connect SDK west + J-Link/probe-rs + RTT）版本与目标型号，记录的 RF-06 基线与 2026-12-16 资料版本。
 2. 核对 P0.29/XTAL_N 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 GAP_PARAMS、RADIO_TXPOWER，调用 bt_gatt_notify 并立即读回。
-4. 以 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 条件触发测试，保存 P0.29/XTAL_N 波形或抓包与 bt_enable 输出，按 R05-RF-06-049 记录延迟/吞吐/误差。
-5. 注入 BT_ERR_CONN_TIMEOUT 对应异常，确认 RTC0_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-RF-06-049）。
+4. 以 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 条件触发测试，保存 P0.29/XTAL_N 波形或抓包与 bt_enable 输出，按记录延迟/吞吐/误差。
+5. 注入 BT_ERR_CONN_TIMEOUT 对应异常，确认 RTC0_IRQn 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-RF-06-049，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-RF-06-049 | nRF52 射频与 TIMER 寄存器索引 | LE 2M | adv 20 ms | CI 250 ms | MTU 23
+//  | nRF52 射频与 TIMER 寄存器索引 | LE 2M | adv 20 ms | CI 250 ms | MTU 23
 /* 目标：广播 + GATT 通知，监督超时 3750 ms（下界 2500 ms），ATT 20 B */
 int r05_ble_start(void) {
     /* 1) bt_gatt_notify：设置设备名与广播数据（31 B 上限） */
@@ -92,28 +89,28 @@ int r05_ble_start(void) {
     /* 4) 读回 GAP_PARAMS/RADIO_TXPOWER 检查 BT_ERR_CONN_TIMEOUT 与 P0.29/XTAL_N 状态 */
     return 0;
 }
-/* platform=nrf cid=R05-RF-06-049 obj=nRF52 射频与 TIMER 寄存器索引 api=bt_gatt_notify reg=GAP_PARAMS pin=P0.29/XTAL_N */
+/* platform=nrf cid= obj=nRF52 射频与 TIMER 寄存器索引 api=bt_gatt_notify reg=GAP_PARAMS pin=P0.29/XTAL_N */
 ```
 
-配套台架/网络检查命令（R05-RF-06-049，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-RF-06-049 台架/网络检查：nRF52 射频与 TIMER 寄存器索引 / 资料版本与勘误
+#  台架/网络检查：nRF52 射频与 TIMER 寄存器索引 / 资料版本与勘误
 # 期望：CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm；GAP_PARAMS 读回与写入一致，P0.29/XTAL_N 电平/波形正常
 # 若失败：先查 RADIO_TXPOWER 状态位、BT_ERR_CONN_TIMEOUT 与 NRF_ERROR_NO_MEM，再记录 广播 20 ms、连接间隔 250 ms、从机延迟 4、监督超时 3750 ms、MTU 23（ATT 20 B）、LE 2M、4 dBm
-echo "case=R05-RF-06-049 batch=RF-06 topic=ble pin=P0.29/XTAL_N tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
+echo "case= batch=RF-06 topic=ble pin=P0.29/XTAL_N tool=nRF Connect SDK west + J-Link/probe-rs + RTT"
 ```
 
 
-复盘记录 R05-RF-06-049：nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误 在 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 下偶发失败，错误为 BT_ERR_CONN_TIMEOUT；通过抓包与日志时间对齐定位到 RADIO_TXPOWER 状态位未清，清理后重试退避 1 s，恢复时间与 广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 均回到容差内。
+复盘记录：nRF52 射频与 TIMER 寄存器索引的资料版本与勘误在 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 下偶发失败，错误为 BT_ERR_CONN_TIMEOUT；通过抓包与日志时间对齐定位到 RADIO_TXPOWER 状态位未清，清理后重试退避 1 s，恢复时间与广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1% 均回到容差内。
 
 ## 知识点 4：测量记录：资料版本与勘误在nRF52 射频与 TIMER 寄存器索引上的表现
 
-验收 nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误 时，R05-RF-06-049 至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。测量 nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误 时，R05-RF-06-049 记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。
+验收 nRF52 射频与 TIMER 寄存器索引的资料版本与勘误时，至少连续采样 100 次并统计均值、峰峰值与超差次数，原始数据一并归档。测量 nRF52 射频与 TIMER 寄存器索引的资料版本与勘误时，记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。
 
-R05-RF-06-049 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
+ 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 
-| 测量项（R05-RF-06-049） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 广播/连接 | adv 20 ms | CI 250 ms / 延迟 4 | 监督超时 3750 ms | BLE sniffer 看空口包 |
 | PHY/功率 | LE 2M | TX 4 dBm | 灵敏度 -95 dBm | 频谱仪传导 + PER 测试 |
@@ -121,38 +118,38 @@ R05-RF-06-049 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 | 功耗/延迟 | CI 250 ms | 延迟 4 | 电流与延迟平衡 | 电流探头 + 手机/主机计时 |
 | 异常/稳定性 | BT_ERR_CONN_TIMEOUT | NRF_ERROR_NO_MEM | 断开可自动重连 | 30 min 老化 + 抓包 |
 
-R05-RF-06-049 的数值口径为 datasheet，在 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.29/XTAL_N 与 RADIO_TXPOWER。
+ 的数值口径为 datasheet，在 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 条件下用 nRF Connect SDK west + J-Link/probe-rs + RTT 复核；超差时按故障树核对 P0.29/XTAL_N 与 RADIO_TXPOWER。
 
 ## 知识点 5：对照与取舍：nRF52 射频与 TIMER 寄存器索引的资料版本与勘误
 
-与纯软件方案相比，R05-RF-06-049 指出 nRF52 射频与 TIMER 寄存器索引 的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。R05-RF-06-049 提醒移植 nRF52 射频与 TIMER 寄存器索引 时不要只改引脚：GAP_PARAMS 位域、RTC0_IRQn 触发条件与 bt_enable 错误码语义都要逐项核对。
+与纯软件方案相比，指出 nRF52 射频与 TIMER 寄存器索引的硬件卸载/专用模组能降低 CPU 与内存占用，但需要匹配协议版本与认证要求。提醒移植 nRF52 射频与 TIMER 寄存器索引时不要只改引脚：GAP_PARAMS 位域、RTC0_IRQn 触发条件与 bt_enable 错误码语义都要逐项核对。
 
-R05-RF-06-049 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-RF-06-049） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | nRF Connect SDK v3.0.x / nRF52/53/54 + bt_gatt_notify + P0.29/XTAL_N | nRF Connect SDK west + J-Link/probe-rs + RTT 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | GAP_PARAMS、RTC0_IRQn 与 bt_enable 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-RF-06-049 所引 Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet 以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 回归 bt_gatt_notify 与 BT_ERR_CONN_TIMEOUT。
+ 所引 Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet 以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 回归 bt_gatt_notify 与 BT_ERR_CONN_TIMEOUT。
 
-- 兼容提醒（R05-RF-06-049）：核对 P0.29/XTAL_N 复用、GAP_PARAMS/RADIO_TXPOWER 位域与 RTC0_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 P0.29/XTAL_N 复用、GAP_PARAMS/RADIO_TXPOWER 位域与 RTC0_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 6：机制拆解：资料版本与勘误如何作用于nRF52 射频与 TIMER 寄存器索引
 
-对 nRF52 射频与 TIMER 寄存器索引 的 资料版本与勘误，R05-RF-06-049 把信号链拆成前端/链路、GAP_PARAMS 收发控制与 bt_enable 数据处理三段，任何一段饱和或超时都会让后级失败。nRF5340 双核 Cortex-M33（应用核 128 MHz + 网络核 64 MHz），nRF54L15 的 BLE 发射功率可达 +8 dBm、接收灵敏度 -96 dBm；因此在 R05-RF-06-049 中检查 nRF52 射频与 TIMER 寄存器索引 时，P0.29/XTAL_N 的外部条件与 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 必须一起核对。
+对 nRF52 射频与 TIMER 寄存器索引的资料版本与勘误，把信号链拆成前端/链路、GAP_PARAMS 收发控制与 bt_enable 数据处理三段，任何一段饱和或超时都会让后级失败。nRF5340 双核 Cortex-M33（应用核 128 MHz + 网络核 64 MHz），nRF54L15 的 BLE 发射功率可达 +8 dBm、接收灵敏度 -96 dBm；因此在中检查 nRF52 射频与 TIMER 寄存器索引时，P0.29/XTAL_N 的外部条件与 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 必须一起核对。
 
-- 平台事实（R05-RF-06-049）：nRF5340 双核 Cortex-M33（应用核 128 MHz + 网络核 64 MHz），nRF54L15 的 BLE 发射功率可达 +8 dBm、接收灵敏度 -96 dBm。
-- 对象与接口（R05-RF-06-049）：nRF52 射频与 TIMER 寄存器索引 必须同时核对 P0.29/XTAL_N、GAP_PARAMS 与 RADIO_TXPOWER 的实测/读回条件。
-- 公式展开（R05-RF-06-049）：监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -95 dBm。
+- 平台事实：nRF5340 双核 Cortex-M33（应用核 128 MHz + 网络核 64 MHz），nRF54L15 的 BLE 发射功率可达 +8 dBm、接收灵敏度 -96 dBm。
+- 对象与接口：nRF52 射频与 TIMER 寄存器索引必须同时核对 P0.29/XTAL_N、GAP_PARAMS 与 RADIO_TXPOWER 的实测/读回条件。
+- 公式展开：监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=23−3=20 B；灵敏度基准 -95 dBm。
 
-R05-RF-06-049 的公式口径按 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-RF-06-049 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-16 资料口径）：
+ 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-16 资料口径）：
 
-| 基线项（R05-RF-06-049） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 80 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -163,25 +160,29 @@ R05-RF-06-049 的核对基线（nRF Connect SDK v3.0.x / nRF52/53/54，2026-12-1
 
 ## 知识点 7：验收与来源：nRF52 射频与 TIMER 寄存器索引的资料版本与勘误
 
-量产前复核 nRF52 射频与 TIMER 寄存器索引，R05-RF-06-049 建议加入上电自检、射频传导/接收灵敏度抽查、证书有效期检查与重连压力测试。面向后续维护，R05-RF-06-049 在文档中写明 GAP_PARAMS 的敏感位、P0.29/XTAL_N 的复用冲突与 BT_ERR_CONN_TIMEOUT 的恢复步骤，避免误改。
+量产前复核 nRF52 射频与 TIMER 寄存器索引，建议加入上电自检、射频传导/接收灵敏度抽查、证书有效期检查与重连压力测试。面向后续维护，在文档中写明 GAP_PARAMS 的敏感位、P0.29/XTAL_N 的复用冲突与 BT_ERR_CONN_TIMEOUT 的恢复步骤，避免误改。
 
-R05-RF-06-049 交付前逐项勾选：
-- [ ] 确认 nRF52 射频与 TIMER 寄存器索引 型号/修订版、nRF Connect SDK v3.0.x / nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号 R05-RF-06-049 已归档。
-- [ ] 核对 R05-RF-06-049 的 P0.29/XTAL_N 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 nRF52 射频与 TIMER 寄存器索引型号/修订版、nRF Connect SDK v3.0.x / nRF52/53/54 工具链版本（nRF Connect SDK west + J-Link/probe-rs + RTT）与记录号已归档。
+- [ ] 核对的 P0.29/XTAL_N 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 GAP_PARAMS 与 RADIO_TXPOWER，确认 bt_gatt_notify 调用成功且无 BT_ERR_CONN_TIMEOUT。
-- [ ] 用频谱仪/示波器/抓包实测 R05-RF-06-049 的 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 与 广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1%。
-- [ ] 完成 实战 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 NRF_ERROR_NO_MEM 注入。
-- [ ] 保存 R05-RF-06-049 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的 CI 250 ms/延迟 4、MTU 23（20 B）、LE 2M、4 dBm 与广播 20 ms、连接间隔 250 ms、MTU 23、LE 2M、PER 目标 ＜1%。
+- [ ] 完成实战边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 NRF_ERROR_NO_MEM 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-RF-06-049 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-RF-06-049）：Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；寄存器、引脚、射频/协议参数均为面向 nRF52 射频与 TIMER 寄存器索引 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Espressif ESP-IDF Programming Guide v5.5；STMicroelectronics STM32 Reference Manual 与 Datasheet；寄存器、引脚、射频/协议参数均为面向 nRF52 射频与 TIMER 寄存器索引的工程示例/复核基线，核验日期 2026-12-16。
 
-## 交叉链接（R05-RF-06-049）
+## 交叉链接
 
-以下链接用于把 R05-RF-06-049 中的 nRF52 射频与 TIMER 寄存器索引 与 资料版本与勘误 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 nRF52 射频与 TIMER 寄存器索引与资料版本与勘误放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [FCC Part 15.247 2.4 GHz 认证要求：50Ω 匹配与回波损耗（认证）](/docs/hardware/r05-hw07-emc-cert/030-wifi-01-03-impedance-match)（硬件开发 · HW-07）
 - [Rust 超时/重试与指数退避：心跳/保活与遗嘱（量产）](/docs/software/r05-sw02-rust-network/086-mqtt-09-05-keepalive-lwt)（软件编程 · SW-02）
-- [深化：l1 硬件级射频与接口：进阶路线与专题（验收）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-141)（课程路线 · CR-01）
+- [l1 硬件级射频与接口：进阶路线与专题（验收）](/docs/course/r05-cr-01-deepen/r05-deepen-cr-01-141)（课程路线 · CR-01）
+
+---
+
+**上一篇**：[SX1262 LoRa 寄存器/命令索引：故障排查树（认证）](./031-lorawan-04-16-fault-tree.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32 ETH/SPI 寄存器索引：模块接线与电平匹配（复盘）](./033-ethernet-02-03-module-wiring.md)

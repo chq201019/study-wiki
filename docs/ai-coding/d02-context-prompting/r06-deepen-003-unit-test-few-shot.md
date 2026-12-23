@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：单元测试任务书 的Few-shot 与反例——R06 失败案例、复现验证与清单"
-description: "单元测试任务书 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "unit-test", "few-shot", "deepen"]
+title: "深化：提示工程：单元测试任务书的Few-shot 与反例—— 失败案例、复现验证与清单"
+description: "单元测试任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-003-unit-test-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：单元测试任务书 的Few-shot 与反例——R06 失败案例、复现验证与清单
+# 提示工程：单元测试任务书的Few-shot 与反例—— 失败案例、复现验证与清单
 
-验收 ugwo99：温度 29 °C，超时 521 ms，功率 260 mW，频率 488 kHz。 核对 ugwo99：阈值 57 %、温度 29 °C、总线 DMA、掩码 0x03C0、接口 CAN、步长 10 B；主题 单元测试任务书 · Few-shot 与反例。 归档 ugwo99：校验 0x6104；步长 28 KB；温度 95 °C；电流 402 mA；电压 3.3 V。
+验收 ugwo99：温度 29 °C，超时 521 ms，功率 260 mW，频率 488 kHz。核对 ugwo99：阈值 57 %、温度 29 °C、总线 DMA、掩码 0x03C0、接口 CAN、步长 10 B；主题单元测试任务书 · Few-shot 与反例。归档 ugwo99：校验 0x6104；步长 28 KB；温度 95 °C；电流 402 mA；电压 3.3 V。
 
 ## 适用范围与核验口径（uejffu）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ugwo99：重试 6 轮、校验 0x7EE8、样本 37 组、电压 3.2 V、阈值 90 %。 样例 ugwo99：超时 172 ms、步长 35 B、时钟 217 MHz、阈值 67 %、偏移 0xC5A5。 样例 ugwo99：功率 889 mW；偏移 0xD746；时钟 80 MHz；频率 722 kHz；温度 26 °C。
+对照 ugwo99：重试 6 轮、校验 0x7EE8、样本 37 组、电压 3.2 V、阈值 90 %。样例 ugwo99：超时 172 ms、步长 35 B、时钟 217 MHz、阈值 67 %、偏移 0xC5A5。样例 ugwo99：功率 889 mW；偏移 0xD746；时钟 80 MHz；频率 722 kHz；温度 26 °C。
 
 ## 核心要点（8 条）（uejffu）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-003） |
 | `promptfoo eval -c eval_unit-test-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-003） |
 
-归档 ugwo99：温度 79 °C、功率 772 mW、校验 0xA709、重试 1 次。 基线 ugwo99：偏移 0xE82B、电压 3.3 V、频率 205 kHz、样本 84 份、时钟 230 MHz、超时 209 ms。 口径 ugwo99：掩码 0x9C66；步长 36 B；电流 713 mA；接口 UART；温度 49 °C；超时 75 ms。
+归档 ugwo99：温度 79 °C、功率 772 mW、校验 0xA709、重试 1 次。基线 ugwo99：偏移 0xE82B、电压 3.3 V、频率 205 kHz、样本 84 份、时钟 230 MHz、超时 209 ms。口径 ugwo99：掩码 0x9C66；步长 36 B；电流 713 mA；接口 UART；温度 49 °C；超时 75 ms。
 
 ```markdown
 # 任务书模板：单元测试任务书 · Few-shot 与反例（D02-deepen-003）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A091 / 96 MHz / 155 ms / 3.3 V / 79% / 209 KB / R06-D02 / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A091 / 96 MHz / 155 ms / 3.3 V / 79% / 209 KB / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uejffu）
 
-口径 ugwo99：步长 9 KB；时钟 48 MHz；阈值 94 %；电流 794 mA；样本 95 份。 跟踪 ugwo99：电压 1.8 V；步长 26 B；接口 I2C；样本 43 条；偏移 0xC5A5。 复核 ugwo99：偏移 0xE82B；电压 3.3 V；阈值 67 %；掩码 0x03C0；命令 promptfoo eval -c promptfooconfig.yaml。
+口径 ugwo99：步长 9 KB；时钟 48 MHz；阈值 94 %；电流 794 mA；样本 95 份。跟踪 ugwo99：电压 1.8 V；步长 26 B；接口 I2C；样本 43 条；偏移 0xC5A5。复核 ugwo99：偏移 0xE82B；电压 3.3 V；阈值 67 %；掩码 0x03C0；命令 promptfoo eval -c promptfooconfig.yaml。
 
-口径 ugwo99：电压 2.9 V、接口 CAN、偏移 0x57AD、电流 184 mA、频率 231 kHz。 样例 ugwo99：功率 612 mW；电压 2.4 V；频率 392 kHz；时钟 56 MHz。 示例 ugwo99：校验 0x6104，掩码 0x7425，温度 15 °C，超时 94 ms。
+口径 ugwo99：电压 2.9 V、接口 CAN、偏移 0x57AD、电流 184 mA、频率 231 kHz。样例 ugwo99：功率 612 mW；电压 2.4 V；频率 392 kHz；时钟 56 MHz。示例 ugwo99：校验 0x6104，掩码 0x7425，温度 15 °C，超时 94 ms。
 
-示例 ugwo99：样本 56 份，时钟 176 MHz，频率 705 kHz，电流 79 mA，校验 0xE3D1。 示例 ugwo99：校验 0x6104；样本 59 组；步长 36 KB；偏移 0x82A5；掩码 0xEC2B；重试 1 次。 归档 ugwo99：校验 0x6104，电压 3.1 V，掩码 0xF23B，偏移 0x82A5，样本 46 份。 基线 ugwo99：偏移 0xE82B、电压 2.1 V、频率 436 kHz、校验 0xA87D。 口径 ugwo99：电压 3.0 V，样本 113 组，校验 0xA709，时钟 168 MHz。
+示例 ugwo99：样本 56 份，时钟 176 MHz，频率 705 kHz，电流 79 mA，校验 0xE3D1。示例 ugwo99：校验 0x6104；样本 59 组；步长 36 KB；偏移 0x82A5；掩码 0xEC2B；重试 1 次。归档 ugwo99：校验 0x6104，电压 3.1 V，掩码 0xF23B，偏移 0x82A5，样本 46 份。基线 ugwo99：偏移 0xE82B、电压 2.1 V、频率 436 kHz、校验 0xA87D。口径 ugwo99：电压 3.0 V，样本 113 组，校验 0xA709，时钟 168 MHz。
 
 ## 关联阅读（uejffu）
 
-- R06 基础页：[r06-003-unit-test-few-shot.md](r06-003-unit-test-few-shot.md)
-- 同模块 R06 关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
+- 基础页：[r06-003-unit-test-few-shot.md](r06-003-unit-test-few-shot.md)
+- 同模块关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uejffu）
 
-验收 ugwo99：频率 493 kHz；偏移 0xD746；功率 598 mW；掩码 0x03C0。 对照 ugwo99：掩码 0x9C66，超时 454 ms，偏移 0x57AD，校验 0xA87D，电流 277 mA。 归档 ugwo99：温度 55 °C；偏移 0xD746；重试 5 次；校验 0xA87D；步长 7 B。 核对 ugwo99：偏移 0xE82B，接口 UART，电压 3.5 V，样本 46 条，功率 251 mW，时钟 70 MHz。 提醒 ugwo99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 ugwo99：记录 D02-deepen-003 的主题为「单元测试任务书 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 ugwo99：频率 493 kHz；偏移 0xD746；功率 598 mW；掩码 0x03C0。对照 ugwo99：掩码 0x9C66，超时 454 ms，偏移 0x57AD，校验 0xA87D，电流 277 mA。归档 ugwo99：温度 55 °C；偏移 0xD746；重试 5 次；校验 0xA87D；步长 7 B。核对 ugwo99：偏移 0xE82B，接口 UART，电压 3.5 V，样本 46 条，功率 251 mW，时钟 70 MHz。提醒 ugwo99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · Few-shot 与反例」记录不符以官方最新页面为准。核对 ugwo99：记录 D02-deepen-003 的主题为「单元测试任务书 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的上下文预算与分层—— 失败案例、复现验证与清单](./r06-deepen-002-unit-test-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：单元测试任务书的结构化输出 Schema—— 失败案例、复现验证与清单](./r06-deepen-004-unit-test-output-schema.md)

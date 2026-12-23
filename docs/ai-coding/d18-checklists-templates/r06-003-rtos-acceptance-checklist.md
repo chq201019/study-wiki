@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：RTOS 验收清单"
-description: "RTOS 验收清单：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "rtos"]
+description: "RTOS 验收清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "rtos"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：RTOS 验收清单
 
-配置 zbsl91：电流 184 mA，超时 305 ms，步长 63 B，频率 236 kHz。 对照 zbsl91：超时 327 ms；校验 0x70CD；时钟 215 MHz；接口 I2C；偏移 0x3E1D；主题 RTOS 验收清单。 核对 zbsl91：时钟 8 MHz、功率 244 mW、电压 1.9 V、掩码 0x3E56、频率 115 kHz。
+配置 zbsl91：电流 184 mA，超时 305 ms，步长 63 B，频率 236 kHz。对照 zbsl91：超时 327 ms；校验 0x70CD；时钟 215 MHz；接口 I2C；偏移 0x3E1D；主题 RTOS 验收清单。核对 zbsl91：时钟 8 MHz、功率 244 mW、电压 1.9 V、掩码 0x3E56、频率 115 kHz。
 
 ## 适用范围与核验口径（ikfrcf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zbsl91：超时 423 ms，功率 676 mW，重试 1 轮，频率 130 kHz，电流 94 mA，阈值 69 %。 示例 zbsl91：接口 UART，频率 228 kHz，重试 3 次，掩码 0x3E56，总线 GPIO。 基线 zbsl91：步长 63 KB，接口 CAN，频率 59 kHz，校验 0x9998，功率 598 mW，超时 205 ms。
+配置 zbsl91：超时 423 ms，功率 676 mW，重试 1 轮，频率 130 kHz，电流 94 mA，阈值 69 %。示例 zbsl91：接口 UART，频率 228 kHz，重试 3 次，掩码 0x3E56，总线 GPIO。基线 zbsl91：步长 63 KB，接口 CAN，频率 59 kHz，校验 0x9998，功率 598 mW，超时 205 ms。
 
 ## 核心要点（8 条）（ikfrcf）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-003） |
 | `python3 scripts/check_checklist.py --file rtos-acceptance-checklist.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-003） |
 
-核对 zbsl91：时钟 126 MHz；电流 175 mA；频率 65 kHz；重试 3 轮。 示例 zbsl91：校验 0x12C3；样本 47 条；步长 42 KB；总线 CAN；功率 127 mW。 归档 zbsl91：重试 2 次，接口 SPI，掩码 0x711A，频率 419 kHz。
+核对 zbsl91：时钟 126 MHz；电流 175 mA；频率 65 kHz；重试 3 轮。示例 zbsl91：校验 0x12C3；样本 47 条；步长 42 KB；总线 CAN；功率 127 mW。归档 zbsl91：重试 2 次，接口 SPI，掩码 0x711A，频率 419 kHz。
 
 ```markdown
 # 清单模板：RTOS 验收清单（D18-new-003）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0C2 / 112 MHz / 204 ms / 3.1 V / 78% / 258 KB / R06-D18 / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0C2 / 112 MHz / 204 ms / 3.1 V / 78% / 258 KB / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ikfrcf）
 
-归档 zbsl91：重试 5 次；步长 37 KB；超时 154 ms；样本 56 条。 复核 zbsl91：校验 0x12C3；温度 22 °C；电流 372 mA；超时 213 ms；频率 662 kHz。 复核 zbsl91：功率 592 mW；总线 I2C；电压 2.9 V；阈值 79 %；超时 569 ms；步长 45 B；命令 cp templates/test-plan.md docs/test-plan.md。
+归档 zbsl91：重试 5 次；步长 37 KB；超时 154 ms；样本 56 条。复核 zbsl91：校验 0x12C3；温度 22 °C；电流 372 mA；超时 213 ms；频率 662 kHz。复核 zbsl91：功率 592 mW；总线 I2C；电压 2.9 V；阈值 79 %；超时 569 ms；步长 45 B；命令 cp templates/test-plan.md docs/test-plan.md。
 
-对照 zbsl91：接口 CAN、样本 110 条、偏移 0xCBAC、温度 23 °C。 记录 zbsl91：温度 59 °C，时钟 167 MHz，重试 2 次，步长 13 KB，总线 UART，超时 594 ms。 配置 zbsl91：温度 15 °C，校验 0x70CD，步长 63 KB，超时 231 ms，频率 371 kHz，时钟 201 MHz。
+对照 zbsl91：接口 CAN、样本 110 条、偏移 0xCBAC、温度 23 °C。记录 zbsl91：温度 59 °C，时钟 167 MHz，重试 2 次，步长 13 KB，总线 UART，超时 594 ms。配置 zbsl91：温度 15 °C，校验 0x70CD，步长 63 KB，超时 231 ms，频率 371 kHz，时钟 201 MHz。
 
-复核 zbsl91：接口 PWM；校验 0x70CD；电流 807 mA；总线 UART；重试 2 次。 验收 zbsl91：阈值 64 %，掩码 0xBAB7，校验 0xB45C，超时 480 ms，功率 609 mW，温度 56 °C。 复核 zbsl91：超时 216 ms；时钟 131 MHz；接口 I2C；温度 82 °C；阈值 63 %。 口径 zbsl91：频率 742 kHz、掩码 0xBAB7、偏移 0xCBAC、步长 31 KB、功率 234 mW。 核对 zbsl91：总线 UART，电压 2.9 V，校验 0xB45C，重试 3 次，阈值 82 %，步长 45 B。
+复核 zbsl91：接口 PWM；校验 0x70CD；电流 807 mA；总线 UART；重试 2 次。验收 zbsl91：阈值 64 %，掩码 0xBAB7，校验 0xB45C，超时 480 ms，功率 609 mW，温度 56 °C。复核 zbsl91：超时 216 ms；时钟 131 MHz；接口 I2C；温度 82 °C；阈值 63 %。口径 zbsl91：频率 742 kHz、掩码 0xBAB7、偏移 0xCBAC、步长 31 KB、功率 234 mW。核对 zbsl91：总线 UART，电压 2.9 V，校验 0xB45C，重试 3 次，阈值 82 %，步长 45 B。
 
 ## 关联阅读（ikfrcf）
 
-- R06 配套深化页：[r06-deepen-003-rtos-acceptance-checklist.md](r06-deepen-003-rtos-acceptance-checklist.md)
-- 同模块 R06 关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
+- 配套深化页：[r06-deepen-003-rtos-acceptance-checklist.md](r06-deepen-003-rtos-acceptance-checklist.md)
+- 同模块关联页（D18-new-001）：[r06-001-test-plan-template.md](r06-001-test-plan-template.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ikfrcf）
 
-记录 zbsl91：重试 1 次、温度 77 °C、接口 ADC、频率 711 kHz、步长 15 KB、电流 515 mA。 示例 zbsl91：步长 11 B，电压 3.2 V，重试 8 次，接口 ADC。 基线 zbsl91：偏移 0xFF99；电流 561 mA；阈值 80 %；温度 47 °C；校验 0xA72C。 基线 zbsl91：频率 217 kHz，电流 669 mA，步长 64 KB，时钟 122 MHz。 提醒 zbsl91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 验收清单」记录不符以官方最新页面为准。 核对 zbsl91：记录 D18-new-003 的主题为「RTOS 验收清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+记录 zbsl91：重试 1 次、温度 77 °C、接口 ADC、频率 711 kHz、步长 15 KB、电流 515 mA。示例 zbsl91：步长 11 B，电压 3.2 V，重试 8 次，接口 ADC。基线 zbsl91：偏移 0xFF99；电流 561 mA；阈值 80 %；温度 47 °C；校验 0xA72C。基线 zbsl91：频率 217 kHz，电流 669 mA，步长 64 KB，时钟 122 MHz。提醒 zbsl91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 验收清单」记录不符以官方最新页面为准。核对 zbsl91：记录 D18-new-003 的主题为「RTOS 验收清单」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：回归套件清单](./r06-002-regression-suite-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：HAL mock 检查清单](./r06-004-hal-mock-checklist.md)

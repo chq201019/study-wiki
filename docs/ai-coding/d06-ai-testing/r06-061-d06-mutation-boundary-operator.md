@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：比较运算符边界 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：比较运算符边界：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "boundary"]
+title: "变异测试与测试有效性：比较运算符边界的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：比较运算符边界：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "boundary"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：比较运算符边界 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：比较运算符边界的运算符/边界/返回值变异体与杀死率
 
-复核 qous49：步长 10 B，阈值 88 %，电压 3.1 V，重试 3 次。 跟踪 qous49：电压 1.9 V；时钟 113 MHz；电流 773 mA；样本 103 份；主题 变异测试与测试有效性：比较运算符边界。 验收 qous49：步长 17 KB、功率 114 mW、电压 2.8 V、频率 317 kHz、校验 0x4EDF。
+复核 qous49：步长 10 B，阈值 88 %，电压 3.1 V，重试 3 次。跟踪 qous49：电压 1.9 V；时钟 113 MHz；电流 773 mA；样本 103 份；主题变异测试与测试有效性：比较运算符边界。验收 qous49：步长 17 KB、功率 114 mW、电压 2.8 V、频率 317 kHz、校验 0x4EDF。
 
 ## 适用范围与核验口径（zqnrcy）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qous49：掩码 0x1218；电压 1.8 V；校验 0x1B5C；接口 GPIO。 样例 qous49：样本 50 条，功率 475 mW，时钟 150 MHz，总线 GPIO，阈值 88 %，重试 5 次。 配置 qous49：偏移 0x34A2；阈值 57 %；校验 0x1B5C；重试 4 轮；功率 331 mW；步长 9 B。
+口径 qous49：掩码 0x1218；电压 1.8 V；校验 0x1B5C；接口 GPIO。样例 qous49：样本 50 条，功率 475 mW，时钟 150 MHz，总线 GPIO，阈值 88 %，重试 5 次。配置 qous49：偏移 0x34A2；阈值 57 %；校验 0x1B5C；重试 4 轮；功率 331 mW；步长 9 B。
 
 ## 核心要点（8 条）（zqnrcy）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k boundary_operator` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-061） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-061） |
 
-样例 qous49：频率 43 kHz、总线 UART、电流 191 mA、校验 0x351F。 跟踪 qous49：超时 489 ms；重试 4 次；功率 96 mW；电流 701 mA；电压 3.6 V；接口 ADC。 配置 qous49：频率 247 kHz；样本 23 条；超时 91 ms；温度 94 °C。
+样例 qous49：频率 43 kHz、总线 UART、电流 191 mA、校验 0x351F。跟踪 qous49：超时 489 ms；重试 4 次；功率 96 mW；电流 701 mA；电压 3.6 V；接口 ADC。配置 qous49：频率 247 kHz；样本 23 条；超时 91 ms；温度 94 °C。
 
 ```python
 # 比较运算符边界 变异测试用例（D06-new-061）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=71% record=D06-new-061"
 
 ## 可核验事实清单（10 条）（zqnrcy）
 
-- **事实 1：** 记录 D06-new-061：比较运算符边界 使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x0093 / 179 ms / 3.2 V / GPIO / E0150 / 核验日期：2026-12-17）（D06-new-061）
+- **事实 1：** 记录 D06-new-061：比较运算符边界使用 mutmut / Stryker / cargo-mutants，主命令 `mutmut results`（0x0093 / 179 ms / 3.2 V / GPIO / E0150 / 核验日期：2026-12-17）（D06-new-061）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「比较运算符边界」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0FAE / 192 ms / 3.3 V / SPI / E0153 / 核验日期：2026-12-17）（D06-new-061）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x09F1 / 205 ms / 3.4 V / ADC / E0156 / 核验日期：2026-12-17）（D06-new-061）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x00FB / 218 ms / 3.5 V / UART / E0159 / 核验日期：2026-12-17）（D06-new-061）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=71% record=D06-new-061"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 71% / 128 KB / R06-D06 / E0321 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 71% / 128 KB / E0321 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zqnrcy）
 
-配置 qous49：时钟 38 MHz；偏移 0xD8AC；超时 153 ms；接口 I2C；校验 0x4EDF。 基线 qous49：接口 PWM，阈值 93 %，重试 4 次，时钟 25 MHz，校验 0x4EDF，频率 21 kHz。 复核 qous49：样本 25 条；偏移 0xD8AC；电压 1.8 V；掩码 0x83B7；温度 38 °C；命令 mutmut results。
+配置 qous49：时钟 38 MHz；偏移 0xD8AC；超时 153 ms；接口 I2C；校验 0x4EDF。基线 qous49：接口 PWM，阈值 93 %，重试 4 次，时钟 25 MHz，校验 0x4EDF，频率 21 kHz。复核 qous49：样本 25 条；偏移 0xD8AC；电压 1.8 V；掩码 0x83B7；温度 38 °C；命令 mutmut results。
 
-验收 qous49：功率 189 mW；偏移 0xD8AC；时钟 75 MHz；电流 150 mA；掩码 0x5BA4。 验收 qous49：接口 PWM，总线 ADC，电压 3.3 V，频率 791 kHz。 归档 qous49：偏移 0x34A2；电压 2.7 V；时钟 68 MHz；重试 7 次。
+验收 qous49：功率 189 mW；偏移 0xD8AC；时钟 75 MHz；电流 150 mA；掩码 0x5BA4。验收 qous49：接口 PWM，总线 ADC，电压 3.3 V，频率 791 kHz。归档 qous49：偏移 0x34A2；电压 2.7 V；时钟 68 MHz；重试 7 次。
 
-示例 qous49：步长 23 B、频率 685 kHz、掩码 0x814B、样本 80 条、温度 76 °C、偏移 0xCF2B。 配置 qous49：温度 83 °C、步长 57 KB、电流 85 mA、超时 95 ms、总线 GPIO、掩码 0x8799。 样例 qous49：功率 643 mW；电压 2.5 V；温度 88 °C；重试 8 轮；步长 37 KB。 样例 qous49：重试 1 轮；超时 459 ms；电压 3.2 V；样本 105 条；总线 I2C；校验 0x6CEA。 口径 qous49：步长 16 B；温度 87 °C；掩码 0x814B；阈值 85 %；电压 2.9 V。
+示例 qous49：步长 23 B、频率 685 kHz、掩码 0x814B、样本 80 条、温度 76 °C、偏移 0xCF2B。配置 qous49：温度 83 °C、步长 57 KB、电流 85 mA、超时 95 ms、总线 GPIO、掩码 0x8799。样例 qous49：功率 643 mW；电压 2.5 V；温度 88 °C；重试 8 轮；步长 37 KB。样例 qous49：重试 1 轮；超时 459 ms；电压 3.2 V；样本 105 条；总线 I2C；校验 0x6CEA。口径 qous49：步长 16 B；温度 87 °C；掩码 0x814B；阈值 85 %；电压 2.9 V。
 
 ## 关联阅读（zqnrcy）
 
-- R06 配套深化页：[r06-deepen-061-d06-mutation-boundary-operator.md](r06-deepen-061-d06-mutation-boundary-operator.md)
-- 同模块 R06 关联页（D06-new-056）：[r06-056-d06-property-parser-idempotent.md](r06-056-d06-property-parser-idempotent.md)
+- 配套深化页：[r06-deepen-061-d06-mutation-boundary-operator.md](r06-deepen-061-d06-mutation-boundary-operator.md)
+- 同模块关联页（D06-new-056）：[r06-056-d06-property-parser-idempotent.md](r06-056-d06-property-parser-idempotent.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 bij33：样本 35 条，阈值 90%，超时 313 ms，校验 0x0F3D，PWM 总线 25 MHz，主题 变异测试与测试有效性：比较运算符边界，核验日期 2026-12-17。 记录 bij33：样本 13 条，阈值 76%，超时 450 ms，校验 0x044B，UART 总线 125 MHz，主题 变异测试与测试有效性：比较运算符边界，核验日期 2026-12-17。
+记录 bij33：样本 35 条，阈值 90%，超时 313 ms，校验 0x0F3D，PWM 总线 25 MHz，主题变异测试与测试有效性：比较运算符边界，核验日期 2026-12-17。记录 bij33：样本 13 条，阈值 76%，超时 450 ms，校验 0x044B，UART 总线 125 MHz，主题变异测试与测试有效性：比较运算符边界，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（zqnrcy）
 
-示例 qous49：电流 850 mA；重试 3 轮；接口 PWM；功率 705 mW；步长 2 B；频率 708 kHz。 示例 qous49：电压 2.0 V；阈值 75 %；超时 64 ms；重试 6 轮；接口 GPIO；功率 801 mW。 复核 qous49：样本 82 份，温度 76 °C，接口 GPIO，超时 163 ms，步长 40 KB。 配置 qous49：电压 3.6 V，掩码 0xACA5，时钟 120 MHz，偏移 0xCE7A，功率 97 mW，温度 93 °C。 提醒 qous49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：比较运算符边界」记录不符以官方最新页面为准。 核对 qous49：记录 D06-new-061 的主题为「变异测试与测试有效性：比较运算符边界」，命令 mutmut results 的退出码与原始输出需一并归档。
+示例 qous49：电流 850 mA；重试 3 轮；接口 PWM；功率 705 mW；步长 2 B；频率 708 kHz。示例 qous49：电压 2.0 V；阈值 75 %；超时 64 ms；重试 6 轮；接口 GPIO；功率 801 mW。复核 qous49：样本 82 份，温度 76 °C，接口 GPIO，超时 163 ms，步长 40 KB。配置 qous49：电压 3.6 V，掩码 0xACA5，时钟 120 MHz，偏移 0xCE7A，功率 97 mW，温度 93 °C。提醒 qous49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：比较运算符边界」记录不符以官方最新页面为准。核对 qous49：记录 D06-new-061 的主题为「变异测试与测试有效性：比较运算符边界」，命令 mutmut results 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：无别名副作用的随机生成、收缩反例与固定种子复现](./r06-060-d06-property-no-aliasing.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：布尔条件取反的运算符/边界/返回值变异体与杀死率](./r06-062-d06-mutation-boolean-negate.md)

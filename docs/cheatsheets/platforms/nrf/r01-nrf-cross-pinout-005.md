@@ -1,15 +1,13 @@
 ---
-title: "nRF52/53/54 跨系列 引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15 · R01-005）"
-description: "nRF52/53/54 跨系列 引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15）"
+description: "nRF52/53/54 跨系列引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）；适用 nRF52840 vs nRF5340 vs nRF54L15 与 nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52/53/54 跨系列 / nRF52840 vs nRF5340 vs nRF54L15 / nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52）"
@@ -20,9 +18,9 @@ sources:
   - "nRF52/53/54 跨系列 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# nRF52/53/54 跨系列 引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15 · R01-005）
+# nRF52/53/54 跨系列引脚映射速查表：电气与驱动能力（nRF52/53/54 跨系列）（nRF52840 vs nRF5340 vs nRF54L15）
 
-> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52/53/54 跨系列（代表型号：nRF52840 vs nRF5340 vs nRF54L15）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（统一 Zephyr 工具链）/ nRF5 SDK v17.1（仅 nRF52） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 电气与驱动能力（nRF52/53/54 跨系列） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| RADIO/BLE | nRF52 单核运行协议栈；nRF53 网络核运行控制器（hci_ipc）；nRF54 支持 BLE 6.0 等新特性 | 应用代码尽量走 Zephyr Bluetooth API；nRF5 SDK 代码需迁移到 NCS | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| UARTE | nRF52/53/54 均有 UARTE EasyDMA | PSEL/TXD/RXD 通过设备树 pinctrl 配置；nRF54 控制台默认引脚不同 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 定时器 | nRF52 RTC/TIMER + app_timer；nRF53/54 Zephyr k_timer/k_work 与 RTC/TIMER | 低功耗定时用 RTC/k_timer；高频 PWM 用 TIMER/PWM 外设 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（nRF52/53/54 跨系列） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
-| 低功耗/唤醒（nRF52/53/54 跨系列） | 3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V） | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 nRF52/53/54 跨系列 数据手册确认默认功能/上下拉后使用 |
+| 电气与驱动能力（nRF52/53/54 跨系列） | GPIO 电平/驱动电流/上下拉/开漏/耐压 | GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| RADIO/BLE | nRF52 单核运行协议栈；nRF53 网络核运行控制器（hci_ipc）；nRF54 支持 BLE 6.0 等新特性 | 应用代码尽量走 Zephyr Bluetooth API；nRF5 SDK 代码需迁移到 NCS | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| UARTE | nRF52/53/54 均有 UARTE EasyDMA | PSEL/TXD/RXD 通过设备树 pinctrl 配置；nRF54 控制台默认引脚不同 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 定时器 | nRF52 RTC/TIMER + app_timer；nRF53/54 Zephyr k_timer/k_work 与 RTC/TIMER | 低功耗定时用 RTC/k_timer；高频 PWM 用 TIMER/PWM 外设 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（nRF52/53/54 跨系列） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 nRF52840 vs nRF5340 vs nRF54L15；3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V）；按 Nordic nRF52 / nRF53 / nRF54 Product Specifications（2026-12 核验版） 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
+| 低功耗/唤醒（nRF52/53/54 跨系列） | 3.3V 逻辑非 5V 容忍；供电范围随型号（1.7–5.5V 或 1.8–3.6V） | 核对睡眠模式关闭的时钟域/内存保持/唤醒源与唤醒时间；进入前处理未用外设与引脚上下拉；断开调试器/LED 实测休眠电流 | 按 nRF52/53/54 跨系列数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF52/53/54 跨系列 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -77,13 +75,13 @@ void board_init(void) {
 
 ## 使用与核验建议
 
-把本表当作 nRF52/53/54 跨系列 的「电气与驱动能力（nRF52/53/54 跨系列）」检查单：硬件上先查 nRF52840 vs nRF5340 vs nRF54L15 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作 nRF52/53/54 跨系列的「电气与驱动能力（nRF52/53/54 跨系列）」检查单：硬件上先查 nRF52840 vs nRF5340 vs nRF54L15 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。
 - 边界条件：应用代码尽量走 Zephyr Bluetooth API；nRF5 SDK 代码需迁移到 NCS。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 nRF52/53/54 跨系列对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-nrf-cross-pinout-004](./r01-nrf-cross-pinout-004.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列引脚映射速查表：低功耗（nRF52-DK vs nRF5340](./r01-nrf-cross-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列移植/验证速查表：从 nRF52 迁到 STM32F4：GPIO](./r01-nrf-cross-porting-001.md)

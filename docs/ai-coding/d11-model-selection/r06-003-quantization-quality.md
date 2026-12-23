@@ -1,9 +1,8 @@
 ---
 title: "模型选型：GGUF 量化与质量"
-description: "GGUF 量化与质量：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "新写", "r06", "quantization"]
+description: "GGUF 量化与质量：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "quantization"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -16,7 +15,7 @@ sources:
 
 # 模型选型：GGUF 量化与质量
 
-对照 grzo87：步长 35 B；超时 499 ms；温度 93 °C；电流 891 mA；阈值 87 %；样本 72 条。 验收 grzo87：时钟 187 MHz，阈值 67 %，电压 3.2 V，电流 566 mA，步长 44 KB，重试 4 轮；主题 GGUF 量化与质量。 记录 grzo87：步长 46 KB、校验 0x3500、电流 412 mA、偏移 0xEF0C、温度 80 °C。
+对照 grzo87：步长 35 B；超时 499 ms；温度 93 °C；电流 891 mA；阈值 87 %；样本 72 条。验收 grzo87：时钟 187 MHz，阈值 67 %，电压 3.2 V，电流 566 mA，步长 44 KB，重试 4 轮；主题 GGUF 量化与质量。记录 grzo87：步长 46 KB、校验 0x3500、电流 412 mA、偏移 0xEF0C、温度 80 °C。
 
 ## 适用范围与核验口径（zqgnrw）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 grzo87：频率 546 kHz、步长 16 KB、总线 PWM、温度 55 °C。 配置 grzo87：频率 32 kHz、偏移 0xB378、电压 2.1 V、校验 0x5081、掩码 0xB39F。 归档 grzo87：校验 0x9935；功率 159 mW；电流 843 mA；步长 23 KB；重试 6 次。
+验收 grzo87：频率 546 kHz、步长 16 KB、总线 PWM、温度 55 °C。配置 grzo87：频率 32 kHz、偏移 0xB378、电压 2.1 V、校验 0x5081、掩码 0xB39F。归档 grzo87：校验 0x9935；功率 159 mW；电流 843 mA；步长 23 KB；重试 6 次。
 
 ## 核心要点（8 条）（zqgnrw）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-new-003） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-new-003） |
 
-核对 grzo87：重试 7 轮，校验 0x3500，频率 675 kHz，功率 152 mW，掩码 0xB39F。 对照 grzo87：样本 24 组；总线 SPI；功率 297 mW；接口 CAN；校验 0x1050。 跟踪 grzo87：重试 6 轮；电压 3.0 V；接口 I2C；校验 0x5081；超时 435 ms；步长 27 B。
+核对 grzo87：重试 7 轮，校验 0x3500，频率 675 kHz，功率 152 mW，掩码 0xB39F。对照 grzo87：样本 24 组；总线 SPI；功率 297 mW；接口 CAN；校验 0x1050。跟踪 grzo87：重试 6 轮；电压 3.0 V；接口 I2C；校验 0x5081；超时 435 ms；步长 27 B。
 
 ```bash
 # 主题：GGUF 量化与质量（D11-new-003）
@@ -136,27 +135,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A09B / 96 MHz / 165 ms / 3.3 V / 71% / 219 KB / R06-D11 / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A09B / 96 MHz / 165 ms / 3.3 V / 71% / 219 KB / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zqgnrw）
 
-口径 grzo87：电流 36 mA；校验 0x3500；时钟 123 MHz；样本 25 份。 基线 grzo87：温度 42 °C，频率 468 kHz，总线 PWM，重试 3 轮。 样例 grzo87：步长 30 B、阈值 78 %、时钟 121 MHz、接口 SPI；命令 ollama run qwen2.5:7b。
+口径 grzo87：电流 36 mA；校验 0x3500；时钟 123 MHz；样本 25 份。基线 grzo87：温度 42 °C，频率 468 kHz，总线 PWM，重试 3 轮。样例 grzo87：步长 30 B、阈值 78 %、时钟 121 MHz、接口 SPI；命令 ollama run qwen2.5:7b。
 
-对照 grzo87：电流 235 mA，校验 0x3500，超时 481 ms，频率 448 kHz，温度 74 °C，重试 1 轮。 记录 grzo87：接口 GPIO、步长 60 KB、重试 1 次、样本 48 条。 示例 grzo87：功率 142 mW；校验 0x3500；步长 16 B；掩码 0xA016。
+对照 grzo87：电流 235 mA，校验 0x3500，超时 481 ms，频率 448 kHz，温度 74 °C，重试 1 轮。记录 grzo87：接口 GPIO、步长 60 KB、重试 1 次、样本 48 条。示例 grzo87：功率 142 mW；校验 0x3500；步长 16 B；掩码 0xA016。
 
-口径 grzo87：偏移 0x17A5，步长 38 KB，频率 205 kHz，重试 6 轮。 归档 grzo87：偏移 0x17A5、接口 ADC、掩码 0x80E4、电压 2.1 V。 记录 grzo87：重试 2 次，掩码 0xF2B3，阈值 91 %，接口 DMA。 配置 grzo87：总线 UART、频率 357 kHz、温度 54 °C、样本 63 份、接口 SPI。 跟踪 grzo87：样本 74 条、阈值 74 %、掩码 0x80E4、校验 0x5081。
+口径 grzo87：偏移 0x17A5，步长 38 KB，频率 205 kHz，重试 6 轮。归档 grzo87：偏移 0x17A5、接口 ADC、掩码 0x80E4、电压 2.1 V。记录 grzo87：重试 2 次，掩码 0xF2B3，阈值 91 %，接口 DMA。配置 grzo87：总线 UART、频率 357 kHz、温度 54 °C、样本 63 份、接口 SPI。跟踪 grzo87：样本 74 条、阈值 74 %、掩码 0x80E4、校验 0x5081。
 
 ## 关联阅读（zqgnrw）
 
-- R06 配套深化页：[r06-deepen-003-quantization-quality.md](r06-deepen-003-quantization-quality.md)
-- 同模块 R06 关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
+- 配套深化页：[r06-deepen-003-quantization-quality.md](r06-deepen-003-quantization-quality.md)
+- 同模块关联页（D11-new-010）：[r06-010-model-fallback.md](r06-010-model-fallback.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zqgnrw）
 
-口径 grzo87：偏移 0x17A5；掩码 0xF2B3；温度 36 °C；电压 2.4 V；样本 79 组；功率 422 mW。 配置 grzo87：步长 18 B，超时 401 ms，电流 42 mA，电压 2.7 V。 核对 grzo87：偏移 0x17A5；电压 3.0 V；重试 3 轮；接口 CAN；超时 115 ms；总线 CAN。 配置 grzo87：掩码 0x0EA1；温度 83 °C；重试 2 轮；功率 551 mW；偏移 0x2881。 提醒 grzo87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GGUF 量化与质量」记录不符以官方最新页面为准。 核对 grzo87：记录 D11-new-003 的主题为「GGUF 量化与质量」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+口径 grzo87：偏移 0x17A5；掩码 0xF2B3；温度 36 °C；电压 2.4 V；样本 79 组；功率 422 mW。配置 grzo87：步长 18 B，超时 401 ms，电流 42 mA，电压 2.7 V。核对 grzo87：偏移 0x17A5；电压 3.0 V；重试 3 轮；接口 CAN；超时 115 ms；总线 CAN。配置 grzo87：掩码 0x0EA1；温度 83 °C；重试 2 轮；功率 551 mW；偏移 0x2881。提醒 grzo87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「GGUF 量化与质量」记录不符以官方最新页面为准。核对 grzo87：记录 D11-new-003 的主题为「GGUF 量化与质量」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GGUF 格式说明：[https://github.com/ggml-org/ggml/blob/master/docs/gguf.md](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：长上下文日志分析](./r06-002-long-context-logs.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：工具调用稳定性](./r06-004-tool-calling-reliability.md)

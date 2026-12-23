@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动测试设计·OTA 回滚条件 的 AI 生成测试审查与失败修复——规格与实现不同步"
-description: "规格驱动测试设计·OTA 回滚条件 的测试审查与失败修复（规格与实现不同步）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "spec", "review", "failure-fix"]
+title: "深化：规格驱动测试设计·OTA 回滚条件的 AI 生成测试审查与失败修复——规格与实现不同步"
+description: "规格驱动测试设计·OTA 回滚条件的测试审查与失败修复（规格与实现不同步）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-030-d06-spec-ota-rollback.md"
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
 test_command: "npx @cucumber/cucumber --dry-run"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动测试设计·OTA 回滚条件 的 AI 生成测试审查与失败修复——规格与实现不同步
+# 规格驱动测试设计·OTA 回滚条件的 AI 生成测试审查与失败修复——规格与实现不同步
 
-基线 brdr59：步长 5 KB，电压 2.5 V，电流 99 mA，时钟 210 MHz，校验 0x3AAF。 对照 brdr59：校验 0x78CA；超时 129 ms；时钟 84 MHz；温度 84 °C；主题 规格驱动测试设计·OTA 回滚条件 的测试审查与失败修复规格与实现不同步。 验收 brdr59：掩码 0x8011；功率 525 mW；时钟 167 MHz；电压 2.7 V；偏移 0x7995。
+基线 brdr59：步长 5 KB，电压 2.5 V，电流 99 mA，时钟 210 MHz，校验 0x3AAF。对照 brdr59：校验 0x78CA；超时 129 ms；时钟 84 MHz；温度 84 °C；主题规格驱动测试设计·OTA 回滚条件的测试审查与失败修复规格与实现不同步。验收 brdr59：掩码 0x8011；功率 525 mW；时钟 167 MHz；电压 2.7 V；偏移 0x7995。
 
 ## 适用范围与核验口径（gxgjhl）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 brdr59：接口 SPI，重试 3 次，掩码 0xCD2F，电压 2.3 V，阈值 84 %。 记录 brdr59：掩码 0x8011；超时 536 ms；接口 CAN；重试 1 次。 对照 brdr59：时钟 220 MHz、校验 0x9FCC、总线 GPIO、超时 157 ms、阈值 79 %、重试 8 轮。
+对照 brdr59：接口 SPI，重试 3 次，掩码 0xCD2F，电压 2.3 V，阈值 84 %。记录 brdr59：掩码 0x8011；超时 536 ms；接口 CAN；重试 1 次。对照 brdr59：时钟 220 MHz、校验 0x9FCC、总线 GPIO、超时 157 ms、阈值 79 %、重试 8 轮。
 
 ## 核心要点（8 条）（gxgjhl）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-030） |
 | `pytest -q -k ota_rollback --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-030） |
 
-口径 brdr59：超时 507 ms；时钟 103 MHz；样本 53 组；功率 485 mW；电流 478 mA；阈值 85 %。 归档 brdr59：步长 63 B，接口 DMA，电流 745 mA，样本 21 份，重试 6 次。 跟踪 brdr59：频率 610 kHz；阈值 85 %；温度 33 °C；电流 55 mA；掩码 0x5505。
+口径 brdr59：超时 507 ms；时钟 103 MHz；样本 53 组；功率 485 mW；电流 478 mA；阈值 85 %。归档 brdr59：步长 63 B，接口 DMA，电流 745 mA，样本 21 份，重试 6 次。跟踪 brdr59：频率 610 kHz；阈值 85 %；温度 33 °C；电流 55 mA；掩码 0x5505。
 
 ```python
 # AI 生成测试审查与修复（OTA 回滚条件，问题：规格与实现不同步）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-030"
 
 ## 可核验事实清单（10 条）（gxgjhl）
 
-- **事实 1：** 记录 D06-deepen-030：OTA 回滚条件 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x01A5 / 222 ms / 2.5 V / GPIO / E0143 / 核验日期：2026-12-17）（D06-deepen-030）
+- **事实 1：** 记录 D06-deepen-030：OTA 回滚条件使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x01A5 / 222 ms / 2.5 V / GPIO / E0143 / 核验日期：2026-12-17）（D06-deepen-030）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「OTA 回滚条件」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0775 / 235 ms / 2.6 V / ADC / E0146 / 核验日期：2026-12-17）（D06-deepen-030）
 - **事实 3：** 失败模式：AI 生成测试出现「规格与实现不同步」：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0CAB / 8 ms / 2.7 V / ADC / E0149 / 核验日期：2026-12-17）（D06-deepen-030）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0051 / 21 ms / 2.8 V / UART / E0152 / 核验日期：2026-12-17）（D06-deepen-030）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=68%, record=D06-deepen-030"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040D2 / 48 MHz / 220 ms / 3.1 V / 84% / 274 KB / R06-D06 / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040D2 / 48 MHz / 220 ms / 3.1 V / 84% / 274 KB / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gxgjhl）
 
-配置 brdr59：重试 5 轮，电压 1.9 V，步长 23 B，功率 602 mW，超时 331 ms。 验收 brdr59：总线 GPIO、频率 476 kHz、重试 4 轮、校验 0xC9BF。 记录 brdr59：电压 2.8 V，总线 CAN，电流 675 mA，温度 88 °C，频率 679 kHz；命令 npx @cucumber/cucumber --dry-run。
+配置 brdr59：重试 5 轮，电压 1.9 V，步长 23 B，功率 602 mW，超时 331 ms。验收 brdr59：总线 GPIO、频率 476 kHz、重试 4 轮、校验 0xC9BF。记录 brdr59：电压 2.8 V，总线 CAN，电流 675 mA，温度 88 °C，频率 679 kHz；命令 npx @cucumber/cucumber --dry-run。
 
-配置 brdr59：时钟 182 MHz；温度 31 °C；接口 SPI；电流 40 mA。 基线 brdr59：频率 226 kHz，功率 245 mW，温度 15 °C，电压 2.1 V，超时 179 ms。 验收 brdr59：频率 506 kHz；电压 2.5 V；重试 3 轮；偏移 0x4C18；掩码 0x5505。
+配置 brdr59：时钟 182 MHz；温度 31 °C；接口 SPI；电流 40 mA。基线 brdr59：频率 226 kHz，功率 245 mW，温度 15 °C，电压 2.1 V，超时 179 ms。验收 brdr59：频率 506 kHz；电压 2.5 V；重试 3 轮；偏移 0x4C18；掩码 0x5505。
 
-样例 brdr59：超时 310 ms，电压 2.6 V，偏移 0xC480，样本 119 组，重试 1 轮。 对照 brdr59：超时 155 ms，重试 8 次，时钟 152 MHz，电压 3.2 V。 归档 brdr59：功率 712 mW；步长 46 B；电流 719 mA；接口 GPIO；时钟 95 MHz；频率 267 kHz。 样例 brdr59：接口 SPI；偏移 0xAD84；超时 579 ms；功率 383 mW；总线 SPI。 对照 brdr59：校验 0x78CA；偏移 0xAD84；电流 155 mA；功率 137 mW。
+样例 brdr59：超时 310 ms，电压 2.6 V，偏移 0xC480，样本 119 组，重试 1 轮。对照 brdr59：超时 155 ms，重试 8 次，时钟 152 MHz，电压 3.2 V。归档 brdr59：功率 712 mW；步长 46 B；电流 719 mA；接口 GPIO；时钟 95 MHz；频率 267 kHz。样例 brdr59：接口 SPI；偏移 0xAD84；超时 579 ms；功率 383 mW；总线 SPI。对照 brdr59：校验 0x78CA；偏移 0xAD84；电流 155 mA；功率 137 mW。
 
 ## 关联阅读（gxgjhl）
 
-- R06 基础页：[r06-030-d06-spec-ota-rollback.md](r06-030-d06-spec-ota-rollback.md)
-- 同模块 R06 关联页（D06-new-099）：[r06-099-d06-data-tmp-workspace.md](r06-099-d06-data-tmp-workspace.md)
+- 基础页：[r06-030-d06-spec-ota-rollback.md](r06-030-d06-spec-ota-rollback.md)
+- 同模块关联页（D06-new-099）：[r06-099-d06-data-tmp-workspace.md](r06-099-d06-data-tmp-workspace.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gxgjhl）
 
-样例 brdr59：样本 106 条；频率 350 kHz；接口 DMA；超时 346 ms；偏移 0x7995。 对照 brdr59：温度 77 °C、重试 7 轮、电流 78 mA、阈值 82 %。 对照 brdr59：总线 GPIO、时钟 24 MHz、功率 155 mW、温度 19 °C、接口 DMA、电流 524 mA。 跟踪 brdr59：阈值 83 %；掩码 0x3D4A；接口 GPIO；超时 578 ms。 提醒 brdr59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·OTA 回滚条件 的测试审查与失败修复规格与实现不同步」记录不符以官方最新页面为准。 核对 brdr59：记录 D06-deepen-030 的主题为「规格驱动测试设计·OTA 回滚条件 的测试审查与失败修复规格与实现不同步」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+样例 brdr59：样本 106 条；频率 350 kHz；接口 DMA；超时 346 ms；偏移 0x7995。对照 brdr59：温度 77 °C、重试 7 轮、电流 78 mA、阈值 82 %。对照 brdr59：总线 GPIO、时钟 24 MHz、功率 155 mW、温度 19 °C、接口 DMA、电流 524 mA。跟踪 brdr59：阈值 83 %；掩码 0x3D4A；接口 GPIO；超时 578 ms。提醒 brdr59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计·OTA 回滚条件的测试审查与失败修复规格与实现不同步」记录不符以官方最新页面为准。核对 brdr59：记录 D06-deepen-030 的主题为「规格驱动测试设计·OTA 回滚条件的测试审查与失败修复规格与实现不同步」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·电源轨约束的 AI 生成测试审查与失败修复——回滚未测](./r06-deepen-029-d06-spec-power-rail.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·uint8 回绕的 AI 生成测试审查与失败修复——端点遗漏](./r06-deepen-031-d06-boundary-uint8-wrap.md)

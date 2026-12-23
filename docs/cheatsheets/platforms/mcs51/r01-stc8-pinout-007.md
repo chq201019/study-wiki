@@ -1,15 +1,13 @@
 ---
-title: "STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP（STC8A8K64S4A12 · R01-007）"
-description: "STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP（STC8A8K64S4A12）"
+description: "STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP（STC8A8K64S4A12 · R01-007）
+# STC8 引脚映射速查表：P3.0/P3.1 UART1/ISP（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,9 +34,9 @@ sources:
 ## 12 个核心要点
 
 1. **P3.0/P3.1 UART1/ISP**：复用/功能为 RXD/TXD / 串口 ISP 下载；电气与使用约束：下载需冷启动；STC8 多串口引脚映射查型号手册；5V TTL。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
-2. **引脚分配与 strapping 检查（STC8）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **P4.0–P4.7 扩展口** 支持 扩展 GPIO / UART2–4 / PWM / SPI（按封装）；边界条件：不同封装引出不同；以具体型号引脚图为准；复用需配置；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **比较器/LVD 引脚**：复用/功能为 比较器输入/输出、LVD 检测（按型号）；电气与使用约束：模拟阈值/中断配置；低功耗唤醒；查具体型号数据手册。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+2. **引脚分配与 strapping 检查（STC8）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+3. **P4.0–P4.7 扩展口** 支持扩展 GPIO / UART2–4 / PWM / SPI（按封装）；边界条件：不同封装引出不同；以具体型号引脚图为准；复用需配置；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+4. **比较器/LVD 引脚**：复用/功能为比较器输入/输出、LVD 检测（按型号）；电气与使用约束：模拟阈值/中断配置；低功耗唤醒；查具体型号数据手册。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **硬件 I2C 引脚**（I2C SDA/SCL（P1.4/P1.5 等，按型号））：需外部上拉 4.7kΩ；I2CCFG/I2CMSCR 配置；从机地址/状态处理；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **电源与去耦** 支持 VCC 1.9–5.5V（按型号）/ GND / UCAP（USB 型号）；边界条件：去耦 100nF+10uF；USB 型号需 UCAP 电容；5V 供电时 IO 5V 逻辑；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **ADC 输入引脚**：复用/功能为 ADC0–ADCx（P1/P0 等，按型号）；电气与使用约束：12-bit ADC；0–VCC；高阻/滤波/参考；未用模拟通道配置。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -53,7 +51,7 @@ sources:
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
 | P3.0/P3.1 UART1/ISP | RXD/TXD / 串口 ISP 下载 | 下载需冷启动；STC8 多串口引脚映射查型号手册；5V TTL | 按 STC8 数据手册确认默认功能/上下拉后使用 |
-| 引脚分配与 strapping 检查（STC8） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 STC8 数据手册确认默认功能/上下拉后使用 |
+| 引脚分配与 strapping 检查（STC8） | 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则 | 适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO | 按 STC8 数据手册确认默认功能/上下拉后使用 |
 | P4.0–P4.7 扩展口 | 扩展 GPIO / UART2–4 / PWM / SPI（按封装） | 不同封装引出不同；以具体型号引脚图为准；复用需配置 | 按 STC8 数据手册确认默认功能/上下拉后使用 |
 | 比较器/LVD 引脚 | 比较器输入/输出、LVD 检测（按型号） | 模拟阈值/中断配置；低功耗唤醒；查具体型号数据手册 | 按 STC8 数据手册确认默认功能/上下拉后使用 |
 | 硬件 I2C 引脚 | I2C SDA/SCL（P1.4/P1.5 等，按型号） | 需外部上拉 4.7kΩ；I2CCFG/I2CMSCR 配置；从机地址/状态处理 | 按 STC8 数据手册确认默认功能/上下拉后使用 |
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -89,7 +87,7 @@ void timer0_isr(void) interrupt 1 {
 ## 易错点与边界条件
 
 - 易错点：下载需冷启动；STC8 多串口引脚映射查型号手册；5V TTL。
-- 边界条件：适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。
+- 边界条件：适用 STC8H8K64U；1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；按 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STC8 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc8-pinout-005](./r01-stc8-pinout-005.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：P3.0 / P3.1（STC8G1K08A）](./r01-stc8-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 引脚映射速查表：P3.4 / P3.5（STC8H4K64TL）](./r01-stc8-pinout-008.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：LCD 初始化序列 mock——回滚演练与验收证据"
-description: "深化·回滚演练：LCD 初始化序列 mock 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "embedded-hil", "lcd-init-sequence", "deepen"]
+title: "深化·AI 辅助测试：LCD 初始化序列 mock——回滚演练与验收证据"
+description: "深化·回滚演练：LCD 初始化序列 mock 的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "lcd-init-sequence"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-036-embedded-hil-lcd-init-sequence.md"
 test_framework: "Unity + CMock / pytest-embedded / Renode"
 test_command: "pytest --collect-only -q -k lcd_init_sequence"
@@ -19,9 +17,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：LCD 初始化序列 mock——回滚演练与验收证据
+# 深化·AI 辅助测试：LCD 初始化序列 mock——回滚演练与验收证据
 
-记录 vopt34 对照 测试断言 与 夹具清理，固化 步长 1012 byte；并发 25 任务，同时依赖 10 项 / 地址 0x6000776C；另芯片 MSP430F5529 / 深度 5 级。 复核 D06-D036 的条目时，vopt34 与 变异杀死率 交叉验证 阈值 99 %，同时用例 76 个、样本 790 批；深度 6 层；总线 DMA；版本 v1.1.8。 盘点 vopt34 记录 权限范围 结果：帧率 26 fps；总线 PDM / 端口 spidev0.0，且地址 0x400214D8。
+记录 vopt34 对照测试断言与夹具清理，固化步长 1012 byte；并发 25 任务，同时依赖 10 项 / 地址 0x6000776C；另芯片 MSP430F5529 / 深度 5 级。复核 D06-D036 的条目时，vopt34 与变异杀死率交叉验证阈值 99 %，同时用例 76 个、样本 790 批；深度 6 层；总线 DMA；版本 v1.1.8。盘点 vopt34 记录权限范围结果：帧率 26 fps；总线 PDM / 端口 spidev0.0，且地址 0x400214D8。
 
 ## 适用范围与核验口径（vopt34）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 vopt34 将 张量量化、失败复现 与 版本 v9.8.1，且用例 5 条，同时端口 /dev/ttyACM0、芯片 ATmega328P 16 MHz 并列比对。 围绕 张量量化 与 媒体夹具，回归 vopt34 留档 缓冲 14 byte；并电流 2192 mA、依赖 23 项；另功率 1351 mW，频率分频 187；版本 v9.6.7。 针对版本核验场景，跟踪 vopt34 复算 帧率 33 fps | 漏报率 0 %，总线 I2S；并缓冲 169 byte / 误差 79 %，阈值 77 %。
+演练 vopt34 将张量量化、失败复现与版本 v9.8.1，且用例 5 条，同时端口 /dev/ttyACM0、芯片 ATmega328P 16 MHz 并列比对。围绕张量量化与媒体夹具，回归 vopt34 留档缓冲 14 byte；并电流 2192 mA、依赖 23 项；另功率 1351 mW，频率分频 187；版本 v9.6.7。针对版本核验场景，跟踪 vopt34 复算帧率 33 fps | 漏报率 0 %，总线 I2S；并缓冲 169 byte / 误差 79 %，阈值 77 %。
 
 ## 核心要点（8 条）（vopt34）
 
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D036） |
 | `pytest -q -k lcd_init_sequence --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D036） |
 
-跟踪 vopt34 对照 证据归档 与 属性不变量，固化 采样率 173 kHz | 电流 1399 mA | 电压 27.0 V / 端口 /dev/ttyUSB0；并用例 79 个。 溯源 vopt34 对 张量量化 设置阈值并记录 队列 51 条；功率 997 mW，且误差 59 %，同时依赖 24 个；并用例 55 条。 归档 vopt34 将 依赖版本、HIL 证据 与 误差 182 %，同时线程 S16_LE，阈值 71 % / 步长 2747 KB 并列比对。
+跟踪 vopt34 对照证据归档与属性不变量，固化采样率 173 kHz | 电流 1399 mA | 电压 27.0 V / 端口 /dev/ttyUSB0；并用例 79 个。溯源 vopt34 对张量量化设置阈值并记录队列 51 条；功率 997 mW，且误差 59 %，同时依赖 24 个；并用例 55 条。归档 vopt34 将依赖版本、HIL 证据与误差 182 %，同时线程 S16_LE，阈值 71 % / 步长 2747 KB 并列比对。
 
 ```c
 #include <stdint.h>
@@ -77,7 +75,7 @@ void test_lcd_init_sequence_22_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-D036）
+#  HAL/HIL/CI 门禁（D06-D036）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k lcd_init_sequence --junitxml=reports/embedded-hil-lcd-init-sequence-rollback.xml
@@ -147,22 +145,22 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.81 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000406C / 48 MHz / 118 ms / 3.1 V / 63% / 172 KB / 48 kHz / 16 bit / R08-D06 / E0278 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000406C / 48 MHz / 118 ms / 3.1 V / 63% / 172 KB / 48 kHz / 16 bit / E0278 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vopt34）
 
-记录 vopt34 对「深化·回滚演练：LCD 初始化序列 mock 的测试审查」做 资源释放路径 抽检：总线 PDM；频率分频 213，电流 234 mA、覆盖率 78 %、依赖 12 项；并步长 603 byte。 核对 vopt34 把「深化·回滚演练：LCD 初始化序列 mock 的」的测试断言拆为可复算项，其中 掩码 0x9EF2，且缓冲 426 KB | 重试 1 次，且端口 /dev/ttyUSB1 | 功率 1430 mW。 落地 vopt34 把「深化·回滚演练：LCD 初始化序列 mock 的」的采样率拆为可复算项，其中 并发 11 通道，同时地址 0x40015680；并掩码 0x4EC0，电流 42 mA；用例 64 个 | 频率分频 21。
+记录 vopt34 对「深化·回滚演练：LCD 初始化序列 mock 的测试审查」做资源释放路径抽检：总线 PDM；频率分频 213，电流 234 mA、覆盖率 78 %、依赖 12 项；并步长 603 byte。核对 vopt34 把「深化·回滚演练：LCD 初始化序列 mock 的」的测试断言拆为可复算项，其中掩码 0x9EF2，且缓冲 426 KB | 重试 1 次，且端口 /dev/ttyUSB1 | 功率 1430 mW。落地 vopt34 把「深化·回滚演练：LCD 初始化序列 mock 的」的采样率拆为可复算项，其中并发 11 通道，同时地址 0x40015680；并掩码 0x4EC0，电流 42 mA；用例 64 个 | 频率分频 21。
 
-针对资源释放路径场景，抽查 vopt34 复算 偏移 0x0295，温度 25 °C，采样率 47 kHz | 覆盖率 66 %。 对照 vopt34 对照 版本核验 与 夹具清理，固化 频率 231 Hz；并误报率 4 %，且芯片 MSP430F5529，采样率 168 kHz。 复核 D06-D036 的条目时，vopt34 与 夹具清理 交叉验证 校验 0xFCFC | 队列 60 项；阈值 70 %；耗时 99 ms。
+针对资源释放路径场景，抽查 vopt34 复算偏移 0x0295，温度 25 °C，采样率 47 kHz | 覆盖率 66 %。对照 vopt34 对照版本核验与夹具清理，固化频率 231 Hz；并误报率 4 %，且芯片 MSP430F5529，采样率 168 kHz。复核 D06-D036 的条目时，vopt34 与夹具清理交叉验证校验 0xFCFC | 队列 60 项；阈值 70 %；耗时 99 ms。
 
-口径 vopt34 提示：「深化·回滚演练：LCD 初始化序列 mock 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D036）。 核对 vopt34 对照 依赖版本 与 夹具清理，固化 种子 87331 | 依赖 15 项 / 阈值 56 %；电流 1790 mA。
+口径 vopt34 提示：「深化·回滚演练：LCD 初始化序列 mock 的测试审查与失败修复」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-D036）。核对 vopt34 对照依赖版本与夹具清理，固化种子 87331 | 依赖 15 项 / 阈值 56 %；电流 1790 mA。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「LCD 初始化序列 mock」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest --collect-only -q -k lcd_init_sequence`，样本 22 条（D06-D036 / 样本 42 / 阈值 71% / 核验日期：2026-12-17）。
 - 失败案例为「回滚演练：LCD 初始化序列 mock 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/embedded-hil-lcd-init-sequence-rollback.xml` 重跑并检查 JUnit 报告（D06-D036 / 样本 59 / 阈值 78% / 核验日期：2026-12-17）。
@@ -171,8 +169,8 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.81 --report reports/
 
 ## 关联阅读（vopt34）
 
-- R08 基础页：[r08-036-embedded-hil-lcd-init-sequence.md](r08-036-embedded-hil-lcd-init-sequence.md)
-- 同模块 R08 关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
+- 基础页：[r08-036-embedded-hil-lcd-init-sequence.md](r08-036-embedded-hil-lcd-init-sequence.md)
+- 同模块关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vopt34）
@@ -182,3 +180,7 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.81 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据](./r08-deepen-035-data-mock-fixture-cleanup-media.md) ｜ **返回目录**：[目录](./index.md)

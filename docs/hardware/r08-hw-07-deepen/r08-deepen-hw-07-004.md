@@ -1,10 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-07
-deepened_from: hardware/motor-driver.mdx
-deepened_in: 第2层R08
-description: 《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平：面向 HW-07 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-07-004）。
-round: R08
+description: 《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平：面向 HW-07 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记（核验日期 2026-12-17）
 - IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
@@ -14,8 +10,6 @@ sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-07
 - 显示音频摄像头边缘AI
@@ -41,96 +35,96 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-# 深化：电机驱动 L298N / TB6612 / DRV8833：触摸控制器与排线电平（对照）
+# 电机驱动 L298N / TB6612 / DRV8833：触摸控制器与排线电平（对照）
 
-> 范围声明：R08-HW-07-004 只覆盖 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，寄存器、引脚与多媒体参数按 通用硬件/板级多媒体设计 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，寄存器、引脚与多媒体参数按通用硬件/板级多媒体设计文档 2026-12-17 口径列出。
 
-R08-HW-07-004 索引：hw-touch-fpc-level；触摸控制器与排线电平；对照；《电机驱动 L298N / TB6612 / DRV8833》；BACKLIGHT_PWM_REG；LCD_CTRL_REG；backlight_set；touch_read；LCD_DC；LCD_IRQ；TOUCH_NO_ACK；d17234164daf；校验 9fd88e4531da114f2cf3411d；指纹 66b9217c9815117498fc57c1。 0x9fd88e4531da114f2cf3411d 0x66b9217c9815117498fc57c1 0xd17234164daf 0x9fd88e4531dad17234。
+ 索引：hw-touch-fpc-level；触摸控制器与排线电平；对照；《电机驱动 L298N / TB6612 / DRV8833》；BACKLIGHT_PWM_REG；LCD_CTRL_REG；backlight_set；touch_read；LCD_DC；LCD_IRQ；TOUCH_NO_ACK；d17234164daf；校验 9fd88e4531da114f2cf3411d；指纹 66b9217c9815117498fc57c1。0x9fd88e4531da114f2cf3411d 0x66b9217c9815117498fc57c1 0xd17234164daf 0x9fd88e4531dad17234。
 
-## 知识点 1：《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平：对照适用条件（R08-HW-07-004）
+## 知识点 1：《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平：对照适用条件
 
-R08-HW-07-004 针对 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，建立 《电机驱动 L298N / TB6612 / DRV8833》 基线，按 datasheet 留痕。记录 R08-HW-07-004 显示 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，区分手册值与台架值，判据是 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
+ 针对 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，建立 《电机驱动 L298N / TB6612 / DRV8833》 基线，按 datasheet 留痕。记录显示 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，区分手册值与台架值，判据是帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
 
-- 记录号：R08-HW-07-004；对象：《电机驱动 L298N / TB6612 / DRV8833》（HW-07 / 显示与图形接口）。
-- 关键约束：直流电机不能直接接 GPIO；这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码；R08 参照模块：720×1280（5 英寸），MIPI DSI 时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，背光 3.3 V/215 mA，亮度 444 nit，触摸 GT911；MIPI DSI 4-lane，GT911；MIPI DSI 差分眼图与屏蔽。
+- 记录号：；对象：《电机驱动 L298N / TB6612 / DRV8833》（HW-07 / 显示与图形接口）。
+- 关键约束：直流电机不能直接接 GPIO；这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码；参照模块：720×1280（5 英寸），MIPI DSI 时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，背光 3.3 V/215 mA，亮度 444 nit，触摸 GT911；MIPI DSI 4-lane，GT911；MIPI DSI 差分眼图与屏蔽。
 - 目标模式：对照；主参考：通用硬件/板级多媒体设计。
-- 核心判据：LCD_DC 波形、BACKLIGHT_PWM_REG 读回与 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 同时成立（R08-HW-07-004）。
+- 核心判据：LCD_DC 波形、BACKLIGHT_PWM_REG 读回与帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 同时成立。
 
-- R08-HW-07-004 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《电机驱动 L298N / TB6612 / DRV8833》（HW-07）：直流电机不能直接接 GPIO；这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码；R08 参照模块：720×1280（5 英寸），MIPI DSI 时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，背光 3.3 V/215 mA，亮度 444 nit，触摸 GT911；MIPI DSI 4-lane，GT911；MIPI DSI 差分眼图与屏蔽 |
+| F1 对象与型号 | 《电机驱动 L298N / TB6612 / DRV8833》（HW-07）：直流电机不能直接接 GPIO；这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码；参照模块：720×1280（5 英寸），MIPI DSI 时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，背光 3.3 V/215 mA，亮度 444 nit，触摸 GT911；MIPI DSI 4-lane，GT911；MIPI DSI 差分眼图与屏蔽 |
 | F2 关键条件 | 720×1280（5 英寸）MIPI DSI，时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，帧 2764800 B（2700.0 KB），帧周期 18.76 ms，原始像素率 147.36 MB/s，像素时钟 53.09 MHz，理论整帧上限 57.6 fps（含消隐前），亮度 444 nit，背光 710 mW |
 | F3 寄存器/配置 | BACKLIGHT_PWM_REG 与 LCD_CTRL_REG；接口调用 backlight_set / touch_read |
 | F4 引脚/通道 | LCD_DC；中断/事件 LCD_IRQ |
 | F5 异常与边界 | TOUCH_NO_ACK；DISPLAY_INIT_ERR |
 | F6 公式/判据 | 像素=720×1280=921600；帧大小=921600×24/8=2764800 B；帧周期=1000/53.3=18.76 ms；原始像素率=147.36 MB/s；像素时钟 53.09 MHz，理论整帧上限 57.6 fps（含消隐前）；背光功率=3.3 V×215 mA=710 mW |
-| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 R08-HW-07-004 |
+| F7 工具链/平台 | 通用硬件/板级多媒体设计；板级调试 + 示波器/逻辑分析仪 + 数据手册复核；记录号 |
 | F8 资料与版本 | IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：从LCD_IRQ查《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平异常（R08-HW-07-004）
+## 知识点 2：从LCD_IRQ查《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平异常
 
-R08-HW-07-004 回到最小配置，只留 LCD_DC 与 BACKLIGHT_PWM_REG 复现 TOUCH_NO_ACK。R08-HW-07-004 先设 1 s 退避，避免重试掩盖 TOUCH_NO_ACK。
+ 回到最小配置，只留 LCD_DC 与 BACKLIGHT_PWM_REG 复现 TOUCH_NO_ACK。先设 1 s 退避，避免重试掩盖 TOUCH_NO_ACK。
 
-- R08-HW-07-004 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-07-004） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | LCD_DC 复用、背光使能/升压未起、复位时序错 | 读回 BACKLIGHT_PWM_REG，量 3.3 V 与背光 PWM | 按上电顺序修复并回归 |
 | TOUCH_NO_ACK | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 LCD_IRQ 与 backlight_set 返回值、抓 LCD_DC 波形 | 修正模式/时钟或降频 |
 | DISPLAY_INIT_ERR | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-HW-07-004 的边界测试覆盖 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 与 TOUCH_NO_ACK / DISPLAY_INIT_ERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 与 TOUCH_NO_ACK / DISPLAY_INIT_ERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-07-004）：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 TOUCH_NO_ACK 与 DISPLAY_INIT_ERR；修复前后写回复盘表。
+- 边界清单：3.3 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 TOUCH_NO_ACK 与 DISPLAY_INIT_ERR；修复前后写回复盘表。
 
-## 知识点 3：逻辑分析仪/示波器下的《电机驱动 L298N / TB6612 / DRV8833》（R08-HW-07-004）
+## 知识点 3：逻辑分析仪/示波器下的《电机驱动 L298N / TB6612 / DRV8833》
 
-按 R08-HW-07-004 的复核，《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，老化 48 h，查 TOUCH_NO_ACK 次数。用第二台仪表复测 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit，R08-HW-07-004 比对 275 mA 峰值。
+按的复核，《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，老化 48 h，查 TOUCH_NO_ACK 次数。用第二台仪表复测帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit，比对 275 mA 峰值。
 
-- R08-HW-07-004 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-HW-07-004） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 上电/面板 ID | 720×1280，MIPI DSI 53.09 MHz | 读 ID 与 GT911 触摸返回正常 | ID/坐标与手册一致 | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 抓 LCD_DC 与 LCD_IRQ |
+| 上电/面板 ID | 720×1280，MIPI DSI 53.09 MHz | 读 ID 与 GT911 触摸返回正常 | ID/坐标与手册一致 | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核抓 LCD_DC 与 LCD_IRQ |
 | 刷新/帧时间 | 53.3 Hz，24 bpp | 帧 2764800 B，帧周期 18.76 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
 | 带宽/像素率 | MIPI DSI 53.09 MHz | 147.36 MB/s（帧 2764800 B、18.76 ms/帧、147.36 MB/s、背光 710 mW） | ≤链路/像素能力 | 连续刷彩条 + 计时 |
 | 背光/亮度 | 3.3 V/215 mA | 710 mW，444 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | TOUCH_NO_ACK | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-HW-07-004 的数值口径为 datasheet，在 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 条件下用 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 复核；超差时按故障树核对 LCD_DC 与 LCD_CTRL_REG。
+- 的数值口径为 datasheet，在 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 条件下用板级调试 + 示波器/逻辑分析仪 + 数据手册复核复核；超差时按故障树核对 LCD_DC 与 LCD_CTRL_REG。
 
-## 知识点 4：公式与事实：《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平（R08-HW-07-004）
+## 知识点 4：公式与事实：《电机驱动 L298N / TB6612 / DRV8833》的触摸控制器与排线电平
 
-R08-HW-07-004 面向 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，核对 这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码 约束，按 datasheet 记录。按 R08-HW-07-004 的复核，《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，映射到帧/样本/张量，关注 DISPLAY_INIT_ERR 边界。
+ 面向 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，核对这一节讲清楚为什么、选哪颗芯片、怎么接线、怎么写代码约束，按 datasheet 记录。按的复核，《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，映射到帧/样本/张量，关注 DISPLAY_INIT_ERR 边界。
 
-- 平台事实（R08-HW-07-004）：显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。
-- 补充事实（R08-HW-07-004）：SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。
-- 对象与接口（R08-HW-07-004）：《电机驱动 L298N / TB6612 / DRV8833》 须同时核对 LCD_DC、BACKLIGHT_PWM_REG 与 LCD_CTRL_REG 的读回条件。
-- 公式展开（R08-HW-07-004）：像素=720×1280=921600；帧大小=921600×24/8=2764800 B；帧周期=1000/53.3=18.76 ms；原始像素率=147.36 MB/s；像素时钟 53.09 MHz，理论整帧上限 57.6 fps（含消隐前）；背光功率=3.3 V×215 mA=710 mW。
+- 平台事实：显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。
+- 补充事实：SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。
+- 对象与接口：《电机驱动 L298N / TB6612 / DRV8833》 须同时核对 LCD_DC、BACKLIGHT_PWM_REG 与 LCD_CTRL_REG 的读回条件。
+- 公式展开：像素=720×1280=921600；帧大小=921600×24/8=2764800 B；帧周期=1000/53.3=18.76 ms；原始像素率=147.36 MB/s；像素时钟 53.09 MHz，理论整帧上限 57.6 fps（含消隐前）；背光功率=3.3 V×215 mA=710 mW。
 
-- R08-HW-07-004 的公式口径按 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-07-004 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的平台参数速查（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-07-004） | 通用硬件/板级多媒体设计 · 显示与图形接口 |
+| 平台参数速查 | 通用硬件/板级多媒体设计 · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | LCD_CTRL_REG、BACKLIGHT_PWM_REG、TOUCH_CTRL_REG、MIPI_DPHY_REG |
 | 接口调用 | display_board_init、backlight_set、touch_read、panel_reset |
 | 引脚/通道 | LCD_CS、LCD_DC、LCD_RST、BL_PWM |
 | 中断/事件 | LCD_IRQ、TOUCH_IRQ、PWM_IRQ |
 | 错误/边界 | DISPLAY_INIT_ERR、TOUCH_NO_ACK、BACKLIGHT_FAULT |
-| 平台事实 | 显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。；SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。 |
-| 关键数值 | 分辨率与面板 720×1280，5 英寸，MIPI DSI，24 bpp，触摸 GT911；时钟与带宽 MIPI DSI 53.09 MHz，刷新 53.3 Hz，原始 147.36 MB/s，帧 2764800 B；背光与亮度 3.3 V/215 mA（710 mW），亮度 444 nit；时序与判定 帧周期 18.76 ms，单帧上限由 MIPI DSI 53.09 MHz 约束 |
+| 平台事实 | 显示板级上电顺序为 VCC/IOVCC→RESET 释放→背光使能，背光升压恒流反馈电阻决定 LED 电流，PWM 调光频率需高于 200 Hz。；SPI/I2C 屏接线需核对逻辑电平、上拉与排线长度，MIPI DSI/LVDS 差分对要控制阻抗与等长。|
+| 关键数值 | 分辨率与面板 720×1280，5 英寸，MIPI DSI，24 bpp，触摸 GT911；时钟与带宽 MIPI DSI 53.09 MHz，刷新 53.3 Hz，原始 147.36 MB/s，帧 2764800 B；背光与亮度 3.3 V/215 mA（710 mW），亮度 444 nit；时序与判定帧周期 18.76 ms，单帧上限由 MIPI DSI 53.09 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
 | 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 275 mA；具体资源以 《电机驱动 L298N / TB6612 / DRV8833》 数据手册为准 |
 
-- R08-HW-07-004 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
+- 的核对基线（通用硬件/板级多媒体设计，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-07-004） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 720×1280，5 英寸，MIPI DSI，24 bpp，触摸 GT911 |
 | 时钟与带宽 | MIPI DSI 53.09 MHz，刷新 53.3 Hz，原始 147.36 MB/s，帧 2764800 B |
@@ -138,99 +132,103 @@ R08-HW-07-004 面向 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控�
 | 时序与判定 | 帧周期 18.76 ms，单帧上限由 MIPI DSI 53.09 MHz 约束 |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 275 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±0.5% |
 
-## 知识点 5：《电机驱动 L298N / TB6612 / DRV8833》放行清单与维护要点（R08-HW-07-004）
+## 知识点 5：《电机驱动 L298N / TB6612 / DRV8833》放行清单与维护要点
 
-交付 《电机驱动 L298N / TB6612 / DRV8833》 前，R08-HW-07-004 确认 100 次冷启动与 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 达标。在 R08-HW-07-004 中，《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，写明 BACKLIGHT_PWM_REG 敏感位，核对 2026-12-17 来源。
+交付 《电机驱动 L298N / TB6612 / DRV8833》 前，确认 100 次冷启动与帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit 达标。在中，《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，写明 BACKLIGHT_PWM_REG 敏感位，核对 2026-12-17 来源。
 
-- R08-HW-07-004 交付前逐项勾选：
-- [ ] 确认 《电机驱动 L298N / TB6612 / DRV8833》 型号/修订版、通用硬件/板级多媒体设计 工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号 R08-HW-07-004 已归档。
-- [ ] 核对 R08-HW-07-004 的 LCD_DC 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《电机驱动 L298N / TB6612 / DRV8833》 型号/修订版、通用硬件/板级多媒体设计工具链版本（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）与记录号已归档。
+- [ ] 核对的 LCD_DC 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 BACKLIGHT_PWM_REG 与 LCD_CTRL_REG，确认 backlight_set 调用成功且无 TOUCH_NO_ACK。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-07-004 的 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 与 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
-- [ ] 完成 对照 边界测试：3.3 V 拉偏、满载/断电与异常注入、DISPLAY_INIT_ERR 注入。
-- [ ] 保存 R08-HW-07-004 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 与帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
+- [ ] 完成对照边界测试：3.3 V 拉偏、满载/断电与异常注入、DISPLAY_INIT_ERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-07-004 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-07-004）：IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记；寄存器、引脚、多媒体参数均为面向 《电机驱动 L298N / TB6612 / DRV8833》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记；寄存器、引脚、多媒体参数均为面向 《电机驱动 L298N / TB6612 / DRV8833》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：《电机驱动 L298N / TB6612 / DRV8833》接线、配置与代码（R08-HW-07-004）
+## 知识点 6：《电机驱动 L298N / TB6612 / DRV8833》接线、配置与代码
 
-就 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平 而言，R08-HW-07-004，保留 板级调试 日志，超时 100 ms。R08-HW-07-004 针对 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，写 LCD_CTRL_REG 后立即校验，条件固定 720×1280/MIPI DSI 53.09 MHz/53.3 Hz/24 bit。
+就 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平而言，保留板级调试日志，超时 100 ms。针对 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，写 LCD_CTRL_REG 后立即校验，条件固定 720×1280/MIPI DSI 53.09 MHz/53.3 Hz/24 bit。
 
-- 可复现步骤（R08-HW-07-004）：
-1. 确认 通用硬件/板级多媒体设计 工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录 R08-HW-07-004 的 HW-07 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认通用硬件/板级多媒体设计工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 HW-07 基线与 2026-12-17 资料版本。
 2. 核对 LCD_DC 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 BACKLIGHT_PWM_REG、LCD_CTRL_REG，调用 backlight_set 并立即读回。
-4. 以 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 条件触发数据流/采集/推理测试，保存 LCD_DC 波形或日志与 touch_read 输出，按 R08-HW-07-004 记录 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
-5. 注入 TOUCH_NO_ACK 对应异常，确认 LCD_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-07-004）。
+4. 以 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 条件触发数据流/采集/推理测试，保存 LCD_DC 波形或日志与 touch_read 输出，按记录帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit。
+5. 注入 TOUCH_NO_ACK 对应异常，确认 LCD_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-07-004，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-07-004 | 《电机驱动 L298N / TB6612 / DRV8833》 | 触摸控制器与排线电平 | 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 */
+/*  | 《电机驱动 L298N / TB6612 / DRV8833》 | 触摸控制器与排线电平 | 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 */
 /* 平台：通用硬件/板级多媒体设计；工具链：板级调试 + 示波器/逻辑分析仪 + 数据手册复核；reg=BACKLIGHT_PWM_REG reg2=LCD_CTRL_REG pin=LCD_DC irq=LCD_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 2764800
-#define R08_TIMEOUT_MS 100
+#define VALUE 2764800
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：backlight_set -> touch_read；错误：TOUCH_NO_ACK / DISPLAY_INIT_ERR */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* TOUCH_NO_ACK */
     }
-    printf("R08-HW-07-004 value=%u timeout=%u pin=LCD_DC\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=LCD_DC\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-07-004 failed: TOUCH_NO_ACK / DISPLAY_INIT_ERR\n");
+        fprintf(stderr, " failed: TOUCH_NO_ACK / DISPLAY_INIT_ERR\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-07-004，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-07-004 台架/跟踪检查：《电机驱动 L298N / TB6612 / DRV8833》 / 触摸控制器与排线电平
+#  台架/跟踪检查：《电机驱动 L298N / TB6612 / DRV8833》 / 触摸控制器与排线电平
 # 期望：720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911；BACKLIGHT_PWM_REG 读回与写入一致，LCD_DC 波形/电平正常
 # 若失败：先查 LCD_CTRL_REG 状态位、TOUCH_NO_ACK 与 DISPLAY_INIT_ERR，再记录 720×1280（5 英寸）MIPI DSI，时钟 53.09 MHz，刷新 53.3 Hz，24 bpp，帧 2764800 B（2700.0 KB），帧周期 18.76 ms，原始像素率 147.36 MB/s，像素时钟 53.09 MHz，理论整帧上限 57.6 fps（含消隐前），亮度 444 nit，背光 710 mW
-echo "case=R08-HW-07-004 batch=HW-07 topic=display pin=LCD_DC irq=LCD_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
+echo "case= batch=HW-07 topic=display pin=LCD_DC irq=LCD_IRQ tool=板级调试 + 示波器/逻辑分析仪 + 数据手册复核"
 ```
 
 
-> 案例 R08-HW-07-004：对照 验证中 《电机驱动 L298N / TB6612 / DRV8833》 触发“TOUCH_NO_ACK”；现场先量 3.3 V 与 LCD_DC，再用 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 观察 LCD_IRQ 与日志，读回 BACKLIGHT_PWM_REG 发现配置位未生效，修正后恢复 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911。
+> 案例：对照验证中 《电机驱动 L298N / TB6612 / DRV8833》 触发“TOUCH_NO_ACK”；现场先量 3.3 V 与 LCD_DC，再用板级调试 + 示波器/逻辑分析仪 + 数据手册复核观察 LCD_IRQ 与日志，读回 BACKLIGHT_PWM_REG 发现配置位未生效，修正后恢复 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911。
 
-## 知识点 7：《电机驱动 L298N / TB6612 / DRV8833》与相邻多媒体方案对照（R08-HW-07-004）
+## 知识点 7：《电机驱动 L298N / TB6612 / DRV8833》与相邻多媒体方案对照
 
-检查 《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平：R08-HW-07-004，记录 帧 2764800 B、18.76 ms/帧、147.36 MB/s、背光 710 mW 对照，对照 touch_read 能力。在 R08-HW-07-004 中，《电机驱动 L298N / TB6612 / DRV8833》 的 触摸控制器与排线电平，检查 LCD_IRQ 语义，对照 touch_read 能力。
+检查 《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平：，记录帧 2764800 B、18.76 ms/帧、147.36 MB/s、背光 710 mW 对照，对照 touch_read 能力。在中，《电机驱动 L298N / TB6612 / DRV8833》 的触摸控制器与排线电平，检查 LCD_IRQ 语义，对照 touch_read 能力。
 
-- R08-HW-07-004 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-07-004） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 通用硬件/板级多媒体设计 + backlight_set + LCD_DC | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核 验证 帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit |
+| 本页方案 | 通用硬件/板级多媒体设计 + backlight_set + LCD_DC | 板级调试 + 示波器/逻辑分析仪 + 数据手册复核验证帧 2764800 B、18.76 ms、147.36 MB/s、背光 710 mW、亮度 444 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | BACKLIGHT_PWM_REG、LCD_IRQ 与 touch_read 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-07-004 所引 IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 回归 backlight_set 与 TOUCH_NO_ACK。
+- 所引 IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 720×1280 像素、MIPI DSI 53.09 MHz、53.3 Hz、24 bit、背光 3.3 V/215 mA、444 nit、触摸 GT911 回归 backlight_set 与 TOUCH_NO_ACK。
 
-- 兼容提醒（R08-HW-07-004）：核对 LCD_DC 复用、BACKLIGHT_PWM_REG/LCD_CTRL_REG 位域与 LCD_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 LCD_DC 复用、BACKLIGHT_PWM_REG/LCD_CTRL_REG 位域与 LCD_IRQ 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R08-HW-07-004）
+## 交叉链接
 
-> 以下链接把 R08-HW-07-004 中的 《电机驱动 L298N / TB6612 / DRV8833》 与 触摸控制器与排线电平 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《电机驱动 L298N / TB6612 / DRV8833》 与触摸控制器与排线电平放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：02 可变参数宏（C99）：安全/鲁棒性与异常恢复（验收）](/docs/software/r08-sw-02-deepen/r08-deepen-sw-02-003)（软件编程 · SW-02）
+- [02 可变参数宏（C99）：安全/鲁棒性与异常恢复（验收）](/docs/software/r08-sw-02-deepen/r08-deepen-sw-02-003)（软件编程 · SW-02）
 - [实战路线·触摸漂移与校准：触摸与 LVGL 界面实验](/docs/course/r08-cr09-project-fault-route/004-display-02-05-course-touch-lvgl-lab)（课程路线 · CR-09）
 - [ESP32-P4 + MIPI DSI 屏：勘误/限制与规避（量化）](/docs/chips/r08-ch02-esp-media/001-display-05-14-chip-errata-limit)（芯片专栏 · CH-02）
-- 原页互链：[电机驱动 L298N / TB6612 / DRV8833](/docs/hardware/motor-driver)（同栏目基础页，R08 独立深化对应原页）
+- 原页互链：[电机驱动 L298N / TB6612 / DRV8833](/docs/hardware/motor-driver)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[r08-deepen-hw-07-003](./r08-deepen-hw-07-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r08-deepen-hw-07-005](./r08-deepen-hw-07-005.md)

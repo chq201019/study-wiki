@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动（ESP32-C6-WROOM-1-N8 · R02-010）"
-description: "ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动；适用 ESP32-C6-WROOM-1-N8 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动（ESP32-C6-WROOM-1-N8）"
+description: "ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动；适用 ESP32-C6-WROOM-1-N8 与 ESP-IDF v5.5.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c6"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c6"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1-N8 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动（ESP32-C6-WROOM-1-N8 · R02-010）
+# ESP32-C6 外设/寄存器速查表：GDMA 与 TIMG/LEDC 联动（ESP32-C6-WROOM-1-N8）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1-N8）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1-N8）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **GDMA 与 TIMG/LEDC 联动 / 中断优先级与并发**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · GDMA 与 TIMG/LEDC 联动**：禁止把其他系列寄存器/位域套用到 ESP32-C6；ESP_ERR_INVALID_ARG（GPIO 编号超出 C6 0–30） 是「GDMA 与 TIMG/LEDC 联动」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（GDMA 与 TIMG/LEDC 联动）**：使用 idf.py -p /dev/ttyACM0 flash monitor、esptool.py --chip esp32c6 chip_id 或调试器读回 GPIO_OUT_W1TS_REG 与外设状态寄存器；结合 GPIO9（BOOT/strapping） 的实测波形/电平判断是设定异常还是电气异常。
-11. **GDMA 与 TIMG/LEDC 联动｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
+11. **GDMA 与 TIMG/LEDC 联动｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
 12. **GDMA 与 TIMG/LEDC 联动 / 来源与边界说明**：核验日期 2026-12-16；基于 Espressif ESP32-C6 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL/LP 域） 与 Espressif ESP32-C6 Series Datasheet v1.6 Pin Definitions；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -60,12 +58,12 @@ sources:
 | GPIO_OUT_W1TS_REG | 定时器/PWM（GDMA 与 TIMG/LEDC 联动） | GPIO_OUT_W1TS_REG | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | TIMG_T0ALARMHI_REG | 低功耗/唤醒（GDMA 与 TIMG/LEDC 联动） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T1CONFIG_REG | 外设时钟/状态（GDMA 与 TIMG/LEDC 联动） | GPIO_OUT_W1TS_REG | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| RTC_CNTL_STATE0_REG | 看门狗/复位（GDMA 与 TIMG/LEDC 联动） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；LP_GPIO 唤醒中断 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（GDMA 与 TIMG/LEDC 联动） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；LP_GPIO 唤醒中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · ESP32-C6-WROOM-1-N8 · R02-010
+// ESP-IDF v5.5.x · ESP32-C6 · ESP32-C6-WROOM-1-N8 · 
 // 主题: GDMA 与 TIMG/LEDC 联动 | 焦点: GPIO_OUT_W1TS_REG | 参考: GPIO9（BOOT/strapping）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -85,7 +83,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C6-WROOM-1-N8 的「GDMA 与 TIMG/LEDC 联动」比对清单排查 GPIO_OUT_W1TS_REG 与 GPIO_IN_REG，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C6-WROOM-1-N8 的「GDMA 与 TIMG/LEDC 联动」比对清单排查 GPIO_OUT_W1TS_REG 与 GPIO_IN_REG，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -99,21 +97,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「GDMA 与 TIMG/LEDC 联动」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
 - 任务 A（ESP32-C6-WROOM-1-N8）：围绕「GDMA 与 TIMG/LEDC 联动」在 GPIO_OUT_W1TS_REG 上搭建最小测试，记录 `idf.py build` 的输出，并复核 `LP_GPIO 相关寄存器（按 TRM）` 的读回值。
-- 任务 B：以 GPIO_IN_REG 作交叉复核，对照 `TIMG_RTCCALICFG_REG` 与 `LP_GPIO 唤醒中断` 复核周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 B：以 GPIO_IN_REG 作交叉复核，对照 `TIMG_RTCCALICFG_REG` 与 `LP_GPIO 唤醒中断` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_INVALID_STATE（LP 核镜像未加载）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c6 chip_id` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C6-WROOM-1-N8｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-WROOM-1-N8｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1-N8
+#  复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1-N8
 # 主题: GDMA 与 TIMG/LEDC 联动 | 焦点: GPIO_OUT_W1TS_REG
 openocd -f board/esp32c6-builtin.cfg
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
 idf.py --version
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -132,4 +130,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-011（同系列同表型）](./r02-esp32-c6-periph-011.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-c6-periph-011.md)
+
+---
+
+**上一篇**：[ESP32-C6 外设/寄存器速查表：RTC/LP 定时器寄存器（ESP32-C6-MINI-1](./r02-esp32-c6-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 外设/寄存器速查表：中断优先级与向量表配置（ESP32-C6-DevKitC](./r02-esp32-c6-periph-011.md)

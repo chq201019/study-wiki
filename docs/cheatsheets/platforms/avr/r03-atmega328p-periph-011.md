@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（Arduino Uno R3 · R03-011）"
-description: "ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（Arduino Uno R3）"
+description: "ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega328p"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Uno R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（Arduino Uno R3 · R03-011）
+# ATmega328P 外设/寄存器速查表：CAN 位定时 BTR/NBTP 寄存器计算（Arduino Uno R3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-011
+> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 位定时 BTR/NBTP 寄存器计算｜控制与命令寄存器**：TXB0CTRL、RXB0CTRL；设定前查验 CANINTF 的启停位、模式位与时钟使能；CAN 总线两端各 120Ω 终端，共地。
 4. **CAN 位定时 BTR/NBTP 寄存器计算｜状态与错误标志**：CANINTF、CANCTRL；INT 引脚未接或未开外部中断导致丢帧；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，防止中断风暴或丢事件。
 5. **CAN 位定时 BTR/NBTP 寄存器计算｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；AVR 无内置 CAN 控制器：通过 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接外部中断；D5（PD5/OC0B/PWM） 与 D6（PD6/OC0A/PWM） 的复用编号要在初始化前锁定。
-6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_readMessage()（外置驱动） 与 SPI.begin() 配合使用时注意缓冲生命周期与错误回调。
+6. **CAN 位定时 BTR/NBTP 寄存器计算｜中断/DMA/过滤器设定**：CNF1、CNF2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_readMessage（外置驱动） 与 SPI.begin 配合使用时注意缓冲生命周期与错误回调。
 7. **CAN 位定时 BTR/NBTP 寄存器计算｜四类总线寄存器交叉查验**：同页还需查验 I2C：TWAMR；SPI：SPCR；UART：UCSR0B；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 位定时 BTR/NBTP 寄存器计算｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CANINTF 与 CNF1 校验写入生效。
 9. **CAN 位定时 BTR/NBTP 寄存器计算｜寄存器读回与排错**：用调试器或 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 读回关键寄存器；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振） 是「CAN 位定时 BTR/NBTP 寄存器计算」高发故障；对照 Microchip ATmega328P Datasheet DS40002061 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-011
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 适用: Arduino Uno R3 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（Arduino Uno R3）的「CAN 位定时 BTR/NBTP 寄存器计算」时，把 CANINTF 作为入口、CNF1 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-011 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（Arduino Uno R3）的「CAN 位定时 BTR/NBTP 寄存器计算」时，把 CANINTF 作为入口、CNF1 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 位定时 BTR/NBTP 寄存器计算」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-011）
+## 总线实作任务单
 
 - 任务 A（Arduino Uno R3）：围绕「CAN 位定时 BTR/NBTP 寄存器计算」在 CANINTF 上搭建最小复验，记录 `avr-size --format=avr --mcu=atmega328p firmware.elf` 的输出，并比对 `TXB0CTRL` 的读回值。
-- 任务 B：以 CNF1 作交叉复核，对照 `RXB0CTRL` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 复核波形、电平与状态标志，记录 R03-011 实测数据。
+- 任务 B：以 CNF1 作交叉复核，对照 `RXB0CTRL` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-011｜核验人/日期：______。
+- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-011 复核命令单 | ATmega328P | Arduino Uno R3
+#  复核命令单 | ATmega328P | Arduino Uno R3
 # 主题: CAN 位定时 BTR/NBTP 寄存器计算 | 总线: CAN | 焦点: CANINTF
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-011 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | CANINTF / CNF1 复用与电平核对 | R03-011-P023 |
-| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x6F；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-011-R641 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-011-T838 |
-| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 29 ms；清标志后重试并记录波形 | R03-011-E173 |
-| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | Arduino Uno R3；保留日志/抓包/寄存器读回 | R03-011-C025 |
+| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | CANINTF / CNF1 复用与电平核对 | |
+| 寄存器与标志 | TXB0CTRL / CANINTF | 示例地址 0x6F；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 29 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | Arduino Uno R3；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：D11（PB3/OC2A/MOSI/PWM） → TXB0CTRL → INT 引脚未接或未开外部中断导致丢帧 → `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-011-atmega328p-can-4154；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x395 DLC=2 FE 85 36 2C B9` | CAN 2.0B 收发抓包比对 | R03-011-V915 |
-| V2 | `ID 0x28E DLC=1 4D B8 01 0A 18` | CAN 2.0B 收发抓包比对 | R03-011-V944 |
-| V3 | `ID 0x349 DLC=8 D7 CB 42 A0 BD` | CAN 2.0B 收发抓包比对 | R03-011-V832 |
-| V4 | `ID 0x1A8 DLC=8 A4 27 20 7F 28` | CAN 2.0B 收发抓包比对 | R03-011-V444 |
-| V5 | `ID 0x34C DLC=5 82 90 46 C8 ED` | CAN 2.0B 收发抓包比对 | R03-011-V270 |
-| V6 | `ID 0x429 DLC=1 16 E9 74 8F DD` | CAN 2.0B 收发抓包比对 | R03-011-V249 |
-| V7 | `ID 0x5B8 DLC=2 C3 06 E5 52 A1` | CAN 2.0B 收发抓包比对 | R03-011-V175 |
-| V8 | `ID 0x5F9 DLC=3 38 F6 DD 1D C8` | CAN 2.0B 收发抓包比对 | R03-011-V719 |
+| V1 | `ID 0x395 DLC=2 FE 85 36 2C B9` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x28E DLC=1 4D B8 01 0A 18` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x349 DLC=8 D7 CB 42 A0 BD` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x1A8 DLC=8 A4 27 20 7F 28` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x34C DLC=5 82 90 46 C8 ED` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x429 DLC=1 16 E9 74 8F DD` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x5B8 DLC=2 C3 06 E5 52 A1` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x5F9 DLC=3 38 F6 DD 1D C8` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-011 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6F; SPEED=100000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=29
-echo 'R03-011 can atmega328p 034662'
+echo ' can atmega328p 034662'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-011 can atmega328p 034662'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-012（同系列同表型）](./r03-atmega328p-periph-012.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-periph-011.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-periph-012.md)
+- [上一轮同类速查表](./r02-atmega328p-periph-011.md)
+
+---
+
+**上一篇**：[ATmega328P 外设/寄存器速查表：CAN 模式寄存器与初始化/正常模式（Pro Mini](./r03-atmega328p-periph-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 外设/寄存器速查表：CAN 发送邮箱/FIFO 与仲裁寄存器（Arduin](./r03-atmega328p-periph-012.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF54 · R02-007）"
-description: "STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环；适用 STM32F4 ↔ nRF54 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF54）"
+description: "STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环；适用 STM32F4 ↔ nRF54 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-api"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ nRF54 / STM32F4 ↔ nRF54 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# 跨平台 API 对照｜STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF54 · R02-007）
+# 跨平台 API 对照｜STM32F4 ↔ nRF54 错误码速查表：看门狗复位循环（STM32F4 ↔ nRF54）
 
-> **适用型号/版本**：STM32F4 ↔ nRF54（代表：STM32F4 ↔ nRF54）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：STM32F4 ↔ nRF54（代表：STM32F4 ↔ nRF54）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,9 +36,9 @@ sources:
 
 ## 12 个核心要点
 
-1. **看门狗复位循环 / 错误域与排查总览**：STM32F4 ↔ nRF54（STM32F4 ↔ nRF54）在 STM32CubeF4 v1.28.x 下排查「看门狗复位循环」时，先区分构建/烧录/启动/运行时/外设设置五类故障；本篇以 TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） 与 DPPIC 通道冲突导致事件丢失 为入口，结合本页版本手册定位。
+1. **看门狗复位循环 / 错误域与排查总览**：STM32F4 ↔ nRF54（STM32F4 ↔ nRF54）在 STM32CubeF4 v1.28.x 下排查「看门狗复位循环」时，先区分构建/烧录/启动/运行时/外设设置五类故障；本篇以 TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） 与 DPPIC 通道冲突导致事件丢失为入口，结合本页版本手册定位。
 2. **典型错误与触发条件 · 看门狗复位循环**：STM32F4：TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）；nRF54：旧版 SDK 驱动访问 nRF54 寄存器导致 HardFault；STM32F4：RCC 外设时钟未使能，寄存器写入无效；nRF54：GPIOTE/GRTC 中断不触发（Devicetree 中断未设定）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
-3. **根因定位（寄存器与状态）（看门狗复位循环）**：量产签核前复核 DPPIC 通道冲突导致事件丢失 与 低功耗电流偏高（GRTC/调试器/未用域未关） 的设定是否与目标系列匹配；STM32F4：GPIOA_OSPEEDR；nRF54：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR、STM32F4：TIM2_ARR；nRF54：TIMER_PRESCALER 与 EXTI4 标志位需回读；排查外设时钟/复位、引脚复用与启动设定。
+3. **根因定位（寄存器与状态）（看门狗复位循环）**：量产签核前复核 DPPIC 通道冲突导致事件丢失与低功耗电流偏高（GRTC/调试器/未用域未关） 的设定是否与目标系列匹配；STM32F4：GPIOA_OSPEEDR；nRF54：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR、STM32F4：TIM2_ARR；nRF54：TIMER_PRESCALER 与 EXTI4 标志位需回读；排查外设时钟/复位、引脚复用与启动设定。
 4. **看门狗复位循环｜定位命令与日志**：cmake --build build --target firmware；STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **看门狗复位循环 / 修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设置方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **中断相关错误边界 · 看门狗复位循环**：STM32F4：Cortex-M4F NVIC：16 级优先级（4 bit），支持 FPU 自动压栈、尾链；EXTI0–15 经 SYSCFG_EXTICR 路由；向量表可重定位（SCB->VTOR），Bootloader 跳转需设置 MSP/VTOR；nRF54：Cortex-M33 NVIC 16 级 + TrustZone（nRF54L15）；nRF54H20 多核各带 NVIC/CLIC；外设事件经由 DPPIC 新互连网络分发；GPIOTE 与 GRTC 中断需在 Devicetree 中正确设定；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
@@ -48,25 +46,25 @@ sources:
 8. **看门狗复位循环｜低功耗/看门狗/复位错误边界**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；nRF54：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；nRF54H20 多域独立电源管理（按型号 PS 的 power domains）；唤醒失败复核唤醒源设置与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **看门狗复位循环 / 防复发复核清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg 的构建产物与日志用于比对。
 10. **与其他错误区分 · 看门狗复位循环**：切勿把「看门狗复位循环」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归（看门狗复位循环）**：本篇为跨平台对照，涉及 STM32F4 与 nRF54 两侧； SDK/芯片升级后重新测试 RCC 外设时钟未使能，寄存器写入无效 是否仍存在、arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归（看门狗复位循环）**：本篇为跨平台对照，涉及 STM32F4 与 nRF54 两侧；SDK/芯片升级后重新测试 RCC 外设时钟未使能，寄存器写入无效是否仍存在、arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 工具参数是否变化，并对比修改前后寄存器读值。
 12. **看门狗复位循环｜来源与核验边界**：核验日期 2026-12-16；依据 ST STM32CubeF4 v1.28.x HAL/LL Drivers Documentation 与 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 看门狗复位循环 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI4 | 先复核时钟/复位；参考 cmake --build build --target firmware |
-| RCC 外设时钟未使能，寄存器写入无效 | 看门狗复位循环 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；EXTI9_5 | 回读状态寄存器；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
-| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 看门狗复位循环 相关现象/触发条件 | 查 STM32F4：GPIOA_IDR/ODR 与日志；EXTI15_10 | 查验引脚复用；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
-| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 看门狗复位循环 相关现象/触发条件 | 查 nRF54：GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 与日志；TIMx_UP | 清标志后重测；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| IWDG 复位（喂狗超时或 LSI 时钟偏差） | 看门狗复位循环 相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；TIMx_CCx | 对照勘误表；参考 arm-none-eabi-size build/firmware.elf |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 看门狗复位循环相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；EXTI4 | 先复核时钟/复位；参考 cmake --build build --target firmware |
+| RCC 外设时钟未使能，寄存器写入无效 | 看门狗复位循环相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；EXTI9_5 | 回读状态寄存器；参考 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst |
+| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 看门狗复位循环相关现象/触发条件 | 查 STM32F4：GPIOA_IDR/ODR 与日志；EXTI15_10 | 查验引脚复用；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
+| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 看门狗复位循环相关现象/触发条件 | 查 nRF54：GPIO_PIN_CNF 类设定（nrfx 3.x 抽象） 与日志；TIMx_UP | 清标志后重测；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| IWDG 复位（喂狗超时或 LSI 时钟偏差） | 看门狗复位循环相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；TIMx_CCx | 对照勘误表；参考 arm-none-eabi-size build/firmware.elf |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF54 · R02-007
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF54 · 
  * 主题: 看门狗复位循环 | 焦点: DPPIC 通道冲突导致事件丢失 */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · STM32F4 ↔ nRF54 · R02-007
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · STM32F4 ↔ nRF54 · 
  * 主题: 看门狗复位循环 | 焦点: DPPIC 通道冲突导致事件丢失 */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -97,35 +95,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F4 ↔ nRF54 的「看门狗复位循环」，先在实板或仿真中复验 DPPIC 通道冲突导致事件丢失，再对照 低功耗电流偏高（GRTC/调试器/未用域未关） 与下方表格完成设置复核。 本篇为跨平台对照，涉及 STM32F4 与 nRF54 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F4 ↔ nRF54 的「看门狗复位循环」，先在实板或仿真中复验 DPPIC 通道冲突导致事件丢失，再对照低功耗电流偏高（GRTC/调试器/未用域未关） 与下方表格完成设置复核。本篇为跨平台对照，涉及 STM32F4 与 nRF54 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错）。
 - RCC 外设时钟未使能，寄存器写入无效。
 - Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
-- 复现边界：R02-007 的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF4 v1.28.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 STM32F4 与 nRF54 两侧；迁移前先复核本表「看门狗复位循环」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
-- 任务 A（STM32F4 ↔ nRF54）：围绕「看门狗复位循环」在 DPPIC 通道冲突导致事件丢失 上搭建最小复验，记录 `nrfutil device list` 的输出，并复核 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
-- 任务 B：以 低功耗电流偏高（GRTC/调试器/未用域未关） 作交叉查验，对照 `TIM2_ARR` 与 `GPIOTE20_IRQn（按型号实例）` 查验周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 A（STM32F4 ↔ nRF54）：围绕「看门狗复位循环」在 DPPIC 通道冲突导致事件丢失上搭建最小复验，记录 `nrfutil device list` 的输出，并复核 `nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC` 的读回值。
+- 任务 B：以低功耗电流偏高（GRTC/调试器/未用域未关） 作交叉查验，对照 `TIM2_ARR` 与 `GPIOTE20_IRQn（按型号实例）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同）」边界场景，按本篇定位步骤排查并用 `west build -t menuconfig` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ nRF54｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ nRF54｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | STM32F4 ↔ nRF54 | STM32F4 ↔ nRF54
+#  复核命令单 | STM32F4 ↔ nRF54 | STM32F4 ↔ nRF54
 # 主题: 看门狗复位循环 | 焦点: DPPIC 通道冲突导致事件丢失
 west build -b nrf54h20dk/nrf54h20/cpuapp -p
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-cross-api-error-008.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-error-008.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流偏高](./r02-cross-api-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32F4 ↔ ATmega328P 错误码速查表：烧录/下载连接失败](./r02-cross-api-error-008.md)

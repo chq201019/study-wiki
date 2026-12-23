@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）（Raspberry Pi CM4 · R04-010）"
-description: "树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）（Raspberry Pi CM4）"
+description: "树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）；适用 Raspberry Pi CM4 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi CM4 / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）（Raspberry Pi CM4 · R04-010）
+# 树莓派 3/4/5/Zero 引脚映射速查表：H 桥互补 PWM 与死区（引脚与电气）（Raspberry Pi CM4）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-010 ｜ **本页**：R04-010-rpi-pinout-motor
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi CM4）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,22 +32,22 @@ sources:
 - 芯片/内核：ARM64/ARM32（BCM2712 四核 A76 / BCM2711 四核 A72 / BCM2837 四核 A53）
 - 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 - 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电机/执行器：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电机/执行器：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
 - 表型/平台组：引脚映射（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本篇编号：R04-010-rpi-pinout-motor
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜H 桥互补 PWM 与死区（引脚与电气）**：树莓派 3/4/5/Zero（适用 Raspberry Pi CM4）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「H 桥互补 PWM 与死区（引脚与电气）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-010-rpi-pinout-motor。
-2. **电机/执行器 实例与引脚总览**：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器；焦点资源 独立电机电源 5V/12V 与 GND（与板卡共地），备用/交叉资源 PWM 通道输出（经 HAT/驱动板到 H 桥）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 查明封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜H 桥互补 PWM 与死区（引脚与电气）**：树莓派 3/4/5/Zero（适用 Raspberry Pi CM4）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「H 桥互补 PWM 与死区（引脚与电气）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **电机/执行器实例与引脚总览**：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器；焦点资源独立电机电源 5V/12V 与 GND（与板卡共地），备用/交叉资源 PWM 通道输出（经 HAT/驱动板到 H 桥）。先按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 查明封装与引脚复用编号，再改原理图或板级连线。
 3. **H 桥互补 PWM 与死区（引脚与电气）｜信号分组与方向**：40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout）；PWM 通道输出（经 HAT/驱动板到 H 桥）。查验每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **H 桥互补 PWM 与死区（引脚与电气）｜电平、量程与去耦**：电机 VM（5–12V）独立电源，与树莓派共地，VM 加 100–470uF 电解 + 100nF，感性负载加续流二极管；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
-5. **H 桥互补 PWM 与死区（引脚与电气）｜时钟与引脚复用约束**：先复核 独立电机电源 5V/12V 与 GND（与板卡共地） 的外设时钟源与复用选择；/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与 /dev/gpiochip0（libgpiod） 决定分频/模式；树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器。
+5. **H 桥互补 PWM 与死区（引脚与电气）｜时钟与引脚复用约束**：先复核独立电机电源 5V/12V 与 GND（与板卡共地） 的外设时钟源与复用选择；/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与 /dev/gpiochip0（libgpiod） 决定分频/模式；树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器。
 6. **H 桥互补 PWM 与死区（引脚与电气）｜启动、调试与下载避让**：物理 15：GPIO22、物理 16：GPIO23 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 gpioset -c gpiochip0 17=1。
 7. **H 桥互补 PWM 与死区（引脚与电气）｜五类主题交叉复核**：同页还需复核 ADC/模拟采样：树莓派 40-pin 排针无原生 ADC 引脚（除板载电源监测/SoC 内部温度）；PWM/定时输出：也可用软件 PWM（精度受调度影响）或 PCA9685 I2C 扩展 16 路硬件 PWM；电源/低功耗：树莓派 3/4/5/Zero 电源/热管理/低功耗；电池/充电管理：树莓派 3/4/5/Zero 电池/充电管理：UPS HAT/充电模块 + I2C 电量计 + 系统电源路径；防止同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **H 桥互补 PWM 与死区（引脚与电气）｜典型模块引脚选择**：按键（GPIO17 上拉 + gpiomon 边沿）、旋转编码器 EC11（GPIO5/6 + libgpiod 边沿事件） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **H 桥互补 PWM 与死区（引脚与电气）｜中断/DMA/触发引脚限制**：gpiodetect 与 设备树 pwm/gpio 节点 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
+9. **H 桥互补 PWM 与死区（引脚与电气）｜中断/DMA/触发引脚限制**：gpiodetect 与设备树 pwm/gpio 节点关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。
 10. **H 桥互补 PWM 与死区（引脚与电气）｜封装/板卡差异**：同系列不同封装或板卡（Raspberry Pi 5 (8GB) 等）排针引出不同；以板级原理图和 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **H 桥互补 PWM 与死区（引脚与电气）｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—量程/去耦—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **H 桥互补 PWM 与死区（引脚与电气）｜来源与核验边界**：核验日期 2026-12-16；依据 Raspberry Pi Ltd. Raspberry Pi 4/5/Zero 2W Documentation（GPIO、Device Tree、config.txt） 与 Broadcom BCM2711/BCM2712 ARM Peripherals Datasheet（GPIO/PWM/UART/SPI/I2C 章节）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R04-010 · 树莓派 3/4/5/Zero · 电机/执行器 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · 电机/执行器 | 核验日期 2026-12-16
 # 主题: H 桥互补 PWM 与死区（引脚与电气） | 适用: Raspberry Pi CM4
 gpiodetect
 gpioinfo | head -20
@@ -79,80 +77,80 @@ i2cdetect -y 1 2>/dev/null | head -5 || true
 
 ## 使用与核验建议
 
-本篇面向 树莓派 3/4/5/Zero（Raspberry Pi CM4）的「H 桥互补 PWM 与死区（引脚与电气）」场景，先锁定焦点资源 独立电机电源 5V/12V 与 GND（与板卡共地） 与 PWM 通道输出（经 HAT/驱动板到 H 桥），再用对照表规划引脚、电平、寄存器与命令。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-010-rpi-pinout-motor）。
+本篇面向树莓派 3/4/5/Zero（Raspberry Pi CM4）的「H 桥互补 PWM 与死区（引脚与电气）」场景，先锁定焦点资源独立电机电源 5V/12V 与 GND（与板卡共地） 与 PWM 通道输出（经 HAT/驱动板到 H 桥），再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇 R04-010-rpi-pinout-motor 观察项）。
-- 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降）（本篇 R04-010-rpi-pinout-motor 观察项）。
-- H 桥发烫（无死区/续流或电机超流）（本页 R04-010-rpi-pinout-motor 观察项）。
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「H 桥互补 PWM 与死区（引脚与电气）」结果，超出本篇手册范围的操作不得作为量产基于。（本篇 R04-010-rpi-pinout-motor）
-- 版本边界：R04-010-rpi-pinout-motor 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇观察项）。
+- 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降）（本篇观察项）。
+- H 桥发烫（无死区/续流或电机超流）（本页观察项）。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「H 桥互补 PWM 与死区（引脚与电气）」结果，超出本篇手册范围的操作不得作为量产基于。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-010-rpi-pinout-motor 迁移前先复核「H 桥互补 PWM 与死区（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 独立电机电源 5V/12V 与 GND（与板卡共地） 与 PWM 通道输出（经 HAT/驱动板到 H 桥）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「H 桥互补 PWM 与死区（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点独立电机电源 5V/12V 与 GND（与板卡共地） 与 PWM 通道输出（经 HAT/驱动板到 H 桥）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-010）
+## 模拟/功率实作任务单
 
-- 任务 A（Raspberry Pi CM4）：围绕「H 桥互补 PWM 与死区（引脚与电气）」在 独立电机电源 5V/12V 与 GND（与板卡共地） 上搭建最小复验，记录 `gpioget -c gpiochip0 17` 的输出，并复核 `/dev/gpiochip0（libgpiod）` 的读回值。
-- 任务 B：以 PWM 通道输出（经 HAT/驱动板到 H 桥） 作交叉查验，对照 `设备树 pwm/gpio 节点` 与 `独立电机电源 5V/12V 与 GND（与板卡共地）` 查验波形、电平与状态标志，记录 R04-010 实测数据。
+- 任务 A（Raspberry Pi CM4）：围绕「H 桥互补 PWM 与死区（引脚与电气）」在独立电机电源 5V/12V 与 GND（与板卡共地） 上搭建最小复验，记录 `gpioget -c gpiochip0 17` 的输出，并复核 `/dev/gpiochip0（libgpiod）` 的读回值。
+- 任务 B：以 PWM 通道输出（经 HAT/驱动板到 H 桥） 作交叉查验，对照 `设备树 pwm/gpio 节点` 与 `独立电机电源 5V/12V 与 GND（与板卡共地）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）」边界场景，按本页定位步骤排查并用 `gpiomon -c gpiochip0 17` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-010｜本篇 R04-010-rpi-pinout-motor｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi CM4｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-010 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi CM4
 # 主题: H 桥互补 PWM 与死区（引脚与电气） | 域: 电机/执行器 | 焦点: 独立电机电源 5V/12V 与 GND（与板卡共地）
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
 dtc -I fs -O dts /proc/device-tree > board.dts
 gpioinfo | head -30
-echo 'verify R04-010 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 独立电机电源 5V/12V 与 GND（与板卡共地）；PWM 通道输出（经 HAT/驱动板到 H 桥） | 独立电机电源 5V/12V 与 GND（与板卡共地） / PWM 通道输出（经 HAT/驱动板到 H 桥） 复用与电平/量程核对 | R04-010-P730 |
-| 寄存器与标志 | /sys/class/i2c-dev/ / HAT 驱动/overlay 配置 | 示例配置值 0x65；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-010-R260 |
-| 时序/功率参数（示例） | PWM 示例 1900 Hz；占空比 62%；采样周期 19 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-010-T708 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2786 mV；板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | 断电检查接线与极性后重试并记录波形 | R04-010-E234 |
-| 复核命令与证据 | `gpiodetect` | Raspberry Pi CM4；保留日志/波形/寄存器读回 | R04-010-C576 |
+| 本页引脚组合 | 独立电机电源 5V/12V 与 GND（与板卡共地）；PWM 通道输出（经 HAT/驱动板到 H 桥） | 独立电机电源 5V/12V 与 GND（与板卡共地） / PWM 通道输出（经 HAT/驱动板到 H 桥） 复用与电平/量程核对 | |
+| 寄存器与标志 | /sys/class/i2c-dev / HAT 驱动/overlay 配置 | 示例配置值 0x65；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1900 Hz；占空比 62%；采样周期 19 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2786 mV；板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `gpiodetect` | Raspberry Pi CM4；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：独立电机电源 5V/12V 与 GND（与板卡共地） → /sys/class/i2c-dev/ → 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） → `gpiodetect`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-010-rpi-motor-4093；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-010-rpi-pinout-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 独立电机电源 5V/12V 与 GND（与板卡共地）。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点独立电机电源 5V/12V 与 GND（与板卡共地）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-010-rpi-pinout-motor-S1-9276 |
-| 快照 2（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-010-rpi-pinout-motor-S2-8124 |
-| 快照 3（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-010-rpi-pinout-motor-S3-3098 |
-| 快照 4（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-010-rpi-pinout-motor-S4-2716 |
-| 快照 5（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-010-rpi-pinout-motor-S5-8557 |
-| 快照 6（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-010-rpi-pinout-motor-S6-3005 |
-| 快照 7（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-010-rpi-pinout-motor-S7-2120 |
-| 快照 8（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-010-rpi-pinout-motor-S8-1150 |
-| 快照 9（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-010-rpi-pinout-motor-S9-0820 |
-| 快照 10（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-010-rpi-pinout-motor-S10-7145 |
+| 快照 1（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 2（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 3（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 4（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
+| 快照 5（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 6（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 7（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 8（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 9（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 10（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 887Hz DUTY 48% I 2130mA 0xF7` | 电机 PWM/占空比/电流记录模板 | R04-010-V411 |
-| V2 | `PWM 10803Hz DUTY 85% I 1776mA 0x3A` | 电机 PWM/占空比/电流记录模板 | R04-010-V547 |
-| V3 | `PWM 17830Hz DUTY 41% I 1959mA 0xE5` | 电机 PWM/占空比/电流记录模板 | R04-010-V736 |
-| V4 | `PWM 4376Hz DUTY 34% I 962mA 0xBB` | 电机 PWM/占空比/电流记录模板 | R04-010-V268 |
-| V5 | `PWM 559Hz DUTY 67% I 779mA 0xF8` | 电机 PWM/占空比/电流记录模板 | R04-010-V619 |
-| V6 | `PWM 16162Hz DUTY 14% I 489mA 0xDB` | 电机 PWM/占空比/电流记录模板 | R04-010-V053 |
-| V7 | `PWM 19979Hz DUTY 24% I 445mA 0x8C` | 电机 PWM/占空比/电流记录模板 | R04-010-V381 |
-| V8 | `PWM 16089Hz DUTY 60% I 496mA 0x52` | 电机 PWM/占空比/电流记录模板 | R04-010-V327 |
-| V9 | `PWM 6945Hz DUTY 61% I 648mA 0x80` | 电机 PWM/占空比/电流记录模板 | R04-010-V380 |
-| V10 | `PWM 15796Hz DUTY 83% I 237mA 0x91` | 电机 PWM/占空比/电流记录模板 | R04-010-V589 |
+| V1 | `PWM 887Hz DUTY 48% I 2130mA 0xF7` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 10803Hz DUTY 85% I 1776mA 0x3A` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 17830Hz DUTY 41% I 1959mA 0xE5` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 4376Hz DUTY 34% I 962mA 0xBB` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 559Hz DUTY 67% I 779mA 0xF8` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 16162Hz DUTY 14% I 489mA 0xDB` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 19979Hz DUTY 24% I 445mA 0x8C` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 16089Hz DUTY 60% I 496mA 0x52` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 6945Hz DUTY 61% I 648mA 0x80` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 15796Hz DUTY 83% I 237mA 0x91` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-010 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-010-rpi-pinout-motor）：适用 Raspberry Pi CM4，主题「H 桥互补 PWM 与死区（引脚与电气）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi CM4，主题「H 桥互补 PWM 与死区（引脚与电气）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-011（同系列同表型）](./r04-rpi-pinout-011.md)
-- [上一轮同类速查表 R03](./r03-rpi-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-pinout-011.md)
+- [上一轮同类速查表](./r03-rpi-pinout-010.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：直流电机 PWM/DIR 驱动（引脚与电气）（Ra](./r04-rpi-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero 引脚映射速查表：步进电机脉冲与方向（引脚与电气）（Raspberr](./r04-rpi-pinout-011.md)

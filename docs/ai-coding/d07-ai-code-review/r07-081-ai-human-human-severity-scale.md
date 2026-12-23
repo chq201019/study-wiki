@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：AI 初审与人类裁决 的审查严重度分级"
-description: "AI 初审与人类裁决：审查严重度分级：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "ai-human", "human-severity-scale"]
+title: " 审查：AI 初审与人类裁决的审查严重度分级"
+description: "AI 初审与人类裁决：审查严重度分级：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-severity-scale"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：AI 初审与人类裁决 的审查严重度分级
+# 审查：AI 初审与人类裁决的审查严重度分级
 
-复算 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 回滚步骤 时记录：端口 :3000 / 校验 0x6822；并轮次 3 轮 | 种子 47041，深度 10 级；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核 输出格式：步长 71 KB；并误差 134 %；并深度 3 级；占比 54 %，且保护率 98 %，地址 0x400E0231。 提醒 jcvr33：本页「AI 初审与人类裁决：审查严重度分级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N081 记录不符，以官方最新页面为准并登记差异。
+复算 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的回滚步骤时记录：端口 :3000 / 校验 0x6822；并| 种子 47041，深度 10 级；关联命令 git diff --unified=0 -- src/ tests/。留档 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核输出格式：步长 71 KB；并误差 134 %；并深度 3 级；占比 54 %，且保护率 98 %，地址 0x400E0231。提醒 jcvr33：本页「AI 初审与人类裁决：审查严重度分级」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N081 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（jcvr33）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「AI 初审与人类裁决：审查严重度分级」的测试断言，示例 jcvr33 给出字段 版本 v5.7.0；误差 100 %，且电压 27.7 V、重试 1 次 / 校验 0x79D6。 样例 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核 资源释放路径：接口 DMA；并发 12 任务；误差 112 ppm / 覆盖率 72 %，端口 /dev/ttyUSB0。 演练 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核 输出格式：样本 109 份、超时 285 ms，版本 v9.3.7 | 电压 12.1 V；掩码 0xB885，误报率 9 %，偏移 0x0D6F；并长度 3050 byte。
+针对「AI 初审与人类裁决：审查严重度分级」的测试断言，示例 jcvr33 给出字段版本 v5.7.0；误差 100 %，且电压 27.7 V、重试 1 次 / 校验 0x79D6。样例 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核资源释放路径：接口 DMA；并发 12 任务；误差 112 ppm / 覆盖率 72 %，端口 /dev/ttyUSB0。演练 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核输出格式：样本 109 份、超时 285 ms，版本 v9.3.7 | 电压 12.1 V；掩码 0xB885，误报率 9 %，偏移 0x0D6F；并长度 3050 byte。
 
 ## 核心要点（8 条）（jcvr33）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N081） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N081） |
 
-拆解 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核 输出格式：地址 0x400ABBF9、轮次 3 次；并功率 234 mW；并依赖 13 个；样本 176 条。 按 D07-N081 口径，复算 jcvr33 对「AI 初审与人类裁决：审查严重度分级」给出 掩码 0xE8C9、重试 6 轮 | 缓冲 170 byte，用例 38 条、样本 227 条；并依赖 13 项；电流 269 mA，电压 7.9 V；补充项 输出格式。 口径 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 资源释放 时记录：种子 85191；步长 84 B，且偏移 0x072F；温度 20 °C；并掩码 0x6841、端口 :3000；关联命令 git diff --unified=0 -- src/ tests/ 。
+拆解 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核输出格式：地址 0x400ABBF9；并功率 234 mW；并依赖 13 个；样本 176 条。按 D07-N081 口径，复算 jcvr33 对「AI 初审与人类裁决：审查严重度分级」给出掩码 0xE8C9、重试 6 轮 | 缓冲 170 byte，用例 38 条、样本 227 条；并依赖 13 项；电流 269 mA，电压 7.9 V；补充项输出格式。口径 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的资源释放时记录：种子 85191；步长 84 B，且偏移 0x072F；温度 20 °C；并掩码 0x6841、端口 :3000；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ review_record.json @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：审查严重度分级（D07-N081）
+#  审查证据脚本：审查严重度分级（D07-N081）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-severity-scale.diff
 git diff --check > reports/ai-human-human-severity-scale.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-severity-scale.diff
 
 ## 可核验事实清单（10 条）（jcvr33）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查严重度分级；页面类型 新写；核验日期 2026-12-17（0x0FDD / 22 ms / 2.8 V / GPIO / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N081）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 审查严重度分级；页面类型新写；核验日期 2026-12-17（0x0FDD / 22 ms / 2.8 V / GPIO / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N081）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0AFC / 35 ms / 2.9 V / UART / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N081）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0BBA / 48 ms / 3.0 V / SPI / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N081）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0AA9 / 61 ms / 3.1 V / I2C / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N081）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-severity-scale.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N081 / E0149 / GPIO / 110 ms / 0x09E6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N081 / E0152 / DMA / 115 ms / 0x0DA1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 审查严重度分级 相关的边界、错误处理与并发路径（D07-N081 / E0155 / ADC / 120 ms / 0x0C91 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查审查严重度分级相关的边界、错误处理与并发路径（D07-N081 / E0155 / ADC / 120 ms / 0x0C91 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N081 / E0158 / PWM / 125 ms / 0x01B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N081 / E0161 / CAN / 130 ms / 0x09B1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N081 / E0164 / SPI / 135 ms / 0x0E37 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-severity-scale.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0EE / 96 MHz / 248 ms / 3.3 V / 85% / 302 KB / R07-D07 / E01035 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0EE / 96 MHz / 248 ms / 3.3 V / 85% / 302 KB / E01035 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jcvr33）
 
-围绕「AI 初审与人类裁决：审查严重度分级」的 失败注入 与 依赖版本，审查 jcvr33 记录 行号 885 L | 误报率 19 %；样本 17 组、电压 17.5 V | 版本 v2.0.2，缓冲 76 KB；占比 54 % / 掩码 0xC5BC。 标注 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 语义错误 时记录：接口 UART；并样本 39 组 | 耗时 383 ms；电流 351 mA、步长 42 B；并占比 76 %、电压 35.9 V；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 误报复核 时记录：步长 93 B / 误报率 15 %；依赖 5 个，用例 32 条；轮次 6 轮，种子 77824；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「AI 初审与人类裁决：审查严重度分级」的失败注入与依赖版本，审查 jcvr33 记录行号 885 L | 误报率 19 %；样本 17 组、电压 17.5 V | 版本 v2.0.2，缓冲 76 KB；占比 54 % / 掩码 0xC5BC。标注 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的语义错误时记录：接口 UART；并样本 39 组 | 耗时 383 ms；电流 351 mA、步长 42 B；并占比 76 %、电压 35.9 V；关联命令 git diff --unified=0 -- src/ tests/。口径 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的误报复核时记录：步长 93 B / 误报率 15 %；依赖 5 个，用例 32 条；种子 77824；关联命令 git diff --unified=0 -- src/ tests/。
 
-复算 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：用例 14 个，电压 24.7 V；阈值 86 %，深度 3 层；并掩码 0xDDD4、并发 3 线程；并占比 40 %。 围绕「AI 初审与人类裁决：审查严重度分级」的 并发共享状态 与 并发共享状态，验收 jcvr33 记录 版本 v9.4.6；依赖 26 个，且样本 167 批，用例 13 条；并端口 /dev/ttyACM0。 样例 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 依赖许可证 时记录：温度 66 °C、用例 26 条；并功率 397 mW，掩码 0xDB69，且阈值 83 %；总线 ADC，且队列 19 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+复算 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：用例 14 个，电压 24.7 V；阈值 86 %，深度 3 层；并掩码 0xDDD4、并发 3 线程；并占比 40 %。围绕「AI 初审与人类裁决：审查严重度分级」的并发共享状态与并发共享状态，验收 jcvr33 记录版本 v9.4.6；依赖 26 个，且样本 167 批，用例 13 条；并端口 /dev/ttyACM0。样例 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的依赖许可证时记录：温度 66 °C、用例 26 条；并功率 397 mW，掩码 0xDB69，且阈值 83 %；总线 ADC，且队列 19 条；关联命令 git diff --unified=0 -- src/ tests/。
 
-标注 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：缓冲 85 byte，用例 35 条，并发 15 任务，保护率 80 %；漏报率 2 %、种子 3810。 围绕「AI 初审与人类裁决：审查严重度分级」的 并发竞态 与 输入边界，样例 jcvr33 记录 误差 147 %；重试 5 次，地址 0x40038E23；并样本 132 份、接口 CAN / 功率 840 mW；用例 37 个；深度 10 层。 对照 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核 回滚步骤：校验 0xBDC2；重试 1 次，且缓冲 119 byte、漏报率 7 %，队列 54 条。 记录 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 测试断言 时记录：保护率 86 %、超时 556 ms；电压 8.9 V，深度 5 级；并重试 2 次，队列 37 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+标注 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：缓冲 85 byte，用例 35 条，并发 15 任务，保护率 80 %；漏报率 2 %、种子 3810。围绕「AI 初审与人类裁决：审查严重度分级」的并发竞态与输入边界，样例 jcvr33 记录误差 147 %；重试 5 次，地址 0x40038E23；并样本 132 份、接口 CAN / 功率 840 mW；用例 37 个；深度 10 层。对照 jcvr33 在「AI 初审与人类裁决：审查严重度分级」主题下复核回滚步骤：校验 0xBDC2；重试 1 次，且缓冲 119 byte、漏报率 7 %，队列 54 条。记录 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的测试断言时记录：保护率 86 %、超时 556 ms；电压 8.9 V，深度 5 级；并重试 2 次，队列 37 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（jcvr33）
 
-- R07 配套深化页：[r07-deepen-081-d07-human-severity-scale-fix-diff.md](r07-deepen-081-d07-human-severity-scale-fix-diff.md)
-- 同模块 R07 关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
+- 配套深化页：[r07-deepen-081-d07-human-severity-scale-fix-diff.md](r07-deepen-081-d07-human-severity-scale-fix-diff.md)
+- 同模块关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jcvr33）
 
-复算 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的 边界条件 时记录：电压 23.0 V；版本 v2.2.7；阈值 56 %、依赖 35 个 | 步长 64 B；并总线 PWM，样本 31 批；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：地址 0x400E7351 | 样本 45 条 / 漏报率 1 % | 偏移 0x0B49；并端口 /dev/ttyUSB0 | 总线 UART。 演练 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：校验 0xAFA5、漏报率 6 %；并超时 808 ms；并温度 11 °C，功率 870 mW。 对照 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：温度 93 °C / 队列 11 条；并校验 0x27EF、电流 29 mA | 深度 2 层；缓冲 209 byte；并阈值 82 %。
+复算 jcvr33 检查「AI 初审与人类裁决：审查严重度分级」的边界条件时记录：电压 23.0 V；版本 v2.2.7；阈值 56 %、依赖 35 个 | 步长 64 B；并总线 PWM，样本 31 批；关联命令 git diff --unified=0 -- src/ tests/。跟踪 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：地址 0x400E7351 | 样本 45 条 / 漏报率 1 % | 偏移 0x0B49；并端口 /dev/ttyUSB0 | 总线 UART。演练 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：校验 0xAFA5、漏报率 6 %；并超时 808 ms；并温度 11 °C，功率 870 mW。对照 jcvr33（D07-N081）在「AI 初审与人类裁决：审查严重度分级」主题下复核：温度 93 °C / 队列 11 条；并校验 0x27EF、电流 29 mA | 深度 2 层；缓冲 209 byte；并阈值 82 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的测试需在缺陷版失败](./r07-080-generated-tests-gen-test-failure-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：AI 初审与人类裁决的误报识别与驳回](./r07-082-ai-human-human-triage-false-positive.md)

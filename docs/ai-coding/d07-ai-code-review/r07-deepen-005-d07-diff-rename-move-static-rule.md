@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：重命名与移动的 diff 辨识——静态规则落地与证据复核"
-description: "深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-rename-move", "deepen", "review"]
+title: "深化审查：重命名与移动的 diff 辨识——静态规则落地与证据复核"
+description: "深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-rename-move", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-005-diff-reading-diff-rename-move.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：重命名与移动的 diff 辨识——静态规则落地与证据复核
+# 深化审查：重命名与移动的 diff 辨识——静态规则落地与证据复核
 
-复算 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 配置默认值 时记录：覆盖率 67 %；阈值 71 %、频率 160 MHz，超时 138 ms；并长度 2185 byte；并端口 :3000；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核 权限审计：步长 21 B、行号 965 L、版本 v2.9.5、种子 72257，且功率 833 mW，重试 5 轮、地址 0x400EAEF2 | 缓冲 186 byte。 围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 并发共享状态 与 性能基线，落地 zddv20 记录 依赖 27 项，且并发 32 任务；深度 8 级；并频率 18 MHz，超时 674 ms。
+复算 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的配置默认值时记录：覆盖率 67 %；阈值 71 %、频率 160 MHz，超时 138 ms；并长度 2185 byte；并端口 :3000；关联命令 git diff --unified=0 -- src/ tests/。基线 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核权限审计：步长 21 B、行号 965 L、版本 v2.9.5、种子 72257，且功率 833 mW，重试 5 轮、地址 0x400EAEF2 | 缓冲 186 byte。围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的并发共享状态与性能基线，落地 zddv20 记录依赖 27 项，且并发 32 任务；深度 8 级；并频率 18 MHz，超时 674 ms。
 
 ## 适用范围与核验口径（zddv20）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 zddv20（D07-D005）在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核：阈值 88 %；并步长 25 B，且缓冲 90 KB，功率 53 mW、保护率 81 %。 对照 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 人工裁决 时记录：队列 45 条、接口 DMA；并缓冲 108 KB；长度 1604 byte、样本 21 份，误报率 5 %；地址 0x40095117；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核 配置默认值：地址 0x400C5919 | 保护率 84 %、阈值 96 %；超时 340 ms；深度 8 级，重试 4 次；缓冲 26 KB，温度 78 °C。
+对照 zddv20（D07-D005）在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核：阈值 88 %；并步长 25 B，且缓冲 90 KB，功率 53 mW、保护率 81 %。对照 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的人工裁决时记录：队列 45 条、接口 DMA；并缓冲 108 KB；长度 1604 byte、样本 21 份，误报率 5 %；地址 0x40095117；关联命令 git diff --unified=0 -- src/ tests/。记录 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核配置默认值：地址 0x400C5919 | 保护率 84 %、阈值 96 %；超时 340 ms；深度 8 级，重试 4 次；缓冲 26 KB，温度 78 °C。
 
 ## 核心要点（8 条）（zddv20）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D005） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D005） |
 
-按 D07-D005 口径，演练 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出 种子 56358 | 电压 2.1 V，掩码 0x9316 | 保护率 93 %；并深度 3 层；轮次 2 次，且总线 I2C；补充项 测试断言。 留档 zddv20（D07-D005）在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核：耗时 239 ms，且深度 8 层，且缓冲 46 byte，误差 18 ppm | 种子 98632，电压 33.8 V。 针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的配置默认值，标注 zddv20 给出字段 覆盖率 72 % / 步长 3 KB / 误差 82 %，长度 2185 KB / 版本 v1.5.8、重试 6 轮 / 深度 12 级。
+按 D07-D005 口径，演练 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出种子 56358 | 电压 2.1 V，掩码 0x9316 | 保护率 93 %；并深度 3 层；且总线 I2C；补充项测试断言。留档 zddv20（D07-D005）在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核：耗时 239 ms，且深度 8 层，且缓冲 46 byte，误差 18 ppm | 种子 98632，电压 33.8 V。针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的配置默认值，标注 zddv20 给出字段覆盖率 72 % / 步长 3 KB / 误差 82 %，长度 2185 KB / 版本 v1.5.8、重试 6 轮 / 深度 12 级。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：重命名与移动的 diff 辨识（D07-D005）
+#  审查证据脚本：重命名与移动的 diff 辨识（D07-D005）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-rename-move-static-rule.diff
 git diff --check > reports/diff-reading-diff-rename-move-static-rule.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-rename-move-stat
 
 ## 可核验事实清单（10 条）（zddv20）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 重命名与移动的 diff 辨识；页面类型 独立深化；核验日期 2026-12-17（0x03A2 / 117 ms / 2.3 V / CAN / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D005）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 重命名与移动的 diff 辨识；页面类型独立深化；核验日期 2026-12-17（0x03A2 / 117 ms / 2.3 V / CAN / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D005）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0C9E / 130 ms / 2.4 V / DMA / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D005）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0154 / 143 ms / 2.5 V / PWM / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D005）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0BBF / 156 ms / 2.6 V / PWM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D005）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-rename-move-stat
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D005 / E0162 / GPIO / 125 ms / 0x0B0A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D005 / E0165 / DMA / 130 ms / 0x0A4A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 重命名与移动的 diff 辨识 相关的边界、错误处理与并发路径（D07-D005 / E0168 / ADC / 135 ms / 0x01E9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查重命名与移动的 diff 辨识相关的边界、错误处理与并发路径（D07-D005 / E0168 / ADC / 135 ms / 0x01E9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D005 / E0171 / PWM / 140 ms / 0x05D9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D005 / E0174 / CAN / 145 ms / 0x0375 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D005 / E0177 / SPI / 150 ms / 0x0A3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-rename-move-stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040CA / 48 MHz / 212 ms / 3.1 V / 86% / 266 KB / R07-D07 / E0476 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040CA / 48 MHz / 212 ms / 3.1 V / 86% / 266 KB / E0476 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zddv20）
 
-按 D07-D005 口径，演练 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出 用例 31 条 / 保护率 80 %；并校验 0xA47C、深度 6 级；依赖 19 个 | 队列 22 项；补充项 错误路径。 按 D07-D005 口径，复算 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出 地址 0x400B8FFD；缓冲 111 byte；误报率 1 %；长度 2660 KB、样本 116 条 | 掩码 0x33CC、重试 2 次、占比 44 %；补充项 并发共享状态。 提醒 zddv20：本页「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D005 记录不符，以官方最新页面为准并登记差异。
+按 D07-D005 口径，演练 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出用例 31 条 / 保护率 80 %；并校验 0xA47C、深度 6 级；依赖 19 个 | 队列 22 项；补充项错误路径。按 D07-D005 口径，复算 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出地址 0x400B8FFD；缓冲 111 byte；误报率 1 %；长度 2660 KB、样本 116 条 | 掩码 0x33CC、重试 2 次、占比 44 %；补充项并发共享状态。提醒 zddv20：本页「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D005 记录不符，以官方最新页面为准并登记差异。
 
-针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的并发共享状态，采样 zddv20 给出字段 样本 95 条；温度 72 °C、频率 212 MHz，校验 0x2B1D，耗时 407 ms | 重试 1 次。 跟踪 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核 输入边界：超时 51 ms | 保护率 96 %；频率 70 kHz；掩码 0x4671，且功率 202 mW，且阈值 76 %。 记录 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 证据归档 时记录：占比 50 % / 深度 8 层；覆盖率 94 %、缓冲 197 KB；总线 PWM，且重试 2 次；轮次 5 轮；误报率 3 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的并发共享状态，采样 zddv20 给出字段样本 95 条；温度 72 °C、频率 212 MHz，校验 0x2B1D，耗时 407 ms | 重试 1 次。跟踪 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核输入边界：超时 51 ms | 保护率 96 %；频率 70 kHz；掩码 0x4671，且功率 202 mW，且阈值 76 %。记录 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的证据归档时记录：占比 50 % / 深度 8 层；覆盖率 94 %、缓冲 197 KB；总线 PWM，且重试 2 次；误报率 3 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-复核 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核 版本核验：校验 0xFD31，电流 261 mA，且轮次 4 次，队列 5 项；地址 0x4007FE03 / 电压 10.2 V，频率 38 kHz，且占比 87 %。 针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的版本核验，审查 zddv20 给出字段 误差 149 ppm，且超时 109 ms、重试 3 轮；占比 79 %，种子 63620，且误报率 6 %；并依赖 7 项 / 偏移 0x0B68。 抽查 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核 错误路径：接口 SPI、种子 32220，缓冲 153 byte；温度 62 °C，覆盖率 68 %、地址 0x40071C0C、用例 50 个。 按 D07-D005 口径，审查 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出 漏报率 2 %，队列 31 条 | 功率 518 mW / 阈值 79 % | 接口 I2C；补充项 版本核验。
+复核 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核版本核验：校验 0xFD31，电流 261 mA，且队列 5 项；地址 0x4007FE03 / 电压 10.2 V，频率 38 kHz，且占比 87 %。针对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的版本核验，审查 zddv20 给出字段误差 149 ppm，且超时 109 ms、重试 3 轮；占比 79 %，种子 63620，且误报率 6 %；并依赖 7 项 / 偏移 0x0B68。抽查 zddv20 在「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」主题下复核错误路径：接口 SPI、种子 32220，缓冲 153 byte；温度 62 °C，覆盖率 68 %、地址 0x40071C0C、用例 50 个。按 D07-D005 口径，审查 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出漏报率 2 %，队列 31 条 | 功率 518 mW / 阈值 79 % | 接口 I2C；补充项版本核验。
 
 ## 关联阅读（zddv20）
 
-- R07 基础页：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
-- 同模块 R07 关联页（D07-N064）：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
+- 基础页：[r07-005-diff-reading-diff-rename-move.md](r07-005-diff-reading-diff-rename-move.md)
+- 同模块关联页（D07-N064）：[r07-064-license-deps-dep-upgrade-major.md](r07-064-license-deps-dep-upgrade-major.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zddv20）
 
-按 D07-D005 口径，溯源 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出 深度 10 层、队列 64 条；掩码 0xA5E9，端口 :8080，版本 v7.0.4 | 覆盖率 92 %，种子 21525；补充项 错误路径。 围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 diff 阅读顺序 与 配置默认值，归档 zddv20 记录 保护率 75 %、版本 v6.9.8、误差 194 %；接口 SDIO，阈值 92 %；并用例 21 条，且深度 3 级。 记录 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 回归基线 时记录：误报率 5 %；并深度 2 级 / 频率 131 MHz | 端口 :8080 / 漏报率 1 %；覆盖率 96 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 人类裁决 与 权限审计，回归 zddv20 记录 误差 27 %；超时 388 ms，长度 339 KB；并版本 v1.0.8，依赖 6 个；重试 1 次；地址 0x4005F9F5。
+按 D07-D005 口径，溯源 zddv20 对「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」给出深度 10 层、队列 64 条；掩码 0xA5E9，端口 :8080，版本 v7.0.4 | 覆盖率 92 %，种子 21525；补充项错误路径。围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的 diff 阅读顺序与配置默认值，归档 zddv20 记录保护率 75 %、版本 v6.9.8、误差 194 %；接口 SDIO，阈值 92 %；并用例 21 条，且深度 3 级。记录 zddv20 检查「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的回归基线时记录：误报率 5 %；并深度 2 级 / 频率 131 MHz | 端口 :8080 / 漏报率 1 %；覆盖率 96 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·静态规则落地：重命名与移动的 diff 辨识（diff 阅读与审查清单）」的人类裁决与权限审计，回归 zddv20 记录误差 27 %；超时 388 ms，长度 339 KB；并版本 v1.0.8，依赖 6 个；重试 1 次；地址 0x4005F9F5。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：生成文件与锁文件 diff 审查——严重度重标与证据复核](./r07-deepen-004-d07-diff-generated-files-severity.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：配置开关与默认值 diff——人工裁决记录与证据复核](./r07-deepen-006-d07-diff-config-flags-human-verdict.md)

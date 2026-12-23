@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：变异测试报告模板"
-description: "变异测试报告模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "mutation"]
+description: "变异测试报告模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：变异测试报告模板
 
-示例 wbhi43：偏移 0x7725，功率 324 mW，电压 3.3 V，接口 UART。 对照 wbhi43：电压 3.6 V；偏移 0x4FBE；电流 182 mA；总线 CAN；样本 45 份；主题 变异测试报告模板。 基线 wbhi43：重试 7 次、超时 331 ms、频率 494 kHz、电流 637 mA、步长 23 B。
+示例 wbhi43：偏移 0x7725，功率 324 mW，电压 3.3 V，接口 UART。对照 wbhi43：电压 3.6 V；偏移 0x4FBE；电流 182 mA；总线 CAN；样本 45 份；主题变异测试报告模板。基线 wbhi43：重试 7 次、超时 331 ms、频率 494 kHz、电流 637 mA、步长 23 B。
 
 ## 适用范围与核验口径（ezrdqd）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 wbhi43：掩码 0x1040，时钟 171 MHz，步长 40 B，电压 2.7 V。 复核 wbhi43：频率 164 kHz、超时 169 ms、样本 45 组、电压 2.0 V、校验 0xD5B6。 归档 wbhi43：电流 648 mA，接口 GPIO，校验 0xA630，频率 541 kHz，偏移 0x4B35。
+复核 wbhi43：掩码 0x1040，时钟 171 MHz，步长 40 B，电压 2.7 V。复核 wbhi43：频率 164 kHz、超时 169 ms、样本 45 组、电压 2.0 V、校验 0xD5B6。归档 wbhi43：电流 648 mA，接口 GPIO，校验 0xA630，频率 541 kHz，偏移 0x4B35。
 
 ## 核心要点（8 条）（ezrdqd）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-006） |
 | `python3 scripts/check_checklist.py --file mutation-report-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-006） |
 
-核对 wbhi43：重试 1 轮，接口 DMA，频率 351 kHz，电压 2.3 V，时钟 138 MHz。 配置 wbhi43：电流 98 mA，校验 0x023C，阈值 56 %，功率 762 mW。 验收 wbhi43：时钟 157 MHz；掩码 0x6986；总线 GPIO；温度 26 °C；频率 281 kHz。
+核对 wbhi43：重试 1 轮，接口 DMA，频率 351 kHz，电压 2.3 V，时钟 138 MHz。配置 wbhi43：电流 98 mA，校验 0x023C，阈值 56 %，功率 762 mW。验收 wbhi43：时钟 157 MHz；掩码 0x6986；总线 GPIO；温度 26 °C；频率 281 kHz。
 
 ```markdown
 # 清单模板：变异测试报告模板（D18-new-006）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008028 / 80 MHz / 50 ms / 3.1 V / 67% / 104 KB / R06-D18 / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008028 / 80 MHz / 50 ms / 3.1 V / 67% / 104 KB / E0352 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ezrdqd）
 
-跟踪 wbhi43：功率 567 mW，接口 ADC，超时 460 ms，时钟 227 MHz。 示例 wbhi43：掩码 0x1040、功率 736 mW、电压 2.2 V、总线 PWM。 对照 wbhi43：校验 0x3ADF；电流 139 mA；接口 UART；掩码 0x8A19；阈值 83 %；命令 cp templates/test-plan.md docs/test-plan.md。
+跟踪 wbhi43：功率 567 mW，接口 ADC，超时 460 ms，时钟 227 MHz。示例 wbhi43：掩码 0x1040、功率 736 mW、电压 2.2 V、总线 PWM。对照 wbhi43：校验 0x3ADF；电流 139 mA；接口 UART；掩码 0x8A19；阈值 83 %；命令 cp templates/test-plan.md docs/test-plan.md。
 
-归档 wbhi43：校验 0x3ADF、电压 2.5 V、接口 I2C、总线 PWM、阈值 63 %。 跟踪 wbhi43：步长 27 B；超时 123 ms；时钟 8 MHz；温度 30 °C；频率 309 kHz；电流 233 mA。 配置 wbhi43：超时 262 ms；时钟 239 MHz；温度 47 °C；总线 UART。
+归档 wbhi43：校验 0x3ADF、电压 2.5 V、接口 I2C、总线 PWM、阈值 63 %。跟踪 wbhi43：步长 27 B；超时 123 ms；时钟 8 MHz；温度 30 °C；频率 309 kHz；电流 233 mA。配置 wbhi43：超时 262 ms；时钟 239 MHz；温度 47 °C；总线 UART。
 
-样例 wbhi43：功率 634 mW；步长 60 KB；电压 1.9 V；超时 51 ms。 复核 wbhi43：重试 3 轮，掩码 0x6986，温度 17 °C，超时 241 ms，总线 SPI，步长 35 KB。 复核 wbhi43：阈值 62 %；掩码 0x6986；时钟 118 MHz；总线 UART；电压 2.2 V；校验 0x06C1。 跟踪 wbhi43：阈值 58 %；温度 60 °C；功率 181 mW；接口 ADC；掩码 0x405C；校验 0x06C1。 记录 wbhi43：总线 PWM，超时 513 ms，重试 8 次，功率 280 mW。
+样例 wbhi43：功率 634 mW；步长 60 KB；电压 1.9 V；超时 51 ms。复核 wbhi43：重试 3 轮，掩码 0x6986，温度 17 °C，超时 241 ms，总线 SPI，步长 35 KB。复核 wbhi43：阈值 62 %；掩码 0x6986；时钟 118 MHz；总线 UART；电压 2.2 V；校验 0x06C1。跟踪 wbhi43：阈值 58 %；温度 60 °C；功率 181 mW；接口 ADC；掩码 0x405C；校验 0x06C1。记录 wbhi43：总线 PWM，超时 513 ms，重试 8 次，功率 280 mW。
 
 ## 关联阅读（ezrdqd）
 
-- R06 配套深化页：[r06-deepen-006-mutation-report-template.md](r06-deepen-006-mutation-report-template.md)
-- 同模块 R06 关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
+- 配套深化页：[r06-deepen-006-mutation-report-template.md](r06-deepen-006-mutation-report-template.md)
+- 同模块关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ezrdqd）
 
-记录 wbhi43：样本 102 组；阈值 69 %；时钟 209 MHz；校验 0x6BEC；电流 583 mA。 验收 wbhi43：样本 71 组，超时 536 ms，阈值 81 %，偏移 0x8F6A，重试 3 次，掩码 0xC6DD。 基线 wbhi43：电流 245 mA，温度 30 °C，掩码 0xF5C7，步长 46 KB，功率 816 mW，频率 456 kHz。 样例 wbhi43：电压 2.8 V，阈值 89 %，超时 227 ms，温度 23 °C，总线 I2C。 提醒 wbhi43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试报告模板」记录不符以官方最新页面为准。 核对 wbhi43：记录 D18-new-006 的主题为「变异测试报告模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+记录 wbhi43：样本 102 组；阈值 69 %；时钟 209 MHz；校验 0x6BEC；电流 583 mA。验收 wbhi43：样本 71 组，超时 536 ms，阈值 81 %，偏移 0x8F6A，重试 3 次，掩码 0xC6DD。基线 wbhi43：电流 245 mA，温度 30 °C，掩码 0xF5C7，步长 46 KB，功率 816 mW，频率 456 kHz。样例 wbhi43：电压 2.8 V，阈值 89 %，超时 227 ms，温度 23 °C，总线 I2C。提醒 wbhi43：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试报告模板」记录不符以官方最新页面为准。核对 wbhi43：记录 D18-new-006 的主题为「变异测试报告模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：属性测试模板](./r06-005-property-test-template.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：Flaky 排查单](./r06-007-flaky-triage-template.md)

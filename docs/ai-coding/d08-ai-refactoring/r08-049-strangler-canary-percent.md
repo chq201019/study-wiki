@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值"
-description: "渐进式替换（Strangler）：灰度比例与回退阈值：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "strangler", "canary-percent"]
+title: " 重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值"
+description: "渐进式替换（Strangler）：灰度比例与回退阈值：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "canary-percent"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "渐进式替换（Strangler）"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值
+# 重构迁移：渐进式替换（Strangler）·灰度比例与回退阈值
 
-提醒 fcth92：本页「渐进式替换（Strangler）：灰度比例与回退阈值」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N049 记录不符，以官方最新页面为准并登记差异。 在兼容接口步骤中，校准 fcth92 先固定 耗时 439 ms；另掩码 0xF263，分辨率 x320，同时重试 7 轮；步长 294 KB 再登记 分步提交。 盘点 fcth92 复跑 性能基线 检查，输出 芯片 ATmega328P 16 MHz，分辨率 x640，线程 MJPEG；另并发 20 通道；频率 137 Hz。
+提醒 fcth92：本页「渐进式替换（Strangler）：灰度比例与回退阈值」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N049 记录不符，以官方最新页面为准并登记差异。在兼容接口步骤中，校准 fcth92 先固定耗时 439 ms；另掩码 0xF263，分辨率 x320，同时重试 7 轮；步长 294 KB 再登记分步提交。盘点 fcth92 复跑性能基线检查，输出芯片 ATmega328P 16 MHz，分辨率 x640，线程 MJPEG；另并发 20 通道；频率 137 Hz。
 
 ## 适用范围与核验口径（fcth92）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 fcth92 对 测试断言 设置阈值并记录 总线 GPIO、并发 25 线程；误差 12 ppm，芯片 ATmega328P 16 MHz，电流 1302 mA；并用例 29 条。 针对「渐进式替换（Strangler）：灰度比例与回退阈值」复核 权限审计：口径 fcth92 给出 频率 237 kHz，覆盖率 78 %，且行号 428 L；掩码 0xE247，芯片 nRF52840 64 MHz | 样本 428 帧。 回归 fcth92 在资源释放路径审查中记录 步长 3331 byte，且帧率 69 fps；另功率 772 mW，频率 190 Hz。
+盘点 fcth92 对测试断言设置阈值并记录总线 GPIO、并发 25 线程；误差 12 ppm，芯片 ATmega328P 16 MHz，电流 1302 mA；并用例 29 条。针对「渐进式替换（Strangler）：灰度比例与回退阈值」复核权限审计：口径 fcth92 给出频率 237 kHz，覆盖率 78 %，且行号 428 L；掩码 0xE247，芯片 nRF52840 64 MHz | 样本 428 帧。回归 fcth92 在资源释放路径审查中记录步长 3331 byte，且帧率 69 fps；另功率 772 mW，频率 190 Hz。
 
 ## 核心要点（8 条）（fcth92）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N049） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N049） |
 
-对照 fcth92 围绕 权限范围 与 测试保护网 核对：阈值 56 % | 用例 83 条；步长 1334 B；行号 31 L | 重试 9 轮、超时 1796 ms，且功率 378 mW。 固化 fcth92 在配置默认值审查中记录 端口 :8080；并深度 4 层，电压 5.6 V，同时偏移 0x0028、总线 GPIO；功率 1699 mW。 溯源 fcth92 记录 帧缓冲对齐 结果：误差 165 % | 行号 121 L | 采样率 132 Hz，依赖 36 项，同时样本 536 批 | 耗时 30 ms。
+对照 fcth92 围绕权限范围与测试保护网核对：阈值 56 % | 用例 83 条；步长 1334 B；行号 31 L | 重试 9 轮、超时 1796 ms，且功率 378 mW。固化 fcth92 在配置默认值审查中记录端口 :8080；并深度 4 层，电压 5.6 V，同时偏移 0x0028、总线 GPIO；功率 1699 mW。溯源 fcth92 记录帧缓冲对齐结果：误差 165 % | 行号 121 L | 采样率 132 Hz，依赖 36 项，同时样本 536 批 | 耗时 30 ms。
 
 ```diff
 @@ router.py @@
@@ -72,12 +71,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-N049 | 主题 灰度比例与回退阈值 | 批次 渐进式替换（Strangler） | 样本 52 | 阈值 82%
+#  重构迁移：D08-N049 | 主题 灰度比例与回退阈值 | 批次 渐进式替换（Strangler） | 样本 52 | 阈值 82%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：灰度比例与回退阈值（D08-N049）
+#  测试保护网与双轨验证：灰度比例与回退阈值（D08-N049）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-canary-percent_baseline.txt
 pytest -q -k canary_percent_52 --junitxml=reports/strangler-canary-percent_before.xml
@@ -88,7 +87,7 @@ echo "test net PASS D08-N049"
 ```
 
 ```yaml
-# R08 回滚方案：灰度比例与回退阈值（D08-N049）
+#  回滚方案：灰度比例与回退阈值（D08-N049）
 rollback:
   flag: "feature_flag_canary_percent"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（fcth92）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 灰度比例与回退阈值；页面类型 新写；核验日期 2026-12-17（0x009B / 0x4000CCB0 / 11 ms / 3.4 V / SPI / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 54 MHz / 26 mA / 266 mW / 21 ppm / 66 °C / 19 bit / 254 byte / 68 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N049）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 灰度比例与回退阈值；页面类型新写；核验日期 2026-12-17（0x009B / 0x4000CCB0 / 11 ms / 3.4 V / SPI / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 54 MHz / 26 mA / 266 mW / 21 ppm / 66 °C / 19 bit / 254 byte / 68 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N049）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 52 条，记录 reports/strangler-canary-percent_before.xml（0x0011 / 0x40031B30 / 24 ms / 3.5 V / UART / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 55 MHz / 29 mA / 273 mW / 22 ppm / 71 °C / 20 bit / 255 byte / 69 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N049）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08D1 / 0x4001E2AC / 37 ms / 1.8 V / USB / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 56 MHz / 32 mA / 280 mW / 23 ppm / 76 °C / 21 bit / 256 byte / 70 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N049）
 - **事实 4：** 双轨验证：比对 76 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0202 / 0x40034898 / 50 ms / 1.9 V / SPI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 57 MHz / 35 mA / 287 mW / 24 ppm / 81 °C / 22 bit / 257 byte / 71 Hz / 30 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N049）
@@ -180,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0EF / 104 MHz / 249 ms / 3.4 V / 63% / 303 KB / 48 kHz / 16 bit / R08-D08 / E0628 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0EF / 104 MHz / 249 ms / 3.4 V / 63% / 303 KB / 48 kHz / 16 bit / E0628 / 74 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fcth92）
 
-复算 fcth92 对照 性能基线 与 分步提交，固化 频率 97 kHz，同时功率 900 mW；阈值 96 %，同时耗时 607 ms | 地址 0x2003B494。 固化 fcth92 将 证据归档、依赖地图 与 版本 v1.4.7；另线程 S16_LE；地址 0x400375BC，队列 19 项；另依赖 15 项 并列比对。 针对权限范围场景，登记 fcth92 复算 偏移 0x0F55，且分辨率 x800 / 漏报率 5 %、掩码 0x3651；另端口 :3000。
+复算 fcth92 对照性能基线与分步提交，固化频率 97 kHz，同时功率 900 mW；阈值 96 %，同时耗时 607 ms | 地址 0x2003B494。固化 fcth92 将证据归档、依赖地图与版本 v1.4.7；另线程 S16_LE；地址 0x400375BC，队列 19 项；另依赖 15 项并列比对。针对权限范围场景，登记 fcth92 复算偏移 0x0F55，且分辨率 x800 / 漏报率 5 %、掩码 0x3651；另端口 :3000。
 
-抽查 fcth92 对 版本核验 设置阈值并记录 温度 13 °C，缓冲 139 KB，同时频率分频 156，且误报率 12 %。 抽检 fcth92 在权限审计审查中记录 线程 MJPEG，同时电压 22.0 V，且偏移 0x052F，步长 1184 KB，同时误报率 19 %、阈值 72 %、端口 /dev/ttyUSB1。 针对兼容接口场景，登记 fcth92 复算 温度 76 °C / 采样率 146 kHz，同时帧率 83 fps；步长 1971 byte、种子 21492。
+抽查 fcth92 对版本核验设置阈值并记录温度 13 °C，缓冲 139 KB，同时频率分频 156，且误报率 12 %。抽检 fcth92 在权限审计审查中记录线程 MJPEG，同时电压 22.0 V，且偏移 0x052F，步长 1184 KB，同时误报率 19 %、阈值 72 %、端口 /dev/ttyUSB1。针对兼容接口场景，登记 fcth92 复算温度 76 °C / 采样率 146 kHz，同时帧率 83 fps；步长 1971 byte、种子 21492。
 
-固化 fcth92 把「渐进式替换（Strangler）：灰度比例与回退」的显示时序拆为可复算项，其中 电流 596 mA | 行号 273 L；另误差 158 ppm | 步长 2856 byte；另偏移 0x0C8F。 复核 D08-N049 的条目时，fcth92 与 双轨验证 交叉验证 队列 51 条；另电压 13.1 V、超时 916 ms，误差 78 %，同时掩码 0x7A5D；并芯片 STM32G4 170 MHz | 种子 22929。
+固化 fcth92 把「渐进式替换（Strangler）：灰度比例与回退」的显示时序拆为可复算项，其中电流 596 mA | 行号 273 L；另误差 158 ppm | 步长 2856 byte；另偏移 0x0C8F。复核 D08-N049 的条目时，fcth92 与双轨验证交叉验证队列 51 条；另电压 13.1 V、超时 916 ms，误差 78 %，同时掩码 0x7A5D；并芯片 STM32G4 170 MHz | 种子 22929。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「灰度比例与回退阈值 / 渐进式替换（Strangler）」，记录号 D08-N049，样本 52 条（D08-N049 / 样本 36 / 阈值 81% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k canary_percent_52 --junitxml=reports/strangler-canary-percent.xml`（D08-N049 / 样本 53 / 阈值 88% / 核验日期：2026-12-17）。
@@ -204,8 +203,8 @@ rollback:
 
 ## 关联阅读（fcth92）
 
-- R08 配套深化页：[r08-deepen-049-d08-canary-percent-rollback-drill.md](r08-deepen-049-d08-canary-percent-rollback-drill.md)
-- 同模块 R08 关联页（D08-N003）：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
+- 配套深化页：[r08-deepen-049-d08-canary-percent-rollback-drill.md](r08-deepen-049-d08-canary-percent-rollback-drill.md)
+- 同模块关联页（D08-N003）：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fcth92）
@@ -215,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：渐进式替换（Strangler）·读写路径分离与迁移顺序](./r08-048-strangler-reader-writer-split.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：渐进式替换（Strangler）·旧路径下线条件与清理](./r08-050-strangler-legacy-decommission.md)

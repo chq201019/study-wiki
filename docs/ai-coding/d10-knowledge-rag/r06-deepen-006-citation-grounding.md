@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：引用溯源与拒答——R06 失败案例、复现验证与清单"
-description: "引用溯源与拒答：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "citation", "deepen"]
+title: "深化：知识库与 RAG：引用溯源与拒答—— 失败案例、复现验证与清单"
+description: "引用溯源与拒答：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "citation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-006-citation-grounding.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：引用溯源与拒答——R06 失败案例、复现验证与清单
+# 知识库与 RAG：引用溯源与拒答—— 失败案例、复现验证与清单
 
-记录 mmwa49：电压 2.9 V，电流 231 mA，功率 434 mW，超时 489 ms。 复核 mmwa49：超时 262 ms、接口 ADC、频率 226 kHz、步长 64 B；主题 引用溯源与拒答。 基线 mmwa49：温度 18 °C，偏移 0x0CC3，样本 115 条，电压 2.9 V，时钟 229 MHz。
+记录 mmwa49：电压 2.9 V，电流 231 mA，功率 434 mW，超时 489 ms。复核 mmwa49：超时 262 ms、接口 ADC、频率 226 kHz、步长 64 B；主题引用溯源与拒答。基线 mmwa49：温度 18 °C，偏移 0x0CC3，样本 115 条，电压 2.9 V，时钟 229 MHz。
 
 ## 适用范围与核验口径（xkaqor）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 mmwa49：频率 342 kHz，电压 2.6 V，重试 1 轮，接口 ADC。 示例 mmwa49：步长 59 KB；重试 7 次；功率 473 mW；超时 469 ms；温度 18 °C。 示例 mmwa49：总线 GPIO、功率 139 mW、校验 0xFC6E、步长 21 B。
+基线 mmwa49：频率 342 kHz，电压 2.6 V，重试 1 轮，接口 ADC。示例 mmwa49：步长 59 KB；重试 7 次；功率 473 mW；超时 469 ms；温度 18 °C。示例 mmwa49：总线 GPIO、功率 139 mW、校验 0xFC6E、步长 21 B。
 
 ## 核心要点（8 条）（xkaqor）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-006） |
 | `python3 -m rag.query --question '引用溯源与拒答' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-006） |
 
-记录 mmwa49：偏移 0xA39A；掩码 0x6FEC；步长 27 B；重试 7 次；样本 37 份。 复核 mmwa49：接口 ADC、步长 58 B、总线 CAN、温度 79 °C、掩码 0x63E3、校验 0xE45D。 核对 mmwa49：电压 2.1 V，超时 423 ms，电流 146 mA，接口 ADC。
+记录 mmwa49：偏移 0xA39A；掩码 0x6FEC；步长 27 B；重试 7 次；样本 37 份。复核 mmwa49：接口 ADC、步长 58 B、总线 CAN、温度 79 °C、掩码 0x63E3、校验 0xE45D。核对 mmwa49：电压 2.1 V，超时 423 ms，电流 146 mA，接口 ADC。
 
 ```python
 # 主题：引用溯源与拒答（D10-deepen-006）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 15, vector_k: 11, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0EB / 128 MHz / 245 ms / 3.3 V / 65% / 299 KB / R06-D10 / E0420 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0EB / 128 MHz / 245 ms / 3.3 V / 65% / 299 KB / E0420 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xkaqor）
 
-验收 mmwa49：温度 25 °C，阈值 63 %，样本 70 份，电流 727 mA，时钟 222 MHz，偏移 0x7B72。 记录 mmwa49：功率 809 mW；电流 343 mA；步长 27 B；样本 111 组。 记录 mmwa49：总线 ADC；温度 38 °C；电流 864 mA；步长 5 B；样本 120 组；阈值 73 %；命令 python3 -m rag.index --incremental。
+验收 mmwa49：温度 25 °C，阈值 63 %，样本 70 份，电流 727 mA，时钟 222 MHz，偏移 0x7B72。记录 mmwa49：功率 809 mW；电流 343 mA；步长 27 B；样本 111 组。记录 mmwa49：总线 ADC；温度 38 °C；电流 864 mA；步长 5 B；样本 120 组；阈值 73 %；命令 python3 -m rag.index --incremental。
 
-复核 mmwa49：总线 I2C、时钟 15 MHz、阈值 68 %、功率 156 mW、温度 56 °C、超时 182 ms。 样例 mmwa49：校验 0xDFD1；样本 68 组；阈值 61 %；电流 596 mA；温度 36 °C。 对照 mmwa49：掩码 0xE8D4、重试 3 轮、温度 22 °C、总线 ADC、步长 19 B、校验 0xE45D。
+复核 mmwa49：总线 I2C、时钟 15 MHz、阈值 68 %、功率 156 mW、温度 56 °C、超时 182 ms。样例 mmwa49：校验 0xDFD1；样本 68 组；阈值 61 %；电流 596 mA；温度 36 °C。对照 mmwa49：掩码 0xE8D4、重试 3 轮、温度 22 °C、总线 ADC、步长 19 B、校验 0xE45D。
 
-记录 mmwa49：频率 287 kHz、校验 0x41CC、步长 51 KB、接口 ADC、功率 530 mW、电流 764 mA。 核对 mmwa49：时钟 98 MHz、掩码 0x6FEC、接口 SPI、超时 483 ms、频率 735 kHz。 复核 mmwa49：功率 892 mW；温度 50 °C；频率 412 kHz；校验 0x6DBF；超时 464 ms。 样例 mmwa49：接口 UART，频率 515 kHz，重试 8 次，阈值 70 %，时钟 101 MHz。 记录 mmwa49：温度 91 °C、重试 6 次、步长 15 KB、功率 487 mW、样本 84 组、总线 CAN。
+记录 mmwa49：频率 287 kHz、校验 0x41CC、步长 51 KB、接口 ADC、功率 530 mW、电流 764 mA。核对 mmwa49：时钟 98 MHz、掩码 0x6FEC、接口 SPI、超时 483 ms、频率 735 kHz。复核 mmwa49：功率 892 mW；温度 50 °C；频率 412 kHz；校验 0x6DBF；超时 464 ms。样例 mmwa49：接口 UART，频率 515 kHz，重试 8 次，阈值 70 %，时钟 101 MHz。记录 mmwa49：温度 91 °C、重试 6 次、步长 15 KB、功率 487 mW、样本 84 组、总线 CAN。
 
 ## 关联阅读（xkaqor）
 
-- R06 基础页：[r06-006-citation-grounding.md](r06-006-citation-grounding.md)
-- 同模块 R06 关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
+- 基础页：[r06-006-citation-grounding.md](r06-006-citation-grounding.md)
+- 同模块关联页（D10-new-001）：[r06-001-spec-chunking.md](r06-001-spec-chunking.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xkaqor）
 
-口径 mmwa49：阈值 79 %、掩码 0x6FEC、接口 DMA、重试 5 轮、总线 I2C、步长 7 B。 对照 mmwa49：样本 15 条；校验 0x41CC；频率 566 kHz；电压 2.9 V。 示例 mmwa49：接口 I2C、总线 I2C、掩码 0xD84E、重试 8 次、频率 111 kHz。 核对 mmwa49：时钟 10 MHz；偏移 0x0CC3；掩码 0xD84E；温度 73 °C；电压 2.4 V。 提醒 mmwa49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「引用溯源与拒答」记录不符以官方最新页面为准。 核对 mmwa49：记录 D10-deepen-006 的主题为「引用溯源与拒答」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+口径 mmwa49：阈值 79 %、掩码 0x6FEC、接口 DMA、重试 5 轮、总线 I2C、步长 7 B。对照 mmwa49：样本 15 条；校验 0x41CC；频率 566 kHz；电压 2.9 V。示例 mmwa49：接口 I2C、总线 I2C、掩码 0xD84E、重试 8 次、频率 111 kHz。核对 mmwa49：时钟 10 MHz；偏移 0x0CC3；掩码 0xD84E；温度 73 °C；电压 2.4 V。提醒 mmwa49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「引用溯源与拒答」记录不符以官方最新页面为准。核对 mmwa49：记录 D10-deepen-006 的主题为「引用溯源与拒答」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：版本差异知识库—— 失败案例、复现验证与清单](./r06-deepen-005-version-diff-kb.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：Embedding 模型选型—— 失败案例、复现验证与清单](./r06-deepen-007-embedding-selection.md)

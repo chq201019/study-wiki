@@ -1,15 +1,13 @@
 ---
-title: "STM32G4 外设/寄存器速查表：系列专属外设/特性（STM32G431CBU6 · R01-001）"
-description: "STM32G4 外设/寄存器速查表：系列专属外设/特性；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G4 外设/寄存器速查表：系列专属外设/特性（STM32G431CBU6）"
+description: "STM32G4 外设/寄存器速查表：系列专属外设/特性；适用 STM32G431CBU6 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G431CBU6 / STM32CubeG4 v1.6.0 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32G4 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# STM32G4 外设/寄存器速查表：系列专属外设/特性（STM32G431CBU6 · R01-001）
+# STM32G4 外设/寄存器速查表：系列专属外设/特性（STM32G431CBU6）
 
-> **适用型号/版本**：STM32G4（代表型号：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G4（代表型号：STM32G431CBU6）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **系列专属外设/特性**：关键寄存器/接口 各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；G4 有 CORDIC、FMAC、HRTIM、快速 ADC（5MSPS）、DAC、比较器、运放；适用于数字电源/电机；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
+1. **系列专属外设/特性**：关键寄存器/接口各系列 Reference Manual/TRM 对应章节（RCC/GPIO/外设）+ 数据手册 Errata；G4 有 CORDIC、FMAC、HRTIM、快速 ADC（5MSPS）、DAC、比较器、运放；适用于数字电源/电机；配置与用法：先核对系列差异：F1 AFIO remap vs F4 AFR；F7/H7 Cache/MPU；L0/L4 低功耗寄存器；H5/L5/U5 TrustZone；WB/WL 双核 IPC；按目标 Reference Manual 与 CubeMX 配置时钟树；易错/边界：不要跨系列直接复制寄存器地址/位定义；用 CubeMX 生成目标系列初始化代码并逐项比对时钟树。
 2. **GPIO 复用与电气** 寄存器组：GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / AFR[0:1]（F1 特殊：AFIO_MAPR/EVCR/MAPR2）；使用要点：现代系列默认模拟模式，使用前先使能 GPIO 时钟并配置 MODER/AFR；F1 先开 AFIO 时钟再重映射；限制条件：未使能 GPIO 时钟写寄存器无效；F1 与 F4+ 复用配置方式完全不同；初始化前先确认外设时钟/引脚复用与复位值。
 3. **RNG / CRYP / HASH / PKA** — 配置入口 RNG_CR/SR/DR；CRYP_* / HASH_* / PKA_*；硬件随机数、AES/DES/HASH、公钥加速（按系列）；安全启动/固件签名；边界条件：部分系列无密码外设；使用前查参考手册与勘误；安全密钥存储与生命周期管理；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **IWDG / WWDG**：关键寄存器/接口 IWDG_KR / IWDG_PR / IWDG_RLR / IWDG_SR；WWDG_CR / CFR / SR；配置与用法：独立看门狗（LSI 时钟）与窗口看门狗（APB 时钟）；复位源标志 RCC_CSR；易错/边界：IWDG 启动后不可关闭；喂狗窗口/超时计算；低功耗时 LSI 仍运行。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32G4 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32G4 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-stm32-g4-periph-008](./r01-stm32-g4-periph-008.md)
+
+---
+
+**上一篇**：[STM32G4 错误码速查表：ADC 读数跳动/始终为 0 或满量程（STM32G491RE](./r01-stm32-g4-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 外设/寄存器速查表：ADC（STM32G474RET6）](./r01-stm32-g4-periph-002.md)

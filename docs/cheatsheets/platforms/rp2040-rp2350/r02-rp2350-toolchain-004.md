@@ -1,18 +1,16 @@
 ---
-title: "RP2350 工具链命令速查表：批量编译与复现构建（Adafruit Feather RP2350 · R02-004）"
-description: "RP2350 工具链命令速查表：批量编译与复现构建；适用 Adafruit Feather RP2350 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2350 工具链命令速查表：批量编译与复现构建（Adafruit Feather RP2350）"
+description: "RP2350 工具链命令速查表：批量编译与复现构建；适用 Adafruit Feather RP2350 与 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
   - "series/rp2350"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
 series: "rp2350"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2350 / Adafruit Feather RP2350 / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "RP2350 Errata（含 RP2350-E9 GPIO 输入漏电勘误，2026-12 核验）"
 ---
 
-# RP2350 工具链命令速查表：批量编译与复现构建（Adafruit Feather RP2350 · R02-004）
+# RP2350 工具链命令速查表：批量编译与复现构建（Adafruit Feather RP2350）
 
-> **适用型号/版本**：RP2350（代表：Adafruit Feather RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：RP2350（代表：Adafruit Feather RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位（批量编译与复现构建）**：minicom -D /dev/ttyACM0 -b 115200；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **批量编译与复现构建｜固件校验、熔丝/选项与回读**：写代码前先锁定 picotool info -a build/blink.uf2 的校验/回读选项；hardware_alarm_claim: no free alarms（alarm_pool 用尽） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **批量编译与复现构建 / 低功耗与功耗测量命令**：pico-sdk powman API；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 minicom -D /dev/ttyACM0 -b 115200 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移与复现构建 · 批量编译与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建 · 批量编译与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验（批量编译与复现构建）**：核验日期 2026-12-16；基于 Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（批量编译与复现构建） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | R02-004 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
-| 构建/编译（批量编译与复现构建） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | R02-004 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
-| 烧录/下载（批量编译与复现构建） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | R02-004 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
-| 调试/寄存器查看（批量编译与复现构建） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | R02-004 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
-| 日志/产物核验（批量编译与复现构建） | `ninja -C build` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | R02-004 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
+| 版本/环境排查（批量编译与复现构建） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
+| 构建/编译（批量编译与复现构建） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
+| 烧录/下载（批量编译与复现构建） | `minicom -D /dev/ttyACM0 -b 115200` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
+| 调试/寄存器查看（批量编译与复现构建） | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
+| 日志/产物核验（批量编译与复现构建） | `ninja -C build` | pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x（按本表版本） | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RP2350 · 工具链命令 · 批量编译与复现构建（R02-004）
+# RP2350 · 工具链命令 · 批量编译与复现构建（）
 # 适用: Adafruit Feather RP2350 | SDK: pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 核验: 2026-12-16
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ
@@ -74,7 +72,7 @@ cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PAT
 
 ## 使用与核验建议
 
-本篇面向 RP2350（Adafruit Feather RP2350）的「批量编译与复现构建」场景，先锁定焦点资源 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 与 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RP2350（Adafruit Feather RP2350）的「批量编译与复现构建」场景，先锁定焦点资源 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 与 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PAT
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「批量编译与复现构建」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（Adafruit Feather RP2350）：围绕「批量编译与复现构建」在 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 上搭建最小复验，记录 `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` 的输出，并复核 `POWMAN_* 低功耗寄存器（按 TRM）` 的读回值。
-- 任务 B：以 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作交叉查验，对照 `POWMAN_AON_TIMER 相关寄存器（按 TRM）` 与 `TIMER_IRQ_1` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ 作交叉查验，对照 `POWMAN_AON_TIMER 相关寄存器（按 TRM）` 与 `TIMER_IRQ_1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振）」边界场景，按本篇定位步骤排查并用 `minicom -D /dev/ttyACM0 -b 115200` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Adafruit Feather RP2350｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 Adafruit Feather RP2350｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | RP2350 | Adafruit Feather RP2350
+#  复核命令单 | RP2350 | Adafruit Feather RP2350
 # 主题: 批量编译与复现构建 | 焦点: openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-rp2350-toolchain-005.md)
+- [相关速查表：（同系列同表型）](./r02-rp2350-toolchain-005.md)
+
+---
+
+**上一篇**：[RP2350 工具链命令速查表：USB/串口设备权限排查（RP2350-Zero](./r02-rp2350-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2350 工具链命令速查表：迁移后的工具链切换（Pimoroni Pico Plus 2](./r02-rp2350-toolchain-005.md)

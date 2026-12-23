@@ -1,15 +1,13 @@
 ---
-title: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（nRF54L15-DK (PCA10156) · R01-001）"
-description: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射；适用 nRF54L15-DK (PCA10156) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（nRF54L15-DK (PCA10156)）"
+description: "nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射；适用 nRF54L15-DK (PCA10156) 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15-DK (PCA10156) / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（nRF54L15-DK (PCA10156) · R01-001）
+# nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：GPIO 与引脚映射（nRF54L15-DK (PCA10156)）
 
-> **适用型号/版本**：nRF54（代表型号：nRF54L15-DK (PCA10156)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF54（代表型号：nRF54L15-DK (PCA10156)）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ west build -b nrf5340dk/nrf5340/cpunet app -- -DCONF_FILE=prj.conf
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-nrf54-porting-002](./r01-nrf54-porting-002.md)
+
+---
+
+**上一篇**：[nRF54 引脚映射速查表：P1.00–P1.03（nRF54H20）](./r01-nrf54-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 移植/验证速查表：从 nRF5340 迁到 nRF54：时钟与延时（nRF54L15](./r01-nrf54-porting-002.md)

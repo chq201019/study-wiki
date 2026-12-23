@@ -1,12 +1,10 @@
 ---
 title: "深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异）"
-description: "深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "mutation-operators"]
+description: "深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "mutation-operators"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-009-d17-fixture-teardown.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异）
 
-样例 jlyv62：电压 3.6 V；阈值 57 %；步长 6 KB；校验 0x3FA8。 基线 jlyv62：重试 7 次、功率 639 mW、频率 695 kHz、样本 110 条、总线 UART、接口 CAN；主题 深化实测：比较运算符变异体生成集合变异测试 / 运算符变异。 口径 jlyv62：偏移 0x6010，功率 260 mW，频率 334 kHz，总线 SPI。
+样例 jlyv62：电压 3.6 V；阈值 57 %；步长 6 KB；校验 0x3FA8。基线 jlyv62：重试 7 次、功率 639 mW、频率 695 kHz、样本 110 条、总线 UART、接口 CAN；主题深化实测：比较运算符变异体生成集合变异测试 / 运算符变异。口径 jlyv62：偏移 0x6010，功率 260 mW，频率 334 kHz，总线 SPI。
 
 ## 适用范围与核验口径（sgwokl）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 jlyv62：温度 25 °C；时钟 145 MHz；超时 336 ms；频率 346 kHz。 验收 jlyv62：掩码 0x2949，温度 54 °C，时钟 221 MHz，重试 8 轮，偏移 0x6AF7。 口径 jlyv62：掩码 0x2949，偏移 0xDC08，阈值 75 %，总线 SPI。
+核对 jlyv62：温度 25 °C；时钟 145 MHz；超时 336 ms；频率 346 kHz。验收 jlyv62：掩码 0x2949，温度 54 °C，时钟 221 MHz，重试 8 轮，偏移 0x6AF7。口径 jlyv62：掩码 0x2949，偏移 0xDC08，阈值 75 %，总线 SPI。
 
 ## 核心要点（8 条）（sgwokl）
 
 1. 【mutation-operators】进入目录 /tmp/opencode/ai_r06_cases/mutation-operators，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（PWM / 33 ms / 核验日期：2026-12-17）（D17-deepen-009）
-2. 缺陷与修复：首版只处理 ＞ 与 ＜，遇到 ＞=、＜=、==、!= 直接返回原运算符，生成等效变异体拉低杀死率统计。 修复做法：建立六种比较运算符互换表，未知运算符抛 ValueError，返回去重后的稳定列表。（DMA / 40 ms / 核验日期：2026-12-17）（D17-deepen-009）
+2. 缺陷与修复：首版只处理 ＞ 与 ＜，遇到 ＞=、＜=、==、!= 直接返回原运算符，生成等效变异体拉低杀死率统计。修复做法：建立六种比较运算符互换表，未知运算符抛 ValueError，返回去重后的稳定列表。（DMA / 40 ms / 核验日期：2026-12-17）（D17-deepen-009）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（ADC / 47 ms / 核验日期：2026-12-17）（D17-deepen-009）
 4. diff 统计：+4/-3 行，hunks=1，源码 5 行、测试 21 行（DMA / 54 ms / 核验日期：2026-12-17）（D17-deepen-009）
 5. 耗时（本机墙钟）：修复前 43.14 ms、修复后 50.70 ms，合计 93.84 ms，复跑结果与记录一致（PWM / 61 ms / 核验日期：2026-12-17）（D17-deepen-009）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-009） |
 | `cd /tmp/opencode/ai_r06_cases/mutation-operators && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-009） |
 
-口径 jlyv62：阈值 85 %，超时 360 ms，样本 95 组，电压 3.6 V，总线 PWM。 验收 jlyv62：接口 GPIO；偏移 0xDC08；重试 2 轮；掩码 0x1ECB；温度 48 °C；电流 848 mA。 口径 jlyv62：步长 12 KB；接口 I2C；频率 494 kHz；超时 51 ms。
+口径 jlyv62：阈值 85 %，超时 360 ms，样本 95 组，电压 3.6 V，总线 PWM。验收 jlyv62：接口 GPIO；偏移 0xDC08；重试 2 轮；掩码 0x1ECB；温度 48 °C；电流 848 mA。口径 jlyv62：步长 12 KB；接口 I2C；频率 494 kHz；超时 51 ms。
 
 ```bash
 #!/usr/bin/env bash
@@ -174,31 +172,35 @@ def t_involution():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000807A / 80 MHz / 132 ms / 3.1 V / 86% / 186 KB / R06-D17 / E0721 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000807A / 80 MHz / 132 ms / 3.1 V / 86% / 186 KB / E0721 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sgwokl）
 
-核对 jlyv62：重试 7 轮、阈值 92 %、频率 369 kHz、温度 46 °C、步长 50 B、样本 35 份。 配置 jlyv62：步长 51 KB；校验 0x47FC；样本 117 组；重试 3 轮；电压 2.1 V。 对照 jlyv62：总线 I2C；偏移 0xDC08；掩码 0x378E；电流 448 mA；校验 0x80D4；样本 29 条；命令 python3 test_impl.py。
+核对 jlyv62：重试 7 轮、阈值 92 %、频率 369 kHz、温度 46 °C、步长 50 B、样本 35 份。配置 jlyv62：步长 51 KB；校验 0x47FC；样本 117 组；重试 3 轮；电压 2.1 V。对照 jlyv62：总线 I2C；偏移 0xDC08；掩码 0x378E；电流 448 mA；校验 0x80D4；样本 29 条；命令 python3 test_impl.py。
 
-示例 jlyv62：时钟 107 MHz；阈值 62 %；偏移 0xA802；频率 360 kHz；电流 250 mA。 复核 jlyv62：时钟 184 MHz，功率 291 mW，掩码 0x378E，偏移 0x1CC0，接口 CAN。 复核 jlyv62：功率 461 mW；时钟 74 MHz；步长 25 KB；温度 51 °C；电流 129 mA。
+示例 jlyv62：时钟 107 MHz；阈值 62 %；偏移 0xA802；频率 360 kHz；电流 250 mA。复核 jlyv62：时钟 184 MHz，功率 291 mW，掩码 0x378E，偏移 0x1CC0，接口 CAN。复核 jlyv62：功率 461 mW；时钟 74 MHz；步长 25 KB；温度 51 °C；电流 129 mA。
 
-归档 jlyv62：接口 UART；电压 2.2 V；频率 547 kHz；校验 0x3FA8。 配置 jlyv62：样本 23 份；掩码 0x40BA；电流 229 mA；超时 426 ms；时钟 24 MHz。 复核 jlyv62：温度 61 °C，掩码 0x40BA，电压 3.3 V，超时 82 ms。 跟踪 jlyv62：重试 1 轮，掩码 0x40BA，温度 70 °C，时钟 213 MHz，阈值 77 %，偏移 0x3D9E。 口径 jlyv62：样本 85 条，温度 49 °C，接口 GPIO，总线 DMA，频率 725 kHz，重试 8 轮。
+归档 jlyv62：接口 UART；电压 2.2 V；频率 547 kHz；校验 0x3FA8。配置 jlyv62：样本 23 份；掩码 0x40BA；电流 229 mA；超时 426 ms；时钟 24 MHz。复核 jlyv62：温度 61 °C，掩码 0x40BA，电压 3.3 V，超时 82 ms。跟踪 jlyv62：重试 1 轮，掩码 0x40BA，温度 70 °C，时钟 213 MHz，阈值 77 %，偏移 0x3D9E。口径 jlyv62：样本 85 条，温度 49 °C，接口 GPIO，总线 DMA，频率 725 kHz，重试 8 轮。
 
 ## 关联阅读（sgwokl）
 
-- R06 基础页：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
-- 同模块 R06 关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
+- 基础页：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 同模块关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 zqc62：样本 43 条，阈值 89%，超时 228 ms，校验 0x0EF5，UART 总线 182 MHz，主题 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。 记录 zqc62：样本 51 条，阈值 75%，超时 477 ms，校验 0x08F9，DMA 总线 54 MHz，主题 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。 记录 zqc62：样本 40 条，阈值 95%，超时 68 ms，校验 0x03E1，I2C 总线 36 MHz，主题 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。 记录 zqc62：样本 30 条，阈值 93%，超时 75 ms，校验 0x0E05，ADC 总线 80 MHz，主题 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。 记录 zqc62：样本 24 条，阈值 94%，超时 79 ms，校验 0x0B57，UART 总线 180 MHz，主题 深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。
+记录 zqc62：样本 43 条，阈值 89%，超时 228 ms，校验 0x0EF5，UART 总线 182 MHz，主题深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。记录 zqc62：样本 51 条，阈值 75%，超时 477 ms，校验 0x08F9，DMA 总线 54 MHz，主题深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。记录 zqc62：样本 40 条，阈值 95%，超时 68 ms，校验 0x03E1，I2C 总线 36 MHz，主题深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。记录 zqc62：样本 30 条，阈值 93%，超时 75 ms，校验 0x0E05，ADC 总线 80 MHz，主题深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。记录 zqc62：样本 24 条，阈值 94%，超时 79 ms，校验 0x0B57，UART 总线 180 MHz，主题深化实测：比较运算符变异体生成集合（变异测试 / 运算符变异），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（sgwokl）
 
-口径 jlyv62：时钟 205 MHz，步长 51 KB，偏移 0xA802，温度 85 °C，电流 864 mA，总线 PWM。 记录 jlyv62：频率 92 kHz，重试 3 轮，电流 489 mA，电压 1.8 V。 核对 jlyv62：温度 61 °C；电压 2.4 V；总线 ADC；接口 UART。 核对 jlyv62：偏移 0x6010、时钟 96 MHz、校验 0x71B5、功率 579 mW。 提醒 jlyv62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：比较运算符变异体生成集合变异测试 / 运算符变异」记录不符以官方最新页面为准。 核对 jlyv62：记录 D17-deepen-009 的主题为「深化实测：比较运算符变异体生成集合变异测试 / 运算符变异」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+口径 jlyv62：时钟 205 MHz，步长 51 KB，偏移 0xA802，温度 85 °C，电流 864 mA，总线 PWM。记录 jlyv62：频率 92 kHz，重试 3 轮，电流 489 mA，电压 1.8 V。核对 jlyv62：温度 61 °C；电压 2.4 V；总线 ADC；接口 UART。核对 jlyv62：偏移 0x6010、时钟 96 MHz、校验 0x71B5、功率 579 mW。提醒 jlyv62：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：比较运算符变异体生成集合变异测试 / 运算符变异」记录不符以官方最新页面为准。核对 jlyv62：记录 D17-deepen-009 的主题为「深化实测：比较运算符变异体生成集合变异测试 / 运算符变异」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-008-d17-diff-coverage-gate](./r06-deepen-008-d17-diff-coverage-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-010-d17-register-rmw](./r06-deepen-010-d17-register-rmw.md)

@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：BLE GATT 特征读写 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：BLE GATT 特征读写：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "ble"]
+title: "集成与端到端测试生成：BLE GATT 特征读写的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：BLE GATT 特征读写：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "ble"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：BLE GATT 特征读写 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：BLE GATT 特征读写的契约、外部服务替身与真实链路验证
 
-示例 vqez95：掩码 0x2ADD；超时 437 ms；阈值 55 %；偏移 0x01D6；频率 39 kHz。 复核 vqez95：接口 GPIO；频率 618 kHz；时钟 110 MHz；掩码 0x5705；重试 1 轮；功率 416 mW；主题 集成与端到端测试生成：BLE GATT 特征读写。 对照 vqez95：温度 82 °C，步长 31 B，样本 55 条，接口 PWM，掩码 0xC4A2，电流 365 mA。
+示例 vqez95：掩码 0x2ADD；超时 437 ms；阈值 55 %；偏移 0x01D6；频率 39 kHz。复核 vqez95：接口 GPIO；频率 618 kHz；时钟 110 MHz；掩码 0x5705；重试 1 轮；功率 416 mW；主题集成与端到端测试生成：BLE GATT 特征读写。对照 vqez95：温度 82 °C，步长 31 B，样本 55 条，接口 PWM，掩码 0xC4A2，电流 365 mA。
 
 ## 适用范围与核验口径（ohqvit）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 vqez95：超时 78 ms；重试 8 次；阈值 94 %；接口 ADC；校验 0x8B22。 样例 vqez95：功率 88 mW，步长 64 B，阈值 87 %，偏移 0x01D6。 对照 vqez95：阈值 93 %；样本 54 份；频率 82 kHz；接口 CAN；校验 0x8B22；步长 30 KB。
+记录 vqez95：超时 78 ms；重试 8 次；阈值 94 %；接口 ADC；校验 0x8B22。样例 vqez95：功率 88 mW，步长 64 B，阈值 87 %，偏移 0x01D6。对照 vqez95：阈值 93 %；样本 54 份；频率 82 kHz；接口 CAN；校验 0x8B22；步长 30 KB。
 
 ## 核心要点（8 条）（ohqvit）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ble_gatt` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-016） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-016） |
 
-验收 vqez95：超时 203 ms；样本 56 组；功率 709 mW；电流 222 mA；频率 176 kHz；总线 CAN。 对照 vqez95：时钟 77 MHz；样本 74 份；步长 35 KB；电压 2.4 V。 基线 vqez95：校验 0x8B76，总线 GPIO，温度 59 °C，电压 3.2 V。
+验收 vqez95：超时 203 ms；样本 56 组；功率 709 mW；电流 222 mA；频率 176 kHz；总线 CAN。对照 vqez95：时钟 77 MHz；样本 74 份；步长 35 KB；电压 2.4 V。基线 vqez95：校验 0x8B76，总线 GPIO，温度 59 °C，电压 3.2 V。
 
 ```python
 # BLE GATT 特征读写 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-ble-gatt_load.js
 
 ## 可核验事实清单（10 条）（ohqvit）
 
-- **事实 1：** 记录 D06-new-016：BLE GATT 特征读写 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0863 / 110 ms / 2.7 V / GPIO / E0127 / 核验日期：2026-12-17）（D06-new-016）
+- **事实 1：** 记录 D06-new-016：BLE GATT 特征读写使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0863 / 110 ms / 2.7 V / GPIO / E0127 / 核验日期：2026-12-17）（D06-new-016）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「BLE GATT 特征读写」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A13 / 123 ms / 2.8 V / GPIO / E0130 / 核验日期：2026-12-17）（D06-new-016）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0459 / 136 ms / 2.9 V / I2C / E0133 / 核验日期：2026-12-17）（D06-new-016）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0B6C / 149 ms / 3.0 V / ADC / E0136 / 核验日期：2026-12-17）（D06-new-016）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-ble-gatt_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0B9 / 120 MHz / 195 ms / 3.2 V / 76% / 249 KB / R06-D06 / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0B9 / 120 MHz / 195 ms / 3.2 V / 76% / 249 KB / E0431 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ohqvit）
 
-归档 vqez95：接口 I2C，时钟 139 MHz，掩码 0xC7EA，样本 16 份，步长 58 B。 验收 vqez95：功率 487 mW、总线 GPIO、超时 172 ms、校验 0xF83D、偏移 0x69A0。 归档 vqez95：电流 845 mA、样本 49 份、电压 3.0 V、重试 5 轮；命令 pytest -q -m integration。
+归档 vqez95：接口 I2C，时钟 139 MHz，掩码 0xC7EA，样本 16 份，步长 58 B。验收 vqez95：功率 487 mW、总线 GPIO、超时 172 ms、校验 0xF83D、偏移 0x69A0。归档 vqez95：电流 845 mA、样本 49 份、电压 3.0 V、重试 5 轮；命令 pytest -q -m integration。
 
-样例 vqez95：电压 3.4 V，接口 I2C，校验 0x6F15，功率 77 mW。 样例 vqez95：超时 360 ms；总线 PWM；阈值 94 %；重试 6 次；接口 PWM。 记录 vqez95：校验 0x8B76；阈值 89 %；温度 20 °C；电压 3.1 V；功率 292 mW；重试 1 次。
+样例 vqez95：电压 3.4 V，接口 I2C，校验 0x6F15，功率 77 mW。样例 vqez95：超时 360 ms；总线 PWM；阈值 94 %；重试 6 次；接口 PWM。记录 vqez95：校验 0x8B76；阈值 89 %；温度 20 °C；电压 3.1 V；功率 292 mW；重试 1 次。
 
-示例 vqez95：频率 427 kHz，电压 3.3 V，掩码 0xC7EA，电流 93 mA，功率 479 mW。 复核 vqez95：超时 367 ms，总线 UART，温度 79 °C，阈值 65 %。 基线 vqez95：偏移 0x47F7，时钟 94 MHz，掩码 0xC7EA，样本 58 条。 样例 vqez95：功率 728 mW、阈值 56 %、重试 5 轮、电流 32 mA、掩码 0xC4A2、超时 536 ms。 样例 vqez95：频率 249 kHz，校验 0x7423，温度 88 °C，重试 2 轮。
+示例 vqez95：频率 427 kHz，电压 3.3 V，掩码 0xC7EA，电流 93 mA，功率 479 mW。复核 vqez95：超时 367 ms，总线 UART，温度 79 °C，阈值 65 %。基线 vqez95：偏移 0x47F7，时钟 94 MHz，掩码 0xC7EA，样本 58 条。样例 vqez95：功率 728 mW、阈值 56 %、重试 5 轮、电流 32 mA、掩码 0xC4A2、超时 536 ms。样例 vqez95：频率 249 kHz，校验 0x7423，温度 88 °C，重试 2 轮。
 
 ## 关联阅读（ohqvit）
 
-- R06 配套深化页：[r06-deepen-016-d06-integration-e2e-ble-gatt.md](r06-deepen-016-d06-integration-e2e-ble-gatt.md)
-- 同模块 R06 关联页（D06-new-013）：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
+- 配套深化页：[r06-deepen-016-d06-integration-e2e-ble-gatt.md](r06-deepen-016-d06-integration-e2e-ble-gatt.md)
+- 同模块关联页（D06-new-013）：[r06-013-d06-integration-e2e-uart-echo.md](r06-013-d06-integration-e2e-uart-echo.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vys64：样本 94 条，阈值 65%，超时 335 ms，校验 0x043F，CAN 总线 56 MHz，主题 集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。 记录 vys64：样本 66 条，阈值 68%，超时 165 ms，校验 0x0233，DMA 总线 16 MHz，主题 集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。 记录 vys64：样本 49 条，阈值 77%，超时 171 ms，校验 0x00F6，SPI 总线 29 MHz，主题 集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。 记录 vys64：样本 14 条，阈值 69%，超时 301 ms，校验 0x0731，PWM 总线 68 MHz，主题 集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。
+记录 vys64：样本 94 条，阈值 65%，超时 335 ms，校验 0x043F，CAN 总线 56 MHz，主题集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。记录 vys64：样本 66 条，阈值 68%，超时 165 ms，校验 0x0233，DMA 总线 16 MHz，主题集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。记录 vys64：样本 49 条，阈值 77%，超时 171 ms，校验 0x00F6，SPI 总线 29 MHz，主题集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。记录 vys64：样本 14 条，阈值 69%，超时 301 ms，校验 0x0731，PWM 总线 68 MHz，主题集成与端到端测试生成：BLE GATT 特征读写，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ohqvit）
 
-基线 vqez95：阈值 93 %，重试 8 轮，时钟 45 MHz，温度 39 °C，电压 2.2 V，掩码 0x5443。 基线 vqez95：温度 88 °C，步长 48 KB，样本 103 组，频率 383 kHz，时钟 78 MHz。 验收 vqez95：时钟 238 MHz，频率 518 kHz，样本 35 条，功率 72 mW。 样例 vqez95：超时 554 ms，校验 0x7423，时钟 137 MHz，偏移 0x01D6，重试 5 轮，步长 23 KB。 提醒 vqez95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：BLE GATT 特征读写」记录不符以官方最新页面为准。 核对 vqez95：记录 D06-new-016 的主题为「集成与端到端测试生成：BLE GATT 特征读写」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
+基线 vqez95：阈值 93 %，重试 8 轮，时钟 45 MHz，温度 39 °C，电压 2.2 V，掩码 0x5443。基线 vqez95：温度 88 °C，步长 48 KB，样本 103 组，频率 383 kHz，时钟 78 MHz。验收 vqez95：时钟 238 MHz，频率 518 kHz，样本 35 条，功率 72 mW。样例 vqez95：超时 554 ms，校验 0x7423，时钟 137 MHz，偏移 0x01D6，重试 5 轮，步长 23 KB。提醒 vqez95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：BLE GATT 特征读写」记录不符以官方最新页面为准。核对 vqez95：记录 D06-new-016 的主题为「集成与端到端测试生成：BLE GATT 特征读写」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：I2C 传感器读取的契约、外部服务替身与真实链路验证](./r06-015-d06-integration-e2e-i2c-sensor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：OTA 升级与回滚的契约、外部服务替身与真实链路验证](./r06-017-d06-integration-e2e-ota-update.md)

@@ -1,9 +1,8 @@
 ---
-title: "提示工程：嵌入式 HIL 测试 的任务书五件套"
-description: "嵌入式 HIL 测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "embedded-hil", "task-brief"]
+title: "提示工程：嵌入式 HIL 测试的任务书五件套"
+description: "嵌入式 HIL 测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：嵌入式 HIL 测试 的任务书五件套
+# 提示工程：嵌入式 HIL 测试的任务书五件套
 
-基线 cvoi08：重试 2 次；总线 CAN；偏移 0xFDBA；接口 UART；样本 109 条。 样例 cvoi08：时钟 17 MHz、温度 85 °C、样本 118 份、频率 756 kHz、电压 2.2 V；主题 嵌入式 HIL 测试 · 任务书五件套。 归档 cvoi08：校验 0x911F；时钟 203 MHz；功率 644 mW；接口 I2C。
+基线 cvoi08：重试 2 次；总线 CAN；偏移 0xFDBA；接口 UART；样本 109 条。样例 cvoi08：时钟 17 MHz、温度 85 °C、样本 118 份、频率 756 kHz、电压 2.2 V；主题嵌入式 HIL 测试 · 任务书五件套。归档 cvoi08：校验 0x911F；时钟 203 MHz；功率 644 mW；接口 I2C。
 
 ## 适用范围与核验口径（upsehq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 cvoi08：电流 697 mA；频率 721 kHz；总线 I2C；样本 69 条。 口径 cvoi08：偏移 0x5711、重试 5 次、温度 67 °C、频率 437 kHz、掩码 0x7717、阈值 90 %。 口径 cvoi08：阈值 90 %，掩码 0x7040，校验 0x88B3，接口 UART，时钟 133 MHz。
+配置 cvoi08：电流 697 mA；频率 721 kHz；总线 I2C；样本 69 条。口径 cvoi08：偏移 0x5711、重试 5 次、温度 67 °C、频率 437 kHz、掩码 0x7717、阈值 90 %。口径 cvoi08：阈值 90 %，掩码 0x7040，校验 0x88B3，接口 UART，时钟 133 MHz。
 
 ## 核心要点（8 条）（upsehq）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-016） |
 | `promptfoo eval -c eval_embedded-hil-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-016） |
 
-配置 cvoi08：总线 CAN，校验 0x12B9，温度 31 °C，阈值 78 %。 示例 cvoi08：校验 0x911F，功率 668 mW，超时 544 ms，样本 90 份，步长 2 B。 验收 cvoi08：时钟 166 MHz、电压 2.8 V、总线 GPIO、频率 468 kHz。
+配置 cvoi08：总线 CAN，校验 0x12B9，温度 31 °C，阈值 78 %。示例 cvoi08：校验 0x911F，功率 668 mW，超时 544 ms，样本 90 份，步长 2 B。验收 cvoi08：时钟 166 MHz、电压 2.8 V、总线 GPIO、频率 468 kHz。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · 任务书五件套（D02-new-016）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050B9 / 56 MHz / 195 ms / 3.2 V / 70% / 249 KB / R06-D02 / E01090 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050B9 / 56 MHz / 195 ms / 3.2 V / 70% / 249 KB / E01090 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（upsehq）
 
-归档 cvoi08：时钟 140 MHz、阈值 80 %、超时 571 ms、频率 476 kHz。 验收 cvoi08：时钟 136 MHz；温度 59 °C；总线 PWM；校验 0x5E3E；电流 250 mA；掩码 0x55B5。 归档 cvoi08：步长 49 B；电压 2.4 V；功率 518 mW；阈值 60 %；样本 26 份；命令 promptfoo eval -c promptfooconfig.yaml。
+归档 cvoi08：时钟 140 MHz、阈值 80 %、超时 571 ms、频率 476 kHz。验收 cvoi08：时钟 136 MHz；温度 59 °C；总线 PWM；校验 0x5E3E；电流 250 mA；掩码 0x55B5。归档 cvoi08：步长 49 B；电压 2.4 V；功率 518 mW；阈值 60 %；样本 26 份；命令 promptfoo eval -c promptfooconfig.yaml。
 
-核对 cvoi08：超时 300 ms；掩码 0x7040；电压 3.0 V；重试 3 次；频率 763 kHz；电流 184 mA。 记录 cvoi08：温度 78 °C；重试 7 轮；功率 267 mW；样本 62 组；电流 460 mA；总线 SPI。 验收 cvoi08：校验 0x911F；步长 60 KB；重试 5 次；样本 54 份；总线 GPIO；功率 720 mW。
+核对 cvoi08：超时 300 ms；掩码 0x7040；电压 3.0 V；重试 3 次；频率 763 kHz；电流 184 mA。记录 cvoi08：温度 78 °C；重试 7 轮；功率 267 mW；样本 62 组；电流 460 mA；总线 SPI。验收 cvoi08：校验 0x911F；步长 60 KB；重试 5 次；样本 54 份；总线 GPIO；功率 720 mW。
 
-验收 cvoi08：偏移 0x5711；时钟 21 MHz；总线 UART；功率 838 mW。 复核 cvoi08：超时 189 ms；重试 4 轮；频率 573 kHz；阈值 90 %；样本 56 条。 记录 cvoi08：步长 61 B，温度 67 °C，掩码 0xB869，接口 ADC，阈值 79 %，电压 2.6 V。 核对 cvoi08：电压 3.4 V、偏移 0x6A77、校验 0x88B3、步长 29 B、阈值 77 %、温度 45 °C。 复核 cvoi08：总线 DMA，步长 31 KB，阈值 75 %，重试 5 次，掩码 0x7717。
+验收 cvoi08：偏移 0x5711；时钟 21 MHz；总线 UART；功率 838 mW。复核 cvoi08：超时 189 ms；重试 4 轮；频率 573 kHz；阈值 90 %；样本 56 条。记录 cvoi08：步长 61 B，温度 67 °C，掩码 0xB869，接口 ADC，阈值 79 %，电压 2.6 V。核对 cvoi08：电压 3.4 V、偏移 0x6A77、校验 0x88B3、步长 29 B、阈值 77 %、温度 45 °C。复核 cvoi08：总线 DMA，步长 31 KB，阈值 75 %，重试 5 次，掩码 0x7717。
 
 ## 关联阅读（upsehq）
 
-- R06 配套深化页：[r06-deepen-016-embedded-hil-task-brief.md](r06-deepen-016-embedded-hil-task-brief.md)
-- 同模块 R06 关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
+- 配套深化页：[r06-deepen-016-embedded-hil-task-brief.md](r06-deepen-016-embedded-hil-task-brief.md)
+- 同模块关联页（D02-new-018）：[r06-018-embedded-hil-few-shot.md](r06-018-embedded-hil-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（upsehq）
 
-验收 cvoi08：阈值 74 %、接口 UART、偏移 0xFDBA、重试 6 次、超时 525 ms。 配置 cvoi08：重试 4 次，步长 26 KB，阈值 67 %，样本 21 组，频率 733 kHz。 配置 cvoi08：频率 100 kHz，掩码 0x7040，阈值 71 %，偏移 0x8CB2。 基线 cvoi08：校验 0x911F，掩码 0x7040，功率 82 mW，电压 1.9 V。 提醒 cvoi08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 cvoi08：记录 D02-new-016 的主题为「嵌入式 HIL 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 cvoi08：阈值 74 %、接口 UART、偏移 0xFDBA、重试 6 次、超时 525 ms。配置 cvoi08：重试 4 次，步长 26 KB，阈值 67 %，样本 21 组，频率 733 kHz。配置 cvoi08：频率 100 kHz，掩码 0x7040，阈值 71 %，偏移 0x8CB2。基线 cvoi08：校验 0x911F，掩码 0x7040，功率 82 mW，电压 1.9 V。提醒 cvoi08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · 任务书五件套」记录不符以官方最新页面为准。核对 cvoi08：记录 D02-new-016 的主题为「嵌入式 HIL 测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的注入隔离与验收](./r06-015-property-mutation-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的上下文预算与分层](./r06-017-embedded-hil-context-budget.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Ollama 的重构迁移任务、沙箱与批量门禁"
-description: "Ollama 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "ollama"]
+title: " 代理实战：Ollama 的重构迁移任务、沙箱与批量门禁"
+description: "Ollama 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "ollama"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Ollama 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Ollama 的重构迁移任务、沙箱与批量门禁
 
-核对 D04-N025 hybb15 的 权限范围 结论：覆盖率 61 %，同时误差 158 %，电压 13.5 V；温度 74 °C。 按 D04-N025 hybb15 口径，批量重构 给出 种子 81973，电压 30.2 V，行号 640 L / 漏报率 5 %。 溯源 hybb15 对 配置默认值 设置阈值并记录 电流 1021 mA；样本 600 批，芯片 STM32G4 170 MHz，温度 18 °C；并地址 0x4005FEF8，频率 44 Hz，同时误差 102 ppm。
+核对 D04-N025 hybb15 的权限范围结论：覆盖率 61 %，同时误差 158 %，电压 13.5 V；温度 74 °C。按 D04-N025 hybb15 口径，批量重构给出种子 81973，电压 30.2 V，行号 640 L / 漏报率 5 %。溯源 hybb15 对配置默认值设置阈值并记录电流 1021 mA；样本 600 批，芯片 STM32G4 170 MHz，温度 18 °C；并地址 0x4005FEF8，频率 44 Hz，同时误差 102 ppm。
 
 ## 适用范围与核验口径（hybb15）
 
@@ -30,14 +29,14 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-盘点 hybb15 把 非交互批量 映射为 依赖版本，并核对 漏报率 1 %，总线 ADC，且端口 /dev/ttyUSB1；另重试 9 次、行号 631 L；并并发 11 线程，线程 YUYV。 配置 hybb15 在依赖版本审查中记录 并发 15 通道；总线 SPI，且行号 624 L、漏报率 4 % / 芯片 STM32G4 170 MHz。 抽检 hybb15 检查时采样 阈值 64 %；电压 18.5 V；另温度 82 °C；校验 0x3D86 | 误差 95 %，关联项 帧缓冲对齐。
+盘点 hybb15 把非交互批量映射为依赖版本，并核对漏报率 1 %，总线 ADC，且端口 /dev/ttyUSB1；另重试 9 次、行号 631 L；并并发 11 线程，线程 YUYV。配置 hybb15 在依赖版本审查中记录并发 15 通道；总线 SPI，且行号 624 L、漏报率 4 % / 芯片 STM32G4 170 MHz。抽检 hybb15 检查时采样阈值 64 %；电压 18.5 V；另温度 82 °C；校验 0x3D86 | 误差 95 %，关联项帧缓冲对齐。
 
 ## 核心要点（8 条）（hybb15）
 
-1. 【Ollama】Ollama 的官方形态为 本地推理，命令行入口为 ollama，核验日期 2026-12-17（I2C / 22 ms / 0x080A / E0112 / 核验日期：2026-12-17）（D04-N025）
+1. 【Ollama】Ollama 的官方形态为本地推理，命令行入口为 ollama，核验日期 2026-12-17（I2C / 22 ms / 0x080A / E0112 / 核验日期：2026-12-17）（D04-N025）
 2. 非交互重构审查需限制轮数与超时：`ollama --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 139`，输出只写入 reports/ 目录（DMA / 29 ms / 0x0F11 / E0117 / 核验日期：2026-12-17）（D04-N025）
 3. 配置文件位置为 Modelfile，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 36 ms / 0x01F8 / E0122 / 核验日期：2026-12-17）（D04-N025）
-4. 工具接入点为 可配合代理的本地端点；MCP 或扩展配置设置为只读并限制参数范围（USB / 43 ms / 0x0770 / E0127 / 核验日期：2026-12-17）（D04-N025）
+4. 工具接入点为可配合代理的本地端点；MCP 或扩展配置设置为只读并限制参数范围（USB / 43 ms / 0x0770 / E0127 / 核验日期：2026-12-17）（D04-N025）
 5. 门禁能力为 ollama serve 本地 API；对外部命令与写入操作保留审批与审计事件（ADC / 50 ms / 0x0754 / E0132 / 核验日期：2026-12-17）（D04-N025）
 6. 许可口径为 MIT（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CSI / 57 ms / 0x05B4 / E0137 / 核验日期：2026-12-17）（D04-N025）
 7. 重构任务上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（SDIO / 64 ms / 0x04E7 / E0142 / 核验日期：2026-12-17）（D04-N025）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/ollama.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N025） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N025） |
 
-审查 hybb15 记录 测试断言 结果：用例 74 条，同时地址 0x50005664；阈值 62 %；端口 /dev/ttyUSB0，帧率 52 fps，重试 3 次。 核对 D04-N025 hybb15 的 输入边界 结论：线程 YUYV | 耗时 676 ms / 频率分频 78，同时电流 12 mA；校验 0x2B92。 在依赖版本步骤中，抽检 hybb15 先固定 采样率 176 kHz；并误报率 10 %；误差 34 %；并用例 48 个；队列 36 项 再登记 diff 输出。
+审查 hybb15 记录测试断言结果：用例 74 条，同时地址 0x50005664；阈值 62 %；端口 /dev/ttyUSB0，帧率 52 fps，重试 3 次。核对 D04-N025 hybb15 的输入边界结论：线程 YUYV | 耗时 676 ms / 频率分频 78，同时电流 12 mA；校验 0x2B92。在依赖版本步骤中，抽检 hybb15 先固定采样率 176 kHz；并误报率 10 %；误差 34 %；并用例 48 个；队列 36 项再登记 diff 输出。
 
 ```markdown
 # Ollama 规则文件（D04-N025）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（hybb15）
 
 - **事实 1：** 工具名称：Ollama；形态：本地推理；CLI 入口：ollama；核验日期 2026-12-17（0x0772 / 0x40003AD8 / 149 ms / 3.0 V / DMA / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 152 MHz / 22 mA / 164 mW / 17 ppm / 59 °C / 15 bit / 152 byte / 56 Hz / 34 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
-- **事实 2：** 非交互命令示例：ollama --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 139，超时口径 139 秒，最大轮数 7（0x003F / 0x40003060 / 162 ms / 3.1 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 153 MHz / 25 mA / 171 mW / 18 ppm / 64 °C / 16 bit / 153 byte / 57 Hz / 37 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
+- **事实 2：** 非交互命令示例：ollama --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 139，超时口径 139 秒，最大轮数 7（0x003F / 0x40003060 / 162 ms / 3.1 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 153 MHz / 25 mA / 171 mW / 18 ppm / 64 °C / 16 bit / 153 byte / 57 Hz / 37 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
 - **事实 3：** 配置文件：Modelfile；权限拒绝项包含 .env、rm 与 curl（0x016A / 0x4003580C / 175 ms / 3.2 V / DSI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 154 MHz / 28 mA / 178 mW / 19 ppm / 69 °C / 17 bit / 154 byte / 58 Hz / 40 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
 - **事实 4：** MCP/扩展接入：可配合代理的本地端点；只读模式优先，输入参数由 JSON Schema 校验（0x0131 / 0x4002AF18 / 188 ms / 3.3 V / I2C / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 155 MHz / 31 mA / 185 mW / 20 ppm / 74 °C / 18 bit / 155 byte / 59 Hz / 43 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
 - **事实 5：** 审查门禁：ollama serve 本地 API；JUnit 报告写入 reports/ollama.xml（0x0D99 / 0x40005EE8 / 201 ms / 3.4 V / I2S / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 156 MHz / 34 mA / 192 mW / 21 ppm / 79 °C / 19 bit / 156 byte / 60 Hz / 46 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N025）
@@ -147,32 +146,31 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40008043 / 80 MHz / 77 ms / 3.1 V / 74% / 131 KB / 48 kHz / 16 bit / R08-D04 / E0989 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40008043 / 80 MHz / 77 ms / 3.1 V / 74% / 131 KB / 48 kHz / 16 bit / E0989 / 82 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hybb15）
 
-复算 hybb15 对照 资源释放路径 与 权限沙箱，固化 校验 0xA3C2；误报率 12 % | 样本 331 条，同时电压 34.2 V，同时缓冲 430 KB；用例 81 条；另线程 RGB565。 口径 hybb15 提示：「Ollama 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N025）。 落地 hybb15 对 权限审计 设置阈值并记录 种子 87087；阈值 92 %；队列 42 项，电压 9.8 V，且行号 982 L，同时用例 54 条；掩码 0x69D2。
+复算 hybb15 对照资源释放路径与权限沙箱，固化校验 0xA3C2；误报率 12 % | 样本 331 条，同时电压 34.2 V，同时缓冲 430 KB；用例 81 条；另线程 RGB565。口径 hybb15 提示：「Ollama 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N025）。落地 hybb15 对权限审计设置阈值并记录种子 87087；阈值 92 %；队列 42 项，电压 9.8 V，且行号 982 L，同时用例 54 条；掩码 0x69D2。
 
-核对 D04-N025 hybb15 的 帧缓冲对齐 结论：偏移 0x0CED / 重试 2 次；并阈值 64 %；漏报率 8 %；另并发 15 线程 | 耗时 343 ms，温度 56 °C。 演练 hybb15 将 并发共享状态、超时上限 与 帧率 119 fps / 端口 :3000、偏移 0x07DF / 采样率 190 Hz；频率 1 kHz / 步长 1363 byte，误报率 2 % 并列比对。 配置 hybb15 将 权限审计、审计事件 与 阈值 52 %；频率 220 kHz；总线 UART，同时电流 724 mA 并列比对。
+核对 D04-N025 hybb15 的帧缓冲对齐结论：偏移 0x0CED / 重试 2 次；并阈值 64 %；漏报率 8 %；另并发 15 线程 | 耗时 343 ms，温度 56 °C。演练 hybb15 将并发共享状态、超时上限与帧率 119 fps / 端口 :3000、偏移 0x07DF / 采样率 190 Hz；频率 1 kHz / 步长 1363 byte，误报率 2 % 并列比对。配置 hybb15 将权限审计、审计事件与阈值 52 %；频率 220 kHz；总线 UART，同时电流 724 mA 并列比对。
 
-采样 hybb15 围绕 回滚步骤 与 只读模式 核对：误差 83 ppm / 校验 0x1F2B；用例 87 条，同时采样率 10 Hz / 偏移 0x0A2F。 盘点 hybb15 将 测试断言、审计事件 与 总线 I2S；另并发 28 通道，同时误报率 1 %，同时阈值 68 %；频率 162 Hz | 依赖 5 项 并列比对。
+采样 hybb15 围绕回滚步骤与只读模式核对：误差 83 ppm / 校验 0x1F2B；用例 87 条，同时采样率 10 Hz / 偏移 0x0A2F。盘点 hybb15 将测试断言、审计事件与总线 I2S；另并发 28 通道，同时误报率 1 %，同时阈值 68 %；频率 162 Hz | 依赖 5 项并列比对。
 
-- 本页记录 D04-N025 的 编辑器与 CLI 代理实战 工具事实卡，工具 Ollama 属于 本地推理 形态，CLI 入口为 ollama，样本 79 条（D04-N025 / 样本 32 / 阈值 67% / 核验日期：2026-12-17）。
+- 本页记录 D04-N025 的编辑器与 CLI 代理实战工具事实卡，工具 Ollama 属于本地推理形态，CLI 入口为 ollama，样本 79 条（D04-N025 / 样本 32 / 阈值 67% / 核验日期：2026-12-17）。
 - 执行时使用 `ollama --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 139` 做只读重构审查，并在配置 Modelfile 中限制读写与网络权限（D04-N025 / 样本 49 / 阈值 74% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 79 条、阈值 86%（D04-N025 / 样本 66 / 阈值 81% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N025 / 样本 83 / 阈值 88% / 核验日期：2026-12-17）。
 
 ## 关联阅读（hybb15）
 
-- R08 原位补强原页：[r02-003-codex-config-sandbox.md](r02-003-codex-config-sandbox.md)
-- 同模块 R08 关联页（D04-N009）：[r08-009-kilo-code.md](r08-009-kilo-code.md)
+- 同模块关联页（D04-N009）：[r08-009-kilo-code.md](r08-009-kilo-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hybb15）
@@ -182,3 +180,7 @@ assert event["network"] is False and event["read_only"] is True
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Kiro 的重构迁移任务、沙箱与批量门禁](./r08-024-kiro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Claude Code——成本口径与验收证据](./r08-deepen-001-claude.md)

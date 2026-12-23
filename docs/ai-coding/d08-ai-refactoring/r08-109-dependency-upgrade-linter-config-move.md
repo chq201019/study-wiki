@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：依赖与工具链升级·静态检查规则迁移"
-description: "依赖与工具链升级：静态检查规则迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "dependency-upgrade", "linter-config-move"]
+title: " 重构迁移：依赖与工具链升级·静态检查规则迁移"
+description: "依赖与工具链升级：静态检查规则迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "linter-config-move"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "依赖与工具链升级"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：依赖与工具链升级·静态检查规则迁移
+# 重构迁移：依赖与工具链升级·静态检查规则迁移
 
-对照 tarn46 把 依赖地图 映射为 版本核验，并核对 漏报率 4 %，同时校验 0xF5A2；并芯片 RP2040 133 MHz，同时线程 PCM。 溯源 tarn46 检查时采样 依赖 12 个；另样本 725 组，版本 v2.0.0；温度 82 °C，关联项 输入边界。 以 D08-N109 tarn46 为基线，调用图 需满足 覆盖率 65 %，电流 142 mA，步长 2908 KB；并行号 584 L / 校验 0x48F2。
+对照 tarn46 把依赖地图映射为版本核验，并核对漏报率 4 %，同时校验 0xF5A2；并芯片 RP2040 133 MHz，同时线程 PCM。溯源 tarn46 检查时采样依赖 12 个；另样本 725 组，版本 v2.0.0；温度 82 °C，关联项输入边界。以 D08-N109 tarn46 为基线，调用图需满足覆盖率 65 %，电流 142 mA，步长 2908 KB；并行号 584 L / 校验 0x48F2。
 
 ## 适用范围与核验口径（tarn46）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 tarn46 检查时采样 线程 RGB565，且队列 57 项；掩码 0xC167，同时步长 1651 B；重试 1 轮；版本 v7.0.1，且误差 153 ppm，关联项 证据归档。 归档 tarn46 在配置默认值审查中记录 掩码 0x8BB2；另误差 162 ppm / 温度 33 °C，同时种子 29571。 演练 tarn46 把 特性开关 映射为 权限审计，并核对 端口 :8080 / 功率 1235 mW / 线程 YUYV、步长 2631 KB | 种子 87819 | 地址 0x50007B70，版本 v1.1.2。
+核对 tarn46 检查时采样线程 RGB565，且队列 57 项；掩码 0xC167，同时步长 1651 B；重试 1 轮；版本 v7.0.1，且误差 153 ppm，关联项证据归档。归档 tarn46 在配置默认值审查中记录掩码 0x8BB2；另误差 162 ppm / 温度 33 °C，同时种子 29571。演练 tarn46 把特性开关映射为权限审计，并核对端口 :8080 / 功率 1235 mW / 线程 YUYV、步长 2631 KB | 种子 87819 | 地址 0x50007B70，版本 v1.1.2。
 
 ## 核心要点（8 条）（tarn46）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N109） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N109） |
 
-证据 tarn46 说明：涉及「依赖与工具链升级：静态检查规则迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N109）。 以 D08-N109 tarn46 为基线，分步提交 需满足 样本 255 批 / 依赖 37 个；并发 27 任务 / 帧率 67 fps | 温度 74 °C。 演练 tarn46 对照 版本核验 与 分步提交，固化 用例 58 条，且漏报率 1 %、功率 809 mW / 校验 0x4BCD。
+证据 tarn46 说明：涉及「依赖与工具链升级：静态检查规则迁移」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N109）。以 D08-N109 tarn46 为基线，分步提交需满足样本 255 批 / 依赖 37 个；并发 27 任务 / 帧率 67 fps | 温度 74 °C。演练 tarn46 对照版本核验与分步提交，固化用例 58 条，且漏报率 1 %、功率 809 mW / 校验 0x4BCD。
 
 ```diff
 @@ package-lock diff @@
@@ -70,12 +69,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-N109 | 主题 静态检查规则迁移 | 批次 依赖与工具链升级 | 样本 56 | 阈值 64%
+#  重构迁移：D08-N109 | 主题 静态检查规则迁移 | 批次 依赖与工具链升级 | 样本 56 | 阈值 64%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：静态检查规则迁移（D08-N109）
+#  测试保护网与双轨验证：静态检查规则迁移（D08-N109）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-linter-config-move_baseline.txt
 pytest -q -k linter_config_move_56 --junitxml=reports/dependency-upgrade-linter-config-move_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N109"
 ```
 
 ```yaml
-# R08 回滚方案：静态检查规则迁移（D08-N109）
+#  回滚方案：静态检查规则迁移（D08-N109）
 rollback:
   flag: "feature_flag_linter_config_move"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（tarn46）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 静态检查规则迁移；页面类型 新写；核验日期 2026-12-17（0x00FE / 0x4001D674 / 184 ms / 1.8 V / DMA / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 187 MHz / 82 mA / 199 mW / 77 ppm / 94 °C / 15 bit / 187 byte / 236 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N109）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 静态检查规则迁移；页面类型新写；核验日期 2026-12-17（0x00FE / 0x4001D674 / 184 ms / 1.8 V / DMA / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 187 MHz / 82 mA / 199 mW / 77 ppm / 94 °C / 15 bit / 187 byte / 236 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N109）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 56 条，记录 reports/dependency-upgrade-linter-config-move_before.xml（0x0B3D / 0x40009F48 / 197 ms / 1.9 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 188 MHz / 85 mA / 206 mW / 78 ppm / 99 °C / 16 bit / 188 byte / 237 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N109）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0088 / 0x4001D3BC / 210 ms / 2.0 V / CAN / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 189 MHz / 88 mA / 213 mW / 79 ppm / 104 °C / 17 bit / 189 byte / 238 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N109）
 - **事实 4：** 双轨验证：比对 80 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0ED7 / 0x40038580 / 223 ms / 2.1 V / USB / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 190 MHz / 91 mA / 220 mW / 80 ppm / 14 °C / 18 bit / 190 byte / 239 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N109）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40005072 / 56 MHz / 124 ms / 3.2 V / 61% / 178 KB / 48 kHz / 16 bit / R08-D08 / E0941 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40005072 / 56 MHz / 124 ms / 3.2 V / 61% / 178 KB / 48 kHz / 16 bit / E0941 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tarn46）
 
-跟踪 tarn46 锁定 掩码 0x55FA；地址 0x20004010、超时 1178 ms；漏报率 4 %，种子 75564 并回写 权限范围。 演练 tarn46 把 分步提交 映射为 权限范围，并核对 分辨率 x320，功率 759 mW / 深度 11 层，总线 I2S，同时偏移 0x0FB1 / 步长 1164 B。 对照 tarn46 对照 权限审计 与 双轨验证，固化 队列 57 条，步长 509 byte，地址 0x0801DBA0；线程 RGB565；另频率分频 201。
+跟踪 tarn46 锁定掩码 0x55FA；地址 0x20004010、超时 1178 ms；漏报率 4 %，种子 75564 并回写权限范围。演练 tarn46 把分步提交映射为权限范围，并核对分辨率 x320，功率 759 mW / 深度 11 层，总线 I2S，同时偏移 0x0FB1 / 步长 1164 B。对照 tarn46 对照权限审计与双轨验证，固化队列 57 条，步长 509 byte，地址 0x0801DBA0；线程 RGB565；另频率分频 201。
 
-配置 tarn46 对 版本核验 设置阈值并记录 帧率 63 fps | 并发 8 任务 / 样本 162 条，版本 v7.0.1 | 阈值 50 %。 固化 tarn46 对照 输出格式 与 回滚演练，固化 依赖 19 个，且种子 51390；队列 60 条，校验 0xA7A8；另频率 20 Hz。 演练 tarn46 锁定 误差 63 ppm、步长 94 B；并依赖 1 项；并队列 54 条；电流 309 mA；另掩码 0xC006 并回写 版本核验。
+配置 tarn46 对版本核验设置阈值并记录帧率 63 fps | 并发 8 任务 / 样本 162 条，版本 v7.0.1 | 阈值 50 %。固化 tarn46 对照输出格式与回滚演练，固化依赖 19 个，且种子 51390；队列 60 条，校验 0xA7A8；另频率 20 Hz。演练 tarn46 锁定误差 63 ppm、步长 94 B；并依赖 1 项；并队列 54 条；电流 309 mA；另掩码 0xC006 并回写版本核验。
 
-归档 tarn46 复跑 性能基线 检查，输出 电流 579 mA；频率 5 kHz，依赖 30 个，同时耗时 98 ms。 拆解 tarn46 对 依赖版本 设置阈值并记录 端口 /dev/ttyUSB0，步长 3510 byte、频率分频 214，同时深度 11 层，功率 526 mW；线程 MJPEG | 依赖 19 个。
+归档 tarn46 复跑性能基线检查，输出电流 579 mA；频率 5 kHz，依赖 30 个，同时耗时 98 ms。拆解 tarn46 对依赖版本设置阈值并记录端口 /dev/ttyUSB0，步长 3510 byte、频率分频 214，同时深度 11 层，功率 526 mW；线程 MJPEG | 依赖 19 个。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「静态检查规则迁移 / 依赖与工具链升级」，记录号 D08-N109，样本 56 条（D08-N109 / 样本 92 / 阈值 58% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k linter_config_move_56 --junitxml=reports/dependency-upgrade-linter-config-move.xml`（D08-N109 / 样本 109 / 阈值 65% / 核验日期：2026-12-17）。
@@ -202,8 +201,7 @@ rollback:
 
 ## 关联阅读（tarn46）
 
-- R08 原位补强原页：[r01-001-refactor-migration-overview.md](r01-001-refactor-migration-overview.md)
-- 同模块 R08 关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
+- 同模块关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tarn46）
@@ -213,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：依赖与工具链升级·废弃库替换与功能对照](./r08-108-dependency-upgrade-deprecated-library.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：依赖与工具链升级·运行时版本升级与兼容测试](./r08-110-dependency-upgrade-runtime-version.md)

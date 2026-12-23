@@ -1,12 +1,10 @@
 ---
 title: "深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱"
-description: "抓包/串口命令审批与沙箱：围绕「GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例」补充 串口 AT 模组与 UART 日志排错 失败回退、跨工具同任务差异与团队策略审计（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "深化", "r05-独立深化", "工具事实卡", "at-uart", "topic/uart"]
+description: "抓包/串口命令审批与沙箱：围绕「GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例」补充串口 AT 模组与 UART 日志排错失败回退、跨工具同任务差异与团队策略审计（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d04-editor-cli-agents/r05-005-tool-05-team-cost-exit.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF UART 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱
+# GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱
 
-「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「GitHub Copilot（串口 AT 模组与 UART 日志排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-005）。 本页按 抓包/串口命令审批与沙箱 组织：验收命令为 `VS Code 中 Ctrl+Alt+I 打开 Chat`，通过标准为「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。
+「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「GitHub Copilot（串口 AT 模组与 UART 日志排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-deepen-005）。本页按抓包/串口命令审批与沙箱组织：验收命令为 `VS Code 中 Ctrl+Alt+I 打开 Chat`，通过标准为「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。
 
 ## 对象、参数与验收锚点：深化：GitHub Copilot…（D04-deepen-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | GitHub Copilot（串口 AT 模组与 UART 日志排错 场景） · 记录 D04-deepen-005 |
-| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例」补充 串口 AT 模组与 UART 日志排错 失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-005 |
+| 页面对象 | GitHub Copilot（串口 AT 模组与 UART 日志排错场景） · 记录 D04-deepen-005 |
+| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例」补充串口 AT 模组与 UART 日志排错失败回退、跨工具同任务差异与团队策略审计 · 记录 D04-deepen-005 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D04-deepen-005 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D04-deepen-005 |
 | 主验证命令 | `VS Code 中 Ctrl+Alt+I 打开 Chat` · 记录 D04-deepen-005 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：VS Code、Visual Studio、JetBrains、Neovim、Xcode、GitHub Web；模型含 OpenAI、Anthropic、Google 等可选系列…（D04-deepen-005）
 - **事实 7：** 命令示例：`VS Code 中 Ctrl+Alt+I 打开 Chat；Ctrl+I 内联 Chat；Copilot CLI 使用 gh copilot suggest/explain；配置存于…`（D04-deepen-005）
 - **事实 8：** 权限与沙箱：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat 的终端命令需用户确认。（D04-deepen-005）
-- **事实 9：** 补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度 抓包/串口命令审批与沙箱，场景 串口 AT 模组与 UART 日志排错（D04-deepen-005）
+- **事实 9：** 补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度抓包/串口命令审批与沙箱，场景串口 AT 模组与 UART 日志排错（D04-deepen-005）
 - **事实 10：** 官方来源：GitHub Copilot 文档 https://docs.github.com/en/copilot；核验日期 2026-12-16（D04-deepen-005）
 
 ## 适用场景与风险边界：深化：GitHub Copilot…（D04-deepen-005）
 
-本页 D04-deepen-005 处理「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」，对象锁定为 GitHub Copilot（串口 AT 模组与 UART 日志排错 场景），方法以 抓包/串口命令审批与沙箱 为主线，先固定 种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。（记录 S4534-2756/1） 操作时先读 GitHub Copilot 文档 的版本与章节，再对照本地 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S4534-2756/2）
+本页 D04-deepen-005 处理「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」，对象锁定为 GitHub Copilot（串口 AT 模组与 UART 日志排错场景），方法以抓包/串口命令审批与沙箱为主线，先固定种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。（记录 S4534-2756/1） 操作时先读 GitHub Copilot 文档的版本与章节，再对照本地 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出；若结果不符，回到 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 检查配置差异。（记录 S4534-2756/2）
 
-工作底稿里应保留这一条：补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度 抓包/串口命令审批与沙箱，场景 串口 AT 模组与 UART 日志排错（D04-deepen-005）（D04-deepen-005 / S4534-2756）。 检查 D04-deepen-005 时不要漏掉：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节；把它对应到编号 S4534-2756 的命令输出。 对 D04-deepen-005 的验收而言，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；核对通过后登记 S4534-2756。
+工作底稿里应保留这一条：补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度抓包/串口命令审批与沙箱，场景串口 AT 模组与 UART 日志排错（D04-deepen-005）（D04-deepen-005 / S4534-2756）。检查 D04-deepen-005 时不要漏掉：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节；把它对应到编号 S4534-2756 的命令输出。对 D04-deepen-005 的验收而言，UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入；核对通过后登记 S4534-2756。
 
-从 串口 AT 模组与 UART 日志排错 的观测点出发，USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量；D04-deepen-005 的复跑结果记入 S4534-2756。 另一条可核验信息：典型故障现象：AT+CWJAP 返回 ERROR；它决定 串口 AT 模组与 UART 日志排错 的排错顺序与回退点（D04-deepen-005 / S4534-2756）（补充：见「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」）。 本页 D04-deepen-005 的种子算例（S4534-2756）：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（USD 0.000597）。
+从串口 AT 模组与 UART 日志排错的观测点出发，USB-UART 转换器 + 逻辑分析仪/示波器看 TX/RX 波形 + 串口终端 miniterm/picocom + tcpdump 抓模组出口流量；D04-deepen-005 的复跑结果记入 S4534-2756。另一条可核验信息：典型故障现象：AT+CWJAP 返回 ERROR；它决定串口 AT 模组与 UART 日志排错的排错顺序与回退点（D04-deepen-005 / S4534-2756）（补充：见「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」）。本页 D04-deepen-005 的种子算例（S4534-2756）：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（USD 0.000597）。
 
 执行顺序采用单变量：先记录基线 `VS Code 中 Ctrl+Alt+I 打开 Chat`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」）。（记录 S4534-2756/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D04-deepen-005 记录不得只留结论。（记录 S4534-2756/4）
 
-对 D04-deepen-005 的验收而言，日志样例：AT+CWMODE=1 OK；核对通过后登记 S4534-2756。 在执行记录中补充：日志样例：AT+CIPSEND=5 OK > hello SEND OK，并由 D04-deepen-005 的验收清单核对（S4534-2756）。 记录 D04-deepen-005 的关键前提：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…；对应 S4534-2756 的证据文件。 本页 S4534-2756 复算样例：0x44D6（CRC16）、102 B 载荷、-64 dBm、16 s、654/334 token、USD 0.000597，记录于 D04-deepen-005。
+对 D04-deepen-005 的验收而言，日志样例：AT+CWMODE=1 OK；核对通过后登记 S4534-2756。在执行记录中补充：日志样例：AT+CIPSEND=5 OK > hello SEND OK，并由 D04-deepen-005 的验收清单核对（S4534-2756）。记录 D04-deepen-005 的关键前提：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…；对应 S4534-2756 的证据文件。本页 S4534-2756 复算样例：0x44D6（CRC16）、102 B 载荷、-64 dBm、16 s、654/334 token、USD 0.000597，记录于 D04-deepen-005。
 
-「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」（D04-deepen-005）不假设读者记住手册细节，先把 GitHub Copilot（串口 AT 模组与 UART 日志排错 场景） 的寄存器/协议字段与 抓包/串口命令审批与沙箱 的观测点放到同一证据目录。（记录 S4534-2756/5） 本页 S4534-2756 复算样例：0x44D6（CRC16）、102 B 载荷、-64 dBm、16 s、654/334 token、USD 0.000597，记录于 D04-deepen-005。 本页算例/预算口径：种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S4534-2756/6）
+「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」（D04-deepen-005）不假设读者记住手册细节，先把 GitHub Copilot（串口 AT 模组与 UART 日志排错场景） 的寄存器/协议字段与抓包/串口命令审批与沙箱的观测点放到同一证据目录。（记录 S4534-2756/5） 本页 S4534-2756 复算样例：0x44D6（CRC16）、102 B 载荷、-64 dBm、16 s、654/334 token、USD 0.000597，记录于 D04-deepen-005。本页算例/预算口径：种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S4534-2756/6）
 
-将 把工具默认权限当最小授权，未审查外发与记录 列为 D04-deepen-005 的必填证据（编号 S4534-2756）。 针对 抓包/串口命令审批与沙箱 的落地：规则文件/配置与当前版本字段一致；把 D04-deepen-005 的判定结果写入 S4534-2756。 检查 D04-deepen-005 时不要漏掉：抓包/日志输出脱敏且不含 token 或密码；把它对应到编号 S4534-2756 的命令输出。
+将把工具默认权限当最小授权，未审查外发与记录列为 D04-deepen-005 的必填证据（编号 S4534-2756）。针对抓包/串口命令审批与沙箱的落地：规则文件/配置与当前版本字段一致；把 D04-deepen-005 的判定结果写入 S4534-2756。检查 D04-deepen-005 时不要漏掉：抓包/日志输出脱敏且不含 token 或密码；把它对应到编号 S4534-2756 的命令输出。
 
 ## 交付要点（8 条）（D04-deepen-005）
 
-1. **范围与完成定义。** 处理「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」时先固定完成定义：以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 复跑并满足「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 GitHub Copilot（串口 AT 模组与 UART 日志排错 场景），不顺手修改无关模块。 记录 D04-deepen-005：对象 GitHub Copilot（串口 AT 模组与 UART 日志排错 场景），方法 抓包/串口命令审批与沙箱，验收命令 `VS Code 中 Ctrl+Alt+I 打开 Chat`。
-2. **输入证据与上下文。** 把 GitHub Copilot 文档 的适用版本、章节与本地 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-05-team-cost-exit-capture-perm，来源锚点 GitHub Copilot 文档，算例/预算 种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。
-3. **事实参数与口径。** 引用官方来源 GitHub Copilot 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D04-deepen-005：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `VS Code 中 Ctrl+Alt+I 打开 Chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D04-deepen-005：先执行 `VS Code 中 Ctrl+Alt+I 打开 Chat` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-deepen-005）：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D04-deepen-005）：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…；次级风险 代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D04-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D04-deepen-005）：下次重跑 `VS Code 中 Ctrl+Alt+I 打开 Chat`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包…」时先固定完成定义：以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 复跑并满足「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 GitHub Copilot（串口 AT 模组与 UART 日志排错场景），不顺手修改无关模块。记录 D04-deepen-005：对象 GitHub Copilot（串口 AT 模组与 UART 日志排错场景），方法抓包/串口命令审批与沙箱，验收命令 `VS Code 中 Ctrl+Alt+I 打开 Chat`。
+2. **输入证据与上下文。** 把 GitHub Copilot 文档的适用版本、章节与本地 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-05-team-cost-exit-capture-perm，来源锚点 GitHub Copilot 文档，算例/预算种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597）。
+3. **事实参数与口径。** 引用官方来源 GitHub Copilot 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D04-deepen-005：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `VS Code 中 Ctrl+Alt+I 打开 Chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D04-deepen-005：先执行 `VS Code 中 Ctrl+Alt+I 打开 Chat` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-deepen-005）：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D04-deepen-005）：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…；次级风险代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D04-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D04-deepen-005）：下次重跑 `VS Code 中 Ctrl+Alt+I 打开 Chat`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D04-deepen-005）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 抓包/串口命令审批与沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-005）（补充：见「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」）。
+以下命令按串口 AT 模组与 UART 日志排错与抓包/串口命令审批与沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D04-deepen-005）（补充：见「深化：GitHub Copilot 团队策略、成本与退出迁移拆分与验收：AT/UART案例——抓包/串口命令审批与沙箱」）。
 
 ```bash
 VS Code 中 Ctrl+Alt+I 打开 Chat
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D04-deepen-005）
 
-- **误区 1：** 把「企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-005）。 纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D04-deepen-005）。
-- **误区 2：** 未核对版本与来源就引用参数：GitHub Copilot 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D04-deepen-005）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D04-deepen-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 代码片段与提示按 GitHub Copilot 信任中心条款处理…，必须保留失败输出与 diff（D04-deepen-005）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597） 仅作口径说明，上板需仪器与环境记录（D04-deepen-005）。 纠正：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…（记录 D04-deepen-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-005）。 纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D04-deepen-005）。
+- **误区 1：** 把「企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-deepen-005）。纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D04-deepen-005）。
+- **误区 2：** 未核对版本与来源就引用参数：GitHub Copilot 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D04-deepen-005）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D04-deepen-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖代码片段与提示按 GitHub Copilot 信任中心条款处理…，必须保留失败输出与 diff（D04-deepen-005）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-deepen-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4534 示例：帧长 102 B、CRC16=0x44D6、RSSI -64 dBm、退避 16 s、输入约 654 token/输出约 334 token（示例单价折算 USD 0.000597） 仅作口径说明，上板需仪器与环境记录（D04-deepen-005）。纠正：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…（记录 D04-deepen-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-deepen-005）。纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D04-deepen-005）。
 
 ## 验收核对表（D04-deepen-005）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-deepen-005）
 - [ ] 团队席位/预算/退出迁移有记录（D04-deepen-005）
 - [ ] 已保存 `VS Code 中 Ctrl+Alt+I 打开 Chat` 的原始输出、退出码与版本/日期（2026-12-16）（D04-deepen-005）
-- [ ] 已核对 GitHub Copilot 文档 的适用版本/章节并标注来源（D04-deepen-005）
+- [ ] 已核对 GitHub Copilot 文档的适用版本/章节并标注来源（D04-deepen-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-deepen-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-deepen-005）
 
 ## 延伸阅读（D04-deepen-005）
 
-- R05 基础页：[r05-005-tool-05-team-cost-exit.md](r05-005-tool-05-team-cost-exit.md)
+- 基础页：[r05-005-tool-05-team-cost-exit.md](r05-005-tool-05-team-cost-exit.md)
 - 同模块关联：[r05-deepen-007-tool-07-permission-sandbox-routing-context.md](r05-deepen-007-tool-07-permission-sandbox-routing-context.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D04-deepen-005）
 
-以下来源用于「深化：GitHub Copilot 团队策略…」R05 口径核对（记录 D04-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：GitHub Copilot 团队策略…」 口径核对（记录 D04-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-005）
 - Copilot 定价：[https://github.com/features/copilot/plans](https://github.com/features/copilot/plans)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-005）
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-005）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-deepen-005）
+
+---
+
+**上一篇**：[在以太网 PHY/RJ45 链路与 RMII调试中核验 Gemini CLI 的Hooks](./r05-deepen-004-tool-04-hooks-gates-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GitHub Copilot CLI 配置与规则文件：GNSS/NFC/ESP-NOW 外](./r05-deepen-006-tool-06-config-rule-mcp-perm.md)

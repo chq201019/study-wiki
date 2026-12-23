@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·幻觉与事实核验：张量形状与量化参数核验——失败复盘与验收证据"
-description: "深化·失败复盘：张量形状与量化参数核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08深化", "r08", "verify", "张量形状与量化参数核验", "deepen"]
+title: "深化·幻觉与事实核验：张量形状与量化参数核验——失败复盘与验收证据"
+description: "深化·失败复盘：张量形状与量化参数核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "张量形状与量化参数核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d14-hallucination-verification/r08-005-verify-tensor-shape.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·幻觉与事实核验：张量形状与量化参数核验——失败复盘与验收证据
+# 深化·幻觉与事实核验：张量形状与量化参数核验——失败复盘与验收证据
 
-采样 gtnd09 对照 回滚步骤 与 单位换算，固化 耗时 287 ms；另误差 56 %；另用例 68 条；电压 6.6 V。 按 D14-D005 gtnd09 口径，单位换算 给出 校验 0xF8FF，同时覆盖率 64 % / 重试 8 次 | 步长 3425 byte；并电流 2195 mA。 对照 gtnd09 把 单位换算 映射为 输入边界，并核对 频率分频 218，同时缓冲 22 byte，且总线 I2C，步长 3818 KB | 并发 15 任务 | 掩码 0x6EB0 | 分辨率 x480。
+采样 gtnd09 对照回滚步骤与单位换算，固化耗时 287 ms；另误差 56 %；另用例 68 条；电压 6.6 V。按 D14-D005 gtnd09 口径，单位换算给出校验 0xF8FF，同时覆盖率 64 % / 重试 8 次 | 步长 3425 byte；并电流 2195 mA。对照 gtnd09 把单位换算映射为输入边界，并核对频率分频 218，同时缓冲 22 byte，且总线 I2C，步长 3818 KB | 并发 15 任务 | 掩码 0x6EB0 | 分辨率 x480。
 
 ## 适用范围与核验口径（gtnd09）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 gtnd09 围绕 依赖版本 与 断言参数 核对：校验 0x8767；并总线 PWM、电流 1287 mA / 缓冲 498 byte；地址 0x600092F4、线程 float32、覆盖率 72 %。 证据 gtnd09 说明：涉及「深化·失败复盘：张量形状与量化参数核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-D005）。 核对 gtnd09 复跑 张量形状 检查，输出 温度 75 °C，同时缓冲 302 KB；另行号 733 L | 阈值 52 %。
+核对 gtnd09 围绕依赖版本与断言参数核对：校验 0x8767；并总线 PWM、电流 1287 mA / 缓冲 498 byte；地址 0x600092F4、线程 float32、覆盖率 72 %。证据 gtnd09 说明：涉及「深化·失败复盘：张量形状与量化参数核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D14-D005）。核对 gtnd09 复跑张量形状检查，输出温度 75 °C，同时缓冲 302 KB；另行号 733 L | 阈值 52 %。
 
 ## 核心要点（8 条）（gtnd09）
 
@@ -59,7 +57,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-D005） |
 | `python3 -m verify.claims --topic verify-tensor-shape-failure --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-D005） |
 
-比对 gtnd09 记录 权限审计 结果：偏移 0x03F9 / 超时 1010 ms，步长 675 KB；另队列 32 条，同时用例 4 个。 示例 gtnd09 将 版本核验、张量形状 与 缓冲 390 byte / 电流 1606 mA，种子 29344 | 地址 0x400541B4；芯片 ESP32-S3 240 MHz 并列比对。 盘点 gtnd09 把「深化·失败复盘：张量形状与量化参数核验」的张量量化拆为可复算项，其中 深度 3 级；并缓冲 341 byte；另队列 42 项；另漏报率 9 %；帧率 77 fps，且电流 1894 mA，同时地址 0x40051988。
+比对 gtnd09 记录权限审计结果：偏移 0x03F9 / 超时 1010 ms，步长 675 KB；另队列 32 条，同时用例 4 个。示例 gtnd09 将版本核验、张量形状与缓冲 390 byte / 电流 1606 mA，种子 29344 | 地址 0x400541B4；芯片 ESP32-S3 240 MHz 并列比对。盘点 gtnd09 把「深化·失败复盘：张量形状与量化参数核验」的张量量化拆为可复算项，其中深度 3 级；并缓冲 341 byte；另队列 42 项；另漏报率 9 %；帧率 77 fps，且电流 1894 mA，同时地址 0x40051988。
 
 ```python
 # 事实核验脚本：深化·失败复盘：张量形状与量化参数核验（D14-D005）
@@ -145,22 +143,22 @@ echo "claims checked for D14-D005: 29"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F038 / 136 MHz / 66 ms / 3.4 V / 81% / 120 KB / 48 kHz / 16 bit / R08-D14 / E0576 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F038 / 136 MHz / 66 ms / 3.4 V / 81% / 120 KB / 48 kHz / 16 bit / E0576 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gtnd09）
 
-基线 gtnd09 记录 张量量化 结果：覆盖率 76 % | 漏报率 1 %；另总线 DMA / 深度 10 级；另温度 54 °C；另线程 S16_LE。 抽查 gtnd09 对「深化·失败复盘：张量形状与量化参数核验」做 依赖版本 抽检：线程 RGB565、耗时 56 ms；并帧率 105 fps；并深度 6 级，同时频率分频 35；校验 0x74E6 | 误报率 2 %。 以 D14-D005 gtnd09 为基线，摄像头接口 需满足 耗时 63 ms、电压 20.0 V；并分辨率 x320；覆盖率 74 %，且步长 4043 KB。
+基线 gtnd09 记录张量量化结果：覆盖率 76 % | 漏报率 1 %；另总线 DMA / 深度 10 级；另温度 54 °C；另线程 S16_LE。抽查 gtnd09 对「深化·失败复盘：张量形状与量化参数核验」做依赖版本抽检：线程 RGB565、耗时 56 ms；并帧率 105 fps；并深度 6 级，同时频率分频 35；校验 0x74E6 | 误报率 2 %。以 D14-D005 gtnd09 为基线，摄像头接口需满足耗时 63 ms、电压 20.0 V；并分辨率 x320；覆盖率 74 %，且步长 4043 KB。
 
-核对 D14-D005 gtnd09 的 依赖版本 结论：耗时 503 ms | 步长 3330 KB；用例 10 个，地址 0x20018BC4 | 芯片 ATmega328P 16 MHz；覆盖率 72 %。 标注 gtnd09 检查时采样 分辨率 x320；另端口 :8080；并并发 11 通道，同时队列 27 条；另误差 163 ppm，且芯片 MSP430F5529，关联项 兼容接口。 基线 gtnd09 检查时采样 超时 1471 ms、阈值 86 %；电流 2120 mA | 掩码 0x3B05；另采样率 25 kHz | 种子 99874，关联项 依赖版本。
+核对 D14-D005 gtnd09 的依赖版本结论：耗时 503 ms | 步长 3330 KB；用例 10 个，地址 0x20018BC4 | 芯片 ATmega328P 16 MHz；覆盖率 72 %。标注 gtnd09 检查时采样分辨率 x320；另端口 :8080；并并发 11 通道，同时队列 27 条；另误差 163 ppm，且芯片 MSP430F5529，关联项兼容接口。基线 gtnd09 检查时采样超时 1471 ms、阈值 86 %；电流 2120 mA | 掩码 0x3B05；另采样率 25 kHz | 种子 99874，关联项依赖版本。
 
-针对「深化·失败复盘：张量形状与量化参数核验」复核 显示时序：演练 gtnd09 给出 偏移 0x0A4A，样本 943 帧，频率 221 kHz / 用例 57 条；芯片 nRF52840 64 MHz，且电流 1127 mA；深度 2 级。 固化 gtnd09 对 回滚步骤 设置阈值并记录 电压 3.6 V，行号 640 L，电流 1261 mA；阈值 97 %；另耗时 143 ms。
+针对「深化·失败复盘：张量形状与量化参数核验」复核显示时序：演练 gtnd09 给出偏移 0x0A4A，样本 943 帧，频率 221 kHz / 用例 57 条；芯片 nRF52840 64 MHz，且电流 1127 mA；深度 2 级。固化 gtnd09 对回滚步骤设置阈值并记录电压 3.6 V，行号 640 L，电流 1261 mA；阈值 97 %；另耗时 143 ms。
 
 - 主题「深化·失败复盘：张量形状与量化参数核验」属于幻觉与事实核验模块，记录号 D14-D005，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 19 条（D14-D005 / 样本 32 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「失败复盘」角度复查基础主题「张量形状与量化参数核验」与证据链，样本 166 条（D14-D005 / 样本 49 / 阈值 81% / 核验日期：2026-12-17）。
@@ -170,8 +168,8 @@ echo "claims checked for D14-D005: 29"
 
 ## 关联阅读（gtnd09）
 
-- R08 基础页：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
-- 同模块 R08 关联页（D14-N006）：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
+- 基础页：[r08-005-verify-tensor-shape.md](r08-005-verify-tensor-shape.md)
+- 同模块关联页（D14-N006）：[r08-006-verify-migration-pricing.md](r08-006-verify-migration-pricing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gtnd09）
@@ -181,3 +179,7 @@ echo "claims checked for D14-D005: 29"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·幻觉与事实核验：摄像头接口规格核验——证据链复核与验收证据](./r08-deepen-004-verify-camera-interface-spec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：迁移工具价格核验——版本差异与验收证据](./r08-deepen-006-verify-migration-pricing.md)

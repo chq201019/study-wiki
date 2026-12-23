@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：错误码与降级"
-description: "错误码与降级：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "error"]
+description: "错误码与降级：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "error"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：错误码与降级
 
-样例 ieag37：重试 1 轮，电流 364 mA，时钟 142 MHz，电压 2.6 V，校验 0x8D58。 配置 ieag37：电流 857 mA、超时 165 ms、温度 71 °C、电压 3.0 V；主题 错误码与降级。 样例 ieag37：重试 7 次；温度 88 °C；步长 13 B；校验 0xDE0E。
+样例 ieag37：重试 1 轮，电流 364 mA，时钟 142 MHz，电压 2.6 V，校验 0x8D58。配置 ieag37：电流 857 mA、超时 165 ms、温度 71 °C、电压 3.0 V；主题错误码与降级。样例 ieag37：重试 7 次；温度 88 °C；步长 13 B；校验 0xDE0E。
 
 ## 适用范围与核验口径（fsoarl）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 ieag37：样本 30 份；阈值 89 %；掩码 0xB660；功率 697 mW；电流 27 mA。 复核 ieag37：功率 338 mW；总线 UART；超时 352 ms；温度 86 °C。 对照 ieag37：电流 667 mA，总线 DMA，掩码 0xB660，电压 2.1 V，阈值 93 %。
+核对 ieag37：样本 30 份；阈值 89 %；掩码 0xB660；功率 697 mW；电流 27 mA。复核 ieag37：功率 338 mW；总线 UART；超时 352 ms；温度 86 °C。对照 ieag37：电流 667 mA，总线 DMA，掩码 0xB660，电压 2.1 V，阈值 93 %。
 
 ## 核心要点（8 条）（fsoarl）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-010） |
 | `git diff --unified=0 -- src/ \| head -96` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-010） |
 
-核对 ieag37：电压 3.3 V；阈值 56 %；频率 97 kHz；重试 2 轮。 核对 ieag37：功率 541 mW，超时 299 ms，步长 31 B，时钟 220 MHz，校验 0x8D58。 配置 ieag37：偏移 0x3221，校验 0xC162，接口 GPIO，功率 598 mW，电压 1.8 V。
+核对 ieag37：电压 3.3 V；阈值 56 %；频率 97 kHz；重试 2 轮。核对 ieag37：功率 541 mW，超时 299 ms，步长 31 B，时钟 220 MHz，校验 0x8D58。配置 ieag37：偏移 0x3221，校验 0xC162，接口 GPIO，功率 598 mW，电压 1.8 V。
 
 ```python
 # 主题：错误码与降级（D07-new-010）
@@ -139,27 +138,31 @@ def test_review_error_handling(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D02D / 120 MHz / 55 ms / 3.2 V / 88% / 109 KB / R06-D07 / E0618 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D02D / 120 MHz / 55 ms / 3.2 V / 88% / 109 KB / E0618 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fsoarl）
 
-验收 ieag37：掩码 0x2D87、电压 2.1 V、频率 49 kHz、时钟 136 MHz。 基线 ieag37：总线 CAN，电流 198 mA，阈值 60 %，步长 22 B，样本 48 组，时钟 68 MHz。 跟踪 ieag37：样本 119 条，频率 380 kHz，接口 ADC，掩码 0x9C7F，电压 3.2 V；命令 git diff --unified=0。
+验收 ieag37：掩码 0x2D87、电压 2.1 V、频率 49 kHz、时钟 136 MHz。基线 ieag37：总线 CAN，电流 198 mA，阈值 60 %，步长 22 B，样本 48 组，时钟 68 MHz。跟踪 ieag37：样本 119 条，频率 380 kHz，接口 ADC，掩码 0x9C7F，电压 3.2 V；命令 git diff --unified=0。
 
-验收 ieag37：重试 1 轮，电流 86 mA，总线 CAN，时钟 221 MHz，校验 0x8D58，温度 83 °C。 核对 ieag37：样本 89 份；阈值 73 %；偏移 0x4F43；总线 PWM；超时 587 ms；功率 494 mW。 示例 ieag37：电压 2.9 V、步长 27 KB、功率 638 mW、温度 37 °C、偏移 0x861B。
+验收 ieag37：重试 1 轮，电流 86 mA，总线 CAN，时钟 221 MHz，校验 0x8D58，温度 83 °C。核对 ieag37：样本 89 份；阈值 73 %；偏移 0x4F43；总线 PWM；超时 587 ms；功率 494 mW。示例 ieag37：电压 2.9 V、步长 27 KB、功率 638 mW、温度 37 °C、偏移 0x861B。
 
-核对 ieag37：电流 586 mA；电压 2.2 V；时钟 134 MHz；频率 102 kHz；温度 37 °C；样本 55 条。 验收 ieag37：电压 2.1 V、超时 530 ms、校验 0x4693、接口 ADC、时钟 24 MHz。 核对 ieag37：重试 3 次；功率 183 mW；校验 0x4693；时钟 46 MHz。 配置 ieag37：接口 PWM；功率 870 mW；阈值 80 %；校验 0xDE0E；偏移 0x861B；电流 264 mA。 归档 ieag37：样本 104 条；频率 505 kHz；重试 3 次；掩码 0x9C7F；功率 465 mW；校验 0x80FF。
+核对 ieag37：电流 586 mA；电压 2.2 V；时钟 134 MHz；频率 102 kHz；温度 37 °C；样本 55 条。验收 ieag37：电压 2.1 V、超时 530 ms、校验 0x4693、接口 ADC、时钟 24 MHz。核对 ieag37：重试 3 次；功率 183 mW；校验 0x4693；时钟 46 MHz。配置 ieag37：接口 PWM；功率 870 mW；阈值 80 %；校验 0xDE0E；偏移 0x861B；电流 264 mA。归档 ieag37：样本 104 条；频率 505 kHz；重试 3 次；掩码 0x9C7F；功率 465 mW；校验 0x80FF。
 
 ## 关联阅读（fsoarl）
 
-- R06 配套深化页：[r06-deepen-010-error-handling.md](r06-deepen-010-error-handling.md)
-- 同模块 R06 关联页（D07-new-006）：[r06-006-leak-handle.md](r06-006-leak-handle.md)
+- 配套深化页：[r06-deepen-010-error-handling.md](r06-deepen-010-error-handling.md)
+- 同模块关联页（D07-new-006）：[r06-006-leak-handle.md](r06-006-leak-handle.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fsoarl）
 
-归档 ieag37：温度 45 °C；重试 2 轮；超时 142 ms；接口 DMA；样本 95 组；电压 3.4 V。 跟踪 ieag37：阈值 59 %；电流 262 mA；功率 50 mW；偏移 0xFE1C。 示例 ieag37：偏移 0x3221；样本 100 组；电压 3.6 V；阈值 82 %；电流 667 mA。 对照 ieag37：掩码 0x2D87，步长 21 KB，频率 787 kHz，重试 8 次，接口 DMA。 提醒 ieag37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码与降级」记录不符以官方最新页面为准。 核对 ieag37：记录 D07-new-010 的主题为「错误码与降级」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+归档 ieag37：温度 45 °C；重试 2 轮；超时 142 ms；接口 DMA；样本 95 组；电压 3.4 V。跟踪 ieag37：阈值 59 %；电流 262 mA；功率 50 mW；偏移 0xFE1C。示例 ieag37：偏移 0x3221；样本 100 组；电压 3.6 V；阈值 82 %；电流 667 mA。对照 ieag37：掩码 0x2D87，步长 21 KB，频率 787 kHz，重试 8 次，接口 DMA。提醒 ieag37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码与降级」记录不符以官方最新页面为准。核对 ieag37：记录 D07-new-010 的主题为「错误码与降级」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：AI 生成测试审查](./r06-009-ai-generated-test-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：API 兼容性](./r06-011-api-compat.md)

@@ -1,7 +1,6 @@
 ---
 category: software
-description: OTA 包格式与头部设计的签名校验与安全启动：面向 SW-05 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-SW-05-117）。
-round: R07
+description: OTA 包格式与头部设计的签名校验与安全启动：面向 SW-05 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
@@ -10,8 +9,6 @@ sources:
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 - The Rust Programming Language（edition 2024，rustc 1.85+）、std::fs、embedded-storage 0.3、littlefs2 0.6、sequential-storage 4.x 与 embedded-rust Book（核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - software
 - sw-05
 - 存储文件系统OTA
@@ -31,20 +28,20 @@ verified_at: '2026-12-17'
 
 # OTA 包格式与头部设计：签名校验与安全启动（双分区）
 
-> 记录 R07-SW-05-117：SW-05 的 OTA 包格式与头部设计 在 签名校验与安全启动 上围绕 分区表、Bootloader 与 OTA 展开，公式、代码、复核表与故障树同页可查。
+> 记录：SW-05 的 OTA 包格式与头部设计在签名校验与安全启动上围绕分区表、Bootloader 与 OTA 展开，公式、代码、复核表与故障树同页可查。
 
-R07-SW-05-117 索引：signature-secure-boot；签名校验与安全启动；双分区；OTA 包格式与头部设计；os.fsync；os.O_DIRECT；os.fsync；mmap.mmap；/dev/mtd0；timerfd；PermissionError；43999fd8f3a0；校验 aac4ef3b2c4b43e4cdb7dc9f；指纹 6c0e0bf76db94fbf08c01cd6。 0xaac4ef3b2c4b43e4cdb7dc9f 0x6c0e0bf76db94fbf08c01cd6 0x43999fd8f3a0 0xaac4ef3b2c4b43999f。
+ 索引：signature-secure-boot；签名校验与安全启动；双分区；OTA 包格式与头部设计；os.fsync；os.O_DIRECT；os.fsync；mmap.mmap；/dev/mtd0；timerfd；PermissionError；43999fd8f3a0；校验 aac4ef3b2c4b43e4cdb7dc9f；指纹 6c0e0bf76db94fbf08c01cd6。0xaac4ef3b2c4b43e4cdb7dc9f 0x6c0e0bf76db94fbf08c01cd6 0x43999fd8f3a0 0xaac4ef3b2c4b43999f。
 
-## 知识点 1：OTA 包格式与头部设计：双分区场景下的签名校验与安全启动结论（R07-SW-05-117）
+## 知识点 1：OTA 包格式与头部设计：双分区场景下的签名校验与安全启动结论
 
-对 OTA 包格式与头部设计 的 签名校验与安全启动，R07-SW-05-117，把判据落到 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，所有读数保存原始 CSV 与截图。R07-SW-05-117 针对 OTA 包格式与头部设计 的 签名校验与安全启动，要求 /dev/mtd0 波形与 timerfd 计数相互印证，所有读数保存原始 CSV 与截图。
+对 OTA 包格式与头部设计的签名校验与安全启动，把判据落到 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，所有读数保存原始 CSV 与截图。针对 OTA 包格式与头部设计的签名校验与安全启动，要求 /dev/mtd0 波形与 timerfd 计数相互印证，所有读数保存原始 CSV 与截图。
 
-- 记录号：R07-SW-05-117；对象：OTA 包格式与头部设计（SW-05 / 分区表、Bootloader 与 OTA）。
+- 记录号：；对象：OTA 包格式与头部设计（SW-05 / 分区表、Bootloader 与 OTA）。
 - 关键约束：64 B 头：magic RPOTA、version u32、hw_id u16、size u32、sha256 32 B、flags u16、header_crc32，版本防降级。
 - 目标模式：双分区；主参考：Python 3.11 主机存储工具/测试/上位机。
-- 核心判据：/dev/mtd0 波形、os.fsync 读回与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 同时成立（R07-SW-05-117）。
+- 核心判据：/dev/mtd0 波形、os.fsync 读回与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次同时成立。
 
-- R07-SW-05-117 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,24 +51,24 @@ R07-SW-05-117 索引：signature-secure-boot；签名校验与安全启动；双
 | F4 引脚/通道 | /dev/mtd0；中断/事件 timerfd |
 | F5 异常与边界 | PermissionError；OSError: [Errno 28] ENOSPC |
 | F6 公式/判据 | 镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3 |
-| F7 工具链/平台 | Python 3.11 主机存储工具/测试/上位机；Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链；记录号 R07-SW-05-117 |
+| F7 工具链/平台 | Python 3.11 主机存储工具/测试/上位机；Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链；记录号 |
 | F8 资料与版本 | Python 3.11 官方文档；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：从os.fsync到os.fsync：OTA 包格式与头部设计配置（R07-SW-05-117）
+## 知识点 2：从os.fsync到os.fsync：OTA 包格式与头部设计配置
 
-R07-SW-05-117 提供的命令仅用于教学台架，运行前核对 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 版本、目标型号与接线图，避免地址或分区误用。复现步骤里 R07-SW-05-117 固定使用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，每次只改一个变量并保存前后日志与波形。
+ 提供的命令仅用于教学台架，运行前核对 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链版本、目标型号与接线图，避免地址或分区误用。复现步骤里固定使用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次，每次只改一个变量并保存前后日志与波形。
 
-- 可复现步骤（R07-SW-05-117）：
-1. 确认 Python 3.11 主机存储工具/测试/上位机 工具链（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）版本与目标型号，记录 R07-SW-05-117 的 SW-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Python 3.11 主机存储工具/测试/上位机工具链（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）版本与目标型号，记录的 SW-05 基线与 2026-12-17 资料版本。
 2. 核对 /dev/mtd0 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 os.fsync、os.O_DIRECT，调用 os.fsync 并立即读回。
-4. 以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 条件触发读写/挂载/升级测试，保存 /dev/mtd0 波形或日志与 mmap.mmap 输出，按 R07-SW-05-117 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
-5. 注入 PermissionError 对应异常，确认 timerfd 计数、恢复动作与恢复时间符合本页故障树（R07-SW-05-117）。
+4. 以 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次条件触发读写/挂载/升级测试，保存 /dev/mtd0 波形或日志与 mmap.mmap 输出，按记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
+5. 注入 PermissionError 对应异常，确认 timerfd 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-SW-05-117，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```python
-# R07-SW-05-117 | OTA 包格式与头部设计 | 签名校验与安全启动 | 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次（Python 3.11）
+#  | OTA 包格式与头部设计 | 签名校验与安全启动 | 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次（Python 3.11）
 # 平台：Python 3.11 主机存储工具/测试/上位机；工具链：Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链
 import os
 import tempfile
@@ -107,49 +104,49 @@ def atomic_write(path, payload):
 
 def main():
     pages, block = storage_step()
-    atomic_write("r07-R07-SW-05-117.json", b'{"cid":"R07-SW-05-117","pages":%d}' % pages)
-    print("R07-SW-05-117", "pages", pages, "block", block, "pin", "/dev/mtd0", "irq", "timerfd")
+    atomic_write("r07-.json", b'{"cid":"","pages":%d}' % pages)
+    print("", "pages", pages, "block", block, "pin", "/dev/mtd0", "irq", "timerfd")
 
 if __name__ == "__main__":
     main()
 ```
 
-- 配套台架/跟踪检查命令（R07-SW-05-117，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-SW-05-117 台架/跟踪检查：OTA 包格式与头部设计 / 签名校验与安全启动
+#  台架/跟踪检查：OTA 包格式与头部设计 / 签名校验与安全启动
 # 期望：300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次；os.fsync 读回与写入一致，/dev/mtd0 波形/电平正常
 # 若失败：先查 os.O_DIRECT 状态位、PermissionError 与 OSError: [Errno 28] ENOSPC，再记录 OTA 镜像 300 KB，A/B 双槽，下载 0.200664 MB/s 约 1.46 s，校验 20 ms，启动确认 3 次，回滚 3 次
-echo "case=R07-SW-05-117 batch=SW-05 topic=ota pin=/dev/mtd0 irq=timerfd tool=Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链"
+echo "case= batch=SW-05 topic=ota pin=/dev/mtd0 irq=timerfd tool=Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链"
 ```
 
 
-> 现场 R07-SW-05-117：OTA 包格式与头部设计 的 双分区 版本首次运行报 PermissionError；检查发现 /dev/mtd0 复用与默认配置冲突、os.fsync 写入顺序错误，按 mmap.mmap→os.fsync 修正并复测。
+> 现场：OTA 包格式与头部设计的双分区版本首次运行报 PermissionError；检查发现 /dev/mtd0 复用与默认配置冲突、os.fsync 写入顺序错误，按 mmap.mmap→os.fsync 修正并复测。
 
-## 知识点 3：签名校验与安全启动最终检查：OTA 包格式与头部设计（R07-SW-05-117）
+## 知识点 3：签名校验与安全启动最终检查：OTA 包格式与头部设计
 
-量产前复核 OTA 包格式与头部设计，R07-SW-05-117 建议加入上电自检、看门狗回归、坏块扫描与 72 h 压力测试。验收 OTA 包格式与头部设计 时，R07-SW-05-117 至少检查 /dev/mtd0 波形、os.fsync 读回、timerfd 计数、文件系统状态与日志五类证据。
+量产前复核 OTA 包格式与头部设计，建议加入上电自检、看门狗回归、坏块扫描与 72 h 压力测试。验收 OTA 包格式与头部设计时，至少检查 /dev/mtd0 波形、os.fsync 读回、timerfd 计数、文件系统状态与日志五类证据。
 
-- R07-SW-05-117 交付前逐项勾选：
-- [ ] 确认 OTA 包格式与头部设计 型号/修订版、Python 3.11 主机存储工具/测试/上位机 工具链版本（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）与记录号 R07-SW-05-117 已归档。
-- [ ] 核对 R07-SW-05-117 的 /dev/mtd0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 OTA 包格式与头部设计型号/修订版、Python 3.11 主机存储工具/测试/上位机工具链版本（Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链）与记录号已归档。
+- [ ] 核对的 /dev/mtd0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 os.fsync 与 os.O_DIRECT，确认 os.fsync 调用成功且无 PermissionError。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-SW-05-117 的 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
-- [ ] 完成 双分区 边界测试：5.0 V 拉偏、满盘/断电与异常注入、OSError: [Errno 28] ENOSPC 注入。
-- [ ] 保存 R07-SW-05-117 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次。
+- [ ] 完成双分区边界测试：5.0 V 拉偏、满盘/断电与异常注入、OSError: [Errno 28] ENOSPC 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-SW-05-117 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-SW-05-117）：Python 3.11 官方文档；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；寄存器、引脚、存储参数均为面向 OTA 包格式与头部设计 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Python 3.11 官方文档；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档；寄存器、引脚、存储参数均为面向 OTA 包格式与头部设计的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 4：OTA 包格式与头部设计的双分区台架与判据（R07-SW-05-117）
+## 知识点 4：OTA 包格式与头部设计的双分区台架与判据
 
-R07-SW-05-117 针对 OTA 包格式与头部设计 的 签名校验与安全启动，把手册期望、公式值与台架读数分三列，必要时用第二台仪表交叉验证。在 R07-SW-05-117 的台架记录中，OTA 包格式与头部设计 的 签名校验与安全启动 用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。
+ 针对 OTA 包格式与头部设计的签名校验与安全启动，把手册期望、公式值与台架读数分三列，必要时用第二台仪表交叉验证。在的台架记录中，OTA 包格式与头部设计的签名校验与安全启动用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。
 
-- R07-SW-05-117 的测量/复核表（分区表、Bootloader 与 OTA，环境 25±2°C）：
+- 的测量/复核表（分区表、Bootloader 与 OTA，环境 25±2°C）：
 
-| 测量项（R07-SW-05-117） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 镜像与分区 | 300 KB，A/B 双槽 | slot 大小 ≥镜像 + 头，偏移 4 KB 对齐 | 分区不重叠 | 分区表解析 + 串口打印 |
 | 下载与校验 | 0.200664 MB/s 约 1.46 s | SHA-256 校验 20 ms | 校验失败拒绝升级 | 限速/断网 + hash 比对 |
@@ -157,80 +154,84 @@ R07-SW-05-117 针对 OTA 包格式与头部设计 的 签名校验与安全启�
 | 断电续传 | 下载位图持久化 | 50% 断电后重连续传完成 | 重复块丢弃 | 断网/断电 10 次测试 |
 | 边界/异常 | PermissionError | 签名错/空间不足/版本降级可检出 | 恢复后旧版本可启动 | 错误包注入 + 日志 |
 
-- R07-SW-05-117 的数值口径为 calculated，在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 条件下用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 复核；超差时按故障树核对 /dev/mtd0 与 os.O_DIRECT。
+- 的数值口径为 calculated，在 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次条件下用 Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链复核；超差时按故障树核对 /dev/mtd0 与 os.O_DIRECT。
 
-## 知识点 5：OTA 包格式与头部设计原理与签名校验与安全启动机制（R07-SW-05-117）
+## 知识点 5：OTA 包格式与头部设计原理与签名校验与安全启动机制
 
-就 OTA 包格式与头部设计 的 签名校验与安全启动 而言，R07-SW-05-117，按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 估算余量与耗时，必要时回退到最小读写验证。就 OTA 包格式与头部设计 的 签名校验与安全启动 而言，R07-SW-05-117，依据 Python 3.11 主机存储工具/测试/上位机 手册核对位域与复位值，再谈上层文件系统或升级策略。
+就 OTA 包格式与头部设计的签名校验与安全启动而言，按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次估算余量与耗时，必要时回退到最小读写验证。就 OTA 包格式与头部设计的签名校验与安全启动而言，依据 Python 3.11 主机存储工具/测试/上位机手册核对位域与复位值，再谈上层文件系统或升级策略。
 
-- 平台事实（R07-SW-05-117）：pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。
-- 对象与接口（R07-SW-05-117）：OTA 包格式与头部设计 须同时核对 /dev/mtd0、os.fsync 与 os.O_DIRECT 的读回条件。
-- 公式展开（R07-SW-05-117）：镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3。
+- 平台事实：pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。
+- 对象与接口：OTA 包格式与头部设计须同时核对 /dev/mtd0、os.fsync 与 os.O_DIRECT 的读回条件。
+- 公式展开：镜像 300 KB÷0.200664 MB/s≈1.46 s；SHA-256 校验 20 ms；双槽占用 600 KB；续传位图 100 B；回滚计数 3。
 
-- R07-SW-05-117 的公式口径按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-SW-05-117 的平台参数速查（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+- 的平台参数速查（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-SW-05-117） | Python 3.11 主机存储工具/测试/上位机 · 分区表、Bootloader 与 OTA |
+| 平台参数速查 | Python 3.11 主机存储工具/测试/上位机 · 分区表、Bootloader 与 OTA |
 | --- | --- |
 | 寄存器/配置 | os.O_DIRECT、os.fsync、json.dump、statvfs.f_bavail |
 | 接口调用 | os.replace、os.fsync、mmap.mmap、struct.unpack |
 | 引脚/通道 | /dev/ttyUSB0、/dev/sdX、/dev/mtd0 |
 | 中断/事件 | SIGALRM、selectors.EpollSelector、timerfd |
 | 错误/边界 | OSError: [Errno 28] ENOSPC、FileNotFoundError、PermissionError |
-| 平台事实 | Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。；pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。 |
-| 关键数值 | 镜像与分区 OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐；下载与校验 下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms；回滚策略 启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
+| 平台事实 | Python 原子写：同目录 NamedTemporaryFile 写后 flush+os.fsync，os.replace 替换，再 fsync 目录 fd。；pyserial 115200 读取固件日志 4 KB/s，struct 解析 24 B 记录，CRC32 校验，错误 ENOSPC 提前检查 statvfs。|
+| 关键数值 | 镜像与分区 OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐；下载与校验下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms；回滚策略启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 OTA 包格式与头部设计 数据手册为准 |
+| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 200 mA；具体资源以 OTA 包格式与头部设计数据手册为准 |
 
-- R07-SW-05-117 的核对基线（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
+- 的核对基线（Python 3.11 主机存储工具/测试/上位机，2026-12-17 资料口径）：
 
-| 基线项（R07-SW-05-117） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 镜像与分区 | OTA 镜像 300 KB，A/B 双槽，偏移 4 KB 对齐 |
 | 下载与校验 | 下载 0.200664 MB/s 约 1.46 s，SHA-256 校验 20 ms |
 | 回滚策略 | 启动确认 3 次，未确认自动回滚旧槽，断电可续传 |
 | 环境/验收 | 供电 5.0 V ±5%、峰值 200 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±2% |
 
-## 知识点 6：OTA 包格式与头部设计的签名校验与安全启动边界与恢复（R07-SW-05-117）
+## 知识点 6：OTA 包格式与头部设计的签名校验与安全启动边界与恢复
 
-R07-SW-05-117 针对 OTA 包格式与头部设计 的 签名校验与安全启动，先查 os.O_DIRECT 状态位与 PermissionError 的触发条件，记录恢复时间与损失数据范围。按 R07-SW-05-117 的记录，OTA 包格式与头部设计 的 签名校验与安全启动，用 os.fsync 返回值与日志时间戳对齐，将结论补进本页故障树。
+ 针对 OTA 包格式与头部设计的签名校验与安全启动，先查 os.O_DIRECT 状态位与 PermissionError 的触发条件，记录恢复时间与损失数据范围。按的记录，OTA 包格式与头部设计的签名校验与安全启动，用 os.fsync 返回值与日志时间戳对齐，将结论补进本页故障树。
 
-- R07-SW-05-117 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-SW-05-117） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | /dev/mtd0 复用、供电未起、os.fsync 未使能 | 读回 os.fsync 与 os.O_DIRECT，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | PermissionError | 页边界/写保护/超时配置或介质错误 | 查 timerfd 事件计数、/dev/mtd0 波形与 os.fsync 返回值 | 修正配置、擦除对齐或超时 |
-| OSError: [Errno 28] ENOSPC | 空间不足/校验失败/负载过高 | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| OSError: [Errno 28] ENOSPC | 空间不足/校验失败/负载过高 | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-SW-05-117 的边界测试覆盖 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 与 PermissionError / OSError: [Errno 28] ENOSPC，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次与 PermissionError / OSError: [Errno 28] ENOSPC，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-SW-05-117）：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PermissionError 与 OSError: [Errno 28] ENOSPC；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 PermissionError 与 OSError: [Errno 28] ENOSPC；修复前后写回复盘表。
 
-## 知识点 7：签名校验与安全启动选型：OTA 包格式与头部设计的替代与边界（R07-SW-05-117）
+## 知识点 7：签名校验与安全启动选型：OTA 包格式与头部设计的替代与边界
 
-把 OTA 包格式与头部设计 的 签名校验与安全启动 与其他方案对照时，R07-SW-05-117 比较容量、页大小、接口、寿命与物料成本，而非只看引脚数。跨平台移植检查（R07-SW-05-117）：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
+把 OTA 包格式与头部设计的签名校验与安全启动与其他方案对照时，比较容量、页大小、接口、寿命与物料成本，而非只看引脚数。跨平台移植检查：确认两端块大小、擦除粒度、写保护与启动模式一致后再切换业务。
 
-- R07-SW-05-117 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-SW-05-117） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Python 3.11 主机存储工具/测试/上位机 + os.fsync + /dev/mtd0 | Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链 验证 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 |
+| 本页方案 | Python 3.11 主机存储工具/测试/上位机 + os.fsync + /dev/mtd0 | Python 3.11 + pyserial + pytest + PyQt6 + Linux 工具链验证 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | os.fsync、timerfd 与 mmap.mmap 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-SW-05-117 所引 Python 3.11 官方文档；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次 回归 os.fsync 与 PermissionError。
+- 所引 Python 3.11 官方文档；ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 300 KB、A/B 槽、SHA-256、校验 20 ms、回滚 3 次回归 os.fsync 与 PermissionError。
 
-- 兼容提醒（R07-SW-05-117）：核对 /dev/mtd0 复用、os.fsync/os.O_DIRECT 位域与 timerfd 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/mtd0 复用、os.fsync/os.O_DIRECT 位域与 timerfd 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R07-SW-05-117）
+## 交叉链接
 
-> 以下链接把 R07-SW-05-117 中的 OTA 包格式与头部设计 与 签名校验与安全启动 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 OTA 包格式与头部设计与签名校验与安全启动放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [RP2040 BOOTSEL 与 UF2 下载：擦除块/页大小与地址映射（回滚）](/docs/hardware/r07-hw06-ota-boot-hardware/132-ota-05-04-erase-page-map)（硬件开发 · HW-06）
 - [硬件路线第 8 站产线测试治具：产线烧录与测试实验](/docs/course/r07-cr05-hardware-storage-roadmap/069-ota-08-12-production-flash-lab)（课程路线 · CR-05）
 - [STC8H 内部 EEPROM 与外部 Flash：EEPROM/模拟 EEPROM 与配置区（坏块）](/docs/chips/r07-ch05-avr-8051-msp430-storage/041-eeprom-06-02-eeprom-config-area)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[升级状态机与掉电恢复：掉电/压力/寿命测试与 CI mock（清单）](./073-ota-10-14-powerloss-stress-ci.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[U-Boot A/B 与 bootcount 回滚：A/B 双分区与 OTA 状态机（排错）](./075-ota-06-07-ab-ota-state.md)

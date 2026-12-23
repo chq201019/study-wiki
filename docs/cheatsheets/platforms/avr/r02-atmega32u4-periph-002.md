@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机（Arduino Micro · R02-002）"
-description: "ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机（Arduino Micro）"
+description: "ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机；适用 Arduino Micro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/atmega32u4"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "atmega32u4"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机（Arduino Micro · R02-002）
+# ATmega32U4 外设/寄存器速查表：Timer 输出比较与安全停机（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ATmega32U4（代表：Arduino Micro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **Timer 输出比较与安全停机 / 中断优先级与并发**：TIMER4_OVF_vect 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · Timer 输出比较与安全停机**：禁止把其他系列寄存器/位域套用到 ATmega32U4；INT0–INT3 不触发（EICRA/EIMSK 设定错） 是「Timer 输出比较与安全停机」高发异常；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（Timer 输出比较与安全停机）**：运用 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h、arduino-cli compile --fqbn arduino:avr:leonardo 或调试器读回 EIMSK 与外设状态寄存器；结合 D3/SCL（PD0/INT0/PCINT/PWM） 的实测波形/电平判断是设置异常还是电气异常。
-11. **Timer 输出比较与安全停机｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCMSK0/PCMSK1 等目标寄存器逐项复验。
+11. **Timer 输出比较与安全停机｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 PCMSK0/PCMSK1 等目标寄存器逐项复验。
 12. **Timer 输出比较与安全停机 / 来源与边界说明**：核验日期 2026-12-16；依据 Microchip ATmega32U4 Datasheet DS40002166（I/O Ports / External Interrupts / Timer0,1,3,4 / USB / WDT） 与 Arduino Leonardo / Micro Schematic 与 Pin Mapping（2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega32U4 · Arduino Micro · R02-002
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega32U4 · Arduino Micro · 
  * 主题: Timer 输出比较与安全停机 | 焦点: EIMSK */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -80,7 +78,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Micro 的「Timer 输出比较与安全停机」比对清单查验 EIMSK 与 DDRB/DDRC/DDRD/DDRE/DDRF，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Micro 的「Timer 输出比较与安全停机」比对清单查验 EIMSK 与 DDRB/DDRC/DDRD/DDRE/DDRF，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「Timer 输出比较与安全停机」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（Arduino Micro）：围绕「Timer 输出比较与安全停机」在 EIMSK 上搭建最小复验，记录 `avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并比对 `PCICR` 的读回值。
-- 任务 B：以 DDRB/DDRC/DDRD/DDRE/DDRF 作交叉查验，对照 `OCR3A/OCR3B/OCR3C` 与 `INT1_vect` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 DDRB/DDRC/DDRD/DDRE/DDRF 作交叉查验，对照 `OCR3A/OCR3B/OCR3C` 与 `INT1_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「USB 枚举失败/超时（16 MHz 晶振或 PLL 设置错）」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 Arduino Micro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ATmega32U4 | Arduino Micro
+#  复核命令单 | ATmega32U4 | Arduino Micro
 # 主题: Timer 输出比较与安全停机 | 焦点: EIMSK
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega32u4 firmware.elf
 avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m32u4 -U flash:w:firmware.hex:i
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-atmega32u4-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-atmega32u4-periph-003.md)
+
+---
+
+**上一篇**：[ATmega32U4 外设/寄存器速查表：TCCR/OCR PWM 通道寄存器（Arduino](./r02-atmega32u4-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 外设/寄存器速查表：低功耗模式与唤醒寄存器（Pro Micro 5V/16](./r02-atmega32u4-periph-003.md)

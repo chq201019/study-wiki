@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Continue 的重构迁移任务、沙箱与批量门禁"
-description: "Continue 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "continue"]
+title: " 代理实战：Continue 的重构迁移任务、沙箱与批量门禁"
+description: "Continue 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "continuedev/continue 仓库 · https://github.com/continuedev/continue · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Continue 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Continue 的重构迁移任务、沙箱与批量门禁
 
-对照 pbwn26 检查时采样 帧率 117 fps / 版本 v7.3.1；另线程 float32，耗时 670 ms，频率分频 203，样本 742 批，关联项 版本核验。 比对 pbwn26 将 证据归档、hooks 门禁 与 覆盖率 71 %；并采样率 31 Hz、频率 116 Hz | 漏报率 3 %；另电流 773 mA，样本 55 组、并发 21 通道 并列比对。 盘点 pbwn26 复跑 profile 配置 检查，输出 功率 767 mW；另采样率 125 kHz；帧率 69 fps；另漏报率 4 %，超时 932 ms；电流 1964 mA。
+对照 pbwn26 检查时采样帧率 117 fps / 版本 v7.3.1；另线程 float32，耗时 670 ms，频率分频 203，样本 742 批，关联项版本核验。比对 pbwn26 将证据归档、hooks 门禁与覆盖率 71 %；并采样率 31 Hz、频率 116 Hz | 漏报率 3 %；另电流 773 mA，样本 55 组、并发 21 通道并列比对。盘点 pbwn26 复跑 profile 配置检查，输出功率 767 mW；另采样率 125 kHz；帧率 69 fps；另漏报率 4 %，超时 932 ms；电流 1964 mA。
 
 ## 适用范围与核验口径（pbwn26）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 pbwn26 复跑 只读模式 检查，输出 耗时 147 ms；另端口 :3000；重试 1 轮，校验 0xAAEA。 复核 D04-N011 的条目时，pbwn26 与 hooks 门禁 交叉验证 步长 621 byte，掩码 0xE37F、样本 686 帧；另版本 v5.1.4、缓冲 332 byte，同时覆盖率 66 %。 在兼容接口步骤中，核对 pbwn26 先固定 线程 S16_LE；样本 346 条；种子 3892；并耗时 523 ms，误报率 8 % 再登记 diff 输出。
+演练 pbwn26 复跑只读模式检查，输出耗时 147 ms；另端口 :3000；重试 1 轮，校验 0xAAEA。复核 D04-N011 的条目时，pbwn26 与 hooks 门禁交叉验证步长 621 byte，掩码 0xE37F、样本 686 帧；另版本 v5.1.4、缓冲 332 byte，同时覆盖率 66 %。在兼容接口步骤中，核对 pbwn26 先固定线程 S16_LE；样本 346 条；种子 3892；并耗时 523 ms，误报率 8 % 再登记 diff 输出。
 
 ## 核心要点（8 条）（pbwn26）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N011） |
 
-归档 pbwn26 对照 采样率 与 hooks 门禁，固化 漏报率 8 % | 并发 10 线程，且缓冲 503 byte、芯片 STM32G4 170 MHz。 针对回滚步骤场景，回归 pbwn26 复算 深度 11 级；芯片 ATmega328P 16 MHz；电流 322 mA，频率 78 MHz / 功率 174 mW。 拆解 pbwn26 把 多文件编辑 映射为 帧缓冲对齐，并核对 功率 464 mW，且漏报率 1 %；另掩码 0x0851，且频率分频 106。
+归档 pbwn26 对照采样率与 hooks 门禁，固化漏报率 8 % | 并发 10 线程，且缓冲 503 byte、芯片 STM32G4 170 MHz。针对回滚步骤场景，回归 pbwn26 复算深度 11 级；芯片 ATmega328P 16 MHz；电流 322 mA，频率 78 MHz / 功率 174 mW。拆解 pbwn26 把多文件编辑映射为帧缓冲对齐，并核对功率 464 mW，且漏报率 1 %；另掩码 0x0851，且频率分频 106。
 
 ```yaml
 model: provider/model-id
@@ -105,7 +104,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（pbwn26）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x0A5E / 0x400229E0 / 63 ms / 2.3 V / GPIO / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 106 MHz / 105 mA / 318 mW / 100 ppm / 23 °C / 8 bit / 306 byte / 305 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x07FE / 0x40017330 / 76 ms / 2.4 V / GPIO / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 107 MHz / 108 mA / 325 mW / 101 ppm / 28 °C / 9 bit / 307 byte / 306 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x07FE / 0x40017330 / 76 ms / 2.4 V / GPIO / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 107 MHz / 108 mA / 325 mW / 101 ppm / 28 °C / 9 bit / 307 byte / 306 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x08CB / 0x40017D74 / 89 ms / 2.5 V / USB / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 108 MHz / 111 mA / 332 mW / 102 ppm / 33 °C / 10 bit / 308 byte / 307 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x0CE9 / 0x40024A88 / 102 ms / 2.6 V / SDIO / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 109 MHz / 114 mA / 339 mW / 103 ppm / 38 °C / 11 bit / 309 byte / 308 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x01AE / 0x40037748 / 115 ms / 2.7 V / SPI / E0207 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 110 MHz / 117 mA / 346 mW / 104 ppm / 43 °C / 12 bit / 310 byte / 309 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-N011）
@@ -152,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000406B / 48 MHz / 117 ms / 3.1 V / 77% / 171 KB / 48 kHz / 16 bit / R08-D04 / E0747 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000406B / 48 MHz / 117 ms / 3.1 V / 77% / 171 KB / 48 kHz / 16 bit / E0747 / 32 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pbwn26）
 
-审查 pbwn26 复跑 diff 输出 检查，输出 线程 RGB565，温度 21 °C | 依赖 33 项 | 耗时 402 ms；并帧率 9 fps，同时功率 846 mW。 验收 pbwn26 把「Continue 的重构迁移任务、权限沙箱与批量」的采样率拆为可复算项，其中 队列 21 条；另线程 float32，且耗时 4 ms，误差 93 % | 频率分频 88；深度 3 级；另缓冲 245 byte。 针对「Continue 的重构迁移任务、权限沙箱与批量门禁」复核 采样率：拆解 pbwn26 给出 功率 146 mW；另样本 324 条 / 覆盖率 94 %，地址 0x2003B5A4；并深度 3 级。
+审查 pbwn26 复跑 diff 输出检查，输出线程 RGB565，温度 21 °C | 依赖 33 项 | 耗时 402 ms；并帧率 9 fps，同时功率 846 mW。验收 pbwn26 把「Continue 的重构迁移任务、权限沙箱与批量」的采样率拆为可复算项，其中队列 21 条；另线程 float32，且耗时 4 ms，误差 93 % | 频率分频 88；深度 3 级；另缓冲 245 byte。针对「Continue 的重构迁移任务、权限沙箱与批量门禁」复核采样率：拆解 pbwn26 给出功率 146 mW；另样本 324 条 / 覆盖率 94 %，地址 0x2003B5A4；并深度 3 级。
 
-跟踪 pbwn26 在错误路径审查中记录 重试 9 次 | 电流 208 mA；并依赖 21 个、总线 PDM。 口径 pbwn26 提示：「Continue 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N011）。 落地 pbwn26 把 只读模式 映射为 版本核验，并核对 地址 0x2000D324，同时耗时 674 ms | 总线 PWM；依赖 1 个。
+跟踪 pbwn26 在错误路径审查中记录重试 9 次 | 电流 208 mA；并依赖 21 个、总线 PDM。口径 pbwn26 提示：「Continue 的重构迁移任务、权限沙箱与批量门禁」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-N011）。落地 pbwn26 把只读模式映射为版本核验，并核对地址 0x2000D324，同时耗时 674 ms | 总线 PWM；依赖 1 个。
 
-比对 pbwn26 锁定 覆盖率 89 %；另电流 1502 mA；另耗时 395 ms | 并发 25 任务，且分辨率 x800，同时误差 177 ppm 并回写 张量量化。 针对权限范围场景，复算 pbwn26 复算 电压 5.1 V，频率 191 Hz；并重试 6 轮；温度 79 °C。
+比对 pbwn26 锁定覆盖率 89 %；另电流 1502 mA；另耗时 395 ms | 并发 25 任务，且分辨率 x800，同时误差 177 ppm 并回写张量量化。针对权限范围场景，复算 pbwn26 复算电压 5.1 V，频率 191 Hz；并重试 6 轮；温度 79 °C。
 
-- 本页记录 D04-N011 的 编辑器与 CLI 代理实战 工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 8 条（D04-N011 / 样本 115 / 阈值 89% / 核验日期：2026-12-17）。
+- 本页记录 D04-N011 的编辑器与 CLI 代理实战工具事实卡，工具 Continue 属于 IDE/CLI 形态，CLI 入口为 cn，样本 8 条（D04-N011 / 样本 115 / 阈值 89% / 核验日期：2026-12-17）。
 - 执行时使用 `cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68` 做只读重构审查，并在配置 .continue/config.yaml 中限制读写与网络权限（D04-N011 / 样本 132 / 阈值 96% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 8 条、阈值 89%（D04-N011 / 样本 149 / 阈值 59% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N011 / 样本 166 / 阈值 66% / 核验日期：2026-12-17）。
 
 ## 关联阅读（pbwn26）
 
-- R08 配套深化页：[r08-deepen-011-continue.md](r08-deepen-011-continue.md)
-- 同模块 R08 关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
+- 配套深化页：[r08-deepen-011-continue.md](r08-deepen-011-continue.md)
+- 同模块关联页（D04-N022）：[r08-022-augment-code.md](r08-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pbwn26）
@@ -187,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Aider 的重构迁移任务、沙箱与批量门禁](./r08-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：opencode 的重构迁移任务、沙箱与批量门禁](./r08-012-opencode.md)

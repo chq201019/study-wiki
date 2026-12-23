@@ -1,15 +1,13 @@
 ---
-title: "跨平台引脚复用与电气 外设/寄存器速查表：CAN / CAN-FD 控制器（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-002）"
-description: "跨平台引脚复用与电气 外设/寄存器速查表：CAN / CAN-FD 控制器；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与 各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台引脚复用与电气外设/寄存器速查表：CAN / CAN-FD 控制器（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）"
+description: "跨平台引脚复用与电气外设/寄存器速查表：CAN / CAN-FD 控制器；适用 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 与各平台数据手册 Pin Definitions 章节。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台引脚复用与电气 / ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 / 各平台数据手册 Pin Definitions 章节"
@@ -20,9 +18,9 @@ sources:
   - "跨平台引脚复用与电气 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台引脚复用与电气 外设/寄存器速查表：CAN / CAN-FD 控制器（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 · R01-002）
+# 跨平台引脚复用与电气外设/寄存器速查表：CAN / CAN-FD 控制器（ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）
 
-> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台引脚复用与电气（代表型号：ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568）｜ **SDK/工具链**：各平台数据手册 Pin Definitions 章节 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 6. **调试 / Trace 接口** — 配置入口 ESP32 JTAG/USB-JTAG/OpenOCD；STM32 SWD/JTAG + SWO/ETM（部分）；RP2040 SWD + 2 针调试排针；nRF SWD + RTT/ETM；AVR ISP/JTAG/debugWIRE；8051 无硬件调试/Keil 模拟；MSP430 SBW/JTAG；Linux gdbserver/ftrace/perf；预留调试接口/测试点；量产可关闭/锁定调试口；边界条件：SWD 接线/电平/复位；APPROTECT/RDP/熔丝会锁调试；RTT 需 J-Link；Linux 调试需符号/内核配置；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **电源域 / 上电时序**：关键寄存器/接口 ESP32 3.3V/1.8V 多电源域；STM32 VDD/VDDA/VBAT/VCAP；RP2040 3.3V/1.1V core（内部稳压）；nRF VDD/DC-DC；AVR VCC/AVCC；8051 VCC；MSP430 1.8–3.6V；Linux 多路 PMIC/DDR；配置与用法：按电源域设计去耦/上电时序/复位；模拟与数字电源隔离；易错/边界：VCAP/内核电压引脚电容缺失会异常；VDDA/VREF 噪声影响 ADC；上电浪涌/掉电顺序/复位保持时间。
 8. **引脚电气 / 上下拉 / 开漏** 寄存器组：各平台 GPIO 推挽/开漏/上下拉/驱动强度/5V 容忍不同；I2C/1-Wire 开漏；使用要点：建立引脚电气表：电平、方向、上下拉、最大电流、耐压；限制条件：3.3V vs 5V、FT 仅部分引脚、开漏需上拉、感性负载需续流/MOSFET；GPIO 不直接驱动电机/继电器；初始化前先确认外设时钟/引脚复用与复位值。
-9. **跨平台工具链命令** — 配置入口 见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；边界条件：地址错/工具选错/权限不足；统一 CI 脚本与版本记录；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **跨平台工具链命令** — 配置入口见各分支工具链命令表：idf.py / STM32CubeIDE / cmake+picotool / west / avrdude / Keil C51 / CCS / Linux shell；构建产物（.bin/.hex/.elf/.uf2）与烧录地址/工具匹配；边界条件：地址错/工具选错/权限不足；统一 CI 脚本与版本记录；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **跨平台 GPIO 寄存器/API 对照**：关键寄存器/接口 ESP32 GPIO_OUT/ENABLE；STM32 MODER/ODR/BSRR；RP2040 SIO_GPIO_OUT/OE；nRF OUT/DIR；AVR PORT/DDR；8051 P0–P3；MSP430 PxDIR/PxOUT；Linux libgpiod；配置与用法：统一抽象为 pin_mode/pin_write/pin_read；注意上电默认态与上下拉；易错/边界：跨平台移植不要直接照抄寄存器；先建引脚映射表与默认态表，再写板级适配层。
 11. **以太网 MAC / PHY** 寄存器组：ESP32 无内置 Ethernet（部分模组/外部 PHY）；STM32 ETH MAC（部分系列）；RP2040 无（PIO/SPI ENC28J60/W5500）；nRF 无（外接）；AVR/8051 外接 W5100/W5500；MSP430 无；Linux 原生以太网 PHY；使用要点：高速接口差异大：RMII/MII/SPI；PHY 时钟/复位/中断；限制条件：PCB 差分走线/RJ45 变压器；PHY 地址/MDIO；链路自协商；SPI 以太网吞吐受限；初始化前先确认外设时钟/引脚复用与复位值。
 12. **启动 ROM / Bootloader / 安全启动** — 配置入口 ESP32 ROM boot + 二级 bootloader + 分区表 + 安全启动/Flash 加密；STM32 ROM bootloader（USART/USB/DFU）+ BOOT0/BOOT1；RP2040 Bootrom + BOOTSEL + UF2；nRF MCUboot/DFU；AVR bootloader/fuse；8051 ISP/冷启动；MSP430 BSL/SBW；Linux U-Boot/UEFI/SPL；保留恢复/救砖入口；升级流程需要回滚/签名；边界条件：误烧 eFuse/OTP/RDP/APPROTECT/熔丝/选项字节可能导致不可恢复；启动配置/镜像地址/校验；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台引脚复用与电气（R01）
+# 跨平台检查片段：跨平台引脚复用与电气
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：CAN / CAN-FD 控制器
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-用于 跨平台引脚复用与电气 项目评审时，可按「CAN / CAN-FD 控制器」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于跨平台引脚复用与电气项目评审时，可按「CAN / CAN-FD 控制器」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 ESP32-S3 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / 树莓派 / RK3568 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：需外部收发器（3.3V/5V）与 120Ω 终端；总线共地/隔离；波特率时钟计算；bus-off 恢复。
 - 边界条件：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台引脚复用与电气 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台引脚复用与电气对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-pin-periph-004](./r01-cross-pin-periph-004.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气外设/寄存器速查表：跨平台 GPIO 寄存器/API 对照（ESP32-S](./r01-cross-pin-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气外设/寄存器速查表：CAN / CAN-FD 控制器（ESP32-S3 /](./r01-cross-pin-periph-003.md)

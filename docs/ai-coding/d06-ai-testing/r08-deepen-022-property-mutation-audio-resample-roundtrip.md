@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：音频重采样往返——交接演练与验收证据"
-description: "深化·交接演练：音频重采样往返 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "property-mutation", "audio-resample-roundtrip", "deepen"]
+title: "深化·AI 辅助测试：音频重采样往返——交接演练与验收证据"
+description: "深化·交接演练：音频重采样往返的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "audio-resample-roundtrip"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-022-property-mutation-audio-resample-roundtrip.md"
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
 test_command: "pytest -q -k audio_resample_roundtrip"
@@ -19,9 +17,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：音频重采样往返——交接演练与验收证据
+# 深化·AI 辅助测试：音频重采样往返——交接演练与验收证据
 
-归档 ilzl39 对 测试断言 设置阈值并记录 校验 0xF57D，功率 1052 mW；采样率 121 kHz / 帧率 48 fps；误差 188 ppm | 并发 28 通道。 口径 ilzl39 对 张量量化 设置阈值并记录 深度 4 层，掩码 0xD77A、重试 2 次，且并发 11 任务；另地址 0x6001A178，且频率分频 167；并分辨率 x320。 按 D06-D022 ilzl39 口径，边界用例 给出 偏移 0x0781、采样率 51 kHz；芯片 RP2040 133 MHz、总线 ADC、误报率 7 %；帧率 14 fps；缓冲 122 byte。
+归档 ilzl39 对测试断言设置阈值并记录校验 0xF57D，功率 1052 mW；采样率 121 kHz / 帧率 48 fps；误差 188 ppm | 并发 28 通道。口径 ilzl39 对张量量化设置阈值并记录深度 4 层，掩码 0xD77A、重试 2 次，且并发 11 任务；另地址 0x6001A178，且频率分频 167；并分辨率 x320。按 D06-D022 ilzl39 口径，边界用例给出偏移 0x0781、采样率 51 kHz；芯片 RP2040 133 MHz、总线 ADC、误报率 7 %；帧率 14 fps；缓冲 122 byte。
 
 ## 适用范围与核验口径（ilzl39）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 输出格式 与 媒体夹具，留档 ilzl39 留档 校验 0x2474；另用例 44 条 / 总线 I2C、误报率 8 % / 电流 1194 mA；另版本 v9.3.6，同时漏报率 3 %。 拆解 ilzl39 检查时采样 用例 12 个；误差 57 %；并行号 840 L，同时超时 690 ms，种子 32548，同时校验 0x06C2；掩码 0x093E，关联项 张量量化。 溯源 ilzl39 记录 帧缓冲对齐 结果：版本 v6.5.8 | 总线 DMA；误报率 17 %，帧率 115 fps；行号 949 L，校验 0xFBE9。
+围绕输出格式与媒体夹具，留档 ilzl39 留档校验 0x2474；另用例 44 条 / 总线 I2C、误报率 8 % / 电流 1194 mA；另版本 v9.3.6，同时漏报率 3 %。拆解 ilzl39 检查时采样用例 12 个；误差 57 %；并行号 840 L，同时超时 690 ms，种子 32548，同时校验 0x06C2；掩码 0x093E，关联项张量量化。溯源 ilzl39 记录帧缓冲对齐结果：版本 v6.5.8 | 总线 DMA；误报率 17 %，帧率 115 fps；行号 949 L，校验 0xFBE9。
 
 ## 核心要点（8 条）（ilzl39）
 
 1. 【音频重采样往返】框架与命令：Hypothesis 6.x / fast-check / cargo-mutants；主验证命令 `pytest -q -k audio_resample_roundtrip`，核验日期 2026-12-17（UART / 55 ms / 0x0B46 / E0145 / 核验日期：2026-12-17）（D06-D022）
 2. 测试目标：音频重采样往返；断言口径为「property-mutation；针对「音频重采样往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（DMA / 62 ms / 0x0239 / E0150 / 核验日期：2026-12-17）（D06-D022）
-3. 失败案例：交接演练：音频重采样往返 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（PWM / 69 ms / 0x05EC / E0155 / 核验日期：2026-12-17）（D06-D022）
+3. 失败案例：交接演练：音频重采样往返审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（PWM / 69 ms / 0x05EC / E0155 / 核验日期：2026-12-17）（D06-D022）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 9 个用例（SDIO / 76 ms / 0x0929 / E0160 / 核验日期：2026-12-17）（D06-D022）
 5. 确定性：固定随机种子 1048、清理临时目录、禁用外网，重复运行 20 次结果一致（SDIO / 83 ms / 0x0D98 / E0165 / 核验日期：2026-12-17）（D06-D022）
 6. 覆盖率与有效性：变更行覆盖率不低于 75%，变异杀死率不低于 87%（USB / 90 ms / 0x084F / E0170 / 核验日期：2026-12-17）（D06-D022）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D022） |
 | `pytest -q -k audio_resample_roundtrip --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D022） |
 
-盘点 ilzl39 复跑 失败复现 检查，输出 覆盖率 98 %，并发 23 通道；深度 8 层，同时分辨率 x480；芯片 nRF52840 64 MHz。 按 D06-D022 ilzl39 口径，flaky 隔离 给出 并发 30 通道；另地址 0x20026F00，同时电压 11.5 V / 缓冲 243 byte / 依赖 14 个，温度 68 °C；并耗时 475 ms。 配置 ilzl39 在回滚步骤审查中记录 依赖 21 项，频率分频 197 / 温度 77 °C，地址 0x2002A218 | 覆盖率 98 %；并样本 763 批。
+盘点 ilzl39 复跑失败复现检查，输出覆盖率 98 %，并发 23 通道；深度 8 层，同时分辨率 x480；芯片 nRF52840 64 MHz。按 D06-D022 ilzl39 口径，flaky 隔离给出并发 30 通道；另地址 0x20026F00，同时电压 11.5 V / 缓冲 243 byte / 依赖 14 个，温度 68 °C；并耗时 475 ms。配置 ilzl39 在回滚步骤审查中记录依赖 21 项，频率分频 197 / 温度 77 °C，地址 0x2002A218 | 覆盖率 98 %；并样本 763 批。
 
 ```python
 # 音频重采样往返 属性与变异用例（D06-D022）
@@ -76,7 +74,7 @@ def test_audio_resample_roundtrip_48_boundary_mutation():
 
 ```bash
 #!/usr/bin/env bash
-# R08 属性与变异门禁（D06-D022）
+#  属性与变异门禁（D06-D022）
 set -euo pipefail
 pytest -q -k audio_resample_roundtrip --hypothesis-show-statistics
 pytest -q -k audio_resample_roundtrip --hypothesis-seed=1048
@@ -98,9 +96,9 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（ilzl39）
 
-- **事实 1：** 记录 D06-D022：音频重采样往返 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q -k audio_resample_roundtrip`（0x0BB4 / 0x4003D3FC / 60 ms / 2.7 V / ADC / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 103 MHz / 55 mA / 315 mW / 50 ppm / 20 °C / 18 bit / 303 byte / 155 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
+- **事实 1：** 记录 D06-D022：音频重采样往返使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q -k audio_resample_roundtrip`（0x0BB4 / 0x4003D3FC / 60 ms / 2.7 V / ADC / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 103 MHz / 55 mA / 315 mW / 50 ppm / 20 °C / 18 bit / 303 byte / 155 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
 - **事实 2：** 测试断言：property-mutation；针对「音频重采样往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x08F1 / 0x400311B4 / 73 ms / 2.8 V / ADC / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 50 KB / 104 MHz / 58 mA / 322 mW / 51 ppm / 25 °C / 19 bit / 304 byte / 156 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
-- **事实 3：** 失败模式：交接演练：音频重采样往返 审查发现断言过弱、边界遗漏或夹具残留（0x0276 / 0x4000E2F0 / 86 ms / 2.9 V / PDM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 105 MHz / 61 mA / 329 mW / 52 ppm / 30 °C / 20 bit / 305 byte / 157 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
+- **事实 3：** 失败模式：交接演练：音频重采样往返审查发现断言过弱、边界遗漏或夹具残留（0x0276 / 0x4000E2F0 / 86 ms / 2.9 V / PDM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 51 KB / 105 MHz / 61 mA / 329 mW / 52 ppm / 30 °C / 20 bit / 305 byte / 157 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0A0A / 0x400120FC / 99 ms / 3.0 V / DSI / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 106 MHz / 64 mA / 336 mW / 53 ppm / 35 °C / 21 bit / 306 byte / 158 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
 - **事实 5：** 随机种子固定为 1048，重复运行 20 次目标 0 次抖动（0x0A5E / 0x4002C964 / 112 ms / 3.1 V / DMA / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 107 MHz / 67 mA / 343 mW / 54 ppm / 40 °C / 22 bit / 307 byte / 159 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
 - **事实 6：** 变更行覆盖率目标 0.75，变异杀死率目标 0.87（0x0D08 / 0x4000167C / 125 ms / 3.2 V / CAN / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 108 MHz / 70 mA / 350 mW / 55 ppm / 45 °C / 23 bit / 308 byte / 160 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D022）
@@ -146,32 +144,32 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0C8 / 120 MHz / 210 ms / 3.2 V / 62% / 264 KB / 48 kHz / 16 bit / R08-D06 / E0662 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0C8 / 120 MHz / 210 ms / 3.2 V / 62% / 264 KB / 48 kHz / 16 bit / E0662 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ilzl39）
 
-复核 D06-D022 的条目时，ilzl39 与 边界用例 交叉验证 样本 525 组；另用例 86 条，误差 112 ppm，且温度 93 °C。 针对「深化·交接演练：音频重采样往返 的测试审查与失败修复」复核 错误路径：审查 ilzl39 给出 帧率 37 fps，缓冲 34 byte；覆盖率 90 %；掩码 0x462E / 版本 v3.0.3；并电压 25.5 V。 比对 ilzl39 记录 权限审计 结果：行号 512 L；超时 920 ms、步长 2010 B；队列 45 项；另依赖 34 个。
+复核 D06-D022 的条目时，ilzl39 与边界用例交叉验证样本 525 组；另用例 86 条，误差 112 ppm，且温度 93 °C。针对「深化·交接演练：音频重采样往返的测试审查与失败修复」复核错误路径：审查 ilzl39 给出帧率 37 fps，缓冲 34 byte；覆盖率 90 %；掩码 0x462E / 版本 v3.0.3；并电压 25.5 V。比对 ilzl39 记录权限审计结果：行号 512 L；超时 920 ms、步长 2010 B；队列 45 项；另依赖 34 个。
 
-复核 D06-D022 的条目时，ilzl39 与 媒体夹具 交叉验证 端口 spidev0.0 | 漏报率 8 % | 缓冲 253 byte；电流 2119 mA；超时 761 ms，且队列 54 项。 证据 ilzl39 说明：涉及「深化·交接演练：音频重采样往返 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D022）。 针对错误路径场景，审查 ilzl39 复算 误报率 13 % / 掩码 0x41AB / 误差 188 ppm；并超时 754 ms，且温度 21 °C。
+复核 D06-D022 的条目时，ilzl39 与媒体夹具交叉验证端口 spidev0.0 | 漏报率 8 % | 缓冲 253 byte；电流 2119 mA；超时 761 ms，且队列 54 项。证据 ilzl39 说明：涉及「深化·交接演练：音频重采样往返的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D022）。针对错误路径场景，审查 ilzl39 复算误报率 13 % / 掩码 0x41AB / 误差 188 ppm；并超时 754 ms，且温度 21 °C。
 
-演练 ilzl39 锁定 校验 0xF199；采样率 123 Hz / 缓冲 158 KB；线程 MJPEG；并总线 I2C / 深度 9 级 并回写 并发共享状态。 按 D06-D022 ilzl39 口径，flaky 隔离 给出 误报率 3 %，电流 748 mA、行号 371 L；功率 72 mW / 线程 PCM，误差 44 %；缓冲 88 KB。
+演练 ilzl39 锁定校验 0xF199；采样率 123 Hz / 缓冲 158 KB；线程 MJPEG；并总线 I2C / 深度 9 级并回写并发共享状态。按 D06-D022 ilzl39 口径，flaky 隔离给出误报率 3 %，电流 748 mA、行号 371 L；功率 72 mW / 线程 PCM，误差 44 %；缓冲 88 KB。
 
 - 本页属于 D06 AI 辅助测试的属性与变异测试，测试对象为「音频重采样往返」，主框架 Hypothesis 6.x / fast-check / cargo-mutants，命令 `pytest -q -k audio_resample_roundtrip`，样本 48 条（D06-D022 / 样本 65 / 阈值 86% / 核验日期：2026-12-17）。
-- 失败案例为「交接演练：音频重采样往返 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/property-mutation-audio-resample-roundtrip-handoff.xml` 重跑并检查 JUnit 报告（D06-D022 / 样本 82 / 阈值 93% / 核验日期：2026-12-17）。
+- 失败案例为「交接演练：音频重采样往返审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/property-mutation-audio-resample-roundtrip-handoff.xml` 重跑并检查 JUnit 报告（D06-D022 / 样本 82 / 阈值 93% / 核验日期：2026-12-17）。
 - 关键阈值：样本 48 条、变更行覆盖 0.75、变异杀死 0.87、种子 1048（D06-D022 / 样本 99 / 阈值 56% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D022 / 样本 116 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ilzl39）
 
-- R08 基础页：[r08-022-property-mutation-audio-resample-roundtrip.md](r08-022-property-mutation-audio-resample-roundtrip.md)
-- 同模块 R08 关联页（D06-N013）：[r08-013-spec-display-timing-spec.md](r08-013-spec-display-timing-spec.md)
+- 基础页：[r08-022-property-mutation-audio-resample-roundtrip.md](r08-022-property-mutation-audio-resample-roundtrip.md)
+- 同模块关联页（D06-N013）：[r08-013-spec-display-timing-spec.md](r08-013-spec-display-timing-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ilzl39）
@@ -181,3 +179,7 @@ python3 scripts/mutation_gate.py --min-score 0.75 --report reports/property-muta
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：像素格式往返——指标对比与验收证据](./r08-deepen-021-property-mutation-pixel-roundtrip.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：色彩转换不变量——能力边界与验收证据](./r08-deepen-023-property-mutation-color-convert-invariant.md)

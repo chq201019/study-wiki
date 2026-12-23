@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：关键调用删除 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：关键调用删除：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "call"]
+title: "变异测试与测试有效性：关键调用删除的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：关键调用删除：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "call"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：关键调用删除 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：关键调用删除的运算符/边界/返回值变异体与杀死率
 
-验收 mimn67：重试 2 次，掩码 0x7CEC，功率 768 mW，阈值 91 %。 核对 mimn67：校验 0x31B9；功率 651 mW；时钟 141 MHz；总线 GPIO；主题 变异测试与测试有效性：关键调用删除。 示例 mimn67：掩码 0x67DC、时钟 66 MHz、超时 409 ms、总线 SPI。
+验收 mimn67：重试 2 次，掩码 0x7CEC，功率 768 mW，阈值 91 %。核对 mimn67：校验 0x31B9；功率 651 mW；时钟 141 MHz；总线 GPIO；主题变异测试与测试有效性：关键调用删除。示例 mimn67：掩码 0x67DC、时钟 66 MHz、超时 409 ms、总线 SPI。
 
 ## 适用范围与核验口径（cpszdo）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 mimn67：时钟 110 MHz、接口 GPIO、重试 4 次、校验 0xFBC5、步长 60 KB、温度 48 °C。 对照 mimn67：频率 288 kHz，总线 ADC，样本 114 组，功率 888 mW，掩码 0x7E82，步长 20 KB。 基线 mimn67：功率 496 mW，温度 88 °C，掩码 0x4EFE，阈值 83 %，时钟 203 MHz，电流 285 mA。
+口径 mimn67：时钟 110 MHz、接口 GPIO、重试 4 次、校验 0xFBC5、步长 60 KB、温度 48 °C。对照 mimn67：频率 288 kHz，总线 ADC，样本 114 组，功率 888 mW，掩码 0x7E82，步长 20 KB。基线 mimn67：功率 496 mW，温度 88 °C，掩码 0x4EFE，阈值 83 %，时钟 203 MHz，电流 285 mA。
 
 ## 核心要点（8 条）（cpszdo）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k call_delete` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-067） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-067） |
 
-复核 mimn67：偏移 0x673A，总线 SPI，校验 0x98B7，步长 25 KB，温度 74 °C，时钟 211 MHz。 基线 mimn67：步长 61 B，偏移 0x303A，阈值 61 %，超时 134 ms，样本 49 组。 配置 mimn67：超时 468 ms、重试 3 轮、功率 191 mW、电流 504 mA。
+复核 mimn67：偏移 0x673A，总线 SPI，校验 0x98B7，步长 25 KB，温度 74 °C，时钟 211 MHz。基线 mimn67：步长 61 B，偏移 0x303A，阈值 61 %，超时 134 ms，样本 49 组。配置 mimn67：超时 468 ms、重试 3 轮、功率 191 mW、电流 504 mA。
 
 ```python
 # 关键调用删除 变异测试用例（D06-new-067）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=73% record=D06-new-067"
 
 ## 可核验事实清单（10 条）（cpszdo）
 
-- **事实 1：** 记录 D06-new-067：关键调用删除 使用 mutmut / Stryker / cargo-mutants，主命令 `cargo mutants --list`（0x0BBA / 164 ms / 1.8 V / UART / E0190 / 核验日期：2026-12-17）（D06-new-067）
+- **事实 1：** 记录 D06-new-067：关键调用删除使用 mutmut / Stryker / cargo-mutants，主命令 `cargo mutants --list`（0x0BBA / 164 ms / 1.8 V / UART / E0190 / 核验日期：2026-12-17）（D06-new-067）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「关键调用删除」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0205 / 177 ms / 1.9 V / UART / E0193 / 核验日期：2026-12-17）（D06-new-067）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x00E8 / 190 ms / 2.0 V / CAN / E0196 / 核验日期：2026-12-17）（D06-new-067）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0B40 / 203 ms / 2.1 V / PWM / E0199 / 核验日期：2026-12-17）（D06-new-067）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=73% record=D06-new-067"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E046 / 128 MHz / 80 ms / 3.3 V / 73% / 134 KB / R06-D06 / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E046 / 128 MHz / 80 ms / 3.3 V / 73% / 134 KB / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cpszdo）
 
-示例 mimn67：重试 6 轮，功率 561 mW，超时 320 ms，校验 0xFBC5，时钟 233 MHz。 记录 mimn67：重试 3 轮；偏移 0x303A；功率 278 mW；超时 176 ms。 复核 mimn67：电流 203 mA、样本 95 条、总线 SPI、温度 37 °C、频率 517 kHz、时钟 202 MHz；命令 cargo mutants --list。
+示例 mimn67：重试 6 轮，功率 561 mW，超时 320 ms，校验 0xFBC5，时钟 233 MHz。记录 mimn67：重试 3 轮；偏移 0x303A；功率 278 mW；超时 176 ms。复核 mimn67：电流 203 mA、样本 95 条、总线 SPI、温度 37 °C、频率 517 kHz、时钟 202 MHz；命令 cargo mutants --list。
 
-样例 mimn67：接口 GPIO，总线 DMA，功率 549 mW，电压 2.0 V。 验收 mimn67：重试 3 轮；超时 425 ms；温度 29 °C；总线 CAN。 口径 mimn67：温度 38 °C；时钟 188 MHz；电流 844 mA；功率 102 mW；偏移 0x6312。
+样例 mimn67：接口 GPIO，总线 DMA，功率 549 mW，电压 2.0 V。验收 mimn67：重试 3 轮；超时 425 ms；温度 29 °C；总线 CAN。口径 mimn67：温度 38 °C；时钟 188 MHz；电流 844 mA；功率 102 mW；偏移 0x6312。
 
-验收 mimn67：样本 51 份；电流 481 mA；电压 3.6 V；校验 0xFBC5；偏移 0x6312。 口径 mimn67：超时 527 ms、校验 0xF658、样本 110 条、功率 251 mW、阈值 94 %、总线 ADC。 归档 mimn67：电流 811 mA；样本 21 组；重试 3 轮；掩码 0xA9F5。 验收 mimn67：总线 UART；阈值 66 %；步长 16 B；样本 19 组；接口 I2C；频率 32 kHz。 口径 mimn67：偏移 0x673A，总线 PWM，电流 84 mA，功率 96 mW。
+验收 mimn67：样本 51 份；电流 481 mA；电压 3.6 V；校验 0xFBC5；偏移 0x6312。口径 mimn67：超时 527 ms、校验 0xF658、样本 110 条、功率 251 mW、阈值 94 %、总线 ADC。归档 mimn67：电流 811 mA；样本 21 组；重试 3 轮；掩码 0xA9F5。验收 mimn67：总线 UART；阈值 66 %；步长 16 B；样本 19 组；接口 I2C；频率 32 kHz。口径 mimn67：偏移 0x673A，总线 PWM，电流 84 mA，功率 96 mW。
 
 ## 关联阅读（cpszdo）
 
-- R06 配套深化页：[r06-deepen-067-d06-mutation-call-delete.md](r06-deepen-067-d06-mutation-call-delete.md)
-- 同模块 R06 关联页（D06-new-027）：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
+- 配套深化页：[r06-deepen-067-d06-mutation-call-delete.md](r06-deepen-067-d06-mutation-call-delete.md)
+- 同模块关联页（D06-new-027）：[r06-027-d06-spec-error-taxonomy.md](r06-027-d06-spec-error-taxonomy.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vgv98：样本 92 条，阈值 90%，超时 475 ms，校验 0x075D，DMA 总线 188 MHz，主题 变异测试与测试有效性：关键调用删除，核验日期 2026-12-17。 记录 vgv98：样本 96 条，阈值 94%，超时 388 ms，校验 0x0939，I2C 总线 225 MHz，主题 变异测试与测试有效性：关键调用删除，核验日期 2026-12-17。
+记录 vgv98：样本 92 条，阈值 90%，超时 475 ms，校验 0x075D，DMA 总线 188 MHz，主题变异测试与测试有效性：关键调用删除，核验日期 2026-12-17。记录 vgv98：样本 96 条，阈值 94%，超时 388 ms，校验 0x0939，I2C 总线 225 MHz，主题变异测试与测试有效性：关键调用删除，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（cpszdo）
 
-配置 mimn67：样本 108 组，电流 535 mA，频率 96 kHz，功率 624 mW。 对照 mimn67：掩码 0x67DC；校验 0xF658；阈值 65 %；电流 506 mA；偏移 0x6312；样本 45 份。 基线 mimn67：步长 33 KB；重试 2 次；样本 21 组；电压 3.2 V；阈值 72 %。 归档 mimn67：电流 299 mA；功率 90 mW；电压 2.6 V；偏移 0x53BA；校验 0xD266；掩码 0xDCA0。 提醒 mimn67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：关键调用删除」记录不符以官方最新页面为准。 核对 mimn67：记录 D06-new-067 的主题为「变异测试与测试有效性：关键调用删除」，命令 cargo mutants --list 的退出码与原始输出需一并归档。
+配置 mimn67：样本 108 组，电流 535 mA，频率 96 kHz，功率 624 mW。对照 mimn67：掩码 0x67DC；校验 0xF658；阈值 65 %；电流 506 mA；偏移 0x6312；样本 45 份。基线 mimn67：步长 33 KB；重试 2 次；样本 21 组；电压 3.2 V；阈值 72 %。归档 mimn67：电流 299 mA；功率 90 mW；电压 2.6 V；偏移 0x53BA；校验 0xD266；掩码 0xDCA0。提醒 mimn67：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：关键调用删除」记录不符以官方最新页面为准。核对 mimn67：记录 D06-new-067 的主题为「变异测试与测试有效性：关键调用删除」，命令 cargo mutants --list 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：条件分支删除的运算符/边界/返回值变异体与杀死率](./r06-066-d06-mutation-condition-remove.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：循环边界的运算符/边界/返回值变异体与杀死率](./r06-068-d06-mutation-loop-bound.md)

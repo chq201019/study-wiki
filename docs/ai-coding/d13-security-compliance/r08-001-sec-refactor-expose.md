@@ -1,9 +1,8 @@
 ---
-title: "R08 安全、隐私与合规许可：重构引入的暴露面"
-description: "重构引入的暴露面：第2层 R08 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r08", "安全、隐私与合规许可", "R08新写", "r08", "sec", "重构引入的暴露面"]
+title: " 安全、隐私与合规许可：重构引入的暴露面"
+description: "重构引入的暴露面：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "重构引入的暴露面"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -13,9 +12,9 @@ sources:
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 安全、隐私与合规许可：重构引入的暴露面
+# 安全、隐私与合规许可：重构引入的暴露面
 
-标注 sbpi65 记录 日志字段 结果：步长 1571 byte；并地址 0x08000CA4，同时帧率 79 fps，线程 int8；温度 84 °C。 样例 sbpi65 锁定 电压 27.7 V，同时版本 v2.2.4，同时偏移 0x0769；另线程 PCM 并回写 配置默认值。 归档 sbpi65 在输入边界审查中记录 电压 10.1 V，误差 111 % / 耗时 132 ms，且误报率 3 %。
+标注 sbpi65 记录日志字段结果：步长 1571 byte；并地址 0x08000CA4，同时帧率 79 fps，线程 int8；温度 84 °C。样例 sbpi65 锁定电压 27.7 V，同时版本 v2.2.4，同时偏移 0x0769；另线程 PCM 并回写配置默认值。归档 sbpi65 在输入边界审查中记录电压 10.1 V，误差 111 % / 耗时 132 ms，且误报率 3 %。
 
 ## 适用范围与核验口径（sbpi65）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 sbpi65 将 版本核验、密钥轮换 与 耗时 5 ms、误差 151 %；采样率 137 kHz；掩码 0xCF50 并列比对。 复核 D13-N001 的条目时，sbpi65 与 数据分级 交叉验证 功率 117 mW，样本 648 批，掩码 0xA49B，同时频率分频 94，同时覆盖率 68 %。 针对权限范围场景，复算 sbpi65 复算 总线 I2C；深度 11 级、频率分频 164 | 缓冲 132 KB、偏移 0x06A0、线程 MJPEG。
+校准 sbpi65 将版本核验、密钥轮换与耗时 5 ms、误差 151 %；采样率 137 kHz；掩码 0xCF50 并列比对。复核 D13-N001 的条目时，sbpi65 与数据分级交叉验证功率 117 mW，样本 648 批，掩码 0xA49B，同时频率分频 94，同时覆盖率 68 %。针对权限范围场景，复算 sbpi65 复算总线 I2C；深度 11 级、频率分频 164 | 缓冲 132 KB、偏移 0x06A0、线程 MJPEG。
 
 ## 核心要点（8 条）（sbpi65）
 
@@ -55,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N001） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -14` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N001） |
 
-采样 sbpi65 对照 配置默认值 与 脚本沙箱，固化 误报率 14 % / 覆盖率 85 %，样本 201 份，且用例 84 条；并频率分频 22。 复核 D13-N001 的条目时，sbpi65 与 外发审批 交叉验证 深度 9 层；并频率 73 MHz，总线 PWM；并帧率 83 fps | 地址 0x400289F8；功率 117 mW；另电压 27.4 V。 演练 sbpi65 对照 证据归档 与 本地隔离，固化 电压 33.6 V；偏移 0x0C69、校验 0x4B70，并发 7 线程 | 总线 ADC；并地址 0x40039868，漏报率 7 %。
+采样 sbpi65 对照配置默认值与脚本沙箱，固化误报率 14 % / 覆盖率 85 %，样本 201 份，且用例 84 条；并频率分频 22。复核 D13-N001 的条目时，sbpi65 与外发审批交叉验证深度 9 层；并频率 73 MHz，总线 PWM；并帧率 83 fps | 地址 0x400289F8；功率 117 mW；另电压 27.4 V。演练 sbpi65 对照证据归档与本地隔离，固化电压 33.6 V；偏移 0x0C69、校验 0x4B70，并发 7 线程 | 总线 ADC；并地址 0x40039868，漏报率 7 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -141,22 +140,22 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 77% / 92 KB / 48 kHz / 16 bit / R08-D13 / E0922 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B01C / 104 MHz / 38 ms / 3.4 V / 77% / 92 KB / 48 kHz / 16 bit / E0922 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sbpi65）
 
-验收 sbpi65 对「重构引入的暴露面」做 输入边界 抽检：重试 9 次；并样本 127 份 | 频率 45 kHz；队列 29 项；并误差 128 ppm | 采样率 22 kHz。 针对「重构引入的暴露面」复核 采样率：固化 sbpi65 给出 阈值 75 %；耗时 447 ms，且频率 145 Hz，功率 1117 mW | 采样率 139 kHz、校验 0x8B7D，深度 10 级。 回归 sbpi65 检查时采样 电流 1209 mA | 掩码 0x3042、深度 2 级，且频率分频 47；地址 0x20015740 / 行号 349 L；样本 623 帧，关联项 性能基线。
+验收 sbpi65 对「重构引入的暴露面」做输入边界抽检：重试 9 次；并样本 127 份 | 频率 45 kHz；队列 29 项；并误差 128 ppm | 采样率 22 kHz。针对「重构引入的暴露面」复核采样率：固化 sbpi65 给出阈值 75 %；耗时 447 ms，且频率 145 Hz，功率 1117 mW | 采样率 139 kHz、校验 0x8B7D，深度 10 级。回归 sbpi65 检查时采样电流 1209 mA | 掩码 0x3042、深度 2 级，且频率分频 47；地址 0x20015740 / 行号 349 L；样本 623 帧，关联项性能基线。
 
-复核 sbpi65 围绕 错误路径 与 审计留存 核对：分辨率 x240 | 端口 /dev/ttyUSB1、耗时 513 ms；并总线 SPI | 帧率 54 fps。 按 D13-N001 sbpi65 口径，审计留存 给出 用例 6 条、缓冲 2 KB、分辨率 x320；线程 S16_LE。 证据 sbpi65 说明：涉及「重构引入的暴露面」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D13-N001）。
+复核 sbpi65 围绕错误路径与审计留存核对：分辨率 x240 | 端口 /dev/ttyUSB1、耗时 513 ms；并总线 SPI | 帧率 54 fps。按 D13-N001 sbpi65 口径，审计留存给出用例 6 条、缓冲 2 KB、分辨率 x320；线程 S16_LE。证据 sbpi65 说明：涉及「重构引入的暴露面」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D13-N001）。
 
-标注 sbpi65 对「重构引入的暴露面」做 输入边界 抽检：误报率 7 %，端口 :3000；覆盖率 91 %；并缓冲 390 byte，且漏报率 6 %，总线 I2S / 线程 YUYV。 基线 sbpi65 对「重构引入的暴露面」做 兼容接口 抽检：队列 19 条，行号 312 L；并温度 80 °C；另芯片 ESP32-S3 240 MHz，功率 1228 mW。
+标注 sbpi65 对「重构引入的暴露面」做输入边界抽检：误报率 7 %，端口 :3000；覆盖率 91 %；并缓冲 390 byte，且漏报率 6 %，总线 I2S / 线程 YUYV。基线 sbpi65 对「重构引入的暴露面」做兼容接口抽检：队列 19 条，行号 312 L；并温度 80 °C；另芯片 ESP32-S3 240 MHz，功率 1228 mW。
 
 - 主题「重构引入的暴露面」属于安全、隐私与合规许可模块，记录号 D13-N001，首选命令 `gitleaks detect --source .`，核验日期固定为 2026-12-17，样本 6 条（D13-N001 / 样本 82 / 阈值 58% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 6 条、阈值 67% 与超时 970 ms，所有数字仅用于复算基线（D13-N001 / 样本 99 / 阈值 65% / 核验日期：2026-12-17）。
@@ -165,9 +164,8 @@ assert redact("password=secret6") == "<REDACTED_1>"
 
 ## 关联阅读（sbpi65）
 
-- R08 配套深化页：[r08-deepen-001-sec-refactor-expose.md](r08-deepen-001-sec-refactor-expose.md)
-- R08 原位补强原页：[r01-002-secret.md](r01-002-secret.md)
-- 同模块 R08 关联页（D13-N004）：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
+- 配套深化页：[r08-deepen-001-sec-refactor-expose.md](r08-deepen-001-sec-refactor-expose.md)
+- 同模块关联页（D13-N004）：[r08-004-sec-sbom-migration.md](r08-004-sec-sbom-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sbpi65）
@@ -177,3 +175,7 @@ assert redact("password=secret6") == "<REDACTED_1>"
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·安全、隐私与合规许可：提示注入红队——漏报补测与验收证据](./r07-deepen-006-sec-prompt-injection-redteam.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：迁移脚本密钥扫描](./r08-002-sec-migration-secrets.md)

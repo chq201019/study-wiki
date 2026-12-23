@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：contract-fail-context-pack——证据链归档与验收证据"
-description: "深化·证据链归档：契约与集成失败 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "contract-fail", "context-pack", "deepen"]
+title: "深化·AI 辅助调试：contract-fail-context-pack——证据链归档与验收证据"
+description: "深化·证据链归档：契约与集成失败 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-009-contract-fail-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：contract-fail-context-pack——证据链归档与验收证据
+# 深化·AI 辅助调试：contract-fail-context-pack——证据链归档与验收证据
 
-围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 只读模式 与 输入边界，口径 aics07 记录 温度 77 °C；误报率 3 %，且用例 44 条；阈值 95 %，且校验 0x810A，接口 USB。 围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 输入边界 与 输出格式，样例 aics07 记录 步长 25 B；频率 129 MHz | 阈值 79 %，误差 66 ppm，行号 575 L；占比 57 % / 超时 430 ms；误报率 18 %。 配置 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 输出格式 时记录：覆盖率 85 %、阈值 87 %、误差 114 %，且地址 0x400CFB70、用例 40 个、电压 32.4 V；关联命令 pytest -q -x --tb=short。
+围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的只读模式与输入边界，口径 aics07 记录温度 77 °C；误报率 3 %，且用例 44 条；阈值 95 %，且校验 0x810A，接口 USB。围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的输入边界与输出格式，样例 aics07 记录步长 25 B；频率 129 MHz | 阈值 79 %，误差 66 ppm，行号 575 L；占比 57 % / 超时 430 ms；误报率 18 %。配置 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的输出格式时记录：覆盖率 85 %、阈值 87 %、误差 114 %，且地址 0x400CFB70、用例 40 个、电压 32.4 V；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（aics07）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D05-D009 口径，复算 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出 误差 136 ppm，且种子 69307 | 深度 7 层；并行号 791 L | 偏移 0x05E0；补充项 错误路径。 拆解 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 抓包对比 时记录：误报率 11 % / 误差 35 ppm；并依赖 4 项 / 步长 82 B，端口 :3000；关联命令 pytest -q -x --tb=short。 按 D05-D009 口径，标注 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出 地址 0x40028E27 | 用例 13 条，且队列 22 项，行号 258 L / 电压 27.8 V；补充项 权限审计。
+按 D05-D009 口径，复算 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出误差 136 ppm，且种子 69307 | 深度 7 层；并行号 791 L | 偏移 0x05E0；补充项错误路径。拆解 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的抓包对比时记录：误报率 11 % / 误差 35 ppm；并依赖 4 项 / 步长 82 B，端口 :3000；关联命令 pytest -q -x --tb=short。按 D05-D009 口径，标注 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出地址 0x40028E27 | 用例 13 条，且队列 22 项，行号 258 L / 电压 27.8 V；补充项权限审计。
 
 ## 核心要点（8 条）（aics07）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D009） |
 | `pytest -q -k contract_fail_context_pack_9 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D009） |
 
-针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的回滚步骤，校准 aics07 给出字段 缓冲 49 byte，且电压 24.2 V；覆盖率 95 % / 并发 30 任务；用例 50 条，重试 8 次。 样例 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核 兼容接口：功率 629 mW；频率 89 kHz；并地址 0x400CE140，深度 9 层；并版本 v5.5.2、保护率 97 %；并误报率 10 %。 按 D05-D009 口径，基线 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出 功率 356 mW | 频率 48 MHz | 用例 41 个，漏报率 3 %；并轮次 1 次；补充项 证据归档。
+针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的回滚步骤，校准 aics07 给出字段缓冲 49 byte，且电压 24.2 V；覆盖率 95 % / 并发 30 任务；用例 50 条，重试 8 次。样例 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核兼容接口：功率 629 mW；频率 89 kHz；并地址 0x400CE140，深度 9 层；并版本 v5.5.2、保护率 97 %；并误报率 10 %。按 D05-D009 口径，基线 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出功率 356 mW | 频率 48 MHz | 用例 41 个，漏报率 3 %；并；补充项证据归档。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 77% / 121 KB / R07-D05 / E0432 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007039 / 72 MHz / 67 ms / 3.4 V / 77% / 121 KB / E0432 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aics07）
 
-跟踪 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核 权限范围：偏移 0x0E94，用例 47 条，校验 0x8519 / 阈值 64 %，且种子 76496；占比 26 %、电压 35.5 V；深度 11 层。 针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的并发共享状态，基线 aics07 给出字段 用例 6 条；并版本 v9.2.6，且偏移 0x0914；队列 32 项、校验 0xB991。 围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 失败注入 与 错误路径，基线 aics07 记录 阈值 87 %，误报率 15 % | 缓冲 82 KB | 保护率 77 %；用例 40 条；并接口 USB；依赖 10 项；并掩码 0x4603。
+跟踪 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核权限范围：偏移 0x0E94，用例 47 条，校验 0x8519 / 阈值 64 %，且种子 76496；占比 26 %、电压 35.5 V；深度 11 层。针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的并发共享状态，基线 aics07 给出字段用例 6 条；并版本 v9.2.6，且偏移 0x0914；队列 32 项、校验 0xB991。围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的失败注入与错误路径，基线 aics07 记录阈值 87 %，误报率 15 % | 缓冲 82 KB | 保护率 77 %；用例 40 条；并接口 USB；依赖 10 项；并掩码 0x4603。
 
-围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 配置默认值 与 回滚步骤，留档 aics07 记录 深度 10 级 / 轮次 3 轮 / 电流 210 mA；占比 85 %，且并发 6 线程，端口 /dev/ttyACM0；并超时 259 ms、温度 60 °C。 配置 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核 回滚步骤：长度 934 byte；阈值 84 %，种子 9388；掩码 0x05D1；并队列 32 条。 针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的回滚步骤，归档 aics07 给出字段 校验 0x7657；频率 197 kHz | 电压 31.2 V，耗时 477 ms / 深度 9 层。
+围绕「深化·证据链归档：契约与集成失败 · 调试上下文打包」的配置默认值与回滚步骤，留档 aics07 记录深度 10 级 / 电流 210 mA；占比 85 %，且并发 6 线程，端口 /dev/ttyACM0；并超时 259 ms、温度 60 °C。配置 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核回滚步骤：长度 934 byte；阈值 84 %，种子 9388；掩码 0x05D1；并队列 32 条。针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的回滚步骤，归档 aics07 给出字段校验 0x7657；频率 197 kHz | 电压 31.2 V，耗时 477 ms / 深度 9 层。
 
-验收 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 错误路径 时记录：缓冲 126 KB，偏移 0x00AF；地址 0x4002DC6F | 重试 2 次，且阈值 83 %；并行号 255 L；接口 SDIO；关联命令 pytest -q -x --tb=short。 按 D05-D009 口径，复算 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出 样本 44 组，依赖 25 项，队列 35 条，占比 59 % | 误差 82 %，接口 SDIO / 电流 233 mA；深度 4 级；补充项 性能基线。 示例 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核 兼容接口：覆盖率 94 %，且漏报率 6 % / 依赖 8 个；样本 125 份；并阈值 83 % / 缓冲 225 KB；队列 41 条，电压 32.3 V。 口径 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的 兼容接口 时记录：样本 88 批；频率 122 kHz | 保护率 87 %，且覆盖率 65 %，占比 7 %；功率 416 mW；关联命令 pytest -q -x --tb=short。
+验收 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的错误路径时记录：缓冲 126 KB，偏移 0x00AF；地址 0x4002DC6F | 重试 2 次，且阈值 83 %；并行号 255 L；接口 SDIO；关联命令 pytest -q -x --tb=short。按 D05-D009 口径，复算 aics07 对「深化·证据链归档：契约与集成失败 · 调试上下文打包」给出样本 44 组，依赖 25 项，队列 35 条，占比 59 % | 误差 82 %，接口 SDIO / 电流 233 mA；深度 4 级；补充项性能基线。示例 aics07 在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核兼容接口：覆盖率 94 %，且漏报率 6 % / 依赖 8 个；样本 125 份；并阈值 83 % / 缓冲 225 KB；队列 41 条，电压 32.3 V。口径 aics07 检查「深化·证据链归档：契约与集成失败 · 调试上下文打包」的兼容接口时记录：样本 88 批；频率 122 kHz | 保护率 87 %，且覆盖率 65 %，占比 7 %；功率 416 mW；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（aics07）
 
-- R07 基础页：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
-- 同模块 R07 关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
+- 基础页：[r07-009-contract-fail-context-pack.md](r07-009-contract-fail-context-pack.md)
+- 同模块关联页（D05-N014）：[r07-014-memory-ub-context-pack.md](r07-014-memory-ub-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aics07）
 
-提醒 aics07：本页「深化·证据链归档：契约与集成失败 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D009 记录不符，以官方最新页面为准并登记差异。 样例 aics07（D05-D009）在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核：覆盖率 91 % | 频率 70 MHz；并地址 0x40041D18，用例 16 个，且长度 1457 byte；误差 16 %。 针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的测试断言，验收 aics07 给出字段 偏移 0x00BE，且种子 78670 | 长度 3659 KB / 漏报率 3 %；队列 23 条，并发 31 线程；总线 CAN，且校验 0x013D。 回归 aics07（D05-D009）在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核：超时 852 ms | 误报率 14 %；并总线 I2C | 接口 PWM；行号 131 L，覆盖率 76 %、长度 3997 byte。
+提醒 aics07：本页「深化·证据链归档：契约与集成失败 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D009 记录不符，以官方最新页面为准并登记差异。样例 aics07（D05-D009）在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核：覆盖率 91 % | 频率 70 MHz；并地址 0x40041D18，用例 16 个，且长度 1457 byte；误差 16 %。针对「深化·证据链归档：契约与集成失败 · 调试上下文打包」的测试断言，验收 aics07 给出字段偏移 0x00BE，且种子 78670 | 长度 3659 KB / 漏报率 3 %；队列 23 条，并发 31 线程；总线 CAN，且校验 0x013D。回归 aics07（D05-D009）在「深化·证据链归档：契约与集成失败 · 调试上下文打包」主题下复核：超时 852 ms | 误报率 14 %；并总线 I2C | 接口 PWM；行号 131 L，覆盖率 76 %、长度 3997 byte。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：contract-fail-hypothesis-bisect—](./r07-deepen-008-contract-fail-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：contract-fail-fix-verify——失败案例拆解与](./r07-deepen-010-contract-fail-fix-verify.md)

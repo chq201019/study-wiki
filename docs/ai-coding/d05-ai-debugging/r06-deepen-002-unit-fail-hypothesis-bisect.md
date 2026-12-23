@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：单元测试失败定位 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "单元测试失败定位 · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "unit-fail", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：单元测试失败定位的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "单元测试失败定位 · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-002-unit-fail-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：单元测试失败定位 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：单元测试失败定位的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-基线 umcq40：频率 429 kHz，接口 I2C，样本 59 组，功率 409 mW。 对照 umcq40：功率 278 mW、电流 131 mA、超时 86 ms、温度 70 °C、时钟 193 MHz；主题 单元测试失败定位 · 假设迭代与二分定位。 配置 umcq40：超时 237 ms，重试 1 次，电压 2.6 V，接口 SPI，温度 67 °C。
+基线 umcq40：频率 429 kHz，接口 I2C，样本 59 组，功率 409 mW。对照 umcq40：功率 278 mW、电流 131 mA、超时 86 ms、温度 70 °C、时钟 193 MHz；主题单元测试失败定位 · 假设迭代与二分定位。配置 umcq40：超时 237 ms，重试 1 次，电压 2.6 V，接口 SPI，温度 67 °C。
 
 ## 适用范围与核验口径（opimwc）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 umcq40：频率 320 kHz，偏移 0x230C，步长 14 KB，接口 ADC，校验 0xE3B2。 验收 umcq40：重试 7 轮；电流 606 mA；电压 2.9 V；样本 84 条；掩码 0xF1AA。 配置 umcq40：温度 91 °C、电压 3.5 V、功率 499 mW、电流 149 mA、掩码 0xF1AA、接口 SPI。
+配置 umcq40：频率 320 kHz，偏移 0x230C，步长 14 KB，接口 ADC，校验 0xE3B2。验收 umcq40：重试 7 轮；电流 606 mA；电压 2.9 V；样本 84 条；掩码 0xF1AA。配置 umcq40：温度 91 °C、电压 3.5 V、功率 499 mW、电流 149 mA、掩码 0xF1AA、接口 SPI。
 
 ## 核心要点（8 条）（opimwc）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-002） |
 | `pytest -q -k unit_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-002） |
 
-示例 umcq40：总线 CAN；重试 2 轮；超时 177 ms；掩码 0xA89C。 配置 umcq40：校验 0xD7F9、电流 86 mA、功率 626 mW、样本 19 份、电压 2.5 V。 样例 umcq40：电流 878 mA；接口 ADC；校验 0xAB1F；电压 1.9 V；时钟 166 MHz；总线 CAN。
+示例 umcq40：总线 CAN；重试 2 轮；超时 177 ms；掩码 0xA89C。配置 umcq40：校验 0xD7F9、电流 86 mA、功率 626 mW、样本 19 份、电压 2.5 V。样例 umcq40：电流 878 mA；接口 ADC；校验 0xAB1F；电压 1.9 V；时钟 166 MHz；总线 CAN。
 
 ```python
 # 主题：单元测试失败定位 · 假设迭代与二分定位（D05-deepen-002）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003024 / 40 MHz / 46 ms / 3.4 V / 81% / 100 KB / R06-D05 / E0716 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003024 / 40 MHz / 46 ms / 3.4 V / 81% / 100 KB / E0716 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（opimwc）
 
-复核 umcq40：接口 I2C，校验 0x5417，电流 53 mA，超时 410 ms。 复核 umcq40：偏移 0x321D，时钟 120 MHz，校验 0xAB1F，频率 704 kHz，掩码 0xF1AA，阈值 87 %。 基线 umcq40：样本 114 条；校验 0x5417；功率 830 mW；电压 3.6 V；接口 SPI；步长 40 KB；命令 pytest -q -x --tb=short。
+复核 umcq40：接口 I2C，校验 0x5417，电流 53 mA，超时 410 ms。复核 umcq40：偏移 0x321D，时钟 120 MHz，校验 0xAB1F，频率 704 kHz，掩码 0xF1AA，阈值 87 %。基线 umcq40：样本 114 条；校验 0x5417；功率 830 mW；电压 3.6 V；接口 SPI；步长 40 KB；命令 pytest -q -x --tb=short。
 
-复核 umcq40：阈值 67 %；总线 PWM；步长 51 KB；超时 415 ms；电流 174 mA。 对照 umcq40：阈值 92 %，总线 I2C，时钟 102 MHz，电流 856 mA，步长 37 KB。 配置 umcq40：偏移 0x321D；温度 63 °C；步长 11 B；频率 582 kHz。
+复核 umcq40：阈值 67 %；总线 PWM；步长 51 KB；超时 415 ms；电流 174 mA。对照 umcq40：阈值 92 %，总线 I2C，时钟 102 MHz，电流 856 mA，步长 37 KB。配置 umcq40：偏移 0x321D；温度 63 °C；步长 11 B；频率 582 kHz。
 
-对照 umcq40：电流 382 mA，样本 48 组，步长 12 B，阈值 86 %。 基线 umcq40：总线 DMA；时钟 125 MHz；偏移 0x61D2；温度 64 °C；样本 32 组。 对照 umcq40：步长 21 B，电压 3.2 V，重试 6 次，总线 DMA，掩码 0xF1AA。 验收 umcq40：阈值 68 %，接口 CAN，样本 38 条，超时 340 ms。 核对 umcq40：频率 423 kHz、偏移 0x230C、重试 1 轮、步长 15 B。
+对照 umcq40：电流 382 mA，样本 48 组，步长 12 B，阈值 86 %。基线 umcq40：总线 DMA；时钟 125 MHz；偏移 0x61D2；温度 64 °C；样本 32 组。对照 umcq40：步长 21 B，电压 3.2 V，重试 6 次，总线 DMA，掩码 0xF1AA。验收 umcq40：阈值 68 %，接口 CAN，样本 38 条，超时 340 ms。核对 umcq40：频率 423 kHz、偏移 0x230C、重试 1 轮、步长 15 B。
 
 ## 关联阅读（opimwc）
 
-- R06 基础页：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-030）：[r06-030-ci-env-diff-context-pack.md](r06-030-ci-env-diff-context-pack.md)
+- 基础页：[r06-002-unit-fail-hypothesis-bisect.md](r06-002-unit-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-new-030）：[r06-030-ci-env-diff-context-pack.md](r06-030-ci-env-diff-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（opimwc）
 
-复核 umcq40：功率 134 mW；偏移 0x230C；接口 ADC；校验 0xF5C0。 样例 umcq40：样本 111 条，阈值 55 %，接口 GPIO，校验 0xF5C0，偏移 0xBA62，频率 690 kHz。 复核 umcq40：重试 7 轮，步长 48 B，接口 I2C，频率 426 kHz。 样例 umcq40：掩码 0x7081、偏移 0x230C、功率 253 mW、校验 0xF5C0、总线 SPI、重试 1 次。 提醒 umcq40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 umcq40：记录 D05-deepen-002 的主题为「单元测试失败定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 umcq40：功率 134 mW；偏移 0x230C；接口 ADC；校验 0xF5C0。样例 umcq40：样本 111 条，阈值 55 %，接口 GPIO，校验 0xF5C0，偏移 0xBA62，频率 690 kHz。复核 umcq40：重试 7 轮，步长 48 B，接口 I2C，频率 426 kHz。样例 umcq40：掩码 0x7081、偏移 0x230C、功率 253 mW、校验 0xF5C0、总线 SPI、重试 1 次。提醒 umcq40：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 umcq40：记录 D05-deepen-002 的主题为「单元测试失败定位 · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-001-unit-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证—— 失败案例、复现验证](./r06-deepen-003-unit-fail-context-pack.md)

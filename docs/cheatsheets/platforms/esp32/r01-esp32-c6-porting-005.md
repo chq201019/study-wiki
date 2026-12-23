@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设（ESP32-C6-WROOM-1 · R01-005）"
-description: "ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设（ESP32-C6-WROOM-1）"
+description: "ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设（ESP32-C6-WROOM-1 · R01-005）
+# ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C6：ADC/PWM 模拟外设（ESP32-C6-WROOM-1）
 
-> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C6（代表型号：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -109,3 +107,7 @@ idf.py save-defconfig && idf.py menuconfig
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-esp32-c6-porting-006](./r01-esp32-c6-porting-006.md)
+
+---
+
+**上一篇**：[ESP32-C6 移植/验证速查表：从 ESP32-C2/C5/C61/H2/P4 迁到 ESP](./r01-esp32-c6-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 移植/验证速查表：从 ESP32-S3 迁到 ESP32-C3：DMA 与缓冲](./r01-esp32-c6-porting-006.md)

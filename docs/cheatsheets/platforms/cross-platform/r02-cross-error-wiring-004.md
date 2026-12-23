@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码（ESP32 classic ↔ ATtiny · R02-004）"
-description: "ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码（ESP32 classic ↔ ATtiny）"
+description: "ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/模块接线"
   - "series/cross-error"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ATtiny / ESP32 classic ↔ ATtiny / ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码（ESP32 classic ↔ ATtiny · R02-004）
+# 跨平台错误码对照｜ESP32 classic ↔ ATtiny 模块接线速查表：旋转编码器 + 定时器正交解码（ESP32 classic ↔ ATtiny）
 
-> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,17 +36,17 @@ sources:
 
 ## 12 个核心要点
 
-1. **旋转编码器 + 定时器正交解码｜模块与平台匹配**：ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）接「旋转编码器 + 定时器正交解码」模块前，先查明模块供电/逻辑电平与 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V） 一致；本篇以 按键（PB2 上拉 + INT0） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
-2. **旋转编码器 + 定时器正交解码 / 信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 按键（PB2 上拉 + INT0） 或 PWM 调光 LED（PB0/OC0A）；以免占用启动/程序存储/USB/调试引脚；GPIO15（strapping，Strapping 打印使能）、GPIO34（仅输入 ADC1_CH6） 可作候选但需查验复用。
+1. **旋转编码器 + 定时器正交解码｜模块与平台匹配**：ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）接「旋转编码器 + 定时器正交解码」模块前，先查明模块供电/逻辑电平与 ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V） 一致；本篇以按键（PB2 上拉 + INT0） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
+2. **旋转编码器 + 定时器正交解码 / 信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接按键（PB2 上拉 + INT0） 或 PWM 调光 LED（PB0/OC0A）；以免占用启动/程序存储/USB/调试引脚；GPIO15（strapping，Strapping 打印使能）、GPIO34（仅输入 ADC1_CH6） 可作候选但需查验复用。
 3. **GPIO 设置与驱动方式 · 旋转编码器 + 定时器正交解码**：ESP32 classic：RTC_GPIO_OUT/ENABLE/STATUS；ATtiny：PCICR/PCMSK0（经典） 设置方向/上下拉/开漏/推挽；ESP32 classic：经典 ESP32 运用 IO_MUX + GPIO 矩阵；GPIO6–11 接 SPI Flash 不可作普通 IO；GPIO34–39 无输出驱动与内部上下拉；strapping 引脚 GPIO0/2/5/12/15；ATtiny：ATtiny85 无硬件 UART（可用 USI 或软件串口），引脚复用极紧凑：PB0=MOSI/DI/SDA，PB1=MISO/DO，PB2=SCK/SCL，PB3=XTAL1，PB4=XTAL2，PB5=RESET；tinyAVR 0/1/2 系列运用 UPDI（单线）编程与 PORTA/B/C 的 DIR/OUT/IN 寄存器，事件系统/可设置自定义逻辑（CCL）需查相应 DS。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
-4. **中断与去抖接线（旋转编码器 + 定时器正交解码）**：ESP32 classic：GPIO 中断矩阵（GPIO_PINn_REG.INT_ENA + GPIO_STATUS），32 个 GPIO 中断源；CPU 中断经 Xtensa 中断矩阵分发，ISR 需 IRAM_ATTR；FreeRTOS 下用 gpio_install_isr_service；ATtiny：ATtiny85：INT0（PB2）、PCINT0–5（PB0–PB5）经 GIMSK/GIFR/PCMSK；ATtiny84：INT0（PB2）/PCINT；tinyAVR 1/2：每端口引脚输入中断与 PORT 中断（PORTA_INT_vect 等），向量名与经典不同；全局 sei()。 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 PCINT0_vect，ISR 中只置标志，消抖与业务放到主循环/任务。
+4. **中断与去抖接线（旋转编码器 + 定时器正交解码）**：ESP32 classic：GPIO 中断矩阵（GPIO_PINn_REG.INT_ENA + GPIO_STATUS），32 个 GPIO 中断源；CPU 中断经 Xtensa 中断矩阵分发，ISR 需 IRAM_ATTR；FreeRTOS 下用 gpio_install_isr_service；ATtiny：ATtiny85：INT0（PB2）、PCINT0–5（PB0–PB5）经 GIMSK/GIFR/PCMSK；ATtiny84：INT0（PB2）/PCINT；tinyAVR 1/2：每端口引脚输入中断与 PORT 中断（PORTA_INT_vect 等），向量名与经典不同；全局 sei。用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚以免长线悬浮；典型中断源 PCINT0_vect，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **旋转编码器 + 定时器正交解码｜定时器/PWM 接线**：ESP32 classic：TIMG0/TIMG1 通用定时器（T0/T1，64-bit 计数）+ 2 个 RTC 定时器；系统时基来自 esp_timer（LAC timer）；ATtiny：ATtiny85：Timer0（8-bit，PWM PB0/PB1）、Timer1（8-bit 高速 PWM，通道引脚按 DS 复用表）；ATtiny84：Timer0/Timer1；tinyAVR 1/2：TCA（16-bit 3 通道 PWM）、TCB（8/16-bit 定时）、TCD（部分型号）；WDT；ESP32 classic：LEDC：8 路高速通道 + 8 路低速通道（经典 ESP32 共 16 路），4 个高速定时器 + 4 个低速定时器，最高约 80 MHz 时钟源，支持 1–20 bit 占空比；ATtiny：ATtiny85：PB0(OC0A)、PB1(OC0B/OC1A)、PB4(OC1B，若不用 XTAL2)；ATtiny84：Timer0/1 PWM 通道；tinyAVR 1/2：TCA0 WO0–WO2（3 路）与 TCB 输出；通道数按型号封装裁剪；将模块控制脚接到相应定时器/PWM 通道，查验频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **旋转编码器 + 定时器正交解码 / 电平转换与保护电路**：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
-7. **低功耗与唤醒接线 · 旋转编码器 + 定时器正交解码**：ESP32 classic：Modem-sleep / Light-sleep / Deep-sleep；Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；ULP 协处理器可在 Deep-sleep 运行；ATtiny：Idle / ADC NR / Power-down / Standby（tinyAVR）；SMCR 控制 sleep_cpu()；Power-down 下 WDT/PCINT/INT0 可唤醒；低电压 BOD 设定与内部 RC 时钟精度需按 DS；须低功耗唤醒的按键/传感器接到可唤醒引脚（参考 PRR（PRTIM0/PRTIM1/PRADC/PRUSI）），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **多模块引脚冲突规划（旋转编码器 + 定时器正交解码）**：继电器模块（GPIO26 + 光耦/三极管） 与 WS2812 灯带（GPIO21，RMT TX） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；PWM 调光 LED（PB0/OC0A） 与 按键（PB2 上拉 + INT0） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+7. **低功耗与唤醒接线 · 旋转编码器 + 定时器正交解码**：ESP32 classic：Modem-sleep / Light-sleep / Deep-sleep；Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；ULP 协处理器可在 Deep-sleep 运行；ATtiny：Idle / ADC NR / Power-down / Standby（tinyAVR）；SMCR 控制 sleep_cpu；Power-down 下 WDT/PCINT/INT0 可唤醒；低电压 BOD 设定与内部 RC 时钟精度需按 DS；须低功耗唤醒的按键/传感器接到可唤醒引脚（参考 PRR（PRTIM0/PRTIM1/PRADC/PRUSI）），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
+8. **多模块引脚冲突规划（旋转编码器 + 定时器正交解码）**：继电器模块（GPIO26 + 光耦/三极管） 与 WS2812 灯带（GPIO21，RMT TX） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；PWM 调光 LED（PB0/OC0A） 与按键（PB2 上拉 + INT0） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **旋转编码器 + 定时器正交解码｜上电与复位行为查验**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；GPIO35（仅输入 ADC1_CH7） 等启动相关引脚勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **旋转编码器 + 定时器正交解码 / 调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 idf.py size-components 查明目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 OCR0A/OCR0B 设定与实测频率。
-11. **迁移与替换模块查验 · 旋转编码器 + 定时器正交解码**：本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny 两侧； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+11. **迁移与替换模块查验 · 旋转编码器 + 定时器正交解码**：本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny 两侧；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **来源与核验边界（旋转编码器 + 定时器正交解码）**：核验日期 2026-12-16；基于 megaTinyCore 3.x Documentation（UPDI 烧录/时钟/tinyAVR 1/2 系列） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ ATtiny · R02-004
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic ↔ ATtiny · 
 // 主题: 旋转编码器 + 定时器正交解码 | 焦点: 按键（PB2 上拉 + INT0） | 参考: GPIO15（strapping，Strapping 打印使能）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -87,7 +85,7 @@ void r02_gpio_init(void) {
 ### ATtiny 侧片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ESP32 classic ↔ ATtiny · R02-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ESP32 classic ↔ ATtiny · 
  * 主题: 旋转编码器 + 定时器正交解码 | 焦点: 按键（PB2 上拉 + INT0） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -102,7 +100,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「旋转编码器 + 定时器正交解码」场景，先锁定焦点资源 按键（PB2 上拉 + INT0） 与 PWM 调光 LED（PB0/OC0A），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「旋转编码器 + 定时器正交解码」场景，先锁定焦点资源按键（PB2 上拉 + INT0） 与 PWM 调光 LED（PB0/OC0A），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -116,21 +114,21 @@ void r02_pwm_init(void) {
 
 - 本篇为跨平台对照，涉及 ESP32 classic 与 ATtiny 两侧；迁移前先查验本表「旋转编码器 + 定时器正交解码」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
-- 任务 A（ESP32 classic ↔ ATtiny）：围绕「旋转编码器 + 定时器正交解码」在 按键（PB2 上拉 + INT0） 上搭建最小测试，记录 `idf.py --version` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
-- 任务 B：以 PWM 调光 LED（PB0/OC0A） 作交叉查验，对照 `TCB0_CTRLA/CCMP（tinyAVR）` 与 `TIMER1_COMPA_vect` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 A（ESP32 classic ↔ ATtiny）：围绕「旋转编码器 + 定时器正交解码」在按键（PB2 上拉 + INT0） 上搭建最小测试，记录 `idf.py --version` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
+- 任务 B：以 PWM 调光 LED（PB0/OC0A） 作交叉查验，对照 `TCB0_CTRLA/CCMP（tinyAVR）` 与 `TIMER1_COMPA_vect` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（供电跌落）」边界场景，按本页定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
+#  复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
 # 主题: 旋转编码器 + 定时器正交解码 | 焦点: 按键（PB2 上拉 + INT0）
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -149,4 +147,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-cross-error-wiring-005.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-wiring-005.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32 classic ↔ ATmega328P 模块接线速查表：电机驱动](./r02-cross-error-wiring-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32 classic ↔ 经典 8051 模块接线速查表：中断按键与低功](./r02-cross-error-wiring-005.md)

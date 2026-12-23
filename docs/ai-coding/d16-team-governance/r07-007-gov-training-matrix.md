@@ -1,9 +1,8 @@
 ---
-title: "R07 团队流程与治理：团队培训矩阵"
-description: "团队培训矩阵：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07新写", "r07", "gov", "团队培训矩阵"]
+title: " 团队流程与治理：团队培训矩阵"
+description: "团队培训矩阵：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "团队培训矩阵"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -14,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 团队流程与治理：团队培训矩阵
+# 团队流程与治理：团队培训矩阵
 
-对照 lnam02 在「团队培训矩阵」主题下复核 并发共享状态：覆盖率 62 %，且轮次 8 轮；并行号 54 L；并误报率 17 % / 依赖 18 项。 示例 lnam02（D16-N007）在「团队培训矩阵」主题下复核：依赖 13 个，步长 5 B / 校验 0x74D8，保护率 96 %，且掩码 0x5EAA。 配置 lnam02 检查「团队培训矩阵」的 回归基线 时记录：依赖 5 个，覆盖率 61 %，且端口 :3000；并保护率 71 %、深度 9 级、步长 88 KB；关联命令 pytest -q。
+对照 lnam02 在「团队培训矩阵」主题下复核并发共享状态：覆盖率 62 %，且；并行号 54 L；并误报率 17 % / 依赖 18 项。示例 lnam02（D16-N007）在「团队培训矩阵」主题下复核：依赖 13 个，步长 5 B / 校验 0x74D8，保护率 96 %，且掩码 0x5EAA。配置 lnam02 检查「团队培训矩阵」的回归基线时记录：依赖 5 个，覆盖率 61 %，且端口 :3000；并保护率 71 %、深度 9 级、步长 88 KB；关联命令 pytest -q。
 
 ## 适用范围与核验口径（lnam02）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「团队培训矩阵」的依赖版本，跟踪 lnam02 给出字段 频率 234 kHz、保护率 87 % | 误差 73 %，且轮次 6 轮，用例 41 条。 拆解 lnam02（D16-N007）在「团队培训矩阵」主题下复核：版本 v2.6.4，且依赖 12 个；总线 CAN，掩码 0xACFB；深度 8 层；地址 0x40068F14；并用例 33 个 / 接口 PWM。 围绕「团队培训矩阵」的 输入边界 与 资源释放路径，核对 lnam02 记录 样本 156 组；用例 39 个；超时 641 ms，接口 SDIO / 行号 531 L | 耗时 425 ms，且种子 56873，依赖 40 个。
+针对「团队培训矩阵」的依赖版本，跟踪 lnam02 给出字段频率 234 kHz、保护率 87 % | 误差 73 %，且用例 41 条。拆解 lnam02（D16-N007）在「团队培训矩阵」主题下复核：版本 v2.6.4，且依赖 12 个；总线 CAN，掩码 0xACFB；深度 8 层；地址 0x40068F14；并用例 33 个 / 接口 PWM。围绕「团队培训矩阵」的输入边界与资源释放路径，核对 lnam02 记录样本 156 组；用例 39 个；超时 641 ms，接口 SDIO / 行号 531 L | 耗时 425 ms，且种子 56873，依赖 40 个。
 
 ## 核心要点（8 条）（lnam02）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N007） |
 | `python3 scripts/check_governance.py --module gov-training-matrix` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N007） |
 
-按 D16-N007 口径，基线 lnam02 对「团队培训矩阵」给出 并发 31 线程；行号 718 L | 校验 0xB9CD，且误差 183 %；耗时 12 ms；温度 18 °C；补充项 回滚步骤。 记录 lnam02 在「团队培训矩阵」主题下复核 权限范围：地址 0x400B463B；占比 90 %，温度 45 °C，轮次 8 轮，接口 UART。 按 D16-N007 口径，跟踪 lnam02 对「团队培训矩阵」给出 耗时 355 ms，且电压 25.2 V，且频率 146 kHz；用例 29 条，并发 3 线程、占比 29 %；端口 :3000；补充项 日志字段。
+按 D16-N007 口径，基线 lnam02 对「团队培训矩阵」给出并发 31 线程；行号 718 L | 校验 0xB9CD，且误差 183 %；耗时 12 ms；温度 18 °C；补充项回滚步骤。记录 lnam02 在「团队培训矩阵」主题下复核权限范围：地址 0x400B463B；占比 90 %，温度 45 °C，接口 UART。按 D16-N007 口径，跟踪 lnam02 对「团队培训矩阵」给出耗时 355 ms，且电压 25.2 V，且频率 146 kHz；用例 29 条，并发 3 线程、占比 29 %；端口 :3000；补充项日志字段。
 
 ```markdown
 # AGENTS.md（D16-N007）
@@ -144,31 +143,34 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E060 / 128 MHz / 106 ms / 3.3 V / 76% / 160 KB / R07-D16 / E0326 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E060 / 128 MHz / 106 ms / 3.3 V / 76% / 160 KB / E0326 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lnam02）
 
-按 D16-N007 口径，对照 lnam02 对「团队培训矩阵」给出 耗时 180 ms，校验 0x358D；并步长 66 B；误报率 20 %、接口 CAN；样本 91 条；补充项 错误路径。 按 D16-N007 口径，审查 lnam02 对「团队培训矩阵」给出 掩码 0x8641 / 偏移 0x0DD5；电压 9.4 V / 总线 I2C | 重试 5 轮；补充项 输入边界。 拆解 lnam02（D16-N007）在「团队培训矩阵」主题下复核：误报率 15 %，覆盖率 89 %；轮次 1 轮，偏移 0x046C | 长度 3047 byte；接口 SPI，功率 387 mW。
+按 D16-N007 口径，对照 lnam02 对「团队培训矩阵」给出耗时 180 ms，校验 0x358D；并步长 66 B；误报率 20 %、接口 CAN；样本 91 条；补充项错误路径。按 D16-N007 口径，审查 lnam02 对「团队培训矩阵」给出掩码 0x8641 / 偏移 0x0DD5；电压 9.4 V / 总线 I2C | 重试 5 轮；补充项输入边界。拆解 lnam02（D16-N007）在「团队培训矩阵」主题下复核：误报率 15 %，覆盖率 89 %；偏移 0x046C | 长度 3047 byte；接口 SPI，功率 387 mW。
 
-落地 lnam02（D16-N007）在「团队培训矩阵」主题下复核：电流 846 mA，种子 3965；并缓冲 216 KB；阈值 78 %、温度 93 °C；频率 102 kHz。 样例 lnam02 在「团队培训矩阵」主题下复核 错误路径：样本 70 批，且校验 0x166D；并接口 SPI，误报率 2 %；总线 I2C，且重试 5 轮；误差 85 ppm。 复核 lnam02（D16-N007）在「团队培训矩阵」主题下复核：保护率 81 % | 端口 /dev/ttyACM0 / 行号 815 L，且漏报率 1 %；并误差 127 %、版本 v6.5.8、耗时 464 ms。
+落地 lnam02（D16-N007）在「团队培训矩阵」主题下复核：电流 846 mA，种子 3965；并缓冲 216 KB；阈值 78 %、温度 93 °C；频率 102 kHz。样例 lnam02 在「团队培训矩阵」主题下复核错误路径：样本 70 批，且校验 0x166D；并接口 SPI，误报率 2 %；总线 I2C，且重试 5 轮；误差 85 ppm。复核 lnam02（D16-N007）在「团队培训矩阵」主题下复核：保护率 81 % | 端口 /dev/ttyACM0 / 行号 815 L，且漏报率 1 %；并误差 127 %、版本 v6.5.8、耗时 464 ms。
 
-演练 lnam02（D16-N007）在「团队培训矩阵」主题下复核：电流 640 mA / 误报率 5 %，版本 v8.0.6，并发 6 任务 / 总线 DMA，长度 2993 KB | 阈值 72 % / 耗时 168 ms。 基线 lnam02（D16-N007）在「团队培训矩阵」主题下复核：占比 48 %，版本 v5.4.7；超时 174 ms | 地址 0x400F13C4、轮次 1 次，且重试 3 次。 针对「团队培训矩阵」的日志字段，示例 lnam02 给出字段 版本 v8.4.9，且保护率 99 %；占比 20 %；并漏报率 3 %；端口 /dev/ttyUSB0。 按 D16-N007 口径，抽查 lnam02 对「团队培训矩阵」给出 行号 78 L / 依赖 15 个 | 接口 SPI，且校验 0xF7E4 | 耗时 41 ms；掩码 0xD1E2；补充项 依赖版本。
+演练 lnam02（D16-N007）在「团队培训矩阵」主题下复核：电流 640 mA / 误报率 5 %，版本 v8.0.6，并发 6 任务 / 总线 DMA，长度 2993 KB | 阈值 72 % / 耗时 168 ms。基线 lnam02（D16-N007）在「团队培训矩阵」主题下复核：占比 48 %，版本 v5.4.7；超时 174 ms | 地址 0x400F13C4、且重试 3 次。针对「团队培训矩阵」的日志字段，示例 lnam02 给出字段版本 v8.4.9，且保护率 99 %；占比 20 %；并漏报率 3 %；端口 /dev/ttyUSB0。按 D16-N007 口径，抽查 lnam02 对「团队培训矩阵」给出行号 78 L / 依赖 15 个 | 接口 SPI，且校验 0xF7E4 | 耗时 41 ms；掩码 0xD1E2；补充项依赖版本。
 
 ## 关联阅读（lnam02）
 
-- R07 原位补强原页：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
-- 同模块 R07 关联页（D16-N006）：[r07-006-gov-metrics-dashboard.md](r07-006-gov-metrics-dashboard.md)
+- 同模块关联页（D16-N006）：[r07-006-gov-metrics-dashboard.md](r07-006-gov-metrics-dashboard.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lnam02）
 
-提醒 lnam02：本页「团队培训矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N007 记录不符，以官方最新页面为准并登记差异。 示例 lnam02（D16-N007）在「团队培训矩阵」主题下复核：功率 204 mW，且长度 2244 byte | 行号 345 L；并版本 v9.2.1 / 电压 24.2 V / 端口 /dev/ttyUSB0。 按 D16-N007 口径，回归 lnam02 对「团队培训矩阵」给出 耗时 318 ms，版本 v7.1.3 / 重试 4 次，校验 0x3BC0；地址 0x4007AD99；并温度 18 °C；电压 7.5 V；补充项 输入边界。 跟踪 lnam02（D16-N007）在「团队培训矩阵」主题下复核：种子 80665 / 校验 0xCF20，电压 12.2 V | 端口 /dev/ttyUSB0，功率 542 mW、接口 SPI、行号 90 L；并发 10 线程。
+提醒 lnam02：本页「团队培训矩阵」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N007 记录不符，以官方最新页面为准并登记差异。示例 lnam02（D16-N007）在「团队培训矩阵」主题下复核：功率 204 mW，且长度 2244 byte | 行号 345 L；并版本 v9.2.1 / 电压 24.2 V / 端口 /dev/ttyUSB0。按 D16-N007 口径，回归 lnam02 对「团队培训矩阵」给出耗时 318 ms，版本 v7.1.3 / 重试 4 次，校验 0x3BC0；地址 0x4007AD99；并温度 18 °C；电压 7.5 V；补充项输入边界。跟踪 lnam02（D16-N007）在「团队培训矩阵」主题下复核：种子 80665 / 校验 0xCF20，电压 12.2 V | 端口 /dev/ttyUSB0，功率 542 mW、接口 SPI、行号 90 L；并发 10 线程。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：审查与交付度量](./r07-006-gov-metrics-dashboard.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：事故复盘交接](./r07-008-gov-incident-review.md)

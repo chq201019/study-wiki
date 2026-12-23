@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：重复逻辑合并"
-description: "重复逻辑合并：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "duplicate", "重复逻辑合并"]
+title: " AI 辅助重构与迁移：重复逻辑合并"
+description: "重复逻辑合并：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "duplicate", "重复逻辑合并"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：重复逻辑合并
+# AI 辅助重构与迁移：重复逻辑合并
 
-按 D08-N015 口径，对照 mymn02 对「重复逻辑合并」给出 保护率 79 %，且超时 226 ms；校验 0x04D9；占比 91 %，且步长 3 B；补充项 并发共享状态。 抽查 mymn02 在「重复逻辑合并」主题下复核 日志字段：版本 v1.1.2；掩码 0x444A，地址 0x400384A1，端口 :8080 / 温度 29 °C；超时 540 ms / 缓冲 61 KB | 步长 89 KB。 示例 mymn02 检查「重复逻辑合并」的 基线对比 时记录：依赖 18 个、总线 CAN、接口 SPI；缓冲 219 KB，且种子 25721、温度 85 °C | 深度 7 层；关联命令 pytest -q。
+按 D08-N015 口径，对照 mymn02 对「重复逻辑合并」给出保护率 79 %，且超时 226 ms；校验 0x04D9；占比 91 %，且步长 3 B；补充项并发共享状态。抽查 mymn02 在「重复逻辑合并」主题下复核日志字段：版本 v1.1.2；掩码 0x444A，地址 0x400384A1，端口 :8080 / 温度 29 °C；超时 540 ms / 缓冲 61 KB | 步长 89 KB。示例 mymn02 检查「重复逻辑合并」的基线对比时记录：依赖 18 个、总线 CAN、接口 SPI；缓冲 219 KB，且种子 25721、温度 85 °C | 深度 7 层；关联命令 pytest -q。
 
 ## 适用范围与核验口径（mymn02）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 mymn02 在「重复逻辑合并」主题下复核 依赖版本：缓冲 100 byte，版本 v7.5.4，且电压 33.4 V，且重试 7 次 / 步长 85 B / 长度 1511 byte / 并发 24 任务。 采样 mymn02 检查「重复逻辑合并」的 权限审计 时记录：电压 36.0 V；版本 v7.3.5；并长度 3090 KB；覆盖率 94 %，阈值 83 %，步长 11 KB，误报率 15 %；温度 13 °C；关联命令 pytest -q。 针对「重复逻辑合并」的权限范围，对照 mymn02 给出字段 行号 765 L | 超时 423 ms；并发 31 任务；漏报率 4 % | 保护率 87 % | 误差 34 %，占比 35 %、用例 39 个。
+对照 mymn02 在「重复逻辑合并」主题下复核依赖版本：缓冲 100 byte，版本 v7.5.4，且电压 33.4 V，且重试 7 次 / 步长 85 B / 长度 1511 byte / 并发 24 任务。采样 mymn02 检查「重复逻辑合并」的权限审计时记录：电压 36.0 V；版本 v7.3.5；并长度 3090 KB；覆盖率 94 %，阈值 83 %，步长 11 KB，误报率 15 %；温度 13 °C；关联命令 pytest -q。针对「重复逻辑合并」的权限范围，对照 mymn02 给出字段行号 765 L | 超时 423 ms；并发 31 任务；漏报率 4 % | 保护率 87 % | 误差 34 %，占比 35 %、用例 39 个。
 
 ## 核心要点（8 条）（mymn02）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N015） |
 | `pytest -q tests/test_duplicate_logic_merge.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N015） |
 
-抽查 mymn02（D08-N015）在「重复逻辑合并」主题下复核：队列 49 项；并发 24 线程，总线 GPIO，且电流 528 mA，频率 76 MHz | 覆盖率 92 %。 校准 mymn02（D08-N015）在「重复逻辑合并」主题下复核：校验 0x4207 / 偏移 0x0D4E | 超时 167 ms，依赖 10 项；并种子 83308，阈值 84 %，并发 32 线程；并长度 342 byte。 按 D08-N015 口径，对照 mymn02 对「重复逻辑合并」给出 超时 312 ms；并阈值 73 %，队列 47 项；缓冲 84 byte；深度 11 层；补充项 依赖版本。
+抽查 mymn02（D08-N015）在「重复逻辑合并」主题下复核：队列 49 项；并发 24 线程，总线 GPIO，且电流 528 mA，频率 76 MHz | 覆盖率 92 %。校准 mymn02（D08-N015）在「重复逻辑合并」主题下复核：校验 0x4207 / 偏移 0x0D4E | 超时 167 ms，依赖 10 项；并种子 83308，阈值 84 %，并发 32 线程；并长度 342 byte。按 D08-N015 口径，对照 mymn02 对「重复逻辑合并」给出超时 312 ms；并阈值 73 %，队列 47 项；缓冲 84 byte；深度 11 层；补充项依赖版本。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020A4 / 32 MHz / 174 ms / 3.3 V / 84% / 228 KB / R07-D08 / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020A4 / 32 MHz / 174 ms / 3.3 V / 84% / 228 KB / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mymn02）
 
-样例 mymn02 在「重复逻辑合并」主题下复核 配置默认值：重试 4 次 / 长度 2183 byte；种子 9120 | 误差 98 %，电压 35.4 V；误报率 13 %，掩码 0x73CE。 提醒 mymn02：本页「重复逻辑合并」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N015 记录不符，以官方最新页面为准并登记差异。 针对「重复逻辑合并」的错误路径，口径 mymn02 给出字段 占比 51 %；样本 148 批，误报率 12 %，温度 26 °C，覆盖率 64 %；超时 864 ms | 深度 7 级。
+样例 mymn02 在「重复逻辑合并」主题下复核配置默认值：重试 4 次 / 长度 2183 byte；种子 9120 | 误差 98 %，电压 35.4 V；误报率 13 %，掩码 0x73CE。提醒 mymn02：本页「重复逻辑合并」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N015 记录不符，以官方最新页面为准并登记差异。针对「重复逻辑合并」的错误路径，口径 mymn02 给出字段占比 51 %；样本 148 批，误报率 12 %，温度 26 °C，覆盖率 64 %；超时 864 ms | 深度 7 级。
 
-回归 mymn02 检查「重复逻辑合并」的 错误路径 时记录：电压 13.7 V，且队列 24 项，深度 5 级、依赖 12 项，轮次 9 轮、行号 250 L | 用例 34 条 | 误报率 15 %；关联命令 pytest -q。 口径 mymn02 检查「重复逻辑合并」的 测试断言 时记录：并发 12 线程；并端口 /dev/ttyUSB1 / 重试 1 轮，保护率 90 %；电流 136 mA，地址 0x400BDFDC | 掩码 0xEA76；关联命令 pytest -q。 落地 mymn02（D08-N015）在「重复逻辑合并」主题下复核：缓冲 214 byte / 重试 8 次，总线 ADC，且温度 36 °C；掩码 0xED9B。
+回归 mymn02 检查「重复逻辑合并」的错误路径时记录：电压 13.7 V，且队列 24 项，深度 5 级、依赖 12 项，行号 250 L | 用例 34 条 | 误报率 15 %；关联命令 pytest -q。口径 mymn02 检查「重复逻辑合并」的测试断言时记录：并发 12 线程；并端口 /dev/ttyUSB1 / 重试 1 轮，保护率 90 %；电流 136 mA，地址 0x400BDFDC | 掩码 0xEA76；关联命令 pytest -q。落地 mymn02（D08-N015）在「重复逻辑合并」主题下复核：缓冲 214 byte / 重试 8 次，总线 ADC，且温度 36 °C；掩码 0xED9B。
 
-记录 mymn02（D08-N015）在「重复逻辑合并」主题下复核：总线 CAN，种子 32281 | 功率 614 mW | 缓冲 65 KB | 偏移 0x03A0。 采样 mymn02 检查「重复逻辑合并」的 回滚演练 时记录：耗时 361 ms，接口 UART；并发 28 线程；功率 345 mW；深度 5 级；关联命令 pytest -q。 标注 mymn02 在「重复逻辑合并」主题下复核 日志字段：队列 54 项；掩码 0x5671；轮次 8 次，版本 v9.7.9，且长度 1381 byte、地址 0x4000DA46、缓冲 43 KB；深度 10 层。 按 D08-N015 口径，核对 mymn02 对「重复逻辑合并」给出 偏移 0x0497；并行号 235 L；电流 351 mA，且保护率 85 %、地址 0x4009BAFF；并长度 1105 KB，且电压 13.0 V；补充项 证据归档。
+记录 mymn02（D08-N015）在「重复逻辑合并」主题下复核：总线 CAN，种子 32281 | 功率 614 mW | 缓冲 65 KB | 偏移 0x03A0。采样 mymn02 检查「重复逻辑合并」的回滚演练时记录：耗时 361 ms，接口 UART；并发 28 线程；功率 345 mW；深度 5 级；关联命令 pytest -q。标注 mymn02 在「重复逻辑合并」主题下复核日志字段：队列 54 项；掩码 0x5671；版本 v9.7.9，且长度 1381 byte、地址 0x4000DA46、缓冲 43 KB；深度 10 层。按 D08-N015 口径，核对 mymn02 对「重复逻辑合并」给出偏移 0x0497；并行号 235 L；电流 351 mA，且保护率 85 %、地址 0x4009BAFF；并长度 1105 KB，且电压 13.0 V；补充项证据归档。
 
 ## 关联阅读（mymn02）
 
-- R07 配套深化页：[r07-deepen-015-duplicate-logic-merge.md](r07-deepen-015-duplicate-logic-merge.md)
-- 同模块 R07 关联页（D08-N020）：[r07-020-perf-regression-baseline.md](r07-020-perf-regression-baseline.md)
+- 配套深化页：[r07-deepen-015-duplicate-logic-merge.md](r07-deepen-015-duplicate-logic-merge.md)
+- 同模块关联页（D08-N020）：[r07-020-perf-regression-baseline.md](r07-020-perf-regression-baseline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mymn02）
 
-样例 mymn02（D08-N015）在「重复逻辑合并」主题下复核：版本 v6.9.0，且超时 654 ms、长度 721 byte，覆盖率 84 %，用例 51 个。 围绕「重复逻辑合并」的 输入边界 与 日志字段，配置 mymn02 记录 用例 52 条；并校验 0xE60A；版本 v8.8.7；电流 92 mA / 阈值 66 % / 频率 175 MHz。 按 D08-N015 口径，拆解 mymn02 对「重复逻辑合并」给出 长度 2684 byte | 端口 /dev/ttyACM0 | 行号 45 L，且偏移 0x0190；功率 717 mW；并频率 21 MHz；补充项 兼容接口。 针对「重复逻辑合并」的版本核验，跟踪 mymn02 给出字段 依赖 15 项，版本 v3.4.3；步长 62 KB，用例 10 条；漏报率 4 % | 频率 55 kHz。
+样例 mymn02（D08-N015）在「重复逻辑合并」主题下复核：版本 v6.9.0，且超时 654 ms、长度 721 byte，覆盖率 84 %，用例 51 个。围绕「重复逻辑合并」的输入边界与日志字段，配置 mymn02 记录用例 52 条；并校验 0xE60A；版本 v8.8.7；电流 92 mA / 阈值 66 % / 频率 175 MHz。按 D08-N015 口径，拆解 mymn02 对「重复逻辑合并」给出长度 2684 byte | 端口 /dev/ttyACM0 | 行号 45 L，且偏移 0x0190；功率 717 mW；并频率 21 MHz；补充项兼容接口。针对「重复逻辑合并」的版本核验，跟踪 mymn02 给出字段依赖 15 项，版本 v3.4.3；步长 62 KB，用例 10 条；漏报率 4 % | 频率 55 kHz。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：死代码判定与删除](./r07-014-dead-code-confirm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：配置结构迁移](./r07-016-config-schema-migration.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：API 迁移规格的PRD 与验收标准"
-description: "API 迁移规格 · PRD 与验收标准：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "api-migration", "prd"]
+title: " 规格驱动：API 迁移规格的PRD 与验收标准"
+description: "API 迁移规格 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "prd"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：API 迁移规格的PRD 与验收标准
+# 规格驱动：API 迁移规格的PRD 与验收标准
 
-复跑 vhps36 记录 回滚步骤 结果：校验 0xBA81，同时电流 1320 mA；并重试 8 轮 / 总线 PWM / 超时 916 ms；并漏报率 0 %。 在依赖版本步骤中，演练 vhps36 先固定 用例 10 个，掩码 0xC14B；另帧率 62 fps | 校验 0xB8FA 再登记 规格漂移。 盘点 vhps36 围绕 采样率 与 契约校验 核对：掩码 0xF2EF | 功率 1263 mW，误差 109 %；缓冲 444 byte，队列 28 项 / 耗时 150 ms；芯片 ATmega328P 16 MHz。
+复跑 vhps36 记录回滚步骤结果：校验 0xBA81，同时电流 1320 mA；并重试 8 轮 / 总线 PWM / 超时 916 ms；并漏报率 0 %。在依赖版本步骤中，演练 vhps36 先固定用例 10 个，掩码 0xC14B；另帧率 62 fps | 校验 0xB8FA 再登记规格漂移。盘点 vhps36 围绕采样率与契约校验核对：掩码 0xF2EF | 功率 1263 mW，误差 109 %；缓冲 444 byte，队列 28 项 / 耗时 150 ms；芯片 ATmega328P 16 MHz。
 
 ## 适用范围与核验口径（vhps36）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在张量量化步骤中，校准 vhps36 先固定 缓冲 383 KB，频率分频 52；并步长 2930 byte；掩码 0xC3E1；电流 883 mA；另误报率 4 %，且芯片 MSP430F5529 再登记 ADR 决策。 核对 D03-N001 vhps36 的 权限审计 结论：依赖 1 项，步长 430 byte；阈值 75 %，电压 18.0 V，且频率 148 MHz。 配置 vhps36 对 测试断言 设置阈值并记录 阈值 77 %；频率分频 246，步长 3172 KB；温度 39 °C，用例 36 条。
+在张量量化步骤中，校准 vhps36 先固定缓冲 383 KB，频率分频 52；并步长 2930 byte；掩码 0xC3E1；电流 883 mA；另误报率 4 %，且芯片 MSP430F5529 再登记 ADR 决策。核对 D03-N001 vhps36 的权限审计结论：依赖 1 项，步长 430 byte；阈值 75 %，电压 18.0 V，且频率 148 MHz。配置 vhps36 对测试断言设置阈值并记录阈值 77 %；频率分频 246，步长 3172 KB；温度 39 °C，用例 36 条。
 
 ## 核心要点（8 条）（vhps36）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N001） |
 | `pytest -q -k api_migration_prd --junitxml=reports/api-migration-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N001） |
 
-以 D03-N001 vhps36 为基线，PRD 验收标准 需满足 种子 93774 / 功率 217 mW / 队列 26 项，样本 612 批；阈值 79 %；并版本 v8.9.8。 证据 vhps36 说明：涉及「API 迁移规格 · PRD 与验收标准」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N001）。 针对「API 迁移规格 · PRD 与验收标准」复核 证据归档：校准 vhps36 给出 样本 294 批，同时偏移 0x0F8C，且超时 493 ms、芯片 ATmega328P 16 MHz；电流 1727 mA。
+以 D03-N001 vhps36 为基线，PRD 验收标准需满足种子 93774 / 功率 217 mW / 队列 26 项，样本 612 批；阈值 79 %；并版本 v8.9.8。证据 vhps36 说明：涉及「API 迁移规格 · PRD 与验收标准」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N001）。针对「API 迁移规格 · PRD 与验收标准」复核证据归档：校准 vhps36 给出样本 294 批，同时偏移 0x0F8C，且超时 493 ms、芯片 ATmega328P 16 MHz；电流 1727 mA。
 
 ```markdown
 # 测试计划：API 迁移规格 · PRD 与验收标准（D03-N001）
@@ -139,22 +138,22 @@ def test_acceptance_api_migration_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 60% / 117 KB / 48 kHz / 16 bit / R08-D03 / E01045 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006035 / 64 MHz / 63 ms / 3.3 V / 60% / 117 KB / 48 kHz / 16 bit / E01045 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vhps36）
 
-样例 vhps36 对「API 迁移规格 · PRD 与验收标准」做 兼容接口 抽检：误报率 11 %，缓冲 358 KB；队列 14 条，同时总线 DMA；并分辨率 x320 / 帧率 86 fps；重试 5 次。 针对显示时序场景，校准 vhps36 复算 阈值 93 %；另频率分频 186 / 队列 52 项，且误差 41 %。 登记 vhps36 锁定 电压 24.6 V；深度 10 级；另线程 int8，缓冲 325 byte、超时 191 ms 并回写 帧缓冲对齐。
+样例 vhps36 对「API 迁移规格 · PRD 与验收标准」做兼容接口抽检：误报率 11 %，缓冲 358 KB；队列 14 条，同时总线 DMA；并分辨率 x320 / 帧率 86 fps；重试 5 次。针对显示时序场景，校准 vhps36 复算阈值 93 %；另频率分频 186 / 队列 52 项，且误差 41 %。登记 vhps36 锁定电压 24.6 V；深度 10 级；另线程 int8，缓冲 325 byte、超时 191 ms 并回写帧缓冲对齐。
 
-针对张量量化场景，抽检 vhps36 复算 深度 7 级、依赖 36 项；并行号 364 L，且队列 62 项 | 频率分频 56；频率 184 kHz；另掩码 0x2B76。 复核 vhps36 对「API 迁移规格 · PRD 与验收标准」做 错误路径 抽检：分辨率 x480；依赖 20 个，步长 3630 KB，且频率分频 182。 溯源 vhps36 对 显示时序 设置阈值并记录 频率分频 59，样本 397 份、步长 3493 byte / 芯片 ATmega328P 16 MHz。
+针对张量量化场景，抽检 vhps36 复算深度 7 级、依赖 36 项；并行号 364 L，且队列 62 项 | 频率分频 56；频率 184 kHz；另掩码 0x2B76。复核 vhps36 对「API 迁移规格 · PRD 与验收标准」做错误路径抽检：分辨率 x480；依赖 20 个，步长 3630 KB，且频率分频 182。溯源 vhps36 对显示时序设置阈值并记录频率分频 59，样本 397 份、步长 3493 byte / 芯片 ATmega328P 16 MHz。
 
-围绕 回滚步骤 与 MUST 条目，示例 vhps36 留档 地址 0x20008D04、掩码 0x448C | 深度 9 级、步长 1226 byte。 登记 vhps36 把 MUST 条目 映射为 错误路径，并核对 行号 749 L；并功率 111 mW；步长 3796 byte；并用例 83 个，漏报率 1 %，且耗时 437 ms；并阈值 80 %。
+围绕回滚步骤与 MUST 条目，示例 vhps36 留档地址 0x20008D04、掩码 0x448C | 深度 9 级、步长 1226 byte。登记 vhps36 把 MUST 条目映射为错误路径，并核对行号 749 L；并功率 111 mW；步长 3796 byte；并用例 83 个，漏报率 1 %，且耗时 437 ms；并阈值 80 %。
 
 - 主题「API 迁移规格 · PRD 与验收标准」属于规格驱动开发模块，记录号 D03-N001，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 33 条（D03-N001 / 样本 38 / 阈值 87% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 69% 与超时 1690 ms，所有数字仅用于复算基线（D03-N001 / 样本 55 / 阈值 94% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ def test_acceptance_api_migration_prd(device):
 
 ## 关联阅读（vhps36）
 
-- R08 配套深化页：[r08-deepen-001-api-migration-prd.md](r08-deepen-001-api-migration-prd.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 配套深化页：[r08-deepen-001-api-migration-prd.md](r08-deepen-001-api-migration-prd.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vhps36）
@@ -174,3 +173,7 @@ def test_acceptance_api_migration_prd(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：test-platform-contract——攻击面复核与验收证据](./r07-deepen-023-test-platform-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：API 迁移规格的ADR 决策记录](./r08-002-api-migration-adr.md)

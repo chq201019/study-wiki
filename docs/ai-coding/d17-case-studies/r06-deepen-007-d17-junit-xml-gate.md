@@ -1,12 +1,10 @@
 ---
 title: "深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门禁 / 结果解析）"
-description: "深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门禁 / 结果解析）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "junit-xml-gate"]
+description: "深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门禁 / 结果解析）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "junit-xml-gate"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-007-d17-flaky-seed.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门禁 / 结果解析）
 
-基线 avyp35：时钟 165 MHz；电压 2.7 V；样本 85 份；阈值 69 %；步长 17 KB；接口 DMA。 核对 avyp35：功率 651 mW；阈值 77 %；校验 0xAF13；掩码 0x568B；接口 DMA；温度 32 °C；主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结果解。 配置 avyp35：偏移 0x5EF4、校验 0xB1F1、阈值 69 %、接口 SPI、电压 3.1 V、样本 91 条。
+基线 avyp35：时钟 165 MHz；电压 2.7 V；样本 85 份；阈值 69 %；步长 17 KB；接口 DMA。核对 avyp35：功率 651 mW；阈值 77 %；校验 0xAF13；掩码 0x568B；接口 DMA；温度 32 °C；主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结果解。配置 avyp35：偏移 0x5EF4、校验 0xB1F1、阈值 69 %、接口 SPI、电压 3.1 V、样本 91 条。
 
 ## 适用范围与核验口径（aijrid）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 avyp35：重试 2 轮，总线 DMA，校验 0xAF13，功率 805 mW。 记录 avyp35：频率 654 kHz、校验 0xB1F1、接口 GPIO、温度 40 °C、掩码 0x34CF。 验收 avyp35：总线 PWM，时钟 50 MHz，掩码 0x1939，温度 94 °C，步长 57 B。
+验收 avyp35：重试 2 轮，总线 DMA，校验 0xAF13，功率 805 mW。记录 avyp35：频率 654 kHz、校验 0xB1F1、接口 GPIO、温度 40 °C、掩码 0x34CF。验收 avyp35：总线 PWM，时钟 50 MHz，掩码 0x1939，温度 94 °C，步长 57 B。
 
 ## 核心要点（8 条）（aijrid）
 
 1. 【junit-xml-gate】进入目录 /tmp/opencode/ai_r06_cases/junit-xml-gate，修复前运行 `python3 test_impl.py`：3/8 通过，rc=1，尾行 `PASS 3/8`（DMA / 104 ms / 核验日期：2026-12-17）（D17-deepen-007）
-2. 缺陷与修复：首版只数 failures 而忽略 errors 与 skipped，且 tests＜min_tests 时仍放行。 修复做法：解析 tests/failures/errors 属性，skipped 单列；任一 failures/errors 非 0 或 tests＜min_tests 即失败。（ADC / 111 ms / 核验日期：2026-12-17）（D17-deepen-007）
+2. 缺陷与修复：首版只数 failures 而忽略 errors 与 skipped，且 tests＜min_tests 时仍放行。修复做法：解析 tests/failures/errors 属性，skipped 单列；任一 failures/errors 非 0 或 tests＜min_tests 即失败。（ADC / 111 ms / 核验日期：2026-12-17）（D17-deepen-007）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（DMA / 118 ms / 核验日期：2026-12-17）（D17-deepen-007）
 4. diff 统计：+6/-4 行，hunks=1，源码 8 行、测试 18 行（SPI / 125 ms / 核验日期：2026-12-17）（D17-deepen-007）
 5. 耗时（本机墙钟）：修复前 46.75 ms、修复后 48.26 ms，合计 95.01 ms，复跑结果与记录一致（CAN / 132 ms / 核验日期：2026-12-17）（D17-deepen-007）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-007） |
 | `cd /tmp/opencode/ai_r06_cases/junit-xml-gate && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-007） |
 
-归档 avyp35：功率 101 mW；电压 2.6 V；超时 44 ms；温度 94 °C。 基线 avyp35：校验 0x96CF；偏移 0x4B9C；重试 8 轮；总线 UART；频率 253 kHz。 示例 avyp35：校验 0x96CF；电压 3.5 V；总线 CAN；温度 35 °C；接口 GPIO。
+归档 avyp35：功率 101 mW；电压 2.6 V；超时 44 ms；温度 94 °C。基线 avyp35：校验 0x96CF；偏移 0x4B9C；重试 8 轮；总线 UART；频率 253 kHz。示例 avyp35：校验 0x96CF；电压 3.5 V；总线 CAN；温度 35 °C；接口 GPIO。
 
 ```bash
 #!/usr/bin/env bash
@@ -174,31 +172,35 @@ def t_empty_xml(): assert impl.gate(X(0))["pass"] is False
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007024 / 72 MHz / 46 ms / 3.4 V / 81% / 100 KB / R06-D17 / E0471 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007024 / 72 MHz / 46 ms / 3.4 V / 81% / 100 KB / E0471 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aijrid）
 
-配置 avyp35：超时 278 ms，电压 3.6 V，总线 CAN，样本 30 份，偏移 0x395B。 记录 avyp35：总线 UART、功率 82 mW、偏移 0x1DC6、温度 54 °C、接口 SPI、掩码 0x9EBE。 归档 avyp35：频率 323 kHz，重试 1 轮，功率 265 mW，阈值 55 %，时钟 74 MHz，超时 54 ms；命令 python3 test_impl.py。
+配置 avyp35：超时 278 ms，电压 3.6 V，总线 CAN，样本 30 份，偏移 0x395B。记录 avyp35：总线 UART、功率 82 mW、偏移 0x1DC6、温度 54 °C、接口 SPI、掩码 0x9EBE。归档 avyp35：频率 323 kHz，重试 1 轮，功率 265 mW，阈值 55 %，时钟 74 MHz，超时 54 ms；命令 python3 test_impl.py。
 
-对照 avyp35：时钟 18 MHz；校验 0xB1F1；步长 9 KB；阈值 77 %；频率 765 kHz；接口 UART。 记录 avyp35：步长 35 B，重试 7 次，功率 557 mW，电流 149 mA，偏移 0x395B。 示例 avyp35：时钟 15 MHz；样本 64 条；阈值 65 %；掩码 0x568B；步长 41 KB。
+对照 avyp35：时钟 18 MHz；校验 0xB1F1；步长 9 KB；阈值 77 %；频率 765 kHz；接口 UART。记录 avyp35：步长 35 B，重试 7 次，功率 557 mW，电流 149 mA，偏移 0x395B。示例 avyp35：时钟 15 MHz；样本 64 条；阈值 65 %；掩码 0x568B；步长 41 KB。
 
-归档 avyp35：步长 40 KB、样本 38 份、重试 1 轮、电流 89 mA、超时 142 ms。 对照 avyp35：电流 676 mA、接口 SPI、功率 659 mW、温度 38 °C。 复核 avyp35：接口 SPI，频率 98 kHz，时钟 45 MHz，偏移 0x9197，样本 69 组。 核对 avyp35：掩码 0x58B0；样本 87 条；超时 227 ms；电流 646 mA。 核对 avyp35：校验 0x96CF；阈值 79 %；步长 60 B；掩码 0x568B；时钟 162 MHz。
+归档 avyp35：步长 40 KB、样本 38 份、重试 1 轮、电流 89 mA、超时 142 ms。对照 avyp35：电流 676 mA、接口 SPI、功率 659 mW、温度 38 °C。复核 avyp35：接口 SPI，频率 98 kHz，时钟 45 MHz，偏移 0x9197，样本 69 组。核对 avyp35：掩码 0x58B0；样本 87 条；超时 227 ms；电流 646 mA。核对 avyp35：校验 0x96CF；阈值 79 %；步长 60 B；掩码 0x568B；时钟 162 MHz。
 
 ## 关联阅读（aijrid）
 
-- R06 基础页：[r06-007-d17-flaky-seed.md](r06-007-d17-flaky-seed.md)
-- 同模块 R06 关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
+- 基础页：[r06-007-d17-flaky-seed.md](r06-007-d17-flaky-seed.md)
+- 同模块关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 raw21：样本 39 条，阈值 72%，超时 127 ms，校验 0x0E2E，DMA 总线 74 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 20 条，阈值 94%，超时 398 ms，校验 0x0CE3，PWM 总线 46 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 91 条，阈值 71%，超时 372 ms，校验 0x0192，ADC 总线 88 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 90 条，阈值 93%，超时 95 ms，校验 0x055B，UART 总线 9 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 21 条，阈值 93%，超时 116 ms，校验 0x0DFE，ADC 总线 186 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 33 条，阈值 67%，超时 118 ms，校验 0x017E，GPIO 总线 108 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 88 条，阈值 68%，超时 161 ms，校验 0x0C59，I2C 总线 204 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。 记录 raw21：样本 17 条，阈值 71%，超时 366 ms，校验 0x0098，UART 总线 229 MHz，主题 深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。
+记录 raw21：样本 39 条，阈值 72%，超时 127 ms，校验 0x0E2E，DMA 总线 74 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 20 条，阈值 94%，超时 398 ms，校验 0x0CE3，PWM 总线 46 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 91 条，阈值 71%，超时 372 ms，校验 0x0192，ADC 总线 88 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 90 条，阈值 93%，超时 95 ms，校验 0x055B，UART 总线 9 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 21 条，阈值 93%，超时 116 ms，校验 0x0DFE，ADC 总线 186 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 33 条，阈值 67%，超时 118 ms，校验 0x017E，GPIO 总线 108 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 88 条，阈值 68%，超时 161 ms，校验 0x0C59，I2C 总线 204 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。记录 raw21：样本 17 条，阈值 71%，超时 366 ms，校验 0x0098，UART 总线 229 MHz，主题深化实测：JUnit XML 结果门禁：失败/错误/最少用例数（CI 门，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（aijrid）
 
-对照 avyp35：时钟 80 MHz；阈值 71 %；样本 113 组；电流 899 mA；温度 80 °C；超时 108 ms。 配置 avyp35：阈值 55 %；温度 69 °C；接口 DMA；电流 870 mA；总线 CAN；步长 20 KB。 配置 avyp35：掩码 0x58B0，校验 0xB1F1，时钟 93 MHz，样本 25 组，总线 PWM。 口径 avyp35：步长 60 B、重试 2 轮、超时 321 ms、样本 51 份、电流 208 mA。 提醒 avyp35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结」记录不符以官方最新页面为准。 核对 avyp35：记录 D17-deepen-007 的主题为「深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+对照 avyp35：时钟 80 MHz；阈值 71 %；样本 113 组；电流 899 mA；温度 80 °C；超时 108 ms。配置 avyp35：阈值 55 %；温度 69 °C；接口 DMA；电流 870 mA；总线 CAN；步长 20 KB。配置 avyp35：掩码 0x58B0，校验 0xB1F1，时钟 93 MHz，样本 25 组，总线 PWM。口径 avyp35：步长 60 B、重试 2 轮、超时 321 ms、样本 51 份、电流 208 mA。提醒 avyp35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结」记录不符以官方最新页面为准。核对 avyp35：记录 D17-deepen-007 的主题为「深化实测：JUnit XML 结果门禁：失败/错误/最少用例数CI 门禁 / 结」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-006-d17-order-independence](./r06-deepen-006-d17-order-independence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-008-d17-diff-coverage-gate](./r06-deepen-008-d17-diff-coverage-gate.md)

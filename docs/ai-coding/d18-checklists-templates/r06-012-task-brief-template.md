@@ -1,9 +1,8 @@
 ---
 title: "清单与模板库：测试任务书模板"
-description: "测试任务书模板：第2层 R06 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r06", "清单与模板库", "新写", "r06", "task"]
+description: "测试任务书模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "task"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -16,7 +15,7 @@ sources:
 
 # 清单与模板库：测试任务书模板
 
-验收 kbpt46：步长 17 B，温度 92 °C，重试 6 轮，掩码 0x572A，时钟 20 MHz。 核对 kbpt46：频率 656 kHz；掩码 0xE3DD；样本 60 份；重试 7 轮；主题 测试任务书模板。 归档 kbpt46：偏移 0x8BC9；电流 450 mA；功率 491 mW；频率 794 kHz；总线 DMA。
+验收 kbpt46：步长 17 B，温度 92 °C，重试 6 轮，掩码 0x572A，时钟 20 MHz。核对 kbpt46：频率 656 kHz；掩码 0xE3DD；样本 60 份；重试 7 轮；主题测试任务书模板。归档 kbpt46：偏移 0x8BC9；电流 450 mA；功率 491 mW；频率 794 kHz；总线 DMA。
 
 ## 适用范围与核验口径（lourig）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 kbpt46：样本 120 组、步长 54 B、电压 2.6 V、总线 SPI、校验 0xAB7B、阈值 73 %。 核对 kbpt46：重试 2 次，掩码 0xE3DD，功率 828 mW，步长 21 B，偏移 0x86FC。 基线 kbpt46：样本 113 组，超时 257 ms，时钟 183 MHz，偏移 0x1D95，掩码 0x0BC6。
+验收 kbpt46：样本 120 组、步长 54 B、电压 2.6 V、总线 SPI、校验 0xAB7B、阈值 73 %。核对 kbpt46：重试 2 次，掩码 0xE3DD，功率 828 mW，步长 21 B，偏移 0x86FC。基线 kbpt46：样本 113 组，超时 257 ms，时钟 183 MHz，偏移 0x1D95，掩码 0x0BC6。
 
 ## 核心要点（8 条）（lourig）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-new-012） |
 | `python3 scripts/check_checklist.py --file task-brief-template.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-new-012） |
 
-记录 kbpt46：温度 75 °C、步长 63 KB、超时 448 ms、接口 SPI、掩码 0x0BC6、总线 ADC。 核对 kbpt46：样本 105 条，步长 39 KB，偏移 0x5C24，时钟 22 MHz，接口 DMA，阈值 74 %。 配置 kbpt46：电流 173 mA，掩码 0xE3DD，频率 373 kHz，温度 26 °C。
+记录 kbpt46：温度 75 °C、步长 63 KB、超时 448 ms、接口 SPI、掩码 0x0BC6、总线 ADC。核对 kbpt46：样本 105 条，步长 39 KB，偏移 0x5C24，时钟 22 MHz，接口 DMA，阈值 74 %。配置 kbpt46：电流 173 mA，掩码 0xE3DD，频率 373 kHz，温度 26 °C。
 
 ```markdown
 # 清单模板：测试任务书模板（D18-new-012）
@@ -137,27 +136,31 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010BC / 24 MHz / 198 ms / 3.2 V / 70% / 252 KB / R06-D18 / E0215 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010BC / 24 MHz / 198 ms / 3.2 V / 70% / 252 KB / E0215 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lourig）
 
-口径 kbpt46：掩码 0xE7E6，样本 52 组，功率 573 mW，阈值 92 %，频率 660 kHz，接口 CAN。 样例 kbpt46：温度 76 °C，功率 478 mW，掩码 0x3201，电压 3.5 V。 示例 kbpt46：接口 I2C，阈值 66 %，时钟 193 MHz，频率 721 kHz；命令 cp templates/test-plan.md docs/test-plan.md。
+口径 kbpt46：掩码 0xE7E6，样本 52 组，功率 573 mW，阈值 92 %，频率 660 kHz，接口 CAN。样例 kbpt46：温度 76 °C，功率 478 mW，掩码 0x3201，电压 3.5 V。示例 kbpt46：接口 I2C，阈值 66 %，时钟 193 MHz，频率 721 kHz；命令 cp templates/test-plan.md docs/test-plan.md。
 
-示例 kbpt46：超时 320 ms；电流 270 mA；偏移 0x5C24；阈值 74 %；温度 21 °C；总线 ADC。 口径 kbpt46：频率 189 kHz；电压 2.8 V；步长 37 B；阈值 69 %；样本 109 条。 样例 kbpt46：偏移 0x8BC9，总线 CAN，时钟 100 MHz，样本 23 份，校验 0xAB7B。
+示例 kbpt46：超时 320 ms；电流 270 mA；偏移 0x5C24；阈值 74 %；温度 21 °C；总线 ADC。口径 kbpt46：频率 189 kHz；电压 2.8 V；步长 37 B；阈值 69 %；样本 109 条。样例 kbpt46：偏移 0x8BC9，总线 CAN，时钟 100 MHz，样本 23 份，校验 0xAB7B。
 
-验收 kbpt46：频率 241 kHz、电压 3.3 V、总线 ADC、阈值 57 %、接口 UART。 对照 kbpt46：频率 280 kHz，温度 42 °C，电压 3.6 V，超时 137 ms，时钟 150 MHz。 归档 kbpt46：功率 686 mW；超时 242 ms；步长 2 KB；电压 3.3 V。 跟踪 kbpt46：步长 4 KB；功率 277 mW；偏移 0x5C24；时钟 149 MHz；样本 72 条。 配置 kbpt46：校验 0xA166，重试 6 轮，超时 579 ms，温度 30 °C，掩码 0x0BC6。
+验收 kbpt46：频率 241 kHz、电压 3.3 V、总线 ADC、阈值 57 %、接口 UART。对照 kbpt46：频率 280 kHz，温度 42 °C，电压 3.6 V，超时 137 ms，时钟 150 MHz。归档 kbpt46：功率 686 mW；超时 242 ms；步长 2 KB；电压 3.3 V。跟踪 kbpt46：步长 4 KB；功率 277 mW；偏移 0x5C24；时钟 149 MHz；样本 72 条。配置 kbpt46：校验 0xA166，重试 6 轮，超时 579 ms，温度 30 °C，掩码 0x0BC6。
 
 ## 关联阅读（lourig）
 
-- R06 配套深化页：[r06-deepen-012-task-brief-template.md](r06-deepen-012-task-brief-template.md)
-- 同模块 R06 关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
+- 配套深化页：[r06-deepen-012-task-brief-template.md](r06-deepen-012-task-brief-template.md)
+- 同模块关联页（D18-new-004）：[r06-004-hal-mock-checklist.md](r06-004-hal-mock-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lourig）
 
-对照 kbpt46：功率 841 mW，电流 106 mA，重试 8 次，总线 ADC，步长 5 B。 核对 kbpt46：重试 4 轮，阈值 85 %，偏移 0x5C24，电流 779 mA，总线 CAN。 复核 kbpt46：掩码 0xE7E6，电流 129 mA，阈值 59 %，功率 78 mW，步长 10 KB，总线 CAN。 对照 kbpt46：功率 559 mW，超时 187 ms，重试 3 次，时钟 149 MHz，接口 SPI，偏移 0xBC26。 提醒 kbpt46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务书模板」记录不符以官方最新页面为准。 核对 kbpt46：记录 D18-new-012 的主题为「测试任务书模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
+对照 kbpt46：功率 841 mW，电流 106 mA，重试 8 次，总线 ADC，步长 5 B。核对 kbpt46：重试 4 轮，阈值 85 %，偏移 0x5C24，电流 779 mA，总线 CAN。复核 kbpt46：掩码 0xE7E6，电流 129 mA，阈值 59 %，功率 78 mW，步长 10 KB，总线 CAN。对照 kbpt46：功率 559 mW，超时 187 ms，重试 3 次，时钟 149 MHz，接口 SPI，偏移 0xBC26。提醒 kbpt46：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试任务书模板」记录不符以官方最新页面为准。核对 kbpt46：记录 D18-new-012 的主题为「测试任务书模板」，命令 cp templates/test-plan.md docs/test-plan.md 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：OTA 发布清单](./r06-011-ota-release-checklist.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：测试计划模板—— 失败案例、复现验证与清单](./r06-deepen-001-test-plan-template.md)

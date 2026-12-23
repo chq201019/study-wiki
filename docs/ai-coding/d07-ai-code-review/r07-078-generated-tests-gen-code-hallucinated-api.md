@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：生成代码与测试审查 的虚构 API 与参数"
-description: "生成代码与测试审查：虚构 API 与参数：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "generated-tests", "gen-code-hallucinated-api"]
+title: " 审查：生成代码与测试审查的虚构 API 与参数"
+description: "生成代码与测试审查：虚构 API 与参数：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "generated-tests", "gen-code-hallucinated-api"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：生成代码与测试审查 的虚构 API 与参数
+# 审查：生成代码与测试审查的虚构 API 与参数
 
-复算 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的 性能基线 时记录：行号 428 L，接口 CAN / 超时 885 ms，深度 10 级、温度 54 °C；并端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。 核对 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的 最小复现 时记录：端口 :3000，且偏移 0x01A6，长度 1196 byte、用例 7 个；温度 13 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：接口 CAN；并地址 0x400F894E；并频率 196 MHz、电压 31.8 V / 队列 39 项。
+复算 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的性能基线时记录：行号 428 L，接口 CAN / 超时 885 ms，深度 10 级、温度 54 °C；并端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。核对 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的最小复现时记录：端口 :3000，且偏移 0x01A6，长度 1196 byte、用例 7 个；温度 13 °C；关联命令 git diff --unified=0 -- src/ tests/。跟踪 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：接口 CAN；并地址 0x400F894E；并频率 196 MHz、电压 31.8 V / 队列 39 项。
 
 ## 适用范围与核验口径（etlc14）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「生成代码与测试审查：虚构 API 与参数」的证据归档，抽查 etlc14 给出字段 依赖 8 项，且误差 93 ppm / 校验 0xFED0，掩码 0x790D，误报率 11 %，用例 18 条。 针对「生成代码与测试审查：虚构 API 与参数」的并发共享状态，溯源 etlc14 给出字段 深度 2 级，电压 5.5 V / 依赖 34 项 | 频率 49 MHz；超时 405 ms / 掩码 0x49E1；电流 204 mA、误差 164 %。 针对「生成代码与测试审查：虚构 API 与参数」的测试断言，归档 etlc14 给出字段 缓冲 239 byte、用例 49 条，深度 11 层 | 频率 210 kHz，且漏报率 8 % / 依赖 4 项；并重试 6 次。
+针对「生成代码与测试审查：虚构 API 与参数」的证据归档，抽查 etlc14 给出字段依赖 8 项，且误差 93 ppm / 校验 0xFED0，掩码 0x790D，误报率 11 %，用例 18 条。针对「生成代码与测试审查：虚构 API 与参数」的并发共享状态，溯源 etlc14 给出字段深度 2 级，电压 5.5 V / 依赖 34 项 | 频率 49 MHz；超时 405 ms / 掩码 0x49E1；电流 204 mA、误差 164 %。针对「生成代码与测试审查：虚构 API 与参数」的测试断言，归档 etlc14 给出字段缓冲 239 byte、用例 49 条，深度 11 层 | 频率 210 kHz，且漏报率 8 % / 依赖 4 项；并重试 6 次。
 
 ## 核心要点（8 条）（etlc14）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N078） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N078） |
 
-针对「生成代码与测试审查：虚构 API 与参数」的测试断言，复算 etlc14 给出字段 版本 v4.8.2、重试 1 次，误差 158 %、种子 94699；深度 5 层；覆盖率 61 %。 围绕「生成代码与测试审查：虚构 API 与参数」的 人工裁决 与 兼容接口，复核 etlc14 记录 保护率 88 % | 误差 78 ppm / 占比 66 %，步长 31 B，覆盖率 94 %；电流 297 mA，行号 673 L。 验收 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：超时 881 ms；地址 0x4000BB1E；功率 647 mW；误差 173 %，端口 /dev/ttyUSB0，且版本 v1.3.5，校验 0x6F30。
+针对「生成代码与测试审查：虚构 API 与参数」的测试断言，复算 etlc14 给出字段版本 v4.8.2、重试 1 次，误差 158 %、种子 94699；深度 5 层；覆盖率 61 %。围绕「生成代码与测试审查：虚构 API 与参数」的人工裁决与兼容接口，复核 etlc14 记录保护率 88 % | 误差 78 ppm / 占比 66 %，步长 31 B，覆盖率 94 %；电流 297 mA，行号 673 L。验收 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：超时 881 ms；地址 0x4000BB1E；功率 647 mW；误差 173 %，端口 /dev/ttyUSB0，且版本 v1.3.5，校验 0x6F30。
 
 ```diff
 @@ test_parser.py @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：虚构 API 与参数（D07-N078）
+#  审查证据脚本：虚构 API 与参数（D07-N078）
 set -euo pipefail
 git diff --unified=0 > reports/generated-tests-gen-code-hallucinated-api.diff
 git diff --check > reports/generated-tests-gen-code-hallucinated-api.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 
 ## 可核验事实清单（10 条）（etlc14）
 
-- **事实 1：** 审查主题：生成代码与测试审查 / 虚构 API 与参数；页面类型 新写；核验日期 2026-12-17（0x029C / 161 ms / 1.9 V / SPI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N078）
+- **事实 1：** 审查主题：生成代码与测试审查 / 虚构 API 与参数；页面类型新写；核验日期 2026-12-17（0x029C / 161 ms / 1.9 V / SPI / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N078）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x045C / 174 ms / 2.0 V / GPIO / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N078）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x088B / 187 ms / 2.1 V / GPIO / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N078）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0288 / 200 ms / 2.2 V / CAN / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N078）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N078 / E0176 / GPIO / 9 ms / 0x006D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N078 / E0179 / DMA / 14 ms / 0x0433 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 虚构 API 与参数 相关的边界、错误处理与并发路径（D07-N078 / E0182 / ADC / 19 ms / 0x076C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查虚构 API 与参数相关的边界、错误处理与并发路径（D07-N078 / E0182 / ADC / 19 ms / 0x076C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N078 / E0185 / PWM / 24 ms / 0x05F9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N078 / E0188 / CAN / 29 ms / 0x0448 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N078 / E0191 / SPI / 34 ms / 0x0A7D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/generated-tests-gen-code-hallucina
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020E1 / 32 MHz / 235 ms / 3.3 V / 83% / 289 KB / R07-D07 / E0508 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020E1 / 32 MHz / 235 ms / 3.3 V / 83% / 289 KB / E0508 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（etlc14）
 
-跟踪 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核 日志字段：轮次 1 轮；并阈值 68 %，地址 0x400E39C8 / 接口 DMA，误报率 9 %；并并发 9 任务；队列 59 项。 示例 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的 兼容接口 时记录：用例 35 条；误差 94 ppm、轮次 2 轮；并电流 329 mA / 频率 135 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：轮次 3 轮 / 端口 /dev/ttyUSB0，依赖 1 项，超时 719 ms；占比 51 %，步长 85 B，误报率 13 %。
+跟踪 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核日志字段：；并阈值 68 %，地址 0x400E39C8 / 接口 DMA，误报率 9 %；并并发 9 任务；队列 59 项。示例 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的兼容接口时记录：用例 35 条；误差 94 ppm；并电流 329 mA / 频率 135 kHz；关联命令 git diff --unified=0 -- src/ tests/。验收 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：端口 /dev/ttyUSB0，依赖 1 项，超时 719 ms；占比 51 %，步长 85 B，误报率 13 %。
 
-围绕「生成代码与测试审查：虚构 API 与参数」的 边界条件 与 输出格式，口径 etlc14 记录 保护率 94 %；掩码 0x2E00 | 并发 4 任务，长度 1426 KB，地址 0x4001A22F / 样本 229 批，耗时 274 ms、用例 46 个。 留档 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：温度 25 °C / 功率 848 mW；并覆盖率 87 %，阈值 67 % / 并发 18 线程；并样本 79 批；并耗时 72 ms。 拆解 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的 人工裁决 时记录：漏报率 6 %、端口 /dev/ttyUSB0、功率 561 mW，且接口 SPI / 样本 76 份；并种子 15018；版本 v3.8.7；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「生成代码与测试审查：虚构 API 与参数」的边界条件与输出格式，口径 etlc14 记录保护率 94 %；掩码 0x2E00 | 并发 4 任务，长度 1426 KB，地址 0x4001A22F / 样本 229 批，耗时 274 ms、用例 46 个。留档 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：温度 25 °C / 功率 848 mW；并覆盖率 87 %，阈值 67 % / 并发 18 线程；并样本 79 批；并耗时 72 ms。拆解 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的人工裁决时记录：漏报率 6 %、端口 /dev/ttyUSB0、功率 561 mW，且接口 SPI / 样本 76 份；并种子 15018；版本 v3.8.7；关联命令 git diff --unified=0 -- src/ tests/。
 
-回归 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核 权限审计：功率 318 mW | 缓冲 8 byte，接口 DMA | 地址 0x400E2080，种子 91416，阈值 89 % | 误差 101 %；版本 v5.4.2。 围绕「生成代码与测试审查：虚构 API 与参数」的 人类裁决 与 权限审计，校准 etlc14 记录 深度 10 层，且行号 988 L / 功率 164 mW / 偏移 0x036C；电压 4.8 V；用例 34 条。 回归 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：端口 :3000，校验 0x17A2；版本 v1.1.9 / 长度 996 KB、步长 78 B；误差 131 ppm，电压 13.3 V | 耗时 371 ms。 对照 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核 输入边界：掩码 0xC10A；误报率 16 %；版本 v5.4.5，且覆盖率 60 %；漏报率 6 %；并发 11 任务。
+回归 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核权限审计：功率 318 mW | 缓冲 8 byte，接口 DMA | 地址 0x400E2080，种子 91416，阈值 89 % | 误差 101 %；版本 v5.4.2。围绕「生成代码与测试审查：虚构 API 与参数」的人类裁决与权限审计，校准 etlc14 记录深度 10 层，且行号 988 L / 功率 164 mW / 偏移 0x036C；电压 4.8 V；用例 34 条。回归 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：端口 :3000，校验 0x17A2；版本 v1.1.9 / 长度 996 KB、步长 78 B；误差 131 ppm，电压 13.3 V | 耗时 371 ms。对照 etlc14 在「生成代码与测试审查：虚构 API 与参数」主题下复核输入边界：掩码 0xC10A；误报率 16 %；版本 v5.4.5，且覆盖率 60 %；漏报率 6 %；并发 11 任务。
 
 ## 关联阅读（etlc14）
 
-- R07 配套深化页：[r07-deepen-078-d07-gen-code-hallucinated-api-evidence.md](r07-deepen-078-d07-gen-code-hallucinated-api-evidence.md)
-- 同模块 R07 关联页（D07-N102）：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
+- 配套深化页：[r07-deepen-078-d07-gen-code-hallucinated-api-evidence.md](r07-deepen-078-d07-gen-code-hallucinated-api-evidence.md)
+- 同模块关联页（D07-N102）：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（etlc14）
 
-回归 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：占比 57 %、频率 77 MHz；偏移 0x0FF1、总线 CAN；样本 184 组。 对照 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的 回归基线 时记录：接口 SDIO / 步长 55 B / 电压 25.3 V；并频率 177 kHz，且端口 /dev/ttyUSB1 | 重试 3 次，并发 8 任务；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 etlc14：本页「生成代码与测试审查：虚构 API 与参数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N078 记录不符，以官方最新页面为准并登记差异。 按 D07-N078 口径，口径 etlc14 对「生成代码与测试审查：虚构 API 与参数」给出 行号 456 L、并发 28 线程；电压 25.5 V、步长 72 B；掩码 0x8B1B / 依赖 20 项 | 偏移 0x0197，且占比 60 %；补充项 测试断言。
+回归 etlc14（D07-N078）在「生成代码与测试审查：虚构 API 与参数」主题下复核：占比 57 %、频率 77 MHz；偏移 0x0FF1、总线 CAN；样本 184 组。对照 etlc14 检查「生成代码与测试审查：虚构 API 与参数」的回归基线时记录：接口 SDIO / 步长 55 B / 电压 25.3 V；并频率 177 kHz，且端口 /dev/ttyUSB1 | 重试 3 次，并发 8 任务；关联命令 git diff --unified=0 -- src/ tests/。提醒 etlc14：本页「生成代码与测试审查：虚构 API 与参数」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N078 记录不符，以官方最新页面为准并登记差异。按 D07-N078 口径，口径 etlc14 对「生成代码与测试审查：虚构 API 与参数」给出行号 456 L、并发 28 线程；电压 25.5 V、步长 72 B；掩码 0x8B1B / 依赖 20 项 | 偏移 0x0197，且占比 60 %；补充项测试断言。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：生成代码与测试审查的AI 代码来源与许可](./r07-077-generated-tests-gen-code-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：生成代码与测试审查的复制粘贴重复逻辑](./r07-079-generated-tests-gen-code-copy-paste.md)

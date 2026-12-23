@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：覆盖率盲区定位 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单"
-description: "覆盖率盲区定位 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "coverage-blindspot", "context-pack", "deepen"]
+title: "深化：AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证—— 失败案例、复现验证与清单"
+description: "覆盖率盲区定位 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "coverage-blindspot", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-015-coverage-blindspot-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：覆盖率盲区定位 的调试上下文打包与修复验证——R06 失败案例、复现验证与清单
+# AI 辅助调试：覆盖率盲区定位的调试上下文打包与修复验证—— 失败案例、复现验证与清单
 
-配置 sfra90：超时 478 ms；时钟 166 MHz；校验 0x8ADD；阈值 90 %；频率 78 kHz；偏移 0x94C5。 对照 sfra90：总线 CAN；电压 2.3 V；偏移 0x301A；时钟 232 MHz；电流 145 mA；温度 29 °C；主题 覆盖率盲区定位 · 调试上下文打包与修复验证。 核对 sfra90：偏移 0x6F56、温度 93 °C、频率 329 kHz、接口 CAN、超时 110 ms、时钟 31 MHz。
+配置 sfra90：超时 478 ms；时钟 166 MHz；校验 0x8ADD；阈值 90 %；频率 78 kHz；偏移 0x94C5。对照 sfra90：总线 CAN；电压 2.3 V；偏移 0x301A；时钟 232 MHz；电流 145 mA；温度 29 °C；主题覆盖率盲区定位 · 调试上下文打包与修复验证。核对 sfra90：偏移 0x6F56、温度 93 °C、频率 329 kHz、接口 CAN、超时 110 ms、时钟 31 MHz。
 
 ## 适用范围与核验口径（cbkzbm）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 sfra90：校验 0xF7D2，频率 391 kHz，时钟 69 MHz，偏移 0xBA1B，阈值 75 %。 配置 sfra90：重试 4 轮；掩码 0x9AEF；样本 103 份；电压 2.3 V；接口 PWM。 跟踪 sfra90：步长 27 KB；校验 0x1F27；样本 83 组；温度 76 °C。
+归档 sfra90：校验 0xF7D2，频率 391 kHz，时钟 69 MHz，偏移 0xBA1B，阈值 75 %。配置 sfra90：重试 4 轮；掩码 0x9AEF；样本 103 份；电压 2.3 V；接口 PWM。跟踪 sfra90：步长 27 KB；校验 0x1F27；样本 83 组；温度 76 °C。
 
 ## 核心要点（8 条）（cbkzbm）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-015） |
 | `pytest -q -k coverage_blindspot_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-015） |
 
-验收 sfra90：样本 26 份，温度 21 °C，电压 2.4 V，偏移 0xBA1B。 记录 sfra90：时钟 82 MHz，电压 2.0 V，电流 751 mA，样本 113 组，功率 731 mW，重试 5 轮。 配置 sfra90：掩码 0xB110、样本 47 份、总线 UART、电压 2.7 V、温度 35 °C、频率 652 kHz。
+验收 sfra90：样本 26 份，温度 21 °C，电压 2.4 V，偏移 0xBA1B。记录 sfra90：时钟 82 MHz，电压 2.0 V，电流 751 mA，样本 113 组，功率 731 mW，重试 5 轮。配置 sfra90：掩码 0xB110、样本 47 份、总线 UART、电压 2.7 V、温度 35 °C、频率 652 kHz。
 
 ```python
 # 主题：覆盖率盲区定位 · 调试上下文打包与修复验证（D05-deepen-015）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 64% / 146 KB / R06-D05 / E0489 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002052 / 32 MHz / 92 ms / 3.3 V / 64% / 146 KB / E0489 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cbkzbm）
 
-核对 sfra90：掩码 0xB110，电流 113 mA，重试 1 次，偏移 0xBA1B。 样例 sfra90：阈值 79 %；电流 878 mA；偏移 0x301A；重试 3 轮。 跟踪 sfra90：阈值 87 %，电压 2.4 V，样本 28 组，超时 316 ms；命令 pytest -q -x --tb=short。
+核对 sfra90：掩码 0xB110，电流 113 mA，重试 1 次，偏移 0xBA1B。样例 sfra90：阈值 79 %；电流 878 mA；偏移 0x301A；重试 3 轮。跟踪 sfra90：阈值 87 %，电压 2.4 V，样本 28 组，超时 316 ms；命令 pytest -q -x --tb=short。
 
-口径 sfra90：步长 10 KB；电压 1.9 V；偏移 0x301A；阈值 91 %；频率 599 kHz；校验 0xC997。 核对 sfra90：频率 226 kHz；时钟 58 MHz；阈值 87 %；掩码 0x1747；偏移 0xF2B3；接口 PWM。 跟踪 sfra90：校验 0xF7D2；时钟 197 MHz；功率 888 mW；超时 556 ms；掩码 0xB106。
+口径 sfra90：步长 10 KB；电压 1.9 V；偏移 0x301A；阈值 91 %；频率 599 kHz；校验 0xC997。核对 sfra90：频率 226 kHz；时钟 58 MHz；阈值 87 %；掩码 0x1747；偏移 0xF2B3；接口 PWM。跟踪 sfra90：校验 0xF7D2；时钟 197 MHz；功率 888 mW；超时 556 ms；掩码 0xB106。
 
-验收 sfra90：频率 355 kHz，样本 15 条，重试 7 次，电流 856 mA。 记录 sfra90：阈值 86 %，重试 4 次，总线 ADC，温度 56 °C。 基线 sfra90：频率 613 kHz；偏移 0xEA1C；样本 42 份；时钟 195 MHz。 记录 sfra90：超时 72 ms；阈值 70 %；电流 609 mA；校验 0x6F82；步长 56 B。 对照 sfra90：重试 3 次，阈值 93 %，步长 42 KB，掩码 0x1747。
+验收 sfra90：频率 355 kHz，样本 15 条，重试 7 次，电流 856 mA。记录 sfra90：阈值 86 %，重试 4 次，总线 ADC，温度 56 °C。基线 sfra90：频率 613 kHz；偏移 0xEA1C；样本 42 份；时钟 195 MHz。记录 sfra90：超时 72 ms；阈值 70 %；电流 609 mA；校验 0x6F82；步长 56 B。对照 sfra90：重试 3 次，阈值 93 %，步长 42 KB，掩码 0x1747。
 
 ## 关联阅读（cbkzbm）
 
-- R06 基础页：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
-- 同模块 R06 关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
+- 基础页：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
+- 同模块关联页（D05-new-009）：[r06-009-property-shrink-context-pack.md](r06-009-property-shrink-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cbkzbm）
 
-复核 sfra90：温度 72 °C；总线 DMA；掩码 0x2A6C；频率 65 kHz。 示例 sfra90：样本 104 条；电流 620 mA；步长 39 KB；接口 DMA；重试 7 轮。 记录 sfra90：频率 244 kHz；阈值 77 %；步长 54 B；总线 ADC。 复核 sfra90：温度 95 °C，频率 675 kHz，接口 GPIO，偏移 0xBA1B，总线 SPI，重试 3 轮。 提醒 sfra90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 sfra90：记录 D05-deepen-015 的主题为「覆盖率盲区定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 sfra90：温度 72 °C；总线 DMA；掩码 0x2A6C；频率 65 kHz。示例 sfra90：样本 104 条；电流 620 mA；步长 39 KB；接口 DMA；重试 7 轮。记录 sfra90：频率 244 kHz；阈值 77 %；步长 54 B；总线 ADC。复核 sfra90：温度 95 °C，频率 675 kHz，接口 GPIO，偏移 0xBA1B，总线 SPI，重试 3 轮。提醒 sfra90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率盲区定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 sfra90：记录 D05-deepen-015 的主题为「覆盖率盲区定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：覆盖率盲区定位的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-014-coverage-blindspot-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：Flaky 复现的最小复现已观测证据—— 失败案例、复现验证与清单](./r06-deepen-016-flaky-repro-min-repro.md)

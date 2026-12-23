@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32F1 · R02-006）"
-description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32F1）"
+description: "ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-toolchain"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ STM32F1 / ESP32 classic ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台工具链命令｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32F1 · R02-006）
+# 跨平台工具链命令｜ESP32 classic ↔ STM32F1 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ STM32F1）
 
-> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32 classic ↔ STM32F1（代表：ESP32 classic ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,14 +46,14 @@ sources:
 8. **跨平台引脚复用寄存器对照 / 中断优先级与并发**：EXTI1 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 跨平台引脚复用寄存器对照**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ STM32F1；E (xxx) rmt: no free RMT channel 是「跨平台引脚复用寄存器对照」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（跨平台引脚复用寄存器对照）**：运用 idf.py size-components、arm-none-eabi-gcc --version 或调试器读回 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与外设状态寄存器；结合 GPIO6–GPIO11（SPI Flash 占用） 的实测波形/电平判断是设定异常还是电气异常。
-11. **跨平台引脚复用寄存器对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项复验。
+11. **跨平台引脚复用寄存器对照｜迁移与兼容性查验**：本篇为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 等目标寄存器逐项复验。
 12. **跨平台引脚复用寄存器对照 / 来源与边界说明**：核验日期 2026-12-16；基于 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | GPIO 模式/数据（跨平台引脚复用寄存器对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） | GPIO 模式/数据（跨平台引脚复用寄存器对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | 中断/复用设定（跨平台引脚复用寄存器对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前核实时钟已使能；EXTI0 标志需按手册清除 |
 | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 定时器/PWM（跨平台引脚复用寄存器对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前核实时钟已使能；EXTI1 标志需按手册清除 |
 | TIM1_CR1 | 低功耗/唤醒（跨平台引脚复用寄存器对照） | nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 写前查明时钟已使能；EXTI2 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32F1 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ STM32F1 · 
 // 主题: 跨平台引脚复用寄存器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 EXTI · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · R02-006
+/* STM32Cube STM32F1 EXTI · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · ESP32 classic ↔ STM32F1 · 
  * 主题: 跨平台引脚复用寄存器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC */
 #include "stm32f1xx_hal.h"
 void r02_exti_init(void) {
@@ -103,7 +101,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32 classic ↔ STM32F1 的「跨平台引脚复用寄存器对照」比对清单排查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与 8051 P0–P3 / PxM0/PxM1（STC），防止把其他系列或旧版本的设置套用到本篇对象。 本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32 classic ↔ STM32F1 的「跨平台引脚复用寄存器对照」比对清单排查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与 8051 P0–P3 / PxM0/PxM1（STC），防止把其他系列或旧版本的设置套用到本篇对象。本表为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ void r02_exti_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 STM32F1 两侧；迁移前先查验本表「跨平台引脚复用寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ STM32F1）：围绕「跨平台引脚复用寄存器对照」在 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 上搭建最小复验，记录 `STM32CubeMX -q project.ioc` 的输出，并比对 `ESP32 classic：RTC_GPIO_OUT/ENABLE/STATUS` 的读回值。
-- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI4` 查验周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 8051 P0–P3 / PxM0/PxM1（STC） 作交叉查验，对照 `TIM2_PSC` 与 `EXTI4` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「EXTI 中断不进（AFIO 时钟未开或 AFIO_EXTICR 未写）」边界场景，按本页定位步骤排查并用 `idf.py set-target esp32` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
+#  复核命令单 | ESP32 classic ↔ STM32F1 | ESP32 classic ↔ STM32F1
 # 主题: 跨平台引脚复用寄存器对照 | 焦点: nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32 chip_id
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-cross-toolchain-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-periph-007.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：外设时钟使](./r02-cross-toolchain-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜ESP32 classic ↔ STM32G4 外设/寄存器速查表：跨平台输入](./r02-cross-toolchain-periph-007.md)

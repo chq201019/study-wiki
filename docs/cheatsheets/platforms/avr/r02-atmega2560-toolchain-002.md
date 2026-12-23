@@ -1,18 +1,16 @@
 ---
-title: "ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Mega 2560 Pro · R02-002）"
-description: "ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino Mega 2560 Pro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Mega 2560 Pro）"
+description: "ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本；适用 Arduino Mega 2560 Pro 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/atmega2560"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "atmega2560"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 Pro / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Mega 2560 Pro · R02-002）
+# ATmega2560 工具链命令速查表：OpenOCD/GDB 脚本（Arduino Mega 2560 Pro）
 
-> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 Pro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 Pro）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · OpenOCD/GDB 脚本**：调试时优先查明 avr-objdump -d firmware.elf | grep -A15 __vector_1 的校验/回读选项；fuse 写错导致外部晶振不工作（Mega 默认 16 MHz 外部晶振） 典型于烧录链路或目标设置故障；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（OpenOCD/GDB 脚本）**：Timer2 可在 Power-save 异步运行；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 或外接电流表复验各模式电流与唤醒周期。
-11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **OpenOCD/GDB 脚本｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **OpenOCD/GDB 脚本 / 来源与核验**：核验日期 2026-12-16；参照 avr-libc 2.2.0 User Manual 与 Microchip ATmega2560 Errata（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega2560 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | R02-002 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
-| 构建/编译（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | R02-002 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
-| 烧录/下载（OpenOCD/GDB 脚本） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
-| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
-| 日志/产物核验（OpenOCD/GDB 脚本） | `arduino-cli compile --fqbn arduino:avr:mega` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | R02-002 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
+| 版本/环境排查（OpenOCD/GDB 脚本） | `avr-size --format=avr --mcu=atmega2560 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
+| 构建/编译（OpenOCD/GDB 脚本） | `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本篇版本） | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
+| 烧录/下载（OpenOCD/GDB 脚本） | `avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
+| 调试/寄存器查看（OpenOCD/GDB 脚本） | `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
+| 日志/产物核验（OpenOCD/GDB 脚本） | `arduino-cli compile --fqbn arduino:avr:mega` | avr-gcc 14.2 + avr-libc 2.2.0（按本表版本） | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# ATmega2560 · 工具链命令 · OpenOCD/GDB 脚本（R02-002）
+# ATmega2560 · 工具链命令 · OpenOCD/GDB 脚本（）
 # 适用: Arduino Mega 2560 Pro | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x | 核验: 2026-12-16
 avr-size --format=avr --mcu=atmega2560 firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'R02-002 | OpenOCD/GDB 脚本 | avr-size --format=avr --mcu=at'
+echo ' | OpenOCD/GDB 脚本 | avr-size --format=avr --mcu=at'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 Arduino Mega 2560 Pro 的「OpenOCD/GDB 脚本」复核清单查验 avr-size --format=avr --mcu=atmega2560 firmware.elf 与 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 Arduino Mega 2560 Pro 的「OpenOCD/GDB 脚本」复核清单查验 avr-size --format=avr --mcu=atmega2560 firmware.elf 与 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-002 | OpenOCD/GDB 脚本 | avr-size --format=avr --mcu=at'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「OpenOCD/GDB 脚本」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（Arduino Mega 2560 Pro）：围绕「OpenOCD/GDB 脚本」在 avr-size --format=avr --mcu=atmega2560 firmware.elf 上搭建最小复验，记录 `avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i` 的输出，并复核 `PORTA–PORTL` 的读回值。
-- 任务 B：以 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 作交叉比对，对照 `TCCR1A/B/C` 与 `INT0_vect` 比对周期、触发沿与标志清除，记录 R02-002 实测波形。
-- 任务 C：构造「avrdude: stk500_getsync(): not in sync（Mega 串口/复位异常，上传时注意 ATmega16U2 自动复位）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Arduino Mega 2560 Pro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 任务 B：以 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i 作交叉比对，对照 `TCCR1A/B/C` 与 `INT0_vect` 比对周期、触发沿与标志清除，记录实测波形。
+- 任务 C：构造「avrdude: stk500_getsync: not in sync（Mega 串口/复位异常，上传时注意 ATmega16U2 自动复位）」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志截图。
+- 验收记录：型号 Arduino Mega 2560 Pro｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ATmega2560 | Arduino Mega 2560 Pro
+#  复核命令单 | ATmega2560 | Arduino Mega 2560 Pro
 # 主题: OpenOCD/GDB 脚本 | 焦点: avr-size --format=avr --mcu=atmega2560 firmware.elf
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega2560 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega2560 firmware.elf
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-atmega2560-toolchain-003.md)
+- [相关速查表：（同系列同表型）](./r02-atmega2560-toolchain-003.md)
+
+---
+
+**上一篇**：[ATmega2560 工具链命令速查表：CMake/Kconfig 配置（Arduino Meg](./r02-atmega2560-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 工具链命令速查表：USB/串口设备权限排查（ATmega2560-16AU](./r02-atmega2560-toolchain-003.md)

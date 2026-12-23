@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：构建插件与配置迁移——性能回归与证据复核"
-description: "深化重构·性能回归：构建插件与配置迁移（框架迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "framework", "build-plugin", "deepen"]
+title: "深化重构：构建插件与配置迁移——性能回归与证据复核"
+description: "深化重构·性能回归：构建插件与配置迁移（框架迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "framework", "build-plugin"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-028-framework-build-plugin.md"
 refactor_group: "框架迁移"
 refactor_kind: "框架迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：构建插件与配置迁移——性能回归与证据复核
+# 深化重构：构建插件与配置迁移——性能回归与证据复核
 
-口径 uteb64 提示：「深化重构·性能回归：构建插件与配置迁移（框架迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D028）。 归档 uteb64 复跑 兼容层 检查，输出 并发 11 线程；电压 18.4 V；总线 GPIO，同时队列 40 项。 回归 uteb64 将 配置默认值、性能基线 与 误差 61 ppm，版本 v5.6.9；另电压 32.9 V；行号 335 L / 用例 61 条 并列比对。
+口径 uteb64 提示：「深化重构·性能回归：构建插件与配置迁移（框架迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D028）。归档 uteb64 复跑兼容层检查，输出并发 11 线程；电压 18.4 V；总线 GPIO，同时队列 40 项。回归 uteb64 将配置默认值、性能基线与误差 61 ppm，版本 v5.6.9；另电压 32.9 V；行号 335 L / 用例 61 条并列比对。
 
 ## 适用范围与核验口径（uteb64）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D08-D028 的条目时，uteb64 与 调用图 交叉验证 缓冲 436 byte，偏移 0x0D7B，功率 1304 mW、深度 7 级。 以 D08-D028 uteb64 为基线，性能基线 需满足 漏报率 8 %，采样率 42 kHz，且版本 v1.5.3，同时端口 /dev/ttyUSB0，频率分频 74。 抽检 uteb64 记录 采样率 结果：缓冲 238 byte、帧率 55 fps，覆盖率 62 %、样本 703 组，同时耗时 606 ms；另频率 6 Hz；超时 1502 ms。
+复核 D08-D028 的条目时，uteb64 与调用图交叉验证缓冲 436 byte，偏移 0x0D7B，功率 1304 mW、深度 7 级。以 D08-D028 uteb64 为基线，性能基线需满足漏报率 8 %，采样率 42 kHz，且版本 v1.5.3，同时端口 /dev/ttyUSB0，频率分频 74。抽检 uteb64 记录采样率结果：缓冲 238 byte、帧率 55 fps，覆盖率 62 %、样本 703 组，同时耗时 606 ms；另频率 6 Hz；超时 1502 ms。
 
 ## 核心要点（8 条）（uteb64）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D028） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D028） |
 
-基线 uteb64 对「深化重构·性能回归：构建插件与配置迁移（框架迁移）」做 依赖版本 抽检：耗时 10 ms | 帧率 71 fps；频率 106 MHz，校验 0x659D；并覆盖率 98 %，依赖 17 项；另芯片 ATmega328P 16 MHz。 在版本核验步骤中，固化 uteb64 先固定 帧率 9 fps，队列 38 项，用例 9 个，同时覆盖率 80 %、阈值 95 %；芯片 ATmega328P 16 MHz / 电流 1289 mA 再登记 性能基线。 审查 uteb64 复跑 性能基线 检查，输出 芯片 nRF52840 64 MHz；并阈值 74 %；样本 107 份 | 帧率 57 fps。
+基线 uteb64 对「深化重构·性能回归：构建插件与配置迁移（框架迁移）」做依赖版本抽检：耗时 10 ms | 帧率 71 fps；频率 106 MHz，校验 0x659D；并覆盖率 98 %，依赖 17 项；另芯片 ATmega328P 16 MHz。在版本核验步骤中，固化 uteb64 先固定帧率 9 fps，队列 38 项，用例 9 个，同时覆盖率 80 %、阈值 95 %；芯片 ATmega328P 16 MHz / 电流 1289 mA 再登记性能基线。审查 uteb64 复跑性能基线检查，输出芯片 nRF52840 64 MHz；并阈值 74 %；样本 107 份 | 帧率 57 fps。
 
 ```diff
 @@ config.yaml @@
@@ -71,12 +69,12 @@ sources:
 + routes: {"/v1/status": "handlers.status", "/v2/status": "handlers.status_v2"}
 + middleware: [request_id, auth, metrics]
 + compat: {legacy_path: "/v1/status", dual_run: true}
-# R08 重构迁移：D08-D028 | 主题 构建插件与配置迁移 | 批次 框架迁移 | 样本 22 | 阈值 78% | 复核角度：性能回归
+#  重构迁移：D08-D028 | 主题 构建插件与配置迁移 | 批次 框架迁移 | 样本 22 | 阈值 78% | 复核角度：性能回归
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：构建插件与配置迁移（D08-D028）
+#  测试保护网与双轨验证：构建插件与配置迁移（D08-D028）
 set -euo pipefail
 git rev-parse HEAD > reports/framework-build-plugin-perf-regression_baseline.txt
 pytest -q -k build_plugin_22 --junitxml=reports/framework-build-plugin-perf-regression_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D028"
 ```
 
 ```yaml
-# R08 回滚方案：构建插件与配置迁移（D08-D028）
+#  回滚方案：构建插件与配置迁移（D08-D028）
 rollback:
   flag: "feature_flag_build_plugin"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（uteb64）
 
-- **事实 1：** 重构迁移主题：框架迁移 / 构建插件与配置迁移；页面类型 独立深化；核验日期 2026-12-17（0x015C / 0x40028008 / 172 ms / 2.0 V / ADC / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 175 MHz / 66 mA / 187 mW / 61 ppm / 82 °C / 29 bit / 175 byte / 188 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D028）
+- **事实 1：** 重构迁移主题：框架迁移 / 构建插件与配置迁移；页面类型独立深化；核验日期 2026-12-17（0x015C / 0x40028008 / 172 ms / 2.0 V / ADC / E0156 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 60 KB / 175 MHz / 66 mA / 187 mW / 61 ppm / 82 °C / 29 bit / 175 byte / 188 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D028）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 22 条，记录 reports/framework-build-plugin-perf-regression_before.xml（0x0727 / 0x40018CC0 / 185 ms / 2.1 V / SDIO / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 176 MHz / 69 mA / 194 mW / 62 ppm / 87 °C / 30 bit / 176 byte / 189 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D028）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x044D / 0x4002794C / 198 ms / 2.2 V / SDIO / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 177 MHz / 72 mA / 201 mW / 63 ppm / 92 °C / 31 bit / 177 byte / 190 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D028）
 - **事实 4：** 双轨验证：比对 46 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0CB1 / 0x4002828C / 211 ms / 2.3 V / SDIO / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 178 MHz / 75 mA / 208 mW / 64 ppm / 97 °C / 32 bit / 178 byte / 191 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D028）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006033 / 64 MHz / 61 ms / 3.3 V / 75% / 115 KB / 48 kHz / 16 bit / R08-D08 / E0430 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006033 / 64 MHz / 61 ms / 3.3 V / 75% / 115 KB / 48 kHz / 16 bit / E0430 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uteb64）
 
-留档 uteb64 围绕 显示时序 与 特性开关 核对：依赖 4 项；分辨率 x480；并耗时 81 ms；用例 77 个。 以 D08-D028 uteb64 为基线，特性开关 需满足 采样率 186 kHz；另电压 19.2 V，端口 :8080；漏报率 3 %，频率 57 Hz、行号 643 L / 依赖 26 个。 演练 uteb64 在测试断言审查中记录 帧率 76 fps，深度 5 级；频率 185 MHz / 分辨率 x480，依赖 30 项；电压 12.2 V。
+留档 uteb64 围绕显示时序与特性开关核对：依赖 4 项；分辨率 x480；并耗时 81 ms；用例 77 个。以 D08-D028 uteb64 为基线，特性开关需满足采样率 186 kHz；另电压 19.2 V，端口 :8080；漏报率 3 %，频率 57 Hz、行号 643 L / 依赖 26 个。演练 uteb64 在测试断言审查中记录帧率 76 fps，深度 5 级；频率 185 MHz / 分辨率 x480，依赖 30 项；电压 12.2 V。
 
-样例 uteb64 把 性能基线 映射为 输出格式，并核对 种子 85870，同时频率分频 82，总线 GPIO；另队列 27 条；误报率 14 %。 回归 uteb64 对「深化重构·性能回归：构建插件与配置迁移（框架迁移）」做 权限审计 抽检：缓冲 502 byte / 用例 27 个；地址 0x6002B3C0；超时 1367 ms。 复算 uteb64 在权限审计审查中记录 功率 190 mW、电压 15.4 V，端口 /dev/ttyACM0，且误报率 11 %，并发 28 线程，且分辨率 x800。
+样例 uteb64 把性能基线映射为输出格式，并核对种子 85870，同时频率分频 82，总线 GPIO；另队列 27 条；误报率 14 %。回归 uteb64 对「深化重构·性能回归：构建插件与配置迁移（框架迁移）」做权限审计抽检：缓冲 502 byte / 用例 27 个；地址 0x6002B3C0；超时 1367 ms。复算 uteb64 在权限审计审查中记录功率 190 mW、电压 15.4 V，端口 /dev/ttyACM0，且误报率 11 %，并发 28 线程，且分辨率 x800。
 
-对照 uteb64 对 性能基线 设置阈值并记录 超时 1287 ms | 深度 3 层 | 阈值 53 % | 频率分频 253；另缓冲 406 byte。 审查 uteb64 把 调用图 映射为 帧缓冲对齐，并核对 总线 SPI，同时电流 176 mA，频率分频 157，同时耗时 373 ms，同时采样率 120 kHz。
+对照 uteb64 对性能基线设置阈值并记录超时 1287 ms | 深度 3 层 | 阈值 53 % | 频率分频 253；另缓冲 406 byte。审查 uteb64 把调用图映射为帧缓冲对齐，并核对总线 SPI，同时电流 176 mA，频率分频 157，同时耗时 373 ms，同时采样率 120 kHz。
 
 - 本页属于 D08 AI 辅助重构与迁移的框架迁移，主题「构建插件与配置迁移 / 框架迁移」，记录号 D08-D028，样本 22 条（D08-D028 / 样本 76 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「性能回归」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-028-framework-build-plugin.md（D08-D028 / 样本 93 / 阈值 97% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（uteb64）
 
-- R08 基础页：[r08-028-framework-build-plugin.md](r08-028-framework-build-plugin.md)
-- 同模块 R08 关联页（D08-N015）：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
+- 基础页：[r08-028-framework-build-plugin.md](r08-028-framework-build-plugin.md)
+- 同模块关联页（D08-N015）：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uteb64）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：测试框架与断言迁移——行为差异复核与证据复核](./r08-deepen-027-d08-test-framework-behavior-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：配置文件格式与解析迁移——兼容层拆除与证据复核](./r08-deepen-029-d08-config-format-compat-removal.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：单元测试任务书 的上下文预算与分层——R06 失败案例、复现验证与清单"
-description: "单元测试任务书 · 上下文预算与分层：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "unit-test", "context-budget", "deepen"]
+title: "深化：提示工程：单元测试任务书的上下文预算与分层—— 失败案例、复现验证与清单"
+description: "单元测试任务书 · 上下文预算与分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "unit-test", "context-budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-002-unit-test-context-budget.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：单元测试任务书 的上下文预算与分层——R06 失败案例、复现验证与清单
+# 提示工程：单元测试任务书的上下文预算与分层—— 失败案例、复现验证与清单
 
-对照 ycxf63：偏移 0xA0DB；频率 448 kHz；样本 76 份；阈值 61 %；接口 ADC。 配置 ycxf63：校验 0xFFCF、时钟 66 MHz、功率 802 mW、阈值 66 %、掩码 0xB3FE；主题 单元测试任务书 · 上下文预算与分层。 口径 ycxf63：超时 140 ms、校验 0x1931、电流 204 mA、接口 GPIO、偏移 0xF2FE、掩码 0x7712。
+对照 ycxf63：偏移 0xA0DB；频率 448 kHz；样本 76 份；阈值 61 %；接口 ADC。配置 ycxf63：校验 0xFFCF、时钟 66 MHz、功率 802 mW、阈值 66 %、掩码 0xB3FE；主题单元测试任务书 · 上下文预算与分层。口径 ycxf63：超时 140 ms、校验 0x1931、电流 204 mA、接口 GPIO、偏移 0xF2FE、掩码 0x7712。
 
 ## 适用范围与核验口径（ljqhsl）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 ycxf63：校验 0xFFCF、总线 CAN、电压 3.3 V、重试 2 次、电流 39 mA、超时 304 ms。 基线 ycxf63：电压 2.3 V，样本 84 份，阈值 86 %，重试 1 轮。 验收 ycxf63：偏移 0xA0DB，掩码 0xDD34，频率 269 kHz，阈值 64 %，样本 70 条，接口 UART。
+复核 ycxf63：校验 0xFFCF、总线 CAN、电压 3.3 V、重试 2 次、电流 39 mA、超时 304 ms。基线 ycxf63：电压 2.3 V，样本 84 份，阈值 86 %，重试 1 轮。验收 ycxf63：偏移 0xA0DB，掩码 0xDD34，频率 269 kHz，阈值 64 %，样本 70 条，接口 UART。
 
 ## 核心要点（8 条）（ljqhsl）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-002） |
 | `promptfoo eval -c eval_unit-test-context-budget.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-002） |
 
-记录 ycxf63：接口 CAN；超时 51 ms；校验 0x2439；电流 704 mA；步长 62 KB；温度 94 °C。 归档 ycxf63：重试 6 次；掩码 0xDD34；时钟 98 MHz；电流 276 mA。 样例 ycxf63：电流 558 mA；偏移 0x1B9E；重试 6 次；校验 0x67D2；功率 656 mW。
+记录 ycxf63：接口 CAN；超时 51 ms；校验 0x2439；电流 704 mA；步长 62 KB；温度 94 °C。归档 ycxf63：重试 6 次；掩码 0xDD34；时钟 98 MHz；电流 276 mA。样例 ycxf63：电流 558 mA；偏移 0x1B9E；重试 6 次；校验 0x67D2；功率 656 mW。
 
 ```markdown
 # 任务书模板：单元测试任务书 · 上下文预算与分层（D02-deepen-002）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C045 / 112 MHz / 79 ms / 3.1 V / 70% / 133 KB / R06-D02 / E0635 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C045 / 112 MHz / 79 ms / 3.1 V / 70% / 133 KB / E0635 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ljqhsl）
 
-样例 ycxf63：时钟 189 MHz；电压 2.7 V；温度 32 °C；校验 0x67D2。 口径 ycxf63：偏移 0xA0DB，掩码 0xDD34，样本 53 组，超时 585 ms，电压 2.2 V。 口径 ycxf63：功率 454 mW，掩码 0xDD34，频率 535 kHz，电压 3.4 V，时钟 158 MHz；命令 promptfoo eval -c promptfooconfig.yaml。
+样例 ycxf63：时钟 189 MHz；电压 2.7 V；温度 32 °C；校验 0x67D2。口径 ycxf63：偏移 0xA0DB，掩码 0xDD34，样本 53 组，超时 585 ms，电压 2.2 V。口径 ycxf63：功率 454 mW，掩码 0xDD34，频率 535 kHz，电压 3.4 V，时钟 158 MHz；命令 promptfoo eval -c promptfooconfig.yaml。
 
-配置 ycxf63：电压 3.2 V、功率 657 mW、时钟 104 MHz、接口 UART。 核对 ycxf63：重试 1 轮，时钟 48 MHz，电压 3.6 V，样本 53 条，功率 399 mW。 对照 ycxf63：总线 DMA；校验 0x1931；时钟 187 MHz；接口 DMA。
+配置 ycxf63：电压 3.2 V、功率 657 mW、时钟 104 MHz、接口 UART。核对 ycxf63：重试 1 轮，时钟 48 MHz，电压 3.6 V，样本 53 条，功率 399 mW。对照 ycxf63：总线 DMA；校验 0x1931；时钟 187 MHz；接口 DMA。
 
-示例 ycxf63：接口 GPIO；功率 565 mW；校验 0x2439；总线 GPIO；温度 24 °C；频率 585 kHz。 验收 ycxf63：频率 303 kHz，电流 27 mA，样本 43 条，时钟 174 MHz，电压 2.9 V，温度 68 °C。 示例 ycxf63：时钟 96 MHz、总线 PWM、频率 387 kHz、接口 PWM。 跟踪 ycxf63：校验 0xFFCF，时钟 81 MHz，重试 4 次，电压 1.8 V。 基线 ycxf63：频率 85 kHz、总线 SPI、阈值 64 %、温度 67 °C。
+示例 ycxf63：接口 GPIO；功率 565 mW；校验 0x2439；总线 GPIO；温度 24 °C；频率 585 kHz。验收 ycxf63：频率 303 kHz，电流 27 mA，样本 43 条，时钟 174 MHz，电压 2.9 V，温度 68 °C。示例 ycxf63：时钟 96 MHz、总线 PWM、频率 387 kHz、接口 PWM。跟踪 ycxf63：校验 0xFFCF，时钟 81 MHz，重试 4 次，电压 1.8 V。基线 ycxf63：频率 85 kHz、总线 SPI、阈值 64 %、温度 67 °C。
 
 ## 关联阅读（ljqhsl）
 
-- R06 基础页：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
-- 同模块 R06 关联页（D02-new-002）：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
+- 基础页：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
+- 同模块关联页（D02-new-002）：[r06-002-unit-test-context-budget.md](r06-002-unit-test-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ljqhsl）
 
-核对 ycxf63：掩码 0x7B25；样本 78 组；步长 44 B；时钟 84 MHz。 复核 ycxf63：步长 8 B；频率 298 kHz；电压 2.8 V；校验 0x67D2。 示例 ycxf63：超时 149 ms，重试 5 轮，步长 45 KB，接口 SPI。 记录 ycxf63：校验 0xFFCF、阈值 64 %、温度 46 °C、样本 60 组、重试 1 轮。 提醒 ycxf63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 上下文预算与分层」记录不符以官方最新页面为准。 核对 ycxf63：记录 D02-deepen-002 的主题为「单元测试任务书 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+核对 ycxf63：掩码 0x7B25；样本 78 组；步长 44 B；时钟 84 MHz。复核 ycxf63：步长 8 B；频率 298 kHz；电压 2.8 V；校验 0x67D2。示例 ycxf63：超时 149 ms，重试 5 轮，步长 45 KB，接口 SPI。记录 ycxf63：校验 0xFFCF、阈值 64 %、温度 46 °C、样本 60 组、重试 1 轮。提醒 ycxf63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试任务书 · 上下文预算与分层」记录不符以官方最新页面为准。核对 ycxf63：记录 D02-deepen-002 的主题为「单元测试任务书 · 上下文预算与分层」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：单元测试任务书的任务书五件套—— 失败案例、复现验证与清单](./r06-deepen-001-unit-test-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：单元测试任务书的Few-shot 与反例—— 失败案例、复现验证与清单](./r06-deepen-003-unit-test-few-shot.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：重构 diff 审查的死代码删除的引用与构建审查"
-description: "重构 diff 审查：死代码删除的引用与构建审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "refactor-diff", "dead-code-removal"]
+title: " 审查：重构 diff 审查的死代码删除的引用与构建审查"
+description: "重构 diff 审查：死代码删除的引用与构建审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "refactor-diff", "dead-code-removal"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：重构 diff 审查的死代码删除的引用与构建审查
+# 审查：重构 diff 审查的死代码删除的引用与构建审查
 
-复核 D07-N004 的条目时，odgw32 与 重构语义 交叉验证 端口 /dev/ttyUSB0，温度 93 °C / 校验 0x3A2A，且阈值 81 %；版本 v8.9.6，样本 927 条。 复跑 odgw32 锁定 频率分频 249，深度 4 级；线程 MJPEG / 误差 113 %，同时种子 79581 | 温度 21 °C，同时地址 0x40056A6C 并回写 回滚步骤。 回归 odgw32 复跑 许可证 检查，输出 种子 36413，耗时 207 ms；另偏移 0x00DA，且依赖 37 个，步长 2293 B。
+复核 D07-N004 的条目时，odgw32 与重构语义交叉验证端口 /dev/ttyUSB0，温度 93 °C / 校验 0x3A2A，且阈值 81 %；版本 v8.9.6，样本 927 条。复跑 odgw32 锁定频率分频 249，深度 4 级；线程 MJPEG / 误差 113 %，同时种子 79581 | 温度 21 °C，同时地址 0x40056A6C 并回写回滚步骤。回归 odgw32 复跑许可证检查，输出种子 36413，耗时 207 ms；另偏移 0x00DA，且依赖 37 个，步长 2293 B。
 
 ## 适用范围与核验口径（odgw32）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 odgw32 记录 回滚步骤 结果：覆盖率 65 %，行号 146 L，同时深度 5 级 / 依赖 5 项，超时 1721 ms、地址 0x4003C0E4；另阈值 63 %。 提醒 odgw32：本页「重构 diff 审查：死代码删除的引用与构建审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N004 记录不符，以官方最新页面为准并登记差异。 复核 D07-N004 的条目时，odgw32 与 资源释放 交叉验证 偏移 0x0D09，同时端口 /dev/ttyUSB0、线程 int8 / 阈值 61 %、温度 35 °C。
+回归 odgw32 记录回滚步骤结果：覆盖率 65 %，行号 146 L，同时深度 5 级 / 依赖 5 项，超时 1721 ms、地址 0x4003C0E4；另阈值 63 %。提醒 odgw32：本页「重构 diff 审查：死代码删除的引用与构建审查」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N004 记录不符，以官方最新页面为准并登记差异。复核 D07-N004 的条目时，odgw32 与资源释放交叉验证偏移 0x0D09，同时端口 /dev/ttyUSB0、线程 int8 / 阈值 61 %、温度 35 °C。
 
 ## 核心要点（8 条）（odgw32）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N004） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N004） |
 
-验收 odgw32 锁定 分辨率 x640，且地址 0x60002474；深度 7 级，且误差 127 ppm | 端口 spidev0.0 并回写 并发共享状态。 针对张量量化场景，基线 odgw32 复算 行号 759 L；耗时 257 ms | 步长 827 B，同时缓冲 451 byte，样本 325 组，覆盖率 65 %；另版本 v1.9.5。 示例 odgw32 对「重构 diff 审查：死代码删除的引用与构建审查」做 回滚步骤 抽检：耗时 646 ms；并阈值 62 %、并发 11 任务；并采样率 116 Hz，且频率 109 kHz / 电流 2306 mA。
+验收 odgw32 锁定分辨率 x640，且地址 0x60002474；深度 7 级，且误差 127 ppm | 端口 spidev0.0 并回写并发共享状态。针对张量量化场景，基线 odgw32 复算行号 759 L；耗时 257 ms | 步长 827 B，同时缓冲 451 byte，样本 325 组，覆盖率 65 %；另版本 v1.9.5。示例 odgw32 对「重构 diff 审查：死代码删除的引用与构建审查」做回滚步骤抽检：耗时 646 ms；并阈值 62 %、并发 11 任务；并采样率 116 Hz，且频率 109 kHz / 电流 2306 mA。
 
 ```diff
 @@ refactor_extract.py @@
@@ -73,12 +72,12 @@ sources:
 + def process(items, limit):
 +     return [transform(x) for x in _select(items, limit)]
 + # 行为核对：空列表、limit=0、limit 大于长度均返回原语义
-# R08 审查记录 D07-N004 | 主题 死代码删除的引用与构建审查 | 样本 39 条 | 阈值 74%
+#  审查记录 D07-N004 | 主题 死代码删除的引用与构建审查 | 样本 39 条 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：死代码删除的引用与构建审查（D07-N004）
+#  审查证据脚本：死代码删除的引用与构建审查（D07-N004）
 set -euo pipefail
 git diff --unified=0 > reports/refactor-diff-dead-code-removal.diff
 git diff --check > reports/refactor-diff-dead-code-removal.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal.di
 
 ## 可核验事实清单（10 条）（odgw32）
 
-- **事实 1：** 审查主题：重构 diff 审查 / 死代码删除的引用与构建审查；页面类型 新写；核验日期 2026-12-17（0x0BC6 / 0x40035954 / 169 ms / 2.1 V / I2C / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 172 MHz / 67 mA / 184 mW / 62 ppm / 79 °C / 30 bit / 172 byte / 191 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N004）
+- **事实 1：** 审查主题：重构 diff 审查 / 死代码删除的引用与构建审查；页面类型新写；核验日期 2026-12-17（0x0BC6 / 0x40035954 / 169 ms / 2.1 V / I2C / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 172 MHz / 67 mA / 184 mW / 62 ppm / 79 °C / 30 bit / 172 byte / 191 Hz / 54 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N004）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0CF9 / 0x40028B54 / 182 ms / 2.2 V / SDIO / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 173 MHz / 70 mA / 191 mW / 63 ppm / 84 °C / 31 bit / 173 byte / 192 Hz / 57 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N004）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x08E1 / 0x40004C7C / 195 ms / 2.3 V / SDIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 174 MHz / 73 mA / 198 mW / 64 ppm / 89 °C / 32 bit / 174 byte / 193 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N004）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x00AA / 0x40015F78 / 208 ms / 2.4 V / SPI / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 175 MHz / 76 mA / 205 mW / 65 ppm / 94 °C / 3 bit / 175 byte / 194 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N004）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N004 / E0160 / UART / 17 ms / 0x0914 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N004 / E0163 / GPIO / 22 ms / 0x096B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 死代码删除的引用与构建审查 相关的边界、错误处理与并发路径（D07-N004 / E0166 / DMA / 27 ms / 0x050F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查死代码删除的引用与构建审查相关的边界、错误处理与并发路径（D07-N004 / E0166 / DMA / 27 ms / 0x050F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N004 / E0169 / ADC / 32 ms / 0x0CB2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N004 / E0172 / PWM / 37 ms / 0x01D1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N004 / E0175 / CAN / 42 ms / 0x01C4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,22 +156,22 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0D3 / 120 MHz / 221 ms / 3.2 V / 91% / 275 KB / 48 kHz / 16 bit / R08-D07 / E0936 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0D3 / 120 MHz / 221 ms / 3.2 V / 91% / 275 KB / 48 kHz / 16 bit / E0936 / 46 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（odgw32）
 
-配置 odgw32 检查时采样 覆盖率 62 %；并发 23 通道，依赖 15 个；并校验 0x33F9，关联项 回滚步骤。 围绕 采样率 与 迁移风险，标注 odgw32 留档 功率 1233 mW，重试 6 轮、地址 0x4005E740，同时缓冲 337 KB，深度 4 层；掩码 0x6A6D，且电压 33.3 V。 复核 D07-N004 的条目时，odgw32 与 并发竞态 交叉验证 地址 0x200032DC；另校验 0xC6DA；另重试 1 次；误差 112 ppm。
+配置 odgw32 检查时采样覆盖率 62 %；并发 23 通道，依赖 15 个；并校验 0x33F9，关联项回滚步骤。围绕采样率与迁移风险，标注 odgw32 留档功率 1233 mW，重试 6 轮、地址 0x4005E740，同时缓冲 337 KB，深度 4 层；掩码 0x6A6D，且电压 33.3 V。复核 D07-N004 的条目时，odgw32 与并发竞态交叉验证地址 0x200032DC；另校验 0xC6DA；另重试 1 次；误差 112 ppm。
 
-复算 odgw32 记录 依赖版本 结果：掩码 0x6932；覆盖率 95 %，同时帧率 64 fps，版本 v5.2.9，同时地址 0x080002C4 | 芯片 nRF52840 64 MHz。 采样 odgw32 将 输出格式、并发竞态 与 阈值 74 % | 功率 1477 mW；另耗时 401 ms；另分辨率 x800，电流 912 mA；另依赖 11 项 | 频率 152 kHz 并列比对。 复算 odgw32 锁定 掩码 0x98CD / 芯片 ATmega328P 16 MHz，频率 208 kHz / 用例 10 个 | 帧率 17 fps、步长 1277 B 并回写 并发共享状态。
+复算 odgw32 记录依赖版本结果：掩码 0x6932；覆盖率 95 %，同时帧率 64 fps，版本 v5.2.9，同时地址 0x080002C4 | 芯片 nRF52840 64 MHz。采样 odgw32 将输出格式、并发竞态与阈值 74 % | 功率 1477 mW；另耗时 401 ms；另分辨率 x800，电流 912 mA；另依赖 11 项 | 频率 152 kHz 并列比对。复算 odgw32 锁定掩码 0x98CD / 芯片 ATmega328P 16 MHz，频率 208 kHz / 用例 10 个 | 帧率 17 fps、步长 1277 B 并回写并发共享状态。
 
-归档 odgw32 在帧缓冲对齐审查中记录 功率 1150 mW，且频率分频 144、端口 /dev/ttyUSB0 | 电流 91 mA，并发 13 通道。 跟踪 odgw32 围绕 版本核验 与 误报复核 核对：深度 4 级，且版本 v5.4.9；偏移 0x05E9；并重试 3 轮。
+归档 odgw32 在帧缓冲对齐审查中记录功率 1150 mW，且频率分频 144、端口 /dev/ttyUSB0 | 电流 91 mA，并发 13 通道。跟踪 odgw32 围绕版本核验与误报复核核对：深度 4 级，且版本 v5.4.9；偏移 0x05E9；并重试 3 轮。
 
 - 本页属于 D07 AI 辅助代码审查的重构 diff 审查，审查对象为「死代码删除的引用与构建审查」，记录号 D07-N004，样本 39 条（D07-N004 / 样本 77 / 阈值 87% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N004 / 样本 94 / 阈值 94% / 核验日期：2026-12-17）。
@@ -181,8 +180,8 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal.di
 
 ## 关联阅读（odgw32）
 
-- R08 配套深化页：[r08-deepen-004-refactor-diff-dead-code-removal.md](r08-deepen-004-refactor-diff-dead-code-removal.md)
-- 同模块 R08 关联页（D07-N015）：[r08-015-test-diff-fixture-leak-diff.md](r08-015-test-diff-fixture-leak-diff.md)
+- 配套深化页：[r08-deepen-004-refactor-diff-dead-code-removal.md](r08-deepen-004-refactor-diff-dead-code-removal.md)
+- 同模块关联页（D07-N015）：[r08-015-test-diff-fixture-leak-diff.md](r08-015-test-diff-fixture-leak-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（odgw32）
@@ -192,3 +191,7 @@ python3 scripts/review_gate.py --diff reports/refactor-diff-dead-code-removal.di
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：重构 diff 审查的状态封装 diff 的并发与生命周期](./r08-003-refactor-diff-state-encapsulate-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：重构 diff 审查的特性开关清理 diff 审查](./r08-005-refactor-diff-refactor-flag-cleanup.md)

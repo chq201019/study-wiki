@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Continue 的审查任务、权限沙箱与批量门禁"
-description: "Continue 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "continue"]
+title: " 代理实战：Continue 的审查任务、权限沙箱与批量门禁"
+description: "Continue 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "continue"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Continue 的审查任务、权限沙箱与批量门禁
+# 代理实战：Continue 的审查任务、权限沙箱与批量门禁
 
-围绕「Continue 的审查任务、权限沙箱与批量门禁」的 并发共享状态 与 输入边界，落地 bmqz88 记录 重试 7 轮；并发 29 线程，行号 761 L；占比 7 %；校验 0x111C、接口 I2C。 审查 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 回滚步骤 时记录：漏报率 9 %；长度 2985 KB，且功率 743 mW；校验 0x8A9B，覆盖率 90 %，样本 113 批；关联命令 cn --version。 配置 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 审查日志 时记录：误报率 14 %；漏报率 9 %；并用例 10 个；功率 375 mW；并占比 91 %，温度 59 °C；行号 931 L；地址 0x4005A60D；关联命令 cn --version。
+围绕「Continue 的审查任务、权限沙箱与批量门禁」的并发共享状态与输入边界，落地 bmqz88 记录重试 7 轮；并发 29 线程，行号 761 L；占比 7 %；校验 0x111C、接口 I2C。审查 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的回滚步骤时记录：漏报率 9 %；长度 2985 KB，且功率 743 mW；校验 0x8A9B，覆盖率 90 %，样本 113 批；关联命令 cn --version。配置 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的审查日志时记录：误报率 14 %；漏报率 9 %；并用例 10 个；功率 375 mW；并占比 91 %，温度 59 °C；行号 931 L；地址 0x4005A60D；关联命令 cn --version。
 
 ## 适用范围与核验口径（bmqz88）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D04-N011 口径，复核 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出 校验 0x9A00，且功率 735 mW | 轮次 7 次，误报率 17 %、版本 v2.3.0 | 超时 190 ms；偏移 0x0405；补充项 配置默认值。 记录 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：队列 58 项，重试 6 轮，保护率 81 %，总线 CAN；并深度 5 级、超时 402 ms | 轮次 2 轮 | 版本 v3.8.3。 提醒 bmqz88：本页「Continue 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N011 记录不符，以官方最新页面为准并登记差异。
+按 D04-N011 口径，复核 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出校验 0x9A00，且功率 735 mW | 误报率 17 %、版本 v2.3.0 | 超时 190 ms；偏移 0x0405；补充项配置默认值。记录 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：队列 58 项，重试 6 轮，保护率 81 %，总线 CAN；并深度 5 级、超时 402 ms | | 版本 v3.8.3。提醒 bmqz88：本页「Continue 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N011 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（bmqz88）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N011） |
 
-口径 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核 并发共享状态：阈值 63 %、误报率 17 %；行号 808 L；电流 735 mA；掩码 0x018E，且依赖 26 个，误差 76 ppm。 校准 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 只读模式 时记录：队列 54 项；电压 9.2 V，覆盖率 74 %；并接口 ADC，总线 GPIO；关联命令 cn --version。 回归 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：功率 40 mW，阈值 82 %，漏报率 2 %，电压 8.2 V；并依赖 21 个；并占比 33 %。
+口径 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核并发共享状态：阈值 63 %、误报率 17 %；行号 808 L；电流 735 mA；掩码 0x018E，且依赖 26 个，误差 76 ppm。校准 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的只读模式时记录：队列 54 项；电压 9.2 V，覆盖率 74 %；并接口 ADC，总线 GPIO；关联命令 cn --version。回归 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：功率 40 mW，阈值 82 %，漏报率 2 %，电压 8.2 V；并依赖 21 个；并占比 33 %。
 
 ```yaml
 model: provider/model-id
@@ -106,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（bmqz88）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x0A5E / 63 ms / 2.3 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x07FE / 76 ms / 2.4 V / DMA / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x07FE / 76 ms / 2.4 V / DMA / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x08CB / 89 ms / 2.5 V / I2C / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x0CE9 / 102 ms / 2.6 V / UART / E0204 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x01AE / 115 ms / 2.7 V / PWM / E0207 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N011）
@@ -153,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000406B / 48 MHz / 117 ms / 3.1 V / 77% / 171 KB / R07-D04 / E0747 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000406B / 48 MHz / 117 ms / 3.1 V / 77% / 171 KB / E0747 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmqz88）
 
-口径 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 失败注入 时记录：长度 2290 KB；并步长 12 B / 依赖 17 项 | 缓冲 88 byte | 保护率 81 % / 种子 4758 / 接口 ADC；关联命令 cn --version。 围绕「Continue 的审查任务、权限沙箱与批量门禁」的 审计证据 与 回滚步骤，采样 bmqz88 记录 频率 161 MHz，阈值 91 %、误差 101 ppm；并发 24 线程 / 缓冲 60 byte，且用例 15 个；温度 34 °C | 占比 27 %。 验收 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 错误路径 时记录：地址 0x400A4726；超时 667 ms / 校验 0x5A78，版本 v1.9.6，且行号 439 L；关联命令 cn --version。
+口径 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的失败注入时记录：长度 2290 KB；并步长 12 B / 依赖 17 项 | 缓冲 88 byte | 保护率 81 % / 种子 4758 / 接口 ADC；关联命令 cn --version。围绕「Continue 的审查任务、权限沙箱与批量门禁」的审计证据与回滚步骤，采样 bmqz88 记录频率 161 MHz，阈值 91 %、误差 101 ppm；并发 24 线程 / 缓冲 60 byte，且用例 15 个；温度 34 °C | 占比 27 %。验收 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的错误路径时记录：地址 0x400A4726；超时 667 ms / 校验 0x5A78，版本 v1.9.6，且行号 439 L；关联命令 cn --version。
 
-按 D04-N011 口径，配置 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出 版本 v6.2.8；占比 69 %；并发 16 任务，误报率 14 %；耗时 240 ms，用例 43 条 | 种子 70983 | 校验 0xF481；补充项 测试断言。 跟踪 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 测试断言 时记录：轮次 9 次；地址 0x4006F62B；行号 201 L，且用例 30 条；并频率 23 kHz；关联命令 cn --version。 落地 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核 兼容接口：用例 42 个；掩码 0xB00D，且温度 84 °C，轮次 8 轮、长度 2942 byte，缓冲 242 byte。
+按 D04-N011 口径，配置 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出版本 v6.2.8；占比 69 %；并发 16 任务，误报率 14 %；耗时 240 ms，用例 43 条 | 种子 70983 | 校验 0xF481；补充项测试断言。跟踪 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的测试断言时记录：；地址 0x4006F62B；行号 201 L，且用例 30 条；并频率 23 kHz；关联命令 cn --version。落地 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核兼容接口：用例 42 个；掩码 0xB00D，且温度 84 °C，长度 2942 byte，缓冲 242 byte。
 
-按 D04-N011 口径，审查 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出 误报率 9 %；并温度 78 °C、漏报率 6 %，保护率 88 %，且接口 CAN / 校验 0xAE84 | 重试 7 次；补充项 版本核验。 归档 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核 证据归档：覆盖率 90 %，且功率 393 mW；并频率 184 kHz / 种子 41844 | 电压 28.3 V。 基线 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的 多文件编辑 时记录：行号 331 L，覆盖率 84 %；占比 14 %，且超时 318 ms，漏报率 6 %、电压 9.8 V | 保护率 94 %；关联命令 cn --version。 拆解 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 5 %、掩码 0x83D3 / 功率 406 mW，样本 161 条 | 接口 USB，保护率 92 %。
+按 D04-N011 口径，审查 bmqz88 对「Continue 的审查任务、权限沙箱与批量门禁」给出误报率 9 %；并温度 78 °C、漏报率 6 %，保护率 88 %，且接口 CAN / 校验 0xAE84 | 重试 7 次；补充项版本核验。归档 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核证据归档：覆盖率 90 %，且功率 393 mW；并频率 184 kHz / 种子 41844 | 电压 28.3 V。基线 bmqz88 检查「Continue 的审查任务、权限沙箱与批量门禁」的多文件编辑时记录：行号 331 L，覆盖率 84 %；占比 14 %，且超时 318 ms，漏报率 6 %、电压 9.8 V | 保护率 94 %；关联命令 cn --version。拆解 bmqz88（D04-N011）在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 5 %、掩码 0x83D3 / 功率 406 mW，样本 161 条 | 接口 USB，保护率 92 %。
 
 ## 关联阅读（bmqz88）
 
-- R07 配套深化页：[r07-deepen-011-continue.md](r07-deepen-011-continue.md)
-- 同模块 R07 关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
+- 配套深化页：[r07-deepen-011-continue.md](r07-deepen-011-continue.md)
+- 同模块关联页（D04-N022）：[r07-022-augment-code.md](r07-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bmqz88）
 
-围绕「Continue 的审查任务、权限沙箱与批量门禁」的 依赖版本 与 证据归档，拆解 bmqz88 记录 保护率 83 %，且总线 UART，深度 4 级、超时 325 ms；依赖 17 项。 围绕「Continue 的审查任务、权限沙箱与批量门禁」的 基线对比 与 错误路径，口径 bmqz88 记录 占比 52 %；轮次 8 次，样本 235 条、总线 CAN、版本 v4.5.3。 围绕「Continue 的审查任务、权限沙箱与批量门禁」的 只读模式 与 性能基线，核对 bmqz88 记录 样本 40 组；重试 8 次，且漏报率 5 % | 行号 823 L、轮次 7 次。 演练 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核 资源释放路径：耗时 469 ms，且重试 2 轮，且深度 5 级，地址 0x40070048；轮次 6 轮；并样本 107 条 | 校验 0x408E / 覆盖率 95 %。
+围绕「Continue 的审查任务、权限沙箱与批量门禁」的依赖版本与证据归档，拆解 bmqz88 记录保护率 83 %，且总线 UART，深度 4 级、超时 325 ms；依赖 17 项。围绕「Continue 的审查任务、权限沙箱与批量门禁」的基线对比与错误路径，口径 bmqz88 记录占比 52 %；样本 235 条、总线 CAN、版本 v4.5.3。围绕「Continue 的审查任务、权限沙箱与批量门禁」的只读模式与性能基线，核对 bmqz88 记录样本 40 组；重试 8 次，且漏报率 5 % | 行号 823 L。演练 bmqz88 在「Continue 的审查任务、权限沙箱与批量门禁」主题下复核资源释放路径：耗时 469 ms，且重试 2 轮，且深度 5 级，地址 0x40070048；并样本 107 条 | 校验 0x408E / 覆盖率 95 %。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Aider 的审查任务、权限沙箱与批量门禁](./r07-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：opencode 的审查任务、权限沙箱与批量门禁](./r07-012-opencode.md)

@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：CLI 退出码 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：CLI 退出码：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "cli"]
+title: "规格驱动测试设计：CLI 退出码的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：CLI 退出码：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "cli"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：CLI 退出码 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：CLI 退出码的从需求条目到可执行断言与追踪矩阵
 
-复核 zjqq51：偏移 0xF038；总线 SPI；功率 569 mW；超时 121 ms；频率 41 kHz。 示例 zjqq51：温度 78 °C；超时 325 ms；电流 221 mA；阈值 56 %；主题 规格驱动测试设计：CLI 退出码。 跟踪 zjqq51：电流 170 mA，样本 76 条，频率 261 kHz，电压 3.6 V。
+复核 zjqq51：偏移 0xF038；总线 SPI；功率 569 mW；超时 121 ms；频率 41 kHz。示例 zjqq51：温度 78 °C；超时 325 ms；电流 221 mA；阈值 56 %；主题规格驱动测试设计：CLI 退出码。跟踪 zjqq51：电流 170 mA，样本 76 条，频率 261 kHz，电压 3.6 V。
 
 ## 适用范围与核验口径（qfkxug）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 zjqq51：掩码 0x4910；频率 447 kHz；阈值 83 %；总线 UART。 复核 zjqq51：超时 311 ms，电压 2.8 V，电流 279 mA，步长 60 B，时钟 216 MHz，样本 93 组。 样例 zjqq51：温度 53 °C；功率 755 mW；重试 3 次；时钟 164 MHz。
+验收 zjqq51：掩码 0x4910；频率 447 kHz；阈值 83 %；总线 UART。复核 zjqq51：超时 311 ms，电压 2.8 V，电流 279 mA，步长 60 B，时钟 216 MHz，样本 93 组。样例 zjqq51：温度 53 °C；功率 755 mW；重试 3 次；时钟 164 MHz。
 
 ## 核心要点（8 条）（qfkxug）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k cli_exit_codes` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-026） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-026） |
 
-基线 zjqq51：接口 SPI；步长 44 KB；总线 DMA；偏移 0x2632；电压 2.1 V；温度 42 °C。 跟踪 zjqq51：时钟 204 MHz；校验 0x80E0；超时 541 ms；接口 PWM。 核对 zjqq51：电压 1.9 V；阈值 78 %；频率 581 kHz；偏移 0x2632。
+基线 zjqq51：接口 SPI；步长 44 KB；总线 DMA；偏移 0x2632；电压 2.1 V；温度 42 °C。跟踪 zjqq51：时钟 204 MHz；校验 0x80E0；超时 541 ms；接口 PWM。核对 zjqq51：电压 1.9 V；阈值 78 %；频率 581 kHz；偏移 0x2632。
 
 ```gherkin
 # features/spec-cli-exit-codes.feature（CLI 退出码）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（qfkxug）
 
-- **事实 1：** 记录 D06-new-026：CLI 退出码 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0344 / 90 ms / 3.5 V / CAN / E0189 / 核验日期：2026-12-17）（D06-new-026）
+- **事实 1：** 记录 D06-new-026：CLI 退出码使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0344 / 90 ms / 3.5 V / CAN / E0189 / 核验日期：2026-12-17）（D06-new-026）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「CLI 退出码」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0424 / 103 ms / 1.8 V / I2C / E0192 / 核验日期：2026-12-17）（D06-new-026）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0C1F / 116 ms / 1.9 V / PWM / E0195 / 核验日期：2026-12-17）（D06-new-026）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0086 / 129 ms / 2.0 V / DMA / E0198 / 核验日期：2026-12-17）（D06-new-026）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0E2 / 104 MHz / 236 ms / 3.4 V / 86% / 290 KB / R06-D06 / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0E2 / 104 MHz / 236 ms / 3.4 V / 86% / 290 KB / E0441 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qfkxug）
 
-样例 zjqq51：校验 0x0A5E、步长 2 B、总线 ADC、重试 7 次。 记录 zjqq51：掩码 0x4910，重试 3 轮，校验 0x166A，样本 47 组。 记录 zjqq51：总线 I2C；频率 545 kHz；电流 676 mA；接口 SPI；样本 103 份；时钟 193 MHz；命令 npx @cucumber/cucumber --dry-run。
+样例 zjqq51：校验 0x0A5E、步长 2 B、总线 ADC、重试 7 次。记录 zjqq51：掩码 0x4910，重试 3 轮，校验 0x166A，样本 47 组。记录 zjqq51：总线 I2C；频率 545 kHz；电流 676 mA；接口 SPI；样本 103 份；时钟 193 MHz；命令 npx @cucumber/cucumber --dry-run。
 
-跟踪 zjqq51：超时 130 ms，电压 1.8 V，偏移 0xBDBD，掩码 0x22D3。 验收 zjqq51：偏移 0xF038；时钟 127 MHz；总线 DMA；电流 692 mA；校验 0x8AE5；功率 502 mW。 样例 zjqq51：温度 28 °C，阈值 82 %，校验 0x166A，偏移 0x2632，时钟 187 MHz。
+跟踪 zjqq51：超时 130 ms，电压 1.8 V，偏移 0xBDBD，掩码 0x22D3。验收 zjqq51：偏移 0xF038；时钟 127 MHz；总线 DMA；电流 692 mA；校验 0x8AE5；功率 502 mW。样例 zjqq51：温度 28 °C，阈值 82 %，校验 0x166A，偏移 0x2632，时钟 187 MHz。
 
-核对 zjqq51：超时 345 ms，电压 2.4 V，时钟 155 MHz，功率 640 mW。 验收 zjqq51：电流 830 mA、频率 739 kHz、功率 722 mW、阈值 67 %。 口径 zjqq51：接口 SPI、样本 113 条、步长 31 B、阈值 90 %、掩码 0x8606。 归档 zjqq51：电流 851 mA、步长 18 B、样本 105 条、校验 0x4D74。 对照 zjqq51：重试 4 轮；频率 690 kHz；总线 PWM；偏移 0x2632。
+核对 zjqq51：超时 345 ms，电压 2.4 V，时钟 155 MHz，功率 640 mW。验收 zjqq51：电流 830 mA、频率 739 kHz、功率 722 mW、阈值 67 %。口径 zjqq51：接口 SPI、样本 113 条、步长 31 B、阈值 90 %、掩码 0x8606。归档 zjqq51：电流 851 mA、步长 18 B、样本 105 条、校验 0x4D74。对照 zjqq51：重试 4 轮；频率 690 kHz；总线 PWM；偏移 0x2632。
 
 ## 关联阅读（qfkxug）
 
-- R06 配套深化页：[r06-deepen-026-d06-spec-cli-exit-codes.md](r06-deepen-026-d06-spec-cli-exit-codes.md)
-- 同模块 R06 关联页（D06-new-066）：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
+- 配套深化页：[r06-deepen-026-d06-spec-cli-exit-codes.md](r06-deepen-026-d06-spec-cli-exit-codes.md)
+- 同模块关联页（D06-new-066）：[r06-066-d06-mutation-condition-remove.md](r06-066-d06-mutation-condition-remove.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 tkw02：样本 14 条，阈值 62%，超时 249 ms，校验 0x0AFB，DMA 总线 28 MHz，主题 规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。 记录 tkw02：样本 58 条，阈值 75%，超时 306 ms，校验 0x0F9C，ADC 总线 163 MHz，主题 规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。 记录 tkw02：样本 84 条，阈值 92%，超时 450 ms，校验 0x0C8C，SPI 总线 211 MHz，主题 规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。 记录 tkw02：样本 83 条，阈值 93%，超时 277 ms，校验 0x030E，UART 总线 90 MHz，主题 规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。
+记录 tkw02：样本 14 条，阈值 62%，超时 249 ms，校验 0x0AFB，DMA 总线 28 MHz，主题规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。记录 tkw02：样本 58 条，阈值 75%，超时 306 ms，校验 0x0F9C，ADC 总线 163 MHz，主题规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。记录 tkw02：样本 84 条，阈值 92%，超时 450 ms，校验 0x0C8C，SPI 总线 211 MHz，主题规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。记录 tkw02：样本 83 条，阈值 93%，超时 277 ms，校验 0x030E，UART 总线 90 MHz，主题规格驱动测试设计：CLI 退出码，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（qfkxug）
 
-核对 zjqq51：电压 2.8 V；掩码 0x41DB；电流 535 mA；功率 678 mW。 记录 zjqq51：总线 ADC；时钟 81 MHz；偏移 0xBDBD；电压 3.6 V；频率 749 kHz。 示例 zjqq51：电压 1.9 V，功率 585 mW，步长 64 KB，温度 57 °C。 复核 zjqq51：电压 1.9 V、步长 3 KB、校验 0x166A、温度 76 °C、频率 286 kHz、超时 312 ms。 提醒 zjqq51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：CLI 退出码」记录不符以官方最新页面为准。 核对 zjqq51：记录 D06-new-026 的主题为「规格驱动测试设计：CLI 退出码」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+核对 zjqq51：电压 2.8 V；掩码 0x41DB；电流 535 mA；功率 678 mW。记录 zjqq51：总线 ADC；时钟 81 MHz；偏移 0xBDBD；电压 3.6 V；频率 749 kHz。示例 zjqq51：电压 1.9 V，功率 585 mW，步长 64 KB，温度 57 °C。复核 zjqq51：电压 1.9 V、步长 3 KB、校验 0x166A、温度 76 °C、频率 286 kHz、超时 312 ms。提醒 zjqq51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：CLI 退出码」记录不符以官方最新页面为准。核对 zjqq51：记录 D06-new-026 的主题为「规格驱动测试设计：CLI 退出码」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：协议状态机的从需求条目到可执行断言与追踪矩阵](./r06-025-d06-spec-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：错误码分类的从需求条目到可执行断言与追踪矩阵](./r06-027-d06-spec-error-taxonomy.md)

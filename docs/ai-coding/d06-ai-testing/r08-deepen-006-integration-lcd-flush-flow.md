@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：LCD 刷新窗口链路——交接演练与验收证据"
-description: "深化·交接演练：LCD 刷新窗口链路 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "integration", "lcd-flush-flow", "deepen"]
+title: "深化·AI 辅助测试：LCD 刷新窗口链路——交接演练与验收证据"
+description: "深化·交接演练：LCD 刷新窗口链路的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "lcd-flush-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-006-integration-lcd-flush-flow.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q -k lcd_flush_flow"
@@ -19,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：LCD 刷新窗口链路——交接演练与验收证据
+# 深化·AI 辅助测试：LCD 刷新窗口链路——交接演练与验收证据
 
-针对性能基线场景，对照 ovik74 复算 采样率 175 kHz；另掩码 0x0840；并功率 1639 mW；温度 89 °C；并漏报率 4 %。 针对配置默认值场景，抽查 ovik74 复算 校验 0x9121 / 行号 729 L、超时 551 ms | 耗时 488 ms，同时样本 948 份；功率 925 mW / 误差 87 %。 针对配置默认值场景，抽检 ovik74 复算 阈值 48 %；并帧率 94 fps，覆盖率 76 %、分辨率 x800；芯片 nRF52840 64 MHz；地址 0x60027C80；并频率分频 230。
+针对性能基线场景，对照 ovik74 复算采样率 175 kHz；另掩码 0x0840；并功率 1639 mW；温度 89 °C；并漏报率 4 %。针对配置默认值场景，抽查 ovik74 复算校验 0x9121 / 行号 729 L、超时 551 ms | 耗时 488 ms，同时样本 948 份；功率 925 mW / 误差 87 %。针对配置默认值场景，抽检 ovik74 复算阈值 48 %；并帧率 94 fps，覆盖率 76 %、分辨率 x800；芯片 nRF52840 64 MHz；地址 0x60027C80；并频率分频 230。
 
 ## 适用范围与核验口径（ovik74）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 ovik74 复跑 断言强度 检查，输出 端口 :8080 | 行号 343 L；并分辨率 x800；另步长 1589 byte，总线 PDM。 针对显示时序场景，对照 ovik74 复算 频率 26 MHz / 总线 CSI，且帧率 74 fps；另深度 12 层。 核对 D06-D006 ovik74 的 权限范围 结论：阈值 75 % | 采样率 43 kHz，且超时 1651 ms；地址 0x4001D7D8；帧率 61 fps。
+归档 ovik74 复跑断言强度检查，输出端口 :8080 | 行号 343 L；并分辨率 x800；另步长 1589 byte，总线 PDM。针对显示时序场景，对照 ovik74 复算频率 26 MHz / 总线 CSI，且帧率 74 fps；另深度 12 层。核对 D06-D006 ovik74 的权限范围结论：阈值 75 % | 采样率 43 kHz，且超时 1651 ms；地址 0x4001D7D8；帧率 61 fps。
 
 ## 核心要点（8 条）（ovik74）
 
 1. 【LCD 刷新窗口链路】框架与命令：pytest + requests / Playwright / k6；主验证命令 `pytest -q -k lcd_flush_flow`，核验日期 2026-12-17（I2S / 71 ms / 0x09C1 / E0161 / 核验日期：2026-12-17）（D06-D006）
 2. 测试目标：LCD 刷新窗口链路；断言口径为「integration；针对「LCD 刷新窗口链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（DMA / 78 ms / 0x03A8 / E0166 / 核验日期：2026-12-17）（D06-D006）
-3. 失败案例：交接演练：LCD 刷新窗口链路 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 85 ms / 0x030F / E0171 / 核验日期：2026-12-17）（D06-D006）
+3. 失败案例：交接演练：LCD 刷新窗口链路审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（ADC / 85 ms / 0x030F / E0171 / 核验日期：2026-12-17）（D06-D006）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 6 个用例（GPIO / 92 ms / 0x09CC / E0176 / 核验日期：2026-12-17）（D06-D006）
 5. 确定性：固定随机种子 1040、清理临时目录、禁用外网，重复运行 20 次结果一致（GPIO / 99 ms / 0x04F4 / E0181 / 核验日期：2026-12-17）（D06-D006）
 6. 覆盖率与有效性：变更行覆盖率不低于 74%，变异杀死率不低于 72%（PWM / 106 ms / 0x0245 / E0186 / 核验日期：2026-12-17）（D06-D006）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D006） |
 | `pytest -q -k lcd_flush_flow --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D006） |
 
-提醒 ovik74：本页「深化·交接演练：LCD 刷新窗口链路 的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D006 记录不符，以官方最新页面为准并登记差异。 复跑 ovik74 围绕 显示时序 与 变更行覆盖率 核对：线程 float32，误差 82 ppm、依赖 1 个，偏移 0x06B2；另并发 28 任务；地址 0x2002DC4C；步长 3633 B。 口径 ovik74 锁定 帧率 86 fps，同时误差 102 ppm；并队列 21 条，且样本 550 帧，同时重试 2 次 并回写 显示时序。
+提醒 ovik74：本页「深化·交接演练：LCD 刷新窗口链路的测试审查与失败修复」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-D006 记录不符，以官方最新页面为准并登记差异。复跑 ovik74 围绕显示时序与变更行覆盖率核对：线程 float32，误差 82 ppm、依赖 1 个，偏移 0x06B2；另并发 28 任务；地址 0x2002DC4C；步长 3633 B。口径 ovik74 锁定帧率 86 fps，同时误差 102 ppm；并队列 21 条，且样本 550 帧，同时重试 2 次并回写显示时序。
 
 ```python
 # LCD 刷新窗口链路 集成测试（D06-D006，pytest + requests）
@@ -75,7 +73,7 @@ def test_lcd_flush_flow_40_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-D006）
+#  集成与报告归档（D06-D006）
 set -euo pipefail
 pytest -q -m integration -k lcd_flush_flow --junitxml=reports/integration-lcd-flush-flow-handoff.xml
 npx playwright test tests/lcd-flush-flow.spec.ts --reporter=list || true
@@ -96,9 +94,9 @@ k6 run --vus 5 --duration 10s tests/lcd-flush-flow_load.js
 
 ## 可核验事实清单（10 条）（ovik74）
 
-- **事实 1：** 记录 D06-D006：LCD 刷新窗口链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k lcd_flush_flow`（0x08CE / 0x40021984 / 26 ms / 2.5 V / PWM / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 69 MHz / 71 mA / 281 mW / 66 ppm / 81 °C / 4 bit / 269 byte / 203 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
+- **事实 1：** 记录 D06-D006：LCD 刷新窗口链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k lcd_flush_flow`（0x08CE / 0x40021984 / 26 ms / 2.5 V / PWM / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 69 MHz / 71 mA / 281 mW / 66 ppm / 81 °C / 4 bit / 269 byte / 203 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
 - **事实 2：** 测试断言：integration；针对「LCD 刷新窗口链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0FD3 / 0x40005034 / 39 ms / 2.6 V / PWM / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 70 MHz / 74 mA / 288 mW / 67 ppm / 86 °C / 5 bit / 270 byte / 204 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
-- **事实 3：** 失败模式：交接演练：LCD 刷新窗口链路 审查发现断言过弱、边界遗漏或夹具残留（0x0112 / 0x4001D83C / 52 ms / 2.7 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 71 MHz / 77 mA / 295 mW / 68 ppm / 91 °C / 6 bit / 271 byte / 205 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
+- **事实 3：** 失败模式：交接演练：LCD 刷新窗口链路审查发现断言过弱、边界遗漏或夹具残留（0x0112 / 0x4001D83C / 52 ms / 2.7 V / CAN / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 71 MHz / 77 mA / 295 mW / 68 ppm / 91 °C / 6 bit / 271 byte / 205 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0D16 / 0x40020D00 / 65 ms / 2.8 V / I2S / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 72 MHz / 80 mA / 302 mW / 69 ppm / 96 °C / 7 bit / 272 byte / 206 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
 - **事实 5：** 随机种子固定为 1040，重复运行 20 次目标 0 次抖动（0x0E34 / 0x40036A04 / 78 ms / 2.9 V / GPIO / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 5 KB / 73 MHz / 83 mA / 309 mW / 70 ppm / 101 °C / 8 bit / 273 byte / 207 Hz / 48 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
 - **事实 6：** 变更行覆盖率目标 0.74，变异杀死率目标 0.72（0x0AF7 / 0x40021CC4 / 91 ms / 3.0 V / I2S / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 6 KB / 74 MHz / 86 mA / 316 mW / 71 ppm / 11 °C / 9 bit / 274 byte / 208 Hz / 51 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D006）
@@ -144,32 +142,32 @@ k6 run --vus 5 --duration 10s tests/lcd-flush-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001059 / 24 MHz / 99 ms / 3.2 V / 65% / 153 KB / 48 kHz / 16 bit / R08-D06 / E01050 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001059 / 24 MHz / 99 ms / 3.2 V / 65% / 153 KB / 48 kHz / 16 bit / E01050 / 104 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ovik74）
 
-登记 ovik74 锁定 漏报率 5 % / 版本 v7.7.9；并芯片 nRF52840 64 MHz；地址 0x1FFF96FC；并发 27 线程，同时误报率 5 % 并回写 并发共享状态。 留档 ovik74 复跑 媒体夹具 检查，输出 端口 :3000，行号 930 L；并发 22 任务，且种子 78481，且重试 8 次。 围绕 权限审计 与 断言强度，口径 ovik74 留档 误差 108 ppm、校验 0x13E7；并阈值 97 %，电流 1145 mA。
+登记 ovik74 锁定漏报率 5 % / 版本 v7.7.9；并芯片 nRF52840 64 MHz；地址 0x1FFF96FC；并发 27 线程，同时误报率 5 % 并回写并发共享状态。留档 ovik74 复跑媒体夹具检查，输出端口 :3000，行号 930 L；并发 22 任务，且种子 78481，且重试 8 次。围绕权限审计与断言强度，口径 ovik74 留档误差 108 ppm、校验 0x13E7；并阈值 97 %，电流 1145 mA。
 
-复核 D06-D006 的条目时，ovik74 与 flaky 隔离 交叉验证 阈值 42 %；功率 631 mW | 误差 24 ppm，同时端口 :8080、行号 683 L。 复跑 ovik74 围绕 权限范围 与 变更行覆盖率 核对：步长 2464 KB，且种子 13782；线程 PCM，阈值 42 %；耗时 663 ms。 校准 ovik74 记录 显示时序 结果：校验 0x0A9D | 端口 :3000；分辨率 x800；总线 I2S、重试 7 轮，地址 0x2001E390 | 步长 969 byte。
+复核 D06-D006 的条目时，ovik74 与 flaky 隔离交叉验证阈值 42 %；功率 631 mW | 误差 24 ppm，同时端口 :8080、行号 683 L。复跑 ovik74 围绕权限范围与变更行覆盖率核对：步长 2464 KB，且种子 13782；线程 PCM，阈值 42 %；耗时 663 ms。校准 ovik74 记录显示时序结果：校验 0x0A9D | 端口 :3000；分辨率 x800；总线 I2S、重试 7 轮，地址 0x2001E390 | 步长 969 byte。
 
-演练 ovik74 围绕 并发共享状态 与 属性不变量 核对：误差 112 ppm，种子 34996；并频率分频 137、端口 spidev0.0，分辨率 x240 | 线程 MJPEG，同时频率 167 kHz。 以 D06-D006 ovik74 为基线，夹具清理 需满足 电流 936 mA / 并发 21 任务；并用例 79 条、种子 33109，行号 279 L。
+演练 ovik74 围绕并发共享状态与属性不变量核对：误差 112 ppm，种子 34996；并频率分频 137、端口 spidev0.0，分辨率 x240 | 线程 MJPEG，同时频率 167 kHz。以 D06-D006 ovik74 为基线，夹具清理需满足电流 936 mA / 并发 21 任务；并用例 79 条、种子 33109，行号 279 L。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「LCD 刷新窗口链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k lcd_flush_flow`，样本 40 条（D06-D006 / 样本 81 / 阈值 96% / 核验日期：2026-12-17）。
-- 失败案例为「交接演练：LCD 刷新窗口链路 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-lcd-flush-flow-handoff.xml` 重跑并检查 JUnit 报告（D06-D006 / 样本 98 / 阈值 59% / 核验日期：2026-12-17）。
+- 失败案例为「交接演练：LCD 刷新窗口链路审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-lcd-flush-flow-handoff.xml` 重跑并检查 JUnit 报告（D06-D006 / 样本 98 / 阈值 59% / 核验日期：2026-12-17）。
 - 关键阈值：样本 40 条、变更行覆盖 0.74、变异杀死 0.72、种子 1040（D06-D006 / 样本 115 / 阈值 66% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D006 / 样本 132 / 阈值 73% / 核验日期：2026-12-17）。
 
 ## 关联阅读（ovik74）
 
-- R08 基础页：[r08-006-integration-lcd-flush-flow.md](r08-006-integration-lcd-flush-flow.md)
-- 同模块 R08 关联页（D06-N006）：[r08-006-integration-lcd-flush-flow.md](r08-006-integration-lcd-flush-flow.md)
+- 基础页：[r08-006-integration-lcd-flush-flow.md](r08-006-integration-lcd-flush-flow.md)
+- 同模块关联页（D06-N006）：[r08-006-integration-lcd-flush-flow.md](r08-006-integration-lcd-flush-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ovik74）
@@ -179,3 +177,7 @@ k6 run --vus 5 --duration 10s tests/lcd-flush-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：帧缓冲 stride 偏移——指标对比与验收证据](./r08-deepen-005-unit-framebuffer-offset.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：音频回环链路——能力边界与验收证据](./r08-deepen-007-integration-audio-loopback-flow.md)

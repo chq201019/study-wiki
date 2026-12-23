@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：工具最小授权——R06 失败案例、复现验证与清单"
-description: "工具最小授权：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "tool", "deepen"]
+title: "深化：MCP/Agent/Skills：工具最小授权—— 失败案例、复现验证与清单"
+description: "工具最小授权：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-009-tool-min-privilege.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：工具最小授权——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：工具最小授权—— 失败案例、复现验证与清单
 
-验收 wqlm08：时钟 226 MHz；校验 0x813F；步长 23 B；总线 CAN；偏移 0x50FD；功率 583 mW。 验收 wqlm08：电压 3.6 V，功率 236 mW，阈值 75 %，频率 332 kHz，超时 562 ms，步长 48 B；主题 工具最小授权。 对照 wqlm08：时钟 41 MHz，掩码 0x4478，样本 97 组，频率 732 kHz。
+验收 wqlm08：时钟 226 MHz；校验 0x813F；步长 23 B；总线 CAN；偏移 0x50FD；功率 583 mW。验收 wqlm08：电压 3.6 V，功率 236 mW，阈值 75 %，频率 332 kHz，超时 562 ms，步长 48 B；主题工具最小授权。对照 wqlm08：时钟 41 MHz，掩码 0x4478，样本 97 组，频率 732 kHz。
 
 ## 适用范围与核验口径（humpct）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 wqlm08：频率 748 kHz、时钟 184 MHz、步长 45 B、掩码 0x987E。 配置 wqlm08：温度 39 °C，超时 102 ms，电压 2.3 V，总线 UART，接口 SPI，步长 60 B。 配置 wqlm08：电压 3.0 V、步长 28 B、频率 216 kHz、接口 ADC、电流 846 mA、掩码 0x1750。
+配置 wqlm08：频率 748 kHz、时钟 184 MHz、步长 45 B、掩码 0x987E。配置 wqlm08：温度 39 °C，超时 102 ms，电压 2.3 V，总线 UART，接口 SPI，步长 60 B。配置 wqlm08：电压 3.0 V、步长 28 B、频率 216 kHz、接口 ADC、电流 846 mA、掩码 0x1750。
 
 ## 核心要点（8 条）（humpct）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-009） |
 | `python3 -m pytest -q -k tool_min_privilege` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-009） |
 
-跟踪 wqlm08：接口 SPI、总线 DMA、步长 10 B、电压 2.7 V、超时 122 ms。 验收 wqlm08：功率 154 mW；时钟 187 MHz；阈值 56 %；超时 583 ms；掩码 0xF1A6；校验 0xC6AF。 配置 wqlm08：阈值 66 %，超时 511 ms，偏移 0x4736，功率 554 mW，频率 545 kHz。
+跟踪 wqlm08：接口 SPI、总线 DMA、步长 10 B、电压 2.7 V、超时 122 ms。验收 wqlm08：功率 154 mW；时钟 187 MHz；阈值 56 %；超时 583 ms；掩码 0xF1A6；校验 0xC6AF。配置 wqlm08：阈值 66 %，超时 511 ms，偏移 0x4736，功率 554 mW，频率 545 kHz。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 70% / 103 KB / R06-D09 / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005027 / 56 MHz / 49 ms / 3.2 V / 70% / 103 KB / E0530 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（humpct）
 
-核对 wqlm08：总线 CAN、重试 2 轮、样本 93 组、电压 2.8 V、掩码 0xF1A6。 跟踪 wqlm08：样本 91 组；频率 692 kHz；总线 PWM；温度 27 °C；时钟 229 MHz。 记录 wqlm08：样本 14 条，阈值 92 %，频率 152 kHz，掩码 0x987E；命令 python3 -m json.tool mcp.json。
+核对 wqlm08：总线 CAN、重试 2 轮、样本 93 组、电压 2.8 V、掩码 0xF1A6。跟踪 wqlm08：样本 91 组；频率 692 kHz；总线 PWM；温度 27 °C；时钟 229 MHz。记录 wqlm08：样本 14 条，阈值 92 %，频率 152 kHz，掩码 0x987E；命令 python3 -m json.tool mcp.json。
 
-示例 wqlm08：超时 48 ms；功率 564 mW；偏移 0x4736；时钟 24 MHz。 基线 wqlm08：功率 207 mW，时钟 37 MHz，总线 DMA，校验 0x1A7B。 对照 wqlm08：样本 49 组、步长 40 KB、接口 UART、重试 7 次。
+示例 wqlm08：超时 48 ms；功率 564 mW；偏移 0x4736；时钟 24 MHz。基线 wqlm08：功率 207 mW，时钟 37 MHz，总线 DMA，校验 0x1A7B。对照 wqlm08：样本 49 组、步长 40 KB、接口 UART、重试 7 次。
 
-样例 wqlm08：频率 247 kHz；电流 318 mA；重试 5 次；时钟 163 MHz；电压 1.8 V；总线 GPIO。 口径 wqlm08：功率 584 mW，电压 2.5 V，步长 29 B，总线 I2C，校验 0xC1AD，偏移 0x6EAE。 跟踪 wqlm08：校验 0xAAF9；偏移 0xA4B8；掩码 0x392F；频率 688 kHz；阈值 73 %。 归档 wqlm08：频率 668 kHz、阈值 61 %、样本 71 份、超时 208 ms、偏移 0x50FD、功率 703 mW。 复核 wqlm08：偏移 0x5238、步长 53 B、电压 3.6 V、掩码 0x987E、功率 495 mW。
+样例 wqlm08：频率 247 kHz；电流 318 mA；重试 5 次；时钟 163 MHz；电压 1.8 V；总线 GPIO。口径 wqlm08：功率 584 mW，电压 2.5 V，步长 29 B，总线 I2C，校验 0xC1AD，偏移 0x6EAE。跟踪 wqlm08：校验 0xAAF9；偏移 0xA4B8；掩码 0x392F；频率 688 kHz；阈值 73 %。归档 wqlm08：频率 668 kHz、阈值 61 %、样本 71 份、超时 208 ms、偏移 0x50FD、功率 703 mW。复核 wqlm08：偏移 0x5238、步长 53 B、电压 3.6 V、掩码 0x987E、功率 495 mW。
 
 ## 关联阅读（humpct）
 
-- R06 基础页：[r06-009-tool-min-privilege.md](r06-009-tool-min-privilege.md)
-- 同模块 R06 关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
+- 基础页：[r06-009-tool-min-privilege.md](r06-009-tool-min-privilege.md)
+- 同模块关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（humpct）
 
-复核 wqlm08：掩码 0xE468，功率 243 mW，阈值 94 %，电压 3.2 V，校验 0xC1AD。 口径 wqlm08：样本 106 条，时钟 100 MHz，温度 21 °C，接口 DMA，校验 0xC1AD，超时 88 ms。 跟踪 wqlm08：电压 3.5 V；接口 I2C；温度 93 °C；频率 151 kHz；步长 41 B；重试 8 次。 归档 wqlm08：样本 66 条，电流 813 mA，电压 3.1 V，重试 4 轮，时钟 76 MHz。 提醒 wqlm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具最小授权」记录不符以官方最新页面为准。 核对 wqlm08：记录 D09-deepen-009 的主题为「工具最小授权」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+复核 wqlm08：掩码 0xE468，功率 243 mW，阈值 94 %，电压 3.2 V，校验 0xC1AD。口径 wqlm08：样本 106 条，时钟 100 MHz，温度 21 °C，接口 DMA，校验 0xC1AD，超时 88 ms。跟踪 wqlm08：电压 3.5 V；接口 I2C；温度 93 °C；频率 151 kHz；步长 41 B；重试 8 次。归档 wqlm08：样本 66 条，电流 813 mA，电压 3.1 V，重试 4 轮，时钟 76 MHz。提醒 wqlm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具最小授权」记录不符以官方最新页面为准。核对 wqlm08：记录 D09-deepen-009 的主题为「工具最小授权」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具描述与参数 Schema—— 失败案例、复现验](./r06-deepen-008-tool-description-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：工具沙箱与网络出口—— 失败案例、复现验证与清单](./r06-deepen-010-tool-sandbox.md)

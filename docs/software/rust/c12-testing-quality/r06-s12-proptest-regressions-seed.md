@@ -1,17 +1,13 @@
 ---
-title: "C12 测试与质量 r06-s12：proptest-regressions 最小反例固化"
-description: "C12 测试与质量 r06-s12：proptest-regressions 最小反例固化：proptest-regressions 最小反例固化（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C12 测试与质量 proptest-regressions 最小反例固化"
+description: "C12 测试与质量 r06-s12：proptest-regressions 最小反例固化：proptest-regressions 最小反例固化（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c12"
   - "main-section"
   - "topic/testing"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The rustdoc Book：Documentation tests（doc.rust-lang.org/rustdoc/documentation-tests.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C12 测试与质量 r06-s12：proptest-regressions 最小反例固化
+# C12 测试与质量 proptest-regressions 最小反例固化
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C12 测试与质量｜类型：主章节｜节号：r06-s12｜主题：proptest-regressions 最小反例固化
 
@@ -44,33 +40,33 @@ verified_at: "2026-12-17"
 
 ## 原理说明
 
-「proptest-regressions 最小反例固化」的难点不在语法表面，运行「proptest-regressions 最小反例固化」示例时，而在测试与质量 的「proptest-regressions 最小反例固化」相关规则里多个约束同时作用。「proptest-regressions 最小反例固化」承接C12 测试与质量前面的基础，评审「proptest-regressions 最小反例固化」改动时，把问题推进到测试与质量 的「proptest-regressions 最小反例固化」相关规则层面，围绕「proptest-regressions 最小反例固化」，适合边读边敲。把「proptest-regressions 最小反例固化」的示例拆成最小函数再逐步恢复抽象，在「proptest-regressions 最小反例固化」场景里，可以看清每一步约束的来源。「proptest-regressions 最小反例固化」的练习答案给出评分要点而非唯一写法，验证「proptest-regressions 最小反例固化」输出时，便于按约束与测试覆盖判断质量。讨论「proptest-regressions 最小反例固化」的性能时先固定输入规模与构建配置，复盘「proptest-regressions 最小反例固化」时，再用测量数据支持结论。
+「proptest-regressions 最小反例固化」的难点不在语法表面，运行「proptest-regressions 最小反例固化」示例时，而在测试与质量的「proptest-regressions 最小反例固化」相关规则里多个约束同时作用。「proptest-regressions 最小反例固化」承接C12 测试与质量前面的基础，评审「proptest-regressions 最小反例固化」改动时，把问题推进到测试与质量的「proptest-regressions 最小反例固化」相关规则层面，围绕「proptest-regressions 最小反例固化」，适合边读边敲。把「proptest-regressions 最小反例固化」的示例拆成最小函数再逐步恢复抽象，在「proptest-regressions 最小反例固化」场景里，可以看清每一步约束的来源。「proptest-regressions 最小反例固化」的练习答案给出评分要点而非唯一写法，验证「proptest-regressions 最小反例固化」输出时，便于按约束与测试覆盖判断质量。讨论「proptest-regressions 最小反例固化」的性能时先固定输入规模与构建配置，复盘「proptest-regressions 最小反例固化」时，再用测量数据支持结论。
 
-#### 概念地图：proptest-regressions 最小反例固化 的输入、约束与输出
+#### 概念地图：proptest-regressions 最小反例固化的输入、约束与输出
 
-### 要点 1：proptest-regressions 最小反例固化 的所有权视角
+### 要点 1：proptest-regressions 最小反例固化的所有权视角
 
-「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化 的所有权视角」适合用三行最小代码验证，讲清「proptest-regressions 最小反例固化」时，通过后再扩展成完整函数。「proptest-regressions 最小反例固化」不是孤立技巧，梳理「proptest-regressions 最小反例固化」的约束，它遵循这样的规则，核对「proptest-regressions 最小反例固化」时，clippy 能发现冗余借用、可简化模式匹配与潜在错误，与「proptest-regressions 最小反例固化」的规则对照，比编译器默认警告覆盖更多风格问题。在「proptest-regressions 最小反例固化」的排错过程中，讲清「proptest-regressions 最小反例固化」时，把失败样例保留为测试或注释，对照「proptest-regressions 最小反例固化」要点时，能防止同类问题再次出现。在「proptest-regressions 最小反例固化」的练习记录里，从「proptest-regressions 最小反例固化」出发，至少写下一条失败输入与对应编译器或运行结果。
+「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化的所有权视角」适合用三行最小代码验证，讲清「proptest-regressions 最小反例固化」时，通过后再扩展成完整函数。「proptest-regressions 最小反例固化」不是孤立技巧，梳理「proptest-regressions 最小反例固化」的约束，它遵循这样的规则，核对「proptest-regressions 最小反例固化」时，clippy 能发现冗余借用、可简化模式匹配与潜在错误，与「proptest-regressions 最小反例固化」的规则对照，比编译器默认警告覆盖更多风格问题。在「proptest-regressions 最小反例固化」的排错过程中，讲清「proptest-regressions 最小反例固化」时，把失败样例保留为测试或注释，对照「proptest-regressions 最小反例固化」要点时，能防止同类问题再次出现。在「proptest-regressions 最小反例固化」的练习记录里，从「proptest-regressions 最小反例固化」出发，至少写下一条失败输入与对应编译器或运行结果。
 
-### 要点 2：proptest-regressions 最小反例固化 的控制流
+### 要点 2：proptest-regressions 最小反例固化的控制流
 
-把「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化 的控制流」写成三条检查项，回到「proptest-regressions 最小反例固化」，能在代码评审时快速定位风险。理解「proptest-regressions 最小反例固化」时不能忽略，按「proptest-regressions 最小反例固化」的规则，assert_eq感叹号 要求比较类型实现 PartialEq 与 Debug，评审「proptest-regressions 最小反例固化」改动时，与「proptest-regressions 最小反例固化」的规则对照，否则触发 E0277，这也是「proptest-regressions 最小反例固化」要守住的边界，可自定义断言宏避免 Debug 约束。把「proptest-regressions 最小反例固化」写成示例后，分析「proptest-regressions 最小反例固化」数据流时，再补一条反例并解释失败原因，在「proptest-regressions 最小反例固化」场景里，理解会更牢固。复习「proptest-regressions 最小反例固化」时尝试不看示例重写核心函数，记录「proptest-regressions 最小反例固化」结论时，再运行测试确认行为一致。
+把「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化的控制流」写成三条检查项，回到「proptest-regressions 最小反例固化」，能在代码评审时快速定位风险。理解「proptest-regressions 最小反例固化」时不能忽略，按「proptest-regressions 最小反例固化」的规则，assert_eq感叹号要求比较类型实现 PartialEq 与 Debug，评审「proptest-regressions 最小反例固化」改动时，与「proptest-regressions 最小反例固化」的规则对照，否则触发 E0277，这也是「proptest-regressions 最小反例固化」要守住的边界，可自定义断言宏避免 Debug 约束。把「proptest-regressions 最小反例固化」写成示例后，分析「proptest-regressions 最小反例固化」数据流时，再补一条反例并解释失败原因，在「proptest-regressions 最小反例固化」场景里，理解会更牢固。复习「proptest-regressions 最小反例固化」时尝试不看示例重写核心函数，记录「proptest-regressions 最小反例固化」结论时，再运行测试确认行为一致。
 
-### 要点 3：proptest-regressions 最小反例固化 的最小示例
+### 要点 3：proptest-regressions 最小反例固化的最小示例
 
-审视「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化 的最小示例」时，观察「proptest-regressions 最小反例固化」的行为，同时记录成功输出与失败诊断，讲清「proptest-regressions 最小反例固化」时，便于对比规则差异。「proptest-regressions 最小反例固化」相关的常见疑问，结合「proptest-regressions 最小反例固化」，大多可回到这条事实，迁移「proptest-regressions 最小反例固化」到项目时，cargo llvm-cov --summary-only 生成覆盖率摘要，回到「proptest-regressions 最小反例固化」的验收清单，lcov 报告可交给 CI 做行覆盖与分支覆盖门禁。在「proptest-regressions 最小反例固化」的示例中改变一个输入，运行「proptest-regressions 最小反例固化」示例时，观察输出与诊断的变化，定位「proptest-regressions 最小反例固化」诊断时，是巩固理解的有效方法。遇到「proptest-regressions 最小反例固化」的疑问时，就「proptest-regressions 最小反例固化」而言，先对照本页要点与官方文档，针对「proptest-regressions 最小反例固化」，再缩小到最小复现。
+审视「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化的最小示例」时，观察「proptest-regressions 最小反例固化」的行为，同时记录成功输出与失败诊断，讲清「proptest-regressions 最小反例固化」时，便于对比规则差异。「proptest-regressions 最小反例固化」相关的常见疑问，结合「proptest-regressions 最小反例固化」，大多可回到这条事实，迁移「proptest-regressions 最小反例固化」到项目时，cargo llvm-cov --summary-only 生成覆盖率摘要，回到「proptest-regressions 最小反例固化」的验收清单，lcov 报告可交给 CI 做行覆盖与分支覆盖门禁。在「proptest-regressions 最小反例固化」的示例中改变一个输入，运行「proptest-regressions 最小反例固化」示例时，观察输出与诊断的变化，定位「proptest-regressions 最小反例固化」诊断时，是巩固理解的有效方法。遇到「proptest-regressions 最小反例固化」的疑问时，就「proptest-regressions 最小反例固化」而言，先对照本页要点与官方文档，针对「proptest-regressions 最小反例固化」，再缩小到最小复现。
 
-### 要点 4：proptest-regressions 最小反例固化 的借用区间
+### 要点 4：proptest-regressions 最小反例固化的借用区间
 
-讨论「proptest-regressions 最小反例固化」时把「proptest-regressions 最小反例固化 的借用区间」单独做实验，理解「proptest-regressions 最小反例固化」后，比通读整段代码更容易发现理解偏差。学习「proptest-regressions 最小反例固化」之前，提示「proptest-regressions 最小反例固化」的实现，先吃透这条规则，提示「proptest-regressions 最小反例固化」的实现，测试夹具可通过 Drop 清理临时文件与全局状态，在「proptest-regressions 最小反例固化」中也要按此检查，避免测试并行时相互污染。「proptest-regressions 最小反例固化」的验证应在固定工具链下进行，针对「proptest-regressions 最小反例固化」，并把版本号写进实验报告。如果「proptest-regressions 最小反例固化」的结论依赖版本特性，复盘「proptest-regressions 最小反例固化」时，请在页脚或笔记中记录核验日期与官方来源。
+讨论「proptest-regressions 最小反例固化」时把「proptest-regressions 最小反例固化的借用区间」单独做实验，理解「proptest-regressions 最小反例固化」后，比通读整段代码更容易发现理解偏差。学习「proptest-regressions 最小反例固化」之前，提示「proptest-regressions 最小反例固化」的实现，先吃透这条规则，提示「proptest-regressions 最小反例固化」的实现，测试夹具可通过 Drop 清理临时文件与全局状态，在「proptest-regressions 最小反例固化」中也要按此检查，避免测试并行时相互污染。「proptest-regressions 最小反例固化」的验证应在固定工具链下进行，针对「proptest-regressions 最小反例固化」，并把版本号写进实验报告。如果「proptest-regressions 最小反例固化」的结论依赖版本特性，复盘「proptest-regressions 最小反例固化」时，请在页脚或笔记中记录核验日期与官方来源。
 
-### 要点 5：proptest-regressions 最小反例固化 的边界输入
+### 要点 5：proptest-regressions 最小反例固化的边界输入
 
-讲清「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化 的边界输入」，针对「proptest-regressions 最小反例固化」，通常需要同时给出一个正确例子和一个反例。调试「proptest-regressions 最小反例固化」问题时，就「proptest-regressions 最小反例固化」而言，可用这条事实判断现象是否合理，围绕「proptest-regressions 最小反例固化」，#[ignore = "原因"] 默认跳过测试，与「proptest-regressions 最小反例固化」的规则对照，cargo test -- --ignored 只跑被忽略项，回到「proptest-regressions 最小反例固化」的验收清单，--include-ignored 则把普通与忽略项一起运行。对于「proptest-regressions 最小反例固化」，结合「proptest-regressions 最小反例固化」，建议同时记录编译输出与运行结果，复现「proptest-regressions 最小反例固化」失败时，方便对照规则变化带来的差异。为「proptest-regressions 最小反例固化」准备一个可重复运行的脚本，验证「proptest-regressions 最小反例固化」输出时，减少手工拷贝命令造成的环境差异。
+讲清「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化的边界输入」，针对「proptest-regressions 最小反例固化」，通常需要同时给出一个正确例子和一个反例。调试「proptest-regressions 最小反例固化」问题时，就「proptest-regressions 最小反例固化」而言，可用这条事实判断现象是否合理，围绕「proptest-regressions 最小反例固化」，#[ignore = "原因"] 默认跳过测试，与「proptest-regressions 最小反例固化」的规则对照，cargo test -- --ignored 只跑被忽略项，回到「proptest-regressions 最小反例固化」的验收清单，--include-ignored 则把普通与忽略项一起运行。对于「proptest-regressions 最小反例固化」，结合「proptest-regressions 最小反例固化」，建议同时记录编译输出与运行结果，复现「proptest-regressions 最小反例固化」失败时，方便对照规则变化带来的差异。为「proptest-regressions 最小反例固化」准备一个可重复运行的脚本，验证「proptest-regressions 最小反例固化」输出时，减少手工拷贝命令造成的环境差异。
 
-### 要点 6：proptest-regressions 最小反例固化 的回归策略
+### 要点 6：proptest-regressions 最小反例固化的回归策略
 
-围绕「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化 的回归策略」，评估「proptest-regressions 最小反例固化」边界时，先把问题写成可判定规则，就「proptest-regressions 最小反例固化」而言，再用代码验证。「proptest-regressions 最小反例固化」的关键规则之一是，复盘「proptest-regressions 最小反例固化」时，cargo test 的过滤字符串按测试全名做子串匹配，对「proptest-regressions 最小反例固化」来说，这一点对「proptest-regressions 最小反例固化」同样关键，--exact 要求完整匹配，这一点对「proptest-regressions 最小反例固化」同样关键，--nocapture 让 println 输出直接显示在终端。把「proptest-regressions 最小反例固化」的实现拆成输入校验、核心逻辑与输出三层，运行「proptest-regressions 最小反例固化」示例时，测试会更容易写。「proptest-regressions 最小反例固化」的示例整理后可直接放进实验报告，整理「proptest-regressions 最小反例固化」笔记时，但请同时记录工具链版本。
+围绕「proptest-regressions 最小反例固化」的「proptest-regressions 最小反例固化的回归策略」，评估「proptest-regressions 最小反例固化」边界时，先把问题写成可判定规则，就「proptest-regressions 最小反例固化」而言，再用代码验证。「proptest-regressions 最小反例固化」的关键规则之一是，复盘「proptest-regressions 最小反例固化」时，cargo test 的过滤字符串按测试全名做子串匹配，对「proptest-regressions 最小反例固化」来说，这一点对「proptest-regressions 最小反例固化」同样关键，--exact 要求完整匹配，这一点对「proptest-regressions 最小反例固化」同样关键，--nocapture 让 println 输出直接显示在终端。把「proptest-regressions 最小反例固化」的实现拆成输入校验、核心逻辑与输出三层，运行「proptest-regressions 最小反例固化」示例时，测试会更容易写。「proptest-regressions 最小反例固化」的示例整理后可直接放进实验报告，整理「proptest-regressions 最小反例固化」笔记时，但请同时记录工具链版本。
 
 ### 本节关键事实核对（proptest-regressions 最小反例固化）
 
@@ -81,7 +77,7 @@ verified_at: "2026-12-17"
 
 ## 代码与输出
 
-#### 代码 1：proptest-regressions 最小反例固化 的主机程序验证
+#### 代码 1：proptest-regressions 最小反例固化的主机程序验证
 
 ```rust
 // 主题：proptest-regressions 最小反例固化（r06-052 示例 · edition 2024 · rustc 1.85）
@@ -95,7 +91,7 @@ fn main() {
 
 示例 1 把「proptest-regressions 最小反例固化」拆成初始化、核心操作与结果输出三段，便于逐段验证假设。用「proptest-regressions 最小反例固化」示例自检时，输出需等于：`tag=r06-052 doubled=[4, 8] sum=12`。
 
-#### 实作 2：proptest-regressions 最小反例固化 的主机程序记录
+#### 实作 2：proptest-regressions 最小反例固化的主机程序记录
 
 ```rust
 // 主题：proptest-regressions 最小反例固化（r06-052 示例 · edition 2024 · rustc 1.85）
@@ -126,7 +122,7 @@ fn main() {
 
 为帮助建立直觉，示例 2 把「proptest-regressions 最小反例固化」的数据流打印出来，并与预期输出一一对应。「proptest-regressions 最小反例固化」预期输出：`tag=r06-052 dev=A reg5=14 | tag=r06-052 dev=B reg5=0`。
 
-#### 实作 3：proptest-regressions 最小反例固化 的命令核验记录
+#### 实作 3：proptest-regressions 最小反例固化的命令核验记录
 
 ```bash
 # 核验命令（r06-052 · proptest-regressions 最小反例固化 · edition 2024 / rustc 1.85）
@@ -140,13 +136,13 @@ cargo test --all-targets
 
 ## 常见坑与编译错误定位
 
-1. 「proptest-regressions 最小反例固化」里常见的问题是：基准测试未固定 profile、未使用 black_box 或输入规模太小，测得差异主要来自噪声而非代码改动 排查时先写最小复现并核对第一条诊断。
+1. 「proptest-regressions 最小反例固化」里常见的问题是：基准测试未固定 profile、未使用 black_box 或输入规模太小，测得差异主要来自噪声而非代码改动排查时先写最小复现并核对第一条诊断。
 
-2. 围绕「proptest-regressions 最小反例固化」做代码审查时，把这一条列为检查项：只测试正常返回路径，总线错误与重试耗尽分支长期没有覆盖 必要时用断言固定约束。
+2. 围绕「proptest-regressions 最小反例固化」做代码审查时，把这一条列为检查项：只测试正常返回路径，总线错误与重试耗尽分支长期没有覆盖必要时用断言固定约束。
 
 3. 在「proptest-regressions 最小反例固化」的评审中，出现：只测正常采样值而不测零值、满量程与错误返回，边界缺陷逃过 CI 通常说明实现者没有核对类型签名或运行期前提。
 
-4. 练习「proptest-regressions 最小反例固化」时如果遇到：测试依赖固定端口或共享临时文件，在并行执行时偶发失败，却通过重跑掩盖真实竞态 建议对照官方文档逐项核对签名与约束。
+4. 练习「proptest-regressions 最小反例固化」时如果遇到：测试依赖固定端口或共享临时文件，在并行执行时偶发失败，却通过重跑掩盖真实竞态建议对照官方文档逐项核对签名与约束。
 
 围绕「proptest-regressions 最小反例固化」的常见坑与编译错误，讨论「proptest-regressions 最小反例固化」时，先核对「proptest-regressions 最小反例固化」的诊断线索，运行「proptest-regressions 最小反例固化」示例时，再回到「proptest-regressions 最小反例固化」的构建与运行结果逐项排查。
 
@@ -172,13 +168,13 @@ cargo test --all-targets
 
 参考答案，回到「proptest-regressions 最小反例固化」，说明「proptest-regressions 最小反例固化」的验收边界时，在「proptest-regressions 最小反例固化」场景里，要区分主机已证明部分与需要目标板或真实网络验证部分，提示「proptest-regressions 最小反例固化」的实现，并记录环境信息。记录「proptest-regressions 最小反例固化」结论时注明「proptest-regressions 最小反例固化」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：proptest-regressions 最小反例固化 的代码审查
+### 练习 4（代码阅读与找错）：proptest-regressions 最小反例固化的代码审查
 
 代码阅读题，迁移「proptest-regressions 最小反例固化」到项目时，在「proptest-regressions 最小反例固化」示例中找出至少一处可省略的克隆、临时变量或显式标注，迁移「proptest-regressions 最小反例固化」到项目时，并验证修改后输出不变。
 
 参考答案，整理「proptest-regressions 最小反例固化」笔记时，按「proptest-regressions 最小反例固化」示例中的数值变换手算中间结果，理解「proptest-regressions 最小反例固化」后，再与实际输出逐字段比对，验证「proptest-regressions 最小反例固化」输出时，差异通常来自取整或边界判断。
 
-### 练习 5（编程与调试）：proptest-regressions 最小反例固化 的落地任务
+### 练习 5（编程与调试）：proptest-regressions 最小反例固化的落地任务
 
 评审任务，评估「proptest-regressions 最小反例固化」边界时，给出一段含「proptest-regressions 最小反例固化」典型误用的代码，讨论「proptest-regressions 最小反例固化」时，写出审查意见、最小修复 diff 与防止复发的测试方案。
 
@@ -206,3 +202,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，运行「proptest-regressions 最小反例固化」示例时，关于「proptest-regressions 最小反例固化」，讨论「proptest-regressions 最小反例固化」时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「proptest-regressions 最小反例固化」命令以 rustc 1.85 与 edition 2024 为准，讲清「proptest-regressions 最小反例固化」时，核对「proptest-regressions 最小反例固化」的寄存器、引脚或时钟时，理解「proptest-regressions 最小反例固化」后，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C12 测试与质量属性测试策略生成与收缩复现](./r06-s11-property-strategy-shrink-repro.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C12 测试与质量基准测试预热采样与噪声控制](./r06-s13-bench-warmup-sample-noise.md)

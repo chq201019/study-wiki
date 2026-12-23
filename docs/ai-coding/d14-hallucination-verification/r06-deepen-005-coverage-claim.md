@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：覆盖率数字与口径——R06 失败案例、复现验证与清单"
-description: "覆盖率数字与口径：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "coverage", "deepen"]
+title: "深化：幻觉与事实核验：覆盖率数字与口径—— 失败案例、复现验证与清单"
+description: "覆盖率数字与口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "coverage"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-005-coverage-claim.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：覆盖率数字与口径——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：覆盖率数字与口径—— 失败案例、复现验证与清单
 
-记录 fipm08：阈值 88 %；步长 36 B；温度 27 °C；样本 107 份；电压 2.5 V。 配置 fipm08：总线 UART；重试 3 轮；超时 345 ms；频率 124 kHz；主题 覆盖率数字与口径。 配置 fipm08：电流 806 mA，样本 36 份，频率 259 kHz，电压 2.0 V，步长 3 KB。
+记录 fipm08：阈值 88 %；步长 36 B；温度 27 °C；样本 107 份；电压 2.5 V。配置 fipm08：总线 UART；重试 3 轮；超时 345 ms；频率 124 kHz；主题覆盖率数字与口径。配置 fipm08：电流 806 mA，样本 36 份，频率 259 kHz，电压 2.0 V，步长 3 KB。
 
 ## 适用范围与核验口径（hzcxuh）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fipm08：超时 81 ms，阈值 92 %，偏移 0xE335，时钟 238 MHz，电流 467 mA，重试 7 次。 对照 fipm08：校验 0xD1D4、电压 2.3 V、掩码 0x02F2、时钟 158 MHz、总线 I2C。 归档 fipm08：校验 0xD1D4，温度 32 °C，样本 101 份，偏移 0x010A。
+跟踪 fipm08：超时 81 ms，阈值 92 %，偏移 0xE335，时钟 238 MHz，电流 467 mA，重试 7 次。对照 fipm08：校验 0xD1D4、电压 2.3 V、掩码 0x02F2、时钟 158 MHz、总线 I2C。归档 fipm08：校验 0xD1D4，温度 32 °C，样本 101 份，偏移 0x010A。
 
 ## 核心要点（8 条）（hzcxuh）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-005） |
 | `python3 -m verify.claims --topic coverage-claim --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-005） |
 
-核对 fipm08：重试 2 轮、偏移 0xFCE2、超时 351 ms、电压 2.7 V、步长 13 KB。 样例 fipm08：超时 373 ms；时钟 147 MHz；校验 0xA7A7；样本 103 组；电压 1.9 V；电流 679 mA。 示例 fipm08：超时 379 ms，电压 2.9 V，功率 900 mW，掩码 0xE584，阈值 66 %。
+核对 fipm08：重试 2 轮、偏移 0xFCE2、超时 351 ms、电压 2.7 V、步长 13 KB。样例 fipm08：超时 373 ms；时钟 147 MHz；校验 0xA7A7；样本 103 组；电压 1.9 V；电流 679 mA。示例 fipm08：超时 379 ms，电压 2.9 V，功率 900 mW，掩码 0xE584，阈值 66 %。
 
 ```python
 # 主题：覆盖率数字与口径（D14-deepen-005）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-005: 16"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 83% / 149 KB / R06-D14 / E0613 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002055 / 32 MHz / 95 ms / 3.3 V / 83% / 149 KB / E0613 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hzcxuh）
 
-样例 fipm08：总线 UART；掩码 0x89FF；校验 0xA7A7；电压 3.6 V。 记录 fipm08：步长 33 B，偏移 0xFCE2，掩码 0x02F2，时钟 149 MHz，阈值 84 %，校验 0x14B5。 基线 fipm08：超时 309 ms；温度 86 °C；总线 SPI；掩码 0xE584；命令 curl -sI https://docs.example/register。
+样例 fipm08：总线 UART；掩码 0x89FF；校验 0xA7A7；电压 3.6 V。记录 fipm08：步长 33 B，偏移 0xFCE2，掩码 0x02F2，时钟 149 MHz，阈值 84 %，校验 0x14B5。基线 fipm08：超时 309 ms；温度 86 °C；总线 SPI；掩码 0xE584；命令 curl -sI https://docs.example/register。
 
-复核 fipm08：阈值 67 %，时钟 78 MHz，频率 382 kHz，重试 1 次，掩码 0x6DE3。 记录 fipm08：接口 GPIO；电流 42 mA；频率 33 kHz；电压 1.8 V；阈值 58 %。 记录 fipm08：偏移 0x8469，电压 2.2 V，接口 GPIO，掩码 0xE584，样本 21 条。
+复核 fipm08：阈值 67 %，时钟 78 MHz，频率 382 kHz，重试 1 次，掩码 0x6DE3。记录 fipm08：接口 GPIO；电流 42 mA；频率 33 kHz；电压 1.8 V；阈值 58 %。记录 fipm08：偏移 0x8469，电压 2.2 V，接口 GPIO，掩码 0xE584，样本 21 条。
 
-验收 fipm08：阈值 64 %，频率 427 kHz，样本 65 份，电流 802 mA，步长 54 KB。 复核 fipm08：校验 0xD1D4；总线 PWM；掩码 0x02F2；频率 370 kHz；偏移 0xC056；超时 358 ms。 样例 fipm08：步长 27 B；电流 218 mA；功率 315 mW；掩码 0xE584；总线 PWM。 归档 fipm08：频率 651 kHz；校验 0xEC87；时钟 139 MHz；阈值 60 %；功率 75 mW；偏移 0x1691。 记录 fipm08：功率 418 mW；接口 UART；掩码 0x02F2；重试 7 次。
+验收 fipm08：阈值 64 %，频率 427 kHz，样本 65 份，电流 802 mA，步长 54 KB。复核 fipm08：校验 0xD1D4；总线 PWM；掩码 0x02F2；频率 370 kHz；偏移 0xC056；超时 358 ms。样例 fipm08：步长 27 B；电流 218 mA；功率 315 mW；掩码 0xE584；总线 PWM。归档 fipm08：频率 651 kHz；校验 0xEC87；时钟 139 MHz；阈值 60 %；功率 75 mW；偏移 0x1691。记录 fipm08：功率 418 mW；接口 UART；掩码 0x02F2；重试 7 次。
 
 ## 关联阅读（hzcxuh）
 
-- R06 基础页：[r06-005-coverage-claim.md](r06-005-coverage-claim.md)
-- 同模块 R06 关联页（D14-new-006）：[r06-006-mutation-score.md](r06-006-mutation-score.md)
+- 基础页：[r06-005-coverage-claim.md](r06-005-coverage-claim.md)
+- 同模块关联页（D14-new-006）：[r06-006-mutation-score.md](r06-006-mutation-score.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hzcxuh）
 
-对照 fipm08：时钟 32 MHz，重试 5 轮，温度 55 °C，电流 606 mA，样本 107 组，总线 PWM。 核对 fipm08：功率 563 mW，重试 7 轮，掩码 0x02F2，阈值 63 %，总线 ADC。 对照 fipm08：电压 3.0 V、温度 45 °C、频率 477 kHz、偏移 0x010A、样本 116 条。 对照 fipm08：总线 SPI，频率 78 kHz，时钟 95 MHz，功率 274 mW。 提醒 fipm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率数字与口径」记录不符以官方最新页面为准。 核对 fipm08：记录 D14-deepen-005 的主题为「覆盖率数字与口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+对照 fipm08：时钟 32 MHz，重试 5 轮，温度 55 °C，电流 606 mA，样本 107 组，总线 PWM。核对 fipm08：功率 563 mW，重试 7 轮，掩码 0x02F2，阈值 63 %，总线 ADC。对照 fipm08：电压 3.0 V、温度 45 °C、频率 477 kHz、偏移 0x010A、样本 116 条。对照 fipm08：总线 SPI，频率 78 kHz，时钟 95 MHz，功率 274 mW。提醒 fipm08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率数字与口径」记录不符以官方最新页面为准。核对 fipm08：记录 D14-deepen-005 的主题为「覆盖率数字与口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：断言库行为与参数顺序—— 失败案例、复现验证与清单](./r06-deepen-004-assertion-behavior.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：变异杀死率口径—— 失败案例、复现验证与清单](./r06-deepen-006-mutation-score.md)

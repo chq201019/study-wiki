@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：模型分级路由——R06 失败案例、复现验证与清单"
-description: "模型分级路由：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "model", "deepen"]
+title: "深化：成本与配额：模型分级路由—— 失败案例、复现验证与清单"
+description: "模型分级路由：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "model"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-008-model-tier-routing.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：模型分级路由——R06 失败案例、复现验证与清单
+# 成本与配额：模型分级路由—— 失败案例、复现验证与清单
 
-记录 yvub08：接口 PWM；超时 592 ms；掩码 0xE320；温度 27 °C。 口径 yvub08：步长 35 B；掩码 0x4FDC；温度 75 °C；重试 4 轮；阈值 85 %；主题 模型分级路由。 样例 yvub08：频率 582 kHz；总线 SPI；电压 2.5 V；电流 651 mA；温度 36 °C。
+记录 yvub08：接口 PWM；超时 592 ms；掩码 0xE320；温度 27 °C。口径 yvub08：步长 35 B；掩码 0x4FDC；温度 75 °C；重试 4 轮；阈值 85 %；主题模型分级路由。样例 yvub08：频率 582 kHz；总线 SPI；电压 2.5 V；电流 651 mA；温度 36 °C。
 
 ## 适用范围与核验口径（pezack）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 yvub08：温度 23 °C，时钟 149 MHz，校验 0x2D4B，超时 595 ms。 对照 yvub08：温度 37 °C，功率 221 mW，电流 675 mA，接口 I2C。 核对 yvub08：电流 74 mA；电压 1.8 V；偏移 0x3852；掩码 0xA289；阈值 77 %。
+跟踪 yvub08：温度 23 °C，时钟 149 MHz，校验 0x2D4B，超时 595 ms。对照 yvub08：温度 37 °C，功率 221 mW，电流 675 mA，接口 I2C。核对 yvub08：电流 74 mA；电压 1.8 V；偏移 0x3852；掩码 0xA289；阈值 77 %。
 
 ## 核心要点（8 条）（pezack）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-008） |
 | `python3 -m cost.budget --project model-tier-routing --limit 9` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-008） |
 
-样例 yvub08：重试 1 次，样本 15 条，校验 0x2D4B，总线 I2C，阈值 92 %。 跟踪 yvub08：功率 587 mW；阈值 56 %；掩码 0xE320；步长 22 KB；总线 I2C；超时 211 ms。 跟踪 yvub08：电流 712 mA；偏移 0x13FA；超时 422 ms；掩码 0xA289。
+样例 yvub08：重试 1 次，样本 15 条，校验 0x2D4B，总线 I2C，阈值 92 %。跟踪 yvub08：功率 587 mW；阈值 56 %；掩码 0xE320；步长 22 KB；总线 I2C；超时 211 ms。跟踪 yvub08：电流 712 mA；偏移 0x13FA；超时 422 ms；掩码 0xA289。
 
 ```python
 # 主题：模型分级路由（D12-deepen-008）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E0EE / 128 MHz / 248 ms / 3.3 V / 94% / 302 KB / R06-D12 / E0414 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E0EE / 128 MHz / 248 ms / 3.3 V / 94% / 302 KB / E0414 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pezack）
 
-核对 yvub08：超时 55 ms；偏移 0x13FA；掩码 0xE320；校验 0x6DAF；重试 1 次。 复核 yvub08：阈值 86 %，样本 78 条，频率 397 kHz，校验 0x6DAF。 核对 yvub08：步长 17 B，电流 701 mA，时钟 42 MHz，总线 PWM，重试 8 次，掩码 0xA148；命令 python3 -m token.budget --input 12000 --output 150。
+核对 yvub08：超时 55 ms；偏移 0x13FA；掩码 0xE320；校验 0x6DAF；重试 1 次。复核 yvub08：阈值 86 %，样本 78 条，频率 397 kHz，校验 0x6DAF。核对 yvub08：步长 17 B，电流 701 mA，时钟 42 MHz，总线 PWM，重试 8 次，掩码 0xA148；命令 python3 -m token.budget --input 12000 --output 150。
 
-样例 yvub08：校验 0x95AE、功率 163 mW、总线 UART、样本 78 条、温度 37 °C。 验收 yvub08：总线 GPIO；功率 384 mW；时钟 238 MHz；电压 3.1 V；偏移 0x14D6。 口径 yvub08：步长 39 KB；电流 31 mA；样本 87 条；时钟 161 MHz；频率 779 kHz。
+样例 yvub08：校验 0x95AE、功率 163 mW、总线 UART、样本 78 条、温度 37 °C。验收 yvub08：总线 GPIO；功率 384 mW；时钟 238 MHz；电压 3.1 V；偏移 0x14D6。口径 yvub08：步长 39 KB；电流 31 mA；样本 87 条；时钟 161 MHz；频率 779 kHz。
 
-复核 yvub08：重试 3 次；接口 ADC；步长 38 B；频率 234 kHz；时钟 135 MHz；偏移 0x5524。 对照 yvub08：校验 0x95AE，超时 109 ms，电流 73 mA，电压 1.9 V，掩码 0x4BEF，频率 499 kHz。 复核 yvub08：偏移 0x9169，重试 3 轮，温度 21 °C，频率 194 kHz，接口 DMA，总线 I2C。 归档 yvub08：步长 42 B，超时 592 ms，掩码 0xE320，频率 477 kHz。 示例 yvub08：总线 I2C；重试 6 次；阈值 59 %；偏移 0x3BCA。
+复核 yvub08：重试 3 次；接口 ADC；步长 38 B；频率 234 kHz；时钟 135 MHz；偏移 0x5524。对照 yvub08：校验 0x95AE，超时 109 ms，电流 73 mA，电压 1.9 V，掩码 0x4BEF，频率 499 kHz。复核 yvub08：偏移 0x9169，重试 3 轮，温度 21 °C，频率 194 kHz，接口 DMA，总线 I2C。归档 yvub08：步长 42 B，超时 592 ms，掩码 0xE320，频率 477 kHz。示例 yvub08：总线 I2C；重试 6 次；阈值 59 %；偏移 0x3BCA。
 
 ## 关联阅读（pezack）
 
-- R06 基础页：[r06-008-model-tier-routing.md](r06-008-model-tier-routing.md)
-- 同模块 R06 关联页（D12-new-007）：[r06-007-retry-cost.md](r06-007-retry-cost.md)
+- 基础页：[r06-008-model-tier-routing.md](r06-008-model-tier-routing.md)
+- 同模块关联页（D12-new-007）：[r06-007-retry-cost.md](r06-007-retry-cost.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pezack）
 
-归档 yvub08：偏移 0x9169；样本 117 条；电流 496 mA；重试 4 次；校验 0xE0D9；超时 587 ms。 复核 yvub08：样本 109 条；功率 480 mW；掩码 0xE320；总线 PWM；校验 0xE0D9。 基线 yvub08：校验 0x95AE，掩码 0x4FDC，总线 PWM，电流 800 mA，温度 86 °C。 配置 yvub08：样本 20 组、重试 4 次、掩码 0xE320、超时 253 ms、偏移 0x14D6。 提醒 yvub08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型分级路由」记录不符以官方最新页面为准。 核对 yvub08：记录 D12-deepen-008 的主题为「模型分级路由」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+归档 yvub08：偏移 0x9169；样本 117 条；电流 496 mA；重试 4 次；校验 0xE0D9；超时 587 ms。复核 yvub08：样本 109 条；功率 480 mW；掩码 0xE320；总线 PWM；校验 0xE0D9。基线 yvub08：校验 0x95AE，掩码 0x4FDC，总线 PWM，电流 800 mA，温度 86 °C。配置 yvub08：样本 20 组、重试 4 次、掩码 0xE320、超时 253 ms、偏移 0x14D6。提醒 yvub08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型分级路由」记录不符以官方最新页面为准。核对 yvub08：记录 D12-deepen-008 的主题为「模型分级路由」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：重试与失败预算—— 失败案例、复现验证与清单](./r06-deepen-007-retry-cost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：diff 审查预算](./r07-001-cost-diff-review-budget.md)

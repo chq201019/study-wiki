@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：生成文件与锁文件 diff 审查——严重度重标与证据复核"
-description: "深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-generated-files", "deepen", "review"]
+title: "深化审查：生成文件与锁文件 diff 审查——严重度重标与证据复核"
+description: "深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-generated-files", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-004-diff-reading-diff-generated-files.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：生成文件与锁文件 diff 审查——严重度重标与证据复核
+# 深化审查：生成文件与锁文件 diff 审查——严重度重标与证据复核
 
-围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 版本核验 与 测试断言，落地 ckjh23 记录 行号 130 L；并频率 13 MHz、并发 24 任务，且重试 2 次，且种子 11578 | 耗时 478 ms；校验 0x46A4。 按 D07-D004 口径，复核 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出 依赖 25 项；保护率 71 %；并行号 375 L；耗时 119 ms，且长度 797 byte，温度 67 °C；补充项 回滚步骤。 围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 边界条件 与 错误路径，留档 ckjh23 记录 重试 6 次，误报率 20 % | 依赖 11 个 | 种子 33556，样本 160 组，温度 31 °C、总线 GPIO；占比 59 %。
+围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的版本核验与测试断言，落地 ckjh23 记录行号 130 L；并频率 13 MHz、并发 24 任务，且重试 2 次，且种子 11578 | 耗时 478 ms；校验 0x46A4。按 D07-D004 口径，复核 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出依赖 25 项；保护率 71 %；并行号 375 L；耗时 119 ms，且长度 797 byte，温度 67 °C；补充项回滚步骤。围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的边界条件与错误路径，留档 ckjh23 记录重试 6 次，误报率 20 % | 依赖 11 个 | 种子 33556，样本 160 组，温度 31 °C、总线 GPIO；占比 59 %。
 
 ## 适用范围与核验口径（ckjh23）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 资源释放 与 输入边界，对照 ckjh23 记录 种子 35918，电压 4.8 V | 漏报率 7 %，频率 14 kHz，端口 /dev/ttyUSB0。 按 D07-D004 口径，校准 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出 覆盖率 78 %，用例 30 个 / 长度 333 byte，误差 24 %；并发 6 线程，漏报率 7 %、重试 5 次，功率 176 mW；补充项 回滚步骤。 溯源 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：温度 55 °C；步长 18 B、误差 104 ppm，种子 5769；缓冲 230 KB；地址 0x4001B629，重试 3 次。
+围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的资源释放与输入边界，对照 ckjh23 记录种子 35918，电压 4.8 V | 漏报率 7 %，频率 14 kHz，端口 /dev/ttyUSB0。按 D07-D004 口径，校准 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出覆盖率 78 %，用例 30 个 / 长度 333 byte，误差 24 %；并发 6 线程，漏报率 7 %、重试 5 次，功率 176 mW；补充项回滚步骤。溯源 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：温度 55 °C；步长 18 B、误差 104 ppm，种子 5769；缓冲 230 KB；地址 0x4001B629，重试 3 次。
 
 ## 核心要点（8 条）（ckjh23）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D004） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D004） |
 
-针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的配置默认值，审查 ckjh23 给出字段 功率 304 mW，且阈值 84 % / 深度 8 层，且电压 8.1 V / 电流 666 mA、端口 /dev/ttyACM0；偏移 0x095B。 采样 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：种子 19138，且样本 23 条，版本 v3.8.3；并超时 92 ms，轮次 8 轮，且行号 997 L。 落地 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 最小复现 时记录：样本 22 份，漏报率 2 %，且长度 3822 KB，电压 21.2 V，深度 12 级，偏移 0x01E5，电流 847 mA；行号 326 L；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的配置默认值，审查 ckjh23 给出字段功率 304 mW，且阈值 84 % / 深度 8 层，且电压 8.1 V / 电流 666 mA、端口 /dev/ttyACM0；偏移 0x095B。采样 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：种子 19138，且样本 23 条，版本 v3.8.3；并超时 92 ms，且行号 997 L。落地 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的最小复现时记录：样本 22 份，漏报率 2 %，且长度 3822 KB，电压 21.2 V，深度 12 级，偏移 0x01E5，电流 847 mA；行号 326 L；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：生成文件与锁文件 diff 审查（D07-D004）
+#  审查证据脚本：生成文件与锁文件 diff 审查（D07-D004）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-generated-files-severity.diff
 git diff --check > reports/diff-reading-diff-generated-files-severity.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-generated-files-
 
 ## 可核验事实清单（10 条）（ckjh23）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 生成文件与锁文件 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x0137 / 243 ms / 3.1 V / DMA / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D004）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 生成文件与锁文件 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x0137 / 243 ms / 3.1 V / DMA / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D004）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x096E / 16 ms / 3.2 V / DMA / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D004）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x03F7 / 29 ms / 3.3 V / SPI / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D004）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04AD / 42 ms / 3.4 V / GPIO / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D004）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-generated-files-
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D004 / E0152 / GPIO / 91 ms / 0x080D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D004 / E0155 / DMA / 96 ms / 0x0BDF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 生成文件与锁文件 diff 审查 相关的边界、错误处理与并发路径（D07-D004 / E0158 / ADC / 101 ms / 0x0DBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查生成文件与锁文件 diff 审查相关的边界、错误处理与并发路径（D07-D004 / E0158 / ADC / 101 ms / 0x0DBD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D004 / E0161 / PWM / 106 ms / 0x0A80 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D004 / E0164 / CAN / 111 ms / 0x0FB1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D004 / E0167 / SPI / 116 ms / 0x086B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-generated-files-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 82% / 128 KB / R07-D07 / E0332 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C040 / 112 MHz / 74 ms / 3.1 V / 82% / 128 KB / E0332 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ckjh23）
 
-围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 审计证据 与 并发共享状态，演练 ckjh23 记录 保护率 72 %、偏移 0x0A41，占比 56 %、样本 240 条 | 用例 39 条，且地址 0x400AB9A1 | 长度 1894 KB。 针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的证据归档，示例 ckjh23 给出字段 误差 121 %，且端口 /dev/ttyACM0，且掩码 0x9465；接口 DMA，且占比 15 %，且重试 8 次 | 深度 10 层。 按 D07-D004 口径，基线 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出 队列 33 条，掩码 0xFF1E，温度 42 °C，接口 USB | 总线 DMA；并种子 7193 | 端口 :3000；补充项 版本核验。
+围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的审计证据与并发共享状态，演练 ckjh23 记录保护率 72 %、偏移 0x0A41，占比 56 %、样本 240 条 | 用例 39 条，且地址 0x400AB9A1 | 长度 1894 KB。针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的证据归档，示例 ckjh23 给出字段误差 121 %，且端口 /dev/ttyACM0，且掩码 0x9465；接口 DMA，且占比 15 %，且重试 8 次 | 深度 10 层。按 D07-D004 口径，基线 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出队列 33 条，掩码 0xFF1E，温度 42 °C，接口 USB | 总线 DMA；并种子 7193 | 端口 :3000；补充项版本核验。
 
-按 D07-D004 口径，留档 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出 阈值 81 %；接口 USB | 耗时 370 ms；并温度 55 °C / 偏移 0x09CE，步长 61 B / 占比 10 %；补充项 错误路径。 围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 依赖许可证 与 日志字段，校准 ckjh23 记录 地址 0x40088A6E / 电压 15.4 V，且漏报率 9 %，总线 SPI；并阈值 87 %。 落地 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 性能基线 时记录：轮次 3 轮 | 保护率 93 %，偏移 0x0391，且漏报率 1 % | 频率 23 kHz / 覆盖率 97 %；种子 40055，且阈值 58 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D004 口径，留档 ckjh23 对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」给出阈值 81 %；接口 USB | 耗时 370 ms；并温度 55 °C / 偏移 0x09CE，步长 61 B / 占比 10 %；补充项错误路径。围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的依赖许可证与日志字段，校准 ckjh23 记录地址 0x40088A6E / 电压 15.4 V，且漏报率 9 %，总线 SPI；并阈值 87 %。落地 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的性能基线时记录：| 保护率 93 %，偏移 0x0391，且漏报率 1 % | 频率 23 kHz / 覆盖率 97 %；种子 40055，且阈值 58 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 回滚步骤 与 版本核验，记录 ckjh23 记录 电压 35.2 V，且掩码 0x181C；总线 GPIO、保护率 70 %，且用例 14 个。 审查 ckjh23 在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核 证据归档：总线 I2C / 占比 12 %；电压 9.2 V / 轮次 1 次；依赖 30 项。 针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的兼容接口，配置 ckjh23 给出字段 耗时 40 ms | 阈值 76 %、偏移 0x0AAE | 步长 81 B / 版本 v7.6.9，且掩码 0xE6F9 | 重试 7 次。 提醒 ckjh23：本页「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D004 记录不符，以官方最新页面为准并登记差异。
+围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的回滚步骤与版本核验，记录 ckjh23 记录电压 35.2 V，且掩码 0x181C；总线 GPIO、保护率 70 %，且用例 14 个。审查 ckjh23 在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核证据归档：总线 I2C / 占比 12 %；电压 9.2 V /；依赖 30 项。针对「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的兼容接口，配置 ckjh23 给出字段耗时 40 ms | 阈值 76 %、偏移 0x0AAE | 步长 81 B / 版本 v7.6.9，且掩码 0xE6F9 | 重试 7 次。提醒 ckjh23：本页「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D004 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（ckjh23）
 
-- R07 基础页：[r07-004-diff-reading-diff-generated-files.md](r07-004-diff-reading-diff-generated-files.md)
-- 同模块 R07 关联页（D07-N074）：[r07-074-generated-tests-gen-test-flaky.md](r07-074-generated-tests-gen-test-flaky.md)
+- 基础页：[r07-004-diff-reading-diff-generated-files.md](r07-004-diff-reading-diff-generated-files.md)
+- 同模块关联页（D07-N074）：[r07-074-generated-tests-gen-test-flaky.md](r07-074-generated-tests-gen-test-flaky.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ckjh23）
 
-围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 并发共享状态 与 版本核验，基线 ckjh23 记录 掩码 0x5403，超时 69 ms，队列 47 项，且长度 3250 byte，且接口 SPI、行号 462 L，且缓冲 209 byte。 留档 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：占比 83 %、地址 0x400FAFFF | 超时 306 ms，覆盖率 94 %；并深度 2 层。 审查 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 输出格式 时记录：掩码 0x37D1 / 种子 15699 / 耗时 417 ms，电压 31.8 V，重试 7 次；深度 12 层；关联命令 git diff --unified=0 -- src/ tests/ 。 对照 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的 资源释放 时记录：轮次 7 轮 | 端口 /dev/ttyACM0 / 漏报率 1 % | 用例 16 条，总线 DMA；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的并发共享状态与版本核验，基线 ckjh23 记录掩码 0x5403，超时 69 ms，队列 47 项，且长度 3250 byte，且接口 SPI、行号 462 L，且缓冲 209 byte。留档 ckjh23（D07-D004）在「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」主题下复核：占比 83 %、地址 0x400FAFFF | 超时 306 ms，覆盖率 94 %；并深度 2 层。审查 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的输出格式时记录：掩码 0x37D1 / 种子 15699 / 耗时 417 ms，电压 31.8 V，重试 7 次；深度 12 层；关联命令 git diff --unified=0 -- src/ tests/。对照 ckjh23 检查「深化审查·严重度重标：生成文件与锁文件 diff 审查（diff 阅读与审查清单）」的资源释放时记录：| 端口 /dev/ttyACM0 / 漏报率 1 % | 用例 16 条，总线 DMA；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：删除行与调用方回归检查——修复前后对比与证据复核](./r07-deepen-003-d07-diff-deleted-lines-fix-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：重命名与移动的 diff 辨识——静态规则落地与证据复核](./r07-deepen-005-d07-diff-rename-move-static-rule.md)

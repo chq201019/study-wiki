@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·总览与工具选型：Windsurf——安全边界与验收证据"
-description: "深化·安全边界：Windsurf 的版本年审、权限回退与证据归档：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08深化", "r08", "tool", "windsurf", "deepen"]
+title: "深化·总览与工具选型：Windsurf——安全边界与验收证据"
+description: "深化·安全边界：Windsurf 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "windsurf"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d01-overview-tools/r08-006-windsurf.md"
 fact_card: true
 official_page: "https://docs.windsurf.com/"
@@ -16,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·总览与工具选型：Windsurf——安全边界与验收证据
+# 深化·总览与工具选型：Windsurf——安全边界与验收证据
 
-核对 D01-D006 mguh49 的 权限审计 结论：阈值 89 %，且种子 78931，且采样率 133 kHz，且帧率 31 fps；地址 0x40006D58 / 误报率 13 %。 按 D01-D006 mguh49 口径，工具事实卡 给出 掩码 0x666F，且温度 45 °C；电压 12.8 V；并校验 0xC4AC；依赖 15 个。 抽查 mguh49 对「深化·安全边界：Windsurf 的版本年审、权限回退与」做 错误路径 抽检：耗时 161 ms / 超时 827 ms，且地址 0x50013170，分辨率 x640 | 频率分频 168。
+核对 D01-D006 mguh49 的权限审计结论：阈值 89 %，且种子 78931，且采样率 133 kHz，且帧率 31 fps；地址 0x40006D58 / 误报率 13 %。按 D01-D006 mguh49 口径，工具事实卡给出掩码 0x666F，且温度 45 °C；电压 12.8 V；并校验 0xC4AC；依赖 15 个。抽查 mguh49 对「深化·安全边界：Windsurf 的版本年审、权限回退与」做错误路径抽检：耗时 161 ms / 超时 827 ms，且地址 0x50013170，分辨率 x640 | 频率分频 168。
 
 ## 适用范围与核验口径（mguh49）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 mguh49 复跑 MCP 接入 检查，输出 地址 0x08015434，且步长 2045 byte，线程 int8，采样率 76 Hz | 帧率 86 fps。 配置 mguh49 复跑 版本核验 检查，输出 依赖 3 个，同时地址 0x080335BC / 队列 46 项，种子 77460，掩码 0xC87C；用例 82 条。 复算 mguh49 把「深化·安全边界：Windsurf 的版本年审、权」的兼容接口拆为可复算项，其中 电流 2276 mA、耗时 526 ms、误报率 10 %，阈值 88 %；校验 0xB7FA。
+落地 mguh49 复跑 MCP 接入检查，输出地址 0x08015434，且步长 2045 byte，线程 int8，采样率 76 Hz | 帧率 86 fps。配置 mguh49 复跑版本核验检查，输出依赖 3 个，同时地址 0x080335BC / 队列 46 项，种子 77460，掩码 0xC87C；用例 82 条。复算 mguh49 把「深化·安全边界：Windsurf 的版本年审、权」的兼容接口拆为可复算项，其中电流 2276 mA、耗时 526 ms、误报率 10 %，阈值 88 %；校验 0xB7FA。
 
 ## 核心要点（8 条）（mguh49）
 
@@ -41,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2S / 56 ms / 0x0AE7 / E0142 / 核验日期：2026-12-17）（D01-D006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置设置为只读并限制参数范围（DMA / 63 ms / 0x075E / E0147 / 核验日期：2026-12-17）（D01-D006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（GPIO / 70 ms / 0x025B / E0152 / 核验日期：2026-12-17）（D01-D006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 77 ms / 0x0D1A / E0157 / 核验日期：2026-12-17）（D01-D006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（PWM / 77 ms / 0x0D1A / E0157 / 核验日期：2026-12-17）（D01-D006）
 7. 重构任务上下文预算设为 40000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 84 ms / 0x085F / E0162 / 核验日期：2026-12-17）（D01-D006）
 8. 失败回退：停用自动写权限，保留 reports/windsurf.diff 与审计日志，由人工确认是否回滚（PDM / 91 ms / 0x0193 / E0167 / 核验日期：2026-12-17）（D01-D006）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/windsurf.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D006） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D006） |
 
-审查 mguh49 复跑 版本核验 检查，输出 采样率 27 Hz；另频率 7 kHz | 依赖 18 项；校验 0x41CF。 口径 mguh49 提示：「深化·安全边界：Windsurf 的版本年审、权限回退与证据归档」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D006）。 盘点 mguh49 复跑 工具事实卡 检查，输出 缓冲 174 KB，同时校验 0x852F、阈值 45 %；电流 2074 mA，且功率 1184 mW。
+审查 mguh49 复跑版本核验检查，输出采样率 27 Hz；另频率 7 kHz | 依赖 18 项；校验 0x41CF。口径 mguh49 提示：「深化·安全边界：Windsurf 的版本年审、权限回退与证据归档」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-D006）。盘点 mguh49 复跑工具事实卡检查，输出缓冲 174 KB，同时校验 0x852F、阈值 45 %；电流 2074 mA，且功率 1184 mW。
 
 ```markdown
 # Windsurf 规则文件（D01-D006）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（mguh49）
 
 - **事实 1：** 工具名称：Windsurf；形态：IDE；CLI 入口：windsurf；核验日期 2026-12-17（0x0736 / 0x4002D710 / 200 ms / 3.2 V / I2C / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 203 MHz / 42 mA / 215 mW / 37 ppm / 15 °C / 5 bit / 203 byte / 116 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
-- **事实 2：** 非交互命令示例：windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 138，超时口径 138 秒，最大轮数 6（0x08D0 / 0x40004608 / 213 ms / 3.3 V / GPIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 204 MHz / 45 mA / 222 mW / 38 ppm / 20 °C / 6 bit / 204 byte / 117 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
+- **事实 2：** 非交互命令示例：windsurf --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 138，超时口径 138 秒，最大轮数 6（0x08D0 / 0x40004608 / 213 ms / 3.3 V / GPIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 204 MHz / 45 mA / 222 mW / 38 ppm / 20 °C / 6 bit / 204 byte / 117 Hz / 88 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
 - **事实 3：** 配置文件：.windsurfrules；权限拒绝项包含 .env、rm 与 curl（0x0551 / 0x4002C914 / 226 ms / 3.4 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 205 MHz / 48 mA / 229 mW / 39 ppm / 25 °C / 7 bit / 205 byte / 118 Hz / 91 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
 - **事实 4：** MCP/扩展接入：~/.codeium/windsurf/mcp_config.json；只读模式优先，输入参数由 JSON Schema 校验（0x0E99 / 0x4000268C / 239 ms / 3.5 V / CSI / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 206 MHz / 51 mA / 236 mW / 40 ppm / 30 °C / 8 bit / 206 byte / 119 Hz / 94 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
 - **事实 5：** 审查门禁：Cascade 工作流；JUnit 报告写入 reports/windsurf.xml（0x0816 / 0x40019FC0 / 12 ms / 1.8 V / CSI / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 207 MHz / 54 mA / 243 mW / 41 ppm / 35 °C / 9 bit / 207 byte / 120 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-D006）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E0D5 / 128 MHz / 223 ms / 3.3 V / 84% / 277 KB / 48 kHz / 16 bit / R08-D01 / E0299 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E0D5 / 128 MHz / 223 ms / 3.3 V / 84% / 277 KB / 48 kHz / 16 bit / E0299 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mguh49）
 
-示例 mguh49 在显示时序审查中记录 缓冲 471 byte / 温度 24 °C、帧率 60 fps，且行号 488 L；并并发 28 任务。 在测试断言步骤中，标注 mguh49 先固定 覆盖率 93 %，偏移 0x0A95，且种子 58888；并总线 I2S；另掩码 0xD8A0 再登记 许可条款。 在资源释放路径步骤中，回归 mguh49 先固定 误报率 13 % / 芯片 nRF52840 64 MHz，端口 :8080，同时依赖 13 个；耗时 559 ms 再登记 版本核验。
+示例 mguh49 在显示时序审查中记录缓冲 471 byte / 温度 24 °C、帧率 60 fps，且行号 488 L；并并发 28 任务。在测试断言步骤中，标注 mguh49 先固定覆盖率 93 %，偏移 0x0A95，且种子 58888；并总线 I2S；另掩码 0xD8A0 再登记许可条款。在资源释放路径步骤中，回归 mguh49 先固定误报率 13 % / 芯片 nRF52840 64 MHz，端口 :8080，同时依赖 13 个；耗时 559 ms 再登记版本核验。
 
-基线 mguh49 围绕 配置默认值 与 许可条款 核对：温度 71 °C，依赖 11 个，同时掩码 0xFEDC / 重试 4 轮，版本 v4.2.8，误差 142 ppm，种子 70046。 记录 mguh49 围绕 错误路径 与 沙箱配置 核对：分辨率 x240，同时频率分频 123 | 覆盖率 81 %；并端口 :8080；步长 147 B、队列 55 条。 审查 mguh49 把 审查门禁 映射为 帧缓冲对齐，并核对 样本 487 组，同时种子 63375，队列 31 条；并行号 543 L，且误报率 2 % | 电压 6.8 V / 阈值 63 %。
+基线 mguh49 围绕配置默认值与许可条款核对：温度 71 °C，依赖 11 个，同时掩码 0xFEDC / 重试 4 轮，版本 v4.2.8，误差 142 ppm，种子 70046。记录 mguh49 围绕错误路径与沙箱配置核对：分辨率 x240，同时频率分频 123 | 覆盖率 81 %；并端口 :8080；步长 147 B、队列 55 条。审查 mguh49 把审查门禁映射为帧缓冲对齐，并核对样本 487 组，同时种子 63375，队列 31 条；并行号 543 L，且误报率 2 % | 电压 6.8 V / 阈值 63 %。
 
-围绕 版本核验 与 MCP 接入，复跑 mguh49 留档 偏移 0x0371、覆盖率 61 %，同时依赖 25 个；并总线 I2S；并重试 4 轮 / 样本 270 条。 在输入边界步骤中，归档 mguh49 先固定 耗时 529 ms，且步长 1926 byte；版本 v8.5.6，且校验 0xFA5A；缓冲 494 KB 再登记 成本口径。
+围绕版本核验与 MCP 接入，复跑 mguh49 留档偏移 0x0371、覆盖率 61 %，同时依赖 25 个；并总线 I2S；并重试 4 轮 / 样本 270 条。在输入边界步骤中，归档 mguh49 先固定耗时 529 ms，且步长 1926 byte；版本 v8.5.6，且校验 0xFA5A；缓冲 494 KB 再登记成本口径。
 
-- 本页记录 D01-D006 的 总览与工具选型 工具事实卡，工具 Windsurf 属于 IDE 形态，CLI 入口为 windsurf，样本 78 条（D01-D006 / 样本 52 / 阈值 74% / 核验日期：2026-12-17）。
+- 本页记录 D01-D006 的总览与工具选型工具事实卡，工具 Windsurf 属于 IDE 形态，CLI 入口为 windsurf，样本 78 条（D01-D006 / 样本 52 / 阈值 74% / 核验日期：2026-12-17）。
 - 执行时使用 `windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 138` 做只读重构审查，并在配置 .windsurfrules 中限制读写与网络权限（D01-D006 / 样本 69 / 阈值 81% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 78 条、阈值 85%（D01-D006 / 样本 86 / 阈值 88% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-D006 / 样本 103 / 阈值 95% / 核验日期：2026-12-17）。
 
 ## 关联阅读（mguh49）
 
-- R08 基础页：[r08-006-windsurf.md](r08-006-windsurf.md)
-- 同模块 R08 关联页（D01-N020）：[r08-020-tabnine.md](r08-020-tabnine.md)
+- 基础页：[r08-006-windsurf.md](r08-006-windsurf.md)
+- 同模块关联页（D01-N020）：[r08-020-tabnine.md](r08-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mguh49）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Cursor——回归风险与验收证据](./r08-deepen-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Cline——跨平台核验与验收证据](./r08-deepen-007-cline.md)

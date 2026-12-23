@@ -1,12 +1,10 @@
 ---
 title: "深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别）"
-description: "深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "ai-test-review-detect"]
+description: "深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "ai-test-review-detect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-001-d17-boundary-clamp.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别）
 
-样例 ourr87：偏移 0xBFAD，校验 0x6D07，样本 59 条，总线 UART，时钟 111 MHz。 口径 ourr87：频率 98 kHz；电压 2.4 V；掩码 0xCAC2；功率 734 mW；主题 深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别。 口径 ourr87：重试 1 轮、功率 591 mW、电流 401 mA、掩码 0x060C。
+样例 ourr87：偏移 0xBFAD，校验 0x6D07，样本 59 条，总线 UART，时钟 111 MHz。口径 ourr87：频率 98 kHz；电压 2.4 V；掩码 0xCAC2；功率 734 mW；主题深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别。口径 ourr87：重试 1 轮、功率 591 mW、电流 401 mA、掩码 0x060C。
 
 ## 适用范围与核验口径（bhwvaw）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ourr87：功率 73 mW，重试 3 轮，接口 CAN，步长 50 B，校验 0x7D74，超时 374 ms。 复核 ourr87：接口 PWM、总线 SPI、功率 246 mW、电流 196 mA、步长 25 KB、频率 629 kHz。 基线 ourr87：频率 586 kHz、样本 60 份、接口 ADC、功率 59 mW。
+样例 ourr87：功率 73 mW，重试 3 轮，接口 CAN，步长 50 B，校验 0x7D74，超时 374 ms。复核 ourr87：接口 PWM、总线 SPI、功率 246 mW、电流 196 mA、步长 25 KB、频率 629 kHz。基线 ourr87：频率 586 kHz、样本 60 份、接口 ADC、功率 59 mW。
 
 ## 核心要点（8 条）（bhwvaw）
 
 1. 【ai-test-review-detect】进入目录 /tmp/opencode/ai_r06_cases/ai-test-review-detect，修复前运行 `python3 test_impl.py`：3/8 通过，rc=1，尾行 `PASS 3/8`（ADC / 106 ms / 核验日期：2026-12-17）（D17-deepen-001）
-2. 缺陷与修复：首版只识别字面 assertTrue(True)，漏掉 assertNotNull/expect(true).toBe(true) 与空测试体。 修复做法：以规则表加正则同时识别恒真断言、仅判非空、无断言测试与吞异常 pass，并返回命中类型。（DMA / 113 ms / 核验日期：2026-12-17）（D17-deepen-001）
+2. 缺陷与修复：首版只识别字面 assertTrue(True)，漏掉 assertNotNull/expect(true).toBe(true) 与空测试体。修复做法：以规则表加正则同时识别恒真断言、仅判非空、无断言测试与吞异常 pass，并返回命中类型。（DMA / 113 ms / 核验日期：2026-12-17）（D17-deepen-001）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（I2C / 120 ms / 核验日期：2026-12-17）（D17-deepen-001）
 4. diff 统计：+12/-3 行，hunks=1，源码 14 行、测试 17 行（GPIO / 127 ms / 核验日期：2026-12-17）（D17-deepen-001）
 5. 耗时（本机墙钟）：修复前 41.59 ms、修复后 39.77 ms，合计 81.35 ms，复跑结果与记录一致（CAN / 134 ms / 核验日期：2026-12-17）（D17-deepen-001）
 6. 费用口径：输入估算 232 token、输出估算 180 token，按示例单价折算 USD 0.000285；估算非实际账单（SPI / 141 ms / 核验日期：2026-12-17）（D17-deepen-001）
-7. 环境：ai-test-review-detect · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python ；记录 seed=116，测试元数据 ｛"target": "weak_patterns(line)", "rules": 4, "ai_review": "弱断言静态规则"｝（UART / 148 ms / 核验日期：2026-12-17）（D17-deepen-001）
+7. 环境：ai-test-review-detect · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python；记录 seed=116，测试元数据 ｛"target": "weak_patterns(line)", "rules": 4, "ai_review": "弱断言静态规则"｝（UART / 148 ms / 核验日期：2026-12-17）（D17-deepen-001）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（SPI / 155 ms / 核验日期：2026-12-17）（D17-deepen-001）
 
 ## 实战命令与代码（bhwvaw）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-001） |
 | `cd /tmp/opencode/ai_r06_cases/ai-test-review-detect && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-001） |
 
-复核 ourr87：时钟 143 MHz，阈值 95 %，步长 58 B，校验 0x854E，总线 ADC。 口径 ourr87：偏移 0xBFAD；频率 702 kHz；阈值 91 %；超时 490 ms。 配置 ourr87：功率 258 mW，偏移 0x29C2，样本 29 份，时钟 214 MHz，电压 2.4 V，步长 19 B。
+复核 ourr87：时钟 143 MHz，阈值 95 %，步长 58 B，校验 0x854E，总线 ADC。口径 ourr87：偏移 0xBFAD；频率 702 kHz；阈值 91 %；超时 490 ms。配置 ourr87：功率 258 mW，偏移 0x29C2，样本 29 份，时钟 214 MHz，电压 2.4 V，步长 19 B。
 
 ```bash
 #!/usr/bin/env bash
@@ -179,31 +177,35 @@ def t_multiple_rules(): assert len(impl.weak_patterns("assertTrue(True); assertN
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C089 / 112 MHz / 147 ms / 3.1 V / 90% / 201 KB / R06-D17 / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C089 / 112 MHz / 147 ms / 3.1 V / 90% / 201 KB / E0655 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bhwvaw）
 
-复核 ourr87：偏移 0xBFAD，电流 22 mA，功率 470 mW，步长 64 KB，超时 504 ms。 口径 ourr87：掩码 0xF411；样本 36 条；重试 8 轮；接口 UART；步长 45 KB。 示例 ourr87：样本 58 条，时钟 19 MHz，电流 671 mA，阈值 83 %；命令 python3 test_impl.py。
+复核 ourr87：偏移 0xBFAD，电流 22 mA，功率 470 mW，步长 64 KB，超时 504 ms。口径 ourr87：掩码 0xF411；样本 36 条；重试 8 轮；接口 UART；步长 45 KB。示例 ourr87：样本 58 条，时钟 19 MHz，电流 671 mA，阈值 83 %；命令 python3 test_impl.py。
 
-配置 ourr87：时钟 207 MHz、样本 19 组、阈值 73 %、步长 9 KB、频率 225 kHz、功率 675 mW。 跟踪 ourr87：电压 2.2 V，步长 11 B，超时 529 ms，接口 CAN，功率 893 mW。 配置 ourr87：阈值 68 %；电压 3.1 V；功率 211 mW；步长 13 B。
+配置 ourr87：时钟 207 MHz、样本 19 组、阈值 73 %、步长 9 KB、频率 225 kHz、功率 675 mW。跟踪 ourr87：电压 2.2 V，步长 11 B，超时 529 ms，接口 CAN，功率 893 mW。配置 ourr87：阈值 68 %；电压 3.1 V；功率 211 mW；步长 13 B。
 
-对照 ourr87：校验 0x2716，总线 I2C，步长 22 KB，掩码 0x060C，阈值 56 %。 核对 ourr87：频率 449 kHz；超时 167 ms；总线 UART；时钟 146 MHz。 归档 ourr87：电流 855 mA、校验 0x6D07、样本 27 份、总线 GPIO、频率 781 kHz。 样例 ourr87：掩码 0xF411、温度 95 °C、校验 0x647B、电流 128 mA、偏移 0x5A78、接口 I2C。 对照 ourr87：掩码 0xF411；时钟 83 MHz；温度 52 °C；电压 3.5 V。
+对照 ourr87：校验 0x2716，总线 I2C，步长 22 KB，掩码 0x060C，阈值 56 %。核对 ourr87：频率 449 kHz；超时 167 ms；总线 UART；时钟 146 MHz。归档 ourr87：电流 855 mA、校验 0x6D07、样本 27 份、总线 GPIO、频率 781 kHz。样例 ourr87：掩码 0xF411、温度 95 °C、校验 0x647B、电流 128 mA、偏移 0x5A78、接口 I2C。对照 ourr87：掩码 0xF411；时钟 83 MHz；温度 52 °C；电压 3.5 V。
 
 ## 关联阅读（bhwvaw）
 
-- R06 基础页：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
-- 同模块 R06 关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
+- 基础页：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
+- 同模块关联页（D17-new-001）：[r06-001-d17-boundary-clamp.md](r06-001-d17-boundary-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 maq25：样本 72 条，阈值 86%，超时 227 ms，校验 0x0656，I2C 总线 93 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。 记录 maq25：样本 22 条，阈值 87%，超时 221 ms，校验 0x073A，UART 总线 206 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。 记录 maq25：样本 40 条，阈值 75%，超时 140 ms，校验 0x04FF，PWM 总线 172 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。 记录 maq25：样本 90 条，阈值 83%，超时 279 ms，校验 0x0D24，PWM 总线 44 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。 记录 maq25：样本 56 条，阈值 84%，超时 221 ms，校验 0x0EEF，I2C 总线 34 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。 记录 maq25：样本 68 条，阈值 69%，超时 391 ms，校验 0x0D8B，CAN 总线 91 MHz，主题 深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。
+记录 maq25：样本 72 条，阈值 86%，超时 227 ms，校验 0x0656，I2C 总线 93 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。记录 maq25：样本 22 条，阈值 87%，超时 221 ms，校验 0x073A，UART 总线 206 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。记录 maq25：样本 40 条，阈值 75%，超时 140 ms，校验 0x04FF，PWM 总线 172 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。记录 maq25：样本 90 条，阈值 83%，超时 279 ms，校验 0x0D24，PWM 总线 44 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。记录 maq25：样本 56 条，阈值 84%，超时 221 ms，校验 0x0EEF，I2C 总线 34 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。记录 maq25：样本 68 条，阈值 69%，超时 391 ms，校验 0x0D8B，CAN 总线 91 MHz，主题深化实测：AI 生成弱断言的静态识别规则（测试审查 / 弱断言识别），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bhwvaw）
 
-归档 ourr87：校验 0x2716；重试 8 轮；掩码 0xCAC2；电压 2.8 V。 样例 ourr87：电压 2.3 V、超时 517 ms、功率 805 mW、阈值 61 %。 基线 ourr87：总线 SPI，重试 7 次，校验 0x647B，温度 49 °C，电压 1.9 V。 口径 ourr87：掩码 0xF411；校验 0x6D07；功率 679 mW；步长 36 KB。 提醒 ourr87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别」记录不符以官方最新页面为准。 核对 ourr87：记录 D17-deepen-001 的主题为「深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+归档 ourr87：校验 0x2716；重试 8 轮；掩码 0xCAC2；电压 2.8 V。样例 ourr87：电压 2.3 V、超时 517 ms、功率 805 mW、阈值 61 %。基线 ourr87：总线 SPI，重试 7 次，校验 0x647B，温度 49 °C，电压 1.9 V。口径 ourr87：掩码 0xF411；校验 0x6D07；功率 679 mW；步长 36 KB。提醒 ourr87：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别」记录不符以官方最新页面为准。核对 ourr87：记录 D17-deepen-001 的主题为「深化实测：AI 生成弱断言的静态识别规则测试审查 / 弱断言识别」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：回归引入提交的二分定位边界（回归套件 / 二分定位）](./r06-015-d17-regression-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-002-d17-spec-trace-matrix](./r06-deepen-002-d17-spec-trace-matrix.md)

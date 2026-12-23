@@ -1,12 +1,10 @@
 ---
-title: "深化：嵌入式与硬件场景：RTOS 优先级与调度——R06 失败案例、复现验证与清单"
-description: "RTOS 优先级与调度：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "深化", "r06", "rtos", "deepen"]
+title: "深化：嵌入式与硬件场景：RTOS 优先级与调度—— 失败案例、复现验证与清单"
+description: "RTOS 优先级与调度：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "rtos"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d15-embedded-hardware/r06-004-rtos-priority.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：嵌入式与硬件场景：RTOS 优先级与调度——R06 失败案例、复现验证与清单
+# 嵌入式与硬件场景：RTOS 优先级与调度—— 失败案例、复现验证与清单
 
-归档 lner64：频率 558 kHz；功率 347 mW；步长 41 KB；超时 179 ms。 记录 lner64：样本 91 份；接口 UART；功率 850 mW；电流 880 mA；重试 6 轮；频率 345 kHz；主题 RTOS 优先级与调度。 跟踪 lner64：接口 GPIO，掩码 0x1EE4，超时 168 ms，样本 36 条，电流 595 mA，时钟 76 MHz。
+归档 lner64：频率 558 kHz；功率 347 mW；步长 41 KB；超时 179 ms。记录 lner64：样本 91 份；接口 UART；功率 850 mW；电流 880 mA；重试 6 轮；频率 345 kHz；主题 RTOS 优先级与调度。跟踪 lner64：接口 GPIO，掩码 0x1EE4，超时 168 ms，样本 36 条，电流 595 mA，时钟 76 MHz。
 
 ## 适用范围与核验口径（jegztz）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 lner64：时钟 158 MHz；步长 14 B；总线 ADC；温度 89 °C；掩码 0x9CC4；功率 335 mW。 记录 lner64：温度 64 °C；接口 SPI；时钟 40 MHz；重试 3 次；频率 718 kHz；步长 25 B。 核对 lner64：接口 DMA，样本 43 份，频率 626 kHz，总线 ADC，掩码 0x9CC4。
+记录 lner64：时钟 158 MHz；步长 14 B；总线 ADC；温度 89 °C；掩码 0x9CC4；功率 335 mW。记录 lner64：温度 64 °C；接口 SPI；时钟 40 MHz；重试 3 次；频率 718 kHz；步长 25 B。核对 lner64：接口 DMA，样本 43 份，频率 626 kHz，总线 ADC，掩码 0x9CC4。
 
 ## 核心要点（8 条）（jegztz）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-deepen-004） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 rtos-priority` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-deepen-004） |
 
-口径 lner64：超时 368 ms，电压 2.4 V，偏移 0x50D4，电流 576 mA，校验 0xF680。 对照 lner64：接口 PWM，功率 777 mW，温度 54 °C，校验 0x8465，掩码 0x9CC4。 记录 lner64：偏移 0x8586、重试 3 轮、温度 62 °C、超时 574 ms、阈值 74 %、样本 29 组。
+口径 lner64：超时 368 ms，电压 2.4 V，偏移 0x50D4，电流 576 mA，校验 0xF680。对照 lner64：接口 PWM，功率 777 mW，温度 54 °C，校验 0x8465，掩码 0x9CC4。记录 lner64：偏移 0x8586、重试 3 轮、温度 62 °C、超时 574 ms、阈值 74 %、样本 29 组。
 
 ```c
 /* 外设配置示例：RTOS 优先级与调度（D15-deepen-004） */
@@ -148,27 +146,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k rtos_priority
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B09D / 104 MHz / 167 ms / 3.4 V / 80% / 221 KB / R06-D15 / E0295 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B09D / 104 MHz / 167 ms / 3.4 V / 80% / 221 KB / E0295 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jegztz）
 
-归档 lner64：阈值 63 %；超时 254 ms；样本 109 条；偏移 0x2E73。 口径 lner64：电压 2.3 V，偏移 0x9BC3，总线 UART，样本 103 组，接口 DMA。 归档 lner64：接口 UART；功率 571 mW；频率 69 kHz；掩码 0x2197；命令 idf.py set-target esp32s3 && idf.py build。
+归档 lner64：阈值 63 %；超时 254 ms；样本 109 条；偏移 0x2E73。口径 lner64：电压 2.3 V，偏移 0x9BC3，总线 UART，样本 103 组，接口 DMA。归档 lner64：接口 UART；功率 571 mW；频率 69 kHz；掩码 0x2197；命令 idf.py set-target esp32s3 && idf.py build。
 
-记录 lner64：步长 59 B、样本 58 份、时钟 113 MHz、掩码 0x2197、超时 111 ms、阈值 62 %。 核对 lner64：总线 GPIO，电压 3.3 V，功率 837 mW，阈值 77 %，超时 127 ms。 配置 lner64：步长 8 KB；时钟 141 MHz；电流 747 mA；接口 DMA；阈值 85 %。
+记录 lner64：步长 59 B、样本 58 份、时钟 113 MHz、掩码 0x2197、超时 111 ms、阈值 62 %。核对 lner64：总线 GPIO，电压 3.3 V，功率 837 mW，阈值 77 %，超时 127 ms。配置 lner64：步长 8 KB；时钟 141 MHz；电流 747 mA；接口 DMA；阈值 85 %。
 
-核对 lner64：电压 2.0 V；温度 71 °C；样本 44 份；时钟 196 MHz；总线 UART。 复核 lner64：重试 6 轮、超时 279 ms、温度 93 °C、频率 235 kHz。 样例 lner64：电压 3.5 V，接口 I2C，功率 459 mW，校验 0x8465，频率 102 kHz，重试 8 轮。 核对 lner64：功率 755 mW，掩码 0x1EE4，时钟 234 MHz，校验 0x8465，温度 37 °C，电流 637 mA。 跟踪 lner64：频率 25 kHz；功率 450 mW；电流 28 mA；偏移 0x2E73；超时 387 ms；总线 UART。
+核对 lner64：电压 2.0 V；温度 71 °C；样本 44 份；时钟 196 MHz；总线 UART。复核 lner64：重试 6 轮、超时 279 ms、温度 93 °C、频率 235 kHz。样例 lner64：电压 3.5 V，接口 I2C，功率 459 mW，校验 0x8465，频率 102 kHz，重试 8 轮。核对 lner64：功率 755 mW，掩码 0x1EE4，时钟 234 MHz，校验 0x8465，温度 37 °C，电流 637 mA。跟踪 lner64：频率 25 kHz；功率 450 mW；电流 28 mA；偏移 0x2E73；超时 387 ms；总线 UART。
 
 ## 关联阅读（jegztz）
 
-- R06 基础页：[r06-004-rtos-priority.md](r06-004-rtos-priority.md)
-- 同模块 R06 关联页（D15-new-006）：[r06-006-dma-cache.md](r06-006-dma-cache.md)
+- 基础页：[r06-004-rtos-priority.md](r06-004-rtos-priority.md)
+- 同模块关联页（D15-new-006）：[r06-006-dma-cache.md](r06-006-dma-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jegztz）
 
-验收 lner64：频率 512 kHz；电流 818 mA；温度 70 °C；超时 449 ms。 示例 lner64：温度 58 °C；总线 UART；掩码 0xEC6F；接口 PWM。 基线 lner64：校验 0x5634，掩码 0x1EE4，步长 5 B，超时 386 ms。 对照 lner64：步长 54 KB；超时 435 ms；样本 55 份；偏移 0x2E73；温度 22 °C；校验 0xC4AB。 提醒 lner64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与调度」记录不符以官方最新页面为准。 核对 lner64：记录 D15-deepen-004 的主题为「RTOS 优先级与调度」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+验收 lner64：频率 512 kHz；电流 818 mA；温度 70 °C；超时 449 ms。示例 lner64：温度 58 °C；总线 UART；掩码 0xEC6F；接口 PWM。基线 lner64：校验 0x5634，掩码 0x1EE4，步长 5 B，超时 386 ms。对照 lner64：步长 54 KB；超时 435 ms；样本 55 份；偏移 0x2E73；温度 22 °C；校验 0xC4AB。提醒 lner64：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「RTOS 优先级与调度」记录不符以官方最新页面为准。核对 lner64：记录 D15-deepen-004 的主题为「RTOS 优先级与调度」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenOCD 文档：[https://openocd.org/doc/html/index.html](https://openocd.org/doc/html/index.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：寄存器与时钟树配置—— 失败案例、复现验证与清单](./r06-deepen-003-register-clock-tree.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：中断安全与临界区—— 失败案例、复现验证与清单](./r06-deepen-005-interrupt-safety.md)

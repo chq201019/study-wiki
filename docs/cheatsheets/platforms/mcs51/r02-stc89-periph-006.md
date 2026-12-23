@@ -1,18 +1,16 @@
 ---
-title: "STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用（STC89C52RC · R02-006）"
-description: "STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用；适用 STC89C52RC 与 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用（STC89C52RC）"
+description: "STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用；适用 STC89C52RC 与 STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
   - "series/stc89"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
 series: "stc89"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C52RC / STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议）"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89 下载协议）"
 ---
 
-# STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用（STC89C52RC · R02-006）
+# STC89 外设/寄存器速查表：PxM0/PxM1 端口模式与 P2 复用（STC89C52RC）
 
-> **适用型号/版本**：STC89（代表：STC89C52RC）｜ **SDK/工具链**：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STC89（代表：STC89C52RC）｜ **SDK/工具链**：STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6（STC89 协议） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **PxM0/PxM1 端口模式与 P2 复用 / 中断优先级与并发**：UART（0023H） 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · PxM0/PxM1 端口模式与 P2 复用**：禁止把其他系列寄存器/位域套用到 STC89；串口乱码（6T/12T 模式与波特率初值不匹配或晶振不是 11.0592 MHz） 是「PxM0/PxM1 端口模式与 P2 复用」高发异常；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（PxM0/PxM1 端口模式与 P2 复用）**：运用 stcgal -P stc89 -p /dev/ttyUSB0 -b 9600 firmware.hex、makebin -p firmware.ihx firmware.bin 或调试器读回 P4（按 STC89 数据手册） 与外设状态寄存器；结合 RST（高电平复位） 的实测波形/电平判断是设定异常还是电气异常。
-11. **PxM0/PxM1 端口模式与 P2 复用｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 P2（0xA0） 等目标寄存器逐项测试。
-12. **PxM0/PxM1 端口模式与 P2 复用 / 来源与边界说明**：核验日期 2026-12-16；基于 SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件 与 stcgal 1.6 Documentation（STC89 下载协议）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **PxM0/PxM1 端口模式与 P2 复用｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 P2（0xA0） 等目标寄存器逐项测试。
+12. **PxM0/PxM1 端口模式与 P2 复用 / 来源与边界说明**：核验日期 2026-12-16；基于 SDCC 4.4.0 / Keil C51 编译选项与 STC89 头文件与 stcgal 1.6 Documentation（STC89 下载协议）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -60,12 +58,12 @@ sources:
 | P4（按 STC89 数据手册） | 定时器/PWM（PxM0/PxM1 端口模式与 P2 复用） | P4（按 STC89 数据手册） | 写前校验时钟已使能；UART（0023H） 标志需按手册清除 |
 | TMOD（0x89） | 低功耗/唤醒（PxM0/PxM1 端口模式与 P2 复用） | P4（按 STC89 数据手册） | 写前核实时钟已使能；Timer2（002BH，STC89C52 有） 标志需按手册清除 |
 | TCON（0x88） | 外设时钟/状态（PxM0/PxM1 端口模式与 P2 复用） | P4（按 STC89 数据手册） | 写前核实时钟已使能；WDT 复位/中断（按型号） 标志需按手册清除 |
-| PCON（0x87，IDL/PD/SMOD/GF0/GF1） | 看门狗/复位（PxM0/PxM1 端口模式与 P2 复用） | P4（按 STC89 数据手册） | 写前查明时钟已使能；TF0/TF1/RI/TI 标志 标志需按手册清除 |
+| PCON（0x87，IDL/PD/SMOD/GF0/GF1） | 看门狗/复位（PxM0/PxM1 端口模式与 P2 复用） | P4（按 STC89 数据手册） | 写前查明时钟已使能；TF0/TF1/RI/TI 标志标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) UART · STC89 · STC89C52RC · R02-006
+/* SDCC 4.4.0 (mcs51) UART · STC89 · STC89C52RC · 
  * 主题: PxM0/PxM1 端口模式与 P2 复用 | 焦点: P4（按 STC89 数据手册） */
 #include <8051.h>
 void uart_isr(void) __interrupt(4) { if (RI) { RI = 0; } if (TI) { TI = 0; } }
@@ -77,7 +75,7 @@ void r02_uart_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STC89C52RC 的「PxM0/PxM1 端口模式与 P2 复用」复核清单排查 P4（按 STC89 数据手册） 与 AUXR（0x8E，时钟/定时器模式部分型号），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STC89C52RC 的「PxM0/PxM1 端口模式与 P2 复用」复核清单排查 P4（按 STC89 数据手册） 与 AUXR（0x8E，时钟/定时器模式部分型号），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -91,21 +89,21 @@ void r02_uart_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「PxM0/PxM1 端口模式与 P2 复用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STC89C52RC）：围绕「PxM0/PxM1 端口模式与 P2 复用」在 P4（按 STC89 数据手册） 上搭建最小测试，记录 `stcgal -P stc89 -p /dev/ttyUSB0 -b 9600 firmware.hex` 的输出，并查验 `P1（0x90）` 的读回值。
-- 任务 B：以 AUXR（0x8E，时钟/定时器模式部分型号） 作交叉排查，对照 `AUXR（0x8E，按型号）` 与 `TF0/TF1/RI/TI 标志` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 AUXR（0x8E，时钟/定时器模式部分型号） 作交叉排查，对照 `AUXR（0x8E，按型号）` 与 `TF0/TF1/RI/TI 标志` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「STC-ISP 检测不到单片机/一直“正在检测目标单片机”（需冷启动断电再上电，TX/RX 交叉）」边界场景，按本篇定位步骤排查并用 `STC-ISP GUI：选择 STC89C52RC/COM 口/波特率/冷启动下载` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC89C52RC｜SDK STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0｜文档 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STC89C52RC｜SDK STC-ISP v6.9x（串口冷启动下载）/ SDCC 4.4.0｜文档 STC89C51RC/RD+ 系列中文数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STC89 | STC89C52RC
+#  复核命令单 | STC89 | STC89C52RC
 # 主题: PxM0/PxM1 端口模式与 P2 复用 | 焦点: P4（按 STC89 数据手册）
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -124,4 +122,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-stc89-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-stc89-periph-007.md)
+
+---
+
+**上一篇**：[STC89 外设/寄存器速查表：外设时钟使能与复位（STC89C52 最小系统板](./r02-stc89-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 外设/寄存器速查表：T0/T1 外部计数与 PCA 捕获（STC89C51RC](./r02-stc89-periph-007.md)

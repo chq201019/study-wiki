@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Goose 的审查任务、权限沙箱与批量门禁"
-description: "Goose 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "goose"]
+title: " 代理实战：Goose 的审查任务、权限沙箱与批量门禁"
+description: "Goose 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "goose"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Goose 的审查任务、权限沙箱与批量门禁
+# 代理实战：Goose 的审查任务、权限沙箱与批量门禁
 
-按 D04-N014 口径，落地 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出 依赖 11 个；并队列 31 条，且样本 58 条 | 校验 0x190F、版本 v5.8.5 | 占比 62 %、偏移 0x011B；补充项 性能基线。 跟踪 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核 性能基线：步长 46 B，温度 18 °C，且并发 21 任务，且误差 50 % | 阈值 75 %；行号 287 L；并版本 v5.1.9。 针对「Goose 的审查任务、权限沙箱与批量门禁」的错误路径，溯源 avoi31 给出字段 接口 UART，且并发 3 任务，占比 17 %，且电压 24.0 V；总线 UART；队列 64 项。
+按 D04-N014 口径，落地 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出依赖 11 个；并队列 31 条，且样本 58 条 | 校验 0x190F、版本 v5.8.5 | 占比 62 %、偏移 0x011B；补充项性能基线。跟踪 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核性能基线：步长 46 B，温度 18 °C，且并发 21 任务，且误差 50 % | 阈值 75 %；行号 287 L；并版本 v5.1.9。针对「Goose 的审查任务、权限沙箱与批量门禁」的错误路径，溯源 avoi31 给出字段接口 UART，且并发 3 任务，占比 17 %，且电压 24.0 V；总线 UART；队列 64 项。
 
 ## 适用范围与核验口径（avoi31）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：电流 424 mA，版本 v2.9.3；校验 0x93D6；误差 164 %；并依赖 28 项；并占比 32 %，且步长 37 B。 审查 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核 输入边界：深度 5 层，且漏报率 9 % / 误报率 2 %；依赖 6 项；端口 /dev/ttyUSB0，总线 GPIO。 核对 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的 多文件编辑 时记录：样本 91 组、误报率 7 %；并版本 v2.3.5，偏移 0x09D7 | 队列 41 项；轮次 2 轮；关联命令 goose --version。
+标注 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：电流 424 mA，版本 v2.9.3；校验 0x93D6；误差 164 %；并依赖 28 项；并占比 32 %，且步长 37 B。审查 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核输入边界：深度 5 层，且漏报率 9 % / 误报率 2 %；依赖 6 项；端口 /dev/ttyUSB0，总线 GPIO。核对 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的多文件编辑时记录：样本 91 组、误报率 7 %；并版本 v2.3.5，偏移 0x09D7 | 队列 41 项；关联命令 goose --version。
 
 ## 核心要点（8 条）（avoi31）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（PWM / 75 ms / 0x0E33 / E0165 / 核验日期：2026-12-17）（D04-N014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（PWM / 75 ms / 0x0E33 / E0165 / 核验日期：2026-12-17）（D04-N014）
 2. 非交互审查需限制轮数与超时：`goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 90`，输出只写入 reports/ 目录（GPIO / 82 ms / 0x0809 / E0170 / 核验日期：2026-12-17）（D04-N014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 89 ms / 0x044E / E0175 / 核验日期：2026-12-17）（D04-N014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置设置为只读并限制参数范围（I2C / 96 ms / 0x029E / E0180 / 核验日期：2026-12-17）（D04-N014）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/goose.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N014） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N014） |
 
-围绕「Goose 的审查任务、权限沙箱与批量门禁」的 依赖版本 与 权限范围，拆解 avoi31 记录 偏移 0x0991；长度 1700 byte，且轮次 9 次 | 依赖 19 项；用例 44 条，并发 4 线程 | 校验 0x7C5C / 耗时 443 ms。 记录 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 10 %，且深度 7 级 | 占比 56 %，且总线 CAN；超时 528 ms；队列 22 项；漏报率 5 %；并轮次 3 轮。 围绕「Goose 的审查任务、权限沙箱与批量门禁」的 最小复现 与 版本核验，拆解 avoi31 记录 温度 55 °C，长度 2684 KB；并端口 /dev/ttyACM0 | 并发 23 任务、保护率 83 % / 样本 28 批。
+围绕「Goose 的审查任务、权限沙箱与批量门禁」的依赖版本与权限范围，拆解 avoi31 记录偏移 0x0991；长度 1700 byte，且| 依赖 19 项；用例 44 条，并发 4 线程 | 校验 0x7C5C / 耗时 443 ms。记录 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 10 %，且深度 7 级 | 占比 56 %，且总线 CAN；超时 528 ms；队列 22 项；漏报率 5 %；并。围绕「Goose 的审查任务、权限沙箱与批量门禁」的最小复现与版本核验，拆解 avoi31 记录温度 55 °C，长度 2684 KB；并端口 /dev/ttyACM0 | 并发 23 任务、保护率 83 % / 样本 28 批。
 
 ```yaml
 model: provider/model-id
@@ -106,7 +105,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（avoi31）
 
 - **事实 1：** 工具名称：Goose；形态：终端代理；CLI 入口：goose；核验日期 2026-12-17（0x05C5 / 233 ms / 2.9 V / PWM / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
-- **事实 2：** 非交互命令示例：goose --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 90，超时口径 90 秒，最大轮数 3（0x0CAC / 6 ms / 3.0 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
+- **事实 2：** 非交互命令示例：goose --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 90，超时口径 90 秒，最大轮数 3（0x0CAC / 6 ms / 3.0 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
 - **事实 3：** 配置文件：~/.config/goose/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x0121 / 19 ms / 3.1 V / GPIO / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
 - **事实 4：** MCP/扩展接入：extensions 与 MCP；只读模式优先，输入参数由 JSON Schema 校验（0x04AB / 32 ms / 3.2 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
 - **事实 5：** 审查门禁：recipes 任务模板；JUnit 报告写入 reports/goose.xml（0x0EEF / 45 ms / 3.3 V / PWM / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N014）
@@ -153,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030CF / 40 MHz / 217 ms / 3.4 V / 76% / 271 KB / R07-D04 / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030CF / 40 MHz / 217 ms / 3.4 V / 76% / 271 KB / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avoi31）
 
-留档 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核 测试断言：电压 10.2 V | 占比 92 %，且阈值 65 %、误差 110 ppm；并误报率 14 % / 功率 521 mW；校验 0xDBAE。 基线 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 17 %；并步长 84 B、电压 12.4 V；覆盖率 68 % | 种子 16667 / 阈值 66 %。 提醒 avoi31：本页「Goose 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N014 记录不符，以官方最新页面为准并登记差异。
+留档 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核测试断言：电压 10.2 V | 占比 92 %，且阈值 65 %、误差 110 ppm；并误报率 14 % / 功率 521 mW；校验 0xDBAE。基线 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：误报率 17 %；并步长 84 B、电压 12.4 V；覆盖率 68 % | 种子 16667 / 阈值 66 %。提醒 avoi31：本页「Goose 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N014 记录不符，以官方最新页面为准并登记差异。
 
-围绕「Goose 的审查任务、权限沙箱与批量门禁」的 性能基线 与 版本核验，配置 avoi31 记录 总线 ADC、依赖 5 个；占比 43 % / 缓冲 163 byte / 种子 29723 | 队列 63 条。 演练 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的 hooks 门禁 时记录：长度 398 byte，接口 SPI，且步长 50 B / 队列 8 项，误报率 4 %；并覆盖率 96 %，种子 63696 / 轮次 5 次；关联命令 goose --version。 针对「Goose 的审查任务、权限沙箱与批量门禁」的依赖版本，复核 avoi31 给出字段 用例 22 个，覆盖率 64 %；并轮次 9 次；漏报率 4 %，且电压 16.3 V。
+围绕「Goose 的审查任务、权限沙箱与批量门禁」的性能基线与版本核验，配置 avoi31 记录总线 ADC、依赖 5 个；占比 43 % / 缓冲 163 byte / 种子 29723 | 队列 63 条。演练 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的 hooks 门禁时记录：长度 398 byte，接口 SPI，且步长 50 B / 队列 8 项，误报率 4 %；并覆盖率 96 %，种子 63696 /；关联命令 goose --version。针对「Goose 的审查任务、权限沙箱与批量门禁」的依赖版本，复核 avoi31 给出字段用例 22 个，覆盖率 64 %；并；漏报率 4 %，且电压 16.3 V。
 
-复核 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核 配置默认值：频率 76 kHz，且电压 33.6 V；并校验 0x0858；行号 884 L，且阈值 88 %。 按 D04-N014 口径，示例 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出 校验 0x7418，且用例 49 条，且轮次 2 轮；地址 0x400B2AF9；并耗时 25 ms、保护率 86 %；补充项 证据归档。 留档 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的 配置差异 时记录：长度 2689 byte、轮次 5 轮，误报率 12 %；覆盖率 62 %，漏报率 1 %；关联命令 goose --version。 记录 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 83 %；深度 2 级 / 种子 4047 | 校验 0x10AD，且漏报率 9 %。
+复核 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核配置默认值：频率 76 kHz，且电压 33.6 V；并校验 0x0858；行号 884 L，且阈值 88 %。按 D04-N014 口径，示例 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出校验 0x7418，且用例 49 条，且；地址 0x400B2AF9；并耗时 25 ms、保护率 86 %；补充项证据归档。留档 avoi31 检查「Goose 的审查任务、权限沙箱与批量门禁」的配置差异时记录：长度 2689 byte、误报率 12 %；覆盖率 62 %，漏报率 1 %；关联命令 goose --version。记录 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 83 %；深度 2 级 / 种子 4047 | 校验 0x10AD，且漏报率 9 %。
 
 ## 关联阅读（avoi31）
 
-- R07 配套深化页：[r07-deepen-014-goose.md](r07-deepen-014-goose.md)
-- 同模块 R07 关联页（D04-N025）：[r07-025-ollama.md](r07-025-ollama.md)
+- 配套深化页：[r07-deepen-014-goose.md](r07-deepen-014-goose.md)
+- 同模块关联页（D04-N025）：[r07-025-ollama.md](r07-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avoi31）
 
-核对 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：行号 426 L；地址 0x400F39A1 / 重试 1 次，且超时 436 ms；温度 95 °C；偏移 0x053C，总线 ADC；并版本 v3.4.2。 对照 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核 依赖版本：误报率 16 % / 保护率 91 %，接口 UART，误差 119 ppm、掩码 0xC482，步长 80 KB；并阈值 80 %，端口 /dev/ttyUSB1。 围绕「Goose 的审查任务、权限沙箱与批量门禁」的 配置默认值 与 证据归档，跟踪 avoi31 记录 重试 2 轮，覆盖率 63 %、种子 82671 / 依赖 26 项；并超时 271 ms。 按 D04-N014 口径，拆解 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出 缓冲 195 byte、掩码 0x2BE3，且耗时 38 ms；并深度 8 级 / 队列 58 条 / 总线 CAN；补充项 输出格式。
+核对 avoi31（D04-N014）在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核：行号 426 L；地址 0x400F39A1 / 重试 1 次，且超时 436 ms；温度 95 °C；偏移 0x053C，总线 ADC；并版本 v3.4.2。对照 avoi31 在「Goose 的审查任务、权限沙箱与批量门禁」主题下复核依赖版本：误报率 16 % / 保护率 91 %，接口 UART，误差 119 ppm、掩码 0xC482，步长 80 KB；并阈值 80 %，端口 /dev/ttyUSB1。围绕「Goose 的审查任务、权限沙箱与批量门禁」的配置默认值与证据归档，跟踪 avoi31 记录重试 2 轮，覆盖率 63 %、种子 82671 / 依赖 26 项；并超时 271 ms。按 D04-N014 口径，拆解 avoi31 对「Goose 的审查任务、权限沙箱与批量门禁」给出缓冲 195 byte、掩码 0x2BE3，且耗时 38 ms；并深度 8 级 / 队列 58 条 / 总线 CAN；补充项输出格式。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - block/goose 仓库：[https://github.com/block/goose](https://github.com/block/goose)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：Qwen Code 的审查任务、权限沙箱与批量门禁](./r07-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：OpenHands 的审查任务、权限沙箱与批量门禁](./r07-015-openhands.md)

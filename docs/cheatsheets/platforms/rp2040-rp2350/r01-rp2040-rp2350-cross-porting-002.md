@@ -1,15 +1,13 @@
 ---
-title: "RP2040/RP2350 跨代 移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时（RP2040 vs RP2350A/B · R01-002）"
-description: "RP2040/RP2350 跨代 移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时（RP2040 vs RP2350A/B）"
+description: "RP2040/RP2350 跨代移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时；适用 RP2040 vs RP2350A/B 与 pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040/RP2350 跨代 / RP2040 vs RP2350A/B / pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# RP2040/RP2350 跨代 移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时（RP2040 vs RP2350A/B · R01-002）
+# RP2040/RP2350 跨代移植/验证速查表：从 RP2350 迁到 RP2040：时钟与延时（RP2040 vs RP2350A/B）
 
-> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040/RP2350 跨代（代表型号：RP2040 vs RP2350A/B）｜ **SDK/工具链**：pico-sdk v2.1.x（RP2040/RP2350 双目标）/ MicroPython v1.25.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -76,13 +74,13 @@ cmake --build build -j
 
 ## 使用与核验建议
 
-排查 RP2040/RP2350 跨代 的「从 RP2350 迁到 RP2040：时钟与延时」问题时，先对照本表确认 RP2040 vs RP2350A/B 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查 RP2040/RP2350 跨代的「从 RP2350 迁到 RP2040：时钟与延时」问题时，先对照本表确认 RP2040 vs RP2350A/B 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：**UART/I2C/SPI 外设参数**：源（RP2350）RP2350 外设示例：PIO 状态机（PIO_CTRL / PIO_TXF0–3 / PIO_RXF0–3 / PIO_INSTR_MEM0–31 / SMx_CLKDIV / SMx_EXECCTRL / SMx_SHIFTCTRL / SMx_PINC。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040/RP2350 跨代对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移步骤（从 RP2350 迁到 RP2040）
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-rp2040-rp2350-cross-porting-003](./r01-rp2040-rp2350-cross-porting-003.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代移植/验证速查表：从 RP2040 迁到 ESP32-S3：G](./r01-rp2040-rp2350-cross-porting-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代移植/验证速查表：从 RP2040 迁到 RP2350：UAR](./r01-rp2040-rp2350-cross-porting-003.md)

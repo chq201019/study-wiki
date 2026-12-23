@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：预算告警与熔断——R06 失败案例、复现验证与清单"
-description: "预算告警与熔断：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "budget", "deepen"]
+title: "深化：成本与配额：预算告警与熔断—— 失败案例、复现验证与清单"
+description: "预算告警与熔断：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "budget"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-005-budget-alarm.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "DeepSeek API Pricing · https://api-docs.deepseek.com/quick_start/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：预算告警与熔断——R06 失败案例、复现验证与清单
+# 成本与配额：预算告警与熔断—— 失败案例、复现验证与清单
 
-示例 shzf97：步长 9 KB；时钟 221 MHz；超时 291 ms；掩码 0xD606；阈值 92 %。 样例 shzf97：接口 GPIO、掩码 0xB320、重试 2 轮、超时 320 ms；主题 预算告警与熔断。 示例 shzf97：重试 4 轮；超时 507 ms；电流 764 mA；样本 104 条。
+示例 shzf97：步长 9 KB；时钟 221 MHz；超时 291 ms；掩码 0xD606；阈值 92 %。样例 shzf97：接口 GPIO、掩码 0xB320、重试 2 轮、超时 320 ms；主题预算告警与熔断。示例 shzf97：重试 4 轮；超时 507 ms；电流 764 mA；样本 104 条。
 
 ## 适用范围与核验口径（vqyfxn）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 shzf97：总线 GPIO、电流 67 mA、阈值 61 %、重试 1 轮、偏移 0xCDBA、步长 17 KB。 核对 shzf97：接口 DMA、阈值 58 %、电流 745 mA、步长 10 B、频率 237 kHz。 核对 shzf97：频率 510 kHz、温度 26 °C、阈值 67 %、电流 838 mA、接口 UART、超时 293 ms。
+记录 shzf97：总线 GPIO、电流 67 mA、阈值 61 %、重试 1 轮、偏移 0xCDBA、步长 17 KB。核对 shzf97：接口 DMA、阈值 58 %、电流 745 mA、步长 10 B、频率 237 kHz。核对 shzf97：频率 510 kHz、温度 26 °C、阈值 67 %、电流 838 mA、接口 UART、超时 293 ms。
 
 ## 核心要点（8 条）（vqyfxn）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-005） |
 | `python3 -m cost.budget --project budget-alarm --limit 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-005） |
 
-验收 shzf97：时钟 192 MHz；温度 62 °C；电流 284 mA；功率 514 mW；步长 8 KB。 配置 shzf97：时钟 152 MHz；步长 16 KB；掩码 0xAE6D；温度 20 °C；频率 462 kHz；电流 288 mA。 样例 shzf97：样本 45 组，总线 SPI，超时 598 ms，重试 1 轮，频率 67 kHz，时钟 89 MHz。
+验收 shzf97：时钟 192 MHz；温度 62 °C；电流 284 mA；功率 514 mW；步长 8 KB。配置 shzf97：时钟 152 MHz；步长 16 KB；掩码 0xAE6D；温度 20 °C；频率 462 kHz；电流 288 mA。样例 shzf97：样本 45 组，总线 SPI，超时 598 ms，重试 1 轮，频率 67 kHz，时钟 89 MHz。
 
 ```python
 # 主题：预算告警与熔断（D12-deepen-005）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060FA / 64 MHz / 260 ms / 3.3 V / 80% / 314 KB / R06-D12 / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060FA / 64 MHz / 260 ms / 3.3 V / 80% / 314 KB / E0400 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vqyfxn）
 
-核对 shzf97：总线 PWM，接口 ADC，掩码 0xAE6D，温度 35 °C，重试 4 轮。 口径 shzf97：阈值 90 %，超时 460 ms，时钟 144 MHz，电压 3.0 V，功率 472 mW。 复核 shzf97：重试 2 轮；步长 41 B；阈值 59 %；掩码 0xD606；命令 python3 -m token.budget --input 12000 --output 150。
+核对 shzf97：总线 PWM，接口 ADC，掩码 0xAE6D，温度 35 °C，重试 4 轮。口径 shzf97：阈值 90 %，超时 460 ms，时钟 144 MHz，电压 3.0 V，功率 472 mW。复核 shzf97：重试 2 轮；步长 41 B；阈值 59 %；掩码 0xD606；命令 python3 -m token.budget --input 12000 --output 150。
 
-核对 shzf97：功率 614 mW；温度 18 °C；校验 0x5250；超时 230 ms；样本 77 组。 跟踪 shzf97：功率 589 mW，超时 585 ms，阈值 66 %，电压 2.0 V，总线 SPI，偏移 0x0F22。 示例 shzf97：校验 0x4A00、时钟 8 MHz、频率 157 kHz、电压 3.4 V、掩码 0x49AF。
+核对 shzf97：功率 614 mW；温度 18 °C；校验 0x5250；超时 230 ms；样本 77 组。跟踪 shzf97：功率 589 mW，超时 585 ms，阈值 66 %，电压 2.0 V，总线 SPI，偏移 0x0F22。示例 shzf97：校验 0x4A00、时钟 8 MHz、频率 157 kHz、电压 3.4 V、掩码 0x49AF。
 
-样例 shzf97：电压 1.8 V、偏移 0x1CC3、时钟 219 MHz、总线 ADC。 配置 shzf97：频率 799 kHz，掩码 0xB320，重试 3 轮，阈值 68 %，温度 36 °C，接口 DMA。 记录 shzf97：频率 396 kHz，步长 35 KB，重试 2 轮，样本 106 组，总线 ADC。 样例 shzf97：校验 0x4A00、重试 5 轮、电压 3.5 V、电流 173 mA、时钟 158 MHz、接口 PWM。 对照 shzf97：校验 0x4A00，超时 300 ms，掩码 0xAE6D，接口 UART，样本 60 条。
+样例 shzf97：电压 1.8 V、偏移 0x1CC3、时钟 219 MHz、总线 ADC。配置 shzf97：频率 799 kHz，掩码 0xB320，重试 3 轮，阈值 68 %，温度 36 °C，接口 DMA。记录 shzf97：频率 396 kHz，步长 35 KB，重试 2 轮，样本 106 组，总线 ADC。样例 shzf97：校验 0x4A00、重试 5 轮、电压 3.5 V、电流 173 mA、时钟 158 MHz、接口 PWM。对照 shzf97：校验 0x4A00，超时 300 ms，掩码 0xAE6D，接口 UART，样本 60 条。
 
 ## 关联阅读（vqyfxn）
 
-- R06 基础页：[r06-005-budget-alarm.md](r06-005-budget-alarm.md)
-- 同模块 R06 关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
+- 基础页：[r06-005-budget-alarm.md](r06-005-budget-alarm.md)
+- 同模块关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vqyfxn）
 
-对照 shzf97：接口 I2C、频率 78 kHz、超时 327 ms、时钟 77 MHz、样本 12 条。 验收 shzf97：阈值 80 %；功率 806 mW；偏移 0x5131；步长 37 KB。 验收 shzf97：功率 836 mW，校验 0xD22A，频率 299 kHz，电流 534 mA。 复核 shzf97：重试 3 次、电流 298 mA、时钟 140 MHz、超时 112 ms。 提醒 shzf97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「预算告警与熔断」记录不符以官方最新页面为准。 核对 shzf97：记录 D12-deepen-005 的主题为「预算告警与熔断」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+对照 shzf97：接口 I2C、频率 78 kHz、超时 327 ms、时钟 77 MHz、样本 12 条。验收 shzf97：阈值 80 %；功率 806 mW；偏移 0x5131；步长 37 KB。验收 shzf97：功率 836 mW，校验 0xD22A，频率 299 kHz，电流 534 mA。复核 shzf97：重试 3 次、电流 298 mA、时钟 140 MHz、超时 112 ms。提醒 shzf97：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「预算告警与熔断」记录不符以官方最新页面为准。核对 shzf97：记录 D12-deepen-005 的主题为「预算告警与熔断」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：批量测试生成编排—— 失败案例、复现验证与清单](./r06-deepen-004-batch-test-gen.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：团队配额池—— 失败案例、复现验证与清单](./r06-deepen-006-team-quota-pool.md)

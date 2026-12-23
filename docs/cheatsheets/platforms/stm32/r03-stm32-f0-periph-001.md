@@ -1,18 +1,16 @@
 ---
-title: "STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（STM32F030F4P6 · R03-001）"
-description: "STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 STM32F030F4P6 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（STM32F030F4P6）"
+description: "STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 STM32F030F4P6 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f0"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f0"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F0 / STM32F030F4P6 / STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（STM32F030F4P6 · R03-001）
+# STM32F0 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（STM32F030F4P6）
 
-> **适用型号/版本**：STM32F0（代表：STM32F030F4P6）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：STM32F0（代表：STM32F030F4P6）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,14 +38,14 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜CAN 中断使能与错误状态寄存器**：STM32F0（适用 STM32F030F4P6）以 STM32CubeF0 v1.11.x 为工具链，本表聚焦「CAN 中断使能与错误状态寄存器」（CAN）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **CAN 控制器与寄存器总览**：其余型号无内置 CAN）；本篇聚焦「CAN 中断使能与错误状态寄存器」，寄存器/位域名称以 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
+2. **CAN 控制器与寄存器总览**：其余型号无内置 CAN）；本篇聚焦「CAN 中断使能与错误状态寄存器」，寄存器/位域名称以 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
 3. **CAN 中断使能与错误状态寄存器｜控制与命令寄存器**：CAN_RF1R、CAN_IER；实板复验重点 CAN_BTR 的启停位、模式位与时钟使能；务必经 3.3V CAN 收发器接差分总线，两端 120Ω 终端。
 4. **CAN 中断使能与错误状态寄存器｜状态与错误标志**：CAN_BTR、CAN_MCR；HAL_CAN_ERROR_ACK（无节点 ACK）；标志清除方式（写 1 清/读状态再读数据）按手册逐位核实，以免中断风暴或丢事件。
 5. **CAN 中断使能与错误状态寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；bxCAN 需设置 BTR 位定时（Prescaler/BS1/BS2/SJW）与过滤器（FMR/FM1R/Fs1R）；BOOT0（启动选择） 与 SWDIO/SWCLK（PA13/PA14 调试） 的复用编号要在初始化前锁定。
-6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设置**：CAN_MSR、CAN_TSR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_CAN_ActivateNotification() 与 HAL_CAN_ConfigFilter() 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设置**：CAN_MSR、CAN_TSR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_CAN_ActivateNotification 与 HAL_CAN_ConfigFilter 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 中断使能与错误状态寄存器｜四类总线寄存器交叉查验**：同页还需查验 I2C：I2C_ICR；SPI：SPI_CR1；UART：USART_TDR；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 中断使能与错误状态寄存器｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CAN_BTR 与 CAN_MSR 核实写入生效。
-9. **CAN 中断使能与错误状态寄存器｜寄存器读回与排错**：用调试器或 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 读回关键寄存器；HAL_TIMEOUT（发送邮箱无空闲或总线忙） 是「CAN 中断使能与错误状态寄存器」高发异常；对照 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册 的复位值与勘误表排查。
+9. **CAN 中断使能与错误状态寄存器｜寄存器读回与排错**：用调试器或 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 读回关键寄存器；HAL_TIMEOUT（发送邮箱无空闲或总线忙） 是「CAN 中断使能与错误状态寄存器」高发异常；对照 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册的复位值与勘误表排查。
 10. **CAN 中断使能与错误状态寄存器｜中断优先级与并发保护**：HAL_CAN_ERROR_BOF（Bus-Off）；ISR 中清标志、以免阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **CAN 中断使能与错误状态寄存器｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 CAN_RF1R 等目标寄存器逐项测试；勿直接复制其他系列初始化代码。
 12. **CAN 中断使能与错误状态寄存器｜来源与边界说明**：核验日期 2026-12-16；依据 ST STM32F0 系列 Errata（2026-12 核验） 与 ST RM0360 STM32F0x0/x1/x2/x8 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F0 bxCAN · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · R03-001
+/* STM32Cube STM32F0 bxCAN · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · 
  * 主题: CAN 中断使能与错误状态寄存器 | 适用: STM32F030F4P6 | 外接 3.3V CAN 收发器与 120Ω 终端 */
 #include "stm32f0xx_hal.h"
 CAN_HandleTypeDef hcan1;
@@ -88,68 +86,68 @@ void r03_can_tx(void) {
 
 ## 使用与核验建议
 
-围绕 STM32F0 的「CAN 中断使能与错误状态寄存器」，先在实板或仿真中测试 CAN_BTR，再对照 CAN_MSR 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F0 的「CAN 中断使能与错误状态寄存器」，先在实板或仿真中测试 CAN_BTR，再对照 CAN_MSR 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_CAN_ERROR_ACK（无节点 ACK）。
 - HAL_TIMEOUT（发送邮箱无空闲或总线忙）。
 - HAL_CAN_ERROR_BOF（Bus-Off）。
-- 复现边界：R03-001 的结论以 STM32CubeF0 v1.11.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF0 v1.11.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF0 v1.11.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 中断使能与错误状态寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（STM32F030F4P6）：围绕「CAN 中断使能与错误状态寄存器」在 CAN_BTR 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f0x.cfg` 的输出，并复核 `CAN_RF1R` 的读回值。
-- 任务 B：以 CAN_MSR 作交叉查验，对照 `CAN_IER` 与 `PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 CAN_MSR 作交叉查验，对照 `CAN_IER` 与 `PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_TIMEOUT（发送邮箱无空闲或总线忙）」边界场景，按本页定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F030F4P6｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 STM32F030F4P6｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | STM32F0 | STM32F030F4P6
+#  复核命令单 | STM32F0 | STM32F030F4P6
 # 主题: CAN 中断使能与错误状态寄存器 | 总线: CAN | 焦点: CAN_BTR
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表）；PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表） | CAN_BTR / CAN_MSR 复用与电平核对 | R03-001-P446 |
-| 寄存器与标志 | CAN_RF1R / CAN_BTR | 示例地址 0x46；按 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册 读回 | R03-001-R057 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T693 |
-| 错误注入与恢复 | HAL_CAN_ERROR_ACK（无节点 ACK） | 轮询超时 14 ms；清标志后重试并记录波形 | R03-001-E944 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F030F4P6；保留日志/抓包/寄存器读回 | R03-001-C106 |
+| 本页引脚组合 | PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表）；PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表） | CAN_BTR / CAN_MSR 复用与电平核对 | |
+| 寄存器与标志 | CAN_RF1R / CAN_BTR | 示例地址 0x46；按 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_CAN_ERROR_ACK（无节点 ACK） | 轮询超时 14 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F030F4P6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：PA11 CAN_RX / PA12 CAN_TX（F072 等型号，按 AF 表） → CAN_RF1R → HAL_CAN_ERROR_ACK（无节点 ACK） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-stm32-f0-can-8739；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x190 DLC=4 D0 9A 8D 1F CF` | CAN 2.0B 收发抓包比对 | R03-001-V369 |
-| V2 | `ID 0x574 DLC=5 1F F5 DE 05 7B` | CAN 2.0B 收发抓包比对 | R03-001-V496 |
-| V3 | `ID 0x160 DLC=7 B6 EB 51 D9 7A` | CAN 2.0B 收发抓包比对 | R03-001-V759 |
-| V4 | `ID 0x50D DLC=4 11 63 8A D7 6B` | CAN 2.0B 收发抓包比对 | R03-001-V841 |
-| V5 | `ID 0x6E1 DLC=3 54 E6 EB 41 DB` | CAN 2.0B 收发抓包比对 | R03-001-V373 |
-| V6 | `ID 0x56B DLC=5 DE 98 13 93 E5` | CAN 2.0B 收发抓包比对 | R03-001-V233 |
-| V7 | `ID 0x698 DLC=4 6D A1 99 E1 CD` | CAN 2.0B 收发抓包比对 | R03-001-V859 |
-| V8 | `ID 0x659 DLC=3 75 8D CD 5D B5` | CAN 2.0B 收发抓包比对 | R03-001-V881 |
+| V1 | `ID 0x190 DLC=4 D0 9A 8D 1F CF` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x574 DLC=5 1F F5 DE 05 7B` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x160 DLC=7 B6 EB 51 D9 7A` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x50D DLC=4 11 63 8A D7 6B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x6E1 DLC=3 54 E6 EB 41 DB` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x56B DLC=5 DE 98 13 93 E5` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x698 DLC=4 6D A1 99 E1 CD` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x659 DLC=3 75 8D CD 5D B5` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x46; SPEED=400000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=14
-echo 'R03-001 can stm32-f0 182749'
+echo ' can stm32-f0 182749'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-001 can stm32-f0 182749'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-stm32-f0-periph-002.md)
-- [上一轮同类速查表 R02](./r02-stm32-f0-periph-001.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f0-periph-002.md)
+- [上一轮同类速查表](./r02-stm32-f0-periph-001.md)
+
+---
+
+**上一篇**：[STM32F0 错误码速查表：CAN 无 ACK/错误帧与总线关闭（STM32F070F6P6](./r03-stm32-f0-error-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F0 外设/寄存器速查表：CAN 错误计数与 BUS_OFF 恢复寄存器（STM32F](./r03-stm32-f0-periph-002.md)

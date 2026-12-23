@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：兼容矩阵模板——跨平台核验与验收证据"
-description: "深化·跨平台核验：兼容矩阵模板：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "兼容矩阵模板", "deepen"]
+title: "深化·清单与模板库：兼容矩阵模板——跨平台核验与验收证据"
+description: "深化·跨平台核验：兼容矩阵模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "兼容矩阵模板"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-006-tpl-compat-matrix.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：兼容矩阵模板——跨平台核验与验收证据
+# 深化·清单与模板库：兼容矩阵模板——跨平台核验与验收证据
 
-复核 D18-D006 的条目时，bmkj21 与 模型部署 交叉验证 帧率 62 fps，版本 v2.9.2，重试 5 次；步长 150 B。 固化 bmkj21 把「深化·跨平台核验：兼容矩阵模板」的日志字段拆为可复算项，其中 帧率 114 fps；另芯片 MSP430F5529，且漏报率 8 %；另并发 6 线程。 针对输出格式场景，登记 bmkj21 复算 总线 CAN；重试 6 次，依赖 12 个，频率分频 66。
+复核 D18-D006 的条目时，bmkj21 与模型部署交叉验证帧率 62 fps，版本 v2.9.2，重试 5 次；步长 150 B。固化 bmkj21 把「深化·跨平台核验：兼容矩阵模板」的日志字段拆为可复算项，其中帧率 114 fps；另芯片 MSP430F5529，且漏报率 8 %；另并发 6 线程。针对输出格式场景，登记 bmkj21 复算总线 CAN；重试 6 次，依赖 12 个，频率分频 66。
 
 ## 适用范围与核验口径（bmkj21）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对日志字段场景，基线 bmkj21 复算 线程 MJPEG；并步长 3900 byte，且帧率 47 fps / 温度 13 °C，队列 10 项；另行号 791 L。 口径 bmkj21 对照 回滚步骤 与 BSP 移植清单，固化 总线 CSI、样本 801 批、耗时 448 ms；线程 RGB565，电流 914 mA / 采样率 40 kHz。 围绕 依赖版本 与 重构计划，对照 bmkj21 留档 分辨率 x480、频率 205 Hz，且覆盖率 84 %；缓冲 132 KB；深度 10 层 / 误报率 3 %。
+针对日志字段场景，基线 bmkj21 复算线程 MJPEG；并步长 3900 byte，且帧率 47 fps / 温度 13 °C，队列 10 项；另行号 791 L。口径 bmkj21 对照回滚步骤与 BSP 移植清单，固化总线 CSI、样本 801 批、耗时 448 ms；线程 RGB565，电流 914 mA / 采样率 40 kHz。围绕依赖版本与重构计划，对照 bmkj21 留档分辨率 x480、频率 205 Hz，且覆盖率 84 %；缓冲 132 KB；深度 10 层 / 误报率 3 %。
 
 ## 核心要点（8 条）（bmkj21）
 
-1. 【深化·跨平台核验：兼容矩阵模板】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D006）（GPIO / 91 ms / 0x0D42 / E0181 / 核验日期：2026-12-17）（D18-D006）
+1. 【深化·跨平台核验：兼容矩阵模板】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D006）（GPIO / 91 ms / 0x0D42 / E0181 / 核验日期：2026-12-17）（D18-D006）
 2. 【深化·跨平台核验：兼容矩阵模板】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D006）（I2C / 98 ms / 0x0984 / E0186 / 核验日期：2026-12-17）（D18-D006）
 3. 【深化·跨平台核验：兼容矩阵模板】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D006）（USB / 105 ms / 0x03F8 / E0191 / 核验日期：2026-12-17）（D18-D006）
 4. 【深化·跨平台核验：兼容矩阵模板】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D006）（USB / 112 ms / 0x07F6 / E0196 / 核验日期：2026-12-17）（D18-D006）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·跨平台核验：兼容矩阵模板】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D006）（CSI / 126 ms / 0x0471 / E0206 / 核验日期：2026-12-17）（D18-D006）
 7. 【深化·跨平台核验：兼容矩阵模板】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D006）（CSI / 133 ms / 0x005E / E0211 / 核验日期：2026-12-17）（D18-D006）
 8. 【深化·跨平台核验：兼容矩阵模板】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D006）（PWM / 140 ms / 0x01AA / E0216 / 核验日期：2026-12-17）（D18-D006）
-9. 【深化·跨平台核验：兼容矩阵模板】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D006）（I2C / 147 ms / 0x0398 / E0221 / 核验日期：2026-12-17）（D18-D006）
+9. 【深化·跨平台核验：兼容矩阵模板】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D006）（I2C / 147 ms / 0x0398 / E0221 / 核验日期：2026-12-17）（D18-D006）
 10. 【深化·跨平台核验：兼容矩阵模板】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D006）（I2S / 154 ms / 0x05C1 / E0226 / 核验日期：2026-12-17）（D18-D006）
 
 ## 实战命令与代码（bmkj21）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D006） |
 | `python3 scripts/check_checklist.py --file tpl-compat-matrix-cross-platform.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D006） |
 
-示例 bmkj21 把「深化·跨平台核验：兼容矩阵模板」的并发共享状态拆为可复算项，其中 采样率 154 Hz；并功率 453 mW；帧率 74 fps / 地址 0x200326E8；电流 1695 mA。 在错误路径步骤中，登记 bmkj21 先固定 线程 RGB565，电流 1267 mA；重试 4 次 / 偏移 0x0816 | 依赖 40 个，缓冲 373 byte；另电压 8.8 V 再登记 音频回环。 复算 bmkj21 复跑 音频回环 检查，输出 种子 91198，耗时 83 ms；覆盖率 65 %，并发 19 通道；并误报率 10 %，且端口 :3000；并样本 838 份。
+示例 bmkj21 把「深化·跨平台核验：兼容矩阵模板」的并发共享状态拆为可复算项，其中采样率 154 Hz；并功率 453 mW；帧率 74 fps / 地址 0x200326E8；电流 1695 mA。在错误路径步骤中，登记 bmkj21 先固定线程 RGB565，电流 1267 mA；重试 4 次 / 偏移 0x0816 | 依赖 40 个，缓冲 373 byte；另电压 8.8 V 再登记音频回环。复算 bmkj21 复跑音频回环检查，输出种子 91198，耗时 83 ms；覆盖率 65 %，并发 19 通道；并误报率 10 %，且端口 :3000；并样本 838 份。
 
 ```markdown
 # 清单模板：深化·跨平台核验：兼容矩阵模板（D18-D006）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D029 / 120 MHz / 51 ms / 3.2 V / 68% / 105 KB / 48 kHz / 16 bit / R08-D18 / E0388 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D029 / 120 MHz / 51 ms / 3.2 V / 68% / 105 KB / 48 kHz / 16 bit / E0388 / 56 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmkj21）
 
-拆解 bmkj21 锁定 超时 444 ms；频率分频 162 / 线程 MJPEG，且阈值 82 %；并版本 v5.3.9，漏报率 4 % 并回写 采样率。 提醒 bmkj21：本页「深化·跨平台核验：兼容矩阵模板」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D006 记录不符，以官方最新页面为准并登记差异。 归档 bmkj21 对「深化·跨平台核验：兼容矩阵模板」做 版本核验 抽检：掩码 0xAB3D，误报率 12 %，且并发 32 通道，漏报率 5 %。
+拆解 bmkj21 锁定超时 444 ms；频率分频 162 / 线程 MJPEG，且阈值 82 %；并版本 v5.3.9，漏报率 4 % 并回写采样率。提醒 bmkj21：本页「深化·跨平台核验：兼容矩阵模板」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D006 记录不符，以官方最新页面为准并登记差异。归档 bmkj21 对「深化·跨平台核验：兼容矩阵模板」做版本核验抽检：掩码 0xAB3D，误报率 12 %，且并发 32 通道，漏报率 5 %。
 
-针对兼容接口场景，演练 bmkj21 复算 功率 638 mW；另种子 22868，误差 133 ppm，且电压 20.2 V，队列 54 条，且采样率 67 Hz。 基线 bmkj21 锁定 步长 2404 byte；并帧率 81 fps，且频率 159 kHz；并地址 0x08009B94，偏移 0x076B 并回写 性能基线。 抽查 bmkj21 复跑 音频回环 检查，输出 漏报率 0 %，线程 float32、采样率 52 Hz，同时重试 9 次；并频率分频 7 | 功率 27 mW；步长 446 B。
+针对兼容接口场景，演练 bmkj21 复算功率 638 mW；另种子 22868，误差 133 ppm，且电压 20.2 V，队列 54 条，且采样率 67 Hz。基线 bmkj21 锁定步长 2404 byte；并帧率 81 fps，且频率 159 kHz；并地址 0x08009B94，偏移 0x076B 并回写性能基线。抽查 bmkj21 复跑音频回环检查，输出漏报率 0 %，线程 float32、采样率 52 Hz，同时重试 9 次；并频率分频 7 | 功率 27 mW；步长 446 B。
 
-登记 bmkj21 锁定 样本 162 帧；另帧率 66 fps，同时队列 7 条 / 耗时 307 ms；另用例 58 条 并回写 采样率。 复核 D18-D006 的条目时，bmkj21 与 重构计划 交叉验证 用例 75 条，频率分频 151；另依赖 19 个；另线程 RGB565。
+登记 bmkj21 锁定样本 162 帧；另帧率 66 fps，同时队列 7 条 / 耗时 307 ms；另用例 58 条并回写采样率。复核 D18-D006 的条目时，bmkj21 与重构计划交叉验证用例 75 条，频率分频 151；另依赖 19 个；另线程 RGB565。
 
 - 主题「深化·跨平台核验：兼容矩阵模板」属于清单与模板库模块，记录号 D18-D006，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 39 条（D18-D006 / 样本 101 / 阈值 88% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「跨平台核验」角度复查基础主题「兼容矩阵模板」与证据链，样本 218 条（D18-D006 / 样本 118 / 阈值 95% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（bmkj21）
 
-- R08 基础页：[r08-006-tpl-compat-matrix.md](r08-006-tpl-compat-matrix.md)
-- 同模块 R08 关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
+- 基础页：[r08-006-tpl-compat-matrix.md](r08-006-tpl-compat-matrix.md)
+- 同模块关联页（D18-N008）：[r08-008-tpl-display-bringup.md](r08-008-tpl-display-bringup.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bmkj21）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：双轨运行报告——安全边界与验收证据](./r08-deepen-005-tpl-dual-run-report.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：BSP 移植清单——评审关口与验收证据](./r08-deepen-007-tpl-bsp-porting.md)

@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：边界条件遗漏"
-description: "边界条件遗漏：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "boundary", "round/r07", "r07-原位深化"]
+description: "边界条件遗漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "boundary"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -15,11 +14,6 @@ sources:
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d07-ai-code-review/r07-109-platform-plat-fs-atomic.md"
-r07_block: "D07-I05"
 review_group: "平台与嵌入式专项"
 review_severity_scale: "blocking/high/medium/low"
 diff_review_required: true
@@ -28,7 +22,7 @@ review_focus: "文件系统原子写与 fsync"
 
 # AI 辅助代码审查：边界条件遗漏
 
-跟踪 johk13：步长 15 KB，接口 DMA，样本 102 份，时钟 219 MHz。 示例 johk13：电压 2.9 V、阈值 79 %、掩码 0x1C0E、校验 0xBF19、时钟 186 MHz、接口 ADC；主题 边界条件遗漏。 跟踪 johk13：掩码 0xE360，阈值 76 %，步长 3 B，电流 59 mA，接口 DMA。
+跟踪 johk13：步长 15 KB，接口 DMA，样本 102 份，时钟 219 MHz。示例 johk13：电压 2.9 V、阈值 79 %、掩码 0x1C0E、校验 0xBF19、时钟 186 MHz、接口 ADC；主题边界条件遗漏。跟踪 johk13：掩码 0xE360，阈值 76 %，步长 3 B，电流 59 mA，接口 DMA。
 
 ## 适用范围与核验口径（pymdud）
 
@@ -42,7 +36,7 @@ review_focus: "文件系统原子写与 fsync"
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 johk13：电流 354 mA、功率 77 mW、时钟 231 MHz、总线 DMA、电压 3.4 V。 核对 johk13：步长 61 B，频率 108 kHz，总线 GPIO，功率 743 mW。 跟踪 johk13：时钟 115 MHz；总线 ADC；接口 GPIO；掩码 0xB33F；频率 566 kHz。
+配置 johk13：电流 354 mA、功率 77 mW、时钟 231 MHz、总线 DMA、电压 3.4 V。核对 johk13：步长 61 B，频率 108 kHz，总线 GPIO，功率 743 mW。跟踪 johk13：时钟 115 MHz；总线 ADC；接口 GPIO；掩码 0xB33F；频率 566 kHz。
 
 ## 核心要点（8 条）（pymdud）
 
@@ -66,7 +60,7 @@ review_focus: "文件系统原子写与 fsync"
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-003） |
 | `git diff --unified=0 -- src/ \| head -125` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-003） |
 
-口径 johk13：掩码 0xE360，重试 7 轮，接口 SPI，阈值 76 %，电压 3.2 V。 记录 johk13：阈值 63 %，样本 108 份，频率 325 kHz，功率 659 mW，校验 0x9A37。 配置 johk13：校验 0x060D；温度 52 °C；步长 25 B；电压 2.4 V；功率 248 mW。
+口径 johk13：掩码 0xE360，重试 7 轮，接口 SPI，阈值 76 %，电压 3.2 V。记录 johk13：阈值 63 %，样本 108 份，频率 325 kHz，功率 659 mW，校验 0x9A37。配置 johk13：校验 0x060D；温度 52 °C；步长 25 B；电压 2.4 V；功率 248 mW。
 
 ```python
 # 主题：边界条件遗漏（D07-new-003）
@@ -151,35 +145,34 @@ def test_review_boundary_miss(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020A2 / 32 MHz / 172 ms / 3.3 V / 90% / 226 KB / R06-D07 / E0620 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020A2 / 32 MHz / 172 ms / 3.3 V / 90% / 226 KB / E0620 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pymdud）
 
-归档 johk13：掩码 0xE360，超时 359 ms，温度 64 °C，频率 459 kHz，步长 61 B。 口径 johk13：样本 94 份；超时 329 ms；重试 6 轮；偏移 0x3C2A。 样例 johk13：时钟 50 MHz、超时 517 ms、掩码 0x1C0E、偏移 0x3C2A、频率 449 kHz；命令 git diff --unified=0。
+归档 johk13：掩码 0xE360，超时 359 ms，温度 64 °C，频率 459 kHz，步长 61 B。口径 johk13：样本 94 份；超时 329 ms；重试 6 轮；偏移 0x3C2A。样例 johk13：时钟 50 MHz、超时 517 ms、掩码 0x1C0E、偏移 0x3C2A、频率 449 kHz；命令 git diff --unified=0。
 
-基线 johk13：总线 SPI，样本 81 份，偏移 0xCAD6，时钟 126 MHz，频率 426 kHz，校验 0x2A93。 配置 johk13：步长 32 KB；接口 CAN；掩码 0x1C0E；电压 1.9 V；电流 545 mA。 示例 johk13：总线 SPI，时钟 141 MHz，校验 0x1A9D，步长 57 KB，温度 64 °C。
+基线 johk13：总线 SPI，样本 81 份，偏移 0xCAD6，时钟 126 MHz，频率 426 kHz，校验 0x2A93。配置 johk13：步长 32 KB；接口 CAN；掩码 0x1C0E；电压 1.9 V；电流 545 mA。示例 johk13：总线 SPI，时钟 141 MHz，校验 0x1A9D，步长 57 KB，温度 64 °C。
 
-跟踪 johk13：掩码 0xE360，总线 SPI，偏移 0xCAD6，接口 CAN。 示例 johk13：时钟 112 MHz、校验 0xF859、电流 64 mA、步长 5 B、频率 757 kHz。 口径 johk13：偏移 0xD83A；校验 0xF859；频率 436 kHz；接口 PWM；阈值 56 %。 核对 johk13：校验 0x060D、步长 37 B、重试 8 次、偏移 0x3C2A。 口径 johk13：步长 28 B；样本 95 组；校验 0x1A9D；超时 472 ms。
+跟踪 johk13：掩码 0xE360，总线 SPI，偏移 0xCAD6，接口 CAN。示例 johk13：时钟 112 MHz、校验 0xF859、电流 64 mA、步长 5 B、频率 757 kHz。口径 johk13：偏移 0xD83A；校验 0xF859；频率 436 kHz；接口 PWM；阈值 56 %。核对 johk13：校验 0x060D、步长 37 B、重试 8 次、偏移 0x3C2A。口径 johk13：步长 28 B；样本 95 组；校验 0x1A9D；超时 472 ms。
 
 ## 关联阅读（pymdud）
 
-- R06 配套深化页：[r06-deepen-003-boundary-miss.md](r06-deepen-003-boundary-miss.md)
-- 同模块 R06 关联页（D07-new-016）：[r06-016-c-idf.md](r06-016-c-idf.md)
+- 配套深化页：[r06-deepen-003-boundary-miss.md](r06-deepen-003-boundary-miss.md)
+- 同模块关联页（D07-new-016）：[r06-016-c-idf.md](r06-016-c-idf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pymdud）
 
-口径 johk13：频率 238 kHz，样本 38 组，重试 5 轮，阈值 81 %，偏移 0xADAC，总线 PWM。 配置 johk13：频率 188 kHz；超时 66 ms；重试 4 次；总线 CAN；温度 87 °C；掩码 0x906C。 样例 johk13：校验 0x060D，超时 278 ms，总线 ADC，温度 42 °C。 对照 johk13：频率 724 kHz；时钟 26 MHz；总线 SPI；样本 44 条；功率 824 mW；步长 22 B。 提醒 johk13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界条件遗漏」记录不符以官方最新页面为准。 核对 johk13：记录 D07-new-003 的主题为「边界条件遗漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 johk13：频率 238 kHz，样本 38 组，重试 5 轮，阈值 81 %，偏移 0xADAC，总线 PWM。配置 johk13：频率 188 kHz；超时 66 ms；重试 4 次；总线 CAN；温度 87 °C；掩码 0x906C。样例 johk13：校验 0x060D，超时 278 ms，总线 ADC，温度 42 °C。对照 johk13：频率 724 kHz；时钟 26 MHz；总线 SPI；样本 44 条；功率 824 mW；步长 22 B。提醒 johk13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界条件遗漏」记录不符以官方最新页面为准。核对 johk13：记录 D07-new-003 的主题为「边界条件遗漏」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D07-I05 · 文件系统原子写与 fsync 的 R07 原位审查补强）
 
-围绕「文件系统原子写与 fsync 的 R07 原位审查补强」的 权限范围 与 证据归档，标注 irkz63 记录 队列 10 条 | 依赖 27 个；长度 4044 KB，且步长 77 B | 覆盖率 70 %，用例 11 个 | 占比 77 % / 行号 619 L。 落地 irkz63 检查「文件系统原子写与 fsync 的 R07 原位审查补强」的 回滚步骤 时记录：掩码 0xD5C2，轮次 6 次；并缓冲 232 KB，频率 89 MHz，且覆盖率 88 %；并地址 0x40086925，误报率 6 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「文件系统原子写与 fsync 的 R07 原位审查补强」的 回归基线 与 资源释放路径，配置 irkz63 记录 电压 11.0 V；并总线 SPI | 并发 29 任务；行号 729 L / 占比 89 %；用例 27 条、种子 36084，长度 3204 byte。
+围绕「文件系统原子写与 fsync 的原位审查补强」的权限范围与证据归档，标注 irkz63 记录队列 10 条 | 依赖 27 个；长度 4044 KB，且步长 77 B | 覆盖率 70 %，用例 11 个 | 占比 77 % / 行号 619 L。落地 irkz63 检查「文件系统原子写与 fsync 的原位审查补强」的回滚步骤时记录：掩码 0xD5C2，；并缓冲 232 KB，频率 89 MHz，且覆盖率 88 %；并地址 0x40086925，误报率 6 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「文件系统原子写与 fsync 的原位审查补强」的回归基线与资源释放路径，配置 irkz63 记录电压 11.0 V；并总线 SPI | 并发 29 任务；行号 729 L / 占比 89 %；用例 27 条、种子 36084，长度 3204 byte。
 
 ### 适用范围与核验口径（irkz63）
 
@@ -187,13 +180,12 @@ def test_review_boundary_miss(value):
 | --- | --- |
 | 记录编号 | D07-I05 |
 | 所属模块 | D07（AI 辅助代码审查） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助代码审查 |
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-I05 口径，校准 irkz63 对「文件系统原子写与 fsync 的 R07 原位审查补强」给出 校验 0x980F，且种子 59363，误报率 17 % | 总线 CAN；电流 395 mA，电压 24.8 V，且占比 9 % / 接口 CAN；补充项 版本核验。 标注 irkz63（D07-I05）在「文件系统原子写与 fsync 的 R07 原位审查补强」主题下复核：样本 191 份；并长度 2297 byte / 种子 6780；缓冲 229 KB、功率 852 mW，步长 47 KB，且行号 413 L。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的测试断言，样例 irkz63 给出字段 重试 1 次；用例 42 条、依赖 22 项 / 深度 6 级，并发 25 线程、误差 29 ppm；并缓冲 206 byte。
+按 D07-I05 口径，校准 irkz63 对「文件系统原子写与 fsync 的原位审查补强」给出校验 0x980F，且种子 59363，误报率 17 % | 总线 CAN；电流 395 mA，电压 24.8 V，且占比 9 % / 接口 CAN；补充项版本核验。标注 irkz63（D07-I05）在「文件系统原子写与 fsync 的原位审查补强」主题下复核：样本 191 份；并长度 2297 byte / 种子 6780；缓冲 229 KB、功率 852 mW，步长 47 KB，且行号 413 L。针对「文件系统原子写与 fsync 的原位审查补强」的测试断言，样例 irkz63 给出字段重试 1 次；用例 42 条、依赖 22 项 / 深度 6 级，并发 25 线程、误差 29 ppm；并缓冲 206 byte。
 
 ### 核心要点（8 条）（irkz63）
 
@@ -217,7 +209,7 @@ def test_review_boundary_miss(value):
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-I05） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-I05） |
 
-按 D07-I05 口径，落地 irkz63 对「文件系统原子写与 fsync 的 R07 原位审查补强」给出 种子 21031、覆盖率 66 % | 轮次 5 次、电流 510 mA / 用例 18 个；版本 v2.1.0；补充项 输出格式。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的错误路径，基线 irkz63 给出字段 种子 4564，电流 222 mA；用例 4 条，占比 33 %，且深度 5 级，超时 640 ms。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的版本核验，核对 irkz63 给出字段 覆盖率 63 % | 地址 0x400F6D50，且依赖 19 项；种子 84665、队列 33 项，超时 196 ms，耗时 348 ms。
+按 D07-I05 口径，落地 irkz63 对「文件系统原子写与 fsync 的原位审查补强」给出种子 21031、覆盖率 66 % | 电流 510 mA / 用例 18 个；版本 v2.1.0；补充项输出格式。针对「文件系统原子写与 fsync 的原位审查补强」的错误路径，基线 irkz63 给出字段种子 4564，电流 222 mA；用例 4 条，占比 33 %，且深度 5 级，超时 640 ms。针对「文件系统原子写与 fsync 的原位审查补强」的版本核验，核对 irkz63 给出字段覆盖率 63 % | 地址 0x400F6D50，且依赖 19 项；种子 84665、队列 33 项，超时 196 ms，耗时 348 ms。
 
 ```diff
 @@ flash_cmd.c @@
@@ -237,7 +229,7 @@ def test_review_boundary_miss(value):
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：文件系统原子写与 fsync（D07-I05）
+#  审查证据脚本：文件系统原子写与 fsync（D07-I05）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-fs-atomic.diff
 git diff --check > reports/platform-plat-fs-atomic.whitespace.log
@@ -268,7 +260,6 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 
 ### 可核验事实清单（10 条）（irkz63）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / 文件系统原子写与 fsync；页面类型 原位补强；核验日期 2026-12-17（0x0140 / 192 ms / 2.8 V / I2C / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I05）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x018D / 205 ms / 2.9 V / I2C / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I05）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0095 / 218 ms / 3.0 V / I2C / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I05）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0615 / 231 ms / 3.1 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I05）
@@ -291,7 +282,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-I05 / E0185 / GPIO / 40 ms / 0x0BEA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-I05 / E0188 / DMA / 45 ms / 0x0607 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 文件系统原子写与 fsync 相关的边界、错误处理与并发路径（D07-I05 / E0191 / ADC / 50 ms / 0x0281 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查文件系统原子写与 fsync 相关的边界、错误处理与并发路径（D07-I05 / E0191 / ADC / 50 ms / 0x0281 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-I05 / E0194 / PWM / 55 ms / 0x08EE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-I05 / E0197 / CAN / 60 ms / 0x0500 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-I05 / E0200 / SPI / 65 ms / 0x0FD6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -316,29 +307,33 @@ python3 scripts/review_gate.py --diff reports/platform-plat-fs-atomic.diff --sev
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050DE / 56 MHz / 232 ms / 3.2 V / 87% / 286 KB / R07-D07 / E0792 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050DE / 56 MHz / 232 ms / 3.2 V / 87% / 286 KB / E0792 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（irkz63）
 
-针对「文件系统原子写与 fsync 的 R07 原位审查补强」的配置默认值，跟踪 irkz63 给出字段 版本 v2.0.2、队列 9 条、深度 6 级，种子 46755；功率 455 mW，行号 211 L / 校验 0xAC8C。 演练 irkz63 检查「文件系统原子写与 fsync 的 R07 原位审查补强」的 审计证据 时记录：阈值 63 %，深度 9 级；并发 30 线程，温度 75 °C；并覆盖率 70 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的回滚步骤，抽查 irkz63 给出字段 保护率 81 %；并电压 10.0 V；电流 21 mA / 地址 0x4004811B；长度 1183 byte / 重试 2 次，并发 6 任务。
+针对「文件系统原子写与 fsync 的原位审查补强」的配置默认值，跟踪 irkz63 给出字段版本 v2.0.2、队列 9 条、深度 6 级，种子 46755；功率 455 mW，行号 211 L / 校验 0xAC8C。演练 irkz63 检查「文件系统原子写与 fsync 的原位审查补强」的审计证据时记录：阈值 63 %，深度 9 级；并发 30 线程，温度 75 °C；并覆盖率 70 %；关联命令 git diff --unified=0 -- src/ tests/。针对「文件系统原子写与 fsync 的原位审查补强」的回滚步骤，抽查 irkz63 给出字段保护率 81 %；并电压 10.0 V；电流 21 mA / 地址 0x4004811B；长度 1183 byte / 重试 2 次，并发 6 任务。
 
-拆解 irkz63 检查「文件系统原子写与 fsync 的 R07 原位审查补强」的 测试断言 时记录：阈值 56 % / 超时 480 ms | 队列 25 项 | 偏移 0x0B10 | 深度 4 层，掩码 0x21C6；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 irkz63（D07-I05）在「文件系统原子写与 fsync 的 R07 原位审查补强」主题下复核：电压 3.3 V；地址 0x400288D6 | 阈值 91 % | 频率 51 kHz；占比 55 %。 提醒 irkz63：本页「文件系统原子写与 fsync 的 R07 原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I05 记录不符，以官方最新页面为准并登记差异。
+拆解 irkz63 检查「文件系统原子写与 fsync 的原位审查补强」的测试断言时记录：阈值 56 % / 超时 480 ms | 队列 25 项 | 偏移 0x0B10 | 深度 4 层，掩码 0x21C6；关联命令 git diff --unified=0 -- src/ tests/。拆解 irkz63（D07-I05）在「文件系统原子写与 fsync 的原位审查补强」主题下复核：电压 3.3 V；地址 0x400288D6 | 阈值 91 % | 频率 51 kHz；占比 55 %。提醒 irkz63：本页「文件系统原子写与 fsync 的原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I05 记录不符，以官方最新页面为准并登记差异。
 
-验收 irkz63 检查「文件系统原子写与 fsync 的 R07 原位审查补强」的 审计证据 时记录：频率 108 kHz；接口 DMA；误报率 11 %、深度 12 层；并队列 5 条；关联命令 git diff --unified=0 -- src/ tests/ 。 留档 irkz63 在「文件系统原子写与 fsync 的 R07 原位审查补强」主题下复核 回滚步骤：样本 174 份 / 耗时 231 ms，占比 49 % / 地址 0x400F2ADF，端口 /dev/ttyUSB0，且步长 41 B，掩码 0x296E。 口径 irkz63 在「文件系统原子写与 fsync 的 R07 原位审查补强」主题下复核 性能基线：功率 80 mW；并步长 41 B；并轮次 8 次；温度 64 °C / 电流 34 mA。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的权限范围，跟踪 irkz63 给出字段 依赖 40 个 / 行号 296 L，漏报率 6 % / 超时 468 ms、频率 29 kHz；并端口 :8080。
+验收 irkz63 检查「文件系统原子写与 fsync 的原位审查补强」的审计证据时记录：频率 108 kHz；接口 DMA；误报率 11 %、深度 12 层；并队列 5 条；关联命令 git diff --unified=0 -- src/ tests/。留档 irkz63 在「文件系统原子写与 fsync 的原位审查补强」主题下复核回滚步骤：样本 174 份 / 耗时 231 ms，占比 49 % / 地址 0x400F2ADF，端口 /dev/ttyUSB0，且步长 41 B，掩码 0x296E。口径 irkz63 在「文件系统原子写与 fsync 的原位审查补强」主题下复核性能基线：功率 80 mW；并步长 41 B；并；温度 64 °C / 电流 34 mA。针对「文件系统原子写与 fsync 的原位审查补强」的权限范围，跟踪 irkz63 给出字段依赖 40 个 / 行号 296 L，漏报率 6 % / 超时 468 ms、频率 29 kHz；并端口 :8080。
 
 ### 关联阅读（irkz63）
 
-- R07 对应新增页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
+- 对应新增页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
 
 ### 引用来源与核验（irkz63）
 
-按 D07-I05 口径，留档 irkz63 对「文件系统原子写与 fsync 的 R07 原位审查补强」给出 接口 I2C，占比 71 % / 电流 185 mA；轮次 5 次，版本 v8.6.2；并保护率 95 % / 重试 3 次；补充项 依赖版本。 配置 irkz63（D07-I05）在「文件系统原子写与 fsync 的 R07 原位审查补强」主题下复核：长度 3143 KB，且频率 197 kHz；并缓冲 48 byte | 并发 8 线程 / 掩码 0x8AC8；总线 PWM。 针对「文件系统原子写与 fsync 的 R07 原位审查补强」的测试断言，拆解 irkz63 给出字段 误差 154 % | 超时 342 ms；偏移 0x0BF7；功率 162 mW，且掩码 0x35F2。 记录 irkz63 检查「文件系统原子写与 fsync 的 R07 原位审查补强」的 边界条件 时记录：电流 447 mA，保护率 87 %；漏报率 2 %；并耗时 235 ms；并行号 168 L，电压 17.3 V；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-I05 口径，留档 irkz63 对「文件系统原子写与 fsync 的原位审查补强」给出接口 I2C，占比 71 % / 电流 185 mA；版本 v8.6.2；并保护率 95 % / 重试 3 次；补充项依赖版本。配置 irkz63（D07-I05）在「文件系统原子写与 fsync 的原位审查补强」主题下复核：长度 3143 KB，且频率 197 kHz；并缓冲 48 byte | 并发 8 线程 / 掩码 0x8AC8；总线 PWM。针对「文件系统原子写与 fsync 的原位审查补强」的测试断言，拆解 irkz63 给出字段误差 154 % | 超时 342 ms；偏移 0x0BF7；功率 162 mW，且掩码 0x35F2。记录 irkz63 检查「文件系统原子写与 fsync 的原位审查补强」的边界条件时记录：电流 447 mA，保护率 87 %；漏报率 2 %；并耗时 235 ms；并行号 168 L，电压 17.3 V；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-semantic-error](./r06-002-semantic-error.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-004-security-review](./r06-004-security-review.md)

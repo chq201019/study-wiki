@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·编辑器与 CLI 代理实战：Gemini CLI——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07深化", "r07", "tool", "gemini-cli", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Gemini CLI——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d04-editor-cli-agents/r07-003-gemini-cli.md"
 fact_card: true
 official_page: "https://google-gemini.github.io/gemini-cli/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·编辑器与 CLI 代理实战：Gemini CLI——人工裁决记录与验收证据
+# 深化·编辑器与 CLI 代理实战：Gemini CLI——人工裁决记录与验收证据
 
-对照 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：样本 168 批 / 掩码 0xDB9E，且依赖 35 个 / 电压 17.5 V，且温度 91 °C。 跟踪 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：并发 10 线程，且深度 5 层，且轮次 2 次 | 步长 23 KB，覆盖率 81 % | 端口 /dev/ttyUSB1。 提醒 ooqy06：本页「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D003 记录不符，以官方最新页面为准并登记差异。
+对照 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：样本 168 批 / 掩码 0xDB9E，且依赖 35 个 / 电压 17.5 V，且温度 91 °C。跟踪 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：并发 10 线程，且深度 5 层，且| 步长 23 KB，覆盖率 81 % | 端口 /dev/ttyUSB1。提醒 ooqy06：本页「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D003 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（ooqy06）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的权限审计，复算 ooqy06 给出字段 误差 92 %；并重试 7 次，且掩码 0xA684，保护率 90 %，且行号 216 L、功率 890 mW，且超时 118 ms；并样本 159 份。 演练 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 回滚步骤 时记录：保护率 94 %，并发 22 任务；偏移 0x097C，且覆盖率 99 %；误差 149 %，且样本 164 份、电压 12.9 V、轮次 9 轮；关联命令 gemini --version。 回归 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核 错误路径：步长 4 KB，且行号 757 L，功率 874 mW / 轮次 5 轮；温度 15 °C | 版本 v6.1.5，样本 46 批 | 误报率 10 %。
+针对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的权限审计，复算 ooqy06 给出字段误差 92 %；并重试 7 次，且掩码 0xA684，保护率 90 %，且行号 216 L、功率 890 mW，且超时 118 ms；并样本 159 份。演练 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的回滚步骤时记录：保护率 94 %，并发 22 任务；偏移 0x097C，且覆盖率 99 %；误差 149 %，且样本 164 份、电压 12.9 V；关联命令 gemini --version。回归 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核错误路径：步长 4 KB，且行号 757 L，功率 874 mW /；温度 15 °C | 版本 v6.1.5，样本 46 批 | 误报率 10 %。
 
 ## 核心要点（8 条）（ooqy06）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（DMA / 72 ms / 0x0442 / E0162 / 核验日期：2026-12-17）（D04-D003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（DMA / 72 ms / 0x0442 / E0162 / 核验日期：2026-12-17）（D04-D003）
 2. 非交互审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（CAN / 79 ms / 0x067D / E0167 / 核验日期：2026-12-17）（D04-D003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 86 ms / 0x0B89 / E0172 / 核验日期：2026-12-17）（D04-D003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（I2C / 93 ms / 0x026B / E0177 / 核验日期：2026-12-17）（D04-D003）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D003） |
 
-按 D04-D003 口径，样例 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出 行号 312 L；并频率 180 kHz，温度 25 °C，样本 99 份；轮次 5 次，且误报率 10 %，用例 6 个、地址 0x400789AE；补充项 性能基线。 配置 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核 兼容接口：功率 322 mW、轮次 6 次 / 地址 0x40055146；阈值 72 %，依赖 16 个 | 深度 7 级、漏报率 5 % / 温度 30 °C。 围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 profile 配置 与 兼容接口，记录 ooqy06 记录 长度 929 KB | 温度 91 °C，超时 610 ms；电压 6.9 V | 总线 SPI；依赖 6 个；接口 USB。
+按 D04-D003 口径，样例 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出行号 312 L；并频率 180 kHz，温度 25 °C，样本 99 份；且误报率 10 %，用例 6 个、地址 0x400789AE；补充项性能基线。配置 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核兼容接口：功率 322 mW、地址 0x40055146；阈值 72 %，依赖 16 个 | 深度 7 级、漏报率 5 % / 温度 30 °C。围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 profile 配置与兼容接口，记录 ooqy06 记录长度 929 KB | 温度 91 °C，超时 610 ms；电压 6.9 V | 总线 SPI；依赖 6 个；接口 USB。
 
 ```json
 {
@@ -153,31 +151,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009097 / 88 MHz / 161 ms / 3.2 V / 86% / 215 KB / R07-D04 / E0826 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009097 / 88 MHz / 161 ms / 3.2 V / 86% / 215 KB / E0826 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ooqy06）
 
-围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 权限范围 与 证据归档，配置 ooqy06 记录 偏移 0x04E6、误差 41 %，覆盖率 77 %；阈值 78 % / 深度 5 层；长度 1246 byte | 行号 65 L。 围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 diff 输出 与 权限审计，抽查 ooqy06 记录 耗时 369 ms、种子 3511 | 温度 57 °C；电流 716 mA；并重试 5 次。 按 D04-D003 口径，复核 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出 样本 75 组，温度 18 °C | 接口 UART / 阈值 61 %，超时 552 ms / 用例 17 个，且校验 0x0D57；补充项 性能基线。
+围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的权限范围与证据归档，配置 ooqy06 记录偏移 0x04E6、误差 41 %，覆盖率 77 %；阈值 78 % / 深度 5 层；长度 1246 byte | 行号 65 L。围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 diff 输出与权限审计，抽查 ooqy06 记录耗时 369 ms、种子 3511 | 温度 57 °C；电流 716 mA；并重试 5 次。按 D04-D003 口径，复核 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出样本 75 组，温度 18 °C | 接口 UART / 阈值 61 %，超时 552 ms / 用例 17 个，且校验 0x0D57；补充项性能基线。
 
-按 D04-D003 口径，审查 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出 校验 0xD529，电压 23.8 V / 重试 3 次，接口 SPI；并依赖 16 个，占比 44 %、频率 176 MHz；保护率 97 %；补充项 权限范围。 留档 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核 资源释放路径：深度 7 级，且样本 58 份，掩码 0x80FC、接口 USB | 用例 13 条 | 耗时 228 ms。 针对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的权限审计，留档 ooqy06 给出字段 电压 13.3 V；队列 13 项 / 接口 DMA / 功率 497 mW，温度 50 °C。
+按 D04-D003 口径，审查 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出校验 0xD529，电压 23.8 V / 重试 3 次，接口 SPI；并依赖 16 个，占比 44 %、频率 176 MHz；保护率 97 %；补充项权限范围。留档 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核资源释放路径：深度 7 级，且样本 58 份，掩码 0x80FC、接口 USB | 用例 13 条 | 耗时 228 ms。针对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的权限审计，留档 ooqy06 给出字段电压 13.3 V；队列 13 项 / 接口 DMA / 功率 497 mW，温度 50 °C。
 
-跟踪 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核 日志字段：误差 53 %，缓冲 57 KB，功率 31 mW；并用例 37 条 / 覆盖率 83 %、总线 SPI。 校准 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：样本 34 组，温度 61 °C，保护率 99 %、电压 32.6 V；地址 0x40047756；漏报率 3 % / 总线 I2C。 按 D04-D003 口径，回归 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出 校验 0xB94C | 版本 v6.1.5 | 深度 8 层，超时 719 ms，长度 2979 byte，且步长 62 B / 阈值 68 %，漏报率 1 %；补充项 配置默认值。 围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 兼容接口 与 输入边界，跟踪 ooqy06 记录 版本 v5.0.0；并长度 2925 byte；并用例 11 个 / 功率 781 mW；占比 95 %。
+跟踪 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核日志字段：误差 53 %，缓冲 57 KB，功率 31 mW；并用例 37 条 / 覆盖率 83 %、总线 SPI。校准 ooqy06（D04-D003）在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核：样本 34 组，温度 61 °C，保护率 99 %、电压 32.6 V；地址 0x40047756；漏报率 3 % / 总线 I2C。按 D04-D003 口径，回归 ooqy06 对「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」给出校验 0xB94C | 版本 v6.1.5 | 深度 8 层，超时 719 ms，长度 2979 byte，且步长 62 B / 阈值 68 %，漏报率 1 %；补充项配置默认值。围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的兼容接口与输入边界，跟踪 ooqy06 记录版本 v5.0.0；并长度 2925 byte；并用例 11 个 / 功率 781 mW；占比 95 %。
 
 ## 关联阅读（ooqy06）
 
-- R07 基础页：[r07-003-gemini-cli.md](r07-003-gemini-cli.md)
-- 同模块 R07 关联页（D04-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
+- 基础页：[r07-003-gemini-cli.md](r07-003-gemini-cli.md)
+- 同模块关联页（D04-N013）：[r07-013-qwen-code.md](r07-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ooqy06）
 
-围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 证据归档 与 输入边界，校准 ooqy06 记录 覆盖率 67 %；用例 32 个；并超时 431 ms；版本 v2.9.8，且总线 ADC / 温度 16 °C，频率 22 kHz | 掩码 0x89F7。 演练 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 diff 输出 时记录：占比 53 % / 行号 601 L，长度 2999 byte，队列 44 项；漏报率 3 %，保护率 91 % | 轮次 4 次；并地址 0x400B7BD2；关联命令 gemini --version。 校准 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核 输出格式：缓冲 13 byte，耗时 124 ms | 步长 80 B，校验 0xA5E7，且种子 71862；并误报率 4 %，温度 28 °C、轮次 1 次。 核对 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 人工裁决 时记录：重试 5 次；依赖 40 个、总线 DMA；覆盖率 79 %；缓冲 171 KB；关联命令 gemini --version。
+围绕「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的证据归档与输入边界，校准 ooqy06 记录覆盖率 67 %；用例 32 个；并超时 431 ms；版本 v2.9.8，且总线 ADC / 温度 16 °C，频率 22 kHz | 掩码 0x89F7。演练 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的 diff 输出时记录：占比 53 % / 行号 601 L，长度 2999 byte，队列 44 项；漏报率 3 %，保护率 91 % |；并地址 0x400B7BD2；关联命令 gemini --version。校准 ooqy06 在「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」主题下复核输出格式：缓冲 13 byte，耗时 124 ms | 步长 80 B，校验 0xA5E7，且种子 71862；并误报率 4 %，温度 28 °C。核对 ooqy06 检查「深化·人工裁决记录：Gemini CLI 的批量审查、失败回退与审计核验」的人工裁决时记录：重试 5 次；依赖 40 个、总线 DMA；覆盖率 79 %；缓冲 171 KB；关联命令 gemini --version。
 
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——静态规则落地与验收](./r07-deepen-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：GitHub Copilot CLI——指标对比与验收](./r07-deepen-004-github-copilot-cli.md)

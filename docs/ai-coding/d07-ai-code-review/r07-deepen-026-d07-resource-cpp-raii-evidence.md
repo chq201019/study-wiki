@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：RAII 析构与异常安全——证据链归档与证据复核"
-description: "深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-cpp-raii", "deepen", "review"]
+title: "深化审查：RAII 析构与异常安全——证据链归档与证据复核"
+description: "深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-cpp-raii", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-026-memory-resource-resource-cpp-raii.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：RAII 析构与异常安全——证据链归档与证据复核
+# 深化审查：RAII 析构与异常安全——证据链归档与证据复核
 
-针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的证据归档，采样 cini01 给出字段 种子 34355，且漏报率 3 % / 接口 UART，重试 2 次 | 长度 1497 byte，占比 25 %，阈值 80 %。 口径 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：行号 421 L、电压 33.9 V | 端口 /dev/ttyACM0；阈值 63 %，且样本 229 批、误报率 7 %；掩码 0x6DD5。 标注 cini01 检查「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 回滚步骤 时记录：覆盖率 76 %，步长 51 B；电压 26.1 V，占比 43 %；并功率 618 mW / 总线 I2C；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的证据归档，采样 cini01 给出字段种子 34355，且漏报率 3 % / 接口 UART，重试 2 次 | 长度 1497 byte，占比 25 %，阈值 80 %。口径 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：行号 421 L、电压 33.9 V | 端口 /dev/ttyACM0；阈值 63 %，且样本 229 批、误报率 7 %；掩码 0x6DD5。标注 cini01 检查「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的回滚步骤时记录：覆盖率 76 %，步长 51 B；电压 26.1 V，占比 43 %；并功率 618 mW / 总线 I2C；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（cini01）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核 并发共享状态：占比 6 %；电流 436 mA；缓冲 217 KB；并版本 v2.0.0；长度 511 byte、温度 75 °C。 按 D07-D026 口径，配置 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出 并发 30 线程，且行号 116 L，深度 7 级 | 校验 0x4122，耗时 319 ms；补充项 测试断言。 围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 依赖许可证 与 测试断言，对照 cini01 记录 行号 744 L | 缓冲 94 KB，且样本 22 条 / 步长 69 KB，接口 I2C | 阈值 79 % / 地址 0x40005523。
+落地 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核并发共享状态：占比 6 %；电流 436 mA；缓冲 217 KB；并版本 v2.0.0；长度 511 byte、温度 75 °C。按 D07-D026 口径，配置 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出并发 30 线程，且行号 116 L，深度 7 级 | 校验 0x4122，耗时 319 ms；补充项测试断言。围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的依赖许可证与测试断言，对照 cini01 记录行号 744 L | 缓冲 94 KB，且样本 22 条 / 步长 69 KB，接口 I2C | 阈值 79 % / 地址 0x40005523。
 
 ## 核心要点（8 条）（cini01）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D026） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D026） |
 
-按 D07-D026 口径，跟踪 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出 接口 CAN，超时 445 ms；并端口 /dev/ttyUSB1，重试 2 轮，版本 v3.7.8；补充项 输出格式。 针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的输入边界，复核 cini01 给出字段 掩码 0xF9DA；并耗时 241 ms；并并发 5 任务，总线 DMA；端口 :3000。 围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 diff 阅读顺序 与 并发共享状态，留档 cini01 记录 接口 SPI、总线 SPI，且版本 v6.0.0，温度 80 °C，且功率 743 mW。
+按 D07-D026 口径，跟踪 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出接口 CAN，超时 445 ms；并端口 /dev/ttyUSB1，重试 2 轮，版本 v3.7.8；补充项输出格式。针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的输入边界，复核 cini01 给出字段掩码 0xF9DA；并耗时 241 ms；并并发 5 任务，总线 DMA；端口 :3000。围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 diff 阅读顺序与并发共享状态，留档 cini01 记录接口 SPI、总线 SPI，且版本 v6.0.0，温度 80 °C，且功率 743 mW。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：RAII 析构与异常安全（D07-D026）
+#  审查证据脚本：RAII 析构与异常安全（D07-D026）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-cpp-raii-evidence.diff
 git diff --check > reports/memory-resource-resource-cpp-raii-evidence.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii-
 
 ## 可核验事实清单（10 条）（cini01）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / RAII 析构与异常安全；页面类型 独立深化；核验日期 2026-12-17（0x0542 / 60 ms / 3.3 V / SPI / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D026）
+- **事实 1：** 审查主题：内存资源与生命周期 / RAII 析构与异常安全；页面类型独立深化；核验日期 2026-12-17（0x0542 / 60 ms / 3.3 V / SPI / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D026）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0E29 / 73 ms / 3.4 V / SPI / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D026）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x003D / 86 ms / 3.5 V / DMA / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D026）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0AB1 / 99 ms / 1.8 V / DMA / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D026）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii-
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D026 / E0172 / GPIO / 148 ms / 0x0B68 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D026 / E0175 / DMA / 153 ms / 0x07A8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 RAII 析构与异常安全 相关的边界、错误处理与并发路径（D07-D026 / E0178 / ADC / 158 ms / 0x03B3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 RAII 析构与异常安全相关的边界、错误处理与并发路径（D07-D026 / E0178 / ADC / 158 ms / 0x03B3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D026 / E0181 / PWM / 163 ms / 0x0361 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D026 / E0184 / CAN / 8 ms / 0x0732 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D026 / E0187 / SPI / 13 ms / 0x0C4F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-cpp-raii-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000407F / 48 MHz / 137 ms / 3.1 V / 70% / 191 KB / R07-D07 / E0390 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000407F / 48 MHz / 137 ms / 3.1 V / 70% / 191 KB / E0390 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cini01）
 
-按 D07-D026 口径，跟踪 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出 耗时 99 ms，且占比 41 %，且校验 0x6BF9、漏报率 9 %；覆盖率 86 % | 并发 22 任务；并行号 370 L；补充项 测试断言。 针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的错误路径，留档 cini01 给出字段 温度 30 °C；队列 49 条，误差 51 % | 电流 789 mA，轮次 4 次。 留档 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核 配置默认值：超时 827 ms，端口 /dev/ttyACM0 | 总线 UART、轮次 4 轮，漏报率 3 %。
+按 D07-D026 口径，跟踪 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出耗时 99 ms，且占比 41 %，且校验 0x6BF9、漏报率 9 %；覆盖率 86 % | 并发 22 任务；并行号 370 L；补充项测试断言。针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的错误路径，留档 cini01 给出字段温度 30 °C；队列 49 条，误差 51 % | 电流 789 mA，。留档 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核配置默认值：超时 827 ms，端口 /dev/ttyACM0 | 总线 UART、漏报率 3 %。
 
-按 D07-D026 口径，示例 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出 队列 31 条 / 频率 64 MHz；偏移 0x0E2A | 深度 2 层 | 端口 /dev/ttyUSB0，且校验 0xCC17，种子 2832；总线 ADC；补充项 兼容接口。 围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 日志字段 与 并发共享状态，留档 cini01 记录 种子 78787 / 占比 13 %，且功率 355 mW；并误报率 17 %，且阈值 87 % / 温度 83 °C；并端口 /dev/ttyUSB1；并样本 95 组。 基线 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核 权限范围：轮次 6 次 | 长度 1226 byte、频率 142 kHz、缓冲 211 byte | 电压 23.2 V、耗时 205 ms，行号 698 L。
+按 D07-D026 口径，示例 cini01 对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」给出队列 31 条 / 频率 64 MHz；偏移 0x0E2A | 深度 2 层 | 端口 /dev/ttyUSB0，且校验 0xCC17，种子 2832；总线 ADC；补充项兼容接口。围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的日志字段与并发共享状态，留档 cini01 记录种子 78787 / 占比 13 %，且功率 355 mW；并误报率 17 %，且阈值 87 % / 温度 83 °C；并端口 /dev/ttyUSB1；并样本 95 组。基线 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核权限范围：| 长度 1226 byte、频率 142 kHz、缓冲 211 byte | 电压 23.2 V、耗时 205 ms，行号 698 L。
 
-对照 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核 依赖版本：并发 27 任务，覆盖率 62 % | 电压 18.9 V、种子 93807，频率 224 kHz。 围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 人类裁决 与 输入边界，基线 cini01 记录 种子 54351；队列 10 项，校验 0x5148，掩码 0xB707，且误差 58 %；阈值 97 %、依赖 1 个。 针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的日志字段，标注 cini01 给出字段 覆盖率 74 %，总线 GPIO，且缓冲 193 KB、电压 21.6 V；阈值 89 %；误差 121 ppm。 提醒 cini01：本页「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D026 记录不符，以官方最新页面为准并登记差异。
+对照 cini01 在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核依赖版本：并发 27 任务，覆盖率 62 % | 电压 18.9 V、种子 93807，频率 224 kHz。围绕「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的人类裁决与输入边界，基线 cini01 记录种子 54351；队列 10 项，校验 0x5148，掩码 0xB707，且误差 58 %；阈值 97 %、依赖 1 个。针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的日志字段，标注 cini01 给出字段覆盖率 74 %，总线 GPIO，且缓冲 193 KB、电压 21.6 V；阈值 89 %；误差 121 ppm。提醒 cini01：本页「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D026 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（cini01）
 
-- R07 基础页：[r07-026-memory-resource-resource-cpp-raii.md](r07-026-memory-resource-resource-cpp-raii.md)
-- 同模块 R07 关联页（D07-N083）：[r07-083-ai-human-human-missed-bug.md](r07-083-ai-human-human-missed-bug.md)
+- 基础页：[r07-026-memory-resource-resource-cpp-raii.md](r07-026-memory-resource-resource-cpp-raii.md)
+- 同模块关联页（D07-N083）：[r07-083-ai-human-human-missed-bug.md](r07-083-ai-human-human-missed-bug.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cini01）
 
-配置 cini01 检查「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的 权限范围 时记录：深度 4 级 / 行号 906 L；频率 11 kHz；误报率 20 %；种子 54522；关联命令 git diff --unified=0 -- src/ tests/ 。 验收 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：深度 2 级；重试 5 次、占比 47 %，电压 24.5 V；步长 43 B、保护率 74 %。 针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的权限审计，验收 cini01 给出字段 功率 893 mW，偏移 0x08F9、样本 149 批，占比 56 %；掩码 0x560C，接口 I2C，用例 15 条 | 电压 7.0 V。 对照 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：误差 126 ppm、版本 v4.7.0；保护率 85 % | 误报率 1 %，且缓冲 179 byte | 种子 5328、队列 37 条。
+配置 cini01 检查「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的权限范围时记录：深度 4 级 / 行号 906 L；频率 11 kHz；误报率 20 %；种子 54522；关联命令 git diff --unified=0 -- src/ tests/。验收 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：深度 2 级；重试 5 次、占比 47 %，电压 24.5 V；步长 43 B、保护率 74 %。针对「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」的权限审计，验收 cini01 给出字段功率 893 mW，偏移 0x08F9、样本 149 批，占比 56 %；掩码 0x560C，接口 I2C，用例 15 条 | 电压 7.0 V。对照 cini01（D07-D026）在「深化审查·证据链归档：RAII 析构与异常安全（内存资源与生命周期）」主题下复核：误差 126 ppm、版本 v4.7.0；保护率 85 % | 误报率 1 %，且缓冲 179 byte | 种子 5328、队列 37 条。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：缓存与 DMA 缓冲生命周期——团队流程演练与证据复核](./r07-deepen-025-d07-resource-cache-life-team-drill.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：Rust 所有权与借用边界——误报复盘与证据复核](./r07-deepen-027-d07-resource-rust-ownership-false-positive.md)

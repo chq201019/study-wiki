@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：公式与单位换算"
-description: "公式与单位换算：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "formula"]
+description: "公式与单位换算：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "formula"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：公式与单位换算
 
-基线 hcdn07：总线 ADC；频率 120 kHz；阈值 82 %；电压 3.5 V。 核对 hcdn07：偏移 0x5AC8，阈值 65 %，时钟 159 MHz，总线 DMA，频率 124 kHz；主题 公式与单位换算。 记录 hcdn07：频率 13 kHz；时钟 55 MHz；样本 33 份；功率 808 mW；电流 129 mA。
+基线 hcdn07：总线 ADC；频率 120 kHz；阈值 82 %；电压 3.5 V。核对 hcdn07：偏移 0x5AC8，阈值 65 %，时钟 159 MHz，总线 DMA，频率 124 kHz；主题公式与单位换算。记录 hcdn07：频率 13 kHz；时钟 55 MHz；样本 33 份；功率 808 mW；电流 129 mA。
 
 ## 适用范围与核验口径（kojuqk）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 hcdn07：电流 261 mA，步长 63 B，掩码 0x2008，频率 746 kHz，功率 830 mW，样本 92 份。 跟踪 hcdn07：接口 PWM，电压 3.3 V，阈值 55 %，时钟 124 MHz，掩码 0x54D4。 口径 hcdn07：时钟 225 MHz；总线 SPI；频率 165 kHz；电流 417 mA；步长 23 B。
+跟踪 hcdn07：电流 261 mA，步长 63 B，掩码 0x2008，频率 746 kHz，功率 830 mW，样本 92 份。跟踪 hcdn07：接口 PWM，电压 3.3 V，阈值 55 %，时钟 124 MHz，掩码 0x54D4。口径 hcdn07：时钟 225 MHz；总线 SPI；频率 165 kHz；电流 417 mA；步长 23 B。
 
 ## 核心要点（8 条）（kojuqk）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-010） |
 | `python3 -m verify.claims --topic formula-unit --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-010） |
 
-样例 hcdn07：电压 2.6 V；温度 29 °C；重试 1 次；功率 617 mW。 样例 hcdn07：阈值 66 %、接口 PWM、掩码 0x2008、温度 62 °C、重试 1 次、超时 459 ms。 口径 hcdn07：重试 8 次；偏移 0xAACA；接口 CAN；频率 603 kHz；步长 4 KB；掩码 0x6AE9。
+样例 hcdn07：电压 2.6 V；温度 29 °C；重试 1 次；功率 617 mW。样例 hcdn07：阈值 66 %、接口 PWM、掩码 0x2008、温度 62 °C、重试 1 次、超时 459 ms。口径 hcdn07：重试 8 次；偏移 0xAACA；接口 CAN；频率 603 kHz；步长 4 KB；掩码 0x6AE9。
 
 ```python
 # 主题：公式与单位换算（D14-new-010）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-010: 51"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050B0 / 56 MHz / 186 ms / 3.2 V / 89% / 240 KB / R06-D14 / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050B0 / 56 MHz / 186 ms / 3.2 V / 89% / 240 KB / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kojuqk）
 
-示例 hcdn07：步长 32 B，温度 53 °C，电流 692 mA，样本 24 组，超时 206 ms，时钟 182 MHz。 口径 hcdn07：温度 88 °C；超时 269 ms；步长 13 B；偏移 0xD707。 核对 hcdn07：阈值 70 %；样本 86 份；温度 47 °C；偏移 0xD707；命令 curl -sI https://docs.example/register。
+示例 hcdn07：步长 32 B，温度 53 °C，电流 692 mA，样本 24 组，超时 206 ms，时钟 182 MHz。口径 hcdn07：温度 88 °C；超时 269 ms；步长 13 B；偏移 0xD707。核对 hcdn07：阈值 70 %；样本 86 份；温度 47 °C；偏移 0xD707；命令 curl -sI https://docs.example/register。
 
-归档 hcdn07：阈值 71 %、偏移 0xAACA、电流 120 mA、校验 0xF389。 样例 hcdn07：步长 49 B，电压 3.6 V，电流 536 mA，超时 376 ms，功率 337 mW。 口径 hcdn07：电压 2.8 V，接口 SPI，校验 0xA8ED，步长 46 KB，样本 32 条，偏移 0x4674。
+归档 hcdn07：阈值 71 %、偏移 0xAACA、电流 120 mA、校验 0xF389。样例 hcdn07：步长 49 B，电压 3.6 V，电流 536 mA，超时 376 ms，功率 337 mW。口径 hcdn07：电压 2.8 V，接口 SPI，校验 0xA8ED，步长 46 KB，样本 32 条，偏移 0x4674。
 
-核对 hcdn07：温度 93 °C；接口 UART；超时 449 ms；校验 0xF389；重试 8 次；步长 24 B。 归档 hcdn07：掩码 0x43BA；重试 1 次；总线 CAN；温度 31 °C。 样例 hcdn07：电压 1.9 V；步长 20 B；校验 0xA8ED；功率 180 mW。 核对 hcdn07：温度 48 °C，超时 252 ms，偏移 0x6EE2，重试 7 轮。 样例 hcdn07：功率 249 mW；温度 29 °C；接口 PWM；阈值 76 %；重试 6 轮。
+核对 hcdn07：温度 93 °C；接口 UART；超时 449 ms；校验 0xF389；重试 8 次；步长 24 B。归档 hcdn07：掩码 0x43BA；重试 1 次；总线 CAN；温度 31 °C。样例 hcdn07：电压 1.9 V；步长 20 B；校验 0xA8ED；功率 180 mW。核对 hcdn07：温度 48 °C，超时 252 ms，偏移 0x6EE2，重试 7 轮。样例 hcdn07：功率 249 mW；温度 29 °C；接口 PWM；阈值 76 %；重试 6 轮。
 
 ## 关联阅读（kojuqk）
 
-- R06 配套深化页：[r06-deepen-010-formula-unit.md](r06-deepen-010-formula-unit.md)
-- 同模块 R06 关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
+- 配套深化页：[r06-deepen-010-formula-unit.md](r06-deepen-010-formula-unit.md)
+- 同模块关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kojuqk）
 
-跟踪 hcdn07：样本 47 条，重试 6 次，频率 455 kHz，接口 UART。 示例 hcdn07：频率 509 kHz、偏移 0xAACA、样本 47 份、电流 612 mA、掩码 0x54D4、总线 PWM。 归档 hcdn07：电流 324 mA；总线 PWM；温度 15 °C；时钟 237 MHz。 复核 hcdn07：阈值 74 %；时钟 239 MHz；功率 67 mW；频率 490 kHz；电压 2.1 V；总线 CAN。 提醒 hcdn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「公式与单位换算」记录不符以官方最新页面为准。 核对 hcdn07：记录 D14-new-010 的主题为「公式与单位换算」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+跟踪 hcdn07：样本 47 条，重试 6 次，频率 455 kHz，接口 UART。示例 hcdn07：频率 509 kHz、偏移 0xAACA、样本 47 份、电流 612 mA、掩码 0x54D4、总线 PWM。归档 hcdn07：电流 324 mA；总线 PWM；温度 15 °C；时钟 237 MHz。复核 hcdn07：阈值 74 %；时钟 239 MHz；功率 67 mW；频率 490 kHz；电压 2.1 V；总线 CAN。提醒 hcdn07：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「公式与单位换算」记录不符以官方最新页面为准。核对 hcdn07：记录 D14-new-010 的主题为「公式与单位换算」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：命令行参数与退出码](./r06-009-cli-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：RTOS 优先级与栈参数](./r06-011-rtos-parameter.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：错误码与降级——R06 失败案例、复现验证与清单"
-description: "错误码与降级：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "error", "deepen"]
+title: "深化：AI 辅助代码审查：错误码与降级—— 失败案例、复现验证与清单"
+description: "错误码与降级：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "error"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-010-error-handling.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "git diff 文档 · https://git-scm.com/docs/git-diff · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：错误码与降级——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：错误码与降级—— 失败案例、复现验证与清单
 
-跟踪 wtsg86：功率 366 mW、电流 620 mA、步长 24 KB、校验 0x50AE、掩码 0x55E9、重试 4 轮。 基线 wtsg86：重试 3 次，校验 0x89DB，温度 65 °C，步长 30 B，阈值 85 %，电流 268 mA；主题 错误码与降级。 对照 wtsg86：时钟 67 MHz，超时 252 ms，校验 0xE7BB，总线 CAN，步长 39 B。
+跟踪 wtsg86：功率 366 mW、电流 620 mA、步长 24 KB、校验 0x50AE、掩码 0x55E9、重试 4 轮。基线 wtsg86：重试 3 次，校验 0x89DB，温度 65 °C，步长 30 B，阈值 85 %，电流 268 mA；主题错误码与降级。对照 wtsg86：时钟 67 MHz，超时 252 ms，校验 0xE7BB，总线 CAN，步长 39 B。
 
 ## 适用范围与核验口径（ujuzvg）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 wtsg86：掩码 0x6C7B；校验 0x89DB；样本 87 组；重试 4 次。 示例 wtsg86：接口 ADC；功率 869 mW；频率 785 kHz；温度 27 °C；重试 3 次。 样例 wtsg86：电流 190 mA；功率 263 mW；接口 I2C；频率 114 kHz；时钟 133 MHz。
+示例 wtsg86：掩码 0x6C7B；校验 0x89DB；样本 87 组；重试 4 次。示例 wtsg86：接口 ADC；功率 869 mW；频率 785 kHz；温度 27 °C；重试 3 次。样例 wtsg86：电流 190 mA；功率 263 mW；接口 I2C；频率 114 kHz；时钟 133 MHz。
 
 ## 核心要点（8 条）（ujuzvg）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-010） |
 | `git diff --unified=0 -- src/ \| head -101` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-010） |
 
-核对 wtsg86：电流 434 mA、电压 2.2 V、偏移 0x8800、校验 0x50AE。 基线 wtsg86：样本 60 份、温度 15 °C、重试 7 轮、接口 DMA。 配置 wtsg86：偏移 0x47A8、接口 DMA、功率 863 mW、校验 0x50AE。
+核对 wtsg86：电流 434 mA、电压 2.2 V、偏移 0x8800、校验 0x50AE。基线 wtsg86：样本 60 份、温度 15 °C、重试 7 轮、接口 DMA。配置 wtsg86：偏移 0x47A8、接口 DMA、功率 863 mW、校验 0x50AE。
 
 ```python
 # 主题：错误码与降级（D07-deepen-010）
@@ -141,27 +139,31 @@ def test_review_error_handling(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B048 / 104 MHz / 82 ms / 3.4 V / 71% / 136 KB / R06-D07 / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B048 / 104 MHz / 82 ms / 3.4 V / 71% / 136 KB / E0951 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ujuzvg）
 
-口径 wtsg86：偏移 0x47A8；掩码 0x2BC4；功率 490 mW；重试 5 轮。 基线 wtsg86：样本 48 份，总线 PWM，时钟 21 MHz，超时 240 ms，电压 1.9 V。 归档 wtsg86：温度 82 °C，时钟 75 MHz，样本 93 组，掩码 0x8850；命令 git diff --unified=0。
+口径 wtsg86：偏移 0x47A8；掩码 0x2BC4；功率 490 mW；重试 5 轮。基线 wtsg86：样本 48 份，总线 PWM，时钟 21 MHz，超时 240 ms，电压 1.9 V。归档 wtsg86：温度 82 °C，时钟 75 MHz，样本 93 组，掩码 0x8850；命令 git diff --unified=0。
 
-记录 wtsg86：总线 ADC、功率 134 mW、步长 24 KB、温度 74 °C、时钟 238 MHz、阈值 61 %。 复核 wtsg86：阈值 73 %；样本 46 条；时钟 25 MHz；功率 614 mW；总线 CAN。 验收 wtsg86：样本 58 组；掩码 0x2BC4；阈值 94 %；重试 3 次。
+记录 wtsg86：总线 ADC、功率 134 mW、步长 24 KB、温度 74 °C、时钟 238 MHz、阈值 61 %。复核 wtsg86：阈值 73 %；样本 46 条；时钟 25 MHz；功率 614 mW；总线 CAN。验收 wtsg86：样本 58 组；掩码 0x2BC4；阈值 94 %；重试 3 次。
 
-基线 wtsg86：校验 0x1DFA，电压 3.1 V，接口 ADC，样本 112 条。 归档 wtsg86：电压 3.6 V，掩码 0x2BC4，频率 720 kHz，阈值 56 %，接口 ADC，功率 588 mW。 口径 wtsg86：超时 249 ms；校验 0x89DB；温度 39 °C；偏移 0x6907。 核对 wtsg86：超时 88 ms，掩码 0x2BC4，步长 38 B，接口 ADC。 样例 wtsg86：总线 CAN，样本 89 组，功率 543 mW，步长 4 KB，重试 6 次，接口 I2C。
+基线 wtsg86：校验 0x1DFA，电压 3.1 V，接口 ADC，样本 112 条。归档 wtsg86：电压 3.6 V，掩码 0x2BC4，频率 720 kHz，阈值 56 %，接口 ADC，功率 588 mW。口径 wtsg86：超时 249 ms；校验 0x89DB；温度 39 °C；偏移 0x6907。核对 wtsg86：超时 88 ms，掩码 0x2BC4，步长 38 B，接口 ADC。样例 wtsg86：总线 CAN，样本 89 组，功率 543 mW，步长 4 KB，重试 6 次，接口 I2C。
 
 ## 关联阅读（ujuzvg）
 
-- R06 基础页：[r06-010-error-handling.md](r06-010-error-handling.md)
-- 同模块 R06 关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
+- 基础页：[r06-010-error-handling.md](r06-010-error-handling.md)
+- 同模块关联页（D07-new-001）：[r06-001-diff-checklist.md](r06-001-diff-checklist.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ujuzvg）
 
-配置 wtsg86：总线 ADC；频率 660 kHz；接口 ADC；重试 7 轮；阈值 90 %；掩码 0xC949。 跟踪 wtsg86：电流 97 mA，阈值 94 %，频率 335 kHz，步长 36 B，样本 107 条，超时 63 ms。 对照 wtsg86：样本 50 条，校验 0x89DB，频率 435 kHz，阈值 82 %。 示例 wtsg86：阈值 84 %，校验 0x89DB，接口 I2C，电流 794 mA，掩码 0x55E9。 提醒 wtsg86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码与降级」记录不符以官方最新页面为准。 核对 wtsg86：记录 D07-deepen-010 的主题为「错误码与降级」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+配置 wtsg86：总线 ADC；频率 660 kHz；接口 ADC；重试 7 轮；阈值 90 %；掩码 0xC949。跟踪 wtsg86：电流 97 mA，阈值 94 %，频率 335 kHz，步长 36 B，样本 107 条，超时 63 ms。对照 wtsg86：样本 50 条，校验 0x89DB，频率 435 kHz，阈值 82 %。示例 wtsg86：阈值 84 %，校验 0x89DB，接口 I2C，电流 794 mA，掩码 0x55E9。提醒 wtsg86：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码与降级」记录不符以官方最新页面为准。核对 wtsg86：记录 D07-deepen-010 的主题为「错误码与降级」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git diff 文档：[https://git-scm.com/docs/git-diff](https://git-scm.com/docs/git-diff)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：AI 生成测试审查—— 失败案例、复现验证与清单](./r06-deepen-009-ai-generated-test-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：API 兼容性—— 失败案例、复现验证与清单](./r06-deepen-011-api-compat.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反转）"
-description: "深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反转）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "rtos-priority"]
+description: "深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反转）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "rtos-priority"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-011-d17-e2e-retry.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反转）
 
-配置 xszr13：校验 0x93BE，超时 507 ms，功率 409 mW，阈值 87 %，步长 6 KB，重试 6 次。 归档 xszr13：时钟 41 MHz，功率 458 mW，校验 0xE6DD，步长 52 KB，温度 53 °C；主题 深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转。 基线 xszr13：阈值 78 %；偏移 0xD877；重试 8 轮；超时 125 ms。
+配置 xszr13：校验 0x93BE，超时 507 ms，功率 409 mW，阈值 87 %，步长 6 KB，重试 6 次。归档 xszr13：时钟 41 MHz，功率 458 mW，校验 0xE6DD，步长 52 KB，温度 53 °C；主题深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转。基线 xszr13：阈值 78 %；偏移 0xD877；重试 8 轮；超时 125 ms。
 
 ## 适用范围与核验口径（hhvxsa）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 xszr13：总线 ADC；超时 93 ms；温度 52 °C；掩码 0xB235；重试 5 轮；样本 115 组。 验收 xszr13：校验 0x93BE；电压 2.0 V；接口 ADC；温度 89 °C；超时 377 ms；频率 197 kHz。 跟踪 xszr13：电压 1.8 V；校验 0x24CE；重试 1 次；样本 19 条。
+示例 xszr13：总线 ADC；超时 93 ms；温度 52 °C；掩码 0xB235；重试 5 轮；样本 115 组。验收 xszr13：校验 0x93BE；电压 2.0 V；接口 ADC；温度 89 °C；超时 377 ms；频率 197 kHz。跟踪 xszr13：电压 1.8 V；校验 0x24CE；重试 1 次；样本 19 条。
 
 ## 核心要点（8 条）（hhvxsa）
 
 1. 【rtos-priority】进入目录 /tmp/opencode/ai_r06_cases/rtos-priority，修复前运行 `python3 test_impl.py`：2/8 通过，rc=1，尾行 `PASS 2/8`（PWM / 42 ms / 核验日期：2026-12-17）（D17-deepen-011）
-2. 缺陷与修复：首版用 max() 提升数值优先级，但 Cortex-M/FreeRTOS 数值越小优先级越高，导致保持锁的任务反而降级。 修复做法：有效优先级取 min(current, ceiling)；校验优先级 1..31 与 ceiling＞=1。（UART / 49 ms / 核验日期：2026-12-17）（D17-deepen-011）
+2. 缺陷与修复：首版用 max 提升数值优先级，但 Cortex-M/FreeRTOS 数值越小优先级越高，导致保持锁的任务反而降级。修复做法：有效优先级取 min(current, ceiling)；校验优先级 1..31 与 ceiling＞=1。（UART / 49 ms / 核验日期：2026-12-17）（D17-deepen-011）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（PWM / 56 ms / 核验日期：2026-12-17）（D17-deepen-011）
 4. diff 统计：+3/-1 行，hunks=1，源码 4 行、测试 21 行（I2C / 63 ms / 核验日期：2026-12-17）（D17-deepen-011）
 5. 耗时（本机墙钟）：修复前 44.22 ms、修复后 37.44 ms，合计 81.66 ms，复跑结果与记录一致（SPI / 70 ms / 核验日期：2026-12-17）（D17-deepen-011）
 6. 费用口径：输入估算 194 token、输出估算 92 token，按示例单价折算 USD 0.000169；估算非实际账单（DMA / 77 ms / 核验日期：2026-12-17）（D17-deepen-011）
-7. 环境：rtos-priority · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 · ；记录 seed=126，测试元数据 ｛"target": "boost_priority(current, ceiling)", "range": "1..31", "rule": "lower number is higher priority"｝（PWM / 84 ms / 核验日期：2026-12-17）（D17-deepen-011）
+7. 环境：rtos-priority · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ·；记录 seed=126，测试元数据 ｛"target": "boost_priority(current, ceiling)", "range": "1..31", "rule": "lower number is higher priority"｝（PWM / 84 ms / 核验日期：2026-12-17）（D17-deepen-011）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（DMA / 91 ms / 核验日期：2026-12-17）（D17-deepen-011）
 
 ## 实战命令与代码（hhvxsa）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-011） |
 | `cd /tmp/opencode/ai_r06_cases/rtos-priority && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-011） |
 
-示例 xszr13：频率 445 kHz，样本 49 条，温度 72 °C，电流 412 mA，偏移 0x4E9F，总线 I2C。 验收 xszr13：样本 69 条，校验 0x24CE，功率 410 mW，掩码 0xB235，步长 64 B，重试 5 轮。 基线 xszr13：功率 571 mW；样本 54 份；时钟 190 MHz；校验 0xD5DA；接口 PWM；掩码 0xED93。
+示例 xszr13：频率 445 kHz，样本 49 条，温度 72 °C，电流 412 mA，偏移 0x4E9F，总线 I2C。验收 xszr13：样本 69 条，校验 0x24CE，功率 410 mW，掩码 0xB235，步长 64 B，重试 5 轮。基线 xszr13：功率 571 mW；样本 54 份；时钟 190 MHz；校验 0xD5DA；接口 PWM；掩码 0xED93。
 
 ```bash
 #!/usr/bin/env bash
@@ -130,7 +128,7 @@ def t_ceiling_cap(): assert impl.boost_priority(30, 5) == 5
 - **事实 5：** diff 事实：+3/-1 行，hunks=1，涉及源码 4 行与测试 21 行（0x04BB / 224 ms / 1.8 V / PWM / E0144 / 核验日期：2026-12-17）（D17-deepen-011）
 - **事实 6：** 耗时事实：修复前 44.22 ms，修复后 37.44 ms，合计 81.66 ms（本机实测）（0x0DB2 / 237 ms / 1.9 V / PWM / E0147 / 核验日期：2026-12-17）（D17-deepen-011）
 - **事实 7：** token 与费用口径：输入估算 194 token、输出估算 92 token，折算 USD 0.000169（示例单价 0.30/1.20 美元每百万 token）（0x03ED / 10 ms / 2.0 V / GPIO / E0150 / 核验日期：2026-12-17）（D17-deepen-011）
-- **事实 8：** 缺陷描述：首版用 max() 提升数值优先级，但 Cortex-M/FreeRTOS 数值越小优先级越高，导致保持锁的任务反而降级（0x0CD6 / 23 ms / 2.1 V / GPIO / E0153 / 核验日期：2026-12-17）（D17-deepen-011）
+- **事实 8：** 缺陷描述：首版用 max 提升数值优先级，但 Cortex-M/FreeRTOS 数值越小优先级越高，导致保持锁的任务反而降级（0x0CD6 / 23 ms / 2.1 V / GPIO / E0153 / 核验日期：2026-12-17）（D17-deepen-011）
 - **事实 9：** 修复方案：有效优先级取 min(current, ceiling)；校验优先级 1..31 与 ceiling＞=1（0x0B53 / 36 ms / 2.2 V / DMA / E0156 / 核验日期：2026-12-17）（D17-deepen-011）
 - **事实 10：** 验证层级与边界：measurement_kind=host-model，measured_at=2026-12-17，seed=126，来源与复现路径已归档（0x0AA7 / 49 ms / 2.3 V / UART / E0159 / 核验日期：2026-12-17）（D17-deepen-011）
 
@@ -171,31 +169,35 @@ def t_ceiling_cap(): assert impl.boost_priority(30, 5) == 5
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B034 / 104 MHz / 62 ms / 3.4 V / 94% / 116 KB / R06-D17 / E01009 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B034 / 104 MHz / 62 ms / 3.4 V / 94% / 116 KB / E01009 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hhvxsa）
 
-记录 xszr13：掩码 0x04F6；超时 480 ms；总线 SPI；电压 2.7 V。 记录 xszr13：电压 2.2 V，样本 90 份，超时 420 ms，温度 24 °C，时钟 202 MHz，重试 6 轮。 示例 xszr13：时钟 31 MHz；温度 28 °C；重试 8 轮；超时 312 ms；命令 python3 test_impl.py。
+记录 xszr13：掩码 0x04F6；超时 480 ms；总线 SPI；电压 2.7 V。记录 xszr13：电压 2.2 V，样本 90 份，超时 420 ms，温度 24 °C，时钟 202 MHz，重试 6 轮。示例 xszr13：时钟 31 MHz；温度 28 °C；重试 8 轮；超时 312 ms；命令 python3 test_impl.py。
 
-口径 xszr13：阈值 74 %，步长 56 KB，功率 333 mW，电压 3.5 V，接口 CAN。 复核 xszr13：偏移 0x9DDD，重试 6 轮，接口 ADC，阈值 87 %，超时 86 ms。 口径 xszr13：步长 35 KB、电压 3.0 V、阈值 76 %、频率 787 kHz、接口 DMA、样本 68 份。
+口径 xszr13：阈值 74 %，步长 56 KB，功率 333 mW，电压 3.5 V，接口 CAN。复核 xszr13：偏移 0x9DDD，重试 6 轮，接口 ADC，阈值 87 %，超时 86 ms。口径 xszr13：步长 35 KB、电压 3.0 V、阈值 76 %、频率 787 kHz、接口 DMA、样本 68 份。
 
-跟踪 xszr13：时钟 193 MHz、样本 97 条、步长 30 B、重试 1 次。 归档 xszr13：掩码 0x04F6，步长 25 KB，超时 204 ms，样本 25 组，温度 69 °C，重试 1 次。 样例 xszr13：超时 573 ms；功率 648 mW；步长 19 B；电流 685 mA；阈值 78 %。 示例 xszr13：总线 UART；偏移 0xD877；时钟 187 MHz；步长 52 B。 归档 xszr13：阈值 91 %；电压 2.9 V；超时 347 ms；掩码 0xB235；总线 I2C；功率 241 mW。
+跟踪 xszr13：时钟 193 MHz、样本 97 条、步长 30 B、重试 1 次。归档 xszr13：掩码 0x04F6，步长 25 KB，超时 204 ms，样本 25 组，温度 69 °C，重试 1 次。样例 xszr13：超时 573 ms；功率 648 mW；步长 19 B；电流 685 mA；阈值 78 %。示例 xszr13：总线 UART；偏移 0xD877；时钟 187 MHz；步长 52 B。归档 xszr13：阈值 91 %；电压 2.9 V；超时 347 ms；掩码 0xB235；总线 I2C；功率 241 mW。
 
 ## 关联阅读（hhvxsa）
 
-- R06 基础页：[r06-011-d17-e2e-retry.md](r06-011-d17-e2e-retry.md)
-- 同模块 R06 关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
+- 基础页：[r06-011-d17-e2e-retry.md](r06-011-d17-e2e-retry.md)
+- 同模块关联页（D17-new-009）：[r06-009-d17-fixture-teardown.md](r06-009-d17-fixture-teardown.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 rrz52：样本 55 条，阈值 88%，超时 186 ms，校验 0x0E91，UART 总线 132 MHz，主题 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。 记录 rrz52：样本 42 条，阈值 95%，超时 180 ms，校验 0x0414，SPI 总线 231 MHz，主题 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。 记录 rrz52：样本 57 条，阈值 73%，超时 137 ms，校验 0x02AD，DMA 总线 49 MHz，主题 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。 记录 rrz52：样本 69 条，阈值 88%，超时 451 ms，校验 0x05F0，DMA 总线 227 MHz，主题 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。 记录 rrz52：样本 29 条，阈值 67%，超时 327 ms，校验 0x03F9，ADC 总线 173 MHz，主题 深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。
+记录 rrz52：样本 55 条，阈值 88%，超时 186 ms，校验 0x0E91，UART 总线 132 MHz，主题深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。记录 rrz52：样本 42 条，阈值 95%，超时 180 ms，校验 0x0414，SPI 总线 231 MHz，主题深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。记录 rrz52：样本 57 条，阈值 73%，超时 137 ms，校验 0x02AD，DMA 总线 49 MHz，主题深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。记录 rrz52：样本 69 条，阈值 88%，超时 451 ms，校验 0x05F0，DMA 总线 227 MHz，主题深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。记录 rrz52：样本 29 条，阈值 67%，超时 327 ms，校验 0x03F9，ADC 总线 173 MHz，主题深化实测：优先级天花板协议的提升优先级计算（RTOS 并发 / 优先级反，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hhvxsa）
 
-样例 xszr13：样本 12 组，步长 23 B，时钟 124 MHz，阈值 68 %，总线 DMA，重试 5 次。 归档 xszr13：接口 UART、重试 2 轮、偏移 0xA8CB、电压 3.4 V、温度 24 °C。 样例 xszr13：校验 0x93BE；样本 42 份；超时 390 ms；总线 UART。 配置 xszr13：掩码 0x04F6；功率 373 mW；接口 GPIO；超时 215 ms。 提醒 xszr13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转」记录不符以官方最新页面为准。 核对 xszr13：记录 D17-deepen-011 的主题为「深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+样例 xszr13：样本 12 组，步长 23 B，时钟 124 MHz，阈值 68 %，总线 DMA，重试 5 次。归档 xszr13：接口 UART、重试 2 轮、偏移 0xA8CB、电压 3.4 V、温度 24 °C。样例 xszr13：校验 0x93BE；样本 42 份；超时 390 ms；总线 UART。配置 xszr13：掩码 0x04F6；功率 373 mW；接口 GPIO；超时 215 ms。提醒 xszr13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转」记录不符以官方最新页面为准。核对 xszr13：记录 D17-deepen-011 的主题为「深化实测：优先级天花板协议的提升优先级计算RTOS 并发 / 优先级反转」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-010-d17-register-rmw](./r06-deepen-010-d17-register-rmw.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-012-d17-w1c-flag](./r06-deepen-012-d17-w1c-flag.md)

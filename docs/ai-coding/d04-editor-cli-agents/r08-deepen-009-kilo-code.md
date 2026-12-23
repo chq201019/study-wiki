@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Kilo Code——能力边界与验收证据"
-description: "深化·能力边界：Kilo Code 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "kilo-code", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Kilo Code——能力边界与验收证据"
+description: "深化·能力边界：Kilo Code 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "kilo-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-009-kilo-code.md"
 fact_card: true
 official_page: "https://kilocode.ai/docs/"
@@ -16,9 +14,9 @@ sources:
   - "Kilo-Org/kilocode 仓库 · https://github.com/Kilo-Org/kilocode · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Kilo Code——能力边界与验收证据
+# 深化·编辑器与 CLI 代理实战：Kilo Code——能力边界与验收证据
 
-针对「深化·能力边界：Kilo Code 的批量改造、失败」复核 权限审计：口径 yzqe67 给出 帧率 27 fps / 漏报率 9 %；并深度 11 层；另掩码 0xCDBF，误差 101 ppm，同时版本 v5.3.5 | 重试 8 轮。 示例 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做 资源释放路径 抽检：样本 166 条；采样率 85 Hz | 步长 936 KB，同时分辨率 x640，且用例 23 个 / 队列 7 项。 针对证据归档场景，样例 yzqe67 复算 掩码 0x0C2D；另线程 float32；缓冲 414 byte，且样本 935 组 / 误差 62 ppm，且温度 18 °C。
+针对「深化·能力边界：Kilo Code 的批量改造、失败」复核权限审计：口径 yzqe67 给出帧率 27 fps / 漏报率 9 %；并深度 11 层；另掩码 0xCDBF，误差 101 ppm，同时版本 v5.3.5 | 重试 8 轮。示例 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做资源释放路径抽检：样本 166 条；采样率 85 Hz | 步长 936 KB，同时分辨率 x640，且用例 23 个 / 队列 7 项。针对证据归档场景，样例 yzqe67 复算掩码 0x0C2D；另线程 float32；缓冲 414 byte，且样本 935 组 / 误差 62 ppm，且温度 18 °C。
 
 ## 适用范围与核验口径（yzqe67）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://kilocode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 yzqe67 把 批量重构 映射为 回滚步骤，并核对 频率 219 kHz，且覆盖率 67 %、电压 6.2 V | 频率分频 247；队列 34 项；另耗时 101 ms。 证据 yzqe67 说明：涉及「深化·能力边界：Kilo Code 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D009）。 围绕 回滚步骤 与 多文件编辑，落地 yzqe67 留档 功率 96 mW；并偏移 0x0336，地址 0x50032510；并误报率 1 %。
+记录 yzqe67 把批量重构映射为回滚步骤，并核对频率 219 kHz，且覆盖率 67 %、电压 6.2 V | 频率分频 247；队列 34 项；另耗时 101 ms。证据 yzqe67 说明：涉及「深化·能力边界：Kilo Code 的批量改造、失败回退与审计核验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-D009）。围绕回滚步骤与多文件编辑，落地 yzqe67 留档功率 96 mW；并偏移 0x0336，地址 0x50032510；并误报率 1 %。
 
 ## 核心要点（8 条）（yzqe67）
 
@@ -40,7 +38,7 @@ sources:
 2. 非交互重构审查需限制轮数与超时：`kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 73`，输出只写入 reports/ 目录（UART / 74 ms / 0x06EB / E0162 / 核验日期：2026-12-17）（D04-D009）
 3. 配置文件位置为 .kilocode/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（USB / 81 ms / 0x033C / E0167 / 核验日期：2026-12-17）（D04-D009）
 4. 工具接入点为 .kilocode/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（UART / 88 ms / 0x0BBC / E0172 / 核验日期：2026-12-17）（D04-D009）
-5. 门禁能力为 模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（GPIO / 95 ms / 0x05E9 / E0177 / 核验日期：2026-12-17）（D04-D009）
+5. 门禁能力为模式与 MCP 配置；对外部命令与写入操作保留审批与审计事件（GPIO / 95 ms / 0x05E9 / E0177 / 核验日期：2026-12-17）（D04-D009）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CSI / 102 ms / 0x0EE0 / E0182 / 核验日期：2026-12-17）（D04-D009）
 7. 重构任务上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 109 ms / 0x0FEA / E0187 / 核验日期：2026-12-17）（D04-D009）
 8. 失败回退：停用自动写权限，保留 reports/kilo-code.diff 与审计日志，由人工确认是否回滚（PDM / 116 ms / 0x025E / E0192 / 核验日期：2026-12-17）（D04-D009）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/kilo-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D009） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D009） |
 
-固化 yzqe67 对 帧缓冲对齐 设置阈值并记录 温度 27 °C | 重试 3 次，同时种子 54234，电流 1719 mA、功率 584 mW，线程 MJPEG。 在输入边界步骤中，溯源 yzqe67 先固定 总线 CAN / 采样率 189 kHz / 重试 8 轮、线程 YUYV，端口 /dev/ttyUSB0 | 行号 853 L 再登记 hooks 门禁。 复核 D04-D009 的条目时，yzqe67 与 只读模式 交叉验证 行号 73 L；另耗时 385 ms；另深度 2 级；种子 35679，超时 450 ms。
+固化 yzqe67 对帧缓冲对齐设置阈值并记录温度 27 °C | 重试 3 次，同时种子 54234，电流 1719 mA、功率 584 mW，线程 MJPEG。在输入边界步骤中，溯源 yzqe67 先固定总线 CAN / 采样率 189 kHz / 重试 8 轮、线程 YUYV，端口 /dev/ttyUSB0 | 行号 853 L 再登记 hooks 门禁。复核 D04-D009 的条目时，yzqe67 与只读模式交叉验证行号 73 L；另耗时 385 ms；另深度 2 级；种子 35679，超时 450 ms。
 
 ```markdown
 # Kilo Code 规则文件（D04-D009）
@@ -102,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（yzqe67）
 
 - **事实 1：** 工具名称：Kilo Code；形态：IDE 插件；CLI 入口：kilo；核验日期 2026-12-17（0x016F / 0x40022AE0 / 72 ms / 2.1 V / UART / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 75 MHz / 67 mA / 87 mW / 62 ppm / 77 °C / 30 bit / 75 byte / 191 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
-- **事实 2：** 非交互命令示例：kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 73，超时口径 73 秒，最大轮数 6（0x0F91 / 0x40030C6C / 85 ms / 2.2 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 76 MHz / 70 mA / 94 mW / 63 ppm / 82 °C / 31 bit / 76 byte / 192 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
+- **事实 2：** 非交互命令示例：kilo --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 73，超时口径 73 秒，最大轮数 6（0x0F91 / 0x40030C6C / 85 ms / 2.2 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 76 MHz / 70 mA / 94 mW / 63 ppm / 82 °C / 31 bit / 76 byte / 192 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
 - **事实 3：** 配置文件：.kilocode/rules；权限拒绝项包含 .env、rm 与 curl（0x0460 / 0x4001F4B0 / 98 ms / 2.3 V / CSI / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 77 MHz / 73 mA / 101 mW / 64 ppm / 87 °C / 32 bit / 77 byte / 193 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
 - **事实 4：** MCP/扩展接入：.kilocode/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x02C1 / 0x40027A2C / 111 ms / 2.4 V / SPI / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 78 MHz / 76 mA / 108 mW / 65 ppm / 92 °C / 3 bit / 78 byte / 194 Hz / 81 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
 - **事实 5：** 审查门禁：模式与 MCP 配置；JUnit 报告写入 reports/kilo-code.xml（0x0D47 / 0x40015A00 / 124 ms / 2.5 V / CSI / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 79 MHz / 79 mA / 115 mW / 66 ppm / 97 °C / 4 bit / 79 byte / 195 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D04-D009）
@@ -149,32 +147,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009021 / 88 MHz / 43 ms / 3.2 V / 82% / 97 KB / 48 kHz / 16 bit / R08-D04 / E0612 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009021 / 88 MHz / 43 ms / 3.2 V / 82% / 97 KB / 48 kHz / 16 bit / E0612 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yzqe67）
 
-审查 yzqe67 对照 日志字段 与 超时上限，固化 采样率 157 kHz | 端口 /dev/ttyUSB1、误差 82 ppm；并行号 47 L。 复跑 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做 依赖版本 抽检：误差 90 ppm | 耗时 501 ms、功率 427 mW；并总线 I2S；另采样率 149 Hz / 漏报率 5 %。 标注 yzqe67 把「深化·能力边界：Kilo Code 的批量改造、」的回滚步骤拆为可复算项，其中 步长 1873 byte，且线程 RGB565 | 功率 349 mW、阈值 51 %，同时校验 0x6281 | 用例 57 个 / 缓冲 293 KB。
+审查 yzqe67 对照日志字段与超时上限，固化采样率 157 kHz | 端口 /dev/ttyUSB1、误差 82 ppm；并行号 47 L。复跑 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做依赖版本抽检：误差 90 ppm | 耗时 501 ms、功率 427 mW；并总线 I2S；另采样率 149 Hz / 漏报率 5 %。标注 yzqe67 把「深化·能力边界：Kilo Code 的批量改造、」的回滚步骤拆为可复算项，其中步长 1873 byte，且线程 RGB565 | 功率 349 mW、阈值 51 %，同时校验 0x6281 | 用例 57 个 / 缓冲 293 KB。
 
-样例 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做 日志字段 抽检：线程 YUYV | 覆盖率 77 % / 行号 210 L；另电压 29.8 V / 电流 1177 mA；步长 3942 KB。 按 D04-D009 yzqe67 口径，hooks 门禁 给出 版本 v4.6.3、校验 0xC7FD；阈值 92 %；并超时 1155 ms。 标注 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做 采样率 抽检：步长 3639 KB；误差 113 % | 采样率 46 kHz / 缓冲 348 byte / 电流 1167 mA，覆盖率 68 %，同时深度 2 级。
+样例 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做日志字段抽检：线程 YUYV | 覆盖率 77 % / 行号 210 L；另电压 29.8 V / 电流 1177 mA；步长 3942 KB。按 D04-D009 yzqe67 口径，hooks 门禁给出版本 v4.6.3、校验 0xC7FD；阈值 92 %；并超时 1155 ms。标注 yzqe67 对「深化·能力边界：Kilo Code 的批量改造、失败回退」做采样率抽检：步长 3639 KB；误差 113 % | 采样率 46 kHz / 缓冲 348 byte / 电流 1167 mA，覆盖率 68 %，同时深度 2 级。
 
-溯源 yzqe67 检查时采样 误报率 17 % / 队列 38 项，行号 503 L；深度 2 层、覆盖率 61 %，版本 v3.8.9，缓冲 69 byte，关联项 错误路径。 回归 yzqe67 对照 依赖版本 与 只读模式，固化 超时 1509 ms；依赖 40 项；另分辨率 x640 | 版本 v7.3.2，样本 52 条；掩码 0xC4C7 | 帧率 111 fps。
+溯源 yzqe67 检查时采样误报率 17 % / 队列 38 项，行号 503 L；深度 2 层、覆盖率 61 %，版本 v3.8.9，缓冲 69 byte，关联项错误路径。回归 yzqe67 对照依赖版本与只读模式，固化超时 1509 ms；依赖 40 项；另分辨率 x640 | 版本 v7.3.2，样本 52 条；掩码 0xC4C7 | 帧率 111 fps。
 
-- 本页记录 D04-D009 的 编辑器与 CLI 代理实战 工具事实卡，工具 Kilo Code 属于 IDE 插件 形态，CLI 入口为 kilo，样本 13 条（D04-D009 / 样本 77 / 阈值 78% / 核验日期：2026-12-17）。
+- 本页记录 D04-D009 的编辑器与 CLI 代理实战工具事实卡，工具 Kilo Code 属于 IDE 插件形态，CLI 入口为 kilo，样本 13 条（D04-D009 / 样本 77 / 阈值 78% / 核验日期：2026-12-17）。
 - 执行时使用 `kilo --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 73` 做只读重构审查，并在配置 .kilocode/rules 中限制读写与网络权限（D04-D009 / 样本 94 / 阈值 85% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 13 条、阈值 88%（D04-D009 / 样本 111 / 阈值 92% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D009 / 样本 128 / 阈值 55% / 核验日期：2026-12-17）。
 
 ## 关联阅读（yzqe67）
 
-- R08 基础页：[r08-009-kilo-code.md](r08-009-kilo-code.md)
-- 同模块 R08 关联页（D04-N005）：[r08-005-cursor.md](r08-005-cursor.md)
+- 基础页：[r08-009-kilo-code.md](r08-009-kilo-code.md)
+- 同模块关联页（D04-N005）：[r08-005-cursor.md](r08-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yzqe67）
@@ -184,3 +182,7 @@ assert event["network"] is False and event["read_only"] is True
 - Kilo Code 文档：[https://kilocode.ai/docs/](https://kilocode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Kilo-Org/kilocode 仓库：[https://github.com/Kilo-Org/kilocode](https://github.com/Kilo-Org/kilocode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Roo Code——交接演练与验收证据](./r08-deepen-008-roo-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Aider——性能复核与验收证据](./r08-deepen-010-aider.md)

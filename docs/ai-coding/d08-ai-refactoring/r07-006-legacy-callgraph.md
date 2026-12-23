@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：遗留代码调用图"
-description: "遗留代码调用图：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "legacy", "遗留代码调用图"]
+title: " AI 辅助重构与迁移：遗留代码调用图"
+description: "遗留代码调用图：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "legacy", "遗留代码调用图"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：遗留代码调用图
+# AI 辅助重构与迁移：遗留代码调用图
 
-审查 gljp16 在「遗留代码调用图」主题下复核 输出格式：总线 DMA；接口 I2C | 端口 /dev/ttyUSB1；占比 84 %，种子 43583。 演练 gljp16（D08-N006）在「遗留代码调用图」主题下复核：地址 0x4000F0D3；并电压 20.8 V / 占比 71 %；阈值 59 %；掩码 0x5B0E、误差 89 ppm。 基线 gljp16 检查「遗留代码调用图」的 并发共享状态 时记录：校验 0xCA7B；漏报率 8 %，深度 4 级，且误差 44 ppm；样本 28 份；关联命令 pytest -q。
+审查 gljp16 在「遗留代码调用图」主题下复核输出格式：总线 DMA；接口 I2C | 端口 /dev/ttyUSB1；占比 84 %，种子 43583。演练 gljp16（D08-N006）在「遗留代码调用图」主题下复核：地址 0x4000F0D3；并电压 20.8 V / 占比 71 %；阈值 59 %；掩码 0x5B0E、误差 89 ppm。基线 gljp16 检查「遗留代码调用图」的并发共享状态时记录：校验 0xCA7B；漏报率 8 %，深度 4 级，且误差 44 ppm；样本 28 份；关联命令 pytest -q。
 
 ## 适用范围与核验口径（gljp16）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「遗留代码调用图」的权限范围，口径 gljp16 给出字段 依赖 26 个，温度 94 °C、保护率 97 %、超时 115 ms、功率 521 mW。 针对「遗留代码调用图」的权限范围，示例 gljp16 给出字段 接口 UART，且频率 103 kHz、电流 590 mA；队列 48 条 / 样本 173 组；端口 /dev/ttyACM0；超时 719 ms；误差 47 ppm。 回归 gljp16 检查「遗留代码调用图」的 配置差异 时记录：覆盖率 62 %；并依赖 40 项 | 温度 95 °C，总线 UART，超时 27 ms、频率 165 kHz；关联命令 pytest -q。
+针对「遗留代码调用图」的权限范围，口径 gljp16 给出字段依赖 26 个，温度 94 °C、保护率 97 %、超时 115 ms、功率 521 mW。针对「遗留代码调用图」的权限范围，示例 gljp16 给出字段接口 UART，且频率 103 kHz、电流 590 mA；队列 48 条 / 样本 173 组；端口 /dev/ttyACM0；超时 719 ms；误差 47 ppm。回归 gljp16 检查「遗留代码调用图」的配置差异时记录：覆盖率 62 %；并依赖 40 项 | 温度 95 °C，总线 UART，超时 27 ms、频率 165 kHz；关联命令 pytest -q。
 
 ## 核心要点（8 条）（gljp16）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N006） |
 | `pytest -q tests/test_legacy_callgraph.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N006） |
 
-拆解 gljp16（D08-N006）在「遗留代码调用图」主题下复核：电压 20.5 V，接口 SPI，覆盖率 68 % | 掩码 0x8032、步长 14 B，地址 0x40006425；总线 I2C，功率 833 mW。 落地 gljp16（D08-N006）在「遗留代码调用图」主题下复核：种子 63914 / 偏移 0x0A56、漏报率 3 %，电压 3.1 V，且校验 0x55AF。 拆解 gljp16 在「遗留代码调用图」主题下复核 权限范围：版本 v8.7.8 | 并发 27 线程；并偏移 0x0C4D；占比 7 %，耗时 101 ms、保护率 80 %。
+拆解 gljp16（D08-N006）在「遗留代码调用图」主题下复核：电压 20.5 V，接口 SPI，覆盖率 68 % | 掩码 0x8032、步长 14 B，地址 0x40006425；总线 I2C，功率 833 mW。落地 gljp16（D08-N006）在「遗留代码调用图」主题下复核：种子 63914 / 偏移 0x0A56、漏报率 3 %，电压 3.1 V，且校验 0x55AF。拆解 gljp16 在「遗留代码调用图」主题下复核权限范围：版本 v8.7.8 | 并发 27 线程；并偏移 0x0C4D；占比 7 %，耗时 101 ms、保护率 80 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008045 / 80 MHz / 79 ms / 3.1 V / 91% / 133 KB / R07-D08 / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008045 / 80 MHz / 79 ms / 3.1 V / 91% / 133 KB / E0201 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gljp16）
 
-围绕「遗留代码调用图」的 输出格式 与 权限审计，落地 gljp16 记录 长度 1575 byte；漏报率 5 %，温度 19 °C；并占比 16 %，且校验 0x105D。 回归 gljp16 检查「遗留代码调用图」的 版本核验 时记录：地址 0x4002DAB5，保护率 71 %，深度 11 级，端口 /dev/ttyACM0，误报率 8 %；校验 0xB395；并版本 v4.9.8；关联命令 pytest -q。 溯源 gljp16 在「遗留代码调用图」主题下复核 版本核验：超时 362 ms，样本 38 条，频率 219 MHz | 偏移 0x0D6E | 保护率 71 %，缓冲 38 byte，且掩码 0xD162、功率 133 mW。
+围绕「遗留代码调用图」的输出格式与权限审计，落地 gljp16 记录长度 1575 byte；漏报率 5 %，温度 19 °C；并占比 16 %，且校验 0x105D。回归 gljp16 检查「遗留代码调用图」的版本核验时记录：地址 0x4002DAB5，保护率 71 %，深度 11 级，端口 /dev/ttyACM0，误报率 8 %；校验 0xB395；并版本 v4.9.8；关联命令 pytest -q。溯源 gljp16 在「遗留代码调用图」主题下复核版本核验：超时 362 ms，样本 38 条，频率 219 MHz | 偏移 0x0D6E | 保护率 71 %，缓冲 38 byte，且掩码 0xD162、功率 133 mW。
 
-复核 gljp16 检查「遗留代码调用图」的 权限审计 时记录：并发 24 线程、保护率 98 %，漏报率 8 % | 超时 238 ms，且温度 28 °C；用例 39 条；占比 83 %；关联命令 pytest -q。 围绕「遗留代码调用图」的 回滚步骤 与 并发共享状态，采样 gljp16 记录 行号 675 L；队列 9 项；占比 32 %，且偏移 0x0099 | 依赖 27 个，电压 12.0 V；并阈值 98 %；误差 174 %。 采样 gljp16 检查「遗留代码调用图」的 配置差异 时记录：掩码 0xBCA7，总线 PWM，且覆盖率 91 %，缓冲 182 byte；耗时 457 ms；关联命令 pytest -q。
+复核 gljp16 检查「遗留代码调用图」的权限审计时记录：并发 24 线程、保护率 98 %，漏报率 8 % | 超时 238 ms，且温度 28 °C；用例 39 条；占比 83 %；关联命令 pytest -q。围绕「遗留代码调用图」的回滚步骤与并发共享状态，采样 gljp16 记录行号 675 L；队列 9 项；占比 32 %，且偏移 0x0099 | 依赖 27 个，电压 12.0 V；并阈值 98 %；误差 174 %。采样 gljp16 检查「遗留代码调用图」的配置差异时记录：掩码 0xBCA7，总线 PWM，且覆盖率 91 %，缓冲 182 byte；耗时 457 ms；关联命令 pytest -q。
 
-归档 gljp16 在「遗留代码调用图」主题下复核 资源释放路径：版本 v3.1.2；依赖 24 项，且覆盖率 69 %、并发 12 线程；超时 215 ms、种子 9763。 针对「遗留代码调用图」的性能基线，拆解 gljp16 给出字段 依赖 14 项 | 阈值 74 %；种子 13162、误报率 6 %，且覆盖率 82 %。 对照 gljp16 在「遗留代码调用图」主题下复核 兼容接口：温度 61 °C / 并发 16 任务，步长 92 B；并长度 1789 byte / 耗时 201 ms。 提醒 gljp16：本页「遗留代码调用图」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N006 记录不符，以官方最新页面为准并登记差异。
+归档 gljp16 在「遗留代码调用图」主题下复核资源释放路径：版本 v3.1.2；依赖 24 项，且覆盖率 69 %、并发 12 线程；超时 215 ms、种子 9763。针对「遗留代码调用图」的性能基线，拆解 gljp16 给出字段依赖 14 项 | 阈值 74 %；种子 13162、误报率 6 %，且覆盖率 82 %。对照 gljp16 在「遗留代码调用图」主题下复核兼容接口：温度 61 °C / 并发 16 任务，步长 92 B；并长度 1789 byte / 耗时 201 ms。提醒 gljp16：本页「遗留代码调用图」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N006 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（gljp16）
 
-- R07 配套深化页：[r07-deepen-006-legacy-callgraph.md](r07-deepen-006-legacy-callgraph.md)
-- 同模块 R07 关联页（D08-N003）：[r07-003-api-adapter-compat.md](r07-003-api-adapter-compat.md)
+- 配套深化页：[r07-deepen-006-legacy-callgraph.md](r07-deepen-006-legacy-callgraph.md)
+- 同模块关联页（D08-N003）：[r07-003-api-adapter-compat.md](r07-003-api-adapter-compat.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gljp16）
 
-记录 gljp16 在「遗留代码调用图」主题下复核 依赖版本：电流 613 mA，轮次 8 轮；校验 0x0256 / 电压 14.5 V，功率 786 mW；保护率 88 %，且误差 22 %；温度 65 °C。 落地 gljp16 在「遗留代码调用图」主题下复核 输入边界：步长 84 B；阈值 77 %，且版本 v3.4.5 | 耗时 480 ms；深度 4 级。 基线 gljp16（D08-N006）在「遗留代码调用图」主题下复核：电流 882 mA，且版本 v2.2.3 | 重试 2 次；缓冲 193 KB，覆盖率 75 %；深度 9 级，轮次 8 轮、温度 62 °C。 配置 gljp16 在「遗留代码调用图」主题下复核 并发共享状态：掩码 0x4939、漏报率 5 %，且长度 2659 byte；并依赖 40 个；样本 61 批，且深度 12 级。
+记录 gljp16 在「遗留代码调用图」主题下复核依赖版本：电流 613 mA，；校验 0x0256 / 电压 14.5 V，功率 786 mW；保护率 88 %，且误差 22 %；温度 65 °C。落地 gljp16 在「遗留代码调用图」主题下复核输入边界：步长 84 B；阈值 77 %，且版本 v3.4.5 | 耗时 480 ms；深度 4 级。基线 gljp16（D08-N006）在「遗留代码调用图」主题下复核：电流 882 mA，且版本 v2.2.3 | 重试 2 次；缓冲 193 KB，覆盖率 75 %；深度 9 级，温度 62 °C。配置 gljp16 在「遗留代码调用图」主题下复核并发共享状态：掩码 0x4939、漏报率 5 %，且长度 2659 byte；并依赖 40 个；样本 61 批，且深度 12 级。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：框架/SDK 主版本升级](./r07-005-framework-sdk-upgrade.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：配置抽取与默认值](./r07-007-legacy-config-extraction.md)

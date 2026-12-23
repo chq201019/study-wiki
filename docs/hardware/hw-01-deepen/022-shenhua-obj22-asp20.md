@@ -1,12 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-01
-deepened_from: hardware/hw-01-deepen/022-shenhua-obj22-asp20.md
-deepened_in: 第2层R07
 description: BL602 模组与开发板的安全与可靠性：面向深化：BL602 模组与开发板：安全与可靠性（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R07
 sources:
 - Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
 - STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
@@ -21,12 +15,9 @@ sources:
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 tags:
-- round/r01
 - hardware
 - hw-01
 - 基座与快速上手
-- round/r07
-- r07
 - 存储文件系统OTA
 - topic/filesystem
 - filesystem
@@ -38,18 +29,17 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R07 深化说明**：围绕「存储测试点与仪器探头」对《深化：BL602 模组与开发板：安全与可靠性（复盘）》进行原位深化，补充 7 个存储/文件系统/OTA知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R06 深化块与原正文全部保留（记录号 R07-HW-01-222）。
 
-# 深化：BL602 模组与开发板：安全与可靠性（复盘）
+# BL602 模组与开发板：安全与可靠性（复盘）
 
 > 结论先行：针对 **BL602 模组与开发板** 的 **安全与可靠性**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 硬件开发 栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为 通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向硬件开发栏目「开发板图鉴与选型入门」（HW-01，上电·接线·通信·调试基座），平台前提为通用硬件与开发板环境；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：安全与可靠性的结论与适用边界
 
-安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证。 在「BL602 模组与开发板」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证。在「BL602 模组与开发板」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件。 本文以「安全与可靠性」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
+工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件。本文以「安全与可靠性」为主线，结合 HW-01 的主题「开发板图鉴与选型入门」给出可复现步骤、参数对照表和常见误区。
 
 工程验收不仅看功能是否工作，还要记录测试条件、仪器型号、环境温度和原始数据，并保留可复现的接线图、BOM 与版本号。
 
@@ -93,7 +83,7 @@ print("python:", sys.version.split()[0])
 PY
 ```
 
-具体做法是把RISC-V 160MHz 低功耗 Wi-Fi/BLE转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。 特别要确认 `RISC-V 160MHz 低功耗 Wi-Fi/BLE` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+具体做法是把RISC-V 160MHz 低功耗 Wi-Fi/BLE转化为可观察的检查项，并在测试记录中写明仪器、环境与固件版本。特别要确认 `RISC-V 160MHz 低功耗 Wi-Fi/BLE` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 实测前先确认仪器接地夹位置与探头衰减比，示波器带宽至少为被测信号最高频率的 3 到 5 倍，测量电源纹波时使用弹簧地针并开启带宽限制。
 
@@ -120,8 +110,8 @@ PY
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| BL602 模组与开发板 参数 | RISC-V 160MHz 低功耗 Wi-Fi/BLE 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 安全与可靠性 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| BL602 模组与开发板参数 | RISC-V 160MHz 低功耗 Wi-Fi/BLE 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 安全与可靠性实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -168,95 +158,94 @@ PY
 
 ## 交叉链接
 
-- [深化：l6 系统阶段：错误排查与调试训练（复盘）](/docs/course/cr-01-deepen/169-shenhua-obj07-asp08)（课程路线·CR-01）
-- [深化：超声波测距模块：迁移步骤与检查表（对照）](/docs/reference/rf-03-deepen/008-shenhua-obj09-asp07)（参考速查·RF-03）
+- [l6 系统阶段：错误排查与调试训练（复盘）](/docs/course/cr-01-deepen/169-shenhua-obj07-asp08)（课程路线·CR-01）
+- [超声波测距模块：迁移步骤与检查表（对照）](/docs/reference/rf-03-deepen/008-shenhua-obj09-asp07)（参考速查·RF-03）
 - [C++ 类与 RAII：编译构建与链接（验收）](/docs/software/r01-sw01-c-cpp-python/150-obj11-asp07)（软件编程·SW-01）
 - 原页互链：[ESP32-S3-WROOM-1（邮票孔模组）](/docs/hardware/boards/esp/wroom-module)（同栏目既有页面）
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：SD 卡插拔检测：版本差异与勘误核对（面试）](/docs/hardware/r02-hw-08-deepen/r02-deepen-hw-08-015)
-
----
-
-### R03 独立深化页互链
-
-- [深化：ESP32-S3-DevKitC-1 排针总线复用：帧格式与协议握手](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-022)
+- [SD 卡插拔检测：版本差异与勘误核对（面试）](/docs/hardware/r02-hw-08-deepen/r02-deepen-hw-08-015)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：STM32F103C8T6 Blue Pill 模拟排针：环路稳定性与负载瞬态（验收）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-003)
-
----
-
-### R05 独立深化页互链
-
-- [深化：全志 H616/D1 开发板无线与网络接口：屏蔽罩与接地回流（量产）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-047)
+- [ESP32-S3-DevKitC-1 排针总线复用：帧格式与协议握手](/docs/hardware/r03-hw-01-deepen/r03-deepen-hw-01-022)
 
 ---
 
-### R06 独立深化页互链
+### 延伸阅读
 
-- [深化：RP2040 Pico 双核 FIFO 与 SysTick：多核间通信硬件与共享内存（排错）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-037)
+- [STM32F103C8T6 Blue Pill 模拟排针：环路稳定性与负载瞬态（验收）](/docs/hardware/r04-hw-01-deepen/r04-deepen-hw-01-003)
+
+---
+
+### 延伸阅读
+
+- [全志 H616/D1 开发板无线与网络接口：屏蔽罩与接地回流（量产）](/docs/hardware/r05-hw-01-deepen/r05-deepen-hw-01-047)
+
+---
+
+### 延伸阅读
+
+- [RP2040 Pico 双核 FIFO 与 SysTick：多核间通信硬件与共享内存（排错）](/docs/hardware/r06-hw-01-deepen/r06-deepen-hw-01-037)
 
 
 ---
 
-## 第 2 层 R07 深化说明
 
-> 结论先行：R07-HW-01-222 面向 **《深化：BL602 模组与开发板：安全与可靠性（复盘）》** 的 **存储测试点与仪器探头**，在 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 上以 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 给出可复算的存储边界与排错路径。
+> 结论先行：面向 **《深化：BL602 模组与开发板：安全与可靠性（复盘）》** 的 **存储测试点与仪器探头**，在 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 上以块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 给出可复算的存储边界与排错路径。
 
-R07-HW-01-222 索引：storage-testpoint-probe；存储测试点与仪器探头；回滚；《深化：BL602 模组与开发板：安全与可靠性（复盘）》；SDIO_CTRLR；FLASH_KEYR；spi_flash_read；plic_irq_enable；PB0/QSPI_CS；EXTI0_IRQn；USART_FLAG_ORERR；f439cdbce9c0；校验 37bc1e76c7a32d45df20e8ea；指纹 dad6a5aa04c19ac37c05be91。 0x37bc1e76c7a32d45df20e8ea 0xdad6a5aa04c19ac37c05be91 0xf439cdbce9c0 0x37bc1e76c7a3f439cd。
+ 索引：storage-testpoint-probe；存储测试点与仪器探头；回滚；《深化：BL602 模组与开发板：安全与可靠性（复盘）》；SDIO_CTRLR；FLASH_KEYR；spi_flash_read；plic_irq_enable；PB0/QSPI_CS；EXTI0_IRQn；USART_FLAG_ORERR；f439cdbce9c0；校验 37bc1e76c7a32d45df20e8ea；指纹 dad6a5aa04c19ac37c05be91。0x37bc1e76c7a32d45df20e8ea 0xdad6a5aa04c19ac37c05be91 0xf439cdbce9c0 0x37bc1e76c7a3f439cd。
 
-## 知识点 1：《深化：BL602 模组与开发板：安全与可靠性（复盘）》：回滚场景下的存储测试点与仪器探头结论（R07-HW-01-222）
+## 知识点 1：《深化：BL602 模组与开发板：安全与可靠性（复盘）》：回滚场景下的存储测试点与仪器探头结论
 
-R07-HW-01-222 面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，把 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 放进 存储/文件系统/OTA 的可靠性预算，记录对象、固件版本与测试温度。R07-HW-01-222 面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，把判据落到 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16，每个结论都要能追溯到手册或读数。
+ 面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，把 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 放进存储/文件系统/OTA 的可靠性预算，记录对象、固件版本与测试温度。面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，把判据落到块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16，每个结论都要能追溯到手册或读数。
 
-- 记录号：R07-HW-01-222；对象：《深化：BL602 模组与开发板：安全与可靠性（复盘）》（HW-01 / 文件系统与掉电一致性）。
-- 关键约束：安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证；工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 记录号：；对象：《深化：BL602 模组与开发板：安全与可靠性（复盘）》（HW-01 / 文件系统与掉电一致性）。
+- 关键约束：安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证；工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：回滚；主参考：RISC-V MCU（CH32V/BL602/BL808/GD32VF）。
-- 核心判据：PB0/QSPI_CS 波形、SDIO_CTRLR 读回与 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 同时成立（R07-HW-01-222）。
+- 核心判据：PB0/QSPI_CS 波形、SDIO_CTRLR 读回与块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 同时成立。
 
-- R07-HW-01-222 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：BL602 模组与开发板：安全与可靠性（复盘）》（HW-01）：安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证；工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件；R07 围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《深化：BL602 模组与开发板：安全与可靠性（复盘）》（HW-01）：安全设计包括最小权限、输入边界检查、密钥与调试口保护、看门狗与故障安全状态，可靠性则通过降额、容错、异常恢复和长期浸泡测试来验证；工程上处理BL602 模组与开发板的安全与可靠性问题，最忌讳的是只背结论不看适用条件；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 4096 B×128 块，挂载 40 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC16 |
 | F3 寄存器/配置 | SDIO_CTRLR 与 FLASH_KEYR；接口调用 spi_flash_read / plic_irq_enable |
 | F4 引脚/通道 | PB0/QSPI_CS；中断/事件 EXTI0_IRQn |
 | F5 异常与边界 | USART_FLAG_ORERR；PLIC_ERR |
 | F6 公式/判据 | 容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s |
-| F7 工具链/平台 | RISC-V MCU（CH32V/BL602/BL808/GD32VF）；厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪；记录号 R07-HW-01-222 |
+| F7 工具链/平台 | RISC-V MCU（CH32V/BL602/BL808/GD32VF）；厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪；记录号 |
 | F8 资料与版本 | WCH CH32V307/CH32V208 Reference Manual、Bouffalo BL602/BL808 Datasheet 与 RISC-V 特权架构规范；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macron；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：从SDIO_CTRLR到spi_flash_read：《深化：BL602 模组与开发板：安全与可靠性（复盘）》配置（R07-HW-01-222）
+## 知识点 2：从SDIO_CTRLR到spi_flash_read：《深化：BL602 模组与开发板：安全与可靠性（复盘）》配置
 
-就 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头 而言，R07-HW-01-222，先执行 spi_flash_read 完成最小初始化，将结果写入验收记录与归档。在 R07-HW-01-222 的 回滚 版本里，参数按 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 写入，并通过串口或 RTT 输出实际地址与状态字。
+就 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头而言，先执行 spi_flash_read 完成最小初始化，将结果写入验收记录与归档。在的回滚版本里，参数按块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 写入，并通过串口或 RTT 输出实际地址与状态字。
 
-- 可复现步骤（R07-HW-01-222）：
-1. 确认 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 工具链（厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪）版本与目标型号，记录 R07-HW-01-222 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 工具链（厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 PB0/QSPI_CS 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 SDIO_CTRLR、FLASH_KEYR，调用 spi_flash_read 并立即读回。
-4. 以 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 PB0/QSPI_CS 波形或日志与 plic_irq_enable 输出，按 R07-HW-01-222 记录 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
-5. 注入 USART_FLAG_ORERR 对应异常，确认 EXTI0_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-HW-01-222）。
+4. 以块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件触发读写/挂载/升级测试，保存 PB0/QSPI_CS 波形或日志与 plic_irq_enable 输出，按记录块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+5. 注入 USART_FLAG_ORERR 对应异常，确认 EXTI0_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-01-222，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-01-222 | 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 | 存储测试点与仪器探头 | 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 */
+/*  | 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 | 存储测试点与仪器探头 | 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 */
 /* 平台：RISC-V MCU（CH32V/BL602/BL808/GD32VF）；工具链：厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     512
-#define R07_PAGE_B     4096
-#define R07_BLOCK_B    4096
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     512
+#define PAGE_B     4096
+#define BLOCK_B    4096
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -276,8 +265,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* USART_FLAG_ORERR / PLIC_ERR */
     }
@@ -285,97 +274,97 @@ int r07_storage_selftest(void) {
     /* 条件：块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16；页 4096 B、块 4096 B、容量 512 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=riscv topic=filesystem cid=R07-HW-01-222 pin=PB0/QSPI_CS reg=SDIO_CTRLR irq=EXTI0_IRQn */
+/* platform=riscv topic=filesystem cid= pin=PB0/QSPI_CS reg=SDIO_CTRLR irq=EXTI0_IRQn */
 /* 文件系统：块 4096 B×128、fsync 8.0 ms、掉电 500 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-01-222，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-01-222 台架/跟踪检查：《深化：BL602 模组与开发板：安全与可靠性（复盘）》 / 存储测试点与仪器探头
+#  台架/跟踪检查：《深化：BL602 模组与开发板：安全与可靠性（复盘）》 / 存储测试点与仪器探头
 # 期望：块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16；SDIO_CTRLR 读回与写入一致，PB0/QSPI_CS 波形/电平正常
 # 若失败：先查 FLASH_KEYR 状态位、USART_FLAG_ORERR 与 PLIC_ERR，再记录 块 4096 B×128 块，挂载 40 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC16
-echo "case=R07-HW-01-222 batch=HW-01 topic=filesystem pin=PB0/QSPI_CS irq=EXTI0_IRQn tool=厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪"
+echo "case= batch=HW-01 topic=filesystem pin=PB0/QSPI_CS irq=EXTI0_IRQn tool=厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪"
 ```
 
 
-> 案例 R07-HW-01-222：回滚 验证中 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 触发“USART_FLAG_ORERR”；现场先量 1.8 V 与 PB0/QSPI_CS，再用 厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪 观察 EXTI0_IRQn 与日志，读回 SDIO_CTRLR 发现配置位未生效，修正后恢复 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+> 案例：回滚验证中 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 触发“USART_FLAG_ORERR”；现场先量 1.8 V 与 PB0/QSPI_CS，再用厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪观察 EXTI0_IRQn 与日志，读回 SDIO_CTRLR 发现配置位未生效，修正后恢复块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
 
-## 知识点 3：《深化：BL602 模组与开发板：安全与可靠性（复盘）》跨平台对照与选型（R07-HW-01-222）
+## 知识点 3：《深化：BL602 模组与开发板：安全与可靠性（复盘）》跨平台对照与选型
 
-R07-HW-01-222 处理 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头 时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。在 R07-HW-01-222 中，《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，把 SDIO_CTRLR、FLASH_KEYR 位域做成兼容矩阵，兼容 USART_FLAG_ORERR 的错误处理语义。
+ 处理 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头时，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。在中，《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，把 SDIO_CTRLR、FLASH_KEYR 位域做成兼容矩阵，兼容 USART_FLAG_ORERR 的错误处理语义。
 
-- R07-HW-01-222 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-01-222） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | RISC-V MCU（CH32V/BL602/BL808/GD32VF） + spi_flash_read + PB0/QSPI_CS | 厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪 验证 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 |
+| 本页方案 | RISC-V MCU（CH32V/BL602/BL808/GD32VF） + spi_flash_read + PB0/QSPI_CS | 厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪验证块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | SDIO_CTRLR、EXTI0_IRQn 与 plic_irq_enable 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-01-222 所引 WCH CH32V307/CH32V208 Reference Manual、Bouffalo BL602/BL808 Datasheet 与 RISC-V 特权架构规范；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 回归 spi_flash_read 与 USART_FLAG_ORERR。
+- 所引 WCH CH32V307/CH32V208 Reference Manual、Bouffalo BL602/BL808 Datasheet 与 RISC-V 特权架构规范；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 回归 spi_flash_read 与 USART_FLAG_ORERR。
 
-- 兼容提醒（R07-HW-01-222）：核对 PB0/QSPI_CS 复用、SDIO_CTRLR/FLASH_KEYR 位域与 EXTI0_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PB0/QSPI_CS 复用、SDIO_CTRLR/FLASH_KEYR 位域与 EXTI0_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 4：《深化：BL602 模组与开发板：安全与可靠性（复盘）》原理：存储测试点与仪器探头与FLASH_KEYR（R07-HW-01-222）
+## 知识点 4：《深化：BL602 模组与开发板：安全与可靠性（复盘）》原理：存储测试点与仪器探头与FLASH_KEYR
 
-R07-HW-01-222 针对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，依据 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 手册核对位域与复位值，必要时回退到最小读写验证。R07-HW-01-222 给出的 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 关键条件是 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16，公式口径见本页 F6 行与下方基线表。
+ 针对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，依据 RISC-V MCU（CH32V/BL602/BL808/GD32VF） 手册核对位域与复位值，必要时回退到最小读写验证。给出的 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 关键条件是块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16，公式口径见本页 F6 行与下方基线表。
 
-- 平台事实（R07-HW-01-222）：CH32V307 256 KB Flash 页 4 KB，擦除约 60 ms，写 8 B 对齐，QSPI 接 W25Q128 60 MHz，SDIO 4-bit。
-- 对象与接口（R07-HW-01-222）：《深化：BL602 模组与开发板：安全与可靠性（复盘）》 须同时核对 PB0/QSPI_CS、SDIO_CTRLR 与 FLASH_KEYR 的读回条件。
-- 公式展开（R07-HW-01-222）：容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
+- 平台事实：CH32V307 256 KB Flash 页 4 KB，擦除约 60 ms，写 8 B 对齐，QSPI 接 W25Q128 60 MHz，SDIO 4-bit。
+- 对象与接口：《深化：BL602 模组与开发板：安全与可靠性（复盘）》 须同时核对 PB0/QSPI_CS、SDIO_CTRLR 与 FLASH_KEYR 的读回条件。
+- 公式展开：容量=4096×128/1048576.00 MB；元数据开销 5%≈0.03 MB；掉电一致性 500 次 0 损坏；fsync 每次 8.0 ms 得 0.51 MB/s。
 
-- R07-HW-01-222 的公式口径按 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-01-222 的平台参数速查（RISC-V MCU（CH32V/BL602/BL808/GD32VF），2026-12-17 资料口径）：
+- 的平台参数速查（RISC-V MCU（CH32V/BL602/BL808/GD32VF），2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-01-222） | RISC-V MCU（CH32V/BL602/BL808/GD32VF） · 文件系统与掉电一致性 |
+| 平台参数速查 | RISC-V MCU（CH32V/BL602/BL808/GD32VF） · 文件系统与掉电一致性 |
 | --- | --- |
 | 寄存器/配置 | QSPI_CTRLR0、FLASH_KEYR、FLASH_CTRLR、SDIO_CTRLR |
 | 接口调用 | spi_flash_read、flash_erase_page、sdio_read_block、plic_irq_enable |
 | 引脚/通道 | PA4/SPI1_NSS、PA5/SPI1_SCK、PB0/QSPI_CS |
 | 中断/事件 | USART0_IRQn、EXTI0_IRQn、MTIMER_IRQn |
 | 错误/边界 | USART_FLAG_ORERR、PLIC_ERR、RTOS_ERR_TIMEOUT |
-| 平台事实 | CH32V307 256 KB Flash 页 4 KB，擦除约 60 ms，写 8 B 对齐，QSPI 接 W25Q128 60 MHz，SDIO 4-bit。；BL602/BL808 RISC-V 160 MHz 2 MB Flash，分区表 4 KB，BL808 三核共享 16 MB PSRAM 与 SD 卡。 |
-| 关键数值 | 容量与块 块 4096 B×128，容量 0.50 MB；挂载与同步 挂载 40 ms，fsync/commit 8.0 ms，CRC16；掉电测试 随机掉电 500 次 |
+| 平台事实 | CH32V307 256 KB Flash 页 4 KB，擦除约 60 ms，写 8 B 对齐，QSPI 接 W25Q128 60 MHz，SDIO 4-bit。；BL602/BL808 RISC-V 160 MHz 2 MB Flash，分区表 4 KB，BL808 三核共享 16 MB PSRAM 与 SD 卡。|
+| 关键数值 | 容量与块块 4096 B×128，容量 0.50 MB；挂载与同步挂载 40 ms，fsync/commit 8.0 ms，CRC16；掉电测试随机掉电 500 次 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
 | 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 数据手册为准 |
 
-- R07-HW-01-222 的核对基线（RISC-V MCU（CH32V/BL602/BL808/GD32VF），2026-12-17 资料口径）：
+- 的核对基线（RISC-V MCU（CH32V/BL602/BL808/GD32VF），2026-12-17 资料口径）：
 
-| 基线项（R07-HW-01-222） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 容量与块 | 块 4096 B×128，容量 0.50 MB |
 | 挂载与同步 | 挂载 40 ms，fsync/commit 8.0 ms，CRC16 |
 | 掉电测试 | 随机掉电 500 次 |
 | 环境/验收 | 供电 1.8 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
 
-## 知识点 5：《深化：BL602 模组与开发板：安全与可靠性（复盘）》的回滚证据链与复盘（R07-HW-01-222）
+## 知识点 5：《深化：BL602 模组与开发板：安全与可靠性（复盘）》的回滚证据链与复盘
 
-维护窗口内复核 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，R07-HW-01-222 建议核对上游文件系统/协议/SDK 发布说明是否影响本页参数。对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，R07-HW-01-222，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。
+维护窗口内复核 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，建议核对上游文件系统/协议/SDK 发布说明是否影响本页参数。对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，按清单逐项勾选并保存证据，便于后续批次追溯与复盘。
 
-- R07-HW-01-222 交付前逐项勾选：
-- [ ] 确认 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 型号/修订版、RISC-V MCU（CH32V/BL602/BL808/GD32VF） 工具链版本（厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪）与记录号 R07-HW-01-222 已归档。
-- [ ] 核对 R07-HW-01-222 的 PB0/QSPI_CS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 型号/修订版、RISC-V MCU（CH32V/BL602/BL808/GD32VF） 工具链版本（厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PB0/QSPI_CS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 SDIO_CTRLR 与 FLASH_KEYR，确认 spi_flash_read 调用成功且无 USART_FLAG_ORERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-01-222 的 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
-- [ ] 完成 回滚 边界测试：1.8 V 拉偏、满盘/断电与异常注入、PLIC_ERR 注入。
-- [ ] 保存 R07-HW-01-222 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16。
+- [ ] 完成回滚边界测试：1.8 V 拉偏、满盘/断电与异常注入、PLIC_ERR 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-01-222 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-01-222）：WCH CH32V307/CH32V208 Reference Manual、Bouffalo BL602/BL808 Datasheet 与 RISC-V 特权架构规范；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：WCH CH32V307/CH32V208 Reference Manual、Bouffalo BL602/BL808 Datasheet 与 RISC-V 特权架构规范；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：《深化：BL602 模组与开发板：安全与可靠性（复盘）》的回滚台架与判据（R07-HW-01-222）
+## 知识点 6：《深化：BL602 模组与开发板：安全与可靠性（复盘）》的回滚台架与判据
 
-R07-HW-01-222 面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，连续采样 100 次统计均值与超差次数，结果对着 FLASH_KEYR 与 EXTI0_IRQn 计数解释。对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 做拉偏，R07-HW-01-222 把供电调到 1.8 V 的 ±10%、负载按 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 扩展 1.5 倍观察容差。
+ 面向 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，连续采样 100 次统计均值与超差次数，结果对着 FLASH_KEYR 与 EXTI0_IRQn 计数解释。对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 做拉偏，把供电调到 1.8 V 的 ±10%、负载按块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 扩展 1.5 倍观察容差。
 
-- R07-HW-01-222 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
+- 的测量/复核表（文件系统与掉电一致性，环境 25±2°C）：
 
-| 测量项（R07-HW-01-222） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 挂载与容量 | 块 4096 B×128 | 容量 0.50 MB，挂载 40 ms | 挂载 ≤50 ms | 串口日志 + statvfs |
 | 写入与同步 | fsync/commit 8.0 ms | CRC16 校验一致，写放大记录 | 数据 100% 可读 | 写读回 + SHA-256 |
@@ -383,35 +372,39 @@ R07-HW-01-222 面向 《深化：BL602 模组与开发板：安全与可靠性�
 | 空间与 GC | 128 块，预留 5% | 满盘 ENOSPC 后可删除恢复 | 恢复 ＜10 s | 填充至满盘再删除 |
 | 边界/异常 | USART_FLAG_ORERR | 断电/坏块/满盘可检出 | 恢复后数据一致 | 故障注入 + 单元测试 |
 
-- R07-HW-01-222 的数值口径为 datasheet，在 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件下用 厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪 复核；超差时按故障树核对 PB0/QSPI_CS 与 FLASH_KEYR。
+- 的数值口径为 datasheet，在块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 条件下用厂商 SDK + RISC-V GCC/OpenOCD + 逻辑分析仪复核；超差时按故障树核对 PB0/QSPI_CS 与 FLASH_KEYR。
 
-## 知识点 7：排错路径：存储测试点与仪器探头与FLASH_KEYR（R07-HW-01-222）
+## 知识点 7：排错路径：存储测试点与仪器探头与FLASH_KEYR
 
-R07-HW-01-222 处理 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头 时，先量 1.8 V 供电、共地与 PB0/QSPI_CS 电平，恢复后按同一组用例回归。R07-HW-01-222 针对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的 存储测试点与仪器探头，确认时钟、写保护与空间余量，必要时降低频率或延长超时定位。
+ 处理 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头时，先量 1.8 V 供电、共地与 PB0/QSPI_CS 电平，恢复后按同一组用例回归。针对 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 的存储测试点与仪器探头，确认时钟、写保护与空间余量，必要时降低频率或延长超时定位。
 
-- R07-HW-01-222 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-01-222） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | PB0/QSPI_CS 复用、供电未起、SDIO_CTRLR 未使能 | 读回 SDIO_CTRLR 与 FLASH_KEYR，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | USART_FLAG_ORERR | 页边界/写保护/超时配置或介质错误 | 查 EXTI0_IRQn 事件计数、PB0/QSPI_CS 波形与 spi_flash_read 返回值 | 修正配置、擦除对齐或超时 |
-| PLIC_ERR | 空间不足/校验失败/负载过高 | 记录 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| PLIC_ERR | 空间不足/校验失败/负载过高 | 记录块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-01-222 的边界测试覆盖 块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 USART_FLAG_ORERR / PLIC_ERR，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖块 4096 B、挂载 40 ms、fsync 8.0 ms、掉电 500 次、CRC16 与 USART_FLAG_ORERR / PLIC_ERR，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-01-222）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 USART_FLAG_ORERR 与 PLIC_ERR；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 USART_FLAG_ORERR 与 PLIC_ERR；修复前后写回复盘表。
 
-## 交叉链接（R07-HW-01-222）
+## 交叉链接
 
-> 以下链接把 R07-HW-01-222 中的 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 与 存储测试点与仪器探头 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：BL602 模组与开发板：安全与可靠性（复盘）》 与存储测试点与仪器探头放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：Makefile 构建：部署发布与运维](/docs/software/sw-01-deepen/026-shenhua-obj02-asp28)（软件编程 · SW-01）
+- [Makefile 构建：部署发布与运维](/docs/software/sw-01-deepen/026-shenhua-obj02-asp28)（软件编程 · SW-01）
 - [l6–l7 衔接项目：项目里程碑与作品（清单）](/docs/course/r07-cr03-level-guides/018-ota-10-14-storage-project-milestone)（课程路线 · CR-03）
 - [STC8H 内部 Flash IAP 升级：USB DFU/IAP/ISP 升级（冷启动）](/docs/chips/r07-ch05-avr-8051-msp430-storage/033-ota-05-05-usb-dfu-iap-map)（芯片专栏 · CH-05）
 
 ---
 
-### R08 独立深化页互链
+### 延伸阅读
 
-- [深化：BL602 模组与开发板：安全与可靠性（复盘）：边缘 AI NPU/内存/加速卡硬件（双缓冲）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-048)
+- [BL602 模组与开发板：安全与可靠性（复盘）：边缘 AI NPU/内存/加速卡硬件（双缓冲）](/docs/hardware/r08-hw-01-deepen/r08-deepen-hw-01-048)
+
+---
+
+**上一篇**：[021-shenhua-obj10-asp07](./021-shenhua-obj10-asp07.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[023-shenhua-obj05-asp16](./023-shenhua-obj05-asp16.md)

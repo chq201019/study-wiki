@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL"
-description: "嵌入式 HAL mock 与 HIL：摄像头 MCLK HIL：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "embedded-hil", "camera-mclk-hil"]
+title: " 测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL"
+description: "嵌入式 HAL mock 与 HIL：摄像头 MCLK HIL：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "camera-mclk-hil"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -17,9 +16,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL
+# 测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL
 
-口径 dvpp52 把 变更行覆盖率 映射为 采样率，并核对 种子 15288；并功率 1005 mW；行号 209 L | 版本 v3.8.1；并频率 126 MHz。 按 D06-N038 dvpp52 口径，失败复现 给出 依赖 2 项，同时总线 CAN；地址 0x4003C694；另漏报率 0 %；并行号 111 L；分辨率 x800；电流 27 mA。 抽查 dvpp52 将 资源释放路径、属性不变量 与 采样率 160 kHz；版本 v2.7.8，同时帧率 52 fps，阈值 90 %，同时总线 SPI 并列比对。
+口径 dvpp52 把变更行覆盖率映射为采样率，并核对种子 15288；并功率 1005 mW；行号 209 L | 版本 v3.8.1；并频率 126 MHz。按 D06-N038 dvpp52 口径，失败复现给出依赖 2 项，同时总线 CAN；地址 0x4003C694；另漏报率 0 %；并行号 111 L；分辨率 x800；电流 27 mA。抽查 dvpp52 将资源释放路径、属性不变量与采样率 160 kHz；版本 v2.7.8，同时帧率 52 fps，阈值 90 %，同时总线 SPI 并列比对。
 
 ## 适用范围与核验口径（dvpp52）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 dvpp52 对 资源释放路径 设置阈值并记录 电流 17 mA，线程 int8，同时电压 5.4 V，同时阈值 88 %，深度 10 层，同时帧率 72 fps / 覆盖率 94 %。 核对 dvpp52 对 权限审计 设置阈值并记录 样本 293 批，且覆盖率 61 %；超时 795 ms；芯片 ESP32-S3 240 MHz | 总线 PDM；并功率 1534 mW。 口径 dvpp52 检查时采样 帧率 39 fps；耗时 503 ms / 种子 95668 | 并发 32 通道 | 队列 15 条，电流 2296 mA，关联项 错误路径。
+复核 dvpp52 对资源释放路径设置阈值并记录电流 17 mA，线程 int8，同时电压 5.4 V，同时阈值 88 %，深度 10 层，同时帧率 72 fps / 覆盖率 94 %。核对 dvpp52 对权限审计设置阈值并记录样本 293 批，且覆盖率 61 %；超时 795 ms；芯片 ESP32-S3 240 MHz | 总线 PDM；并功率 1534 mW。口径 dvpp52 检查时采样帧率 39 fps；耗时 503 ms / 种子 95668 | 并发 32 通道 | 队列 15 条，电流 2296 mA，关联项错误路径。
 
 ## 核心要点（8 条）（dvpp52）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k camera_mclk_hil` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N038） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N038） |
 
-归档 dvpp52 把「嵌入式 HAL mock 与 HIL：摄像头 M」的资源释放路径拆为可复算项，其中 功率 416 mW；耗时 291 ms，阈值 50 %，且误报率 1 %、端口 spidev0.0。 基线 dvpp52 锁定 分辨率 x800、漏报率 9 %，步长 464 KB；行号 980 L；并频率 70 Hz 并回写 配置默认值。 口径 dvpp52 围绕 兼容接口 与 HIL 证据 核对：采样率 92 Hz、耗时 511 ms，校验 0x4F0D，偏移 0x05A5，且帧率 77 fps；另行号 421 L / 并发 8 通道。
+归档 dvpp52 把「嵌入式 HAL mock 与 HIL：摄像头 M」的资源释放路径拆为可复算项，其中功率 416 mW；耗时 291 ms，阈值 50 %，且误报率 1 %、端口 spidev0.0。基线 dvpp52 锁定分辨率 x800、漏报率 9 %，步长 464 KB；行号 980 L；并频率 70 Hz 并回写配置默认值。口径 dvpp52 围绕兼容接口与 HIL 证据核对：采样率 92 Hz、耗时 511 ms，校验 0x4F0D，偏移 0x05A5，且帧率 77 fps；另行号 421 L / 并发 8 通道。
 
 ```c
 #include <stdint.h>
@@ -74,7 +73,7 @@ void test_camera_mclk_hil_13_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-N038）
+#  HAL/HIL/CI 门禁（D06-N038）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k camera_mclk_hil --junitxml=reports/embedded-hil-camera-mclk-hil.xml
@@ -144,22 +143,22 @@ python3 scripts/ci_gate.py --min-tests 33 --diff-coverage 0.89 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D0A9 / 120 MHz / 179 ms / 3.2 V / 89% / 233 KB / 48 kHz / 16 bit / R08-D06 / E0269 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D0A9 / 120 MHz / 179 ms / 3.2 V / 89% / 233 KB / 48 kHz / 16 bit / E0269 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dvpp52）
 
-示例 dvpp52 对 并发共享状态 设置阈值并记录 阈值 76 %，且超时 1728 ms、电压 28.6 V，且并发 12 线程。 复核 D06-N038 的条目时，dvpp52 与 媒体夹具 交叉验证 种子 65257，总线 ADC，且耗时 305 ms；温度 24 °C，同时覆盖率 93 %。 验收 dvpp52 记录 资源释放路径 结果：种子 74765；并线程 int8，并发 13 线程，端口 /dev/ttyACM0，耗时 116 ms、依赖 2 个 / 校验 0xEC24。
+示例 dvpp52 对并发共享状态设置阈值并记录阈值 76 %，且超时 1728 ms、电压 28.6 V，且并发 12 线程。复核 D06-N038 的条目时，dvpp52 与媒体夹具交叉验证种子 65257，总线 ADC，且耗时 305 ms；温度 24 °C，同时覆盖率 93 %。验收 dvpp52 记录资源释放路径结果：种子 74765；并线程 int8，并发 13 线程，端口 /dev/ttyACM0，耗时 116 ms、依赖 2 个 / 校验 0xEC24。
 
-证据 dvpp52 说明：涉及「嵌入式 HAL mock 与 HIL：摄像头 MCLK HIL」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N038）。 标注 dvpp52 在版本核验审查中记录 覆盖率 69 %；并误报率 7 %、重试 5 轮；校验 0x3083 / 行号 338 L。 回归 dvpp52 锁定 阈值 78 % | 电压 7.0 V；总线 PDM，误差 139 % 并回写 采样率。
+证据 dvpp52 说明：涉及「嵌入式 HAL mock 与 HIL：摄像头 MCLK HIL」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N038）。标注 dvpp52 在版本核验审查中记录覆盖率 69 %；并误报率 7 %、重试 5 轮；校验 0x3083 / 行号 338 L。回归 dvpp52 锁定阈值 78 % | 电压 7.0 V；总线 PDM，误差 139 % 并回写采样率。
 
-审查 dvpp52 记录 权限审计 结果：用例 29 条 / 超时 84 ms，同时总线 CAN；芯片 ATmega328P 16 MHz。 针对「嵌入式 HAL mock 与 HIL：摄像头 MCL」复核 配置默认值：记录 dvpp52 给出 漏报率 0 %，同时帧率 53 fps，电压 6.9 V，行号 795 L；另深度 2 层。
+审查 dvpp52 记录权限审计结果：用例 29 条 / 超时 84 ms，同时总线 CAN；芯片 ATmega328P 16 MHz。针对「嵌入式 HAL mock 与 HIL：摄像头 MCL」复核配置默认值：记录 dvpp52 给出漏报率 0 %，同时帧率 53 fps，电压 6.9 V，行号 795 L；另深度 2 层。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「摄像头 MCLK HIL」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest -q --junitxml=reports/embedded-hil-camera-mclk-hil.xml`，样本 13 条（D06-N038 / 样本 107 / 阈值 75% / 核验日期：2026-12-17）。
 - 失败案例为「embedded-hil 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/embedded-hil-camera-mclk-hil.xml` 重跑并检查 JUnit 报告（D06-N038 / 样本 124 / 阈值 82% / 核验日期：2026-12-17）。
@@ -168,8 +167,7 @@ python3 scripts/ci_gate.py --min-tests 33 --diff-coverage 0.89 --report reports/
 
 ## 关联阅读（dvpp52）
 
-- R08 原位补强原页：[r01-003-testing-interface-contract-api.md](r01-003-testing-interface-contract-api.md)
-- 同模块 R08 关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
+- 同模块关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dvpp52）
@@ -179,3 +177,7 @@ python3 scripts/ci_gate.py --min-tests 33 --diff-coverage 0.89 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL的I2S DMA 对齐 HIL](./r08-037-embedded-hil-i2s-dma-align-hil.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL](./r08-039-embedded-hil-npu-tensor-pool-hil.md)

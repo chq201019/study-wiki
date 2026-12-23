@@ -1,15 +1,13 @@
 ---
-title: "MSP430G2 LaunchPad 模块接线速查表：NRF24L01+（MSP-EXP430G2ET (MSP430G2553) · R01-001）"
-description: "MSP430G2 LaunchPad 模块接线速查表：NRF24L01+；适用 MSP-EXP430G2ET (MSP430G2553) 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 模块接线速查表：NRF24L01+（MSP-EXP430G2ET (MSP430G2553)）"
+description: "MSP430G2 LaunchPad 模块接线速查表：NRF24L01+；适用 MSP-EXP430G2ET (MSP430G2553) 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP-EXP430G2ET (MSP430G2553) / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "MSP430G2 LaunchPad 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# MSP430G2 LaunchPad 模块接线速查表：NRF24L01+（MSP-EXP430G2ET (MSP430G2553) · R01-001）
+# MSP430G2 LaunchPad 模块接线速查表：NRF24L01+（MSP-EXP430G2ET (MSP430G2553)）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP-EXP430G2ET (MSP430G2553)）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP-EXP430G2ET (MSP430G2553)）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **MAX485 RS485**：推荐接线 VCC→5V/3.3V（选 MAX3485），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电气要求：MSP430 3.3V 逻辑，建议用 MAX3485 或电平转换；施工提示：UART 波特率与 SMCLK 精度；120Ω 终端；DE 时序。
 8. **SG90/MG996R 舵机** 接线：5V 独立供电→红线，GND→棕线（共地），信号→GPIO PWM；电平/上拉/供电约束：堵转电流大独立供电；3.3V PWM 信号兼容多数舵机；注意：Timer_A 50Hz PWM；注意低功耗与电源跌落；上电前用万用表核对 VCC-GND 不短路。
 9. **DS18B20** — VCC→3V3，GND→GND，DQ→GPIO + 4.7kΩ 上拉；边界条件：3.3V；1-Wire 上拉；长线屏蔽；易错点：单总线微秒时序；Timer 定时；多传感器地址扫描；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N/TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声隔离；3.3V 逻辑兼容 TB6612；施工提示：Timer PWM；电池供电电流预算；反电动势保护。
+10. **L298N/TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2/PWM→GPIO，电机电源独立；电气要求：共地；电机噪声隔离；3.3V 逻辑兼容 TB6612；施工提示：Timer PWM；电池供电电流预算；反电动势保护。
 11. **HC-SR04** 接线：VCC→5V，GND→GND，TRIG→GPIO，ECHO→分压到 3.3V GPIO；电平/上拉/供电约束：ECHO 5V 必须分压到 3.3V；注意：Timer 捕获/轮询测脉宽；超时；测量间隔；上电前用万用表核对 VCC-GND 不短路。
 12. **FRAM 日志/能量采集** — FR59xx 内部 FRAM；超级电容/能量采集电源→VCC/GND；边界条件：FRAM 低功耗可写；能量采集需 BOR/掉电检测与写入保护；易错点：FRAM 写入等待周期/MPU；能量不足时防数据损坏（双份+CRC）；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430G2 LaunchPad MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430G2 LaunchPad MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-msp430g2-wiring-006](./r01-msp430g2-wiring-006.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 工具链命令速查表：查看复位/中断（MSP430G2553I](./r01-msp430g2-toolchain-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 模块接线速查表：继电器模块（MSP430G2452 · R](./r01-msp430g2-wiring-002.md)

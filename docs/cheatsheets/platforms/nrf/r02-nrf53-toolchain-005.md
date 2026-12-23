@@ -1,18 +1,16 @@
 ---
-title: "nRF5340 工具链命令速查表：迁移后的工具链切换（nRF5340 SoC（QKAA） · R02-005）"
-description: "nRF5340 工具链命令速查表：迁移后的工具链切换；适用 nRF5340 SoC（QKAA） 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF5340 工具链命令速查表：迁移后的工具链切换（nRF5340 SoC（QKAA））"
+description: "nRF5340 工具链命令速查表：迁移后的工具链切换；适用 nRF5340 SoC（QKAA） 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf53"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf53"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 SoC（QKAA） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF5340 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF5340 工具链命令速查表：迁移后的工具链切换（nRF5340 SoC（QKAA） · R02-005）
+# nRF5340 工具链命令速查表：迁移后的工具链切换（nRF5340 SoC（QKAA））
 
-> **适用型号/版本**：nRF5340（代表：nRF5340 SoC（QKAA））｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：nRF5340（代表：nRF5340 SoC（QKAA））｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：west build -t menuconfig；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 west build -b nrf5340dk/nrf5340/cpuapp -p 的校验/回读选项；HardFault_Handler（双核栈溢出/SPU 设定错） 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：应用核 System ON/Idle/System OFF；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 west build -t menuconfig 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档 与 Nordic nRF5340 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；参照 nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档与 Nordic nRF5340 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（迁移后的工具链切换） | `nrfjprog --recover --family NRF53` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | R02-005 焦点: nrfjprog --ids；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: nrfjprog --ids；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `west build -t menuconfig` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: nrfjprog --ids；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | R02-005 焦点: nrfjprog --ids；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-005 焦点: nrfjprog --ids；接线按板级原理图 |
+| 版本/环境查验（迁移后的工具链切换） | `nrfjprog --recover --family NRF53` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 焦点: nrfjprog --ids；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: nrfjprog --ids；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `west build -t menuconfig` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: nrfjprog --ids；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | 焦点: nrfjprog --ids；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `west --version` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: nrfjprog --ids；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# nRF5340 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# nRF5340 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: nRF5340 SoC（QKAA） | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x | 核验: 2026-12-16
 nrfjprog --recover --family NRF53
 nrfutil device list
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'R02-005 | 迁移后的工具链切换 | nrfjprog --ids'
+echo ' | 迁移后的工具链切换 | nrfjprog --ids'
 ```
 
 ## 使用与核验建议
 
-处理 nRF5340（nRF5340 SoC（QKAA））的「迁移后的工具链切换」时，把 nrfjprog --ids 作为入口、nrfutil device list 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF5340（nRF5340 SoC（QKAA））的「迁移后的工具链切换」时，把 nrfjprog --ids 作为入口、nrfutil device list 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-005 | 迁移后的工具链切换 | nrfjprog --ids'
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（nRF5340 SoC（QKAA））：围绕「迁移后的工具链切换」在 nrfjprog --ids 上搭建最小测试，记录 `nrfjprog --recover --family NRF53` 的输出，并查验 `GPIO_PIN_CNF[n]（DIR/INPUT/PULL）` 的读回值。
-- 任务 B：以 nrfutil device list 作交叉查验，对照 `TIMER_EVENTS_COMPARE[n]` 与 `TIMER1_IRQn` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 nrfutil device list 作交叉查验，对照 `TIMER_EVENTS_COMPARE[n]` 与 `TIMER1_IRQn` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「DPPIC 通道未使能导致事件不触发任务」边界场景，按本页定位步骤排查并用 `west build -t menuconfig` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF5340 SoC（QKAA）｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 nRF5340 SoC（QKAA）｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF5340 Product Specification v1.8｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | nRF5340 | nRF5340 SoC（QKAA）
+#  复核命令单 | nRF5340 | nRF5340 SoC（QKAA）
 # 主题: 迁移后的工具链切换 | 焦点: nrfjprog --ids
 west --version
 west build -b nrf5340dk/nrf5340/cpuapp -p
 west build -b nrf5340dk/nrf5340/cpunet -p
 west flash --runner nrfjprog
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-nrf53-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-nrf53-toolchain-006.md)
+
+---
+
+**上一篇**：[nRF5340 工具链命令速查表：批量编译与复现构建（Nordic Thingy:53 · R0](./r02-nrf53-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 工具链命令速查表：SDK 安装与版本检查（nRF5340-DK](./r02-nrf53-toolchain-006.md)

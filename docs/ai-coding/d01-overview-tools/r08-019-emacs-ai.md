@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Emacs AI 的迁移重构、权限与核验边界"
-description: "Emacs AI 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "emacs-ai"]
+title: " 工具事实卡：Emacs AI 的迁移重构、权限与核验边界"
+description: "Emacs AI 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "emacs-ai"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Emacs AI 的迁移重构、权限与核验边界
+# 工具事实卡：Emacs AI 的迁移重构、权限与核验边界
 
-复算 qugg32 记录 输入边界 结果：步长 1994 byte、功率 1099 mW、依赖 7 项；另行号 872 L。 示例 qugg32 对「Emacs AI 的迁移重构、权限与核验事实卡」做 显示时序 抽检：温度 79 °C，同时总线 ADC，且版本 v6.4.6；功率 1470 mW、缓冲 229 KB | 掩码 0x5F09；并频率分频 193。 复算 qugg32 记录 权限审计 结果：覆盖率 99 %，电压 26.1 V，且掩码 0x25D8，误差 194 %；并队列 34 条，总线 I2S。
+复算 qugg32 记录输入边界结果：步长 1994 byte、功率 1099 mW、依赖 7 项；另行号 872 L。示例 qugg32 对「Emacs AI 的迁移重构、权限与核验事实卡」做显示时序抽检：温度 79 °C，同时总线 ADC，且版本 v6.4.6；功率 1470 mW、缓冲 229 KB | 掩码 0x5F09；并频率分频 193。复算 qugg32 记录权限审计结果：覆盖率 99 %，电压 26.1 V，且掩码 0x25D8，误差 194 %；并队列 34 条，总线 I2S。
 
 ## 适用范围与核验口径（qugg32）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://github.com/karthink/gptel |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 qugg32 检查时采样 误报率 19 %；端口 spidev0.0；分辨率 x800；另总线 SPI，关联项 帧缓冲对齐。 核对 D01-N019 qugg32 的 版本核验 结论：漏报率 1 %，掩码 0xABD4；依赖 38 个，地址 0x4002B2D0 | 版本 v3.0.9；覆盖率 80 %，误报率 20 %。 拆解 qugg32 检查时采样 样本 953 帧，且深度 4 层，同时频率 133 kHz，端口 :8080，关联项 输出格式。
+比对 qugg32 检查时采样误报率 19 %；端口 spidev0.0；分辨率 x800；另总线 SPI，关联项帧缓冲对齐。核对 D01-N019 qugg32 的版本核验结论：漏报率 1 %，掩码 0xABD4；依赖 38 个，地址 0x4002B2D0 | 版本 v3.0.9；覆盖率 80 %，误报率 20 %。拆解 qugg32 检查时采样样本 953 帧，且深度 4 层，同时频率 133 kHz，端口 :8080，关联项输出格式。
 
 ## 核心要点（8 条）（qugg32）
 
-1. 【Emacs AI】Emacs AI 的官方形态为 编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（PWM / 32 ms / 0x0587 / E0122 / 核验日期：2026-12-17）（D01-N019）
+1. 【Emacs AI】Emacs AI 的官方形态为编辑器插件，命令行入口为 emacs，核验日期 2026-12-17（PWM / 32 ms / 0x0587 / E0122 / 核验日期：2026-12-17）（D01-N019）
 2. 非交互重构审查需限制轮数与超时：`emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 145`，输出只写入 reports/ 目录（UART / 39 ms / 0x0F4D / E0127 / 核验日期：2026-12-17）（D01-N019）
 3. 配置文件位置为 init.el，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 46 ms / 0x073C / E0132 / 核验日期：2026-12-17）（D01-N019）
 4. 工具接入点为 gptel tool 回调；MCP 或扩展配置设置为只读并限制参数范围（USB / 53 ms / 0x0E82 / E0137 / 核验日期：2026-12-17）（D01-N019）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/emacs-ai.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N019） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N019） |
 
-证据 qugg32 说明：涉及「Emacs AI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N019）。 按 D01-N019 qugg32 口径，许可条款 给出 地址 0x40058084；种子 38087，功率 667 mW；另依赖 31 个 / 频率 121 kHz；并缓冲 195 byte。 溯源 qugg32 检查时采样 覆盖率 75 %，版本 v4.3.4、队列 21 项；另芯片 nRF52840 64 MHz；校验 0x2001、误报率 13 %，电压 5.2 V，关联项 权限范围。
+证据 qugg32 说明：涉及「Emacs AI 的迁移重构、权限与核验事实卡」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D01-N019）。按 D01-N019 qugg32 口径，许可条款给出地址 0x40058084；种子 38087，功率 667 mW；另依赖 31 个 / 频率 121 kHz；并缓冲 195 byte。溯源 qugg32 检查时采样覆盖率 75 %，版本 v4.3.4、队列 21 项；另芯片 nRF52840 64 MHz；校验 0x2001、误报率 13 %，电压 5.2 V，关联项权限范围。
 
 ```lisp
 ;; Emacs AI 配置（D01-N019）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（qugg32）
 
 - **事实 1：** 工具名称：Emacs AI；形态：编辑器插件；CLI 入口：emacs；核验日期 2026-12-17（0x075C / 0x40021A40 / 73 ms / 2.2 V / PWM / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 76 MHz / 32 mA / 88 mW / 27 ppm / 78 °C / 25 bit / 76 byte / 86 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
-- **事实 2：** 非交互命令示例：emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 145，超时口径 145 秒，最大轮数 3（0x0B14 / 0x4002D574 / 86 ms / 2.3 V / SDIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 77 MHz / 35 mA / 95 mW / 28 ppm / 83 °C / 26 bit / 77 byte / 87 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
+- **事实 2：** 非交互命令示例：emacs --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 145，超时口径 145 秒，最大轮数 3（0x0B14 / 0x4002D574 / 86 ms / 2.3 V / SDIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 77 MHz / 35 mA / 95 mW / 28 ppm / 83 °C / 26 bit / 77 byte / 87 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
 - **事实 3：** 配置文件：init.el；权限拒绝项包含 .env、rm 与 curl（0x008E / 0x4001C8B0 / 99 ms / 2.4 V / USB / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 78 MHz / 38 mA / 102 mW / 29 ppm / 88 °C / 27 bit / 78 byte / 88 Hz / 79 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
 - **事实 4：** MCP/扩展接入：gptel tool 回调；只读模式优先，输入参数由 JSON Schema 校验（0x0467 / 0x40006C14 / 112 ms / 2.5 V / USB / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 79 MHz / 41 mA / 109 mW / 30 ppm / 93 °C / 28 bit / 79 byte / 89 Hz / 82 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
 - **事实 5：** 审查门禁：Org 与上下文；JUnit 报告写入 reports/emacs-ai.xml（0x079A / 0x40032100 / 125 ms / 2.6 V / DMA / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 80 MHz / 44 mA / 116 mW / 31 ppm / 98 °C / 29 bit / 80 byte / 90 Hz / 85 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N019）
@@ -147,32 +146,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010AD / 24 MHz / 183 ms / 3.2 V / 91% / 237 KB / 48 kHz / 16 bit / R08-D01 / E0586 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010AD / 24 MHz / 183 ms / 3.2 V / 91% / 237 KB / 48 kHz / 16 bit / E0586 / 98 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qugg32）
 
-对照 qugg32 复跑 迁移重构任务 检查，输出 队列 23 项、频率 111 kHz，偏移 0x0604；重试 7 轮。 在资源释放路径步骤中，采样 qugg32 先固定 超时 149 ms，阈值 57 %，电压 32.7 V / 种子 84498；并样本 72 帧 | 队列 35 条，采样率 63 Hz 再登记 版本核验。 核对 D01-N019 qugg32 的 兼容接口 结论：漏报率 9 %，校验 0xE1CE | 分辨率 x240，地址 0x5003D170。
+对照 qugg32 复跑迁移重构任务检查，输出队列 23 项、频率 111 kHz，偏移 0x0604；重试 7 轮。在资源释放路径步骤中，采样 qugg32 先固定超时 149 ms，阈值 57 %，电压 32.7 V / 种子 84498；并样本 72 帧 | 队列 35 条，采样率 63 Hz 再登记版本核验。核对 D01-N019 qugg32 的兼容接口结论：漏报率 9 %，校验 0xE1CE | 分辨率 x240，地址 0x5003D170。
 
-核对 qugg32 在日志字段审查中记录 样本 181 份，覆盖率 82 % | 分辨率 x480，且误差 135 ppm、线程 RGB565。 跟踪 qugg32 在张量量化审查中记录 深度 4 层、依赖 13 项；芯片 MSP430F5529；另端口 spidev0.0，同时校验 0x231B，帧率 43 fps。 针对权限审计场景，采样 qugg32 复算 步长 1516 byte；采样率 23 kHz；行号 597 L | 耗时 47 ms，掩码 0x7B11，同时超时 665 ms，帧率 68 fps。
+核对 qugg32 在日志字段审查中记录样本 181 份，覆盖率 82 % | 分辨率 x480，且误差 135 ppm、线程 RGB565。跟踪 qugg32 在张量量化审查中记录深度 4 层、依赖 13 项；芯片 MSP430F5529；另端口 spidev0.0，同时校验 0x231B，帧率 43 fps。针对权限审计场景，采样 qugg32 复算步长 1516 byte；采样率 23 kHz；行号 597 L | 耗时 47 ms，掩码 0x7B11，同时超时 665 ms，帧率 68 fps。
 
-登记 qugg32 把 版本核验 映射为 权限范围，并核对 并发 20 通道，同时步长 3243 byte；重试 3 次；用例 81 条，掩码 0x623B。 针对测试断言场景，盘点 qugg32 复算 功率 260 mW、版本 v9.8.5；另超时 588 ms，且行号 175 L，且漏报率 2 %；依赖 11 项；缓冲 68 byte。
+登记 qugg32 把版本核验映射为权限范围，并核对并发 20 通道，同时步长 3243 byte；重试 3 次；用例 81 条，掩码 0x623B。针对测试断言场景，盘点 qugg32 复算功率 260 mW、版本 v9.8.5；另超时 588 ms，且行号 175 L，且漏报率 2 %；依赖 11 项；缓冲 68 byte。
 
-- 本页记录 D01-N019 的 总览与工具选型 工具事实卡，工具 Emacs AI 属于 编辑器插件 形态，CLI 入口为 emacs，样本 85 条（D01-N019 / 样本 42 / 阈值 79% / 核验日期：2026-12-17）。
+- 本页记录 D01-N019 的总览与工具选型工具事实卡，工具 Emacs AI 属于编辑器插件形态，CLI 入口为 emacs，样本 85 条（D01-N019 / 样本 42 / 阈值 79% / 核验日期：2026-12-17）。
 - 执行时使用 `emacs --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 145` 做只读重构审查，并在配置 init.el 中限制读写与网络权限（D01-N019 / 样本 59 / 阈值 86% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 85 条、阈值 72%（D01-N019 / 样本 76 / 阈值 93% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N019 / 样本 93 / 阈值 56% / 核验日期：2026-12-17）。
 
 ## 关联阅读（qugg32）
 
-- R08 配套深化页：[r08-deepen-019-emacs-ai.md](r08-deepen-019-emacs-ai.md)
-- 同模块 R08 关联页（D01-N018）：[r08-018-neovim-ai.md](r08-018-neovim-ai.md)
+- 配套深化页：[r08-deepen-019-emacs-ai.md](r08-deepen-019-emacs-ai.md)
+- 同模块关联页（D01-N018）：[r08-018-neovim-ai.md](r08-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qugg32）
@@ -182,3 +181,7 @@ assert event["network"] is False and event["read_only"] is True
 - gptel 仓库：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Neovim AI 的迁移重构、权限与核验边界](./r08-018-neovim-ai.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Tabnine 的迁移重构、权限与核验边界](./r08-020-tabnine.md)

@@ -1,18 +1,16 @@
 ---
-title: "STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32L476VGT6 · R03-002）"
-description: "STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32L476VGT6）"
+description: "STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获；适用 STM32L476VGT6 与 STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-l4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-l4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L4/L4+ / STM32L476VGT6 / STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L4/L4+ 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32L476VGT6 · R03-002）
+# STM32L4/L4+ 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32L476VGT6）
 
-> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：STM32L4/L4+（代表：STM32L476VGT6）｜ **SDK/工具链**：STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL4 v1.18.x | R03-002 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `cmake --build build --target firmware` | STM32CubeL4 v1.18.x | R03-002 焦点: PB6/PB7（I2C1/TIM4_CH1/CH2）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL4 v1.18.x | R03-002 焦点: I2C OLED（PB6/PB7，低功耗上拉）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32CubeL4 v1.18.x | R03-002 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL4 v1.18.x | R03-002 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 时钟/上拉测量与波形捕获） | `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` | STM32CubeL4 v1.18.x | 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 时钟/上拉测量与波形捕获） | `cmake --build build --target firmware` | STM32CubeL4 v1.18.x | 焦点: PB6/PB7（I2C1/TIM4_CH1/CH2）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 时钟/上拉测量与波形捕获） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL4 v1.18.x | 焦点: I2C OLED（PB6/PB7，低功耗上拉）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 时钟/上拉测量与波形捕获） | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32CubeL4 v1.18.x | 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 时钟/上拉测量与波形捕获） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL4 v1.18.x | 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · STM32L4/L4+ · I2C 工具链 | 核验日期 2026-12-16
+#  · STM32L4/L4+ · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeL4 v1.18.x / HAL v1.18.x / LL v1.18.x
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
@@ -73,12 +71,12 @@ STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l4x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
-echo 'verify R03-002 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-处理 STM32L4/L4+（STM32L476VGT6）的「I2C 时钟/上拉测量与波形捕获」时，把 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为入口、STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32L4/L4+（STM32L476VGT6）的「I2C 时钟/上拉测量与波形捕获」时，把 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 作为入口、STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 时钟/上拉测量与波形捕获」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（STM32L476VGT6）：围绕「I2C 时钟/上拉测量与波形捕获」在 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 上搭建最小复验，记录 `cmake --build build --target firmware` 的输出，并比对 `I2C_TXDR` 的读回值。
-- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉比对，对照 `I2C_CR1` 与 `PB6/PB7（I2C1/TIM4_CH1/CH2）` 比对波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 作交叉比对，对照 `I2C_CR1` 与 `PB6/PB7（I2C1/TIM4_CH1/CH2）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_TIMEOUT（SCL 被拉低/时钟拉伸超时）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 STM32L476VGT6｜SDK STM32CubeL4 v1.18.x｜文档 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | STM32L4/L4+ | STM32L476VGT6
+#  复核命令单 | STM32L4/L4+ | STM32L476VGT6
 # 主题: I2C 时钟/上拉测量与波形捕获 | 总线: I2C | 焦点: cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB6/PB7（I2C1/TIM4_CH1/CH2）；PB6 SCL / PB7 SDA（I2C1） | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake / STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 复用与电平核对 | R03-002-P703 |
-| 寄存器与标志 | I2C_TXDR / I2C_CR2 | 示例地址 0x62；按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册 读回 | R03-002-R304 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T421 |
-| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 34 ms；清标志后重试并记录波形 | R03-002-E372 |
-| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32L476VGT6；保留日志/抓包/寄存器读回 | R03-002-C494 |
+| 本页引脚组合 | PB6/PB7（I2C1/TIM4_CH1/CH2）；PB6 SCL / PB7 SDA（I2C1） | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake / STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 复用与电平核对 | |
+| 寄存器与标志 | I2C_TXDR / I2C_CR2 | 示例地址 0x62；按 ST RM0351 STM32L4x5/x6 参考手册；RM0394 STM32L4x1/x2/x3 参考手册读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 125 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_ARLO（多主仲裁丢失） | 轮询超时 34 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg` | STM32L476VGT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：PB6/PB7（I2C1/TIM4_CH1/CH2） → I2C_TXDR → HAL_I2C_ERROR_ARLO（多主仲裁丢失） → `openocd -f interface/stlink.cfg -f target/stm32l4x.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-stm32-l4-i2c-6113；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x25 0x2B 0xC6 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V675 |
-| V2 | `[S] 0x5C 0x38 0x74 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V812 |
-| V3 | `[S] 0x3E 0xA9 0x87 0xA0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V608 |
-| V4 | `[S] 0x1E 0x81 0x8A 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V238 |
-| V5 | `[S] 0x3F 0xE1 0xF0 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V873 |
-| V6 | `[S] 0x13 0xCE 0xD0 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V411 |
-| V7 | `[S] 0x2E 0xE0 0x08 0xB9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V476 |
-| V8 | `[S] 0x4E 0xA1 0x21 0x0F [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V796 |
+| V1 | `[S] 0x25 0x2B 0xC6 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x5C 0x38 0x74 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x3E 0xA9 0x87 0xA0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x1E 0x81 0x8A 0xA9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x3F 0xE1 0xF0 0xFB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x13 0xCE 0xD0 0x6C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x2E 0xE0 0x08 0xB9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x4E 0xA1 0x21 0x0F [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x62; SPEED=400000; BITRATE=125k; SAMPLE=82; TIMEOUT_MS=34
-echo 'R03-002 i2c stm32-l4 645407'
+echo ' i2c stm32-l4 645407'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 i2c stm32-l4 645407'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-stm32-l4-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-stm32-l4-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l4-toolchain-003.md)
+- [上一轮同类速查表](./r02-stm32-l4-toolchain-002.md)
+
+---
+
+**上一篇**：[STM32L4/L4+ 工具链命令速查表：I2C SDK 初始化与设备探测命令（STM32L47](./r03-stm32-l4-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L4/L4+ 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（STM32L43](./r03-stm32-l4-toolchain-003.md)

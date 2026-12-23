@@ -1,9 +1,8 @@
 ---
-title: "Windsurf：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Windsurf 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "windsurf"]
+title: "Windsurf：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Windsurf 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "windsurf"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Windsurf：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Windsurf：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-对照 fhld41：电流 69 mA，接口 DMA，温度 73 °C，校验 0xB855，电压 1.8 V，超时 340 ms。 复核 fhld41：功率 662 mW，样本 114 组，时钟 201 MHz，超时 263 ms，步长 13 B；主题 Windsurf 的非交互配置、权限沙箱与测试门禁。 记录 fhld41：步长 58 B，频率 60 kHz，超时 53 ms，掩码 0x589F，偏移 0xC838，阈值 60 %。
+对照 fhld41：电流 69 mA，接口 DMA，温度 73 °C，校验 0xB855，电压 1.8 V，超时 340 ms。复核 fhld41：功率 662 mW，样本 114 组，时钟 201 MHz，超时 263 ms，步长 13 B；主题 Windsurf 的非交互配置、权限沙箱与测试门禁。记录 fhld41：步长 58 B，频率 60 kHz，超时 53 ms，掩码 0x589F，偏移 0xC838，阈值 60 %。
 
 ## 适用范围与核验口径（mknusv）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 fhld41：温度 82 °C；重试 6 轮；偏移 0xA33D；掩码 0x589F；样本 94 条。 示例 fhld41：电流 85 mA、时钟 26 MHz、校验 0xD0DB、步长 24 KB、接口 I2C、频率 411 kHz。 示例 fhld41：功率 801 mW、步长 6 B、总线 DMA、偏移 0x579A、时钟 129 MHz、电流 325 mA。
+示例 fhld41：温度 82 °C；重试 6 轮；偏移 0xA33D；掩码 0x589F；样本 94 条。示例 fhld41：电流 85 mA、时钟 26 MHz、校验 0xD0DB、步长 24 KB、接口 I2C、频率 411 kHz。示例 fhld41：功率 801 mW、步长 6 B、总线 DMA、偏移 0x579A、时钟 129 MHz、电流 325 mA。
 
 ## 核心要点（8 条）（mknusv）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开 pytest、git diff 与必要读取路径（DMA / 56 ms / 核验日期：2026-12-17）（D04-new-006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 63 ms / 核验日期：2026-12-17）（D04-new-006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（ADC / 70 ms / 核验日期：2026-12-17）（D04-new-006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 77 ms / 核验日期：2026-12-17）（D04-new-006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 77 ms / 核验日期：2026-12-17）（D04-new-006）
 7. 自动化测试任务将输入上下文控制在 32000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 84 ms / 核验日期：2026-12-17）（D04-new-006）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 91 ms / 核验日期：2026-12-17）（D04-new-006）
 
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-006） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-006） |
 
-验收 fhld41：步长 22 KB；阈值 55 %；电压 3.1 V；接口 GPIO；温度 37 °C。 示例 fhld41：阈值 59 %；时钟 14 MHz；样本 116 组；校验 0xB855；接口 SPI。 配置 fhld41：时钟 237 MHz，电流 37 mA，样本 107 组，频率 58 kHz，超时 289 ms，掩码 0x583D。
+验收 fhld41：步长 22 KB；阈值 55 %；电压 3.1 V；接口 GPIO；温度 37 °C。示例 fhld41：阈值 59 %；时钟 14 MHz；样本 116 组；校验 0xB855；接口 SPI。配置 fhld41：时钟 237 MHz，电流 37 mA，样本 107 组，频率 58 kHz，超时 289 ms，掩码 0x583D。
 
 ```markdown
 # Windsurf 规则文件（D04-new-006）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020B7 / 32 MHz / 193 ms / 3.3 V / 82% / 247 KB / R06-D04 / E0437 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020B7 / 32 MHz / 193 ms / 3.3 V / 82% / 247 KB / E0437 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mknusv）
 
-基线 fhld41：重试 6 次，阈值 81 %，频率 572 kHz，功率 188 mW，电压 2.7 V。 记录 fhld41：校验 0xBF38；接口 UART；频率 295 kHz；重试 6 轮。 验收 fhld41：超时 151 ms；总线 ADC；时钟 231 MHz；电压 3.3 V；接口 PWM；命令 windsurf --version。
+基线 fhld41：重试 6 次，阈值 81 %，频率 572 kHz，功率 188 mW，电压 2.7 V。记录 fhld41：校验 0xBF38；接口 UART；频率 295 kHz；重试 6 轮。验收 fhld41：超时 151 ms；总线 ADC；时钟 231 MHz；电压 3.3 V；接口 PWM；命令 windsurf --version。
 
-复核 fhld41：功率 169 mW；掩码 0xCEAD；电压 3.4 V；时钟 82 MHz；温度 81 °C。 跟踪 fhld41：样本 89 条；频率 439 kHz；功率 522 mW；校验 0xB855；超时 532 ms；总线 I2C。 口径 fhld41：步长 54 B、超时 365 ms、校验 0xD0DB、掩码 0x589F、时钟 66 MHz、电流 265 mA。
+复核 fhld41：功率 169 mW；掩码 0xCEAD；电压 3.4 V；时钟 82 MHz；温度 81 °C。跟踪 fhld41：样本 89 条；频率 439 kHz；功率 522 mW；校验 0xB855；超时 532 ms；总线 I2C。口径 fhld41：步长 54 B、超时 365 ms、校验 0xD0DB、掩码 0x589F、时钟 66 MHz、电流 265 mA。
 
-跟踪 fhld41：功率 788 mW，样本 46 份，温度 37 °C，步长 60 KB，电压 2.6 V，频率 769 kHz。 核对 fhld41：阈值 93 %、电压 1.9 V、电流 465 mA、重试 6 轮、校验 0x1866。 口径 fhld41：电流 708 mA、偏移 0x21B2、总线 SPI、时钟 166 MHz、步长 34 KB、校验 0xC8E1。 示例 fhld41：总线 SPI；温度 35 °C；样本 105 组；电压 3.4 V；接口 GPIO；超时 553 ms。 跟踪 fhld41：校验 0xBF38；总线 PWM；样本 42 组；步长 49 KB；偏移 0xC838。
+跟踪 fhld41：功率 788 mW，样本 46 份，温度 37 °C，步长 60 KB，电压 2.6 V，频率 769 kHz。核对 fhld41：阈值 93 %、电压 1.9 V、电流 465 mA、重试 6 轮、校验 0x1866。口径 fhld41：电流 708 mA、偏移 0x21B2、总线 SPI、时钟 166 MHz、步长 34 KB、校验 0xC8E1。示例 fhld41：总线 SPI；温度 35 °C；样本 105 组；电压 3.4 V；接口 GPIO；超时 553 ms。跟踪 fhld41：校验 0xBF38；总线 PWM；样本 42 组；步长 49 KB；偏移 0xC838。
 
 ## 关联阅读（mknusv）
 
-- R06 配套深化页：[r06-deepen-006-windsurf.md](r06-deepen-006-windsurf.md)
-- 同模块 R06 关联页（D04-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
+- 配套深化页：[r06-deepen-006-windsurf.md](r06-deepen-006-windsurf.md)
+- 同模块关联页（D04-new-016）：[r06-016-jetbrains-ai.md](r06-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 lwm96：样本 65 条，阈值 84%，超时 169 ms，校验 0x0EB1，ADC 总线 36 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 lwm96：样本 67 条，阈值 62%，超时 499 ms，校验 0x0AEC，PWM 总线 226 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 lwm96：样本 72 条，阈值 82%，超时 465 ms，校验 0x052C，DMA 总线 182 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 lwm96：样本 65 条，阈值 84%，超时 169 ms，校验 0x0EB1，ADC 总线 36 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 lwm96：样本 67 条，阈值 62%，超时 499 ms，校验 0x0AEC，PWM 总线 226 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 lwm96：样本 72 条，阈值 82%，超时 465 ms，校验 0x052C，DMA 总线 182 MHz，主题 Windsurf 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（mknusv）
 
-核对 fhld41：偏移 0x3F52，频率 199 kHz，时钟 196 MHz，校验 0xB855，电压 2.2 V。 示例 fhld41：频率 478 kHz，电流 435 mA，总线 ADC，功率 191 mW。 示例 fhld41：温度 69 °C；时钟 234 MHz；电压 2.2 V；重试 8 轮。 验收 fhld41：电流 502 mA；重试 7 轮；电压 2.2 V；超时 194 ms；频率 22 kHz；时钟 161 MHz。 提醒 fhld41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 fhld41：记录 D04-new-006 的主题为「Windsurf 的非交互配置、权限沙箱与测试门禁」，命令 windsurf --version 的退出码与原始输出需一并归档。
+核对 fhld41：偏移 0x3F52，频率 199 kHz，时钟 196 MHz，校验 0xB855，电压 2.2 V。示例 fhld41：频率 478 kHz，电流 435 mA，总线 ADC，功率 191 mW。示例 fhld41：温度 69 °C；时钟 234 MHz；电压 2.2 V；重试 8 轮。验收 fhld41：电流 502 mA；重试 7 轮；电压 2.2 V；超时 194 ms；频率 22 kHz；时钟 161 MHz。提醒 fhld41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 fhld41：记录 D04-new-006 的主题为「Windsurf 的非交互配置、权限沙箱与测试门禁」，命令 windsurf --version 的退出码与原始输出需一并归档。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cursor：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cline：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-007-cline.md)

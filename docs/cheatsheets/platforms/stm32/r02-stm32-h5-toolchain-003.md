@@ -1,18 +1,16 @@
 ---
-title: "STM32H5 工具链命令速查表：USB/串口设备权限排查（STM32H562RGT6 · R02-003）"
-description: "STM32H5 工具链命令速查表：USB/串口设备权限排查；适用 STM32H562RGT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32H5 工具链命令速查表：USB/串口设备权限排查（STM32H562RGT6）"
+description: "STM32H5 工具链命令速查表：USB/串口设备权限排查；适用 STM32H562RGT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-h5"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-h5"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H562RGT6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 工具链命令速查表：USB/串口设备权限排查（STM32H562RGT6 · R02-003）
+# STM32H5 工具链命令速查表：USB/串口设备权限排查（STM32H562RGT6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H562RGT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-003
+> **适用型号/版本**：STM32H5（代表：STM32H562RGT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,64 +44,64 @@ sources:
 6. **调试器与 GDB/寄存器查看 · USB/串口设备权限排查**：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；需查看 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg 或 arm-none-eabi-size build/firmware.elf 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（USB/串口设备权限排查）**：STM32CubeMX -q project.ioc；结合调试命令复验 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **USB/串口设备权限排查｜日志、串口与错误定位**：arm-none-eabi-size build/firmware.elf；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
-9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 的校验/回读选项；ICACHE 未失效导致 Flash 更新后仍执行旧代码 高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
+9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 的校验/回读选项；ICACHE 未失效导致 Flash 更新后仍执行旧代码高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令 · USB/串口设备权限排查**：Standby 核心域掉电；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 arm-none-eabi-size build/firmware.elf 或外接电流表测试各模式电流与唤醒周期。
-11. **迁移与复现构建（USB/串口设备权限排查）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **迁移与复现构建（USB/串口设备权限排查）**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **USB/串口设备权限排查｜来源与核验**：核验日期 2026-12-16；基于 ST RM0481 STM32H563xx/562xx/503xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32H5 系列 Datasheet Pin Definitions 与 Alternate function 表；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（USB/串口设备权限排查） | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x | R02-003 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
-| 构建/编译（USB/串口设备权限排查） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_IRQHandler` | STM32CubeH5 v1.4.x（按本表版本） | R02-003 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
-| 烧录/下载（USB/串口设备权限排查） | `arm-none-eabi-size build/firmware.elf` | STM32CubeH5 v1.4.x（按本篇版本） | R02-003 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
-| 调试/寄存器查看（USB/串口设备权限排查） | `STM32CubeMX -q project.ioc` | STM32CubeH5 v1.4.x（按本表版本） | R02-003 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
-| 日志/产物核验（USB/串口设备权限排查） | `arm-none-eabi-gcc --version` | STM32CubeH5 v1.4.x（按本表版本） | R02-003 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
+| 版本/环境排查（USB/串口设备权限排查） | `openocd -f interface/stlink.cfg -f target/stm32h5x.cfg` | STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
+| 构建/编译（USB/串口设备权限排查） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_IRQHandler` | STM32CubeH5 v1.4.x（按本表版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
+| 烧录/下载（USB/串口设备权限排查） | `arm-none-eabi-size build/firmware.elf` | STM32CubeH5 v1.4.x（按本篇版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
+| 调试/寄存器查看（USB/串口设备权限排查） | `STM32CubeMX -q project.ioc` | STM32CubeH5 v1.4.x（按本表版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
+| 日志/产物核验（USB/串口设备权限排查） | `arm-none-eabi-gcc --version` | STM32CubeH5 v1.4.x（按本表版本） | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# STM32H5 · 工具链命令 · USB/串口设备权限排查（R02-003）
+# STM32H5 · 工具链命令 · USB/串口设备权限排查（）
 # 适用: STM32H562RGT6 | SDK: STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x | 核验: 2026-12-16
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'R02-003 | USB/串口设备权限排查 | openocd -f interface/stlink.cf'
+echo ' | USB/串口设备权限排查 | openocd -f interface/stlink.cf'
 ```
 
 ## 使用与核验建议
 
-围绕 STM32H5 的「USB/串口设备权限排查」，先在实板或仿真中测试 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg，再对照 arm-none-eabi-size build/firmware.elf 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32H5 的「USB/串口设备权限排查」，先在实板或仿真中测试 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg，再对照 arm-none-eabi-size build/firmware.elf 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ICACHE 未失效导致 Flash 更新后仍执行旧代码。
 - Stop 唤醒后系统时钟仍为 HSI 导致 UART 波特率错。
 - IWDG 复位（喂狗超时）。
-- 复现边界：R02-003 的结论以 STM32CubeH5 v1.4.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeH5 v1.4.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeH5 v1.4.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「USB/串口设备权限排查」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-003）
+## 实作任务单
 
 - 任务 A（STM32H562RGT6）：围绕「USB/串口设备权限排查」在 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_IRQHandler` 的输出，并比对 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 arm-none-eabi-size build/firmware.elf 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录 R02-003 实测波形。
+- 任务 B：以 arm-none-eabi-size build/firmware.elf 作交叉查验，对照 `TIM2_PSC` 与 `EXTI3` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32H562RGT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-003｜核验人/日期：______。
+- 验收记录：型号 STM32H562RGT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-003 复核命令单 | STM32H5 | STM32H562RGT6
+#  复核命令单 | STM32H5 | STM32H562RGT6
 # 主题: USB/串口设备权限排查 | 焦点: openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
-echo 'verify R02-003 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-004（同系列同表型）](./r02-stm32-h5-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-h5-toolchain-004.md)
+
+---
+
+**上一篇**：[STM32H5 工具链命令速查表：OpenOCD/GDB 脚本（STM32H503CBT6](./r02-stm32-h5-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 工具链命令速查表：批量编译与复现构建（Nucleo-H563ZI](./r02-stm32-h5-toolchain-004.md)

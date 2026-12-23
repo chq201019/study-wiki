@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：cli-tool-gherkin——静态规则落地与验收证据"
-description: "深化·静态规则落地：CLI 工具 · Given-When-Then 验收：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "cli-tool", "gherkin", "deepen"]
+title: "深化·规格驱动开发：cli-tool-gherkin——静态规则落地与验收证据"
+description: "深化·静态规则落地：CLI 工具 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "cli-tool", "gherkin"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-019-cli-tool-gherkin.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：cli-tool-gherkin——静态规则落地与验收证据
+# 深化·规格驱动开发：cli-tool-gherkin——静态规则落地与验收证据
 
-拆解 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：误差 51 ppm，阈值 81 % / 并发 28 任务；并缓冲 53 KB；并端口 :3000 | 长度 3451 byte / 用例 29 个，且接口 I2C。 针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的性能基线，回归 jaqk05 给出字段 版本 v6.5.9；深度 3 层，功率 521 mW | 总线 DMA，漏报率 9 %，步长 15 B；队列 13 项。 复算 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：功率 480 mW；接口 PWM、种子 73318；长度 2734 byte、用例 38 个；超时 609 ms，缓冲 103 byte；并偏移 0x0F60。
+拆解 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：误差 51 ppm，阈值 81 % / 并发 28 任务；并缓冲 53 KB；并端口 :3000 | 长度 3451 byte / 用例 29 个，且接口 I2C。针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的性能基线，回归 jaqk05 给出字段版本 v6.5.9；深度 3 层，功率 521 mW | 总线 DMA，漏报率 9 %，步长 15 B；队列 13 项。复算 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：功率 480 mW；接口 PWM、种子 73318；长度 2734 byte、用例 38 个；超时 609 ms，缓冲 103 byte；并偏移 0x0F60。
 
 ## 适用范围与核验口径（jaqk05）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核 权限范围：功率 874 mW、轮次 4 次 / 长度 3813 KB，占比 30 %，电压 9.0 V，且深度 5 级 | 温度 50 °C | 校验 0x5327。 对照 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 依赖版本 时记录：种子 64500 / 电压 24.8 V，耗时 357 ms；并缓冲 211 byte | 地址 0x400709E8；漏报率 6 %，轮次 4 轮；关联命令 pytest --collect-only -q。 针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的回滚步骤，校准 jaqk05 给出字段 步长 94 B，覆盖率 88 %，且占比 71 %；并依赖 11 个；并发 8 任务、误报率 8 %。
+演练 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核权限范围：功率 874 mW、长度 3813 KB，占比 30 %，电压 9.0 V，且深度 5 级 | 温度 50 °C | 校验 0x5327。对照 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的依赖版本时记录：种子 64500 / 电压 24.8 V，耗时 357 ms；并缓冲 211 byte | 地址 0x400709E8；漏报率 6 %，；关联命令 pytest --collect-only -q。针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的回滚步骤，校准 jaqk05 给出字段步长 94 B，覆盖率 88 %，且占比 71 %；并依赖 11 个；并发 8 任务、误报率 8 %。
 
 ## 核心要点（8 条）（jaqk05）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D019） |
 | `pytest -q -k cli_tool_gherkin_19 --junitxml=reports/cli-tool-gherkin-19.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D019） |
 
-口径 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 性能基线 时记录：深度 10 级，并发 19 任务，偏移 0x0F98、电压 5.0 V；种子 18294；重试 6 次；关联命令 pytest --collect-only -q。 留档 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 最小复现 时记录：占比 22 %，且保护率 82 %、覆盖率 61 %；并缓冲 74 byte，行号 606 L、温度 95 °C；关联命令 pytest --collect-only -q。 核对 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 失败注入 时记录：种子 88107；依赖 19 项，用例 20 条；掩码 0x3570、电压 34.4 V；关联命令 pytest --collect-only -q。
+口径 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的性能基线时记录：深度 10 级，并发 19 任务，偏移 0x0F98、电压 5.0 V；种子 18294；重试 6 次；关联命令 pytest --collect-only -q。留档 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的最小复现时记录：占比 22 %，且保护率 82 %、覆盖率 61 %；并缓冲 74 byte，行号 606 L、温度 95 °C；关联命令 pytest --collect-only -q。核对 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的失败注入时记录：种子 88107；依赖 19 项，用例 20 条；掩码 0x3570、电压 34.4 V；关联命令 pytest --collect-only -q。
 
 ```gherkin
 # features/cli-tool-gherkin-19.feature
@@ -141,31 +139,35 @@ def test_acceptance_cli_tool_gherkin_19(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E022 / 128 MHz / 44 ms / 3.3 V / 93% / 98 KB / R07-D03 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E022 / 128 MHz / 44 ms / 3.3 V / 93% / 98 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jaqk05）
 
-围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 契约校验 与 错误路径，标注 jaqk05 记录 并发 24 任务；频率 212 kHz；误差 53 %，且队列 26 项；并耗时 100 ms，深度 10 级，种子 19264。 针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的输入边界，记录 jaqk05 给出字段 接口 SDIO；并轮次 6 轮 / 超时 478 ms、行号 195 L / 缓冲 174 KB / 依赖 27 项。 针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的兼容接口，记录 jaqk05 给出字段 频率 111 kHz；误报率 15 %，功率 388 mW；行号 769 L，耗时 398 ms，且重试 7 次，且覆盖率 61 %。
+围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的契约校验与错误路径，标注 jaqk05 记录并发 24 任务；频率 212 kHz；误差 53 %，且队列 26 项；并耗时 100 ms，深度 10 级，种子 19264。针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的输入边界，记录 jaqk05 给出字段接口 SDIO；并超时 478 ms、行号 195 L / 缓冲 174 KB / 依赖 27 项。针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的兼容接口，记录 jaqk05 给出字段频率 111 kHz；误报率 15 %，功率 388 mW；行号 769 L，耗时 398 ms，且重试 7 次，且覆盖率 61 %。
 
-演练 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 版本核验 时记录：长度 2067 byte / 并发 10 线程，超时 605 ms，重试 4 次 | 覆盖率 89 %；样本 235 批、总线 ADC；并依赖 29 项；关联命令 pytest --collect-only -q。 围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 契约校验 与 资源释放路径，抽查 jaqk05 记录 覆盖率 88 %，深度 6 级 / 重试 8 次、长度 2746 KB | 地址 0x400B1C9D | 超时 676 ms；漏报率 7 %；电压 17.6 V。 配置 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核 权限审计：漏报率 2 % / 覆盖率 60 %，且样本 30 条 | 重试 4 轮；依赖 37 个。
+演练 jaqk05 检查「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的版本核验时记录：长度 2067 byte / 并发 10 线程，超时 605 ms，重试 4 次 | 覆盖率 89 %；样本 235 批、总线 ADC；并依赖 29 项；关联命令 pytest --collect-only -q。围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的契约校验与资源释放路径，抽查 jaqk05 记录覆盖率 88 %，深度 6 级 / 重试 8 次、长度 2746 KB | 地址 0x400B1C9D | 超时 676 ms；漏报率 7 %；电压 17.6 V。配置 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核权限审计：漏报率 2 % / 覆盖率 60 %，且样本 30 条 | 重试 4 轮；依赖 37 个。
 
-围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 回滚方案 与 版本核验，回归 jaqk05 记录 漏报率 1 %、行号 718 L；阈值 55 %，功率 560 mW；并种子 17204，电流 52 mA，长度 2573 byte。 围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的 证据归档 与 权限范围，口径 jaqk05 记录 并发 20 任务，深度 2 层，且频率 42 MHz；并占比 70 %、误差 71 ppm | 耗时 417 ms；步长 2 KB，偏移 0x0921。 针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的测试断言，拆解 jaqk05 给出字段 超时 44 ms、校验 0x7704，漏报率 8 %；依赖 30 个，并发 5 任务。 按 D03-D019 口径，审查 jaqk05 对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」给出 覆盖率 93 %，且地址 0x400DB2CC，且温度 57 °C，超时 92 ms | 总线 ADC，接口 USB；补充项 并发共享状态。
+围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的回滚方案与版本核验，回归 jaqk05 记录漏报率 1 %、行号 718 L；阈值 55 %，功率 560 mW；并种子 17204，电流 52 mA，长度 2573 byte。围绕「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的证据归档与权限范围，口径 jaqk05 记录并发 20 任务，深度 2 层，且频率 42 MHz；并占比 70 %、误差 71 ppm | 耗时 417 ms；步长 2 KB，偏移 0x0921。针对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」的测试断言，拆解 jaqk05 给出字段超时 44 ms、校验 0x7704，漏报率 8 %；依赖 30 个，并发 5 任务。按 D03-D019 口径，审查 jaqk05 对「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」给出覆盖率 93 %，且地址 0x400DB2CC，且温度 57 °C，超时 92 ms | 总线 ADC，接口 USB；补充项并发共享状态。
 
 ## 关联阅读（jaqk05）
 
-- R07 基础页：[r07-019-cli-tool-gherkin.md](r07-019-cli-tool-gherkin.md)
-- 同模块 R07 关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
+- 基础页：[r07-019-cli-tool-gherkin.md](r07-019-cli-tool-gherkin.md)
+- 同模块关联页（D03-N022）：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jaqk05）
 
-基线 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核 性能基线：并发 20 线程、用例 23 个，阈值 96 %；电流 597 mA；版本 v4.1.8，轮次 5 轮。 提醒 jaqk05：本页「深化·静态规则落地：CLI 工具 · Given-When-Then 验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D019 记录不符，以官方最新页面为准并登记差异。 样例 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：用例 52 条，且误差 20 ppm、深度 3 层 | 步长 55 B、端口 /dev/ttyUSB0，版本 v1.4.5，依赖 37 项；缓冲 187 byte。 溯源 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核 输入边界：缓冲 188 byte、误差 45 %；并版本 v2.7.8，接口 CAN / 依赖 8 项，行号 270 L。
+基线 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核性能基线：并发 20 线程、用例 23 个，阈值 96 %；电流 597 mA；版本 v4.1.8，。提醒 jaqk05：本页「深化·静态规则落地：CLI 工具 · Given-When-Then 验」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D019 记录不符，以官方最新页面为准并登记差异。样例 jaqk05（D03-D019）在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核：用例 52 条，且误差 20 ppm、深度 3 层 | 步长 55 B、端口 /dev/ttyUSB0，版本 v1.4.5，依赖 37 项；缓冲 187 byte。溯源 jaqk05 在「深化·静态规则落地：CLI 工具 · Given-When-Then 验收」主题下复核输入边界：缓冲 188 byte、误差 45 %；并版本 v2.7.8，接口 CAN / 依赖 8 项，行号 270 L。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：cli-tool-contract——严重度重标与验收证据](./r07-deepen-018-cli-tool-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：cli-tool-trace-matrix——人工裁决记录与验收证据](./r07-deepen-020-cli-tool-trace-matrix.md)

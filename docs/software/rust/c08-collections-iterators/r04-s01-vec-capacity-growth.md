@@ -1,18 +1,14 @@
 ---
-title: "C08 集合与迭代器 r04-s01：Vec 容量、扩容策略与 with_capacity"
-description: "C08 集合与迭代器 r04-s01：Vec 容量、扩容策略与 with_capacity：Vec 容量、扩容策略与 with_capacity（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C08 集合与迭代器 Vec 容量、扩容策略与 with_capacity"
+description: "C08 集合与迭代器 r04-s01：Vec 容量、扩容策略与 with_capacity：Vec 容量、扩容策略与 with_capacity（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c08"
   - "main-section"
   - "topic/collections"
   - "topic/iterators"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C08 集合与迭代器 r04-s01：Vec 容量、扩容策略与 with_capacity
+# C08 集合与迭代器 Vec 容量、扩容策略与 with_capacity
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C08 集合与迭代器｜类型：主章节｜节号：r04-s01｜主题：Vec 容量、扩容策略与 with_capacity
 
@@ -40,13 +36,13 @@ verified_at: "2026-12-16"
 
 ## 原理与类型约束
 
-「Vec 容量、扩容策略与 with_capacity」把迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验中的规则落到可运行代码上，学习时应先盯住输入与类型，再看输出。本节主题「Vec 容量、扩容策略与 with_capacity」属于C08 集合与迭代器的关键实践点，难点通常在约束同时出现时的取舍。围绕「Vec 容量、扩容策略与 with_capacity」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。学习「Vec 容量、扩容策略与 with_capacity」不要一次改动多个因素，固定 rustc 1.85.0 与 edition 2024 只调一个变量最容易看清因果。围绕「Vec 容量、扩容策略与 with_capacity」做笔记，把最小复现、实际命令、预期输出与诊断原文放在同一段。本节把「Vec 容量、扩容策略与 with_capacity」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+「Vec 容量、扩容策略与 with_capacity」把迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验中的规则落到可运行代码上，学习时应先盯住输入与类型，再看输出。本节主题「Vec 容量、扩容策略与 with_capacity」属于C08 集合与迭代器的关键实践点，难点通常在约束同时出现时的取舍。围绕「Vec 容量、扩容策略与 with_capacity」，下面从规则边界、主机示例、错误诊断与练习验收四步推进。学习「Vec 容量、扩容策略与 with_capacity」不要一次改动多个因素，固定 rustc 1.85.0 与 edition 2024 只调一个变量最容易看清因果。围绕「Vec 容量、扩容策略与 with_capacity」做笔记，把最小复现、实际命令、预期输出与诊断原文放在同一段。本节把「Vec 容量、扩容策略与 with_capacity」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
 ### 学习铺垫：理解 Vec 容量、扩容策略与 with_capacity 前需要的前置
 
 ### 要点 1：Vec 容量、扩容策略与 with_capacity 的抽象层次
 
-学习「Vec 容量、扩容策略与 with_capacity」时把「Vec 容量、扩容策略与 with_capacity 的抽象层次」拆成输入、约束与输出，逐项核对更容易发现偏差。调试「Vec 容量、扩容策略与 with_capacity」时可用这条事实判断输出是否合理：iter() 产生 Item=&T，iter_mut() 产生 Item=&mut T，into_iter() 按值消费集合并产生 T。在「Vec 容量、扩容策略与 with_capacity」的示例中改变一个输入，观察输出与诊断的变化，是巩固理解的有效方法。在「Vec 容量、扩容策略与 with_capacity」的练习里保留一条失败用例，能证明校验逻辑有效。
+学习「Vec 容量、扩容策略与 with_capacity」时把「Vec 容量、扩容策略与 with_capacity 的抽象层次」拆成输入、约束与输出，逐项核对更容易发现偏差。调试「Vec 容量、扩容策略与 with_capacity」时可用这条事实判断输出是否合理：iter 产生 Item=&T，iter_mut 产生 Item=&mut T，into_iter 按值消费集合并产生 T。在「Vec 容量、扩容策略与 with_capacity」的示例中改变一个输入，观察输出与诊断的变化，是巩固理解的有效方法。在「Vec 容量、扩容策略与 with_capacity」的练习里保留一条失败用例，能证明校验逻辑有效。
 
 ### 要点 2：Vec 容量、扩容策略与 with_capacity 的错误建模
 
@@ -76,12 +72,12 @@ verified_at: "2026-12-16"
 
 1. 实现事实：编写「Vec 容量、扩容策略与 with_capacity」相关代码时，String 在 Rust 中保证 UTF-8 合法，字节索引 s[0..1] 可能切在字符中间并运行时 panic，应使用 is_char_boundary 或 chars，出错可先检查输入边界。
 2. 文档摘录：针对「Vec 容量、扩容策略与 with_capacity」，官方资料确认VecDeque 是环形缓冲，push_front 与 pop_back 为均摊 O(1)，容量增长时会重新整理为连续内存，升级工具链后需复查。
-3. 边界事实：分析「Vec 容量、扩容策略与 with_capacity」时，collect 借助 FromIterator 推断目标类型，常见写法 let v: Vec&lt;_> = iter.collect() 或 collect::&lt;Result&lt;Vec&lt;_>, _>>()，据此可判断问题属于规则还是实现。
+3. 边界事实：分析「Vec 容量、扩容策略与 with_capacity」时，collect 借助 FromIterator 推断目标类型，常见写法 let v: Vec&lt;_> = iter.collect 或 collect::&lt;Result&lt;Vec&lt;_>, _>>，据此可判断问题属于规则还是实现。
 4. 要点补充：理解「Vec 容量、扩容策略与 with_capacity」需要知道split_at_mut 借助 unsafe 内部实现把 &mut [T] 拆成两个不重叠的可变切片，返回 (left, right)，并能在代码中指出对应位置。
 
 ## 代码实验与命令
 
-### 代码片段 1：Vec 容量、扩容策略与 with_capacity 的 主机程序
+### 代码片段 1：Vec 容量、扩容策略与 with_capacity 的主机程序
 
 ```rust
 // 主题：Vec 容量、扩容策略与 with_capacity（r04-041 示例 · edition 2024 · rustc 1.85）
@@ -151,9 +147,9 @@ cargo test --all-targets
 
 2. 「Vec 容量、扩容策略与 with_capacity」里常见的问题是：在借用元素上直接赋值移动非 Copy 值，触发 E0507，应改用引用或 swap/take 排查时先写最小复现并核对第一条诊断。
 
-3. 与「Vec 容量、扩容策略与 with_capacity」相关的易错点是：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突 修复后补一条测试，避免相近写法再次触发。
+3. 与「Vec 容量、扩容策略与 with_capacity」相关的易错点是：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突修复后补一条测试，避免相近写法再次触发。
 
-4. 评审「Vec 容量、扩容策略与 with_capacity」代码时要留意：调用 into_iter 消费集合后又尝试访问原集合，导致使用已移动值的编译错误 不要只改表面报错，要同时检查类型与所有权约束。
+4. 评审「Vec 容量、扩容策略与 with_capacity」代码时要留意：调用 into_iter 消费集合后又尝试访问原集合，导致使用已移动值的编译错误不要只改表面报错，要同时检查类型与所有权约束。
 
 围绕「Vec 容量、扩容策略与 with_capacity」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -215,3 +211,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「Vec 容量、扩容策略与 with_capacity」参考 std crate 文档（doc.rust-lang.org/std）：std::collections（index.html（核验日期 2026-12-16））、std crate 文档（doc.rust-lang.org/std）：Iterator trait（iter/trait.Iterator.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Closure types（types/closure.html（核验日期 2026-12-16））、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「Vec 容量、扩容策略与 with_capacity」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C08 集合与迭代器切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md)

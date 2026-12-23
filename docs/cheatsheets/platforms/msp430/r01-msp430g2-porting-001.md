@@ -1,15 +1,13 @@
 ---
-title: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP-EXP430G2ET (MSP430G2553) · R01-001）"
-description: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射；适用 MSP-EXP430G2ET (MSP430G2553) 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP-EXP430G2ET (MSP430G2553)）"
+description: "MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射；适用 MSP-EXP430G2ET (MSP430G2553) 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP-EXP430G2ET (MSP430G2553) / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP-EXP430G2ET (MSP430G2553) · R01-001）
+# MSP430G2 LaunchPad 移植/验证速查表：从 MSP430G2 LaunchPad 迁到 MSP430FR59xx：GPIO 与引脚映射（MSP-EXP430G2ET (MSP430G2553)）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP-EXP430G2ET (MSP430G2553)）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP-EXP430G2ET (MSP430G2553)）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ mspdebug tilib "prog main.hex"
 
 ## 易错点与边界条件
 
-- 易错点：**外设寄存器模型**：源（MSP430G2 LaunchPad）源外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / 。
+- 易错点：**外设寄存器模型**：源（MSP430G2 LaunchPad）源外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 /。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 MSP430G2 LaunchPad 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ mspdebug tilib "prog main.hex"
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-msp430g2-porting-005](./r01-msp430g2-porting-005.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 引脚映射速查表：P1.5（MSP430G2231 · R0](./r01-msp430g2-pinout-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 移植/验证速查表：从 MSP430F5529 迁到 MSP](./r01-msp430g2-porting-002.md)

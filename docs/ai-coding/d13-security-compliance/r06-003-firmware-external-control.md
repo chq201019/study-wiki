@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：固件与原理图外发控制"
-description: "固件与原理图外发控制：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "firmware"]
+description: "固件与原理图外发控制：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "firmware"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：固件与原理图外发控制
 
-口径 iayp92：重试 3 轮、总线 I2C、样本 76 条、掩码 0x6EC5、电流 207 mA。 对照 iayp92：电压 3.6 V，功率 860 mW，样本 64 份，偏移 0x0BF5，接口 SPI；主题 固件与原理图外发控制。 验收 iayp92：总线 PWM、步长 10 B、温度 71 °C、超时 75 ms、接口 DMA。
+口径 iayp92：重试 3 轮、总线 I2C、样本 76 条、掩码 0x6EC5、电流 207 mA。对照 iayp92：电压 3.6 V，功率 860 mW，样本 64 份，偏移 0x0BF5，接口 SPI；主题固件与原理图外发控制。验收 iayp92：总线 PWM、步长 10 B、温度 71 °C、超时 75 ms、接口 DMA。
 
 ## 适用范围与核验口径（mysfnz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 iayp92：时钟 71 MHz，校验 0xD538，总线 I2C，电压 2.1 V，功率 345 mW，电流 773 mA。 复核 iayp92：频率 598 kHz，掩码 0xFBBF，时钟 218 MHz，接口 CAN。 口径 iayp92：超时 513 ms，频率 399 kHz，重试 3 轮，掩码 0x6EC5，电流 42 mA，步长 15 KB。
+记录 iayp92：时钟 71 MHz，校验 0xD538，总线 I2C，电压 2.1 V，功率 345 mW，电流 773 mA。复核 iayp92：频率 598 kHz，掩码 0xFBBF，时钟 218 MHz，接口 CAN。口径 iayp92：超时 513 ms，频率 399 kHz，重试 3 轮，掩码 0x6EC5，电流 42 mA，步长 15 KB。
 
 ## 核心要点（8 条）（mysfnz）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-003） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -13` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-003） |
 
-样例 iayp92：超时 177 ms、样本 119 份、步长 64 KB、电压 2.1 V。 示例 iayp92：温度 90 °C，校验 0xD538，电压 3.0 V，时钟 237 MHz，频率 672 kHz，偏移 0x3BFD。 归档 iayp92：样本 105 条；偏移 0x4770；频率 515 kHz；时钟 112 MHz。
+样例 iayp92：超时 177 ms、样本 119 份、步长 64 KB、电压 2.1 V。示例 iayp92：温度 90 °C，校验 0xD538，电压 3.0 V，时钟 237 MHz，频率 672 kHz，偏移 0x3BFD。归档 iayp92：样本 105 条；偏移 0x4770；频率 515 kHz；时钟 112 MHz。
 
 ```bash
 # 主题：固件与原理图外发控制（D13-new-003）
@@ -142,27 +141,31 @@ assert redact("password=secret33") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080EF / 80 MHz / 249 ms / 3.1 V / 63% / 303 KB / R06-D13 / E0243 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080EF / 80 MHz / 249 ms / 3.1 V / 63% / 303 KB / E0243 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mysfnz）
 
-示例 iayp92：电流 702 mA、总线 ADC、偏移 0xABA3、温度 31 °C。 跟踪 iayp92：温度 73 °C；电压 1.8 V；电流 370 mA；掩码 0x6EC5；时钟 201 MHz。 样例 iayp92：电流 257 mA，频率 718 kHz，功率 829 mW，步长 35 B；命令 gitleaks detect --source .。
+示例 iayp92：电流 702 mA、总线 ADC、偏移 0xABA3、温度 31 °C。跟踪 iayp92：温度 73 °C；电压 1.8 V；电流 370 mA；掩码 0x6EC5；时钟 201 MHz。样例 iayp92：电流 257 mA，频率 718 kHz，功率 829 mW，步长 35 B；命令 gitleaks detect --source .。
 
-归档 iayp92：样本 113 组，校验 0xD538，温度 94 °C，超时 115 ms，步长 62 B，时钟 197 MHz。 核对 iayp92：温度 85 °C；功率 742 mW；频率 707 kHz；阈值 56 %；超时 381 ms。 示例 iayp92：校验 0x2456；频率 141 kHz；总线 CAN；功率 441 mW；重试 1 轮；电流 705 mA。
+归档 iayp92：样本 113 组，校验 0xD538，温度 94 °C，超时 115 ms，步长 62 B，时钟 197 MHz。核对 iayp92：温度 85 °C；功率 742 mW；频率 707 kHz；阈值 56 %；超时 381 ms。示例 iayp92：校验 0x2456；频率 141 kHz；总线 CAN；功率 441 mW；重试 1 轮；电流 705 mA。
 
-验收 iayp92：超时 504 ms、总线 PWM、重试 2 次、步长 12 B。 验收 iayp92：样本 118 份；重试 5 轮；电流 887 mA；校验 0x609E；步长 44 B；阈值 55 %。 验收 iayp92：功率 62 mW，温度 32 °C，电流 687 mA，掩码 0x6EC5，偏移 0xEF72。 样例 iayp92：掩码 0x28B7；样本 52 条；温度 67 °C；超时 164 ms。 记录 iayp92：阈值 65 %、掩码 0xFBBF、超时 177 ms、电压 2.4 V。
+验收 iayp92：超时 504 ms、总线 PWM、重试 2 次、步长 12 B。验收 iayp92：样本 118 份；重试 5 轮；电流 887 mA；校验 0x609E；步长 44 B；阈值 55 %。验收 iayp92：功率 62 mW，温度 32 °C，电流 687 mA，掩码 0x6EC5，偏移 0xEF72。样例 iayp92：掩码 0x28B7；样本 52 条；温度 67 °C；超时 164 ms。记录 iayp92：阈值 65 %、掩码 0xFBBF、超时 177 ms、电压 2.4 V。
 
 ## 关联阅读（mysfnz）
 
-- R06 配套深化页：[r06-deepen-003-firmware-external-control.md](r06-deepen-003-firmware-external-control.md)
-- 同模块 R06 关联页（D13-new-007）：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
+- 配套深化页：[r06-deepen-003-firmware-external-control.md](r06-deepen-003-firmware-external-control.md)
+- 同模块关联页（D13-new-007）：[r06-007-audit-log-retention.md](r06-007-audit-log-retention.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mysfnz）
 
-样例 iayp92：掩码 0x28B7；偏移 0x4770；电压 3.5 V；电流 261 mA；阈值 61 %；步长 32 B。 跟踪 iayp92：频率 107 kHz、样本 53 组、校验 0x5AD6、超时 589 ms、电压 2.8 V。 验收 iayp92：阈值 56 %、校验 0xD538、掩码 0x8CC6、电流 388 mA。 验收 iayp92：温度 34 °C，超时 249 ms，电压 2.4 V，重试 8 轮，总线 I2C。 提醒 iayp92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与原理图外发控制」记录不符以官方最新页面为准。 核对 iayp92：记录 D13-new-003 的主题为「固件与原理图外发控制」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+样例 iayp92：掩码 0x28B7；偏移 0x4770；电压 3.5 V；电流 261 mA；阈值 61 %；步长 32 B。跟踪 iayp92：频率 107 kHz、样本 53 组、校验 0x5AD6、超时 589 ms、电压 2.8 V。验收 iayp92：阈值 56 %、校验 0xD538、掩码 0x8CC6、电流 388 mA。验收 iayp92：温度 34 °C，超时 249 ms，电压 2.4 V，重试 8 轮，总线 I2C。提醒 iayp92：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「固件与原理图外发控制」记录不符以官方最新页面为准。核对 iayp92：记录 D13-new-003 的主题为「固件与原理图外发控制」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Sigstore 文档：[https://www.sigstore.dev/](https://www.sigstore.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - REUSE 规范：[https://reuse.software/](https://reuse.software/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：测试数据隐私](./r06-002-test-data-privacy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：开源许可审计](./r06-004-license-audit.md)

@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚（MSP430G2452 · R02-008）"
-description: "MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 MSP430G2452 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚（MSP430G2452）"
+description: "MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 MSP430G2452 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430g2"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430g2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2452 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚（MSP430G2452 · R02-008）
+# MSP430G2 LaunchPad 引脚映射速查表：I2C/SPI/UART 复用引脚（MSP430G2452）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2452）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2452）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：超声波 HC-SR04（P1.1/P1.2，注意 5V 分压）、光敏 ADC（P1.0/A0 或 P1.3/A3）、低功耗唤醒按键（P1.3 中断 + LPM3） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.8–3.6 V（LaunchPad 3.3 V） 设计电平与限流。
 9. **I2C/SPI/UART 复用引脚｜低功耗与定时引脚约束**：借助 SR 的 CPUOFF/OSCOFF/SCG0/SCG1 位或 __bis_SR_register(LPM3_bits + GIE)；低功耗唤醒引脚需来自 DCOCTL 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **I2C/SPI/UART 复用引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（MSP-EXP430G2ET（MSP430G2553）、MSP430G2553（DIP-20））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用排查 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用排查 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；依据 TI MSP-EXP430G2ET LaunchPad User's Guide SLAU772 与 TI MSP430x2xx Family User's Guide SLAU144；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · MSP430G2452 · R02-008
+/* TI MSP430 GCC 14.2 / MSP430Ware INT · MSP430G2 LaunchPad · MSP430G2452 · 
  * 主题: I2C/SPI/UART 复用引脚 | 焦点: P2.0–P2.5（GPIO/PORT2 中断/晶振，按封装） */
 #include <msp430.h>
 #pragma vector=PORT1_VECTOR
@@ -81,7 +79,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 MSP430G2 LaunchPad（MSP430G2452）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P2.0–P2.5（GPIO/PORT2 中断/晶振，按封装） 与 TEST（SBW 调试时钟），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430G2 LaunchPad（MSP430G2452）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P2.0–P2.5（GPIO/PORT2 中断/晶振，按封装） 与 TEST（SBW 调试时钟），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（MSP430G2452）：围绕「I2C/SPI/UART 复用引脚」在 P2.0–P2.5（GPIO/PORT2 中断/晶振，按封装） 上搭建最小复验，记录 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 的输出，并复核 `P2DIR/P2OUT/P2IN/P2REN/P2SEL/P2SEL2` 的读回值。
-- 任务 B：以 TEST（SBW 调试时钟） 作交叉排查，对照 `TA0CCR0–2` 与 `TIMER1_A1_VECTOR` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 TEST（SBW 调试时钟） 作交叉排查，对照 `TA0CCR0–2` 与 `TIMER1_A1_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「mspdebug: Could not find device（eZ430/SBW 接线或驱动，LaunchPad 跳线帽）」边界场景，按本篇定位步骤排查并用 `msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430G2452｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 MSP430G2452｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | MSP430G2 LaunchPad | MSP430G2452
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2452
 # 主题: I2C/SPI/UART 复用引脚 | 焦点: P2.0–P2.5（GPIO/PORT2 中断/晶振，按封装）
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
 mspdebug rf2500 'erase'
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-msp430g2-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r02-msp430g2-pinout-009.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 引脚映射速查表：ADC/模拟输入与参考电压（MSP430G](./r02-msp430g2-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 引脚映射速查表：板载 LED 与按键引脚（MSP430G2](./r02-msp430g2-pinout-009.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·uint8 回绕 的 AI 生成测试审查与失败修复——端点遗漏"
-description: "边界值与等价类测试·uint8 回绕 的测试审查与失败修复（端点遗漏）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·uint8 回绕的 AI 生成测试审查与失败修复——端点遗漏"
+description: "边界值与等价类测试·uint8 回绕的测试审查与失败修复（端点遗漏）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-031-d06-boundary-uint8-wrap.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "ceedling test:all"
@@ -20,9 +18,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·uint8 回绕 的 AI 生成测试审查与失败修复——端点遗漏
+# 边界值与等价类测试·uint8 回绕的 AI 生成测试审查与失败修复——端点遗漏
 
-对照 xyrn68：电流 118 mA、功率 91 mW、步长 44 KB、超时 274 ms、校验 0xCB7D。 示例 xyrn68：校验 0xD49F，步长 23 B，总线 DMA，超时 277 ms；主题 边界值与等价类测试·uint8 回绕 的测试审查与失败修复端点遗漏。 跟踪 xyrn68：频率 738 kHz，功率 349 mW，掩码 0x2A83，校验 0x0143，阈值 95 %，步长 9 KB。
+对照 xyrn68：电流 118 mA、功率 91 mW、步长 44 KB、超时 274 ms、校验 0xCB7D。示例 xyrn68：校验 0xD49F，步长 23 B，总线 DMA，超时 277 ms；主题边界值与等价类测试·uint8 回绕的测试审查与失败修复端点遗漏。跟踪 xyrn68：频率 738 kHz，功率 349 mW，掩码 0x2A83，校验 0x0143，阈值 95 %，步长 9 KB。
 
 ## 适用范围与核验口径（kmtdne）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 xyrn68：功率 204 mW，时钟 131 MHz，电流 819 mA，样本 112 组，超时 322 ms。 样例 xyrn68：步长 22 KB；重试 3 轮；电压 3.4 V；温度 61 °C；接口 UART；总线 I2C。 核对 xyrn68：接口 DMA、校验 0x1B13、超时 300 ms、电流 801 mA。
+复核 xyrn68：功率 204 mW，时钟 131 MHz，电流 819 mA，样本 112 组，超时 322 ms。样例 xyrn68：步长 22 KB；重试 3 轮；电压 3.4 V；温度 61 °C；接口 UART；总线 I2C。核对 xyrn68：接口 DMA、校验 0x1B13、超时 300 ms、电流 801 mA。
 
 ## 核心要点（8 条）（kmtdne）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-031） |
 | `pytest -q -k uint8_wrap --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-031） |
 
-对照 xyrn68：阈值 90 %；步长 5 B；超时 600 ms；总线 SPI；电压 2.6 V。 核对 xyrn68：校验 0xD49F；电流 710 mA；温度 72 °C；频率 563 kHz。 基线 xyrn68：掩码 0x4D50、接口 ADC、时钟 217 MHz、温度 53 °C。
+对照 xyrn68：阈值 90 %；步长 5 B；超时 600 ms；总线 SPI；电压 2.6 V。核对 xyrn68：校验 0xD49F；电流 710 mA；温度 72 °C；频率 563 kHz。基线 xyrn68：掩码 0x4D50、接口 ADC、时钟 217 MHz、温度 53 °C。
 
 ```python
 # AI 生成测试审查与修复（uint8 回绕，问题：端点遗漏）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-031"
 
 ## 可核验事实清单（10 条）（kmtdne）
 
-- **事实 1：** 记录 D06-deepen-031：uint8 回绕 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ceedling test:all`（0x09C1 / 15 ms / 3.2 V / UART / E0186 / 核验日期：2026-12-17）（D06-deepen-031）
+- **事实 1：** 记录 D06-deepen-031：uint8 回绕使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ceedling test:all`（0x09C1 / 15 ms / 3.2 V / UART / E0186 / 核验日期：2026-12-17）（D06-deepen-031）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「uint8 回绕」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A75 / 28 ms / 3.3 V / I2C / E0189 / 核验日期：2026-12-17）（D06-deepen-031）
 - **事实 3：** 失败模式：AI 生成测试出现「端点遗漏」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x09DD / 41 ms / 3.4 V / CAN / E0192 / 核验日期：2026-12-17）（D06-deepen-031）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0B0C / 54 ms / 3.5 V / SPI / E0195 / 核验日期：2026-12-17）（D06-deepen-031）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=62%, record=D06-deepen-031"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005082 / 56 MHz / 140 ms / 3.2 V / 89% / 194 KB / R06-D06 / E0234 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005082 / 56 MHz / 140 ms / 3.2 V / 89% / 194 KB / E0234 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kmtdne）
 
-记录 xyrn68：样本 22 条、重试 5 次、时钟 142 MHz、偏移 0x06EB。 归档 xyrn68：时钟 186 MHz、重试 5 轮、总线 CAN、超时 396 ms。 基线 xyrn68：样本 34 条；重试 4 次；偏移 0x3720；电流 141 mA；阈值 60 %；命令 ceedling test:all。
+记录 xyrn68：样本 22 条、重试 5 次、时钟 142 MHz、偏移 0x06EB。归档 xyrn68：时钟 186 MHz、重试 5 轮、总线 CAN、超时 396 ms。基线 xyrn68：样本 34 条；重试 4 次；偏移 0x3720；电流 141 mA；阈值 60 %；命令 ceedling test:all。
 
-口径 xyrn68：功率 735 mW；步长 38 B；温度 82 °C；电压 2.3 V。 复核 xyrn68：功率 199 mW，接口 PWM，超时 525 ms，偏移 0x06EB。 验收 xyrn68：总线 ADC，样本 95 组，温度 34 °C，电流 751 mA，电压 2.9 V。
+口径 xyrn68：功率 735 mW；步长 38 B；温度 82 °C；电压 2.3 V。复核 xyrn68：功率 199 mW，接口 PWM，超时 525 ms，偏移 0x06EB。验收 xyrn68：总线 ADC，样本 95 组，温度 34 °C，电流 751 mA，电压 2.9 V。
 
-样例 xyrn68：样本 39 组；重试 4 次；时钟 75 MHz；功率 735 mW；阈值 84 %；总线 PWM。 配置 xyrn68：时钟 237 MHz，重试 8 次，步长 23 B，总线 ADC。 样例 xyrn68：电流 549 mA；样本 70 份；超时 584 ms；电压 1.9 V；时钟 150 MHz。 记录 xyrn68：电流 789 mA；时钟 223 MHz；电压 2.5 V；频率 298 kHz；超时 155 ms。 样例 xyrn68：校验 0xD49F；接口 GPIO；重试 6 轮；掩码 0x099B。
+样例 xyrn68：样本 39 组；重试 4 次；时钟 75 MHz；功率 735 mW；阈值 84 %；总线 PWM。配置 xyrn68：时钟 237 MHz，重试 8 次，步长 23 B，总线 ADC。样例 xyrn68：电流 549 mA；样本 70 份；超时 584 ms；电压 1.9 V；时钟 150 MHz。记录 xyrn68：电流 789 mA；时钟 223 MHz；电压 2.5 V；频率 298 kHz；超时 155 ms。样例 xyrn68：校验 0xD49F；接口 GPIO；重试 6 轮；掩码 0x099B。
 
 ## 关联阅读（kmtdne）
 
-- R06 基础页：[r06-031-d06-boundary-uint8-wrap.md](r06-031-d06-boundary-uint8-wrap.md)
-- 同模块 R06 关联页（D06-new-035）：[r06-035-d06-boundary-mtu-size.md](r06-035-d06-boundary-mtu-size.md)
+- 基础页：[r06-031-d06-boundary-uint8-wrap.md](r06-031-d06-boundary-uint8-wrap.md)
+- 同模块关联页（D06-new-035）：[r06-035-d06-boundary-mtu-size.md](r06-035-d06-boundary-mtu-size.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kmtdne）
 
-复核 xyrn68：样本 57 份；步长 28 KB；重试 7 轮；总线 DMA；接口 SPI。 复核 xyrn68：阈值 72 %；功率 529 mW；掩码 0x2A83；电压 2.3 V。 复核 xyrn68：样本 51 份，校验 0x1B13，掩码 0x2A83，频率 286 kHz。 核对 xyrn68：重试 5 次；频率 184 kHz；接口 GPIO；样本 41 份；电压 3.0 V。 提醒 xyrn68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·uint8 回绕 的测试审查与失败修复端点遗漏」记录不符以官方最新页面为准。 核对 xyrn68：记录 D06-deepen-031 的主题为「边界值与等价类测试·uint8 回绕 的测试审查与失败修复端点遗漏」，命令 ceedling test:all 的退出码与原始输出需一并归档。
+复核 xyrn68：样本 57 份；步长 28 KB；重试 7 轮；总线 DMA；接口 SPI。复核 xyrn68：阈值 72 %；功率 529 mW；掩码 0x2A83；电压 2.3 V。复核 xyrn68：样本 51 份，校验 0x1B13，掩码 0x2A83，频率 286 kHz。核对 xyrn68：重试 5 次；频率 184 kHz；接口 GPIO；样本 41 份；电压 3.0 V。提醒 xyrn68：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·uint8 回绕的测试审查与失败修复端点遗漏」记录不符以官方最新页面为准。核对 xyrn68：记录 D06-deepen-031 的主题为「边界值与等价类测试·uint8 回绕的测试审查与失败修复端点遗漏」，命令 ceedling test:all 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计·OTA 回滚条件的 AI 生成测试审查与失败修复——规格与实现不同步](./r06-deepen-030-d06-spec-ota-rollback.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·有符号最小值的 AI 生成测试审查与失败修复——类型宽度](./r06-deepen-032-d06-boundary-signed-min.md)

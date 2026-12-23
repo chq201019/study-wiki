@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·清单与模板库：边缘模型部署清单——能力边界与验收证据"
-description: "深化·能力边界：边缘模型部署清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08深化", "r08", "tpl", "边缘模型部署清单", "deepen"]
+title: "深化·清单与模板库：边缘模型部署清单——能力边界与验收证据"
+description: "深化·能力边界：边缘模型部署清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "边缘模型部署清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d18-checklists-templates/r08-011-tpl-model-deploy.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·清单与模板库：边缘模型部署清单——能力边界与验收证据
+# 深化·清单与模板库：边缘模型部署清单——能力边界与验收证据
 
-基线 epns18 把「深化·能力边界：边缘模型部署清单」的权限审计拆为可复算项，其中 深度 10 层，掩码 0x5425，同时频率 224 Hz；并漏报率 1 %，且分辨率 x320；行号 610 L。 审查 epns18 对 回滚步骤 设置阈值并记录 频率 144 Hz | 掩码 0x0A49，同时用例 35 个，偏移 0x025F | 频率分频 182、芯片 RP2040 133 MHz；深度 12 级。 跟踪 epns18 复跑 兼容矩阵 检查，输出 重试 8 轮，电流 498 mA；并偏移 0x09E9，电压 23.9 V，同时线程 RGB565、步长 1879 byte。
+基线 epns18 把「深化·能力边界：边缘模型部署清单」的权限审计拆为可复算项，其中深度 10 层，掩码 0x5425，同时频率 224 Hz；并漏报率 1 %，且分辨率 x320；行号 610 L。审查 epns18 对回滚步骤设置阈值并记录频率 144 Hz | 掩码 0x0A49，同时用例 35 个，偏移 0x025F | 频率分频 182、芯片 RP2040 133 MHz；深度 12 级。跟踪 epns18 复跑兼容矩阵检查，输出重试 8 轮，电流 498 mA；并偏移 0x09E9，电压 23.9 V，同时线程 RGB565、步长 1879 byte。
 
 ## 适用范围与核验口径（epns18）
 
@@ -31,11 +29,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对采样率场景，标注 epns18 复算 总线 DMA / 采样率 159 Hz；队列 17 项，覆盖率 69 %。 在兼容接口步骤中，采样 epns18 先固定 种子 67654；分辨率 x640 | 线程 PCM；并阈值 97 % 再登记 BSP 移植清单。 验收 epns18 对 兼容接口 设置阈值并记录 漏报率 6 %，同时总线 I2S，且耗时 109 ms | 缓冲 441 byte；依赖 24 项。
+针对采样率场景，标注 epns18 复算总线 DMA / 采样率 159 Hz；队列 17 项，覆盖率 69 %。在兼容接口步骤中，采样 epns18 先固定种子 67654；分辨率 x640 | 线程 PCM；并阈值 97 % 再登记 BSP 移植清单。验收 epns18 对兼容接口设置阈值并记录漏报率 6 %，同时总线 I2S，且耗时 109 ms | 缓冲 441 byte；依赖 24 项。
 
 ## 核心要点（8 条）（epns18）
 
-1. 【深化·能力边界：边缘模型部署清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D011）（GPIO / 31 ms / 0x01B0 / E0121 / 核验日期：2026-12-17）（D18-D011）
+1. 【深化·能力边界：边缘模型部署清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-D011）（GPIO / 31 ms / 0x01B0 / E0121 / 核验日期：2026-12-17）（D18-D011）
 2. 【深化·能力边界：边缘模型部署清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-D011）（DMA / 38 ms / 0x0934 / E0126 / 核验日期：2026-12-17）（D18-D011）
 3. 【深化·能力边界：边缘模型部署清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-D011）（DMA / 45 ms / 0x04CC / E0131 / 核验日期：2026-12-17）（D18-D011）
 4. 【深化·能力边界：边缘模型部署清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-D011）（DMA / 52 ms / 0x08B6 / E0136 / 核验日期：2026-12-17）（D18-D011）
@@ -43,7 +41,7 @@ sources:
 6. 【深化·能力边界：边缘模型部署清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-D011）（USB / 66 ms / 0x08E2 / E0146 / 核验日期：2026-12-17）（D18-D011）
 7. 【深化·能力边界：边缘模型部署清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-D011）（ADC / 73 ms / 0x0975 / E0151 / 核验日期：2026-12-17）（D18-D011）
 8. 【深化·能力边界：边缘模型部署清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-D011）（SDIO / 80 ms / 0x074D / E0156 / 核验日期：2026-12-17）（D18-D011）
-9. 【深化·能力边界：边缘模型部署清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D011）（DSI / 87 ms / 0x093C / E0161 / 核验日期：2026-12-17）（D18-D011）
+9. 【深化·能力边界：边缘模型部署清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-D011）（DSI / 87 ms / 0x093C / E0161 / 核验日期：2026-12-17）（D18-D011）
 10. 【深化·能力边界：边缘模型部署清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-D011）（PDM / 94 ms / 0x019F / E0166 / 核验日期：2026-12-17）（D18-D011）
 
 ## 实战命令与代码（epns18）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D011） |
 | `python3 scripts/check_checklist.py --file tpl-model-deploy-limits.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D011） |
 
-采样 epns18 记录 张量量化 结果：芯片 ATmega328P 16 MHz | 覆盖率 71 %；掩码 0xC4D7 / 版本 v8.0.3。 提醒 epns18：本页「深化·能力边界：边缘模型部署清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D011 记录不符，以官方最新页面为准并登记差异。 按 D18-D011 epns18 口径，双轨报告 给出 频率 132 kHz | 深度 12 层 / 偏移 0x0415；种子 34419；并覆盖率 63 %；漏报率 7 %。
+采样 epns18 记录张量量化结果：芯片 ATmega328P 16 MHz | 覆盖率 71 %；掩码 0xC4D7 / 版本 v8.0.3。提醒 epns18：本页「深化·能力边界：边缘模型部署清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D011 记录不符，以官方最新页面为准并登记差异。按 D18-D011 epns18 口径，双轨报告给出频率 132 kHz | 深度 12 层 / 偏移 0x0415；种子 34419；并覆盖率 63 %；漏报率 7 %。
 
 ```markdown
 # 清单模板：深化·能力边界：边缘模型部署清单（D18-D011）
@@ -139,22 +137,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A038 / 96 MHz / 66 ms / 3.3 V / 74% / 120 KB / 48 kHz / 16 bit / R08-D18 / E0324 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A038 / 96 MHz / 66 ms / 3.3 V / 74% / 120 KB / 48 kHz / 16 bit / E0324 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（epns18）
 
-跟踪 epns18 在性能基线审查中记录 漏报率 8 % / 重试 7 次 | 温度 55 °C；另芯片 ATmega328P 16 MHz / 种子 41941，误差 14 % / 阈值 99 %。 在版本核验步骤中，采样 epns18 先固定 种子 59270，且线程 int8 / 偏移 0x0D3A / 频率分频 174，同时采样率 147 kHz 再登记 音频回环。 跟踪 epns18 围绕 帧缓冲对齐 与 显示点亮 核对：种子 39397，同时样本 124 帧；端口 /dev/ttyACM0，步长 3998 byte，且地址 0x4003A508。
+跟踪 epns18 在性能基线审查中记录漏报率 8 % / 重试 7 次 | 温度 55 °C；另芯片 ATmega328P 16 MHz / 种子 41941，误差 14 % / 阈值 99 %。在版本核验步骤中，采样 epns18 先固定种子 59270，且线程 int8 / 偏移 0x0D3A / 频率分频 174，同时采样率 147 kHz 再登记音频回环。跟踪 epns18 围绕帧缓冲对齐与显示点亮核对：种子 39397，同时样本 124 帧；端口 /dev/ttyACM0，步长 3998 byte，且地址 0x4003A508。
 
-复算 epns18 在资源释放路径审查中记录 电流 1105 mA；另偏移 0x0D2D，同时总线 SPI，同时深度 12 级，地址 0x20022738、校验 0xA20F。 以 D18-D011 epns18 为基线，音频回环 需满足 深度 4 层；另偏移 0x0802、并发 27 任务；另误报率 8 %，重试 9 次，同时依赖 21 项，且种子 8392。 复核 D18-D011 的条目时，epns18 与 重构计划 交叉验证 并发 8 通道、阈值 68 %，且缓冲 300 KB，队列 18 项；地址 0x60002A64 | 样本 331 帧；重试 1 次。
+复算 epns18 在资源释放路径审查中记录电流 1105 mA；另偏移 0x0D2D，同时总线 SPI，同时深度 12 级，地址 0x20022738、校验 0xA20F。以 D18-D011 epns18 为基线，音频回环需满足深度 4 层；另偏移 0x0802、并发 27 任务；另误报率 8 %，重试 9 次，同时依赖 21 项，且种子 8392。复核 D18-D011 的条目时，epns18 与重构计划交叉验证并发 8 通道、阈值 68 %，且缓冲 300 KB，队列 18 项；地址 0x60002A64 | 样本 331 帧；重试 1 次。
 
-针对「深化·能力边界：边缘模型部署清单」复核 依赖版本：审查 epns18 给出 缓冲 223 KB，芯片 RP2040 133 MHz；重试 8 轮，频率分频 131，且温度 20 °C。 登记 epns18 在配置默认值审查中记录 用例 50 条；温度 61 °C；地址 0x2001C1E8，同时电压 8.6 V，队列 11 项，步长 656 KB。
+针对「深化·能力边界：边缘模型部署清单」复核依赖版本：审查 epns18 给出缓冲 223 KB，芯片 RP2040 133 MHz；重试 8 轮，频率分频 131，且温度 20 °C。登记 epns18 在配置默认值审查中记录用例 50 条；温度 61 °C；地址 0x2001C1E8，同时电压 8.6 V，队列 11 项，步长 656 KB。
 
 - 主题「深化·能力边界：边缘模型部署清单」属于清单与模板库模块，记录号 D18-D011，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 7 条（D18-D011 / 样本 41 / 阈值 90% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「能力边界」角度复查基础主题「边缘模型部署清单」与证据链，样本 136 条（D18-D011 / 样本 58 / 阈值 97% / 核验日期：2026-12-17）。
@@ -164,8 +162,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（epns18）
 
-- R08 基础页：[r08-011-tpl-model-deploy.md](r08-011-tpl-model-deploy.md)
-- 同模块 R08 关联页（D18-N002）：[r08-002-tpl-refactor-pr.md](r08-002-tpl-refactor-pr.md)
+- 基础页：[r08-011-tpl-model-deploy.md](r08-011-tpl-model-deploy.md)
+- 同模块关联页（D18-N002）：[r08-002-tpl-refactor-pr.md](r08-002-tpl-refactor-pr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（epns18）
@@ -175,3 +173,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：摄像头调优清单——交接演练与验收证据](./r08-deepen-010-tpl-camera-tune.md) ｜ **返回目录**：[目录](./index.md)

@@ -1,13 +1,10 @@
 ---
 category: hardware
-description: MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP：面向 HW-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-03-075）。
-round: R08
+description: MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP：面向 HW-03 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
 - IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-03
 - 显示音频摄像头边缘AI
@@ -35,20 +32,20 @@ verified_at: '2026-12-17'
 
 # MAX98357A I2S D 类功放模块：RGB 并口与 MIPI DSI/LVDS/eDP（散热）
 
-> 实测导向（R08-HW-03-075）：MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP 采用 datasheet 口径，数值条件为 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类，禁止把计算值当实测。
+> 实测导向：MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP 采用 datasheet 口径，数值条件为 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类，禁止把计算值当实测。
 
-R08-HW-03-075 索引：hw-parallel-mipi-lvds；RGB 并口与 MIPI DSI/LVDS/eDP；散热；MAX98357A I2S D 类功放模块；PA_EN_REG；I2S_CTRL_REG；pa_enable；audio_board_init；PA_EN；PA_FAULT_IRQ；AUDIO_INIT_ERR；f8d23354ef2d；校验 ba6c43595e230cfbd8de9dd0；指纹 a1a58709863e2e7a00586d62。 0xba6c43595e230cfbd8de9dd0 0xa1a58709863e2e7a00586d62 0xf8d23354ef2d 0xba6c43595e23f8d233。
+ 索引：hw-parallel-mipi-lvds；RGB 并口与 MIPI DSI/LVDS/eDP；散热；MAX98357A I2S D 类功放模块；PA_EN_REG；I2S_CTRL_REG；pa_enable；audio_board_init；PA_EN；PA_FAULT_IRQ；AUDIO_INIT_ERR；f8d23354ef2d；校验 ba6c43595e230cfbd8de9dd0；指纹 a1a58709863e2e7a00586d62。0xba6c43595e230cfbd8de9dd0 0xa1a58709863e2e7a00586d62 0xf8d23354ef2d 0xba6c43595e23f8d233。
 
-## 知识点 1：MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP：散热适用条件（R08-HW-03-075）
+## 知识点 1：MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP：散热适用条件
 
-R08-HW-03-075 针对 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，检查 AUDIO_INIT_ERR 边界，记录 I2S_CTRL_REG 状态。记录 R08-HW-03-075 显示 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，对照 音频功放/Codec/MEMS 麦克 手册，避免 PA_FAULT 被掩盖。
+ 针对 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，检查 AUDIO_INIT_ERR 边界，记录 I2S_CTRL_REG 状态。记录显示 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，对照音频功放/Codec/MEMS 麦克手册，避免 PA_FAULT 被掩盖。
 
-- 记录号：R08-HW-03-075；对象：MAX98357A I2S D 类功放模块（HW-03 / 音频采集与回放）。
+- 记录号：；对象：MAX98357A I2S D 类功放模块（HW-03 / 音频采集与回放）。
 - 关键约束：I2S 48 kHz/16 bit/2 声道，SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL。
 - 目标模式：散热；主参考：音频功放/Codec/MEMS 麦克风硬件设计。
-- 核心判据：PA_EN 波形、PA_EN_REG 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% 同时成立（R08-HW-03-075）。
+- 核心判据：PA_EN 波形、PA_EN_REG 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% 同时成立。
 
-- R08-HW-03-075 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -58,104 +55,104 @@ R08-HW-03-075 针对 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/
 | F4 引脚/通道 | PA_EN；中断/事件 PA_FAULT_IRQ |
 | F5 异常与边界 | AUDIO_INIT_ERR；PA_FAULT |
 | F6 公式/判据 | BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1%=-60.0 dB；输出 3.06 W/4 Ω D 类，效率按 0.85 估算，电源电流 720 mA，峰值 1.24 A |
-| F7 工具链/平台 | 音频功放/Codec/MEMS 麦克风硬件设计；音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；记录号 R08-HW-03-075 |
+| F7 工具链/平台 | 音频功放/Codec/MEMS 麦克风硬件设计；音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；记录号 |
 | F8 资料与版本 | Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PA；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：验收与来源：MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP（R08-HW-03-075）
+## 知识点 2：验收与来源：MAX98357A I2S D 类功放模块的RGB 并口与 MIPI DSI/LVDS/eDP
 
-R08-HW-03-075 的 sign-off 清单：无未解释 PA_FAULT、无临时跳线。围绕 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，R08-HW-03-075，检查 PA_EN 波形与 PA_EN_REG，确认 PA_EN 无冲突。
+ 的 sign-off 清单：无未解释 PA_FAULT、无临时跳线。围绕 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，检查 PA_EN 波形与 PA_EN_REG，确认 PA_EN 无冲突。
 
-- R08-HW-03-075 交付前逐项勾选：
-- [ ] 确认 MAX98357A I2S D 类功放模块 型号/修订版、音频功放/Codec/MEMS 麦克风硬件设计 工具链版本（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）与记录号 R08-HW-03-075 已归档。
-- [ ] 核对 R08-HW-03-075 的 PA_EN 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 MAX98357A I2S D 类功放模块型号/修订版、音频功放/Codec/MEMS 麦克风硬件设计工具链版本（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）与记录号已归档。
+- [ ] 核对的 PA_EN 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 PA_EN_REG 与 I2S_CTRL_REG，确认 pa_enable 调用成功且无 AUDIO_INIT_ERR。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-03-075 的 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1%。
-- [ ] 完成 散热 边界测试：5.0 V 拉偏、满载/断电与异常注入、PA_FAULT 注入。
-- [ ] 保存 R08-HW-03-075 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1%。
+- [ ] 完成散热边界测试：5.0 V 拉偏、满载/断电与异常注入、PA_FAULT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-03-075 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-03-075）：Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记；寄存器、引脚、多媒体参数均为面向 MAX98357A I2S D 类功放模块 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记；寄存器、引脚、多媒体参数均为面向 MAX98357A I2S D 类功放模块的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：移植视角：RGB 并口与 MIPI DSI/LVDS/eDP的另一种实现（R08-HW-03-075）
+## 知识点 3：移植视角：RGB 并口与 MIPI DSI/LVDS/eDP的另一种实现
 
-在 R08-HW-03-075 中，MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，检查 PA_FAULT_IRQ 语义，对照 audio_board_init 能力。按 R08-HW-03-075 的复核，MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，按 I2S 48 kHz/16 bit/2 声道，SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω D 类，MCLK 12.288 MHz 判断选型，隔离 PA_EN 差异。
+在中，MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，检查 PA_FAULT_IRQ 语义，对照 audio_board_init 能力。按的复核，MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，按 I2S 48 kHz/16 bit/2 声道，SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω D 类，MCLK 12.288 MHz 判断选型，隔离 PA_EN 差异。
 
-- R08-HW-03-075 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-03-075） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 音频功放/Codec/MEMS 麦克风硬件设计 + pa_enable + PA_EN | 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核 验证 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% |
+| 本页方案 | 音频功放/Codec/MEMS 麦克风硬件设计 + pa_enable + PA_EN | 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核验证 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | PA_EN_REG、PA_FAULT_IRQ 与 audio_board_init 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-03-075 所引 Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 回归 pa_enable 与 AUDIO_INIT_ERR。
+- 所引 Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类回归 pa_enable 与 AUDIO_INIT_ERR。
 
-- 兼容提醒（R08-HW-03-075）：核对 PA_EN 复用、PA_EN_REG/I2S_CTRL_REG 位域与 PA_FAULT_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA_EN 复用、PA_EN_REG/I2S_CTRL_REG 位域与 PA_FAULT_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 4：RGB 并口与 MIPI DSI/LVDS/eDP实操：MAX98357A I2S D 类功放模块接线与初始化（R08-HW-03-075）
+## 知识点 4：RGB 并口与 MIPI DSI/LVDS/eDP实操：MAX98357A I2S D 类功放模块接线与初始化
 
-R08-HW-03-075 面向 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，确认 PA_EN 复用与共地，条件固定 I2S 48 kHz/16 bit/2 ch/92.8 dB。对 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，R08-HW-03-075，固定 I2S 48 kHz/16 bit/2 声道，SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω D 类，MCLK 12.288 MHz 参数，失败进 AUDIO_INIT_ERR 分支。
+ 面向 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，确认 PA_EN 复用与共地，条件固定 I2S 48 kHz/16 bit/2 ch/92.8 dB。对 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，固定 I2S 48 kHz/16 bit/2 声道，SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω D 类，MCLK 12.288 MHz 参数，失败进 AUDIO_INIT_ERR 分支。
 
-- 可复现步骤（R08-HW-03-075）：
-1. 确认 音频功放/Codec/MEMS 麦克风硬件设计 工具链（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）版本与目标型号，记录 R08-HW-03-075 的 HW-03 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认音频功放/Codec/MEMS 麦克风硬件设计工具链（音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 HW-03 基线与 2026-12-17 资料版本。
 2. 核对 PA_EN 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 PA_EN_REG、I2S_CTRL_REG，调用 pa_enable 并立即读回。
-4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 条件触发数据流/采集/推理测试，保存 PA_EN 波形或日志与 audio_board_init 输出，按 R08-HW-03-075 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1%。
-5. 注入 AUDIO_INIT_ERR 对应异常，确认 PA_FAULT_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-03-075）。
+4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类条件触发数据流/采集/推理测试，保存 PA_EN 波形或日志与 audio_board_init 输出，按记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1%。
+5. 注入 AUDIO_INIT_ERR 对应异常，确认 PA_FAULT_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-03-075，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R08-HW-03-075 | MAX98357A I2S D 类功放模块 | RGB 并口与 MIPI DSI/LVDS/eDP | I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 */
+/*  | MAX98357A I2S D 类功放模块 | RGB 并口与 MIPI DSI/LVDS/eDP | I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 */
 /* 平台：音频功放/Codec/MEMS 麦克风硬件设计；工具链：音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核；reg=PA_EN_REG reg2=I2S_CTRL_REG pin=PA_EN irq=PA_FAULT_IRQ */
 #include <stdio.h>
 #include <stdint.h>
 
-#define R08_VALUE 1536
-#define R08_TIMEOUT_MS 100
+#define VALUE 1536
+#define TIMEOUT_MS 100
 
 static int media_selftest(void) {
     /* 调用序列：pa_enable -> audio_board_init；错误：AUDIO_INIT_ERR / PA_FAULT */
-    uint32_t v = (uint32_t)R08_VALUE;
+    uint32_t v = (uint32_t)VALUE;
     if (v == 0u) {
         return -1; /* AUDIO_INIT_ERR */
     }
-    printf("R08-HW-03-075 value=%u timeout=%u pin=PA_EN\n", (unsigned)v, (unsigned)R08_TIMEOUT_MS);
+    printf(" value=%u timeout=%u pin=PA_EN\n", (unsigned)v, (unsigned)TIMEOUT_MS);
     return 0; /* 判据：48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% */
 }
 
 int main(void) {
     int rc = media_selftest();
     if (rc != 0) {
-        fprintf(stderr, "R08-HW-03-075 failed: AUDIO_INIT_ERR / PA_FAULT\n");
+        fprintf(stderr, " failed: AUDIO_INIT_ERR / PA_FAULT\n");
         return 1;
     }
     return 0;
 }
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-03-075，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-03-075 台架/跟踪检查：MAX98357A I2S D 类功放模块 / RGB 并口与 MIPI DSI/LVDS/eDP
+#  台架/跟踪检查：MAX98357A I2S D 类功放模块 / RGB 并口与 MIPI DSI/LVDS/eDP
 # 期望：I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类；PA_EN_REG 读回与写入一致，PA_EN 波形/电平正常
 # 若失败：先查 I2S_CTRL_REG 状态位、AUDIO_INIT_ERR 与 PA_FAULT，再记录 I2S 48 kHz/16 bit/2 声道，MCLK 12.288 MHz，BCLK 1.536 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1536 kbps，SNR 92.8 dB，THD 0.1%（-60.0 dB），输出 3.06 W/4 Ω D 类，效率按 0.85 估算，电源电流 720 mA，峰值 1.24 A
-echo "case=R08-HW-03-075 batch=HW-03 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool=音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核"
+echo "case= batch=HW-03 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool=音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核"
 ```
 
 
-> 案例 R08-HW-03-075：散热 验证中 MAX98357A I2S D 类功放模块 触发“AUDIO_INIT_ERR”；现场先量 5.0 V 与 PA_EN，再用 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核 观察 PA_FAULT_IRQ 与日志，读回 PA_EN_REG 发现配置位未生效，修正后恢复 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类。
+> 案例：散热验证中 MAX98357A I2S D 类功放模块触发“AUDIO_INIT_ERR”；现场先量 5.0 V 与 PA_EN，再用音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核观察 PA_FAULT_IRQ 与日志，读回 PA_EN_REG 发现配置位未生效，修正后恢复 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类。
 
-## 知识点 5：测量记录：RGB 并口与 MIPI DSI/LVDS/eDP在MAX98357A I2S D 类功放模块上的表现（R08-HW-03-075）
+## 知识点 5：测量记录：RGB 并口与 MIPI DSI/LVDS/eDP在MAX98357A I2S D 类功放模块上的表现
 
-就 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP 而言，R08-HW-03-075，做 30 min 稳定性，对照 2026-12-17 版本。对 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，R08-HW-03-075，复核 920 mA 峰值，复测 920 mA。
+就 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP 而言，做 30 min 稳定性，对照 2026-12-17 版本。对 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，复核 920 mA 峰值，复测 920 mA。
 
-- R08-HW-03-075 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-HW-03-075） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/16 bit/2 ch | BCLK 1.536 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，92.8 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -163,37 +160,37 @@ echo "case=R08-HW-03-075 batch=HW-03 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool
 | 功放/温升 | 3.06 W/4 Ω D 类 | 峰值电流 920 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | AUDIO_INIT_ERR | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-HW-03-075 的数值口径为 datasheet，在 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 条件下用 音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核 复核；超差时按故障树核对 PA_EN 与 I2S_CTRL_REG。
+- 的数值口径为 datasheet，在 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类条件下用音频分析仪 + 示波器 + 逻辑分析仪 + 数据手册复核复核；超差时按故障树核对 PA_EN 与 I2S_CTRL_REG。
 
-## 知识点 6：MAX98357A I2S D 类功放模块原理与RGB 并口与 MIPI DSI/LVDS/eDP机制（R08-HW-03-075）
+## 知识点 6：MAX98357A I2S D 类功放模块原理与RGB 并口与 MIPI DSI/LVDS/eDP机制
 
-就 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP 而言，R08-HW-03-075，检查共享资源竞争，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.1%、3.06 W 约束。遇到 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP 时，R08-HW-03-075，复核 I2S 48 kHz/16 bit/2 ch/92.8 dB 预算，读回 I2S_CTRL_REG 确认。
+就 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP 而言，检查共享资源竞争，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.1%、3.06 W 约束。遇到 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP 时，复核 I2S 48 kHz/16 bit/2 ch/92.8 dB 预算，读回 I2S_CTRL_REG 确认。
 
-- 平台事实（R08-HW-03-075）：音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。
-- 补充事实（R08-HW-03-075）：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
-- 对象与接口（R08-HW-03-075）：MAX98357A I2S D 类功放模块 须同时核对 PA_EN、PA_EN_REG 与 I2S_CTRL_REG 的读回条件。
-- 公式展开（R08-HW-03-075）：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1%=-60.0 dB；输出 3.06 W/4 Ω D 类，效率按 0.85 估算，电源电流 720 mA，峰值 1.24 A。
+- 平台事实：音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。
+- 补充事实：模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。
+- 对象与接口：MAX98357A I2S D 类功放模块须同时核对 PA_EN、PA_EN_REG 与 I2S_CTRL_REG 的读回条件。
+- 公式展开：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1%=-60.0 dB；输出 3.06 W/4 Ω D 类，效率按 0.85 估算，电源电流 720 mA，峰值 1.24 A。
 
-- R08-HW-03-075 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-03-075 的平台参数速查（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
+- 的平台参数速查（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-03-075） | 音频功放/Codec/MEMS 麦克风硬件设计 · 音频采集与回放 |
+| 平台参数速查 | 音频功放/Codec/MEMS 麦克风硬件设计 · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | I2S_CTRL_REG、CODEC_CFG_REG、PA_EN_REG、PDM_CTRL_REG |
 | 接口调用 | audio_board_init、i2s_config、pa_enable、pdm_start |
 | 引脚/通道 | I2S_BCLK、I2S_LRCK、I2S_DOUT、PA_EN |
 | 中断/事件 | I2S_IRQ、PDM_IRQ、PA_FAULT_IRQ |
 | 错误/边界 | AUDIO_INIT_ERR、CODEC_NO_ACK、PA_FAULT |
-| 平台事实 | 音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。；模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。 |
+| 平台事实 | 音频硬件需统一 MCLK/BCLK/LRCK 时钟域，Codec 与主控共地并分区铺地；D 类功放输出加磁珠/LC 滤波与 Zobel 网络可降低辐射与高频振铃。；模拟麦克风偏置需低噪声 LDO/RC 滤波，隔直电容与输入阻抗决定低频截止；扬声器与麦克风结构隔离可减少啸叫与振动耦合。|
 | 关键数值 | 接口与格式 I2S 48 kHz/16 bit/2 声道，D 类；时钟与码率 BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs；音质与功放 SNR 92.8 dB，THD 0.1%，输出 3.06 W/4 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 920 mA；具体资源以 MAX98357A I2S D 类功放模块 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 920 mA；具体资源以 MAX98357A I2S D 类功放模块数据手册为准 |
 
-- R08-HW-03-075 的核对基线（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
+- 的核对基线（音频功放/Codec/MEMS 麦克风硬件设计，2026-12-17 资料口径）：
 
-| 基线项（R08-HW-03-075） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | I2S 48 kHz/16 bit/2 声道，D 类 |
 | 时钟与码率 | BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs |
@@ -201,27 +198,31 @@ echo "case=R08-HW-03-075 batch=HW-03 topic=audio pin=PA_EN irq=PA_FAULT_IRQ tool
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 5 V ±5%、峰值 920 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±5% |
 
-## 知识点 7：排错路径：RGB 并口与 MIPI DSI/LVDS/eDP与I2S_CTRL_REG（R08-HW-03-075）
+## 知识点 7：排错路径：RGB 并口与 MIPI DSI/LVDS/eDP与I2S_CTRL_REG
 
-R08-HW-03-075 面向 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，记录恢复时间，先排 PA_EN 与供电。记录 R08-HW-03-075 显示 MAX98357A I2S D 类功放模块 的 RGB 并口与 MIPI DSI/LVDS/eDP，查 I2S_CTRL_REG 状态位，核对 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% 偏差。
+ 面向 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，记录恢复时间，先排 PA_EN 与供电。记录显示 MAX98357A I2S D 类功放模块的 RGB 并口与 MIPI DSI/LVDS/eDP，查 I2S_CTRL_REG 状态位，核对 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% 偏差。
 
-- R08-HW-03-075 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-03-075） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | PA_EN I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 PA_EN_REG，抓 BCLK/LRCK 与 PA_FAULT_IRQ | 按初始化顺序修复并回归 |
 | AUDIO_INIT_ERR | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 pa_enable 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | PA_FAULT | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.8 dB、THD 0.1% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-HW-03-075 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类 与 AUDIO_INIT_ERR / PA_FAULT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.8 dB、THD 0.1%、3.06 W/4 Ω D 类与 AUDIO_INIT_ERR / PA_FAULT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-03-075）：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 AUDIO_INIT_ERR 与 PA_FAULT；修复前后写回复盘表。
+- 边界清单：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 AUDIO_INIT_ERR 与 PA_FAULT；修复前后写回复盘表。
 
-## 交叉链接（R08-HW-03-075）
+## 交叉链接
 
-> 以下链接把 R08-HW-03-075 中的 MAX98357A I2S D 类功放模块 与 RGB 并口与 MIPI DSI/LVDS/eDP 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 MAX98357A I2S D 类功放模块与 RGB 并口与 MIPI DSI/LVDS/eDP 放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Linux ALSA WM8960 耳机/喇叭切换：低功耗采集与唤醒策略（接线）](/docs/software/r08-sw04-audio-driver-dsp/044-audio-05-14-sw-lowpower-capture-wake)（软件编程 · SW-04）
-- [深化：l3 Arduino 阶段：验收标准与自测方法（对照）：验收标准与自测清单（验收）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-110)（课程路线 · CR-01）
+- [l3 Arduino 阶段：验收标准与自测方法（对照）：验收标准与自测清单（验收）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-110)（课程路线 · CR-01）
 - [ESP32-P4 + MIPI CSI IMX219：内存带宽/LPDDR/PSRAM 预算（清单）](/docs/chips/r08-ch02-esp-media/032-camera-11-06-chip-memory-bandwidth)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[ES8388 立体声 Codec 模块：接口引脚与供电电平（高速）](./023-audio-08-01-hw-iface-pin-power.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ADAU1701 SigmaDSP 音频处理器：测试点与仪器探头接法（干扰）](./025-audio-17-15-hw-testpoint-instrument.md)

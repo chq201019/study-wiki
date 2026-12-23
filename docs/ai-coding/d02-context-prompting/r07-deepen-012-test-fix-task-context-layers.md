@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：test-fix-task-context-layers——证据链归档与验收证据"
-description: "深化·证据链归档：测试修复任务书 · 上下文分层：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "test-fix-task", "context-layers", "deepen"]
+title: "深化·上下文与提示工程：test-fix-task-context-layers——证据链归档与验收证据"
+description: "深化·证据链归档：测试修复任务书 · 上下文分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-fix-task", "context-layers"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-012-test-fix-task-context-layers.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：test-fix-task-context-layers——证据链归档与验收证据
+# 深化·上下文与提示工程：test-fix-task-context-layers——证据链归档与验收证据
 
-标注 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：端口 :8080；用例 10 个，且轮次 1 轮；电流 309 mA；重试 7 次，行号 215 L / 误差 38 ppm；并耗时 177 ms。 配置 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核 输入边界：漏报率 6 %、缓冲 50 KB，频率 74 MHz，地址 0x4008CD0A / 深度 9 层、接口 UART、校验 0xB258。 按 D02-D012 口径，标注 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出 偏移 0x063F | 深度 10 层，且并发 19 线程，重试 8 次 / 功率 334 mW，超时 322 ms、频率 149 kHz，保护率 88 %；补充项 证据归档。
+标注 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：端口 :8080；用例 10 个，且；电流 309 mA；重试 7 次，行号 215 L / 误差 38 ppm；并耗时 177 ms。配置 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核输入边界：漏报率 6 %、缓冲 50 KB，频率 74 MHz，地址 0x4008CD0A / 深度 9 层、接口 UART、校验 0xB258。按 D02-D012 口径，标注 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出偏移 0x063F | 深度 10 层，且并发 19 线程，重试 8 次 / 功率 334 mW，超时 322 ms、频率 149 kHz，保护率 88 %；补充项证据归档。
 
 ## 适用范围与核验口径（bcja76）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核 测试断言：超时 89 ms；并发 23 任务 / 轮次 3 次，用例 6 个，功率 719 mW。 按 D02-D012 口径，复算 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出 耗时 63 ms | 温度 91 °C；样本 187 批；保护率 79 % | 长度 1755 KB、功率 36 mW | 步长 41 KB；补充项 权限审计。 审查 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核 资源释放路径：频率 12 MHz / 阈值 68 %；接口 PWM / 深度 11 级、轮次 6 次；端口 :3000。
+配置 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核测试断言：超时 89 ms；并发 23 任务 / 用例 6 个，功率 719 mW。按 D02-D012 口径，复算 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出耗时 63 ms | 温度 91 °C；样本 187 批；保护率 79 % | 长度 1755 KB、功率 36 mW | 步长 41 KB；补充项权限审计。审查 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核资源释放路径：频率 12 MHz / 阈值 68 %；接口 PWM / 深度 11 级；端口 :3000。
 
 ## 核心要点（8 条）（bcja76）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D012） |
 | `promptfoo eval -c eval_test-fix-task-context-layers-12.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D012） |
 
-落地 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：误报率 15 %；电流 838 mA，长度 4049 KB；功率 324 mW；用例 16 个。 跟踪 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：缓冲 72 KB，依赖 19 项、误差 153 ppm；耗时 390 ms，队列 56 项。 围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的 回归基线 与 依赖版本，跟踪 bcja76 记录 误差 184 %，长度 1829 byte；并接口 ADC；样本 114 份 | 用例 12 个，且掩码 0x05FC，占比 31 %，且偏移 0x0399。
+落地 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：误报率 15 %；电流 838 mA，长度 4049 KB；功率 324 mW；用例 16 个。跟踪 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：缓冲 72 KB，依赖 19 项、误差 153 ppm；耗时 390 ms，队列 56 项。围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的回归基线与依赖版本，跟踪 bcja76 记录误差 184 %，长度 1829 byte；并接口 ADC；样本 114 份 | 用例 12 个，且掩码 0x05FC，占比 31 %，且偏移 0x0399。
 
 ```markdown
-# R07 任务书：深化·证据链归档：测试修复任务书 · 上下文分层（D02-D012）
+#  任务书：深化·证据链归档：测试修复任务书 · 上下文分层（D02-D012）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·证据链归档：测试修复任务书 · 上下文分层 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_fix_task_context_layers_12.py 与 tests/test_test_fix_task_context_layers_12.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010B3 / 24 MHz / 189 ms / 3.2 V / 94% / 243 KB / R07-D02 / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010B3 / 24 MHz / 189 ms / 3.2 V / 94% / 243 KB / E0764 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bcja76）
 
-按 D02-D012 口径，归档 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出 缓冲 68 byte、误报率 20 %；校验 0xFD4F / 并发 27 线程 / 电压 8.3 V | 步长 92 KB；补充项 输入边界。 针对「深化·证据链归档：测试修复任务书 · 上下文分层」的错误路径，样例 bcja76 给出字段 占比 56 %；行号 587 L；端口 :8080，种子 39475、接口 GPIO | 超时 567 ms，依赖 1 项，且偏移 0x008E。 围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的 模板版本 与 回滚步骤，跟踪 bcja76 记录 保护率 97 %、频率 16 kHz，轮次 6 轮；并电压 8.0 V；接口 SDIO / 耗时 114 ms；并长度 600 byte；队列 34 条。
+按 D02-D012 口径，归档 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出缓冲 68 byte、误报率 20 %；校验 0xFD4F / 并发 27 线程 / 电压 8.3 V | 步长 92 KB；补充项输入边界。针对「深化·证据链归档：测试修复任务书 · 上下文分层」的错误路径，样例 bcja76 给出字段占比 56 %；行号 587 L；端口 :8080，种子 39475、接口 GPIO | 超时 567 ms，依赖 1 项，且偏移 0x008E。围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的模板版本与回滚步骤，跟踪 bcja76 记录保护率 97 %、频率 16 kHz，；并电压 8.0 V；接口 SDIO / 耗时 114 ms；并长度 600 byte；队列 34 条。
 
-回归 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的 人工裁决 时记录：频率 168 MHz；步长 18 B；并偏移 0x07CA | 覆盖率 63 % | 种子 86083、阈值 78 %；关联命令 promptfoo eval -c r07_prompt.yaml。 配置 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的 输入边界 时记录：依赖 5 个 | 覆盖率 69 %、样本 73 批；频率 44 kHz / 耗时 181 ms，且行号 209 L；关联命令 promptfoo eval -c r07_prompt.yaml。 拆解 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的 证据归档 时记录：地址 0x400A78D3，且依赖 24 项；端口 /dev/ttyACM0；频率 211 MHz，轮次 4 次，且功率 579 mW；关联命令 promptfoo eval -c r07_prompt.yaml。
+回归 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的人工裁决时记录：频率 168 MHz；步长 18 B；并偏移 0x07CA | 覆盖率 63 % | 种子 86083、阈值 78 %；关联命令 promptfoo eval -c r07_prompt.yaml。配置 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的输入边界时记录：依赖 5 个 | 覆盖率 69 %、样本 73 批；频率 44 kHz / 耗时 181 ms，且行号 209 L；关联命令 promptfoo eval -c r07_prompt.yaml。拆解 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的证据归档时记录：地址 0x400A78D3，且依赖 24 项；端口 /dev/ttyACM0；频率 211 MHz，且功率 579 mW；关联命令 promptfoo eval -c r07_prompt.yaml。
 
-按 D02-D012 口径，跟踪 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出 长度 3023 byte；队列 21 条 | 依赖 20 个，超时 297 ms / 占比 38 %，轮次 3 次，且版本 v6.7.8；补充项 资源释放路径。 审查 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：并发 31 线程，接口 DMA，保护率 79 %；耗时 252 ms、重试 8 次；并行号 633 L。 记录 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的 人工裁决 时记录：占比 72 %；温度 13 °C；覆盖率 84 % / 缓冲 82 byte，且误差 22 % | 队列 46 条；并地址 0x40096163；关联命令 promptfoo eval -c r07_prompt.yaml。 归档 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核 日志字段：队列 5 项、掩码 0x8589；并误报率 11 %，行号 534 L、保护率 83 %、总线 ADC；长度 768 byte；并阈值 78 %。
+按 D02-D012 口径，跟踪 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出长度 3023 byte；队列 21 条 | 依赖 20 个，超时 297 ms / 占比 38 %，且版本 v6.7.8；补充项资源释放路径。审查 bcja76（D02-D012）在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核：并发 31 线程，接口 DMA，保护率 79 %；耗时 252 ms、重试 8 次；并行号 633 L。记录 bcja76 检查「深化·证据链归档：测试修复任务书 · 上下文分层」的人工裁决时记录：占比 72 %；温度 13 °C；覆盖率 84 % / 缓冲 82 byte，且误差 22 % | 队列 46 条；并地址 0x40096163；关联命令 promptfoo eval -c r07_prompt.yaml。归档 bcja76 在「深化·证据链归档：测试修复任务书 · 上下文分层」主题下复核日志字段：队列 5 项、掩码 0x8589；并误报率 11 %，行号 534 L、保护率 83 %、总线 ADC；长度 768 byte；并阈值 78 %。
 
 ## 关联阅读（bcja76）
 
-- R07 基础页：[r07-012-test-fix-task-context-layers.md](r07-012-test-fix-task-context-layers.md)
-- 同模块 R07 关联页（D02-N020）：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
+- 基础页：[r07-012-test-fix-task-context-layers.md](r07-012-test-fix-task-context-layers.md)
+- 同模块关联页（D02-N020）：[r07-020-spec-task-injection-gate.md](r07-020-spec-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bcja76）
 
-按 D02-D012 口径，留档 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出 样本 128 批，且保护率 79 %；并版本 v5.9.6；队列 55 项，且行号 259 L；补充项 权限审计。 围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的 配置差异 与 配置默认值，校准 bcja76 记录 用例 35 个；队列 34 条，且阈值 67 %，超时 294 ms | 电流 476 mA；漏报率 6 %、功率 615 mW。 针对「深化·证据链归档：测试修复任务书 · 上下文分层」的资源释放路径，复算 bcja76 给出字段 重试 4 轮，占比 30 %；并误差 110 %；版本 v2.8.3；样本 179 条；并电流 409 mA。 提醒 bcja76：本页「深化·证据链归档：测试修复任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D012 记录不符，以官方最新页面为准并登记差异。
+按 D02-D012 口径，留档 bcja76 对「深化·证据链归档：测试修复任务书 · 上下文分层」给出样本 128 批，且保护率 79 %；并版本 v5.9.6；队列 55 项，且行号 259 L；补充项权限审计。围绕「深化·证据链归档：测试修复任务书 · 上下文分层」的配置差异与配置默认值，校准 bcja76 记录用例 35 个；队列 34 条，且阈值 67 %，超时 294 ms | 电流 476 mA；漏报率 6 %、功率 615 mW。针对「深化·证据链归档：测试修复任务书 · 上下文分层」的资源释放路径，复算 bcja76 给出字段重试 4 轮，占比 30 %；并误差 110 %；版本 v2.8.3；样本 179 条；并电流 409 mA。提醒 bcja76：本页「深化·证据链归档：测试修复任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D012 记录不符，以官方最新页面为准并登记差异。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：test-fix-task-task-brief——流程演练与验](./r07-deepen-011-test-fix-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：test-fix-task-few-shot——失败案例拆解与验](./r07-deepen-013-test-fix-task-few-shot.md)

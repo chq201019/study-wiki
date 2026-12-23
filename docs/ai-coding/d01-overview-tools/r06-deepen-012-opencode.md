@@ -1,12 +1,10 @@
 ---
 title: "深化：opencode 的测试门禁、失败回退与许可核验"
-description: "opencode 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "opencode", "deepen"]
+description: "opencode 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "opencode"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-012-opencode.md"
 fact_card: true
 official_page: "https://opencode.ai/docs/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：opencode 的测试门禁、失败回退与许可核验
+# opencode 的测试门禁、失败回退与许可核验
 
-样例 wmqf60：校验 0xB63C；步长 60 KB；超时 334 ms；接口 CAN；偏移 0x5E61。 口径 wmqf60：样本 72 份，接口 PWM，电压 2.1 V，电流 542 mA；主题 opencode 的测试门禁、失败回退与许可核验。 基线 wmqf60：频率 404 kHz；校验 0xAFE2；掩码 0x711E；重试 2 次。
+样例 wmqf60：校验 0xB63C；步长 60 KB；超时 334 ms；接口 CAN；偏移 0x5E61。口径 wmqf60：样本 72 份，接口 PWM，电压 2.1 V，电流 542 mA；主题 opencode 的测试门禁、失败回退与许可核验。基线 wmqf60：频率 404 kHz；校验 0xAFE2；掩码 0x711E；重试 2 次。
 
 ## 适用范围与核验口径（muuvza）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 wmqf60：电压 2.2 V、掩码 0xBBFF、偏移 0x4C9E、接口 UART、频率 521 kHz、功率 596 mW。 样例 wmqf60：时钟 162 MHz，电压 2.5 V，阈值 88 %，电流 49 mA。 示例 wmqf60：频率 302 kHz；步长 35 KB；时钟 65 MHz；温度 36 °C；偏移 0x5E61。
+样例 wmqf60：电压 2.2 V、掩码 0xBBFF、偏移 0x4C9E、接口 UART、频率 521 kHz、功率 596 mW。样例 wmqf60：时钟 162 MHz，电压 2.5 V，阈值 88 %，电流 49 mA。示例 wmqf60：频率 302 kHz；步长 35 KB；时钟 65 MHz；温度 36 °C；偏移 0x5E61。
 
 ## 核心要点（8 条）（muuvza）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2C / 98 ms / 核验日期：2026-12-17）（D01-deepen-012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（I2C / 98 ms / 核验日期：2026-12-17）（D01-deepen-012）
 2. 非交互调用可用于 CI 与批量修复：`opencode run "运行 pytest -q 并修复失败用例" --model local/opencode`，需设置最大轮数与超时避免失控（I2C / 105 ms / 核验日期：2026-12-17）（D01-deepen-012）
 3. 配置文件位置为 opencode.json，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 112 ms / 核验日期：2026-12-17）（D01-deepen-012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 119 ms / 核验日期：2026-12-17）（D01-deepen-012）
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-012） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-012） |
 
-示例 wmqf60：接口 UART、步长 39 B、频率 285 kHz、样本 108 份、掩码 0x6130。 示例 wmqf60：功率 833 mW、阈值 88 %、样本 46 份、超时 254 ms、接口 DMA。 复核 wmqf60：步长 29 B、重试 8 次、温度 54 °C、掩码 0x127A、电流 49 mA。
+示例 wmqf60：接口 UART、步长 39 B、频率 285 kHz、样本 108 份、掩码 0x6130。示例 wmqf60：功率 833 mW、阈值 88 %、样本 46 份、超时 254 ms、接口 DMA。复核 wmqf60：步长 29 B、重试 8 次、温度 54 °C、掩码 0x127A、电流 49 mA。
 
 ```json
 {
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040DB / 48 MHz / 229 ms / 3.1 V / 77% / 283 KB / R06-D01 / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040DB / 48 MHz / 229 ms / 3.1 V / 77% / 283 KB / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（muuvza）
 
-记录 wmqf60：温度 56 °C、电压 3.4 V、超时 449 ms、步长 42 KB。 归档 wmqf60：总线 DMA、样本 95 份、超时 173 ms、掩码 0x127A、温度 39 °C。 配置 wmqf60：频率 275 kHz；功率 293 mW；阈值 55 %；重试 1 次；校验 0xB0FE；电压 1.9 V；命令 opencode --version。
+记录 wmqf60：温度 56 °C、电压 3.4 V、超时 449 ms、步长 42 KB。归档 wmqf60：总线 DMA、样本 95 份、超时 173 ms、掩码 0x127A、温度 39 °C。配置 wmqf60：频率 275 kHz；功率 293 mW；阈值 55 %；重试 1 次；校验 0xB0FE；电压 1.9 V；命令 opencode --version。
 
-归档 wmqf60：步长 63 B；超时 253 ms；时钟 192 MHz；接口 ADC；重试 7 次；偏移 0x2CAC。 样例 wmqf60：温度 35 °C；步长 20 KB；接口 I2C；时钟 109 MHz；掩码 0x6130；总线 ADC。 样例 wmqf60：步长 48 KB；超时 581 ms；掩码 0x711E；重试 2 次；偏移 0x5E61；时钟 177 MHz。
+归档 wmqf60：步长 63 B；超时 253 ms；时钟 192 MHz；接口 ADC；重试 7 次；偏移 0x2CAC。样例 wmqf60：温度 35 °C；步长 20 KB；接口 I2C；时钟 109 MHz；掩码 0x6130；总线 ADC。样例 wmqf60：步长 48 KB；超时 581 ms；掩码 0x711E；重试 2 次；偏移 0x5E61；时钟 177 MHz。
 
-口径 wmqf60：偏移 0xAF12；功率 407 mW；时钟 214 MHz；超时 105 ms。 复核 wmqf60：功率 523 mW，温度 49 °C，校验 0xD65D，掩码 0x127A，时钟 20 MHz，偏移 0x2CAC。 基线 wmqf60：温度 74 °C；功率 435 mW；阈值 65 %；步长 8 KB；超时 347 ms；电流 483 mA。 核对 wmqf60：电压 2.3 V；接口 GPIO；重试 5 轮；功率 570 mW；校验 0xB0FE。 口径 wmqf60：步长 61 KB；掩码 0xBBFF；样本 12 份；电流 22 mA；重试 2 次；电压 2.4 V。
+口径 wmqf60：偏移 0xAF12；功率 407 mW；时钟 214 MHz；超时 105 ms。复核 wmqf60：功率 523 mW，温度 49 °C，校验 0xD65D，掩码 0x127A，时钟 20 MHz，偏移 0x2CAC。基线 wmqf60：温度 74 °C；功率 435 mW；阈值 65 %；步长 8 KB；超时 347 ms；电流 483 mA。核对 wmqf60：电压 2.3 V；接口 GPIO；重试 5 轮；功率 570 mW；校验 0xB0FE。口径 wmqf60：步长 61 KB；掩码 0xBBFF；样本 12 份；电流 22 mA；重试 2 次；电压 2.4 V。
 
 ## 关联阅读（muuvza）
 
-- R06 基础页：[r06-012-opencode.md](r06-012-opencode.md)
-- 同模块 R06 关联页（D01-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
+- 基础页：[r06-012-opencode.md](r06-012-opencode.md)
+- 同模块关联页（D01-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vax47：样本 94 条，阈值 78%，超时 409 ms，校验 0x02E5，ADC 总线 217 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 vax47：样本 57 条，阈值 67%，超时 179 ms，校验 0x0E09，I2C 总线 51 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 vax47：样本 46 条，阈值 67%，超时 264 ms，校验 0x01D5，GPIO 总线 213 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 vax47：样本 91 条，阈值 68%，超时 165 ms，校验 0x0BA4，DMA 总线 225 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 vax47：样本 94 条，阈值 78%，超时 409 ms，校验 0x02E5，ADC 总线 217 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 vax47：样本 57 条，阈值 67%，超时 179 ms，校验 0x0E09，I2C 总线 51 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 vax47：样本 46 条，阈值 67%，超时 264 ms，校验 0x01D5，GPIO 总线 213 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 vax47：样本 91 条，阈值 68%，超时 165 ms，校验 0x0BA4，DMA 总线 225 MHz，主题 opencode 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（muuvza）
 
-验收 wmqf60：频率 208 kHz；阈值 74 %；电流 777 mA；超时 508 ms；步长 64 B。 跟踪 wmqf60：温度 73 °C；功率 373 mW；校验 0xD65D；接口 CAN；样本 77 份。 记录 wmqf60：接口 CAN，样本 81 条，频率 34 kHz，重试 8 次，超时 561 ms，功率 478 mW。 示例 wmqf60：时钟 99 MHz，样本 104 份，步长 36 KB，温度 23 °C，校验 0xB0FE，功率 880 mW。 提醒 wmqf60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「opencode 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 wmqf60：记录 D01-deepen-012 的主题为「opencode 的测试门禁、失败回退与许可核验」，命令 opencode --version 的退出码与原始输出需一并归档。
+验收 wmqf60：频率 208 kHz；阈值 74 %；电流 777 mA；超时 508 ms；步长 64 B。跟踪 wmqf60：温度 73 °C；功率 373 mW；校验 0xD65D；接口 CAN；样本 77 份。记录 wmqf60：接口 CAN，样本 81 条，频率 34 kHz，重试 8 次，超时 561 ms，功率 478 mW。示例 wmqf60：时钟 99 MHz，样本 104 份，步长 36 KB，温度 23 °C，校验 0xB0FE，功率 880 mW。提醒 wmqf60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「opencode 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 wmqf60：记录 D01-deepen-012 的主题为「opencode 的测试门禁、失败回退与许可核验」，命令 opencode --version 的退出码与原始输出需一并归档。
 
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Continue 的测试门禁、失败回退与许可核验](./r06-deepen-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Qwen Code 的测试门禁、失败回退与许可核验](./r06-deepen-013-qwen-code.md)

@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ATtiny412 · R03-006）"
-description: "其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 ATtiny412 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ATtiny412）"
+description: "其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置；适用 ATtiny412 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/外设/寄存器"
   - "series/avr-other"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "外设/寄存器"
 series: "avr-other"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATtiny412 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ATtiny412 · R03-006）
+# 其他 AVR 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（ATtiny412）
 
-> **适用型号/版本**：其他 AVR（代表：ATtiny412）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：其他 AVR（代表：ATtiny412）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,10 +42,10 @@ sources:
 3. **SPI 控制寄存器 CR1/CR2 设定｜控制与命令寄存器**：SPDR、SPCR；量产签核前复核 SPSR 的启停位、模式位与时钟使能；3.3V 从机接 5V AVR 时需电平转换或分压。
 4. **SPI 控制寄存器 CR1/CR2 设置｜状态与错误标志**：SPSR、SPDR；SPI 时钟超过从机上限或走线过长；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，以免中断风暴或丢事件。
 5. **SPI 控制寄存器 CR1/CR2 设置｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设置引脚复用与电气模式；SPI 主机需把 SS 设置为输出或软件控制 CS；ATmega4809 PD0–PD7（PWM/ADC） 与 ATmega4809 PE0–PE3（按键/中断） 的复用编号要在初始化前锁定。
-6. **SPI 控制寄存器 CR1/CR2 设置｜中断/DMA/过滤器设置**：SPCR、SPSR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；SPDR = 0x9F 与 SPI.begin() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 控制寄存器 CR1/CR2 设置｜中断/DMA/过滤器设置**：SPCR、SPSR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；SPDR = 0x9F 与 SPI.begin 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 控制寄存器 CR1/CR2 设定｜四类总线寄存器交叉查验**：同页还需查验 I2C：TWAMR；UART：USART0_CTRLA；CAN：CANGSTA；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 控制寄存器 CR1/CR2 设置｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPSR 与 SPCR 校验写入生效。
-9. **SPI 控制寄存器 CR1/CR2 设置｜寄存器读回与排错**：用调试器或 avr-objdump -d firmware.elf | grep -A15 __vector_1 读回关键寄存器；多从机 CS 未独立控制导致数据冲突 是「SPI 控制寄存器 CR1/CR2 设置」高发故障；对照 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 的复位值与勘误表排查。
+9. **SPI 控制寄存器 CR1/CR2 设置｜寄存器读回与排错**：用调试器或 avr-objdump -d firmware.elf | grep -A15 __vector_1 读回关键寄存器；多从机 CS 未独立控制导致数据冲突是「SPI 控制寄存器 CR1/CR2 设置」高发故障；对照 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 的复位值与勘误表排查。
 10. **SPI 控制寄存器 CR1/CR2 设置｜中断优先级与并发保护**：SPIF 未轮询/未读 SPSR 导致数据传输错位；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **SPI 控制寄存器 CR1/CR2 设定｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 SPDR 等目标寄存器逐项测试；切勿直接复制其他系列初始化代码。
 12. **SPI 控制寄存器 CR1/CR2 设定｜来源与边界说明**：核验日期 2026-12-16；根据 Microchip 8-bit AVR Errata 汇总（2026-12 核验） 与 Microchip ATmega48A/48PA/88A/88PA/168A/168PA/328/P Datasheet DS40002061；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
@@ -57,7 +55,7 @@ sources:
 | 寄存器/接口 | 用途/关键位域 | 本表焦点 | 配置顺序与易错边界 |
 | --- | --- | --- | --- |
 | SPDR | 控制/使能寄存器（SPI 控制寄存器 CR1/CR2 配置） | 每次传输后轮询 SPSR.SPIF 并读 SPDR | 先时钟/复位再配置；查 SPCR 与 SPI 时钟超过从机上限或走线过长 |
-| SPCR | 状态/错误标志（SPI 控制寄存器 CR1/CR2 配置） | 3.3V 从机接 5V AVR 时需电平转换或分压 | 先时钟/复位再配置；查 SPSR 与 多从机 CS 未独立控制导致数据冲突 |
+| SPCR | 状态/错误标志（SPI 控制寄存器 CR1/CR2 配置） | 3.3V 从机接 5V AVR 时需电平转换或分压 | 先时钟/复位再配置；查 SPSR 与多从机 CS 未独立控制导致数据冲突 |
 | SPSR | 数据/FIFO 寄存器（SPI 控制寄存器 CR1/CR2 配置） | SPI 主机需把 SS 配置为输出或软件控制 CS | 先时钟/复位再配置；查 SPDR 与 SPIF 未轮询/未读 SPSR 导致数据传输错位 |
 | SPDR | 时钟/引脚复用配置（SPI 控制寄存器 CR1/CR2 配置） | SPCR 设置 SPE/MSTR/CPOL/CPHA/SPR | 先时钟/复位再配置；查 SPCR 与 SS 引脚被配置为输入且被拉低导致主机模式失效（MODF） |
 | SPCR | 中断/DMA/过滤器（SPI 控制寄存器 CR1/CR2 配置） | 每次传输后轮询 SPSR.SPIF 并读 SPDR | 先时钟/复位再配置；查 SPSR 与 CPOL/CPHA 与从机不一致导致读回 0x00/0xFF |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · 
  * 主题: SPI 控制寄存器 CR1/CR2 配置 | 适用: ATtiny412 | megaAVR SPI0 示例（ATmega4809 等） */
 #include <avr/io.h>
 void r03_spi0_xfer(void) {
@@ -81,68 +79,68 @@ void r03_spi0_xfer(void) {
 
 ## 使用与核验建议
 
-围绕 其他 AVR 的「SPI 控制寄存器 CR1/CR2 设定」，先在实板或仿真中测试 SPSR，再对照 SPCR 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕其他 AVR 的「SPI 控制寄存器 CR1/CR2 设定」，先在实板或仿真中测试 SPSR，再对照 SPCR 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 时钟超过从机上限或走线过长。
 - 多从机 CS 未独立控制导致数据冲突。
 - SPIF 未轮询/未读 SPSR 导致数据传输错位。
-- 复现边界：R03-006 的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 avr-gcc 14.2 + avr-libc 2.2.0 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：avr-gcc 14.2 + avr-libc 2.2.0；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「SPI 控制寄存器 CR1/CR2 设置」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ATtiny412）：围绕「SPI 控制寄存器 CR1/CR2 设定」在 SPSR 上搭建最小复验，记录 `avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c` 的输出，并比对 `SPCR` 的读回值。
-- 任务 B：以 SPCR 作交叉查验，对照 `SPSR` 与 `RESET/XTAL1/XTAL2/ICSP` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 SPCR 作交叉查验，对照 `SPSR` 与 `RESET/XTAL1/XTAL2/ICSP` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「多从机 CS 未独立控制导致数据冲突」边界场景，按本页定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATtiny412｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ATtiny412｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | 其他 AVR | ATtiny412
+#  复核命令单 | 其他 AVR | ATtiny412
 # 主题: SPI 控制寄存器 CR1/CR2 配置 | 总线: SPI | 焦点: SPSR
 avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i
 avrdude -c serialupdi -P /dev/ttyUSB0 -p m4809 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RESET/XTAL1/XTAL2/ICSP；ATmega1284P：PB7 SCK / PB5 MOSI / PB6 MISO / PB4 SS（SPI） | SPSR / SPCR 复用与电平核对 | R03-006-P897 |
-| 寄存器与标志 | SPDR / SPSR | 示例地址 0x21；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | R03-006-R053 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T567 |
-| 错误注入与恢复 | SPI 时钟超过从机上限或走线过长 | 轮询超时 27 ms；清标志后重试并记录波形 | R03-006-E175 |
-| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | ATtiny412；保留日志/抓包/寄存器读回 | R03-006-C093 |
+| 本页引脚组合 | RESET/XTAL1/XTAL2/ICSP；ATmega1284P：PB7 SCK / PB5 MOSI / PB6 MISO / PB4 SS（SPI） | SPSR / SPCR 复用与电平核对 | |
+| 寄存器与标志 | SPDR / SPSR | 示例地址 0x21；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 时钟超过从机上限或走线过长 | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | ATtiny412；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：RESET/XTAL1/XTAL2/ICSP → SPDR → SPI 时钟超过从机上限或走线过长 → `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-avr-other-spi-7048；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x62 0x91 0xD2 0xBB` | SPI 命令/回读字节比对 | R03-006-V200 |
-| V2 | `0x9F 0xD9 0xED 0x58 0x40` | SPI 命令/回读字节比对 | R03-006-V773 |
-| V3 | `0x9F 0x7D 0xEF 0xA1 0xA7` | SPI 命令/回读字节比对 | R03-006-V569 |
-| V4 | `0x9F 0xBD 0xF6 0xB3 0xF0` | SPI 命令/回读字节比对 | R03-006-V939 |
-| V5 | `0x9F 0x55 0x0C 0x46 0x8B` | SPI 命令/回读字节比对 | R03-006-V932 |
-| V6 | `0x9F 0xDF 0x53 0x90 0x2E` | SPI 命令/回读字节比对 | R03-006-V218 |
-| V7 | `0x9F 0x0A 0xD6 0x27 0x97` | SPI 命令/回读字节比对 | R03-006-V707 |
-| V8 | `0x9F 0xD3 0xDA 0x58 0xA6` | SPI 命令/回读字节比对 | R03-006-V832 |
+| V1 | `0x9F 0x62 0x91 0xD2 0xBB` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xD9 0xED 0x58 0x40` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x7D 0xEF 0xA1 0xA7` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xBD 0xF6 0xB3 0xF0` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x55 0x0C 0x46 0x8B` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xDF 0x53 0x90 0x2E` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x0A 0xD6 0x27 0x97` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xD3 0xDA 0x58 0xA6` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x21; SPEED=100000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=27
-echo 'R03-006 spi avr-other 371838'
+echo ' spi avr-other 371838'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-006 spi avr-other 371838'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-avr-other-periph-007.md)
-- [上一轮同类速查表 R02](./r02-avr-other-periph-006.md)
+- [相关速查表：（同系列同表型）](./r03-avr-other-periph-007.md)
+- [上一轮同类速查表](./r02-avr-other-periph-006.md)
+
+---
+
+**上一篇**：[其他 AVR 外设/寄存器速查表：I2C 从机地址过滤与双地址配置（ATmega128A · R](./r03-avr-other-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（ATme](./r03-avr-other-periph-007.md)

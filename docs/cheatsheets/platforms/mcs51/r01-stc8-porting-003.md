@@ -1,15 +1,13 @@
 ---
-title: "STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设（STC8A8K64S4A12 · R01-003）"
-description: "STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设（STC8A8K64S4A12）"
+description: "STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设；适用 STC8A8K64S4A12 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8A8K64S4A12 / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设（STC8A8K64S4A12 · R01-003）
+# STC8 移植/验证速查表：从 STC8 迁到 STM32F1：UART/I2C/SPI 外设（STC8A8K64S4A12）
 
-> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8A8K64S4A12）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,7 +34,7 @@ sources:
 ## 12 个核心要点
 
 1. **错误码与诊断**：源（STC8）STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；目标（STM32F1）STM32F1 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target；迁移动作/验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
-2. **GPIO 与外设 API** — STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STM32F1 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；从 STC8 迁到 STM32F1 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+2. **GPIO 与外设 API** — STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STM32F1 侧：STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；从 STC8 迁到 STM32F1 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 3. **量产与恢复路径**：源（STC8）源平台：STC8；目标（STM32F1）目标平台：STM32F1；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
 4. **启动配置与下载** — STC8 侧：STC8 启动/调试：P3.2/P3.3 ISP / USB UCAP、UART ISP / 硬件 USB；STM32F1 侧：STM32F1 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK；从 STC8 迁到 STM32F1 时执行并验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 5. **低功耗与唤醒**：源（STC8）STC8：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻，按 SDK 低功耗模式配置；目标（STM32F1）STM32F1：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍，按 SDK 低功耗模式配置；迁移动作/验收：列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间。
@@ -53,7 +51,7 @@ sources:
 | 迁移项 | 源平台：STC8 | 目标平台：STM32F1 | 迁移动作/验收 |
 | --- | --- | --- | --- |
 | 错误码与诊断 | STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | STM32F1 示例：Error: Flash Download failed - Target DLL has been cancelled / Cannot access target | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
-| GPIO 与外设 API | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin() | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
+| GPIO 与外设 API | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码 |
 | 量产与恢复路径 | 源平台：STC8 | 目标平台：STM32F1 | 锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具 |
 | 启动配置与下载 | STC8 启动/调试：P3.2/P3.3 ISP / USB UCAP、UART ISP / 硬件 USB | STM32F1 启动/调试：BOOT0（10k 下拉）+ NRST、PA13 SWDIO / PA14 SWCLK | 迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式 |
 | 低功耗与唤醒 | STC8：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻，按 SDK 低功耗模式配置 | STM32F1：2.0–3.6V；GPIO 多数 5V 容忍（FT），模拟引脚非 5V 容忍，按 SDK 低功耗模式配置 | 列出 Sleep/Stop/Standby 或 LPM/dormant/System OFF 的时钟域、内存保持与唤醒源差异；实测 µA 电流与唤醒时间 |
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc8-porting-005](./r01-stc8-porting-005.md)
+
+---
+
+**上一篇**：[STC8 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC8G1K08A](./r01-stc8-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC8H4K64T](./r01-stc8-porting-004.md)

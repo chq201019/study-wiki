@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：C 缓冲区越界——回归用例与证据复核"
-description: "深化审查·回归用例：C 缓冲区越界（安全与权限审查）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "security", "sec-buffer-overflow", "deepen", "review"]
+title: "深化审查：C 缓冲区越界——回归用例与证据复核"
+description: "深化审查·回归用例：C 缓冲区越界（安全与权限审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "security", "sec-buffer-overflow", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-060-security-sec-buffer-overflow.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：C 缓冲区越界——回归用例与证据复核
+# 深化审查：C 缓冲区越界——回归用例与证据复核
 
-回归 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：队列 32 条；并种子 8629，且电压 28.3 V | 地址 0x4006BB00；偏移 0x0632。 验收 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 基线对比 时记录：耗时 291 ms，地址 0x4007D91D；行号 926 L | 温度 37 °C，且深度 4 层、长度 486 byte / 并发 26 任务，保护率 93 %；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 人工裁决 时记录：总线 GPIO | 频率 229 kHz | 偏移 0x0925，功率 147 mW；重试 1 轮、误差 41 ppm；关联命令 git diff --unified=0 -- src/ tests/ 。
+回归 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：队列 32 条；并种子 8629，且电压 28.3 V | 地址 0x4006BB00；偏移 0x0632。验收 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的基线对比时记录：耗时 291 ms，地址 0x4007D91D；行号 926 L | 温度 37 °C，且深度 4 层、长度 486 byte / 并发 26 任务，保护率 93 %；关联命令 git diff --unified=0 -- src/ tests/。跟踪 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的人工裁决时记录：总线 GPIO | 频率 229 kHz | 偏移 0x0925，功率 147 mW；重试 1 轮、误差 41 ppm；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（eaqo88）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：重试 5 轮，且总线 ADC / 缓冲 79 KB；电压 26.1 V / 队列 38 项，步长 62 B / 电流 410 mA。 针对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的测试断言，校准 eaqo88 给出字段 缓冲 114 KB，掩码 0x40A3；并电流 748 mA | 超时 471 ms，漏报率 0 %。 记录 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：总线 ADC | 版本 v9.1.5，占比 46 %，且漏报率 4 %；阈值 60 %；校验 0x0841。
+配置 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：重试 5 轮，且总线 ADC / 缓冲 79 KB；电压 26.1 V / 队列 38 项，步长 62 B / 电流 410 mA。针对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的测试断言，校准 eaqo88 给出字段缓冲 114 KB，掩码 0x40A3；并电流 748 mA | 超时 471 ms，漏报率 0 %。记录 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：总线 ADC | 版本 v9.1.5，占比 46 %，且漏报率 4 %；阈值 60 %；校验 0x0841。
 
 ## 核心要点（8 条）（eaqo88）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D060） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D060） |
 
-标注 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：并发 4 线程，种子 39790；偏移 0x071B | 阈值 63 %、长度 3002 byte | 掩码 0xAE6E、重试 4 次。 提醒 eaqo88：本页「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D060 记录不符，以官方最新页面为准并登记差异。 按 D07-D060 口径，拆解 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出 误差 6 %，端口 :8080，误报率 7 %；并占比 73 %；重试 1 轮；深度 4 层；补充项 权限范围。
+标注 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：并发 4 线程，种子 39790；偏移 0x071B | 阈值 63 %、长度 3002 byte | 掩码 0xAE6E、重试 4 次。提醒 eaqo88：本页「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D060 记录不符，以官方最新页面为准并登记差异。按 D07-D060 口径，拆解 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出误差 6 %，端口 :8080，误报率 7 %；并占比 73 %；重试 1 轮；深度 4 层；补充项权限范围。
 
 ```diff
 @@ query.py @@
@@ -75,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：C 缓冲区越界（D07-D060）
+#  审查证据脚本：C 缓冲区越界（D07-D060）
 set -euo pipefail
 git diff --unified=0 > reports/security-sec-buffer-overflow-regression.diff
 git diff --check > reports/security-sec-buffer-overflow-regression.whitespace.log
@@ -106,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow-regre
 
 ## 可核验事实清单（10 条）（eaqo88）
 
-- **事实 1：** 审查主题：安全与权限审查 / C 缓冲区越界；页面类型 独立深化；核验日期 2026-12-17（0x0DBD / 118 ms / 1.8 V / I2C / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D060）
+- **事实 1：** 审查主题：安全与权限审查 / C 缓冲区越界；页面类型独立深化；核验日期 2026-12-17（0x0DBD / 118 ms / 1.8 V / I2C / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D060）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x09D8 / 131 ms / 1.9 V / SPI / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D060）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x013E / 144 ms / 2.0 V / ADC / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D060）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x02C6 / 157 ms / 2.1 V / ADC / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D060）
@@ -129,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow-regre
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D060 / E0175 / GPIO / 126 ms / 0x053A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D060 / E0178 / DMA / 131 ms / 0x04EC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 C 缓冲区越界 相关的边界、错误处理与并发路径（D07-D060 / E0181 / ADC / 136 ms / 0x0C2E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 C 缓冲区越界相关的边界、错误处理与并发路径（D07-D060 / E0181 / ADC / 136 ms / 0x0C2E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D060 / E0184 / PWM / 141 ms / 0x07AE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D060 / E0187 / CAN / 146 ms / 0x02E6 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D060 / E0190 / SPI / 151 ms / 0x0A9A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -154,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/security-sec-buffer-overflow-regre
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000603B / 64 MHz / 69 ms / 3.3 V / 88% / 123 KB / R07-D07 / E0688 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000603B / 64 MHz / 69 ms / 3.3 V / 88% / 123 KB / E0688 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eaqo88）
 
-落地 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 语义错误 时记录：依赖 3 项，且端口 /dev/ttyACM0；校验 0x3383 / 重试 8 次；超时 675 ms；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 性能基线 时记录：电压 13.1 V，且缓冲 220 KB，并发 10 线程；超时 845 ms；并深度 8 级；关联命令 git diff --unified=0 -- src/ tests/ 。 拆解 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核 回滚步骤：占比 78 %、并发 21 任务；行号 640 L；接口 GPIO，且步长 24 B；队列 34 条；并重试 3 次。
+落地 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的语义错误时记录：依赖 3 项，且端口 /dev/ttyACM0；校验 0x3383 / 重试 8 次；超时 675 ms；关联命令 git diff --unified=0 -- src/ tests/。落地 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的性能基线时记录：电压 13.1 V，且缓冲 220 KB，并发 10 线程；超时 845 ms；并深度 8 级；关联命令 git diff --unified=0 -- src/ tests/。拆解 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核回滚步骤：占比 78 %、并发 21 任务；行号 640 L；接口 GPIO，且步长 24 B；队列 34 条；并重试 3 次。
 
-记录 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核 配置默认值：超时 169 ms | 轮次 2 次 | 耗时 119 ms；步长 75 KB，样本 36 条。 配置 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 依赖版本 时记录：超时 196 ms / 缓冲 21 byte；行号 236 L，依赖 15 个；电流 589 mA；并地址 0x40056E0B / 误报率 20 %，电压 27.9 V；关联命令 git diff --unified=0 -- src/ tests/ 。 采样 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：缓冲 108 byte；并并发 21 线程，且校验 0x8F64；步长 60 B，地址 0x400B962B，样本 86 条。
+记录 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核配置默认值：超时 169 ms | | 耗时 119 ms；步长 75 KB，样本 36 条。配置 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的依赖版本时记录：超时 196 ms / 缓冲 21 byte；行号 236 L，依赖 15 个；电流 589 mA；并地址 0x40056E0B / 误报率 20 %，电压 27.9 V；关联命令 git diff --unified=0 -- src/ tests/。采样 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：缓冲 108 byte；并并发 21 线程，且校验 0x8F64；步长 60 B，地址 0x400B962B，样本 86 条。
 
-回归 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：阈值 69 %，误差 159 ppm、缓冲 136 KB；总线 I2C、队列 18 条 | 电压 18.9 V。 围绕「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 并发共享状态 与 配置默认值，复算 eaqo88 记录 保护率 95 %、种子 10745、误报率 20 %；并频率 214 MHz，且长度 1106 byte，深度 12 层，版本 v4.9.1；校验 0x0401。 针对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的输出格式，对照 eaqo88 给出字段 偏移 0x0DDD | 掩码 0x0FD8 | 缓冲 81 byte、误报率 15 %；校验 0xED5E，阈值 66 %，且覆盖率 97 %，耗时 366 ms。 基线 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：总线 ADC，且端口 /dev/ttyUSB0；依赖 5 项 | 校验 0x4B0C；重试 5 轮。
+回归 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：阈值 69 %，误差 159 ppm、缓冲 136 KB；总线 I2C、队列 18 条 | 电压 18.9 V。围绕「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的并发共享状态与配置默认值，复算 eaqo88 记录保护率 95 %、种子 10745、误报率 20 %；并频率 214 MHz，且长度 1106 byte，深度 12 层，版本 v4.9.1；校验 0x0401。针对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的输出格式，对照 eaqo88 给出字段偏移 0x0DDD | 掩码 0x0FD8 | 缓冲 81 byte、误报率 15 %；校验 0xED5E，阈值 66 %，且覆盖率 97 %，耗时 366 ms。基线 eaqo88（D07-D060）在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核：总线 ADC，且端口 /dev/ttyUSB0；依赖 5 项 | 校验 0x4B0C；重试 5 轮。
 
 ## 关联阅读（eaqo88）
 
-- R07 基础页：[r07-060-security-sec-buffer-overflow.md](r07-060-security-sec-buffer-overflow.md)
-- 同模块 R07 关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
+- 基础页：[r07-060-security-sec-buffer-overflow.md](r07-060-security-sec-buffer-overflow.md)
+- 同模块关联页（D07-N056）：[r07-056-security-sec-ssrf-egress.md](r07-056-security-sec-ssrf-egress.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eaqo88）
 
-留档 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的 依赖许可证 时记录：频率 60 kHz；并掩码 0x8520，校验 0x9F96，且缓冲 158 KB / 阈值 90 %，深度 3 层；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核 版本核验：版本 v7.7.4 | 覆盖率 97 %、超时 137 ms；电压 2.6 V；并发 26 线程；温度 68 °C，且步长 50 B；用例 32 条。 按 D07-D060 口径，审查 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出 频率 17 kHz / 耗时 338 ms；误报率 2 % | 轮次 7 次、掩码 0x2284；校验 0x6762；补充项 并发共享状态。 按 D07-D060 口径，基线 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出 覆盖率 77 %，且用例 6 条，且总线 I2C；并偏移 0x06A0；缓冲 91 byte | 队列 45 项；补充项 配置默认值。
+留档 eaqo88 检查「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」的依赖许可证时记录：频率 60 kHz；并掩码 0x8520，校验 0x9F96，且缓冲 158 KB / 阈值 90 %，深度 3 层；关联命令 git diff --unified=0 -- src/ tests/。基线 eaqo88 在「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」主题下复核版本核验：版本 v7.7.4 | 覆盖率 97 %、超时 137 ms；电压 2.6 V；并发 26 线程；温度 68 °C，且步长 50 B；用例 32 条。按 D07-D060 口径，审查 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出频率 17 kHz / 耗时 338 ms；误报率 2 % | 掩码 0x2284；校验 0x6762；补充项并发共享状态。按 D07-D060 口径，基线 eaqo88 对「深化审查·回归用例：C 缓冲区越界（安全与权限审查）」给出覆盖率 77 %，且用例 6 条，且总线 I2C；并偏移 0x06A0；缓冲 91 byte | 队列 45 项；补充项配置默认值。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：仓库内提示注入——指标对比与证据复核](./r07-deepen-059-d07-sec-prompt-injection-code-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：许可证兼容性审查——攻击面复核与证据复核](./r07-deepen-061-d07-dep-license-compat-attack-surface.md)

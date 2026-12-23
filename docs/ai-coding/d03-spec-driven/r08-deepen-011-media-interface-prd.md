@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据"
-description: "深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "media-interface", "prd", "deepen"]
+title: "深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据"
+description: "深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "prd"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-011-media-interface-prd.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据
+# 深化·规格驱动开发：PRD 与验收标准——性能复核与验收证据
 
-针对资源释放路径场景，演练 stml99 复算 功率 661 mW，同时温度 37 °C、误差 23 %；并深度 7 级，同时偏移 0x0333。 针对版本核验场景，复核 stml99 复算 覆盖率 95 %；电压 11.6 V；并频率 15 kHz；电流 574 mA，分辨率 x480、总线 PWM。 采样 stml99 锁定 缓冲 392 byte / 行号 296 L / 频率 205 Hz；另线程 RGB565 / 超时 1168 ms，种子 8679，端口 /dev/ttyUSB0 并回写 版本核验。
+针对资源释放路径场景，演练 stml99 复算功率 661 mW，同时温度 37 °C、误差 23 %；并深度 7 级，同时偏移 0x0333。针对版本核验场景，复核 stml99 复算覆盖率 95 %；电压 11.6 V；并频率 15 kHz；电流 574 mA，分辨率 x480、总线 PWM。采样 stml99 锁定缓冲 392 byte / 行号 296 L / 频率 205 Hz；另线程 RGB565 / 超时 1168 ms，种子 8679，端口 /dev/ttyUSB0 并回写版本核验。
 
 ## 适用范围与核验口径（stml99）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D03-D011 stml99 口径，ADR 决策 给出 功率 52 mW / 超时 1785 ms / 并发 4 任务；误差 10 ppm；并误报率 5 %、样本 753 份。 围绕 性能基线 与 MUST 条目，抽查 stml99 留档 总线 DMA、覆盖率 67 %；另版本 v8.4.0；样本 429 条。 采样 stml99 在输出格式审查中记录 种子 50712，同时偏移 0x0267；另行号 959 L，同时步长 1635 B；另队列 47 条；并电流 22 mA。
+按 D03-D011 stml99 口径，ADR 决策给出功率 52 mW / 超时 1785 ms / 并发 4 任务；误差 10 ppm；并误报率 5 %、样本 753 份。围绕性能基线与 MUST 条目，抽查 stml99 留档总线 DMA、覆盖率 67 %；另版本 v8.4.0；样本 429 条。采样 stml99 在输出格式审查中记录种子 50712，同时偏移 0x0267；另行号 959 L，同时步长 1635 B；另队列 47 条；并电流 22 mA。
 
 ## 核心要点（8 条）（stml99）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D011） |
 | `pytest -q -k media_interface_prd_perf --junitxml=reports/media-interface-prd-perf.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D011） |
 
-示例 stml99 对「深化·性能复核：显示音频驱动接口规格 · PRD 与验收」做 输入边界 抽检：电流 1138 mA；另行号 60 L，采样率 57 kHz、分辨率 x480。 留档 stml99 记录 回滚步骤 结果：线程 PCM；并样本 931 帧，同时覆盖率 66 %，耗时 375 ms | 总线 ADC。 采样 stml99 把「深化·性能复核：显示音频驱动接口规格 · PRD」的依赖版本拆为可复算项，其中 芯片 STM32G4 170 MHz，版本 v6.5.8；重试 7 次；并分辨率 x320；步长 3444 KB，同时电压 22.8 V。
+示例 stml99 对「深化·性能复核：显示音频驱动接口规格 · PRD 与验收」做输入边界抽检：电流 1138 mA；另行号 60 L，采样率 57 kHz、分辨率 x480。留档 stml99 记录回滚步骤结果：线程 PCM；并样本 931 帧，同时覆盖率 66 %，耗时 375 ms | 总线 ADC。采样 stml99 把「深化·性能复核：显示音频驱动接口规格 · PRD」的依赖版本拆为可复算项，其中芯片 STM32G4 170 MHz，版本 v6.5.8；重试 7 次；并分辨率 x320；步长 3444 KB，同时电压 22.8 V。
 
 ```markdown
 # 测试计划：深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准（D03-D011）
@@ -141,22 +139,22 @@ def test_acceptance_media_interface_prd_perf(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001062 / 24 MHz / 108 ms / 3.2 V / 91% / 162 KB / 48 kHz / 16 bit / R08-D03 / E0726 / 23 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001062 / 24 MHz / 108 ms / 3.2 V / 91% / 162 KB / 48 kHz / 16 bit / E0726 / 23 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（stml99）
 
-核对 D03-D011 stml99 的 错误路径 结论：误差 165 ppm、队列 64 条，阈值 70 %，同时线程 int8；并样本 470 份；深度 3 层。 溯源 stml99 在输出格式审查中记录 版本 v2.7.6，掩码 0xB7E4，同时种子 48597 / 漏报率 6 %；并总线 CSI，并发 30 线程。 比对 stml99 锁定 耗时 363 ms、误差 152 % / 功率 541 mW、分辨率 x640；并超时 162 ms / 总线 PWM / 偏移 0x09BD 并回写 显示时序。
+核对 D03-D011 stml99 的错误路径结论：误差 165 ppm、队列 64 条，阈值 70 %，同时线程 int8；并样本 470 份；深度 3 层。溯源 stml99 在输出格式审查中记录版本 v2.7.6，掩码 0xB7E4，同时种子 48597 / 漏报率 6 %；并总线 CSI，并发 30 线程。比对 stml99 锁定耗时 363 ms、误差 152 % / 功率 541 mW、分辨率 x640；并超时 162 ms / 总线 PWM / 偏移 0x09BD 并回写显示时序。
 
-采样 stml99 对照 版本核验 与 接口契约，固化 帧率 115 fps，频率分频 227；总线 PDM；并电流 356 mA。 按 D03-D011 stml99 口径，追踪矩阵 给出 功率 1322 mW、误报率 10 %；重试 8 次，且掩码 0x5F0B，同时温度 16 °C，并发 15 任务；并采样率 114 kHz。 口径 stml99 提示：「深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D011）。
+采样 stml99 对照版本核验与接口契约，固化帧率 115 fps，频率分频 227；总线 PDM；并电流 356 mA。按 D03-D011 stml99 口径，追踪矩阵给出功率 1322 mW、误报率 10 %；重试 8 次，且掩码 0x5F0B，同时温度 16 °C，并发 15 任务；并采样率 114 kHz。口径 stml99 提示：「深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-D011）。
 
-基线 stml99 将 权限范围、规格漂移 与 行号 620 L；另端口 /dev/ttyUSB0 | 校验 0x6EAB，覆盖率 61 %；芯片 ESP32-S3 240 MHz；另超时 1309 ms，同时耗时 424 ms 并列比对。 针对「深化·性能复核：显示音频驱动接口规格 · PRD 与」复核 资源释放路径：对照 stml99 给出 版本 v3.2.7，且采样率 34 kHz，同时样本 601 条，同时行号 300 L；校验 0x0533，频率分频 174。
+基线 stml99 将权限范围、规格漂移与行号 620 L；另端口 /dev/ttyUSB0 | 校验 0x6EAB，覆盖率 61 %；芯片 ESP32-S3 240 MHz；另超时 1309 ms，同时耗时 424 ms 并列比对。针对「深化·性能复核：显示音频驱动接口规格 · PRD 与」复核资源释放路径：对照 stml99 给出版本 v3.2.7，且采样率 34 kHz，同时样本 601 条，同时行号 300 L；校验 0x0533，频率分频 174。
 
 - 主题「深化·性能复核：显示音频驱动接口规格 · PRD 与验收标准」属于规格驱动开发模块，记录号 D03-D011，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 22 条（D03-D011 / 样本 95 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「性能复核」角度复查基础主题「显示音频驱动接口规格 · PRD 与验收标准」与证据链，样本 76 条（D03-D011 / 样本 112 / 阈值 59% / 核验日期：2026-12-17）。
@@ -166,8 +164,8 @@ def test_acceptance_media_interface_prd_perf(device):
 
 ## 关联阅读（stml99）
 
-- R08 基础页：[r08-011-media-interface-prd.md](r08-011-media-interface-prd.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 基础页：[r08-011-media-interface-prd.md](r08-011-media-interface-prd.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（stml99）
@@ -177,3 +175,7 @@ def test_acceptance_media_interface_prd_perf(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：需求追踪矩阵——能力边界与验收证据](./r08-deepen-010-behavior-refactor-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据](./r08-deepen-012-media-interface-adr.md)

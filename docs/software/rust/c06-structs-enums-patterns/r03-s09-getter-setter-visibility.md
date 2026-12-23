@@ -1,17 +1,13 @@
 ---
-title: "C06 结构体、枚举与模式匹配 r03-s09：字段可见性与 getter/setter 设计"
-description: "C06 结构体、枚举与模式匹配 r03-s09：字段可见性与 getter/setter 设计：字段可见性与 getter/setter 设计（R03 第 2 层，通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C06 结构体、枚举与模式匹配字段可见性与 getter/setter 设计"
+description: "C06 结构体、枚举与模式匹配 r03-s09：字段可见性与 getter/setter 设计：字段可见性与 getter/setter 设计（通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r03"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r03"
   - "chapter/c06"
   - "main-section"
   - "topic/struct-enum"
 category: "Rust 教程"
-round: "R03"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -23,7 +19,7 @@ sources:
   - "Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C06 结构体、枚举与模式匹配 r03-s09：字段可见性与 getter/setter 设计
+# C06 结构体、枚举与模式匹配字段可见性与 getter/setter 设计
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C06 结构体、枚举与模式匹配｜类型：主章节｜节号：r03-s09
 
@@ -40,31 +36,31 @@ verified_at: "2026-12-16"
 
 「字段可见性与 getter/setter 设计」的价值在于把方法接收者、带数据枚举、match 穷尽性、guards 与 @ 绑定、命令解析与状态机项目的规则固定成一套可复述、可验证的步骤。在C06 结构体、枚举与模式匹配的练习序列中，「字段可见性与 getter/setter 设计」承担把知识点连接成工具链的任务。「字段可见性与 getter/setter 设计」讨论的是方法接收者、带数据枚举、match 穷尽性、guards 与 @ 绑定、命令解析与状态机项目中容易被忽略的细节，读完后应能独立复现示例并解释诊断。把「字段可见性与 getter/setter 设计」放进工程时，先写清输入范围与失败条件，再决定哪些交给类型系统、哪些留给测试。学习「字段可见性与 getter/setter 设计」时不要一次改动多个因素，固定工具链版本并只调整一个变量，最容易看清因果关系。
 
-### 核心矛盾：字段可见性与 getter/setter 设计 要平衡什么
+### 核心矛盾：字段可见性与 getter/setter 设计要平衡什么
 
-### 要点 1：字段可见性与 getter/setter 设计 的相邻概念
+### 要点 1：字段可见性与 getter/setter 设计的相邻概念
 
-「字段可见性与 getter/setter 设计」在「字段可见性与 getter/setter 设计 的相邻概念」上有一个明确边界，越过边界时要么编译失败，要么必须显式改写设计。「字段可见性与 getter/setter 设计」依赖的核心规则可以概括为：元组结构体与单元结构体在零运行时开销下区分单位与状态，newtype 可防止引脚号、通道号与毫秒数互相混用。把「字段可见性与 getter/setter 设计」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「字段可见性与 getter/setter 设计」的讲解重点是规则与边界，不要在生产代码中直接复制演示用常量。
+「字段可见性与 getter/setter 设计」在「字段可见性与 getter/setter 设计的相邻概念」上有一个明确边界，越过边界时要么编译失败，要么必须显式改写设计。「字段可见性与 getter/setter 设计」依赖的核心规则可以概括为：元组结构体与单元结构体在零运行时开销下区分单位与状态，newtype 可防止引脚号、通道号与毫秒数互相混用。把「字段可见性与 getter/setter 设计」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「字段可见性与 getter/setter 设计」的讲解重点是规则与边界，不要在生产代码中直接复制演示用常量。
 
-### 要点 2：字段可见性与 getter/setter 设计 的工具链支撑
+### 要点 2：字段可见性与 getter/setter 设计的工具链支撑
 
-把「字段可见性与 getter/setter 设计 的工具链支撑」应用到「字段可见性与 getter/setter 设计」的最小例子中，先记录正常输入，再加入空值与错误分支。在实际编码「字段可见性与 getter/setter 设计」时，务必核对：枚举判别值可通过 std::mem::discriminant 比较，matches感叹号 宏适合把模式判断压缩成布尔表达式。在「字段可见性与 getter/setter 设计」的验收里，除了看输出值，还要检查错误分支是否返回了可识别的错误信息。在「字段可见性与 getter/setter 设计」的练习记录里，至少写下一条失败输入与对应的编译器或运行结果。
+把「字段可见性与 getter/setter 设计的工具链支撑」应用到「字段可见性与 getter/setter 设计」的最小例子中，先记录正常输入，再加入空值与错误分支。在实际编码「字段可见性与 getter/setter 设计」时，务必核对：枚举判别值可通过 std::mem::discriminant 比较，matches感叹号宏适合把模式判断压缩成布尔表达式。在「字段可见性与 getter/setter 设计」的验收里，除了看输出值，还要检查错误分支是否返回了可识别的错误信息。在「字段可见性与 getter/setter 设计」的练习记录里，至少写下一条失败输入与对应的编译器或运行结果。
 
-### 要点 3：字段可见性与 getter/setter 设计 的最小示例
+### 要点 3：字段可见性与 getter/setter 设计的最小示例
 
-「字段可见性与 getter/setter 设计 的最小示例」决定了「字段可见性与 getter/setter 设计」在项目里能否安全复用，也决定了测试需要覆盖哪些路径。「字段可见性与 getter/setter 设计」之所以这样工作，底层原因在于：字段访问不会自动克隆数据，结构体发生部分移动后只能继续使用尚未移出的字段，不能整体传递或重新赋值。「字段可见性与 getter/setter 设计」的结论应能在另一台安装相同工具链的机器上复现，命令与版本都要写进笔记。围绕「字段可见性与 getter/setter 设计」做代码走查时，可以用本页示例作为基线，逐行核对类型与边界条件。
+「字段可见性与 getter/setter 设计的最小示例」决定了「字段可见性与 getter/setter 设计」在项目里能否安全复用，也决定了测试需要覆盖哪些路径。「字段可见性与 getter/setter 设计」之所以这样工作，底层原因在于：字段访问不会自动克隆数据，结构体发生部分移动后只能继续使用尚未移出的字段，不能整体传递或重新赋值。「字段可见性与 getter/setter 设计」的结论应能在另一台安装相同工具链的机器上复现，命令与版本都要写进笔记。围绕「字段可见性与 getter/setter 设计」做代码走查时，可以用本页示例作为基线，逐行核对类型与边界条件。
 
-### 要点 4：字段可见性与 getter/setter 设计 的输入前提
+### 要点 4：字段可见性与 getter/setter 设计的输入前提
 
-讲清「字段可见性与 getter/setter 设计」的「字段可见性与 getter/setter 设计 的输入前提」，通常需要同时给出一个正确例子和一个反例。学习「字段可见性与 getter/setter 设计」之前，先吃透这条规则：let else 要求不匹配分支必须发散，常用 return、break 或 panic，适合把嵌套 if let 改成线性校验。如果「字段可见性与 getter/setter 设计」用于嵌入式或并发场景，请另外标注目标平台与内存序假设。「字段可见性与 getter/setter 设计」落地到C06 结构体、枚举与模式匹配项目时，把关键假设写成注释或测试名，后续维护者能直接看见。
+讲清「字段可见性与 getter/setter 设计」的「字段可见性与 getter/setter 设计的输入前提」，通常需要同时给出一个正确例子和一个反例。学习「字段可见性与 getter/setter 设计」之前，先吃透这条规则：let else 要求不匹配分支必须发散，常用 return、break 或 panic，适合把嵌套 if let 改成线性校验。如果「字段可见性与 getter/setter 设计」用于嵌入式或并发场景，请另外标注目标平台与内存序假设。「字段可见性与 getter/setter 设计」落地到C06 结构体、枚举与模式匹配项目时，把关键假设写成注释或测试名，后续维护者能直接看见。
 
-### 要点 5：字段可见性与 getter/setter 设计 的工程落点
+### 要点 5：字段可见性与 getter/setter 设计的工程落点
 
-「字段可见性与 getter/setter 设计 的工程落点」不是孤立的术语，它把「字段可见性与 getter/setter 设计」与本章的主题方法接收者、带数据枚举、match 穷尽性、guards 与 @ 绑定、命令解析与状态机项目连接在一起。把「字段可见性与 getter/setter 设计」用于项目之前，应确认自己理解：带数据的枚举配合 match 适合表达命令、协议事件与状态机的合法状态集合，使非法状态难以在类型层面构造。围绕「字段可见性与 getter/setter 设计」做性能评估前，先固定编译器配置与输入规模，避免把噪声当成优化收益。若把「字段可见性与 getter/setter 设计」交给同伴复核，附上最小复现与预期输出比只贴结论更有帮助。
+「字段可见性与 getter/setter 设计的工程落点」不是孤立的术语，它把「字段可见性与 getter/setter 设计」与本章的主题方法接收者、带数据枚举、match 穷尽性、guards 与 @ 绑定、命令解析与状态机项目连接在一起。把「字段可见性与 getter/setter 设计」用于项目之前，应确认自己理解：带数据的枚举配合 match 适合表达命令、协议事件与状态机的合法状态集合，使非法状态难以在类型层面构造。围绕「字段可见性与 getter/setter 设计」做性能评估前，先固定编译器配置与输入规模，避免把噪声当成优化收益。若把「字段可见性与 getter/setter 设计」交给同伴复核，附上最小复现与预期输出比只贴结论更有帮助。
 
-### 要点 6：字段可见性与 getter/setter 设计 的诊断线索
+### 要点 6：字段可见性与 getter/setter 设计的诊断线索
 
-把「字段可见性与 getter/setter 设计」的「字段可见性与 getter/setter 设计 的诊断线索」写成检查清单，团队成员评审时可以直接逐项勾选。「字段可见性与 getter/setter 设计」的正确用法建立在这条事实上：为枚举实现 From 转换与 Display 输出能保持匹配分支集中，新增变体时遗漏处理会在编译期暴露。把「字段可见性与 getter/setter 设计」写成示例后，再补一条反例并解释失败原因，理解会更牢固。「字段可见性与 getter/setter 设计」的示例经过整理后可以直接放进实验报告，但请同时记录工具链版本。
+把「字段可见性与 getter/setter 设计」的「字段可见性与 getter/setter 设计的诊断线索」写成检查清单，团队成员评审时可以直接逐项勾选。「字段可见性与 getter/setter 设计」的正确用法建立在这条事实上：为枚举实现 From 转换与 Display 输出能保持匹配分支集中，新增变体时遗漏处理会在编译期暴露。把「字段可见性与 getter/setter 设计」写成示例后，再补一条反例并解释失败原因，理解会更牢固。「字段可见性与 getter/setter 设计」的示例经过整理后可以直接放进实验报告，但请同时记录工具链版本。
 
 ## 二、可复现示例
 
@@ -140,11 +136,11 @@ cargo test --all-targets
 
 1. 在「字段可见性与 getter/setter 设计」的验收清单里加入这一项：结构体已部分移动后仍尝试整体使用或使用字段更新语法，触发借用检查错误
 
-2. 「字段可见性与 getter/setter 设计」里常见的问题是：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义 排查时先写最小复现并核对第一条诊断。
+2. 「字段可见性与 getter/setter 设计」里常见的问题是：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义排查时先写最小复现并核对第一条诊断。
 
-3. 与「字段可见性与 getter/setter 设计」相关的易错点是：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性 修复后补一条测试，避免相近写法再次触发。
+3. 与「字段可见性与 getter/setter 设计」相关的易错点是：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性修复后补一条测试，避免相近写法再次触发。
 
-4. 评审「字段可见性与 getter/setter 设计」代码时要留意：在 &self 方法里直接修改字段却没有把接收者改成 &mut self，或在只读方法里误用可变借用 不要只改表面报错，要同时检查类型与所有权约束。
+4. 评审「字段可见性与 getter/setter 设计」代码时要留意：在 &self 方法里直接修改字段却没有把接收者改成 &mut self，或在只读方法里误用可变借用不要只改表面报错，要同时检查类型与所有权约束。
 
 > 调试提示：遇到与「字段可见性与 getter/setter 设计」相关的报错时，先保留完整错误编号与触发行号，执行 `cargo check` 或对应工具命令验证最小复现，再修改代码并补一条回归测试。
 
@@ -168,7 +164,7 @@ cargo test --all-targets
 
 参考答案：该说法不完整，掌握「字段可见性与 getter/setter 设计」需要同时理解编译期规则、运行期行为与工具链版本，结构体更新语法用剩余字段填充新实例，但部分移动或实现 Drop 的类型不能使用整结构体更新。记录「字段可见性与 getter/setter 设计」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（编程与调试）：字段可见性与 getter/setter 设计 的落地任务
+### 练习 4（编程与调试）：字段可见性与 getter/setter 设计的落地任务
 
 总线场景任务：用「字段可见性与 getter/setter 设计」的思路实现一个主机侧总线事务模型，包含地址、数据缓冲与错误注入，并用断言验证事务顺序与错误分支。
 
@@ -189,7 +185,7 @@ cargo test --all-targets
 
 ## 六、小结与下一节
 
-### 继续深入：字段可见性与 getter/setter 设计 的延伸问题
+### 继续深入：字段可见性与 getter/setter 设计的延伸问题
 
 想把「字段可见性与 getter/setter 设计」学得更扎实，可以继续追问它在更大项目中的边界、性能与错误处理方式。把「字段可见性与 getter/setter 设计」的结论与下一节主题联系起来，能够形成更完整的知识网络。
 
@@ -200,3 +196,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「字段可见性与 getter/setter 设计」参考 The Rust Programming Language（doc.rust-lang.org/book）：Using Structs to Structure Related Data（ch05-00-structs.html（核验日期 2026-12-16））、The Rust Programming Language（doc.rust-lang.org/book）：Enums and Pattern Matching（ch06-00-enums.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html（核验日期 2026-12-16））。「字段可见性与 getter/setter 设计」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C06 结构体、枚举与模式匹配构造器与字段校验失败返回 Result](./r03-s08-constructor-validation.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C06 结构体、枚举与模式匹配结构体持有借用字段的接口预览](./r03-s10-struct-lifetime-preview.md)

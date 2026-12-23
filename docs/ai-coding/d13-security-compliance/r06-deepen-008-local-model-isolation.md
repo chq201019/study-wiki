@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：本地模型隔离——R06 失败案例、复现验证与清单"
-description: "本地模型隔离：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "local", "deepen"]
+title: "深化：安全与合规：本地模型隔离—— 失败案例、复现验证与清单"
+description: "本地模型隔离：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "local"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-008-local-model-isolation.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：本地模型隔离——R06 失败案例、复现验证与清单
+# 安全与合规：本地模型隔离—— 失败案例、复现验证与清单
 
-配置 rgzp94：总线 UART，步长 63 B，超时 265 ms，频率 446 kHz，校验 0xB013。 核对 rgzp94：偏移 0xE726；重试 3 次；功率 118 mW；超时 588 ms；校验 0xB013；接口 DMA；主题 本地模型隔离。 对照 rgzp94：总线 PWM，接口 UART，频率 198 kHz，电流 152 mA，功率 449 mW。
+配置 rgzp94：总线 UART，步长 63 B，超时 265 ms，频率 446 kHz，校验 0xB013。核对 rgzp94：偏移 0xE726；重试 3 次；功率 118 mW；超时 588 ms；校验 0xB013；接口 DMA；主题本地模型隔离。对照 rgzp94：总线 PWM，接口 UART，频率 198 kHz，电流 152 mA，功率 449 mW。
 
 ## 适用范围与核验口径（oqimvk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 rgzp94：超时 323 ms，偏移 0x45EE，重试 2 次，温度 78 °C，阈值 77 %。 对照 rgzp94：接口 DMA；温度 50 °C；超时 572 ms；功率 188 mW；总线 UART。 基线 rgzp94：电流 497 mA，频率 16 kHz，校验 0x3467，总线 ADC。
+口径 rgzp94：超时 323 ms，偏移 0x45EE，重试 2 次，温度 78 °C，阈值 77 %。对照 rgzp94：接口 DMA；温度 50 °C；超时 572 ms；功率 188 mW；总线 UART。基线 rgzp94：电流 497 mA，频率 16 kHz，校验 0x3467，总线 ADC。
 
 ## 核心要点（8 条）（oqimvk）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-008） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-008） |
 
-归档 rgzp94：电压 2.3 V，样本 56 组，步长 31 B，掩码 0xA456，超时 232 ms，功率 568 mW。 样例 rgzp94：重试 3 轮；接口 UART；时钟 51 MHz；电压 3.0 V。 配置 rgzp94：频率 747 kHz；校验 0x25A2；总线 GPIO；电流 518 mA；接口 ADC。
+归档 rgzp94：电压 2.3 V，样本 56 组，步长 31 B，掩码 0xA456，超时 232 ms，功率 568 mW。样例 rgzp94：重试 3 轮；接口 UART；时钟 51 MHz；电压 3.0 V。配置 rgzp94：频率 747 kHz；校验 0x25A2；总线 GPIO；电流 518 mA；接口 ADC。
 
 ```bash
 # 主题：本地模型隔离（D13-deepen-008）
@@ -144,27 +142,31 @@ assert redact("password=secret7") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010A1 / 24 MHz / 171 ms / 3.2 V / 68% / 225 KB / R06-D13 / E0563 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010A1 / 24 MHz / 171 ms / 3.2 V / 68% / 225 KB / E0563 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oqimvk）
 
-对照 rgzp94：总线 I2C；超时 299 ms；阈值 74 %；步长 35 B。 对照 rgzp94：电流 722 mA；频率 678 kHz；电压 2.5 V；阈值 59 %；功率 602 mW。 基线 rgzp94：样本 113 条、时钟 37 MHz、阈值 83 %、功率 402 mW、偏移 0x7A3A、步长 45 KB；命令 gitleaks detect --source .。
+对照 rgzp94：总线 I2C；超时 299 ms；阈值 74 %；步长 35 B。对照 rgzp94：电流 722 mA；频率 678 kHz；电压 2.5 V；阈值 59 %；功率 602 mW。基线 rgzp94：样本 113 条、时钟 37 MHz、阈值 83 %、功率 402 mW、偏移 0x7A3A、步长 45 KB；命令 gitleaks detect --source .。
 
-对照 rgzp94：校验 0x9DCC、样本 96 份、电压 3.4 V、时钟 56 MHz。 配置 rgzp94：温度 43 °C；重试 8 次；校验 0x3467；频率 511 kHz；功率 83 mW。 复核 rgzp94：校验 0x9DCC、阈值 85 %、电流 81 mA、超时 334 ms。
+对照 rgzp94：校验 0x9DCC、样本 96 份、电压 3.4 V、时钟 56 MHz。配置 rgzp94：温度 43 °C；重试 8 次；校验 0x3467；频率 511 kHz；功率 83 mW。复核 rgzp94：校验 0x9DCC、阈值 85 %、电流 81 mA、超时 334 ms。
 
-归档 rgzp94：总线 PWM，重试 3 次，温度 63 °C，掩码 0xA456。 示例 rgzp94：总线 ADC；时钟 61 MHz；频率 523 kHz；样本 87 份；接口 UART。 复核 rgzp94：掩码 0x8B30、校验 0x25A2、电流 712 mA、样本 38 组、功率 99 mW、电压 1.9 V。 样例 rgzp94：样本 61 组、重试 6 轮、时钟 183 MHz、功率 886 mW、接口 CAN。 复核 rgzp94：阈值 68 %；接口 SPI；掩码 0xA13B；重试 4 轮。
+归档 rgzp94：总线 PWM，重试 3 次，温度 63 °C，掩码 0xA456。示例 rgzp94：总线 ADC；时钟 61 MHz；频率 523 kHz；样本 87 份；接口 UART。复核 rgzp94：掩码 0x8B30、校验 0x25A2、电流 712 mA、样本 38 组、功率 99 mW、电压 1.9 V。样例 rgzp94：样本 61 组、重试 6 轮、时钟 183 MHz、功率 886 mW、接口 CAN。复核 rgzp94：阈值 68 %；接口 SPI；掩码 0xA13B；重试 4 轮。
 
 ## 关联阅读（oqimvk）
 
-- R06 基础页：[r06-008-local-model-isolation.md](r06-008-local-model-isolation.md)
-- 同模块 R06 关联页（D13-new-006）：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
+- 基础页：[r06-008-local-model-isolation.md](r06-008-local-model-isolation.md)
+- 同模块关联页（D13-new-006）：[r06-006-sbom-supply-chain.md](r06-006-sbom-supply-chain.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oqimvk）
 
-示例 rgzp94：重试 8 轮；超时 556 ms；掩码 0xA13B；偏移 0xD290；频率 213 kHz；功率 441 mW。 基线 rgzp94：时钟 33 MHz；校验 0x25A2；接口 PWM；电流 506 mA；超时 43 ms。 口径 rgzp94：功率 610 mW，时钟 47 MHz，重试 1 次，掩码 0xA456，接口 DMA。 记录 rgzp94：时钟 238 MHz；重试 2 次；样本 105 条；总线 DMA；超时 282 ms。 提醒 rgzp94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地模型隔离」记录不符以官方最新页面为准。 核对 rgzp94：记录 D13-deepen-008 的主题为「本地模型隔离」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+示例 rgzp94：重试 8 轮；超时 556 ms；掩码 0xA13B；偏移 0xD290；频率 213 kHz；功率 441 mW。基线 rgzp94：时钟 33 MHz；校验 0x25A2；接口 PWM；电流 506 mA；超时 43 ms。口径 rgzp94：功率 610 mW，时钟 47 MHz，重试 1 次，掩码 0xA456，接口 DMA。记录 rgzp94：时钟 238 MHz；重试 2 次；样本 105 条；总线 DMA；超时 282 ms。提醒 rgzp94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「本地模型隔离」记录不符以官方最新页面为准。核对 rgzp94：记录 D13-deepen-008 的主题为「本地模型隔离」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：审计日志留存—— 失败案例、复现验证与清单](./r06-deepen-007-audit-log-retention.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：云服务 DPA 与留存条款—— 失败案例、复现验证与清单](./r06-deepen-009-cloud-dpa.md)

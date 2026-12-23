@@ -1,15 +1,13 @@
 ---
-title: "经典 8051 API 对照速查表：端口定义/输出（AT89S52 · R01-002）"
-description: "经典 8051 API 对照速查表：端口定义/输出；适用 AT89S52 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "经典 8051 API 对照速查表：端口定义/输出（AT89S52）"
+description: "经典 8051 API 对照速查表：端口定义/输出；适用 AT89S52 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "经典 8051 / AT89S52 / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92"
@@ -20,9 +18,9 @@ sources:
   - "经典 8051 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# 经典 8051 API 对照速查表：端口定义/输出（AT89S52 · R01-002）
+# 经典 8051 API 对照速查表：端口定义/输出（AT89S52）
 
-> **适用型号/版本**：经典 8051（代表型号：AT89S52）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：经典 8051（代表型号：AT89S52）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -39,7 +37,7 @@ sources:
 2. **PWM 输出** — Keil C51 写法：Keil (STC8): PWMCFG/PWMCR/PWMCKS/PWMxT1/PWMxT2/PWMxCR 配置；STC15 PCA CCAPM/CCAPnH；SDCC 写法：SDCC: 同 SFR；软件 PWM 用定时器+GPIO；迁移边界：STC8H 增强 PWM 多通道/死区；STC15 PCA；经典无硬件 PWM 需软件模拟；频率/占空比计算；注意初始化顺序/时钟与错误返回。
 3. **定时器中断 ISR**：Keil C51 → Keil: void t0_isr(void) interrupt 1 { TH0=..; TL0=..; }；SDCC → SDCC: void t0_isr(void) __interrupt(1)；关键差异：中断号/向量：T0=1、T1=3、T2=5；需重装初值（模式 0/1）；ISR 简短；STC15/8 更多定时器中断号查头文件；封装时保留统一错误码与超时。
 4. **ADC 读取**：Keil C51：`Keil (STC8): ADC_CONTR = ...; while(!(ADC_CONTR & 0x20)); result = (ADC_RES<<4)|(ADC_RESL);`；SDCC：`SDCC: 同 SFR 名（使用 STC8 头文件）；STC15 用 P1ASF/ADC_CONTR/10-bit`；差异/注意：STC15 10-bit、STC8 12-bit；通道/速度/输入高阻配置；经典 8051 无内置 ADC，需外接 ADC0832 等。
-5. **看门狗** — Keil C51 写法：Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR |= 0x10; // 喂狗；SDCC 写法：SDCC: 相同；经典 8051 无内置 WDT；迁移边界：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；注意初始化顺序/时钟与错误返回。
+5. **看门狗** — Keil C51 写法：Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR |= 0x10; / 喂狗；SDCC 写法：SDCC: 相同；经典 8051 无内置 WDT；迁移边界：STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为；注意初始化顺序/时钟与错误返回。
 6. **I2C 主机（软件模拟）**：Keil C51 → Keil: sbit SDA=P2^1; sbit SCL=P2^0; 延时+SDA/SCL 时序；SDCC → SDCC: __sbit 定义；或 STC8 硬件 I2C（I2CCFG/I2CMSCR/...）；关键差异：需上拉 4.7kΩ；软件 I2C 需准确延时/应答；STC8 硬件 I2C 寄存器复杂但省 CPU；封装时保留统一错误码与超时。
 7. **低功耗/空闲模式**：Keil C51：`Keil: PCON |= 0x01; // IDL 空闲；PCON |= 0x02; // PD 掉电`；SDCC：`SDCC: 相同；STC8 可能有 PCON2/额外控制`；差异/注意：进入掉电前配置唤醒中断/复位；晶振/IRC 停止与唤醒时间；WDT 在低功耗可能继续计数。
 8. **8051 与 STC 扩展外设对照** — Keil C51 写法：经典 8051: 仅 Timer0/1、UART、4 端口；STC15/8: 额外 ADC/PWM/SPI/I2C/UART2–4/LVD/WDT；SDCC 写法：对应库/头文件按型号（STC15.H/STC8H.H）；迁移边界：从 STC89 迁到 STC15/8 时寄存器名/时钟模式/中断号变化；需逐项改初始化与波特率公式；注意初始化顺序/时钟与错误返回。
@@ -56,13 +54,13 @@ sources:
 | PWM 输出 | Keil (STC8): PWMCFG/PWMCR/PWMCKS/PWMxT1/PWMxT2/PWMxCR 配置；STC15 PCA CCAPM/CCAPnH | SDCC: 同 SFR；软件 PWM 用定时器+GPIO | STC8H 增强 PWM 多通道/死区；STC15 PCA；经典无硬件 PWM 需软件模拟；频率/占空比计算 |
 | 定时器中断 ISR | Keil: void t0_isr(void) interrupt 1 { TH0=..; TL0=..; } | SDCC: void t0_isr(void) __interrupt(1) | 中断号/向量：T0=1、T1=3、T2=5；需重装初值（模式 0/1）；ISR 简短；STC15/8 更多定时器中断号查头文件 |
 | ADC 读取 | Keil (STC8): ADC_CONTR = ...; while(!(ADC_CONTR & 0x20)); result = (ADC_RES<<4)\|(ADC_RESL); | SDCC: 同 SFR 名（使用 STC8 头文件）；STC15 用 P1ASF/ADC_CONTR/10-bit | STC15 10-bit、STC8 12-bit；通道/速度/输入高阻配置；经典 8051 无内置 ADC，需外接 ADC0832 等 |
-| 看门狗 | Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR \|= 0x10; // 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
+| 看门狗 | Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR \|= 0x10; / 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
 | I2C 主机（软件模拟） | Keil: sbit SDA=P2^1; sbit SCL=P2^0; 延时+SDA/SCL 时序 | SDCC: __sbit 定义；或 STC8 硬件 I2C（I2CCFG/I2CMSCR/...） | 需上拉 4.7kΩ；软件 I2C 需准确延时/应答；STC8 硬件 I2C 寄存器复杂但省 CPU |
 
 ## 命令 / 代码片段
 
 ```c
-/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -84,13 +82,13 @@ void timer0_isr(void) interrupt 1 {
 
 ## 使用与核验建议
 
-用于 经典 8051 项目评审时，可按「端口定义/输出」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 AT89S52 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于经典 8051 项目评审时，可按「端口定义/输出」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 AT89S52 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：Keil 与 SDCC 关键字/头文件不同；8051 P0 开漏；位数/位寻址地址；STC 端口模式寄存器。
 - 边界条件：STC8H 增强 PWM 多通道/死区；STC15 PCA；经典无硬件 PWM 需软件模拟；频率/占空比计算。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-classic51-api-001](./r01-classic51-api-001.md)
+
+---
+
+**上一篇**：[经典 8051 API 对照速查表：UART 初始化/发送（AT89C51）](./r01-classic51-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 API 对照速查表：UART 接收中断（STC89C52RC](./r01-classic51-api-003.md)

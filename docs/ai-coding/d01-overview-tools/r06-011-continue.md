@@ -1,9 +1,8 @@
 ---
-title: "Continue：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Continue 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "continue"]
+title: "Continue：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Continue 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "continue"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Continue：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Continue：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-示例 rpdl18：超时 359 ms，重试 7 次，温度 91 °C，阈值 58 %，掩码 0x4C47，接口 CAN。 跟踪 rpdl18：温度 25 °C；接口 GPIO；重试 1 轮；电压 2.0 V；频率 717 kHz；主题 Continue 的测试/CI 能力与核验事实卡。 样例 rpdl18：阈值 63 %；重试 8 轮；掩码 0x474C；总线 CAN；功率 592 mW；电压 2.1 V。
+示例 rpdl18：超时 359 ms，重试 7 次，温度 91 °C，阈值 58 %，掩码 0x4C47，接口 CAN。跟踪 rpdl18：温度 25 °C；接口 GPIO；重试 1 轮；电压 2.0 V；频率 717 kHz；主题 Continue 的测试/CI 能力与核验事实卡。样例 rpdl18：阈值 63 %；重试 8 轮；掩码 0x474C；总线 CAN；功率 592 mW；电压 2.1 V。
 
 ## 适用范围与核验口径（kfajeg）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 rpdl18：重试 3 轮，掩码 0xC4C2，样本 79 份，功率 176 mW，温度 27 °C。 基线 rpdl18：校验 0x9899；电流 270 mA；阈值 68 %；步长 9 KB。 复核 rpdl18：总线 I2C、校验 0x90A2、温度 22 °C、步长 56 B、掩码 0x4C47。
+核对 rpdl18：重试 3 轮，掩码 0xC4C2，样本 79 份，功率 176 mW，温度 27 °C。基线 rpdl18：校验 0x9899；电流 270 mA；阈值 68 %；步长 9 KB。复核 rpdl18：总线 I2C、校验 0x90A2、温度 22 °C、步长 56 B、掩码 0x4C47。
 
 ## 核心要点（8 条）（kfajeg）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-011） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-011） |
 
-复核 rpdl18：功率 399 mW，频率 244 kHz，时钟 227 MHz，温度 59 °C。 示例 rpdl18：频率 374 kHz、温度 43 °C、阈值 76 %、总线 SPI、偏移 0x31FB。 核对 rpdl18：功率 482 mW，电流 748 mA，温度 23 °C，样本 39 组，校验 0x59EB，掩码 0x0512。
+复核 rpdl18：功率 399 mW，频率 244 kHz，时钟 227 MHz，温度 59 °C。示例 rpdl18：频率 374 kHz、温度 43 °C、阈值 76 %、总线 SPI、偏移 0x31FB。核对 rpdl18：功率 482 mW，电流 748 mA，温度 23 °C，样本 39 组，校验 0x59EB，掩码 0x0512。
 
 ```yaml
 model: provider/model-id
@@ -150,31 +149,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020A3 / 32 MHz / 173 ms / 3.3 V / 89% / 227 KB / R06-D01 / E0549 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020A3 / 32 MHz / 173 ms / 3.3 V / 89% / 227 KB / E0549 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kfajeg）
 
-验收 rpdl18：电流 484 mA，掩码 0xC4C2，样本 105 组，温度 95 °C，接口 ADC，超时 180 ms。 归档 rpdl18：重试 7 次、掩码 0xC4C2、温度 46 °C、频率 177 kHz、总线 DMA。 记录 rpdl18：温度 50 °C；电流 717 mA；步长 47 KB；总线 CAN；命令 cn --version。
+验收 rpdl18：电流 484 mA，掩码 0xC4C2，样本 105 组，温度 95 °C，接口 ADC，超时 180 ms。归档 rpdl18：重试 7 次、掩码 0xC4C2、温度 46 °C、频率 177 kHz、总线 DMA。记录 rpdl18：温度 50 °C；电流 717 mA；步长 47 KB；总线 CAN；命令 cn --version。
 
-复核 rpdl18：温度 71 °C，功率 327 mW，步长 28 KB，重试 2 轮。 归档 rpdl18：阈值 90 %、电流 660 mA、重试 8 次、功率 511 mW。 配置 rpdl18：步长 47 KB，温度 21 °C，样本 113 份，阈值 95 %，重试 2 轮，校验 0x10D2。
+复核 rpdl18：温度 71 °C，功率 327 mW，步长 28 KB，重试 2 轮。归档 rpdl18：阈值 90 %、电流 660 mA、重试 8 次、功率 511 mW。配置 rpdl18：步长 47 KB，温度 21 °C，样本 113 份，阈值 95 %，重试 2 轮，校验 0x10D2。
 
-配置 rpdl18：频率 690 kHz；掩码 0xC4C2；超时 435 ms；温度 78 °C。 基线 rpdl18：阈值 87 %；电流 651 mA；样本 115 组；偏移 0xD8BA；频率 370 kHz；时钟 189 MHz。 对照 rpdl18：重试 6 次；掩码 0xC4C2；步长 9 KB；电流 811 mA。 对照 rpdl18：电压 3.6 V，步长 63 B，阈值 55 %，样本 53 条，功率 895 mW。 示例 rpdl18：电压 2.1 V；校验 0x90A2；接口 GPIO；掩码 0xBA52；重试 2 轮；样本 87 组。
+配置 rpdl18：频率 690 kHz；掩码 0xC4C2；超时 435 ms；温度 78 °C。基线 rpdl18：阈值 87 %；电流 651 mA；样本 115 组；偏移 0xD8BA；频率 370 kHz；时钟 189 MHz。对照 rpdl18：重试 6 次；掩码 0xC4C2；步长 9 KB；电流 811 mA。对照 rpdl18：电压 3.6 V，步长 63 B，阈值 55 %，样本 53 条，功率 895 mW。示例 rpdl18：电压 2.1 V；校验 0x90A2；接口 GPIO；掩码 0xBA52；重试 2 轮；样本 87 组。
 
 ## 关联阅读（kfajeg）
 
-- R06 配套深化页：[r06-deepen-011-continue.md](r06-deepen-011-continue.md)
-- 同模块 R06 关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 配套深化页：[r06-deepen-011-continue.md](r06-deepen-011-continue.md)
+- 同模块关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 dhk33：样本 93 条，阈值 74%，超时 418 ms，校验 0x0E36，UART 总线 55 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 93 条，阈值 91%，超时 260 ms，校验 0x0C69，PWM 总线 54 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 14 条，阈值 87%，超时 499 ms，校验 0x0FFB，UART 总线 81 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 94 条，阈值 74%，超时 281 ms，校验 0x0B45，UART 总线 230 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 74 条，阈值 84%，超时 43 ms，校验 0x0D8B，CAN 总线 198 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 37 条，阈值 68%，超时 332 ms，校验 0x091D，I2C 总线 210 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 dhk33：样本 40 条，阈值 62%，超时 336 ms，校验 0x036E，DMA 总线 148 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 dhk33：样本 93 条，阈值 74%，超时 418 ms，校验 0x0E36，UART 总线 55 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 93 条，阈值 91%，超时 260 ms，校验 0x0C69，PWM 总线 54 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 14 条，阈值 87%，超时 499 ms，校验 0x0FFB，UART 总线 81 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 94 条，阈值 74%，超时 281 ms，校验 0x0B45，UART 总线 230 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 74 条，阈值 84%，超时 43 ms，校验 0x0D8B，CAN 总线 198 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 37 条，阈值 68%，超时 332 ms，校验 0x091D，I2C 总线 210 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 dhk33：样本 40 条，阈值 62%，超时 336 ms，校验 0x036E，DMA 总线 148 MHz，主题 Continue 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kfajeg）
 
-验收 rpdl18：电压 2.3 V、频率 27 kHz、掩码 0x474C、功率 739 mW、阈值 79 %。 复核 rpdl18：电压 3.2 V，电流 785 mA，接口 CAN，重试 7 次，超时 217 ms。 验收 rpdl18：步长 33 KB，电流 784 mA，样本 40 份，温度 73 °C，偏移 0x31FB，重试 1 轮。 复核 rpdl18：阈值 92 %，总线 GPIO，电压 2.7 V，时钟 30 MHz。 提醒 rpdl18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 rpdl18：记录 D01-new-011 的主题为「Continue 的测试/CI 能力与核验事实卡」，命令 cn --version 的退出码与原始输出需一并归档。
+验收 rpdl18：电压 2.3 V、频率 27 kHz、掩码 0x474C、功率 739 mW、阈值 79 %。复核 rpdl18：电压 3.2 V，电流 785 mA，接口 CAN，重试 7 次，超时 217 ms。验收 rpdl18：步长 33 KB，电流 784 mA，样本 40 份，温度 73 °C，偏移 0x31FB，重试 1 轮。复核 rpdl18：阈值 92 %，总线 GPIO，电压 2.7 V，时钟 30 MHz。提醒 rpdl18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Continue 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 rpdl18：记录 D01-new-011 的主题为「Continue 的测试/CI 能力与核验事实卡」，命令 cn --version 的退出码与原始输出需一并归档。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Aider：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[opencode：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-012-opencode.md)

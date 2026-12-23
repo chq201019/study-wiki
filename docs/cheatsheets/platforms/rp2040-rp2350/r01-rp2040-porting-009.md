@@ -1,15 +1,13 @@
 ---
-title: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录（RP2040 (Raspberry Pi Pico) · R01-009）"
-description: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录；适用 RP2040 (Raspberry Pi Pico) 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录（RP2040 (Raspberry Pi Pico)）"
+description: "RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录；适用 RP2040 (Raspberry Pi Pico) 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / RP2040 (Raspberry Pi Pico) / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录（RP2040 (Raspberry Pi Pico) · R01-009）
+# RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：工具链与烧录（RP2040 (Raspberry Pi Pico)）
 
-> **适用型号/版本**：RP2040（代表型号：RP2040 (Raspberry Pi Pico)）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：RP2040 (Raspberry Pi Pico)）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 易错点与边界条件
 
-- 易错点：**烧录与调试**：源（RP2040）RP2040：`git clone https://github.com/raspberrypi/pico-sdk.git && cd pico-sdk && git submodule update --init`；目标（STM32F4）STM32F4：`STM32CubeMX 。
+- 易错点：**烧录与调试**：源（RP2040）RP2040：`git clone https://github.com/raspberrypi/pico-sdk.git && cd pico-sdk && git submodule update --init`；目标（STM32F4）STM32F4：`STM32CubeMX。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 RP2040 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-rp2040-porting-004](./r01-rp2040-porting-004.md)
+
+---
+
+**上一篇**：[RP2040 移植/验证速查表：从 RP2040 迁到 STM32F4：存储/NVS 与掉电保护](./r01-rp2040-porting-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 移植/验证速查表：从 RP2350 迁到 RP2040：调试/日志与错误码（Ras](./r01-rp2040-porting-010.md)

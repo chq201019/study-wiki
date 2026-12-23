@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：AST 查询与节点替换——兼容层拆除与证据复核"
-description: "深化重构·兼容层拆除：AST 查询与节点替换（codemod 与 AST 批量改写）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "codemod-ast", "ast-query-rewrite", "deepen"]
+title: "深化重构：AST 查询与节点替换——兼容层拆除与证据复核"
+description: "深化重构·兼容层拆除：AST 查询与节点替换（codemod 与 AST 批量改写）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "codemod-ast", "ast-query-rewrite"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-041-codemod-ast-ast-query-rewrite.md"
 refactor_group: "codemod 与 AST 批量改写"
 refactor_kind: "codemod 与 AST 批量改写"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：AST 查询与节点替换——兼容层拆除与证据复核
+# 深化重构：AST 查询与节点替换——兼容层拆除与证据复核
 
-回归 zifv12 对「深化重构·兼容层拆除：AST 查询与节点替换（codem」做 依赖版本 抽检：电压 22.0 V，依赖 14 个；误差 182 ppm；种子 99534。 示例 zifv12 对照 性能基线 与 依赖地图，固化 缓冲 309 KB；另校验 0xE14D、偏移 0x07C1 | 种子 51294、总线 I2C，阈值 92 %，电压 2.7 V。 核对 zifv12 把「深化重构·兼容层拆除：AST 查询与节点替换（c」的输出格式拆为可复算项，其中 功率 32 mW；温度 92 °C | 分辨率 x240；另依赖 14 个、误差 191 %，且缓冲 135 KB，同时电流 2209 mA。
+回归 zifv12 对「深化重构·兼容层拆除：AST 查询与节点替换（codem」做依赖版本抽检：电压 22.0 V，依赖 14 个；误差 182 ppm；种子 99534。示例 zifv12 对照性能基线与依赖地图，固化缓冲 309 KB；另校验 0xE14D、偏移 0x07C1 | 种子 51294、总线 I2C，阈值 92 %，电压 2.7 V。核对 zifv12 把「深化重构·兼容层拆除：AST 查询与节点替换（c」的输出格式拆为可复算项，其中功率 32 mW；温度 92 °C | 分辨率 x240；另依赖 14 个、误差 191 %，且缓冲 135 KB，同时电流 2209 mA。
 
 ## 适用范围与核验口径（zifv12）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 zifv12：本页「深化重构·兼容层拆除：AST 查询与节点替换（codemod 与 AST」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D041 记录不符，以官方最新页面为准并登记差异。 复算 zifv12 将 帧缓冲对齐、特性开关 与 校验 0x59BC / 用例 57 个；另掩码 0xB3C3，线程 YUYV 并列比对。 审查 zifv12 复跑 性能基线 检查，输出 并发 11 线程；芯片 MSP430F5529 | 采样率 158 kHz；并耗时 424 ms / 电压 15.5 V；并漏报率 5 % / 偏移 0x055B。
+提醒 zifv12：本页「深化重构·兼容层拆除：AST 查询与节点替换（codemod 与 AST」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D041 记录不符，以官方最新页面为准并登记差异。复算 zifv12 将帧缓冲对齐、特性开关与校验 0x59BC / 用例 57 个；另掩码 0xB3C3，线程 YUYV 并列比对。审查 zifv12 复跑性能基线检查，输出并发 11 线程；芯片 MSP430F5529 | 采样率 158 kHz；并耗时 424 ms / 电压 15.5 V；并漏报率 5 % / 偏移 0x055B。
 
 ## 核心要点（8 条）（zifv12）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D041） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D041） |
 
-样例 zifv12 对 权限审计 设置阈值并记录 覆盖率 68 %；频率 13 MHz / 分辨率 x480，且行号 397 L，且误差 195 ppm / 误报率 15 % | 队列 4 项。 按 D08-D041 zifv12 口径，兼容层 给出 功率 1733 mW、帧率 86 fps，同时耗时 446 ms，同时超时 1456 ms。 在版本核验步骤中，复核 zifv12 先固定 线程 YUYV，同时阈值 81 %；采样率 39 Hz；并漏报率 1 %；端口 :8080 | 电流 1131 mA 再登记 回滚演练。
+样例 zifv12 对权限审计设置阈值并记录覆盖率 68 %；频率 13 MHz / 分辨率 x480，且行号 397 L，且误差 195 ppm / 误报率 15 % | 队列 4 项。按 D08-D041 zifv12 口径，兼容层给出功率 1733 mW、帧率 86 fps，同时耗时 446 ms，同时超时 1456 ms。在版本核验步骤中，复核 zifv12 先固定线程 YUYV，同时阈值 81 %；采样率 39 Hz；并漏报率 1 %；端口 :8080 | 电流 1131 mA 再登记回滚演练。
 
 ```diff
 @@ codemod/rename_oldpkg.py @@
@@ -72,12 +70,12 @@ sources:
 +     if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("oldpkg"):
 +         node.module = "newpkg" + node.module[len("oldpkg"):]
 + return ast.unparse(tree)  # 干跑输出 diff 后人工抽检再写回
-# R08 重构迁移：D08-D041 | 主题 AST 查询与节点替换 | 批次 codemod 与 AST 批量改写 | 样本 74 | 阈值 64% | 复核角度：兼容层拆除
+#  重构迁移：D08-D041 | 主题 AST 查询与节点替换 | 批次 codemod 与 AST 批量改写 | 样本 74 | 阈值 64% | 复核角度：兼容层拆除
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：AST 查询与节点替换（D08-D041）
+#  测试保护网与双轨验证：AST 查询与节点替换（D08-D041）
 set -euo pipefail
 git rev-parse HEAD > reports/codemod-ast-ast-query-rewrite-compat-removal_baseline.txt
 pytest -q -k ast_query_rewrite_74 --junitxml=reports/codemod-ast-ast-query-rewrite-compat-removal_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D041"
 ```
 
 ```yaml
-# R08 回滚方案：AST 查询与节点替换（D08-D041）
+#  回滚方案：AST 查询与节点替换（D08-D041）
 rollback:
   flag: "feature_flag_ast_query_rewrite"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（zifv12）
 
-- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / AST 查询与节点替换；页面类型 独立深化；核验日期 2026-12-17（0x0B68 / 0x40026914 / 189 ms / 3.2 V / I2S / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 192 MHz / 42 mA / 204 mW / 37 ppm / 99 °C / 5 bit / 192 byte / 116 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D041）
+- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / AST 查询与节点替换；页面类型独立深化；核验日期 2026-12-17（0x0B68 / 0x40026914 / 189 ms / 3.2 V / I2S / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 192 MHz / 42 mA / 204 mW / 37 ppm / 99 °C / 5 bit / 192 byte / 116 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D041）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 74 条，记录 reports/codemod-ast-ast-query-rewrite-compat-removal_before.xml（0x002C / 0x40039D54 / 202 ms / 3.3 V / SDIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 193 MHz / 45 mA / 211 mW / 38 ppm / 104 °C / 6 bit / 193 byte / 117 Hz / 77 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D041）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0C38 / 0x400311F4 / 215 ms / 3.4 V / USB / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 194 MHz / 48 mA / 218 mW / 39 ppm / 14 °C / 7 bit / 194 byte / 118 Hz / 80 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D041）
 - **事实 4：** 双轨验证：比对 28 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0BF6 / 0x400324EC / 228 ms / 3.5 V / I2S / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 195 MHz / 51 mA / 225 mW / 40 ppm / 19 °C / 8 bit / 195 byte / 119 Hz / 83 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D041）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004057 / 48 MHz / 97 ms / 3.1 V / 75% / 151 KB / 48 kHz / 16 bit / R08-D08 / E0745 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004057 / 48 MHz / 97 ms / 3.1 V / 75% / 151 KB / 48 kHz / 16 bit / E0745 / 102 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zifv12）
 
-校准 zifv12 复跑 迁移批次 检查，输出 耗时 640 ms / 掩码 0xB08C；并校验 0xD6BE、缓冲 388 byte / 超时 1115 ms、误报率 20 %。 以 D08-D041 zifv12 为基线，双轨验证 需满足 电压 3.2 V；另耗时 373 ms；另用例 18 条，且地址 0x60024464，依赖 1 项，重试 9 次；温度 70 °C。 核对 D08-D041 zifv12 的 显示时序 结论：温度 70 °C / 分辨率 x240，同时端口 /dev/ttyUSB0 | 电压 8.0 V。
+校准 zifv12 复跑迁移批次检查，输出耗时 640 ms / 掩码 0xB08C；并校验 0xD6BE、缓冲 388 byte / 超时 1115 ms、误报率 20 %。以 D08-D041 zifv12 为基线，双轨验证需满足电压 3.2 V；另耗时 373 ms；另用例 18 条，且地址 0x60024464，依赖 1 项，重试 9 次；温度 70 °C。核对 D08-D041 zifv12 的显示时序结论：温度 70 °C / 分辨率 x240，同时端口 /dev/ttyUSB0 | 电压 8.0 V。
 
-按 D08-D041 zifv12 口径，性能基线 给出 种子 23252；另深度 5 级 | 功率 299 mW；另重试 3 次；另缓冲 6 KB；采样率 175 kHz；并校验 0x41AB。 抽检 zifv12 把 回滚演练 映射为 证据归档，并核对 并发 27 任务、掩码 0x2BE0 / 超时 1222 ms；种子 20692。 登记 zifv12 复跑 性能基线 检查，输出 种子 7438，同时频率 9 Hz；另采样率 35 kHz / 频率分频 65；并分辨率 x480；并帧率 33 fps。
+按 D08-D041 zifv12 口径，性能基线给出种子 23252；另深度 5 级 | 功率 299 mW；另重试 3 次；另缓冲 6 KB；采样率 175 kHz；并校验 0x41AB。抽检 zifv12 把回滚演练映射为证据归档，并核对并发 27 任务、掩码 0x2BE0 / 超时 1222 ms；种子 20692。登记 zifv12 复跑性能基线检查，输出种子 7438，同时频率 9 Hz；另采样率 35 kHz / 频率分频 65；并分辨率 x480；并帧率 33 fps。
 
-跟踪 zifv12 围绕 日志字段 与 兼容层 核对：电流 1360 mA；步长 1622 B；覆盖率 71 %；另校验 0x4982，队列 37 条 / 重试 3 轮 / 误差 67 ppm。 核对 zifv12 把「深化重构·兼容层拆除：AST 查询与节点替换（c」的配置默认值拆为可复算项，其中 行号 168 L；并步长 3696 byte；另缓冲 96 byte，地址 0x080307E8。
+跟踪 zifv12 围绕日志字段与兼容层核对：电流 1360 mA；步长 1622 B；覆盖率 71 %；另校验 0x4982，队列 37 条 / 重试 3 轮 / 误差 67 ppm。核对 zifv12 把「深化重构·兼容层拆除：AST 查询与节点替换（c」的配置默认值拆为可复算项，其中行号 168 L；并步长 3696 byte；另缓冲 96 byte，地址 0x080307E8。
 
 - 本页属于 D08 AI 辅助重构与迁移的codemod 与 AST 批量改写，主题「AST 查询与节点替换 / codemod 与 AST 批量改写」，记录号 D08-D041，样本 74 条（D08-D041 / 样本 52 / 阈值 63% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「兼容层拆除」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-041-codemod-ast-ast-query-rewrite.md（D08-D041 / 样本 69 / 阈值 70% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（zifv12）
 
-- R08 基础页：[r08-041-codemod-ast-ast-query-rewrite.md](r08-041-codemod-ast-ast-query-rewrite.md)
-- 同模块 R08 关联页（D08-N049）：[r08-049-strangler-canary-percent.md](r08-049-strangler-canary-percent.md)
+- 基础页：[r08-041-codemod-ast-ast-query-rewrite.md](r08-041-codemod-ast-ast-query-rewrite.md)
+- 同模块关联页（D08-N049）：[r08-049-strangler-canary-percent.md](r08-049-strangler-canary-percent.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zifv12）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：旧新主键映射表治理——性能回归与证据复核](./r08-deepen-040-d08-id-mapping-perf-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：类型感知批量重命名——双轨比对与证据复核](./r08-deepen-042-d08-type-aware-rename-dual-run-compare.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移"
-description: "团队席位、成本与退出迁移：围绕「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "深化", "r05-独立深化", "lorawan", "topic/lorawan"]
+description: "团队席位、成本与退出迁移：围绕「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d10-knowledge-rag/r05-007-rag-embedding-model.md"
 sources:
   - "Semtech SX1276 产品页 · https://www.semtech.com/products/wireless-rf/lora-connect/sx1276 · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移
+# LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移
 
-「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-007）。 本页按 团队席位、成本与退出迁移 组织：验收命令为 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，通过标准为「领域 Recall@5 达标」，核验日期 2026-12-16；算例口径 种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。
+「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-deepen-007）。本页按团队席位、成本与退出迁移组织：验收命令为 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，通过标准为「领域 Recall@5 达标」，核验日期 2026-12-16；算例口径种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。
 
 ## 场景事实卡：深化：LoRa/LoRaWAN…（D10-deepen-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LoRa/LoRaWAN 入网与距离排错 · 记录 D10-deepen-007 |
-| 主题焦点 | 团队席位、成本与退出迁移：围绕「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」补充 LoRa/LoRaWAN 入网与距离排错 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-007 |
+| 主题焦点 | 团队席位、成本与退出迁移：围绕「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」补充 LoRa/LoRaWAN 入网与距离排错场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D10-deepen-007 |
 | 关键参数/锚点 | EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… · 记录 D10-deepen-007 |
 | 寄存器/环境/约束 | SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）… · 记录 D10-deepen-007 |
 | 主验证命令 | `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` · 记录 D10-deepen-007 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-deepen-007）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D10-deepen-007）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D10-deepen-007）
-- **事实 9：** 按中英混合、协议术语与硬件文档选择嵌入模型并实测：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D10-deepen-007）
+- **事实 9：** 按中英混合、协议术语与硬件文档选择嵌入模型并实测：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D10-deepen-007）
 - **事实 10：** 种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）（D10-deepen-007）
 
 ## 场景说明与限制条件：深化：LoRa/LoRaWAN…（D10-deepen-007）
 
-阅读「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」（D10-deepen-007）前先确认 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按 团队席位、成本与退出迁移 收集证据并运行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。（记录 S0809-8302/1） 团队复用时把本页的检查清单和模板放入 LoRa/LoRaWAN 入网与距离排错 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S0809-8302/2）
+阅读「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」（D10-deepen-007）前先确认 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按团队席位、成本与退出迁移收集证据并运行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。（记录 S0809-8302/1） 团队复用时把本页的检查清单和模板放入 LoRa/LoRaWAN 入网与距离排错的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S0809-8302/2）
 
-对 D10-deepen-007 而言，种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）（D10-deepen-007），这是后续判定与回归的依据（S0809-8302）。 本页证据要求写明：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，并据此记录 S0809-8302。 检查 D10-deepen-007 时不要漏掉：SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；把它对应到编号 S0809-8302 的命令输出。
+对 D10-deepen-007 而言，种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）（D10-deepen-007），这是后续判定与回归的依据（S0809-8302）。本页证据要求写明：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00，并据此记录 S0809-8302。检查 D10-deepen-007 时不要漏掉：SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；把它对应到编号 S0809-8302 的命令输出。
 
-面向 LoRa/LoRaWAN 入网与距离排错 的交叉验证：典型故障现象：OTAA join 一直失败，与 S0809-8302 对应的日志/抓包时间窗一并归档（D10-deepen-007）。 另一条可核验信息：典型故障现象：网关收不到 uplink；它决定 LoRa/LoRaWAN 入网与距离排错 的排错顺序与回退点（D10-deepen-007 / S0809-8302）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。 记录 D10-deepen-007/S0809-8302 的示例参数：97 B 帧、0x9059 校验、-79 dBm、16 s 退避、1129/449 token（USD 0.000878）。
+面向 LoRa/LoRaWAN 入网与距离排错的交叉验证：典型故障现象：OTAA join 一直失败，与 S0809-8302 对应的日志/抓包时间窗一并归档（D10-deepen-007）。另一条可核验信息：典型故障现象：网关收不到 uplink；它决定 LoRa/LoRaWAN 入网与距离排错的排错顺序与回退点（D10-deepen-007 / S0809-8302）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。记录 D10-deepen-007/S0809-8302 的示例参数：97 B 帧、0x9059 校验、-79 dBm、16 s 退避、1129/449 token（USD 0.000878）。
 
 若日志或抓包与预期不符，先复核 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 与版本信息，再调整假设（D10-deepen-007）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。（记录 S0809-8302/3） 本页算例/预算口径：种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S0809-8302/4）
 
-对 D10-deepen-007 的验收而言，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；核对通过后登记 S0809-8302。 从风险控制角度，缩写/型号切词差导致召回低；在 D10-deepen-007 中把它写成失败注入或回归用例（S0809-8302）。 对 D10-deepen-007 而言，准备领域查询集与标注片段，这是后续判定与回归的依据（S0809-8302）。 本页 D10-deepen-007 的种子算例（S0809-8302）：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（USD 0.000878）。
+对 D10-deepen-007 的验收而言，日志样例：W (6500) lorawan: JoinAccept not received, retry 1；核对通过后登记 S0809-8302。从风险控制角度，缩写/型号切词差导致召回低；在 D10-deepen-007 中把它写成失败注入或回归用例（S0809-8302）。对 D10-deepen-007 而言，准备领域查询集与标注片段，这是后续判定与回归的依据（S0809-8302）。本页 D10-deepen-007 的种子算例（S0809-8302）：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（USD 0.000878）。
 
-页面 D10-deepen-007 面向需要交付结果的读者：核心是 LoRa/LoRaWAN 入网与距离排错 的 团队席位、成本与退出迁移，参数按 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 核对，种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。（记录 S0809-8302/5） 本页 S0809-8302 复算样例：0x9059（CRC16）、97 B 载荷、-79 dBm、16 s、1129/449 token、USD 0.000878，记录于 D10-deepen-007。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。（记录 S0809-8302/6）
+页面 D10-deepen-007 面向需要交付结果的读者：核心是 LoRa/LoRaWAN 入网与距离排错的团队席位、成本与退出迁移，参数按 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 核对，种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。（记录 S0809-8302/5） 本页 S0809-8302 复算样例：0x9059（CRC16）、97 B 载荷、-79 dBm、16 s、1129/449 token、USD 0.000878，记录于 D10-deepen-007。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。（记录 S0809-8302/6）
 
-具体到 D10-deepen-007：记录 Recall@5/MRR、延迟与资源占用。 另一条可核验信息：构建 30–50 条查询的领域评估集，测 Recall@k/MRR，而不是只看通用榜单。（D10-deepen-007）；它决定 LoRa/LoRaWAN 入网与距离排错 的排错顺序与回退点（D10-deepen-007 / S0809-8302）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。 记录 D10-deepen-007 的关键前提：本地部署需核算内存/延迟/许可证；变更模型要重建索引并回归。（D10-deepen-007）；对应 S0809-8302 的证据文件。
+具体到 D10-deepen-007：记录 Recall@5/MRR、延迟与资源占用。另一条可核验信息：构建 30–50 条查询的领域评估集，测 Recall@k/MRR，而不是只看通用榜单。（D10-deepen-007）；它决定 LoRa/LoRaWAN 入网与距离排错的排错顺序与回退点（D10-deepen-007 / S0809-8302）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。记录 D10-deepen-007 的关键前提：本地部署需核算内存/延迟/许可证；变更模型要重建索引并回归。（D10-deepen-007）；对应 S0809-8302 的证据文件。
 
 ## 方法要点（8 条）（D10-deepen-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D10-deepen-007：对象 LoRa/LoRaWAN 入网与距离排错，方法 团队席位、成本与退出迁移，验收命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。 本页输入标识 rag-embedding-model-team-seat，来源锚点 Semtech SX1276 产品页，算例/预算 种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。
-3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。 核验口径 D10-deepen-007：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D10-deepen-007：先执行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D10-deepen-007）：领域 Recall@5 达标；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D10-deepen-007）：只看通用榜单不测领域；次级风险 缩写/型号切词差导致召回低。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D10-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D10-deepen-007）：下次重跑 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的退出码/摘要，再决定是否修改配置或代码。记录 D10-deepen-007：对象 LoRa/LoRaWAN 入网与距离排错，方法团队席位、成本与退出迁移，验收命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Semtech SX1276 产品页，噪声日志先裁剪并保留行号。本页输入标识 rag-embedding-model-team-seat，来源锚点 Semtech SX1276 产品页，算例/预算种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878）。
+3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。核验口径 D10-deepen-007：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D10-deepen-007：先执行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D10-deepen-007）：领域 Recall@5 达标；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D10-deepen-007）：只看通用榜单不测领域；次级风险缩写/型号切词差导致召回低。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D10-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D10-deepen-007）：下次重跑 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D10-deepen-007）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 团队席位、成本与退出迁移 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-007）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与团队席位、成本与退出迁移的路径改写后执行，输出与版本需保存到证据目录（记录 D10-deepen-007）（补充：见「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型——团队席位、成本与退出迁移」）。
 
 ```bash
 python3 tools/embed_eval.py --model bge-m3 --suite protocol_eval.json
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D10-deepen-007）
 
-- **误区 1：** 把「只看通用榜单不测领域」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-007）。 纠正：缩写/型号切词差导致召回低（记录 D10-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D10-deepen-007）。 纠正：忽略许可证限制（记录 D10-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缩写/型号切词差导致召回低，必须保留失败输出与 diff（D10-deepen-007）。 纠正：换模型未重建索引（记录 D10-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878） 仅作口径说明，上板需仪器与环境记录（D10-deepen-007）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-007）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-deepen-007）。
+- **误区 1：** 把「只看通用榜单不测领域」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-deepen-007）。纠正：缩写/型号切词差导致召回低（记录 D10-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D10-deepen-007）。纠正：忽略许可证限制（记录 D10-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缩写/型号切词差导致召回低，必须保留失败输出与 diff（D10-deepen-007）。纠正：换模型未重建索引（记录 D10-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 809 示例：帧长 97 B、CRC16=0x9059、RSSI -79 dBm、退避 16 s、输入约 1129 token/输出约 449 token（示例单价折算 USD 0.000878） 仅作口径说明，上板需仪器与环境记录（D10-deepen-007）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-deepen-007）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-deepen-007）。
 
 ## 放行检查（D10-deepen-007）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D10-deepen-007）
 - [ ] 连续 100 帧上报丢包 <2%（D10-deepen-007）
 - [ ] 已保存 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的原始输出、退出码与版本/日期（2026-12-16…（D10-deepen-007）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D10-deepen-007）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D10-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-deepen-007）
 
 ## 关联页面（D10-deepen-007）
 
-- R05 基础页：[r05-007-rag-embedding-model.md](r05-007-rag-embedding-model.md)
+- 基础页：[r05-007-rag-embedding-model.md](r05-007-rag-embedding-model.md)
 - 同模块关联：[r05-deepen-005-rag-version-diff-mcp-perm.md](r05-deepen-005-rag-version-diff-mcp-perm.md)
 - 跨模块阅读 D13：[r05-001-secret-leak-triage.md](../d13-security-compliance/r05-001-secret-leak-triage.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D10-deepen-007）
 
-以下来源用于「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选…」R05 口径核对（记录 D10-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选…」 口径核对（记录 D10-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-007）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-007）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-007）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-007）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-deepen-007）
+
+---
+
+**上一篇**：[引用落地与拒绝机制：BLE GATT 实战——模型路由、上下文窗口与长日志](./r05-deepen-006-rag-citation-grounding-routing-context.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[混合检索（BM25+向量）——面向以太网 PHY的操作与验收——审计证据、合规与许可](./r05-deepen-008-rag-hybrid-search-audit-license.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·LRU 缓存 的 AI 生成测试审查与失败修复——提交粒度过大"
-description: "TDD 红绿重构工作流·LRU 缓存 的测试审查与失败修复（提交粒度过大）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·LRU 缓存的 AI 生成测试审查与失败修复——提交粒度过大"
+description: "TDD 红绿重构工作流·LRU 缓存的测试审查与失败修复（提交粒度过大）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-046-d06-tdd-lru-cache.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "mvn -q -Dtest=DeviceTest test"
@@ -20,9 +18,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·LRU 缓存 的 AI 生成测试审查与失败修复——提交粒度过大
+# TDD 红绿重构工作流·LRU 缓存的 AI 生成测试审查与失败修复——提交粒度过大
 
-记录 qhxg78：超时 351 ms，温度 23 °C，电流 210 mA，接口 DMA，校验 0x7743，时钟 28 MHz。 跟踪 qhxg78：频率 291 kHz；接口 I2C；时钟 117 MHz；阈值 77 %；偏移 0x0716；温度 84 °C；主题 TDD 红绿重构工作流·LRU 缓存 的测试审查与失败修复提交粒度过大。 配置 qhxg78：温度 66 °C；频率 415 kHz；功率 215 mW；阈值 71 %。
+记录 qhxg78：超时 351 ms，温度 23 °C，电流 210 mA，接口 DMA，校验 0x7743，时钟 28 MHz。跟踪 qhxg78：频率 291 kHz；接口 I2C；时钟 117 MHz；阈值 77 %；偏移 0x0716；温度 84 °C；主题 TDD 红绿重构工作流·LRU 缓存的测试审查与失败修复提交粒度过大。配置 qhxg78：温度 66 °C；频率 415 kHz；功率 215 mW；阈值 71 %。
 
 ## 适用范围与核验口径（bdgbve）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qhxg78：校验 0x0CAD、功率 144 mW、偏移 0xC824、接口 I2C、样本 106 条。 基线 qhxg78：频率 286 kHz，校验 0x0E54，功率 306 mW，电压 3.6 V，超时 502 ms，总线 CAN。 口径 qhxg78：偏移 0xABAC，电压 2.8 V，步长 42 KB，电流 254 mA，频率 33 kHz。
+核对 qhxg78：校验 0x0CAD、功率 144 mW、偏移 0xC824、接口 I2C、样本 106 条。基线 qhxg78：频率 286 kHz，校验 0x0E54，功率 306 mW，电压 3.6 V，超时 502 ms，总线 CAN。口径 qhxg78：偏移 0xABAC，电压 2.8 V，步长 42 KB，电流 254 mA，频率 33 kHz。
 
 ## 核心要点（8 条）（bdgbve）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-046） |
 | `pytest -q -k lru_cache --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-046） |
 
-复核 qhxg78：样本 101 条，阈值 75 %，掩码 0x54DA，接口 PWM。 核对 qhxg78：频率 642 kHz，总线 SPI，样本 81 条，温度 95 °C。 口径 qhxg78：步长 52 B；重试 6 次；温度 86 °C；偏移 0xA68C；样本 93 份。
+复核 qhxg78：样本 101 条，阈值 75 %，掩码 0x54DA，接口 PWM。核对 qhxg78：频率 642 kHz，总线 SPI，样本 81 条，温度 95 °C。口径 qhxg78：步长 52 B；重试 6 次；温度 86 °C；偏移 0xA68C；样本 93 份。
 
 ```python
 # AI 生成测试审查与修复（LRU 缓存，问题：提交粒度过大）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-046"
 
 ## 可核验事实清单（10 条）（bdgbve）
 
-- **事实 1：** 记录 D06-deepen-046：LRU 缓存 使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0D87 / 98 ms / 3.0 V / CAN / E0130 / 核验日期：2026-12-17）（D06-deepen-046）
+- **事实 1：** 记录 D06-deepen-046：LRU 缓存使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0D87 / 98 ms / 3.0 V / CAN / E0130 / 核验日期：2026-12-17）（D06-deepen-046）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「LRU 缓存」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04FB / 111 ms / 3.1 V / UART / E0133 / 核验日期：2026-12-17）（D06-deepen-046）
 - **事实 3：** 失败模式：AI 生成测试出现「提交粒度过大」：先写实现再补测试，测试从未在缺陷版本上失败过（0x013B / 124 ms / 3.2 V / SPI / E0136 / 核验日期：2026-12-17）（D06-deepen-046）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0BAE / 137 ms / 3.3 V / PWM / E0139 / 核验日期：2026-12-17）（D06-deepen-046）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=79%, record=D06-deepen-046"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0C3 / 112 MHz / 205 ms / 3.1 V / 78% / 259 KB / R06-D06 / E0363 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0C3 / 112 MHz / 205 ms / 3.1 V / 78% / 259 KB / E0363 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bdgbve）
 
-示例 qhxg78：超时 550 ms；重试 8 次；校验 0x7B9B；温度 68 °C；时钟 225 MHz。 归档 qhxg78：样本 69 份，重试 7 次，偏移 0xC824，阈值 91 %，温度 81 °C，电压 2.3 V。 样例 qhxg78：校验 0x0CAD；掩码 0x2747；阈值 85 %；接口 GPIO；超时 471 ms；命令 mvn -q -Dtest=DeviceTest test。
+示例 qhxg78：超时 550 ms；重试 8 次；校验 0x7B9B；温度 68 °C；时钟 225 MHz。归档 qhxg78：样本 69 份，重试 7 次，偏移 0xC824，阈值 91 %，温度 81 °C，电压 2.3 V。样例 qhxg78：校验 0x0CAD；掩码 0x2747；阈值 85 %；接口 GPIO；超时 471 ms；命令 mvn -q -Dtest=DeviceTest test。
 
-配置 qhxg78：重试 7 轮、功率 510 mW、掩码 0x54DA、电压 2.4 V、步长 15 KB。 验收 qhxg78：阈值 84 %；总线 CAN；步长 34 KB；重试 4 轮。 核对 qhxg78：频率 214 kHz、校验 0x0E54、时钟 166 MHz、电流 66 mA、样本 85 份、总线 SPI。
+配置 qhxg78：重试 7 轮、功率 510 mW、掩码 0x54DA、电压 2.4 V、步长 15 KB。验收 qhxg78：阈值 84 %；总线 CAN；步长 34 KB；重试 4 轮。核对 qhxg78：频率 214 kHz、校验 0x0E54、时钟 166 MHz、电流 66 mA、样本 85 份、总线 SPI。
 
-基线 qhxg78：总线 PWM，偏移 0xC197，电流 248 mA，掩码 0xE57D。 核对 qhxg78：样本 26 组；阈值 67 %；电流 876 mA；频率 693 kHz；掩码 0x0AC4。 核对 qhxg78：总线 I2C；电流 521 mA；重试 4 轮；频率 549 kHz。 记录 qhxg78：校验 0x0CAD；偏移 0xC197；温度 91 °C；超时 353 ms。 示例 qhxg78：温度 80 °C；阈值 84 %；步长 54 KB；掩码 0xE57D；重试 7 次；接口 DMA。
+基线 qhxg78：总线 PWM，偏移 0xC197，电流 248 mA，掩码 0xE57D。核对 qhxg78：样本 26 组；阈值 67 %；电流 876 mA；频率 693 kHz；掩码 0x0AC4。核对 qhxg78：总线 I2C；电流 521 mA；重试 4 轮；频率 549 kHz。记录 qhxg78：校验 0x0CAD；偏移 0xC197；温度 91 °C；超时 353 ms。示例 qhxg78：温度 80 °C；阈值 84 %；步长 54 KB；掩码 0xE57D；重试 7 次；接口 DMA。
 
 ## 关联阅读（bdgbve）
 
-- R06 基础页：[r06-046-d06-tdd-lru-cache.md](r06-046-d06-tdd-lru-cache.md)
-- 同模块 R06 关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
+- 基础页：[r06-046-d06-tdd-lru-cache.md](r06-046-d06-tdd-lru-cache.md)
+- 同模块关联页（D06-new-012）：[r06-012-d06-integration-e2e-http-api.md](r06-012-d06-integration-e2e-http-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bdgbve）
 
-跟踪 qhxg78：重试 5 次，校验 0x0E54，超时 388 ms，样本 118 条。 核对 qhxg78：偏移 0xABAC、重试 7 次、总线 UART、掩码 0xE57D。 记录 qhxg78：偏移 0xABAC；温度 18 °C；重试 7 次；超时 367 ms；样本 89 组；校验 0xFD00。 记录 qhxg78：接口 UART、功率 305 mW、总线 SPI、重试 2 轮。 提醒 qhxg78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·LRU 缓存 的测试审查与失败修复提交粒度过大」记录不符以官方最新页面为准。 核对 qhxg78：记录 D06-deepen-046 的主题为「TDD 红绿重构工作流·LRU 缓存 的测试审查与失败修复提交粒度过大」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
+跟踪 qhxg78：重试 5 次，校验 0x0E54，超时 388 ms，样本 118 条。核对 qhxg78：偏移 0xABAC、重试 7 次、总线 UART、掩码 0xE57D。记录 qhxg78：偏移 0xABAC；温度 18 °C；重试 7 次；超时 367 ms；样本 89 组；校验 0xFD00。记录 qhxg78：接口 UART、功率 305 mW、总线 SPI、重试 2 轮。提醒 qhxg78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·LRU 缓存的测试审查与失败修复提交粒度过大」记录不符以官方最新页面为准。核对 qhxg78：记录 D06-deepen-046 的主题为「TDD 红绿重构工作流·LRU 缓存的测试审查与失败修复提交粒度过大」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·帧编解码的 AI 生成测试审查与失败修复——测试过拟合](./r06-deepen-045-d06-tdd-frame-codec.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·重试定时器的 AI 生成测试审查与失败修复——重复测试](./r06-deepen-047-d06-tdd-retry-timer.md)

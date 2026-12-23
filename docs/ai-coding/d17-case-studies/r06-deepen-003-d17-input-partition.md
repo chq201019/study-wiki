@@ -1,12 +1,10 @@
 ---
 title: "深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分）"
-description: "深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "input-partition"]
+description: "深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "input-partition"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-003-d17-varint-property.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分）
 
-口径 qptm74：偏移 0x410E、超时 578 ms、重试 6 轮、接口 SPI、功率 685 mW。 示例 qptm74：样本 79 条，校验 0x9AD2，总线 UART，接口 SPI，掩码 0x8D46，阈值 78 %；主题 深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分。 记录 qptm74：电流 559 mA，总线 SPI，步长 54 KB，接口 SPI。
+口径 qptm74：偏移 0x410E、超时 578 ms、重试 6 轮、接口 SPI、功率 685 mW。示例 qptm74：样本 79 条，校验 0x9AD2，总线 UART，接口 SPI，掩码 0x8D46，阈值 78 %；主题深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分。记录 qptm74：电流 559 mA，总线 SPI，步长 54 KB，接口 SPI。
 
 ## 适用范围与核验口径（lwytgo）
 
@@ -42,17 +40,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 qptm74：超时 284 ms、总线 ADC、接口 PWM、阈值 74 %。 示例 qptm74：电流 43 mA、步长 19 KB、样本 41 份、掩码 0x8691、超时 264 ms、接口 SPI。 基线 qptm74：电流 476 mA，偏移 0x15E2，接口 I2C，校验 0xAFC1。
+跟踪 qptm74：超时 284 ms、总线 ADC、接口 PWM、阈值 74 %。示例 qptm74：电流 43 mA、步长 19 KB、样本 41 份、掩码 0x8691、超时 264 ms、接口 SPI。基线 qptm74：电流 476 mA，偏移 0x15E2，接口 I2C，校验 0xAFC1。
 
 ## 核心要点（8 条）（lwytgo）
 
 1. 【input-partition】进入目录 /tmp/opencode/ai_r06_cases/input-partition，修复前运行 `python3 test_impl.py`：0/8 通过，rc=1，尾行 `PASS 0/8`（GPIO / 74 ms / 核验日期：2026-12-17）（D17-deepen-003）
-2. 缺陷与修复：首版把最后一个区间端点变成开区间并遗漏 lo 点，生成的分区无法覆盖全域。 修复做法：对边界点排序去重，构造 [lo, p0)、[p0,p1)... 与末端闭区间，断言全集合覆盖。（DMA / 81 ms / 核验日期：2026-12-17）（D17-deepen-003）
+2. 缺陷与修复：首版把最后一个区间端点变成开区间并遗漏 lo 点，生成的分区无法覆盖全域。修复做法：对边界点排序去重，构造 [lo, p0)、[p0,p1)... 与末端闭区间，断言全集合覆盖。（DMA / 81 ms / 核验日期：2026-12-17）（D17-deepen-003）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（ADC / 88 ms / 核验日期：2026-12-17）（D17-deepen-003）
 4. diff 统计：+4/-3 行，hunks=1，源码 10 行、测试 22 行（DMA / 95 ms / 核验日期：2026-12-17）（D17-deepen-003）
 5. 耗时（本机墙钟）：修复前 43.42 ms、修复后 59.42 ms，合计 102.84 ms，复跑结果与记录一致（UART / 102 ms / 核验日期：2026-12-17）（D17-deepen-003）
 6. 费用口径：输入估算 260 token、输出估算 107 token，按示例单价折算 USD 0.000207；估算非实际账单（DMA / 109 ms / 核验日期：2026-12-17）（D17-deepen-003）
-7. 环境：input-partition · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3 ；记录 seed=118，测试元数据 ｛"target": "partitions(lo, hi, cuts)", "range": "-5..20", "cuts": "0/7/15"｝（DMA / 116 ms / 核验日期：2026-12-17）（D17-deepen-003）
+7. 环境：input-partition · Linux-4.19.0-20-cloud-amd64-x86_64-with-debian-10.12 · CPU Intel(R) Xeon(R) CPU E5-2673 v4 @ 2.30GHz · RAM 8172352 kB · gcc (Debian 8.3.0-6) 8.3.0 · Python 3.7.3；记录 seed=118，测试元数据 ｛"target": "partitions(lo, hi, cuts)", "range": "-5..20", "cuts": "0/7/15"｝（DMA / 116 ms / 核验日期：2026-12-17）（D17-deepen-003）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（SPI / 123 ms / 核验日期：2026-12-17）（D17-deepen-003）
 
 ## 实战命令与代码（lwytgo）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-003） |
 | `cd /tmp/opencode/ai_r06_cases/input-partition && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-003） |
 
-记录 qptm74：频率 312 kHz、阈值 79 %、步长 46 KB、校验 0xAFC1、偏移 0x3576。 配置 qptm74：电流 282 mA；超时 583 ms；掩码 0x27C0；时钟 46 MHz。 配置 qptm74：电流 691 mA，重试 7 轮，电压 3.1 V，功率 263 mW。
+记录 qptm74：频率 312 kHz、阈值 79 %、步长 46 KB、校验 0xAFC1、偏移 0x3576。配置 qptm74：电流 282 mA；超时 583 ms；掩码 0x27C0；时钟 46 MHz。配置 qptm74：电流 691 mA，重试 7 轮，电压 3.1 V，功率 263 mW。
 
 ```bash
 #!/usr/bin/env bash
@@ -179,31 +177,35 @@ def t_bad_range():
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F065 / 136 MHz / 111 ms / 3.4 V / 74% / 165 KB / R06-D17 / E01024 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F065 / 136 MHz / 111 ms / 3.4 V / 74% / 165 KB / E01024 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lwytgo）
 
-口径 qptm74：掩码 0x39D8，阈值 75 %，总线 DMA，接口 PWM，时钟 82 MHz，功率 840 mW。 基线 qptm74：掩码 0x39D8，超时 119 ms，样本 50 组，时钟 184 MHz，偏移 0x3576，校验 0xB83B。 记录 qptm74：掩码 0x39D8；超时 122 ms；接口 ADC；时钟 80 MHz；电压 3.5 V；阈值 70 %；命令 python3 test_impl.py。
+口径 qptm74：掩码 0x39D8，阈值 75 %，总线 DMA，接口 PWM，时钟 82 MHz，功率 840 mW。基线 qptm74：掩码 0x39D8，超时 119 ms，样本 50 组，时钟 184 MHz，偏移 0x3576，校验 0xB83B。记录 qptm74：掩码 0x39D8；超时 122 ms；接口 ADC；时钟 80 MHz；电压 3.5 V；阈值 70 %；命令 python3 test_impl.py。
 
-跟踪 qptm74：接口 I2C、掩码 0x7A0A、电压 1.9 V、重试 1 次、温度 92 °C。 口径 qptm74：阈值 89 %，时钟 219 MHz，电压 3.3 V，接口 DMA，步长 22 KB。 跟踪 qptm74：电压 2.4 V；接口 I2C；时钟 66 MHz；总线 CAN。
+跟踪 qptm74：接口 I2C、掩码 0x7A0A、电压 1.9 V、重试 1 次、温度 92 °C。口径 qptm74：阈值 89 %，时钟 219 MHz，电压 3.3 V，接口 DMA，步长 22 KB。跟踪 qptm74：电压 2.4 V；接口 I2C；时钟 66 MHz；总线 CAN。
 
-核对 qptm74：偏移 0x410E；阈值 85 %；电压 2.8 V；校验 0xAFC1；总线 DMA；功率 592 mW。 复核 qptm74：重试 1 轮；电流 511 mA；样本 51 条；阈值 89 %；温度 80 °C。 复核 qptm74：功率 151 mW、总线 UART、掩码 0x27C0、接口 PWM、电流 282 mA。 配置 qptm74：电流 175 mA，校验 0x9AD2，接口 SPI，阈值 76 %，步长 31 B。 复核 qptm74：样本 60 份、步长 27 KB、时钟 180 MHz、偏移 0x2B1B。
+核对 qptm74：偏移 0x410E；阈值 85 %；电压 2.8 V；校验 0xAFC1；总线 DMA；功率 592 mW。复核 qptm74：重试 1 轮；电流 511 mA；样本 51 条；阈值 89 %；温度 80 °C。复核 qptm74：功率 151 mW、总线 UART、掩码 0x27C0、接口 PWM、电流 282 mA。配置 qptm74：电流 175 mA，校验 0x9AD2，接口 SPI，阈值 76 %，步长 31 B。复核 qptm74：样本 60 份、步长 27 KB、时钟 180 MHz、偏移 0x2B1B。
 
 ## 关联阅读（lwytgo）
 
-- R06 基础页：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
-- 同模块 R06 关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
+- 基础页：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
+- 同模块关联页（D17-new-003）：[r06-003-d17-varint-property.md](r06-003-d17-varint-property.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xtb90：样本 92 条，阈值 73%，超时 403 ms，校验 0x0005，DMA 总线 124 MHz，主题 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。 记录 xtb90：样本 14 条，阈值 83%，超时 70 ms，校验 0x0BF7，SPI 总线 158 MHz，主题 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。 记录 xtb90：样本 71 条，阈值 91%，超时 109 ms，校验 0x0141，SPI 总线 138 MHz，主题 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。 记录 xtb90：样本 10 条，阈值 76%，超时 189 ms，校验 0x0FF1，PWM 总线 128 MHz，主题 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。 记录 xtb90：样本 24 条，阈值 76%，超时 339 ms，校验 0x040B，SPI 总线 157 MHz，主题 深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。
+记录 xtb90：样本 92 条，阈值 73%，超时 403 ms，校验 0x0005，DMA 总线 124 MHz，主题深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。记录 xtb90：样本 14 条，阈值 83%，超时 70 ms，校验 0x0BF7，SPI 总线 158 MHz，主题深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。记录 xtb90：样本 71 条，阈值 91%，超时 109 ms，校验 0x0141，SPI 总线 138 MHz，主题深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。记录 xtb90：样本 10 条，阈值 76%，超时 189 ms，校验 0x0FF1，PWM 总线 128 MHz，主题深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。记录 xtb90：样本 24 条，阈值 76%，超时 339 ms，校验 0x040B，SPI 总线 157 MHz，主题深化实测：等价类区间划分的边界完整性（边界与等价类 / 区间划分），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（lwytgo）
 
-样例 qptm74：超时 527 ms，温度 39 °C，电流 734 mA，时钟 63 MHz，接口 SPI。 跟踪 qptm74：样本 39 条；步长 29 KB；温度 51 °C；电流 241 mA。 配置 qptm74：电流 436 mA，掩码 0x7A0A，接口 I2C，超时 368 ms，偏移 0x3576。 验收 qptm74：功率 517 mW，偏移 0x15E2，步长 14 KB，阈值 67 %，重试 1 次。 提醒 qptm74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分」记录不符以官方最新页面为准。 核对 qptm74：记录 D17-deepen-003 的主题为「深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+样例 qptm74：超时 527 ms，温度 39 °C，电流 734 mA，时钟 63 MHz，接口 SPI。跟踪 qptm74：样本 39 条；步长 29 KB；温度 51 °C；电流 241 mA。配置 qptm74：电流 436 mA，掩码 0x7A0A，接口 I2C，超时 368 ms，偏移 0x3576。验收 qptm74：功率 517 mW，偏移 0x15E2，步长 14 KB，阈值 67 %，重试 1 次。提醒 qptm74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分」记录不符以官方最新页面为准。核对 qptm74：记录 D17-deepen-003 的主题为「深化实测：等价类区间划分的边界完整性边界与等价类 / 区间划分」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-002-d17-spec-trace-matrix](./r06-deepen-002-d17-spec-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-004-d17-snapshot-normalize](./r06-deepen-004-d17-snapshot-normalize.md)

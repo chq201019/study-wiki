@@ -1,9 +1,8 @@
 ---
 title: "架构决策记录 ADR模板：CoAP/Thread协议栈规格包"
-description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "coap-thread", "topic/coap", "topic/thread"]
+description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
@@ -18,7 +17,7 @@ sources:
 
 # 架构决策记录 ADR模板：CoAP/Thread协议栈规格包
 
-「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-017）。 本页按 架构决策记录 ADR 组织：验收命令为 `ot-ctl state`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。」，核验日期 2026-12-16；算例口径 种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。
+「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-017）。本页按架构决策记录 ADR 组织：验收命令为 `ot-ctl state`，通过标准为「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。」，核验日期 2026-12-16；算例口径种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。
 
 ## 事实速查与参数表：架构决策记录 ADR模板：CoAP…（D03-new-017）
 
@@ -29,7 +28,7 @@ sources:
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D03-new-017 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D03-new-017 |
 | 主验证命令 | `ot-ctl state` · 记录 D03-new-017 |
-| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。 · 记录 D03-new-017 |
+| 验收指标 | ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。· 记录 D03-new-017 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D03-new-017 |
 
 ## 关键字段与命令速查表：架构决策记录 ADR模板：CoAP…（D03-new-017）
@@ -62,34 +61,34 @@ sources:
 
 ## 工程场景与边界条件：架构决策记录 ADR模板：CoAP…（D03-new-017）
 
-本页 D03-new-017 处理「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以 架构决策记录 ADR 为主线，先固定 种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。（记录 S4676-7962/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S4676-7962/2）
+本页 D03-new-017 处理「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」，对象锁定为 CoAP 与 Thread/Matter 入网，方法以架构决策记录 ADR 为主线，先固定种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。（记录 S4676-7962/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S4676-7962/2）
 
-对 D03-new-017 而言，ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接，这是后续判定与回归的依据（S4676-7962）。 检查 D03-new-017 时不要漏掉：收集官方手册章节与现有实现；把它对应到编号 S4676-7962 的命令输出。 现场核对项（D03-new-017）：评审并映射测试/验收证据，同时保留 S4676-7962 的原始输出。
+对 D03-new-017 而言，ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接，这是后续判定与回归的依据（S4676-7962）。检查 D03-new-017 时不要漏掉：收集官方手册章节与现有实现；把它对应到编号 S4676-7962 的命令输出。现场核对项（D03-new-017）：评审并映射测试/验收证据，同时保留 S4676-7962 的原始输出。
 
-结合 CoAP 与 Thread/Matter 入网 的现场条件，ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。（D03-new-017）；在 D03-new-017 中以 `ot-ctl state` 复验并登记 S4676-7962。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接。（D03-new-017），与 S4676-7962 对应的日志/抓包时间窗一并归档（D03-new-017）。 本页 D03-new-017 的种子算例（S4676-7962）：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（USD 0.00081）。
+结合 CoAP 与 Thread/Matter 入网的现场条件，ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。（D03-new-017）；在 D03-new-017 中以 `ot-ctl state` 复验并登记 S4676-7962。面向 CoAP 与 Thread/Matter 入网的交叉验证：ADR 状态可演进：Superseded 时应指向新 ADR 编号，保留历史链接。（D03-new-017），与 S4676-7962 对应的日志/抓包时间窗一并归档（D03-new-017）。本页 D03-new-017 的种子算例（S4676-7962）：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（USD 0.00081）。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。（记录 S4676-7962/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑。（记录 S4676-7962/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 RFC 7252 CoAP 的版本与访问日期（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。（记录 S4676-7962/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑。（记录 S4676-7962/4）
 
-复核 D03-new-017 时逐字确认：协议栈选择 ADR 示例：LwIP vs W5500 硬件栈、Mosquitto 桥接 vs 直连、Thread vs Zigbee。（D03-new-017）（S4676-7962）。 从风险控制角度，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D03-new-017）；在 D03-new-017 中把它写成失败注入或回归用例（S4676-7962）。 复核 D03-new-017 时逐字确认：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-new-017）（S4676-7962）。 对 D03-new-017 的预算口径（S4676-7962）：输入 796 token、输出 476 token、折算 USD 0.00081；伴随 0xC504/124 B/-41 dBm/2 s 的复算参数。
+复核 D03-new-017 时逐字确认：协议栈选择 ADR 示例：LwIP vs W5500 硬件栈、Mosquitto 桥接 vs 直连、Thread vs Zigbee。（D03-new-017）（S4676-7962）。从风险控制角度，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D03-new-017）；在 D03-new-017 中把它写成失败注入或回归用例（S4676-7962）。复核 D03-new-017 时逐字确认：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-new-017）（S4676-7962）。对 D03-new-017 的预算口径（S4676-7962）：输入 796 token、输出 476 token、折算 USD 0.00081；伴随 0xC504/124 B/-41 dBm/2 s 的复算参数。
 
-页面 D03-new-017 以 CoAP 与 Thread/Matter 入网 为中心，不做范围外改动；主线 架构决策记录 ADR，种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。（记录 S4676-7962/5） 编号 S4676-7962（D03-new-017）的算例条件：CRC16=0xC504，帧长 124 B，信号 -41 dBm，重试退避 2 s，预算 796+476 token（USD 0.00081）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。（记录 S4676-7962/6）
+页面 D03-new-017 以 CoAP 与 Thread/Matter 入网为中心，不做范围外改动；主线架构决策记录 ADR，种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。（记录 S4676-7962/5） 编号 S4676-7962（D03-new-017）的算例条件：CRC16=0xC504，帧长 124 B，信号 -41 dBm，重试退避 2 s，预算 796+476 token（USD 0.00081）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。（记录 S4676-7962/6）
 
-现场核对项（D03-new-017）：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，同时保留 S4676-7962 的原始输出。 在执行记录中补充：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz，并由 D03-new-017 的验收清单核对（S4676-7962）。 工作底稿里应保留这一条：典型故障现象：ot-ctl state 一直是 detached（D03-new-017 / S4676-7962）（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。
+现场核对项（D03-new-017）：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，同时保留 S4676-7962 的原始输出。在执行记录中补充：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz，并由 D03-new-017 的验收清单核对（S4676-7962）。工作底稿里应保留这一条：典型故障现象：ot-ctl state 一直是 detached（D03-new-017 / S4676-7962）（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。
 
 ## 交付要点（8 条）（D03-new-017）
 
-1. **范围与完成定义。** 处理「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」时先固定完成定义：以 `ot-ctl state` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D03-new-017：对象 CoAP 与 Thread/Matter 入网，方法 架构决策记录 ADR，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 coap-thread-adr，来源锚点 RFC 7252 CoAP，算例/预算 种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。
-3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D03-new-017：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ot-ctl state` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D03-new-017：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D03-new-017）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D03-new-017）：ADR 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081） 记录。 边界记录（D03-new-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `ot-ctl state` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D03-new-017）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」时先固定完成定义：以 `ot-ctl state` 复跑并满足「ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D03-new-017：对象 CoAP 与 Thread/Matter 入网，方法架构决策记录 ADR，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 coap-thread-adr，来源锚点 RFC 7252 CoAP，算例/预算种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081）。
+3. **事实参数与口径。** 引用官方来源 RFC 7252 CoAP 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D03-new-017：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ot-ctl state` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D03-new-017：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D03-new-017）：ADR 记录为什么选 A 不选 B，必须列出至少 2 个候选方案及被拒原因。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D03-new-017）：ADR 缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081） 记录。边界记录（D03-new-017）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `ot-ctl state` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D03-new-017）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D03-new-017）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-017）（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。
+以下命令按 CoAP 与 Thread/Matter 入网与架构决策记录 ADR 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-017）（补充：见「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」）。
 
 ```bash
 ot-ctl state
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D03-new-017）
 
-- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-017）。 纠正：规格与测试/接口契约不一致（记录 D03-new-017）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D03-new-017）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-017）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-017）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-017）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081） 仅作口径说明，上板需仪器与环境记录（D03-new-017）。 纠正：ADR 缺少可测字段或版本引用（记录 D03-new-017）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-017）。 纠正：规格与测试/接口契约不一致（记录 D03-new-017）。
+- **误区 1：** 把「ADR 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-017）。纠正：规格与测试/接口契约不一致（记录 D03-new-017）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D03-new-017）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-017）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-017）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-017）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4676 示例：帧长 124 B、CRC16=0xC504、RSSI -41 dBm、退避 2 s、输入约 796 token/输出约 476 token（示例单价折算 USD 0.00081） 仅作口径说明，上板需仪器与环境记录（D03-new-017）。纠正：ADR 缺少可测字段或版本引用（记录 D03-new-017）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-017）。纠正：规格与测试/接口契约不一致（记录 D03-new-017）。
 
 ## 验收核对表（D03-new-017）
 
@@ -160,7 +159,7 @@ git diff --stat && git diff --check
 
 ## 相关页面（D03-new-017）
 
-- R05 配套深化页：[r05-deepen-017-coap-thread-adr-handoff.md](r05-deepen-017-coap-thread-adr-handoff.md)
+- 配套深化页：[r05-deepen-017-coap-thread-adr-handoff.md](r05-deepen-017-coap-thread-adr-handoff.md)
 - 同模块关联：[r05-002-wifi-provision-adr.md](r05-002-wifi-provision-adr.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D03-new-017）
 
-以下来源用于「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」R05 口径核对（记录 D03-new-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「架构决策记录 ADR模板：CoAP/Thread协议栈规格包」 口径核对（记录 D03-new-017），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-017）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-017）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-017）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-017）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-017）
+
+---
+
+**上一篇**：[CoAP 与 Thread/Matter 入网产品需求文档 PRD：规格与验收](./r05-016-coap-thread-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CoAP 与 Thread/Matter 入网接口契约撰写指南](./r05-018-coap-thread-contract.md)

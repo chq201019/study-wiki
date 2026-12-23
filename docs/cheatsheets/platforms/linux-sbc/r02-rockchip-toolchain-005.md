@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换（RK3568 EVB · R02-005）"
-description: "RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换（RK3568 EVB）"
+description: "RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换；适用 RK3568 EVB 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/rockchip"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568 EVB / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换（RK3568 EVB · R02-005）
+# RK3568/RK3566/RK3588 工具链命令速查表：迁移后的工具链切换（RK3568 EVB）
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568 EVB）｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **日志、串口与错误定位 · 迁移后的工具链切换**：ls /sys/class/pwm/；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（迁移后的工具链切换）**：评审与测试时重点看 wdctl / systemctl status watchdog（查看看门狗状态） 的校验/回读选项；pinctrl 设置冲突导致外设不工作（同一引脚被多节点复用） 高发于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
 10. **迁移后的工具链切换｜低功耗与功耗测量命令**：注意 eMMC/SD 数据落盘；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 ls /sys/class/pwm/ 或外接电流表复验各模式电流与唤醒周期。
-11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档 与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **迁移后的工具链切换 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **来源与核验 · 迁移后的工具链切换**：核验日期 2026-12-16；依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（迁移后的工具链切换） | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x | R02-005 焦点: gpioinfo；接线按板级原理图 |
-| 构建/编译（迁移后的工具链切换） | `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本表版本） | R02-005 焦点: gpioinfo；接线按板级原理图 |
-| 烧录/下载（迁移后的工具链切换） | `ls /sys/class/pwm/` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本篇版本） | R02-005 焦点: gpioinfo；接线按板级原理图 |
-| 调试/寄存器查看（迁移后的工具链切换） | `echo 0 > /sys/class/pwm/pwmchip0/export` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本篇版本） | R02-005 焦点: gpioinfo；接线按板级原理图 |
-| 日志/产物核验（迁移后的工具链切换） | `cat /sys/class/gpio/gpiochip0/label` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本表版本） | R02-005 焦点: gpioinfo；接线按板级原理图 |
+| 版本/环境排查（迁移后的工具链切换） | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x | 焦点: gpioinfo；接线按板级原理图 |
+| 构建/编译（迁移后的工具链切换） | `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 烧录/下载（迁移后的工具链切换） | `ls /sys/class/pwm/` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本篇版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 调试/寄存器查看（迁移后的工具链切换） | `echo 0 > /sys/class/pwm/pwmchip0/export` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本篇版本） | 焦点: gpioinfo；接线按板级原理图 |
+| 日志/产物核验（迁移后的工具链切换） | `cat /sys/class/gpio/gpiochip0/label` | Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian（按本表版本） | 焦点: gpioinfo；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · 工具链命令 · 迁移后的工具链切换（R02-005）
+# RK3568/RK3566/RK3588 · 工具链命令 · 迁移后的工具链切换（）
 # 适用: RK3568 EVB | SDK: Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x | 核验: 2026-12-16
 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
@@ -74,7 +72,7 @@ echo 0 > /sys/class/pwm/pwmchip0/export
 
 ## 使用与核验建议
 
-处理 RK3568/RK3566/RK3588（RK3568 EVB）的「迁移后的工具链切换」时，把 gpioinfo 作为入口、gpioset -c gpiochip0 42=1 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 RK3568/RK3566/RK3588（RK3568 EVB）的「迁移后的工具链切换」时，把 gpioinfo 作为入口、gpioset -c gpiochip0 42=1 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ echo 0 > /sys/class/pwm/pwmchip0/export
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「迁移后的工具链切换」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（RK3568 EVB）：围绕「迁移后的工具链切换」在 gpioinfo 上搭建最小测试，记录 `gpioget -c gpiochip0 42` 的输出，并复核 `/sys/kernel/debug/pinctrl/` 的读回值。
-- 任务 B：以 gpioset -c gpiochip0 42=1 作交叉查验，对照 `设备树 pwm 节点（rockchip,rk3568-pwm / rk3588-pwm）` 与 `GPIO0–GPIO4 IRQ 汇总到 GIC` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 gpioset -c gpiochip0 42=1 作交叉查验，对照 `设备树 pwm 节点（rockchip,rk3568-pwm / rk3588-pwm）` 与 `GPIO0–GPIO4 IRQ 汇总到 GIC` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Mainline 与 BSP 设备树引脚编号/外设可用性不同」边界场景，按本篇定位步骤排查并用 `gpiomon -c gpiochip0 42` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568 EVB
 # 主题: 迁移后的工具链切换 | 焦点: gpioinfo
 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins
 ls /sys/class/pwm/
 echo 0 > /sys/class/pwm/pwmchip0/export
 cat /sys/class/gpio/gpiochip0/label
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-rockchip-toolchain-006.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-toolchain-006.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 工具链命令速查表：批量编译与复现构建（RK3588S（](./r02-rockchip-toolchain-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 工具链命令速查表：SDK 安装与版本检查（RK3568](./r02-rockchip-toolchain-006.md)

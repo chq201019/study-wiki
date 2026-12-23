@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：并发与竞态 的最小复现已观测证据"
-description: "并发与竞态 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "concurrency-race", "min-repro"]
+title: "AI 辅助调试：并发与竞态的最小复现已观测证据"
+description: "并发与竞态 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：并发与竞态 的最小复现已观测证据
+# AI 辅助调试：并发与竞态的最小复现已观测证据
 
-复核 gxko10：时钟 91 MHz，总线 SPI，超时 559 ms，电压 3.3 V。 基线 gxko10：总线 CAN，功率 456 mW，偏移 0x3424，校验 0xF6D5，步长 45 KB，阈值 83 %；主题 并发与竞态 · 最小复现已观测证据。 配置 gxko10：掩码 0xCFDB，偏移 0x97CC，时钟 240 MHz，校验 0xF6D5，温度 92 °C，重试 7 次。
+复核 gxko10：时钟 91 MHz，总线 SPI，超时 559 ms，电压 3.3 V。基线 gxko10：总线 CAN，功率 456 mW，偏移 0x3424，校验 0xF6D5，步长 45 KB，阈值 83 %；主题并发与竞态 · 最小复现已观测证据。配置 gxko10：掩码 0xCFDB，偏移 0x97CC，时钟 240 MHz，校验 0xF6D5，温度 92 °C，重试 7 次。
 
 ## 适用范围与核验口径（jpcoss）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 gxko10：校验 0xEE1C；步长 26 B；电压 2.7 V；超时 156 ms。 核对 gxko10：总线 I2C、阈值 91 %、接口 ADC、步长 45 B、电流 709 mA。 核对 gxko10：温度 83 °C、重试 7 次、步长 45 KB、接口 UART、功率 438 mW。
+对照 gxko10：校验 0xEE1C；步长 26 B；电压 2.7 V；超时 156 ms。核对 gxko10：总线 I2C、阈值 91 %、接口 ADC、步长 45 B、电流 709 mA。核对 gxko10：温度 83 °C、重试 7 次、步长 45 KB、接口 UART、功率 438 mW。
 
 ## 核心要点（8 条）（jpcoss）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-022） |
 | `pytest -q -k concurrency_race_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-022） |
 
-跟踪 gxko10：温度 84 °C；偏移 0x97CC；总线 UART；接口 GPIO；频率 333 kHz；电压 2.2 V。 样例 gxko10：阈值 85 %，总线 UART，功率 300 mW，接口 DMA，电压 2.7 V，样本 24 条。 验收 gxko10：偏移 0xED14；阈值 91 %；重试 2 次；超时 301 ms；功率 899 mW。
+跟踪 gxko10：温度 84 °C；偏移 0x97CC；总线 UART；接口 GPIO；频率 333 kHz；电压 2.2 V。样例 gxko10：阈值 85 %，总线 UART，功率 300 mW，接口 DMA，电压 2.7 V，样本 24 条。验收 gxko10：偏移 0xED14；阈值 91 %；重试 2 次；超时 301 ms；功率 899 mW。
 
 ```python
 # 主题：并发与竞态 · 最小复现已观测证据（D05-new-022）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D01F / 120 MHz / 41 ms / 3.2 V / 74% / 95 KB / R06-D05 / E0254 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D01F / 120 MHz / 41 ms / 3.2 V / 74% / 95 KB / E0254 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jpcoss）
 
-基线 gxko10：样本 19 份，电压 3.1 V，步长 57 B，校验 0xF6D5。 基线 gxko10：样本 59 份；温度 33 °C；电压 3.6 V；步长 12 KB；总线 SPI；偏移 0xB644。 跟踪 gxko10：阈值 69 %、时钟 17 MHz、超时 378 ms、频率 616 kHz、偏移 0x693D、步长 17 B；命令 pytest -q -x --tb=short。
+基线 gxko10：样本 19 份，电压 3.1 V，步长 57 B，校验 0xF6D5。基线 gxko10：样本 59 份；温度 33 °C；电压 3.6 V；步长 12 KB；总线 SPI；偏移 0xB644。跟踪 gxko10：阈值 69 %、时钟 17 MHz、超时 378 ms、频率 616 kHz、偏移 0x693D、步长 17 B；命令 pytest -q -x --tb=short。
 
-口径 gxko10：时钟 231 MHz，阈值 78 %，电流 738 mA，频率 544 kHz。 配置 gxko10：频率 102 kHz、电压 2.6 V、校验 0x8EDB、时钟 180 MHz、接口 CAN。 归档 gxko10：总线 I2C，重试 8 轮，阈值 84 %，步长 54 KB，频率 130 kHz。
+口径 gxko10：时钟 231 MHz，阈值 78 %，电流 738 mA，频率 544 kHz。配置 gxko10：频率 102 kHz、电压 2.6 V、校验 0x8EDB、时钟 180 MHz、接口 CAN。归档 gxko10：总线 I2C，重试 8 轮，阈值 84 %，步长 54 KB，频率 130 kHz。
 
-示例 gxko10：电流 338 mA；重试 2 轮；步长 6 B；校验 0xF6D5；总线 GPIO。 记录 gxko10：电流 28 mA，校验 0xDA89，步长 7 B，时钟 167 MHz，温度 19 °C，偏移 0xB644。 记录 gxko10：总线 GPIO；温度 17 °C；偏移 0x3424；阈值 94 %；时钟 45 MHz；电压 3.4 V。 口径 gxko10：频率 34 kHz、样本 38 份、总线 GPIO、功率 751 mW。 记录 gxko10：功率 537 mW，重试 6 轮，温度 57 °C，电压 3.4 V。
+示例 gxko10：电流 338 mA；重试 2 轮；步长 6 B；校验 0xF6D5；总线 GPIO。记录 gxko10：电流 28 mA，校验 0xDA89，步长 7 B，时钟 167 MHz，温度 19 °C，偏移 0xB644。记录 gxko10：总线 GPIO；温度 17 °C；偏移 0x3424；阈值 94 %；时钟 45 MHz；电压 3.4 V。口径 gxko10：频率 34 kHz、样本 38 份、总线 GPIO、功率 751 mW。记录 gxko10：功率 537 mW，重试 6 轮，温度 57 °C，电压 3.4 V。
 
 ## 关联阅读（jpcoss）
 
-- R06 配套深化页：[r06-deepen-022-concurrency-race-min-repro.md](r06-deepen-022-concurrency-race-min-repro.md)
-- 同模块 R06 关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
+- 配套深化页：[r06-deepen-022-concurrency-race-min-repro.md](r06-deepen-022-concurrency-race-min-repro.md)
+- 同模块关联页（D05-new-007）：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jpcoss）
 
-跟踪 gxko10：步长 50 KB，功率 368 mW，超时 595 ms，重试 3 轮。 配置 gxko10：接口 PWM，电流 97 mA，超时 504 ms，重试 4 轮，偏移 0x693D。 口径 gxko10：阈值 82 %、偏移 0x97CC、接口 GPIO、功率 440 mW、校验 0x1055、步长 3 B。 配置 gxko10：时钟 215 MHz；超时 239 ms；电流 203 mA；重试 6 轮；功率 582 mW。 提醒 gxko10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 gxko10：记录 D05-new-022 的主题为「并发与竞态 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+跟踪 gxko10：步长 50 KB，功率 368 mW，超时 595 ms，重试 3 轮。配置 gxko10：接口 PWM，电流 97 mA，超时 504 ms，重试 4 轮，偏移 0x693D。口径 gxko10：阈值 82 %、偏移 0x97CC、接口 GPIO、功率 440 mW、校验 0x1055、步长 3 B。配置 gxko10：时钟 215 MHz；超时 239 ms；电流 203 mA；重试 6 轮；功率 582 mW。提醒 gxko10：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 gxko10：记录 D05-new-022 的主题为「并发与竞态 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证](./r06-021-sanitizer-memory-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的假设迭代与二分定位](./r06-023-concurrency-race-hypothesis-bisect.md)

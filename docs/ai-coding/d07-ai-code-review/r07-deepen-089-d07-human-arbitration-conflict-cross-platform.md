@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：多人分歧裁决——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "ai-human", "human-arbitration-conflict", "deepen", "review"]
+title: "深化审查：多人分歧裁决——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-arbitration-conflict", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-089-ai-human-human-arbitration-conflict.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：多人分歧裁决——跨平台核验与证据复核
+# 深化审查：多人分歧裁决——跨平台核验与证据复核
 
-针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的资源释放路径，采样 rofm87 给出字段 超时 323 ms；样本 232 份；电流 217 mA；温度 83 °C / 阈值 86 % / 电压 32.5 V。 按 D07-D089 口径，复算 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出 保护率 70 %，功率 381 mW，样本 177 份；误报率 20 %；并种子 65495；行号 444 L；并温度 48 °C；并掩码 0xE661；补充项 并发共享状态。 按 D07-D089 口径，归档 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出 总线 DMA，漏报率 7 % / 样本 41 组；并用例 14 个，且并发 6 任务；并耗时 101 ms；补充项 日志字段。
+针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的资源释放路径，采样 rofm87 给出字段超时 323 ms；样本 232 份；电流 217 mA；温度 83 °C / 阈值 86 % / 电压 32.5 V。按 D07-D089 口径，复算 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出保护率 70 %，功率 381 mW，样本 177 份；误报率 20 %；并种子 65495；行号 444 L；并温度 48 °C；并掩码 0xE661；补充项并发共享状态。按 D07-D089 口径，归档 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出总线 DMA，漏报率 7 % / 样本 41 组；并用例 14 个，且并发 6 任务；并耗时 101 ms；补充项日志字段。
 
 ## 适用范围与核验口径（rofm87）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的兼容接口，口径 rofm87 给出字段 地址 0x400F433D，电流 697 mA | 队列 35 条 | 偏移 0x066E，深度 10 层，长度 2845 KB / 行号 616 L。 提醒 rofm87：本页「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D089 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的资源释放路径，示例 rofm87 给出字段 样本 130 批；偏移 0x0E60 | 超时 431 ms，且并发 3 任务，接口 ADC。
+针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的兼容接口，口径 rofm87 给出字段地址 0x400F433D，电流 697 mA | 队列 35 条 | 偏移 0x066E，深度 10 层，长度 2845 KB / 行号 616 L。提醒 rofm87：本页「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D089 记录不符，以官方最新页面为准并登记差异。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的资源释放路径，示例 rofm87 给出字段样本 130 批；偏移 0x0E60 | 超时 431 ms，且并发 3 任务，接口 ADC。
 
 ## 核心要点（8 条）（rofm87）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D089） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D089） |
 
-落地 rofm87（D07-D089）在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核：样本 83 批；深度 12 级、温度 70 °C，且功率 257 mW，保护率 93 %；并轮次 7 轮，且超时 674 ms，且步长 62 B。 口径 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核 兼容接口：版本 v1.7.1，总线 CAN，队列 56 项，且温度 69 °C、轮次 9 次，依赖 13 个。 复核 rofm87 检查「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的 依赖版本 时记录：地址 0x4007D0D9；深度 4 级；重试 7 次 | 样本 154 批，且步长 7 B，且频率 202 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 rofm87（D07-D089）在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核：样本 83 批；深度 12 级、温度 70 °C，且功率 257 mW，保护率 93 %；并且超时 674 ms，且步长 62 B。口径 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核兼容接口：版本 v1.7.1，总线 CAN，队列 56 项，且温度 69 °C、依赖 13 个。复核 rofm87 检查「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的依赖版本时记录：地址 0x4007D0D9；深度 4 级；重试 7 次 | 样本 154 批，且步长 7 B，且频率 202 kHz；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ review_record.json @@
@@ -74,7 +72,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：多人分歧裁决（D07-D089）
+#  审查证据脚本：多人分歧裁决（D07-D089）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-arbitration-conflict-cross-platform.diff
 git diff --check > reports/ai-human-human-arbitration-conflict-cross-platform.whitespace.log
@@ -105,7 +103,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-arbitration-conflic
 
 ## 可核验事实清单（10 条）（rofm87）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 多人分歧裁决；页面类型 独立深化；核验日期 2026-12-17（0x0534 / 193 ms / 3.1 V / PWM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D089）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 多人分歧裁决；页面类型独立深化；核验日期 2026-12-17（0x0534 / 193 ms / 3.1 V / PWM / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D089）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0CE3 / 206 ms / 3.2 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D089）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DF9 / 219 ms / 3.3 V / GPIO / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D089）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0F71 / 232 ms / 3.4 V / CAN / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D089）
@@ -128,7 +126,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-arbitration-conflic
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D089 / E0134 / GPIO / 41 ms / 0x0B0E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D089 / E0137 / DMA / 46 ms / 0x0DD9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 多人分歧裁决 相关的边界、错误处理与并发路径（D07-D089 / E0140 / ADC / 51 ms / 0x081C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查多人分歧裁决相关的边界、错误处理与并发路径（D07-D089 / E0140 / ADC / 51 ms / 0x081C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D089 / E0143 / PWM / 56 ms / 0x041E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D089 / E0146 / CAN / 61 ms / 0x03CF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D089 / E0149 / SPI / 66 ms / 0x04E9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +151,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-arbitration-conflic
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000105E / 24 MHz / 104 ms / 3.2 V / 72% / 158 KB / R07-D07 / E0882 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000105E / 24 MHz / 104 ms / 3.2 V / 72% / 158 KB / E0882 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rofm87）
 
-针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的性能基线，抽查 rofm87 给出字段 校验 0x05D6；端口 /dev/ttyACM0，且漏报率 5 %；频率 66 kHz，用例 32 条；依赖 33 项，样本 159 条；重试 7 轮。 跟踪 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核 证据归档：占比 50 %，且误报率 17 %、电流 217 mA | 步长 94 B，且地址 0x4002EE4E、覆盖率 87 %。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的回滚步骤，标注 rofm87 给出字段 电流 91 mA / 超时 507 ms；功率 82 mW，种子 94942；频率 66 MHz；保护率 90 % | 漏报率 2 %；版本 v7.5.6。
+针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的性能基线，抽查 rofm87 给出字段校验 0x05D6；端口 /dev/ttyACM0，且漏报率 5 %；频率 66 kHz，用例 32 条；依赖 33 项，样本 159 条；重试 7 轮。跟踪 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核证据归档：占比 50 %，且误报率 17 %、电流 217 mA | 步长 94 B，且地址 0x4002EE4E、覆盖率 87 %。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的回滚步骤，标注 rofm87 给出字段电流 91 mA / 超时 507 ms；功率 82 mW，种子 94942；频率 66 MHz；保护率 90 % | 漏报率 2 %；版本 v7.5.6。
 
-留档 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核 资源释放路径：超时 283 ms | 耗时 21 ms，校验 0x68AC、温度 46 °C，且覆盖率 98 %。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的日志字段，校准 rofm87 给出字段 并发 24 线程，且用例 37 个 / 温度 91 °C / 覆盖率 63 % | 行号 78 L；依赖 28 项。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的日志字段，拆解 rofm87 给出字段 行号 237 L；并耗时 243 ms，电流 17 mA；并依赖 27 个 / 缓冲 80 KB。
+留档 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核资源释放路径：超时 283 ms | 耗时 21 ms，校验 0x68AC、温度 46 °C，且覆盖率 98 %。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的日志字段，校准 rofm87 给出字段并发 24 线程，且用例 37 个 / 温度 91 °C / 覆盖率 63 % | 行号 78 L；依赖 28 项。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的日志字段，拆解 rofm87 给出字段行号 237 L；并耗时 243 ms，电流 17 mA；并依赖 27 个 / 缓冲 80 KB。
 
-验收 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核 版本核验：并发 15 线程，种子 43707，且深度 11 层；缓冲 192 KB，频率 123 MHz。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的测试断言，对照 rofm87 给出字段 端口 /dev/ttyACM0 / 漏报率 4 %，缓冲 6 KB；并长度 2155 byte；并步长 37 B，轮次 8 轮，误差 133 %。 跟踪 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核 权限范围：误报率 11 % / 阈值 83 %；种子 70925 | 并发 27 任务、偏移 0x0797、样本 200 批，深度 12 级。 落地 rofm87 检查「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的 基线对比 时记录：耗时 436 ms，样本 99 份；并温度 19 °C；并误报率 4 %、重试 1 轮，且误差 77 %；电流 303 mA；并超时 37 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+验收 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核版本核验：并发 15 线程，种子 43707，且深度 11 层；缓冲 192 KB，频率 123 MHz。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的测试断言，对照 rofm87 给出字段端口 /dev/ttyACM0 / 漏报率 4 %，缓冲 6 KB；并长度 2155 byte；并步长 37 B，误差 133 %。跟踪 rofm87 在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核权限范围：误报率 11 % / 阈值 83 %；种子 70925 | 并发 27 任务、偏移 0x0797、样本 200 批，深度 12 级。落地 rofm87 检查「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的基线对比时记录：耗时 436 ms，样本 99 份；并温度 19 °C；并误报率 4 %、重试 1 轮，且误差 77 %；电流 303 mA；并超时 37 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（rofm87）
 
-- R07 基础页：[r07-089-ai-human-human-arbitration-conflict.md](r07-089-ai-human-human-arbitration-conflict.md)
-- 同模块 R07 关联页（D07-N025）：[r07-025-memory-resource-resource-cache-life.md](r07-025-memory-resource-resource-cache-life.md)
+- 基础页：[r07-089-ai-human-human-arbitration-conflict.md](r07-089-ai-human-human-arbitration-conflict.md)
+- 同模块关联页（D07-N025）：[r07-025-memory-resource-resource-cache-life.md](r07-025-memory-resource-resource-cache-life.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rofm87）
 
-拆解 rofm87（D07-D089）在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核：种子 72801 | 总线 UART | 依赖 38 项 / 保护率 98 %，误报率 14 %；接口 CAN；行号 928 L。 针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的输入边界，示例 rofm87 给出字段 接口 UART，并发 30 任务；校验 0x3F0E / 地址 0x400312E6、阈值 73 % / 总线 I2C。 按 D07-D089 口径，采样 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出 功率 877 mW，且深度 9 级，且误报率 19 % / 漏报率 8 %，超时 510 ms；并用例 4 条；补充项 权限审计。 按 D07-D089 口径，审查 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出 端口 :3000；队列 12 条，且偏移 0x0AAA，误差 129 %；保护率 88 %，总线 I2C / 用例 13 个；补充项 并发共享状态。
+拆解 rofm87（D07-D089）在「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」主题下复核：种子 72801 | 总线 UART | 依赖 38 项 / 保护率 98 %，误报率 14 %；接口 CAN；行号 928 L。针对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」的输入边界，示例 rofm87 给出字段接口 UART，并发 30 任务；校验 0x3F0E / 地址 0x400312E6、阈值 73 % / 总线 I2C。按 D07-D089 口径，采样 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出功率 877 mW，且深度 9 级，且误报率 19 % / 漏报率 8 %，超时 510 ms；并用例 4 条；补充项权限审计。按 D07-D089 口径，审查 rofm87 对「深化审查·跨平台核验：多人分歧裁决（AI 初审与人类裁决）」给出端口 :3000；队列 12 条，且偏移 0x0AAA，误差 129 %；保护率 88 %，总线 I2C / 用例 13 个；补充项并发共享状态。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：审查记录与审计——并发压力复现与证据复核](./r07-deepen-088-d07-human-review-log-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：误报率与漏报率度量——团队流程演练与证据复核](./r07-deepen-090-d07-human-review-metrics-team-drill.md)

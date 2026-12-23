@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位"
-description: "内存与 UB Sanitizer · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "sanitizer-memory", "hypothesis-bisect"]
+description: "内存与 UB Sanitizer · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位
 
-归档 breu50：样本 72 条，掩码 0x00A9，功率 790 mW，校验 0xB0FC。 复核 breu50：时钟 204 MHz；总线 CAN；温度 16 °C；样本 22 条；阈值 76 %；接口 ADC；主题 内存与 UB Sanitizer · 假设迭代与二分定位。 配置 breu50：步长 8 B，样本 55 份，电压 1.8 V，偏移 0x63D7，超时 265 ms。
+归档 breu50：样本 72 条，掩码 0x00A9，功率 790 mW，校验 0xB0FC。复核 breu50：时钟 204 MHz；总线 CAN；温度 16 °C；样本 22 条；阈值 76 %；接口 ADC；主题内存与 UB Sanitizer · 假设迭代与二分定位。配置 breu50：步长 8 B，样本 55 份，电压 1.8 V，偏移 0x63D7，超时 265 ms。
 
 ## 适用范围与核验口径（ockesz）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 breu50：功率 802 mW、温度 74 °C、步长 21 B、频率 744 kHz、接口 DMA、偏移 0x8D99。 口径 breu50：时钟 142 MHz、超时 145 ms、电压 2.7 V、阈值 89 %。 对照 breu50：接口 PWM、温度 72 °C、掩码 0xF782、步长 32 B、样本 74 份、重试 7 轮。
+配置 breu50：功率 802 mW、温度 74 °C、步长 21 B、频率 744 kHz、接口 DMA、偏移 0x8D99。口径 breu50：时钟 142 MHz、超时 145 ms、电压 2.7 V、阈值 89 %。对照 breu50：接口 PWM、温度 72 °C、掩码 0xF782、步长 32 B、样本 74 份、重试 7 轮。
 
 ## 核心要点（8 条）（ockesz）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-020） |
 | `pytest -q -k sanitizer_memory_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-020） |
 
-复核 breu50：步长 49 B；电流 397 mA；温度 89 °C；功率 721 mW；时钟 30 MHz。 验收 breu50：温度 69 °C，频率 25 kHz，步长 31 KB，电流 737 mA，总线 ADC，偏移 0x8D99。 复核 breu50：样本 30 条，接口 ADC，阈值 85 %，步长 39 KB，重试 3 轮，超时 73 ms。
+复核 breu50：步长 49 B；电流 397 mA；温度 89 °C；功率 721 mW；时钟 30 MHz。验收 breu50：温度 69 °C，频率 25 kHz，步长 31 KB，电流 737 mA，总线 ADC，偏移 0x8D99。复核 breu50：样本 30 条，接口 ADC，阈值 85 %，步长 39 KB，重试 3 轮，超时 73 ms。
 
 ```python
 # 主题：内存与 UB Sanitizer · 假设迭代与二分定位（D05-new-020）
@@ -85,7 +84,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 31 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D054 / 120 MHz / 94 ms / 3.2 V / 94% / 148 KB / R06-D05 / E0379 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D054 / 120 MHz / 94 ms / 3.2 V / 94% / 148 KB / E0379 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ockesz）
 
-样例 breu50：步长 48 KB；接口 GPIO；重试 4 次；电流 452 mA；样本 84 条；功率 813 mW。 跟踪 breu50：掩码 0x38A2，温度 29 °C，阈值 77 %，接口 GPIO，偏移 0xAAC3，步长 11 KB。 跟踪 breu50：校验 0x0EAB；样本 48 组；时钟 25 MHz；温度 93 °C；超时 468 ms；阈值 65 %；命令 pytest -q -x --tb=short。
+样例 breu50：步长 48 KB；接口 GPIO；重试 4 次；电流 452 mA；样本 84 条；功率 813 mW。跟踪 breu50：掩码 0x38A2，温度 29 °C，阈值 77 %，接口 GPIO，偏移 0xAAC3，步长 11 KB。跟踪 breu50：校验 0x0EAB；样本 48 组；时钟 25 MHz；温度 93 °C；超时 468 ms；阈值 65 %；命令 pytest -q -x --tb=short。
 
-复核 breu50：电流 499 mA；接口 UART；阈值 91 %；总线 I2C；样本 106 组；时钟 119 MHz。 基线 breu50：阈值 91 %；温度 54 °C；时钟 46 MHz；偏移 0x63D7。 跟踪 breu50：样本 64 份、偏移 0xB0D2、频率 197 kHz、重试 4 次、温度 84 °C、电压 2.5 V。
+复核 breu50：电流 499 mA；接口 UART；阈值 91 %；总线 I2C；样本 106 组；时钟 119 MHz。基线 breu50：阈值 91 %；温度 54 °C；时钟 46 MHz；偏移 0x63D7。跟踪 breu50：样本 64 份、偏移 0xB0D2、频率 197 kHz、重试 4 次、温度 84 °C、电压 2.5 V。
 
-对照 breu50：总线 CAN，掩码 0x00A9，时钟 133 MHz，样本 68 条，接口 UART。 口径 breu50：掩码 0x38A2，阈值 77 %，偏移 0xA459，接口 DMA，功率 452 mW。 基线 breu50：接口 DMA；电流 405 mA；温度 59 °C；掩码 0x23A0；电压 3.1 V。 归档 breu50：偏移 0x1328，超时 359 ms，阈值 69 %，掩码 0x23A0，时钟 97 MHz，温度 92 °C。 验收 breu50：温度 93 °C，总线 I2C，重试 5 轮，频率 483 kHz，电压 2.7 V，步长 35 KB。
+对照 breu50：总线 CAN，掩码 0x00A9，时钟 133 MHz，样本 68 条，接口 UART。口径 breu50：掩码 0x38A2，阈值 77 %，偏移 0xA459，接口 DMA，功率 452 mW。基线 breu50：接口 DMA；电流 405 mA；温度 59 °C；掩码 0x23A0；电压 3.1 V。归档 breu50：偏移 0x1328，超时 359 ms，阈值 69 %，掩码 0x23A0，时钟 97 MHz，温度 92 °C。验收 breu50：温度 93 °C，总线 I2C，重试 5 轮，频率 483 kHz，电压 2.7 V，步长 35 KB。
 
 ## 关联阅读（ockesz）
 
-- R06 配套深化页：[r06-deepen-020-sanitizer-memory-hypothesis-bisect.md](r06-deepen-020-sanitizer-memory-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-006）：[r06-006-contract-fail-context-pack.md](r06-006-contract-fail-context-pack.md)
+- 配套深化页：[r06-deepen-020-sanitizer-memory-hypothesis-bisect.md](r06-deepen-020-sanitizer-memory-hypothesis-bisect.md)
+- 同模块关联页（D05-new-006）：[r06-006-contract-fail-context-pack.md](r06-006-contract-fail-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ockesz）
 
-对照 breu50：功率 440 mW，校验 0xB78C，偏移 0xA459，超时 196 ms。 复核 breu50：阈值 82 %；接口 I2C；步长 32 B；掩码 0x23A0；总线 PWM；电压 3.2 V。 复核 breu50：校验 0x0EAB，温度 59 °C，功率 885 mW，偏移 0x63D7，超时 544 ms，总线 PWM。 验收 breu50：超时 356 ms，校验 0xB78C，重试 2 轮，掩码 0x23A0，电压 3.0 V。 提醒 breu50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 breu50：记录 D05-new-020 的主题为「内存与 UB Sanitizer · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+对照 breu50：功率 440 mW，校验 0xB78C，偏移 0xA459，超时 196 ms。复核 breu50：阈值 82 %；接口 I2C；步长 32 B；掩码 0x23A0；总线 PWM；电压 3.2 V。复核 breu50：校验 0x0EAB，温度 59 °C，功率 885 mW，偏移 0x63D7，超时 544 ms，总线 PWM。验收 breu50：超时 356 ms，校验 0xB78C，重试 2 轮，掩码 0x23A0，电压 3.0 V。提醒 breu50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 breu50：记录 D05-new-020 的主题为「内存与 UB Sanitizer · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据](./r06-019-sanitizer-memory-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证](./r06-021-sanitizer-memory-context-pack.md)

@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 工具链命令速查表：清理/重编（Arduino Micro · R01-002）"
-description: "ATmega32U4 工具链命令速查表：清理/重编；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 工具链命令速查表：清理/重编（Arduino Micro）"
+description: "ATmega32U4 工具链命令速查表：清理/重编；适用 Arduino Micro 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Micro / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ATmega32U4 工具链命令速查表：清理/重编（Arduino Micro · R01-002）
+# ATmega32U4 工具链命令速查表：清理/重编（Arduino Micro）
 
-> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：Arduino Micro）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -87,7 +85,7 @@ avrdude -c usbasp -p m32u4 -U flash:r:backup.hex:i
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「清理/重编」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「清理/重编」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「清理/重编」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ avrdude -c usbasp -p m32u4 -U flash:r:backup.hex:i
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-atmega32u4-toolchain-004](./r01-atmega32u4-toolchain-004.md)
+
+---
+
+**上一篇**：[ATmega32U4 工具链命令速查表：清理/重编（ATmega32U4 (Arduino Le](./r01-atmega32u4-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 工具链命令速查表：清理/重编（Pro Micro (ATmega32U4)](./r01-atmega32u4-toolchain-003.md)

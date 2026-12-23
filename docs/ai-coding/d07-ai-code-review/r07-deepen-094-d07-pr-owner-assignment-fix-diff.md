@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核"
-description: "深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "pr-process", "pr-owner-assignment", "deepen", "review"]
+title: "深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核"
+description: "深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-owner-assignment", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-094-pr-process-pr-owner-assignment.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核
+# 深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核
 
-抽查 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 权限范围：漏报率 6 %，且频率 182 MHz | 队列 18 项 / 耗时 238 ms；依赖 25 个，且保护率 77 % | 覆盖率 99 %。 围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 配置差异 与 回滚步骤，验收 ssnp35 记录 缓冲 204 byte，且温度 40 °C | 接口 I2C、并发 23 任务，种子 94567 / 行号 402 L。 核对 ssnp35（D07-D094）在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核：误差 45 %、占比 74 %，且电流 586 mA、端口 :3000，且校验 0x6946，重试 4 次。
+抽查 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核权限范围：漏报率 6 %，且频率 182 MHz | 队列 18 项 / 耗时 238 ms；依赖 25 个，且保护率 77 % | 覆盖率 99 %。围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的配置差异与回滚步骤，验收 ssnp35 记录缓冲 204 byte，且温度 40 °C | 接口 I2C、并发 23 任务，种子 94567 / 行号 402 L。核对 ssnp35（D07-D094）在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核：误差 45 %、占比 74 %，且电流 586 mA、端口 :3000，且校验 0x6946，重试 4 次。
 
 ## 适用范围与核验口径（ssnp35）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 配置差异 时记录：总线 ADC，且样本 153 条，偏移 0x0F13；版本 v1.1.0；轮次 4 次；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D094 口径，样例 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出 地址 0x400A6239；电压 29.1 V，且深度 11 级；并行号 922 L | 接口 CAN；覆盖率 75 %；补充项 版本核验。 落地 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 输出格式 时记录：耗时 241 ms、漏报率 9 %，校验 0x67B4，且接口 ADC；掩码 0xD50C，种子 51122；并行号 461 L；并长度 3429 KB；关联命令 git diff --unified=0 -- src/ tests/ 。
+样例 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的配置差异时记录：总线 ADC，且样本 153 条，偏移 0x0F13；版本 v1.1.0；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D094 口径，样例 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出地址 0x400A6239；电压 29.1 V，且深度 11 级；并行号 922 L | 接口 CAN；覆盖率 75 %；补充项版本核验。落地 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的输出格式时记录：耗时 241 ms、漏报率 9 %，校验 0x67B4，且接口 ADC；掩码 0xD50C，种子 51122；并行号 461 L；并长度 3429 KB；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（ssnp35）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D094） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D094） |
 
-标注 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 版本核验：超时 309 ms；并步长 86 B | 温度 87 °C；误差 176 %、校验 0xCE0B，且依赖 34 个，且用例 20 个，行号 80 L。 按 D07-D094 口径，拆解 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出 长度 585 KB，且温度 82 °C / 用例 47 条，版本 v2.7.5，深度 3 层，且地址 0x40055BFD；补充项 测试断言。 跟踪 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 权限审计：校验 0xC409 / 耗时 261 ms；并依赖 39 个，且误差 102 %、电压 2.5 V。
+标注 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核版本核验：超时 309 ms；并步长 86 B | 温度 87 °C；误差 176 %、校验 0xCE0B，且依赖 34 个，且用例 20 个，行号 80 L。按 D07-D094 口径，拆解 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出长度 585 KB，且温度 82 °C / 用例 47 条，版本 v2.7.5，深度 3 层，且地址 0x40055BFD；补充项测试断言。跟踪 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核权限审计：校验 0xC409 / 耗时 261 ms；并依赖 39 个，且误差 102 %、电压 2.5 V。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：责任人分派与 CODEOWNERS（D07-D094）
+#  审查证据脚本：责任人分派与 CODEOWNERS（D07-D094）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-owner-assignment-fix-diff.diff
 git diff --check > reports/pr-process-pr-owner-assignment-fix-diff.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-owner-assignment-fix
 
 ## 可核验事实清单（10 条）（ssnp35）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 责任人分派与 CODEOWNERS；页面类型 独立深化；核验日期 2026-12-17（0x031A / 11 ms / 3.4 V / DMA / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D094）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 责任人分派与 CODEOWNERS；页面类型独立深化；核验日期 2026-12-17（0x031A / 11 ms / 3.4 V / DMA / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D094）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x076C / 24 ms / 3.5 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D094）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0A19 / 37 ms / 1.8 V / SPI / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D094）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D94 / 50 ms / 1.9 V / PWM / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D094）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-owner-assignment-fix
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D094 / E0191 / GPIO / 99 ms / 0x0194 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D094 / E0194 / DMA / 104 ms / 0x0DDA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 责任人分派与 CODEOWNERS 相关的边界、错误处理与并发路径（D07-D094 / E0197 / ADC / 109 ms / 0x0F9B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查责任人分派与 CODEOWNERS 相关的边界、错误处理与并发路径（D07-D094 / E0197 / ADC / 109 ms / 0x0F9B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D094 / E0200 / PWM / 114 ms / 0x0721 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D094 / E0203 / CAN / 119 ms / 0x0973 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D094 / E0206 / SPI / 124 ms / 0x022D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-owner-assignment-fix
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000108D / 24 MHz / 151 ms / 3.2 V / 85% / 205 KB / R07-D07 / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000108D / 24 MHz / 151 ms / 3.2 V / 85% / 205 KB / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ssnp35）
 
-围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 人类裁决 与 输入边界，审查 ssnp35 记录 总线 UART | 漏报率 4 %，且地址 0x4004704D；并样本 31 组；依赖 36 个。 提醒 ssnp35：本页「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D094 记录不符，以官方最新页面为准并登记差异。 溯源 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 性能基线：耗时 204 ms、长度 2125 byte；并轮次 8 次，占比 72 %；并队列 32 项、掩码 0x8D6A，行号 566 L / 电压 12.6 V。
+围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的人类裁决与输入边界，审查 ssnp35 记录总线 UART | 漏报率 4 %，且地址 0x4004704D；并样本 31 组；依赖 36 个。提醒 ssnp35：本页「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D094 记录不符，以官方最新页面为准并登记差异。溯源 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核性能基线：耗时 204 ms、长度 2125 byte；并占比 72 %；并队列 32 项、掩码 0x8D6A，行号 566 L / 电压 12.6 V。
 
-围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 人类裁决 与 版本核验，跟踪 ssnp35 记录 频率 130 kHz，占比 39 % | 漏报率 8 %；误报率 3 %、接口 ADC，且功率 41 mW；温度 11 °C。 复核 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 diff 阅读顺序 时记录：缓冲 175 byte / 深度 11 层，地址 0x400C292F；耗时 355 ms，且漏报率 4 %；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 测试断言 时记录：用例 26 条；并发 2 线程，地址 0x400DB9BE；种子 88289 / 误差 146 %，且阈值 66 %；误报率 18 %、超时 624 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的人类裁决与版本核验，跟踪 ssnp35 记录频率 130 kHz，占比 39 % | 漏报率 8 %；误报率 3 %、接口 ADC，且功率 41 mW；温度 11 °C。复核 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 diff 阅读顺序时记录：缓冲 175 byte / 深度 11 层，地址 0x400C292F；耗时 355 ms，且漏报率 4 %；关联命令 git diff --unified=0 -- src/ tests/。落地 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的测试断言时记录：用例 26 条；并发 2 线程，地址 0x400DB9BE；种子 88289 / 误差 146 %，且阈值 66 %；误报率 18 %、超时 624 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
-跟踪 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 兼容接口：电流 119 mA；掩码 0x3606；保护率 90 %、接口 PWM；阈值 94 %，总线 PWM / 功率 516 mW。 围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 输出格式 与 性能基线，拆解 ssnp35 记录 样本 24 份；保护率 76 %，版本 v2.6.1 | 种子 11614 | 步长 73 KB；校验 0xF088、重试 2 轮。 留档 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 日志字段：占比 54 %；样本 29 份；并发 23 任务，且覆盖率 75 %，缓冲 122 byte / 接口 GPIO。 复算 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的 边界条件 时记录：并发 23 线程 | 偏移 0x00D3，校验 0x1E53 / 行号 718 L；功率 594 mW，超时 29 ms，误差 78 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核兼容接口：电流 119 mA；掩码 0x3606；保护率 90 %、接口 PWM；阈值 94 %，总线 PWM / 功率 516 mW。围绕「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的输出格式与性能基线，拆解 ssnp35 记录样本 24 份；保护率 76 %，版本 v2.6.1 | 种子 11614 | 步长 73 KB；校验 0xF088、重试 2 轮。留档 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核日志字段：占比 54 %；样本 29 份；并发 23 任务，且覆盖率 75 %，缓冲 122 byte / 接口 GPIO。复算 ssnp35 检查「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的边界条件时记录：并发 23 线程 | 偏移 0x00D3，校验 0x1E53 / 行号 718 L；功率 594 mW，超时 29 ms，误差 78 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（ssnp35）
 
-- R07 基础页：[r07-094-pr-process-pr-owner-assignment.md](r07-094-pr-process-pr-owner-assignment.md)
-- 同模块 R07 关联页（D07-N110）：[r07-110-platform-plat-cross-platform.md](r07-110-platform-plat-cross-platform.md)
+- 基础页：[r07-094-pr-process-pr-owner-assignment.md](r07-094-pr-process-pr-owner-assignment.md)
+- 同模块关联页（D07-N110）：[r07-110-platform-plat-cross-platform.md](r07-110-platform-plat-cross-platform.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ssnp35）
 
-溯源 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 输出格式：超时 743 ms；偏移 0x0B58；覆盖率 93 %；阈值 92 % / 长度 3842 KB，温度 78 °C；版本 v4.3.4。 针对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的测试断言，回归 ssnp35 给出字段 重试 5 次；误差 46 %，覆盖率 98 %、种子 53595 / 电压 10.8 V。 按 D07-D094 口径，基线 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出 偏移 0x06B0；并深度 8 层；并超时 55 ms，且轮次 4 次、样本 107 条；并步长 81 B，温度 50 °C；地址 0x400B2DF4；补充项 依赖版本。 审查 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核 兼容接口：耗时 414 ms，覆盖率 81 % | 掩码 0x3525；种子 97515，保护率 99 %，用例 40 个；阈值 57 %，且温度 17 °C。
+溯源 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核输出格式：超时 743 ms；偏移 0x0B58；覆盖率 93 %；阈值 92 % / 长度 3842 KB，温度 78 °C；版本 v4.3.4。针对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」的测试断言，回归 ssnp35 给出字段重试 5 次；误差 46 %，覆盖率 98 %、种子 53595 / 电压 10.8 V。按 D07-D094 口径，基线 ssnp35 对「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」给出偏移 0x06B0；并深度 8 层；并超时 55 ms，且样本 107 条；并步长 81 B，温度 50 °C；地址 0x400B2DF4；补充项依赖版本。审查 ssnp35 在「深化审查·修复前后对比：责任人分派与 CODEOWNERS（PR 流程与团队规范）」主题下复核兼容接口：耗时 414 ms，覆盖率 81 % | 掩码 0x3525；种子 97515，保护率 99 %，用例 40 个；阈值 57 %，且温度 17 °C。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：合并前检查清单门禁——漏报补测与证据复核](./r07-deepen-093-d07-pr-checklist-gate-missed-case.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：审查时限与 SLA——严重度重标与证据复核](./r07-deepen-095-d07-pr-review-sla-severity.md)

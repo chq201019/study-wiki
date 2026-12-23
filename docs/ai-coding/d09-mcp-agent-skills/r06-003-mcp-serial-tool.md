@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：MCP 串口与日志工具"
-description: "MCP 串口与日志工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "mcp"]
+description: "MCP 串口与日志工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：MCP 串口与日志工具
 
-基线 hnwn75：总线 DMA；功率 230 mW；样本 39 份；重试 3 次；掩码 0xBE57。 样例 hnwn75：阈值 94 %，偏移 0x13DE，掩码 0xE475，电流 594 mA，功率 728 mW；主题 MCP 串口与日志工具。 样例 hnwn75：偏移 0x92FD、掩码 0x853F、频率 70 kHz、阈值 64 %、样本 38 组。
+基线 hnwn75：总线 DMA；功率 230 mW；样本 39 份；重试 3 次；掩码 0xBE57。样例 hnwn75：阈值 94 %，偏移 0x13DE，掩码 0xE475，电流 594 mA，功率 728 mW；主题 MCP 串口与日志工具。样例 hnwn75：偏移 0x92FD、掩码 0x853F、频率 70 kHz、阈值 64 %、样本 38 组。
 
 ## 适用范围与核验口径（lkvwcm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 hnwn75：掩码 0x1115；时钟 91 MHz；校验 0x630B；样本 42 份；步长 7 B。 跟踪 hnwn75：时钟 169 MHz，总线 SPI，温度 19 °C，步长 34 KB。 口径 hnwn75：样本 13 组；校验 0x998E；频率 573 kHz；功率 140 mW；总线 CAN。
+示例 hnwn75：掩码 0x1115；时钟 91 MHz；校验 0x630B；样本 42 份；步长 7 B。跟踪 hnwn75：时钟 169 MHz，总线 SPI，温度 19 °C，步长 34 KB。口径 hnwn75：样本 13 组；校验 0x998E；频率 573 kHz；功率 140 mW；总线 CAN。
 
 ## 核心要点（8 条）（lkvwcm）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-003） |
 | `python3 -m pytest -q -k mcp_serial_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-003） |
 
-示例 hnwn75：时钟 56 MHz；重试 5 次；超时 493 ms；接口 DMA；步长 42 B；频率 23 kHz。 示例 hnwn75：超时 451 ms、接口 DMA、功率 154 mW、样本 87 份。 基线 hnwn75：偏移 0x92FD，时钟 106 MHz，总线 GPIO，超时 430 ms。
+示例 hnwn75：时钟 56 MHz；重试 5 次；超时 493 ms；接口 DMA；步长 42 B；频率 23 kHz。示例 hnwn75：超时 451 ms、接口 DMA、功率 154 mW、样本 87 份。基线 hnwn75：偏移 0x92FD，时钟 106 MHz，总线 GPIO，超时 430 ms。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002033 / 32 MHz / 61 ms / 3.3 V / 78% / 115 KB / R06-D09 / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002033 / 32 MHz / 61 ms / 3.3 V / 78% / 115 KB / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lkvwcm）
 
-基线 hnwn75：电压 3.2 V，时钟 138 MHz，功率 586 mW，偏移 0xEA66。 跟踪 hnwn75：温度 58 °C，频率 444 kHz，超时 307 ms，偏移 0xEA66，重试 8 次。 对照 hnwn75：接口 I2C，阈值 95 %，时钟 174 MHz，总线 I2C；命令 python3 -m json.tool mcp.json。
+基线 hnwn75：电压 3.2 V，时钟 138 MHz，功率 586 mW，偏移 0xEA66。跟踪 hnwn75：温度 58 °C，频率 444 kHz，超时 307 ms，偏移 0xEA66，重试 8 次。对照 hnwn75：接口 I2C，阈值 95 %，时钟 174 MHz，总线 I2C；命令 python3 -m json.tool mcp.json。
 
-示例 hnwn75：阈值 73 %、功率 352 mW、重试 8 轮、频率 20 kHz、超时 64 ms、时钟 58 MHz。 归档 hnwn75：时钟 129 MHz；校验 0x998E；电流 182 mA；偏移 0xEA66。 核对 hnwn75：掩码 0x1115、总线 SPI、校验 0x630B、重试 5 次。
+示例 hnwn75：阈值 73 %、功率 352 mW、重试 8 轮、频率 20 kHz、超时 64 ms、时钟 58 MHz。归档 hnwn75：时钟 129 MHz；校验 0x998E；电流 182 mA；偏移 0xEA66。核对 hnwn75：掩码 0x1115、总线 SPI、校验 0x630B、重试 5 次。
 
-配置 hnwn75：样本 76 份；重试 3 次；时钟 175 MHz；步长 9 KB；超时 453 ms；温度 36 °C。 配置 hnwn75：步长 29 KB，阈值 57 %，电压 1.8 V，温度 20 °C。 核对 hnwn75：电压 3.3 V，频率 524 kHz，电流 777 mA，超时 197 ms，样本 78 份，温度 67 °C。 口径 hnwn75：超时 324 ms；重试 5 轮；样本 104 组；电流 893 mA；步长 50 B；偏移 0x4B83。 核对 hnwn75：阈值 56 %，偏移 0x13DE，样本 53 份，总线 UART，掩码 0xBE57，重试 7 轮。
+配置 hnwn75：样本 76 份；重试 3 次；时钟 175 MHz；步长 9 KB；超时 453 ms；温度 36 °C。配置 hnwn75：步长 29 KB，阈值 57 %，电压 1.8 V，温度 20 °C。核对 hnwn75：电压 3.3 V，频率 524 kHz，电流 777 mA，超时 197 ms，样本 78 份，温度 67 °C。口径 hnwn75：超时 324 ms；重试 5 轮；样本 104 组；电流 893 mA；步长 50 B；偏移 0x4B83。核对 hnwn75：阈值 56 %，偏移 0x13DE，样本 53 份，总线 UART，掩码 0xBE57，重试 7 轮。
 
 ## 关联阅读（lkvwcm）
 
-- R06 配套深化页：[r06-deepen-003-mcp-serial-tool.md](r06-deepen-003-mcp-serial-tool.md)
-- 同模块 R06 关联页（D09-new-013）：[r06-013-skill-conflict-arbitration.md](r06-013-skill-conflict-arbitration.md)
+- 配套深化页：[r06-deepen-003-mcp-serial-tool.md](r06-deepen-003-mcp-serial-tool.md)
+- 同模块关联页（D09-new-013）：[r06-013-skill-conflict-arbitration.md](r06-013-skill-conflict-arbitration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lkvwcm）
 
-核对 hnwn75：步长 59 B；重试 1 轮；样本 66 条；接口 SPI。 验收 hnwn75：温度 81 °C，偏移 0x13DE，阈值 91 %，电压 1.8 V，接口 UART。 验收 hnwn75：阈值 55 %，频率 435 kHz，电压 2.1 V，接口 CAN，时钟 60 MHz。 归档 hnwn75：步长 18 B、时钟 162 MHz、重试 5 次、样本 87 组。 提醒 hnwn75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 串口与日志工具」记录不符以官方最新页面为准。 核对 hnwn75：记录 D09-new-003 的主题为「MCP 串口与日志工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+核对 hnwn75：步长 59 B；重试 1 轮；样本 66 条；接口 SPI。验收 hnwn75：温度 81 °C，偏移 0x13DE，阈值 91 %，电压 1.8 V，接口 UART。验收 hnwn75：阈值 55 %，频率 435 kHz，电压 2.1 V，接口 CAN，时钟 60 MHz。归档 hnwn75：步长 18 B、时钟 162 MHz、重试 5 次、样本 87 组。提醒 hnwn75：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 串口与日志工具」记录不符以官方最新页面为准。核对 hnwn75：记录 D09-new-003 的主题为「MCP 串口与日志工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-002-mcp-coverage-tool](./r06-002-mcp-coverage-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 数据手册检索工具](./r06-004-mcp-datasheet-search.md)

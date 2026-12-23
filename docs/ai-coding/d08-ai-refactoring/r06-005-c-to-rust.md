@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助重构与迁移：C 到 Rust 迁移"
-description: "C 到 Rust 迁移：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "新写", "r06", "c"]
+description: "C 到 Rust 迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "c"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助重构与迁移：C 到 Rust 迁移
 
-核对 byda38：总线 PWM，电压 2.2 V，掩码 0x151D，功率 301 mW，步长 33 B。 验收 byda38：阈值 89 %；总线 ADC；电流 482 mA；温度 66 °C；校验 0xC678；样本 17 份；主题 C 到 Rust 迁移。 验收 byda38：温度 65 °C、重试 6 次、时钟 44 MHz、阈值 60 %。
+核对 byda38：总线 PWM，电压 2.2 V，掩码 0x151D，功率 301 mW，步长 33 B。验收 byda38：阈值 89 %；总线 ADC；电流 482 mA；温度 66 °C；校验 0xC678；样本 17 份；主题 C 到 Rust 迁移。验收 byda38：温度 65 °C、重试 6 次、时钟 44 MHz、阈值 60 %。
 
 ## 适用范围与核验口径（eweacj）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 byda38：阈值 67 %，掩码 0x0C0A，重试 2 次，样本 95 组，步长 42 B。 基线 byda38：步长 28 B；时钟 33 MHz；温度 15 °C；电压 3.0 V。 归档 byda38：偏移 0x48DE；时钟 183 MHz；总线 PWM；掩码 0x3265；阈值 70 %；超时 338 ms。
+配置 byda38：阈值 67 %，掩码 0x0C0A，重试 2 次，样本 95 组，步长 42 B。基线 byda38：步长 28 B；时钟 33 MHz；温度 15 °C；电压 3.0 V。归档 byda38：偏移 0x48DE；时钟 183 MHz；总线 PWM；掩码 0x3265；阈值 70 %；超时 338 ms。
 
 ## 核心要点（8 条）（eweacj）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-new-005） |
 | `pytest -q tests/test_c_to_rust.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-new-005） |
 
-复核 byda38：重试 1 轮；接口 PWM；样本 32 条；阈值 89 %；频率 619 kHz；掩码 0xD7C4。 对照 byda38：时钟 56 MHz，接口 UART，频率 600 kHz，超时 310 ms，重试 8 次，样本 73 条。 基线 byda38：阈值 60 %，电流 210 mA，电压 3.3 V，接口 SPI，重试 1 次，温度 22 °C。
+复核 byda38：重试 1 轮；接口 PWM；样本 32 条；阈值 89 %；频率 619 kHz；掩码 0xD7C4。对照 byda38：时钟 56 MHz，接口 UART，频率 600 kHz，超时 310 ms，重试 8 次，样本 73 条。基线 byda38：阈值 60 %，电流 210 mA，电压 3.3 V，接口 SPI，重试 1 次，温度 22 °C。
 
 ```bash
 # 主题：C 到 Rust 迁移（D08-new-005）
@@ -142,27 +141,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007069 / 72 MHz / 115 ms / 3.4 V / 71% / 169 KB / R06-D08 / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007069 / 72 MHz / 115 ms / 3.4 V / 71% / 169 KB / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eweacj）
 
-基线 byda38：掩码 0x5B9A，接口 GPIO，时钟 47 MHz，超时 406 ms。 核对 byda38：偏移 0x48DE；电流 698 mA；阈值 91 %；校验 0xAEC9；样本 110 组。 对照 byda38：频率 503 kHz、掩码 0x0C0A、样本 62 条、阈值 61 %、电压 3.6 V、校验 0xD879；命令 pytest -q。
+基线 byda38：掩码 0x5B9A，接口 GPIO，时钟 47 MHz，超时 406 ms。核对 byda38：偏移 0x48DE；电流 698 mA；阈值 91 %；校验 0xAEC9；样本 110 组。对照 byda38：频率 503 kHz、掩码 0x0C0A、样本 62 条、阈值 61 %、电压 3.6 V、校验 0xD879；命令 pytest -q。
 
-口径 byda38：重试 7 次、电流 182 mA、超时 520 ms、样本 44 组。 核对 byda38：功率 844 mW、偏移 0x5BB7、温度 29 °C、频率 88 kHz。 对照 byda38：时钟 178 MHz、电压 3.6 V、阈值 73 %、偏移 0x256A、频率 266 kHz。
+口径 byda38：重试 7 次、电流 182 mA、超时 520 ms、样本 44 组。核对 byda38：功率 844 mW、偏移 0x5BB7、温度 29 °C、频率 88 kHz。对照 byda38：时钟 178 MHz、电压 3.6 V、阈值 73 %、偏移 0x256A、频率 266 kHz。
 
-样例 byda38：步长 7 B、总线 CAN、温度 87 °C、校验 0xAEC9。 记录 byda38：重试 2 次，样本 16 组，校验 0x4C3E，功率 827 mW。 基线 byda38：电压 2.5 V，校验 0xCDA4，掩码 0x151D，接口 PWM，电流 105 mA，步长 27 B。 跟踪 byda38：超时 538 ms；校验 0xCDA4；功率 636 mW；重试 3 轮；掩码 0xE606；步长 37 B。 口径 byda38：阈值 62 %，电流 424 mA，掩码 0x151D，偏移 0x256A，时钟 145 MHz，温度 47 °C。
+样例 byda38：步长 7 B、总线 CAN、温度 87 °C、校验 0xAEC9。记录 byda38：重试 2 次，样本 16 组，校验 0x4C3E，功率 827 mW。基线 byda38：电压 2.5 V，校验 0xCDA4，掩码 0x151D，接口 PWM，电流 105 mA，步长 27 B。跟踪 byda38：超时 538 ms；校验 0xCDA4；功率 636 mW；重试 3 轮；掩码 0xE606；步长 37 B。口径 byda38：阈值 62 %，电流 424 mA，掩码 0x151D，偏移 0x256A，时钟 145 MHz，温度 47 °C。
 
 ## 关联阅读（eweacj）
 
-- R06 配套深化页：[r06-deepen-005-c-to-rust.md](r06-deepen-005-c-to-rust.md)
-- 同模块 R06 关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
+- 配套深化页：[r06-deepen-005-c-to-rust.md](r06-deepen-005-c-to-rust.md)
+- 同模块关联页（D08-new-001）：[r06-001-big-refactor-steps.md](r06-001-big-refactor-steps.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eweacj）
 
-复核 byda38：超时 76 ms、温度 80 °C、偏移 0xA570、步长 51 KB、阈值 63 %。 配置 byda38：电压 2.1 V、超时 139 ms、步长 10 B、总线 ADC。 样例 byda38：频率 787 kHz，功率 857 mW，电流 378 mA，校验 0xAEC9。 跟踪 byda38：频率 484 kHz；重试 7 轮；电压 1.9 V；总线 DMA；样本 27 份。 提醒 byda38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 到 Rust 迁移」记录不符以官方最新页面为准。 核对 byda38：记录 D08-new-005 的主题为「C 到 Rust 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
+复核 byda38：超时 76 ms、温度 80 °C、偏移 0xA570、步长 51 KB、阈值 63 %。配置 byda38：电压 2.1 V、超时 139 ms、步长 10 B、总线 ADC。样例 byda38：频率 787 kHz，功率 857 mW，电流 378 mA，校验 0xAEC9。跟踪 byda38：频率 484 kHz；重试 7 轮；电压 1.9 V；总线 DMA；样本 27 份。提醒 byda38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「C 到 Rust 迁移」记录不符以官方最新页面为准。核对 byda38：记录 D08-new-005 的主题为「C 到 Rust 迁移」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：遗留代码依赖地图](./r06-004-legacy-understanding.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：测试保护网建立](./r06-006-test-protection-net.md)

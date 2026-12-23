@@ -1,9 +1,8 @@
 ---
-title: "变异测试与测试有效性：返回值替换 的运算符/边界/返回值变异体与杀死率"
-description: "变异测试与测试有效性：返回值替换：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "mutation", "return"]
+title: "变异测试与测试有效性：返回值替换的运算符/边界/返回值变异体与杀死率"
+description: "变异测试与测试有效性：返回值替换：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "mutation", "return"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "mutmut / Stryker / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 变异测试与测试有效性：返回值替换 的运算符/边界/返回值变异体与杀死率
+# 变异测试与测试有效性：返回值替换的运算符/边界/返回值变异体与杀死率
 
-跟踪 cncx03：步长 25 B；电流 841 mA；阈值 87 %；接口 SPI。 基线 cncx03：步长 46 KB、频率 758 kHz、掩码 0x6DD6、重试 7 轮、时钟 167 MHz、总线 PWM；主题 变异测试与测试有效性：返回值替换。 复核 cncx03：功率 520 mW、频率 668 kHz、校验 0x51A7、电流 723 mA、总线 CAN、掩码 0xAF0C。
+跟踪 cncx03：步长 25 B；电流 841 mA；阈值 87 %；接口 SPI。基线 cncx03：步长 46 KB、频率 758 kHz、掩码 0x6DD6、重试 7 轮、时钟 167 MHz、总线 PWM；主题变异测试与测试有效性：返回值替换。复核 cncx03：功率 520 mW、频率 668 kHz、校验 0x51A7、电流 723 mA、总线 CAN、掩码 0xAF0C。
 
 ## 适用范围与核验口径（eiroom）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 cncx03：电压 2.0 V；掩码 0xB15B；校验 0x51A7；样本 97 组；接口 SPI；功率 800 mW。 验收 cncx03：重试 1 次；偏移 0x411C；阈值 57 %；温度 45 °C；接口 GPIO；总线 PWM。 基线 cncx03：电压 2.6 V；掩码 0xB15B；总线 GPIO；时钟 62 MHz。
+归档 cncx03：电压 2.0 V；掩码 0xB15B；校验 0x51A7；样本 97 组；接口 SPI；功率 800 mW。验收 cncx03：重试 1 次；偏移 0x411C；阈值 57 %；温度 45 °C；接口 GPIO；总线 PWM。基线 cncx03：电压 2.6 V；掩码 0xB15B；总线 GPIO；时钟 62 MHz。
 
 ## 核心要点（8 条）（eiroom）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k return_value` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-063） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-063） |
 
-核对 cncx03：电压 2.6 V；接口 I2C；频率 46 kHz；时钟 228 MHz；功率 467 mW。 记录 cncx03：掩码 0x4D08；时钟 85 MHz；重试 1 轮；步长 55 KB。 样例 cncx03：电压 3.4 V，掩码 0xB15B，超时 463 ms，功率 551 mW，步长 18 KB，样本 106 组。
+核对 cncx03：电压 2.6 V；接口 I2C；频率 46 kHz；时钟 228 MHz；功率 467 mW。记录 cncx03：掩码 0x4D08；时钟 85 MHz；重试 1 轮；步长 55 KB。样例 cncx03：电压 3.4 V，掩码 0xB15B，超时 463 ms，功率 551 mW，步长 18 KB，样本 106 组。
 
 ```python
 # 返回值替换 变异测试用例（D06-new-063）
@@ -89,7 +88,7 @@ echo "mutation gate: killed>=77% record=D06-new-063"
 
 ## 可核验事实清单（10 条）（eiroom）
 
-- **事实 1：** 记录 D06-new-063：返回值替换 使用 mutmut / Stryker / cargo-mutants，主命令 `cargo mutants --list`（0x0094 / 195 ms / 2.6 V / PWM / E0126 / 核验日期：2026-12-17）（D06-new-063）
+- **事实 1：** 记录 D06-new-063：返回值替换使用 mutmut / Stryker / cargo-mutants，主命令 `cargo mutants --list`（0x0094 / 195 ms / 2.6 V / PWM / E0126 / 核验日期：2026-12-17）（D06-new-063）
 - **事实 2：** 测试断言：变异杀死率目标不低于 60%，等价变异体单独登记并从分母剔除；针对「返回值替换」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0155 / 208 ms / 2.7 V / I2C / E0129 / 核验日期：2026-12-17）（D06-new-063）
 - **事实 3：** 失败模式：只追求行覆盖率，变异体存活却说测试充分（0x07EC / 221 ms / 2.8 V / ADC / E0132 / 核验日期：2026-12-17）（D06-new-063）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0E64 / 234 ms / 2.9 V / PWM / E0135 / 核验日期：2026-12-17）（D06-new-063）
@@ -137,31 +136,35 @@ echo "mutation gate: killed>=77% record=D06-new-063"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006062 / 64 MHz / 108 ms / 3.3 V / 79% / 162 KB / R06-D06 / E0784 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006062 / 64 MHz / 108 ms / 3.3 V / 79% / 162 KB / E0784 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eiroom）
 
-基线 cncx03：功率 277 mW，偏移 0x411C，接口 I2C，校验 0x7D9A，步长 60 KB。 记录 cncx03：总线 ADC，电流 715 mA，温度 45 °C，掩码 0x5834。 示例 cncx03：电流 690 mA，频率 15 kHz，掩码 0x6DD6，样本 49 份，步长 25 B；命令 cargo mutants --list。
+基线 cncx03：功率 277 mW，偏移 0x411C，接口 I2C，校验 0x7D9A，步长 60 KB。记录 cncx03：总线 ADC，电流 715 mA，温度 45 °C，掩码 0x5834。示例 cncx03：电流 690 mA，频率 15 kHz，掩码 0x6DD6，样本 49 份，步长 25 B；命令 cargo mutants --list。
 
-基线 cncx03：时钟 38 MHz；掩码 0xB15B；样本 23 份；校验 0x7D9A。 验收 cncx03：电流 135 mA、频率 628 kHz、重试 4 轮、温度 44 °C、总线 DMA。 样例 cncx03：样本 107 条，总线 PWM，电流 235 mA，阈值 70 %，步长 33 KB，掩码 0xAF0C。
+基线 cncx03：时钟 38 MHz；掩码 0xB15B；样本 23 份；校验 0x7D9A。验收 cncx03：电流 135 mA、频率 628 kHz、重试 4 轮、温度 44 °C、总线 DMA。样例 cncx03：样本 107 条，总线 PWM，电流 235 mA，阈值 70 %，步长 33 KB，掩码 0xAF0C。
 
-配置 cncx03：重试 5 轮，温度 77 °C，校验 0x51A7，步长 49 KB，频率 331 kHz。 验收 cncx03：阈值 75 %；校验 0xCDA2；接口 PWM；重试 8 次；功率 628 mW。 跟踪 cncx03：电流 463 mA，校验 0xCDA2，电压 2.6 V，阈值 77 %。 配置 cncx03：样本 43 份、温度 37 °C、超时 478 ms、校验 0x7D9A、电压 2.3 V、阈值 58 %。 验收 cncx03：电压 2.1 V；掩码 0xB15B；超时 424 ms；温度 19 °C；总线 DMA；电流 453 mA。
+配置 cncx03：重试 5 轮，温度 77 °C，校验 0x51A7，步长 49 KB，频率 331 kHz。验收 cncx03：阈值 75 %；校验 0xCDA2；接口 PWM；重试 8 次；功率 628 mW。跟踪 cncx03：电流 463 mA，校验 0xCDA2，电压 2.6 V，阈值 77 %。配置 cncx03：样本 43 份、温度 37 °C、超时 478 ms、校验 0x7D9A、电压 2.3 V、阈值 58 %。验收 cncx03：电压 2.1 V；掩码 0xB15B；超时 424 ms；温度 19 °C；总线 DMA；电流 453 mA。
 
 ## 关联阅读（eiroom）
 
-- R06 配套深化页：[r06-deepen-063-d06-mutation-return-value.md](r06-deepen-063-d06-mutation-return-value.md)
-- 同模块 R06 关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
+- 配套深化页：[r06-deepen-063-d06-mutation-return-value.md](r06-deepen-063-d06-mutation-return-value.md)
+- 同模块关联页（D06-new-087）：[r06-087-d06-flaky-async-timer.md](r06-087-d06-flaky-async-timer.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 bac89：样本 14 条，阈值 81%，超时 296 ms，校验 0x07DC，GPIO 总线 74 MHz，主题 变异测试与测试有效性：返回值替换，核验日期 2026-12-17。 记录 bac89：样本 79 条，阈值 64%，超时 386 ms，校验 0x081C，PWM 总线 27 MHz，主题 变异测试与测试有效性：返回值替换，核验日期 2026-12-17。 记录 bac89：样本 92 条，阈值 73%，超时 258 ms，校验 0x063A，DMA 总线 17 MHz，主题 变异测试与测试有效性：返回值替换，核验日期 2026-12-17。
+记录 bac89：样本 14 条，阈值 81%，超时 296 ms，校验 0x07DC，GPIO 总线 74 MHz，主题变异测试与测试有效性：返回值替换，核验日期 2026-12-17。记录 bac89：样本 79 条，阈值 64%，超时 386 ms，校验 0x081C，PWM 总线 27 MHz，主题变异测试与测试有效性：返回值替换，核验日期 2026-12-17。记录 bac89：样本 92 条，阈值 73%，超时 258 ms，校验 0x063A，DMA 总线 17 MHz，主题变异测试与测试有效性：返回值替换，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（eiroom）
 
-基线 cncx03：总线 ADC；偏移 0x411C；接口 CAN；校验 0x7D9A；超时 258 ms。 核对 cncx03：功率 790 mW；掩码 0xB15B；步长 6 KB；超时 449 ms；总线 I2C。 归档 cncx03：样本 77 份，超时 562 ms，电压 3.3 V，接口 PWM。 配置 cncx03：掩码 0x4D08；样本 13 份；重试 7 轮；接口 CAN；温度 58 °C。 提醒 cncx03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：返回值替换」记录不符以官方最新页面为准。 核对 cncx03：记录 D06-new-063 的主题为「变异测试与测试有效性：返回值替换」，命令 cargo mutants --list 的退出码与原始输出需一并归档。
+基线 cncx03：总线 ADC；偏移 0x411C；接口 CAN；校验 0x7D9A；超时 258 ms。核对 cncx03：功率 790 mW；掩码 0xB15B；步长 6 KB；超时 449 ms；总线 I2C。归档 cncx03：样本 77 份，超时 562 ms，电压 3.3 V，接口 PWM。配置 cncx03：掩码 0x4D08；样本 13 份；重试 7 轮；接口 CAN；温度 58 °C。提醒 cncx03：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异测试与测试有效性：返回值替换」记录不符以官方最新页面为准。核对 cncx03：记录 D06-new-063 的主题为「变异测试与测试有效性：返回值替换」，命令 cargo mutants --list 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[变异测试与测试有效性：布尔条件取反的运算符/边界/返回值变异体与杀死率](./r06-062-d06-mutation-boolean-negate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[变异测试与测试有效性：算术运算符的运算符/边界/返回值变异体与杀死率](./r06-064-d06-mutation-arithmetic-op.md)

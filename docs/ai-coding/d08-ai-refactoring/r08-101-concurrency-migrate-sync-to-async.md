@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：并发与异步模型迁移·同步阻塞调用改异步"
-description: "并发与异步模型迁移：同步阻塞调用改异步：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "concurrency-migrate", "sync-to-async"]
+title: " 重构迁移：并发与异步模型迁移·同步阻塞调用改异步"
+description: "并发与异步模型迁移：同步阻塞调用改异步：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "sync-to-async"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "并发与异步模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：并发与异步模型迁移·同步阻塞调用改异步
+# 重构迁移：并发与异步模型迁移·同步阻塞调用改异步
 
-证据 iift10 说明：涉及「并发与异步模型迁移：同步阻塞调用改异步」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N101）。 复核 D08-N101 的条目时，iift10 与 回滚演练 交叉验证 阈值 47 %，且行号 759 L / 耗时 437 ms，种子 24151；线程 YUYV。 针对「并发与异步模型迁移：同步阻塞调用改异步」复核 张量量化：抽检 iift10 给出 用例 19 个、电压 11.0 V，且掩码 0xE21E；并重试 9 次。
+证据 iift10 说明：涉及「并发与异步模型迁移：同步阻塞调用改异步」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N101）。复核 D08-N101 的条目时，iift10 与回滚演练交叉验证阈值 47 %，且行号 759 L / 耗时 437 ms，种子 24151；线程 YUYV。针对「并发与异步模型迁移：同步阻塞调用改异步」复核张量量化：抽检 iift10 给出用例 19 个、电压 11.0 V，且掩码 0xE21E；并重试 9 次。
 
 ## 适用范围与核验口径（iift10）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 iift10 复跑 性能基线 检查，输出 采样率 142 Hz，频率分频 155、依赖 5 个；帧率 27 fps；校验 0x836D；并超时 579 ms。 围绕 输入边界 与 依赖地图，复核 iift10 留档 线程 PCM，种子 41389 / 掩码 0xD737，缓冲 40 KB。 留档 iift10 对照 张量量化 与 兼容层，固化 分辨率 x480，覆盖率 65 %，同时校验 0x6672 | 电流 1762 mA，重试 4 轮；种子 51032，版本 v1.9.1。
+核对 iift10 复跑性能基线检查，输出采样率 142 Hz，频率分频 155、依赖 5 个；帧率 27 fps；校验 0x836D；并超时 579 ms。围绕输入边界与依赖地图，复核 iift10 留档线程 PCM，种子 41389 / 掩码 0xD737，缓冲 40 KB。留档 iift10 对照张量量化与兼容层，固化分辨率 x480，覆盖率 65 %，同时校验 0x6672 | 电流 1762 mA，重试 4 轮；种子 51032，版本 v1.9.1。
 
 ## 核心要点（8 条）（iift10）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N101） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N101） |
 
-登记 iift10 锁定 覆盖率 69 %，线程 RGB565，且芯片 STM32G4 170 MHz，同时耗时 217 ms，功率 120 mW；另地址 0x40034800、误报率 20 % 并回写 显示时序。 针对「并发与异步模型迁移：同步阻塞调用改异步」复核 测试断言：审查 iift10 给出 覆盖率 82 %，同时掩码 0x2D7F；另芯片 STM32G4 170 MHz；并频率 150 kHz；误差 13 ppm；帧率 113 fps。 抽检 iift10 把「并发与异步模型迁移：同步阻塞调用改异步」的权限范围拆为可复算项，其中 用例 20 条；偏移 0x0822、频率 14 Hz；线程 PCM、重试 6 次 / 电流 1990 mA；另缓冲 261 byte。
+登记 iift10 锁定覆盖率 69 %，线程 RGB565，且芯片 STM32G4 170 MHz，同时耗时 217 ms，功率 120 mW；另地址 0x40034800、误报率 20 % 并回写显示时序。针对「并发与异步模型迁移：同步阻塞调用改异步」复核测试断言：审查 iift10 给出覆盖率 82 %，同时掩码 0x2D7F；另芯片 STM32G4 170 MHz；并频率 150 kHz；误差 13 ppm；帧率 113 fps。抽检 iift10 把「并发与异步模型迁移：同步阻塞调用改异步」的权限范围拆为可复算项，其中用例 20 条；偏移 0x0822、频率 14 Hz；线程 PCM、重试 6 次 / 电流 1990 mA；另缓冲 261 byte。
 
 ```diff
 @@ worker.py @@
@@ -73,12 +72,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-N101 | 主题 同步阻塞调用改异步 | 批次 并发与异步模型迁移 | 样本 59 | 阈值 89%
+#  重构迁移：D08-N101 | 主题 同步阻塞调用改异步 | 批次 并发与异步模型迁移 | 样本 59 | 阈值 89%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：同步阻塞调用改异步（D08-N101）
+#  测试保护网与双轨验证：同步阻塞调用改异步（D08-N101）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-sync-to-async_baseline.txt
 pytest -q -k sync_to_async_59 --junitxml=reports/concurrency-migrate-sync-to-async_before.xml
@@ -89,7 +88,7 @@ echo "test net PASS D08-N101"
 ```
 
 ```yaml
-# R08 回滚方案：同步阻塞调用改异步（D08-N101）
+#  回滚方案：同步阻塞调用改异步（D08-N101）
 rollback:
   flag: "feature_flag_sync_to_async"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（iift10）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 同步阻塞调用改异步；页面类型 新写；核验日期 2026-12-17（0x097F / 0x4002873C / 218 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 21 MHz / 93 mA / 233 mW / 88 ppm / 33 °C / 26 bit / 221 byte / 269 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N101）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 同步阻塞调用改异步；页面类型新写；核验日期 2026-12-17（0x097F / 0x4002873C / 218 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 21 MHz / 93 mA / 233 mW / 88 ppm / 33 °C / 26 bit / 221 byte / 269 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N101）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 59 条，记录 reports/concurrency-migrate-sync-to-async_before.xml（0x0FCE / 0x4003177C / 231 ms / 3.0 V / PWM / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 22 MHz / 96 mA / 240 mW / 89 ppm / 38 °C / 27 bit / 222 byte / 270 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N101）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0EDD / 0x400215D0 / 244 ms / 3.1 V / CSI / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 23 MHz / 99 mA / 247 mW / 90 ppm / 43 °C / 28 bit / 223 byte / 271 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N101）
 - **事实 4：** 双轨验证：比对 83 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A89 / 0x40007DA4 / 17 ms / 3.2 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 24 MHz / 102 mA / 254 mW / 91 ppm / 48 °C / 29 bit / 224 byte / 272 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N101）
@@ -181,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070DE / 72 MHz / 232 ms / 3.4 V / 84% / 286 KB / 48 kHz / 16 bit / R08-D08 / E0369 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070DE / 72 MHz / 232 ms / 3.4 V / 84% / 286 KB / 48 kHz / 16 bit / E0369 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iift10）
 
-口径 iift10 把 双轨验证 映射为 错误路径，并核对 温度 91 °C | 种子 61848，且功率 1178 mW，且端口 /dev/ttyUSB0、分辨率 x800，同时重试 5 轮。 在输入边界步骤中，口径 iift10 先固定 分辨率 x480、依赖 4 项，种子 13207；深度 3 层；用例 51 个；并偏移 0x0AC3 再登记 依赖地图。 审查 iift10 对照 输入边界 与 分步提交，固化 并发 13 线程、分辨率 x640；掩码 0x72F2，同时队列 59 项，漏报率 3 %。
+口径 iift10 把双轨验证映射为错误路径，并核对温度 91 °C | 种子 61848，且功率 1178 mW，且端口 /dev/ttyUSB0、分辨率 x800，同时重试 5 轮。在输入边界步骤中，口径 iift10 先固定分辨率 x480、依赖 4 项，种子 13207；深度 3 层；用例 51 个；并偏移 0x0AC3 再登记依赖地图。审查 iift10 对照输入边界与分步提交，固化并发 13 线程、分辨率 x640；掩码 0x72F2，同时队列 59 项，漏报率 3 %。
 
-核对 iift10 对照 张量量化 与 测试保护网，固化 电流 1407 mA，同时超时 726 ms，且阈值 45 %；种子 62172。 复核 D08-N101 的条目时，iift10 与 回滚演练 交叉验证 深度 11 级，温度 25 °C、掩码 0x796F，耗时 673 ms，误报率 9 %。 溯源 iift10 复跑 双轨验证 检查，输出 并发 23 通道，同时总线 DMA，漏报率 0 %；电流 885 mA；另版本 v8.2.5，种子 42085。
+核对 iift10 对照张量量化与测试保护网，固化电流 1407 mA，同时超时 726 ms，且阈值 45 %；种子 62172。复核 D08-N101 的条目时，iift10 与回滚演练交叉验证深度 11 级，温度 25 °C、掩码 0x796F，耗时 673 ms，误报率 9 %。溯源 iift10 复跑双轨验证检查，输出并发 23 通道，同时总线 DMA，漏报率 0 %；电流 885 mA；另版本 v8.2.5，种子 42085。
 
-盘点 iift10 围绕 资源释放路径 与 特性开关 核对：芯片 STM32G4 170 MHz；偏移 0x020E，且深度 5 级，样本 662 帧；覆盖率 74 %；漏报率 9 %；阈值 78 %。 核对 D08-N101 iift10 的 张量量化 结论：总线 I2S，同时缓冲 402 byte、地址 0x40022CC0，种子 18120 / 频率分频 181、校验 0x5968；另电流 1579 mA。
+盘点 iift10 围绕资源释放路径与特性开关核对：芯片 STM32G4 170 MHz；偏移 0x020E，且深度 5 级，样本 662 帧；覆盖率 74 %；漏报率 9 %；阈值 78 %。核对 D08-N101 iift10 的张量量化结论：总线 I2S，同时缓冲 402 byte、地址 0x40022CC0，种子 18120 / 频率分频 181、校验 0x5968；另电流 1579 mA。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「同步阻塞调用改异步 / 并发与异步模型迁移」，记录号 D08-N101，样本 59 条（D08-N101 / 样本 103 / 阈值 92% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k sync_to_async_59 --junitxml=reports/concurrency-migrate-sync-to-async.xml`（D08-N101 / 样本 120 / 阈值 55% / 核验日期：2026-12-17）。
@@ -205,8 +204,8 @@ rollback:
 
 ## 关联阅读（iift10）
 
-- R08 配套深化页：[r08-deepen-101-d08-sync-to-async-compat-removal.md](r08-deepen-101-d08-sync-to-async-compat-removal.md)
-- 同模块 R08 关联页（D08-N092）：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
+- 配套深化页：[r08-deepen-101-d08-sync-to-async-compat-removal.md](r08-deepen-101-d08-sync-to-async-compat-removal.md)
+- 同模块关联页（D08-N092）：[r08-092-protocol-migrate-modbus-map.md](r08-092-protocol-migrate-modbus-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iift10）
@@ -216,3 +215,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：存储与文件系统迁移·日志文件格式升级与读取兼容](./r08-100-storage-migrate-log-format-v2.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：并发与异步模型迁移·线程池到事件循环迁移](./r08-102-concurrency-migrate-threadpool-to-eventloop.md)

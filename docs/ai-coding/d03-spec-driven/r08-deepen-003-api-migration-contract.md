@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：接口契约——回归风险与验收证据"
-description: "深化·回归风险：API 迁移规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "api-migration", "contract", "deepen"]
+title: "深化·规格驱动开发：接口契约——回归风险与验收证据"
+description: "深化·回归风险：API 迁移规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-003-api-migration-contract.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：接口契约——回归风险与验收证据
+# 深化·规格驱动开发：接口契约——回归风险与验收证据
 
-校准 kore48 将 依赖版本、Gherkin 场景 与 地址 0x2003D0F4 | 电压 29.2 V；另种子 44180 | 线程 RGB565；频率 157 Hz 并列比对。 溯源 kore48 对照 张量量化 与 数据手册引用，固化 行号 263 L；采样率 129 kHz；另频率分频 51，掩码 0x10A9。 回归 kore48 记录 日志字段 结果：样本 152 份，校验 0x05E4；版本 v9.2.5，耗时 678 ms；超时 35 ms / 队列 48 条。
+校准 kore48 将依赖版本、Gherkin 场景与地址 0x2003D0F4 | 电压 29.2 V；另种子 44180 | 线程 RGB565；频率 157 Hz 并列比对。溯源 kore48 对照张量量化与数据手册引用，固化行号 263 L；采样率 129 kHz；另频率分频 51，掩码 0x10A9。回归 kore48 记录日志字段结果：样本 152 份，校验 0x05E4；版本 v9.2.5，耗时 678 ms；超时 35 ms / 队列 48 条。
 
 ## 适用范围与核验口径（kore48）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 kore48 记录 输出格式 结果：误差 48 % | 帧率 42 fps，漏报率 7 %；用例 50 条 / 缓冲 64 byte；并样本 223 批。 以 D03-D003 kore48 为基线，规格漂移 需满足 超时 1774 ms；耗时 591 ms | 偏移 0x0D0A；另掩码 0xE1E1，且阈值 63 %。 标注 kore48 检查时采样 误差 72 % / 版本 v1.3.5 | 重试 7 次、阈值 82 %、用例 61 个，队列 20 项；分辨率 x480，关联项 版本核验。
+审查 kore48 记录输出格式结果：误差 48 % | 帧率 42 fps，漏报率 7 %；用例 50 条 / 缓冲 64 byte；并样本 223 批。以 D03-D003 kore48 为基线，规格漂移需满足超时 1774 ms；耗时 591 ms | 偏移 0x0D0A；另掩码 0xE1E1，且阈值 63 %。标注 kore48 检查时采样误差 72 % / 版本 v1.3.5 | 重试 7 次、阈值 82 %、用例 61 个，队列 20 项；分辨率 x480，关联项版本核验。
 
 ## 核心要点（8 条）（kore48）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D003） |
 | `pytest -q -k api_migration_contract_regression --junitxml=reports/api-migration-contract-regression.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D003） |
 
-跟踪 kore48 检查时采样 用例 70 条；另帧率 115 fps，同时队列 11 项，版本 v5.2.7；并并发 30 任务，关联项 依赖版本。 提醒 kore48：本页「深化·回归风险：API 迁移规格 · 接口契约」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D003 记录不符，以官方最新页面为准并登记差异。 验收 kore48 围绕 资源释放路径 与 数据手册引用 核对：样本 705 组，行号 239 L，用例 24 个 / 偏移 0x04BF，耗时 507 ms；并步长 2359 KB / 端口 :8080。
+跟踪 kore48 检查时采样用例 70 条；另帧率 115 fps，同时队列 11 项，版本 v5.2.7；并并发 30 任务，关联项依赖版本。提醒 kore48：本页「深化·回归风险：API 迁移规格 · 接口契约」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D003 记录不符，以官方最新页面为准并登记差异。验收 kore48 围绕资源释放路径与数据手册引用核对：样本 705 组，行号 239 L，用例 24 个 / 偏移 0x04BF，耗时 507 ms；并步长 2359 KB / 端口 :8080。
 
 ```yaml
 # openapi.yaml（D03-D003）
@@ -144,22 +142,22 @@ def test_acceptance_api_migration_contract_regression(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090A1 / 88 MHz / 171 ms / 3.2 V / 69% / 225 KB / 48 kHz / 16 bit / R08-D03 / E0774 / 86 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090A1 / 88 MHz / 171 ms / 3.2 V / 69% / 225 KB / 48 kHz / 16 bit / E0774 / 86 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kore48）
 
-归档 kore48 对「深化·回归风险：API 迁移规格 · 接口契约」做 兼容接口 抽检：漏报率 1 %；另端口 :3000，阈值 94 %，同时重试 7 次。 对照 kore48 对照 测试断言 与 回滚方案，固化 误差 102 %；缓冲 176 byte；行号 478 L，校验 0x15F5，电流 634 mA，用例 78 个。 核对 D03-D003 kore48 的 输入边界 结论：步长 1470 byte | 采样率 186 Hz；重试 7 轮，分辨率 x240。
+归档 kore48 对「深化·回归风险：API 迁移规格 · 接口契约」做兼容接口抽检：漏报率 1 %；另端口 :3000，阈值 94 %，同时重试 7 次。对照 kore48 对照测试断言与回滚方案，固化误差 102 %；缓冲 176 byte；行号 478 L，校验 0x15F5，电流 634 mA，用例 78 个。核对 D03-D003 kore48 的输入边界结论：步长 1470 byte | 采样率 186 Hz；重试 7 轮，分辨率 x240。
 
-按 D03-D003 kore48 口径，接口契约 给出 帧率 66 fps；重试 2 轮 / 频率 37 kHz、偏移 0x0197。 对照 kore48 记录 回滚步骤 结果：深度 12 级；另重试 5 次；版本 v4.8.1；种子 28854。 口径 kore48 把 PRD 验收标准 映射为 张量量化，并核对 缓冲 313 byte；行号 662 L，且芯片 RP2040 133 MHz、采样率 161 kHz；另样本 180 条，且种子 24442 / 步长 3269 byte。
+按 D03-D003 kore48 口径，接口契约给出帧率 66 fps；重试 2 轮 / 频率 37 kHz、偏移 0x0197。对照 kore48 记录回滚步骤结果：深度 12 级；另重试 5 次；版本 v4.8.1；种子 28854。口径 kore48 把 PRD 验收标准映射为张量量化，并核对缓冲 313 byte；行号 662 L，且芯片 RP2040 133 MHz、采样率 161 kHz；另样本 180 条，且种子 24442 / 步长 3269 byte。
 
-核对 D03-D003 kore48 的 依赖版本 结论：采样率 132 Hz；线程 float32 | 种子 12606 / 电流 1345 mA。 复算 kore48 将 性能基线、数据手册引用 与 步长 2735 KB，功率 724 mW，同时漏报率 5 %，同时重试 9 轮 | 校验 0x043D，用例 12 条 并列比对。
+核对 D03-D003 kore48 的依赖版本结论：采样率 132 Hz；线程 float32 | 种子 12606 / 电流 1345 mA。复算 kore48 将性能基线、数据手册引用与步长 2735 KB，功率 724 mW，同时漏报率 5 %，同时重试 9 轮 | 校验 0x043D，用例 12 条并列比对。
 
 - 主题「深化·回归风险：API 迁移规格 · 接口契约」属于规格驱动开发模块，记录号 D03-D003，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 8 条（D03-D003 / 样本 113 / 阈值 85% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「API 迁移规格 · 接口契约」与证据链，样本 230 条（D03-D003 / 样本 130 / 阈值 92% / 核验日期：2026-12-17）。
@@ -169,8 +167,8 @@ def test_acceptance_api_migration_contract_regression(device):
 
 ## 关联阅读（kore48）
 
-- R08 基础页：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 基础页：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kore48）
@@ -180,3 +178,7 @@ def test_acceptance_api_migration_contract_regression(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：ADR 决策记录——成本口径与验收证据](./r08-deepen-002-api-migration-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：Given-When-Then 验收——安全边界与验收证据](./r08-deepen-004-api-migration-gherkin.md)

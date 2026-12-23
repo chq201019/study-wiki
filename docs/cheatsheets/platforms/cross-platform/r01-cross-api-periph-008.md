@@ -1,15 +1,13 @@
 ---
-title: "跨平台 API 对照 外设/寄存器速查表：看门狗 / 复位源（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-008）"
-description: "跨平台 API 对照 外设/寄存器速查表：看门狗 / 复位源；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 与 各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "跨平台 API 对照外设/寄存器速查表：看门狗 / 复位源（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）"
+description: "跨平台 API 对照外设/寄存器速查表：看门狗 / 复位源；适用 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派与各平台官方 SDK 2026-12 核验版本。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "跨平台 API 对照 / ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 / 各平台官方 SDK 2026-12 核验版本"
@@ -20,9 +18,9 @@ sources:
   - "跨平台 API 对照 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 跨平台 API 对照 外设/寄存器速查表：看门狗 / 复位源（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 · R01-008）
+# 跨平台 API 对照外设/寄存器速查表：看门狗 / 复位源（ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）
 
-> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：跨平台 API 对照（代表型号：ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派）｜ **SDK/工具链**：各平台官方 SDK 2026-12 核验版本 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **看门狗 / 复位源**：关键寄存器/接口 ESP32 TWDT/RTC WDT；STM32 IWDG/WWDG；RP2040 WATCHDOG；nRF WDT；AVR WDT；8051 STC WDT；MSP430 WDT+；Linux watchdog；配置与用法：上电默认状态不同；复位源寄存器用于诊断；易错/边界：MSP430/AVR 上电默认 WDT 开启；IWDG 不可关闭；调试暂停冻结；喂狗策略不要掩盖死锁。
 2. **DAC / 模拟输出** 寄存器组：ESP32 classic/S2 DAC 8-bit；STM32 DAC 12-bit（部分）；RP2040 无 DAC（PWM+RC/PIO）；nRF 无 DAC；AVR 无 DAC；8051 外接 DAC；MSP430 无 DAC（PWM/比较器）；Linux 外接 I2C/SPI DAC 或 PWM；使用要点：无 DAC 平台用 PWM+RC/I2S/I2C DAC 替代；注意分辨率/带宽/带载；限制条件：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压；初始化前先确认外设时钟/引脚复用与复位值。
 3. **USB 控制器** — 配置入口 ESP32-S2/S3 OTG + C3/C6/S3 Serial-JTAG；STM32 USB FS/HS（按系列）；RP2040 USB 1.1 FS；nRF52840/5340 USB FS；AVR ATmega32U4 USB；8051 STC8H USB（部分）；MSP430F5529 USB；Linux USB 主/设备控制器；统一使用 TinyUSB/设备栈或厂商库；注意时钟/端点/描述符/枚举；边界条件：D+/D- 差分走线/ESD/供电；USB 时钟精度；不同芯片控制器版本/端点数量不同；使用 USB 时相关 GPIO 被占用；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-4. **跨平台电气/模块接线**：关键寄存器/接口 见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
+4. **跨平台电气/模块接线**：关键寄存器/接口见各平台模块接线表：电平/上拉/限流/共地/驱动电流；配置与用法：3.3V 与 5V 平台混用时优先电平转换；感性负载加续流；易错/边界：共地缺失/上拉缺失/驱动不足/5V 倒灌；用万用表/示波器验证。
 5. **跨平台 Flash/NVS** 寄存器组：ESP32 NVS/partition/OTA；STM32 Flash/EEPROM 模拟；RP2040 QSPI Flash/LittleFS；nRF NVS/settings；AVR EEPROM；STC IAP/EEPROM；MSP430 FRAM/Flash；Linux 文件系统；使用要点：擦除粒度、写寿命、掉电保护与容量规划；推荐带版本/CRC 的数据结构；限制条件：写 Flash 时阻塞/掉电丢数据；FRAM/EEPROM 寿命；双分区/日志式存储；初始化前先确认外设时钟/引脚复用与复位值。
 6. **低功耗定时 / RTC 唤醒** — 配置入口 ESP32 RTC timer/GPIO wake；STM32 RTC wakeup/Stop；RP2040 RTC alarm；nRF RTC/PPI；AVR WDT/Timer2 async；8051 STC WDT/掉电；MSP430 RTC/LPM；Linux rtcwake；低功耗定时器需独立时钟域（32.768kHz）与唤醒源；边界条件：RTC 晶振负载电容/起振；RTC 寄存器写保护/BCD；唤醒后时钟恢复；测 µA 电流；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **跨平台 ADC/PWM**：关键寄存器/接口 ESP32 ADC oneshot/continuous + LEDC；STM32 ADC+DMA + TIM PWM；RP2040 ADC/DMA + PWM；nRF SAADC + PWM；AVR ADC + Timer PWM；STC ADC/PWM；MSP430 ADC10/12 + Timer；Linux IIO + pwmchip；配置与用法：ADC 参考电压/输入范围/分辨率不同；PWM 频率=时钟/(分频*(ARR/TOP+1))；易错/边界：输入限幅与阻抗匹配；PWM 引脚映射；低端平台无 DAC 时用 PWM+RC 或外置 DAC。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 跨平台检查片段：跨平台 API 对照（R01）
+# 跨平台检查片段：跨平台 API 对照
 # 先确认平台 A 与平台 B 的引脚/电平/工具链版本，再按本表对照
 # 备注：看门狗 / 复位源
 printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时钟 -> 外设寄存器 -> 工具链命令" 
@@ -70,13 +68,13 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 
 ## 使用与核验建议
 
-排查 跨平台 API 对照 的「看门狗 / 复位源」问题时，先对照本表确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派 的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
+排查跨平台 API 对照的「看门狗 / 复位源」问题时，先对照本表确认 ESP32-S3 / STM32F4 / RP2040 / nRF52840 / ATmega328P / STC8 / MSP430G2553 / 树莓派的默认态与硬件连接，再验证软件配置；不要一次修改多个寄存器/接线，修复后补一条回归测试防止复发。
 
 ## 易错点与边界条件
 
 - 易错点：MSP430/AVR 上电默认 WDT 开启；IWDG 不可关闭；调试暂停冻结；喂狗策略不要掩盖死锁。
 - 边界条件：DAC 输出带载能力弱需运放缓冲；PWM RC 滤波截止频率/纹波；DAC 引脚复用与参考电压。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 跨平台 API 对照 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以跨平台 API 对照对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -100,3 +98,7 @@ printf '%s\n' "对照本表逐项验证：引脚复用 -> 电平/上拉 -> 时�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-cross-api-periph-003](./r01-cross-api-periph-003.md)
+
+---
+
+**上一篇**：[跨平台 API 对照外设/寄存器速查表：跨平台 GPIO 寄存器/API 对照（ESP32-S](./r01-cross-api-periph-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照外设/寄存器速查表：时钟树 / PLL / 分频（ESP32-S3 / S](./r01-cross-api-periph-009.md)

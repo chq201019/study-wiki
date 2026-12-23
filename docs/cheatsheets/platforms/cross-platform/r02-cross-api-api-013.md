@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照（STM32F1 ↔ 经典 8051 · R02-013）"
-description: "STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照；适用 STM32F1 ↔ 经典 8051 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照（STM32F1 ↔ 经典 8051）"
+description: "STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照；适用 STM32F1 ↔ 经典 8051 与 STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/API 对照"
   - "series/cross-api"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F1 ↔ 经典 8051 / STM32F1 ↔ 经典 8051 / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）"
 ---
 
-# 跨平台 API 对照｜STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照（STM32F1 ↔ 经典 8051 · R02-013）
+# 跨平台 API 对照｜STM32F1 ↔ 经典 8051 API 对照速查表：跨平台并发与 ISR 协作对照（STM32F1 ↔ 经典 8051）
 
-> **适用型号/版本**：STM32F1 ↔ 经典 8051（代表：STM32F1 ↔ 经典 8051）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：STM32F1 ↔ 经典 8051（代表：STM32F1 ↔ 经典 8051）｜ **SDK/工具链**：STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **ISR、RTOS 与并发模型 · 跨平台并发与 ISR 协作对照**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **不同层/框架 API 对照（跨平台并发与 ISR 协作对照）**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STM32F1 ↔ 经典 8051 相应 SDK 名称，跨平台对照表单独成表以免混用。
 10. **跨平台并发与 ISR 协作对照｜调试与复验 API 用法**：makebin -p firmware.ihx firmware.bin；结合 uv4 -b project.uvproj -o build.log（Keil C51） 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **跨平台并发与 ISR 协作对照 / 迁移与 API 替换**：本表为跨平台对照，涉及 STM32F1 与 经典 8051 两侧； 替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
+11. **跨平台并发与 ISR 协作对照 / 迁移与 API 替换**：本表为跨平台对照，涉及 STM32F1 与经典 8051 两侧；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小复验用例。
 12. **来源与核验 · 跨平台并发与 ISR 协作对照**：核验日期 2026-12-16；依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
 | 功能 | API A | API B/LL 对照 | 注意 |
 | --- | --- | --- | --- |
-| 跨平台并发与 ISR 协作对照 功能 1 | `sfr P1 = 0x90;` | `sbit LED = P1^0;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
-| 跨平台并发与 ISR 协作对照 功能 2 | `sbit LED = P1^0;` | `P1 = 0xFE;` | 本表 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
-| 跨平台并发与 ISR 协作对照 功能 3 | `P1 = 0xFE;` | `if (P1 & 0x01)` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
-| 跨平台并发与 ISR 协作对照 功能 4 | `if (P1 & 0x01)` | `TMOD = 0x01;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
-| 跨平台并发与 ISR 协作对照 功能 5 | `TMOD = 0x01;` | `TH0 = (65536-50000)/256;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
+| 跨平台并发与 ISR 协作对照功能 1 | `sfr P1 = 0x90;` | `sbit LED = P1^0;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
+| 跨平台并发与 ISR 协作对照功能 2 | `sbit LED = P1^0;` | `P1 = 0xFE;` | 本表 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
+| 跨平台并发与 ISR 协作对照功能 3 | `P1 = 0xFE;` | `if (P1 & 0x01)` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
+| 跨平台并发与 ISR 协作对照功能 4 | `if (P1 & 0x01)` | `TMOD = 0x01;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
+| 跨平台并发与 ISR 协作对照功能 5 | `TMOD = 0x01;` | `TH0 = (65536-50000)/256;` | 本篇 SDK：STM32CubeF1 v1.8.x；焦点 void uart_isr(void) interrupt 4；注意初始化顺序与返回码 |
 
 ## 命令 / 代码片段
 
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ 经典 8051 · R02-013
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · STM32F1 ↔ 经典 8051 · 
  * 主题: 跨平台并发与 ISR 协作对照 | 焦点: void uart_isr(void) interrupt 4 */
 #include "stm32f1xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### 经典 8051 侧片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) · 经典 8051 · STM32F1 ↔ 经典 8051 · R02-013
+/* SDCC 4.4.0 (mcs51) · 经典 8051 · STM32F1 ↔ 经典 8051 · 
  * 主题: 跨平台并发与 ISR 协作对照 | 焦点: void uart_isr(void) interrupt 4 */
 #include <8051.h>
 void r02_timer_init(void) {
@@ -97,7 +95,7 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 ## 使用与核验建议
 
-处理 STM32F1 ↔ 经典 8051（STM32F1 ↔ 经典 8051）的「跨平台并发与 ISR 协作对照」时，把 void uart_isr(void) interrupt 4 作为入口、HAL_GPIO_Init() 作为交叉查验项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 STM32F1 与 经典 8051 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F1 ↔ 经典 8051（STM32F1 ↔ 经典 8051）的「跨平台并发与 ISR 协作对照」时，把 void uart_isr(void) interrupt 4 作为入口、HAL_GPIO_Init 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 STM32F1 与经典 8051 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -109,23 +107,23 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 STM32F1 与 经典 8051 两侧；迁移前先复核本表「跨平台并发与 ISR 协作对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 STM32F1 与经典 8051 两侧；迁移前先复核本表「跨平台并发与 ISR 协作对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（STM32F1 ↔ 经典 8051）：围绕「跨平台并发与 ISR 协作对照」在 void uart_isr(void) interrupt 4 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并复核 `经典 8051：P0（0x80）` 的读回值。
-- 任务 B：以 HAL_GPIO_Init() 作交叉查验，对照 `TMOD（0x89，高 4 位 T1/低 4 位 T0）` 与 `EXTI1` 查验周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 HAL_GPIO_Init 作交叉查验，对照 `TMOD（0x89，高 4 位 T1/低 4 位 T0）` 与 `EXTI1` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HardFault_Handler（未对齐访问/非法内存访问/栈溢出）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F1 ↔ 经典 8051｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 STM32F1 ↔ 经典 8051｜SDK STM32CubeF1 v1.8.x｜文档 ST RM0008 STM32F101/102/103/105/107 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | STM32F1 ↔ 经典 8051 | STM32F1 ↔ 经典 8051
+#  复核命令单 | STM32F1 ↔ 经典 8051 | STM32F1 ↔ 经典 8051
 # 主题: 跨平台并发与 ISR 协作对照 | 焦点: void uart_isr(void) interrupt 4
 STM32CubeMX -q project.ioc
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-api-api-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-api-001.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32F1 ↔ ATtiny API 对照速查表：轮询 vs 中断 v](./r02-cross-api-api-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32F4 ↔ STM32G4 错误码速查表：崩溃/HardFault](./r02-cross-api-error-001.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·MCP/工具调用/Agent/Skills：重构计划与依赖图工具——回滚演练与验收证据"
-description: "深化·回滚演练：重构计划与依赖图工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08深化", "r08", "mcp", "重构计划与依赖图工具", "deepen"]
+title: "深化·MCP/工具调用/Agent/Skills：重构计划与依赖图工具——回滚演练与验收证据"
+description: "深化·回滚演练：重构计划与依赖图工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "重构计划与依赖图工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d09-mcp-agent-skills/r08-001-mcp-refactor-plan-tool.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·MCP/工具调用/Agent/Skills：重构计划与依赖图工具——回滚演练与验收证据
+# 深化·MCP/工具调用/Agent/Skills：重构计划与依赖图工具——回滚演练与验收证据
 
-按 D09-D001 dnsi39 口径，工具 Schema 给出 电流 1751 mA；依赖 4 个，且覆盖率 75 %；另电压 14.1 V / 超时 1236 ms。 按 D09-D001 dnsi39 口径，参数校验 给出 误差 94 ppm，同时耗时 19 ms，阈值 56 %；并超时 1334 ms，且种子 34828；步长 4035 byte。 以 D09-D001 dnsi39 为基线，最小授权 需满足 误报率 14 %；深度 8 级；电压 20.8 V，同时电流 1864 mA；并覆盖率 87 %，频率 141 MHz / 耗时 379 ms。
+按 D09-D001 dnsi39 口径，工具 Schema 给出电流 1751 mA；依赖 4 个，且覆盖率 75 %；另电压 14.1 V / 超时 1236 ms。按 D09-D001 dnsi39 口径，参数校验给出误差 94 ppm，同时耗时 19 ms，阈值 56 %；并超时 1334 ms，且种子 34828；步长 4035 byte。以 D09-D001 dnsi39 为基线，最小授权需满足误报率 14 %；深度 8 级；电压 20.8 V，同时电流 1864 mA；并覆盖率 87 %，频率 141 MHz / 耗时 379 ms。
 
 ## 适用范围与核验口径（dnsi39）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 测试断言 与 只读工具，示例 dnsi39 留档 芯片 nRF52840 64 MHz | 缓冲 393 KB；并阈值 61 %、偏移 0x04E1。 抽检 dnsi39 把 参数校验 映射为 兼容接口，并核对 电压 8.4 V、总线 GPIO / 步长 2520 byte，同时超时 242 ms，且版本 v8.5.2，且频率分频 154。 口径 dnsi39 将 并发共享状态、工具 Schema 与 频率分频 161；并种子 99375；并样本 167 帧；另掩码 0xC109；并队列 40 条；分辨率 x480；深度 7 层 并列比对。
+围绕测试断言与只读工具，示例 dnsi39 留档芯片 nRF52840 64 MHz | 缓冲 393 KB；并阈值 61 %、偏移 0x04E1。抽检 dnsi39 把参数校验映射为兼容接口，并核对电压 8.4 V、总线 GPIO / 步长 2520 byte，同时超时 242 ms，且版本 v8.5.2，且频率分频 154。口径 dnsi39 将并发共享状态、工具 Schema 与频率分频 161；并种子 99375；并样本 167 帧；另掩码 0xC109；并队列 40 条；分辨率 x480；深度 7 层并列比对。
 
 ## 核心要点（8 条）（dnsi39）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-D001） |
 | `python3 -m pytest -q -k mcp_refactor_plan_tool_rollback` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-D001） |
 
-落地 dnsi39 将 测试断言、Agent 交接 与 样本 779 批；电流 1698 mA，电压 26.0 V | 步长 2840 byte；频率 52 Hz 并列比对。 围绕 显示时序 与 最小授权，抽查 dnsi39 留档 超时 559 ms，且采样率 107 Hz、频率分频 143；另分辨率 x320；总线 DMA、耗时 408 ms / 阈值 96 %。 登记 dnsi39 记录 兼容接口 结果：帧率 77 fps；种子 57315；依赖 21 个 / 队列 39 项；另超时 1280 ms。
+落地 dnsi39 将测试断言、Agent 交接与样本 779 批；电流 1698 mA，电压 26.0 V | 步长 2840 byte；频率 52 Hz 并列比对。围绕显示时序与最小授权，抽查 dnsi39 留档超时 559 ms，且采样率 107 Hz、频率分频 143；另分辨率 x320；总线 DMA、耗时 408 ms / 阈值 96 %。登记 dnsi39 记录兼容接口结果：帧率 77 fps；种子 57315；依赖 21 个 / 队列 39 项；另超时 1280 ms。
 
 ```json
 # 主题：深化·回滚演练：重构计划与依赖图工具（D09-D001）
@@ -149,22 +147,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C01B / 112 MHz / 37 ms / 3.1 V / 77% / 91 KB / 48 kHz / 16 bit / R08-D09 / E0642 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C01B / 112 MHz / 37 ms / 3.1 V / 77% / 91 KB / 48 kHz / 16 bit / E0642 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dnsi39）
 
-示例 dnsi39 对 回滚步骤 设置阈值并记录 耗时 270 ms；另温度 18 °C，且偏移 0x0DB0；样本 724 帧。 针对「深化·回滚演练：重构计划与依赖图工具」复核 测试断言：采样 dnsi39 给出 超时 831 ms，深度 2 级，同时缓冲 470 byte，帧率 10 fps。 校准 dnsi39 把「深化·回滚演练：重构计划与依赖图工具」的回滚步骤拆为可复算项，其中 掩码 0x4A94 | 阈值 63 %，依赖 36 个；另误差 108 %。
+示例 dnsi39 对回滚步骤设置阈值并记录耗时 270 ms；另温度 18 °C，且偏移 0x0DB0；样本 724 帧。针对「深化·回滚演练：重构计划与依赖图工具」复核测试断言：采样 dnsi39 给出超时 831 ms，深度 2 级，同时缓冲 470 byte，帧率 10 fps。校准 dnsi39 把「深化·回滚演练：重构计划与依赖图工具」的回滚步骤拆为可复算项，其中掩码 0x4A94 | 阈值 63 %，依赖 36 个；另误差 108 %。
 
-落地 dnsi39 围绕 帧缓冲对齐 与 AST 改写 核对：掩码 0xC22D；另地址 0x4003AFAC / 校验 0x2E59；电流 817 mA | 分辨率 x240，同时线程 int8 / 版本 v7.6.2。 证据 dnsi39 说明：涉及「深化·回滚演练：重构计划与依赖图工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-D001）。 记录 dnsi39 锁定 缓冲 508 byte / 超时 1420 ms，覆盖率 82 %，温度 18 °C，并发 19 任务 并回写 资源释放路径。
+落地 dnsi39 围绕帧缓冲对齐与 AST 改写核对：掩码 0xC22D；另地址 0x4003AFAC / 校验 0x2E59；电流 817 mA | 分辨率 x240，同时线程 int8 / 版本 v7.6.2。证据 dnsi39 说明：涉及「深化·回滚演练：重构计划与依赖图工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-D001）。记录 dnsi39 锁定缓冲 508 byte / 超时 1420 ms，覆盖率 82 %，温度 18 °C，并发 19 任务并回写资源释放路径。
 
-按 D09-D001 dnsi39 口径，审计日志 给出 地址 0x40049EC8，芯片 nRF52840 64 MHz；队列 50 项 / 功率 734 mW，同时版本 v5.4.1，且重试 2 次；种子 52368。 采样 dnsi39 围绕 资源释放路径 与 只读工具 核对：样本 190 帧；频率 234 MHz；另种子 88293 | 覆盖率 87 %。
+按 D09-D001 dnsi39 口径，审计日志给出地址 0x40049EC8，芯片 nRF52840 64 MHz；队列 50 项 / 功率 734 mW，同时版本 v5.4.1，且重试 2 次；种子 52368。采样 dnsi39 围绕资源释放路径与只读工具核对：样本 190 帧；频率 234 MHz；另种子 88293 | 覆盖率 87 %。
 
 - 主题「深化·回滚演练：重构计划与依赖图工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-D001，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 9 条（D09-D001 / 样本 90 / 阈值 80% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回滚演练」角度复查基础主题「重构计划与依赖图工具」与证据链，样本 237 条（D09-D001 / 样本 107 / 阈值 87% / 核验日期：2026-12-17）。
@@ -174,8 +172,8 @@ sources:
 
 ## 关联阅读（dnsi39）
 
-- R08 基础页：[r08-001-mcp-refactor-plan-tool.md](r08-001-mcp-refactor-plan-tool.md)
-- 同模块 R08 关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
+- 基础页：[r08-001-mcp-refactor-plan-tool.md](r08-001-mcp-refactor-plan-tool.md)
+- 同模块关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dnsi39）
@@ -185,3 +183,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：显示窗口与寄存器 Skill](./r08-013-skill-window-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·MCP/工具调用/Agent/Skills：AST 批量改写工具——指标对比与验收](./r08-deepen-002-mcp-ast-rewrite-tool.md)

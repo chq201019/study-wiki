@@ -1,16 +1,12 @@
 ---
-title: "C04 借用与引用 r02-s16：可变切片排序与 split_at_mut 划分"
-description: "C04 借用与引用 r02-s16：可变切片排序与 split_at_mut 划分：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C04 借用与引用可变切片排序与 split_at_mut 划分"
+description: "C04 借用与引用 r02-s16：可变切片排序与 split_at_mut 划分：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c04"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C04 借用与引用 r02-s16：可变切片排序与 split_at_mut 划分
+# C04 借用与引用可变切片排序与 split_at_mut 划分
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C04 借用与引用｜类型：主章节｜节号：r02-s16
 
@@ -90,7 +86,7 @@ fn main() {
 }
 ```
 
-示例 1 围绕「可变切片排序与 split_at_mut 划分」给出可复现实验，建议先只看代码与注释，预测输出后再运行。 「可变切片排序与 split_at_mut 划分」预期输出：`tag=r02-056 table={"limit": "11", "r02-056": "3"}`。 示例中的命名与注释都与「可变切片排序与 split_at_mut 划分」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 1 围绕「可变切片排序与 split_at_mut 划分」给出可复现实验，建议先只看代码与注释，预测输出后再运行。「可变切片排序与 split_at_mut 划分」预期输出：`tag=r02-056 table={"limit": "11", "r02-056": "3"}`。示例中的命名与注释都与「可变切片排序与 split_at_mut 划分」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ### 示例 2：对比示例：验证「可变切片排序与 split_at_mut 划分」的边界与输出
 
@@ -111,7 +107,7 @@ fn main() {
 }
 ```
 
-为验证「可变切片排序与 split_at_mut 划分」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。 「可变切片排序与 split_at_mut 划分」预期输出：`tag=r02-056 value=4`。 若「可变切片排序与 split_at_mut 划分」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
+为验证「可变切片排序与 split_at_mut 划分」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。「可变切片排序与 split_at_mut 划分」预期输出：`tag=r02-056 value=4`。若「可变切片排序与 split_at_mut 划分」示例编译失败，先阅读第一条主错误及其跨度提示，再判断是否需要调整实现方式。
 
 ### 示例 3：命令行核验与复现：可变切片排序与 split_at_mut 划分
 
@@ -121,7 +117,7 @@ rustc --edition 2024 --crate-name check_r02_056 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 关注「可变切片排序与 split_at_mut 划分」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「可变切片排序与 split_at_mut 划分」执行提示：`「可变切片排序与 split_at_mut 划分」的 cargo check 退出码 0，edition 2024 下无错误`。 运行后建议记录「可变切片排序与 split_at_mut 划分」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
+示例 3 关注「可变切片排序与 split_at_mut 划分」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「可变切片排序与 split_at_mut 划分」执行提示：`「可变切片排序与 split_at_mut 划分」的 cargo check 退出码 0，edition 2024 下无错误`。运行后建议记录「可变切片排序与 split_at_mut 划分」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
 
 ## 三、常见坑与编译错误
 
@@ -157,7 +153,7 @@ rustc --edition 2024 --crate-name check_r02_056 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-实践任务：为「可变切片排序与 split_at_mut 划分」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。 参考答案与验收标准：先搭出「可变切片排序与 split_at_mut 划分」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。 可参考「可变切片排序与 split_at_mut 划分」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
+实践任务：为「可变切片排序与 split_at_mut 划分」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。参考答案与验收标准：先搭出「可变切片排序与 split_at_mut 划分」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。可参考「可变切片排序与 split_at_mut 划分」的事实：iter 借用集合、iter_mut 可变借用集合、into_iter 消费集合，循环体内能否再访问原集合取决于适配器选择。
 
 **自检清单**：(1) 写清「可变切片排序与 split_at_mut 划分」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「可变切片排序与 split_at_mut 划分」示例对照预期输出并记录工具链版本与命令；(3) 检查「可变切片排序与 split_at_mut 划分」是否触发常见编译错误或运行时边界并补测试；(4) 确认「可变切片排序与 split_at_mut 划分」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「可变切片排序与 split_at_mut 划分」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -176,3 +172,7 @@ rustc --edition 2024 --crate-name check_r02_056 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「可变切片排序与 split_at_mut 划分」参考 The Rust Programming Language: References and Borrowing（doc.rust-lang.org/book/ch04-02-references-and-borrowing.html，核验日期 2026-12-16）、Rust Reference: References（doc.rust-lang.org/reference/types/pointer.html，核验日期 2026-12-16）、std::borrow 模块文档（doc.rust-lang.org/std/borrow/index.html，核验日期 2026-12-16）。「可变切片排序与 split_at_mut 划分」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C04 借用与引用迭代器对集合的借用与所有权](./r02-s15-iterator-borrow-ownership.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C04 借用与引用切片边界与 panic 陷阱](./r02-s17-slice-panic-traps.md)

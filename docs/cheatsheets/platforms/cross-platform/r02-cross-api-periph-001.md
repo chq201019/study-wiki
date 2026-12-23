@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-001）"
-description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）"
+description: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照；适用 ESP32-S3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-api"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP32-S3 ↔ 全志 H3/H6/A64/D1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree"
 ---
 
-# 跨平台 API 对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-001）
+# 跨平台 API 对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：跨平台 PWM 通道配置对照（ESP32-S3 ↔ 全志 H3/H6/A64/D1）
 
-> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：ESP32-S3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-S3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,17 +44,17 @@ sources:
 6. **跨平台 PWM 通道设定对照｜时钟使能、复位与访问前提**：设定前查验 8051 P0–P3 / PxM0/PxM1（STC） 的外设时钟/复位是否已使能；gpioget -c gpiochip0 6 可用于校验构建目标与工具版本；写寄存器前校验外设未处于复位状态、位宽与保留位按手册处理。
 7. **跨平台 PWM 通道设定对照 / 寄存器设定顺序（焦点 8051 P0–P3 / PxM0/PxM1（STC））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 8051 P0–P3 / PxM0/PxM1（STC） 与 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 核实写入生效。
 8. **中断优先级与并发 · 跨平台 PWM 通道设定对照**：watchdog（sunxi-wdt） 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误（跨平台 PWM 通道设定对照）**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ 全志 H3/H6/A64/D1；E (xxx) usb_serial_jtag: 未启用 USB Serial/JTAG 驱动 是「跨平台 PWM 通道设定对照」高发异常；对照本篇手册与勘误表比对寄存器复位值、保留位和写入顺序。
+9. **高发寄存器误配与勘误（跨平台 PWM 通道设定对照）**：禁止把其他系列寄存器/位域套用到 ESP32-S3 ↔ 全志 H3/H6/A64/D1；E (xxx) usb_serial_jtag: 未启用 USB Serial/JTAG 驱动是「跨平台 PWM 通道设定对照」高发异常；对照本篇手册与勘误表比对寄存器复位值、保留位和写入顺序。
 10. **跨平台 PWM 通道设置对照｜调试观测与读回**：使用 gpioset -c gpiochip0 6=1、gpiomon -c gpiochip0 6 或调试器读回 8051 P0–P3 / PxM0/PxM1（STC） 与外设状态寄存器；结合 GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） 的实测波形/电平判断是设置异常还是电气异常。
-11. **跨平台 PWM 通道设置对照 / 迁移与兼容性比对**：本表为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 等目标寄存器逐项测试。
+11. **跨平台 PWM 通道设置对照 / 迁移与兼容性比对**：本表为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 等目标寄存器逐项测试。
 12. **来源与边界说明 · 跨平台 PWM 通道设置对照**：核验日期 2026-12-16；基于 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | GPIO 模式/数据（跨平台 PWM 通道设置对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；pwm-sunxi 中断 标志需按手册清除 |
-| AVR DDRx/PORTx/PINx | 中断/复用设置（跨平台 PWM 通道设置对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前校验时钟已使能；TWI/SPI/UART 中断 标志需按手册清除 |
+| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | GPIO 模式/数据（跨平台 PWM 通道设置对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；pwm-sunxi 中断标志需按手册清除 |
+| AVR DDRx/PORTx/PINx | 中断/复用设置（跨平台 PWM 通道设置对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前校验时钟已使能；TWI/SPI/UART 中断标志需按手册清除 |
 | 8051 P0–P3 / PxM0/PxM1（STC） | 定时器/PWM（跨平台 PWM 通道设定对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前核实时钟已使能；watchdog（sunxi-wdt） 标志需按手册清除 |
 | clock_gettime(CLOCK_MONOTONIC) | 低功耗/唤醒（跨平台 PWM 通道设置对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前核实时钟已使能；timerfd（用户态定时） 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 外设时钟/状态（跨平台 PWM 通道设定对照） | 8051 P0–P3 / PxM0/PxM1（STC） | 写前查明时钟已使能；AXP PMIC 中断（H3/H6/A64 板） 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-001
+// ESP-IDF v5.5.x · ESP32-S3 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · 
 // 主题: 跨平台 PWM 通道配置对照 | 焦点: 8051 P0–P3 / PxM0/PxM1（STC） | 参考: GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -88,7 +86,7 @@ void r02_gpio_init(void) {
 ### 全志 H3/H6/A64/D1 侧片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 · R02-001 | 主题: 跨平台 PWM 通道配置对照
+# 全志 H3/H6/A64/D1 · ESP32-S3 ↔ 全志 H3/H6/A64/D1 ·  | 主题: 跨平台 PWM 通道配置对照
 # 焦点: 8051 P0–P3 / PxM0/PxM1（STC） | 工具版本: libgpiod 2.x / Linux 6.6+
 xfel version（D1 HID/FEL 工具）
 gpiodetect
@@ -98,7 +96,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ 全志 H3/H6/A64/D1（ESP32-S3 ↔ 全志 H3/H6/A64/D1）的「跨平台 PWM 通道设置对照」时，把 8051 P0–P3 / PxM0/PxM1（STC） 作为入口、Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ 全志 H3/H6/A64/D1（ESP32-S3 ↔ 全志 H3/H6/A64/D1）的「跨平台 PWM 通道设置对照」时，把 8051 P0–P3 / PxM0/PxM1（STC） 作为入口、Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,23 +108,23 @@ ls /sys/class/pwm/
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32-S3 与 全志 H3/H6/A64/D1 两侧；迁移前先比对本篇「跨平台 PWM 通道设置对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32-S3 与全志 H3/H6/A64/D1 两侧；迁移前先比对本篇「跨平台 PWM 通道设置对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ 全志 H3/H6/A64/D1）：围绕「跨平台 PWM 通道设置对照」在 8051 P0–P3 / PxM0/PxM1（STC） 上搭建最小复验，记录 `xfel version（D1 HID/FEL 工具）` 的输出，并查验 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作交叉比对，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 作交叉比对，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `GPIO_INTR_ANYEDGE` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pwmchip export EINVAL（通道未在 DT 定义或 period/duty 顺序错）」边界场景，按本页定位步骤排查并用 `idf.py set-target esp32s3` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
+#  复核命令单 | ESP32-S3 ↔ 全志 H3/H6/A64/D1 | ESP32-S3 ↔ 全志 H3/H6/A64/D1
 # 主题: 跨平台 PWM 通道配置对照 | 焦点: 8051 P0–P3 / PxM0/PxM1（STC）
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -145,4 +143,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-api-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-periph-002.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32F4 ↔ 经典 8051 错误码速查表：I2C/SPI 通信 N](./r02-cross-api-error-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平](./r02-cross-api-periph-002.md)

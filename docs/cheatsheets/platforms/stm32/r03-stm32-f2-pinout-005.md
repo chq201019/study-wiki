@@ -1,18 +1,16 @@
 ---
-title: "STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（STM32F207VGT6 · R03-005）"
-description: "STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚；适用 STM32F207VGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（STM32F207VGT6）"
+description: "STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚；适用 STM32F207VGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f2"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F207VGT6 / STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F2 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（STM32F207VGT6 · R03-005）
+# STM32F2 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（STM32F207VGT6）
 
-> **适用型号/版本**：STM32F2（代表：STM32F207VGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-005
+> **适用型号/版本**：STM32F2（代表：STM32F207VGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 时钟拉伸与总线恢复引脚｜启动、调试与下载避让**：PA8（TIM1_CH1）、PA9/PA10（USART1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 arm-none-eabi-gcc --version。
 7. **I2C 时钟拉伸与总线恢复引脚｜四类总线交叉查验**：同页还需查验 SPI：SPI1/SPI2/SPI3；UART：USART1–USART3/UART4/5（按型号）；CAN：bxCAN（CAN1/CAN2）；防止同一引脚被多总线/多外设占用。
 8. **I2C 时钟拉伸与总线恢复引脚｜典型模块引脚选择**：按键（PA0 上拉 + EXTI0）、旋转编码器 EC11（TIM3 编码器模式 PA6/PA7） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 时钟拉伸与总线恢复引脚｜中断/DMA 引脚限制**：HAL_I2C_Master_Transmit() 与 I2C_DR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 时钟拉伸与总线恢复引脚｜中断/DMA 引脚限制**：HAL_I2C_Master_Transmit 与 I2C_DR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 时钟拉伸与总线恢复引脚｜封装/板卡差异**：同系列不同封装或板卡（STM32F207ZGT6 等）排针引出不同；以板级原理图和 ST RM0033 STM32F205/207/215/217 Reference Manual 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **I2C 时钟拉伸与总线恢复引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 时钟拉伸与总线恢复引脚｜来源与核验边界**：核验日期 2026-12-16；根据 ST RM0033 STM32F205xx/207xx/215xx/217xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F2 系列 Datasheet Pin Definitions 与 Alternate function 表；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · R03-005
+/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · 
  * 主题: I2C 时钟拉伸与总线恢复引脚 | 适用: STM32F207VGT6 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f2xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32F2（STM32F207VGT6）的「I2C 时钟拉伸与总线恢复引脚」场景，先锁定焦点资源 I2C OLED（PB6/PB7） 与 PB10 SCL / PB11 SDA（I2C2），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32F2（STM32F207VGT6）的「I2C 时钟拉伸与总线恢复引脚」场景，先锁定焦点资源 I2C OLED（PB6/PB7） 与 PB10 SCL / PB11 SDA（I2C2），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_i2c_read(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 时钟拉伸与总线恢复引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-005）
+## 总线实作任务单
 
 - 任务 A（STM32F207VGT6）：围绕「I2C 时钟拉伸与总线恢复引脚」在 I2C OLED（PB6/PB7） 上搭建最小复验，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并比对 `I2C_SR1` 的读回值。
-- 任务 B：以 PB10 SCL / PB11 SDA（I2C2） 作交叉比对，对照 `I2C_SR2` 与 `PB10 SCL / PB11 SDA（I2C2）` 比对波形、电平与状态标志，记录 R03-005 实测数据。
+- 任务 B：以 PB10 SCL / PB11 SDA（I2C2） 作交叉比对，对照 `I2C_SR2` 与 `PB10 SCL / PB11 SDA（I2C2）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F207VGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-005｜核验人/日期：______。
+- 验收记录：型号 STM32F207VGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-005 复核命令单 | STM32F2 | STM32F207VGT6
+#  复核命令单 | STM32F2 | STM32F207VGT6
 # 主题: I2C 时钟拉伸与总线恢复引脚 | 总线: I2C | 焦点: I2C OLED（PB6/PB7）
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-005 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | I2C OLED（PB6/PB7） / PB10 SCL / PB11 SDA（I2C2） 复用与电平核对 | R03-005-P670 |
-| 寄存器与标志 | I2C_SR1 / I2C_DR | 示例地址 0x6E；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | R03-005-R785 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-005-T911 |
-| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 38 ms；清标志后重试并记录波形 | R03-005-E559 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32F207VGT6；保留日志/抓包/寄存器读回 | R03-005-C570 |
+| 本页引脚组合 | PB10 SCL / PB11 SDA（I2C2）；I2C OLED（PB6/PB7） | I2C OLED（PB6/PB7） / PB10 SCL / PB11 SDA（I2C2） 复用与电平核对 | |
+| 寄存器与标志 | I2C_SR1 / I2C_DR | 示例地址 0x6E；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 38 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32F207VGT6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PB10 SCL / PB11 SDA（I2C2） → I2C_SR1 → HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-005-stm32-f2-i2c-5053；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x1C 0x4B 0xF1 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V070 |
-| V2 | `[S] 0x6C 0x36 0x5F 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V609 |
-| V3 | `[S] 0x1F 0x06 0xBB 0x2A [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V654 |
-| V4 | `[S] 0x5C 0x8A 0xEB 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V257 |
-| V5 | `[S] 0x1A 0x70 0x50 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V058 |
-| V6 | `[S] 0x55 0x6B 0xE4 0x8F [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V443 |
-| V7 | `[S] 0x17 0x97 0xA2 0x3B [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V415 |
-| V8 | `[S] 0x2C 0x90 0x66 0xD5 [P]` | I2C 地址/寄存器读写抓包比对 | R03-005-V924 |
+| V1 | `[S] 0x1C 0x4B 0xF1 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x6C 0x36 0x5F 0x1D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x1F 0x06 0xBB 0x2A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x5C 0x8A 0xEB 0x4A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1A 0x70 0x50 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x55 0x6B 0xE4 0x8F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x17 0x97 0xA2 0x3B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x2C 0x90 0x66 0xD5 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-005 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6E; SPEED=300000; BITRATE=375k; SAMPLE=77; TIMEOUT_MS=38
-echo 'R03-005 i2c stm32-f2 084016'
+echo ' i2c stm32-f2 084016'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-005 i2c stm32-f2 084016'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-006（同系列同表型）](./r03-stm32-f2-pinout-006.md)
-- [上一轮同类速查表 R02](./r02-stm32-f2-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f2-pinout-006.md)
+- [上一轮同类速查表](./r02-stm32-f2-pinout-005.md)
+
+---
+
+**上一篇**：[STM32F2 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（STM32F205RBT](./r03-stm32-f2-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 引脚映射速查表：I2C 地址扫描与冲突排查引脚（STM32F205RGT6](./r03-stm32-f2-pinout-006.md)

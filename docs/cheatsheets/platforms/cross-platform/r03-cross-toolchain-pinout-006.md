@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用（ESP32-S3 ↔ nRF52 · R03-006）"
-description: "ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 ESP32-S3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用（ESP32-S3 ↔ nRF52）"
+description: "ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 ESP32-S3 ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-toolchain"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ nRF52 / ESP32-S3 ↔ nRF52 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台工具链命令｜ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用（ESP32-S3 ↔ nRF52 · R03-006）
+# 跨平台工具链命令｜ESP32-S3 ↔ nRF52 引脚映射速查表：CAN 过滤器与接收引脚复用（ESP32-S3 ↔ nRF52）
 
-> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ESP32-S3 ↔ nRF52（代表：ESP32-S3 ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 过滤器与接收引脚复用｜启动、调试与下载避让**：ESP32-S3：GPIO19/GPIO20（USB D-/D+）、ESP32-S3：GPIO26–GPIO32（SPI Flash/PSRAM 占用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 nrfutil device list。
 7. **CAN 过滤器与接收引脚复用｜四类总线交叉查验**：同页还需查验 I2C：ESP32-S3：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：nRF52832 按型号）；UART：ESP32-S3：UART0/UART1/UART2（部分型号精简为 2 路；以免同一引脚被多总线/多外设占用。
 8. **CAN 过滤器与接收引脚复用｜典型模块引脚选择**：ESP32-S3：红外接收头（GPIO38，RMT RX）、ESP32-S3：继电器模块（GPIO7，经光耦） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：ESP32-S3：twai_initiate_recovery() 与 ESP32-S3：TWAI_ACCEPTANCE_FILTER_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：ESP32-S3：twai_initiate_recovery 与 ESP32-S3：TWAI_ACCEPTANCE_FILTER_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 过滤器与接收引脚复用｜封装/板卡差异**：同系列不同封装或板卡（avr-gcc/avrdude ↔ SDCC/stcgal 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 过滤器与接收引脚复用｜迁移与原理图复核**：本篇为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 过滤器与接收引脚复用｜来源与核验边界**：核验日期 2026-12-16；根据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-S3 · R03-006
+// ESP-IDF v5.5.x TWAI · ESP32-S3 · 
 // 主题: CAN 过滤器与接收引脚复用 | 适用: ESP32-S3 ↔ nRF52 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -84,7 +82,7 @@ void r03_twai_init(void) {
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · R03-006
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · 
  * 主题: CAN 过滤器与接收引脚复用 | 适用: ESP32-S3 ↔ nRF52 | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -100,7 +98,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ nRF52 的「CAN 过滤器与接收引脚复用」查验清单复核 nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE 与 nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16），以免把其他系列或旧版本的设置套用到本篇对象。 本表为跨平台对照，涉及 ESP32-S3 与 nRF52；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ nRF52 的「CAN 过滤器与接收引脚复用」查验清单复核 nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE 与 nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16），以免把其他系列或旧版本的设置套用到本篇对象。本表为跨平台对照，涉及 ESP32-S3 与 nRF52；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -114,54 +112,54 @@ void r03_mcp2515_cfg(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 nRF52；迁移前先查验本篇「CAN 过滤器与接收引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ nRF52）：围绕「CAN 过滤器与接收引脚复用」在 nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE 上搭建最小测试，记录 `xtensa-esp32s3-elf-gdb build/app.elf` 的输出，并复核 `nRF52：TXB0CTRL` 的读回值。
-- 任务 B：以 nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 作交叉查验，对照 `nRF52：RXB0CTRL` 与 `nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 作交叉查验，对照 `nRF52：RXB0CTRL` 与 `nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF52：MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本页定位步骤排查并用 `west build -b nrf52840dk/nrf52840 -p` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
+#  复核命令单 | ESP32-S3 ↔ nRF52 | ESP32-S3 ↔ nRF52
 # 主题: CAN 过滤器与接收引脚复用 | 总线: CAN | 焦点: nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | nRF52：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE | nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE / nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 复用与电平核对 | R03-006-P024 |
-| 寄存器与标志 | nRF52：RXB0CTRL / ESP32-S3：TWAI_MODE_REG | 示例地址 0x3C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-006-R750 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T858 |
-| 错误注入与恢复 | nRF52：MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 44 ms；清标志后重试并记录波形 | R03-006-E270 |
-| 复核命令与证据 | `west build -b nrf52840dk/nrf52840 -p` | ESP32-S3 ↔ nRF52；保留日志/抓包/寄存器读回 | R03-006-C810 |
+| 本页引脚组合 | nRF52：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE | nRF52：P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE / nRF52：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） 复用与电平核对 | |
+| 寄存器与标志 | nRF52：RXB0CTRL / ESP32-S3：TWAI_MODE_REG | 示例地址 0x3C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | nRF52：MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 44 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west build -b nrf52840dk/nrf52840 -p` | ESP32-S3 ↔ nRF52；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：nRF52：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） → nRF52：RXB0CTRL → nRF52：MCP2515 CANINTF.TX0IF/RX0IF 未清 → `west build -b nrf52840dk/nrf52840 -p`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-006-cross-toolchain-can-3878；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x345 DLC=3 0A 1F 4D CF 41` | CAN 2.0B 收发抓包比对 | R03-006-V702 |
-| V2 | `ID 0x274 DLC=8 29 19 66 EB 4C` | CAN 2.0B 收发抓包比对 | R03-006-V638 |
-| V3 | `ID 0x56C DLC=6 74 46 D3 6D A2` | CAN 2.0B 收发抓包比对 | R03-006-V253 |
-| V4 | `ID 0x64E DLC=1 59 92 2A 0F E5` | CAN 2.0B 收发抓包比对 | R03-006-V715 |
-| V5 | `ID 0x1DD DLC=7 AB 6C A5 A8 30` | CAN 2.0B 收发抓包比对 | R03-006-V316 |
-| V6 | `ID 0x711 DLC=7 D1 DE 32 D9 07` | CAN 2.0B 收发抓包比对 | R03-006-V607 |
-| V7 | `ID 0x729 DLC=3 1B D1 49 DA 98` | CAN 2.0B 收发抓包比对 | R03-006-V798 |
-| V8 | `ID 0x112 DLC=4 93 E7 5A 69 78` | CAN 2.0B 收发抓包比对 | R03-006-V143 |
+| V1 | `ID 0x345 DLC=3 0A 1F 4D CF 41` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x274 DLC=8 29 19 66 EB 4C` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x56C DLC=6 74 46 D3 6D A2` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x64E DLC=1 59 92 2A 0F E5` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x1DD DLC=7 AB 6C A5 A8 30` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x711 DLC=7 D1 DE 32 D9 07` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x729 DLC=3 1B D1 49 DA 98` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x112 DLC=4 93 E7 5A 69 78` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3C; SPEED=100000; BITRATE=125k; SAMPLE=78; TIMEOUT_MS=44
-echo 'R03-006 can cross-toolchain 607938'
+echo ' can cross-toolchain 607938'
 ```
 
 ## 来源与口径
@@ -180,5 +178,9 @@ echo 'R03-006 can cross-toolchain 607938'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-cross-toolchain-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-cross-toolchain-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-cross-toolchain-pinout-001.md)
+- [上一轮同类速查表](./r02-cross-toolchain-pinout-006.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 位定时与采样点时钟](./r03-cross-toolchain-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜STM32F1 ↔ ATmega328P 移植/验证速查表：从 STM32F1](./r03-cross-toolchain-porting-001.md)

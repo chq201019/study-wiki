@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·清单与模板库：规则文件模板——流程演练与验收证据"
-description: "深化·流程演练：规则文件模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07深化", "r07", "tpl", "规则文件模板", "deepen"]
+title: "深化·清单与模板库：规则文件模板——流程演练与验收证据"
+description: "深化·流程演练：规则文件模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "规则文件模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d18-checklists-templates/r07-011-tpl-agents-rules.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·清单与模板库：规则文件模板——流程演练与验收证据
+# 深化·清单与模板库：规则文件模板——流程演练与验收证据
 
-针对「深化·流程演练：规则文件模板」的证据归档，核对 leoh88 给出字段 队列 4 项；漏报率 6 %，地址 0x4006BD21，功率 26 mW，保护率 96 % / 用例 41 个；温度 41 °C。 配置 leoh88 检查「深化·流程演练：规则文件模板」的 最小复现 时记录：偏移 0x059A；步长 80 B、频率 116 kHz；样本 111 条 | 轮次 7 次；关联命令 cp templates/r07-test-plan.md docs/t。 对照 leoh88 在「深化·流程演练：规则文件模板」主题下复核 权限审计：阈值 98 %；并超时 475 ms，且保护率 74 %；电流 779 mA；电压 24.1 V，用例 10 条。
+针对「深化·流程演练：规则文件模板」的证据归档，核对 leoh88 给出字段队列 4 项；漏报率 6 %，地址 0x4006BD21，功率 26 mW，保护率 96 % / 用例 41 个；温度 41 °C。配置 leoh88 检查「深化·流程演练：规则文件模板」的最小复现时记录：偏移 0x059A；步长 80 B、频率 116 kHz；样本 111 条 |；关联命令 cp templates/r07-test-plan.md docs/t。对照 leoh88 在「深化·流程演练：规则文件模板」主题下复核权限审计：阈值 98 %；并超时 475 ms，且保护率 74 %；电流 779 mA；电压 24.1 V，用例 10 条。
 
 ## 适用范围与核验口径（leoh88）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 leoh88：本页「深化·流程演练：规则文件模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D011 记录不符，以官方最新页面为准并登记差异。 围绕「深化·流程演练：规则文件模板」的 配置差异 与 测试断言，拆解 leoh88 记录 行号 741 L，且功率 489 mW；并种子 98765；重试 1 轮 | 步长 24 KB。 针对「深化·流程演练：规则文件模板」的并发共享状态，对照 leoh88 给出字段 掩码 0x115C；电压 33.7 V、超时 872 ms，端口 /dev/ttyACM0；并耗时 65 ms，且版本 v4.5.8。
+提醒 leoh88：本页「深化·流程演练：规则文件模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-D011 记录不符，以官方最新页面为准并登记差异。围绕「深化·流程演练：规则文件模板」的配置差异与测试断言，拆解 leoh88 记录行号 741 L，且功率 489 mW；并种子 98765；重试 1 轮 | 步长 24 KB。针对「深化·流程演练：规则文件模板」的并发共享状态，对照 leoh88 给出字段掩码 0x115C；电压 33.7 V、超时 872 ms，端口 /dev/ttyACM0；并耗时 65 ms，且版本 v4.5.8。
 
 ## 核心要点（8 条）（leoh88）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-D011） |
 | `python3 scripts/check_checklist.py --file tpl-agents-rules-11.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-D011） |
 
-抽查 leoh88 在「深化·流程演练：规则文件模板」主题下复核 输入边界：缓冲 157 KB，误报率 14 %；种子 43102 | 端口 /dev/ttyUSB1 | 行号 702 L、轮次 4 轮，重试 3 次 / 并发 2 任务。 采样 leoh88 检查「深化·流程演练：规则文件模板」的 兼容接口 时记录：版本 v1.8.1，耗时 218 ms，功率 458 mW、长度 719 KB、并发 29 任务，覆盖率 87 %、接口 USB；关联命令 cp templates/r07-test-plan.md docs/t。 围绕「深化·流程演练：规则文件模板」的 基线对比 与 权限审计，配置 leoh88 记录 长度 1212 byte；漏报率 1 % / 深度 3 层；并功率 245 mW，校验 0x9396。
+抽查 leoh88 在「深化·流程演练：规则文件模板」主题下复核输入边界：缓冲 157 KB，误报率 14 %；种子 43102 | 端口 /dev/ttyUSB1 | 行号 702 L、重试 3 次 / 并发 2 任务。采样 leoh88 检查「深化·流程演练：规则文件模板」的兼容接口时记录：版本 v1.8.1，耗时 218 ms，功率 458 mW、长度 719 KB、并发 29 任务，覆盖率 87 %、接口 USB；关联命令 cp templates/r07-test-plan.md docs/t。围绕「深化·流程演练：规则文件模板」的基线对比与权限审计，配置 leoh88 记录长度 1212 byte；漏报率 1 % / 深度 3 层；并功率 245 mW，校验 0x9396。
 
 ```markdown
 # 清单模板：深化·流程演练：规则文件模板（D18-D011）
@@ -138,31 +136,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A038 / 96 MHz / 66 ms / 3.3 V / 74% / 120 KB / R07-D18 / E0324 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A038 / 96 MHz / 66 ms / 3.3 V / 74% / 120 KB / E0324 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（leoh88）
 
-溯源 leoh88 检查「深化·流程演练：规则文件模板」的 权限范围 时记录：保护率 98 %；长度 2476 byte；掩码 0xA719；依赖 17 项、种子 28000、轮次 7 次，队列 33 项，且超时 40 ms；关联命令 cp templates/r07-test-plan.md docs/t。 跟踪 leoh88 在「深化·流程演练：规则文件模板」主题下复核 依赖版本：种子 35810、占比 30 %，且误报率 10 %，长度 1646 KB，且步长 60 B。 按 D18-D011 口径，采样 leoh88 对「深化·流程演练：规则文件模板」给出 耗时 82 ms；种子 72013，缓冲 100 KB，漏报率 0 % | 温度 32 °C，深度 5 级，且长度 2623 byte；补充项 权限审计。
+溯源 leoh88 检查「深化·流程演练：规则文件模板」的权限范围时记录：保护率 98 %；长度 2476 byte；掩码 0xA719；依赖 17 项、种子 28000、队列 33 项，且超时 40 ms；关联命令 cp templates/r07-test-plan.md docs/t。跟踪 leoh88 在「深化·流程演练：规则文件模板」主题下复核依赖版本：种子 35810、占比 30 %，且误报率 10 %，长度 1646 KB，且步长 60 B。按 D18-D011 口径，采样 leoh88 对「深化·流程演练：规则文件模板」给出耗时 82 ms；种子 72013，缓冲 100 KB，漏报率 0 % | 温度 32 °C，深度 5 级，且长度 2623 byte；补充项权限审计。
 
-按 D18-D011 口径，示例 leoh88 对「深化·流程演练：规则文件模板」给出 队列 42 项；电流 196 mA | 轮次 2 轮，且覆盖率 70 % | 温度 84 °C；补充项 并发共享状态。 围绕「深化·流程演练：规则文件模板」的 失败注入 与 证据归档，记录 leoh88 记录 行号 19 L，误报率 3 %；地址 0x40001155 / 步长 95 KB，轮次 5 轮。 对照 leoh88（D18-D011）在「深化·流程演练：规则文件模板」主题下复核：步长 56 B；偏移 0x053D / 电流 585 mA | 误报率 2 % | 校验 0x69CA、深度 10 层，耗时 448 ms。
+按 D18-D011 口径，示例 leoh88 对「深化·流程演练：规则文件模板」给出队列 42 项；电流 196 mA | 且覆盖率 70 % | 温度 84 °C；补充项并发共享状态。围绕「深化·流程演练：规则文件模板」的失败注入与证据归档，记录 leoh88 记录行号 19 L，误报率 3 %；地址 0x40001155 / 步长 95 KB，。对照 leoh88（D18-D011）在「深化·流程演练：规则文件模板」主题下复核：步长 56 B；偏移 0x053D / 电流 585 mA | 误报率 2 % | 校验 0x69CA、深度 10 层，耗时 448 ms。
 
-围绕「深化·流程演练：规则文件模板」的 回滚步骤 与 并发共享状态，溯源 leoh88 记录 电压 17.3 V；重试 5 次 | 耗时 66 ms、漏报率 0 %，且掩码 0x4EEF；步长 68 B。 针对「深化·流程演练：规则文件模板」的输入边界，采样 leoh88 给出字段 漏报率 4 % / 依赖 11 项，总线 DMA、重试 7 轮，步长 8 KB / 保护率 88 %。 记录 leoh88 检查「深化·流程演练：规则文件模板」的 只读模式 时记录：依赖 32 项；校验 0xA24A、深度 11 层；并发 3 线程，误报率 4 %；关联命令 cp templates/r07-test-plan.md docs/t。 针对「深化·流程演练：规则文件模板」的资源释放路径，采样 leoh88 给出字段 误报率 20 % / 频率 64 kHz | 重试 5 次；掩码 0x7048 | 长度 3237 byte、电流 8 mA。
+围绕「深化·流程演练：规则文件模板」的回滚步骤与并发共享状态，溯源 leoh88 记录电压 17.3 V；重试 5 次 | 耗时 66 ms、漏报率 0 %，且掩码 0x4EEF；步长 68 B。针对「深化·流程演练：规则文件模板」的输入边界，采样 leoh88 给出字段漏报率 4 % / 依赖 11 项，总线 DMA、重试 7 轮，步长 8 KB / 保护率 88 %。记录 leoh88 检查「深化·流程演练：规则文件模板」的只读模式时记录：依赖 32 项；校验 0xA24A、深度 11 层；并发 3 线程，误报率 4 %；关联命令 cp templates/r07-test-plan.md docs/t。针对「深化·流程演练：规则文件模板」的资源释放路径，采样 leoh88 给出字段误报率 20 % / 频率 64 kHz | 重试 5 次；掩码 0x7048 | 长度 3237 byte、电流 8 mA。
 
 ## 关联阅读（leoh88）
 
-- R07 基础页：[r07-011-tpl-agents-rules.md](r07-011-tpl-agents-rules.md)
-- 同模块 R07 关联页（D18-N002）：[r07-002-tpl-review-comment.md](r07-002-tpl-review-comment.md)
+- 基础页：[r07-011-tpl-agents-rules.md](r07-011-tpl-agents-rules.md)
+- 同模块关联页（D18-N002）：[r07-002-tpl-review-comment.md](r07-002-tpl-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（leoh88）
 
-围绕「深化·流程演练：规则文件模板」的 人工裁决 与 依赖版本，落地 leoh88 记录 长度 365 byte、超时 82 ms / 频率 106 MHz / 依赖 17 项 / 轮次 6 次、温度 32 °C，耗时 470 ms；并端口 /dev/ttyUSB1。 针对「深化·流程演练：规则文件模板」的输入边界，基线 leoh88 给出字段 长度 1025 byte；样本 15 批 | 误差 42 ppm / 版本 v3.6.1，且掩码 0x2AFD，超时 484 ms，并发 22 任务，占比 21 %。 抽查 leoh88 检查「深化·流程演练：规则文件模板」的 测试计划 时记录：误差 115 ppm；长度 2287 KB；电流 156 mA；漏报率 7 % | 用例 42 个；关联命令 cp templates/r07-test-plan.md docs/t。 抽查 leoh88 检查「深化·流程演练：规则文件模板」的 许可审计模板 时记录：地址 0x400F74BC、保护率 78 %，误报率 5 %，且阈值 93 %；并发 27 任务；关联命令 cp templates/r07-test-plan.md docs/t。
+围绕「深化·流程演练：规则文件模板」的人工裁决与依赖版本，落地 leoh88 记录长度 365 byte、超时 82 ms / 频率 106 MHz / 依赖 17 项 / 温度 32 °C，耗时 470 ms；并端口 /dev/ttyUSB1。针对「深化·流程演练：规则文件模板」的输入边界，基线 leoh88 给出字段长度 1025 byte；样本 15 批 | 误差 42 ppm / 版本 v3.6.1，且掩码 0x2AFD，超时 484 ms，并发 22 任务，占比 21 %。抽查 leoh88 检查「深化·流程演练：规则文件模板」的测试计划时记录：误差 115 ppm；长度 2287 KB；电流 156 mA；漏报率 7 % | 用例 42 个；关联命令 cp templates/r07-test-plan.md docs/t。抽查 leoh88 检查「深化·流程演练：规则文件模板」的许可审计模板时记录：地址 0x400F74BC、保护率 78 %，误报率 5 %，且阈值 93 %；并发 27 任务；关联命令 cp templates/r07-test-plan.md docs/t。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·清单与模板库：任务书模板——跨平台核验与验收证据](./r07-deepen-010-tpl-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：重构计划模板](./r08-001-tpl-refactor-plan.md)

@@ -1,9 +1,8 @@
 ---
 title: "规格驱动：嵌入式 HIL 的ADR 决策记录"
-description: "嵌入式 HIL · ADR 决策记录：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "hil", "adr"]
+description: "嵌入式 HIL · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "adr"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 规格驱动：嵌入式 HIL 的ADR 决策记录
 
-验收 igcn31：总线 ADC，校验 0x684B，时钟 78 MHz，电流 280 mA，接口 I2C。 示例 igcn31：频率 510 kHz，校验 0x684B，电压 3.2 V，功率 110 mW，样本 77 条，阈值 72 %；主题 嵌入式 HIL · ADR 决策记录。 配置 igcn31：频率 539 kHz、重试 5 轮、温度 23 °C、偏移 0x303D。
+验收 igcn31：总线 ADC，校验 0x684B，时钟 78 MHz，电流 280 mA，接口 I2C。示例 igcn31：频率 510 kHz，校验 0x684B，电压 3.2 V，功率 110 mW，样本 77 条，阈值 72 %；主题嵌入式 HIL · ADR 决策记录。配置 igcn31：频率 539 kHz、重试 5 轮、温度 23 °C、偏移 0x303D。
 
 ## 适用范围与核验口径（fjupjd）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 igcn31：掩码 0x007C，温度 42 °C，频率 724 kHz，步长 43 B。 口径 igcn31：电压 2.7 V、超时 427 ms、重试 1 次、偏移 0x303D。 归档 igcn31：电压 2.6 V；时钟 147 MHz；校验 0xF232；总线 ADC；频率 672 kHz。
+示例 igcn31：掩码 0x007C，温度 42 °C，频率 724 kHz，步长 43 B。口径 igcn31：电压 2.7 V、超时 427 ms、重试 1 次、偏移 0x303D。归档 igcn31：电压 2.6 V；时钟 147 MHz；校验 0xF232；总线 ADC；频率 672 kHz。
 
 ## 核心要点（8 条）（fjupjd）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-017） |
 | `pytest -q -k hil_adr --junitxml=reports/hil-adr.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-017） |
 
-验收 igcn31：温度 83 °C；频率 751 kHz；超时 513 ms；阈值 74 %。 口径 igcn31：阈值 60 %，电压 3.1 V，总线 UART，频率 263 kHz。 核对 igcn31：步长 7 B，校验 0x684B，功率 148 mW，电流 677 mA。
+验收 igcn31：温度 83 °C；频率 751 kHz；超时 513 ms；阈值 74 %。口径 igcn31：阈值 60 %，电压 3.1 V，总线 UART，频率 263 kHz。核对 igcn31：步长 7 B，校验 0x684B，功率 148 mW，电流 677 mA。
 
 ```markdown
 # ADR-042：嵌入式 HIL · ADR 决策记录 的决策记录
@@ -138,27 +137,31 @@ def test_acceptance_hil_adr(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007097 / 72 MHz / 161 ms / 3.4 V / 64% / 215 KB / R06-D03 / E0419 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007097 / 72 MHz / 161 ms / 3.4 V / 64% / 215 KB / E0419 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fjupjd）
 
-归档 igcn31：接口 PWM，校验 0x684B，时钟 192 MHz，偏移 0x303D，步长 12 KB。 验收 igcn31：功率 754 mW，超时 105 ms，电压 2.9 V，温度 71 °C。 跟踪 igcn31：校验 0xAD88、阈值 88 %、频率 388 kHz、电流 593 mA；命令 pytest --collect-only -q。
+归档 igcn31：接口 PWM，校验 0x684B，时钟 192 MHz，偏移 0x303D，步长 12 KB。验收 igcn31：功率 754 mW，超时 105 ms，电压 2.9 V，温度 71 °C。跟踪 igcn31：校验 0xAD88、阈值 88 %、频率 388 kHz、电流 593 mA；命令 pytest --collect-only -q。
 
-基线 igcn31：超时 151 ms，步长 54 KB，功率 425 mW，偏移 0x303D，温度 85 °C，频率 368 kHz。 记录 igcn31：频率 491 kHz；电流 505 mA；阈值 70 %；超时 333 ms；偏移 0x39CC；时钟 169 MHz。 示例 igcn31：功率 164 mW，阈值 76 %，接口 GPIO，重试 4 次，掩码 0x3297。
+基线 igcn31：超时 151 ms，步长 54 KB，功率 425 mW，偏移 0x303D，温度 85 °C，频率 368 kHz。记录 igcn31：频率 491 kHz；电流 505 mA；阈值 70 %；超时 333 ms；偏移 0x39CC；时钟 169 MHz。示例 igcn31：功率 164 mW，阈值 76 %，接口 GPIO，重试 4 次，掩码 0x3297。
 
-记录 igcn31：频率 774 kHz，重试 6 次，掩码 0xB1EA，阈值 73 %。 跟踪 igcn31：步长 15 KB；频率 701 kHz；时钟 132 MHz；功率 55 mW；总线 SPI。 对照 igcn31：功率 473 mW，重试 4 次，阈值 85 %，掩码 0xF56F，频率 403 kHz。 对照 igcn31：接口 I2C；总线 CAN；校验 0xF232；阈值 63 %；超时 193 ms；重试 6 次。 记录 igcn31：掩码 0x007C；重试 1 轮；接口 SPI；频率 161 kHz；功率 256 mW。
+记录 igcn31：频率 774 kHz，重试 6 次，掩码 0xB1EA，阈值 73 %。跟踪 igcn31：步长 15 KB；频率 701 kHz；时钟 132 MHz；功率 55 mW；总线 SPI。对照 igcn31：功率 473 mW，重试 4 次，阈值 85 %，掩码 0xF56F，频率 403 kHz。对照 igcn31：接口 I2C；总线 CAN；校验 0xF232；阈值 63 %；超时 193 ms；重试 6 次。记录 igcn31：掩码 0x007C；重试 1 轮；接口 SPI；频率 161 kHz；功率 256 mW。
 
 ## 关联阅读（fjupjd）
 
-- R06 配套深化页：[r06-deepen-017-hil-adr.md](r06-deepen-017-hil-adr.md)
-- 同模块 R06 关联页（D03-new-021）：[r06-021-ci-prd.md](r06-021-ci-prd.md)
+- 配套深化页：[r06-deepen-017-hil-adr.md](r06-deepen-017-hil-adr.md)
+- 同模块关联页（D03-new-021）：[r06-021-ci-prd.md](r06-021-ci-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fjupjd）
 
-配置 igcn31：频率 633 kHz；电压 3.6 V；接口 DMA；功率 116 mW；样本 51 份；总线 I2C。 归档 igcn31：步长 58 B，偏移 0x2CCC，接口 GPIO，频率 572 kHz，掩码 0x3297，校验 0xBBEA。 归档 igcn31：总线 UART，电流 607 mA，重试 7 轮，样本 116 份，电压 3.0 V。 记录 igcn31：校验 0xAD88，步长 17 KB，超时 166 ms，电流 162 mA。 提醒 igcn31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · ADR 决策记录」记录不符以官方最新页面为准。 核对 igcn31：记录 D03-new-017 的主题为「嵌入式 HIL · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+配置 igcn31：频率 633 kHz；电压 3.6 V；接口 DMA；功率 116 mW；样本 51 份；总线 I2C。归档 igcn31：步长 58 B，偏移 0x2CCC，接口 GPIO，频率 572 kHz，掩码 0x3297，校验 0xBBEA。归档 igcn31：总线 UART，电流 607 mA，重试 7 轮，样本 116 份，电压 3.0 V。记录 igcn31：校验 0xAD88，步长 17 KB，超时 166 ms，电流 162 mA。提醒 igcn31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · ADR 决策记录」记录不符以官方最新页面为准。核对 igcn31：记录 D03-new-017 的主题为「嵌入式 HIL · ADR 决策记录」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：嵌入式 HIL 的PRD 与验收标准](./r06-016-hil-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的接口契约](./r06-018-hil-contract.md)

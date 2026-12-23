@@ -1,18 +1,16 @@
 ---
-title: "MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧（MSP430FR5969 · R03-001）"
-description: "MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧（MSP430FR5969）"
+description: "MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧；适用 MSP430FR5969 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/错误码"
   - "series/msp430fr59"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "错误码"
 series: "msp430fr59"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5969 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 0.25 文档（2026-12 核验）"
 ---
 
-# MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧（MSP430FR5969 · R03-001）
+# MSP430FR59xx 错误码速查表：CAN 过滤器/FIFO 溢出丢帧（MSP430FR5969）
 
-> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：MSP430FR59xx（代表：MSP430FR5969）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,12 +42,12 @@ sources:
 3. **CAN 过滤器/FIFO 溢出丢帧｜典型错误与触发条件**：CANINTF.TX0IF/RX0IF 未清导致重复中断；EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **CAN 过滤器/FIFO 溢出丢帧｜状态与寄存器定位**：设定前查验 MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） 与 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 的状态/错误标志；CNF3、TXB0CTRL 需回读；PxSEL0/PxSEL1 未配 SPI 引脚导致无波形。
 5. **CAN 过滤器/FIFO 溢出丢帧｜电气与接线排查**：1.8–3.6 V；外置 MCP2515 通过目标 USCI/eUSCI SPI 驱动（8 MHz 晶振），INT 接 GPIO 中断。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **CAN 过滤器/FIFO 溢出丢帧｜时钟/波特率/位定时复核**：RXB0CTRL 与 mcp2515_reset()（自写驱动） 相应的时钟源/分频/采样点按数据手册重算；PxSEL0/PxSEL1 未配 SPI 引脚导致无波形 常由时钟误差、预分频或晶振负载电容引起。
+6. **CAN 过滤器/FIFO 溢出丢帧｜时钟/波特率/位定时复核**：RXB0CTRL 与 mcp2515_reset（自写驱动） 相应的时钟源/分频/采样点按数据手册重算；PxSEL0/PxSEL1 未配 SPI 引脚导致无波形常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 过滤器/FIFO 溢出丢帧｜中断/DMA/标志清除边界**：MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **CAN 过滤器/FIFO 溢出丢帧｜四类总线错误交叉区分**：同页还需区分 I2C：eUSCI_B 中断/状态标志未清导致总线忙；SPI：CS 未由 GPIO 控制/未拉低；UART：LPM 唤醒后时钟未恢复导致波特率异常；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **CAN 过滤器/FIFO 溢出丢帧｜定位命令与日志**：msp430-objcopy -O ihex firmware.elf firmware.hex；msp430-size firmware.elf；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **CAN 过滤器/FIFO 溢出丢帧｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **CAN 过滤器/FIFO 溢出丢帧｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 CANINTF.TX0IF/RX0IF 未清导致重复中断 是否仍存在、mspdebug tilib 'erase' 参数是否变化，并对比修改前后寄存器/波形。
+11. **CAN 过滤器/FIFO 溢出丢帧｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 CANINTF.TX0IF/RX0IF 未清导致重复中断是否仍存在、mspdebug tilib 'erase' 参数是否变化，并对比修改前后寄存器/波形。
 12. **CAN 过滤器/FIFO 溢出丢帧｜来源与核验边界**：核验日期 2026-12-16；根据 TI MSP430FR58xx/FR59xx/FR68xx/FR69xx Family User's Guide SLAU367 与 TI MSP430FR59xx FRAM Controller（FRCTL）与低功耗应用报告；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · R03-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430FR59xx · 
  * 主题: CAN 过滤器/FIFO 溢出丢帧 | 适用: MSP430FR5969 | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -80,7 +78,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 MSP430FR59xx（MSP430FR5969）的「CAN 过滤器/FIFO 溢出丢帧」时，把 MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） 作为入口、EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430FR59xx（MSP430FR5969）的「CAN 过滤器/FIFO 溢出丢帧」时，把 MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） 作为入口、EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,54 +92,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 过滤器/FIFO 溢出丢帧」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（MSP430FR5969）：围绕「CAN 过滤器/FIFO 溢出丢帧」在 MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） 上搭建最小测试，记录 `msp430-size firmware.elf` 的输出，并复核 `CNF3` 的读回值。
-- 任务 B：以 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 作交叉排查，对照 `TXB0CTRL` 与 `USCI_B0/A0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 作交叉排查，对照 `TXB0CTRL` 与 `USCI_B0/A0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「PxSEL0/PxSEL1 未配 SPI 引脚导致无波形」边界场景，按本页定位步骤排查并用 `mspdebug tilib 'erase'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 MSP430FR5969｜SDK TI MSP430 GCC 14.2｜文档 MSP430FR5969 Datasheet SLAS704｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | MSP430FR59xx | MSP430FR5969
+#  复核命令单 | MSP430FR59xx | MSP430FR5969
 # 主题: CAN 过滤器/FIFO 溢出丢帧 | 总线: CAN | 焦点: MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430fr5969 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | USCI_B0/A0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；P2.0/P2.1（UART/SPI 常用） | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） / EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 复用与电平核对 | R03-001-P572 |
-| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x60；按 MSP430FR5969 Datasheet SLAS704 读回 | R03-001-R068 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T721 |
-| 错误注入与恢复 | EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） | 轮询超时 15 ms；清标志后重试并记录波形 | R03-001-E879 |
-| 复核命令与证据 | `mspdebug tilib 'erase'` | MSP430FR5969；保留日志/抓包/寄存器读回 | R03-001-C851 |
+| 本页引脚组合 | USCI_B0/A0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；P2.0/P2.1（UART/SPI 常用） | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） / EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 复用与电平核对 | |
+| 寄存器与标志 | CNF3 / RXB0CTRL | 示例地址 0x60；按 MSP430FR5969 Datasheet SLAS704 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） | 轮询超时 15 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug tilib 'erase'` | MSP430FR5969；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：USCI_B0/A0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 → CNF3 → EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） → `mspdebug tilib 'erase'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-msp430fr59-can-9992；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x490 DLC=8 67 FC 3F 7F 2F` | CAN 2.0B 收发抓包比对 | R03-001-V249 |
-| V2 | `ID 0x6E8 DLC=6 CB C3 42 B1 AF` | CAN 2.0B 收发抓包比对 | R03-001-V093 |
-| V3 | `ID 0x769 DLC=1 73 C1 AA 19 1E` | CAN 2.0B 收发抓包比对 | R03-001-V731 |
-| V4 | `ID 0x59B DLC=8 6F 13 4B 85 39` | CAN 2.0B 收发抓包比对 | R03-001-V458 |
-| V5 | `ID 0x496 DLC=7 E5 75 DF C3 1F` | CAN 2.0B 收发抓包比对 | R03-001-V199 |
-| V6 | `ID 0x62D DLC=2 6E 23 11 89 9A` | CAN 2.0B 收发抓包比对 | R03-001-V698 |
-| V7 | `ID 0x584 DLC=3 99 44 FF 95 41` | CAN 2.0B 收发抓包比对 | R03-001-V594 |
-| V8 | `ID 0x2A2 DLC=8 10 D3 D6 EF D0` | CAN 2.0B 收发抓包比对 | R03-001-V293 |
+| V1 | `ID 0x490 DLC=8 67 FC 3F 7F 2F` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x6E8 DLC=6 CB C3 42 B1 AF` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x769 DLC=1 73 C1 AA 19 1E` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x59B DLC=8 6F 13 4B 85 39` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x496 DLC=7 E5 75 DF C3 1F` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x62D DLC=2 6E 23 11 89 9A` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x584 DLC=3 99 44 FF 95 41` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x2A2 DLC=8 10 D3 D6 EF D0` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x60; SPEED=100000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=15
-echo 'R03-001 can msp430fr59 172482'
+echo ' can msp430fr59 172482'
 ```
 
 ## 来源与口径
@@ -160,5 +158,9 @@ echo 'R03-001 can msp430fr59 172482'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-msp430fr59-error-002.md)
-- [上一轮同类速查表 R02](./r02-msp430fr59-error-001.md)
+- [相关速查表：（同系列同表型）](./r03-msp430fr59-error-002.md)
+- [上一轮同类速查表](./r02-msp430fr59-error-001.md)
+
+---
+
+**上一篇**：[MSP430FR59xx API 对照速查表：I2C 总线复位/错误恢复 API（MSP-EXP](./r03-msp430fr59-api-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 错误码速查表：CAN 仲裁丢失与优先级反转（MSP430FR5994](./r03-msp430fr59-error-002.md)

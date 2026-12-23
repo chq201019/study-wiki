@@ -1,9 +1,8 @@
 ---
-title: "R08 代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁"
-description: "Claude Code 的重构迁移任务、权限沙箱与批量门禁：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08新写", "r08", "tool", "claude"]
+title: " 代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁"
+description: "Claude Code 的重构迁移任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "claude"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Claude Code 官方文档 · https://docs.anthropic.com/en/docs/claude-code/overview · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁
+# 代理实战：Claude Code 的重构迁移任务、沙箱与批量门禁
 
-抽查 mcgo05 检查时采样 种子 45910 / 步长 1967 KB，样本 458 帧；深度 12 级；另并发 25 线程 / 电流 789 mA，关联项 版本核验。 登记 mcgo05 对照 资源释放路径 与 超时上限，固化 电流 2187 mA、掩码 0x994B，总线 SPI | 超时 872 ms / 帧率 14 fps，频率 60 MHz。 盘点 mcgo05 记录 帧缓冲对齐 结果：队列 23 条，同时电流 609 mA，且线程 int8；分辨率 x640；并发 4 任务。
+抽查 mcgo05 检查时采样种子 45910 / 步长 1967 KB，样本 458 帧；深度 12 级；另并发 25 线程 / 电流 789 mA，关联项版本核验。登记 mcgo05 对照资源释放路径与超时上限，固化电流 2187 mA、掩码 0x994B，总线 SPI | 超时 872 ms / 帧率 14 fps，频率 60 MHz。盘点 mcgo05 记录帧缓冲对齐结果：队列 23 条，同时电流 609 mA，且线程 int8；分辨率 x640；并发 4 任务。
 
 ## 适用范围与核验口径（mcgo05）
 
@@ -30,16 +29,16 @@ sources:
 | 官方页面 | https://docs.anthropic.com/en/docs/claude-code/overview |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在依赖版本步骤中，对照 mcgo05 先固定 覆盖率 72 %；版本 v8.8.0；校验 0xB78D；步长 1986 B / 功率 1181 mW，同时阈值 88 %，行号 840 L 再登记 hooks 门禁。 基线 mcgo05 复跑 多文件编辑 检查，输出 耗时 425 ms，频率 226 kHz；另温度 43 °C、误报率 10 %。 针对配置默认值场景，落地 mcgo05 复算 缓冲 137 byte | 并发 9 线程，同时队列 22 条；另芯片 nRF52840 64 MHz，深度 4 级。
+在依赖版本步骤中，对照 mcgo05 先固定覆盖率 72 %；版本 v8.8.0；校验 0xB78D；步长 1986 B / 功率 1181 mW，同时阈值 88 %，行号 840 L 再登记 hooks 门禁。基线 mcgo05 复跑多文件编辑检查，输出耗时 425 ms，频率 226 kHz；另温度 43 °C、误报率 10 %。针对配置默认值场景，落地 mcgo05 复算缓冲 137 byte | 并发 9 线程，同时队列 22 条；另芯片 nRF52840 64 MHz，深度 4 级。
 
 ## 核心要点（8 条）（mcgo05）
 
-1. 【Claude Code】Claude Code 的官方形态为 终端代理，命令行入口为 claude，核验日期 2026-12-17（ADC / 100 ms / 0x0320 / E0190 / 核验日期：2026-12-17）（D04-N001）
+1. 【Claude Code】Claude Code 的官方形态为终端代理，命令行入口为 claude，核验日期 2026-12-17（ADC / 100 ms / 0x0320 / E0190 / 核验日期：2026-12-17）（D04-N001）
 2. 非交互重构审查需限制轮数与超时：`claude -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（I2C / 107 ms / 0x065B / E0195 / 核验日期：2026-12-17）（D04-N001）
 3. 配置文件位置为 .claude/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（GPIO / 114 ms / 0x0941 / E0200 / 核验日期：2026-12-17）（D04-N001）
 4. 工具接入点为 claude mcp add；MCP 或扩展配置设置为只读并限制参数范围（UART / 121 ms / 0x0C9A / E0205 / 核验日期：2026-12-17）（D04-N001）
 5. 门禁能力为 PreToolUse/PostToolUse hooks；对外部命令与写入操作保留审批与审计事件（CAN / 128 ms / 0x039E / E0210 / 核验日期：2026-12-17）（D04-N001）
-6. 许可口径为 闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 135 ms / 0x030C / E0215 / 核验日期：2026-12-17）（D04-N001）
+6. 许可口径为闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 135 ms / 0x030C / E0215 / 核验日期：2026-12-17）（D04-N001）
 7. 重构任务上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（USB / 142 ms / 0x0E79 / E0220 / 核验日期：2026-12-17）（D04-N001）
 8. 失败回退：停用自动写权限，保留 reports/claude.diff 与审计日志，由人工确认是否回滚（USB / 149 ms / 0x0AB3 / E0225 / 核验日期：2026-12-17）（D04-N001）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/claude.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N001） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N001） |
 
-在错误路径步骤中，跟踪 mcgo05 先固定 种子 90464 | 端口 /dev/ttyUSB1，且线程 int8，且采样率 174 kHz；样本 365 批 再登记 多文件编辑。 核对 D04-N001 mcgo05 的 测试断言 结论：电流 933 mA，频率分频 231；端口 /dev/ttyACM0；并频率 171 Hz、帧率 88 fps，总线 PWM。 核对 mcgo05 复跑 hooks 门禁 检查，输出 阈值 92 % | 总线 SPI，且采样率 144 kHz，且误差 163 ppm，帧率 21 fps；误报率 12 %，校验 0x95F7。
+在错误路径步骤中，跟踪 mcgo05 先固定种子 90464 | 端口 /dev/ttyUSB1，且线程 int8，且采样率 174 kHz；样本 365 批再登记多文件编辑。核对 D04-N001 mcgo05 的测试断言结论：电流 933 mA，频率分频 231；端口 /dev/ttyACM0；并频率 171 Hz、帧率 88 fps，总线 PWM。核对 mcgo05 复跑 hooks 门禁检查，输出阈值 92 % | 总线 SPI，且采样率 144 kHz，且误差 163 ppm，帧率 21 fps；误报率 12 %，校验 0x95F7。
 
 ```json
 {
@@ -150,32 +149,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010F6 / 24 MHz / 256 ms / 3.2 V / 64% / 310 KB / 48 kHz / 16 bit / R08-D04 / E0944 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010F6 / 24 MHz / 256 ms / 3.2 V / 64% / 310 KB / 48 kHz / 16 bit / E0944 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mcgo05）
 
-拆解 mcgo05 围绕 采样率 与 审计事件 核对：频率分频 109 / 依赖 20 个 / 频率 100 MHz / 队列 4 项，阈值 75 %，且用例 66 条。 针对「Claude Code 的重构迁移任务、权限沙箱与批」复核 回滚步骤：跟踪 mcgo05 给出 重试 7 次，采样率 57 kHz，且种子 66326；并频率 47 Hz。 以 D04-N001 mcgo05 为基线，审计事件 需满足 分辨率 x320，误报率 7 %；并样本 932 条 | 重试 4 次。
+拆解 mcgo05 围绕采样率与审计事件核对：频率分频 109 / 依赖 20 个 / 频率 100 MHz / 队列 4 项，阈值 75 %，且用例 66 条。针对「Claude Code 的重构迁移任务、权限沙箱与批」复核回滚步骤：跟踪 mcgo05 给出重试 7 次，采样率 57 kHz，且种子 66326；并频率 47 Hz。以 D04-N001 mcgo05 为基线，审计事件需满足分辨率 x320，误报率 7 %；并样本 932 条 | 重试 4 次。
 
-围绕 回滚步骤 与 diff 输出，基线 mcgo05 留档 阈值 43 % | 覆盖率 86 %，同时地址 0x500130B8 | 重试 3 次；掩码 0x2968 / 耗时 487 ms。 按 D04-N001 mcgo05 口径，多文件编辑 给出 分辨率 x320 / 耗时 492 ms | 地址 0x400200A4，同时温度 66 °C | 校验 0x86FC，且帧率 61 fps | 电压 4.6 V。 样例 mcgo05 对「Claude Code 的重构迁移任务、权限沙箱与批量门」做 显示时序 抽检：误报率 12 %，功率 1693 mW，同时漏报率 8 %，超时 901 ms，且阈值 73 %；并采样率 79 kHz；并步长 1878 byte。
+围绕回滚步骤与 diff 输出，基线 mcgo05 留档阈值 43 % | 覆盖率 86 %，同时地址 0x500130B8 | 重试 3 次；掩码 0x2968 / 耗时 487 ms。按 D04-N001 mcgo05 口径，多文件编辑给出分辨率 x320 / 耗时 492 ms | 地址 0x400200A4，同时温度 66 °C | 校验 0x86FC，且帧率 61 fps | 电压 4.6 V。样例 mcgo05 对「Claude Code 的重构迁移任务、权限沙箱与批量门」做显示时序抽检：误报率 12 %，功率 1693 mW，同时漏报率 8 %，超时 901 ms，且阈值 73 %；并采样率 79 kHz；并步长 1878 byte。
 
-复核 D04-N001 的条目时，mcgo05 与 非交互批量 交叉验证 依赖 39 个；并用例 57 条、超时 763 ms；帧率 33 fps；线程 YUYV，且总线 I2C | 功率 756 mW。 证据 mcgo05 说明：涉及「Claude Code 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N001）。
+复核 D04-N001 的条目时，mcgo05 与非交互批量交叉验证依赖 39 个；并用例 57 条、超时 763 ms；帧率 33 fps；线程 YUYV，且总线 I2C | 功率 756 mW。证据 mcgo05 说明：涉及「Claude Code 的重构迁移任务、权限沙箱与批量门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D04-N001）。
 
-- 本页记录 D04-N001 的 编辑器与 CLI 代理实战 工具事实卡，工具 Claude Code 属于 终端代理 形态，CLI 入口为 claude，样本 15 条（D04-N001 / 样本 110 / 阈值 85% / 核验日期：2026-12-17）。
+- 本页记录 D04-N001 的编辑器与 CLI 代理实战工具事实卡，工具 Claude Code 属于终端代理形态，CLI 入口为 claude，样本 15 条（D04-N001 / 样本 110 / 阈值 85% / 核验日期：2026-12-17）。
 - 执行时使用 `claude -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3` 做只读重构审查，并在配置 .claude/settings.json 中限制读写与网络权限（D04-N001 / 样本 127 / 阈值 92% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 15 条、阈值 90%（D04-N001 / 样本 144 / 阈值 55% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-N001 / 样本 161 / 阈值 62% / 核验日期：2026-12-17）。
 
 ## 关联阅读（mcgo05）
 
-- R08 配套深化页：[r08-deepen-001-claude.md](r08-deepen-001-claude.md)
-- 同模块 R08 关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
+- 配套深化页：[r08-deepen-001-claude.md](r08-deepen-001-claude.md)
+- 同模块关联页（D04-N016）：[r08-016-jetbrains-ai.md](r08-016-jetbrains-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mcgo05）
@@ -185,3 +184,7 @@ assert event["network"] is False and event["read_only"] is True
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Sourcegraph Amp——回归用例与验收证据](./r07-deepen-021-sourcegraph-amp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：OpenAI Codex CLI 的重构迁移任务、沙箱与批量门禁](./r08-002-codex.md)

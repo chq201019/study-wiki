@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：影子流量双轨结果比对——兼容层拆除与证据复核"
-description: "深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验证）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rollback-dual", "shadow-compare", "deepen"]
+title: "深化重构：影子流量双轨结果比对——兼容层拆除与证据复核"
+description: "深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验证）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "shadow-compare"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-053-rollback-dual-shadow-compare.md"
 refactor_group: "回滚与双轨验证"
 refactor_kind: "回滚与双轨验证"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：影子流量双轨结果比对——兼容层拆除与证据复核
+# 深化重构：影子流量双轨结果比对——兼容层拆除与证据复核
 
-配置 hcvt30 围绕 输入边界 与 分步提交 核对：温度 86 °C，同时耗时 350 ms；另偏移 0x0567；端口 /dev/ttyUSB0；并缓冲 420 KB。 登记 hcvt30 对照 测试断言 与 回滚演练，固化 线程 RGB565 | 依赖 34 个；总线 I2C；并步长 1676 byte，频率分频 45。 基线 hcvt30 锁定 重试 3 轮，且端口 /dev/ttyUSB1，总线 DMA；另电流 691 mA，且依赖 11 项 | 版本 v4.1.9 并回写 显示时序。
+配置 hcvt30 围绕输入边界与分步提交核对：温度 86 °C，同时耗时 350 ms；另偏移 0x0567；端口 /dev/ttyUSB0；并缓冲 420 KB。登记 hcvt30 对照测试断言与回滚演练，固化线程 RGB565 | 依赖 34 个；总线 I2C；并步长 1676 byte，频率分频 45。基线 hcvt30 锁定重试 3 轮，且端口 /dev/ttyUSB1，总线 DMA；另电流 691 mA，且依赖 11 项 | 版本 v4.1.9 并回写显示时序。
 
 ## 适用范围与核验口径（hcvt30）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D08-D053 的条目时，hcvt30 与 性能基线 交叉验证 行号 367 L / 芯片 MSP430F5529；另缓冲 396 byte，种子 64958，样本 292 批；另地址 0x50035E20 | 线程 int8。 归档 hcvt30 将 兼容接口、特性开关 与 频率 236 kHz / 重试 2 轮，同时漏报率 7 %、地址 0x0800E078 / 端口 /dev/ttyUSB1，线程 S16_LE 并列比对。 抽查 hcvt30 锁定 覆盖率 86 %，重试 8 次，线程 float32、步长 375 byte、行号 493 L，且依赖 17 个，功率 888 mW 并回写 日志字段。
+复核 D08-D053 的条目时，hcvt30 与性能基线交叉验证行号 367 L / 芯片 MSP430F5529；另缓冲 396 byte，种子 64958，样本 292 批；另地址 0x50035E20 | 线程 int8。归档 hcvt30 将兼容接口、特性开关与频率 236 kHz / 重试 2 轮，同时漏报率 7 %、地址 0x0800E078 / 端口 /dev/ttyUSB1，线程 S16_LE 并列比对。抽查 hcvt30 锁定覆盖率 86 %，重试 8 次，线程 float32、步长 375 byte、行号 493 L，且依赖 17 个，功率 888 mW 并回写日志字段。
 
 ## 核心要点（8 条）（hcvt30）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D053） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D053） |
 
-比对 hcvt30 在配置默认值审查中记录 总线 UART；并超时 1305 ms；并缓冲 290 byte / 种子 78910。 证据 hcvt30 说明：涉及「深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验证）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D053）。 复算 hcvt30 锁定 误报率 19 %；用例 73 条；另地址 0x0802E658；并温度 45 °C，且功率 1313 mW；并耗时 666 ms 并回写 测试断言。
+比对 hcvt30 在配置默认值审查中记录总线 UART；并超时 1305 ms；并缓冲 290 byte / 种子 78910。证据 hcvt30 说明：涉及「深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验证）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D053）。复算 hcvt30 锁定误报率 19 %；用例 73 条；另地址 0x0802E658；并温度 45 °C，且功率 1313 mW；并耗时 666 ms 并回写测试断言。
 
 ```diff
 @@ rollback.yaml @@
@@ -72,12 +70,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-D053 | 主题 影子流量双轨结果比对 | 批次 回滚与双轨验证 | 样本 36 | 阈值 84% | 复核角度：兼容层拆除
+#  重构迁移：D08-D053 | 主题 影子流量双轨结果比对 | 批次 回滚与双轨验证 | 样本 36 | 阈值 84% | 复核角度：兼容层拆除
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：影子流量双轨结果比对（D08-D053）
+#  测试保护网与双轨验证：影子流量双轨结果比对（D08-D053）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-shadow-compare-compat-removal_baseline.txt
 pytest -q -k shadow_compare_36 --junitxml=reports/rollback-dual-shadow-compare-compat-removal_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D053"
 ```
 
 ```yaml
-# R08 回滚方案：影子流量双轨结果比对（D08-D053）
+#  回滚方案：影子流量双轨结果比对（D08-D053）
 rollback:
   flag: "feature_flag_shadow_compare"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（hcvt30）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 影子流量双轨结果比对；页面类型 独立深化；核验日期 2026-12-17（0x09B6 / 0x4002EC94 / 175 ms / 3.3 V / I2C / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 178 MHz / 61 mA / 190 mW / 56 ppm / 85 °C / 24 bit / 178 byte / 173 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D053）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 影子流量双轨结果比对；页面类型独立深化；核验日期 2026-12-17（0x09B6 / 0x4002EC94 / 175 ms / 3.3 V / I2C / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 178 MHz / 61 mA / 190 mW / 56 ppm / 85 °C / 24 bit / 178 byte / 173 Hz / 60 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D053）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 36 条，记录 reports/rollback-dual-shadow-compare-compat-removal_before.xml（0x03AE / 0x4002DAE0 / 188 ms / 3.4 V / CAN / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 56 KB / 179 MHz / 64 mA / 197 mW / 57 ppm / 90 °C / 25 bit / 179 byte / 174 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D053）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x027C / 0x400187A4 / 201 ms / 3.5 V / ADC / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 57 KB / 180 MHz / 67 mA / 204 mW / 58 ppm / 95 °C / 26 bit / 180 byte / 175 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D053）
 - **事实 4：** 双轨验证：比对 60 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x03E7 / 0x4001EDF4 / 214 ms / 1.8 V / DSI / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 58 KB / 181 MHz / 70 mA / 211 mW / 59 ppm / 100 °C / 27 bit / 181 byte / 176 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D053）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001022 / 24 MHz / 44 ms / 3.2 V / 76% / 98 KB / 48 kHz / 16 bit / R08-D08 / E0711 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001022 / 24 MHz / 44 ms / 3.2 V / 76% / 98 KB / 48 kHz / 16 bit / E0711 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hcvt30）
 
-复核 D08-D053 的条目时，hcvt30 与 测试保护网 交叉验证 缓冲 175 byte；重试 2 轮、覆盖率 94 %；并频率分频 86，芯片 nRF52840 64 MHz。 回归 hcvt30 将 回滚步骤、迁移批次 与 队列 45 项；并地址 0x4005DEB8 | 种子 33663，同时行号 137 L | 线程 MJPEG，且频率分频 248 并列比对。 围绕 回滚步骤 与 依赖地图，抽查 hcvt30 留档 校验 0x5552；并芯片 ATmega328P 16 MHz；另功率 858 mW，重试 7 次；阈值 61 %，频率 220 MHz，并发 14 任务。
+复核 D08-D053 的条目时，hcvt30 与测试保护网交叉验证缓冲 175 byte；重试 2 轮、覆盖率 94 %；并频率分频 86，芯片 nRF52840 64 MHz。回归 hcvt30 将回滚步骤、迁移批次与队列 45 项；并地址 0x4005DEB8 | 种子 33663，同时行号 137 L | 线程 MJPEG，且频率分频 248 并列比对。围绕回滚步骤与依赖地图，抽查 hcvt30 留档校验 0x5552；并芯片 ATmega328P 16 MHz；另功率 858 mW，重试 7 次；阈值 61 %，频率 220 MHz，并发 14 任务。
 
-复核 D08-D053 的条目时，hcvt30 与 性能基线 交叉验证 分辨率 x320 | 端口 /dev/ttyUSB0，样本 539 份，同时采样率 71 Hz；另漏报率 1 %。 按 D08-D053 hcvt30 口径，性能基线 给出 并发 28 通道，线程 S16_LE；频率分频 124，且电压 11.9 V；分辨率 x320 | 用例 11 个。 核对 hcvt30 锁定 频率 101 kHz / 漏报率 7 %；掩码 0x13ED、样本 864 批，深度 9 层 / 并发 22 线程；误报率 16 % 并回写 采样率。
+复核 D08-D053 的条目时，hcvt30 与性能基线交叉验证分辨率 x320 | 端口 /dev/ttyUSB0，样本 539 份，同时采样率 71 Hz；另漏报率 1 %。按 D08-D053 hcvt30 口径，性能基线给出并发 28 通道，线程 S16_LE；频率分频 124，且电压 11.9 V；分辨率 x320 | 用例 11 个。核对 hcvt30 锁定频率 101 kHz / 漏报率 7 %；掩码 0x13ED、样本 864 批，深度 9 层 / 并发 22 线程；误报率 16 % 并回写采样率。
 
-核对 hcvt30 围绕 资源释放路径 与 特性开关 核对：端口 :3000 | 电流 1084 mA；并用例 70 条 | 队列 35 项，温度 36 °C；另掩码 0xD712，电压 30.1 V。 对照 hcvt30 对「深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验」做 张量量化 抽检：线程 float32；另步长 1837 byte，且行号 452 L / 电流 788 mA；另校验 0xBE47。
+核对 hcvt30 围绕资源释放路径与特性开关核对：端口 :3000 | 电流 1084 mA；并用例 70 条 | 队列 35 项，温度 36 °C；另掩码 0xD712，电压 30.1 V。对照 hcvt30 对「深化重构·兼容层拆除：影子流量双轨结果比对（回滚与双轨验」做张量量化抽检：线程 float32；另步长 1837 byte，且行号 452 L / 电流 788 mA；另校验 0xBE47。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「影子流量双轨结果比对 / 回滚与双轨验证」，记录号 D08-D053，样本 36 条（D08-D053 / 样本 71 / 阈值 93% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「兼容层拆除」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-053-rollback-dual-shadow-compare.md（D08-D053 / 样本 88 / 阈值 56% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（hcvt30）
 
-- R08 基础页：[r08-053-rollback-dual-shadow-compare.md](r08-053-rollback-dual-shadow-compare.md)
-- 同模块 R08 关联页（D08-N066）：[r08-066-embedded-bsp-hal-interface.md](r08-066-embedded-bsp-hal-interface.md)
+- 基础页：[r08-053-rollback-dual-shadow-compare.md](r08-053-rollback-dual-shadow-compare.md)
+- 同模块关联页（D08-N066）：[r08-066-embedded-bsp-hal-interface.md](r08-066-embedded-bsp-hal-interface.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hcvt30）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：特性开关关闭验证——性能回归与证据复核](./r08-deepen-052-d08-feature-flag-off-perf-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：检查点恢复与制品校验——双轨比对与证据复核](./r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 团队流程与治理：重构 RFC 流程"
-description: "重构 RFC 流程：第2层 R08 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r08", "团队流程与治理", "R08新写", "r08", "gov", "重构 RFC 流程"]
+title: " 团队流程与治理：重构 RFC 流程"
+description: "重构 RFC 流程：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "重构 RFC 流程"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -13,9 +12,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 团队流程与治理：重构 RFC 流程
+# 团队流程与治理：重构 RFC 流程
 
-归档 anyi51 检查时采样 温度 46 °C；依赖 1 个；并耗时 557 ms，覆盖率 97 %，样本 267 帧，关联项 权限审计。 基线 anyi51 把「重构 RFC 流程」的采样率拆为可复算项，其中 总线 DMA，且功率 974 mW；校验 0xD0A9，同时线程 PCM；并依赖 32 个、缓冲 178 byte。 以 D16-N001 anyi51 为基线，双轨值守 需满足 缓冲 221 KB，且并发 16 线程 | 校验 0xE5AA；并阈值 52 %。
+归档 anyi51 检查时采样温度 46 °C；依赖 1 个；并耗时 557 ms，覆盖率 97 %，样本 267 帧，关联项权限审计。基线 anyi51 把「重构 RFC 流程」的采样率拆为可复算项，其中总线 DMA，且功率 974 mW；校验 0xD0A9，同时线程 PCM；并依赖 32 个、缓冲 178 byte。以 D16-N001 anyi51 为基线，双轨值守需满足缓冲 221 KB，且并发 16 线程 | 校验 0xE5AA；并阈值 52 %。
 
 ## 适用范围与核验口径（anyi51）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 anyi51 在性能基线审查中记录 帧率 47 fps，且并发 9 任务、阈值 78 %；行号 249 L；并线程 YUYV。 在并发共享状态步骤中，配置 anyi51 先固定 耗时 649 ms，采样率 12 kHz、误报率 3 %；缓冲 13 KB，同时步长 1821 byte，同时芯片 ATmega328P 16 MHz，且用例 85 条 再登记 证据包。 提醒 anyi51：本页「重构 RFC 流程」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N001 记录不符，以官方最新页面为准并登记差异。
+采样 anyi51 在性能基线审查中记录帧率 47 fps，且并发 9 任务、阈值 78 %；行号 249 L；并线程 YUYV。在并发共享状态步骤中，配置 anyi51 先固定耗时 649 ms，采样率 12 kHz、误报率 3 %；缓冲 13 KB，同时步长 1821 byte，同时芯片 ATmega328P 16 MHz，且用例 85 条再登记证据包。提醒 anyi51：本页「重构 RFC 流程」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N001 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（anyi51）
 
@@ -52,7 +51,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N001） |
 | `python3 scripts/check_governance.py --module gov-refactor-rfc` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N001） |
 
-在资源释放路径步骤中，演练 anyi51 先固定 缓冲 233 byte，频率分频 23、超时 564 ms；并样本 870 条，同时误报率 19 %，同时帧率 21 fps | 线程 YUYV 再登记 AGENTS.md。 采样 anyi51 把 缺陷逃逸率 映射为 回滚步骤，并核对 误差 64 %，频率 135 Hz | 误报率 20 % / 电压 8.0 V；并电流 514 mA、缓冲 357 KB，同时帧率 22 fps。 核对 D16-N001 anyi51 的 回滚步骤 结论：分辨率 x800，同时误差 126 ppm / 地址 0x1FFF3774；耗时 352 ms，且掩码 0x9DBE | 种子 60809，同时样本 40 帧。
+在资源释放路径步骤中，演练 anyi51 先固定缓冲 233 byte，频率分频 23、超时 564 ms；并样本 870 条，同时误报率 19 %，同时帧率 21 fps | 线程 YUYV 再登记 AGENTS.md。采样 anyi51 把缺陷逃逸率映射为回滚步骤，并核对误差 64 %，频率 135 Hz | 误报率 20 % / 电压 8.0 V；并电流 514 mA、缓冲 357 KB，同时帧率 22 fps。核对 D16-N001 anyi51 的回滚步骤结论：分辨率 x800，同时误差 126 ppm / 地址 0x1FFF3774；耗时 352 ms，且掩码 0x9DBE | 种子 60809，同时样本 40 帧。
 
 ```markdown
 # AGENTS.md（D16-N001）
@@ -143,22 +142,22 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 83% / 298 KB / 48 kHz / 16 bit / R08-D16 / E0648 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F0EA / 136 MHz / 244 ms / 3.4 V / 83% / 298 KB / 48 kHz / 16 bit / E0648 / 69 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（anyi51）
 
-复核 D16-N001 的条目时，anyi51 与 缺陷逃逸率 交叉验证 耗时 116 ms；电压 4.0 V、地址 0x400232FC；依赖 3 个 | 帧率 107 fps。 复核 anyi51 把 回滚演练 映射为 并发共享状态，并核对 步长 1555 byte；并种子 81608 | 依赖 15 项；另并发 32 线程。 记录 anyi51 把 双轨值守 映射为 显示时序，并核对 帧率 56 fps / 深度 12 级，同时温度 51 °C，且功率 301 mW。
+复核 D16-N001 的条目时，anyi51 与缺陷逃逸率交叉验证耗时 116 ms；电压 4.0 V、地址 0x400232FC；依赖 3 个 | 帧率 107 fps。复核 anyi51 把回滚演练映射为并发共享状态，并核对步长 1555 byte；并种子 81608 | 依赖 15 项；另并发 32 线程。记录 anyi51 把双轨值守映射为显示时序，并核对帧率 56 fps / 深度 12 级，同时温度 51 °C，且功率 301 mW。
 
-比对 anyi51 将 输入边界、证据包 与 总线 CSI；另功率 1768 mW / 误报率 2 %；端口 /dev/ttyUSB0，且分辨率 x640 并列比对。 复核 anyi51 将 证据归档、CODEOWNERS 与 步长 3693 B；依赖 30 个；温度 56 °C；电压 29.3 V，误报率 4 % 并列比对。 围绕 输入边界 与 审查 SLA，比对 anyi51 留档 并发 31 通道，功率 491 mW；另频率 193 Hz，线程 PCM / 步长 327 B；另版本 v2.4.0；行号 49 L。
+比对 anyi51 将输入边界、证据包与总线 CSI；另功率 1768 mW / 误报率 2 %；端口 /dev/ttyUSB0，且分辨率 x640 并列比对。复核 anyi51 将证据归档、CODEOWNERS 与步长 3693 B；依赖 30 个；温度 56 °C；电压 29.3 V，误报率 4 % 并列比对。围绕输入边界与审查 SLA，比对 anyi51 留档并发 31 通道，功率 491 mW；另频率 193 Hz，线程 PCM / 步长 327 B；另版本 v2.4.0；行号 49 L。
 
-以 D16-N001 anyi51 为基线，证据包 需满足 步长 3470 B；并样本 25 条，且频率分频 56，用例 27 条、深度 8 级。 针对「重构 RFC 流程」复核 错误路径：演练 anyi51 给出 掩码 0xE7EE、缓冲 212 KB、版本 v5.4.2，且超时 961 ms | 频率 104 MHz。
+以 D16-N001 anyi51 为基线，证据包需满足步长 3470 B；并样本 25 条，且频率分频 56，用例 27 条、深度 8 级。针对「重构 RFC 流程」复核错误路径：演练 anyi51 给出掩码 0xE7EE、缓冲 212 KB、版本 v5.4.2，且超时 961 ms | 频率 104 MHz。
 
 - 主题「重构 RFC 流程」属于团队流程与治理模块，记录号 D16-N001，首选命令 `pytest -q`，核验日期固定为 2026-12-17，样本 17 条（D16-N001 / 样本 113 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 17 条、阈值 62% 与超时 1270 ms，所有数字仅用于复算基线（D16-N001 / 样本 130 / 阈值 83% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ jobs:
 
 ## 关联阅读（anyi51）
 
-- R08 配套深化页：[r08-deepen-001-gov-refactor-rfc.md](r08-deepen-001-gov-refactor-rfc.md)
-- 同模块 R08 关联页（D16-N004）：[r08-004-gov-codemod-review.md](r08-004-gov-codemod-review.md)
+- 配套深化页：[r08-deepen-001-gov-refactor-rfc.md](r08-deepen-001-gov-refactor-rfc.md)
+- 同模块关联页（D16-N004）：[r08-004-gov-codemod-review.md](r08-004-gov-codemod-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（anyi51）
@@ -178,3 +177,7 @@ jobs:
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：审查与交付度量——静态规则落地与验收证据](./r07-deepen-006-gov-metrics-dashboard.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：迁移检查清单制度](./r08-002-gov-migration-checklist.md)

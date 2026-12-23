@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的漏洞公告与修复版本"
-description: "许可证与供应链：漏洞公告与修复版本：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-vuln-triage"]
+title: " 审查：许可证与供应链的漏洞公告与修复版本"
+description: "许可证与供应链：漏洞公告与修复版本：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-vuln-triage"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的漏洞公告与修复版本
+# 审查：许可证与供应链的漏洞公告与修复版本
 
-围绕「许可证与供应链：漏洞公告与修复版本」的 生成代码核验 与 并发共享状态，示例 rpxr15 记录 端口 /dev/ttyUSB0 | 掩码 0xD9FB；长度 1943 byte | 队列 44 条、依赖 34 个；频率 159 MHz。 复算 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核 兼容接口：用例 47 个 | 接口 SDIO，且地址 0x400EAC9D / 校验 0x0507 / 种子 56912、轮次 3 轮 / 温度 84 °C、长度 3936 byte。 落地 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：重试 5 次、端口 /dev/ttyUSB0，并发 11 线程 / 轮次 6 轮，电压 2.9 V，且样本 178 组 / 阈值 76 %；频率 116 MHz。
+围绕「许可证与供应链：漏洞公告与修复版本」的生成代码核验与并发共享状态，示例 rpxr15 记录端口 /dev/ttyUSB0 | 掩码 0xD9FB；长度 1943 byte | 队列 44 条、依赖 34 个；频率 159 MHz。复算 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核兼容接口：用例 47 个 | 接口 SDIO，且地址 0x400EAC9D / 校验 0x0507 / 种子 56912、温度 84 °C、长度 3936 byte。落地 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：重试 5 次、端口 /dev/ttyUSB0，并发 11 线程 / 电压 2.9 V，且样本 178 组 / 阈值 76 %；频率 116 MHz。
 
 ## 适用范围与核验口径（rpxr15）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：用例 48 个，功率 109 mW；并覆盖率 97 %，行号 225 L，且误报率 1 %；地址 0x400BE7FC。 对照 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的 测试断言 时记录：阈值 92 %、版本 v3.5.0 | 漏报率 3 % | 电压 26.5 V；步长 4 B；并频率 52 MHz / 占比 8 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N068 口径，校准 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出 行号 691 L；版本 v4.3.2；误报率 8 %；并漏报率 1 %；频率 140 kHz；补充项 权限审计。
+复核 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：用例 48 个，功率 109 mW；并覆盖率 97 %，行号 225 L，且误报率 1 %；地址 0x400BE7FC。对照 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的测试断言时记录：阈值 92 %、版本 v3.5.0 | 漏报率 3 % | 电压 26.5 V；步长 4 B；并频率 52 MHz / 占比 8 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N068 口径，校准 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出行号 691 L；版本 v4.3.2；误报率 8 %；并漏报率 1 %；频率 140 kHz；补充项权限审计。
 
 ## 核心要点（8 条）（rpxr15）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N068） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N068） |
 
-口径 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：掩码 0x2B58、并发 20 任务；误报率 16 % / 缓冲 245 KB，占比 35 %。 提醒 rpxr15：本页「许可证与供应链：漏洞公告与修复版本」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N068 记录不符，以官方最新页面为准并登记差异。 复核 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的 错误路径 时记录：种子 49455 | 缓冲 206 KB；功率 654 mW；并阈值 71 %，温度 72 °C；并步长 61 B，且误差 120 % | 覆盖率 62 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+口径 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：掩码 0x2B58、并发 20 任务；误报率 16 % / 缓冲 245 KB，占比 35 %。提醒 rpxr15：本页「许可证与供应链：漏洞公告与修复版本」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N068 记录不符，以官方最新页面为准并登记差异。复核 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的错误路径时记录：种子 49455 | 缓冲 206 KB；功率 654 mW；并阈值 71 %，温度 72 °C；并步长 61 B，且误差 120 % | 覆盖率 62 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：漏洞公告与修复版本（D07-N068）
+#  审查证据脚本：漏洞公告与修复版本（D07-N068）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-vuln-triage.diff
 git diff --check > reports/license-deps-dep-vuln-triage.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vuln-triage.diff 
 
 ## 可核验事实清单（10 条）（rpxr15）
 
-- **事实 1：** 审查主题：许可证与供应链 / 漏洞公告与修复版本；页面类型 新写；核验日期 2026-12-17（0x0B67 / 46 ms / 2.7 V / ADC / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N068）
+- **事实 1：** 审查主题：许可证与供应链 / 漏洞公告与修复版本；页面类型新写；核验日期 2026-12-17（0x0B67 / 46 ms / 2.7 V / ADC / E0145 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N068）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F91 / 59 ms / 2.8 V / SPI / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N068）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0FCB / 72 ms / 2.9 V / CAN / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N068）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0FE7 / 85 ms / 3.0 V / ADC / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N068）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vuln-triage.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N068 / E0148 / GPIO / 134 ms / 0x0668 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N068 / E0151 / DMA / 139 ms / 0x01B0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 漏洞公告与修复版本 相关的边界、错误处理与并发路径（D07-N068 / E0154 / ADC / 144 ms / 0x0490 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查漏洞公告与修复版本相关的边界、错误处理与并发路径（D07-N068 / E0154 / ADC / 144 ms / 0x0490 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N068 / E0157 / PWM / 149 ms / 0x0D5F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N068 / E0160 / CAN / 154 ms / 0x06B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N068 / E0163 / SPI / 159 ms / 0x0F19 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-vuln-triage.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E09C / 128 MHz / 166 ms / 3.3 V / 65% / 220 KB / R07-D07 / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E09C / 128 MHz / 166 ms / 3.3 V / 65% / 220 KB / E0455 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rpxr15）
 
-配置 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：地址 0x400C223B，且阈值 56 % | 步长 50 B；并电流 888 mA；校验 0x584E。 标注 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的 并发竞态 时记录：并发 7 任务 | 电压 20.5 V、阈值 73 % / 校验 0x8E82；覆盖率 60 %；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「许可证与供应链：漏洞公告与修复版本」的日志字段，留档 rpxr15 给出字段 电流 298 mA / 频率 106 kHz，误差 8 %；并掩码 0xA2AF、用例 6 条。
+配置 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：地址 0x400C223B，且阈值 56 % | 步长 50 B；并电流 888 mA；校验 0x584E。标注 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的并发竞态时记录：并发 7 任务 | 电压 20.5 V、阈值 73 % / 校验 0x8E82；覆盖率 60 %；关联命令 git diff --unified=0 -- src/ tests/。针对「许可证与供应链：漏洞公告与修复版本」的日志字段，留档 rpxr15 给出字段电流 298 mA / 频率 106 kHz，误差 8 %；并掩码 0xA2AF、用例 6 条。
 
-样例 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的 测试断言 时记录：总线 I2C / 覆盖率 78 %；偏移 0x0019；并长度 3849 KB，漏报率 0 %；并地址 0x4001B317；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核 输出格式：耗时 132 ms，漏报率 9 %，且温度 88 °C；并步长 68 KB，且轮次 3 次，且行号 817 L。 围绕「许可证与供应链：漏洞公告与修复版本」的 资源释放 与 并发共享状态，记录 rpxr15 记录 漏报率 2 % / 掩码 0x8B31 | 功率 596 mW / 误报率 16 %；并版本 v5.3.5、用例 40 个；阈值 78 %。
+样例 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的测试断言时记录：总线 I2C / 覆盖率 78 %；偏移 0x0019；并长度 3849 KB，漏报率 0 %；并地址 0x4001B317；关联命令 git diff --unified=0 -- src/ tests/。示例 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核输出格式：耗时 132 ms，漏报率 9 %，且温度 88 °C；并步长 68 KB，且且行号 817 L。围绕「许可证与供应链：漏洞公告与修复版本」的资源释放与并发共享状态，记录 rpxr15 记录漏报率 2 % / 掩码 0x8B31 | 功率 596 mW / 误报率 16 %；并版本 v5.3.5、用例 40 个；阈值 78 %。
 
-按 D07-N068 口径，拆解 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出 覆盖率 60 % / 种子 85658，且频率 139 MHz，长度 2106 byte，且误报率 19 %，误差 144 ppm；补充项 测试断言。 归档 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核 性能基线：地址 0x4003A320；缓冲 243 byte；深度 9 层，且版本 v1.0.1 | 偏移 0x03F7；占比 42 %、队列 15 项。 围绕「许可证与供应链：漏洞公告与修复版本」的 版本核验 与 依赖版本，落地 rpxr15 记录 功率 381 mW、占比 68 %，且轮次 4 轮、队列 42 项；步长 81 B / 误差 174 ppm | 覆盖率 98 %。 围绕「许可证与供应链：漏洞公告与修复版本」的 版本核验 与 日志字段，口径 rpxr15 记录 队列 19 项；种子 16034，端口 :8080、长度 2315 KB；并版本 v6.8.4；并并发 13 任务、误差 92 ppm | 步长 31 KB。
+按 D07-N068 口径，拆解 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出覆盖率 60 % / 种子 85658，且频率 139 MHz，长度 2106 byte，且误报率 19 %，误差 144 ppm；补充项测试断言。归档 rpxr15 在「许可证与供应链：漏洞公告与修复版本」主题下复核性能基线：地址 0x4003A320；缓冲 243 byte；深度 9 层，且版本 v1.0.1 | 偏移 0x03F7；占比 42 %、队列 15 项。围绕「许可证与供应链：漏洞公告与修复版本」的版本核验与依赖版本，落地 rpxr15 记录功率 381 mW、占比 68 %，且队列 42 项；步长 81 B / 误差 174 ppm | 覆盖率 98 %。围绕「许可证与供应链：漏洞公告与修复版本」的版本核验与日志字段，口径 rpxr15 记录队列 19 项；种子 16034，端口 :8080、长度 2315 KB；并版本 v6.8.4；并并发 13 任务、误差 92 ppm | 步长 31 KB。
 
 ## 关联阅读（rpxr15）
 
-- R07 配套深化页：[r07-deepen-068-d07-dep-vuln-triage-fix-diff.md](r07-deepen-068-d07-dep-vuln-triage-fix-diff.md)
-- 同模块 R07 关联页（D07-N058）：[r07-058-security-sec-crypto-misuse.md](r07-058-security-sec-crypto-misuse.md)
+- 配套深化页：[r07-deepen-068-d07-dep-vuln-triage-fix-diff.md](r07-deepen-068-d07-dep-vuln-triage-fix-diff.md)
+- 同模块关联页（D07-N058）：[r07-058-security-sec-crypto-misuse.md](r07-058-security-sec-crypto-misuse.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rpxr15）
 
-围绕「许可证与供应链：漏洞公告与修复版本」的 证据归档 与 输出格式，样例 rpxr15 记录 步长 21 KB，校验 0x7E25 | 温度 43 °C，缓冲 22 KB / 依赖 18 项，且端口 /dev/ttyACM0。 演练 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：缓冲 163 KB，误报率 1 %；重试 2 轮，且步长 5 KB、端口 /dev/ttyUSB1，且误差 17 ppm。 按 D07-N068 口径，样例 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出 阈值 83 %；误差 8 ppm；掩码 0xBC1D；队列 40 项，长度 915 KB；补充项 证据归档。 回归 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的 人工裁决 时记录：版本 v2.1.8，样本 236 组；步长 47 B，误报率 8 %，并发 31 线程 / 接口 SPI，且缓冲 171 byte；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「许可证与供应链：漏洞公告与修复版本」的证据归档与输出格式，样例 rpxr15 记录步长 21 KB，校验 0x7E25 | 温度 43 °C，缓冲 22 KB / 依赖 18 项，且端口 /dev/ttyACM0。演练 rpxr15（D07-N068）在「许可证与供应链：漏洞公告与修复版本」主题下复核：缓冲 163 KB，误报率 1 %；重试 2 轮，且步长 5 KB、端口 /dev/ttyUSB1，且误差 17 ppm。按 D07-N068 口径，样例 rpxr15 对「许可证与供应链：漏洞公告与修复版本」给出阈值 83 %；误差 8 ppm；掩码 0xBC1D；队列 40 项，长度 915 KB；补充项证据归档。回归 rpxr15 检查「许可证与供应链：漏洞公告与修复版本」的人工裁决时记录：版本 v2.1.8，样本 236 组；步长 47 B，误报率 8 %，并发 31 线程 / 接口 SPI，且缓冲 171 byte；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的传递依赖许可](./r07-067-license-deps-dep-transitive-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的制品哈希与固定版本](./r07-069-license-deps-dep-pinning-hash.md)

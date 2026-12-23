@@ -1,15 +1,13 @@
 ---
-title: "STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射（STM32U031C8T6 · R01-001）"
-description: "STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射；适用 STM32U031C8T6 与 STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射（STM32U031C8T6）"
+description: "STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射；适用 STM32U031C8T6 与 STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32U0/U5 / STM32U031C8T6 / STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射（STM32U031C8T6 · R01-001）
+# STM32U0/U5 移植/验证速查表：从 STM32L4/L4+ 迁到 STM32U0/U5：GPIO 与引脚映射（STM32U031C8T6）
 
-> **适用型号/版本**：STM32U0/U5（代表型号：STM32U031C8T6）｜ **SDK/工具链**：STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32U0/U5（代表型号：STM32U031C8T6）｜ **SDK/工具链**：STM32CubeU5 v1.7.0 / STM32CubeU0 v1.1.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -80,7 +78,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 
 ## 易错点与边界条件
 
-- 易错点：**DMA、缓存与内存**：源（STM32L4/L4+）STM32L4/L4+ 内存/存储：64 KB–2 MB Flash，16–640 KB SRAM；目标（STM32U0/U5）STM32U0/U5 内存/存储：32 KB–4 MB Flash，8–2.5 MB SRAM（按型号）；迁移动作/验收：核对 DMA 。
+- 易错点：**DMA、缓存与内存**：源（STM32L4/L4+）STM32L4/L4+ 内存/存储：64 KB–2 MB Flash，16–640 KB SRAM；目标（STM32U0/U5）STM32U0/U5 内存/存储：32 KB–4 MB Flash，8–2.5 MB SRAM（按型号）；迁移动作/验收：核对 DMA。
 - 迁移边界：跨平台时先验证最小系统、时钟/电平/引脚复用与错误处理，再逐项搬外设；不要直接复制寄存器地址与位定义。
 - 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 STM32U0/U5 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-u0-u5-porting-002](./r01-stm32-u0-u5-porting-002.md)
+
+---
+
+**上一篇**：[STM32U0/U5 引脚映射速查表：PA9（STM32U575ZIT6）](./r01-stm32-u0-u5-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32U0/U5 移植/验证速查表：从 STM32F4 迁到 RP2040：时钟与延时（ST](./r01-stm32-u0-u5-porting-002.md)

@@ -1,9 +1,8 @@
 ---
 title: "GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南"
-description: "比较模型按 JSON Schema/固定模板输出并保证可解析的能力；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r05", "本地与云端模型选型", "新写", "gnss-nfc", "topic/gnss", "topic/nfc"]
+description: "比较模型按 JSON Schema/固定模板输出并保证可解析的能力；结合 GNSS/NFC/ESP-NOW 外设联调（ESP32-S3 + GNSS 模组（UART）+ PN532/ST25R NFC（I2C/SPI）+ ESP-NOW 节点 /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南
 
-「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D11-new-005）。 本页按 结构化输出稳定性选型 组织：验收命令为 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`，通过标准为「3 轮解析通过率 ≥99%」，核验日期 2026-12-16；算例口径 种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。
+「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」不假设读者已记住手册细节，因此把对象「GNSS/NFC/ESP-NOW 外设联调」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D11-new-005）。本页按结构化输出稳定性选型组织：验收命令为 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`，通过标准为「3 轮解析通过率 ≥99%」，核验日期 2026-12-16；算例口径种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。
 
 ## 场景事实卡：GNSS/NFC/ESP-NOW项目结构…（D11-new-005）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D11-new-005）
 - **事实 7：** NMEA ddmm.mmmm 转十进制度公式：度 + 分/60；南纬/西经为负值，例如 4807.038,N → 48 + 7.038/60 = 48.1173°。（D11-new-005）
 - **事实 8：** NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D11-new-005）
-- **事实 9：** 比较模型按 JSON Schema/固定模板输出并保证可解析的能力：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D11-new-005）
+- **事实 9：** 比较模型按 JSON Schema/固定模板输出并保证可解析的能力：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D11-new-005）
 - **事实 10：** 种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）（D11-new-005）
 
 ## 问题背景与适用边界：GNSS/NFC/ESP-NOW项目结构…（D11-new-005）
 
-页面 D11-new-005 以 GNSS/NFC/ESP-NOW 外设联调 为中心，不做范围外改动；主线 结构化输出稳定性选型，种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。（记录 S1611-5137/1） 把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调 的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…。（记录 S1611-5137/2）
+页面 D11-new-005 以 GNSS/NFC/ESP-NOW 外设联调为中心，不做范围外改动；主线结构化输出稳定性选型，种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。（记录 S1611-5137/1） 把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…。（记录 S1611-5137/2）
 
-在 D11-new-005 的核查（编号 S1611-5137）中，用同一批 30 条任务连续运行 3 次测稳定性而非单次成功。（D11-new-005）。 把以下内容写入 D11-new-005 的复现记录：NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D11-new-005）（S1611-5137）。 现场核对项（D11-new-005）：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D11-new-005），同时保留 S1611-5137 的原始输出。
+在 D11-new-005 的核查（编号 S1611-5137）中，用同一批 30 条任务连续运行 3 次测稳定性而非单次成功。（D11-new-005）。把以下内容写入 D11-new-005 的复现记录：NMEA GGA 字段依次包含 UTC 时间、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量（0 无效、1 GPS、2 差分、4 RTK 固定）、卫星数、HDOP、海拔等。（D11-new-005）（S1611-5137）。现场核对项（D11-new-005）：NFC Forum NDEF 记录头包含 MB、ME、CF、SR、IL、TNF 位；URI RTD 的 type 字段值为 'U'（0x55），TNF=0x01 表示 well-known。（D11-new-005），同时保留 S1611-5137 的原始输出。
 
-面向 GNSS/NFC/ESP-NOW 外设联调，比较模型按 JSON Schema/固定模板输出并保证可解析的能力：本页采用 GNSS/NFC/ESP-NOW 外设联调 作为落地对象，示例值均标注条件（D11-new-005）；若偏差超阈值，按 D11-new-005 的步骤回退（S1611-5137）。 把上述事实落到 GNSS/NFC/ESP-NOW 外设联调 场景：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV 0x03、短长度/0xFF 长长度；ESP-NOW 2.4 GHz 250 字节载荷、同信道，最终以 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 输出复核（D11-new-005 / S1611-5137）。 示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509（补充：见「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」）。
+面向 GNSS/NFC/ESP-NOW 外设联调，比较模型按 JSON Schema/固定模板输出并保证可解析的能力：本页采用 GNSS/NFC/ESP-NOW 外设联调作为落地对象，示例值均标注条件（D11-new-005）；若偏差超阈值，按 D11-new-005 的步骤回退（S1611-5137）。把上述事实落到 GNSS/NFC/ESP-NOW 外设联调场景：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV 0x03、短长度/0xFF 长长度；ESP-NOW 2.4 GHz 250 字节载荷、同信道，最终以 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 输出复核（D11-new-005 / S1611-5137）。示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509（补充：见「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」）。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」）。（记录 S1611-5137/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D11-new-005 记录不得只留结论。（记录 S1611-5137/4）
 
-对 D11-new-005 而言，GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现，这是后续判定与回归的依据（S1611-5137）。 面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：典型故障现象：GNSS 无定位/坐标跳变，与 S1611-5137 对应的日志/抓包时间窗一并归档（D11-new-005）。 复核 D11-new-005 时逐字确认：典型故障现象：NFC 手机读不到标签（S1611-5137）。 示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509（补充：见「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」）。
+对 D11-new-005 而言，GNSS 冷启动 30–120 s、热启动 1–10 s、1 PPS；NFC 轮询 100–300 ms、读卡距离 <4 cm；ESP-NOW 发送回调 1–10 ms、无连接重试由应用实现，这是后续判定与回归的依据（S1611-5137）。面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：典型故障现象：GNSS 无定位/坐标跳变，与 S1611-5137 对应的日志/抓包时间窗一并归档（D11-new-005）。复核 D11-new-005 时逐字确认：典型故障现象：NFC 手机读不到标签（S1611-5137）。示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509（补充：见「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」）。
 
-「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」是 D11-new-005 的核心记录：对象 GNSS/NFC/ESP-NOW 外设联调，方法 结构化输出稳定性选型，所有数值均标注来源/测试条件，种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。（记录 S1611-5137/5） 示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509。 遗留项须写清影响范围、临时绕过方式与到期复查日；D11-new-005 记录不得只留结论。（记录 S1611-5137/6）
+「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」是 D11-new-005 的核心记录：对象 GNSS/NFC/ESP-NOW 外设联调，方法结构化输出稳定性选型，所有数值均标注来源/测试条件，种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。（记录 S1611-5137/5） 示例值核对行（D11-new-005 / S1611-5137）：59 B、CRC16=0xCCDB、-56 dBm、退避 2 s、token 531/291、费用 USD 0.000509。遗留项须写清影响范围、临时绕过方式与到期复查日；D11-new-005 记录不得只留结论。（记录 S1611-5137/6）
 
-围绕 D11-new-005，日志样例：＄GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A；该条对应记录编号 S1611-5137。 从 GNSS/NFC/ESP-NOW 外设联调 的观测点出发，3 轮解析通过率 ≥99%；D11-new-005 的复跑结果记入 S1611-5137。 把以下内容写入 D11-new-005 的复现记录：对候选模型跑 3 轮统计解析/字段正确率（S1611-5137）。
+围绕 D11-new-005，日志样例：＄GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A；该条对应记录编号 S1611-5137。从 GNSS/NFC/ESP-NOW 外设联调的观测点出发，3 轮解析通过率 ≥99%；D11-new-005 的复跑结果记入 S1611-5137。把以下内容写入 D11-new-005 的复现记录：对候选模型跑 3 轮统计解析/字段正确率（S1611-5137）。
 
 ## 核心操作要点（8 条）（D11-new-005）
 
-1. **范围与完成定义。** 处理「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」时先固定完成定义：以 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 复跑并满足「3 轮解析通过率 ≥99%」，改动范围限定在 GNSS/NFC/ESP-NOW 外设联调，不顺手修改无关模块。 记录 D11-new-005：对象 GNSS/NFC/ESP-NOW 外设联调，方法 结构化输出稳定性选型，验收命令 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 NMEA 0183 标准说明，噪声日志先裁剪并保留行号。 本页输入标识 structured-output-model，来源锚点 NMEA 0183 标准说明，算例/预算 种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。
-3. **事实参数与口径。** 引用官方来源 NMEA 0183 标准说明 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D11-new-005：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D11-new-005：先执行 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 3 轮解析通过率 ≥99% 与异常路径；保留 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D11-new-005）：3 轮解析通过率 ≥99%；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D11-new-005）：只跑一次偶发成功当稳定；次级风险 schema 过于复杂。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509） 记录。 边界记录（D11-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D11-new-005）：下次重跑 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」时先固定完成定义：以 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 复跑并满足「3 轮解析通过率 ≥99%」，改动范围限定在 GNSS/NFC/ESP-NOW 外设联调，不顺手修改无关模块。记录 D11-new-005：对象 GNSS/NFC/ESP-NOW 外设联调，方法结构化输出稳定性选型，验收命令 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 NMEA 0183 标准说明，噪声日志先裁剪并保留行号。本页输入标识 structured-output-model，来源锚点 NMEA 0183 标准说明，算例/预算种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509）。
+3. **事实参数与口径。** 引用官方来源 NMEA 0183 标准说明时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D11-new-005：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D11-new-005：先执行 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 3 轮解析通过率 ≥99% 与异常路径；保留 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D11-new-005）：3 轮解析通过率 ≥99%；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D11-new-005）：只跑一次偶发成功当稳定；次级风险 schema 过于复杂。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509） 记录。边界记录（D11-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D11-new-005）：下次重跑 `python3 tools/json_bench.py --model modelA --schema schemas/wi…`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D11-new-005）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 结构化输出稳定性选型 的路径改写后执行，输出与版本需保存到证据目录（记录 D11-new-005）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与结构化输出稳定性选型的路径改写后执行，输出与版本需保存到证据目录（记录 D11-new-005）。
 
 ```bash
 python3 tools/json_bench.py --model modelA --schema schemas/wifi_report.json --runs 3
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D11-new-005）
 
-- **误区 1：** 把「只跑一次偶发成功当稳定」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D11-new-005）。 纠正：schema 过于复杂（记录 D11-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D11-new-005）。 纠正：未处理截断/尾随逗号（记录 D11-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 schema 过于复杂，必须保留失败输出与 diff（D11-new-005）。 纠正：数值单位未校验（记录 D11-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509） 仅作口径说明，上板需仪器与环境记录（D11-new-005）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D11-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D11-new-005）。 纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D11-new-005）。
+- **误区 1：** 把「只跑一次偶发成功当稳定」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D11-new-005）。纠正：schema 过于复杂（记录 D11-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：NMEA 0183 标准说明的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D11-new-005）。纠正：未处理截断/尾随逗号（记录 D11-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 schema 过于复杂，必须保留失败输出与 diff（D11-new-005）。纠正：数值单位未校验（记录 D11-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1611 示例：帧长 59 B、CRC16=0xCCDB、RSSI -56 dBm、退避 2 s、输入约 531 token/输出约 291 token（示例单价折算 USD 0.000509） 仅作口径说明，上板需仪器与环境记录（D11-new-005）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D11-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D11-new-005）。纠正：NMEA 校验和把 ＄ 或 * 计入或大小写处理错（记录 D11-new-005）。
 
 ## 放行检查（D11-new-005）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 室外 GNSS 1 Hz 稳定输出且校验误差 0（D11-new-005）
 - [ ] NMEA 解析纬度/经度误差 <1e-4°（D11-new-005）
 - [ ] 已保存 `python3 tools/json_bench.py --model modelA --schema schemas/wi…` 的原始输出、退出码与版本/日期（2026-12-16…（D11-new-005）
-- [ ] 已核对 NMEA 0183 标准说明 的适用版本/章节并标注来源（D11-new-005）
+- [ ] 已核对 NMEA 0183 标准说明的适用版本/章节并标注来源（D11-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D11-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D11-new-005）
 
 ## 关联阅读（D11-new-005）
 
-- R05 配套深化页：[r05-deepen-005-structured-output-model-routing-context.md](r05-deepen-005-structured-output-model-routing-context.md)
+- 配套深化页：[r05-deepen-005-structured-output-model-routing-context.md](r05-deepen-005-structured-output-model-routing-context.md)
 - 同模块关联：[r05-002-long-context-pcap.md](r05-002-long-context-pcap.md)
 - 跨模块阅读 D14：[r05-001-verify-register-address.md](../d14-hallucination-verification/r05-001-verify-register-address.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D11-new-005）
 
-以下来源用于「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」R05 口径核对（记录 D11-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「GNSS/NFC/ESP-NOW项目结构化输出稳定性选型指南」 口径核对（记录 D11-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-new-005）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-new-005）
 - ESP-IDF ESP-NOW 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_now.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-new-005）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-new-005）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D11-new-005）
+
+---
+
+**上一篇**：[专题：工具调用能力选型（OTA 升级）](./r05-004-tool-calling-model.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[中文术语一致性选型：MQTT/TLS 实战](./r05-006-chinese-terminology-model.md)

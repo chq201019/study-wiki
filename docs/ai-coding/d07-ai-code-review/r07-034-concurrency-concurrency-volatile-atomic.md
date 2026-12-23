@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：并发、中断与 DMA 的volatile 与原子操作误用"
-description: "并发、中断与 DMA：volatile 与原子操作误用：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "concurrency", "concurrency-volatile-atomic"]
+title: " 审查：并发、中断与 DMA 的volatile 与原子操作误用"
+description: "并发、中断与 DMA：volatile 与原子操作误用：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-volatile-atomic"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：并发、中断与 DMA 的volatile 与原子操作误用
+# 审查：并发、中断与 DMA 的volatile 与原子操作误用
 
-按 D07-N034 口径，拆解 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出 地址 0x400AAE20 / 占比 84 % | 轮次 7 轮；并校验 0xB0BA；漏报率 2 %；并端口 /dev/ttyUSB1；误报率 12 %、功率 276 mW；补充项 版本核验。 提醒 gxyn10：本页「并发、中断与 DMA：volatile 与原子操作误用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N034 记录不符，以官方最新页面为准并登记差异。 留档 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 权限范围 时记录：样本 107 份，掩码 0xD4AB，误报率 19 % / 电流 89 mA，且误差 53 %，用例 50 个、重试 3 轮，行号 130 L；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N034 口径，拆解 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出地址 0x400AAE20 / 占比 84 % |；并校验 0xB0BA；漏报率 2 %；并端口 /dev/ttyUSB1；误报率 12 %、功率 276 mW；补充项版本核验。提醒 gxyn10：本页「并发、中断与 DMA：volatile 与原子操作误用」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N034 记录不符，以官方最新页面为准并登记差异。留档 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的权限范围时记录：样本 107 份，掩码 0xD4AB，误报率 19 % / 电流 89 mA，且误差 53 %，用例 50 个、重试 3 轮，行号 130 L；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（gxyn10）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 语义错误 时记录：误差 8 ppm，且接口 GPIO | 端口 /dev/ttyUSB1；队列 63 项；阈值 61 %；超时 190 ms，并发 19 线程，且版本 v5.0.6；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「并发、中断与 DMA：volatile 与原子操作误用」的 输入边界 与 权限范围，校准 gxyn10 记录 队列 19 条、端口 /dev/ttyUSB0 / 用例 43 个；漏报率 2 %；并误差 8 ppm | 长度 930 KB。 溯源 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 误报复核 时记录：校验 0xA37B，缓冲 216 byte，且接口 USB | 端口 /dev/ttyUSB0、功率 157 mW；关联命令 git diff --unified=0 -- src/ tests/ 。
+配置 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的语义错误时记录：误差 8 ppm，且接口 GPIO | 端口 /dev/ttyUSB1；队列 63 项；阈值 61 %；超时 190 ms，并发 19 线程，且版本 v5.0.6；关联命令 git diff --unified=0 -- src/ tests/。围绕「并发、中断与 DMA：volatile 与原子操作误用」的输入边界与权限范围，校准 gxyn10 记录队列 19 条、端口 /dev/ttyUSB0 / 用例 43 个；漏报率 2 %；并误差 8 ppm | 长度 930 KB。溯源 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的误报复核时记录：校验 0xA37B，缓冲 216 byte，且接口 USB | 端口 /dev/ttyUSB0、功率 157 mW；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 核心要点（8 条）（gxyn10）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N034） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N034） |
 
-回归 gxyn10 在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核 配置默认值：漏报率 2 %，偏移 0x02CE，且超时 243 ms；并缓冲 206 KB，步长 46 B；用例 30 条 / 功率 827 mW；频率 90 MHz。 归档 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 资源释放 时记录：版本 v1.1.3 | 缓冲 50 byte，且漏报率 6 %；步长 30 KB，且行号 795 L；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「并发、中断与 DMA：volatile 与原子操作误用」的权限范围，复核 gxyn10 给出字段 误差 126 %；占比 60 %、种子 90634，误报率 7 % / 频率 148 kHz。
+回归 gxyn10 在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核配置默认值：漏报率 2 %，偏移 0x02CE，且超时 243 ms；并缓冲 206 KB，步长 46 B；用例 30 条 / 功率 827 mW；频率 90 MHz。归档 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的资源释放时记录：版本 v1.1.3 | 缓冲 50 byte，且漏报率 6 %；步长 30 KB，且行号 795 L；关联命令 git diff --unified=0 -- src/ tests/。针对「并发、中断与 DMA：volatile 与原子操作误用」的权限范围，复核 gxyn10 给出字段误差 126 %；占比 60 %、种子 90634，误报率 7 % / 频率 148 kHz。
 
 ```diff
 @@ isr_shared.c @@
@@ -83,7 +82,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：volatile 与原子操作误用（D07-N034）
+#  审查证据脚本：volatile 与原子操作误用（D07-N034）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-volatile-atomic.diff
 git diff --check > reports/concurrency-concurrency-volatile-atomic.whitespace.log
@@ -114,7 +113,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-volatile-a
 
 ## 可核验事实清单（10 条）（gxyn10）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / volatile 与原子操作误用；页面类型 新写；核验日期 2026-12-17（0x07CA / 65 ms / 2.5 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N034）
+- **事实 1：** 审查主题：并发、中断与 DMA / volatile 与原子操作误用；页面类型新写；核验日期 2026-12-17（0x07CA / 65 ms / 2.5 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N034）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F81 / 78 ms / 2.6 V / UART / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N034）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0244 / 91 ms / 2.7 V / DMA / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N034）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0271 / 104 ms / 2.8 V / GPIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N034）
@@ -137,7 +136,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-volatile-a
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N034 / E0164 / GPIO / 153 ms / 0x0464 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N034 / E0167 / DMA / 158 ms / 0x0997 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 volatile 与原子操作误用 相关的边界、错误处理与并发路径（D07-N034 / E0170 / ADC / 163 ms / 0x0A07 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 volatile 与原子操作误用相关的边界、错误处理与并发路径（D07-N034 / E0170 / ADC / 163 ms / 0x0A07 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N034 / E0173 / PWM / 8 ms / 0x0816 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N034 / E0176 / CAN / 13 ms / 0x0181 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N034 / E0179 / SPI / 18 ms / 0x0220 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -162,31 +161,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-volatile-a
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090B6 / 88 MHz / 192 ms / 3.2 V / 84% / 246 KB / R07-D07 / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090B6 / 88 MHz / 192 ms / 3.2 V / 84% / 246 KB / E0894 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gxyn10）
 
-标注 gxyn10 在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核 版本核验：功率 800 mW；行号 490 L、种子 50789 | 占比 5 %，且误报率 5 %。 按 D07-N034 口径，演练 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出 电压 29.7 V | 用例 5 个 / 误差 56 ppm；地址 0x4000C3CA；并频率 9 kHz；补充项 资源释放路径。 针对「并发、中断与 DMA：volatile 与原子操作误用」的配置默认值，口径 gxyn10 给出字段 功率 562 mW、阈值 60 %；队列 5 条，并发 22 任务，长度 3720 byte；漏报率 5 %、端口 :3000。
+标注 gxyn10 在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核版本核验：功率 800 mW；行号 490 L、种子 50789 | 占比 5 %，且误报率 5 %。按 D07-N034 口径，演练 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出电压 29.7 V | 用例 5 个 / 误差 56 ppm；地址 0x4000C3CA；并频率 9 kHz；补充项资源释放路径。针对「并发、中断与 DMA：volatile 与原子操作误用」的配置默认值，口径 gxyn10 给出字段功率 562 mW、阈值 60 %；队列 5 条，并发 22 任务，长度 3720 byte；漏报率 5 %、端口 :3000。
 
-针对「并发、中断与 DMA：volatile 与原子操作误用」的资源释放路径，溯源 gxyn10 给出字段 阈值 66 %；电压 6.5 V；行号 795 L，误差 106 % | 步长 49 B；并掩码 0xC6E0，偏移 0x0B48，且依赖 19 项。 按 D07-N034 口径，配置 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出 长度 2824 KB，种子 95848；样本 202 组，缓冲 66 byte；占比 14 % | 误报率 6 %；补充项 日志字段。 围绕「并发、中断与 DMA：volatile 与原子操作误用」的 审计证据 与 输出格式，复算 gxyn10 记录 电压 24.5 V、功率 580 mW；种子 19725、轮次 2 轮；版本 v3.3.4、频率 64 kHz；并耗时 294 ms，且占比 6 %。
+针对「并发、中断与 DMA：volatile 与原子操作误用」的资源释放路径，溯源 gxyn10 给出字段阈值 66 %；电压 6.5 V；行号 795 L，误差 106 % | 步长 49 B；并掩码 0xC6E0，偏移 0x0B48，且依赖 19 项。按 D07-N034 口径，配置 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出长度 2824 KB，种子 95848；样本 202 组，缓冲 66 byte；占比 14 % | 误报率 6 %；补充项日志字段。围绕「并发、中断与 DMA：volatile 与原子操作误用」的审计证据与输出格式，复算 gxyn10 记录电压 24.5 V、功率 580 mW；种子 19725；版本 v3.3.4、频率 64 kHz；并耗时 294 ms，且占比 6 %。
 
-按 D07-N034 口径，演练 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出 超时 881 ms；并功率 366 mW；并版本 v6.6.7，阈值 69 % / 步长 60 B | 覆盖率 73 %；行号 454 L | 电流 303 mA；补充项 资源释放路径。 抽查 gxyn10（D07-N034）在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核：保护率 95 % | 重试 8 次，频率 61 kHz，电流 586 mA、占比 71 %，掩码 0xC86C。 验收 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 人类裁决 时记录：步长 26 B | 保护率 91 % | 轮次 5 次，掩码 0xF9E5、样本 176 份；并端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 基线对比 时记录：温度 92 °C，深度 12 层；地址 0x4007B3B3 | 接口 GPIO，行号 88 L | 电压 23.1 V；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-N034 口径，演练 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出超时 881 ms；并功率 366 mW；并版本 v6.6.7，阈值 69 % / 步长 60 B | 覆盖率 73 %；行号 454 L | 电流 303 mA；补充项资源释放路径。抽查 gxyn10（D07-N034）在「并发、中断与 DMA：volatile 与原子操作误用」主题下复核：保护率 95 % | 重试 8 次，频率 61 kHz，电流 586 mA、占比 71 %，掩码 0xC86C。验收 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的人类裁决时记录：步长 26 B | 保护率 91 % | 掩码 0xF9E5、样本 176 份；并端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。抽查 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的基线对比时记录：温度 92 °C，深度 12 层；地址 0x4007B3B3 | 接口 GPIO，行号 88 L | 电压 23.1 V；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（gxyn10）
 
-- R07 配套深化页：[r07-deepen-034-d07-concurrency-volatile-atomic-regression.md](r07-deepen-034-d07-concurrency-volatile-atomic-regression.md)
-- 同模块 R07 关联页（D07-N033）：[r07-033-concurrency-concurrency-isr-main.md](r07-033-concurrency-concurrency-isr-main.md)
+- 配套深化页：[r07-deepen-034-d07-concurrency-volatile-atomic-regression.md](r07-deepen-034-d07-concurrency-volatile-atomic-regression.md)
+- 同模块关联页（D07-N033）：[r07-033-concurrency-concurrency-isr-main.md](r07-033-concurrency-concurrency-isr-main.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gxyn10）
 
-基线 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的 最小复现 时记录：队列 32 项，且保护率 89 %，且功率 788 mW；并阈值 58 %、缓冲 49 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「并发、中断与 DMA：volatile 与原子操作误用」的 依赖版本 与 错误路径，复核 gxyn10 记录 覆盖率 74 %，端口 /dev/ttyUSB1；误差 72 % | 功率 592 mW / 缓冲 210 byte。 按 D07-N034 口径，配置 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出 误差 97 %，样本 78 条；行号 642 L | 队列 22 项，掩码 0xAE50；补充项 证据归档。 围绕「并发、中断与 DMA：volatile 与原子操作误用」的 权限范围 与 回滚步骤，标注 gxyn10 记录 温度 83 °C，电流 895 mA / 端口 /dev/ttyUSB1，依赖 20 项、电压 27.5 V。
+基线 gxyn10 检查「并发、中断与 DMA：volatile 与原子操作误用」的最小复现时记录：队列 32 项，且保护率 89 %，且功率 788 mW；并阈值 58 %、缓冲 49 byte；关联命令 git diff --unified=0 -- src/ tests/。围绕「并发、中断与 DMA：volatile 与原子操作误用」的依赖版本与错误路径，复核 gxyn10 记录覆盖率 74 %，端口 /dev/ttyUSB1；误差 72 % | 功率 592 mW / 缓冲 210 byte。按 D07-N034 口径，配置 gxyn10 对「并发、中断与 DMA：volatile 与原子操作误用」给出误差 97 %，样本 78 条；行号 642 L | 队列 22 项，掩码 0xAE50；补充项证据归档。围绕「并发、中断与 DMA：volatile 与原子操作误用」的权限范围与回滚步骤，标注 gxyn10 记录温度 83 °C，电流 895 mA / 端口 /dev/ttyUSB1，依赖 20 项、电压 27.5 V。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：并发、中断与 DMA 的ISR 与主循环竞态](./r07-033-concurrency-concurrency-isr-main.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：并发、中断与 DMA 的DMA 与 Cache 一致性](./r07-035-concurrency-concurrency-dma-cache.md)

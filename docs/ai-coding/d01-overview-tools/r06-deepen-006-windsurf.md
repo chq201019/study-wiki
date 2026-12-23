@@ -1,12 +1,10 @@
 ---
 title: "深化：Windsurf 的测试门禁、失败回退与许可核验"
-description: "Windsurf 的测试门禁、失败回退与许可核验：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "深化", "r06", "tool", "windsurf", "deepen"]
+description: "Windsurf 的测试门禁、失败回退与许可核验：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "windsurf"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d01-overview-tools/r06-006-windsurf.md"
 fact_card: true
 official_page: "https://docs.windsurf.com/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Windsurf 的测试门禁、失败回退与许可核验
+# Windsurf 的测试门禁、失败回退与许可核验
 
-示例 qcay38：时钟 110 MHz，总线 I2C，重试 5 轮，样本 99 组。 复核 qcay38：阈值 88 %；偏移 0x36F4；总线 GPIO；时钟 33 MHz；样本 25 条；电压 3.1 V；主题 Windsurf 的测试门禁、失败回退与许可核验。 配置 qcay38：接口 I2C，样本 96 条，超时 457 ms，总线 PWM。
+示例 qcay38：时钟 110 MHz，总线 I2C，重试 5 轮，样本 99 组。复核 qcay38：阈值 88 %；偏移 0x36F4；总线 GPIO；时钟 33 MHz；样本 25 条；电压 3.1 V；主题 Windsurf 的测试门禁、失败回退与许可核验。配置 qcay38：接口 I2C，样本 96 条，超时 457 ms，总线 PWM。
 
 ## 适用范围与核验口径（hgfmem）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qcay38：阈值 85 %、掩码 0xF09F、功率 677 mW、校验 0x2A68。 验收 qcay38：校验 0x4826、超时 547 ms、阈值 79 %、总线 DMA。 复核 qcay38：阈值 85 %；温度 70 °C；时钟 190 MHz；总线 UART；掩码 0x0494；电压 2.0 V。
+口径 qcay38：阈值 85 %、掩码 0xF09F、功率 677 mW、校验 0x2A68。验收 qcay38：校验 0x4826、超时 547 ms、阈值 79 %、总线 DMA。复核 qcay38：阈值 85 %；温度 70 °C；时钟 190 MHz；总线 UART；掩码 0x0494；电压 2.0 V。
 
 ## 核心要点（8 条）（hgfmem）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 101 ms / 核验日期：2026-12-17）（D01-deepen-006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置应设置只读属性并限制参数范围（CAN / 108 ms / 核验日期：2026-12-17）（D01-deepen-006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（CAN / 115 ms / 核验日期：2026-12-17）（D01-deepen-006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 122 ms / 核验日期：2026-12-17）（D01-deepen-006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（ADC / 122 ms / 核验日期：2026-12-17）（D01-deepen-006）
 7. 自动化测试任务将输入上下文控制在 32000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 129 ms / 核验日期：2026-12-17）（D01-deepen-006）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（I2C / 136 ms / 核验日期：2026-12-17）（D01-deepen-006）
 
@@ -56,7 +54,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-deepen-006） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-deepen-006） |
 
-核对 qcay38：功率 237 mW；偏移 0x36F4；频率 715 kHz；时钟 167 MHz；总线 PWM；接口 SPI。 跟踪 qcay38：超时 217 ms、电流 827 mA、样本 16 条、步长 10 KB、偏移 0xD610、电压 3.1 V。 复核 qcay38：校验 0x4826，时钟 101 MHz，重试 5 次，掩码 0x2D9E。
+核对 qcay38：功率 237 mW；偏移 0x36F4；频率 715 kHz；时钟 167 MHz；总线 PWM；接口 SPI。跟踪 qcay38：超时 217 ms、电流 827 mA、样本 16 条、步长 10 KB、偏移 0xD610、电压 3.1 V。复核 qcay38：校验 0x4826，时钟 101 MHz，重试 5 次，掩码 0x2D9E。
 
 ```markdown
 # Windsurf 规则文件（D01-deepen-006）
@@ -148,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40008051 / 80 MHz / 91 ms / 3.1 V / 77% / 145 KB / R06-D01 / E0817 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40008051 / 80 MHz / 91 ms / 3.1 V / 77% / 145 KB / E0817 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hgfmem）
 
-样例 qcay38：样本 32 份；电流 671 mA；偏移 0x8B0B；阈值 93 %。 口径 qcay38：时钟 18 MHz；阈值 76 %；总线 DMA；偏移 0x4432；温度 48 °C；校验 0x9DF8。 样例 qcay38：步长 27 KB，频率 39 kHz，电压 3.2 V，总线 GPIO，功率 236 mW，超时 593 ms；命令 windsurf --version。
+样例 qcay38：样本 32 份；电流 671 mA；偏移 0x8B0B；阈值 93 %。口径 qcay38：时钟 18 MHz；阈值 76 %；总线 DMA；偏移 0x4432；温度 48 °C；校验 0x9DF8。样例 qcay38：步长 27 KB，频率 39 kHz，电压 3.2 V，总线 GPIO，功率 236 mW，超时 593 ms；命令 windsurf --version。
 
-记录 qcay38：接口 DMA、功率 471 mW、超时 567 ms、温度 39 °C、掩码 0x0494。 记录 qcay38：偏移 0x782F、接口 SPI、步长 50 KB、频率 283 kHz。 归档 qcay38：功率 529 mW，掩码 0xF09F，时钟 169 MHz，校验 0x2A68。
+记录 qcay38：接口 DMA、功率 471 mW、超时 567 ms、温度 39 °C、掩码 0x0494。记录 qcay38：偏移 0x782F、接口 SPI、步长 50 KB、频率 283 kHz。归档 qcay38：功率 529 mW，掩码 0xF09F，时钟 169 MHz，校验 0x2A68。
 
-样例 qcay38：偏移 0x782F，电流 155 mA，超时 553 ms，阈值 95 %。 跟踪 qcay38：温度 27 °C；校验 0x9942；电流 664 mA；超时 335 ms；总线 CAN。 样例 qcay38：阈值 76 %，温度 46 °C，电流 600 mA，样本 32 条，校验 0xFF36，时钟 200 MHz。 样例 qcay38：时钟 84 MHz，掩码 0xF09F，电压 2.1 V，电流 408 mA，功率 98 mW。 跟踪 qcay38：阈值 62 %、步长 32 B、温度 38 °C、时钟 106 MHz、重试 1 轮、电流 877 mA。
+样例 qcay38：偏移 0x782F，电流 155 mA，超时 553 ms，阈值 95 %。跟踪 qcay38：温度 27 °C；校验 0x9942；电流 664 mA；超时 335 ms；总线 CAN。样例 qcay38：阈值 76 %，温度 46 °C，电流 600 mA，样本 32 条，校验 0xFF36，时钟 200 MHz。样例 qcay38：时钟 84 MHz，掩码 0xF09F，电压 2.1 V，电流 408 mA，功率 98 mW。跟踪 qcay38：阈值 62 %、步长 32 B、温度 38 °C、时钟 106 MHz、重试 1 轮、电流 877 mA。
 
 ## 关联阅读（hgfmem）
 
-- R06 基础页：[r06-006-windsurf.md](r06-006-windsurf.md)
-- 同模块 R06 关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
+- 基础页：[r06-006-windsurf.md](r06-006-windsurf.md)
+- 同模块关联页（D01-new-007）：[r06-007-cline.md](r06-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 yvc20：样本 69 条，阈值 85%，超时 469 ms，校验 0x0327，CAN 总线 59 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 yvc20：样本 71 条，阈值 71%，超时 183 ms，校验 0x0B77，GPIO 总线 18 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 yvc20：样本 48 条，阈值 64%，超时 153 ms，校验 0x0C34，SPI 总线 210 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 yvc20：样本 26 条，阈值 75%，超时 412 ms，校验 0x0D11，SPI 总线 183 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。 记录 yvc20：样本 34 条，阈值 63%，超时 211 ms，校验 0x0436，ADC 总线 26 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
+记录 yvc20：样本 69 条，阈值 85%，超时 469 ms，校验 0x0327，CAN 总线 59 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 yvc20：样本 71 条，阈值 71%，超时 183 ms，校验 0x0B77，GPIO 总线 18 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 yvc20：样本 48 条，阈值 64%，超时 153 ms，校验 0x0C34，SPI 总线 210 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 yvc20：样本 26 条，阈值 75%，超时 412 ms，校验 0x0D11，SPI 总线 183 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。记录 yvc20：样本 34 条，阈值 63%，超时 211 ms，校验 0x0436，ADC 总线 26 MHz，主题 Windsurf 的测试门禁、失败回退与许可核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（hgfmem）
 
-核对 qcay38：偏移 0x782F，步长 3 B，超时 514 ms，频率 259 kHz。 记录 qcay38：总线 DMA，阈值 67 %，时钟 23 MHz，接口 I2C，步长 7 B。 样例 qcay38：电流 599 mA；掩码 0xF09F；偏移 0x8B0B；功率 738 mW；频率 508 kHz。 跟踪 qcay38：掩码 0x219B、总线 UART、阈值 91 %、功率 366 mW、样本 95 组、温度 40 °C。 提醒 qcay38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。 核对 qcay38：记录 D01-deepen-006 的主题为「Windsurf 的测试门禁、失败回退与许可核验」，命令 windsurf --version 的退出码与原始输出需一并归档。
+核对 qcay38：偏移 0x782F，步长 3 B，超时 514 ms，频率 259 kHz。记录 qcay38：总线 DMA，阈值 67 %，时钟 23 MHz，接口 I2C，步长 7 B。样例 qcay38：电流 599 mA；掩码 0xF09F；偏移 0x8B0B；功率 738 mW；频率 508 kHz。跟踪 qcay38：掩码 0x219B、总线 UART、阈值 91 %、功率 366 mW、样本 95 组、温度 40 °C。提醒 qcay38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Windsurf 的测试门禁、失败回退与许可核验」记录不符以官方最新页面为准。核对 qcay38：记录 D01-deepen-006 的主题为「Windsurf 的测试门禁、失败回退与许可核验」，命令 windsurf --version 的退出码与原始输出需一并归档。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cursor 的测试门禁、失败回退与许可核验](./r06-deepen-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cline 的测试门禁、失败回退与许可核验](./r06-deepen-007-cline.md)

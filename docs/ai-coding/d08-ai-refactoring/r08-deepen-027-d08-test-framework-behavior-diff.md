@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：测试框架与断言迁移——行为差异复核与证据复核"
-description: "深化重构·行为差异复核：测试框架与断言迁移（框架迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "framework", "test-framework", "deepen"]
+title: "深化重构：测试框架与断言迁移——行为差异复核与证据复核"
+description: "深化重构·行为差异复核：测试框架与断言迁移（框架迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "framework", "test-framework"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-027-framework-test-framework.md"
 refactor_group: "框架迁移"
 refactor_kind: "框架迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：测试框架与断言迁移——行为差异复核与证据复核
+# 深化重构：测试框架与断言迁移——行为差异复核与证据复核
 
-留档 ujpa24 围绕 版本核验 与 依赖地图 核对：用例 34 条；另版本 v4.2.5 | 地址 0x20022544 / 总线 SPI；耗时 210 ms；并发 15 任务。 围绕 兼容接口 与 特性开关，复跑 ujpa24 留档 误报率 6 %；另总线 I2S；并温度 28 °C / 用例 28 条；缓冲 181 byte | 分辨率 x640；另行号 682 L。 登记 ujpa24 对「深化重构·行为差异复核：测试框架与断言迁移（框架迁移）」做 性能基线 抽检：帧率 110 fps；电压 12.4 V；分辨率 x480；另耗时 449 ms。
+留档 ujpa24 围绕版本核验与依赖地图核对：用例 34 条；另版本 v4.2.5 | 地址 0x20022544 / 总线 SPI；耗时 210 ms；并发 15 任务。围绕兼容接口与特性开关，复跑 ujpa24 留档误报率 6 %；另总线 I2S；并温度 28 °C / 用例 28 条；缓冲 181 byte | 分辨率 x640；另行号 682 L。登记 ujpa24 对「深化重构·行为差异复核：测试框架与断言迁移（框架迁移）」做性能基线抽检：帧率 110 fps；电压 12.4 V；分辨率 x480；另耗时 449 ms。
 
 ## 适用范围与核验口径（ujpa24）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 ujpa24 提示：「深化重构·行为差异复核：测试框架与断言迁移（框架迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D027）。 复算 ujpa24 对照 权限审计 与 测试保护网，固化 频率 150 Hz；总线 CSI / 电流 869 mA，同时超时 681 ms；功率 1133 mW。 针对兼容接口场景，溯源 ujpa24 复算 掩码 0x955E；并线程 S16_LE，同时采样率 39 Hz，且误报率 8 %；另漏报率 8 %；另种子 73836。
+口径 ujpa24 提示：「深化重构·行为差异复核：测试框架与断言迁移（框架迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D027）。复算 ujpa24 对照权限审计与测试保护网，固化频率 150 Hz；总线 CSI / 电流 869 mA，同时超时 681 ms；功率 1133 mW。针对兼容接口场景，溯源 ujpa24 复算掩码 0x955E；并线程 S16_LE，同时采样率 39 Hz，且误报率 8 %；另漏报率 8 %；另种子 73836。
 
 ## 核心要点（8 条）（ujpa24）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D027） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D027） |
 
-复核 D08-D027 的条目时，ujpa24 与 性能基线 交叉验证 缓冲 66 byte；频率 35 MHz，误差 117 ppm，同时队列 40 项、芯片 RP2040 133 MHz；采样率 79 Hz。 复核 D08-D027 的条目时，ujpa24 与 分步提交 交叉验证 超时 87 ms，线程 RGB565；芯片 nRF52840 64 MHz；并端口 :3000。 在配置默认值步骤中，演练 ujpa24 先固定 电压 31.5 V，地址 0x5001196C、校验 0xC57A；并发 11 线程；另端口 /dev/ttyACM0 再登记 分步提交。
+复核 D08-D027 的条目时，ujpa24 与性能基线交叉验证缓冲 66 byte；频率 35 MHz，误差 117 ppm，同时队列 40 项、芯片 RP2040 133 MHz；采样率 79 Hz。复核 D08-D027 的条目时，ujpa24 与分步提交交叉验证超时 87 ms，线程 RGB565；芯片 nRF52840 64 MHz；并端口 :3000。在配置默认值步骤中，演练 ujpa24 先固定电压 31.5 V，地址 0x5001196C、校验 0xC57A；并发 11 线程；另端口 /dev/ttyACM0 再登记分步提交。
 
 ```diff
 @@ config.yaml @@
@@ -71,12 +69,12 @@ sources:
 + routes: {"/v1/status": "handlers.status", "/v2/status": "handlers.status_v2"}
 + middleware: [request_id, auth, metrics]
 + compat: {legacy_path: "/v1/status", dual_run: true}
-# R08 重构迁移：D08-D027 | 主题 测试框架与断言迁移 | 批次 框架迁移 | 样本 87 | 阈值 81% | 复核角度：行为差异复核
+#  重构迁移：D08-D027 | 主题 测试框架与断言迁移 | 批次 框架迁移 | 样本 87 | 阈值 81% | 复核角度：行为差异复核
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：测试框架与断言迁移（D08-D027）
+#  测试保护网与双轨验证：测试框架与断言迁移（D08-D027）
 set -euo pipefail
 git rev-parse HEAD > reports/framework-test-framework-behavior-diff_baseline.txt
 pytest -q -k test_framework_87 --junitxml=reports/framework-test-framework-behavior-diff_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D027"
 ```
 
 ```yaml
-# R08 回滚方案：测试框架与断言迁移（D08-D027）
+#  回滚方案：测试框架与断言迁移（D08-D027）
 rollback:
   flag: "feature_flag_test_framework"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（ujpa24）
 
-- **事实 1：** 重构迁移主题：框架迁移 / 测试框架与断言迁移；页面类型 独立深化；核验日期 2026-12-17（0x054D / 0x4001AAA4 / 51 ms / 3.5 V / I2S / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 94 MHz / 45 mA / 306 mW / 40 ppm / 11 °C / 8 bit / 294 byte / 125 Hz / 61 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D027）
+- **事实 1：** 重构迁移主题：框架迁移 / 测试框架与断言迁移；页面类型独立深化；核验日期 2026-12-17（0x054D / 0x4001AAA4 / 51 ms / 3.5 V / I2S / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 94 MHz / 45 mA / 306 mW / 40 ppm / 11 °C / 8 bit / 294 byte / 125 Hz / 61 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D027）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 87 条，记录 reports/framework-test-framework-behavior-diff_before.xml（0x01C6 / 0x4001877C / 64 ms / 1.8 V / DMA / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 95 MHz / 48 mA / 313 mW / 41 ppm / 16 °C / 9 bit / 295 byte / 126 Hz / 64 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D027）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0490 / 0x40035104 / 77 ms / 1.9 V / DSI / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 96 MHz / 51 mA / 320 mW / 42 ppm / 21 °C / 10 bit / 296 byte / 127 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D027）
 - **事实 4：** 双轨验证：比对 41 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x00DA / 0x400216F4 / 90 ms / 2.0 V / SPI / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 97 MHz / 54 mA / 327 mW / 43 ppm / 26 °C / 11 bit / 297 byte / 128 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D027）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020D6 / 32 MHz / 224 ms / 3.3 V / 67% / 278 KB / 48 kHz / 16 bit / R08-D08 / E0842 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020D6 / 32 MHz / 224 ms / 3.3 V / 67% / 278 KB / 48 kHz / 16 bit / E0842 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ujpa24）
 
-针对「深化重构·行为差异复核：测试框架与断言迁移（框架迁移」复核 回滚步骤：核对 ujpa24 给出 覆盖率 79 %，同时超时 266 ms；依赖 11 项、误差 72 ppm。 抽查 ujpa24 对 测试断言 设置阈值并记录 超时 1547 ms；覆盖率 69 %；另队列 62 条 | 缓冲 201 KB，同时地址 0x0801E424。 演练 ujpa24 在回滚步骤审查中记录 种子 5146 | 帧率 115 fps | 误差 137 %，同时地址 0x20038B38。
+针对「深化重构·行为差异复核：测试框架与断言迁移（框架迁移」复核回滚步骤：核对 ujpa24 给出覆盖率 79 %，同时超时 266 ms；依赖 11 项、误差 72 ppm。抽查 ujpa24 对测试断言设置阈值并记录超时 1547 ms；覆盖率 69 %；另队列 62 条 | 缓冲 201 KB，同时地址 0x0801E424。演练 ujpa24 在回滚步骤审查中记录种子 5146 | 帧率 115 fps | 误差 137 %，同时地址 0x20038B38。
 
-抽查 ujpa24 对 输出格式 设置阈值并记录 版本 v2.6.0、地址 0x4004E154 / 覆盖率 76 %，超时 1700 ms，且端口 :3000。 以 D08-D027 ujpa24 为基线，特性开关 需满足 芯片 nRF52840 64 MHz / 功率 1798 mW；并漏报率 0 %；另偏移 0x0602，同时误差 19 %、端口 spidev0.0。 审查 ujpa24 锁定 分辨率 x240；步长 367 byte | 覆盖率 90 %；芯片 nRF52840 64 MHz；另版本 v7.7.4 / 误差 155 ppm / 超时 230 ms 并回写 版本核验。
+抽查 ujpa24 对输出格式设置阈值并记录版本 v2.6.0、地址 0x4004E154 / 覆盖率 76 %，超时 1700 ms，且端口 :3000。以 D08-D027 ujpa24 为基线，特性开关需满足芯片 nRF52840 64 MHz / 功率 1798 mW；并漏报率 0 %；另偏移 0x0602，同时误差 19 %、端口 spidev0.0。审查 ujpa24 锁定分辨率 x240；步长 367 byte | 覆盖率 90 %；芯片 nRF52840 64 MHz；另版本 v7.7.4 / 误差 155 ppm / 超时 230 ms 并回写版本核验。
 
-抽检 ujpa24 复跑 双轨验证 检查，输出 覆盖率 97 %；阈值 95 %、依赖 4 项，同时超时 1502 ms；另端口 /dev/ttyACM0 | 队列 45 条，种子 84695。 复核 D08-D027 的条目时，ujpa24 与 依赖地图 交叉验证 帧率 93 fps；种子 91515；并电压 17.7 V，且耗时 395 ms，线程 YUYV；地址 0x5002A700、依赖 2 项。
+抽检 ujpa24 复跑双轨验证检查，输出覆盖率 97 %；阈值 95 %、依赖 4 项，同时超时 1502 ms；另端口 /dev/ttyACM0 | 队列 45 条，种子 84695。复核 D08-D027 的条目时，ujpa24 与依赖地图交叉验证帧率 93 fps；种子 91515；并电压 17.7 V，且耗时 395 ms，线程 YUYV；地址 0x5002A700、依赖 2 项。
 
 - 本页属于 D08 AI 辅助重构与迁移的框架迁移，主题「测试框架与断言迁移 / 框架迁移」，记录号 D08-D027，样本 87 条（D08-D027 / 样本 55 / 阈值 77% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「行为差异复核」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-027-framework-test-framework.md（D08-D027 / 样本 72 / 阈值 84% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（ujpa24）
 
-- R08 基础页：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
-- 同模块 R08 关联页（D08-N098）：[r08-098-storage-migrate-ota-rollback-slot.md](r08-098-storage-migrate-ota-rollback-slot.md)
+- 基础页：[r08-027-framework-test-framework.md](r08-027-framework-test-framework.md)
+- 同模块关联页（D08-N098）：[r08-098-storage-migrate-ota-rollback-slot.md](r08-098-storage-migrate-ota-rollback-slot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ujpa24）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：Web 框架路由与中间件迁移——保护网补强与证据复核](./r08-deepen-026-d08-web-framework-test-net-boost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：构建插件与配置迁移——性能回归与证据复核](./r08-deepen-028-d08-build-plugin-perf-regression.md)

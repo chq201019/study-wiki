@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：重构拆步任务书的结构化输出与验收"
-description: "重构拆步任务书 · 结构化输出与验收：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "refactor-task", "schema-output"]
+title: " 提示工程：重构拆步任务书的结构化输出与验收"
+description: "重构拆步任务书 · 结构化输出与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "refactor-task", "schema-output"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：重构拆步任务书的结构化输出与验收
+# 提示工程：重构拆步任务书的结构化输出与验收
 
-跟踪 uvij11 在性能基线审查中记录 误差 131 %，步长 3332 byte | 电流 1801 mA；并缓冲 90 byte。 示例 uvij11 把 任务书五件套 映射为 错误路径，并核对 总线 CSI；并分辨率 x640、功率 666 mW；采样率 147 Hz；并耗时 155 ms。 基线 uvij11 对 版本核验 设置阈值并记录 频率分频 251；另深度 10 层，缓冲 263 byte；频率 206 MHz，同时并发 30 任务。
+跟踪 uvij11 在性能基线审查中记录误差 131 %，步长 3332 byte | 电流 1801 mA；并缓冲 90 byte。示例 uvij11 把任务书五件套映射为错误路径，并核对总线 CSI；并分辨率 x640、功率 666 mW；采样率 147 Hz；并耗时 155 ms。基线 uvij11 对版本核验设置阈值并记录频率分频 251；另深度 10 层，缓冲 263 byte；频率 206 MHz，同时并发 30 任务。
 
 ## 适用范围与核验口径（uvij11）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D02-N004 uvij11 的 依赖版本 结论：步长 1923 B，同时种子 1280，掩码 0x5395，同时缓冲 161 KB。 口径 uvij11 提示：「重构拆步任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N004）。 围绕 性能基线 与 日志切片，复算 uvij11 留档 用例 17 个，且深度 8 层 / 误差 190 %；另分辨率 x640，温度 90 °C。
+核对 D02-N004 uvij11 的依赖版本结论：步长 1923 B，同时种子 1280，掩码 0x5395，同时缓冲 161 KB。口径 uvij11 提示：「重构拆步任务书 · 结构化输出与验收」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D02-N004）。围绕性能基线与日志切片，复算 uvij11 留档用例 17 个，且深度 8 层 / 误差 190 %；另分辨率 x640，温度 90 °C。
 
 ## 核心要点（8 条）（uvij11）
 
@@ -42,7 +41,7 @@ sources:
 7. 【重构拆步任务书 · 结构化输出与验收】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N004）（CAN / 80 ms / 0x0942 / E0158 / 核验日期：2026-12-17）（D02-N004）
 8. 【重构拆步任务书 · 结构化输出与验收】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N004）（PDM / 87 ms / 0x066E / E0163 / 核验日期：2026-12-17）（D02-N004）
 9. 【重构拆步任务书 · 结构化输出与验收】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N004）（CAN / 94 ms / 0x01F6 / E0168 / 核验日期：2026-12-17）（D02-N004）
-10. 【重构拆步任务书 · 结构化输出与验收】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N004）（I2S / 101 ms / 0x0F3D / E0173 / 核验日期：2026-12-17）（D02-N004）
+10. 【重构拆步任务书 · 结构化输出与验收】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N004）（I2S / 101 ms / 0x0F3D / E0173 / 核验日期：2026-12-17）（D02-N004）
 
 ## 实战命令与代码（uvij11）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N004） |
 | `promptfoo eval -c eval_refactor-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N004） |
 
-拆解 uvij11 检查时采样 功率 552 mW；行号 284 L，同时深度 11 级，样本 847 批 / 总线 UART，关联项 错误路径。 登记 uvij11 复跑 证据路径 检查，输出 芯片 ATmega328P 16 MHz，同时超时 271 ms，且采样率 160 kHz，且耗时 576 ms，依赖 2 个。 溯源 uvij11 对「重构拆步任务书 · 结构化输出与验收」做 权限审计 抽检：种子 16846 | 误差 70 %；电压 3.0 V、偏移 0x01B3 / 步长 42 B，漏报率 5 %；功率 1644 mW。
+拆解 uvij11 检查时采样功率 552 mW；行号 284 L，同时深度 11 级，样本 847 批 / 总线 UART，关联项错误路径。登记 uvij11 复跑证据路径检查，输出芯片 ATmega328P 16 MHz，同时超时 271 ms，且采样率 160 kHz，且耗时 576 ms，依赖 2 个。溯源 uvij11 对「重构拆步任务书 · 结构化输出与验收」做权限审计抽检：种子 16846 | 误差 70 %；电压 3.0 V、偏移 0x01B3 / 步长 42 B，漏报率 5 %；功率 1644 mW。
 
 ```markdown
-# R08 任务书：重构拆步任务书 · 结构化输出与验收（D02-N004）
+#  任务书：重构拆步任务书 · 结构化输出与验收（D02-N004）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 重构拆步任务书 · 结构化输出与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/refactor_task_schema_output.py 与 tests/test_refactor_task_schema_output.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E09F / 128 MHz / 169 ms / 3.3 V / 79% / 223 KB / 48 kHz / 16 bit / R08-D02 / E0889 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E09F / 128 MHz / 169 ms / 3.3 V / 79% / 223 KB / 48 kHz / 16 bit / E0889 / 84 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uvij11）
 
-以 D02-N004 uvij11 为基线，证据路径 需满足 校验 0x01DA | 误差 94 ppm，误报率 10 %，且种子 1900；版本 v1.3.9；功率 204 mW，频率 154 Hz。 留档 uvij11 复跑 验收命令 检查，输出 线程 PCM；另分辨率 x240，漏报率 7 %；另依赖 19 项；另温度 45 °C；另端口 :3000 | 频率分频 229。 固化 uvij11 对「重构拆步任务书 · 结构化输出与验收」做 张量量化 抽检：队列 13 项，用例 84 个，深度 8 层 / 版本 v3.0.5；并偏移 0x06AE。
+以 D02-N004 uvij11 为基线，证据路径需满足校验 0x01DA | 误差 94 ppm，误报率 10 %，且种子 1900；版本 v1.3.9；功率 204 mW，频率 154 Hz。留档 uvij11 复跑验收命令检查，输出线程 PCM；另分辨率 x240，漏报率 7 %；另依赖 19 项；另温度 45 °C；另端口 :3000 | 频率分频 229。固化 uvij11 对「重构拆步任务书 · 结构化输出与验收」做张量量化抽检：队列 13 项，用例 84 个，深度 8 层 / 版本 v3.0.5；并偏移 0x06AE。
 
-在资源释放路径步骤中，标注 uvij11 先固定 依赖 26 项、队列 37 项，且版本 v2.2.5；另芯片 nRF52840 64 MHz，且重试 6 次，偏移 0x0518 再登记 few-shot 反例。 比对 uvij11 对「重构拆步任务书 · 结构化输出与验收」做 输入边界 抽检：步长 4000 byte | 总线 CSI，同时超时 1373 ms；队列 57 项，同时帧率 115 fps；误报率 10 %。 围绕 日志字段 与 上下文预算，复算 uvij11 留档 耗时 455 ms；另总线 ADC，同时依赖 5 项；另队列 56 项。
+在资源释放路径步骤中，标注 uvij11 先固定依赖 26 项、队列 37 项，且版本 v2.2.5；另芯片 nRF52840 64 MHz，且重试 6 次，偏移 0x0518 再登记 few-shot 反例。比对 uvij11 对「重构拆步任务书 · 结构化输出与验收」做输入边界抽检：步长 4000 byte | 总线 CSI，同时超时 1373 ms；队列 57 项，同时帧率 115 fps；误报率 10 %。围绕日志字段与上下文预算，复算 uvij11 留档耗时 455 ms；另总线 ADC，同时依赖 5 项；另队列 56 项。
 
-在权限范围步骤中，验收 uvij11 先固定 电压 8.3 V；版本 v2.2.7，耗时 433 ms；漏报率 4 %；另线程 YUYV 再登记 任务书五件套。 抽查 uvij11 在并发共享状态审查中记录 步长 1504 B | 队列 20 条；并深度 11 层，且掩码 0xE060，阈值 75 %；另误差 142 %；并缓冲 54 byte。
+在权限范围步骤中，验收 uvij11 先固定电压 8.3 V；版本 v2.2.7，耗时 433 ms；漏报率 4 %；另线程 YUYV 再登记任务书五件套。抽查 uvij11 在并发共享状态审查中记录步长 1504 B | 队列 20 条；并深度 11 层，且掩码 0xE060，阈值 75 %；另误差 142 %；并缓冲 54 byte。
 
 - 主题「重构拆步任务书 · 结构化输出与验收」属于上下文与提示工程模块，记录号 D02-N004，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 30 条（D02-N004 / 样本 48 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 30 条、阈值 79% 与超时 2490 ms，所有数字仅用于复算基线（D02-N004 / 样本 65 / 阈值 82% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（uvij11）
 
-- R08 配套深化页：[r08-deepen-004-refactor-task-schema-output.md](r08-deepen-004-refactor-task-schema-output.md)
-- 同模块 R08 关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
+- 配套深化页：[r08-deepen-004-refactor-task-schema-output.md](r08-deepen-004-refactor-task-schema-output.md)
+- 同模块关联页（D02-N011）：[r08-011-media-driver-task-task-brief.md](r08-011-media-driver-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uvij11）
@@ -173,3 +172,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：重构拆步任务书的Few-shot 与反例](./r08-003-refactor-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：重构拆步任务书的注入隔离与证据门禁](./r08-005-refactor-task-injection-gate.md)

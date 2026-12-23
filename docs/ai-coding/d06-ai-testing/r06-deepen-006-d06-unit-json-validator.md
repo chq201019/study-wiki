@@ -1,12 +1,10 @@
 ---
-title: "深化：单元测试生成·设备上报校验器 的 AI 生成测试审查与失败修复——夹具共享"
-description: "单元测试生成·设备上报校验器 的测试审查与失败修复（夹具共享）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "unit", "review", "failure-fix"]
+title: "深化：单元测试生成·设备上报校验器的 AI 生成测试审查与失败修复——夹具共享"
+description: "单元测试生成·设备上报校验器的测试审查与失败修复（夹具共享）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-006-d06-unit-json-validator.md"
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
 test_command: "ctest --output-on-failure"
@@ -20,9 +18,9 @@ sources:
   - "Ceedling 仓库 · https://github.com/ThrowTheSwitch/Ceedling · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：单元测试生成·设备上报校验器 的 AI 生成测试审查与失败修复——夹具共享
+# 单元测试生成·设备上报校验器的 AI 生成测试审查与失败修复——夹具共享
 
-归档 ajxw18：掩码 0x48AC；校验 0xD537；接口 UART；频率 201 kHz；超时 389 ms；步长 51 B。 归档 ajxw18：重试 5 轮；偏移 0x7B23；频率 301 kHz；校验 0x9A74；掩码 0x979E；主题 单元测试生成·设备上报校验器 的测试审查与失败修复夹具共享。 归档 ajxw18：阈值 73 %；样本 34 条；电压 2.1 V；接口 GPIO；重试 1 次。
+归档 ajxw18：掩码 0x48AC；校验 0xD537；接口 UART；频率 201 kHz；超时 389 ms；步长 51 B。归档 ajxw18：重试 5 轮；偏移 0x7B23；频率 301 kHz；校验 0x9A74；掩码 0x979E；主题单元测试生成·设备上报校验器的测试审查与失败修复夹具共享。归档 ajxw18：阈值 73 %；样本 34 条；电压 2.1 V；接口 GPIO；重试 1 次。
 
 ## 适用范围与核验口径（qrzuvk）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ajxw18：总线 GPIO，偏移 0x7B23，频率 273 kHz，时钟 107 MHz，温度 95 °C。 核对 ajxw18：掩码 0x48AC；步长 43 B；接口 PWM；超时 174 ms。 样例 ajxw18：电流 569 mA、时钟 201 MHz、样本 50 份、接口 GPIO。
+示例 ajxw18：总线 GPIO，偏移 0x7B23，频率 273 kHz，时钟 107 MHz，温度 95 °C。核对 ajxw18：掩码 0x48AC；步长 43 B；接口 PWM；超时 174 ms。样例 ajxw18：电流 569 mA、时钟 201 MHz、样本 50 份、接口 GPIO。
 
 ## 核心要点（8 条）（qrzuvk）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-006） |
 | `pytest -q -k json_validator --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-006） |
 
-核对 ajxw18：电压 2.2 V；功率 548 mW；样本 17 组；总线 SPI；时钟 238 MHz；温度 21 °C。 口径 ajxw18：重试 1 次，偏移 0x7B23，接口 I2C，总线 DMA，校验 0xABD6。 复核 ajxw18：频率 666 kHz；时钟 42 MHz；超时 527 ms；接口 ADC；电压 2.2 V；掩码 0x99AD。
+核对 ajxw18：电压 2.2 V；功率 548 mW；样本 17 组；总线 SPI；时钟 238 MHz；温度 21 °C。口径 ajxw18：重试 1 次，偏移 0x7B23，接口 I2C，总线 DMA，校验 0xABD6。复核 ajxw18：频率 666 kHz；时钟 42 MHz；超时 527 ms；接口 ADC；电压 2.2 V；掩码 0x99AD。
 
 ```python
 # AI 生成测试审查与修复（设备上报校验器，问题：夹具共享）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=69%, record=D06-deepen-006"
 
 ## 可核验事实清单（10 条）（qrzuvk）
 
-- **事实 1：** 记录 D06-deepen-006：设备上报校验器 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0B6C / 209 ms / 2.5 V / PWM / E0125 / 核验日期：2026-12-17）（D06-deepen-006）
+- **事实 1：** 记录 D06-deepen-006：设备上报校验器使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0B6C / 209 ms / 2.5 V / PWM / E0125 / 核验日期：2026-12-17）（D06-deepen-006）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「设备上报校验器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E11 / 222 ms / 2.6 V / DMA / E0128 / 核验日期：2026-12-17）（D06-deepen-006）
 - **事实 3：** 失败模式：AI 生成测试出现「夹具共享」：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x09B5 / 235 ms / 2.7 V / CAN / E0131 / 核验日期：2026-12-17）（D06-deepen-006）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x087F / 8 ms / 2.8 V / GPIO / E0134 / 核验日期：2026-12-17）（D06-deepen-006）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=69%, record=D06-deepen-006"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010C9 / 24 MHz / 211 ms / 3.2 V / 72% / 265 KB / R06-D06 / E0392 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010C9 / 24 MHz / 211 ms / 3.2 V / 72% / 265 KB / E0392 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qrzuvk）
 
-跟踪 ajxw18：总线 GPIO；温度 36 °C；接口 CAN；功率 655 mW；步长 39 B。 基线 ajxw18：超时 41 ms，功率 359 mW，阈值 62 %，电压 3.3 V，校验 0xABD6。 验收 ajxw18：时钟 156 MHz；频率 533 kHz；总线 I2C；阈值 77 %；命令 ctest --output-on-failure。
+跟踪 ajxw18：总线 GPIO；温度 36 °C；接口 CAN；功率 655 mW；步长 39 B。基线 ajxw18：超时 41 ms，功率 359 mW，阈值 62 %，电压 3.3 V，校验 0xABD6。验收 ajxw18：时钟 156 MHz；频率 533 kHz；总线 I2C；阈值 77 %；命令 ctest --output-on-failure。
 
-基线 ajxw18：重试 2 次，阈值 88 %，温度 59 °C，功率 657 mW。 口径 ajxw18：重试 1 轮、电压 2.1 V、功率 616 mW、电流 421 mA。 配置 ajxw18：接口 SPI，温度 16 °C，重试 6 轮，偏移 0xF172，频率 787 kHz。
+基线 ajxw18：重试 2 次，阈值 88 %，温度 59 °C，功率 657 mW。口径 ajxw18：重试 1 轮、电压 2.1 V、功率 616 mW、电流 421 mA。配置 ajxw18：接口 SPI，温度 16 °C，重试 6 轮，偏移 0xF172，频率 787 kHz。
 
-记录 ajxw18：偏移 0xD25C、接口 SPI、校验 0xFAF4、阈值 67 %、掩码 0x979E。 验收 ajxw18：温度 71 °C；步长 15 KB；偏移 0x9480；总线 CAN。 记录 ajxw18：功率 830 mW；校验 0xD537；样本 61 条；电流 414 mA；时钟 49 MHz；重试 8 次。 复核 ajxw18：功率 757 mW，接口 PWM，校验 0xFAF4，掩码 0x4DA6。 复核 ajxw18：样本 16 份、步长 38 B、偏移 0x9480、频率 564 kHz、温度 52 °C。
+记录 ajxw18：偏移 0xD25C、接口 SPI、校验 0xFAF4、阈值 67 %、掩码 0x979E。验收 ajxw18：温度 71 °C；步长 15 KB；偏移 0x9480；总线 CAN。记录 ajxw18：功率 830 mW；校验 0xD537；样本 61 条；电流 414 mA；时钟 49 MHz；重试 8 次。复核 ajxw18：功率 757 mW，接口 PWM，校验 0xFAF4，掩码 0x4DA6。复核 ajxw18：样本 16 份、步长 38 B、偏移 0x9480、频率 564 kHz、温度 52 °C。
 
 ## 关联阅读（qrzuvk）
 
-- R06 基础页：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
-- 同模块 R06 关联页（D06-new-059）：[r06-059-d06-property-state-reachable.md](r06-059-d06-property-state-reachable.md)
+- 基础页：[r06-006-d06-unit-json-validator.md](r06-006-d06-unit-json-validator.md)
+- 同模块关联页（D06-new-059）：[r06-059-d06-property-state-reachable.md](r06-059-d06-property-state-reachable.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qrzuvk）
 
-样例 ajxw18：接口 CAN；掩码 0x40A5；频率 646 kHz；功率 724 mW；样本 21 份；阈值 68 %。 对照 ajxw18：频率 417 kHz、样本 53 条、总线 UART、偏移 0xF172、功率 743 mW。 基线 ajxw18：时钟 159 MHz，掩码 0x40A5，样本 76 组，电流 477 mA，功率 133 mW，总线 PWM。 核对 ajxw18：频率 371 kHz，掩码 0x40A5，功率 549 mW，重试 3 轮，接口 ADC，超时 245 ms。 提醒 ajxw18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·设备上报校验器 的测试审查与失败修复夹具共享」记录不符以官方最新页面为准。 核对 ajxw18：记录 D06-deepen-006 的主题为「单元测试生成·设备上报校验器 的测试审查与失败修复夹具共享」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
+样例 ajxw18：接口 CAN；掩码 0x40A5；频率 646 kHz；功率 724 mW；样本 21 份；阈值 68 %。对照 ajxw18：频率 417 kHz、样本 53 条、总线 UART、偏移 0xF172、功率 743 mW。基线 ajxw18：时钟 159 MHz，掩码 0x40A5，样本 76 组，电流 477 mA，功率 133 mW，总线 PWM。核对 ajxw18：频率 371 kHz，掩码 0x40A5，功率 549 mW，重试 3 轮，接口 ADC，超时 245 ms。提醒 ajxw18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成·设备上报校验器的测试审查与失败修复夹具共享」记录不符以官方最新页面为准。核对 ajxw18：记录 D06-deepen-006 的主题为「单元测试生成·设备上报校验器的测试审查与失败修复夹具共享」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成·电压钳位函数的 AI 生成测试审查与失败修复——测试命名](./r06-deepen-005-d06-unit-voltage-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成·重试策略的 AI 生成测试审查与失败修复——私有方法耦合](./r06-deepen-007-d06-unit-retry-policy.md)

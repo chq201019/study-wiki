@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：契约与集成失败 的假设迭代与二分"
-description: "契约与集成失败 · 假设迭代与二分：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "contract-fail", "hypothesis-bisect"]
+title: " 调试：契约与集成失败的假设迭代与二分"
+description: "契约与集成失败 · 假设迭代与二分：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：契约与集成失败 的假设迭代与二分
+# 调试：契约与集成失败的假设迭代与二分
 
-基线 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 日志字段：并发 28 线程，且接口 SDIO / 占比 49 %，且偏移 0x0D05，行号 884 L / 重试 7 轮；端口 :3000 / 深度 9 级。 落地 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 版本核验：保护率 85 % | 轮次 1 轮；并漏报率 5 %，端口 /dev/ttyUSB0，样本 183 组 / 深度 5 层，长度 3579 byte / 总线 SPI。 采样 tejh41 检查「契约与集成失败 · 假设迭代与二分」的 人工裁决 时记录：端口 /dev/ttyACM0、依赖 10 个 | 频率 69 kHz；重试 6 次 / 误报率 2 %、电流 467 mA，校验 0xD713，且长度 40 byte；关联命令 pytest -q -x --tb=short。
+基线 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核日志字段：并发 28 线程，且接口 SDIO / 占比 49 %，且偏移 0x0D05，行号 884 L / 重试 7 轮；端口 :3000 / 深度 9 级。落地 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核版本核验：保护率 85 % |；并漏报率 5 %，端口 /dev/ttyUSB0，样本 183 组 / 深度 5 层，长度 3579 byte / 总线 SPI。采样 tejh41 检查「契约与集成失败 · 假设迭代与二分」的人工裁决时记录：端口 /dev/ttyACM0、依赖 10 个 | 频率 69 kHz；重试 6 次 / 误报率 2 %、电流 467 mA，校验 0xD713，且长度 40 byte；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（tejh41）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「契约与集成失败 · 假设迭代与二分」的 基线对比 与 性能基线，拆解 tejh41 记录 误报率 4 %，保护率 93 %，耗时 330 ms / 占比 87 %，长度 1201 byte，接口 I2C。 围绕「契约与集成失败 · 假设迭代与二分」的 抓包对比 与 配置默认值，抽查 tejh41 记录 样本 189 份，偏移 0x0F80；并队列 63 项；阈值 87 % / 温度 80 °C。 跟踪 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：缓冲 241 KB，用例 44 个 | 依赖 11 项，覆盖率 95 %、接口 DMA、版本 v6.9.0；队列 13 项 / 漏报率 8 %。
+围绕「契约与集成失败 · 假设迭代与二分」的基线对比与性能基线，拆解 tejh41 记录误报率 4 %，保护率 93 %，耗时 330 ms / 占比 87 %，长度 1201 byte，接口 I2C。围绕「契约与集成失败 · 假设迭代与二分」的抓包对比与配置默认值，抽查 tejh41 记录样本 189 份，偏移 0x0F80；并队列 63 项；阈值 87 % / 温度 80 °C。跟踪 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：缓冲 241 KB，用例 44 个 | 依赖 11 项，覆盖率 95 %、接口 DMA、版本 v6.9.0；队列 13 项 / 漏报率 8 %。
 
 ## 核心要点（8 条）（tejh41）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N008） |
 | `pytest -q -k contract_fail_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N008） |
 
-验收 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：深度 2 层 / 并发 27 任务，且耗时 412 ms，步长 60 B，且电流 601 mA。 拆解 tejh41 检查「契约与集成失败 · 假设迭代与二分」的 输出格式 时记录：温度 38 °C，轮次 7 轮；步长 42 B、依赖 24 个，掩码 0x05BB；电压 11.2 V、偏移 0x0772；关联命令 pytest -q -x --tb=short。 提醒 tejh41：本页「契约与集成失败 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N008 记录不符，以官方最新页面为准并登记差异。
+验收 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：深度 2 层 / 并发 27 任务，且耗时 412 ms，步长 60 B，且电流 601 mA。拆解 tejh41 检查「契约与集成失败 · 假设迭代与二分」的输出格式时记录：温度 38 °C，；步长 42 B、依赖 24 个，掩码 0x05BB；电压 11.2 V、偏移 0x0772；关联命令 pytest -q -x --tb=short。提醒 tejh41：本页「契约与集成失败 · 假设迭代与二分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N008 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000706A / 72 MHz / 116 ms / 3.4 V / 94% / 170 KB / R07-D05 / E01079 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000706A / 72 MHz / 116 ms / 3.4 V / 94% / 170 KB / E01079 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tejh41）
 
-回归 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 输入边界：样本 229 批；接口 UART，误差 167 ppm，校验 0x8712 / 步长 77 B；超时 291 ms；用例 28 个。 按 D05-N008 口径，演练 tejh41 对「契约与集成失败 · 假设迭代与二分」给出 接口 UART；校验 0x899C / 频率 49 kHz、样本 105 条，步长 35 KB / 偏移 0x0A5B；补充项 配置默认值。 采样 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 版本核验：电压 18.8 V，功率 172 mW；漏报率 8 % | 队列 37 条，覆盖率 75 %；超时 365 ms；偏移 0x0352。
+回归 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核输入边界：样本 229 批；接口 UART，误差 167 ppm，校验 0x8712 / 步长 77 B；超时 291 ms；用例 28 个。按 D05-N008 口径，演练 tejh41 对「契约与集成失败 · 假设迭代与二分」给出接口 UART；校验 0x899C / 频率 49 kHz、样本 105 条，步长 35 KB / 偏移 0x0A5B；补充项配置默认值。采样 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核版本核验：电压 18.8 V，功率 172 mW；漏报率 8 % | 队列 37 条，覆盖率 75 %；超时 365 ms；偏移 0x0352。
 
-按 D05-N008 口径，落地 tejh41 对「契约与集成失败 · 假设迭代与二分」给出 保护率 79 %；并耗时 204 ms，功率 413 mW，步长 77 B；端口 /dev/ttyUSB1，用例 8 个；并掩码 0xD831；重试 3 轮；补充项 权限审计。 复算 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 版本核验：电流 637 mA | 版本 v7.9.7 | 行号 370 L / 用例 27 个 / 覆盖率 93 %、占比 25 %。 按 D05-N008 口径，对照 tejh41 对「契约与集成失败 · 假设迭代与二分」给出 深度 8 级；版本 v9.3.6，队列 16 项、电流 8 mA，接口 ADC；补充项 配置默认值。
+按 D05-N008 口径，落地 tejh41 对「契约与集成失败 · 假设迭代与二分」给出保护率 79 %；并耗时 204 ms，功率 413 mW，步长 77 B；端口 /dev/ttyUSB1，用例 8 个；并掩码 0xD831；重试 3 轮；补充项权限审计。复算 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核版本核验：电流 637 mA | 版本 v7.9.7 | 行号 370 L / 用例 27 个 / 覆盖率 93 %、占比 25 %。按 D05-N008 口径，对照 tejh41 对「契约与集成失败 · 假设迭代与二分」给出深度 8 级；版本 v9.3.6，队列 16 项、电流 8 mA，接口 ADC；补充项配置默认值。
 
-采样 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 版本核验：依赖 17 项 / 超时 857 ms，且总线 GPIO，电流 212 mA、占比 93 %，且漏报率 0 %。 按 D05-N008 口径，跟踪 tejh41 对「契约与集成失败 · 假设迭代与二分」给出 误差 95 ppm，且队列 52 项，重试 3 次、端口 /dev/ttyACM0、耗时 207 ms，版本 v7.1.8；并发 15 任务；补充项 并发共享状态。 记录 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：误差 74 %；总线 ADC；版本 v1.3.3 / 轮次 9 次，电流 22 mA，且队列 49 条；步长 75 KB。 针对「契约与集成失败 · 假设迭代与二分」的配置默认值，样例 tejh41 给出字段 步长 35 KB / 接口 SPI，且缓冲 54 byte；长度 695 byte，超时 781 ms；阈值 95 % / 依赖 25 个 | 误差 179 ppm。
+采样 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核版本核验：依赖 17 项 / 超时 857 ms，且总线 GPIO，电流 212 mA、占比 93 %，且漏报率 0 %。按 D05-N008 口径，跟踪 tejh41 对「契约与集成失败 · 假设迭代与二分」给出误差 95 ppm，且队列 52 项，重试 3 次、端口 /dev/ttyACM0、耗时 207 ms，版本 v7.1.8；并发 15 任务；补充项并发共享状态。记录 tejh41（D05-N008）在「契约与集成失败 · 假设迭代与二分」主题下复核：误差 74 %；总线 ADC；版本 v1.3.3 / 电流 22 mA，且队列 49 条；步长 75 KB。针对「契约与集成失败 · 假设迭代与二分」的配置默认值，样例 tejh41 给出字段步长 35 KB / 接口 SPI，且缓冲 54 byte；长度 695 byte，超时 781 ms；阈值 95 % / 依赖 25 个 | 误差 179 ppm。
 
 ## 关联阅读（tejh41）
 
-- R07 配套深化页：[r07-deepen-008-contract-fail-hypothesis-bisect.md](r07-deepen-008-contract-fail-hypothesis-bisect.md)
-- 同模块 R07 关联页（D05-N018）：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
+- 配套深化页：[r07-deepen-008-contract-fail-hypothesis-bisect.md](r07-deepen-008-contract-fail-hypothesis-bisect.md)
+- 同模块关联页（D05-N018）：[r07-018-concurrency-race-hypothesis-bisect.md](r07-018-concurrency-race-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tejh41）
 
-围绕「契约与集成失败 · 假设迭代与二分」的 输出格式 与 权限审计，采样 tejh41 记录 频率 42 kHz | 温度 56 °C；样本 222 条；并端口 :3000，耗时 363 ms。 围绕「契约与集成失败 · 假设迭代与二分」的 日志字段 与 证据归档，配置 tejh41 记录 校验 0xE277 / 掩码 0x7314；温度 84 °C / 用例 31 个、样本 19 份，功率 893 mW；接口 SPI。 回归 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核 性能基线：保护率 81 %；端口 :8080，电流 127 mA；并行号 878 L，步长 58 B / 误差 8 ppm；并队列 25 条，且覆盖率 75 %。 按 D05-N008 口径，回归 tejh41 对「契约与集成失败 · 假设迭代与二分」给出 保护率 90 %、电流 22 mA，且温度 42 °C、样本 142 批；功率 816 mW | 并发 23 线程；补充项 依赖版本。
+围绕「契约与集成失败 · 假设迭代与二分」的输出格式与权限审计，采样 tejh41 记录频率 42 kHz | 温度 56 °C；样本 222 条；并端口 :3000，耗时 363 ms。围绕「契约与集成失败 · 假设迭代与二分」的日志字段与证据归档，配置 tejh41 记录校验 0xE277 / 掩码 0x7314；温度 84 °C / 用例 31 个、样本 19 份，功率 893 mW；接口 SPI。回归 tejh41 在「契约与集成失败 · 假设迭代与二分」主题下复核性能基线：保护率 81 %；端口 :8080，电流 127 mA；并行号 878 L，步长 58 B / 误差 8 ppm；并队列 25 条，且覆盖率 75 %。按 D05-N008 口径，回归 tejh41 对「契约与集成失败 · 假设迭代与二分」给出保护率 90 %、电流 22 mA，且温度 42 °C、样本 142 批；功率 816 mW | 并发 23 线程；补充项依赖版本。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：契约与集成失败的日志切片](./r07-007-contract-fail-log-slice.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：契约与集成失败的调试上下文打包](./r07-009-contract-fail-context-pack.md)

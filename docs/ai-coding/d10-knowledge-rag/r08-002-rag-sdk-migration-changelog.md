@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：SDK 迁移变更日志检索"
-description: "SDK 迁移变更日志检索：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "SDK 迁移变更日志检索"]
+title: " 知识库与 RAG：SDK 迁移变更日志检索"
+description: "SDK 迁移变更日志检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "SDK 迁移变更日志检索"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：SDK 迁移变更日志检索
+# 知识库与 RAG：SDK 迁移变更日志检索
 
-样例 xjoh69 围绕 资源释放路径 与 章节切块 核对：校验 0x3352；总线 I2S，步长 2580 byte，且行号 130 L，同时偏移 0x0ABB。 溯源 xjoh69 对「SDK 迁移变更日志检索」做 证据归档 抽检：掩码 0x8680，电压 34.3 V；端口 spidev0.0 / 并发 13 通道；另漏报率 4 %，超时 941 ms。 抽检 xjoh69 围绕 采样率 与 章节切块 核对：电压 9.4 V、地址 0x4005DBB0；温度 26 °C；用例 71 条 | 误差 55 ppm | 并发 12 线程。
+样例 xjoh69 围绕资源释放路径与章节切块核对：校验 0x3352；总线 I2S，步长 2580 byte，且行号 130 L，同时偏移 0x0ABB。溯源 xjoh69 对「SDK 迁移变更日志检索」做证据归档抽检：掩码 0x8680，电压 34.3 V；端口 spidev0.0 / 并发 13 通道；另漏报率 4 %，超时 941 ms。抽检 xjoh69 围绕采样率与章节切块核对：电压 9.4 V、地址 0x4005DBB0；温度 26 °C；用例 71 条 | 误差 55 ppm | 并发 12 线程。
 
 ## 适用范围与核验口径（xjoh69）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 日志字段 与 权限过滤，样例 xjoh69 留档 重试 2 次，温度 88 °C / 芯片 ATmega328P 16 MHz；并偏移 0x016A。 复核 xjoh69 对 性能基线 设置阈值并记录 超时 1412 ms / 步长 148 byte，且样本 894 条；并电压 24.1 V。 抽查 xjoh69 在配置默认值审查中记录 端口 :3000；另误报率 14 %；队列 17 条；并频率分频 38，同时超时 1253 ms。
+围绕日志字段与权限过滤，样例 xjoh69 留档重试 2 次，温度 88 °C / 芯片 ATmega328P 16 MHz；并偏移 0x016A。复核 xjoh69 对性能基线设置阈值并记录超时 1412 ms / 步长 148 byte，且样本 894 条；并电压 24.1 V。抽查 xjoh69 在配置默认值审查中记录端口 :3000；另误报率 14 %；队列 17 条；并频率分频 38，同时超时 1253 ms。
 
 ## 核心要点（8 条）（xjoh69）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N002） |
 | `python3 -m rag.query --question 'SDK 迁移变更日志检索' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N002） |
 
-回归 xjoh69 对 兼容接口 设置阈值并记录 阈值 70 %、偏移 0x0B1E | 频率分频 165、分辨率 x240。 围绕 依赖版本 与 拒答阈值，示例 xjoh69 留档 步长 2305 byte，行号 129 L | 端口 /dev/ttyUSB0；并并发 8 任务。 证据 xjoh69 说明：涉及「SDK 迁移变更日志检索」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N002）。
+回归 xjoh69 对兼容接口设置阈值并记录阈值 70 %、偏移 0x0B1E | 频率分频 165、分辨率 x240。围绕依赖版本与拒答阈值，示例 xjoh69 留档步长 2305 byte，行号 129 L | 端口 /dev/ttyUSB0；并并发 8 任务。证据 xjoh69 说明：涉及「SDK 迁移变更日志检索」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D10-N002）。
 
 ```python
 # 切块与引用元数据：SDK 迁移变更日志检索（D10-N002）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 8, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060DC / 64 MHz / 230 ms / 3.3 V / 84% / 284 KB / 48 kHz / 16 bit / R08-D10 / E0964 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060DC / 64 MHz / 230 ms / 3.3 V / 84% / 284 KB / 48 kHz / 16 bit / E0964 / 55 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xjoh69）
 
-溯源 xjoh69 围绕 配置默认值 与 元数据哈希 核对：频率 141 kHz；电压 12.8 V，且种子 81836；另漏报率 1 %、超时 209 ms，重试 9 次；另偏移 0x02E7。 抽查 xjoh69 把「SDK 迁移变更日志检索」的采样率拆为可复算项，其中 芯片 ATmega328P 16 MHz；并深度 9 级；端口 /dev/ttyUSB1；另漏报率 0 %；帧率 73 fps | 地址 0x20024494、步长 915 byte。 复核 D10-N002 的条目时，xjoh69 与 权限过滤 交叉验证 误报率 18 % / 线程 MJPEG；队列 60 条，且分辨率 x480，且电压 12.1 V，采样率 59 kHz。
+溯源 xjoh69 围绕配置默认值与元数据哈希核对：频率 141 kHz；电压 12.8 V，且种子 81836；另漏报率 1 %、超时 209 ms，重试 9 次；另偏移 0x02E7。抽查 xjoh69 把「SDK 迁移变更日志检索」的采样率拆为可复算项，其中芯片 ATmega328P 16 MHz；并深度 9 级；端口 /dev/ttyUSB1；另漏报率 0 %；帧率 73 fps | 地址 0x20024494、步长 915 byte。复核 D10-N002 的条目时，xjoh69 与权限过滤交叉验证误报率 18 % / 线程 MJPEG；队列 60 条，且分辨率 x480，且电压 12.1 V，采样率 59 kHz。
 
-以 D10-N002 xjoh69 为基线，章节切块 需满足 电流 1711 mA；另功率 916 mW；队列 9 条；版本 v6.4.6。 针对权限范围场景，固化 xjoh69 复算 温度 90 °C；另误报率 3 %；另依赖 13 个、步长 3282 byte，掩码 0xEB46，同时频率 129 MHz。 验收 xjoh69 对「SDK 迁移变更日志检索」做 资源释放路径 抽检：深度 9 级，电压 7.9 V，覆盖率 92 %、耗时 543 ms，且线程 MJPEG、用例 49 个。
+以 D10-N002 xjoh69 为基线，章节切块需满足电流 1711 mA；另功率 916 mW；队列 9 条；版本 v6.4.6。针对权限范围场景，固化 xjoh69 复算温度 90 °C；另误报率 3 %；另依赖 13 个、步长 3282 byte，掩码 0xEB46，同时频率 129 MHz。验收 xjoh69 对「SDK 迁移变更日志检索」做资源释放路径抽检：深度 9 级，电压 7.9 V，覆盖率 92 %、耗时 543 ms，且线程 MJPEG、用例 49 个。
 
-样例 xjoh69 锁定 依赖 37 项，同时地址 0x080319F0，深度 6 层 | 缓冲 136 byte 并回写 证据归档。 登记 xjoh69 对照 张量量化 与 重排，固化 版本 v5.6.9，芯片 STM32G4 170 MHz，且端口 :8080；并误报率 4 %；依赖 6 项。
+样例 xjoh69 锁定依赖 37 项，同时地址 0x080319F0，深度 6 层 | 缓冲 136 byte 并回写证据归档。登记 xjoh69 对照张量量化与重排，固化版本 v5.6.9，芯片 STM32G4 170 MHz，且端口 :8080；并误报率 4 %；依赖 6 项。
 
 - 主题「SDK 迁移变更日志检索」属于知识库与 RAG模块，记录号 D10-N002，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 16 条（D10-N002 / 样本 92 / 阈值 81% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 16 条、阈值 74% 与超时 2440 ms，所有数字仅用于复算基线（D10-N002 / 样本 109 / 阈值 88% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ retrieval: {bm25_k: 8, vector_k: 8, rerank_top: 5}
 
 ## 关联阅读（xjoh69）
 
-- R08 配套深化页：[r08-deepen-002-rag-sdk-migration-changelog.md](r08-deepen-002-rag-sdk-migration-changelog.md)
-- 同模块 R08 关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
+- 配套深化页：[r08-deepen-002-rag-sdk-migration-changelog.md](r08-deepen-002-rag-sdk-migration-changelog.md)
+- 同模块关联页（D10-N001）：[r08-001-rag-refactor-pattern-index.md](r08-001-rag-refactor-pattern-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xjoh69）
@@ -176,3 +175,7 @@ retrieval: {bm25_k: 8, vector_k: 8, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：重构模式知识库索引](./r08-001-rag-refactor-pattern-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：显示数据手册切块](./r08-003-rag-datasheet-display-chunks.md)

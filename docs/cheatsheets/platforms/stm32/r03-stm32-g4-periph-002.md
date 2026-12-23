@@ -1,18 +1,16 @@
 ---
-title: "STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32G474RET6 · R03-002）"
-description: "STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32G474RET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32G474RET6）"
+description: "STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志；适用 STM32G474RET6 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-g4"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-g4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / STM32G474RET6 / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32G4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32G474RET6 · R03-002）
+# STM32G4 外设/寄存器速查表：SPI DMA 发送/接收与中断标志（STM32G474RET6）
 
-> **适用型号/版本**：STM32G4（代表：STM32G474RET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：STM32G4（代表：STM32G474RET6）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **SPI DMA 发送/接收与中断标志｜控制与命令寄存器**：SPI_CR1、SPI_CR2；先复核 SPI_SR 的启停位、模式位与时钟使能；NSS 软件管理时从机 CS 由 GPIO 控制，以免 MODF。
 4. **SPI DMA 发送/接收与中断标志｜状态与错误标志**：SPI_SR、SPI_DR；HAL_SPI_ERROR_OVR（接收溢出未及时读）；标志清除方式（写 1 清/读状态再读数据）按手册逐位查明，防止中断风暴或丢事件。
 5. **SPI DMA 发送/接收与中断标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；长线/高频加串联电阻并查信号完整性；PA0（WKUP/EXTI0/TIM2_CH1/TIM2_CH1/ADC12_IN1） 与 PA1/PA2/PA3（TIM2_CH2/3/4，USART2） 的复用编号要在初始化前锁定。
-6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_ErrorCallback() 与 LL_SPI_TransmitData8() 配合使用时注意缓冲生命周期与错误回调。
+6. **SPI DMA 发送/接收与中断标志｜中断/DMA/过滤器设定**：SPI_CR1、SPI_CR2 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；HAL_SPI_ErrorCallback 与 LL_SPI_TransmitData8 配合使用时注意缓冲生命周期与错误回调。
 7. **SPI DMA 发送/接收与中断标志｜四类总线寄存器交叉比对**：同页还需比对 I2C：I2C_CR1；UART：USART_CR2；CAN：FDCAN_DBTP；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI DMA 发送/接收与中断标志｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_SR 与 SPI_CR1 校验写入生效。
 9. **SPI DMA 发送/接收与中断标志｜寄存器读回与排错**：用调试器或 arm-none-eabi-gcc --version 读回关键寄存器；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） 是「SPI DMA 发送/接收与中断标志」高发异常；对照 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · R03-002
+/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: SPI DMA 发送/接收与中断标志 | 适用: STM32G474RET6 | SPI 模式 0 */
 #include "stm32g4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 STM32G4（STM32G474RET6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 STM32G4（STM32G474RET6）的「SPI DMA 发送/接收与中断标志」场景，先锁定焦点资源 SPI_SR 与 SPI_CR1，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「SPI DMA 发送/接收与中断标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（STM32G474RET6）：围绕「SPI DMA 发送/接收与中断标志」在 SPI_SR 上搭建最小测试，记录 `cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake` 的输出，并复核 `SPI_DR` 的读回值。
-- 任务 B：以 SPI_CR1 作交叉查验，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM8_CH1N）` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 SPI_CR1 作交叉查验，对照 `SPI_CR1` 与 `PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM8_CH1N）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）」边界场景，按本篇定位步骤排查并用 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32G474RET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 STM32G474RET6｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | STM32G4 | STM32G474RET6
+#  复核命令单 | STM32G4 | STM32G474RET6
 # 主题: SPI DMA 发送/接收与中断标志 | 总线: SPI | 焦点: SPI_SR
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM16_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM8_CH1N）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | R03-002-P093 |
-| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x23；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | R03-002-R719 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T240 |
-| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 17 ms；清标志后重试并记录波形 | R03-002-E440 |
-| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32G474RET6；保留日志/抓包/寄存器读回 | R03-002-C336 |
+| 本页引脚组合 | PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM8_CH1N）；SPI TFT（PA5/PA6/PA7） | SPI_SR / SPI_CR1 复用与电平核对 | |
+| 寄存器与标志 | SPI_CR2 / SPI_DR | 示例地址 0x23；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_OVR（接收溢出未及时读） | 轮询超时 17 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32G474RET6；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：PA5/PA6/PA7（SPI1/TIM3_CH1/CH2/TIM8_CH1N） → SPI_CR2 → HAL_SPI_ERROR_OVR（接收溢出未及时读） → `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-stm32-g4-spi-0848；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x89 0x59 0xD1 0xCF` | SPI 命令/回读字节比对 | R03-002-V144 |
-| V2 | `0x9F 0x6F 0x8E 0x26 0xD8` | SPI 命令/回读字节比对 | R03-002-V572 |
-| V3 | `0x9F 0xD5 0x3A 0x74 0x56` | SPI 命令/回读字节比对 | R03-002-V784 |
-| V4 | `0x9F 0x65 0x4C 0xF8 0x52` | SPI 命令/回读字节比对 | R03-002-V342 |
-| V5 | `0x9F 0xA3 0xA1 0x00 0x04` | SPI 命令/回读字节比对 | R03-002-V905 |
-| V6 | `0x9F 0x0E 0x9C 0x85 0x6B` | SPI 命令/回读字节比对 | R03-002-V117 |
-| V7 | `0x9F 0xE1 0xB3 0xB1 0x1D` | SPI 命令/回读字节比对 | R03-002-V651 |
-| V8 | `0x9F 0x5F 0x43 0xD3 0x5A` | SPI 命令/回读字节比对 | R03-002-V176 |
+| V1 | `0x9F 0x89 0x59 0xD1 0xCF` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x6F 0x8E 0x26 0xD8` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xD5 0x3A 0x74 0x56` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x65 0x4C 0xF8 0x52` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA3 0xA1 0x00 0x04` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x0E 0x9C 0x85 0x6B` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xE1 0xB3 0xB1 0x1D` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x5F 0x43 0xD3 0x5A` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x23; SPEED=200000; BITRATE=375k; SAMPLE=77; TIMEOUT_MS=17
-echo 'R03-002 spi stm32-g4 547155'
+echo ' spi stm32-g4 547155'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-002 spi stm32-g4 547155'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-stm32-g4-periph-003.md)
-- [上一轮同类速查表 R02](./r02-stm32-g4-periph-002.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-g4-periph-003.md)
+- [上一轮同类速查表](./r02-stm32-g4-periph-002.md)
+
+---
+
+**上一篇**：[STM32G4 外设/寄存器速查表：SPI 数据寄存器与 8/16 位帧（STM32G431CB](./r03-stm32-g4-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 外设/寄存器速查表：SPI 片选软件/硬件管理与 MODF（STM32G474Q](./r03-stm32-g4-periph-003.md)

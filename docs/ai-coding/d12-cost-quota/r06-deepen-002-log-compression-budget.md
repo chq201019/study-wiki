@@ -1,12 +1,10 @@
 ---
-title: "深化：成本与配额：长日志压缩预算——R06 失败案例、复现验证与清单"
-description: "长日志压缩预算：第2层 R06 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r06", "成本与配额管理", "深化", "r06", "log", "deepen"]
+title: "深化：成本与配额：长日志压缩预算—— 失败案例、复现验证与清单"
+description: "长日志压缩预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "log"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d12-cost-quota/r06-002-log-compression-budget.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OpenRouter Pricing · https://openrouter.ai/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：成本与配额：长日志压缩预算——R06 失败案例、复现验证与清单
+# 成本与配额：长日志压缩预算—— 失败案例、复现验证与清单
 
-核对 hkpd17：校验 0x8471、样本 22 份、功率 823 mW、时钟 207 MHz、电流 539 mA、接口 UART。 跟踪 hkpd17：偏移 0x7EB5；电压 1.8 V；频率 488 kHz；时钟 207 MHz；步长 30 KB；功率 849 mW；主题 长日志压缩预算。 跟踪 hkpd17：温度 60 °C；接口 PWM；功率 138 mW；偏移 0x37C3；时钟 176 MHz；掩码 0x437D。
+核对 hkpd17：校验 0x8471、样本 22 份、功率 823 mW、时钟 207 MHz、电流 539 mA、接口 UART。跟踪 hkpd17：偏移 0x7EB5；电压 1.8 V；频率 488 kHz；时钟 207 MHz；步长 30 KB；功率 849 mW；主题长日志压缩预算。跟踪 hkpd17：温度 60 °C；接口 PWM；功率 138 mW；偏移 0x37C3；时钟 176 MHz；掩码 0x437D。
 
 ## 适用范围与核验口径（xffrbk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 hkpd17：样本 112 条、温度 45 °C、阈值 63 %、功率 207 mW、掩码 0xCAF8、总线 CAN。 示例 hkpd17：时钟 68 MHz；步长 36 KB；温度 50 °C；重试 1 次。 对照 hkpd17：校验 0x8471，接口 SPI，电压 1.9 V，偏移 0x37C3，电流 506 mA。
+验收 hkpd17：样本 112 条、温度 45 °C、阈值 63 %、功率 207 mW、掩码 0xCAF8、总线 CAN。示例 hkpd17：时钟 68 MHz；步长 36 KB；温度 50 °C；重试 1 次。对照 hkpd17：校验 0x8471，接口 SPI，电压 1.9 V，偏移 0x37C3，电流 506 mA。
 
 ## 核心要点（8 条）（xffrbk）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-deepen-002） |
 | `python3 -m cost.budget --project log-compression-budget --limit 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-deepen-002） |
 
-记录 hkpd17：步长 47 KB，样本 109 条，频率 154 kHz，功率 466 mW。 复核 hkpd17：超时 401 ms；阈值 69 %；接口 CAN；时钟 39 MHz；校验 0xE198。 配置 hkpd17：时钟 141 MHz；校验 0xF9CF；接口 PWM；温度 71 °C；重试 6 次。
+记录 hkpd17：步长 47 KB，样本 109 条，频率 154 kHz，功率 466 mW。复核 hkpd17：超时 401 ms；阈值 69 %；接口 CAN；时钟 39 MHz；校验 0xE198。配置 hkpd17：时钟 141 MHz；校验 0xF9CF；接口 PWM；温度 71 °C；重试 6 次。
 
 ```python
 # 主题：长日志压缩预算（D12-deepen-002）
@@ -143,27 +141,31 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002067 / 32 MHz / 113 ms / 3.3 V / 65% / 167 KB / R06-D12 / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002067 / 32 MHz / 113 ms / 3.3 V / 65% / 167 KB / E0910 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xffrbk）
 
-口径 hkpd17：时钟 52 MHz，超时 499 ms，接口 GPIO，样本 88 份，偏移 0xCE7F。 复核 hkpd17：总线 I2C、功率 820 mW、掩码 0xC1D0、接口 DMA、电压 2.7 V、校验 0x1B5A。 配置 hkpd17：偏移 0x7EB5，总线 PWM，接口 SPI，掩码 0x0567；命令 python3 -m token.budget --input 12000 --output 150。
+口径 hkpd17：时钟 52 MHz，超时 499 ms，接口 GPIO，样本 88 份，偏移 0xCE7F。复核 hkpd17：总线 I2C、功率 820 mW、掩码 0xC1D0、接口 DMA、电压 2.7 V、校验 0x1B5A。配置 hkpd17：偏移 0x7EB5，总线 PWM，接口 SPI，掩码 0x0567；命令 python3 -m token.budget --input 12000 --output 150。
 
-对照 hkpd17：功率 542 mW，偏移 0xA7BA，步长 12 KB，样本 41 条，接口 ADC。 样例 hkpd17：偏移 0x7EB5，总线 DMA，超时 232 ms，样本 58 份。 归档 hkpd17：时钟 59 MHz，偏移 0xA7BA，频率 495 kHz，校验 0x7EF7。
+对照 hkpd17：功率 542 mW，偏移 0xA7BA，步长 12 KB，样本 41 条，接口 ADC。样例 hkpd17：偏移 0x7EB5，总线 DMA，超时 232 ms，样本 58 份。归档 hkpd17：时钟 59 MHz，偏移 0xA7BA，频率 495 kHz，校验 0x7EF7。
 
-跟踪 hkpd17：频率 268 kHz；接口 I2C；超时 441 ms；时钟 56 MHz；掩码 0xCAF8；样本 26 条。 样例 hkpd17：阈值 74 %；校验 0xF9CF；电压 2.6 V；偏移 0x37C3；功率 157 mW；电流 615 mA。 口径 hkpd17：步长 32 KB；功率 695 mW；样本 78 份；阈值 94 %。 归档 hkpd17：阈值 77 %、掩码 0x9DA8、超时 138 ms、偏移 0x37C3、功率 79 mW、电流 460 mA。 复核 hkpd17：电流 812 mA；频率 688 kHz；校验 0x51F5；温度 29 °C；掩码 0xCAF8。
+跟踪 hkpd17：频率 268 kHz；接口 I2C；超时 441 ms；时钟 56 MHz；掩码 0xCAF8；样本 26 条。样例 hkpd17：阈值 74 %；校验 0xF9CF；电压 2.6 V；偏移 0x37C3；功率 157 mW；电流 615 mA。口径 hkpd17：步长 32 KB；功率 695 mW；样本 78 份；阈值 94 %。归档 hkpd17：阈值 77 %、掩码 0x9DA8、超时 138 ms、偏移 0x37C3、功率 79 mW、电流 460 mA。复核 hkpd17：电流 812 mA；频率 688 kHz；校验 0x51F5；温度 29 °C；掩码 0xCAF8。
 
 ## 关联阅读（xffrbk）
 
-- R06 基础页：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
-- 同模块 R06 关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
+- 基础页：[r06-002-log-compression-budget.md](r06-002-log-compression-budget.md)
+- 同模块关联页（D12-new-003）：[r06-003-prompt-cache.md](r06-003-prompt-cache.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xffrbk）
 
-对照 hkpd17：阈值 62 %；功率 178 mW；总线 I2C；接口 PWM；时钟 54 MHz；校验 0x1B5A。 跟踪 hkpd17：重试 7 次；校验 0xF9CF；时钟 172 MHz；接口 DMA。 跟踪 hkpd17：校验 0x8471、电压 2.6 V、功率 212 mW、温度 58 °C。 验收 hkpd17：电压 3.3 V，超时 48 ms，样本 31 条，偏移 0x37C3，电流 77 mA，阈值 62 %。 提醒 hkpd17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「长日志压缩预算」记录不符以官方最新页面为准。 核对 hkpd17：记录 D12-deepen-002 的主题为「长日志压缩预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
+对照 hkpd17：阈值 62 %；功率 178 mW；总线 I2C；接口 PWM；时钟 54 MHz；校验 0x1B5A。跟踪 hkpd17：重试 7 次；校验 0xF9CF；时钟 172 MHz；接口 DMA。跟踪 hkpd17：校验 0x8471、电压 2.6 V、功率 212 mW、温度 58 °C。验收 hkpd17：电压 3.3 V，超时 48 ms，样本 31 条，偏移 0x37C3，电流 77 mA，阈值 62 %。提醒 hkpd17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「长日志压缩预算」记录不符以官方最新页面为准。核对 hkpd17：记录 D12-deepen-002 的主题为「长日志压缩预算」，命令 python3 -m token.budget --input 12000 --output 1500 的退出码与原始输出需一并归档。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - DeepSeek API Pricing：[https://api-docs.deepseek.com/quick_start/pricing](https://api-docs.deepseek.com/quick_start/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter Pricing：[https://openrouter.ai/pricing](https://openrouter.ai/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额：测试任务 token 计量—— 失败案例、复现验证与清单](./r06-deepen-001-token-metering-tests.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额：提示缓存复用—— 失败案例、复现验证与清单](./r06-deepen-003-prompt-cache.md)

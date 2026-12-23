@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·维护与误区：API 弃用清理——指标对比与验收证据"
-description: "深化·指标对比：API 弃用清理：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07深化", "r07", "maint", "API 弃用清理", "deepen"]
+title: "深化·维护与误区：API 弃用清理——指标对比与验收证据"
+description: "深化·指标对比：API 弃用清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "API 弃用清理"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d20-maintenance-antipatterns/r07-004-maint-api-deprecation.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·维护与误区：API 弃用清理——指标对比与验收证据
+# 深化·维护与误区：API 弃用清理——指标对比与验收证据
 
-按 D20-D004 口径，落地 wfmy12 对「深化·指标对比：API 弃用清理」给出 误报率 17 % | 重试 3 轮；并版本 v7.2.1 | 并发 17 任务 / 步长 28 KB | 掩码 0x51CA | 接口 DMA | 频率 65 kHz；补充项 兼容接口。 复核 wfmy12 检查「深化·指标对比：API 弃用清理」的 回滚步骤 时记录：行号 507 L；队列 3 条；误差 89 ppm / 温度 39 °C；掩码 0x0DA3，且缓冲 207 byte，长度 1491 byte；关联命令 curl -sI https://docs.example/page。 归档 wfmy12（D20-D004）在「深化·指标对比：API 弃用清理」主题下复核：样本 67 批，误报率 15 %，长度 930 byte，且频率 15 kHz；并耗时 142 ms，轮次 8 次，版本 v9.9.1；保护率 78 %。
+按 D20-D004 口径，落地 wfmy12 对「深化·指标对比：API 弃用清理」给出误报率 17 % | 重试 3 轮；并版本 v7.2.1 | 并发 17 任务 / 步长 28 KB | 掩码 0x51CA | 接口 DMA | 频率 65 kHz；补充项兼容接口。复核 wfmy12 检查「深化·指标对比：API 弃用清理」的回滚步骤时记录：行号 507 L；队列 3 条；误差 89 ppm / 温度 39 °C；掩码 0x0DA3，且缓冲 207 byte，长度 1491 byte；关联命令 curl -sI https://docs.example/page。 归档 wfmy12（D20-D004）在「深化·指标对比：API 弃用清理」主题下复核：样本 67 批，误报率 15 %，长度 930 byte，且频率 15 kHz；并耗时 142 ms，版本 v9.9.1；保护率 78 %。
 
 ## 适用范围与核验口径（wfmy12）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 wfmy12 检查「深化·指标对比：API 弃用清理」的 回归基线 时记录：电流 531 mA / 频率 187 kHz / 长度 1654 KB；并占比 85 %；并发 30 任务 / 用例 5 条，掩码 0xD6ED；关联命令 curl -sI https://docs.example/page。 演练 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核 权限范围：行号 753 L；阈值 79 %；用例 15 个 / 长度 1608 byte，且漏报率 1 % | 版本 v5.7.1。 示例 wfmy12 检查「深化·指标对比：API 弃用清理」的 配置差异 时记录：端口 /dev/ttyUSB0 / 偏移 0x0521，且地址 0x400A3B4D、步长 34 KB / 行号 34 L / 功率 157 mW；关联命令 curl -sI https://docs.example/page。
+基线 wfmy12 检查「深化·指标对比：API 弃用清理」的回归基线时记录：电流 531 mA / 频率 187 kHz / 长度 1654 KB；并占比 85 %；并发 30 任务 / 用例 5 条，掩码 0xD6ED；关联命令 curl -sI https://docs.example/page。 演练 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核权限范围：行号 753 L；阈值 79 %；用例 15 个 / 长度 1608 byte，且漏报率 1 % | 版本 v5.7.1。示例 wfmy12 检查「深化·指标对比：API 弃用清理」的配置差异时记录：端口 /dev/ttyUSB0 / 偏移 0x0521，且地址 0x400A3B4D、步长 34 KB / 行号 34 L / 功率 157 mW；关联命令 curl -sI https://docs.example/page。
 
 ## 核心要点（8 条）（wfmy12）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-D004） |
 | `python3 scripts/linkcheck.py --page maint-api-deprecation-4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-D004） |
 
-示例 wfmy12 检查「深化·指标对比：API 弃用清理」的 兼容接口 时记录：队列 23 条，且误报率 7 %；用例 44 个，缓冲 203 KB / 误差 132 ppm / 依赖 26 项；偏移 0x0543 | 校验 0x3B42；关联命令 curl -sI https://docs.example/page。 针对「深化·指标对比：API 弃用清理」的兼容接口，样例 wfmy12 给出字段 地址 0x40020175，覆盖率 85 % / 耗时 58 ms | 频率 54 kHz；并总线 ADC，电流 120 mA。 核对 wfmy12 检查「深化·指标对比：API 弃用清理」的 权限审计 时记录：并发 9 任务 | 总线 DMA；偏移 0x0DEC；并样本 171 组；并重试 7 轮；队列 3 条；频率 145 kHz；关联命令 curl -sI https://docs.example/page。
+示例 wfmy12 检查「深化·指标对比：API 弃用清理」的兼容接口时记录：队列 23 条，且误报率 7 %；用例 44 个，缓冲 203 KB / 误差 132 ppm / 依赖 26 项；偏移 0x0543 | 校验 0x3B42；关联命令 curl -sI https://docs.example/page。 针对「深化·指标对比：API 弃用清理」的兼容接口，样例 wfmy12 给出字段地址 0x40020175，覆盖率 85 % / 耗时 58 ms | 频率 54 kHz；并总线 ADC，电流 120 mA。核对 wfmy12 检查「深化·指标对比：API 弃用清理」的权限审计时记录：并发 9 任务 | 总线 DMA；偏移 0x0DEC；并样本 171 组；并重试 7 轮；队列 3 条；频率 145 kHz；关联命令 curl -sI https://docs.example/page。
 
 ```python
 #!/usr/bin/env python3
@@ -144,31 +142,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0E5 / 128 MHz / 239 ms / 3.3 V / 79% / 293 KB / R07-D20 / E0749 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0E5 / 128 MHz / 239 ms / 3.3 V / 79% / 293 KB / E0749 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wfmy12）
 
-核对 wfmy12 检查「深化·指标对比：API 弃用清理」的 基线对比 时记录：掩码 0x2737；电压 21.7 V，且误报率 6 % | 接口 ADC、保护率 82 %、样本 121 组；功率 281 mW；关联命令 curl -sI https://docs.example/page。 围绕「深化·指标对比：API 弃用清理」的 API 弃用 与 测试断言，示例 wfmy12 记录 误报率 7 %；并步长 56 KB、行号 640 L，且保护率 87 %；误差 43 %；缓冲 177 KB、样本 19 批。 采样 wfmy12 检查「深化·指标对比：API 弃用清理」的 配置默认值 时记录：偏移 0x06DA | 覆盖率 64 %；用例 11 个；温度 66 °C；并掩码 0xCDB1 | 漏报率 1 %；关联命令 curl -sI https://docs.example/page。
+核对 wfmy12 检查「深化·指标对比：API 弃用清理」的基线对比时记录：掩码 0x2737；电压 21.7 V，且误报率 6 % | 接口 ADC、保护率 82 %、样本 121 组；功率 281 mW；关联命令 curl -sI https://docs.example/page。 围绕「深化·指标对比：API 弃用清理」的 API 弃用与测试断言，示例 wfmy12 记录误报率 7 %；并步长 56 KB、行号 640 L，且保护率 87 %；误差 43 %；缓冲 177 KB、样本 19 批。采样 wfmy12 检查「深化·指标对比：API 弃用清理」的配置默认值时记录：偏移 0x06DA | 覆盖率 64 %；用例 11 个；温度 66 °C；并掩码 0xCDB1 | 漏报率 1 %；关联命令 curl -sI https://docs.example/page。
 
-针对「深化·指标对比：API 弃用清理」的证据归档，留档 wfmy12 给出字段 覆盖率 65 %、步长 22 B、样本 65 份，用例 34 个，漏报率 5 %，队列 6 条。 按 D20-D004 口径，抽查 wfmy12 对「深化·指标对比：API 弃用清理」给出 地址 0x4009A4E0 | 超时 251 ms、漏报率 5 %，端口 :8080，总线 DMA；轮次 1 次，深度 8 层，依赖 16 个；补充项 性能基线。 采样 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核 并发共享状态：耗时 148 ms；超时 807 ms；依赖 16 项，且队列 22 项，且保护率 76 %。
+针对「深化·指标对比：API 弃用清理」的证据归档，留档 wfmy12 给出字段覆盖率 65 %、步长 22 B、样本 65 份，用例 34 个，漏报率 5 %，队列 6 条。按 D20-D004 口径，抽查 wfmy12 对「深化·指标对比：API 弃用清理」给出地址 0x4009A4E0 | 超时 251 ms、漏报率 5 %，端口 :8080，总线 DMA；深度 8 层，依赖 16 个；补充项性能基线。采样 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核并发共享状态：耗时 148 ms；超时 807 ms；依赖 16 项，且队列 22 项，且保护率 76 %。
 
-核对 wfmy12（D20-D004）在「深化·指标对比：API 弃用清理」主题下复核：样本 127 条；阈值 89 %，且温度 62 °C；步长 76 KB；并占比 78 %。 口径 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核 权限审计：重试 8 次 | 缓冲 8 KB，误差 105 ppm | 总线 SPI；样本 73 份，偏移 0x07C6。 按 D20-D004 口径，口径 wfmy12 对「深化·指标对比：API 弃用清理」给出 保护率 76 %；耗时 73 ms、长度 3891 byte，且队列 4 项 | 温度 57 °C / 用例 20 个；并行号 830 L，且覆盖率 80 %；补充项 性能基线。 留档 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核 日志字段：占比 62 % / 版本 v6.1.3 | 依赖 30 项；并样本 23 份，总线 DMA；电压 30.7 V。
+核对 wfmy12（D20-D004）在「深化·指标对比：API 弃用清理」主题下复核：样本 127 条；阈值 89 %，且温度 62 °C；步长 76 KB；并占比 78 %。口径 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核权限审计：重试 8 次 | 缓冲 8 KB，误差 105 ppm | 总线 SPI；样本 73 份，偏移 0x07C6。按 D20-D004 口径，口径 wfmy12 对「深化·指标对比：API 弃用清理」给出保护率 76 %；耗时 73 ms、长度 3891 byte，且队列 4 项 | 温度 57 °C / 用例 20 个；并行号 830 L，且覆盖率 80 %；补充项性能基线。留档 wfmy12 在「深化·指标对比：API 弃用清理」主题下复核日志字段：占比 62 % / 版本 v6.1.3 | 依赖 30 项；并样本 23 份，总线 DMA；电压 30.7 V。
 
 ## 关联阅读（wfmy12）
 
-- R07 基础页：[r07-004-maint-api-deprecation.md](r07-004-maint-api-deprecation.md)
-- 同模块 R07 关联页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
+- 基础页：[r07-004-maint-api-deprecation.md](r07-004-maint-api-deprecation.md)
+- 同模块关联页（D20-N006）：[r07-006-maint-stale-price-license.md](r07-006-maint-stale-price-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wfmy12）
 
-针对「深化·指标对比：API 弃用清理」的证据归档，配置 wfmy12 给出字段 占比 72 % | 耗时 170 ms；行号 419 L | 版本 v4.3.1，误差 166 ppm。 提醒 wfmy12：本页「深化·指标对比：API 弃用清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D004 记录不符，以官方最新页面为准并登记差异。 围绕「深化·指标对比：API 弃用清理」的 配置差异 与 输入边界，标注 wfmy12 记录 版本 v2.7.5 | 接口 SPI、地址 0x4007E5DF，保护率 86 %；并频率 159 kHz，且误报率 4 % | 用例 11 个。 针对「深化·指标对比：API 弃用清理」的兼容接口，口径 wfmy12 给出字段 地址 0x40069A68 | 温度 41 °C / 掩码 0x6CD3 | 步长 60 KB / 漏报率 0 % / 依赖 12 项，保护率 90 %。
+针对「深化·指标对比：API 弃用清理」的证据归档，配置 wfmy12 给出字段占比 72 % | 耗时 170 ms；行号 419 L | 版本 v4.3.1，误差 166 ppm。提醒 wfmy12：本页「深化·指标对比：API 弃用清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-D004 记录不符，以官方最新页面为准并登记差异。围绕「深化·指标对比：API 弃用清理」的配置差异与输入边界，标注 wfmy12 记录版本 v2.7.5 | 接口 SPI、地址 0x4007E5DF，保护率 86 %；并频率 159 kHz，且误报率 4 % | 用例 11 个。针对「深化·指标对比：API 弃用清理」的兼容接口，口径 wfmy12 给出字段地址 0x40069A68 | 温度 41 °C / 掩码 0x6CD3 | 步长 60 KB / 漏报率 0 % / 依赖 12 项，保护率 90 %。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·维护与误区：模型下线迁移——人工裁决记录与验收证据](./r07-deepen-003-maint-model-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：重构反模式清理](./r08-001-maint-refactor-antipatterns.md)

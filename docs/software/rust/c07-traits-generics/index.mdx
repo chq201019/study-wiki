@@ -1,52 +1,95 @@
 ---
 title: "C07 Trait 与泛型 · 章节索引"
-description: "C07 Trait 与泛型 章节索引：用 trait 抽象行为、用泛型约束复用逻辑，理解单态化、trait object、关联类型与孤儿规则"
-tags:
-  - "round/r01"
-  - "branch/b"
-  - "rust"
-  - "rust-tutorial"
-  - "c07-traits-generics"
-category: "Rust 教程"
-round: "R01"
-updated: "2026-12-16"
-edition: "2024"
-toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
+description: "C07 Trait 与泛型章节索引：用 trait 抽象行为、用泛型约束复用逻辑，理解单态化、trait object、关联类型与孤儿规则"
+sidebar_label: "章节索引"
+sidebar_position: 1
 ---
 
 # C07 Trait 与泛型
 
-> 本章共 **25 节**。用 trait 抽象行为、用泛型约束复用逻辑，理解单态化、trait object、关联类型与孤儿规则。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-16）。
+> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
 
-返回 [Rust 教程总入口](../index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
 
-## 本章节目
+## 主线正文（40 节）
 
-1. [C07 Trait 与泛型 实验 01：trait 定义与实现](./r01-lab-01.md) — `r01-lab-01`
-2. [C07 Trait 与泛型 实验 02：默认方法](./r01-lab-02.md) — `r01-lab-02`
-3. [C07 Trait 与泛型 实验 03：trait 约束泛型](./r01-lab-03.md) — `r01-lab-03`
-4. [C07 Trait 与泛型 实验 04：多约束 where 子句](./r01-lab-04.md) — `r01-lab-04`
-5. [C07 Trait 与泛型 实验 05：关联类型](./r01-lab-05.md) — `r01-lab-05`
-6. [C07 Trait 与泛型 实验 06：trait 对象 dyn](./r01-lab-06.md) — `r01-lab-06`
-7. [C07 Trait 与泛型 实验 07：静态分发与动态分发](./r01-lab-07.md) — `r01-lab-07`
-8. [C07 Trait 与泛型 实验 08：blanket impl](./r01-lab-08.md) — `r01-lab-08`
-9. [C07 Trait 与泛型 实验 09：泛型结构体](./r01-lab-09.md) — `r01-lab-09`
-10. [C07 Trait 与泛型 实验 10：泛型枚举与 Result](./r01-lab-10.md) — `r01-lab-10`
-11. [C07 Trait 与泛型 实验 11：常量泛型数组](./r01-lab-11.md) — `r01-lab-11`
-12. [C07 Trait 与泛型 实验 12：trait 继承 supertrait](./r01-lab-12.md) — `r01-lab-12`
-13. [C07 Trait 与泛型 错误案例 01：E0277 trait bound not satisfied](./r01-err-01.md) — `r01-err-01`
-14. [C07 Trait 与泛型 错误案例 02：E0119 conflicting implementations](./r01-err-02.md) — `r01-err-02`
-15. [C07 Trait 与泛型 错误案例 03：E0038 trait cannot be made object](./r01-err-03.md) — `r01-err-03`
-16. [C07 Trait 与泛型 错误案例 04：E0046 missing trait items](./r01-err-04.md) — `r01-err-04`
-17. [C07 Trait 与泛型 错误案例 05：E0207 unconstrained type parameter](./r01-err-05.md) — `r01-err-05`
-18. [C07 Trait 与泛型 错误案例 06：E0223 ambiguous associated type](./r01-err-06.md) — `r01-err-06`
-19. [C07 Trait 与泛型 API 与工具链 01：std::fmt 系列 trait](./r01-api-01.md) — `r01-api-01`
-20. [C07 Trait 与泛型 API 与工具链 02：From/Into 与 TryFrom](./r01-api-02.md) — `r01-api-02`
-21. [C07 Trait 与泛型 API 与工具链 03：自定义 Iterator 实现](./r01-api-03.md) — `r01-api-03`
-22. [C07 Trait 与泛型 API 与工具链 04：impl Trait 与 Box dyn Trait](./r01-api-04.md) — `r01-api-04`
-23. [C07 Trait 与泛型 习题讲解 01：概念：单态化与 dyn 成本](./r01-ex-01.md) — `r01-ex-01`
-24. [C07 Trait 与泛型 习题讲解 02：找错：缺少 trait bound](./r01-ex-02.md) — `r01-ex-02`
-25. [C07 Trait 与泛型 习题讲解 03：编程题：Shape trait 面积计算](./r01-ex-03.md) — `r01-ex-03`
+1. [s01 · C07 Trait 与泛型 trait 定义与为自定义类型实现基础方法](./r04-s01-trait-definition-impl-basics.md)
+2. [s02 · C07 Trait 与泛型默认方法定义与实现类型覆盖策略](./r04-s02-default-method-override.md)
+3. [s03 · C07 Trait 与泛型 trait 关联函数与构造器约定](./r04-s03-associated-function-constructor.md)
+4. [s04 · C07 Trait 与泛型关联类型声明与 impl 中的具体类型绑定](./r04-s04-associated-type-basics.md)
+5. [s05 · C07 Trait 与泛型泛型函数单 trait 约束写法](./r04-s05-generic-function-bound.md)
+6. [s06 · C07 Trait 与泛型泛型结构体字段与 impl 约束](./r04-s06-generic-struct-bound.md)
+7. [s07 · C07 Trait 与泛型 where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md)
+8. [s08 · C07 Trait 与泛型多重 trait 约束与能力组合](./r04-s08-multiple-trait-bounds.md)
+9. [s09 · C07 Trait 与泛型 supertrait 继承与父 trait 方法调用](./r04-s09-supertrait-requirements.md)
+10. [s10 · C07 Trait 与泛型静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md)
+11. [s11 · C07 Trait 与泛型 trait object 与 dyn Trait 引用语义](./r04-s11-dyn-trait-basics.md)
+12. [s12 · C07 Trait 与泛型 Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md)
+13. [s13 · C07 Trait 与泛型对象安全三条核心规则核对](./r04-s13-object-safety-rules.md)
+14. [s14 · C07 Trait 与泛型静态分发与动态分发性能取舍](./r04-s14-static-vs-dynamic-dispatch.md)
+15. [s15 · C07 Trait 与泛型 blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md)
+16. [s16 · C07 Trait 与泛型孤儿规则与 newtype 本地包装实现](./r04-s16-orphan-rule-newtype.md)
+17. [s17 · C07 Trait 与泛型关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md)
+18. [s18 · C07 Trait 与泛型常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md)
+19. [s19 · C07 Trait 与泛型常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md)
+20. [s20 · C07 Trait 与泛型常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md)
+21. [s21 · C07 Trait 与泛型高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md)
+22. [s22 · C07 Trait 与泛型 impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md)
+23. [s23 · C07 Trait 与泛型 GAT 关联类型泛型预览与实践](./r04-s23-gat-associated-type-preview.md)
+24. [s24 · C07 Trait 与泛型运算符重载 Add 与 Mul 实现](./r04-s24-operator-overloading-add-mul.md)
+25. [s25 · C07 Trait 与泛型 From 与 Into 转换 trait 设计](./r04-s25-conversion-from-into.md)
+26. [s26 · C07 Trait 与泛型 TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md)
+27. [s27 · C07 Trait 与泛型为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md)
+28. [s28 · C07 Trait 与泛型插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md)
+29. [s29 · C07 Trait 与泛型插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md)
+30. [s30 · 多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md)
+31. [s31 · C07 Trait 与泛型 trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md)
+32. [s32 · C07 Trait 与泛型 trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md)
+33. [s33 · E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md)
+34. [s34 · E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md)
+35. [s35 · C07 Trait 与泛型章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md)
+36. [s36 · C07 Trait 与泛型章末项目「插件式存储抽象」内存与文件后端实现](./r04-s36-project-plugin-backends.md)
+37. [s37 · C07 Trait 与泛型章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md)
+38. [s38 · C07 Trait 与泛型章末项目「插件式存储抽象」错误枚举与重试](./r04-s38-project-plugin-error-model.md)
+39. [s39 · C07 Trait 与泛型章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md)
+40. [s40 · C07 Trait 与泛型章末项目「插件式存储抽象」复盘与迁移验收](./r04-s40-project-plugin-review.md)
+
+## 实验（12 节）
+
+1. [实验 01 · C07 Trait 与泛型 trait 对象生命周期默认规则观察](./r03-lab-01.md)
+2. [实验 02 · C07 Trait 与泛型泛型 I2C 总线驱动抽象接口设计](./r03-lab-02.md)
+3. [实验 03 · C07 Trait 与泛型关联类型定义总线事务地址宽度](./r03-lab-03.md)
+4. [实验 04 · C07 Trait 与泛型对象安全约束与 Self 返回限制](./r03-lab-04.md)
+5. [实验 05 · C07 Trait 与泛型单态化后代码体积与调用开销](./r03-lab-05.md)
+6. [实验 06 · C07 Trait 与泛型 where 子句拆分多总线约束](./r03-lab-06.md)
+7. [实验 07 · C07 Trait 与泛型默认方法实现通用重试封装](./r03-lab-07.md)
+8. [实验 08 · C07 Trait 与泛型 impl Trait 参数与返回类型边界](./r03-lab-08.md)
+9. [实验 09 · C07 Trait 与泛型 supertrait 组合总线读写能力](./r03-lab-09.md)
+10. [实验 10 · C07 Trait 与泛型泛型 SPI 设备片选管理抽象](./r03-lab-10.md)
+11. [实验 11 · C07 Trait 与泛型外部类型实现本地扩展 trait](./r03-lab-11.md)
+12. [实验 12 · C07 Trait 与泛型泛型 UART 帧解析器 trait 约束](./r03-lab-12.md)
+
+## 错误案例（6 节）
+
+1. [错误案例 01 · C07 Trait 与泛型 E0038 dyn 兼容性被泛型方法破坏](./r03-err-01.md)
+2. [错误案例 02 · C07 Trait 与泛型 E0277 I2C 错误类型缺少 From 转换](./r03-err-02.md)
+3. [错误案例 03 · C07 Trait 与泛型 E0207 关联类型未被 impl 约束](./r03-err-03.md)
+4. [错误案例 04 · C07 Trait 与泛型 E0119 本地与外置 trait 实现冲突](./r03-err-04.md)
+5. [错误案例 05 · C07 Trait 与泛型 E0046 trait 实现遗漏必需方法](./r03-err-05.md)
+6. [错误案例 06 · C07 Trait 与泛型 E0597 trait 对象引用的生命周期不足](./r03-err-06.md)
+
+## API 与工具链（4 节）
+
+1. [API 与工具链 01 · C07 Trait 与泛型 embedded-hal I2c trait 方法签名对照](./r03-api-01.md)
+2. [API 与工具链 02 · C07 Trait 与泛型 embedded-hal SpiDevice 事务模型](./r03-api-02.md)
+3. [API 与工具链 03 · C07 Trait 与泛型 PhantomData 在泛型总线句柄中的角色](./r03-api-03.md)
+4. [API 与工具链 04 · C07 Trait 与泛型泛型关联类型与迭代器 trait 组合](./r03-api-04.md)
+
+## 习题讲解（3 节）
+
+1. [习题讲解 01 · 单态化与动态分发取舍](./r03-ex-01.md)
+2. [习题讲解 02 · 对象安全被破坏的 trait](./r03-ex-02.md)
+3. [习题讲解 03 · 统一 I2C SPI UART 驱动门面](./r03-ex-03.md)
 
 ## 本章要点
 
@@ -66,227 +109,6 @@ toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
 - 为外部类型实现外部 trait 违反孤儿规则，可以通过 newtype 包装类型在本地实现。
 - 多个 impl 出现重叠导致 E0119 冲突，通常需要重新设计 trait 层次或使用标记 trait 区分。
 
-[//]: # (R02_CHAPTER_START)
-## R02 新增节目（第 2 层 R02）
+---
 
-> 保留 R01 原有内容与链接；本目录 R02 新建 **25** 节（GPIO / 中断 / 定时器与所有权、借用主线），R01 25 节 + R02 25 节 = 累计 **50** 节正文（本索引页不计入）。
-
-### R02 新增列表（25 节）
-
-1. [C07 Trait 与泛型 r02-lab-01：定义 OutputPin 风格的 GPIO trait](./r02-lab-01.md) — `r02-lab-01`
-2. [C07 Trait 与泛型 r02-lab-02：为两种模拟引脚实现同一 trait](./r02-lab-02.md) — `r02-lab-02`
-3. [C07 Trait 与泛型 r02-lab-03：泛型函数约束与单态化观察](./r02-lab-03.md) — `r02-lab-03`
-4. [C07 Trait 与泛型 r02-lab-04：trait object 动态分发设备表](./r02-lab-04.md) — `r02-lab-04`
-5. [C07 Trait 与泛型 r02-lab-05：关联类型定义定时器计数类型](./r02-lab-05.md) — `r02-lab-05`
-6. [C07 Trait 与泛型 r02-lab-06：默认方法提供通用重试包装](./r02-lab-06.md) — `r02-lab-06`
-7. [C07 Trait 与泛型 r02-lab-07：where 子句组合多个约束](./r02-lab-07.md) — `r02-lab-07`
-8. [C07 Trait 与泛型 r02-lab-08：impl Trait 参数与返回值对比](./r02-lab-08.md) — `r02-lab-08`
-9. [C07 Trait 与泛型 r02-lab-09：孤儿规则与本地 trait 实现](./r02-lab-09.md) — `r02-lab-09`
-10. [C07 Trait 与泛型 r02-lab-10：trait 继承与 supertrait 约束](./r02-lab-10.md) — `r02-lab-10`
-11. [C07 Trait 与泛型 r02-lab-11：静态分发与动态分发性能对比](./r02-lab-11.md) — `r02-lab-11`
-12. [C07 Trait 与泛型 r02-lab-12：mock 外设 trait 注入主机测试](./r02-lab-12.md) — `r02-lab-12`
-13. [C07 Trait 与泛型 r02-err-01：E0277 trait bound 不满足](./r02-err-01.md) — `r02-err-01`
-14. [C07 Trait 与泛型 r02-err-02：E0046 实现 trait 缺少必需项](./r02-err-02.md) — `r02-err-02`
-15. [C07 Trait 与泛型 r02-err-03：E0119 冲突的 trait 实现](./r02-err-03.md) — `r02-err-03`
-16. [C07 Trait 与泛型 r02-err-04：E0038 trait 无法做成对象](./r02-err-04.md) — `r02-err-04`
-17. [C07 Trait 与泛型 r02-err-05：E0207 泛型参数未被约束使用](./r02-err-05.md) — `r02-err-05`
-18. [C07 Trait 与泛型 r02-err-06：E0308 泛型返回类型不匹配](./r02-err-06.md) — `r02-err-06`
-19. [C07 Trait 与泛型 r02-api-01：embedded_hal::digital::OutputPin 契约](./r02-api-01.md) — `r02-api-01`
-20. [C07 Trait 与泛型 r02-api-02：embedded_hal::timer::CountDown 使用](./r02-api-02.md) — `r02-api-02`
-21. [C07 Trait 与泛型 r02-api-03：std::marker::PhantomData 标记类型](./r02-api-03.md) — `r02-api-03`
-22. [C07 Trait 与泛型 r02-api-04：std::convert::From 与 Into 约束](./r02-api-04.md) — `r02-api-04`
-23. [C07 Trait 与泛型 r02-ex-01：概念题：静态分发与动态分发选择](./r02-ex-01.md) — `r02-ex-01`
-24. [C07 Trait 与泛型 r02-ex-02：找错题：对象安全与泛型方法](./r02-ex-02.md) — `r02-ex-02`
-25. [C07 Trait 与泛型 r02-ex-03：编程题：泛型定时器抽象层](./r02-ex-03.md) — `r02-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 本轮新建 `r02-*` 页面 |
-| 合计 | 50 | 不含本索引页与目录页 |
-
-[//]: # (R02_CHAPTER_END)
-
-[//]: # (R03_CHAPTER_START)
-## R03 新增节目（第 2 层 R03）
-
-> 保留 R01/R02 原有内容与链接；本目录 R03 新建 **25** 节（总线驱动与工程化新角度），R01 25 节 + R02 25 节 + R03 25 节 = 累计 **75** 节正文（本索引页不计入）。
-
-### R03 新增列表（25 节）
-
-1. [C07 Trait 与泛型 r03-lab-01：trait 对象生命周期默认规则观察](./r03-lab-01.md) — `r03-lab-01`
-2. [C07 Trait 与泛型 r03-lab-02：泛型 I2C 总线驱动抽象接口设计](./r03-lab-02.md) — `r03-lab-02`
-3. [C07 Trait 与泛型 r03-lab-03：关联类型定义总线事务地址宽度](./r03-lab-03.md) — `r03-lab-03`
-4. [C07 Trait 与泛型 r03-lab-04：对象安全约束与 Self 返回限制](./r03-lab-04.md) — `r03-lab-04`
-5. [C07 Trait 与泛型 r03-lab-05：单态化后代码体积与调用开销](./r03-lab-05.md) — `r03-lab-05`
-6. [C07 Trait 与泛型 r03-lab-06：where 子句拆分多总线约束](./r03-lab-06.md) — `r03-lab-06`
-7. [C07 Trait 与泛型 r03-lab-07：默认方法实现通用重试封装](./r03-lab-07.md) — `r03-lab-07`
-8. [C07 Trait 与泛型 r03-lab-08：impl Trait 参数与返回类型边界](./r03-lab-08.md) — `r03-lab-08`
-9. [C07 Trait 与泛型 r03-lab-09：supertrait 组合总线读写能力](./r03-lab-09.md) — `r03-lab-09`
-10. [C07 Trait 与泛型 r03-lab-10：泛型 SPI 设备片选管理抽象](./r03-lab-10.md) — `r03-lab-10`
-11. [C07 Trait 与泛型 r03-lab-11：外部类型实现本地扩展 trait](./r03-lab-11.md) — `r03-lab-11`
-12. [C07 Trait 与泛型 r03-lab-12：泛型 UART 帧解析器 trait 约束](./r03-lab-12.md) — `r03-lab-12`
-13. [C07 Trait 与泛型 r03-err-01：E0038 dyn 兼容性被泛型方法破坏](./r03-err-01.md) — `r03-err-01`
-14. [C07 Trait 与泛型 r03-err-02：E0277 I2C 错误类型缺少 From 转换](./r03-err-02.md) — `r03-err-02`
-15. [C07 Trait 与泛型 r03-err-03：E0207 关联类型未被 impl 约束](./r03-err-03.md) — `r03-err-03`
-16. [C07 Trait 与泛型 r03-err-04：E0119 本地与外置 trait 实现冲突](./r03-err-04.md) — `r03-err-04`
-17. [C07 Trait 与泛型 r03-err-05：E0046 trait 实现遗漏必需方法](./r03-err-05.md) — `r03-err-05`
-18. [C07 Trait 与泛型 r03-err-06：E0597 trait 对象引用的生命周期不足](./r03-err-06.md) — `r03-err-06`
-19. [C07 Trait 与泛型 r03-api-01：embedded-hal I2c trait 方法签名对照](./r03-api-01.md) — `r03-api-01`
-20. [C07 Trait 与泛型 r03-api-02：embedded-hal SpiDevice 事务模型](./r03-api-02.md) — `r03-api-02`
-21. [C07 Trait 与泛型 r03-api-03：PhantomData 在泛型总线句柄中的角色](./r03-api-03.md) — `r03-api-03`
-22. [C07 Trait 与泛型 r03-api-04：泛型关联类型与迭代器 trait 组合](./r03-api-04.md) — `r03-api-04`
-23. [C07 Trait 与泛型 r03-ex-01：概念题：单态化与动态分发取舍](./r03-ex-01.md) — `r03-ex-01`
-24. [C07 Trait 与泛型 r03-ex-02：找错题：对象安全被破坏的 trait](./r03-ex-02.md) — `r03-ex-02`
-25. [C07 Trait 与泛型 r03-ex-03：编程题：统一 I2C SPI UART 驱动门面](./r03-ex-03.md) — `r03-ex-03`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 本轮新建 `r03-*` 页面 |
-| 合计 | 75 | 不含本索引页与目录页 |
-
-[//]: # (R03_CHAPTER_END)
-
-[//]: # (R04_CHAPTER_START)
-## R04 新增节目（第 2 层 R04）
-
-> 保留 R01/R02/R03 原有内容与链接；本目录 R04 新建 **40** 节（Trait 与泛型整章 40 节），R01 25 节 + R02 25 节 + R03 25 节 + R04 40 节 = 累计 **115** 节正文（本索引页不计入）。
-
-### R04 新增列表（40 节）
-
-1. [C07 Trait 与泛型 r04-s01：trait 定义与为自定义类型实现基础方法](./r04-s01-trait-definition-impl-basics.md) — `r04-s01`
-2. [C07 Trait 与泛型 r04-s02：默认方法定义与实现类型覆盖策略](./r04-s02-default-method-override.md) — `r04-s02`
-3. [C07 Trait 与泛型 r04-s03：trait 关联函数与构造器约定](./r04-s03-associated-function-constructor.md) — `r04-s03`
-4. [C07 Trait 与泛型 r04-s04：关联类型声明与 impl 中的具体类型绑定](./r04-s04-associated-type-basics.md) — `r04-s04`
-5. [C07 Trait 与泛型 r04-s05：泛型函数单 trait 约束写法](./r04-s05-generic-function-bound.md) — `r04-s05`
-6. [C07 Trait 与泛型 r04-s06：泛型结构体字段与 impl 约束](./r04-s06-generic-struct-bound.md) — `r04-s06`
-7. [C07 Trait 与泛型 r04-s07：where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md) — `r04-s07`
-8. [C07 Trait 与泛型 r04-s08：多重 trait 约束与能力组合](./r04-s08-multiple-trait-bounds.md) — `r04-s08`
-9. [C07 Trait 与泛型 r04-s09：supertrait 继承与父 trait 方法调用](./r04-s09-supertrait-requirements.md) — `r04-s09`
-10. [C07 Trait 与泛型 r04-s10：静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md) — `r04-s10`
-11. [C07 Trait 与泛型 r04-s11：trait object 与 dyn Trait 引用语义](./r04-s11-dyn-trait-basics.md) — `r04-s11`
-12. [C07 Trait 与泛型 r04-s12：Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md) — `r04-s12`
-13. [C07 Trait 与泛型 r04-s13：对象安全三条核心规则核对](./r04-s13-object-safety-rules.md) — `r04-s13`
-14. [C07 Trait 与泛型 r04-s14：静态分发与动态分发性能取舍](./r04-s14-static-vs-dynamic-dispatch.md) — `r04-s14`
-15. [C07 Trait 与泛型 r04-s15：blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md) — `r04-s15`
-16. [C07 Trait 与泛型 r04-s16：孤儿规则与 newtype 本地包装实现](./r04-s16-orphan-rule-newtype.md) — `r04-s16`
-17. [C07 Trait 与泛型 r04-s17：关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md) — `r04-s17`
-18. [C07 Trait 与泛型 r04-s18：常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md) — `r04-s18`
-19. [C07 Trait 与泛型 r04-s19：常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md) — `r04-s19`
-20. [C07 Trait 与泛型 r04-s20：常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) — `r04-s20`
-21. [C07 Trait 与泛型 r04-s21：高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md) — `r04-s21`
-22. [C07 Trait 与泛型 r04-s22：impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md) — `r04-s22`
-23. [C07 Trait 与泛型 r04-s23：GAT 关联类型泛型预览与实践](./r04-s23-gat-associated-type-preview.md) — `r04-s23`
-24. [C07 Trait 与泛型 r04-s24：运算符重载 Add 与 Mul 实现](./r04-s24-operator-overloading-add-mul.md) — `r04-s24`
-25. [C07 Trait 与泛型 r04-s25：From 与 Into 转换 trait 设计](./r04-s25-conversion-from-into.md) — `r04-s25`
-26. [C07 Trait 与泛型 r04-s26：TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) — `r04-s26`
-27. [C07 Trait 与泛型 r04-s27：为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md) — `r04-s27`
-28. [C07 Trait 与泛型 r04-s28：插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md) — `r04-s28`
-29. [C07 Trait 与泛型 r04-s29：插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md) — `r04-s29`
-30. [C07 Trait 与泛型 r04-s30：调试案例：多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md) — `r04-s30`
-31. [C07 Trait 与泛型 r04-s31：trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md) — `r04-s31`
-32. [C07 Trait 与泛型 r04-s32：trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md) — `r04-s32`
-33. [C07 Trait 与泛型 r04-s33：调试案例：E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md) — `r04-s33`
-34. [C07 Trait 与泛型 r04-s34：调试案例：E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md) — `r04-s34`
-35. [C07 Trait 与泛型 r04-s35：章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md) — `r04-s35`
-36. [C07 Trait 与泛型 r04-s36：章末项目「插件式存储抽象」内存与文件后端实现](./r04-s36-project-plugin-backends.md) — `r04-s36`
-37. [C07 Trait 与泛型 r04-s37：章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md) — `r04-s37`
-38. [C07 Trait 与泛型 r04-s38：章末项目「插件式存储抽象」错误枚举与重试](./r04-s38-project-plugin-error-model.md) — `r04-s38`
-39. [C07 Trait 与泛型 r04-s39：章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md) — `r04-s39`
-40. [C07 Trait 与泛型 r04-s40：章末项目「插件式存储抽象」复盘与迁移验收](./r04-s40-project-plugin-review.md) — `r04-s40`
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 本轮新建 `r04-*` 页面 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R04_CHAPTER_END)
-
-[//]: # (R05_CHAPTER_START)
-## R05 章节入口（第 2 层 R05）
-
-> 本章「C07 Trait 与泛型」在 R05 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节与 R04 的 40 节，累计 **115** 节正文（本索引页不计入）。R05 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C09 智能指针](../c09-smart-pointers/index.mdx) 与 [C10 错误处理](../c10-error-handling/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 本轮未在 C07 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R05_CHAPTER_END)
-
-[//]: # (R06_CHAPTER_START)
-## R06 章节入口（第 2 层 R06）
-
-> 本章「C07 Trait 与泛型」在 R06 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 40 节与 R05 的 0 节，累计 **115** 节正文（本索引页不计入）。R06 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C11 模块与 Crate](../c11-modules-crates/index.mdx) 与 [C12 测试与质量](../c12-testing-quality/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 本轮未在 C07 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R06_CHAPTER_END)
-
-[//]: # (R07_CHAPTER_START)
-## R07 章节入口（第 2 层 R07）
-
-> 本章「C07 Trait 与泛型」在 R07 没有新增正文节；保留 R01 的 25 节、R02 的 25 节、R03 的 25 节、R04 的 40 节、R05 的 0 节与 R06 的 0 节，累计 **115** 节正文（本索引页不计入）。R07 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C13 并发编程](../c13-concurrency/index.mdx) 与 [C14 异步编程](../c14-async/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 本轮未在 C07 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R07_CHAPTER_END)
-
-[//]: # (R08_CHAPTER_START)
-## R08 章节入口（第 2 层 R08）
-
-> 本章「C07 Trait 与泛型」在 R08 没有新增正文节；保留 R01–R07 的 115 节正文，累计 **115** 节（本索引页不计入）。R08 新增 820 节见 [Rust 教程总入口](../index.mdx)，整章新增见 [C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) 与 [C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)。
-
-### 累计节数统计
-
-| 批次 | 正文节数 | 说明 |
-| --- | ---: | --- |
-| R01 | 25 | 保留 `r01-*` 页面与计数 |
-| R02 | 25 | 保留 `r02-*` 页面与计数 |
-| R03 | 25 | 保留 `r03-*` 页面与计数 |
-| R04 | 40 | 保留 `r04-*` 页面与计数 |
-| R05 | 0 | 保留 `r05-*` 页面与计数 |
-| R06 | 0 | 保留 `r06-*` 页面与计数 |
-| R07 | 0 | 保留 `r07-*` 页面与计数 |
-| R08 | 0 | 本轮未在 C07 新增正文节 |
-| 合计 | 115 | 不含本索引页与目录页 |
-
-[//]: # (R08_CHAPTER_END)
+**上一章**：[C06 结构体、枚举与模式匹配 · 章节索引](../c06-structs-enums-patterns/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C08 集合与迭代器 · 章节索引](../c08-collections-iterators/index.mdx)

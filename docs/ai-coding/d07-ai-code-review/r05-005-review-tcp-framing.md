@@ -1,9 +1,8 @@
 ---
 title: "以太网 PHY项目TCP 粘包/半包与长度字段审查指南"
-description: "审查 TCP 流式读取的组帧、长度上限与缓冲区边界；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r05", "AI 辅助代码审查", "新写", "eth-phy", "topic/ethernet"]
+description: "审查 TCP 流式读取的组帧、长度上限与缓冲区边界；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) /…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # 以太网 PHY项目TCP 粘包/半包与长度字段审查指南
 
-「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-005）。 本页按 TCP 粘包/半包与长度字段审查 组织：验收命令为 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`，通过标准为「任意分片下解析结果一致」，核验日期 2026-12-16；算例口径 种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。
+「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-005）。本页按 TCP 粘包/半包与长度字段审查组织：验收命令为 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`，通过标准为「任意分片下解析结果一致」，核验日期 2026-12-16；算例口径种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。
 
 ## 场景锚点与输入事实：以太网 PHY项目TCP 粘包…（D07-new-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D07-new-005 |
-| 主题焦点 | 审查 TCP 流式读取的组帧、长度上限与缓冲区边界；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D07-new-005 |
+| 主题焦点 | 审查 TCP 流式读取的组帧、长度上限与缓冲区边界；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D07-new-005 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D07-new-005 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D07-new-005 |
 | 主验证命令 | `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` · 记录 D07-new-005 |
@@ -34,7 +33,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D07-new-005） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D07-new-005） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-005）
 - **事实 7：** PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D07-new-005）
 - **事实 8：** 以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-new-005）
-- **事实 9：** 审查 TCP 流式读取的组帧、长度上限与缓冲区边界：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-005）
+- **事实 9：** 审查 TCP 流式读取的组帧、长度上限与缓冲区边界：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-005）
 - **事实 10：** 种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）（D07-new-005）
 
 ## 问题背景与适用边界：以太网 PHY项目TCP 粘包…（D07-new-005）
 
-对「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」而言（D07-new-005），最省时间的顺序是先核对 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按 TCP 粘包/半包与长度字段审查 执行并保留 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 的原始输出。（记录 S7548-6824/1） 把正常与异常现象都转为可判定条目，并保存到 以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S7548-6824/2）
+对「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」而言（D07-new-005），最省时间的顺序是先核对 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…，再按 TCP 粘包/半包与长度字段审查执行并保留 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 的原始输出。（记录 S7548-6824/1） 把正常与异常现象都转为可判定条目，并保存到以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…。（记录 S7548-6824/2）
 
-本页证据要求写明：构造 1 字节分片、粘包、超长长度与非法 magic 输入，并据此记录 S7548-6824。 记录 D07-new-005 的关键前提：TCP 是字节流：一次 recv 可能返回半包、多包或 1 字节，必须按长度字段/分隔符循环组帧。（D07-new-005）；对应 S7548-6824 的证据文件。 对 D07-new-005 的验收而言，解析器必须处理 0 长度、最大长度、分片跨缓冲与非法 magic 并返回错误，不越界读。（D07-new-005）；核对通过后登记 S7548-6824（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。
+本页证据要求写明：构造 1 字节分片、粘包、超长长度与非法 magic 输入，并据此记录 S7548-6824。记录 D07-new-005 的关键前提：TCP 是字节流：一次 recv 可能返回半包、多包或 1 字节，必须按长度字段/分隔符循环组帧。（D07-new-005）；对应 S7548-6824 的证据文件。对 D07-new-005 的验收而言，解析器必须处理 0 长度、最大长度、分片跨缓冲与非法 magic 并返回错误，不越界读。（D07-new-005）；核对通过后登记 S7548-6824（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。
 
-从风险控制角度，发送端注意 MSS 1460 分片与部分写（send 返回小于 len 时循环发送）。（D07-new-005）；在 D07-new-005 中把它写成失败注入或回归用例（S7548-6824）。 针对 TCP 粘包/半包与长度字段审查 的落地：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-005）；把 D07-new-005 的判定结果写入 S7548-6824。 示例值核对行（D07-new-005 / S7548-6824）：116 B、CRC16=0xFEBC、-53 dBm、退避 8 s、token 868/468、费用 USD 0.000822。
+从风险控制角度，发送端注意 MSS 1460 分片与部分写（send 返回小于 len 时循环发送）。（D07-new-005）；在 D07-new-005 中把它写成失败注入或回归用例（S7548-6824）。针对 TCP 粘包/半包与长度字段审查的落地：100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-005）；把 D07-new-005 的判定结果写入 S7548-6824。示例值核对行（D07-new-005 / S7548-6824）：116 B、CRC16=0xFEBC、-53 dBm、退避 8 s、token 868/468、费用 USD 0.000822。
 
-把正常与异常现象都转为可判定条目，并保存到 以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。（记录 S7548-6824/3） 记录 D07-new-005 的下一步：按 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 复跑并保存输出；若仍失败，把 按 recv 边界拆包导致半包解析失败 写成最小反例。（记录 S7548-6824/4）
+把正常与异常现象都转为可判定条目，并保存到以太网 PHY/RJ45 链路与 RMII 的证据目录；参数 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。（记录 S7548-6824/3） 记录 D07-new-005 的下一步：按 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 复跑并保存输出；若仍失败，把按 recv 边界拆包导致半包解析失败写成最小反例。（记录 S7548-6824/4）
 
-对 D07-new-005 的验收而言，以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-new-005）；核对通过后登记 S7548-6824（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。 在 以太网 PHY/RJ45 链路与 RMII 任务里，种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）（D07-new-005），随后用 D07-new-005/S7548-6824 的记录对照预期。 检查 D07-new-005 时不要漏掉：BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03、ANAR 0x04、ANLPAR 0x05；把它对应到编号 S7548-6824 的命令输出。 编号 S7548-6824（D07-new-005）的算例条件：CRC16=0xFEBC，帧长 116 B，信号 -53 dBm，重试退避 8 s，预算 868+468 token（USD 0.000822）。
+对 D07-new-005 的验收而言，以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-new-005）；核对通过后登记 S7548-6824（补充：见「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」）。在以太网 PHY/RJ45 链路与 RMII 任务里，种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）（D07-new-005），随后用 D07-new-005/S7548-6824 的记录对照预期。检查 D07-new-005 时不要漏掉：BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03、ANAR 0x04、ANLPAR 0x05；把它对应到编号 S7548-6824 的命令输出。编号 S7548-6824（D07-new-005）的算例条件：CRC16=0xFEBC，帧长 116 B，信号 -53 dBm，重试退避 8 s，预算 868+468 token（USD 0.000822）。
 
-页面 D07-new-005 以 以太网 PHY/RJ45 链路与 RMII 为中心，不做范围外改动；主线 TCP 粘包/半包与长度字段审查，种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。（记录 S7548-6824/5） 记录 D07-new-005/S7548-6824 的示例参数：116 B 帧、0xFEBC 校验、-53 dBm、8 s 退避、868/468 token（USD 0.000822）。 最终交付包含：证据包、命令记录、种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822） 的预算说明、风险清单与验收签字。（记录 S7548-6824/6）
+页面 D07-new-005 以以太网 PHY/RJ45 链路与 RMII 为中心，不做范围外改动；主线 TCP 粘包/半包与长度字段审查，种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。（记录 S7548-6824/5） 记录 D07-new-005/S7548-6824 的示例参数：116 B 帧、0xFEBC 校验、-53 dBm、8 s 退避、868/468 token（USD 0.000822）。最终交付包含：证据包、命令记录、种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822） 的预算说明、风险清单与验收签字。（记录 S7548-6824/6）
 
-在 D07-new-005 的核查（编号 S7548-6824）中，STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3。 在执行记录中补充：典型故障现象：link up 但 ping 不通，并由 D07-new-005 的验收清单核对（S7548-6824）。 在 D07-new-005 的核查（编号 S7548-6824）中，日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full。
+在 D07-new-005 的核查（编号 S7548-6824）中，STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3。在执行记录中补充：典型故障现象：link up 但 ping 不通，并由 D07-new-005 的验收清单核对（S7548-6824）。在 D07-new-005 的核查（编号 S7548-6824）中，日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full。
 
 ## 落地步骤要点（8 条）（D07-new-005）
 
-1. **范围与完成定义。** 「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」的第一约束是边界：对象 以太网 PHY/RJ45 链路与 RMII，方法 TCP 粘包/半包与长度字段审查，禁止把示例值当实测，任何范围外优化另立任务。 记录 D07-new-005：对象 以太网 PHY/RJ45 链路与 RMII，方法 TCP 粘包/半包与长度字段审查，验收命令 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。 本页输入标识 review-tcp-framing，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D07-new-005：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D07-new-005：先执行 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D07-new-005）：任意分片下解析结果一致；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：按 recv 边界拆包导致半包解析失败；次级风险：长度字段未校验被超大值分配内存。两者都应写成反例/失败注入并加入回归集。 反例记录（D07-new-005）：按 recv 边界拆包导致半包解析失败；次级风险 长度字段未校验被超大值分配内存。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D07-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D07-new-005）：下次重跑 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」的第一约束是边界：对象以太网 PHY/RJ45 链路与 RMII，方法 TCP 粘包/半包与长度字段审查，禁止把示例值当实测，任何范围外优化另立任务。记录 D07-new-005：对象以太网 PHY/RJ45 链路与 RMII，方法 TCP 粘包/半包与长度字段审查，验收命令 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。本页输入标识 review-tcp-framing，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D07-new-005：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D07-new-005：先执行 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D07-new-005）：任意分片下解析结果一致；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：按 recv 边界拆包导致半包解析失败；次级风险：长度字段未校验被超大值分配内存。两者都应写成反例/失败注入并加入回归集。反例记录（D07-new-005）：按 recv 边界拆包导致半包解析失败；次级风险长度字段未校验被超大值分配内存。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D07-new-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D07-new-005）：下次重跑 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D07-new-005）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 TCP 粘包/半包与长度字段审查 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-005）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与 TCP 粘包/半包与长度字段审查的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-005）。
 
 ```bash
 tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq -e tcp.len -e tcp.payload
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D07-new-005）
 
-- **误区 1：** 把「按 recv 边界拆包导致半包解析失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-005）。 纠正：长度字段未校验被超大值分配内存（记录 D07-new-005）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-005）。 纠正：部分写未处理造成截断（记录 D07-new-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 长度字段未校验被超大值分配内存，必须保留失败输出与 diff（D07-new-005）。 纠正：断开后半包缓冲泄漏（记录 D07-new-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822） 仅作口径说明，上板需仪器与环境记录（D07-new-005）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-005）。 纠正：PHY 地址 strap 冲突（记录 D07-new-005）。
+- **误区 1：** 把「按 recv 边界拆包导致半包解析失败」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-005）。纠正：长度字段未校验被超大值分配内存（记录 D07-new-005）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-005）。纠正：部分写未处理造成截断（记录 D07-new-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖长度字段未校验被超大值分配内存，必须保留失败输出与 diff（D07-new-005）。纠正：断开后半包缓冲泄漏（记录 D07-new-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7548 示例：帧长 116 B、CRC16=0xFEBC、RSSI -53 dBm、退避 8 s、输入约 868 token/输出约 468 token（示例单价折算 USD 0.000822） 仅作口径说明，上板需仪器与环境记录（D07-new-005）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-005）。纠正：PHY 地址 strap 冲突（记录 D07-new-005）。
 
 ## 交付前自查（D07-new-005）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D07-new-005）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D07-new-005）
 - [ ] 已保存 `tshark -r tcp.pcap -Y 'tcp.port == 8080' -T fields -e tcp.seq …` 的原始输出、退出码与版本/日期（2026-12-16…（D07-new-005）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D07-new-005）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D07-new-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-new-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-new-005）
 
 ## 关联页面（D07-new-005）
 
-- R05 配套深化页：[r05-deepen-005-review-tcp-framing-handoff.md](r05-deepen-005-review-tcp-framing-handoff.md)
+- 配套深化页：[r05-deepen-005-review-tcp-framing-handoff.md](r05-deepen-005-review-tcp-framing-handoff.md)
 - 同模块关联：[r05-012-review-test-coverage.md](r05-012-review-test-coverage.md)
 - 跨模块阅读 D10：[r05-001-rag-protocol-spec-chunking.md](../d10-knowledge-rag/r05-001-rag-protocol-spec-chunking.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D07-new-005）
 
-以下来源用于「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」R05 口径核对（记录 D07-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「以太网 PHY项目TCP 粘包/半包与长度字段审查指南」 口径核对（记录 D07-new-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-005）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-005）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-005）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-005）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-005）
+
+---
+
+**上一篇**：[专题：Wi-Fi 重连退避与事件审查（LoRaWAN）](./r05-004-review-wifi-reconnect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Socket/句柄/内存泄漏审查：RTOS 网络崩溃实战](./r05-006-review-socket-leak.md)

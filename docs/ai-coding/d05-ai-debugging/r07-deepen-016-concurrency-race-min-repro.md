@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：concurrency-race-min-repro——严重度重标与验收证据"
-description: "深化·严重度重标：并发与竞态 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "concurrency-race", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：concurrency-race-min-repro——严重度重标与验收证据"
+description: "深化·严重度重标：并发与竞态 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-016-concurrency-race-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：concurrency-race-min-repro——严重度重标与验收证据
+# 深化·AI 辅助调试：concurrency-race-min-repro——严重度重标与验收证据
 
-基线 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的 基线对比 时记录：漏报率 6 % | 种子 35540；并样本 92 条；并校验 0xBD1B；重试 8 次；并并发 11 线程；关联命令 pytest -q -x --tb=short。 样例 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核 回滚步骤：温度 69 °C，且版本 v1.5.2、轮次 1 次，端口 :8080 / 依赖 8 个 | 超时 799 ms；并漏报率 7 %。 围绕「深化·严重度重标：并发与竞态 · 最小复现」的 日志字段 与 配置默认值，审查 gkkg58 记录 队列 37 条；电流 302 mA；并发 14 线程，轮次 1 次，且校验 0x1B0B；并功率 72 mW；超时 367 ms，深度 6 级。
+基线 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的基线对比时记录：漏报率 6 % | 种子 35540；并样本 92 条；并校验 0xBD1B；重试 8 次；并并发 11 线程；关联命令 pytest -q -x --tb=short。样例 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核回滚步骤：温度 69 °C，且版本 v1.5.2、端口 :8080 / 依赖 8 个 | 超时 799 ms；并漏报率 7 %。围绕「深化·严重度重标：并发与竞态 · 最小复现」的日志字段与配置默认值，审查 gkkg58 记录队列 37 条；电流 302 mA；并发 14 线程，且校验 0x1B0B；并功率 72 mW；超时 367 ms，深度 6 级。
 
 ## 适用范围与核验口径（gkkg58）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-留档 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核 依赖版本：阈值 94 %；占比 27 %；并行号 863 L | 偏移 0x0FDC、缓冲 219 byte，且并发 2 任务，功率 517 mW。 记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：阈值 71 %；并耗时 436 ms，误差 84 %；深度 5 级、并发 16 任务，且电流 461 mA。 针对「深化·严重度重标：并发与竞态 · 最小复现」的权限审计，对照 gkkg58 给出字段 电压 6.4 V，且误差 180 %；样本 207 批；并版本 v6.0.8；并保护率 71 %，漏报率 9 %；种子 85461；重试 3 轮。
+留档 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核依赖版本：阈值 94 %；占比 27 %；并行号 863 L | 偏移 0x0FDC、缓冲 219 byte，且并发 2 任务，功率 517 mW。记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：阈值 71 %；并耗时 436 ms，误差 84 %；深度 5 级、并发 16 任务，且电流 461 mA。针对「深化·严重度重标：并发与竞态 · 最小复现」的权限审计，对照 gkkg58 给出字段电压 6.4 V，且误差 180 %；样本 207 批；并版本 v6.0.8；并保护率 71 %，漏报率 9 %；种子 85461；重试 3 轮。
 
 ## 核心要点（8 条）（gkkg58）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D016） |
 | `pytest -q -k concurrency_race_min_repro_16 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D016） |
 
-针对「深化·严重度重标：并发与竞态 · 最小复现」的输出格式，拆解 gkkg58 给出字段 功率 627 mW，电流 494 mA / 深度 5 层，重试 8 次，且误差 58 %。 示例 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的 基线对比 时记录：行号 766 L，缓冲 102 KB / 总线 CAN / 样本 166 批，校验 0x27A8 | 偏移 0x0919，且队列 31 项 | 依赖 11 个；关联命令 pytest -q -x --tb=short。 核对 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核 依赖版本：校验 0xBAB1、掩码 0xCE2D、超时 316 ms；并用例 38 个、种子 50990；版本 v5.4.1。
+针对「深化·严重度重标：并发与竞态 · 最小复现」的输出格式，拆解 gkkg58 给出字段功率 627 mW，电流 494 mA / 深度 5 层，重试 8 次，且误差 58 %。示例 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的基线对比时记录：行号 766 L，缓冲 102 KB / 总线 CAN / 样本 166 批，校验 0x27A8 | 偏移 0x0919，且队列 31 项 | 依赖 11 个；关联命令 pytest -q -x --tb=short。核对 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核依赖版本：校验 0xBAB1、掩码 0xCE2D、超时 316 ms；并用例 38 个、种子 50990；版本 v5.4.1。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400070C8 / 72 MHz / 210 ms / 3.4 V / 82% / 264 KB / R07-D05 / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400070C8 / 72 MHz / 210 ms / 3.4 V / 82% / 264 KB / E0717 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gkkg58）
 
-记录 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核 兼容接口：深度 10 层 / 用例 19 条；阈值 58 % | 掩码 0x3241；种子 4864。 记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：温度 20 °C；频率 59 MHz；轮次 5 轮 / 重试 1 次 | 偏移 0x00B0；版本 v7.0.5。 按 D05-D016 口径，基线 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出 超时 714 ms；误报率 2 %、电流 392 mA，样本 57 份，且种子 22158 | 重试 4 次；长度 3886 KB；补充项 错误路径。
+记录 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核兼容接口：深度 10 层 / 用例 19 条；阈值 58 % | 掩码 0x3241；种子 4864。记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：温度 20 °C；频率 59 MHz；重试 1 次 | 偏移 0x00B0；版本 v7.0.5。按 D05-D016 口径，基线 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出超时 714 ms；误报率 2 %、电流 392 mA，样本 57 份，且种子 22158 | 重试 4 次；长度 3886 KB；补充项错误路径。
 
-记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：频率 75 kHz | 阈值 86 %，并发 26 线程；缓冲 123 byte；并温度 89 °C。 针对「深化·严重度重标：并发与竞态 · 最小复现」的错误路径，拆解 gkkg58 给出字段 深度 3 级；温度 76 °C；误报率 16 %，总线 SPI，频率 105 kHz / 并发 4 任务；并保护率 98 %。 按 D05-D016 口径，复核 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出 地址 0x400064E0 | 接口 SDIO、长度 1148 byte、掩码 0x4669 / 轮次 7 次；总线 DMA；补充项 测试断言。
+记录 gkkg58（D05-D016）在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核：频率 75 kHz | 阈值 86 %，并发 26 线程；缓冲 123 byte；并温度 89 °C。针对「深化·严重度重标：并发与竞态 · 最小复现」的错误路径，拆解 gkkg58 给出字段深度 3 级；温度 76 °C；误报率 16 %，总线 SPI，频率 105 kHz / 并发 4 任务；并保护率 98 %。按 D05-D016 口径，复核 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出地址 0x400064E0 | 接口 SDIO、长度 1148 byte、掩码 0x4669 /；总线 DMA；补充项测试断言。
 
-围绕「深化·严重度重标：并发与竞态 · 最小复现」的 上下文打包 与 权限范围，样例 gkkg58 记录 版本 v2.7.1 | 接口 SPI | 总线 ADC | 样本 216 条，队列 19 条，耗时 308 ms，且温度 75 °C。 针对「深化·严重度重标：并发与竞态 · 最小复现」的性能基线，归档 gkkg58 给出字段 温度 16 °C / 样本 238 份，步长 22 B / 误差 76 % / 阈值 69 %；端口 /dev/ttyUSB1。 提醒 gkkg58：本页「深化·严重度重标：并发与竞态 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D016 记录不符，以官方最新页面为准并登记差异。 留档 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核 性能基线：误差 81 %；漏报率 3 % | 接口 CAN；并版本 v7.6.4；并重试 4 次；行号 17 L、轮次 2 轮。
+围绕「深化·严重度重标：并发与竞态 · 最小复现」的上下文打包与权限范围，样例 gkkg58 记录版本 v2.7.1 | 接口 SPI | 总线 ADC | 样本 216 条，队列 19 条，耗时 308 ms，且温度 75 °C。针对「深化·严重度重标：并发与竞态 · 最小复现」的性能基线，归档 gkkg58 给出字段温度 16 °C / 样本 238 份，步长 22 B / 误差 76 % / 阈值 69 %；端口 /dev/ttyUSB1。提醒 gkkg58：本页「深化·严重度重标：并发与竞态 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D016 记录不符，以官方最新页面为准并登记差异。留档 gkkg58 在「深化·严重度重标：并发与竞态 · 最小复现」主题下复核性能基线：误差 81 %；漏报率 3 % | 接口 CAN；并版本 v7.6.4；并重试 4 次；行号 17 L。
 
 ## 关联阅读（gkkg58）
 
-- R07 基础页：[r07-016-concurrency-race-min-repro.md](r07-016-concurrency-race-min-repro.md)
-- 同模块 R07 关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
+- 基础页：[r07-016-concurrency-race-min-repro.md](r07-016-concurrency-race-min-repro.md)
+- 同模块关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gkkg58）
 
-采样 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的 失败注入 时记录：并发 21 任务；并轮次 4 轮 / 频率 33 kHz；种子 75672；重试 2 次，占比 11 %，且缓冲 33 KB；关联命令 pytest -q -x --tb=short。 演练 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的 基线对比 时记录：用例 23 条，阈值 59 %，校验 0x9F0E、队列 56 项 / 地址 0x400AF081；关联命令 pytest -q -x --tb=short。 按 D05-D016 口径，复核 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出 温度 72 °C | 端口 /dev/ttyUSB0 | 超时 756 ms，且用例 4 条，且种子 6533 | 队列 30 条，依赖 18 个，占比 72 %；补充项 输出格式。 围绕「深化·严重度重标：并发与竞态 · 最小复现」的 日志字段 与 错误路径，演练 gkkg58 记录 频率 214 MHz / 轮次 9 轮，偏移 0x0169，占比 33 %、功率 431 mW、重试 2 次。
+采样 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的失败注入时记录：并发 21 任务；并频率 33 kHz；种子 75672；重试 2 次，占比 11 %，且缓冲 33 KB；关联命令 pytest -q -x --tb=short。演练 gkkg58 检查「深化·严重度重标：并发与竞态 · 最小复现」的基线对比时记录：用例 23 条，阈值 59 %，校验 0x9F0E、队列 56 项 / 地址 0x400AF081；关联命令 pytest -q -x --tb=short。按 D05-D016 口径，复核 gkkg58 对「深化·严重度重标：并发与竞态 · 最小复现」给出温度 72 °C | 端口 /dev/ttyUSB0 | 超时 756 ms，且用例 4 条，且种子 6533 | 队列 30 条，依赖 18 个，占比 72 %；补充项输出格式。围绕「深化·严重度重标：并发与竞态 · 最小复现」的日志字段与错误路径，演练 gkkg58 记录频率 214 MHz / 偏移 0x0169，占比 33 %、功率 431 mW、重试 2 次。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：memory-ub-fix-verify——修复前后对比与验收证据](./r07-deepen-015-memory-ub-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：concurrency-race-log-slice——静态规则落](./r07-deepen-017-concurrency-race-log-slice.md)

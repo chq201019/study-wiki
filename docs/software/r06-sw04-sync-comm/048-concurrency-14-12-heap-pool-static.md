@@ -1,7 +1,6 @@
 ---
 category: software
-description: 竞态与临界区的堆/内存池与静态分配：面向 SW-04 的RTOS/并发/调度专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-SW-04-095）。
-round: R06
+description: 竞态与临界区的堆/内存池与静态分配：面向 SW-04 的RTOS/并发/调度专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
 - Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - software
 - sw-04
 - RTOS并发调度
@@ -32,18 +29,18 @@ verified_at: '2026-12-17'
 
 # 竞态与临界区：堆/内存池与静态分配
 
-> 先看结论：竞态与临界区 做 堆/内存池与静态分配 时，先量 MUTEX_TP 与 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs，再读 k_mutex 与 EventGroup_t（R06-SW-04-095）确认配置生效。
+> 先看结论：竞态与临界区做堆/内存池与静态分配时，先量 MUTEX_TP 与队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs，再读 k_mutex 与 EventGroup_t确认配置生效。
 
-## 知识点 1：R06-SW-04-095：竞态与临界区与堆/内存池与静态分配的边界
+## 知识点 1：竞态与临界区与堆/内存池与静态分配的边界
 
-R06-SW-04-095 把 竞态与临界区 的 堆/内存池与静态分配 放回 RTOS/并发/调度 专题，强调时钟、优先级、内存与栈共享同一组实时性预算。竞态与临界区 在 R06-SW-04-095 里的关键约束是 读改写非原子丢失更新，关中断 5 µs 或 LDREX/STREX 原子，perf 统计；该约束决定了 堆/内存池与静态分配 的可行边界与测量方法。
+ 把竞态与临界区的堆/内存池与静态分配放回 RTOS/并发/调度专题，强调时钟、优先级、内存与栈共享同一组实时性预算。竞态与临界区在里的关键约束是读改写非原子丢失更新，关中断 5 µs 或 LDREX/STREX 原子，perf 统计；该约束决定了堆/内存池与静态分配的可行边界与测量方法。
 
-- 记录号：R06-SW-04-095；对象：竞态与临界区（SW-04 / 并发同步与通信）。
+- 记录号：；对象：竞态与临界区（SW-04 / 并发同步与通信）。
 - 关键约束：读改写非原子丢失更新，关中断 5 µs 或 LDREX/STREX 原子，perf 统计。
 - 目标模式：基础；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：MUTEX_TP 波形、k_mutex 读回与 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 同时成立（R06-SW-04-095）。
+- 核心判据：MUTEX_TP 波形、k_mutex 读回与队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 同时成立。
 
-- R06-SW-04-095 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,31 +50,31 @@ R06-SW-04-095 把 竞态与临界区 的 堆/内存池与静态分配 放回 RTO
 | F4 引脚/通道 | MUTEX_TP；中断/事件 UART_IRQHandler |
 | F5 异常与边界 | pdFALSE；-ETIMEDOUT |
 | F6 公式/判据 | 队列容量=64×4=256 B；互斥等待上界=6.5 ms（继承后 8.5 ms）；关中断 8.0 µs 决定抖动下限；栈余 320 B |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-04-095 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；核验日期 2026-12-17，数值口径 datasheet |
 
 ## 知识点 2：竞态与临界区的基础实现与代码
 
-面向 竞态与临界区 的 堆/内存池与静态分配，R06-SW-04-095 按下面 基础 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。复现 竞态与临界区 的 堆/内存池与静态分配 时，R06-SW-04-095 先在本机或最小板验证状态机，再切换外部负载与真实周期。
+面向竞态与临界区的堆/内存池与静态分配，按下面基础步骤执行；顺序可按板卡调整，但读回与验证不得跳过。复现竞态与临界区的堆/内存池与静态分配时，先在本机或最小板验证状态机，再切换外部负载与真实周期。
 
-- 可复现步骤（R06-SW-04-095）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-04-095 的 SW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-04 基线与 2026-12-17 资料版本。
 2. 核对 MUTEX_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 k_mutex、EventGroup_t，调用 xSemaphoreTake 并立即读回。
-4. 以 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 条件触发测试，保存 MUTEX_TP 波形或日志与 k_sem_take 输出，按 R06-SW-04-095 记录 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs。
-5. 注入 pdFALSE 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-04-095）。
+4. 以队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 条件触发测试，保存 MUTEX_TP 波形或日志与 k_sem_take 输出，按记录队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs。
+5. 注入 pdFALSE 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-04-095，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R06-SW-04-095 | 竞态与临界区 | 堆/内存池与静态分配 | 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs */
+/*  | 竞态与临界区 | 堆/内存池与静态分配 | 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      200
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    2
-#define R06_PERIOD_MS    5
-#define R06_WDT_MS       2000
+#define TICK_HZ      200
+#define STACK_WORDS  128
+#define PRIO_USER    2
+#define PERIOD_MS    5
+#define WDT_MS       2000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -95,8 +92,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=200 Hz (5000 us), prio=2/15, stack=128 words (512 B) */
     /* 条件：队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs；队列 64 x 4 B，临界区 8.0 us */
@@ -105,100 +102,100 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-04-095 reg=k_mutex pin=MUTEX_TP irq=UART_IRQHandler */
+/* platform=rtos cid= reg=k_mutex pin=MUTEX_TP irq=UART_IRQHandler */
 /* 同步：队列 64x4 B，互斥量持有 6.5 ms */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-04-095，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-04-095 台架/跟踪检查：竞态与临界区 / 堆/内存池与静态分配
+#  台架/跟踪检查：竞态与临界区 / 堆/内存池与静态分配
 # 期望：队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs；k_mutex 读回与写入一致，MUTEX_TP 波形/电平正常
 # 若失败：先查 EventGroup_t 状态位、pdFALSE 与 -ETIMEDOUT，再记录 4 任务并发，互斥量持有 6.5 ms、优先级继承等待 8.5 ms、队列 64×4 B（256 B）、临界区 8.0 µs、栈 128×4 B
-echo "case=R06-SW-04-095 batch=SW-04 topic=concurrency pin=MUTEX_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-04 topic=concurrency pin=MUTEX_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 案例 R06-SW-04-095：基础 验证中 竞态与临界区 触发“pdFALSE”；现场先量 3.3 V 与 MUTEX_TP，再用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 观察 UART_IRQHandler 与日志，读回 k_mutex 发现配置位未生效，修正后恢复 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs。
+> 案例：基础验证中竞态与临界区触发“pdFALSE”；现场先量 3.3 V 与 MUTEX_TP，再用 FreeRTOS/Zephyr + RTT/SystemView + 示波器观察 UART_IRQHandler 与日志，读回 k_mutex 发现配置位未生效，修正后恢复队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs。
 
 ## 知识点 3：对照与取舍：竞态与临界区的堆/内存池与静态分配
 
-若把 竞态与临界区 迁移到其他平台，R06-SW-04-095 要求复用同一组 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 用例，比较 MUTEX_TP 时序与 pdFALSE 处理差异。对照实验 R06-SW-04-095 显示，竞态与临界区 在 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 下受调度与中断参数影响明显，替换方案需同条件回归。
+若把竞态与临界区迁移到其他平台，要求复用同一组队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 用例，比较 MUTEX_TP 时序与 pdFALSE 处理差异。对照实验显示，竞态与临界区在队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 下受调度与中断参数影响明显，替换方案需同条件回归。
 
-- R06-SW-04-095 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-04-095） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + xSemaphoreTake + MUTEX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + xSemaphoreTake + MUTEX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | k_mutex、UART_IRQHandler 与 k_sem_take 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-04-095 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 回归 xSemaphoreTake 与 pdFALSE。
+- 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 回归 xSemaphoreTake 与 pdFALSE。
 
-- 兼容提醒（R06-SW-04-095）：核对 MUTEX_TP 复用、k_mutex/EventGroup_t 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 MUTEX_TP 复用、k_mutex/EventGroup_t 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
 
 ## 知识点 4：竞态与临界区常见失败模式与-ETIMEDOUT
 
-对 竞态与临界区 的 堆/内存池与静态分配 看门狗复位，R06-SW-04-095 保存复位源寄存器与心跳位图，定位未喂狗的任务。对 竞态与临界区 做边界注入，R06-SW-04-095 覆盖断线、满载、错配置、过温与 UART_IRQHandler 抢占，记录检测时间与恢复动作。
+对竞态与临界区的堆/内存池与静态分配看门狗复位，保存复位源寄存器与心跳位图，定位未喂狗的任务。对竞态与临界区做边界注入，覆盖断线、满载、错配置、过温与 UART_IRQHandler 抢占，记录检测时间与恢复动作。
 
-- R06-SW-04-095 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-04-095） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | MUTEX_TP 复用、时钟未起、k_mutex 未使能 | 读回 k_mutex 与 EventGroup_t，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | pdFALSE | 优先级/栈/超时配置或远端错误 | 查 UART_IRQHandler 计数、MUTEX_TP 波形与 xSemaphoreTake 返回值 | 修正配置、栈大小或超时 |
-| -ETIMEDOUT | 负载过高/互斥竞争/时序抖动 | 记录 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| -ETIMEDOUT | 负载过高/互斥竞争/时序抖动 | 记录队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-04-095 的边界测试覆盖 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与 pdFALSE / -ETIMEDOUT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与 pdFALSE / -ETIMEDOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-04-095）：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 pdFALSE 与 -ETIMEDOUT；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 pdFALSE 与 -ETIMEDOUT；修复前后写回复盘表。
 
 ## 知识点 5：竞态与临界区的堆/内存池与静态分配归档与下一步
 
-交付 竞态与临界区 的 堆/内存池与静态分配 之前，R06-SW-04-095 要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。量产前复核 竞态与临界区，R06-SW-04-095 建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
+交付竞态与临界区的堆/内存池与静态分配之前，要求两件事可复现：重复上电结果一致，换人按清单操作也能得到相同数据。量产前复核竞态与临界区，建议加入上电自检、看门狗回归、栈水位抽查与 72 h 压力测试。
 
-- R06-SW-04-095 交付前逐项勾选：
-- [ ] 确认 竞态与临界区 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-04-095 已归档。
-- [ ] 核对 R06-SW-04-095 的 MUTEX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认竞态与临界区型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 MUTEX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 k_mutex 与 EventGroup_t，确认 xSemaphoreTake 调用成功且无 pdFALSE。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-04-095 的 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs。
-- [ ] 完成 基础 边界测试：3.3 V 拉偏、负载 78% 与异常注入、-ETIMEDOUT 注入。
-- [ ] 保存 R06-SW-04-095 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 与队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs。
+- [ ] 完成基础边界测试：3.3 V 拉偏、负载 78% 与异常注入、-ETIMEDOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-04-095 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-04-095）：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 竞态与临界区 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向竞态与临界区的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 6：公式与事实：竞态与临界区的堆/内存池与静态分配
 
-R06-SW-04-095 给出的 竞态与临界区 关键条件是 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs，公式口径见本页 F6 行与下方基线表。从误差预算看，R06-SW-04-095 将 竞态与临界区 的 堆/内存池与静态分配 分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
+ 给出的竞态与临界区关键条件是队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs，公式口径见本页 F6 行与下方基线表。从误差预算看，将竞态与临界区的堆/内存池与静态分配分为时钟误差、调度抖动、中断延迟与测量误差并分别给容差。
 
-- 平台事实（R06-SW-04-095）：Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。
-- 对象与接口（R06-SW-04-095）：竞态与临界区 须同时核对 MUTEX_TP、k_mutex 与 EventGroup_t 的读回条件。
-- 公式展开（R06-SW-04-095）：队列容量=64×4=256 B；互斥等待上界=6.5 ms（继承后 8.5 ms）；关中断 8.0 µs 决定抖动下限；栈余 320 B。
+- 平台事实：Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。
+- 对象与接口：竞态与临界区须同时核对 MUTEX_TP、k_mutex 与 EventGroup_t 的读回条件。
+- 公式展开：队列容量=64×4=256 B；互斥等待上界=6.5 ms（继承后 8.5 ms）；关中断 8.0 µs 决定抖动下限；栈余 320 B。
 
-- R06-SW-04-095 的公式口径按 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R06-SW-04-095 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-04-095） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
 | --- | --- |
 | 寄存器/配置 | Queue_t、k_sem、k_mutex、EventGroup_t |
 | 接口调用 | xQueueCreate、xSemaphoreTake、k_sem_take、k_mutex_lock |
 | 引脚/通道 | MUTEX_TP、QUEUE_TP、SPIN_TP |
 | 中断/事件 | PendSV_Handler、DMA_IRQHandler、UART_IRQHandler |
 | 错误/边界 | errQUEUE_FULL、pdFALSE、-ETIMEDOUT |
-| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。 |
+| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。|
 | 关键数值 | 3.3 V、64 MHz、tick 200 Hz（5000 µs）、优先级 2/15、栈 128 words（512 B）、堆 8 KB、tick 周期 5 ms、周期 5 ms、WCET 180 µs、抖动 12.5 µs、ISR 3.2 µs、切换 8.4 µs、互斥 6.5 ms、临界区 8.0 µs、队列 64×4 B、负载 78 %、看门狗 2000 ms、休眠 8.0 µA、唤醒 120 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 256 KB、主频 64 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±30 ppm、容差 ±0.5% |
 
-- R06-SW-04-095 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-04-095） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 64 MHz 主频，tick 200 Hz（5000 µs），晶振 ±30 ppm |
 | 任务与优先级 | 4 任务，优先级 2/15，栈 128 words，水位 48 words |
@@ -209,11 +206,11 @@ R06-SW-04-095 给出的 竞态与临界区 关键条件是 队列 64×4 B、锁�
 
 ## 知识点 7：示波器/逻辑分析仪下的竞态与临界区
 
-对 竞态与临界区 的延迟测试，R06-SW-04-095 以 队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。在 R06-SW-04-095 的复核表里，竞态与临界区 的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。
+对竞态与临界区的延迟测试，以队列 64×4 B、互斥 6.5 ms、临界区 8.0 µs、抖动 ±12.5 µs 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。在的复核表里，竞态与临界区的台架读数与理论值并列，误差按相对值或 µs 给出，超差须可追溯。
 
-- R06-SW-04-095 的测量/复核表（并发同步与通信，环境 25±2°C）：
+- 的测量/复核表（并发同步与通信，环境 25±2°C）：
 
-| 测量项（R06-SW-04-095） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 队列容量 | 64×4 B | 256 B；满/空返回 -ETIMEDOUT | 背压超时 100 ms | 生产者消费者计数 |
 | 互斥等待 | 持有 6.5 ms | 继承后等待 8.5 ms | 反转窗口 ＜25 ms | 优先级反转实验 |
@@ -221,12 +218,16 @@ R06-SW-04-095 给出的 竞态与临界区 关键条件是 队列 64×4 B、锁�
 | 并发任务 | 4 任务 / 栈 512 B | 栈余 320 B | 无死锁/泄漏 | Trace 阻塞统计 |
 | 边界/异常 | pdFALSE | 锁超时/死锁可检出 | 超时后恢复 | 故障注入 + 看门狗 |
 
-- R06-SW-04-095 的数值口径为 datasheet，在 队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 MUTEX_TP 与 EventGroup_t。
+- 的数值口径为 datasheet，在队列 64×4 B、锁持有 6.5 ms、临界区 8.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 MUTEX_TP 与 EventGroup_t。
 
-## 交叉链接（R06-SW-04-095）
+## 交叉链接
 
-> 以下链接把 R06-SW-04-095 中的 竞态与临界区 与 堆/内存池与静态分配 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的竞态与临界区与堆/内存池与静态分配放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [ESP32-S3-DevKitC-1 双核与中断分配：总线锁与共享外设隔离（嵌套中断）](/docs/hardware/r06-hw01-rtos-board-intro/004-isr-priority-01-14-bus-lock-isolation)（硬件开发 · HW-01）
-- [深化：课程实验规范与安全操作：学习计划与面试复盘（负载）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-039)（课程路线 · CR-01）
+- [课程实验规范与安全操作：学习计划与面试复盘（负载）](/docs/course/r06-cr-01-deepen/r06-deepen-cr-01-039)（课程路线 · CR-01）
 - [RP2040 双核 FIFO 与 SDK 多核：SysTick/系统定时器（负载）](/docs/chips/r06-ch03-rp2040-2350-rtos/001-concurrency-01-04-systick-timer-map)（芯片专栏 · CH-03）
+
+---
+
+**上一篇**：[屏障与栅栏同步：任务创建与状态机](./047-concurrency-10-01-task-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[生产者-消费者模型：跟踪/日志与断言定位（压测）](./049-concurrency-08-19-trace-assert-log.md)

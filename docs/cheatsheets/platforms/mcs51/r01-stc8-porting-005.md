@@ -1,15 +1,13 @@
 ---
-title: "STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设（STC8H8K64U · R01-005）"
-description: "STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设（STC8H8K64U）"
+description: "STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设（STC8H8K64U · R01-005）
+# STC8 移植/验证速查表：从 STC89 迁到 STC8：ADC/PWM 模拟外设（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **ADC/PWM/定时器精度** — STC89 侧：STC89：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；STC8 侧：STC8：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；从 STC89 迁到 STC8 时执行并验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
 5. **GPIO 上电默认态与输出驱动**：源（STC89）STC89 上电默认：5V（LE 后缀 3.3V）；P0 开漏需外接上拉；输出能力见数据手册；目标（STC8）STC8 上电默认：1.9–5.5V（按型号）；支持 3.3V/5V 供电，GPIO 推挽/准双向/开漏/高阻；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
 6. **烧录与调试** — STC89 侧：STC89：`sdcc -mmcs51 --model-large main.c`；STC8 侧：STC8：`sdcc -mmcs51 --model-large main.c`；从 STC89 迁到 STC8 时执行并验收：替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段。
-7. **引脚/排针映射**：源（STC89）源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；目标（STC8）目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 复核。
+7. **引脚/排针映射**：源（STC89）源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；目标（STC8）目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器复核。
 8. **GPIO 与外设 API** — STC89 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；从 STC89 迁到 STC8 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Keil C51 实现；保留统一超时/错误码。
 9. **RTC/低功耗时钟**：源（STC89）STC89：8051 8-bit，12T/6T 双模式，最高 40 MHz（STC89 系列）；目标（STC8）STC8：8051 1T 架构，最高 45 MHz（STC8H）；部分型号带硬件 USB；迁移动作/验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
 10. **中断优先级与实时性** — STC89 侧：STC89 中断/RTOS：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0；STC8 侧：STC8 中断/RTOS：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0；从 STC89 迁到 STC8 时执行并验收：重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位。
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc8-porting-004](./r01-stc8-porting-004.md)
+
+---
+
+**上一篇**：[STC8 移植/验证速查表：从 STC89 迁到 STC15：中断与定时器（STC8H4K64T](./r01-stc8-porting-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 工具链命令速查表：工程目录规范（STC8H8K64U）](./r01-stc8-toolchain-001.md)

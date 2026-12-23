@@ -1,18 +1,16 @@
 ---
-title: "MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430G2553（DIP-20） · R03-007）"
-description: "MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430G2553（DIP-20））"
+description: "MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚；适用 MSP430G2553（DIP-20） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430g2"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430g2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2553（DIP-20） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档"
 ---
 
-# MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430G2553（DIP-20） · R03-007）
+# MSP430G2 LaunchPad 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（MSP430G2553（DIP-20））
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：MSP430G2 LaunchPad（代表：MSP430G2553（DIP-20））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,10 +45,10 @@ sources:
 6. **CAN 低功耗唤醒与待机控制引脚｜启动、调试与下载避让**：P1.0（LED1/TA0.0/A0/普通 IO）、P1.1（TA0.1/UCA0RXD/A1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 mspdebug rf2500 'prog firmware.elf'。
 7. **CAN 低功耗唤醒与待机控制引脚｜四类总线交叉查验**：同页还需查验 I2C：USCI_B0（I2C 主机/从机，需外部上拉）；SPI：USCI_A0/USCI_B0（SPI 主机/从机，3 线/4 线）；UART：USCI_A0（UART/SPI，P1.1 RXD / P1.2 TXD 或 P1.4/P1.5）；防止同一引脚被多总线/多外设占用。
 8. **CAN 低功耗唤醒与待机控制引脚｜典型模块引脚选择**：SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7）、串口调试（USCI_A0 P1.1 TX/P1.2 RX 或 P1.4/P1.5） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_send_message()（自写驱动） 与 CNF1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 低功耗唤醒与待机控制引脚｜中断/DMA 引脚限制**：mcp2515_send_message（自写驱动） 与 CNF1 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 低功耗唤醒与待机控制引脚｜封装/板卡差异**：同系列不同封装或板卡（MSP-EXP430G2ET（MSP430G2553） 等）排针引出不同；以板级原理图和 MSP430G2553 Datasheet SLAS735 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 低功耗唤醒与待机控制引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；依据 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档 与 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
+12. **CAN 低功耗唤醒与待机控制引脚｜来源与核验边界**：核验日期 2026-12-16；依据 TI MSP430Ware DriverLib 与 MSP430 GCC 14.2 文档与 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · R03-007
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · 
  * 主题: CAN 低功耗唤醒与待机控制引脚 | 适用: MSP430G2553（DIP-20） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <msp430.h>
 void r03_mcp2515_spi(void) {
@@ -82,68 +80,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-围绕 MSP430G2 LaunchPad 的「CAN 低功耗唤醒与待机控制引脚」，先在实板或仿真中测试 SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7），再对照 USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 MSP430G2 LaunchPad 的「CAN 低功耗唤醒与待机控制引脚」，先在实板或仿真中测试 SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7），再对照 USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - PxSEL0/PxSEL1 未配 SPI 引脚导致无波形。
 - MCP2515 SPI 读回 0xFF（SPI 设置/供电/晶振）。
 - CANINTF.TX0IF/RX0IF 未清导致重复中断。
-- 复现边界：R03-007 的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 TI MSP430 GCC 14.2 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：TI MSP430 GCC 14.2；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「CAN 低功耗唤醒与待机控制引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（MSP430G2553（DIP-20））：围绕「CAN 低功耗唤醒与待机控制引脚」在 SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7） 上搭建最小复验，记录 `mspdebug rf2500 'erase'` 的输出，并查验 `CANINTF` 的读回值。
-- 任务 B：以 USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 作交叉排查，对照 `CANCTRL` 与 `USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器作交叉排查，对照 `CANCTRL` 与 `USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CANINTF.TX0IF/RX0IF 未清导致重复中断」边界场景，按本篇定位步骤排查并用 `msp430-objdump -d firmware.elf / grep -A12 PORT1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 MSP430G2553（DIP-20）｜SDK TI MSP430 GCC 14.2｜文档 MSP430G2553 Datasheet SLAS735｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
+#  复核命令单 | MSP430G2 LaunchPad | MSP430G2553（DIP-20）
 # 主题: CAN 低功耗唤醒与待机控制引脚 | 总线: CAN | 焦点: SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7）
 msp430-gcc -mmcu=msp430g2553 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug rf2500 'prog firmware.elf'
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7） | SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7） / USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 复用与电平核对 | R03-007-P409 |
-| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x49；按 MSP430G2553 Datasheet SLAS735 读回 | R03-007-R054 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T255 |
-| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 46 ms；清标志后重试并记录波形 | R03-007-E124 |
-| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | R03-007-C008 |
+| 本页引脚组合 | USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器；SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7） | SPI 移位寄存器（USCI_B0 P1.5/P1.6/P1.7） / USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器复用与电平核对 | |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x49；按 MSP430G2553 Datasheet SLAS735 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 SPI 读回 0xFF（SPI 配置/供电/晶振） | 轮询超时 46 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `msp430-objdump -d firmware.elf / grep -A12 PORT1` | MSP430G2553（DIP-20）；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：USCI_A0/B0 SPI 引脚外接 MCP2515 + INT GPIO + CAN 收发器 → CANINTF → MCP2515 SPI 读回 0xFF（SPI 设定/供电/晶振） → `msp430-objdump -d firmware.elf / grep -A12 PORT1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-msp430g2-can-4494；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x339 DLC=7 B8 7E AE 35 66` | CAN 2.0B 收发抓包比对 | R03-007-V687 |
-| V2 | `ID 0x3EC DLC=8 4E 4F CE 7F 02` | CAN 2.0B 收发抓包比对 | R03-007-V955 |
-| V3 | `ID 0x41E DLC=8 74 4E E3 BF E6` | CAN 2.0B 收发抓包比对 | R03-007-V308 |
-| V4 | `ID 0x1EC DLC=8 B1 E1 94 7D F9` | CAN 2.0B 收发抓包比对 | R03-007-V286 |
-| V5 | `ID 0x6DD DLC=3 9D AB F7 38 F4` | CAN 2.0B 收发抓包比对 | R03-007-V585 |
-| V6 | `ID 0x14F DLC=2 98 AE 38 0B DF` | CAN 2.0B 收发抓包比对 | R03-007-V720 |
-| V7 | `ID 0x380 DLC=6 47 5B 30 97 46` | CAN 2.0B 收发抓包比对 | R03-007-V299 |
-| V8 | `ID 0x7FC DLC=1 B3 FF A2 B9 14` | CAN 2.0B 收发抓包比对 | R03-007-V662 |
+| V1 | `ID 0x339 DLC=7 B8 7E AE 35 66` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3EC DLC=8 4E 4F CE 7F 02` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x41E DLC=8 74 4E E3 BF E6` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x1EC DLC=8 B1 E1 94 7D F9` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x6DD DLC=3 9D AB F7 38 F4` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x14F DLC=2 98 AE 38 0B DF` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x380 DLC=6 47 5B 30 97 46` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x7FC DLC=1 B3 FF A2 B9 14` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x49; SPEED=100000; BITRATE=250k; SAMPLE=85; TIMEOUT_MS=46
-echo 'R03-007 can msp430g2 360464'
+echo ' can msp430g2 360464'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-007 can msp430g2 360464'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-msp430g2-pinout-008.md)
-- [上一轮同类速查表 R02](./r02-msp430g2-pinout-007.md)
+- [相关速查表：（同系列同表型）](./r03-msp430g2-pinout-008.md)
+- [上一轮同类速查表](./r02-msp430g2-pinout-007.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 引脚映射速查表：CAN 过滤器与接收引脚复用（MSP-EX](./r03-msp430g2-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（MS](./r03-msp430g2-pinout-008.md)

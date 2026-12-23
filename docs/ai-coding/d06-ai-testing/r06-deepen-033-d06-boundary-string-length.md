@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·字符串长度 的 AI 生成测试审查与失败修复——空集合"
-description: "边界值与等价类测试·字符串长度 的测试审查与失败修复（空集合）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·字符串长度的 AI 生成测试审查与失败修复——空集合"
+description: "边界值与等价类测试·字符串长度的测试审查与失败修复（空集合）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-033-d06-boundary-string-length.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "pytest --collect-only -q -k boundary"
@@ -20,9 +18,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·字符串长度 的 AI 生成测试审查与失败修复——空集合
+# 边界值与等价类测试·字符串长度的 AI 生成测试审查与失败修复——空集合
 
-基线 iuxr39：总线 GPIO、重试 6 次、步长 49 KB、功率 581 mW。 记录 iuxr39：重试 1 轮；掩码 0xF811；校验 0x17EE；功率 835 mW；超时 429 ms；总线 SPI；主题 边界值与等价类测试·字符串长度 的测试审查与失败修复空集合。 复核 iuxr39：阈值 93 %、偏移 0x8115、功率 719 mW、校验 0xE91C。
+基线 iuxr39：总线 GPIO、重试 6 次、步长 49 KB、功率 581 mW。记录 iuxr39：重试 1 轮；掩码 0xF811；校验 0x17EE；功率 835 mW；超时 429 ms；总线 SPI；主题边界值与等价类测试·字符串长度的测试审查与失败修复空集合。复核 iuxr39：阈值 93 %、偏移 0x8115、功率 719 mW、校验 0xE91C。
 
 ## 适用范围与核验口径（rygrsu）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 iuxr39：阈值 62 %，功率 338 mW，频率 519 kHz，步长 28 B，样本 62 条。 跟踪 iuxr39：电压 3.1 V，温度 37 °C，掩码 0xDC4F，样本 71 份，电流 177 mA，步长 42 KB。 复核 iuxr39：电流 815 mA，超时 524 ms，总线 SPI，温度 26 °C，电压 1.8 V。
+对照 iuxr39：阈值 62 %，功率 338 mW，频率 519 kHz，步长 28 B，样本 62 条。跟踪 iuxr39：电压 3.1 V，温度 37 °C，掩码 0xDC4F，样本 71 份，电流 177 mA，步长 42 KB。复核 iuxr39：电流 815 mA，超时 524 ms，总线 SPI，温度 26 °C，电压 1.8 V。
 
 ## 核心要点（8 条）（rygrsu）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-033） |
 | `pytest -q -k string_length --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-033） |
 
-验收 iuxr39：超时 63 ms；阈值 87 %；步长 48 KB；总线 CAN；功率 379 mW；重试 4 次。 验收 iuxr39：接口 CAN，总线 UART，超时 461 ms，阈值 76 %，样本 20 条。 口径 iuxr39：温度 60 °C，电流 746 mA，超时 123 ms，阈值 92 %。
+验收 iuxr39：超时 63 ms；阈值 87 %；步长 48 KB；总线 CAN；功率 379 mW；重试 4 次。验收 iuxr39：接口 CAN，总线 UART，超时 461 ms，阈值 76 %，样本 20 条。口径 iuxr39：温度 60 °C，电流 746 mA，超时 123 ms，阈值 92 %。
 
 ```python
 # AI 生成测试审查与修复（字符串长度，问题：空集合）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-033"
 
 ## 可核验事实清单（10 条）（rygrsu）
 
-- **事实 1：** 记录 D06-deepen-033：字符串长度 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x0F26 / 58 ms / 1.9 V / UART / E0137 / 核验日期：2026-12-17）（D06-deepen-033）
+- **事实 1：** 记录 D06-deepen-033：字符串长度使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `pytest --collect-only -q -k boundary`（0x0F26 / 58 ms / 1.9 V / UART / E0137 / 核验日期：2026-12-17）（D06-deepen-033）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「字符串长度」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0C66 / 71 ms / 2.0 V / PWM / E0140 / 核验日期：2026-12-17）（D06-deepen-033）
 - **事实 3：** 失败模式：AI 生成测试出现「空集合」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0949 / 84 ms / 2.1 V / CAN / E0143 / 核验日期：2026-12-17）（D06-deepen-033）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x02AE / 97 ms / 2.2 V / PWM / E0146 / 核验日期：2026-12-17）（D06-deepen-033）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=67%, record=D06-deepen-033"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A08E / 96 MHz / 152 ms / 3.3 V / 69% / 206 KB / R06-D06 / E01089 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A08E / 96 MHz / 152 ms / 3.3 V / 69% / 206 KB / E01089 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rygrsu）
 
-示例 iuxr39：偏移 0x90FA、电流 592 mA、电压 3.0 V、功率 268 mW、重试 4 次。 归档 iuxr39：时钟 139 MHz，功率 568 mW，校验 0x17EE，超时 409 ms，偏移 0x2871。 跟踪 iuxr39：电压 3.1 V；频率 511 kHz；掩码 0xDC4F；步长 43 KB；总线 I2C；超时 225 ms；命令 pytest --collect-only -q -k boundary。
+示例 iuxr39：偏移 0x90FA、电流 592 mA、电压 3.0 V、功率 268 mW、重试 4 次。归档 iuxr39：时钟 139 MHz，功率 568 mW，校验 0x17EE，超时 409 ms，偏移 0x2871。跟踪 iuxr39：电压 3.1 V；频率 511 kHz；掩码 0xDC4F；步长 43 KB；总线 I2C；超时 225 ms；命令 pytest --collect-only -q -k boundary。
 
-验收 iuxr39：温度 39 °C；样本 97 组；阈值 94 %；校验 0xE91C；步长 53 B；超时 233 ms。 核对 iuxr39：频率 374 kHz、电流 863 mA、步长 13 KB、样本 60 份、重试 2 次、接口 PWM。 对照 iuxr39：重试 7 次、超时 287 ms、温度 33 °C、步长 35 B、总线 CAN。
+验收 iuxr39：温度 39 °C；样本 97 组；阈值 94 %；校验 0xE91C；步长 53 B；超时 233 ms。核对 iuxr39：频率 374 kHz、电流 863 mA、步长 13 KB、样本 60 份、重试 2 次、接口 PWM。对照 iuxr39：重试 7 次、超时 287 ms、温度 33 °C、步长 35 B、总线 CAN。
 
-归档 iuxr39：阈值 59 %，掩码 0xF811，功率 797 mW，电压 1.9 V，步长 25 KB。 记录 iuxr39：超时 291 ms；接口 CAN；阈值 79 %；电压 3.4 V。 核对 iuxr39：电压 3.4 V、掩码 0xF811、步长 48 KB、温度 17 °C。 核对 iuxr39：校验 0xC678、时钟 146 MHz、接口 GPIO、重试 8 轮、电流 626 mA。 记录 iuxr39：校验 0xC678、阈值 78 %、样本 90 条、电流 584 mA、功率 719 mW、温度 88 °C。
+归档 iuxr39：阈值 59 %，掩码 0xF811，功率 797 mW，电压 1.9 V，步长 25 KB。记录 iuxr39：超时 291 ms；接口 CAN；阈值 79 %；电压 3.4 V。核对 iuxr39：电压 3.4 V、掩码 0xF811、步长 48 KB、温度 17 °C。核对 iuxr39：校验 0xC678、时钟 146 MHz、接口 GPIO、重试 8 轮、电流 626 mA。记录 iuxr39：校验 0xC678、阈值 78 %、样本 90 条、电流 584 mA、功率 719 mW、温度 88 °C。
 
 ## 关联阅读（rygrsu）
 
-- R06 基础页：[r06-033-d06-boundary-string-length.md](r06-033-d06-boundary-string-length.md)
-- 同模块 R06 关联页（D06-new-095）：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
+- 基础页：[r06-033-d06-boundary-string-length.md](r06-033-d06-boundary-string-length.md)
+- 同模块关联页（D06-new-095）：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rygrsu）
 
-样例 iuxr39：样本 15 组，步长 48 B，阈值 93 %，电流 773 mA。 归档 iuxr39：功率 278 mW；校验 0x1524；电流 695 mA；阈值 69 %；超时 56 ms；接口 GPIO。 核对 iuxr39：校验 0xC678、重试 1 轮、频率 355 kHz、步长 5 KB。 跟踪 iuxr39：总线 CAN、重试 7 次、接口 DMA、电流 514 mA。 提醒 iuxr39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·字符串长度 的测试审查与失败修复空集合」记录不符以官方最新页面为准。 核对 iuxr39：记录 D06-deepen-033 的主题为「边界值与等价类测试·字符串长度 的测试审查与失败修复空集合」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
+样例 iuxr39：样本 15 组，步长 48 B，阈值 93 %，电流 773 mA。归档 iuxr39：功率 278 mW；校验 0x1524；电流 695 mA；阈值 69 %；超时 56 ms；接口 GPIO。核对 iuxr39：校验 0xC678、重试 1 轮、频率 355 kHz、步长 5 KB。跟踪 iuxr39：总线 CAN、重试 7 次、接口 DMA、电流 514 mA。提醒 iuxr39：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·字符串长度的测试审查与失败修复空集合」记录不符以官方最新页面为准。核对 iuxr39：记录 D06-deepen-033 的主题为「边界值与等价类测试·字符串长度的测试审查与失败修复空集合」，命令 pytest --collect-only -q -k boundary 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·有符号最小值的 AI 生成测试审查与失败修复——类型宽度](./r06-deepen-032-d06-boundary-signed-min.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·空数组的 AI 生成测试审查与失败修复——超长一字节](./r06-deepen-034-d06-boundary-array-empty.md)

@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令（MSP430F67641 · R03-008）"
-description: "MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 MSP430F67641 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令（MSP430F67641）"
+description: "MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令；适用 MSP430F67641 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430f6xx"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430f6xx"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F67641 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令（MSP430F67641 · R03-008）
+# MSP430F6xx 工具链命令速查表：SPI 设备树/spidev 测试命令（MSP430F67641）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F67641）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F67641）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（SPI 设备树/spidev 测试命令） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | R03-008 焦点: P5/P8 复用 USCI 引脚（按型号）；版本 2026-12-16 核验 |
-| 目标配置/编译（SPI 设备树/spidev 测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | R03-008 焦点: P3.0–P3.7（USCI/GPIO，按封装）；版本 2026-12-16 核验 |
-| 烧录/下载（SPI 设备树/spidev 测试命令） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | R03-008 焦点: I2C OLED（USCI_B0/B1）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2 | R03-008 焦点: SPI TFT（USCI_A0/B0 SPI）；版本 2026-12-16 核验 |
-| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 | R03-008 焦点: P3.0–P3.3（USCI_A0/B0 SPI）；版本 2026-12-16 核验 |
+| 版本/环境检查（SPI 设备树/spidev 测试命令） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2 | 焦点: P5/P8 复用 USCI 引脚（按型号）；版本 2026-12-16 核验 |
+| 目标配置/编译（SPI 设备树/spidev 测试命令） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2 | 焦点: P3.0–P3.7（USCI/GPIO，按封装）；版本 2026-12-16 核验 |
+| 烧录/下载（SPI 设备树/spidev 测试命令） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2 | 焦点: I2C OLED（USCI_B0/B1）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（SPI 设备树/spidev 测试命令） | `mspdebug tilib 'prog firmware.elf'` | TI MSP430 GCC 14.2 | 焦点: SPI TFT（USCI_A0/B0 SPI）；版本 2026-12-16 核验 |
+| 抓包/日志验证（SPI 设备树/spidev 测试命令） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 | 焦点: P3.0–P3.3（USCI_A0/B0 SPI）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-008 · MSP430F6xx · SPI 工具链 | 核验日期 2026-12-16
+#  · MSP430F6xx · SPI 工具链 | 核验日期 2026-12-16
 # SDK/工具: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
@@ -73,12 +71,12 @@ msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
-echo 'verify R03-008 SPI done'
+echo 'verify  SPI done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 MSP430F6xx（MSP430F67641）的「SPI 设备树/spidev 测试命令」场景，先锁定焦点资源 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 MSP430F6xx（MSP430F67641）的「SPI 设备树/spidev 测试命令」场景，先锁定焦点资源 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 与 msp430-size firmware.elf，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-008 SPI done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 设备树/spidev 测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（MSP430F67641）：围绕「SPI 设备树/spidev 测试命令」在 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并比对 `UCA0CTLW0` 的读回值。
-- 任务 B：以 msp430-size firmware.elf 作交叉查验，对照 `UCA0BRW` 与 `P5/P8 复用 USCI 引脚（按型号）` 查验波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 msp430-size firmware.elf 作交叉查验，对照 `UCA0BRW` 与 `P5/P8 复用 USCI 引脚（按型号）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「CS 未由 GPIO 控制/未拉低」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'prog firmware.elf'` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 MSP430F67641｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 MSP430F67641｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | MSP430F6xx | MSP430F67641
+#  复核命令单 | MSP430F6xx | MSP430F67641
 # 主题: SPI 设备树/spidev 测试命令 | 总线: SPI | 焦点: msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 SD24
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（USCI_B0/B1）；P3.0–P3.3（USCI_A0/B0 SPI） | msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c / msp430-size firmware.elf 复用与电平核对 | R03-008-P758 |
-| 寄存器与标志 | UCA0CTLW0 / UCA0MCTLW | 示例地址 0x53；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R03-008-R872 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T533 |
-| 错误注入与恢复 | eUSCI 中断标志未清导致传输阻塞 | 轮询超时 9 ms；清标志后重试并记录波形 | R03-008-E774 |
-| 复核命令与证据 | `mspdebug tilib 'prog firmware.elf'` | MSP430F67641；保留日志/抓包/寄存器读回 | R03-008-C037 |
+| 本页引脚组合 | I2C OLED（USCI_B0/B1）；P3.0–P3.3（USCI_A0/B0 SPI） | msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c / msp430-size firmware.elf 复用与电平核对 | |
+| 寄存器与标志 | UCA0CTLW0 / UCA0MCTLW | 示例地址 0x53；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | eUSCI 中断标志未清导致传输阻塞 | 轮询超时 9 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug tilib 'prog firmware.elf'` | MSP430F67641；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：I2C OLED（USCI_B0/B1） → UCA0CTLW0 → eUSCI 中断标志未清导致传输阻塞 → `mspdebug tilib 'prog firmware.elf'`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-msp430f6xx-spi-3723；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x3A 0xE5 0xEF 0x04` | SPI 命令/回读字节比对 | R03-008-V653 |
-| V2 | `0x9F 0x2B 0xBF 0xBE 0xEA` | SPI 命令/回读字节比对 | R03-008-V137 |
-| V3 | `0x9F 0xA3 0x8B 0x3F 0x68` | SPI 命令/回读字节比对 | R03-008-V506 |
-| V4 | `0x9F 0xAD 0x37 0xA3 0x7B` | SPI 命令/回读字节比对 | R03-008-V060 |
-| V5 | `0x9F 0xA7 0x0D 0x15 0x0F` | SPI 命令/回读字节比对 | R03-008-V518 |
-| V6 | `0x9F 0x89 0x22 0x76 0x4A` | SPI 命令/回读字节比对 | R03-008-V076 |
-| V7 | `0x9F 0x57 0x68 0xF5 0x25` | SPI 命令/回读字节比对 | R03-008-V858 |
-| V8 | `0x9F 0x3A 0xA6 0xC9 0x50` | SPI 命令/回读字节比对 | R03-008-V441 |
+| V1 | `0x9F 0x3A 0xE5 0xEF 0x04` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x2B 0xBF 0xBE 0xEA` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xA3 0x8B 0x3F 0x68` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xAD 0x37 0xA3 0x7B` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xA7 0x0D 0x15 0x0F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x89 0x22 0x76 0x4A` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x57 0x68 0xF5 0x25` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x3A 0xA6 0xC9 0x50` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x53; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=9
-echo 'R03-008 spi msp430f6xx 665378'
+echo ' spi msp430f6xx 665378'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-008 spi msp430f6xx 665378'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-msp430f6xx-toolchain-001.md)
-- [上一轮同类速查表 R02](./r02-msp430f6xx-toolchain-008.md)
+- [相关速查表：（同系列同表型）](./r03-msp430f6xx-toolchain-001.md)
+- [上一轮同类速查表](./r02-msp430f6xx-toolchain-008.md)
+
+---
+
+**上一篇**：[MSP430F6xx 工具链命令速查表：SPI DMA 吞吐测试与性能命令（MSP430F672](./r03-msp430f6xx-toolchain-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 模块接线速查表：CAN 唤醒/待机控制脚接线（MSP430F6736（10](./r03-msp430f6xx-wiring-001.md)

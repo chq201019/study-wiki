@@ -1,17 +1,13 @@
 ---
-title: "C11 模块与 Crate r06-s36：章末项目「本地发布库 crate」feature 矩阵与依赖边界"
-description: "C11 模块与 Crate r06-s36：章末项目「本地发布库 crate」feature 矩阵与依赖边界：章末项目「本地发布库 crate」feature 矩阵与依赖边界（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate 章末项目「本地发布库 crate」feature 矩阵与依赖边界"
+description: "C11 模块与 Crate r06-s36：章末项目「本地发布库 crate」feature 矩阵与依赖边界：章末项目「本地发布库 crate」feature 矩阵与依赖边界（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s36：章末项目「本地发布库 crate」feature 矩阵与依赖边界
+# C11 模块与 Crate 章末项目「本地发布库 crate」feature 矩阵与依赖边界
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s36｜主题：章末项目「本地发布库 crate」feature 矩阵与依赖边界
 
@@ -46,33 +42,33 @@ verified_at: "2026-12-17"
 
 如果曾在模块与 Crate 的「章末项目「本地发布库 crate」feature 矩阵与依赖边界」相关规则相关代码里卡住，讲清「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，「章末项目「本地发布库 crate」feature 矩阵与依赖边界」值得逐行实验。本节主题「章末项目「本地发布库 crate」feature 矩阵与依赖边界」来自模块与 Crate 的「章末项目「本地发布库 crate」feature 矩阵与依赖边界」相关规则的典型场景，复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，下面从概念边界开始拆解。如果要把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」讲给同伴听，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，准备一个正常样例、一个失败变体和一个修复版本就足够。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实验记录中保留失败复现与修复差异，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，复习时比只看最终代码更有效。学习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」遇到分歧时以 rustc 1.85 与官方文档为准，迁移「章末项目「本地发布库 crate」feature 矩阵与依赖边界」到项目时，并保留可复跑的最小证据。
 
-#### 机制概览：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的类型与错误模型
+#### 机制概览：章末项目「本地发布库 crate」feature 矩阵与依赖边界的类型与错误模型
 
-### 要点 1：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的测试切口
+### 要点 1：章末项目「本地发布库 crate」feature 矩阵与依赖边界的测试切口
 
-学习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时把「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的测试切口」拆成输入、约束与输出，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，逐项核对更容易发现偏差。从实现角度看「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，复现「章末项目「本地发布库 crate」feature 矩阵与依赖边界」失败时，可以抓住这样一条事实，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，feature 在 [features] 中声明，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，default 可被 --no-default-features 关闭，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，用于裁剪无线协议栈或驱动实现。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实践价值在于让不变量显式化，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，后续维护者能通过类型与测试确认意图。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的示例旁标注数据所有权变化，测试「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，比只画控制流图更能避免误解。
+学习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时把「章末项目「本地发布库 crate」feature 矩阵与依赖边界的测试切口」拆成输入、约束与输出，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，逐项核对更容易发现偏差。从实现角度看「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，复现「章末项目「本地发布库 crate」feature 矩阵与依赖边界」失败时，可以抓住这样一条事实，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，feature 在 [features] 中声明，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，default 可被 --no-default-features 关闭，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，用于裁剪无线协议栈或驱动实现。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实践价值在于让不变量显式化，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，后续维护者能通过类型与测试确认意图。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的示例旁标注数据所有权变化，测试「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，比只画控制流图更能避免误解。
 
-### 要点 2：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的版本差异
+### 要点 2：章末项目「本地发布库 crate」feature 矩阵与依赖边界的版本差异
 
-对于「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的版本差异」，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，先问数据归谁所有、借用到哪里结束，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，再讨论写法。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」不是孤立技巧，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，它遵循这样的规则，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，与「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的规则对照，cargo test --doc 可单独执行并验证示例输出。如果「章末项目「本地发布库 crate」feature 矩阵与依赖边界」用于嵌入式或并发场景，评估「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，请另外标注目标平台与内存序假设。围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」做代码走查时，梳理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的约束，可用本页示例作基线，梳理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的约束，逐行核对类型与边界条件。
+对于「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的「章末项目「本地发布库 crate」feature 矩阵与依赖边界的版本差异」，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，先问数据归谁所有、借用到哪里结束，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，再讨论写法。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」不是孤立技巧，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，它遵循这样的规则，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，与「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的规则对照，cargo test --doc 可单独执行并验证示例输出。如果「章末项目「本地发布库 crate」feature 矩阵与依赖边界」用于嵌入式或并发场景，评估「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，请另外标注目标平台与内存序假设。围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」做代码走查时，梳理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的约束，可用本页示例作基线，梳理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的约束，逐行核对类型与边界条件。
 
-### 要点 3：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的工程经验
+### 要点 3：章末项目「本地发布库 crate」feature 矩阵与依赖边界的工程经验
 
-从「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的工程经验」出发复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，应能说出至少一个适用与一个应避免的场景。理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时不能忽略，提示「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实现，workspace 用一个 Cargo.lock 统一成员依赖版本，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，成员 crate 之间可以用路径依赖共享协议类型。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的复盘里区分语言规则、库 API 与实现错误三类原因，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，更容易找到根因。把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」与本章下一节的概念连接起来，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，可形成完整知识路径。
+从「章末项目「本地发布库 crate」feature 矩阵与依赖边界的工程经验」出发复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，应能说出至少一个适用与一个应避免的场景。理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时不能忽略，提示「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实现，workspace 用一个 Cargo.lock 统一成员依赖版本，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，放到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」里也要核对，成员 crate 之间可以用路径依赖共享协议类型。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的复盘里区分语言规则、库 API 与实现错误三类原因，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，更容易找到根因。把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」与本章下一节的概念连接起来，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，可形成完整知识路径。
 
-### 要点 4：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的工程落点
+### 要点 4：章末项目「本地发布库 crate」feature 矩阵与依赖边界的工程落点
 
-「章末项目「本地发布库 crate」feature 矩阵与依赖边界」在「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的工程落点」上有明确边界，提示「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实现，越界时要么编译失败，针对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，要么必须显式改写设计。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」相关的常见疑问，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，大多可回到这条事实，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，pub(crate)、pub(super) 与私有项控制可见性边界，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的验收清单，外部只能访问明确公开的接口。围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」做抽象时，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，先保证小函数可测试，评估「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，再决定是否引入 trait 或宏。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的讲解重点是规则与边界，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，不要在生产代码中直接复制演示用常量。
+「章末项目「本地发布库 crate」feature 矩阵与依赖边界」在「章末项目「本地发布库 crate」feature 矩阵与依赖边界的工程落点」上有明确边界，提示「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的实现，越界时要么编译失败，针对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，要么必须显式改写设计。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」相关的常见疑问，观察「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的行为，大多可回到这条事实，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，pub(crate)、pub(super) 与私有项控制可见性边界，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的验收清单，外部只能访问明确公开的接口。围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」做抽象时，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，先保证小函数可测试，评估「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，再决定是否引入 trait 或宏。「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的讲解重点是规则与边界，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，不要在生产代码中直接复制演示用常量。
 
-### 要点 5：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的迁移要点
+### 要点 5：章末项目「本地发布库 crate」feature 矩阵与依赖边界的迁移要点
 
-先画出「章末项目「本地发布库 crate」feature 矩阵与依赖边界」在「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的迁移要点」下的数据流，检查「章末项目「本地发布库 crate」feature 矩阵与依赖边界」前，再决定函数签名与错误类型，对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」来说，能少走弯路。学习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」之前，评审「章末项目「本地发布库 crate」feature 矩阵与依赖边界」改动时，先吃透这条规则，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「章末项目「本地发布库 crate」feature 矩阵与依赖边界」要守住的边界，所有成员共享一个 Cargo.lock。因此在C11 模块与 Crate里处理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」场景里，应把验证命令写进日常流程，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，而不是依赖记忆。把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的边界用例写成表格，就「章末项目「本地发布库 crate」feature 矩阵与依赖边界」而言，输入、期望输出与错误分支会一目了然。
+先画出「章末项目「本地发布库 crate」feature 矩阵与依赖边界」在「章末项目「本地发布库 crate」feature 矩阵与依赖边界的迁移要点」下的数据流，检查「章末项目「本地发布库 crate」feature 矩阵与依赖边界」前，再决定函数签名与错误类型，对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」来说，能少走弯路。学习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」之前，评审「章末项目「本地发布库 crate」feature 矩阵与依赖边界」改动时，先吃透这条规则，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，这也是「章末项目「本地发布库 crate」feature 矩阵与依赖边界」要守住的边界，所有成员共享一个 Cargo.lock。因此在C11 模块与 Crate里处理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」场景里，应把验证命令写进日常流程，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，而不是依赖记忆。把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的边界用例写成表格，就「章末项目「本地发布库 crate」feature 矩阵与依赖边界」而言，输入、期望输出与错误分支会一目了然。
 
-### 要点 6：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的平台前提
+### 要点 6：章末项目「本地发布库 crate」feature 矩阵与依赖边界的平台前提
 
-「章末项目「本地发布库 crate」feature 矩阵与依赖边界 的平台前提」决定「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的适用边界，复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，越界时编译器通常给出明确错误码或帮助信息。调试「章末项目「本地发布库 crate」feature 矩阵与依赖边界」问题时，从「章末项目「本地发布库 crate」feature 矩阵与依赖边界」出发，可用这条事实判断现象是否合理，在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」场景里，cargo build --bin name 只构建指定二进制，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的验收清单，--lib 只构建库目标，这一点对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」同样关键，--all-targets 包含测试与示例。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的排错过程中，结合「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，把失败样例保留为测试或注释，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，能防止同类问题再次出现。完成「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后把仍不确定的假设列成清单，分析「章末项目「本地发布库 crate」feature 矩阵与依赖边界」数据流时，下一节或目标板实验中逐项验证。
+「章末项目「本地发布库 crate」feature 矩阵与依赖边界的平台前提」决定「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的适用边界，复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，越界时编译器通常给出明确错误码或帮助信息。调试「章末项目「本地发布库 crate」feature 矩阵与依赖边界」问题时，从「章末项目「本地发布库 crate」feature 矩阵与依赖边界」出发，可用这条事实判断现象是否合理，在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」场景里，cargo build --bin name 只构建指定二进制，回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的验收清单，--lib 只构建库目标，这一点对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」同样关键，--all-targets 包含测试与示例。在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的排错过程中，结合「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，把失败样例保留为测试或注释，整理「章末项目「本地发布库 crate」feature 矩阵与依赖边界」笔记时，能防止同类问题再次出现。完成「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后把仍不确定的假设列成清单，分析「章末项目「本地发布库 crate」feature 矩阵与依赖边界」数据流时，下一节或目标板实验中逐项验证。
 
-#### 补充练习：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的反例观察
+#### 补充练习：章末项目「本地发布库 crate」feature 矩阵与依赖边界的反例观察
 
 尝试为「章末项目「本地发布库 crate」feature 矩阵与依赖边界」构造一个反例，迁移「章末项目「本地发布库 crate」feature 矩阵与依赖边界」到项目时，记录「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的编译器或运行时输出，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，再把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的失败现象逐条对应本节要点。能说清「章末项目「本地发布库 crate」feature 矩阵与依赖边界」违反哪条约束，围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，就说明掌握了「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的核心边界。
 
@@ -85,7 +81,7 @@ verified_at: "2026-12-17"
 
 ## 示例验证
 
-#### 示例 1：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的主机程序
+#### 示例 1：章末项目「本地发布库 crate」feature 矩阵与依赖边界的主机程序
 
 ```rust
 // 主题：章末项目「本地发布库 crate」feature 矩阵与依赖边界（r06-036 示例 · edition 2024 · rustc 1.85）
@@ -124,7 +120,7 @@ fn main() {
 
 示例 1 用最少的语言特性呈现「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，避免无关细节干扰判断。对照「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的预期输出：`tag=r06-036 kinds=mem+flash total=35`。
 
-#### 验证 2：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的主机程序
+#### 验证 2：章末项目「本地发布库 crate」feature 矩阵与依赖边界的主机程序
 
 ```rust
 // 主题：章末项目「本地发布库 crate」feature 矩阵与依赖边界（r06-036 示例 · edition 2024 · rustc 1.85）
@@ -142,7 +138,7 @@ fn main() {
 
 围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的示例 2 不依赖平台外设，主机运行结果与页面说明一一对应。运行「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后应看到：`tag=r06-036 features=i2c+can`。
 
-#### 验证 3：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的命令核验
+#### 验证 3：章末项目「本地发布库 crate」feature 矩阵与依赖边界的命令核验
 
 ```bash
 # 核验命令（r06-036 · 章末项目「本地发布库 crate」feature 矩阵与依赖边界 · edition 2024 / rustc 1.85）
@@ -157,13 +153,13 @@ cargo check --all-features
 
 ## 常见坑与编译错误
 
-1. 练习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时如果遇到：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏 建议对照官方文档逐项核对签名与约束。
+1. 练习「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时如果遇到：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏建议对照官方文档逐项核对签名与约束。
 
-2. 「章末项目「本地发布库 crate」feature 矩阵与依赖边界」上手阶段容易踩到：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面 把失败样例与修复差异一起记入笔记更有效。
+2. 「章末项目「本地发布库 crate」feature 矩阵与依赖边界」上手阶段容易踩到：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面把失败样例与修复差异一起记入笔记更有效。
 
-3. 从「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的经验看，以下问题最容易被忽略：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层 修复后记得补上自检步骤。
+3. 从「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的经验看，以下问题最容易被忽略：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层修复后记得补上自检步骤。
 
-4. 把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」用到项目里之前，确认没有忽略：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库 这类问题常在输入变化后暴露。
+4. 把「章末项目「本地发布库 crate」feature 矩阵与依赖边界」用到项目里之前，确认没有忽略：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库这类问题常在输入变化后暴露。
 
 围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的常见坑与编译错误，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，先核对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的诊断线索，理解「章末项目「本地发布库 crate」feature 矩阵与依赖边界」后，再回到「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的构建与运行结果逐项排查。
 
@@ -189,13 +185,13 @@ cargo check --all-features
 
 参考答案，验证「章末项目「本地发布库 crate」feature 矩阵与依赖边界」输出时，先定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」示例中承担约束的变量或类型，分析「章末项目「本地发布库 crate」feature 矩阵与依赖边界」数据流时，再说明删除或改动后编译器报告的跨度，针对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，必要时保留最小复现。记录「章末项目「本地发布库 crate」feature 矩阵与依赖边界」结论时注明「章末项目「本地发布库 crate」feature 矩阵与依赖边界」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的代码审查
+### 练习 4（代码阅读与找错）：章末项目「本地发布库 crate」feature 矩阵与依赖边界的代码审查
 
 代码阅读题，评估「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，在「章末项目「本地发布库 crate」feature 矩阵与依赖边界」示例中找出数据所有权发生转移的那一行，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，并说明之后哪些变量仍可使用。
 
 参考答案，定位「章末项目「本地发布库 crate」feature 矩阵与依赖边界」诊断时，逐条解释「章末项目「本地发布库 crate」feature 矩阵与依赖边界」命令块中的版本检查、构建检查与运行命令，验证「章末项目「本地发布库 crate」feature 矩阵与依赖边界」输出时，编译期约束优先由 cargo check 验证。
 
-### 练习 5（编程与调试）：章末项目「本地发布库 crate」feature 矩阵与依赖边界 的落地任务
+### 练习 5（编程与调试）：章末项目「本地发布库 crate」feature 矩阵与依赖边界的落地任务
 
 评审任务，测试「章末项目「本地发布库 crate」feature 矩阵与依赖边界」边界时，给出一段含「章末项目「本地发布库 crate」feature 矩阵与依赖边界」典型误用的代码，围绕「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，写出审查意见、最小修复 diff 与防止复发的测试方案。
 
@@ -223,3 +219,7 @@ cargo check --all-features
 ---
 
 **资料来源与核验**，讨论「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，关于「章末项目「本地发布库 crate」feature 矩阵与依赖边界」，按「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的规则，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「章末项目「本地发布库 crate」feature 矩阵与依赖边界」命令以 rustc 1.85 与 edition 2024 为准，从「章末项目「本地发布库 crate」feature 矩阵与依赖边界」出发，核对「章末项目「本地发布库 crate」feature 矩阵与依赖边界」的寄存器、引脚或时钟时，复盘「章末项目「本地发布库 crate」feature 矩阵与依赖边界」时，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s35-project-local-crate-api-modules](./r06-s35-project-local-crate-api-modules.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s37-project-local-crate-doctest-readme](./r06-s37-project-local-crate-doctest-readme.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "HardFault 与 HIL · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "hardfault-hil", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "HardFault 与 HIL · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "hardfault-hil", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-025-hardfault-hil-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：HardFault 与 HIL 的最小复现已观测证据—— 失败案例、复现验证与清单
 
-基线 ukac74：电流 165 mA；超时 180 ms；总线 I2C；时钟 48 MHz；功率 890 mW；频率 524 kHz。 核对 ukac74：超时 430 ms，样本 72 份，频率 457 kHz，掩码 0x6260，偏移 0x7ECC，阈值 69 %；主题 HardFault 与 HIL · 最小复现已观测证据。 归档 ukac74：超时 508 ms；总线 SPI；重试 7 次；电流 738 mA；步长 27 B。
+基线 ukac74：电流 165 mA；超时 180 ms；总线 I2C；时钟 48 MHz；功率 890 mW；频率 524 kHz。核对 ukac74：超时 430 ms，样本 72 份，频率 457 kHz，掩码 0x6260，偏移 0x7ECC，阈值 69 %；主题 HardFault 与 HIL · 最小复现已观测证据。归档 ukac74：超时 508 ms；总线 SPI；重试 7 次；电流 738 mA；步长 27 B。
 
 ## 适用范围与核验口径（vdyuvk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 ukac74：功率 90 mW；电流 248 mA；频率 82 kHz；步长 47 B。 样例 ukac74：步长 32 KB，校验 0xD312，超时 193 ms，样本 72 组，电压 2.5 V。 配置 ukac74：超时 506 ms，温度 26 °C，频率 285 kHz，步长 53 KB。
+记录 ukac74：功率 90 mW；电流 248 mA；频率 82 kHz；步长 47 B。样例 ukac74：步长 32 KB，校验 0xD312，超时 193 ms，样本 72 组，电压 2.5 V。配置 ukac74：超时 506 ms，温度 26 °C，频率 285 kHz，步长 53 KB。
 
 ## 核心要点（8 条）（vdyuvk）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-025） |
 | `pytest -q -k hardfault_hil_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-025） |
 
-配置 ukac74：超时 357 ms；频率 134 kHz；重试 3 轮；步长 36 KB；温度 66 °C；偏移 0x8539。 对照 ukac74：偏移 0x5319；步长 19 KB；功率 251 mW；时钟 80 MHz；接口 UART；总线 CAN。 记录 ukac74：接口 CAN，总线 UART，偏移 0xE328，阈值 69 %，超时 72 ms。
+配置 ukac74：超时 357 ms；频率 134 kHz；重试 3 轮；步长 36 KB；温度 66 °C；偏移 0x8539。对照 ukac74：偏移 0x5319；步长 19 KB；功率 251 mW；时钟 80 MHz；接口 UART；总线 CAN。记录 ukac74：接口 CAN，总线 UART，偏移 0xE328，阈值 69 %，超时 72 ms。
 
 ```python
 # 主题：HardFault 与 HIL · 最小复现已观测证据（D05-deepen-025）
@@ -87,7 +85,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL · ） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（HardFault 与 HIL） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 27 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 84% / 299 KB / R06-D05 / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080EB / 80 MHz / 245 ms / 3.1 V / 84% / 299 KB / E0719 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vdyuvk）
 
-验收 ukac74：样本 17 份；阈值 86 %；温度 24 °C；接口 SPI；掩码 0x5329。 基线 ukac74：功率 653 mW；超时 114 ms；接口 PWM；掩码 0x6260；校验 0x3057。 复核 ukac74：重试 3 轮；超时 93 ms；步长 5 B；样本 18 份；阈值 63 %；命令 pytest -q -x --tb=short。
+验收 ukac74：样本 17 份；阈值 86 %；温度 24 °C；接口 SPI；掩码 0x5329。基线 ukac74：功率 653 mW；超时 114 ms；接口 PWM；掩码 0x6260；校验 0x3057。复核 ukac74：重试 3 轮；超时 93 ms；步长 5 B；样本 18 份；阈值 63 %；命令 pytest -q -x --tb=short。
 
-记录 ukac74：偏移 0x5319，掩码 0xACD3，电压 1.8 V，频率 680 kHz，接口 CAN，超时 405 ms。 口径 ukac74：接口 DMA；电压 2.8 V；掩码 0xCC26；时钟 115 MHz。 配置 ukac74：超时 201 ms；电流 596 mA；时钟 43 MHz；功率 677 mW；温度 23 °C；重试 1 轮。
+记录 ukac74：偏移 0x5319，掩码 0xACD3，电压 1.8 V，频率 680 kHz，接口 CAN，超时 405 ms。口径 ukac74：接口 DMA；电压 2.8 V；掩码 0xCC26；时钟 115 MHz。配置 ukac74：超时 201 ms；电流 596 mA；时钟 43 MHz；功率 677 mW；温度 23 °C；重试 1 轮。
 
-样例 ukac74：总线 CAN；频率 285 kHz；电流 275 mA；电压 1.8 V；阈值 90 %。 口径 ukac74：重试 3 轮，总线 ADC，掩码 0xCC26，阈值 73 %，步长 39 KB。 对照 ukac74：温度 95 °C、阈值 84 %、频率 510 kHz、电压 2.0 V、接口 PWM。 跟踪 ukac74：重试 3 轮，电流 329 mA，阈值 93 %，样本 107 组，功率 269 mW。 配置 ukac74：校验 0x7924；电流 812 mA；样本 102 条；接口 DMA。
+样例 ukac74：总线 CAN；频率 285 kHz；电流 275 mA；电压 1.8 V；阈值 90 %。口径 ukac74：重试 3 轮，总线 ADC，掩码 0xCC26，阈值 73 %，步长 39 KB。对照 ukac74：温度 95 °C、阈值 84 %、频率 510 kHz、电压 2.0 V、接口 PWM。跟踪 ukac74：重试 3 轮，电流 329 mA，阈值 93 %，样本 107 组，功率 269 mW。配置 ukac74：校验 0x7924；电流 812 mA；样本 102 条；接口 DMA。
 
 ## 关联阅读（vdyuvk）
 
-- R06 基础页：[r06-025-hardfault-hil-min-repro.md](r06-025-hardfault-hil-min-repro.md)
-- 同模块 R06 关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
+- 基础页：[r06-025-hardfault-hil-min-repro.md](r06-025-hardfault-hil-min-repro.md)
+- 同模块关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vdyuvk）
 
-验收 ukac74：时钟 170 MHz，功率 95 mW，电压 2.8 V，重试 8 轮。 核对 ukac74：偏移 0x5319，频率 26 kHz，重试 8 轮，总线 GPIO。 基线 ukac74：阈值 89 %，接口 SPI，功率 182 mW，电流 331 mA，频率 447 kHz。 复核 ukac74：步长 52 KB；偏移 0x1987；电压 2.8 V；时钟 164 MHz。 提醒 ukac74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 ukac74：记录 D05-deepen-025 的主题为「HardFault 与 HIL · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+验收 ukac74：时钟 170 MHz，功率 95 mW，电压 2.8 V，重试 8 轮。核对 ukac74：偏移 0x5319，频率 26 kHz，重试 8 轮，总线 GPIO。基线 ukac74：阈值 89 %，接口 SPI，功率 182 mW，电流 331 mA，频率 447 kHz。复核 ukac74：步长 52 KB；偏移 0x1987；电压 2.8 V；时钟 164 MHz。提醒 ukac74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「HardFault 与 HIL · 最小复现已观测证据」记录不符以官方最新页面为准。核对 ukac74：记录 D05-deepen-025 的主题为「HardFault 与 HIL · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：并发与竞态的调试上下文打包与修复验证—— 失败案例、复现验证与清单](./r06-deepen-024-concurrency-race-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：HardFault 与 HIL 的假设迭代与二分定位—— 失败案例、](./r06-deepen-026-hardfault-hil-hypothesis-bisect.md)

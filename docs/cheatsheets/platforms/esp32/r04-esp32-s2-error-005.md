@@ -1,6 +1,6 @@
 ---
-title: "ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）（ESP32-S2-Kaluga-1 · R04-005）"
-description: "ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）；适用 ESP32-S2-Kaluga-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）（ESP32-S2-Kaluga-1）"
+description: "ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）；适用 ESP32-S2-Kaluga-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
@@ -8,12 +8,10 @@ tags:
   - "series/esp32-s2"
   - "topic/adc"
   - "adc"
-  - "round/r04"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-s2"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-Kaluga-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -24,9 +22,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）（ESP32-S2-Kaluga-1 · R04-005）
+# ESP32-S2 错误码速查表：ADC 噪声滤波与平均值（定位与恢复）（ESP32-S2-Kaluga-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-Kaluga-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-005 ｜ **本页**：R04-005-esp32-s2-error-adc
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-Kaluga-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 ADC/模拟采样：ADC1（10 通道）＋ADC2（10 通道），12 位 SAR；无蓝牙；支持 DAC1/DAC2（GPIO17/18）
 - 表型/平台组：错误码（esp32 / esp32-s2）
 - 核验日期：2026-12-16
-- 本篇编号：R04-005-esp32-s2-error-adc
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜ADC 噪声滤波与平均值（定位与恢复）**：ESP32-S2（适用 ESP32-S2-Kaluga-1）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「ADC 噪声滤波与平均值（定位与恢复）」（ADC/模拟采样）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-005-esp32-s2-error-adc。
+1. **主题定位与适用范围｜ADC 噪声滤波与平均值（定位与恢复）**：ESP32-S2（适用 ESP32-S2-Kaluga-1）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「ADC 噪声滤波与平均值（定位与恢复）」（ADC/模拟采样）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **ADC 噪声滤波与平均值（定位与恢复）｜错误域与排查总览**：ESP32-S2（ESP32-S2-Kaluga-1）在 ESP-IDF v5.5.x 下排查「ADC 噪声滤波与平均值（定位与恢复）」时，先区分硬件接线/电平、设定寄存器、时钟/分频、中断/DMA 与软件算法五类；无蓝牙；入口错误：DAC 输出带载能力弱（需运放/缓冲）。
 3. **ADC 噪声滤波与平均值（定位与恢复）｜典型错误与触发条件**：DAC 输出带载能力弱（需运放/缓冲）；衰减设定与输入电压超量程导致饱和。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **ADC 噪声滤波与平均值（定位与恢复）｜状态与寄存器定位**：先复核 GPIO46 仅输入无法作为 PWM/输出 与 衰减设置与输入电压超量程导致饱和 的状态/错误标志；SENS_SAR_MEAS_WAIT2_REG、SENS_SAR_READ_STATUS1_REG 需回读；ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表）。
+4. **ADC 噪声滤波与平均值（定位与恢复）｜状态与寄存器定位**：先复核 GPIO46 仅输入无法作为 PWM/输出与衰减设置与输入电压超量程导致饱和的状态/错误标志；SENS_SAR_MEAS_WAIT2_REG、SENS_SAR_READ_STATUS1_REG 需回读；ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表）。
 5. **ADC 噪声滤波与平均值（定位与恢复）｜电气与接线排查**：3.3 V；GPIO 非 5 V 耐压；避让模组 Flash/PSRAM 占用引脚。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **ADC 噪声滤波与平均值（定位与恢复）｜时钟/分频/采样时间比对**：SENS_SAR_READ_CTRL_REG1 与 adc_cali_raw_to_voltage() 相应的时钟源/分频/量程按数据手册重算；ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） 常由时钟误差、预分频或晶振负载电容引起。
+6. **ADC 噪声滤波与平均值（定位与恢复）｜时钟/分频/采样时间比对**：SENS_SAR_READ_CTRL_REG1 与 adc_cali_raw_to_voltage 相应的时钟源/分频/量程按数据手册重算；ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） 常由时钟误差、预分频或晶振负载电容引起。
 7. **ADC 噪声滤波与平均值（定位与恢复）｜中断/DMA/标志清除边界**：ESP_ERR_TIMEOUT（adc_oneshot_read 超时）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **ADC 噪声滤波与平均值（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 PWM/定时输出：ESP_ERR_NOT_FOUND（LEDC 定时器已被占用）；电源/低功耗：3.3V 去耦不足导致 ADC 基准噪声增大；电机/执行器：电机不转（H 桥使能/方向脚未拉高或 PWM 占空比为 0）；电池/充电管理：TP4056 不充电或发烫（5V 输入不足/电池过放/保护板触发）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **ADC 噪声滤波与平均值（定位与恢复）｜定位命令与日志**：xtensa-esp32s2-elf-gdb build/app.elf；idf.py size；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -60,14 +58,14 @@ sources:
 | --- | --- | --- | --- |
 | DAC 输出带载能力弱（需运放/缓冲） | 通道/参考配置不匹配（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_MEAS_WAIT2_REG 与日志；xtensa-esp32s2-elf-gdb build/app.elf | 先查接线与电平；GPIO9/GPIO10（ADC1 光敏采样常用） |
 | 衰减配置与输入电压超量程导致饱和 | 供电/去耦/地回流问题（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_READ_STATUS1_REG 与日志；idf.py size | 回读状态寄存器；VDDA/AREF 模拟电源与去耦引脚 |
-| ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | 时钟/预分频/采样时间误差（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_READ_CTRL_REG1 与日志；idf.py menuconfig  # Component config -> ADC / DAC | 重算时钟/分频；GPIO1–GPIO10（ADC1_CH0–CH9） |
+| ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | 时钟/预分频/采样时间误差（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_READ_CTRL_REG1 与日志；idf.py menuconfig # Component config -> ADC / DAC | 重算时钟/分频；GPIO1–GPIO10（ADC1_CH0–CH9） |
 | ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | 标志未清/FIFO 溢出（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_READ_CTRL_REG2 与日志；idf.py -p /dev/ttyUSB0 flash monitor | 清标志后重测；GPIO11–GPIO20（ADC2 通道，按 TRM 表） |
 | ADC 读数跳变（VDDA/AREF 去耦不足或输入源阻抗高） | 引脚复用/驱动配置错（ADC 噪声滤波与平均值（定位与恢复）） | 查 SENS_SAR_ATTEN1_REG 与日志；idf.py --version | 对照勘误与手册；GPIO17（DAC1 输出） |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S2 · R04-005
+// ESP-IDF v5.5.x · ESP32-S2 · 
 // 主题: ADC 噪声滤波与平均值（定位与恢复） | 适用: ESP32-S2-Kaluga-1
 #include "esp_adc/adc_oneshot.h"
 #include "esp_adc/adc_cali.h"
@@ -86,80 +84,80 @@ void r04_adc_read(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S2（ESP32-S2-Kaluga-1）的「ADC 噪声滤波与平均值（定位与恢复）」场景，先锁定焦点资源 GPIO46 仅输入无法作为 PWM/输出 与 衰减设置与输入电压超量程导致饱和，再用对照表规划引脚、电平、寄存器与命令。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-005-esp32-s2-error-adc）。
+本篇面向 ESP32-S2（ESP32-S2-Kaluga-1）的「ADC 噪声滤波与平均值（定位与恢复）」场景，先锁定焦点资源 GPIO46 仅输入无法作为 PWM/输出与衰减设置与输入电压超量程导致饱和，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- DAC 输出带载能力弱（需运放/缓冲）（本页 R04-005-esp32-s2-error-adc 观察项）。
-- 衰减设定与输入电压超量程导致饱和（本篇 R04-005-esp32-s2-error-adc 观察项）。
-- ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表）（本篇 R04-005-esp32-s2-error-adc 观察项）。
-- 电气边界：3.3 V；GPIO 非 5 V 耐压；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「ADC 噪声滤波与平均值（定位与恢复）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇 R04-005-esp32-s2-error-adc）
-- 版本边界：R04-005-esp32-s2-error-adc 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- DAC 输出带载能力弱（需运放/缓冲）（本页观察项）。
+- 衰减设定与输入电压超量程导致饱和（本篇观察项）。
+- ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表）（本篇观察项）。
+- 电气边界：3.3 V；GPIO 非 5 V 耐压；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「ADC 噪声滤波与平均值（定位与恢复）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-005-esp32-s2-error-adc 迁移前先复核「ADC 噪声滤波与平均值（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 GPIO46 仅输入无法作为 PWM/输出 与 衰减设定与输入电压超量程导致饱和），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「ADC 噪声滤波与平均值（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 GPIO46 仅输入无法作为 PWM/输出与衰减设定与输入电压超量程导致饱和），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-005）
+## 模拟/功率实作任务单
 
-- 任务 A（ESP32-S2-Kaluga-1）：围绕「ADC 噪声滤波与平均值（定位与恢复）」在 GPIO46 仅输入无法作为 PWM/输出 上搭建最小测试，记录 `openocd -f board/esp32s2-kaluga-1.cfg` 的输出，并比对 `SENS_SAR_READ_STATUS1_REG` 的读回值。
-- 任务 B：以 衰减设置与输入电压超量程导致饱和 作交叉查验，对照 `SENS_SAR_READ_CTRL_REG1` 与 `GPIO18（DAC2 输出）` 查验波形、电平与状态标志，记录 R04-005 实测数据。
+- 任务 A（ESP32-S2-Kaluga-1）：围绕「ADC 噪声滤波与平均值（定位与恢复）」在 GPIO46 仅输入无法作为 PWM/输出上搭建最小测试，记录 `openocd -f board/esp32s2-kaluga-1.cfg` 的输出，并比对 `SENS_SAR_READ_STATUS1_REG` 的读回值。
+- 任务 B：以衰减设置与输入电压超量程导致饱和作交叉查验，对照 `SENS_SAR_READ_CTRL_REG1` 与 `GPIO18（DAC2 输出）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「DAC 输出带载能力弱（需运放/缓冲）」边界场景，按本篇定位步骤排查并用 `idf.py size` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32-S2-Kaluga-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜R04-005｜本篇 R04-005-esp32-s2-error-adc｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-Kaluga-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-005 复核命令单 | ESP32-S2 | ESP32-S2-Kaluga-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-Kaluga-1
 # 主题: ADC 噪声滤波与平均值（定位与恢复） | 域: ADC/模拟采样 | 焦点: GPIO46 仅输入无法作为 PWM/输出
 idf.py -p /dev/ttyUSB0 flash monitor
 idf.py --version
 idf.py set-target esp32s2
 idf.py build
-echo 'verify R04-005 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO18（DAC2 输出）；VDDA/AREF 模拟电源与去耦引脚 | GPIO46 仅输入无法作为 PWM/输出 / 衰减配置与输入电压超量程导致饱和 复用与电平/量程核对 | R04-005-P237 |
-| 寄存器与标志 | SENS_SAR_READ_CTRL_REG2 / SENS_SAR_ATTEN2_REG | 示例配置值 0x35；按 ESP32-S2 Technical Reference Manual v1.5 读回 | R04-005-R187 |
-| 时序/功率参数（示例） | PWM 示例 550 Hz；占空比 61%；采样周期 45 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-005-T364 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3107 mV；衰减配置与输入电压超量程导致饱和 | 断电检查接线与极性后重试并记录波形 | R04-005-E351 |
-| 复核命令与证据 | `esptool.py --chip esp32s2 chip_id` | ESP32-S2-Kaluga-1；保留日志/波形/寄存器读回 | R04-005-C918 |
+| 本页引脚组合 | GPIO18（DAC2 输出）；VDDA/AREF 模拟电源与去耦引脚 | GPIO46 仅输入无法作为 PWM/输出 / 衰减配置与输入电压超量程导致饱和复用与电平/量程核对 | |
+| 寄存器与标志 | SENS_SAR_READ_CTRL_REG2 / SENS_SAR_ATTEN2_REG | 示例配置值 0x35；按 ESP32-S2 Technical Reference Manual v1.5 读回 | |
+| 时序/功率参数（示例） | PWM 示例 550 Hz；占空比 61%；采样周期 45 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3107 mV；衰减配置与输入电压超量程导致饱和 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `esptool.py --chip esp32s2 chip_id` | ESP32-S2-Kaluga-1；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：GPIO18（DAC2 输出） → SENS_SAR_READ_CTRL_REG2 → 衰减设置与输入电压超量程导致饱和 → `esptool.py --chip esp32s2 chip_id`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-005-esp32-s2-adc-0708；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-005-esp32-s2-error-adc）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 GPIO46 仅输入无法作为 PWM/输出。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 GPIO46 仅输入无法作为 PWM/输出。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（ADC/模拟采样） | VDDA/AREF 模拟电源与去耦引脚 | SENS_SAR_READ_CTRL_REG2 | adc_cali_create_scheme() | 衰减配置与输入电压超量程导致饱和 | R04-005-esp32-s2-error-adc-S1-5009 |
-| 快照 2（ADC/模拟采样） | GPIO1–GPIO10（ADC1_CH0–CH9） | SENS_SAR_ATTEN1_REG | adc_cali_raw_to_voltage() | ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | R04-005-esp32-s2-error-adc-S2-1924 |
-| 快照 3（ADC/模拟采样） | GPIO11–GPIO20（ADC2 通道，按 TRM 表） | SENS_SAR_ATTEN2_REG | adc_continuous_new_handle() | ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | R04-005-esp32-s2-error-adc-S3-8665 |
-| 快照 4（ADC/模拟采样） | GPIO17（DAC1 输出） | SENS_SAR_MEAS_WAIT2_REG | adc_oneshot_new_unit() | ADC 读数跳变（VDDA/AREF 去耦不足或输入源阻抗高） | R04-005-esp32-s2-error-adc-S4-7713 |
-| 快照 5（ADC/模拟采样） | GPIO18（DAC2 输出） | SENS_SAR_READ_STATUS1_REG | adc_oneshot_config_channel() | GPIO46 仅输入无法作为 PWM/输出 | R04-005-esp32-s2-error-adc-S5-0448 |
-| 快照 6（ADC/模拟采样） | GPIO9/GPIO10（ADC1 光敏采样常用） | SENS_SAR_READ_CTRL_REG1 | adc_oneshot_read() | DAC 输出带载能力弱（需运放/缓冲） | R04-005-esp32-s2-error-adc-S6-9706 |
-| 快照 7（ADC/模拟采样） | VDDA/AREF 模拟电源与去耦引脚 | SENS_SAR_READ_CTRL_REG2 | adc_cali_create_scheme() | 衰减配置与输入电压超量程导致饱和 | R04-005-esp32-s2-error-adc-S7-7915 |
-| 快照 8（ADC/模拟采样） | GPIO1–GPIO10（ADC1_CH0–CH9） | SENS_SAR_ATTEN1_REG | adc_cali_raw_to_voltage() | ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | R04-005-esp32-s2-error-adc-S8-7429 |
-| 快照 9（ADC/模拟采样） | GPIO11–GPIO20（ADC2 通道，按 TRM 表） | SENS_SAR_ATTEN2_REG | adc_continuous_new_handle() | ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | R04-005-esp32-s2-error-adc-S9-4967 |
-| 快照 10（ADC/模拟采样） | GPIO17（DAC1 输出） | SENS_SAR_MEAS_WAIT2_REG | adc_oneshot_new_unit() | ADC 读数跳变（VDDA/AREF 去耦不足或输入源阻抗高） | R04-005-esp32-s2-error-adc-S10-5131 |
+| 快照 1（ADC/模拟采样） | VDDA/AREF 模拟电源与去耦引脚 | SENS_SAR_READ_CTRL_REG2 | adc_cali_create_scheme | 衰减配置与输入电压超量程导致饱和 | |
+| 快照 2（ADC/模拟采样） | GPIO1–GPIO10（ADC1_CH0–CH9） | SENS_SAR_ATTEN1_REG | adc_cali_raw_to_voltage | ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | |
+| 快照 3（ADC/模拟采样） | GPIO11–GPIO20（ADC2 通道，按 TRM 表） | SENS_SAR_ATTEN2_REG | adc_continuous_new_handle | ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | |
+| 快照 4（ADC/模拟采样） | GPIO17（DAC1 输出） | SENS_SAR_MEAS_WAIT2_REG | adc_oneshot_new_unit | ADC 读数跳变（VDDA/AREF 去耦不足或输入源阻抗高） | |
+| 快照 5（ADC/模拟采样） | GPIO18（DAC2 输出） | SENS_SAR_READ_STATUS1_REG | adc_oneshot_config_channel | GPIO46 仅输入无法作为 PWM/输出 | |
+| 快照 6（ADC/模拟采样） | GPIO9/GPIO10（ADC1 光敏采样常用） | SENS_SAR_READ_CTRL_REG1 | adc_oneshot_read | DAC 输出带载能力弱（需运放/缓冲） | |
+| 快照 7（ADC/模拟采样） | VDDA/AREF 模拟电源与去耦引脚 | SENS_SAR_READ_CTRL_REG2 | adc_cali_create_scheme | 衰减配置与输入电压超量程导致饱和 | |
+| 快照 8（ADC/模拟采样） | GPIO1–GPIO10（ADC1_CH0–CH9） | SENS_SAR_ATTEN1_REG | adc_cali_raw_to_voltage | ESP_ERR_INVALID_ARG（ADC 通道号超出 S2 通道表） | |
+| 快照 9（ADC/模拟采样） | GPIO11–GPIO20（ADC2 通道，按 TRM 表） | SENS_SAR_ATTEN2_REG | adc_continuous_new_handle | ESP_ERR_TIMEOUT（adc_oneshot_read 超时） | |
+| 快照 10（ADC/模拟采样） | GPIO17（DAC1 输出） | SENS_SAR_MEAS_WAIT2_REG | adc_oneshot_new_unit | ADC 读数跳变（VDDA/AREF 去耦不足或输入源阻抗高） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `CH4 0x43 0x2F 1963mV 1.63x` | ADC 通道/原始值/换算模板 | R04-005-V862 |
-| V2 | `CH4 0x5A 0x76 2425mV 1.69x` | ADC 通道/原始值/换算模板 | R04-005-V308 |
-| V3 | `CH2 0x64 0x90 1033mV 2.1x` | ADC 通道/原始值/换算模板 | R04-005-V246 |
-| V4 | `CH2 0x8E 0xC4 2420mV 1.4x` | ADC 通道/原始值/换算模板 | R04-005-V851 |
-| V5 | `CH5 0x7F 0x2A 1132mV 1.61x` | ADC 通道/原始值/换算模板 | R04-005-V444 |
-| V6 | `CH5 0x8E 0xFD 2519mV 1.55x` | ADC 通道/原始值/换算模板 | R04-005-V738 |
-| V7 | `CH8 0xDD 0xE1 1907mV 3.39x` | ADC 通道/原始值/换算模板 | R04-005-V311 |
-| V8 | `CH4 0x68 0xEC 809mV 2.18x` | ADC 通道/原始值/换算模板 | R04-005-V515 |
-| V9 | `CH2 0xF9 0xFD 1576mV 1.85x` | ADC 通道/原始值/换算模板 | R04-005-V469 |
-| V10 | `CH1 0x7B 0x4D 1899mV 2.82x` | ADC 通道/原始值/换算模板 | R04-005-V348 |
+| V1 | `CH4 0x43 0x2F 1963mV 1.63x` | ADC 通道/原始值/换算模板 | |
+| V2 | `CH4 0x5A 0x76 2425mV 1.69x` | ADC 通道/原始值/换算模板 | |
+| V3 | `CH2 0x64 0x90 1033mV 2.1x` | ADC 通道/原始值/换算模板 | |
+| V4 | `CH2 0x8E 0xC4 2420mV 1.4x` | ADC 通道/原始值/换算模板 | |
+| V5 | `CH5 0x7F 0x2A 1132mV 1.61x` | ADC 通道/原始值/换算模板 | |
+| V6 | `CH5 0x8E 0xFD 2519mV 1.55x` | ADC 通道/原始值/换算模板 | |
+| V7 | `CH8 0xDD 0xE1 1907mV 3.39x` | ADC 通道/原始值/换算模板 | |
+| V8 | `CH4 0x68 0xEC 809mV 2.18x` | ADC 通道/原始值/换算模板 | |
+| V9 | `CH2 0xF9 0xFD 1576mV 1.85x` | ADC 通道/原始值/换算模板 | |
+| V10 | `CH1 0x7B 0x4D 1899mV 2.82x` | ADC 通道/原始值/换算模板 | |
 
 ## 来源与口径
 
@@ -168,7 +166,7 @@ echo 'verify R04-005 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes
 - Espressif ESP32-S2 Errata List（2026-12 核验）
 
-- 口径说明（R04-005-esp32-s2-error-adc）：适用 ESP32-S2-Kaluga-1，主题「ADC 噪声滤波与平均值（定位与恢复）」，域 ADC/模拟采样 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-S2-Kaluga-1，主题「ADC 噪声滤波与平均值（定位与恢复）」，域 ADC/模拟采样与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -177,5 +175,9 @@ echo 'verify R04-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-006（同系列同表型）](./r04-esp32-s2-error-006.md)
-- [上一轮同类速查表 R03](./r03-esp32-s2-error-005.md)
+- [相关速查表：（同系列同表型）](./r04-esp32-s2-error-006.md)
+- [上一轮同类速查表](./r03-esp32-s2-error-005.md)
+
+---
+
+**上一篇**：[ESP32-S2 错误码速查表：ADC 校准与线性化（定位与恢复）（ESP32-S2-MINI](./r04-esp32-s2-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 错误码速查表：ADC 过压保护与误差预算（定位与恢复）（ESP32-S2-WR](./r04-esp32-s2-error-006.md)

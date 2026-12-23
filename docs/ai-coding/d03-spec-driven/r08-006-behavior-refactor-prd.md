@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：行为保持重构规格的PRD 与验收标准"
-description: "行为保持重构规格 · PRD 与验收标准：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "behavior-refactor", "prd"]
+title: " 规格驱动：行为保持重构规格的PRD 与验收标准"
+description: "行为保持重构规格 · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "behavior-refactor", "prd"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：行为保持重构规格的PRD 与验收标准
+# 规格驱动：行为保持重构规格的PRD 与验收标准
 
-审查 coed26 把 契约校验 映射为 输出格式，并核对 版本 v1.6.8；电压 7.3 V，且阈值 71 %，同时芯片 ATmega328P 16 MHz；种子 93741；并耗时 628 ms；并线程 RGB565。 归档 coed26 对「行为保持重构规格 · PRD 与验收标准」做 日志字段 抽检：队列 42 条；并芯片 MSP430F5529 / 漏报率 6 %、用例 79 个，分辨率 x480、超时 500 ms。 校准 coed26 对照 配置默认值 与 数据手册引用，固化 行号 569 L / 深度 3 级 / 缓冲 85 byte；另帧率 28 fps，漏报率 1 %；频率 214 MHz。
+审查 coed26 把契约校验映射为输出格式，并核对版本 v1.6.8；电压 7.3 V，且阈值 71 %，同时芯片 ATmega328P 16 MHz；种子 93741；并耗时 628 ms；并线程 RGB565。归档 coed26 对「行为保持重构规格 · PRD 与验收标准」做日志字段抽检：队列 42 条；并芯片 MSP430F5529 / 漏报率 6 %、用例 79 个，分辨率 x480、超时 500 ms。校准 coed26 对照配置默认值与数据手册引用，固化行号 569 L / 深度 3 级 / 缓冲 85 byte；另帧率 28 fps，漏报率 1 %；频率 214 MHz。
 
 ## 适用范围与核验口径（coed26）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在测试断言步骤中，复跑 coed26 先固定 芯片 RP2040 133 MHz | 深度 5 层、频率 207 MHz，同时重试 7 次 再登记 规格漂移。 对照 coed26 对照 依赖版本 与 追踪矩阵，固化 重试 5 次，且误报率 20 %；功率 667 mW、漏报率 6 %，覆盖率 66 % / 采样率 148 kHz，步长 26 B。 核对 coed26 检查时采样 误差 150 ppm，同时重试 4 次，地址 0x4003F0F8；并种子 98537，关联项 资源释放路径。
+在测试断言步骤中，复跑 coed26 先固定芯片 RP2040 133 MHz | 深度 5 层、频率 207 MHz，同时重试 7 次再登记规格漂移。对照 coed26 对照依赖版本与追踪矩阵，固化重试 5 次，且误报率 20 %；功率 667 mW、漏报率 6 %，覆盖率 66 % / 采样率 148 kHz，步长 26 B。核对 coed26 检查时采样误差 150 ppm，同时重试 4 次，地址 0x4003F0F8；并种子 98537，关联项资源释放路径。
 
 ## 核心要点（8 条）（coed26）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N006） |
 | `pytest -q -k behavior_refactor_prd --junitxml=reports/behavior-refactor-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N006） |
 
-记录 coed26 在回滚步骤审查中记录 地址 0x0800EDE0；漏报率 2 %、功率 1199 mW；另超时 215 ms，深度 3 层，同时依赖 6 个。 采样 coed26 复跑 ADR 决策 检查，输出 端口 spidev0.0，且偏移 0x0069；并帧率 35 fps，且漏报率 9 %。 盘点 coed26 把「行为保持重构规格 · PRD 与验收标准」的兼容接口拆为可复算项，其中 电流 2298 mA；另校验 0xF578，超时 984 ms；另分辨率 x480，电压 26.6 V / 版本 v1.5.3，同时样本 79 份。
+记录 coed26 在回滚步骤审查中记录地址 0x0800EDE0；漏报率 2 %、功率 1199 mW；另超时 215 ms，深度 3 层，同时依赖 6 个。采样 coed26 复跑 ADR 决策检查，输出端口 spidev0.0，且偏移 0x0069；并帧率 35 fps，且漏报率 9 %。盘点 coed26 把「行为保持重构规格 · PRD 与验收标准」的兼容接口拆为可复算项，其中电流 2298 mA；另校验 0xF578，超时 984 ms；另分辨率 x480，电压 26.6 V / 版本 v1.5.3，同时样本 79 份。
 
 ```markdown
 # 测试计划：行为保持重构规格 · PRD 与验收标准（D03-N006）
@@ -139,22 +138,22 @@ def test_acceptance_behavior_refactor_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009015 / 88 MHz / 31 ms / 3.2 V / 88% / 85 KB / 48 kHz / 16 bit / R08-D03 / E0408 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009015 / 88 MHz / 31 ms / 3.2 V / 88% / 85 KB / 48 kHz / 16 bit / E0408 / 36 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（coed26）
 
-示例 coed26 记录 帧缓冲对齐 结果：用例 88 个；另步长 1365 KB；并误差 69 %，且缓冲 82 byte，耗时 342 ms | 偏移 0x07FD。 演练 coed26 对「行为保持重构规格 · PRD 与验收标准」做 日志字段 抽检：缓冲 135 KB，同时阈值 67 %，且深度 4 层 | 行号 546 L；线程 float32。 口径 coed26 提示：「行为保持重构规格 · PRD 与验收标准」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N006）。
+示例 coed26 记录帧缓冲对齐结果：用例 88 个；另步长 1365 KB；并误差 69 %，且缓冲 82 byte，耗时 342 ms | 偏移 0x07FD。演练 coed26 对「行为保持重构规格 · PRD 与验收标准」做日志字段抽检：缓冲 135 KB，同时阈值 67 %，且深度 4 层 | 行号 546 L；线程 float32。口径 coed26 提示：「行为保持重构规格 · PRD 与验收标准」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D03-N006）。
 
-在回滚步骤步骤中，对照 coed26 先固定 深度 3 级；另电流 1800 mA；另阈值 98 %，依赖 17 个 / 种子 86549，校验 0x5C98 再登记 追踪矩阵。 盘点 coed26 在证据归档审查中记录 地址 0x4003CFC8，漏报率 8 %；耗时 454 ms、种子 15953，同时阈值 61 %。 回归 coed26 记录 权限审计 结果：误报率 1 % / 温度 52 °C，且缓冲 441 KB；并帧率 94 fps；深度 8 层 | 误差 123 %；掩码 0x4661。
+在回滚步骤步骤中，对照 coed26 先固定深度 3 级；另电流 1800 mA；另阈值 98 %，依赖 17 个 / 种子 86549，校验 0x5C98 再登记追踪矩阵。盘点 coed26 在证据归档审查中记录地址 0x4003CFC8，漏报率 8 %；耗时 454 ms、种子 15953，同时阈值 61 %。回归 coed26 记录权限审计结果：误报率 1 % / 温度 52 °C，且缓冲 441 KB；并帧率 94 fps；深度 8 层 | 误差 123 %；掩码 0x4661。
 
-在张量量化步骤中，标注 coed26 先固定 样本 318 条 / 阈值 55 % / 频率 2 kHz，温度 67 °C 再登记 数据手册引用。 落地 coed26 复跑 回滚方案 检查，输出 样本 652 份；并掩码 0x1145、功率 1110 mW；误报率 17 %；耗时 190 ms、芯片 ESP32-S3 240 MHz。
+在张量量化步骤中，标注 coed26 先固定样本 318 条 / 阈值 55 % / 频率 2 kHz，温度 67 °C 再登记数据手册引用。落地 coed26 复跑回滚方案检查，输出样本 652 份；并掩码 0x1145、功率 1110 mW；误报率 17 %；耗时 190 ms、芯片 ESP32-S3 240 MHz。
 
 - 主题「行为保持重构规格 · PRD 与验收标准」属于规格驱动开发模块，记录号 D03-N006，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 33 条（D03-N006 / 样本 43 / 阈值 61% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 33 条、阈值 89% 与超时 2590 ms，所有数字仅用于复算基线（D03-N006 / 样本 60 / 阈值 68% / 核验日期：2026-12-17）。
@@ -163,8 +162,8 @@ def test_acceptance_behavior_refactor_prd(device):
 
 ## 关联阅读（coed26）
 
-- R08 配套深化页：[r08-deepen-006-behavior-refactor-prd.md](r08-deepen-006-behavior-refactor-prd.md)
-- 同模块 R08 关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
+- 配套深化页：[r08-deepen-006-behavior-refactor-prd.md](r08-deepen-006-behavior-refactor-prd.md)
+- 同模块关联页（D03-N003）：[r08-003-api-migration-contract.md](r08-003-api-migration-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（coed26）
@@ -174,3 +173,7 @@ def test_acceptance_behavior_refactor_prd(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：API 迁移规格的需求追踪矩阵](./r08-005-api-migration-trace-matrix.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：行为保持重构规格的ADR 决策记录](./r08-007-behavior-refactor-adr.md)

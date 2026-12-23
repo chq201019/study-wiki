@@ -1,12 +1,10 @@
 ---
 title: "深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发"
-description: "MCP 工具权限与数据外发：围绕「BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战」补充 BLE GATT/GAP 连接与通知 的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "深化", "r05-独立深化", "AI辅助调试", "ble-gatt", "topic/ble"]
+description: "MCP 工具权限与数据外发：围绕「BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战」补充 BLE GATT/GAP 连接与通知的失败假设复盘、跨工具对照、弱网/并发注入与回归证据（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d05-ai-debugging/r05-013-core-dump-ble-gatt.md"
 sources:
   - "Bluetooth SIG 规范页 · https://www.bluetooth.com/specifications/specs/ · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,20 +14,20 @@ sources:
   - "ESP-IDF ESP32-C6 蓝牙文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发
+# BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发
 
-「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-013）。 本页按 Core Dump 与回溯分析 组织：验收命令为 `bluetoothctl`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。」，核验日期 2026-12-16；算例口径 种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。
+「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」不假设读者已记住手册细节，因此把对象「BLE GATT/GAP 连接与通知」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-deepen-013）。本页按 Core Dump 与回溯分析组织：验收命令为 `bluetoothctl`，通过标准为「复现故障并保存完整日志与 coredump（flash 读取或 UART base64）（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。」，核验日期 2026-12-16；算例口径种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。
 
 ## 本页信息卡：深化：BLE GATT/GAP…（D05-deepen-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | BLE GATT/GAP 连接与通知 · 记录 D05-deepen-013 |
-| 主题焦点 | MCP 工具权限与数据外发：围绕「BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战」补充 BLE GATT/GAP 连接与通知 的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-013 |
+| 主题焦点 | MCP 工具权限与数据外发：围绕「BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战」补充 BLE GATT/GAP 连接与通知的失败假设复盘、跨工具对照、弱网… · 记录 D05-deepen-013 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D05-deepen-013 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D05-deepen-013 |
 | 主验证命令 | `bluetoothctl` · 记录 D05-deepen-013 |
-| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 · 记录 D05-deepen-013 |
+| 验收指标 | 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。· 记录 D05-deepen-013 |
 | 适用版本/核验日期 | nRF52840 BLE 5 / ESP32-C3 BLE 5 / ESP32-S3 BLE 5 / ESP32-C6 BLE 5 + 802.15.4；核验日期：2026-12-16 · 记录 D05-deepen-013 |
 
 ## 关键字段与命令速查表：深化：BLE GATT/GAP…（D05-deepen-013）
@@ -62,34 +60,34 @@ sources:
 
 ## 工程边界与上下文：深化：BLE GATT/GAP…（D05-deepen-013）
 
-页面 D05-deepen-013 以 BLE GATT/GAP 连接与通知 为中心，不做范围外改动；主线 Core Dump 与回溯分析，种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。（记录 S6319-3485/1） 若日志或抓包与预期不符，先复核 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 与版本信息，再调整假设（D05-deepen-013）。（记录 S6319-3485/2）
+页面 D05-deepen-013 以 BLE GATT/GAP 连接与通知为中心，不做范围外改动；主线 Core Dump 与回溯分析，种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。（记录 S6319-3485/1） 若日志或抓包与预期不符，先复核 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37… 与版本信息，再调整假设（D05-deepen-013）。（记录 S6319-3485/2）
 
-检查 D05-deepen-013 时不要漏掉：日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；把它对应到编号 S6319-3485 的命令输出。 具体到 D05-deepen-013：CCCD 没有写入或写入了错误句柄。 将 用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单 列为 D05-deepen-013 的必填证据（编号 S6319-3485）。
+检查 D05-deepen-013 时不要漏掉：日志样例：E (8120) bt_gatt: ATT error 0x0D invalid attribute value length handle=0x0024；把它对应到编号 S6319-3485 的命令输出。具体到 D05-deepen-013：CCCD 没有写入或写入了错误句柄。将用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单列为 D05-deepen-013 的必填证据（编号 S6319-3485）。
 
-针对 Core Dump 与回溯分析 的落地：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）；把 D05-deepen-013 的判定结果写入 S6319-3485。 从 BLE GATT/GAP 连接与通知 的观测点出发，检查线程/任务栈与异常寄存器，定位野指针/栈溢出/非法访问；D05-deepen-013 的复跑结果记入 S6319-3485。 编号 S6319-3485（D05-deepen-013）的算例条件：CRC16=0xC7FF，帧长 87 B，信号 -89 dBm，重试退避 16 s，预算 1039+199 token（USD 0.00055）。
+针对 Core Dump 与回溯分析的落地：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）；把 D05-deepen-013 的判定结果写入 S6319-3485。从 BLE GATT/GAP 连接与通知的观测点出发，检查线程/任务栈与异常寄存器，定位野指针/栈溢出/非法访问；D05-deepen-013 的复跑结果记入 S6319-3485。编号 S6319-3485（D05-deepen-013）的算例条件：CRC16=0xC7FF，帧长 87 B，信号 -89 dBm，重试退避 16 s，预算 1039+199 token（USD 0.00055）。
 
-事实依据来自 Bluetooth SIG 规范页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。（记录 S6319-3485/3） 最终交付包含：证据包、命令记录、种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 的预算说明、风险清单与验收签字。（记录 S6319-3485/4）
+事实依据来自 Bluetooth SIG 规范页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。（记录 S6319-3485/3） 最终交付包含：证据包、命令记录、种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 的预算说明、风险清单与验收签字。（记录 S6319-3485/4）
 
-围绕 D05-deepen-013，ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D05-deepen-013）；该条对应记录编号 S6319-3485。 针对 Core Dump 与回溯分析 的落地：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D05-deepen-013）；把 D05-deepen-013 的判定结果写入 S6319-3485。 本页证据要求写明：nRF52840 支持 BLE 5（2 Mbps PHY、LE 长包 251 字节）与 802.15.4；ESP32-C3/S3 支持 BLE 5；ESP32-C6 支持 BLE 5 与 802.15.4。（D05-deepen-013），并据此记录 S6319-3485（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。 示例值核对行（D05-deepen-013 / S6319-3485）：87 B、CRC16=0xC7FF、-89 dBm、退避 16 s、token 1039/199、费用 USD 0.00055。
+围绕 D05-deepen-013，ATT_MTU 默认 23 字节（ATT 头 3 字节，默认通知有效载荷约 20 字节），可通过 Exchange MTU 协商至最大 517 字节。（D05-deepen-013）；该条对应记录编号 S6319-3485。针对 Core Dump 与回溯分析的落地：CCCD（UUID 0x2902）写 0x0001 使能通知，写 0x0002 使能指示；指示需要 ATT 确认，通知不需要。（D05-deepen-013）；把 D05-deepen-013 的判定结果写入 S6319-3485。本页证据要求写明：nRF52840 支持 BLE 5（2 Mbps PHY、LE 长包 251 字节）与 802.15.4；ESP32-C3/S3 支持 BLE 5；ESP32-C6 支持 BLE 5 与 802.15.4。（D05-deepen-013），并据此记录 S6319-3485（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。示例值核对行（D05-deepen-013 / S6319-3485）：87 B、CRC16=0xC7FF、-89 dBm、退避 16 s、token 1039/199、费用 USD 0.00055。
 
-把「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP…」当作一次可复跑的小工程（D05-deepen-013）：对象 BLE GATT/GAP 连接与通知，关键约束 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，并用 Core Dump 与回溯分析 固定变量。（记录 S6319-3485/5） 示例值核对行（D05-deepen-013 / S6319-3485）：87 B、CRC16=0xC7FF、-89 dBm、退避 16 s、token 1039/199、费用 USD 0.00055。 记录 D05-deepen-013 的下一步：按 `bluetoothctl` 复跑并保存输出；若仍失败，把 连接参数与手机策略不兼容导致监督超时 写成最小反例。（记录 S6319-3485/6）
+把「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP…」当作一次可复跑的小工程（D05-deepen-013）：对象 BLE GATT/GAP 连接与通知，关键约束 ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节，并用 Core Dump 与回溯分析固定变量。（记录 S6319-3485/5） 示例值核对行（D05-deepen-013 / S6319-3485）：87 B、CRC16=0xC7FF、-89 dBm、退避 16 s、token 1039/199、费用 USD 0.00055。记录 D05-deepen-013 的下一步：按 `bluetoothctl` 复跑并保存输出；若仍失败，把连接参数与手机策略不兼容导致监督超时写成最小反例。（记录 S6319-3485/6）
 
-本页证据要求写明：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。（D05-deepen-013），并据此记录 S6319-3485（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。 在执行记录中补充：addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-deepen-013），并由 D05-deepen-013 的验收清单核对（S6319-3485）。 复核 D05-deepen-013 时逐字确认：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（S6319-3485）。
+本页证据要求写明：espcoredump.py info_corefile -t b64 -c coredump.b64 build/app.elf 可还原任务栈、寄存器与回溯（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。（D05-deepen-013），并据此记录 S6319-3485（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。在执行记录中补充：addr2line 需要与固件完全一致的 ELF（同一次构建），否则行号与函数名错误。（D05-deepen-013），并由 D05-deepen-013 的验收清单核对（S6319-3485）。复核 D05-deepen-013 时逐字确认：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节（S6319-3485）。
 
 ## 交付要点（8 条）（D05-deepen-013）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `bluetoothctl` 的退出码/摘要，再决定是否修改配置或代码。 记录 D05-deepen-013：对象 BLE GATT/GAP 连接与通知，方法 Core Dump 与回溯分析，验收命令 `bluetoothctl`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Bluetooth SIG 规范页，噪声日志先裁剪并保留行号。 本页输入标识 core-dump-ble-gatt-mcp-perm，来源锚点 Bluetooth SIG 规范页，算例/预算 种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。
-3. **事实参数与口径。** 引用官方来源 Bluetooth SIG 规范页 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D05-deepen-013：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-deepen-013：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。 与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D05-deepen-013）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-deepen-013）：连接参数与手机策略不兼容导致监督超时；次级风险 CCCD 没有写入或写入了错误句柄。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 记录。 边界记录（D05-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `bluetoothctl` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D05-deepen-013）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `bluetoothctl` 的退出码/摘要，再决定是否修改配置或代码。记录 D05-deepen-013：对象 BLE GATT/GAP 连接与通知，方法 Core Dump 与回溯分析，验收命令 `bluetoothctl`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 Bluetooth SIG 规范页，噪声日志先裁剪并保留行号。本页输入标识 core-dump-ble-gatt-mcp-perm，来源锚点 Bluetooth SIG 规范页，算例/预算种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055）。
+3. **事实参数与口径。** 引用官方来源 Bluetooth SIG 规范页时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D05-deepen-013：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-deepen-013：先执行 `bluetoothctl` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。与异常路径；保留 `bluetoothctl` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D05-deepen-013）：复现故障并保存完整日志与 coredump（flash 读取或 UART base64）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-deepen-013）：连接参数与手机策略不兼容导致监督超时；次级风险 CCCD 没有写入或写入了错误句柄。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 记录。边界记录（D05-deepen-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `bluetoothctl` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D05-deepen-013）：下次重跑 `bluetoothctl`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D05-deepen-013）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 Core Dump 与回溯分析 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-013）（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。
+以下命令按 BLE GATT/GAP 连接与通知与 Core Dump 与回溯分析的路径改写后执行，输出与版本需保存到证据目录（记录 D05-deepen-013）（补充：见「深化：BLE GATT/GAP 连接与通知的Core Dump 与回溯分析：AI 辅助调试实战——MCP 工具权限与数据外发」）。
 
 ```bash
 bluetoothctl
@@ -138,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D05-deepen-013）
 
-- **误区 1：** 把「连接参数与手机策略不兼容导致监督超时」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-013）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D05-deepen-013）。
-- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D05-deepen-013）。 纠正：特征长度/偏移校验缺失返回 0x0D（记录 D05-deepen-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CCCD 没有写入或写入了错误句柄，必须保留失败输出与 diff（D05-deepen-013）。 纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-deepen-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 仅作口径说明，上板需仪器与环境记录（D05-deepen-013）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D05-deepen-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-013）。 纠正：CCCD 没有写入或写入了错误句柄（记录 D05-deepen-013）。
+- **误区 1：** 把「连接参数与手机策略不兼容导致监督超时」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-deepen-013）。纠正：CCCD 没有写入或写入了错误句柄（记录 D05-deepen-013）。
+- **误区 2：** 未核对版本与来源就引用参数：Bluetooth SIG 规范页的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D05-deepen-013）。纠正：特征长度/偏移校验缺失返回 0x0D（记录 D05-deepen-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CCCD 没有写入或写入了错误句柄，必须保留失败输出与 diff（D05-deepen-013）。纠正：用错 ELF 版本导致回溯全部错位；coredump 未脱敏即上传公共工单（记录 D05-deepen-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6319 示例：帧长 87 B、CRC16=0xC7FF、RSSI -89 dBm、退避 16 s、输入约 1039 token/输出约 199 token（示例单价折算 USD 0.00055） 仅作口径说明，上板需仪器与环境记录（D05-deepen-013）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D05-deepen-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-deepen-013）。纠正：CCCD 没有写入或写入了错误句柄（记录 D05-deepen-013）。
 
 ## 验收检查清单（D05-deepen-013）
 
@@ -153,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 连接保持 10 min 无断开（D05-deepen-013）
 - [ ] ATT 错误码在异常注入时稳定返回 0x0D（D05-deepen-013）
 - [ ] 已保存 `bluetoothctl` 的原始输出、退出码与版本/日期（2026-12-16）（D05-deepen-013）
-- [ ] 已核对 Bluetooth SIG 规范页 的适用版本/章节并标注来源（D05-deepen-013）
+- [ ] 已核对 Bluetooth SIG 规范页的适用版本/章节并标注来源（D05-deepen-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-deepen-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-deepen-013）
 
 ## 参考与互链（D05-deepen-013）
 
-- R05 基础页：[r05-013-core-dump-ble-gatt.md](r05-013-core-dump-ble-gatt.md)
+- 基础页：[r05-013-core-dump-ble-gatt.md](r05-013-core-dump-ble-gatt.md)
 - 同模块关联：[r05-deepen-093-core-dump-at-uart-automation.md](r05-deepen-093-core-dump-at-uart-automation.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -168,10 +166,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D05-deepen-013）
 
-以下来源用于「深化：BLE GATT/GAP 连接与通知的Core Dump…」R05 口径核对（记录 D05-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：BLE GATT/GAP 连接与通知的Core Dump…」 口径核对（记录 D05-deepen-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-013）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-013）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-013）
 - nRF Connect SDK 文档：[https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html](https://docs.nordicsemi.com/bundle/ncs-latest/page/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-013）
 - ESP-IDF ESP32-C6 蓝牙文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c6/api-reference/bluetooth/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-deepen-013）
+
+---
+
+**上一篇**：[面向BLE GATT的日志分级与断点调试全流程——抓包/串口命令审批与沙箱](./r05-deepen-012-logs-breakpoints-ble-gatt-capture-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE GATT/GAP 连接与通知：Git Bisect 二分定位排错手册——模型路由、](./r05-deepen-014-git-bisect-ble-gatt-routing-context.md)

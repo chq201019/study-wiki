@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：属性反例缩小 的最小复现已观测证据"
-description: "属性反例缩小 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "property-shrink", "min-repro"]
+title: "AI 辅助调试：属性反例缩小的最小复现已观测证据"
+description: "属性反例缩小 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "property-shrink", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "UndefinedBehaviorSanitizer 文档 · https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：属性反例缩小 的最小复现已观测证据
+# AI 辅助调试：属性反例缩小的最小复现已观测证据
 
-核对 renl23：频率 591 kHz；总线 UART；时钟 220 MHz；样本 65 条；接口 SPI。 归档 renl23：电压 2.1 V，电流 805 mA，接口 I2C，时钟 210 MHz；主题 属性反例缩小 · 最小复现已观测证据。 核对 renl23：掩码 0xBE2D；电压 3.6 V；阈值 56 %；电流 431 mA；校验 0x1FD8；接口 SPI。
+核对 renl23：频率 591 kHz；总线 UART；时钟 220 MHz；样本 65 条；接口 SPI。归档 renl23：电压 2.1 V，电流 805 mA，接口 I2C，时钟 210 MHz；主题属性反例缩小 · 最小复现已观测证据。核对 renl23：掩码 0xBE2D；电压 3.6 V；阈值 56 %；电流 431 mA；校验 0x1FD8；接口 SPI。
 
 ## 适用范围与核验口径（osukei）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 renl23：校验 0x57FA，总线 GPIO，偏移 0x0D47，超时 456 ms，掩码 0xA5E3，时钟 120 MHz。 记录 renl23：重试 3 次；掩码 0xF2DA；温度 48 °C；电流 794 mA。 口径 renl23：频率 445 kHz、校验 0x939E、总线 PWM、步长 34 B。
+配置 renl23：校验 0x57FA，总线 GPIO，偏移 0x0D47，超时 456 ms，掩码 0xA5E3，时钟 120 MHz。记录 renl23：重试 3 次；掩码 0xF2DA；温度 48 °C；电流 794 mA。口径 renl23：频率 445 kHz、校验 0x939E、总线 PWM、步长 34 B。
 
 ## 核心要点（8 条）（osukei）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-007） |
 | `pytest -q -k property_shrink_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-007） |
 
-验收 renl23：频率 505 kHz；功率 219 mW；温度 17 °C；样本 62 条；掩码 0xA5E3。 记录 renl23：温度 29 °C，时钟 213 MHz，接口 ADC，电流 659 mA，掩码 0xA5E3，功率 199 mW。 口径 renl23：掩码 0xBE2D，阈值 84 %，接口 UART，重试 3 次，电流 359 mA，时钟 219 MHz。
+验收 renl23：频率 505 kHz；功率 219 mW；温度 17 °C；样本 62 条；掩码 0xA5E3。记录 renl23：温度 29 °C，时钟 213 MHz，接口 ADC，电流 659 mA，掩码 0xA5E3，功率 199 mW。口径 renl23：掩码 0xBE2D，阈值 84 %，接口 UART，重试 3 次，电流 359 mA，时钟 219 MHz。
 
 ```python
 # 主题：属性反例缩小 · 最小复现已观测证据（D05-new-007）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007049 / 72 MHz / 83 ms / 3.4 V / 93% / 137 KB / R06-D05 / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007049 / 72 MHz / 83 ms / 3.4 V / 93% / 137 KB / E0833 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（osukei）
 
-口径 renl23：温度 77 °C；电压 3.1 V；接口 DMA；超时 103 ms。 验收 renl23：时钟 190 MHz、偏移 0x93A1、温度 57 °C、掩码 0xCC48、步长 31 KB、阈值 82 %。 归档 renl23：电流 810 mA，超时 468 ms，校验 0x8050，掩码 0xCC48，时钟 31 MHz，总线 CAN；命令 pytest -q -x --tb=short。
+口径 renl23：温度 77 °C；电压 3.1 V；接口 DMA；超时 103 ms。验收 renl23：时钟 190 MHz、偏移 0x93A1、温度 57 °C、掩码 0xCC48、步长 31 KB、阈值 82 %。归档 renl23：电流 810 mA，超时 468 ms，校验 0x8050，掩码 0xCC48，时钟 31 MHz，总线 CAN；命令 pytest -q -x --tb=short。
 
-样例 renl23：样本 60 组、电压 2.0 V、接口 UART、校验 0x0283、掩码 0xA5E3、步长 47 B。 复核 renl23：时钟 236 MHz、接口 UART、电压 2.3 V、电流 31 mA。 跟踪 renl23：频率 616 kHz、阈值 89 %、功率 867 mW、样本 38 条、超时 74 ms。
+样例 renl23：样本 60 组、电压 2.0 V、接口 UART、校验 0x0283、掩码 0xA5E3、步长 47 B。复核 renl23：时钟 236 MHz、接口 UART、电压 2.3 V、电流 31 mA。跟踪 renl23：频率 616 kHz、阈值 89 %、功率 867 mW、样本 38 条、超时 74 ms。
 
-样例 renl23：总线 PWM；电流 778 mA；样本 112 组；阈值 64 %；时钟 54 MHz；电压 2.4 V。 记录 renl23：接口 UART，频率 75 kHz，掩码 0x39FD，步长 16 KB。 样例 renl23：掩码 0xBE2D；接口 ADC；功率 86 mW；总线 UART。 核对 renl23：校验 0x57FA；功率 69 mW；总线 UART；频率 147 kHz。 示例 renl23：时钟 213 MHz；样本 110 条；功率 433 mW；接口 I2C。
+样例 renl23：总线 PWM；电流 778 mA；样本 112 组；阈值 64 %；时钟 54 MHz；电压 2.4 V。记录 renl23：接口 UART，频率 75 kHz，掩码 0x39FD，步长 16 KB。样例 renl23：掩码 0xBE2D；接口 ADC；功率 86 mW；总线 UART。核对 renl23：校验 0x57FA；功率 69 mW；总线 UART；频率 147 kHz。示例 renl23：时钟 213 MHz；样本 110 条；功率 433 mW；接口 I2C。
 
 ## 关联阅读（osukei）
 
-- R06 配套深化页：[r06-deepen-007-property-shrink-min-repro.md](r06-deepen-007-property-shrink-min-repro.md)
-- 同模块 R06 关联页（D05-new-019）：[r06-019-sanitizer-memory-min-repro.md](r06-019-sanitizer-memory-min-repro.md)
+- 配套深化页：[r06-deepen-007-property-shrink-min-repro.md](r06-deepen-007-property-shrink-min-repro.md)
+- 同模块关联页（D05-new-019）：[r06-019-sanitizer-memory-min-repro.md](r06-019-sanitizer-memory-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（osukei）
 
-口径 renl23：超时 153 ms，温度 47 °C，掩码 0x39FD，时钟 195 MHz，偏移 0x9FA9，阈值 79 %。 复核 renl23：校验 0x57FA；时钟 185 MHz；电流 690 mA；重试 8 轮；步长 27 KB。 配置 renl23：电压 2.3 V；阈值 66 %；校验 0x8050；重试 5 次；样本 85 条。 示例 renl23：电流 842 mA、电压 2.2 V、掩码 0x39FD、阈值 62 %。 提醒 renl23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 renl23：记录 D05-new-007 的主题为「属性反例缩小 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+口径 renl23：超时 153 ms，温度 47 °C，掩码 0x39FD，时钟 195 MHz，偏移 0x9FA9，阈值 79 %。复核 renl23：校验 0x57FA；时钟 185 MHz；电流 690 mA；重试 8 轮；步长 27 KB。配置 renl23：电压 2.3 V；阈值 66 %；校验 0x8050；重试 5 次；样本 85 条。示例 renl23：电流 842 mA、电压 2.2 V、掩码 0x39FD、阈值 62 %。提醒 renl23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 renl23：记录 D05-new-007 的主题为「属性反例缩小 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - UndefinedBehaviorSanitizer 文档：[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：集成与契约失败的调试上下文打包与修复验证](./r06-006-contract-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：属性反例缩小的假设迭代与二分定位](./r06-008-property-shrink-hypothesis-bisect.md)

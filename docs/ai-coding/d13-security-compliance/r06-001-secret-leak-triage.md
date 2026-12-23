@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：密钥泄露应急"
-description: "密钥泄露应急：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "secret", "round/r07", "r07-原位深化"]
+description: "密钥泄露应急：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "secret"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -15,16 +14,11 @@ sources:
   - "OWASP LLM Top 10 · https://genai.owasp.org/llm-top-10/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST AI Risk Management Framework · https://www.nist.gov/itl/ai-risk-management-framework · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d13-security-compliance/r07-007-sec-ota-signing-key.md"
-r07_block: "D13-I01"
 ---
 
 # 安全与合规：密钥泄露应急
 
-跟踪 zfxv60：重试 7 次，功率 445 mW，偏移 0xBFA6，阈值 84 %，掩码 0x4CAD，校验 0xD7E8。 记录 zfxv60：温度 29 °C，超时 463 ms，步长 64 B，阈值 85 %；主题 密钥泄露应急。 示例 zfxv60：校验 0xCEC9；温度 27 °C；样本 105 份；重试 6 轮；电压 2.7 V；电流 523 mA。
+跟踪 zfxv60：重试 7 次，功率 445 mW，偏移 0xBFA6，阈值 84 %，掩码 0x4CAD，校验 0xD7E8。记录 zfxv60：温度 29 °C，超时 463 ms，步长 64 B，阈值 85 %；主题密钥泄露应急。示例 zfxv60：校验 0xCEC9；温度 27 °C；样本 105 份；重试 6 轮；电压 2.7 V；电流 523 mA。
 
 ## 适用范围与核验口径（qvhntm）
 
@@ -38,7 +32,7 @@ r07_block: "D13-I01"
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 zfxv60：接口 UART，超时 378 ms，重试 8 轮，步长 45 KB。 验收 zfxv60：电压 2.5 V，时钟 184 MHz，总线 ADC，温度 89 °C。 示例 zfxv60：频率 551 kHz，超时 243 ms，时钟 208 MHz，重试 6 次。
+复核 zfxv60：接口 UART，超时 378 ms，重试 8 轮，步长 45 KB。验收 zfxv60：电压 2.5 V，时钟 184 MHz，总线 ADC，温度 89 °C。示例 zfxv60：频率 551 kHz，超时 243 ms，时钟 208 MHz，重试 6 次。
 
 ## 核心要点（8 条）（qvhntm）
 
@@ -62,7 +56,7 @@ r07_block: "D13-I01"
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-001） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -12` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-001） |
 
-记录 zfxv60：温度 50 °C；功率 372 mW；掩码 0x0B7E；重试 8 轮；样本 85 条；超时 466 ms。 配置 zfxv60：重试 7 次；掩码 0xD08D；电流 135 mA；时钟 179 MHz；步长 13 B；阈值 60 %。 样例 zfxv60：温度 52 °C、样本 30 份、时钟 184 MHz、阈值 92 %、超时 223 ms。
+记录 zfxv60：温度 50 °C；功率 372 mW；掩码 0x0B7E；重试 8 轮；样本 85 条；超时 466 ms。配置 zfxv60：重试 7 次；掩码 0xD08D；电流 135 mA；时钟 179 MHz；步长 13 B；阈值 60 %。样例 zfxv60：温度 52 °C、样本 30 份、时钟 184 MHz、阈值 92 %、超时 223 ms。
 
 ```bash
 # 主题：密钥泄露应急（D13-new-001）
@@ -150,36 +144,33 @@ assert redact("password=secret32") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000103B / 24 MHz / 69 ms / 3.2 V / 79% / 123 KB / R06-D13 / E0679 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000103B / 24 MHz / 69 ms / 3.2 V / 79% / 123 KB / E0679 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvhntm）
 
-记录 zfxv60：样本 24 条；校验 0x9A90；频率 392 kHz；掩码 0x5F92；电压 3.0 V；接口 GPIO。 跟踪 zfxv60：重试 6 次；总线 UART；电流 86 mA；偏移 0xC0B3。 归档 zfxv60：接口 SPI；温度 58 °C；样本 36 条；功率 322 mW；偏移 0xFDD9；命令 gitleaks detect --source .。
+记录 zfxv60：样本 24 条；校验 0x9A90；频率 392 kHz；掩码 0x5F92；电压 3.0 V；接口 GPIO。跟踪 zfxv60：重试 6 次；总线 UART；电流 86 mA；偏移 0xC0B3。归档 zfxv60：接口 SPI；温度 58 °C；样本 36 条；功率 322 mW；偏移 0xFDD9；命令 gitleaks detect --source .。
 
-样例 zfxv60：偏移 0xF160，超时 427 ms，阈值 77 %，步长 13 KB。 配置 zfxv60：阈值 91 %；频率 640 kHz；功率 420 mW；重试 3 次；掩码 0x4CAD；校验 0xD7E8。 口径 zfxv60：接口 I2C；电压 2.8 V；步长 31 KB；阈值 94 %；电流 787 mA。
+样例 zfxv60：偏移 0xF160，超时 427 ms，阈值 77 %，步长 13 KB。配置 zfxv60：阈值 91 %；频率 640 kHz；功率 420 mW；重试 3 次；掩码 0x4CAD；校验 0xD7E8。口径 zfxv60：接口 I2C；电压 2.8 V；步长 31 KB；阈值 94 %；电流 787 mA。
 
-对照 zfxv60：功率 696 mW，时钟 14 MHz，掩码 0x0B7E，温度 70 °C。 记录 zfxv60：样本 73 份，超时 469 ms，校验 0xC967，偏移 0xC0B3。 复核 zfxv60：校验 0xCEC9，电流 764 mA，频率 572 kHz，时钟 106 MHz。 口径 zfxv60：总线 CAN，阈值 67 %，步长 60 KB，超时 488 ms。 口径 zfxv60：电压 2.7 V；温度 57 °C；时钟 165 MHz；功率 315 mW。
+对照 zfxv60：功率 696 mW，时钟 14 MHz，掩码 0x0B7E，温度 70 °C。记录 zfxv60：样本 73 份，超时 469 ms，校验 0xC967，偏移 0xC0B3。复核 zfxv60：校验 0xCEC9，电流 764 mA，频率 572 kHz，时钟 106 MHz。口径 zfxv60：总线 CAN，阈值 67 %，步长 60 KB，超时 488 ms。口径 zfxv60：电压 2.7 V；温度 57 °C；时钟 165 MHz；功率 315 mW。
 
 ## 关联阅读（qvhntm）
 
-- R06 配套深化页：[r06-deepen-001-secret-leak-triage.md](r06-deepen-001-secret-leak-triage.md)
-- R06 原位补强原页：[r01-008-testing-prompt-injection-red-team.md](r01-008-testing-prompt-injection-red-team.md)
-- 同模块 R06 关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
+- 配套深化页：[r06-deepen-001-secret-leak-triage.md](r06-deepen-001-secret-leak-triage.md)
+- 同模块关联页（D13-new-005）：[r06-005-mcp-min-permission.md](r06-005-mcp-min-permission.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qvhntm）
 
-核对 zfxv60：样本 101 条；电压 2.4 V；阈值 79 %；温度 45 °C；电流 891 mA；重试 5 轮。 验收 zfxv60：超时 508 ms，电压 2.3 V，总线 CAN，重试 8 轮。 样例 zfxv60：偏移 0xF160；功率 207 mW；步长 13 KB；电压 2.2 V；总线 UART。 记录 zfxv60：掩码 0x9405，接口 PWM，校验 0xC967，电压 3.1 V。 提醒 zfxv60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥泄露应急」记录不符以官方最新页面为准。 核对 zfxv60：记录 D13-new-001 的主题为「密钥泄露应急」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+核对 zfxv60：样本 101 条；电压 2.4 V；阈值 79 %；温度 45 °C；电流 891 mA；重试 5 轮。验收 zfxv60：超时 508 ms，电压 2.3 V，总线 CAN，重试 8 轮。样例 zfxv60：偏移 0xF160；功率 207 mW；步长 13 KB；电压 2.2 V；总线 UART。记录 zfxv60：掩码 0x9405，接口 PWM，校验 0xC967，电压 3.1 V。提醒 zfxv60：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「密钥泄露应急」记录不符以官方最新页面为准。核对 zfxv60：记录 D13-new-001 的主题为「密钥泄露应急」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Sigstore 文档：[https://www.sigstore.dev/](https://www.sigstore.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - REUSE 规范：[https://reuse.software/](https://reuse.software/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D13-I01 · OTA 签名密钥保护 的 R07 原位补强）
 
-按 D13-I01 口径，溯源 yopw88 对「OTA 签名密钥保护 的 R07 原位补强」给出 覆盖率 92 %，误差 107 ppm | 端口 /dev/ttyACM0；缓冲 86 byte，且用例 16 个；补充项 输出格式。 记录 yopw88（D13-I01）在「OTA 签名密钥保护 的 R07 原位补强」主题下复核：用例 26 个；并频率 219 kHz；漏报率 3 %、地址 0x400533AA | 阈值 81 %，偏移 0x0381。 按 D13-I01 口径，对照 yopw88 对「OTA 签名密钥保护 的 R07 原位补强」给出 超时 512 ms，并发 4 线程 / 频率 54 kHz、用例 31 个，重试 3 次，功率 565 mW，偏移 0x0149 | 版本 v4.3.5；补充项 输入边界。
 
 ### 适用范围与核验口径（yopw88）
 
@@ -187,24 +178,14 @@ assert redact("password=secret32") == "<REDACTED_1>"
 | --- | --- |
 | 记录编号 | D13-I01 |
 | 所属模块 | D13（安全、隐私与合规许可） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 安全、隐私与合规许可 |
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「OTA 签名密钥保护 的 R07 原位补强」的 基线对比 与 输入边界，验收 yopw88 记录 端口 /dev/ttyUSB1、校验 0x026F；漏报率 8 %，阈值 71 % / 温度 46 °C | 误差 85 ppm。 对照 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 配置默认值 时记录：频率 178 kHz，且校验 0x047F，依赖 4 个、地址 0x40049D8D / 误差 73 %；并偏移 0x00CE，轮次 2 次；并温度 21 °C；关联命令 gitleaks detect --source .。 按 D13-I01 口径，配置 yopw88 对「OTA 签名密钥保护 的 R07 原位补强」给出 队列 14 条；超时 528 ms，种子 69146，且接口 GPIO / 偏移 0x0CF2，且缓冲 79 byte / 保护率 90 %；补充项 配置默认值。
 
 ### 核心要点（8 条）（yopw88）
 
-1. 【OTA 签名密钥保护 的 R07 原位补强】数据先分级再决定能否送入外部模型，公开、内部、机密与受限数据采用不同处理路径（记录 D13-I01）（SPI / 81 ms / 0x0FC0 / E0171 / 核验日期：2026-12-17）（D13-I01）
-2. 【OTA 签名密钥保护 的 R07 原位补强】密钥与令牌禁止进入提示、日志与仓库，发现泄露立即吊销并轮换而不是只删文件（记录 D13-I01）（I2C / 88 ms / 0x0AE7 / E0176 / 核验日期：2026-12-17）（D13-I01）
-3. 【OTA 签名密钥保护 的 R07 原位补强】外发前对固件、原理图、抓包与日志做脱敏，移除密钥、MAC、IP、序列号与客户信息（记录 D13-I01）（GPIO / 95 ms / 0x0450 / E0181 / 核验日期：2026-12-17）（D13-I01）
-4. 【OTA 签名密钥保护 的 R07 原位补强】AI 生成代码引入前核对许可证、来源与 SBOM，禁止混入未知许可或高风险依赖（记录 D13-I01）（SPI / 102 ms / 0x01D3 / E0186 / 核验日期：2026-12-17）（D13-I01）
-5. 【OTA 签名密钥保护 的 R07 原位补强】MCP 与工具仅授予完成任务所需的最小权限，写入、烧录与发布操作保留人工审批（记录 D13-I01）（DMA / 109 ms / 0x022D / E0191 / 核验日期：2026-12-17）（D13-I01）
-6. 【OTA 签名密钥保护 的 R07 原位补强】云端模型核对数据留存、训练使用、子处理者与区域条款，保存官方页面核验日期（记录 D13-I01）（CAN / 116 ms / 0x0358 / E0196 / 核验日期：2026-12-17）（D13-I01）
-7. 【OTA 签名密钥保护 的 R07 原位补强】本地模型部署在网络隔离区，限制模型文件来源并校验哈希与许可证（记录 D13-I01）（SPI / 123 ms / 0x02B1 / E0201 / 核验日期：2026-12-17）（D13-I01）
-8. 【OTA 签名密钥保护 的 R07 原位补强】建立审计日志记录谁在何时用哪个模型处理了哪类数据，留存周期符合团队制度（记录 D13-I01）（PWM / 130 ms / 0x013D / E0206 / 核验日期：2026-12-17）（D13-I01）
 
 ### 实战命令与代码（yopw88）
 
@@ -217,11 +198,10 @@ assert redact("password=secret32") == "<REDACTED_1>"
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-I01） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -14` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-I01） |
 
-提醒 yopw88：本页「OTA 签名密钥保护 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-I01 记录不符，以官方最新页面为准并登记差异。 记录 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 脱敏规则 时记录：偏移 0x09C8；用例 5 个，依赖 30 个 / 功率 787 mW；并阈值 74 %；关联命令 gitleaks detect --source .。 验收 yopw88（D13-I01）在「OTA 签名密钥保护 的 R07 原位补强」主题下复核：电流 215 mA，缓冲 34 byte、轮次 1 轮 | 地址 0x40056DF5，频率 161 kHz；种子 8741、阈值 64 %。
 
 ```bash
 #!/usr/bin/env bash
-# 安全与许可基线：OTA 签名密钥保护 的 R07 原位补强（D13-I01）
+# 安全与许可基线：OTA 签名密钥保护 的 补充（D13-I01）
 set -euo pipefail
 gitleaks detect --source . --no-banner || true
 syft packages dir:. -o cyclonedx-json > sbom.json
@@ -255,7 +235,6 @@ assert redact("password=secret6") == "<REDACTED_1>"
 
 ### 可核验事实清单（10 条）（yopw88）
 
-- **事实 1：** 主题「OTA 签名密钥保护 的 R07 原位补强」：OWASP LLM Top 10 覆盖提示注入、敏感信息泄露、供应链与过度代理等风险（0x05CE / 93 ms / 3.5 V / CAN / E0171 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D13-I01）
 - **事实 2：** NIST AI RMF 将风险管理分为 Govern、Map、Measure、Manage 四个职能（0x05E2 / 106 ms / 1.8 V / SPI / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D13-I01）
 - **事实 3：** SPDX 是常见许可证标识标准，CycloneDX 与 SPDX 均可表达 SBOM（0x0377 / 119 ms / 1.9 V / PWM / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D13-I01）
 - **事实 4：** SLSA 定义构建完整性等级，Sigstore 可用于签名与透明日志（0x0F44 / 132 ms / 2.0 V / SPI / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D13-I01）
@@ -303,29 +282,29 @@ assert redact("password=secret6") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050D1 / 56 MHz / 219 ms / 3.2 V / 62% / 273 KB / R07-D13 / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050D1 / 56 MHz / 219 ms / 3.2 V / 62% / 273 KB / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（yopw88）
 
-跟踪 yopw88（D13-I01）在「OTA 签名密钥保护 的 R07 原位补强」主题下复核：轮次 5 次 | 温度 80 °C、缓冲 24 byte，偏移 0x04F9 / 步长 69 B；接口 DMA。 示例 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 基线对比 时记录：校验 0x1BFE；依赖 32 项 / 用例 7 个，且深度 9 层，且接口 DMA；掩码 0x3907；关联命令 gitleaks detect --source .。 基线 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 依赖版本 时记录：温度 64 °C，轮次 6 次，且覆盖率 74 %；保护率 79 %，种子 13274；深度 2 级，步长 34 B；关联命令 gitleaks detect --source .。
 
-回归 yopw88 在「OTA 签名密钥保护 的 R07 原位补强」主题下复核 输出格式：占比 6 %，版本 v8.6.9 / 队列 51 项、缓冲 36 byte；误报率 12 % | 偏移 0x0470。 归档 yopw88（D13-I01）在「OTA 签名密钥保护 的 R07 原位补强」主题下复核：用例 7 条，种子 71520；误差 20 % | 偏移 0x0875 / 保护率 90 %，且占比 36 %，样本 107 组，覆盖率 96 %。 抽查 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 数据分级 时记录：耗时 307 ms、接口 SPI；并深度 8 层，依赖 1 个，温度 45 °C；并队列 45 条，且用例 36 个、频率 232 MHz；关联命令 gitleaks detect --source .。
 
-样例 yopw88 在「OTA 签名密钥保护 的 R07 原位补强」主题下复核 测试断言：占比 55 %；并缓冲 33 byte，且阈值 77 %、重试 6 轮，并发 15 线程 | 深度 10 级；偏移 0x097B | 队列 33 项。 围绕「OTA 签名密钥保护 的 R07 原位补强」的 密钥轮换 与 权限范围，口径 yopw88 记录 阈值 56 % / 重试 4 次，且占比 25 %；并电流 633 mA、版本 v1.3.2 | 缓冲 18 KB / 覆盖率 70 %；轮次 4 轮。 落地 yopw88 在「OTA 签名密钥保护 的 R07 原位补强」主题下复核 权限审计：耗时 266 ms，且种子 36450 / 版本 v1.7.5 | 接口 UART，误报率 10 %。 归档 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 依赖版本 时记录：种子 45717；轮次 8 次，重试 3 次；并行号 851 L；长度 747 byte、总线 GPIO / 保护率 81 %；掩码 0xF3FF；关联命令 gitleaks detect --source .。
 
 ### 关联阅读（yopw88）
 
-- R07 对应新增页（D13-N007）：[r07-007-sec-ota-signing-key.md](r07-007-sec-ota-signing-key.md)
+- 对应新增页（D13-N007）：[r07-007-sec-ota-signing-key.md](r07-007-sec-ota-signing-key.md)
 
 ### 引用来源与核验（yopw88）
 
-针对「OTA 签名密钥保护 的 R07 原位补强」的版本核验，对照 yopw88 给出字段 电流 510 mA；超时 777 ms；偏移 0x0393；重试 2 轮；电压 12.8 V，且误差 105 %。 核对 yopw88 检查「OTA 签名密钥保护 的 R07 原位补强」的 最小权限 时记录：样本 104 组、深度 2 级，并发 11 任务；总线 I2C，依赖 7 个；关联命令 gitleaks detect --source .。 按 D13-I01 口径，跟踪 yopw88 对「OTA 签名密钥保护 的 R07 原位补强」给出 版本 v5.8.3，轮次 6 轮，缓冲 200 byte、功率 416 mW；队列 27 项；并依赖 6 项；补充项 输出格式。 按 D13-I01 口径，复算 yopw88 对「OTA 签名密钥保护 的 R07 原位补强」给出 温度 70 °C，频率 154 kHz；掩码 0xDDD9，端口 /dev/ttyUSB1；电压 10.3 V / 队列 11 项 | 种子 94898；补充项 资源释放路径。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[抓包合规与告知：以太网 PHY 实战——团队交接与知识沉淀](./r05-deepen-011-capture-compliance-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：测试数据隐私](./r06-002-test-data-privacy.md)

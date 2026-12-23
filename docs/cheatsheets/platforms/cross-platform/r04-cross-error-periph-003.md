@@ -1,6 +1,6 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）（ESP32 classic ↔ ESP32-C3 · R04-003）"
-description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）（ESP32 classic ↔ ESP32-C3）"
+description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-error"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-error"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C3 / ESP32 classic ↔ ESP32-C3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -24,9 +22,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）（ESP32 classic ↔ ESP32-C3 · R04-003）
+# 跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：PWM 舵机 50Hz 控制（寄存器与配置）（ESP32 classic ↔ ESP32-C3）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-003 ｜ **本页**：R04-003-cross-error-peripheral-pwm
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 PWM/定时输出：ESP32 classic ↔ ESP32-C3：LEDC 高速 0–7 + 低速 0–7（共 16 路，4+4 定时器）与 MCPWM0/1（互补、死区、刹车）；ESP32-C3：LEDC 低速定时器 4 个 + 6 路低速通道（无高速通道、无 MCPWM）；RMT 可做精确脉冲
 - 表型/平台组：外设/寄存器（cross-platform / cross-error）
 - 核验日期：2026-12-16
-- 本表编号：R04-003-cross-error-peripheral-pwm
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 舵机 50Hz 控制（寄存器与设定）**：ESP32 classic ↔ ESP32-C3（适用 ESP32 classic ↔ ESP32-C3）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「PWM 舵机 50Hz 控制（寄存器与设定）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-003-cross-error-peripheral-pwm。
-2. **PWM/定时输出 控制器与寄存器总览**：ESP32-C3：LEDC 低速定时器 4 个 + 6 路低速通道（无高速通道、无 MCPWM）；本篇聚焦「PWM 舵机 50Hz 控制（寄存器与设置）」，寄存器/位域名称以 ESP32 Technical Reference Manual v5.3 与 SDK 头文件为准，重点查验复位值、访问宽度与保留位。
+1. **主题定位与适用范围｜PWM 舵机 50Hz 控制（寄存器与设定）**：ESP32 classic ↔ ESP32-C3（适用 ESP32 classic ↔ ESP32-C3）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「PWM 舵机 50Hz 控制（寄存器与设定）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **PWM/定时输出控制器与寄存器总览**：ESP32-C3：LEDC 低速定时器 4 个 + 6 路低速通道（无高速通道、无 MCPWM）；本篇聚焦「PWM 舵机 50Hz 控制（寄存器与设置）」，寄存器/位域名称以 ESP32 Technical Reference Manual v5.3 与 SDK 头文件为准，重点查验复位值、访问宽度与保留位。
 3. **PWM 舵机 50Hz 控制（寄存器与设置）｜控制与命令寄存器**：ESP32-C3：LEDC_LSTIMER1_CONF_REG、ESP32-C3：LEDC_LSCH0_CONF0_REG；评审与测试时重点看 ESP32-C3：LEDC_LSCH0_DUTY_REG 的启停位、模式位与时钟使能；舵机/多路电机需外置驱动或扩展。
 4. **PWM 舵机 50Hz 控制（寄存器与设定）｜状态与错误标志**：ESP32-C3：LEDC_LSCH0_DUTY_REG、ESP32 classic：LEDC_HSTIMER0_CONF_REG；ESP32 classic：ledc_set_duty: channel not configured（未先设定通道）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，以免中断风暴或丢事件。
 5. **PWM 舵机 50Hz 控制（寄存器与设定）｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气/模拟模式；50Hz 舵机宜 14–16 bit；ESP32 classic：GPIO2（strapping，下载模式需注意） 与 ESP32 classic：GPIO12（strapping，Flash 电压选择，上电勿拉高） 的复用编号要在初始化前锁定。
-6. **PWM 舵机 50Hz 控制（寄存器与设置）｜中断/DMA/触发器设置**：ESP32 classic：LEDC_HSCH0_CONF0_REG、ESP32 classic：LEDC_HSCH0_DUTY_REG 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32-C3：ledc_channel_config() 与 ESP32-C3：ledc_set_duty() 配合运用时注意缓冲生命周期与错误回调。
+6. **PWM 舵机 50Hz 控制（寄存器与设置）｜中断/DMA/触发器设置**：ESP32 classic：LEDC_HSCH0_CONF0_REG、ESP32 classic：LEDC_HSCH0_DUTY_REG 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；ESP32-C3：ledc_channel_config 与 ESP32-C3：ledc_set_duty 配合运用时注意缓冲生命周期与错误回调。
 7. **PWM 舵机 50Hz 控制（寄存器与设定）｜五类主题寄存器交叉比对**：同页还需比对 ADC/模拟采样：ESP32-C3：SENS_SAR_READ_CTRL_REG2；电源/低功耗：ESP32-C3：RTC_CNTL_DIG_ISO_REG；电机/执行器：ESP32-C3：GPIO_PINn_REG（中断/上下拉）；电池/充电管理：ESP32 classic：SENS_SAR_READ_CTRL_REG1；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **PWM 舵机 50Hz 控制（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 ESP32-C3：LEDC_LSCH0_DUTY_REG 与 ESP32 classic：LEDC_HSCH0_CONF0_REG 查明写入生效。
 9. **PWM 舵机 50Hz 控制（寄存器与设置）｜寄存器读回与排错**：用调试器或 idf.py -p /dev/ttyUSB0 flash monitor 读回关键寄存器；ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） 是「PWM 舵机 50Hz 控制（寄存器与设置）」高发故障；对照 ESP32 Technical Reference Manual v5.3 的复位值与勘误表排查。
@@ -69,7 +67,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32 classic · R04-003
+// ESP-IDF v5.5.x LEDC · ESP32 classic · 
 // 主题: PWM 舵机 50Hz 控制（寄存器与配置） | 适用: ESP32 classic ↔ ESP32-C3
 #include "driver/ledc.h"
 void r04_pwm_init(void) {
@@ -94,7 +92,7 @@ void r04_pwm_init(void) {
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-C3 · R04-003
+// ESP-IDF v5.5.x LEDC · ESP32-C3 · 
 // 主题: PWM 舵机 50Hz 控制（寄存器与配置） | 适用: ESP32 classic ↔ ESP32-C3
 #include "driver/ledc.h"
 void r04_pwm_init(void) {
@@ -118,80 +116,80 @@ void r04_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ ESP32-C3（ESP32 classic ↔ ESP32-C3）的「PWM 舵机 50Hz 控制（寄存器与设定）」时，把 ESP32-C3：LEDC_LSCH0_DUTY_REG 作为入口、ESP32 classic：LEDC_HSCH0_CONF0_REG 作为交叉排查项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-003-cross-error-peripheral-pwm）。
+处理 ESP32 classic ↔ ESP32-C3（ESP32 classic ↔ ESP32-C3）的「PWM 舵机 50Hz 控制（寄存器与设定）」时，把 ESP32-C3：LEDC_LSCH0_DUTY_REG 作为入口、ESP32 classic：LEDC_HSCH0_CONF0_REG 作为交叉排查项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- ESP32 classic：ledc_set_duty: channel not configured（未先设定通道）（本篇 R04-003-cross-error-peripheral-pwm 观察项）。
-- ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足）（本页 R04-003-cross-error-peripheral-pwm 观察项）。
-- ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界）（本篇 R04-003-cross-error-peripheral-pwm 观察项）。
-- 电气边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ESP32-C3：3.3 V；GPIO 非 5 V 耐压，焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇 R04-003-cross-error-peripheral-pwm）
-- 版本边界：R04-003-cross-error-peripheral-pwm 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- ESP32 classic：ledc_set_duty: channel not configured（未先设定通道）（本篇观察项）。
+- ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足）（本页观察项）。
+- ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界）（本篇观察项）。
+- 电气边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表校验）；ESP32-C3：3.3 V；GPIO 非 5 V 耐压，焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C3；本篇 R04-003-cross-error-peripheral-pwm 迁移前先复核「PWM 舵机 50Hz 控制（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG 与 ESP32 classic：LEDC_HSCH0_CONF0_REG），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C3；本篇迁移前先复核「PWM 舵机 50Hz 控制（寄存器与设定）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG 与 ESP32 classic：LEDC_HSCH0_CONF0_REG），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-003）
+## 模拟/功率实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C3）：围绕「PWM 舵机 50Hz 控制（寄存器与设置）」在 ESP32-C3：LEDC_LSCH0_DUTY_REG 上搭建最小测试，记录 `idf.py -p /dev/ttyACM0 flash monitor` 的输出，并查验 `ESP32-C3：LEDC_LSTIMER0_CONF_REG` 的读回值。
-- 任务 B：以 ESP32 classic：LEDC_HSCH0_CONF0_REG 作交叉复核，对照 `ESP32-C3：LEDC_LSTIMER1_CONF_REG` 与 `ESP32 classic：GPIO18/GPIO19（LEDC/SPI 复用）` 复核波形、电平与状态标志，记录 R04-003 实测数据。
+- 任务 B：以 ESP32 classic：LEDC_HSCH0_CONF0_REG 作交叉复核，对照 `ESP32-C3：LEDC_LSTIMER1_CONF_REG` 与 `ESP32 classic：GPIO18/GPIO19（LEDC/SPI 复用）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32 classic：ledc_set_duty: channel not configured（未先设定通道）」边界场景，按本篇定位步骤排查并用 `idf.py menuconfig  # Component config -> LEDC / MCPWM` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-003｜本页 R04-003-cross-error-peripheral-pwm｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-003 复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
+#  复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
 # 主题: PWM 舵机 50Hz 控制（寄存器与配置） | 域: PWM/定时输出 | 焦点: ESP32-C3：LEDC_LSCH0_DUTY_REG
 idf.py --version
 idf.py menuconfig  # Component config -> LEDC
 idf.py -p /dev/ttyACM0 flash monitor
 idf.py --version
-echo 'verify R04-003 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：GPIO6（LEDC/蜂鸣器常用）；ESP32 classic：GPIO16（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_DUTY_REG / ESP32 classic：LEDC_HSCH0_CONF0_REG 复用与电平/量程核对 | R04-003-P301 |
-| 寄存器与标志 | ESP32 classic：LEDC_HSCH0_DUTY_REG / ESP32-C3：LEDC_LSTIMER0_CONF_REG | 示例配置值 0x40；按 ESP32 Technical Reference Manual v5.3 读回 | R04-003-R857 |
-| 时序/功率参数（示例） | PWM 示例 750 Hz；占空比 47%；采样周期 49 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-003-T097 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3049 mV；ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | 断电检查接线与极性后重试并记录波形 | R04-003-E468 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32 classic ↔ ESP32-C3；保留日志/波形/寄存器读回 | R04-003-C320 |
+| 本页引脚组合 | ESP32-C3：GPIO6（LEDC/蜂鸣器常用）；ESP32 classic：GPIO16（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_DUTY_REG / ESP32 classic：LEDC_HSCH0_CONF0_REG 复用与电平/量程核对 | |
+| 寄存器与标志 | ESP32 classic：LEDC_HSCH0_DUTY_REG / ESP32-C3：LEDC_LSTIMER0_CONF_REG | 示例配置值 0x40；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序/功率参数（示例） | PWM 示例 750 Hz；占空比 47%；采样周期 49 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3049 mV；ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 flash monitor` | ESP32 classic ↔ ESP32-C3；保留日志/波形/寄存器读回 | |
 
 - 本表查验顺序：ESP32-C3：GPIO6（LEDC/蜂鸣器常用） → ESP32 classic：LEDC_HSCH0_DUTY_REG → ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） → `idf.py -p /dev/ttyACM0 flash monitor`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-003-cross-error-pwm-9520；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明（R04-003-cross-error-peripheral-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 ESP32-C3：LEDC_LSCH0_DUTY_REG。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | ESP32-C3：GPIO4（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_CONF0_REG | ESP32 classic：ledc_timer_config() | ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | R04-003-cross-error-peripheral-pwm-S1-1276 |
-| 快照 2（PWM/定时输出） | ESP32-C3：GPIO5（舵机 SG90 示例） | ESP32-C3：LEDC_LSCH0_DUTY_REG | ESP32 classic：ledc_channel_config() | ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | R04-003-cross-error-peripheral-pwm-S2-4329 |
-| 快照 3（PWM/定时输出） | ESP32-C3：GPIO6（LEDC/蜂鸣器常用） | ESP32 classic：LEDC_HSTIMER0_CONF_REG | ESP32 classic：ledc_set_duty() | ESP32-C3：ledc_set_duty: channel not configured（未先配置通道） | R04-003-cross-error-peripheral-pwm-S3-9370 |
-| 快照 4（PWM/定时输出） | ESP32-C3：GPIO7（继电器/电机控制示例） | ESP32 classic：LEDC_HSCH0_CONF0_REG | ESP32 classic：ledc_update_duty() | ESP32-C3：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | R04-003-cross-error-peripheral-pwm-S4-2619 |
-| 快照 5（PWM/定时输出） | ESP32 classic：GPIO16（LEDC 调光常用） | ESP32 classic：LEDC_HSCH0_DUTY_REG | ESP32-C3：ledc_timer_config() | ESP32 classic：ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | R04-003-cross-error-peripheral-pwm-S5-3781 |
-| 快照 6（PWM/定时输出） | ESP32 classic：GPIO17（LEDC/舵机常用） | ESP32 classic：LEDC_LSTIMER0_CONF_REG | ESP32-C3：ledc_channel_config() | ESP32 classic：ledc_set_duty: channel not configured（未先配置通道） | R04-003-cross-error-peripheral-pwm-S6-1160 |
-| 快照 7（PWM/定时输出） | ESP32 classic：GPIO18/GPIO19（LEDC/SPI 复用） | ESP32-C3：LEDC_LSTIMER0_CONF_REG | ESP32-C3：ledc_set_duty() | ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | R04-003-cross-error-peripheral-pwm-S7-2967 |
-| 快照 8（PWM/定时输出） | ESP32 classic：GPIO13（SG90 舵机 50Hz 示例） | ESP32-C3：LEDC_LSTIMER1_CONF_REG | ESP32-C3：ledc_update_duty() | ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | R04-003-cross-error-peripheral-pwm-S8-9283 |
-| 快照 9（PWM/定时输出） | ESP32-C3：GPIO4（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_CONF0_REG | ESP32 classic：ledc_timer_config() | ESP32-C3：ledc_set_duty: channel not configured（未先配置通道） | R04-003-cross-error-peripheral-pwm-S9-3733 |
-| 快照 10（PWM/定时输出） | ESP32-C3：GPIO5（舵机 SG90 示例） | ESP32-C3：LEDC_LSCH0_DUTY_REG | ESP32 classic：ledc_channel_config() | ESP32-C3：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | R04-003-cross-error-peripheral-pwm-S10-9676 |
+| 快照 1（PWM/定时输出） | ESP32-C3：GPIO4（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_CONF0_REG | ESP32 classic：ledc_timer_config | ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | |
+| 快照 2（PWM/定时输出） | ESP32-C3：GPIO5（舵机 SG90 示例） | ESP32-C3：LEDC_LSCH0_DUTY_REG | ESP32 classic：ledc_channel_config | ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | |
+| 快照 3（PWM/定时输出） | ESP32-C3：GPIO6（LEDC/蜂鸣器常用） | ESP32 classic：LEDC_HSTIMER0_CONF_REG | ESP32 classic：ledc_set_duty | ESP32-C3：ledc_set_duty: channel not configured（未先配置通道） | |
+| 快照 4（PWM/定时输出） | ESP32-C3：GPIO7（继电器/电机控制示例） | ESP32 classic：LEDC_HSCH0_CONF0_REG | ESP32 classic：ledc_update_duty | ESP32-C3：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | |
+| 快照 5（PWM/定时输出） | ESP32 classic：GPIO16（LEDC 调光常用） | ESP32 classic：LEDC_HSCH0_DUTY_REG | ESP32-C3：ledc_timer_config | ESP32 classic：ESP_ERR_INVALID_ARG（LEDC 通道/定时器编号越界） | |
+| 快照 6（PWM/定时输出） | ESP32 classic：GPIO17（LEDC/舵机常用） | ESP32 classic：LEDC_LSTIMER0_CONF_REG | ESP32-C3：ledc_channel_config | ESP32 classic：ledc_set_duty: channel not configured（未先配置通道） | |
+| 快照 7（PWM/定时输出） | ESP32 classic：GPIO18/GPIO19（LEDC/SPI 复用） | ESP32-C3：LEDC_LSTIMER0_CONF_REG | ESP32-C3：ledc_set_duty | ESP32 classic：PWM 输出频率偏差大（时钟源或分频/分辨率位宽不足） | |
+| 快照 8（PWM/定时输出） | ESP32 classic：GPIO13（SG90 舵机 50Hz 示例） | ESP32-C3：LEDC_LSTIMER1_CONF_REG | ESP32-C3：ledc_update_duty | ESP32-C3：ESP_ERR_INVALID_ARG（LEDC 通道超出 0–5 或定时器越界） | |
+| 快照 9（PWM/定时输出） | ESP32-C3：GPIO4（LEDC 调光常用） | ESP32-C3：LEDC_LSCH0_CONF0_REG | ESP32 classic：ledc_timer_config | ESP32-C3：ledc_set_duty: channel not configured（未先配置通道） | |
+| 快照 10（PWM/定时输出） | ESP32-C3：GPIO5（舵机 SG90 示例） | ESP32-C3：LEDC_LSCH0_DUTY_REG | ESP32 classic：ledc_channel_config | ESP32-C3：PWM 频率/占空比异常（分辨率位宽与时钟源不匹配） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 4 PSC=37 ARR=3688 CCR=506 0x90` | PWM 频率/占空比计算模板 | R04-003-V547 |
-| V2 | `TIM/CH 1 PSC=34 ARR=1855 CCR=1292 0x0A` | PWM 频率/占空比计算模板 | R04-003-V895 |
-| V3 | `TIM/CH 2 PSC=57 ARR=1441 CCR=1193 0x9A` | PWM 频率/占空比计算模板 | R04-003-V042 |
-| V4 | `TIM/CH 1 PSC=27 ARR=442 CCR=1503 0x41` | PWM 频率/占空比计算模板 | R04-003-V720 |
-| V5 | `TIM/CH 3 PSC=52 ARR=452 CCR=837 0x86` | PWM 频率/占空比计算模板 | R04-003-V061 |
-| V6 | `TIM/CH 4 PSC=62 ARR=2186 CCR=345 0x82` | PWM 频率/占空比计算模板 | R04-003-V912 |
-| V7 | `TIM/CH 2 PSC=4 ARR=4394 CCR=573 0x51` | PWM 频率/占空比计算模板 | R04-003-V854 |
-| V8 | `TIM/CH 4 PSC=36 ARR=3122 CCR=663 0xDE` | PWM 频率/占空比计算模板 | R04-003-V637 |
-| V9 | `TIM/CH 4 PSC=44 ARR=2312 CCR=72 0x1D` | PWM 频率/占空比计算模板 | R04-003-V062 |
-| V10 | `TIM/CH 4 PSC=2 ARR=521 CCR=281 0x98` | PWM 频率/占空比计算模板 | R04-003-V171 |
+| V1 | `TIM/CH 4 PSC=37 ARR=3688 CCR=506 0x90` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 1 PSC=34 ARR=1855 CCR=1292 0x0A` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 2 PSC=57 ARR=1441 CCR=1193 0x9A` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 1 PSC=27 ARR=442 CCR=1503 0x41` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 3 PSC=52 ARR=452 CCR=837 0x86` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 4 PSC=62 ARR=2186 CCR=345 0x82` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 2 PSC=4 ARR=4394 CCR=573 0x51` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=36 ARR=3122 CCR=663 0xDE` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 4 PSC=44 ARR=2312 CCR=72 0x1D` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 4 PSC=2 ARR=521 CCR=281 0x98` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -200,7 +198,7 @@ echo 'verify R04-003 done'
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 - ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）
 
-- 口径说明（R04-003-cross-error-peripheral-pwm）：适用 ESP32 classic ↔ ESP32-C3，主题「PWM 舵机 50Hz 控制（寄存器与设定）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ ESP32-C3，主题「PWM 舵机 50Hz 控制（寄存器与设定）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -209,5 +207,9 @@ echo 'verify R04-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-004（同系列同表型）](./r04-cross-error-periph-004.md)
-- [上一轮同类速查表 R03](./r03-cross-error-periph-003.md)
+- [相关速查表：（同系列同表型）](./r04-cross-error-periph-004.md)
+- [上一轮同类速查表](./r03-cross-error-periph-003.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：PW](./r04-cross-error-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：PWM 调](./r04-cross-error-periph-004.md)

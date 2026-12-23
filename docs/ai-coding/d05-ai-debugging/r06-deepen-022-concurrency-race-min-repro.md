@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：并发与竞态 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "并发与竞态 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "concurrency-race", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：并发与竞态的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "并发与竞态 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-022-concurrency-race-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：并发与竞态 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：并发与竞态的最小复现已观测证据—— 失败案例、复现验证与清单
 
-示例 nyzi29：样本 64 组，功率 85 mW，时钟 196 MHz，偏移 0x6316，掩码 0x282F。 基线 nyzi29：温度 89 °C；接口 GPIO；掩码 0xE111；功率 736 mW；主题 并发与竞态 · 最小复现已观测证据。 基线 nyzi29：频率 309 kHz，校验 0x47CC，电压 3.3 V，重试 3 次。
+示例 nyzi29：样本 64 组，功率 85 mW，时钟 196 MHz，偏移 0x6316，掩码 0x282F。基线 nyzi29：温度 89 °C；接口 GPIO；掩码 0xE111；功率 736 mW；主题并发与竞态 · 最小复现已观测证据。基线 nyzi29：频率 309 kHz，校验 0x47CC，电压 3.3 V，重试 3 次。
 
 ## 适用范围与核验口径（rehpvm）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 nyzi29：掩码 0x3EB7，步长 53 KB，总线 SPI，重试 3 轮，偏移 0x648F，时钟 186 MHz。 归档 nyzi29：超时 482 ms；样本 90 份；接口 GPIO；校验 0x7C8D；掩码 0x282F。 口径 nyzi29：掩码 0x3EB7，电流 727 mA，功率 169 mW，电压 3.6 V，重试 1 次，总线 PWM。
+基线 nyzi29：掩码 0x3EB7，步长 53 KB，总线 SPI，重试 3 轮，偏移 0x648F，时钟 186 MHz。归档 nyzi29：超时 482 ms；样本 90 份；接口 GPIO；校验 0x7C8D；掩码 0x282F。口径 nyzi29：掩码 0x3EB7，电流 727 mA，功率 169 mW，电压 3.6 V，重试 1 次，总线 PWM。
 
 ## 核心要点（8 条）（rehpvm）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-022） |
 | `pytest -q -k concurrency_race_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-022） |
 
-样例 nyzi29：总线 UART，重试 1 次，温度 26 °C，接口 CAN，校验 0xAE82，时钟 169 MHz。 示例 nyzi29：步长 3 KB，频率 565 kHz，时钟 237 MHz，掩码 0xA802。 跟踪 nyzi29：重试 1 次；步长 36 KB；温度 48 °C；频率 321 kHz。
+样例 nyzi29：总线 UART，重试 1 次，温度 26 °C，接口 CAN，校验 0xAE82，时钟 169 MHz。示例 nyzi29：步长 3 KB，频率 565 kHz，时钟 237 MHz，掩码 0xA802。跟踪 nyzi29：重试 1 次；步长 36 KB；温度 48 °C；频率 321 kHz。
 
 ```python
 # 主题：并发与竞态 · 最小复现已观测证据（D05-deepen-022）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003016 / 40 MHz / 32 ms / 3.4 V / 92% / 86 KB / R06-D05 / E0832 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003016 / 40 MHz / 32 ms / 3.4 V / 92% / 86 KB / E0832 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rehpvm）
 
-配置 nyzi29：步长 36 KB，总线 CAN，超时 427 ms，重试 6 轮，频率 720 kHz，温度 86 °C。 归档 nyzi29：电压 2.9 V；校验 0x47CC；功率 134 mW；样本 17 组。 归档 nyzi29：接口 DMA，总线 I2C，步长 15 B，偏移 0x6316，电流 146 mA；命令 pytest -q -x --tb=short。
+配置 nyzi29：步长 36 KB，总线 CAN，超时 427 ms，重试 6 轮，频率 720 kHz，温度 86 °C。归档 nyzi29：电压 2.9 V；校验 0x47CC；功率 134 mW；样本 17 组。归档 nyzi29：接口 DMA，总线 I2C，步长 15 B，偏移 0x6316，电流 146 mA；命令 pytest -q -x --tb=short。
 
-跟踪 nyzi29：频率 623 kHz、电压 3.4 V、样本 49 条、步长 10 KB。 口径 nyzi29：重试 6 次、样本 37 条、功率 659 mW、掩码 0xA802、电流 201 mA。 样例 nyzi29：掩码 0x3EB7，样本 43 条，电压 3.2 V，步长 12 B。
+跟踪 nyzi29：频率 623 kHz、电压 3.4 V、样本 49 条、步长 10 KB。口径 nyzi29：重试 6 次、样本 37 条、功率 659 mW、掩码 0xA802、电流 201 mA。样例 nyzi29：掩码 0x3EB7，样本 43 条，电压 3.2 V，步长 12 B。
 
-基线 nyzi29：超时 506 ms，时钟 186 MHz，重试 6 次，样本 113 组。 配置 nyzi29：接口 PWM，重试 4 次，电流 667 mA，样本 97 份。 跟踪 nyzi29：偏移 0x0757；掩码 0x7BA3；接口 UART；样本 26 组。 复核 nyzi29：接口 GPIO；频率 224 kHz；偏移 0xEB82；样本 84 组；步长 57 KB。 核对 nyzi29：频率 597 kHz，阈值 76 %，重试 6 次，步长 16 KB，校验 0xAE82。
+基线 nyzi29：超时 506 ms，时钟 186 MHz，重试 6 次，样本 113 组。配置 nyzi29：接口 PWM，重试 4 次，电流 667 mA，样本 97 份。跟踪 nyzi29：偏移 0x0757；掩码 0x7BA3；接口 UART；样本 26 组。复核 nyzi29：接口 GPIO；频率 224 kHz；偏移 0xEB82；样本 84 组；步长 57 KB。核对 nyzi29：频率 597 kHz，阈值 76 %，重试 6 次，步长 16 KB，校验 0xAE82。
 
 ## 关联阅读（rehpvm）
 
-- R06 基础页：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
-- 同模块 R06 关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
+- 基础页：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
+- 同模块关联页（D05-new-022）：[r06-022-concurrency-race-min-repro.md](r06-022-concurrency-race-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rehpvm）
 
-跟踪 nyzi29：阈值 59 %、接口 ADC、频率 524 kHz、步长 9 B、样本 64 份。 核对 nyzi29：电压 3.1 V；频率 227 kHz；掩码 0xE111；功率 108 mW；接口 UART；超时 173 ms。 验收 nyzi29：偏移 0x0757；电压 2.7 V；电流 448 mA；时钟 137 MHz；总线 SPI；超时 106 ms。 口径 nyzi29：偏移 0x0757，频率 744 kHz，掩码 0xE111，功率 100 mW，校验 0xAE82，超时 393 ms。 提醒 nyzi29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 nyzi29：记录 D05-deepen-022 的主题为「并发与竞态 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+跟踪 nyzi29：阈值 59 %、接口 ADC、频率 524 kHz、步长 9 B、样本 64 份。核对 nyzi29：电压 3.1 V；频率 227 kHz；掩码 0xE111；功率 108 mW；接口 UART；超时 173 ms。验收 nyzi29：偏移 0x0757；电压 2.7 V；电流 448 mA；时钟 137 MHz；总线 SPI；超时 106 ms。口径 nyzi29：偏移 0x0757，频率 744 kHz，掩码 0xE111，功率 100 mW，校验 0xAE82，超时 393 ms。提醒 nyzi29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「并发与竞态 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 nyzi29：记录 D05-deepen-022 的主题为「并发与竞态 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证—— 失](./r06-deepen-021-sanitizer-memory-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：并发与竞态的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-023-concurrency-race-hypothesis-bisect.md)

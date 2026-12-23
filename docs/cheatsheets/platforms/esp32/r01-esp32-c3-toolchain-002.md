@@ -1,15 +1,13 @@
 ---
-title: "ESP32-C3 工具链命令速查表：烧录并监控（ESP32-C3-DevKitM-1 · R01-002）"
-description: "ESP32-C3 工具链命令速查表：烧录并监控；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-C3 工具链命令速查表：烧录并监控（ESP32-C3-DevKitM-1）"
+description: "ESP32-C3 工具链命令速查表：烧录并监控；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-C3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32-C3 工具链命令速查表：烧录并监控（ESP32-C3-DevKitM-1 · R01-002）
+# ESP32-C3 工具链命令速查表：烧录并监控（ESP32-C3-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C3（代表型号：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-C3（代表型号：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ esptool.py --chip auto dump_mac && esptool.py --chip auto read_mac
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-c3-toolchain-005](./r01-esp32-c3-toolchain-005.md)
+
+---
+
+**上一篇**：[ESP32-C3 工具链命令速查表：esptool 识别芯片（ESP32-C3-WROOM-02](./r01-esp32-c3-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 工具链命令速查表：eFuse 汇总（ESP32-C3-SuperMini](./r01-esp32-c3-toolchain-003.md)

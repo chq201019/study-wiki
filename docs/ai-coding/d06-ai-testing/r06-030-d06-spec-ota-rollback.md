@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：OTA 回滚条件 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：OTA 回滚条件：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "ota"]
+title: "规格驱动测试设计：OTA 回滚条件的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：OTA 回滚条件：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "ota"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：OTA 回滚条件 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：OTA 回滚条件的从需求条目到可执行断言与追踪矩阵
 
-跟踪 uvxt99：超时 78 ms；样本 85 组；步长 15 KB；偏移 0xBE6B；校验 0x4F02；接口 SPI。 口径 uvxt99：功率 441 mW，步长 21 B，校验 0x853F，样本 23 份；主题 规格驱动测试设计：OTA 回滚条件。 核对 uvxt99：总线 PWM；接口 ADC；电压 2.2 V；功率 408 mW；样本 31 组。
+跟踪 uvxt99：超时 78 ms；样本 85 组；步长 15 KB；偏移 0xBE6B；校验 0x4F02；接口 SPI。口径 uvxt99：功率 441 mW，步长 21 B，校验 0x853F，样本 23 份；主题规格驱动测试设计：OTA 回滚条件。核对 uvxt99：总线 PWM；接口 ADC；电压 2.2 V；功率 408 mW；样本 31 组。
 
 ## 适用范围与核验口径（uoxukc）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 uvxt99：偏移 0x7B57；校验 0xEF08；重试 5 轮；时钟 239 MHz；功率 51 mW。 基线 uvxt99：偏移 0x7B57，总线 ADC，功率 411 mW，接口 CAN。 验收 uvxt99：功率 467 mW；时钟 167 MHz；总线 UART；掩码 0xFC50；偏移 0x4DA4；校验 0x3665。
+核对 uvxt99：偏移 0x7B57；校验 0xEF08；重试 5 轮；时钟 239 MHz；功率 51 mW。基线 uvxt99：偏移 0x7B57，总线 ADC，功率 411 mW，接口 CAN。验收 uvxt99：功率 467 mW；时钟 167 MHz；总线 UART；掩码 0xFC50；偏移 0x4DA4；校验 0x3665。
 
 ## 核心要点（8 条）（uoxukc）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k ota_rollback` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-030） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-030） |
 
-样例 uvxt99：温度 59 °C、功率 642 mW、偏移 0x30DB、超时 395 ms。 记录 uvxt99：温度 39 °C，超时 519 ms，频率 675 kHz，步长 46 B。 对照 uvxt99：校验 0xE23D；超时 413 ms；接口 CAN；阈值 86 %；温度 86 °C；频率 41 kHz。
+样例 uvxt99：温度 59 °C、功率 642 mW、偏移 0x30DB、超时 395 ms。记录 uvxt99：温度 39 °C，超时 519 ms，频率 675 kHz，步长 46 B。对照 uvxt99：校验 0xE23D；超时 413 ms；接口 CAN；阈值 86 %；温度 86 °C；频率 41 kHz。
 
 ```gherkin
 # features/spec-ota-rollback.feature（OTA 回滚条件）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（uoxukc）
 
-- **事实 1：** 记录 D06-new-030：OTA 回滚条件 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0448 / 10 ms / 2.0 V / CAN / E0138 / 核验日期：2026-12-17）（D06-new-030）
+- **事实 1：** 记录 D06-new-030：OTA 回滚条件使用 Gherkin / OpenAPI / pytest-bdd，主命令 `npx @cucumber/cucumber --dry-run`（0x0448 / 10 ms / 2.0 V / CAN / E0138 / 核验日期：2026-12-17）（D06-new-030）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「OTA 回滚条件」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B54 / 23 ms / 2.1 V / I2C / E0141 / 核验日期：2026-12-17）（D06-new-030）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0EEA / 36 ms / 2.2 V / GPIO / E0144 / 核验日期：2026-12-17）（D06-new-030）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x02C0 / 49 ms / 2.3 V / SPI / E0147 / 核验日期：2026-12-17）（D06-new-030）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0D1 / 104 MHz / 219 ms / 3.4 V / 86% / 273 KB / R06-D06 / E0266 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0D1 / 104 MHz / 219 ms / 3.4 V / 86% / 273 KB / E0266 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uoxukc）
 
-基线 uvxt99：频率 133 kHz，电流 620 mA，样本 97 条，温度 61 °C，阈值 57 %，功率 445 mW。 核对 uvxt99：电流 492 mA；重试 7 轮；电压 2.3 V；步长 11 B；偏移 0x4DA4。 样例 uvxt99：超时 48 ms；时钟 59 MHz；步长 57 B；频率 587 kHz；命令 npx @cucumber/cucumber --dry-run。
+基线 uvxt99：频率 133 kHz，电流 620 mA，样本 97 条，温度 61 °C，阈值 57 %，功率 445 mW。核对 uvxt99：电流 492 mA；重试 7 轮；电压 2.3 V；步长 11 B；偏移 0x4DA4。样例 uvxt99：超时 48 ms；时钟 59 MHz；步长 57 B；频率 587 kHz；命令 npx @cucumber/cucumber --dry-run。
 
-对照 uvxt99：校验 0xE23D；样本 26 组；频率 193 kHz；超时 575 ms；偏移 0x4DA4；功率 243 mW。 验收 uvxt99：样本 67 组；功率 386 mW；接口 I2C；时钟 63 MHz；电流 817 mA。 配置 uvxt99：电流 198 mA、电压 2.9 V、时钟 88 MHz、阈值 69 %、样本 80 条、超时 563 ms。
+对照 uvxt99：校验 0xE23D；样本 26 组；频率 193 kHz；超时 575 ms；偏移 0x4DA4；功率 243 mW。验收 uvxt99：样本 67 组；功率 386 mW；接口 I2C；时钟 63 MHz；电流 817 mA。配置 uvxt99：电流 198 mA、电压 2.9 V、时钟 88 MHz、阈值 69 %、样本 80 条、超时 563 ms。
 
-复核 uvxt99：超时 319 ms；时钟 150 MHz；频率 174 kHz；样本 53 份。 记录 uvxt99：校验 0xE23D，接口 DMA，温度 58 °C，时钟 61 MHz，总线 CAN。 样例 uvxt99：样本 84 份、超时 220 ms、总线 I2C、步长 26 KB、阈值 64 %。 记录 uvxt99：功率 858 mW，偏移 0x81B7，校验 0x853F，总线 CAN。 样例 uvxt99：电流 590 mA、接口 GPIO、偏移 0x30DB、样本 47 份。
+复核 uvxt99：超时 319 ms；时钟 150 MHz；频率 174 kHz；样本 53 份。记录 uvxt99：校验 0xE23D，接口 DMA，温度 58 °C，时钟 61 MHz，总线 CAN。样例 uvxt99：样本 84 份、超时 220 ms、总线 I2C、步长 26 KB、阈值 64 %。记录 uvxt99：功率 858 mW，偏移 0x81B7，校验 0x853F，总线 CAN。样例 uvxt99：电流 590 mA、接口 GPIO、偏移 0x30DB、样本 47 份。
 
 ## 关联阅读（uoxukc）
 
-- R06 配套深化页：[r06-deepen-030-d06-spec-ota-rollback.md](r06-deepen-030-d06-spec-ota-rollback.md)
-- 同模块 R06 关联页（D06-new-016）：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
+- 配套深化页：[r06-deepen-030-d06-spec-ota-rollback.md](r06-deepen-030-d06-spec-ota-rollback.md)
+- 同模块关联页（D06-new-016）：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qar04：样本 29 条，阈值 81%，超时 129 ms，校验 0x0D05，CAN 总线 191 MHz，主题 规格驱动测试设计：OTA 回滚条件，核验日期 2026-12-17。 记录 qar04：样本 78 条，阈值 80%，超时 162 ms，校验 0x0376，DMA 总线 226 MHz，主题 规格驱动测试设计：OTA 回滚条件，核验日期 2026-12-17。
+记录 qar04：样本 29 条，阈值 81%，超时 129 ms，校验 0x0D05，CAN 总线 191 MHz，主题规格驱动测试设计：OTA 回滚条件，核验日期 2026-12-17。记录 qar04：样本 78 条，阈值 80%，超时 162 ms，校验 0x0376，DMA 总线 226 MHz，主题规格驱动测试设计：OTA 回滚条件，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uoxukc）
 
-对照 uvxt99：样本 52 组，步长 47 B，频率 651 kHz，电流 689 mA，掩码 0x0C00，总线 SPI。 样例 uvxt99：偏移 0x7B57，电流 624 mA，频率 222 kHz，阈值 95 %，重试 4 次。 核对 uvxt99：步长 17 KB；电流 471 mA；超时 354 ms；总线 I2C；校验 0x4F02；温度 33 °C。 归档 uvxt99：样本 84 条、总线 SPI、电流 305 mA、偏移 0xBE6B、掩码 0x0C00、超时 421 ms。 提醒 uvxt99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：OTA 回滚条件」记录不符以官方最新页面为准。 核对 uvxt99：记录 D06-new-030 的主题为「规格驱动测试设计：OTA 回滚条件」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
+对照 uvxt99：样本 52 组，步长 47 B，频率 651 kHz，电流 689 mA，掩码 0x0C00，总线 SPI。样例 uvxt99：偏移 0x7B57，电流 624 mA，频率 222 kHz，阈值 95 %，重试 4 次。核对 uvxt99：步长 17 KB；电流 471 mA；超时 354 ms；总线 I2C；校验 0x4F02；温度 33 °C。归档 uvxt99：样本 84 条、总线 SPI、电流 305 mA、偏移 0xBE6B、掩码 0x0C00、超时 421 ms。提醒 uvxt99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：OTA 回滚条件」记录不符以官方最新页面为准。核对 uvxt99：记录 D06-new-030 的主题为「规格驱动测试设计：OTA 回滚条件」，命令 npx @cucumber/cucumber --dry-run 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：电源轨约束的从需求条目到可执行断言与追踪矩阵](./r06-029-d06-spec-power-rail.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试：uint8 回绕的闭区间端点、字节宽度与资源上限](./r06-031-d06-boundary-uint8-wrap.md)

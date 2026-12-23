@@ -1,12 +1,10 @@
 ---
 title: "深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘"
-description: "失败案例复盘：围绕 OpenHands 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LwIP/TCP 协议栈与 Socket 排错 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "失败案例复盘：围绕 OpenHands 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LwIP/TCP 协议栈与 Socket 排错调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-018-tool-18-audit-license.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF LwIP 网络文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘
+# OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘
 
-「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」不假设读者已记住手册细节，因此把对象「OpenHands（LwIP/TCP 协议栈与 Socket 排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-018）。 本页按 失败案例复盘 组织：验收命令为 `docker run 启动 OpenHands 镜像`，通过标准为「核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092）。
+「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」不假设读者已记住手册细节，因此把对象「OpenHands（LwIP/TCP 协议栈与 Socket 排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-018）。本页按失败案例复盘组织：验收命令为 `docker run 启动 OpenHands 镜像`，通过标准为「核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092）。
 
 ## 输入与约束锚点：深化：OpenHands 选型速查…（D01-deepen-018）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | OpenHands（LwIP/TCP 协议栈与 Socket 排错 场景） · 记录 D01-deepen-018 |
-| 主题焦点 | 失败案例复盘：围绕 OpenHands 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LwIP/TCP 协议栈与 Socket 排错 调试 · 记录 D01-deepen-018 |
+| 页面对象 | OpenHands（LwIP/TCP 协议栈与 Socket 排错场景） · 记录 D01-deepen-018 |
+| 主题焦点 | 失败案例复盘：围绕 OpenHands 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LwIP/TCP 协议栈与 Socket 排错调试 · 记录 D01-deepen-018 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D01-deepen-018 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D01-deepen-018 |
 | 主验证命令 | `docker run 启动 OpenHands 镜像` · 记录 D01-deepen-018 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：Linux/macOS（Docker）；Web UI 与 CLI；支持任意 LiteLLM 兼容模型（OpenAI/Anthropic/本地等）。（D01-deepen-018）
 - **事实 7：** 命令示例：`docker run 启动 OpenHands 镜像；CLI 使用 openhands 命令；config.toml 配置模型、runtime 与 sandbox 设置。`（D01-deepen-018）
 - **事实 8：** 权限与沙箱：所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime 隔离是主要安全边界，不应挂载宿主敏感目录。（D01-deepen-018）
-- **事实 9：** 补充能力与网络调试映射：支持多代理协作、GitHub/GitLab 集成、微代理与评测框架；适合需要完整可审计事件流的自托管场景。；本页角度 失败案例复盘，场景 LwIP/TCP 协议栈与 Socket 排错（D01-deepen-018）
+- **事实 9：** 补充能力与网络调试映射：支持多代理协作、GitHub/GitLab 集成、微代理与评测框架；适合需要完整可审计事件流的自托管场景。；本页角度失败案例复盘，场景 LwIP/TCP 协议栈与 Socket 排错（D01-deepen-018）
 - **事实 10：** 官方来源：OpenHands 文档 https://docs.all-hands.dev/；核验日期 2026-12-16（D01-deepen-018）
 
 ## 对象拆解与边界：深化：OpenHands 选型速查…（D01-deepen-018）
 
-「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」（D01-deepen-018）不假设读者记住手册细节，先把 OpenHands（LwIP/TCP 协议栈与 Socket 排错 场景） 的寄存器/协议字段与 失败案例复盘 的观测点放到同一证据目录。（记录 S2768-2567/1） 如果 OpenHands 文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S2768-2567/2）
+「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」（D01-deepen-018）不假设读者记住手册细节，先把 OpenHands（LwIP/TCP 协议栈与 Socket 排错场景） 的寄存器/协议字段与失败案例复盘的观测点放到同一证据目录。（记录 S2768-2567/1） 如果 OpenHands 文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S2768-2567/2）
 
-复核清单第 D01-deepen-018 项：官方来源：OpenHands 文档 https://docs.all-hands.dev/；核验日期 2026-12-16（D01-deepen-018）（编号 S2768-2567）。 工作底稿里应保留这一条：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（D01-deepen-018 / S2768-2567）（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。 将 串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入 列为 D01-deepen-018 的必填证据（编号 S2768-2567）。
+复核清单第 D01-deepen-018 项：官方来源：OpenHands 文档 https://docs.all-hands.dev/；核验日期 2026-12-16（D01-deepen-018）（编号 S2768-2567）。工作底稿里应保留这一条：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（D01-deepen-018 / S2768-2567）（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。将串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入列为 D01-deepen-018 的必填证据（编号 S2768-2567）。
 
-另一条可核验信息：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；它决定 LwIP/TCP 协议栈与 Socket 排错 的排错顺序与回退点（D01-deepen-018 / S2768-2567）。 面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：大包发送卡住/半包解析错；若偏差超阈值，按 D01-deepen-018 的步骤回退（S2768-2567）。 记录 D01-deepen-018/S2768-2567 的示例参数：16 B 帧、0xC9D0 校验、-58 dBm、8 s 退避、1688/488 token（USD 0.001092）。
+另一条可核验信息：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED；它决定 LwIP/TCP 协议栈与 Socket 排错的排错顺序与回退点（D01-deepen-018 / S2768-2567）。面向 LwIP/TCP 协议栈与 Socket 排错，典型故障现象：大包发送卡住/半包解析错；若偏差超阈值，按 D01-deepen-018 的步骤回退（S2768-2567）。记录 D01-deepen-018/S2768-2567 的示例参数：16 B 帧、0xC9D0 校验、-58 dBm、8 s 退避、1688/488 token（USD 0.001092）。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。（记录 S2768-2567/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-018 记录不得只留结论。（记录 S2768-2567/4）
 
-检查 D01-deepen-018 时不要漏掉：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3；把它对应到编号 S2768-2567 的命令输出。 面向 LwIP/TCP 协议栈与 Socket 排错，所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…；若偏差超阈值，按 D01-deepen-018 的步骤回退（S2768-2567）。 检查 D01-deepen-018 时不要漏掉：未设置 recv/send 超时导致任务永久阻塞；把它对应到编号 S2768-2567 的命令输出。 本页 S2768-2567 复算样例：0xC9D0（CRC16）、16 B 载荷、-58 dBm、8 s、1688/488 token、USD 0.001092，记录于 D01-deepen-018。
+检查 D01-deepen-018 时不要漏掉：日志样例：W (15100) lwip: tcp_slowtmr: pcb 0x3fce1234 unacked=3；把它对应到编号 S2768-2567 的命令输出。面向 LwIP/TCP 协议栈与 Socket 排错，所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…；若偏差超阈值，按 D01-deepen-018 的步骤回退（S2768-2567）。检查 D01-deepen-018 时不要漏掉：未设置 recv/send 超时导致任务永久阻塞；把它对应到编号 S2768-2567 的命令输出。本页 S2768-2567 复算样例：0xC9D0（CRC16）、16 B 载荷、-58 dBm、8 s、1688/488 token、USD 0.001092，记录于 D01-deepen-018。
 
-把「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」当作一次可复跑的小工程（D01-deepen-018）：对象 OpenHands（LwIP/TCP 协议栈与 Socket 排错 场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用 失败案例复盘 固定变量。（记录 S2768-2567/5） 示例值核对行（D01-deepen-018 / S2768-2567）：16 B、CRC16=0xC9D0、-58 dBm、退避 8 s、token 1688/488、费用 USD 0.001092。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。（记录 S2768-2567/6）
+把「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」当作一次可复跑的小工程（D01-deepen-018）：对象 OpenHands（LwIP/TCP 协议栈与 Socket 排错场景），关键约束 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，并用失败案例复盘固定变量。（记录 S2768-2567/5） 示例值核对行（D01-deepen-018 / S2768-2567）：16 B、CRC16=0xC9D0、-58 dBm、退避 8 s、token 1688/488、费用 USD 0.001092。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。（记录 S2768-2567/6）
 
-复核 D01-deepen-018 时逐字确认：核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）（S2768-2567）。 在执行记录中补充：只读/写操作权限分级并测试拒绝越界，并由 D01-deepen-018 的验收清单核对（S2768-2567）。 对 D01-deepen-018 而言，核对官方文档、版本与价格/许可字段，这是后续判定与回归的依据（S2768-2567）。
+复核 D01-deepen-018 时逐字确认：核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）（S2768-2567）。在执行记录中补充：只读/写操作权限分级并测试拒绝越界，并由 D01-deepen-018 的验收清单核对（S2768-2567）。对 D01-deepen-018 而言，核对官方文档、版本与价格/许可字段，这是后续判定与回归的依据（S2768-2567）。
 
 ## 关键结论与口径（8 条）（D01-deepen-018）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `docker run 启动 OpenHands 镜像` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-deepen-018：对象 OpenHands（LwIP/TCP 协议栈与 Socket 排错 场景），方法 失败案例复盘，验收命令 `docker run 启动 OpenHands 镜像`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-18-audit-license-failure-postmortem，来源锚点 OpenHands 文档，算例/预算 种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092）。
-3. **事实参数与口径。** 参数与寄存器以 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 为准，写清单位、位宽与条件（如 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…）；涉及写 1 清除/只读位需回读确认。 核验口径 D01-deepen-018：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-deepen-018：先执行 `docker run 启动 OpenHands 镜像` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D01-deepen-018）：核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D01-deepen-018）：所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…；次级风险 自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092） 记录。 边界记录（D01-deepen-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `docker run 启动 OpenHands 镜像` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D01-deepen-018）：下次重跑 `docker run 启动 OpenHands 镜像`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `docker run 启动 OpenHands 镜像` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-deepen-018：对象 OpenHands（LwIP/TCP 协议栈与 Socket 排错场景），方法失败案例复盘，验收命令 `docker run 启动 OpenHands 镜像`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-18-audit-license-failure-postmortem，来源锚点 OpenHands 文档，算例/预算种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092）。
+3. **事实参数与口径。** 参数与寄存器以 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8… 为准，写清单位、位宽与条件（如 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…）；涉及写 1 清除/只读位需回读确认。核验口径 D01-deepen-018：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D01-deepen-018：先执行 `docker run 启动 OpenHands 镜像` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D01-deepen-018）：核验 OpenHands 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D01-deepen-018）：所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…；次级风险自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092） 记录。边界记录（D01-deepen-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `docker run 启动 OpenHands 镜像` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D01-deepen-018）：下次重跑 `docker run 启动 OpenHands 镜像`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D01-deepen-018）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 失败案例复盘 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-018）（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与失败案例复盘的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-018）（补充：见「深化：OpenHands 选型速查：审计证据、合规与许可与协议调试工作流——失败案例复盘」）。
 
 ```bash
 docker run 启动 OpenHands 镜像
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D01-deepen-018）
 
-- **误区 1：** 把「所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-018）。 纠正：自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。（记录 D01-deepen-018）。
-- **误区 2：** 未核对版本与来源就引用参数：OpenHands 文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D01-deepen-018）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D01-deepen-018）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 自托管时数据留在自有容器与数据库，模型请求发往所选 provider…，必须保留失败输出与 diff（D01-deepen-018）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-018）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092） 仅作口径说明，上板需仪器与环境记录（D01-deepen-018）。 纠正：所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…（记录 D01-deepen-018）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-018）。 纠正：自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。（记录 D01-deepen-018）。
+- **误区 1：** 把「所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-018）。纠正：自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。（记录 D01-deepen-018）。
+- **误区 2：** 未核对版本与来源就引用参数：OpenHands 文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D01-deepen-018）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D01-deepen-018）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖自托管时数据留在自有容器与数据库，模型请求发往所选 provider…，必须保留失败输出与 diff（D01-deepen-018）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-018）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2768 示例：帧长 16 B、CRC16=0xC9D0、RSSI -58 dBm、退避 8 s、输入约 1688 token/输出约 488 token（示例单价折算 USD 0.001092） 仅作口径说明，上板需仪器与环境记录（D01-deepen-018）。纠正：所有 bash/browser 操作在隔离容器内执行，可限制网络与挂载目录；Docker runtime…（记录 D01-deepen-018）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-018）。纠正：自托管时数据留在自有容器与数据库，模型请求发往所选 provider；云版留存与训练按隐私条款，企业可用自托管。（记录 D01-deepen-018）。
 
 ## 交付前自查（D01-deepen-018）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-deepen-018）
 - [ ] 团队席位/预算/退出迁移有记录（D01-deepen-018）
 - [ ] 已保存 `docker run 启动 OpenHands 镜像` 的原始输出、退出码与版本/日期（2026-12-16）（D01-deepen-018）
-- [ ] 已核对 OpenHands 文档 的适用版本/章节并标注来源（D01-deepen-018）
+- [ ] 已核对 OpenHands 文档的适用版本/章节并标注来源（D01-deepen-018）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-deepen-018）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-deepen-018）
 
 ## 关联页面（D01-deepen-018）
 
-- R05 基础页：[r05-018-tool-18-audit-license.md](r05-018-tool-18-audit-license.md)
+- 基础页：[r05-018-tool-18-audit-license.md](r05-018-tool-18-audit-license.md)
 - 同模块关联：[r05-deepen-019-tool-19-upgrade-regression-weaknet-stress.md](r05-deepen-019-tool-19-upgrade-regression-weaknet-stress.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D01-deepen-018）
 
-以下来源用于「深化：OpenHands 选型速查：审计证据…」R05 口径核对（记录 D01-deepen-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：OpenHands 选型速查：审计证据…」 口径核对（记录 D01-deepen-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-018）
 - OpenHands 仓库：[https://github.com/All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-018）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-018）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-018）
+
+---
+
+**上一篇**：[面向联网固件团队的 Goose 团队席位、成本与退出迁移核对——跨工具同任务对照](./r05-deepen-017-tool-17-team-seat-cross-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Devin 在 Wi-Fi/BLE/MQTT 项目中的版本升级回归要点——弱网与并发压测](./r05-deepen-019-tool-19-upgrade-regression-weaknet-stress.md)

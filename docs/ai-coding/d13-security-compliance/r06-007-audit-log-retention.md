@@ -1,9 +1,8 @@
 ---
 title: "安全与合规：审计日志留存"
-description: "审计日志留存：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "新写", "r06", "audit"]
+description: "审计日志留存：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "audit"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -16,7 +15,7 @@ sources:
 
 # 安全与合规：审计日志留存
 
-示例 iyte12：频率 65 kHz、重试 1 轮、掩码 0x7868、接口 GPIO、时钟 165 MHz、温度 37 °C。 验收 iyte12：步长 63 KB；重试 5 次；偏移 0xE5BC；频率 747 kHz；温度 31 °C；主题 审计日志留存。 示例 iyte12：偏移 0x7D2A，校验 0xF56E，超时 147 ms，功率 643 mW。
+示例 iyte12：频率 65 kHz、重试 1 轮、掩码 0x7868、接口 GPIO、时钟 165 MHz、温度 37 °C。验收 iyte12：步长 63 KB；重试 5 次；偏移 0xE5BC；频率 747 kHz；温度 31 °C；主题审计日志留存。示例 iyte12：偏移 0x7D2A，校验 0xF56E，超时 147 ms，功率 643 mW。
 
 ## 适用范围与核验口径（nwiquq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 iyte12：重试 7 次；偏移 0x5A54；频率 361 kHz；总线 I2C；样本 105 组；温度 46 °C。 对照 iyte12：电压 2.5 V，时钟 93 MHz，步长 54 B，总线 PWM。 基线 iyte12：样本 101 条，总线 UART，偏移 0xE5BC，超时 97 ms，校验 0xDFD6，功率 409 mW。
+对照 iyte12：重试 7 次；偏移 0x5A54；频率 361 kHz；总线 I2C；样本 105 组；温度 46 °C。对照 iyte12：电压 2.5 V，时钟 93 MHz，步长 54 B，总线 PWM。基线 iyte12：样本 101 条，总线 UART，偏移 0xE5BC，超时 97 ms，校验 0xDFD6，功率 409 mW。
 
 ## 核心要点（8 条）（nwiquq）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-new-007） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -20` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-new-007） |
 
-配置 iyte12：时钟 212 MHz、校验 0xF56E、超时 419 ms、偏移 0x4629。 核对 iyte12：重试 4 次，时钟 44 MHz，总线 SPI，频率 309 kHz，超时 308 ms。 跟踪 iyte12：步长 41 B；掩码 0x3B17；样本 78 条；温度 28 °C；校验 0xDFD6。
+配置 iyte12：时钟 212 MHz、校验 0xF56E、超时 419 ms、偏移 0x4629。核对 iyte12：重试 4 次，时钟 44 MHz，总线 SPI，频率 309 kHz，超时 308 ms。跟踪 iyte12：步长 41 B；掩码 0x3B17；样本 78 条；温度 28 °C；校验 0xDFD6。
 
 ```bash
 # 主题：审计日志留存（D13-new-007）
@@ -142,27 +141,31 @@ assert redact("password=secret10") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C099 / 112 MHz / 163 ms / 3.1 V / 92% / 217 KB / R06-D13 / E0202 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C099 / 112 MHz / 163 ms / 3.1 V / 92% / 217 KB / E0202 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nwiquq）
 
-记录 iyte12：电压 1.9 V、阈值 72 %、样本 48 组、总线 PWM。 对照 iyte12：阈值 59 %；样本 33 条；接口 ADC；重试 4 次。 示例 iyte12：样本 39 份；电流 433 mA；偏移 0xE5BC；阈值 60 %；命令 gitleaks detect --source .。
+记录 iyte12：电压 1.9 V、阈值 72 %、样本 48 组、总线 PWM。对照 iyte12：阈值 59 %；样本 33 条；接口 ADC；重试 4 次。示例 iyte12：样本 39 份；电流 433 mA；偏移 0xE5BC；阈值 60 %；命令 gitleaks detect --source .。
 
-配置 iyte12：阈值 95 %，温度 90 °C，电流 126 mA，超时 548 ms，样本 113 组。 对照 iyte12：功率 483 mW、阈值 76 %、样本 30 份、电流 731 mA、时钟 75 MHz、重试 3 次。 归档 iyte12：接口 ADC、总线 UART、电压 3.5 V、时钟 75 MHz、偏移 0x4DD2。
+配置 iyte12：阈值 95 %，温度 90 °C，电流 126 mA，超时 548 ms，样本 113 组。对照 iyte12：功率 483 mW、阈值 76 %、样本 30 份、电流 731 mA、时钟 75 MHz、重试 3 次。归档 iyte12：接口 ADC、总线 UART、电压 3.5 V、时钟 75 MHz、偏移 0x4DD2。
 
-记录 iyte12：阈值 56 %，总线 GPIO，频率 236 kHz，样本 43 份。 复核 iyte12：温度 50 °C，电压 2.7 V，校验 0xA5ED，电流 368 mA，样本 116 条。 口径 iyte12：电压 2.6 V；功率 545 mW；时钟 39 MHz；频率 334 kHz。 基线 iyte12：校验 0x2237、样本 26 条、温度 74 °C、掩码 0x7D26。 归档 iyte12：时钟 173 MHz、电流 825 mA、掩码 0x7868、功率 293 mW、电压 2.6 V。
+记录 iyte12：阈值 56 %，总线 GPIO，频率 236 kHz，样本 43 份。复核 iyte12：温度 50 °C，电压 2.7 V，校验 0xA5ED，电流 368 mA，样本 116 条。口径 iyte12：电压 2.6 V；功率 545 mW；时钟 39 MHz；频率 334 kHz。基线 iyte12：校验 0x2237、样本 26 条、温度 74 °C、掩码 0x7D26。归档 iyte12：时钟 173 MHz、电流 825 mA、掩码 0x7868、功率 293 mW、电压 2.6 V。
 
 ## 关联阅读（nwiquq）
 
-- R06 配套深化页：[r06-deepen-007-audit-log-retention.md](r06-deepen-007-audit-log-retention.md)
-- 同模块 R06 关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
+- 配套深化页：[r06-deepen-007-audit-log-retention.md](r06-deepen-007-audit-log-retention.md)
+- 同模块关联页（D13-new-010）：[r06-010-ota-signing-key.md](r06-010-ota-signing-key.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nwiquq）
 
-核对 iyte12：电流 870 mA；重试 1 轮；超时 406 ms；掩码 0x7D26；偏移 0x4DD2；电压 2.7 V。 样例 iyte12：电压 2.1 V，功率 760 mW，频率 204 kHz，超时 529 ms。 配置 iyte12：步长 14 B，重试 6 轮，校验 0xA5ED，样本 34 组。 跟踪 iyte12：偏移 0x7D2A，电压 3.3 V，阈值 56 %，总线 GPIO，样本 87 条，接口 I2C。 提醒 iyte12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审计日志留存」记录不符以官方最新页面为准。 核对 iyte12：记录 D13-new-007 的主题为「审计日志留存」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+核对 iyte12：电流 870 mA；重试 1 轮；超时 406 ms；掩码 0x7D26；偏移 0x4DD2；电压 2.7 V。样例 iyte12：电压 2.1 V，功率 760 mW，频率 204 kHz，超时 529 ms。配置 iyte12：步长 14 B，重试 6 轮，校验 0xA5ED，样本 34 组。跟踪 iyte12：偏移 0x7D2A，电压 3.3 V，阈值 56 %，总线 GPIO，样本 87 条，接口 I2C。提醒 iyte12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审计日志留存」记录不符以官方最新页面为准。核对 iyte12：记录 D13-new-007 的主题为「审计日志留存」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：SBOM 与供应链](./r06-006-sbom-supply-chain.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：本地模型隔离](./r06-008-local-model-isolation.md)

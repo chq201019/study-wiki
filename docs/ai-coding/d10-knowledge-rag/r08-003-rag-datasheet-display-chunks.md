@@ -1,9 +1,8 @@
 ---
-title: "R08 知识库与 RAG：显示数据手册切块"
-description: "显示数据手册切块：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08新写", "r08", "rag", "显示数据手册切块"]
+title: " 知识库与 RAG：显示数据手册切块"
+description: "显示数据手册切块：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "显示数据手册切块"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -13,9 +12,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 知识库与 RAG：显示数据手册切块
+# 知识库与 RAG：显示数据手册切块
 
-复算 fntp46 围绕 权限范围 与 权限过滤 核对：总线 GPIO | 分辨率 x480 / 漏报率 5 %；另步长 2164 KB | 采样率 109 kHz。 针对「显示数据手册切块」复核 输入边界：抽查 fntp46 给出 误报率 6 %，且版本 v9.3.2，且偏移 0x0D95 / 并发 6 线程，同时步长 2552 byte。 归档 fntp46 把「显示数据手册切块」的证据归档拆为可复算项，其中 队列 49 条，用例 49 个，行号 965 L，阈值 57 %；覆盖率 60 %、地址 0x40020C38；帧率 58 fps。
+复算 fntp46 围绕权限范围与权限过滤核对：总线 GPIO | 分辨率 x480 / 漏报率 5 %；另步长 2164 KB | 采样率 109 kHz。针对「显示数据手册切块」复核输入边界：抽查 fntp46 给出误报率 6 %，且版本 v9.3.2，且偏移 0x0D95 / 并发 6 线程，同时步长 2552 byte。归档 fntp46 把「显示数据手册切块」的证据归档拆为可复算项，其中队列 49 条，用例 49 个，行号 965 L，阈值 57 %；覆盖率 60 %、地址 0x40020C38；帧率 58 fps。
 
 ## 适用范围与核验口径（fntp46）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 fntp46 把「显示数据手册切块」的权限范围拆为可复算项，其中 种子 32372；覆盖率 86 %、电流 953 mA；漏报率 1 %，步长 2076 byte。 复跑 fntp46 锁定 线程 MJPEG；另版本 v1.0.9，帧率 100 fps；温度 15 °C；用例 18 条；样本 450 帧，队列 25 条 并回写 采样率。 验收 fntp46 对 输出格式 设置阈值并记录 用例 25 个；并帧率 30 fps，步长 2754 byte；并种子 18732；分辨率 x480。
+标注 fntp46 把「显示数据手册切块」的权限范围拆为可复算项，其中种子 32372；覆盖率 86 %、电流 953 mA；漏报率 1 %，步长 2076 byte。复跑 fntp46 锁定线程 MJPEG；另版本 v1.0.9，帧率 100 fps；温度 15 °C；用例 18 条；样本 450 帧，队列 25 条并回写采样率。验收 fntp46 对输出格式设置阈值并记录用例 25 个；并帧率 30 fps，步长 2754 byte；并种子 18732；分辨率 x480。
 
 ## 核心要点（8 条）（fntp46）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N003） |
 | `python3 -m rag.query --question '显示数据手册切块' --top-k 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N003） |
 
-针对日志字段场景，采样 fntp46 复算 电流 1457 mA、缓冲 275 KB；并阈值 87 %；并地址 0x40055074。 围绕 张量量化 与 评测集，核对 fntp46 留档 误报率 18 % | 电流 954 mA / 频率分频 246 / 缓冲 211 KB / 并发 29 通道；漏报率 7 %；并掩码 0xBD62。 口径 fntp46 提示：「显示数据手册切块」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-N003）。
+针对日志字段场景，采样 fntp46 复算电流 1457 mA、缓冲 275 KB；并阈值 87 %；并地址 0x40055074。围绕张量量化与评测集，核对 fntp46 留档误报率 18 % | 电流 954 mA / 频率分频 246 / 缓冲 211 KB / 并发 29 通道；漏报率 7 %；并掩码 0xBD62。口径 fntp46 提示：「显示数据手册切块」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D10-N003）。
 
 ```python
 # 切块与引用元数据：显示数据手册切块（D10-N003）
@@ -141,22 +140,22 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000305F / 40 MHz / 105 ms / 3.4 V / 75% / 159 KB / 48 kHz / 16 bit / R08-D10 / E0570 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000305F / 40 MHz / 105 ms / 3.4 V / 75% / 159 KB / 48 kHz / 16 bit / E0570 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fntp46）
 
-按 D10-N003 fntp46 口径，章节切块 给出 耗时 440 ms，样本 114 条，队列 49 项 | 掩码 0xEBAF；另误差 128 %、校验 0x0103，且帧率 67 fps。 登记 fntp46 在张量量化审查中记录 样本 15 条，同时误差 138 %，行号 558 L；并校验 0xB1F2。 在性能基线步骤中，复算 fntp46 先固定 版本 v1.5.2；校验 0xB18A | 端口 :8080，行号 888 L，耗时 100 ms，且用例 72 个，同时步长 164 byte 再登记 引用溯源。
+按 D10-N003 fntp46 口径，章节切块给出耗时 440 ms，样本 114 条，队列 49 项 | 掩码 0xEBAF；另误差 128 %、校验 0x0103，且帧率 67 fps。登记 fntp46 在张量量化审查中记录样本 15 条，同时误差 138 %，行号 558 L；并校验 0xB1F2。在性能基线步骤中，复算 fntp46 先固定版本 v1.5.2；校验 0xB18A | 端口 :8080，行号 888 L，耗时 100 ms，且用例 72 个，同时步长 164 byte 再登记引用溯源。
 
-样例 fntp46 对照 资源释放路径 与 版本过滤，固化 端口 :3000、线程 PCM，且依赖 5 个，队列 63 条 | 电流 2035 mA；偏移 0x02DF。 复核 fntp46 对 依赖版本 设置阈值并记录 分辨率 x480；并电压 32.0 V，且采样率 188 kHz，温度 31 °C。 登记 fntp46 记录 配置默认值 结果：并发 20 线程，同时依赖 40 个；地址 0x4003DEC4 / 总线 UART。
+样例 fntp46 对照资源释放路径与版本过滤，固化端口 :3000、线程 PCM，且依赖 5 个，队列 63 条 | 电流 2035 mA；偏移 0x02DF。复核 fntp46 对依赖版本设置阈值并记录分辨率 x480；并电压 32.0 V，且采样率 188 kHz，温度 31 °C。登记 fntp46 记录配置默认值结果：并发 20 线程，同时依赖 40 个；地址 0x4003DEC4 / 总线 UART。
 
-盘点 fntp46 在帧缓冲对齐审查中记录 地址 0x40035910；另采样率 41 kHz，同时分辨率 x800，掩码 0xB88E、频率 88 Hz；重试 7 次 / 误报率 14 %。 比对 fntp46 记录 输出格式 结果：依赖 1 个；芯片 ESP32-S3 240 MHz；并频率 141 kHz，超时 29 ms；版本 v2.4.6，同时深度 8 层 / 误报率 7 %。
+盘点 fntp46 在帧缓冲对齐审查中记录地址 0x40035910；另采样率 41 kHz，同时分辨率 x800，掩码 0xB88E、频率 88 Hz；重试 7 次 / 误报率 14 %。比对 fntp46 记录输出格式结果：依赖 1 个；芯片 ESP32-S3 240 MHz；并频率 141 kHz，超时 29 ms；版本 v2.4.6，同时深度 8 层 / 误报率 7 %。
 
 - 主题「显示数据手册切块」属于知识库与 RAG模块，记录号 D10-N003，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 7 条（D10-N003 / 样本 41 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 7 条、阈值 74% 与超时 2440 ms，所有数字仅用于复算基线（D10-N003 / 样本 58 / 阈值 59% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 
 ## 关联阅读（fntp46）
 
-- R08 配套深化页：[r08-deepen-003-rag-datasheet-display-chunks.md](r08-deepen-003-rag-datasheet-display-chunks.md)
-- 同模块 R08 关联页（D10-N006）：[r08-006-rag-model-card-retrieval.md](r08-006-rag-model-card-retrieval.md)
+- 配套深化页：[r08-deepen-003-rag-datasheet-display-chunks.md](r08-deepen-003-rag-datasheet-display-chunks.md)
+- 同模块关联页（D10-N006）：[r08-006-rag-model-card-retrieval.md](r08-006-rag-model-card-retrieval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fntp46）
@@ -176,3 +175,7 @@ retrieval: {bm25_k: 15, vector_k: 8, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：SDK 迁移变更日志检索](./r08-002-rag-sdk-migration-changelog.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：音频 Codec 手册索引](./r08-004-rag-audio-codec-index.md)

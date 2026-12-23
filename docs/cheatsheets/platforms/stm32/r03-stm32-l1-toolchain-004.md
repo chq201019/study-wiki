@@ -1,18 +1,16 @@
 ---
-title: "STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令（Nucleo-L152RE · R03-004）"
-description: "STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令；适用 Nucleo-L152RE 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令（Nucleo-L152RE）"
+description: "STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令；适用 Nucleo-L152RE 与 STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-l1"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-l1"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L1 / Nucleo-L152RE / STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L1 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令（Nucleo-L152RE · R03-004）
+# STM32L1 工具链命令速查表：CAN 错误计数与状态查询命令（Nucleo-L152RE）
 
-> **适用型号/版本**：STM32L1（代表：Nucleo-L152RE）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32L1（代表：Nucleo-L152RE）｜ **SDK/工具链**：STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,7 +43,7 @@ sources:
 4. **CAN 错误计数与状态查询命令｜目标/总线设置**：调试时优先校验 cmake --build build --target firmware 相应的 CAN 外设启用、引脚与时钟设置；RXB0CTRL、CANINTF 在菜单/设备树/初始化代码中校验。
 5. **CAN 错误计数与状态查询命令｜构建与烧录命令**：openocd -f interface/stlink.cfg -f target/stm32l1.cfg；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **CAN 错误计数与状态查询命令｜调试与寄存器查看**：arm-none-eabi-size build/firmware.elf；用调试器 halt 后读 RXB0CTRL 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
-7. **CAN 错误计数与状态查询命令｜抓包与波形复验**：本系列无内置 CAN：用 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接 GPIO EXTI；用示波器/逻辑分析仪/SDK 监视器复核 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO 与 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO 的波形、ACK/NACK、CS 与波特率/位定时。
+7. **CAN 错误计数与状态查询命令｜抓包与波形复验**：本系列无内置 CAN：用 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接 GPIO EXTI；用示波器/逻辑分析仪/SDK 监视器复核无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO 与无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **CAN 错误计数与状态查询命令｜日志与错误定位**：SPI 片选/CPOL/CPHA 不匹配导致寄存器设置失败；MCP2515 中断引脚未接或未设置 GPIO EXTI；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **CAN 错误计数与状态查询命令｜四类总线命令交叉查验**：同页还需复核 I2C：cmake --build build --target firmware；SPI：STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst；UART：openocd -f interface/stlink.cfg -f target/stm32l1.cfg；切换总线时查明引脚复用、时钟与电源域无冲突。
 10. **CAN 错误计数与状态查询命令｜批量复现与回归**：把 openocd -f interface/stlink.cfg -f target/stm32l1.cfg 与设定版本写入脚本/CI，保存 cmake --build build --target firmware 输出；每次升级 SDK/换板重跑并对比结果。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 错误计数与状态查询命令） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x | R03-004 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 错误计数与状态查询命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL1 v1.10.x | R03-004 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 错误计数与状态查询命令） | `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` | STM32CubeL1 v1.10.x | R03-004 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL1 v1.10.x | R03-004 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 错误计数与状态查询命令） | `arm-none-eabi-size build/firmware.elf` | STM32CubeL1 v1.10.x | R03-004 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 错误计数与状态查询命令） | `cmake --build build --target firmware` | STM32CubeL1 v1.10.x | 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 错误计数与状态查询命令） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeL1 v1.10.x | 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 错误计数与状态查询命令） | `openocd -f interface/stlink.cfg -f target/stm32l1.cfg` | STM32CubeL1 v1.10.x | 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 错误计数与状态查询命令） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | STM32CubeL1 v1.10.x | 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 错误计数与状态查询命令） | `arm-none-eabi-size build/firmware.elf` | STM32CubeL1 v1.10.x | 焦点: 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · STM32L1 · CAN 工具链 | 核验日期 2026-12-16
+#  · STM32L1 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeL1 v1.10.x / HAL v1.10.x / LL v1.10.x
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
@@ -73,12 +71,12 @@ openocd -f interface/stlink.cfg -f target/stm32l1.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-004 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-阅读本页后可直接按 Nucleo-L152RE 的「CAN 错误计数与状态查询命令」排查清单查验 cmake --build build --target firmware 与 openocd -f interface/stlink.cfg -f target/stm32l1.cfg，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 Nucleo-L152RE 的「CAN 错误计数与状态查询命令」排查清单查验 cmake --build build --target firmware 与 openocd -f interface/stlink.cfg -f target/stm32l1.cfg，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-004 CAN done'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 错误计数与状态查询命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（Nucleo-L152RE）：围绕「CAN 错误计数与状态查询命令」在 cmake --build build --target firmware 上搭建最小复验，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并比对 `RXB0CTRL` 的读回值。
-- 任务 B：以 openocd -f interface/stlink.cfg -f target/stm32l1.cfg 作交叉比对，对照 `CANINTF` 与 `无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO` 比对波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 openocd -f interface/stlink.cfg -f target/stm32l1.cfg 作交叉比对，对照 `CANINTF` 与 `无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 中断引脚未接或未设置 GPIO EXTI」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Nucleo-L152RE｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 Nucleo-L152RE｜SDK STM32CubeL1 v1.10.x｜文档 ST RM0038 STM32L151xx/152xx Reference Manual｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32L1 | Nucleo-L152RE
+#  复核命令单 | STM32L1 | Nucleo-L152RE
 # 主题: CAN 错误计数与状态查询命令 | 总线: CAN | 焦点: cmake --build build --target firmware
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO | cmake --build build --target firmware / openocd -f interface/stlink.cfg -f target/stm32l1.cfg 复用与电平核对 | R03-004-P945 |
-| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x12；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | R03-004-R818 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T168 |
-| 错误注入与恢复 | SPI 片选/CPOL/CPHA 不匹配导致寄存器配置失败 | 轮询超时 21 ms；清标志后重试并记录波形 | R03-004-E043 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | Nucleo-L152RE；保留日志/抓包/寄存器读回 | R03-004-C243 |
+| 本页引脚组合 | 无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO；无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO | cmake --build build --target firmware / openocd -f interface/stlink.cfg -f target/stm32l1.cfg 复用与电平核对 | |
+| 寄存器与标志 | RXB0CTRL / CANCTRL | 示例地址 0x12；按 ST RM0038 STM32L151xx/152xx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选/CPOL/CPHA 不匹配导致寄存器配置失败 | 轮询超时 21 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler` | Nucleo-L152RE；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：无内置 CAN 引脚：SPI 外接 MCP2515，中断接 GPIO → RXB0CTRL → SPI 片选/CPOL/CPHA 不匹配导致寄存器设定失败 → `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-stm32-l1-can-6378；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x65A DLC=7 7E A7 EF FB 15` | CAN 2.0B 收发抓包比对 | R03-004-V824 |
-| V2 | `ID 0x41A DLC=2 C4 C6 1D F3 FC` | CAN 2.0B 收发抓包比对 | R03-004-V894 |
-| V3 | `ID 0x3C2 DLC=7 D7 BC 48 B8 58` | CAN 2.0B 收发抓包比对 | R03-004-V715 |
-| V4 | `ID 0x320 DLC=4 F9 EC 83 A2 8B` | CAN 2.0B 收发抓包比对 | R03-004-V779 |
-| V5 | `ID 0x3A3 DLC=2 94 CD 50 25 F6` | CAN 2.0B 收发抓包比对 | R03-004-V463 |
-| V6 | `ID 0x6E8 DLC=3 B0 88 1C E6 AD` | CAN 2.0B 收发抓包比对 | R03-004-V247 |
-| V7 | `ID 0x14C DLC=1 1E 7C EA 39 43` | CAN 2.0B 收发抓包比对 | R03-004-V292 |
-| V8 | `ID 0x669 DLC=6 69 F9 7B 84 A7` | CAN 2.0B 收发抓包比对 | R03-004-V171 |
+| V1 | `ID 0x65A DLC=7 7E A7 EF FB 15` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x41A DLC=2 C4 C6 1D F3 FC` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x3C2 DLC=7 D7 BC 48 B8 58` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x320 DLC=4 F9 EC 83 A2 8B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x3A3 DLC=2 94 CD 50 25 F6` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x6E8 DLC=3 B0 88 1C E6 AD` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x14C DLC=1 1E 7C EA 39 43` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x669 DLC=6 69 F9 7B 84 A7` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x12; SPEED=400000; BITRATE=375k; SAMPLE=80; TIMEOUT_MS=21
-echo 'R03-004 can stm32-l1 162452'
+echo ' can stm32-l1 162452'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-004 can stm32-l1 162452'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-stm32-l1-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-stm32-l1-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-l1-toolchain-005.md)
+- [上一轮同类速查表](./r02-stm32-l1-toolchain-004.md)
+
+---
+
+**上一篇**：[STM32L1 工具链命令速查表：CAN 报文收发 candump/cansend 命令（STM](./r03-stm32-l1-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L1 工具链命令速查表：CAN 2.0B 配置与 mtu 设置命令（STM32L151](./r03-stm32-l1-toolchain-005.md)

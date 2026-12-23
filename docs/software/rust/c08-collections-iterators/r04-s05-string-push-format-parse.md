@@ -1,18 +1,14 @@
 ---
-title: "C08 集合与迭代器 r04-s05：String 拼接、format 与 parse 转换"
-description: "C08 集合与迭代器 r04-s05：String 拼接、format 与 parse 转换：String 拼接、format 与 parse 转换（R04 第 2 层，trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
+title: "C08 集合与迭代器 String 拼接、format 与 parse 转换"
+description: "C08 集合与迭代器 r04-s05：String 拼接、format 与 parse 转换：String 拼接、format 与 parse 转换（trait/泛型/集合/迭代器与模拟/电源/电机/电池主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见错误与 5 类练习验收。"
 tags:
-  - "round/r04"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r04"
   - "chapter/c08"
   - "main-section"
   - "topic/collections"
   - "topic/iterators"
 category: "Rust 教程"
-round: "R04"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -25,7 +21,7 @@ sources:
   - "Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C08 集合与迭代器 r04-s05：String 拼接、format 与 parse 转换
+# C08 集合与迭代器 String 拼接、format 与 parse 转换
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C08 集合与迭代器｜类型：主章节｜节号：r04-s05｜主题：String 拼接、format 与 parse 转换
 
@@ -40,33 +36,33 @@ verified_at: "2026-12-16"
 
 ## 原理与实现要点
 
-「String 拼接、format 与 parse 转换」是C08 集合与迭代器中承上启下的一节，既复用前置知识，也服务后续工程化内容。本节把「String 拼接、format 与 parse 转换」拆成规则、示例、坑点与练习四块，帮助把迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验变成手感。讨论「String 拼接、format 与 parse 转换」时先区分编译期约束与运行期行为，再看迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，R04 追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。把「String 拼接、format 与 parse 转换」迁移到自己的项目前，先核对依赖版本与目标三元组，避免把环境差异误判为语言行为。围绕「String 拼接、format 与 parse 转换」做实验时，记录编译器版本、命令与输出三项，能让结论在另一台机器复现。本节把「String 拼接、format 与 parse 转换」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
+「String 拼接、format 与 parse 转换」是C08 集合与迭代器中承上启下的一节，既复用前置知识，也服务后续工程化内容。本节把「String 拼接、format 与 parse 转换」拆成规则、示例、坑点与练习四块，帮助把迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验变成手感。讨论「String 拼接、format 与 parse 转换」时先区分编译期约束与运行期行为，再看迭代器借用生命周期、闭包 move 捕获、总线日志聚合与分配优化，追加模拟/电源/电机/电池与 trait/集合深化实验在代码中的体现。把「String 拼接、format 与 parse 转换」迁移到自己的项目前，先核对依赖版本与目标三元组，避免把环境差异误判为语言行为。围绕「String 拼接、format 与 parse 转换」做实验时，记录编译器版本、命令与输出三项，能让结论在另一台机器复现。本节把「String 拼接、format 与 parse 转换」的验证基线固定在 edition 2024 与 rustc 1.85.0，所有输出均由可重复命令产生。
 
 ### 问题背景：为什么工程中需要 String 拼接、format 与 parse 转换
 
-### 要点 1：String 拼接、format 与 parse 转换 的最小示例
+### 要点 1：String 拼接、format 与 parse 转换的最小示例
 
-把「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换 的最小示例」与标准库文档对照，能发现教程常省略的前提条件。在实际编码「String 拼接、format 与 parse 转换」时，务必核对：VecDeque 是环形缓冲，两端 push/pop 均摊常数时间，适合串口与总线事务的接收队列。「String 拼接、format 与 parse 转换」的验证应在固定工具链下进行，并把版本号写进实验报告。「String 拼接、format 与 parse 转换」的示例整理后可直接放进实验报告，但请同时记录工具链版本。
+把「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换的最小示例」与标准库文档对照，能发现教程常省略的前提条件。在实际编码「String 拼接、format 与 parse 转换」时，务必核对：VecDeque 是环形缓冲，两端 push/pop 均摊常数时间，适合串口与总线事务的接收队列。「String 拼接、format 与 parse 转换」的验证应在固定工具链下进行，并把版本号写进实验报告。「String 拼接、format 与 parse 转换」的示例整理后可直接放进实验报告，但请同时记录工具链版本。
 
-### 要点 2：String 拼接、format 与 parse 转换 的输入前提
+### 要点 2：String 拼接、format 与 parse 转换的输入前提
 
-从「String 拼接、format 与 parse 转换 的输入前提」出发复盘「String 拼接、format 与 parse 转换」，应能说出至少一个适用与一个应避免的场景。「String 拼接、format 与 parse 转换」之所以这样工作，底层原因在于：split_at_mut 能把一个可变切片拆成两个不重叠的可变切片，用于双缓冲与并行处理。针对「String 拼接、format 与 parse 转换」设计回归用例时，至少覆盖空输入、边界值与错误路径。在「String 拼接、format 与 parse 转换」的验收步骤中保留一条失败用例，能证明校验逻辑确实在起作用。
+从「String 拼接、format 与 parse 转换的输入前提」出发复盘「String 拼接、format 与 parse 转换」，应能说出至少一个适用与一个应避免的场景。「String 拼接、format 与 parse 转换」之所以这样工作，底层原因在于：split_at_mut 能把一个可变切片拆成两个不重叠的可变切片，用于双缓冲与并行处理。针对「String 拼接、format 与 parse 转换」设计回归用例时，至少覆盖空输入、边界值与错误路径。在「String 拼接、format 与 parse 转换」的验收步骤中保留一条失败用例，能证明校验逻辑确实在起作用。
 
-### 要点 3：String 拼接、format 与 parse 转换 的工程落点
+### 要点 3：String 拼接、format 与 parse 转换的工程落点
 
-「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换 的工程落点」决定边界用例设计与日志字段选择。学习「String 拼接、format 与 parse 转换」之前，先吃透这条规则：迭代器的 size_hint 是性能优化提示，使用自定义迭代器时实现准确的 size_hint 能减少内存重分配。在「String 拼接、format 与 parse 转换」的工程落地中，把关键假设写成测试名或注释，方便后续维护。「String 拼接、format 与 parse 转换」相关的编译输出与运行日志应成对保存，方便对比规则与行为差异。
+「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换的工程落点」决定边界用例设计与日志字段选择。学习「String 拼接、format 与 parse 转换」之前，先吃透这条规则：迭代器的 size_hint 是性能优化提示，使用自定义迭代器时实现准确的 size_hint 能减少内存重分配。在「String 拼接、format 与 parse 转换」的工程落地中，把关键假设写成测试名或注释，方便后续维护。「String 拼接、format 与 parse 转换」相关的编译输出与运行日志应成对保存，方便对比规则与行为差异。
 
-### 要点 4：String 拼接、format 与 parse 转换 的诊断线索
+### 要点 4：String 拼接、format 与 parse 转换的诊断线索
 
-围绕「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换 的诊断线索」，先把问题写成一条可判定规则，再用代码验证。把「String 拼接、format 与 parse 转换」用于项目之前，应确认自己理解：HashMap 使用随机种子哈希，迭代顺序不稳定，BTreeMap 按键有序，适合区间查询和确定性输出。完成「String 拼接、format 与 parse 转换」示例后尝试删去一处关键行，记录诊断变化以确认该行职责。复习「String 拼接、format 与 parse 转换」时尝试不看示例重写核心函数，再运行测试确认行为一致。
+围绕「String 拼接、format 与 parse 转换」的「String 拼接、format 与 parse 转换的诊断线索」，先把问题写成一条可判定规则，再用代码验证。把「String 拼接、format 与 parse 转换」用于项目之前，应确认自己理解：HashMap 使用随机种子哈希，迭代顺序不稳定，BTreeMap 按键有序，适合区间查询和确定性输出。完成「String 拼接、format 与 parse 转换」示例后尝试删去一处关键行，记录诊断变化以确认该行职责。复习「String 拼接、format 与 parse 转换」时尝试不看示例重写核心函数，再运行测试确认行为一致。
 
-### 要点 5：String 拼接、format 与 parse 转换 的状态表达
+### 要点 5：String 拼接、format 与 parse 转换的状态表达
 
-「String 拼接、format 与 parse 转换」在「String 拼接、format 与 parse 转换 的状态表达」上的表现可以通过最小输入快速观察，无需完整项目。「String 拼接、format 与 parse 转换」的正确用法建立在这条事实上：iter() 产生 Item=&T，iter_mut() 产生 Item=&mut T，into_iter() 按值消费集合并产生 T。因此在C08 集合与迭代器里处理「String 拼接、format 与 parse 转换」时，应把验证命令写进日常流程，而不是依赖记忆。把「String 拼接、format 与 parse 转换」与本章下一节的概念连接起来，可形成完整知识路径。
+「String 拼接、format 与 parse 转换」在「String 拼接、format 与 parse 转换的状态表达」上的表现可以通过最小输入快速观察，无需完整项目。「String 拼接、format 与 parse 转换」的正确用法建立在这条事实上：iter 产生 Item=&T，iter_mut 产生 Item=&mut T，into_iter 按值消费集合并产生 T。因此在C08 集合与迭代器里处理「String 拼接、format 与 parse 转换」时，应把验证命令写进日常流程，而不是依赖记忆。把「String 拼接、format 与 parse 转换」与本章下一节的概念连接起来，可形成完整知识路径。
 
-### 要点 6：String 拼接、format 与 parse 转换 的工程经验
+### 要点 6：String 拼接、format 与 parse 转换的工程经验
 
-学习「String 拼接、format 与 parse 转换」时把「String 拼接、format 与 parse 转换 的工程经验」拆成输入、约束与输出，逐项核对更容易发现偏差。只要涉及「String 拼接、format 与 parse 转换」，就需要把这条规则放在心上：闭包实现 Fn 时以 &self 调用，只能不可变捕捉，FnMut 以 &mut self 调用，FnOnce 以 self 调用并可能消耗捕获值。把这条原则用到「String 拼接、format 与 parse 转换」的小练习中，可用最小复现与回归测试固定行为。「String 拼接、format 与 parse 转换」在小数据量下通过不代表规模扩大后仍安全，必要时补压力与边界测试。
+学习「String 拼接、format 与 parse 转换」时把「String 拼接、format 与 parse 转换的工程经验」拆成输入、约束与输出，逐项核对更容易发现偏差。只要涉及「String 拼接、format 与 parse 转换」，就需要把这条规则放在心上：闭包实现 Fn 时以 &self 调用，只能不可变捕捉，FnMut 以 &mut self 调用，FnOnce 以 self 调用并可能消耗捕获值。把这条原则用到「String 拼接、format 与 parse 转换」的小练习中，可用最小复现与回归测试固定行为。「String 拼接、format 与 parse 转换」在小数据量下通过不代表规模扩大后仍安全，必要时补压力与边界测试。
 
 ### 本节关键事实核对（String 拼接、format 与 parse 转换）
 
@@ -77,7 +73,7 @@ verified_at: "2026-12-16"
 
 ## 可运行代码
 
-### 代码片段 1：String 拼接、format 与 parse 转换 的 主机程序
+### 代码片段 1：String 拼接、format 与 parse 转换的主机程序
 
 ```rust
 // 主题：String 拼接、format 与 parse 转换（r04-045 示例 · edition 2024 · rustc 1.85）
@@ -105,7 +101,7 @@ fn main() {
 
 为帮助建立直觉，示例 1 把「String 拼接、format 与 parse 转换」的数据流打印出来，并与预期输出一一对应。「String 拼接、format 与 parse 转换」的验收输出为：`tag=r04-045 press=true same=false code=11`。
 
-### 验证步骤 2：String 拼接、format 与 parse 转换 的 主机程序
+### 验证步骤 2：String 拼接、format 与 parse 转换的主机程序
 
 ```rust
 // 主题：String 拼接、format 与 parse 转换（r04-045 示例 · edition 2024 · rustc 1.85）
@@ -151,15 +147,15 @@ cargo test --all-targets
 
 ## 常见坑与错误诊断
 
-#### 排查顺序：String 拼接、format 与 parse 转换 的三条线索
+#### 排查顺序：String 拼接、format 与 parse 转换的三条线索
 
-1. 把「String 拼接、format 与 parse 转换」用到项目里之前，确认没有忽略：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突 这类问题常在输入变化后暴露。
+1. 把「String 拼接、format 与 parse 转换」用到项目里之前，确认没有忽略：遍历 Vec 的过程中 push 或 remove 元素，触发集合可变借用与迭代器借用冲突这类问题常在输入变化后暴露。
 
-2. 围绕「String 拼接、format 与 parse 转换」做代码审查时，把这一条列为检查项：调用 into_iter 消费集合后又尝试访问原集合，导致使用已移动值的编译错误 必要时用断言固定约束。
+2. 围绕「String 拼接、format 与 parse 转换」做代码审查时，把这一条列为检查项：调用 into_iter 消费集合后又尝试访问原集合，导致使用已移动值的编译错误必要时用断言固定约束。
 
-3. 「String 拼接、format 与 parse 转换」的调试经验表明：把 HashMap 的遍历直接输出到日志或断言中，测试结果随哈希种子变化而不稳定 先缩小复现范围，再判断是规则误用还是逻辑错误。
+3. 「String 拼接、format 与 parse 转换」的调试经验表明：把 HashMap 的遍历直接输出到日志或断言中，测试结果随哈希种子变化而不稳定先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-4. 在处理「String 拼接、format 与 parse 转换」时，请特别警惕：希望从借用的切片元素中直接移出非 Copy 值，触发无法移出借用内容的错误 修改后重跑同一组命令确认现象消失。
+4. 在处理「String 拼接、format 与 parse 转换」时，请特别警惕：希望从借用的切片元素中直接移出非 Copy 值，触发无法移出借用内容的错误修改后重跑同一组命令确认现象消失。
 
 围绕「String 拼接、format 与 parse 转换」的常见坑与编译错误会直接影响构建与运行结果，下面先逐条核对诊断线索。
 
@@ -167,7 +163,7 @@ cargo test --all-targets
 
 ## 练习验收
 
-### 评分提示：String 拼接、format 与 parse 转换 的验收关注点
+### 评分提示：String 拼接、format 与 parse 转换的验收关注点
 
 批改「String 拼接、format 与 parse 转换」相关练习时，重点查看结论是否有规则依据、示例是否可以复跑、错误分支是否有测试覆盖。「String 拼接、format 与 parse 转换」的作答应能区分编译期约束与运行期行为，避免只给出口头结论。
 
@@ -189,13 +185,13 @@ cargo test --all-targets
 
 参考答案：针对「String 拼接、format 与 parse 转换」先列出编译期约束，再说明运行期需要测试覆盖的输入边界，最后给出复跑命令。记录「String 拼接、format 与 parse 转换」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：String 拼接、format 与 parse 转换 的代码审查
+### 练习 4（代码阅读与找错）：String 拼接、format 与 parse 转换的代码审查
 
 代码阅读题：「String 拼接、format 与 parse 转换」示例的输出标记与数值如何计算得到，请针对「String 拼接、format 与 parse 转换」手算两个输入并核对程序输出。
 
 参考答案：「String 拼接、format 与 parse 转换」在 release 或交叉目标下可能改变优化、溢出与平台行为，应固定 profile 与目标三元组重新验证断言。
 
-### 练习 5（编程与调试）：String 拼接、format 与 parse 转换 的落地任务
+### 练习 5（编程与调试）：String 拼接、format 与 parse 转换的落地任务
 
 编程与调试任务：围绕「String 拼接、format 与 parse 转换」写一个最小可运行程序，包含两个函数或两个模块，对正常、边界与错误输入分别给出可观察输出，并用断言固定至少三条行为。
 
@@ -223,3 +219,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「String 拼接、format 与 parse 转换」参考 std crate 文档（doc.rust-lang.org/std）：std::collections（index.html（核验日期 2026-12-16））、std crate 文档（doc.rust-lang.org/std）：Iterator trait（iter/trait.Iterator.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Closure types（types/closure.html（核验日期 2026-12-16））、Rust 1.85.0 稳定版发布说明与标准库文档（doc.rust-lang.org/1.85.0/，核验日期 2026-12-16）。「String 拼接、format 与 parse 转换」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C08 集合与迭代器 String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C08 集合与迭代器 HashMap entry API 一次查找更新](./r04-s06-hashmap-entry-api.md)

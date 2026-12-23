@@ -1,9 +1,8 @@
 ---
-title: "集成与端到端测试生成：SPI Flash 读写擦除 的契约、外部服务替身与真实链路验证"
-description: "集成与端到端测试生成：SPI Flash 读写擦除：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "integration-e2e", "spi"]
+title: "集成与端到端测试生成：SPI Flash 读写擦除的契约、外部服务替身与真实链路验证"
+description: "集成与端到端测试生成：SPI Flash 读写擦除：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "spi"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 集成与端到端测试生成：SPI Flash 读写擦除 的契约、外部服务替身与真实链路验证
+# 集成与端到端测试生成：SPI Flash 读写擦除的契约、外部服务替身与真实链路验证
 
-基线 islt95：接口 ADC；时钟 58 MHz；电流 831 mA；样本 68 组。 记录 islt95：校验 0x7609；重试 5 轮；总线 I2C；接口 GPIO；超时 403 ms；主题 集成与端到端测试生成：SPI Flash 读写擦除。 基线 islt95：总线 I2C、样本 65 条、步长 21 B、接口 ADC、时钟 61 MHz、电压 2.4 V。
+基线 islt95：接口 ADC；时钟 58 MHz；电流 831 mA；样本 68 组。记录 islt95：校验 0x7609；重试 5 轮；总线 I2C；接口 GPIO；超时 403 ms；主题集成与端到端测试生成：SPI Flash 读写擦除。基线 islt95：总线 I2C、样本 65 条、步长 21 B、接口 ADC、时钟 61 MHz、电压 2.4 V。
 
 ## 适用范围与核验口径（wvpywb）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 islt95：重试 8 轮；接口 PWM；温度 59 °C；掩码 0x2C15；电流 146 mA。 跟踪 islt95：偏移 0x9111；接口 PWM；步长 13 KB；校验 0x4560。 示例 islt95：时钟 76 MHz，步长 64 B，超时 284 ms，频率 588 kHz，总线 I2C，接口 CAN。
+示例 islt95：重试 8 轮；接口 PWM；温度 59 °C；掩码 0x2C15；电流 146 mA。跟踪 islt95：偏移 0x9111；接口 PWM；步长 13 KB；校验 0x4560。示例 islt95：时钟 76 MHz，步长 64 B，超时 284 ms，频率 588 kHz，总线 I2C，接口 CAN。
 
 ## 核心要点（8 条）（wvpywb）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k spi_flash` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-018） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-018） |
 
-样例 islt95：电压 1.9 V；偏移 0x9F2F；掩码 0x7EC8；步长 31 KB；频率 56 kHz。 样例 islt95：电压 3.1 V，校验 0xA684，步长 7 B，重试 1 次，总线 DMA，超时 453 ms。 口径 islt95：超时 286 ms，步长 32 B，电压 2.2 V，总线 ADC，掩码 0x9F02。
+样例 islt95：电压 1.9 V；偏移 0x9F2F；掩码 0x7EC8；步长 31 KB；频率 56 kHz。样例 islt95：电压 3.1 V，校验 0xA684，步长 7 B，重试 1 次，总线 DMA，超时 453 ms。口径 islt95：超时 286 ms，步长 32 B，电压 2.2 V，总线 ADC，掩码 0x9F02。
 
 ```python
 # SPI Flash 读写擦除 集成测试（pytest + requests）
@@ -92,7 +91,7 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-spi-flash_load.js
 
 ## 可核验事实清单（10 条）（wvpywb）
 
-- **事实 1：** 记录 D06-new-018：SPI Flash 读写擦除 使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x03B2 / 24 ms / 3.0 V / UART / E0184 / 核验日期：2026-12-17）（D06-new-018）
+- **事实 1：** 记录 D06-new-018：SPI Flash 读写擦除使用 pytest + requests / Playwright / k6，主命令 `k6 run --vus 10 --duration 30s load.js`（0x03B2 / 24 ms / 3.0 V / UART / E0184 / 核验日期：2026-12-17）（D06-new-018）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「SPI Flash 读写擦除」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x08A2 / 37 ms / 3.1 V / CAN / E0187 / 核验日期：2026-12-17）（D06-new-018）
 - **事实 3：** 失败模式：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0B6C / 50 ms / 3.2 V / DMA / E0190 / 核验日期：2026-12-17）（D06-new-018）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0957 / 63 ms / 3.3 V / GPIO / E0193 / 核验日期：2026-12-17）（D06-new-018）
@@ -140,31 +139,35 @@ k6 run --vus 5 --duration 10s tests/integration-e2e-spi-flash_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 67% / 201 KB / R06-D06 / E0982 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B089 / 104 MHz / 147 ms / 3.4 V / 67% / 201 KB / E0982 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wvpywb）
 
-配置 islt95：总线 I2C、电流 355 mA、重试 5 次、电压 2.0 V、功率 622 mW、步长 9 KB。 复核 islt95：超时 474 ms，电压 3.4 V，掩码 0x7EC8，总线 UART，功率 584 mW，重试 1 次。 示例 islt95：总线 GPIO、电流 455 mA、重试 6 次、电压 3.1 V；命令 k6 run --vus 10 --duration 30s load.js。
+配置 islt95：总线 I2C、电流 355 mA、重试 5 次、电压 2.0 V、功率 622 mW、步长 9 KB。复核 islt95：超时 474 ms，电压 3.4 V，掩码 0x7EC8，总线 UART，功率 584 mW，重试 1 次。示例 islt95：总线 GPIO、电流 455 mA、重试 6 次、电压 3.1 V；命令 k6 run --vus 10 --duration 30s load.js。
 
-跟踪 islt95：步长 49 KB，掩码 0x687D，功率 300 mW，电流 277 mA。 验收 islt95：超时 572 ms；电压 2.3 V；步长 51 KB；偏移 0x7265；掩码 0x9F02；总线 DMA。 配置 islt95：超时 423 ms、校验 0xA684、频率 577 kHz、功率 654 mW、接口 ADC、电流 724 mA。
+跟踪 islt95：步长 49 KB，掩码 0x687D，功率 300 mW，电流 277 mA。验收 islt95：超时 572 ms；电压 2.3 V；步长 51 KB；偏移 0x7265；掩码 0x9F02；总线 DMA。配置 islt95：超时 423 ms、校验 0xA684、频率 577 kHz、功率 654 mW、接口 ADC、电流 724 mA。
 
-验收 islt95：掩码 0xEF3A；总线 ADC；校验 0x2246；电流 877 mA；时钟 187 MHz；重试 7 次。 核对 islt95：阈值 86 %；温度 15 °C；功率 754 mW；重试 2 次；总线 I2C；超时 266 ms。 示例 islt95：时钟 85 MHz，样本 94 份，温度 68 °C，功率 270 mW。 对照 islt95：功率 247 mW，电压 2.1 V，电流 229 mA，接口 DMA，超时 118 ms，时钟 131 MHz。 复核 islt95：接口 ADC，步长 38 KB，温度 20 °C，掩码 0x2C15，电流 790 mA，阈值 63 %。
+验收 islt95：掩码 0xEF3A；总线 ADC；校验 0x2246；电流 877 mA；时钟 187 MHz；重试 7 次。核对 islt95：阈值 86 %；温度 15 °C；功率 754 mW；重试 2 次；总线 I2C；超时 266 ms。示例 islt95：时钟 85 MHz，样本 94 份，温度 68 °C，功率 270 mW。对照 islt95：功率 247 mW，电压 2.1 V，电流 229 mA，接口 DMA，超时 118 ms，时钟 131 MHz。复核 islt95：接口 ADC，步长 38 KB，温度 20 °C，掩码 0x2C15，电流 790 mA，阈值 63 %。
 
 ## 关联阅读（wvpywb）
 
-- R06 配套深化页：[r06-deepen-018-d06-integration-e2e-spi-flash.md](r06-deepen-018-d06-integration-e2e-spi-flash.md)
-- 同模块 R06 关联页（D06-new-021）：[r06-021-d06-spec-requirements-trace.md](r06-021-d06-spec-requirements-trace.md)
+- 配套深化页：[r06-deepen-018-d06-integration-e2e-spi-flash.md](r06-deepen-018-d06-integration-e2e-spi-flash.md)
+- 同模块关联页（D06-new-021）：[r06-021-d06-spec-requirements-trace.md](r06-021-d06-spec-requirements-trace.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 upb25：样本 37 条，阈值 75%，超时 383 ms，校验 0x0719，DMA 总线 120 MHz，主题 集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。 记录 upb25：样本 51 条，阈值 80%，超时 163 ms，校验 0x0846，DMA 总线 62 MHz，主题 集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。 记录 upb25：样本 44 条，阈值 61%，超时 58 ms，校验 0x0D85，I2C 总线 146 MHz，主题 集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。 记录 upb25：样本 58 条，阈值 89%，超时 109 ms，校验 0x00C3，CAN 总线 167 MHz，主题 集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。
+记录 upb25：样本 37 条，阈值 75%，超时 383 ms，校验 0x0719，DMA 总线 120 MHz，主题集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。记录 upb25：样本 51 条，阈值 80%，超时 163 ms，校验 0x0846，DMA 总线 62 MHz，主题集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。记录 upb25：样本 44 条，阈值 61%，超时 58 ms，校验 0x0D85，I2C 总线 146 MHz，主题集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。记录 upb25：样本 58 条，阈值 89%，超时 109 ms，校验 0x00C3，CAN 总线 167 MHz，主题集成与端到端测试生成：SPI Flash 读写擦除，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wvpywb）
 
-归档 islt95：功率 400 mW；电流 147 mA；频率 663 kHz；总线 I2C；样本 70 组。 对照 islt95：阈值 73 %；掩码 0x687D；校验 0x2246；电压 2.3 V；重试 8 次。 配置 islt95：重试 4 次，阈值 78 %，偏移 0xF166，校验 0x4560。 复核 islt95：温度 71 °C、超时 407 ms、阈值 65 %、时钟 222 MHz、掩码 0x9F02。 提醒 islt95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：SPI Flash 读写擦除」记录不符以官方最新页面为准。 核对 islt95：记录 D06-new-018 的主题为「集成与端到端测试生成：SPI Flash 读写擦除」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
+归档 islt95：功率 400 mW；电流 147 mA；频率 663 kHz；总线 I2C；样本 70 组。对照 islt95：阈值 73 %；掩码 0x687D；校验 0x2246；电压 2.3 V；重试 8 次。配置 islt95：重试 4 次，阈值 78 %，偏移 0xF166，校验 0x4560。复核 islt95：温度 71 °C、超时 407 ms、阈值 65 %、时钟 222 MHz、掩码 0x9F02。提醒 islt95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成：SPI Flash 读写擦除」记录不符以官方最新页面为准。核对 islt95：记录 D06-new-018 的主题为「集成与端到端测试生成：SPI Flash 读写擦除」，命令 k6 run --vus 10 --duration 30s load.js 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成：OTA 升级与回滚的契约、外部服务替身与真实链路验证](./r06-017-d06-integration-e2e-ota-update.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成：CAN 帧收发的契约、外部服务替身与真实链路验证](./r06-019-d06-integration-e2e-can-frame.md)

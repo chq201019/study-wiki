@@ -1,12 +1,10 @@
 ---
-title: "深化：Flaky 测试治理·组合条件 的 AI 生成测试审查与失败修复——时间依赖"
-description: "Flaky 测试治理·组合条件 的测试审查与失败修复（时间依赖）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "flaky", "review", "failure-fix"]
+title: "深化：Flaky 测试治理·组合条件的 AI 生成测试审查与失败修复——时间依赖"
+description: "Flaky 测试治理·组合条件的测试审查与失败修复（时间依赖）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-072-d06-coverage-mcdc-condition.md"
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
 test_command: "pytest -q --count=20 -p no:randomly"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Flaky 测试治理·组合条件 的 AI 生成测试审查与失败修复——时间依赖
+# Flaky 测试治理·组合条件的 AI 生成测试审查与失败修复——时间依赖
 
-配置 ivdx15：功率 732 mW，超时 46 ms，接口 GPIO，时钟 127 MHz，电压 1.8 V，样本 89 组。 对照 ivdx15：电压 2.5 V，频率 232 kHz，步长 34 KB，总线 GPIO，校验 0x475C；主题 Flaky 测试治理·组合条件 的测试审查与失败修复时间依赖。 基线 ivdx15：步长 5 KB，掩码 0x2968，校验 0x4CD7，频率 601 kHz，时钟 227 MHz。
+配置 ivdx15：功率 732 mW，超时 46 ms，接口 GPIO，时钟 127 MHz，电压 1.8 V，样本 89 组。对照 ivdx15：电压 2.5 V，频率 232 kHz，步长 34 KB，总线 GPIO，校验 0x475C；主题 Flaky 测试治理·组合条件的测试审查与失败修复时间依赖。基线 ivdx15：步长 5 KB，掩码 0x2968，校验 0x4CD7，频率 601 kHz，时钟 227 MHz。
 
 ## 适用范围与核验口径（ipfnhb）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 ivdx15：接口 PWM、温度 52 °C、超时 280 ms、功率 103 mW、电压 2.2 V、总线 UART。 记录 ivdx15：掩码 0x0101；超时 99 ms；样本 83 条；步长 26 KB；频率 470 kHz；电流 116 mA。 归档 ivdx15：样本 120 份；频率 277 kHz；电流 308 mA；校验 0x62EE。
+示例 ivdx15：接口 PWM、温度 52 °C、超时 280 ms、功率 103 mW、电压 2.2 V、总线 UART。记录 ivdx15：掩码 0x0101；超时 99 ms；样本 83 条；步长 26 KB；频率 470 kHz；电流 116 mA。归档 ivdx15：样本 120 份；频率 277 kHz；电流 308 mA；校验 0x62EE。
 
 ## 核心要点（8 条）（ipfnhb）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-072） |
 | `pytest -q -k mcdc_condition --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-072） |
 
-记录 ivdx15：偏移 0x16C7；时钟 97 MHz；超时 553 ms；阈值 55 %。 归档 ivdx15：频率 248 kHz，电压 2.5 V，掩码 0xBFC7，样本 47 组。 示例 ivdx15：接口 SPI；总线 CAN；超时 447 ms；温度 68 °C；步长 44 B；样本 33 条。
+记录 ivdx15：偏移 0x16C7；时钟 97 MHz；超时 553 ms；阈值 55 %。归档 ivdx15：频率 248 kHz，电压 2.5 V，掩码 0xBFC7，样本 47 组。示例 ivdx15：接口 SPI；总线 CAN；超时 447 ms；温度 68 °C；步长 44 B；样本 33 条。
 
 ```python
 # AI 生成测试审查与修复（组合条件，问题：时间依赖）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-072"
 
 ## 可核验事实清单（10 条）（ipfnhb）
 
-- **事实 1：** 记录 D06-deepen-072：组合条件 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --count=20 -p no:randomly`（0x0D35 / 180 ms / 2.2 V / I2C / E0176 / 核验日期：2026-12-17）（D06-deepen-072）
+- **事实 1：** 记录 D06-deepen-072：组合条件使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --count=20 -p no:randomly`（0x0D35 / 180 ms / 2.2 V / I2C / E0176 / 核验日期：2026-12-17）（D06-deepen-072）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「组合条件」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0755 / 193 ms / 2.3 V / GPIO / E0179 / 核验日期：2026-12-17）（D06-deepen-072）
 - **事实 3：** 失败模式：AI 生成测试出现「时间依赖」：重试后偶尔通过就算修复，没有定位根因（0x0A6A / 206 ms / 2.4 V / UART / E0182 / 核验日期：2026-12-17）（D06-deepen-072）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0636 / 219 ms / 2.5 V / ADC / E0185 / 核验日期：2026-12-17）（D06-deepen-072）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=75%, record=D06-deepen-072"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080C5 / 80 MHz / 207 ms / 3.1 V / 82% / 261 KB / R06-D06 / E0927 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080C5 / 80 MHz / 207 ms / 3.1 V / 82% / 261 KB / E0927 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ipfnhb）
 
-归档 ivdx15：功率 831 mW，步长 19 KB，总线 DMA，阈值 88 %。 样例 ivdx15：样本 68 条，掩码 0x2968，步长 63 KB，频率 731 kHz，时钟 10 MHz，功率 436 mW。 跟踪 ivdx15：步长 21 KB；总线 ADC；电压 1.9 V；电流 789 mA；命令 pytest -q --count=20 -p no:randomly。
+归档 ivdx15：功率 831 mW，步长 19 KB，总线 DMA，阈值 88 %。样例 ivdx15：样本 68 条，掩码 0x2968，步长 63 KB，频率 731 kHz，时钟 10 MHz，功率 436 mW。跟踪 ivdx15：步长 21 KB；总线 ADC；电压 1.9 V；电流 789 mA；命令 pytest -q --count=20 -p no:randomly。
 
-基线 ivdx15：功率 687 mW；接口 DMA；重试 4 次；样本 86 条。 样例 ivdx15：接口 UART，温度 43 °C，功率 884 mW，重试 4 次，总线 SPI，偏移 0x4D8A。 对照 ivdx15：重试 5 轮，总线 I2C，掩码 0xBFC7，样本 56 组，校验 0x475C。
+基线 ivdx15：功率 687 mW；接口 DMA；重试 4 次；样本 86 条。样例 ivdx15：接口 UART，温度 43 °C，功率 884 mW，重试 4 次，总线 SPI，偏移 0x4D8A。对照 ivdx15：重试 5 轮，总线 I2C，掩码 0xBFC7，样本 56 组，校验 0x475C。
 
-样例 ivdx15：电压 2.8 V；时钟 102 MHz；超时 148 ms；阈值 61 %。 归档 ivdx15：频率 479 kHz、偏移 0x51D8、阈值 76 %、掩码 0x6FB0、时钟 214 MHz。 配置 ivdx15：温度 85 °C，步长 19 KB，时钟 107 MHz，电压 2.8 V，总线 SPI。 核对 ivdx15：总线 GPIO、电流 483 mA、温度 19 °C、掩码 0x6FB0、校验 0x475C。 对照 ivdx15：功率 54 mW，样本 17 份，超时 473 ms，掩码 0x6FB0，时钟 152 MHz，电压 2.6 V。
+样例 ivdx15：电压 2.8 V；时钟 102 MHz；超时 148 ms；阈值 61 %。归档 ivdx15：频率 479 kHz、偏移 0x51D8、阈值 76 %、掩码 0x6FB0、时钟 214 MHz。配置 ivdx15：温度 85 °C，步长 19 KB，时钟 107 MHz，电压 2.8 V，总线 SPI。核对 ivdx15：总线 GPIO、电流 483 mA、温度 19 °C、掩码 0x6FB0、校验 0x475C。对照 ivdx15：功率 54 mW，样本 17 份，超时 473 ms，掩码 0x6FB0，时钟 152 MHz，电压 2.6 V。
 
 ## 关联阅读（ipfnhb）
 
-- R06 基础页：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
-- 同模块 R06 关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 基础页：[r06-072-d06-coverage-mcdc-condition.md](r06-072-d06-coverage-mcdc-condition.md)
+- 同模块关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ipfnhb）
 
-记录 ivdx15：总线 I2C，步长 22 B，掩码 0xBFC7，温度 37 °C。 验收 ivdx15：总线 PWM、掩码 0x2968、温度 48 °C、步长 20 B、电压 3.0 V、电流 563 mA。 口径 ivdx15：样本 78 份，功率 397 mW，总线 DMA，接口 UART，校验 0x475C，偏移 0x4D8A。 验收 ivdx15：重试 4 轮；掩码 0x2968；电压 3.2 V；功率 218 mW；阈值 81 %；频率 12 kHz。 提醒 ivdx15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·组合条件 的测试审查与失败修复时间依赖」记录不符以官方最新页面为准。 核对 ivdx15：记录 D06-deepen-072 的主题为「Flaky 测试治理·组合条件 的测试审查与失败修复时间依赖」，命令 pytest -q --count=20 -p no:randomly 的退出码与原始输出需一并归档。
+记录 ivdx15：总线 I2C，步长 22 B，掩码 0xBFC7，温度 37 °C。验收 ivdx15：总线 PWM、掩码 0x2968、温度 48 °C、步长 20 B、电压 3.0 V、电流 563 mA。口径 ivdx15：样本 78 份，功率 397 mW，总线 DMA，接口 UART，校验 0x475C，偏移 0x4D8A。验收 ivdx15：重试 4 轮；掩码 0x2968；电压 3.2 V；功率 218 mW；阈值 81 %；频率 12 kHz。提醒 ivdx15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理·组合条件的测试审查与失败修复时间依赖」记录不符以官方最新页面为准。核对 ivdx15：记录 D06-deepen-072 的主题为「Flaky 测试治理·组合条件的测试审查与失败修复时间依赖」，命令 pytest -q --count=20 -p no:randomly 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理·else 分支的 AI 生成测试审查与失败修复——重试掩盖](./r06-deepen-071-d06-coverage-branch-else.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理·状态迁移的 AI 生成测试审查与失败修复——端口写死](./r06-deepen-073-d06-coverage-state-transition.md)

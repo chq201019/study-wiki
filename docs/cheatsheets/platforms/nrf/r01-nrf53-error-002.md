@@ -1,15 +1,13 @@
 ---
-title: "nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对（nRF5340 Audio DK · R01-002）"
-description: "nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对（nRF5340 Audio DK）"
+description: "nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对；适用 nRF5340 Audio DK 与 nRF Connect SDK v3.0.x / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF5340 / nRF5340 Audio DK / nRF Connect SDK v3.0.x / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF5340 官方 Errata / Troubleshooting 与工具错误码文档（2026-12 核验）"
 ---
 
-# nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对（nRF5340 Audio DK · R01-002）
+# nRF5340 错误码速查表：RTC/TIMER 中断不触发/周期不对（nRF5340 Audio DK）
 
-> **适用型号/版本**：nRF5340（代表型号：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF5340（代表型号：nRF5340 Audio DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / Zephyr 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,16 +35,16 @@ sources:
 
 1. **RTC/TIMER 中断不触发/周期不对**：可能原因：时钟源未启动/预分频/CC 值/PPI 连接/中断使能/LFCLK 源精度；排查与修复：确认 LFCLK 启动并稳定；计算 RTC 预分频（32768Hz）；检查 CC 与 INTENSET；PPI 配置 EEP/EEP；清事件/中断标志；边界/易误判：RTC 需要 LFCLK；TIMER 使用 PCLK 睡眠停止；低功耗定时用 RTC。
 2. **nrfjprog: ERROR: The connected debug probe does not support this device / Cannot access device** — 触发条件：APPROTECT 启用/调试接口保护/芯片型号/探针不支持；处理步骤：执行 `nrfjprog --recover`（会擦除设备并解除 APPROTECT）；确认 `-f NRF52/NRF53` 与芯片匹配；nRF54 使用支持新器件的 nrfutil/J-Link 版本；注意：量产开启 APPROTECT 后必须走恢复/解锁流程；恢复会丢失 Flash 数据；先保留原始日志/错误码再修改。
-3. **nRF5340 只跑应用核/网络核未烧录**：原因 只 build/flash cpuapp，未烧 cpunet；网络核固件不匹配/未合并；修复 分别构建/烧录 cpuapp 与 cpunet；使用合并 hex/DFU 包；检查 IPC/共享内存配置；`west flash` 目标正确；边界条件/易错：nRF5340 双核固件需匹配；网络核未运行时 BLE/802.15.4 不可用；APPROTECT 恢复双核；若修复无效，回到供电、时钟、共地与接线四项复测。
+3. **nRF5340 只跑应用核/网络核未烧录**：原因只 build/flash cpuapp，未烧 cpunet；网络核固件不匹配/未合并；修复分别构建/烧录 cpuapp 与 cpunet；使用合并 hex/DFU 包；检查 IPC/共享内存配置；`west flash` 目标正确；边界条件/易错：nRF5340 双核固件需匹配；网络核未运行时 BLE/802.15.4 不可用；APPROTECT 恢复双核；若修复无效，回到供电、时钟、共地与接线四项复测。
 4. **UARTE 收不到数据/乱码**：可能原因：引脚 PSEL 配置/波特率/流控/DK 虚拟串口占用/RTT/console 配置；排查与修复：确认设备树 uart 引脚与 DK 接线（P0.06 TX/P0.08 RX）；波特率匹配；检查 console 是否占用了同一 UART；使用外部 USB-TTL 交叉 TX/RX/GND；边界/易误判：nRF Connect SDK console 默认可能用 UART0/RTT；修改 overlay 后需重建。
 5. **Guru Meditation / Zephyr fatal error / Kernel panic** — 触发条件：空指针/栈溢出/未初始化设备/断言/内存越界/ISR 错误；处理步骤：查看串口/RTT 日志与 backtrace；增大栈 `CONFIG_MAIN_STACK_SIZE`；检查设备树外设状态与驱动返回值；启用 ASan/logger；用 GDB 定位；注意：Zephyr 日志级别/后端需配置（RTT/UART）；设备树节点 disabled 会导致 API 返回 -ENODEV；先保留原始日志/错误码再修改。
-6. **CONFIG_xxx not defined / Kconfig warning**：原因 配置项名称拼写/依赖未满足/驱动未启用/prj.conf 覆盖；修复 用 menuconfig 搜索配置项与实际依赖；确认对应驱动/子系统已启用；检查构建日志中的 warning；不同 NCS 版本 config 名可能变；边界条件/易错：不要凭记忆写 CONFIG_；以当前 NCS 的 Kconfig 与示例 prj.conf 为准；若修复无效，回到供电、时钟、共地与接线四项复测。
+6. **CONFIG_xxx not defined / Kconfig warning**：原因配置项名称拼写/依赖未满足/驱动未启用/prj.conf 覆盖；修复用 menuconfig 搜索配置项与实际依赖；确认对应驱动/子系统已启用；检查构建日志中的 warning；不同 NCS 版本 config 名可能变；边界条件/易错：不要凭记忆写 CONFIG_；以当前 NCS 的 Kconfig 与示例 prj.conf 为准；若修复无效，回到供电、时钟、共地与接线四项复测。
 7. **编译时报 Python/CMake/west 依赖错误**：可能原因：venv 未激活/工具链版本/子模块未更新/PATH 污染；排查与修复：使用 NCS 官方工具链管理器（nrfutil toolchain-manager）或干净 venv；`west update`；检查 `west --version` 与 `cmake`/ninja 路径；清理 build/pristine 重试；边界/易误判：系统 Python 与 NCS venv 混用是常见错误；按官方 Getting Started 安装版本。
 8. **nrfjprog ERROR: Could not connect to the debug probe / No debuggers found** — 触发条件：调试器驱动/权限/USB 线/板载调试器固件/目标未供电；处理步骤：检查 USB 连接与供电；安装 nRF Command Line Tools/J-Link 驱动；Linux udev 权限；换 USB 口/线；`nrfutil device list` 或 `nrfjprog --ids` 查设备；注意：DK 板载调试器与目标之间跳帽/供电选择需正确；外接 J-Link 时 SWD 接线；先保留原始日志/错误码再修改。
-9. **west flash: Timeout / Failed to flash / verify failed**：原因 调试器连接/目标锁定/固件过大/多核地址/DFU/供电；修复 检查 `nrfjprog --recover`；确认 merged.hex 与地址；nRF5340 双核均需烧录/合并；降低 SWD 速度；检查供电与线材；边界条件/易错：nRF5340 应用核/网络核分开烧录时需分别指定 `--domain`/构建 target；merged.hex 包含两核；若修复无效，回到供电、时钟、共地与接线四项复测。
+9. **west flash: Timeout / Failed to flash / verify failed**：原因调试器连接/目标锁定/固件过大/多核地址/DFU/供电；修复检查 `nrfjprog --recover`；确认 merged.hex 与地址；nRF5340 双核均需烧录/合并；降低 SWD 速度；检查供电与线材；边界条件/易错：nRF5340 应用核/网络核分开烧录时需分别指定 `--domain`/构建 target；merged.hex 包含两核；若修复无效，回到供电、时钟、共地与接线四项复测。
 10. **west: error: board 'nrf52840dk' not found / board target 错误**：可能原因：NCS/Zephyr 版本要求新 board target 格式（nrf52840dk/nrf52840）或 board 名拼写错；排查与修复：`west boards | grep nrf` 查准确 target；nRF5340 需 `nrf5340dk/nrf5340/cpuapp` 或 cpunet；检查 NCS 版本与文档；边界/易误判：旧教程只有 nrf52840dk，NCS v2.7+ 需要 SoC 后缀；nRF54L15 为 nrf54l15dk/nrf54l15/cpuapp。
 11. **功耗过高（睡眠电流 mA 级而非 µA）** — 触发条件：调试器连接/未进入 System OFF/LFCLK 未配置/外设未关/引脚悬空/DC-DC 配置；处理步骤：断开调试器/使用 PPK2 供电测量；确认代码进入睡眠；关闭未用外设/时钟与引脚；配置 LFCLK；检查 DK 上 LED/跳帽/外设漏电；注意：DK 板载调试器/LED/串口芯片本身耗电，测芯片功耗需隔离/用 PPK2；System ON idle 与 System OFF 差异大；先保留原始日志/错误码再修改。
-12. **EasyDMA 缓冲区数据错误/越界**：原因 缓冲区位于栈/被释放/未对齐/长度超限/缓存；修复 使用 static/全局或在生命周期内保持的 RAM 缓冲区；检查 MAXCNT/地址对齐；等待 END 事件/回调后再复用；避免 DMA 期间修改缓冲；边界条件/易错：nRF EasyDMA 要求 RAM 地址/长度约束；Zephyr 驱动管理缓冲区时不要绕过 API 直接改；若修复无效，回到供电、时钟、共地与接线四项复测。
+12. **EasyDMA 缓冲区数据错误/越界**：原因缓冲区位于栈/被释放/未对齐/长度超限/缓存；修复使用 static/全局或在生命周期内保持的 RAM 缓冲区；检查 MAXCNT/地址对齐；等待 END 事件/回调后再复用；避免 DMA 期间修改缓冲；边界条件/易错：nRF EasyDMA 要求 RAM 地址/长度约束；Zephyr 驱动管理缓冲区时不要绕过 API 直接改；若修复无效，回到供电、时钟、共地与接线四项复测。
 
 ## 对照表
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段（R01） */
+/* nRF5340 Zephyr/nRF Connect SDK GPIO 与 I2C 片段 */
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
@@ -107,3 +105,7 @@ void board_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：错误码 / r01-nrf53-error-006](./r01-nrf53-error-006.md)
+
+---
+
+**上一篇**：[nRF5340 错误码速查表：UARTE 收不到数据/乱码（nRF5340-DK (PCA100](./r01-nrf53-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF5340 错误码速查表：Guru Meditation / Zephyr fatal er](./r01-nrf53-error-003.md)

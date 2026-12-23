@@ -1,12 +1,10 @@
 ---
 title: "深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱"
-description: "抓包/串口命令审批与沙箱：围绕「上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单」补充 LwIP/TCP 协议栈与 Socket 排错 的失败样例、裁剪前后 token 对比、反例与团队复用清单（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r05", "上下文与提示工程", "深化", "r05-独立深化", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "抓包/串口命令审批与沙箱：围绕「上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单」补充 LwIP/TCP 协议栈与 Socket 排错的失败样例、裁剪前后 token 对比、反例与团队复用清单（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d02-context-prompting/r05-009-context-budget-lwip-tcp.md"
 sources:
   - "lwIP 2.1.x 官方文档 · https://www.nongnu.org/lwip/2_1_x/index.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -17,20 +15,20 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱
+# 上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱
 
-「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-deepen-009）。 本页按 上下文分层与预算 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「列出常驻规则并压缩成要点清单（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。」，核验日期 2026-12-16；算例口径 种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。
+「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-deepen-009）。本页按上下文分层与预算组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「列出常驻规则并压缩成要点清单（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。」，核验日期 2026-12-16；算例口径种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。
 
 ## 对象、参数与验收锚点：深化：上下文分层与预算模板：LwIP…（D02-deepen-009）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | LwIP/TCP 协议栈与 Socket 排错 · 记录 D02-deepen-009 |
-| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单」补充 LwIP/TCP 协议栈与 Socket 排错 的失败样例、裁剪前后 token 对比… · 记录 D02-deepen-009 |
+| 主题焦点 | 抓包/串口命令审批与沙箱：围绕「上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单」补充 LwIP/TCP 协议栈与 Socket 排错的失败样例、裁剪前后 token 对比… · 记录 D02-deepen-009 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D02-deepen-009 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D02-deepen-009 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D02-deepen-009 |
-| 验收指标 | 列出常驻规则并压缩成要点清单。 · 记录 D02-deepen-009 |
+| 验收指标 | 列出常驻规则并压缩成要点清单。· 记录 D02-deepen-009 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D02-deepen-009 |
 
 ## 硬件/网络参数速查：深化：上下文分层与预算模板：LwIP/TCP…（D02-deepen-009）
@@ -57,40 +55,40 @@ sources:
 - **事实 5：** 抓包证据给字段摘要（tshark -T fields）而不是整段 hex dump，除非需要逐字节核对。（D02-deepen-009）
 - **事实 6：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D02-deepen-009）
 - **事实 7：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D02-deepen-009）
-- **事实 8：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D02-deepen-009）
+- **事实 8：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D02-deepen-009）
 - **事实 9：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D02-deepen-009）
 - **事实 10：** 种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）（D02-deepen-009）
 
 ## 工程场景与边界条件：深化：上下文分层与预算模板：LwIP…（D02-deepen-009）
 
-本页 D02-deepen-009 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕 上下文分层与预算 收集可验证证据，种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。（记录 S2904-1120/1） 风险前置检查：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳；同时避免 未设置 recv/send 超时导致任务永久阻塞。两项都要写成失败注入或回归用例（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（记录 S2904-1120/2）
+本页 D02-deepen-009 的讨论边界限定在 LwIP/TCP 协议栈与 Socket 排错：不做无关 refactor，只围绕上下文分层与预算收集可验证证据，种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。（记录 S2904-1120/1） 风险前置检查：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳；同时避免未设置 recv/send 超时导致任务永久阻塞。两项都要写成失败注入或回归用例（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（记录 S2904-1120/2）
 
-复核清单第 D02-deepen-009 项：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳（编号 S2904-1120）。 现场记录要点：LwIP pbuf/socket 池配置过小或泄漏；填写时附上 D02-deepen-009 与编号 S2904-1120。 记录 D02-deepen-009 的关键前提：列出常驻规则并压缩成要点清单；对应 S2904-1120 的证据文件。
+复核清单第 D02-deepen-009 项：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳（编号 S2904-1120）。现场记录要点：LwIP pbuf/socket 池配置过小或泄漏；填写时附上 D02-deepen-009 与编号 S2904-1120。记录 D02-deepen-009 的关键前提：列出常驻规则并压缩成要点清单；对应 S2904-1120 的证据文件。
 
-把上述事实落到 LwIP/TCP 协议栈与 Socket 排错 场景：按时间窗裁剪日志/抓包并标注来源文件与行号，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D02-deepen-009 / S2904-1120）。 另一条可核验信息：长任务写检查点文件：已完成/待办/关键事实/下一步命令；它决定 LwIP/TCP 协议栈与 Socket 排错 的排错顺序与回退点（D02-deepen-009 / S2904-1120）。 本页 S2904-1120 复算样例：0x6FD8（CRC16）、32 B 载荷、-84 dBm、16 s、424/144 token、USD 0.0003，记录于 D02-deepen-009。
+把上述事实落到 LwIP/TCP 协议栈与 Socket 排错场景：按时间窗裁剪日志/抓包并标注来源文件与行号，最终以 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出复核（D02-deepen-009 / S2904-1120）。另一条可核验信息：长任务写检查点文件：已完成/待办/关键事实/下一步命令；它决定 LwIP/TCP 协议栈与 Socket 排错的排错顺序与回退点（D02-deepen-009 / S2904-1120）。本页 S2904-1120 复算样例：0x6FD8（CRC16）、32 B 载荷、-84 dBm、16 s、424/144 token、USD 0.0003，记录于 D02-deepen-009。
 
-证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 lwIP 2.1.x 官方文档 的版本与访问日期（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（记录 S2904-1120/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D02-deepen-009 记录不得只留结论。（记录 S2904-1120/4）
+证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 lwIP 2.1.x 官方文档的版本与访问日期（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（记录 S2904-1120/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D02-deepen-009 记录不得只留结论。（记录 S2904-1120/4）
 
-对 D02-deepen-009 的验收而言，给路径与行号区间优于粘贴整文件；单次任务建议把 60% 预算留给源码与日志证据，20% 给规则，20% 留输出。（D02-deepen-009）；核对通过后登记 S2904-1120。 结合 上下文分层与预算，上下文接近上限时先做摘要/检查点文件，再开新会话，避免模型遗忘早期约束。（D02-deepen-009）；若与预期不符，按 S2904-1120 回到原始证据定位（D02-deepen-009）。 把以下内容写入 D02-deepen-009 的复现记录：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D02-deepen-009）（S2904-1120）。 示例值核对行（D02-deepen-009 / S2904-1120）：32 B、CRC16=0x6FD8、-84 dBm、退避 16 s、token 424/144、费用 USD 0.0003。
+对 D02-deepen-009 的验收而言，给路径与行号区间优于粘贴整文件；单次任务建议把 60% 预算留给源码与日志证据，20% 给规则，20% 留输出。（D02-deepen-009）；核对通过后登记 S2904-1120。结合上下文分层与预算，上下文接近上限时先做摘要/检查点文件，再开新会话，避免模型遗忘早期约束。（D02-deepen-009）；若与预期不符，按 S2904-1120 回到原始证据定位（D02-deepen-009）。把以下内容写入 D02-deepen-009 的复现记录：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D02-deepen-009）（S2904-1120）。示例值核对行（D02-deepen-009 / S2904-1120）：32 B、CRC16=0x6FD8、-84 dBm、退避 16 s、token 424/144、费用 USD 0.0003。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包…」（D02-deepen-009）：先列 上下文分层与预算 的输入/输出与判定阈值，再运行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 对照结果。（记录 S2904-1120/5） 本页 D02-deepen-009 的种子算例（S2904-1120）：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（USD 0.0003）。 本页算例/预算口径：种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S2904-1120/6）
+面向 LwIP/TCP 协议栈与 Socket 排错的「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包…」（D02-deepen-009）：先列上下文分层与预算的输入/输出与判定阈值，再运行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 对照结果。（记录 S2904-1120/5） 本页 D02-deepen-009 的种子算例（S2904-1120）：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（USD 0.0003）。本页算例/预算口径：种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S2904-1120/6）
 
-本页证据要求写明：recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（D02-deepen-009），并据此记录 S2904-1120。 从 LwIP/TCP 协议栈与 Socket 排错 的观测点出发，种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）（D02-deepen-009）；D02-deepen-009 的复跑结果记入 S2904-1120。 复核 D02-deepen-009 时逐字确认：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（S2904-1120）。
+本页证据要求写明：recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。（D02-deepen-009），并据此记录 S2904-1120。从 LwIP/TCP 协议栈与 Socket 排错的观测点出发，种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）（D02-deepen-009）；D02-deepen-009 的复跑结果记入 S2904-1120。复核 D02-deepen-009 时逐字确认：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（S2904-1120）。
 
 ## 核心操作要点（8 条）（D02-deepen-009）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的退出码/摘要，再决定是否修改配置或代码。 记录 D02-deepen-009：对象 LwIP/TCP 协议栈与 Socket 排错，方法 上下文分层与预算，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 把 lwIP 2.1.x 官方文档 的适用版本、章节与本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 context-budget-lwip-tcp-capture-perm，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。
-3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D02-deepen-009：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D02-deepen-009：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 列出常驻规则并压缩成要点清单。 与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D02-deepen-009）：列出常驻规则并压缩成要点清单。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D02-deepen-009）：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳；次级风险 未设置 recv/send 超时导致任务永久阻塞。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003） 记录。 边界记录（D02-deepen-009）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D02-deepen-009）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的退出码/摘要，再决定是否修改配置或代码。记录 D02-deepen-009：对象 LwIP/TCP 协议栈与 Socket 排错，方法上下文分层与预算，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 把 lwIP 2.1.x 官方文档的适用版本、章节与本地 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 context-budget-lwip-tcp-capture-perm，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003）。
+3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D02-deepen-009：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D02-deepen-009：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖列出常驻规则并压缩成要点清单。与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D02-deepen-009）：列出常驻规则并压缩成要点清单。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D02-deepen-009）：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳；次级风险未设置 recv/send 超时导致任务永久阻塞。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003） 记录。边界记录（D02-deepen-009）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D02-deepen-009）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D02-deepen-009）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 上下文分层与预算 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-deepen-009）（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与上下文分层与预算的路径改写后执行，输出与版本需保存到证据目录（记录 D02-deepen-009）（补充：见「深化：上下文分层与预算模板：LwIP/TCP 协议栈与 Socket 排错调试任务单——抓包/串口命令审批与沙箱」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -125,8 +123,8 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 | 检查维度 1 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
 | 检查维度 2 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
 | 检查维度 3 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：列出常驻规则并压缩成要点清单。 | 是否满足「列出常驻规则并压缩成要点清单。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D02-deepen-009） |
-| 检查维度 5 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：按时间窗裁剪日志/抓包并标注来源文件与行号。 | 是否满足「按时间窗裁剪日志/抓包并标注来源文件与行号。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D02-deepen-009） |
+| 检查维度 4 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：列出常驻规则并压缩成要点清单。| 是否满足「列出常驻规则并压缩成要点清单。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D02-deepen-009） |
+| 检查维度 5 | 「深化：上下文分层与预算模板：LwIP/TCP…」核对：按时间窗裁剪日志/抓包并标注来源文件与行号。| 是否满足「按时间窗裁剪日志/抓包并标注来源文件与行号。」 | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D02-deepen-009） |
 
 ## 预算与权限边界表（D02-deepen-009）
 
@@ -140,11 +138,11 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 反例与修正（D02-deepen-009）
 
-- **误区 1：** 把「把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-deepen-009）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D02-deepen-009）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D02-deepen-009）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D02-deepen-009）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D02-deepen-009）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D02-deepen-009）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003） 仅作口径说明，上板需仪器与环境记录（D02-deepen-009）。 纠正：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳（记录 D02-deepen-009）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-deepen-009）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D02-deepen-009）。
+- **误区 1：** 把「把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-deepen-009）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D02-deepen-009）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D02-deepen-009）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D02-deepen-009）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D02-deepen-009）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D02-deepen-009）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 2904 示例：帧长 32 B、CRC16=0x6FD8、RSSI -84 dBm、退避 16 s、输入约 424 token/输出约 144 token（示例单价折算 USD 0.0003） 仅作口径说明，上板需仪器与环境记录（D02-deepen-009）。纠正：把整本手册或整份编译日志塞入上下文导致关键错误被淹没；压缩时丢失版本/时间戳（记录 D02-deepen-009）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-deepen-009）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D02-deepen-009）。
 
 ## 验收核对表（D02-deepen-009）
 
@@ -155,13 +153,13 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - [ ] 任务书含验收命令与禁止项（D02-deepen-009）
 - [ ] 上下文先给路径/时间窗再看全文（D02-deepen-009）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D02-deepen-009）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D02-deepen-009）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D02-deepen-009）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D02-deepen-009）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D02-deepen-009）
 
 ## 参考与互链（D02-deepen-009）
 
-- R05 基础页：[r05-009-context-budget-lwip-tcp.md](r05-009-context-budget-lwip-tcp.md)
+- 基础页：[r05-009-context-budget-lwip-tcp.md](r05-009-context-budget-lwip-tcp.md)
 - 同模块关联：[r05-deepen-010-context-budget-packet-capture-mcp-perm.md](r05-deepen-010-context-budget-packet-capture-mcp-perm.md)
 - 跨模块阅读 D05：[r05-001-min-repro-wifi-provision.md](../d05-ai-debugging/r05-001-min-repro-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -170,7 +168,7 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 引用来源与核验（D02-deepen-009）
 
-以下来源用于「深化：上下文分层与预算模板：LwIP/TCP 协议栈与…」R05 口径核对（记录 D02-deepen-009），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：上下文分层与预算模板：LwIP/TCP 协议栈与…」 口径核对（记录 D02-deepen-009），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-009）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-009）
@@ -178,3 +176,7 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-009）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-009）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-deepen-009）
+
+---
+
+**上一篇**：[围绕MQTT 3.1.1/5 over TLS 联网与重连的上下文分层与预算指南——网络出](./r05-deepen-008-context-budget-mqtt-tls-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Wireshark/tcpdump 抓包与空口分析项目如何做上下文分层与预算——MCP 工](./r05-deepen-010-context-budget-packet-capture-mcp-perm.md)

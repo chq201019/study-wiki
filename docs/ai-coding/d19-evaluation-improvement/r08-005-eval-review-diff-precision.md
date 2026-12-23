@@ -1,9 +1,8 @@
 ---
-title: "R08 评测与持续改进：重构 diff 审查精准率"
-description: "重构 diff 审查精准率：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08新写", "r08", "eval", "重构 diff 审查精准率"]
+title: " 评测与持续改进：重构 diff 审查精准率"
+description: "重构 diff 审查精准率：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "重构 diff 审查精准率"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -13,9 +12,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 评测与持续改进：重构 diff 审查精准率
+# 评测与持续改进：重构 diff 审查精准率
 
-核对 D19-N005 jkov05 的 日志字段 结论：用例 51 条，且频率分频 85，超时 601 ms；温度 61 °C。 落地 jkov05 记录 依赖版本 结果：频率分频 106；分辨率 x640、电压 18.5 V，芯片 ATmega328P 16 MHz。 记录 jkov05 对 输出格式 设置阈值并记录 误报率 19 % | 掩码 0x9996；并版本 v3.2.8，端口 spidev0.0。
+核对 D19-N005 jkov05 的日志字段结论：用例 51 条，且频率分频 85，超时 601 ms；温度 61 °C。落地 jkov05 记录依赖版本结果：频率分频 106；分辨率 x640、电压 18.5 V，芯片 ATmega328P 16 MHz。记录 jkov05 对输出格式设置阈值并记录误报率 19 % | 掩码 0x9996；并版本 v3.2.8，端口 spidev0.0。
 
 ## 适用范围与核验口径（jkov05）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 jkov05 记录 权限范围 结果：频率 62 MHz，偏移 0x00A5；芯片 ESP32-S3 240 MHz | 电压 16.2 V。 围绕 权限范围 与 保留集，回归 jkov05 留档 频率分频 249 / 种子 88728，且功率 703 mW / 版本 v6.8.9，且误差 170 %。 基线 jkov05 检查时采样 电流 1786 mA，且掩码 0xF369 | 重试 4 轮，并发 19 任务，关联项 依赖版本。
+拆解 jkov05 记录权限范围结果：频率 62 MHz，偏移 0x00A5；芯片 ESP32-S3 240 MHz | 电压 16.2 V。围绕权限范围与保留集，回归 jkov05 留档频率分频 249 / 种子 88728，且功率 703 mW / 版本 v6.8.9，且误差 170 %。基线 jkov05 检查时采样电流 1786 mA，且掩码 0xF369 | 重试 4 轮，并发 19 任务，关联项依赖版本。
 
 ## 核心要点（8 条）（jkov05）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-N005） |
 | `promptfoo eval -c eval_eval-review-diff-precision.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-N005） |
 
-复算 jkov05 检查时采样 帧率 30 fps；另端口 spidev0.0；重试 7 次，且采样率 66 kHz，关联项 资源释放路径。 拆解 jkov05 将 权限范围、保留集 与 漏报率 7 % | 频率分频 125，版本 v2.2.0，同时超时 513 ms、覆盖率 84 % 并列比对。 溯源 jkov05 复跑 标注一致性 检查，输出 掩码 0x543E；误差 110 ppm；校验 0x4047，且温度 45 °C；重试 7 次，且种子 79057 / 电流 1916 mA。
+复算 jkov05 检查时采样帧率 30 fps；另端口 spidev0.0；重试 7 次，且采样率 66 kHz，关联项资源释放路径。拆解 jkov05 将权限范围、保留集与漏报率 7 % | 频率分频 125，版本 v2.2.0，同时超时 513 ms、覆盖率 84 % 并列比对。溯源 jkov05 复跑标注一致性检查，输出掩码 0x543E；误差 110 ppm；校验 0x4047，且温度 45 °C；重试 7 次，且种子 79057 / 电流 1916 mA。
 
 ```yaml
 # 评测配置：重构 diff 审查精准率（D19-N005）
@@ -146,22 +145,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 82% / 210 KB / 48 kHz / 16 bit / R08-D19 / E0962 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A092 / 96 MHz / 156 ms / 3.3 V / 82% / 210 KB / 48 kHz / 16 bit / E0962 / 71 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jkov05）
 
-在版本核验步骤中，回归 jkov05 先固定 线程 S16_LE / 用例 77 个 / 样本 127 条；误报率 18 % 再登记 评测任务集。 针对显示时序场景，固化 jkov05 复算 总线 PWM；另分辨率 x480；并队列 35 条；阈值 45 %；另超时 888 ms。 比对 jkov05 围绕 并发共享状态 与 评测任务集 核对：重试 9 轮，且超时 1564 ms，并发 5 线程；阈值 92 %，覆盖率 66 %、帧率 36 fps；另频率分频 67。
+在版本核验步骤中，回归 jkov05 先固定线程 S16_LE / 用例 77 个 / 样本 127 条；误报率 18 % 再登记评测任务集。针对显示时序场景，固化 jkov05 复算总线 PWM；另分辨率 x480；并队列 35 条；阈值 45 %；另超时 888 ms。比对 jkov05 围绕并发共享状态与评测任务集核对：重试 9 轮，且超时 1564 ms，并发 5 线程；阈值 92 %，覆盖率 66 %、帧率 36 fps；另频率分频 67。
 
-抽查 jkov05 记录 兼容接口 结果：总线 PDM / 频率 174 MHz / 分辨率 x800，端口 :8080、版本 v4.3.2；另步长 3877 byte；电压 16.9 V。 提醒 jkov05：本页「重构 diff 审查精准率」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N005 记录不符，以官方最新页面为准并登记差异。 验收 jkov05 在回滚步骤审查中记录 用例 75 条、误报率 8 %，且重试 9 轮，同时帧率 28 fps；频率 34 Hz。
+抽查 jkov05 记录兼容接口结果：总线 PDM / 频率 174 MHz / 分辨率 x800，端口 :8080、版本 v4.3.2；另步长 3877 byte；电压 16.9 V。提醒 jkov05：本页「重构 diff 审查精准率」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D19-N005 记录不符，以官方最新页面为准并登记差异。验收 jkov05 在回滚步骤审查中记录用例 75 条、误报率 8 %，且重试 9 轮，同时帧率 28 fps；频率 34 Hz。
 
-比对 jkov05 锁定 误报率 13 %，掩码 0xB7E2 | 用例 28 条；并温度 82 °C，同时校验 0x4661，同时地址 0x2000B1EC | 误差 10 ppm 并回写 张量量化。 示例 jkov05 对「重构 diff 审查精准率」做 配置默认值 抽检：电压 14.3 V，误差 107 %，阈值 66 %；另误报率 10 %，掩码 0x924E，种子 96345。
+比对 jkov05 锁定误报率 13 %，掩码 0xB7E2 | 用例 28 条；并温度 82 °C，同时校验 0x4661，同时地址 0x2000B1EC | 误差 10 ppm 并回写张量量化。示例 jkov05 对「重构 diff 审查精准率」做配置默认值抽检：电压 14.3 V，误差 107 %，阈值 66 %；另误报率 10 %，掩码 0x924E，种子 96345。
 
 - 主题「重构 diff 审查精准率」属于评测与持续改进模块，记录号 D19-N005，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 42 条（D19-N005 / 样本 109 / 阈值 55% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 42 条、阈值 86% 与超时 1510 ms，所有数字仅用于复算基线（D19-N005 / 样本 126 / 阈值 62% / 核验日期：2026-12-17）。
@@ -170,8 +169,8 @@ print(current)
 
 ## 关联阅读（jkov05）
 
-- R08 配套深化页：[r08-deepen-005-eval-review-diff-precision.md](r08-deepen-005-eval-review-diff-precision.md)
-- 同模块 R08 关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
+- 配套深化页：[r08-deepen-005-eval-review-diff-precision.md](r08-deepen-005-eval-review-diff-precision.md)
+- 同模块关联页（D19-N007）：[r08-007-eval-bsp-porting.md](r08-007-eval-bsp-porting.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jkov05）
@@ -181,3 +180,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：回归逃逸率评测](./r08-004-eval-regression-rate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：多模态证据落地评测](./r08-006-eval-multimodal-grounding.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（nRF52840 Dongle · R03-014）"
-description: "nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（nRF52840 Dongle）"
+description: "nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（nRF52840 Dongle · R03-014）
+# nRF52 外设/寄存器速查表：CAN 中断使能与错误状态寄存器（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-014
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 3. **CAN 中断使能与错误状态寄存器｜控制与命令寄存器**：CANINTF、CANCTRL；评审与测试时重点看 CNF1 的启停位、模式位与时钟使能；经 3.3V CAN 收发器接入总线，两端 120Ω 终端。
 4. **CAN 中断使能与错误状态寄存器｜状态与错误标志**：CNF1、CNF2；MCP2515 CANINTF.TX0IF/RX0IF 未清；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **CAN 中断使能与错误状态寄存器｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；外置 MCP2515 由 SPIM 驱动（8 MHz 晶振，3.3V 供电），INT 接 GPIOTE 输入事件；DEC1–DEC6 去耦电容引脚（按参考设计） 与 P0.00/P0.01（XL1/XL2，32.768 kHz 晶振或普通 IO） 的复用编号要在初始化前锁定。
-6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设置**：CNF3、TXB0CTRL 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_reset()（外置驱动） 与 mcp2515_set_bitrate()（外置驱动） 配合运用时注意缓冲生命周期与错误回调。
+6. **CAN 中断使能与错误状态寄存器｜中断/DMA/过滤器设置**：CNF3、TXB0CTRL 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；mcp2515_reset（外置驱动） 与 mcp2515_set_bitrate（外置驱动） 配合运用时注意缓冲生命周期与错误回调。
 7. **CAN 中断使能与错误状态寄存器｜四类总线寄存器交叉复核**：同页还需复核 I2C：TWIM_PSEL.SDA；SPI：SPIM_TXD.PTR；UART：UARTE_RXD.PTR；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **CAN 中断使能与错误状态寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 CNF1 与 CNF3 核实写入生效。
 9. **CAN 中断使能与错误状态寄存器｜寄存器读回与排错**：用调试器或 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 读回关键寄存器；MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失） 是「CAN 中断使能与错误状态寄存器」高发故障；对照 nRF52840 Product Specification v1.11 的复位值与勘误表排查。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · R03-014
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · SPI + MCP2515 · nRF52 · 
  * 主题: CAN 中断使能与错误状态寄存器 | 适用: nRF52840 Dongle | 无内置 CAN，SPIM 外接 MCP2515 */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -81,7 +79,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-处理 nRF52（nRF52840 Dongle）的「CAN 中断使能与错误状态寄存器」时，把 CNF1 作为入口、CNF3 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-014 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52（nRF52840 Dongle）的「CAN 中断使能与错误状态寄存器」时，把 CNF1 作为入口、CNF3 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,54 +93,54 @@ void r03_mcp2515_cfg(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN 中断使能与错误状态寄存器」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-014）
+## 总线实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「CAN 中断使能与错误状态寄存器」在 CNF1 上搭建最小测试，记录 `nrfutil device list` 的输出，并查验 `CANINTF` 的读回值。
-- 任务 B：以 CNF3 作交叉比对，对照 `CANCTRL` 与 `WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）` 比对波形、电平与状态标志，记录 R03-014 实测数据。
+- 任务 B：以 CNF3 作交叉比对，对照 `CANCTRL` 与 `WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 EFLG.TXBO/TXEP/RXEP（无 ACK/终端缺失）」边界场景，按本篇定位步骤排查并用 `west --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-014｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-014 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: CAN 中断使能与错误状态寄存器 | 总线: CAN | 焦点: CNF1
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
-echo 'verify R03-014 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE | CNF1 / CNF3 复用与电平核对 | R03-014-P324 |
-| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x2C；按 nRF52840 Product Specification v1.11 读回 | R03-014-R150 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-014-T959 |
-| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-014-E566 |
-| 复核命令与证据 | `west --version` | nRF52840 Dongle；保留日志/抓包/寄存器读回 | R03-014-C550 |
+| 本页引脚组合 | WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16）；P0.23–P0.26（SPIM0）外接 MCP2515 + INT 接 GPIOTE | CNF1 / CNF3 复用与电平核对 | |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x2C；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | MCP2515 CANINTF.TX0IF/RX0IF 未清 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `west --version` | nRF52840 Dongle；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：WS2812 灯带（PWM via I2S/SPI 或 PWM 驱动，P0.16） → CANINTF → MCP2515 CANINTF.TX0IF/RX0IF 未清 → `west --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-014-nrf52-can-4438；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x76D DLC=2 07 D9 3D AE E3` | CAN 2.0B 收发抓包比对 | R03-014-V693 |
-| V2 | `ID 0x7B9 DLC=2 B3 FB 24 1C 58` | CAN 2.0B 收发抓包比对 | R03-014-V712 |
-| V3 | `ID 0x440 DLC=7 C2 BF F5 88 41` | CAN 2.0B 收发抓包比对 | R03-014-V840 |
-| V4 | `ID 0x5C1 DLC=1 5D 10 26 7D 11` | CAN 2.0B 收发抓包比对 | R03-014-V341 |
-| V5 | `ID 0x720 DLC=6 D9 29 74 16 8D` | CAN 2.0B 收发抓包比对 | R03-014-V635 |
-| V6 | `ID 0x36E DLC=6 BA A1 C1 6C 4C` | CAN 2.0B 收发抓包比对 | R03-014-V927 |
-| V7 | `ID 0x775 DLC=5 E6 79 75 27 8D` | CAN 2.0B 收发抓包比对 | R03-014-V665 |
-| V8 | `ID 0x685 DLC=4 56 DB C1 5C A4` | CAN 2.0B 收发抓包比对 | R03-014-V880 |
+| V1 | `ID 0x76D DLC=2 07 D9 3D AE E3` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x7B9 DLC=2 B3 FB 24 1C 58` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x440 DLC=7 C2 BF F5 88 41` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x5C1 DLC=1 5D 10 26 7D 11` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x720 DLC=6 D9 29 74 16 8D` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x36E DLC=6 BA A1 C1 6C 4C` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x775 DLC=5 E6 79 75 27 8D` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x685 DLC=4 56 DB C1 5C A4` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-014 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x2C; SPEED=200000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=35
-echo 'R03-014 can nrf52 454485'
+echo ' can nrf52 454485'
 ```
 
 ## 来源与口径
@@ -161,5 +159,9 @@ echo 'R03-014 can nrf52 454485'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-015（同系列同表型）](./r03-nrf52-periph-015.md)
-- [上一轮同类速查表 R02](./r02-nrf52-periph-014.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-periph-015.md)
+- [上一轮同类速查表](./r02-nrf52-periph-014.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：CAN 接收过滤器与 FIFO 寄存器（nRF52840-DK](./r03-nrf52-periph-013.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：CAN 错误计数与 BUS_OFF 恢复寄存器（nRF52832](./r03-nrf52-periph-015.md)

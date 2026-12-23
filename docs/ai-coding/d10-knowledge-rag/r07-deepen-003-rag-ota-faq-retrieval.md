@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·知识库与 RAG：OTA 故障问答检索——流程演练与验收证据"
-description: "深化·流程演练：OTA 故障问答检索：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07深化", "r07", "rag", "OTA 故障问答检索", "deepen"]
+title: "深化·知识库与 RAG：OTA 故障问答检索——流程演练与验收证据"
+description: "深化·流程演练：OTA 故障问答检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "OTA 故障问答检索"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d10-knowledge-rag/r07-003-rag-ota-faq-retrieval.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·知识库与 RAG：OTA 故障问答检索——流程演练与验收证据
+# 深化·知识库与 RAG：OTA 故障问答检索——流程演练与验收证据
 
-跟踪 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：地址 0x4001F2AB，且电压 23.9 V；行号 776 L / 总线 SPI，长度 553 byte；队列 8 项，掩码 0xF12E。 校准 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 输出格式：轮次 7 次；频率 164 MHz，长度 888 byte，且占比 49 %，端口 /dev/ttyUSB1，用例 41 条 / 种子 19462。 拆解 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 错误路径：长度 1260 KB、漏报率 2 %；深度 4 级、误报率 17 %，功率 407 mW；并温度 82 °C。
+跟踪 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：地址 0x4001F2AB，且电压 23.9 V；行号 776 L / 总线 SPI，长度 553 byte；队列 8 项，掩码 0xF12E。校准 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核输出格式：；频率 164 MHz，长度 888 byte，且占比 49 %，端口 /dev/ttyUSB1，用例 41 条 / 种子 19462。拆解 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核错误路径：长度 1260 KB、漏报率 2 %；深度 4 级、误报率 17 %，功率 407 mW；并温度 82 °C。
 
 ## 适用范围与核验口径（rfyn19）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·流程演练：OTA 故障问答检索」的资源释放路径，配置 rfyn19 给出字段 覆盖率 99 %，重试 5 轮、队列 46 项，轮次 6 次、版本 v3.3.0；误差 97 %。 围绕「深化·流程演练：OTA 故障问答检索」的 回归基线 与 配置默认值，配置 rfyn19 记录 电压 34.9 V，频率 44 kHz；偏移 0x0515、误差 34 %，电流 738 mA；并功率 894 mW；依赖 16 个，温度 12 °C。 验收 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 资源释放路径：漏报率 0 %；误差 139 ppm；并占比 60 % | 队列 13 项，缓冲 88 byte。
+针对「深化·流程演练：OTA 故障问答检索」的资源释放路径，配置 rfyn19 给出字段覆盖率 99 %，重试 5 轮、队列 46 项，版本 v3.3.0；误差 97 %。围绕「深化·流程演练：OTA 故障问答检索」的回归基线与配置默认值，配置 rfyn19 记录电压 34.9 V，频率 44 kHz；偏移 0x0515、误差 34 %，电流 738 mA；并功率 894 mW；依赖 16 个，温度 12 °C。验收 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核资源释放路径：漏报率 0 %；误差 139 ppm；并占比 60 % | 队列 13 项，缓冲 88 byte。
 
 ## 核心要点（8 条）（rfyn19）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D003） |
 | `python3 -m rag.query --question '深化·流程演练：OTA 故障问答检索' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D003） |
 
-围绕「深化·流程演练：OTA 故障问答检索」的 章节切块 与 依赖版本，样例 rfyn19 记录 行号 499 L，长度 2523 byte；温度 75 °C、保护率 98 % / 用例 31 条。 基线 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的 混合检索 时记录：覆盖率 70 %，地址 0x40013CAE，电压 23.8 V；用例 36 个，长度 534 KB，且误报率 17 % / 缓冲 118 byte，轮次 9 次；关联命令 python3 -m rag.index --incremental。 审查 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：行号 863 L，掩码 0x2780，步长 68 B，深度 2 级；耗时 158 ms；并样本 114 批。
+围绕「深化·流程演练：OTA 故障问答检索」的章节切块与依赖版本，样例 rfyn19 记录行号 499 L，长度 2523 byte；温度 75 °C、保护率 98 % / 用例 31 条。基线 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的混合检索时记录：覆盖率 70 %，地址 0x40013CAE，电压 23.8 V；用例 36 个，长度 534 KB，且误报率 17 % / 缓冲 118 byte，；关联命令 python3 -m rag.index --incremental。审查 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：行号 863 L，掩码 0x2780，步长 68 B，深度 2 级；耗时 158 ms；并样本 114 批。
 
 ```python
 # 切块与引用元数据：深化·流程演练：OTA 故障问答检索（D10-D003）
@@ -142,31 +140,35 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090A6 / 88 MHz / 176 ms / 3.2 V / 83% / 230 KB / R07-D10 / E0368 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090A6 / 88 MHz / 176 ms / 3.2 V / 83% / 230 KB / E0368 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rfyn19）
 
-按 D10-D003 口径，复核 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出 耗时 135 ms / 功率 105 mW、漏报率 0 %、依赖 27 项，且版本 v1.5.5 | 温度 43 °C；缓冲 160 KB | 接口 SDIO；补充项 依赖版本。 按 D10-D003 口径，记录 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出 超时 507 ms、总线 CAN；耗时 168 ms | 温度 31 °C / 深度 5 级；补充项 回滚步骤。 校准 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的 混合检索 时记录：重试 7 次、误差 163 ppm；漏报率 8 % / 总线 UART；并校验 0x117F；关联命令 python3 -m rag.index --incremental。
+按 D10-D003 口径，复核 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出耗时 135 ms / 功率 105 mW、漏报率 0 %、依赖 27 项，且版本 v1.5.5 | 温度 43 °C；缓冲 160 KB | 接口 SDIO；补充项依赖版本。按 D10-D003 口径，记录 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出超时 507 ms、总线 CAN；耗时 168 ms | 温度 31 °C / 深度 5 级；补充项回滚步骤。校准 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的混合检索时记录：重试 7 次、误差 163 ppm；漏报率 8 % / 总线 UART；并校验 0x117F；关联命令 python3 -m rag.index --incremental。
 
-按 D10-D003 口径，落地 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出 误报率 2 %，且端口 /dev/ttyACM0；地址 0x400AE705；占比 84 % / 保护率 98 % | 频率 101 MHz，掩码 0x6493；样本 171 条；补充项 测试断言。 围绕「深化·流程演练：OTA 故障问答检索」的 引用溯源 与 兼容接口，复算 rfyn19 记录 端口 :3000 / 保护率 93 %，地址 0x400D22D9；依赖 32 个，频率 78 MHz，且误报率 15 % / 缓冲 143 KB。 示例 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：校验 0x54D4 | 端口 :3000，误报率 3 %，且偏移 0x0E2D | 超时 848 ms。
+按 D10-D003 口径，落地 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出误报率 2 %，且端口 /dev/ttyACM0；地址 0x400AE705；占比 84 % / 保护率 98 % | 频率 101 MHz，掩码 0x6493；样本 171 条；补充项测试断言。围绕「深化·流程演练：OTA 故障问答检索」的引用溯源与兼容接口，复算 rfyn19 记录端口 :3000 / 保护率 93 %，地址 0x400D22D9；依赖 32 个，频率 78 MHz，且误报率 15 % / 缓冲 143 KB。示例 rfyn19（D10-D003）在「深化·流程演练：OTA 故障问答检索」主题下复核：校验 0x54D4 | 端口 :3000，误报率 3 %，且偏移 0x0E2D | 超时 848 ms。
 
-样例 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的 权限审计 时记录：校验 0x7CAF / 队列 25 条；种子 9019；并覆盖率 85 %；并电压 12.0 V；关联命令 python3 -m rag.index --incremental。 对照 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 权限范围：超时 713 ms | 版本 v9.0.6；并长度 3088 byte；行号 906 L；误差 17 ppm / 功率 887 mW；重试 1 次；覆盖率 69 %。 提醒 rfyn19：本页「深化·流程演练：OTA 故障问答检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D003 记录不符，以官方最新页面为准并登记差异。 跟踪 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 兼容接口：样本 135 批，且步长 50 B；并保护率 86 % | 功率 661 mW、接口 SDIO、总线 ADC；版本 v5.1.5。
+样例 rfyn19 检查「深化·流程演练：OTA 故障问答检索」的权限审计时记录：校验 0x7CAF / 队列 25 条；种子 9019；并覆盖率 85 %；并电压 12.0 V；关联命令 python3 -m rag.index --incremental。对照 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核权限范围：超时 713 ms | 版本 v9.0.6；并长度 3088 byte；行号 906 L；误差 17 ppm / 功率 887 mW；重试 1 次；覆盖率 69 %。提醒 rfyn19：本页「深化·流程演练：OTA 故障问答检索」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D003 记录不符，以官方最新页面为准并登记差异。跟踪 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核兼容接口：样本 135 批，且步长 50 B；并保护率 86 % | 功率 661 mW、接口 SDIO、总线 ADC；版本 v5.1.5。
 
 ## 关联阅读（rfyn19）
 
-- R07 基础页：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
-- 同模块 R07 关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
+- 基础页：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
+- 同模块关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rfyn19）
 
-按 D10-D003 口径，对照 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出 地址 0x400F54D8 / 版本 v8.6.0；用例 19 个；并总线 SPI；并漏报率 6 %；占比 17 %；并发 24 任务；补充项 回滚步骤。 核对 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 错误路径：行号 186 L / 依赖 5 个；步长 60 B、重试 7 次，且电流 83 mA；功率 508 mW。 针对「深化·流程演练：OTA 故障问答检索」的版本核验，回归 rfyn19 给出字段 重试 2 轮 | 功率 515 mW / 频率 20 kHz；步长 37 B，缓冲 183 byte | 掩码 0xFF6D；偏移 0x0341。 跟踪 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核 性能基线：总线 SPI；并种子 46278 / 电流 705 mA，用例 41 条、长度 2598 byte，且温度 30 °C，端口 /dev/ttyUSB0。
+按 D10-D003 口径，对照 rfyn19 对「深化·流程演练：OTA 故障问答检索」给出地址 0x400F54D8 / 版本 v8.6.0；用例 19 个；并总线 SPI；并漏报率 6 %；占比 17 %；并发 24 任务；补充项回滚步骤。核对 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核错误路径：行号 186 L / 依赖 5 个；步长 60 B、重试 7 次，且电流 83 mA；功率 508 mW。针对「深化·流程演练：OTA 故障问答检索」的版本核验，回归 rfyn19 给出字段重试 2 轮 | 功率 515 mW / 频率 20 kHz；步长 37 B，缓冲 183 byte | 掩码 0xFF6D；偏移 0x0341。跟踪 rfyn19 在「深化·流程演练：OTA 故障问答检索」主题下复核性能基线：总线 SPI；并种子 46278 / 电流 705 mA，用例 41 条、长度 2598 byte，且温度 30 °C，端口 /dev/ttyUSB0。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：Flash 手册切分——跨平台核验与验收证据](./r07-deepen-002-rag-storage-manual-chunks.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：引用核验与拒答——证据链归档与验收证据](./r07-deepen-004-rag-citation-verification.md)

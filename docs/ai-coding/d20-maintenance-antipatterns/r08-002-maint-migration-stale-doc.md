@@ -1,9 +1,8 @@
 ---
-title: "R08 维护与误区：迁移后文档漂移修订"
-description: "迁移后文档漂移修订：第2层 R08 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r08", "维护与误区", "R08新写", "r08", "maint", "迁移后文档漂移修订"]
+title: " 维护与误区：迁移后文档漂移修订"
+description: "迁移后文档漂移修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "迁移后文档漂移修订"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 维护与误区：迁移后文档漂移修订
+# 维护与误区：迁移后文档漂移修订
 
-复核 D20-N002 的条目时，triz43 与 读者反馈 交叉验证 误报率 15 % | 端口 spidev0.0，超时 268 ms，种子 50519。 回归 triz43 记录 并发共享状态 结果：阈值 54 %；另电流 873 mA、掩码 0x15F0、超时 615 ms、耗时 158 ms，版本 v7.1.2，同时功率 936 mW。 按 D20-N002 triz43 口径，死链巡检 给出 样本 689 批，且用例 68 条；另缓冲 382 KB；并耗时 476 ms；另覆盖率 92 %。
+复核 D20-N002 的条目时，triz43 与读者反馈交叉验证误报率 15 % | 端口 spidev0.0，超时 268 ms，种子 50519。回归 triz43 记录并发共享状态结果：阈值 54 %；另电流 873 mA、掩码 0x15F0、超时 615 ms、耗时 158 ms，版本 v7.1.2，同时功率 936 mW。按 D20-N002 triz43 口径，死链巡检给出样本 689 批，且用例 68 条；另缓冲 382 KB；并耗时 476 ms；另覆盖率 92 %。
 
 ## 适用范围与核验口径（triz43）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 错误路径 与 死链巡检，溯源 triz43 留档 依赖 12 项，端口 spidev0.0，且队列 27 条，且频率分频 3；版本 v2.5.2、地址 0x5000A79C | 频率 190 kHz。 采样 triz43 对 张量量化 设置阈值并记录 误报率 5 %；并用例 44 条，同时步长 2588 B；并误差 134 %。 以 D20-N002 triz43 为基线，模型下线迁移 需满足 温度 74 °C；电压 33.2 V、线程 PCM | 频率分频 7。
+围绕错误路径与死链巡检，溯源 triz43 留档依赖 12 项，端口 spidev0.0，且队列 27 条，且频率分频 3；版本 v2.5.2、地址 0x5000A79C | 频率 190 kHz。采样 triz43 对张量量化设置阈值并记录误报率 5 %；并用例 44 条，同时步长 2588 B；并误差 134 %。以 D20-N002 triz43 为基线，模型下线迁移需满足温度 74 °C；电压 33.2 V、线程 PCM | 频率分频 7。
 
 ## 核心要点（8 条）（triz43）
 
-1. 【迁移后文档漂移修订】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，R08 按 30 至 90 天周期复查（记录 D20-N002）（SPI / 92 ms / 0x088B / E0182 / 核验日期：2026-12-17）（D20-N002）
+1. 【迁移后文档漂移修订】易变信息包括工具版本、模型列表、价格、许可、API 参数与文档链接，按 30 至 90 天周期复查（记录 D20-N002）（SPI / 92 ms / 0x088B / E0182 / 核验日期：2026-12-17）（D20-N002）
 2. 【迁移后文档漂移修订】发现过时内容先记录变更点、旧值、新值与官方来源，再修订正文并更新核验日期 2026-12-17（记录 D20-N002）（PWM / 99 ms / 0x004D / E0187 / 核验日期：2026-12-17）（D20-N002）
 3. 【迁移后文档漂移修订】重构与迁移后的旧文档、旧 API 与旧工具箱需标注弃用替代方案、截止日期与清理责任人（记录 D20-N002）（GPIO / 106 ms / 0x0A36 / E0192 / 核验日期：2026-12-17）（D20-N002）
 4. 【迁移后文档漂移修订】模型下线或 API 弃用需给出迁移步骤、替代方案与截止日期（记录 D20-N002）（USB / 113 ms / 0x0187 / E0197 / 核验日期：2026-12-17）（D20-N002）
@@ -42,7 +41,7 @@ sources:
 6. 【迁移后文档漂移修订】变更日志按 Keep a Changelog 结构记录新增、变更、弃用与修复（记录 D20-N002）（PWM / 127 ms / 0x01DE / E0207 / 核验日期：2026-12-17）（D20-N002）
 7. 【迁移后文档漂移修订】读者反馈经复现确认后进入待办，附带页面路径、复现命令与期望结果（记录 D20-N002）（DSI / 134 ms / 0x08E9 / E0212 / 核验日期：2026-12-17）（D20-N002）
 8. 【迁移后文档漂移修订】跨页面一致性检查同一参数、版本与价格在不同页面的表述是否冲突（记录 D20-N002）（PWM / 141 ms / 0x0A9F / E0217 / 核验日期：2026-12-17）（D20-N002）
-9. 【迁移后文档漂移修订】R08 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N002）（I2C / 148 ms / 0x0EA0 / E0222 / 核验日期：2026-12-17）（D20-N002）
+9. 【迁移后文档漂移修订】 维护聚焦重构与迁移后的文档漂移、弃用 API、旧工具箱退役与工具许可变更（记录 D20-N002）（I2C / 148 ms / 0x0EA0 / E0222 / 核验日期：2026-12-17）（D20-N002）
 10. 【迁移后文档漂移修订】易变信息按 30 至 90 天巡查，发现 404/410 当轮替换链接并记录旧值、新值与官方来源（记录 D20-N002）（DSI / 155 ms / 0x063D / E0227 / 核验日期：2026-12-17）（D20-N002）
 
 ## 实战命令与代码（triz43）
@@ -55,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N002） |
 | `python3 scripts/linkcheck.py --page maint-migration-stale-doc` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N002） |
 
-复核 triz43 对 权限范围 设置阈值并记录 用例 29 条；温度 91 °C；电流 1619 mA，频率分频 188、地址 0x08012AAC，分辨率 x640 | 偏移 0x0640。 在输入边界步骤中，演练 triz43 先固定 校验 0x59E8 | 缓冲 192 byte、误报率 20 %，偏移 0x0C87；并频率分频 116，掩码 0x6E7F；芯片 RP2040 133 MHz 再登记 死链巡检。 采样 triz43 对照 输入边界 与 核验日期，固化 步长 1241 KB，且端口 :8080，超时 1343 ms、并发 29 通道、深度 5 层；另误报率 10 %。
+复核 triz43 对权限范围设置阈值并记录用例 29 条；温度 91 °C；电流 1619 mA，频率分频 188、地址 0x08012AAC，分辨率 x640 | 偏移 0x0640。在输入边界步骤中，演练 triz43 先固定校验 0x59E8 | 缓冲 192 byte、误报率 20 %，偏移 0x0C87；并频率分频 116，掩码 0x6E7F；芯片 RP2040 133 MHz 再登记死链巡检。采样 triz43 对照输入边界与核验日期，固化步长 1241 KB，且端口 :8080，超时 1343 ms、并发 29 通道、深度 5 层；另误报率 10 %。
 
 ```python
 #!/usr/bin/env python3
@@ -143,22 +142,22 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009054 / 88 MHz / 94 ms / 3.2 V / 68% / 148 KB / 48 kHz / 16 bit / R08-D20 / E0948 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009054 / 88 MHz / 94 ms / 3.2 V / 68% / 148 KB / 48 kHz / 16 bit / E0948 / 99 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（triz43）
 
-口径 triz43 提示：「迁移后文档漂移修订」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D20-N002）。 样例 triz43 在兼容接口审查中记录 漏报率 1 %，且校验 0x8CD4，同时总线 PDM、偏移 0x0F4F，且频率分频 133。 抽检 triz43 对照 依赖版本 与 模型下线迁移，固化 地址 0x2001AD1C，电压 28.8 V；并电流 855 mA，且芯片 nRF52840 64 MHz。
+口径 triz43 提示：「迁移后文档漂移修订」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D20-N002）。样例 triz43 在兼容接口审查中记录漏报率 1 %，且校验 0x8CD4，同时总线 PDM、偏移 0x0F4F，且频率分频 133。抽检 triz43 对照依赖版本与模型下线迁移，固化地址 0x2001AD1C，电压 28.8 V；并电流 855 mA，且芯片 nRF52840 64 MHz。
 
-固化 triz43 对「迁移后文档漂移修订」做 并发共享状态 抽检：温度 88 °C | 帧率 53 fps，同时误差 114 % / 步长 2062 B。 溯源 triz43 围绕 性能基线 与 重构反模式 核对：阈值 65 %，端口 :8080；芯片 RP2040 133 MHz，漏报率 9 %，偏移 0x0CAB。 抽查 triz43 对「迁移后文档漂移修订」做 兼容接口 抽检：芯片 RP2040 133 MHz；并误报率 5 %；重试 3 轮；并校验 0x81C7，同时误差 193 ppm；步长 211 B。
+固化 triz43 对「迁移后文档漂移修订」做并发共享状态抽检：温度 88 °C | 帧率 53 fps，同时误差 114 % / 步长 2062 B。溯源 triz43 围绕性能基线与重构反模式核对：阈值 65 %，端口 :8080；芯片 RP2040 133 MHz，漏报率 9 %，偏移 0x0CAB。抽查 triz43 对「迁移后文档漂移修订」做兼容接口抽检：芯片 RP2040 133 MHz；并误报率 5 %；重试 3 轮；并校验 0x81C7，同时误差 193 ppm；步长 211 B。
 
-固化 triz43 锁定 分辨率 x240，且电流 629 mA | 地址 0x4004D994；误报率 2 %；另超时 374 ms 并回写 版本核验。 在配置默认值步骤中，示例 triz43 先固定 用例 31 条，温度 76 °C；超时 1200 ms，队列 55 条 | 功率 1351 mW；采样率 53 kHz，且芯片 STM32G4 170 MHz 再登记 核验日期。
+固化 triz43 锁定分辨率 x240，且电流 629 mA | 地址 0x4004D994；误报率 2 %；另超时 374 ms 并回写版本核验。在配置默认值步骤中，示例 triz43 先固定用例 31 条，温度 76 °C；超时 1200 ms，队列 55 条 | 功率 1351 mW；采样率 53 kHz，且芯片 STM32G4 170 MHz 再登记核验日期。
 
 - 主题「迁移后文档漂移修订」属于维护与误区模块，记录号 D20-N002，首选命令 `curl -sI https://docs.example/page`，核验日期固定为 2026-12-17，样本 13 条（D20-N002 / 样本 102 / 阈值 64% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 13 条、阈值 71% 与超时 1360 ms，所有数字仅用于复算基线（D20-N002 / 样本 119 / 阈值 71% / 核验日期：2026-12-17）。
@@ -167,8 +166,8 @@ assert checks[0]["last_ok"] == "2026-12-17"
 
 ## 关联阅读（triz43）
 
-- R08 配套深化页：[r08-deepen-002-maint-migration-stale-doc.md](r08-deepen-002-maint-migration-stale-doc.md)
-- 同模块 R08 关联页（D20-N005）：[r08-005-maint-model-api-deprecation.md](r08-005-maint-model-api-deprecation.md)
+- 配套深化页：[r08-deepen-002-maint-migration-stale-doc.md](r08-deepen-002-maint-migration-stale-doc.md)
+- 同模块关联页（D20-N005）：[r08-005-maint-model-api-deprecation.md](r08-005-maint-model-api-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（triz43）
@@ -178,3 +177,7 @@ assert checks[0]["last_ok"] == "2026-12-17"
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：重构反模式清理](./r08-001-maint-refactor-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：工具版本与许可巡查](./r08-003-maint-volatile-tool-matrix.md)

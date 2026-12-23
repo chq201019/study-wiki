@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界（ESP32-S3-DevKitC-1 · R02-002）"
-description: "ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界（ESP32-S3-DevKitC-1）"
+description: "ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s3"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitC-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界（ESP32-S3-DevKitC-1 · R02-002）
+# ESP32-S3 外设/寄存器速查表：LEDC 淡入淡出与故障保护边界（ESP32-S3-DevKitC-1）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **低功耗控制寄存器 · LEDC 淡入淡出与故障保护边界**：ULP-RISC-V 协处理器可在低功耗域运行；相关寄存器 LP_AON 相关寄存器（按 TRM）、RTC_CNTL_STATE0_REG；进入前后按顺序设定唤醒源、清 pending、关闭未用时钟，并校验唤醒后的时钟恢复。
 6. **时钟使能、复位与访问前提（LEDC 淡入淡出与故障保护边界）**：调试时优先核实 GPIO_PINn_REG（INT_ENA/WAKEUP） 的外设时钟/复位是否已使能；esptool.py --chip esp32s3 chip_id 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **LEDC 淡入淡出与故障保护边界｜寄存器设置顺序（焦点 GPIO_PINn_REG（INT_ENA/WAKEUP））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 GPIO_PINn_REG（INT_ENA/WAKEUP） 与 RTC_GPIO_OUT/ENABLE/STATUS 核实写入生效。
-8. **LEDC 淡入淡出与故障保护边界 / 中断优先级与并发**：TWDT 任务看门狗 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
+8. **LEDC 淡入淡出与故障保护边界 / 中断优先级与并发**：TWDT 任务看门狗等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · LEDC 淡入淡出与故障保护边界**：禁止把其他系列寄存器/位域套用到 ESP32-S3；E (xxx) rmt: rmt_new_tx_channel: no free channels 是「LEDC 淡入淡出与故障保护边界」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（LEDC 淡入淡出与故障保护边界）**：使用 esptool.py --chip esp32s3 read_mac、openocd -f board/esp32s3-builtin.cfg 或调试器读回 GPIO_PINn_REG（INT_ENA/WAKEUP） 与外设状态寄存器；结合 GPIO4/GPIO5/GPIO6/GPIO7（通用 GPIO，避让 strapping） 的实测波形/电平判断是设定故障还是电气故障。
-11. **LEDC 淡入淡出与故障保护边界｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT_W1TC_REG 等目标寄存器逐项复验。
+11. **LEDC 淡入淡出与故障保护边界｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT_W1TC_REG 等目标寄存器逐项复验。
 12. **LEDC 淡入淡出与故障保护边界 / 来源与边界说明**：核验日期 2026-12-16；依据 Espressif ESP32-S3 Errata List（2026-12 核验） 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -57,15 +55,15 @@ sources:
 | --- | --- | --- | --- |
 | GPIO_OUT_W1TC_REG | GPIO 模式/数据（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | GPIO_IN_REG | 中断/复用设置（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前校验时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| GPIO_PINn_REG（INT_ENA/WAKEUP） | 定时器/PWM（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前核实时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| GPIO_PINn_REG（INT_ENA/WAKEUP） | 定时器/PWM（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前核实时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 低功耗/唤醒（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前核实时钟已使能；RTC WDT 标志需按手册清除 |
-| TIMG_T0ALARMHI_REG | 外设时钟/状态（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前查明时钟已使能；LP_GPIO 唤醒中断 标志需按手册清除 |
+| TIMG_T0ALARMHI_REG | 外设时钟/状态（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前查明时钟已使能；LP_GPIO 唤醒中断标志需按手册清除 |
 | LP_AON 相关寄存器（按 TRM） | 看门狗/复位（LEDC 淡入淡出与故障保护边界） | GPIO_PINn_REG（INT_ENA/WAKEUP） | 写前校验时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3-DevKitC-1 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3-DevKitC-1 · 
 // 主题: LEDC 淡入淡出与故障保护边界 | 焦点: GPIO_PINn_REG（INT_ENA/WAKEUP）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -88,7 +86,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 ESP32-S3-DevKitC-1 的「LEDC 淡入淡出与故障保护边界」比对清单比对 GPIO_PINn_REG（INT_ENA/WAKEUP） 与 RTC_GPIO_OUT/ENABLE/STATUS，以免把其他系列或旧版本的设定套用到本页对象。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 ESP32-S3-DevKitC-1 的「LEDC 淡入淡出与故障保护边界」比对清单比对 GPIO_PINn_REG（INT_ENA/WAKEUP） 与 RTC_GPIO_OUT/ENABLE/STATUS，以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,21 +100,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「LEDC 淡入淡出与故障保护边界」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-S3-DevKitC-1）：围绕「LEDC 淡入淡出与故障保护边界」在 GPIO_PINn_REG（INT_ENA/WAKEUP） 上搭建最小复验，记录 `esptool.py --chip esp32s3 chip_id` 的输出，并比对 `GPIO_OUT_W1TS_REG` 的读回值。
-- 任务 B：以 RTC_GPIO_OUT/ENABLE/STATUS 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 RTC_GPIO_OUT/ENABLE/STATUS 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_ANYEDGE` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: Output is not enabled」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32s3-builtin.cfg` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
+#  复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
 # 主题: LEDC 淡入淡出与故障保护边界 | 焦点: GPIO_PINn_REG（INT_ENA/WAKEUP）
 idf.py flash
 idf.py --version
 idf.py set-target esp32s3
 idf.py build
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -135,4 +133,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-esp32-s3-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-periph-003.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：LEDC 通道与占空比寄存器（ESP32-S3-WROOM](./r02-esp32-s3-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 外设/寄存器速查表：低功耗模式与唤醒寄存器（ESP32-S3-DevKitM](./r02-esp32-s3-periph-003.md)

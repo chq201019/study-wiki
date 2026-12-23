@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚（ESP32-S3 ↔ STC8 · R02-009）"
-description: "ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚；适用 ESP32-S3 ↔ STC8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚（ESP32-S3 ↔ STC8）"
+description: "ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚；适用 ESP32-S3 ↔ STC8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-api"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-api"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STC8 / ESP32-S3 ↔ STC8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "STC-ISP v6.9x 下载与 USB 下载说明"
 ---
 
-# 跨平台 API 对照｜ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚（ESP32-S3 ↔ STC8 · R02-009）
+# 跨平台 API 对照｜ESP32-S3 ↔ STC8 引脚映射速查表：板载 LED 与按键引脚（ESP32-S3 ↔ STC8）
 
-> **适用型号/版本**：ESP32-S3 ↔ STC8（代表：ESP32-S3 ↔ STC8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ESP32-S3 ↔ STC8（代表：ESP32-S3 ↔ STC8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · 板载 LED 与按键引脚**：SPI TFT（SCK=12/MOSI=11/CS=10/DC=9）、超声波 HC-SR04（TRIG=5，ECHO=6 分压）、USB-HID 按键（GPIO19/20 保留 USB） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；STC8：1.9–5.5 V（按 STC8 子型号；典型 3.3/5 V） 设计电平与限流。
 9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；STC8：Idle（CPU 停、外设运行）；Power-down（掉电模式，外设时钟可关闭，支持外部中断/定时器/看门狗/LVD 唤醒）；STC8H 支持更多低功耗外设与 USB 唤醒（按型号）；可关闭未用外设时钟降低功耗；低功耗唤醒引脚需来自 STC8H 低功耗/唤醒设定（按手册） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（ESP32 ↔ STM32、STM32 ↔ RP2040）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **板载 LED 与按键引脚 / 迁移与原理图复用排查**：本表为跨平台对照，涉及 ESP32-S3 与 STC8 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用排查**：本表为跨平台对照，涉及 ESP32-S3 与 STC8 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；基于 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ STC8 · R02-009
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3 ↔ STC8 · 
 // 主题: 板载 LED 与按键引脚 | 焦点: P3.2/INT0
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -86,7 +84,7 @@ void r02_timer_init(void) {
 ### STC8 侧片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) UART · STC8 · ESP32-S3 ↔ STC8 · R02-009
+/* SDCC 4.4.0 (mcs51) UART · STC8 · ESP32-S3 ↔ STC8 · 
  * 主题: 板载 LED 与按键引脚 | 焦点: P3.2/INT0 */
 #include <8051.h>
 void uart_isr(void) __interrupt(4) { if (RI) { RI = 0; } if (TI) { TI = 0; } }
@@ -98,7 +96,7 @@ void r02_uart_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S3 ↔ STC8（ESP32-S3 ↔ STC8）的「板载 LED 与按键引脚」时，把 P3.2/INT0 作为入口、P3.4/T0 作为交叉排查项，按对照表与代码片段做最小复验。 本表为跨平台对照，涉及 ESP32-S3 与 STC8 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S3 ↔ STC8（ESP32-S3 ↔ STC8）的「板载 LED 与按键引脚」时，把 P3.2/INT0 作为入口、P3.4/T0 作为交叉排查项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 ESP32-S3 与 STC8 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,21 +110,21 @@ void r02_uart_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 STC8 两侧；迁移前先查验本篇「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ STC8）：围绕「板载 LED 与按键引脚」在 P3.2/INT0 上搭建最小测试，记录 `makebin -p firmware.ihx firmware.bin` 的输出，并查验 `AVR DDRx/PORTx/PINx` 的读回值。
-- 任务 B：以 P3.4/T0 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `INT1（0013H）` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 P3.4/T0 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `INT1（0013H）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ADC 读数异常（未设置模拟输入或参考源）」边界场景，按本篇定位步骤排查并用 `sdcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ STC8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STC8｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ESP32-S3 ↔ STC8 | ESP32-S3 ↔ STC8
+#  复核命令单 | ESP32-S3 ↔ STC8 | ESP32-S3 ↔ STC8
 # 主题: 板载 LED 与按键引脚 | 焦点: P3.2/INT0
 idf.py set-target esp32s3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32s3 chip_id
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -145,4 +143,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-api-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-api-pinout-001.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UA](./r02-cross-api-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁到](./r02-cross-api-porting-001.md)

@@ -1,9 +1,8 @@
 ---
 title: "测试数据、夹具与测试替身：网络 Stub 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：网络 Stub：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "stub"]
+description: "测试数据、夹具与测试替身：网络 Stub：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "stub"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -20,7 +19,7 @@ sources:
 
 # 测试数据、夹具与测试替身：网络 Stub 的工厂、假时钟、Fake HAL、快照与 teardown
 
-样例 eiic76：样本 47 份；温度 59 °C；电压 2.1 V；电流 540 mA。 口径 eiic76：样本 93 条，掩码 0x4CBC，总线 SPI，超时 129 ms，频率 108 kHz；主题 测试数据、夹具与测试替身：网络 Stub。 记录 eiic76：接口 CAN，总线 SPI，电流 733 mA，校验 0x9525。
+样例 eiic76：样本 47 份；温度 59 °C；电压 2.1 V；电流 540 mA。口径 eiic76：样本 93 条，掩码 0x4CBC，总线 SPI，超时 129 ms，频率 108 kHz；主题测试数据、夹具与测试替身：网络 Stub。记录 eiic76：接口 CAN，总线 SPI，电流 733 mA，校验 0x9525。
 
 ## 适用范围与核验口径（fpfskm）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 eiic76：温度 55 °C，偏移 0xC3E0，时钟 114 MHz，掩码 0x4B56，阈值 75 %。 基线 eiic76：阈值 83 %，功率 838 mW，掩码 0xF323，样本 34 条。 跟踪 eiic76：超时 197 ms；校验 0x949E；重试 4 次；电流 473 mA。
+验收 eiic76：温度 55 °C，偏移 0xC3E0，时钟 114 MHz，掩码 0x4B56，阈值 75 %。基线 eiic76：阈值 83 %，功率 838 mW，掩码 0xF323，样本 34 条。跟踪 eiic76：超时 197 ms；校验 0x949E；重试 4 次；电流 473 mA。
 
 ## 核心要点（8 条）（fpfskm）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k stub_network` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-095） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-095） |
 
-验收 eiic76：超时 227 ms、样本 64 组、电流 537 mA、校验 0x9525、频率 632 kHz。 对照 eiic76：电流 359 mA；样本 119 组；掩码 0xF323；偏移 0xE500；步长 34 KB；超时 574 ms。 基线 eiic76：总线 I2C；校验 0x949E；频率 425 kHz；接口 PWM。
+验收 eiic76：超时 227 ms、样本 64 组、电流 537 mA、校验 0x9525、频率 632 kHz。对照 eiic76：电流 359 mA；样本 119 组；掩码 0xF323；偏移 0xE500；步长 34 KB；超时 574 ms。基线 eiic76：总线 I2C；校验 0x949E；频率 425 kHz；接口 PWM。
 
 ```python
 # 网络 Stub 夹具与替身（D06-new-095）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k stub_network --junitxml=reports/data-stub-network.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 78% / 108 KB / R06-D06 / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 78% / 108 KB / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fpfskm）
 
-示例 eiic76：电压 3.1 V、电流 727 mA、校验 0x3C5E、步长 56 B。 对照 eiic76：功率 278 mW、掩码 0x4CBC、步长 36 B、电流 372 mA、偏移 0x50E3、超时 552 ms。 配置 eiic76：总线 SPI、频率 392 kHz、功率 89 mW、阈值 69 %；命令 pytest -q --snapshot-update。
+示例 eiic76：电压 3.1 V、电流 727 mA、校验 0x3C5E、步长 56 B。对照 eiic76：功率 278 mW、掩码 0x4CBC、步长 36 B、电流 372 mA、偏移 0x50E3、超时 552 ms。配置 eiic76：总线 SPI、频率 392 kHz、功率 89 mW、阈值 69 %；命令 pytest -q --snapshot-update。
 
-配置 eiic76：掩码 0x4066；电压 2.9 V；超时 581 ms；步长 41 B。 归档 eiic76：掩码 0x4066；频率 585 kHz；时钟 185 MHz；超时 550 ms；总线 CAN；温度 71 °C。 样例 eiic76：阈值 68 %，样本 117 组，温度 31 °C，重试 7 轮。
+配置 eiic76：掩码 0x4066；电压 2.9 V；超时 581 ms；步长 41 B。归档 eiic76：掩码 0x4066；频率 585 kHz；时钟 185 MHz；超时 550 ms；总线 CAN；温度 71 °C。样例 eiic76：阈值 68 %，样本 117 组，温度 31 °C，重试 7 轮。
 
-记录 eiic76：样本 51 条；电压 2.5 V；时钟 164 MHz；偏移 0xE500。 口径 eiic76：样本 83 份，步长 28 KB，电压 2.6 V，电流 348 mA，阈值 63 %。 配置 eiic76：阈值 58 %；电流 799 mA；频率 261 kHz；校验 0x9525；步长 30 B。 记录 eiic76：重试 3 轮；温度 65 °C；超时 513 ms；接口 UART。 核对 eiic76：阈值 94 %；频率 456 kHz；接口 DMA；功率 602 mW；总线 PWM；电压 2.1 V。
+记录 eiic76：样本 51 条；电压 2.5 V；时钟 164 MHz；偏移 0xE500。口径 eiic76：样本 83 份，步长 28 KB，电压 2.6 V，电流 348 mA，阈值 63 %。配置 eiic76：阈值 58 %；电流 799 mA；频率 261 kHz；校验 0x9525；步长 30 B。记录 eiic76：重试 3 轮；温度 65 °C；超时 513 ms；接口 UART。核对 eiic76：阈值 94 %；频率 456 kHz；接口 DMA；功率 602 mW；总线 PWM；电压 2.1 V。
 
 ## 关联阅读（fpfskm）
 
-- R06 配套深化页：[r06-deepen-095-d06-data-stub-network.md](r06-deepen-095-d06-data-stub-network.md)
-- 同模块 R06 关联页（D06-new-002）：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
+- 配套深化页：[r06-deepen-095-d06-data-stub-network.md](r06-deepen-095-d06-data-stub-network.md)
+- 同模块关联页（D06-new-002）：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 lvg79：样本 52 条，阈值 85%，超时 423 ms，校验 0x02CC，I2C 总线 30 MHz，主题 测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。 记录 lvg79：样本 95 条，阈值 82%，超时 260 ms，校验 0x0EB5，DMA 总线 38 MHz，主题 测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。 记录 lvg79：样本 94 条，阈值 70%，超时 47 ms，校验 0x01A3，GPIO 总线 65 MHz，主题 测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。 记录 lvg79：样本 42 条，阈值 81%，超时 468 ms，校验 0x0A10，SPI 总线 139 MHz，主题 测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。 记录 lvg79：样本 33 条，阈值 74%，超时 399 ms，校验 0x0107，CAN 总线 31 MHz，主题 测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。
+记录 lvg79：样本 52 条，阈值 85%，超时 423 ms，校验 0x02CC，I2C 总线 30 MHz，主题测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。记录 lvg79：样本 95 条，阈值 82%，超时 260 ms，校验 0x0EB5，DMA 总线 38 MHz，主题测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。记录 lvg79：样本 94 条，阈值 70%，超时 47 ms，校验 0x01A3，GPIO 总线 65 MHz，主题测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。记录 lvg79：样本 42 条，阈值 81%，超时 468 ms，校验 0x0A10，SPI 总线 139 MHz，主题测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。记录 lvg79：样本 33 条，阈值 74%，超时 399 ms，校验 0x0107，CAN 总线 31 MHz，主题测试数据、夹具与测试替身：网络 Stub，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fpfskm）
 
-对照 eiic76：功率 286 mW，阈值 81 %，样本 23 条，接口 GPIO，频率 134 kHz，温度 30 °C。 配置 eiic76：总线 DMA，重试 1 轮，频率 675 kHz，偏移 0xE500，时钟 216 MHz。 示例 eiic76：阈值 95 %；偏移 0xC3E0；步长 57 B；重试 6 次。 样例 eiic76：时钟 236 MHz，掩码 0x4CBC，超时 319 ms，重试 5 次。 提醒 eiic76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：网络 Stub」记录不符以官方最新页面为准。 核对 eiic76：记录 D06-new-095 的主题为「测试数据、夹具与测试替身：网络 Stub」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
+对照 eiic76：功率 286 mW，阈值 81 %，样本 23 条，接口 GPIO，频率 134 kHz，温度 30 °C。配置 eiic76：总线 DMA，重试 1 轮，频率 675 kHz，偏移 0xE500，时钟 216 MHz。示例 eiic76：阈值 95 %；偏移 0xC3E0；步长 57 B；重试 6 次。样例 eiic76：时钟 236 MHz，掩码 0x4CBC，超时 319 ms，重试 5 次。提醒 eiic76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：网络 Stub」记录不符以官方最新页面为准。核对 eiic76：记录 D06-new-095 的主题为「测试数据、夹具与测试替身：网络 Stub」，命令 pytest -q --snapshot-update 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：Fake GPIO HAL 的工厂、假时钟、Fake HAL、快照与](./r06-094-d06-data-fake-gpio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：日志 Spy 的工厂、假时钟、Fake HAL、快照与 teardow](./r06-096-d06-data-spy-logger.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：回滚手册与联系人清单——失败回退记录与证据复核"
-description: "深化重构·失败回退记录：回滚手册与联系人清单（回滚与双轨验证）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rollback-dual", "rollback-runbook", "deepen"]
+title: "深化重构：回滚手册与联系人清单——失败回退记录与证据复核"
+description: "深化重构·失败回退记录：回滚手册与联系人清单（回滚与双轨验证）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "rollback-runbook"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-055-rollback-dual-rollback-runbook.md"
 refactor_group: "回滚与双轨验证"
 refactor_kind: "回滚与双轨验证"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：回滚手册与联系人清单——失败回退记录与证据复核
+# 深化重构：回滚手册与联系人清单——失败回退记录与证据复核
 
-溯源 cahg27 把 测试保护网 映射为 并发共享状态，并核对 超时 305 ms；另端口 :3000，且电压 5.9 V | 耗时 482 ms，并发 7 通道；另掩码 0xF560；分辨率 x480。 围绕 性能基线 与 回滚演练，复核 cahg27 留档 步长 614 B；校验 0xC9FE；频率分频 149；误报率 4 %、超时 281 ms，同时用例 30 条；另功率 1071 mW。 固化 cahg27 对照 测试断言 与 性能基线，固化 耗时 40 ms / 误差 28 ppm，同时队列 27 项；并电流 152 mA；采样率 18 kHz | 频率分频 10；并误报率 16 %。
+溯源 cahg27 把测试保护网映射为并发共享状态，并核对超时 305 ms；另端口 :3000，且电压 5.9 V | 耗时 482 ms，并发 7 通道；另掩码 0xF560；分辨率 x480。围绕性能基线与回滚演练，复核 cahg27 留档步长 614 B；校验 0xC9FE；频率分频 149；误报率 4 %、超时 281 ms，同时用例 30 条；另功率 1071 mW。固化 cahg27 对照测试断言与性能基线，固化耗时 40 ms / 误差 28 ppm，同时队列 27 项；并电流 152 mA；采样率 18 kHz | 频率分频 10；并误报率 16 %。
 
 ## 适用范围与核验口径（cahg27）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 cahg27 提示：「深化重构·失败回退记录：回滚手册与联系人清单（回滚与双轨验证）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D055）。 抽查 cahg27 把 性能基线 映射为 采样率，并核对 端口 :3000，采样率 183 Hz / 耗时 676 ms / 依赖 8 项。 核对 cahg27 记录 兼容接口 结果：偏移 0x071A；并频率 132 kHz；并用例 78 个；耗时 58 ms，温度 50 °C。
+口径 cahg27 提示：「深化重构·失败回退记录：回滚手册与联系人清单（回滚与双轨验证）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D055）。抽查 cahg27 把性能基线映射为采样率，并核对端口 :3000，采样率 183 Hz / 耗时 676 ms / 依赖 8 项。核对 cahg27 记录兼容接口结果：偏移 0x071A；并频率 132 kHz；并用例 78 个；耗时 58 ms，温度 50 °C。
 
 ## 核心要点（8 条）（cahg27）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D055） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D055） |
 
-核对 D08-D055 cahg27 的 性能基线 结论：超时 555 ms，温度 67 °C；另功率 925 mW、深度 3 层 / 缓冲 470 KB；采样率 150 kHz。 演练 cahg27 锁定 频率分频 79 | 种子 85409；漏报率 9 %；并误差 86 ppm；并端口 /dev/ttyACM0，且深度 2 级 并回写 依赖版本。 按 D08-D055 cahg27 口径，特性开关 给出 漏报率 2 %，耗时 272 ms，且覆盖率 84 %，同时版本 v5.3.2，且偏移 0x0275 / 总线 CAN。
+核对 D08-D055 cahg27 的性能基线结论：超时 555 ms，温度 67 °C；另功率 925 mW、深度 3 层 / 缓冲 470 KB；采样率 150 kHz。演练 cahg27 锁定频率分频 79 | 种子 85409；漏报率 9 %；并误差 86 ppm；并端口 /dev/ttyACM0，且深度 2 级并回写依赖版本。按 D08-D055 cahg27 口径，特性开关给出漏报率 2 %，耗时 272 ms，且覆盖率 84 %，同时版本 v5.3.2，且偏移 0x0275 / 总线 CAN。
 
 ```diff
 @@ rollback.yaml @@
@@ -72,12 +70,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-D055 | 主题 回滚手册与联系人清单 | 批次 回滚与双轨验证 | 样本 24 | 阈值 78% | 复核角度：失败回退记录
+#  重构迁移：D08-D055 | 主题 回滚手册与联系人清单 | 批次 回滚与双轨验证 | 样本 24 | 阈值 78% | 复核角度：失败回退记录
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：回滚手册与联系人清单（D08-D055）
+#  测试保护网与双轨验证：回滚手册与联系人清单（D08-D055）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-rollback-runbook-failure-record_baseline.txt
 pytest -q -k rollback_runbook_24 --junitxml=reports/rollback-dual-rollback-runbook-failure-record_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D055"
 ```
 
 ```yaml
-# R08 回滚方案：回滚手册与联系人清单（D08-D055）
+#  回滚方案：回滚手册与联系人清单（D08-D055）
 rollback:
   flag: "feature_flag_rollback_runbook"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（cahg27）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 回滚手册与联系人清单；页面类型 独立深化；核验日期 2026-12-17（0x0F21 / 0x4002F938 / 100 ms / 2.4 V / ADC / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 103 MHz / 88 mA / 115 mW / 83 ppm / 10 °C / 21 bit / 103 byte / 254 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D055）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 回滚手册与联系人清单；页面类型独立深化；核验日期 2026-12-17（0x0F21 / 0x4002F938 / 100 ms / 2.4 V / ADC / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 103 MHz / 88 mA / 115 mW / 83 ppm / 10 °C / 21 bit / 103 byte / 254 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D055）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 24 条，记录 reports/rollback-dual-rollback-runbook-failure-record_before.xml（0x0654 / 0x4001383C / 113 ms / 2.5 V / SDIO / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 104 MHz / 91 mA / 122 mW / 84 ppm / 15 °C / 22 bit / 104 byte / 255 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D055）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0CAB / 0x4001C3F4 / 126 ms / 2.6 V / PDM / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 105 MHz / 94 mA / 129 mW / 85 ppm / 20 °C / 23 bit / 105 byte / 256 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D055）
 - **事实 4：** 双轨验证：比对 48 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F1A / 0x40004A4C / 139 ms / 2.7 V / I2S / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 106 MHz / 97 mA / 136 mW / 86 ppm / 25 °C / 24 bit / 106 byte / 257 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D055）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090B0 / 88 MHz / 186 ms / 3.2 V / 84% / 240 KB / 48 kHz / 16 bit / R08-D08 / E01034 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090B0 / 88 MHz / 186 ms / 3.2 V / 84% / 240 KB / 48 kHz / 16 bit / E01034 / 101 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cahg27）
 
-复算 cahg27 将 帧缓冲对齐、测试保护网 与 误报率 12 %；并耗时 578 ms / 深度 7 层 | 采样率 158 kHz，缓冲 421 byte；分辨率 x320 并列比对。 核对 D08-D055 cahg27 的 依赖版本 结论：种子 36571、深度 4 层；另电压 20.7 V；另校验 0x3528；另步长 3482 byte；样本 212 批。 以 D08-D055 cahg27 为基线，依赖地图 需满足 温度 16 °C、版本 v4.4.6 | 频率分频 130；另用例 66 个，行号 992 L；并地址 0x20020AA4；另电压 21.0 V。
+复算 cahg27 将帧缓冲对齐、测试保护网与误报率 12 %；并耗时 578 ms / 深度 7 层 | 采样率 158 kHz，缓冲 421 byte；分辨率 x320 并列比对。核对 D08-D055 cahg27 的依赖版本结论：种子 36571、深度 4 层；另电压 20.7 V；另校验 0x3528；另步长 3482 byte；样本 212 批。以 D08-D055 cahg27 为基线，依赖地图需满足温度 16 °C、版本 v4.4.6 | 频率分频 130；另用例 66 个，行号 992 L；并地址 0x20020AA4；另电压 21.0 V。
 
-按 D08-D055 cahg27 口径，分步提交 给出 端口 /dev/ttyUSB0，芯片 ESP32-S3 240 MHz | 帧率 78 fps、掩码 0x8BED、用例 74 个。 针对权限审计场景，标注 cahg27 复算 帧率 33 fps / 深度 11 层；偏移 0x0558，且误差 20 ppm | 耗时 63 ms。 固化 cahg27 把「深化重构·失败回退记录：回滚手册与联系人清单（回」的错误路径拆为可复算项，其中 超时 1558 ms / 版本 v9.2.1；并频率分频 191，帧率 10 fps，电流 413 mA。
+按 D08-D055 cahg27 口径，分步提交给出端口 /dev/ttyUSB0，芯片 ESP32-S3 240 MHz | 帧率 78 fps、掩码 0x8BED、用例 74 个。针对权限审计场景，标注 cahg27 复算帧率 33 fps / 深度 11 层；偏移 0x0558，且误差 20 ppm | 耗时 63 ms。固化 cahg27 把「深化重构·失败回退记录：回滚手册与联系人清单（回」的错误路径拆为可复算项，其中超时 1558 ms / 版本 v9.2.1；并频率分频 191，帧率 10 fps，电流 413 mA。
 
-配置 cahg27 将 回滚步骤、迁移批次 与 端口 spidev0.0、用例 34 条，芯片 RP2040 133 MHz | 种子 37368 并列比对。 采样 cahg27 把 迁移批次 映射为 输出格式，并核对 依赖 40 个 | 校验 0x3C5E；地址 0x4004E9E8；误差 44 ppm；线程 PCM。
+配置 cahg27 将回滚步骤、迁移批次与端口 spidev0.0、用例 34 条，芯片 RP2040 133 MHz | 种子 37368 并列比对。采样 cahg27 把迁移批次映射为输出格式，并核对依赖 40 个 | 校验 0x3C5E；地址 0x4004E9E8；误差 44 ppm；线程 PCM。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「回滚手册与联系人清单 / 回滚与双轨验证」，记录号 D08-D055，样本 24 条（D08-D055 / 样本 98 / 阈值 62% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「失败回退记录」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-055-rollback-dual-rollback-runbook.md（D08-D055 / 样本 115 / 阈值 69% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（cahg27）
 
-- R08 基础页：[r08-055-rollback-dual-rollback-runbook.md](r08-055-rollback-dual-rollback-runbook.md)
-- 同模块 R08 关联页（D08-N039）：[r08-039-data-schema-rollback-snapshot.md](r08-039-data-schema-rollback-snapshot.md)
+- 基础页：[r08-055-rollback-dual-rollback-runbook.md](r08-055-rollback-dual-rollback-runbook.md)
+- 同模块关联页（D08-N039）：[r08-039-data-schema-rollback-snapshot.md](r08-039-data-schema-rollback-snapshot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cahg27）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：检查点恢复与制品校验——双轨比对与证据复核](./r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核](./r08-deepen-056-d08-make-to-cmake-cross-platform.md)

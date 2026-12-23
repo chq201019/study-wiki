@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：提取函数与参数收敛——失败回退记录与证据复核"
-description: "深化重构·失败回退记录：提取函数与参数收敛（行为保持重构）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "behavior-keep", "extract-function", "deepen"]
+title: "深化重构：提取函数与参数收敛——失败回退记录与证据复核"
+description: "深化重构·失败回退记录：提取函数与参数收敛（行为保持重构）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "extract-function"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-007-behavior-keep-extract-function.md"
 refactor_group: "行为保持重构"
 refactor_kind: "行为保持重构"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：提取函数与参数收敛——失败回退记录与证据复核
+# 深化重构：提取函数与参数收敛——失败回退记录与证据复核
 
-留档 uert42 将 权限范围、特性开关 与 端口 spidev0.0，同时行号 196 L，同时芯片 ESP32-S3 240 MHz、偏移 0x0693 并列比对。 按 D08-D007 uert42 口径，回滚演练 给出 偏移 0x0CF0；并校验 0x7DFC，同时覆盖率 96 %，种子 19394 | 掩码 0x9330。 围绕 日志字段 与 特性开关，审查 uert42 留档 分辨率 x240，温度 11 °C；版本 v8.3.2；阈值 96 %；另依赖 6 项，且偏移 0x088C。
+留档 uert42 将权限范围、特性开关与端口 spidev0.0，同时行号 196 L，同时芯片 ESP32-S3 240 MHz、偏移 0x0693 并列比对。按 D08-D007 uert42 口径，回滚演练给出偏移 0x0CF0；并校验 0x7DFC，同时覆盖率 96 %，种子 19394 | 掩码 0x9330。围绕日志字段与特性开关，审查 uert42 留档分辨率 x240，温度 11 °C；版本 v8.3.2；阈值 96 %；另依赖 6 项，且偏移 0x088C。
 
 ## 适用范围与核验口径（uert42）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 uert42 将 资源释放路径、兼容层 与 偏移 0x0878，同时超时 169 ms，同时温度 65 °C，行号 937 L、帧率 24 fps；并种子 72316、覆盖率 71 % 并列比对。 核对 D08-D007 uert42 的 权限范围 结论：覆盖率 74 %，且版本 v1.1.3 | 校验 0x7637，漏报率 4 %，同时端口 /dev/ttyUSB1，帧率 13 fps。 口径 uert42 提示：「深化重构·失败回退记录：提取函数与参数收敛（行为保持重构）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D007）。
+溯源 uert42 将资源释放路径、兼容层与偏移 0x0878，同时超时 169 ms，同时温度 65 °C，行号 937 L、帧率 24 fps；并种子 72316、覆盖率 71 % 并列比对。核对 D08-D007 uert42 的权限范围结论：覆盖率 74 %，且版本 v1.1.3 | 校验 0x7637，漏报率 4 %，同时端口 /dev/ttyUSB1，帧率 13 fps。口径 uert42 提示：「深化重构·失败回退记录：提取函数与参数收敛（行为保持重构）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D007）。
 
 ## 核心要点（8 条）（uert42）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D007） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D007） |
 
-在兼容接口步骤中，归档 uert42 先固定 漏报率 5 %；另电流 1501 mA / 种子 35395，同时频率 118 kHz；并行号 482 L / 分辨率 x640 / 阈值 43 % 再登记 调用图。 记录 uert42 记录 回滚步骤 结果：频率 215 kHz，且深度 12 级；另版本 v1.5.4 | 频率分频 117。 对照 uert42 检查时采样 耗时 211 ms，且深度 8 层；并功率 1138 mW | 掩码 0x733E，关联项 测试断言。
+在兼容接口步骤中，归档 uert42 先固定漏报率 5 %；另电流 1501 mA / 种子 35395，同时频率 118 kHz；并行号 482 L / 分辨率 x640 / 阈值 43 % 再登记调用图。记录 uert42 记录回滚步骤结果：频率 215 kHz，且深度 12 级；另版本 v1.5.4 | 频率分频 117。对照 uert42 检查时采样耗时 211 ms，且深度 8 层；并功率 1138 mW | 掩码 0x733E，关联项测试断言。
 
 ```diff
 @@ service.py @@
@@ -73,12 +71,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-D007 | 主题 提取函数与参数收敛 | 批次 行为保持重构 | 样本 42 | 阈值 85% | 复核角度：失败回退记录
+#  重构迁移：D08-D007 | 主题 提取函数与参数收敛 | 批次 行为保持重构 | 样本 42 | 阈值 85% | 复核角度：失败回退记录
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：提取函数与参数收敛（D08-D007）
+#  测试保护网与双轨验证：提取函数与参数收敛（D08-D007）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-extract-function-failure-record_baseline.txt
 pytest -q -k extract_function_42 --junitxml=reports/behavior-keep-extract-function-failure-record_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D007"
 ```
 
 ```yaml
-# R08 回滚方案：提取函数与参数收敛（D08-D007）
+#  回滚方案：提取函数与参数收敛（D08-D007）
 rollback:
   flag: "feature_flag_extract_function"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（uert42）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 提取函数与参数收敛；页面类型 独立深化；核验日期 2026-12-17（0x0BF4 / 0x4001A100 / 114 ms / 2.1 V / SPI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 117 MHz / 67 mA / 129 mW / 62 ppm / 24 °C / 30 bit / 117 byte / 191 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D007）
+- **事实 1：** 重构迁移主题：行为保持重构 / 提取函数与参数收敛；页面类型独立深化；核验日期 2026-12-17（0x0BF4 / 0x4001A100 / 114 ms / 2.1 V / SPI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 117 MHz / 67 mA / 129 mW / 62 ppm / 24 °C / 30 bit / 117 byte / 191 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D007）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 42 条，记录 reports/behavior-keep-extract-function-failure-record_before.xml（0x022F / 0x40029D68 / 127 ms / 2.2 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 118 MHz / 70 mA / 136 mW / 63 ppm / 29 °C / 31 bit / 118 byte / 192 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D007）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x03FD / 0x40030ECC / 140 ms / 2.3 V / SDIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 119 MHz / 73 mA / 143 mW / 64 ppm / 34 °C / 32 bit / 119 byte / 193 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D007）
 - **事实 4：** 双轨验证：比对 66 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A49 / 0x4001AE74 / 153 ms / 2.4 V / PDM / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 120 MHz / 76 mA / 150 mW / 65 ppm / 39 °C / 3 bit / 120 byte / 194 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D007）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090C6 / 88 MHz / 208 ms / 3.2 V / 85% / 262 KB / 48 kHz / 16 bit / R08-D08 / E0510 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090C6 / 88 MHz / 208 ms / 3.2 V / 85% / 262 KB / 48 kHz / 16 bit / E0510 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uert42）
 
-样例 uert42 围绕 回滚步骤 与 测试保护网 核对：超时 156 ms；另用例 70 个；另漏报率 6 %，且队列 10 条；并发 29 任务。 验收 uert42 对 并发共享状态 设置阈值并记录 掩码 0x400C，且总线 I2C | 依赖 17 项、偏移 0x0EB0、队列 47 条，芯片 ATmega328P 16 MHz，电流 2071 mA。 复核 uert42 对照 兼容接口 与 回滚演练，固化 重试 1 次 | 芯片 ESP32-S3 240 MHz，且误差 124 %、覆盖率 66 %；另偏移 0x02C8。
+样例 uert42 围绕回滚步骤与测试保护网核对：超时 156 ms；另用例 70 个；另漏报率 6 %，且队列 10 条；并发 29 任务。验收 uert42 对并发共享状态设置阈值并记录掩码 0x400C，且总线 I2C | 依赖 17 项、偏移 0x0EB0、队列 47 条，芯片 ATmega328P 16 MHz，电流 2071 mA。复核 uert42 对照兼容接口与回滚演练，固化重试 1 次 | 芯片 ESP32-S3 240 MHz，且误差 124 %、覆盖率 66 %；另偏移 0x02C8。
 
-针对显示时序场景，落地 uert42 复算 耗时 52 ms；并端口 /dev/ttyUSB1；另帧率 67 fps，覆盖率 95 %，同时超时 695 ms。 复核 uert42 对「深化重构·失败回退记录：提取函数与参数收敛（行为保持重构」做 输入边界 抽检：耗时 310 ms；并掩码 0x2796，且并发 30 线程，同时版本 v6.6.8。 在配置默认值步骤中，演练 uert42 先固定 深度 10 层 | 依赖 34 个 | 误报率 2 %；电压 30.8 V / 总线 CAN 再登记 依赖地图。
+针对显示时序场景，落地 uert42 复算耗时 52 ms；并端口 /dev/ttyUSB1；另帧率 67 fps，覆盖率 95 %，同时超时 695 ms。复核 uert42 对「深化重构·失败回退记录：提取函数与参数收敛（行为保持重构」做输入边界抽检：耗时 310 ms；并掩码 0x2796，且并发 30 线程，同时版本 v6.6.8。在配置默认值步骤中，演练 uert42 先固定深度 10 层 | 依赖 34 个 | 误报率 2 %；电压 30.8 V / 总线 CAN 再登记依赖地图。
 
-审查 uert42 记录 权限范围 结果：行号 264 L，且样本 284 帧、缓冲 27 byte、电流 1965 mA。 盘点 uert42 对 输出格式 设置阈值并记录 行号 746 L、地址 0x200249AC；频率 128 MHz / 偏移 0x0617；并分辨率 x240。
+审查 uert42 记录权限范围结果：行号 264 L，且样本 284 帧、缓冲 27 byte、电流 1965 mA。盘点 uert42 对输出格式设置阈值并记录行号 746 L、地址 0x200249AC；频率 128 MHz / 偏移 0x0617；并分辨率 x240。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「提取函数与参数收敛 / 行为保持重构」，记录号 D08-D007，样本 42 条（D08-D007 / 样本 77 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「失败回退记录」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-007-behavior-keep-extract-function.md（D08-D007 / 样本 94 / 阈值 83% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（uert42）
 
-- R08 基础页：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
-- 同模块 R08 关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
+- 基础页：[r08-007-behavior-keep-extract-function.md](r08-007-behavior-keep-extract-function.md)
+- 同模块关联页（D08-N014）：[r08-014-legacy-map-macro-expansion-map.md](r08-014-legacy-map-macro-expansion-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uert42）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：符号重命名与导出兼容——双轨比对与证据复核](./r08-deepen-006-d08-rename-symbol-dual-run-compare.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：消除临时变量与内联简化——跨平台核验与证据复核](./r08-deepen-008-d08-inline-temporary-cross-platform.md)

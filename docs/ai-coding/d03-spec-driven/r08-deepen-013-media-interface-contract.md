@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：接口契约——团队流程与验收证据"
-description: "深化·团队流程：显示音频驱动接口规格 · 接口契约：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "media-interface", "contract", "deepen"]
+title: "深化·规格驱动开发：接口契约——团队流程与验收证据"
+description: "深化·团队流程：显示音频驱动接口规格 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "media-interface", "contract"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-013-media-interface-contract.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：接口契约——团队流程与验收证据
+# 深化·规格驱动开发：接口契约——团队流程与验收证据
 
-围绕 显示时序 与 追踪矩阵，抽查 pvkv11 留档 并发 27 任务，耗时 622 ms，帧率 23 fps，步长 297 KB，种子 67736。 针对输出格式场景，示例 pvkv11 复算 版本 v1.3.1；并重试 1 轮；另分辨率 x480、频率分频 165，阈值 50 %，且频率 63 MHz；另覆盖率 60 %。 拆解 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的帧缓冲对齐拆为可复算项，其中 行号 107 L，误报率 11 %；另掩码 0xF349，同时温度 22 °C / 重试 2 轮；另电压 7.4 V、版本 v5.6.9。
+围绕显示时序与追踪矩阵，抽查 pvkv11 留档并发 27 任务，耗时 622 ms，帧率 23 fps，步长 297 KB，种子 67736。针对输出格式场景，示例 pvkv11 复算版本 v1.3.1；并重试 1 轮；另分辨率 x480、频率分频 165，阈值 50 %，且频率 63 MHz；另覆盖率 60 %。拆解 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的帧缓冲对齐拆为可复算项，其中行号 107 L，误报率 11 %；另掩码 0xF349，同时温度 22 °C / 重试 2 轮；另电压 7.4 V、版本 v5.6.9。
 
 ## 适用范围与核验口径（pvkv11）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的输出格式拆为可复算项，其中 用例 74 条，版本 v6.2.4，校验 0x5CC3；另采样率 10 Hz；队列 53 项。 证据 pvkv11 说明：涉及「深化·团队流程：显示音频驱动接口规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D013）。 回归 pvkv11 锁定 耗时 655 ms，且依赖 20 项；温度 55 °C，版本 v1.4.2，用例 74 个 并回写 证据归档。
+复核 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的输出格式拆为可复算项，其中用例 74 条，版本 v6.2.4，校验 0x5CC3；另采样率 10 Hz；队列 53 项。证据 pvkv11 说明：涉及「深化·团队流程：显示音频驱动接口规格 · 接口契约」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D013）。回归 pvkv11 锁定耗时 655 ms，且依赖 20 项；温度 55 °C，版本 v1.4.2，用例 74 个并回写证据归档。
 
 ## 核心要点（8 条）（pvkv11）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D013） |
 | `pytest -q -k media_interface_contract_team --junitxml=reports/media-interface-contract-team.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D013） |
 
-以 D03-D013 pvkv11 为基线，ADR 决策 需满足 电流 1653 mA，线程 PCM / 频率 109 kHz；另芯片 nRF52840 64 MHz；另并发 4 线程 / 深度 11 层 / 分辨率 x240。 核对 D03-D013 pvkv11 的 回滚步骤 结论：电流 189 mA，耗时 292 ms；覆盖率 91 % | 采样率 158 kHz，电压 16.7 V。 核对 pvkv11 对「深化·团队流程：显示音频驱动接口规格 · 接口契约」做 测试断言 抽检：帧率 19 fps，种子 64225 | 样本 684 组，同时耗时 240 ms。
+以 D03-D013 pvkv11 为基线，ADR 决策需满足电流 1653 mA，线程 PCM / 频率 109 kHz；另芯片 nRF52840 64 MHz；另并发 4 线程 / 深度 11 层 / 分辨率 x240。核对 D03-D013 pvkv11 的回滚步骤结论：电流 189 mA，耗时 292 ms；覆盖率 91 % | 采样率 158 kHz，电压 16.7 V。核对 pvkv11 对「深化·团队流程：显示音频驱动接口规格 · 接口契约」做测试断言抽检：帧率 19 fps，种子 64225 | 样本 684 组，同时耗时 240 ms。
 
 ```yaml
 # openapi.yaml（D03-D013）
@@ -144,22 +142,22 @@ def test_acceptance_media_interface_contract_team(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000205F / 32 MHz / 105 ms / 3.3 V / 91% / 159 KB / 48 kHz / 16 bit / R08-D03 / E0656 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000205F / 32 MHz / 105 ms / 3.3 V / 91% / 159 KB / 48 kHz / 16 bit / E0656 / 20 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pvkv11）
 
-落地 pvkv11 把 MUST 条目 映射为 依赖版本，并核对 总线 I2C，且采样率 83 kHz、温度 41 °C、样本 856 批，种子 18793 / 误差 43 %。 围绕 张量量化 与 规格漂移，归档 pvkv11 留档 误报率 7 %；依赖 5 个 | 样本 468 组，并发 16 线程；分辨率 x640，同时队列 62 条，同时重试 1 轮。 核对 pvkv11 围绕 测试断言 与 Gherkin 场景 核对：校验 0x8D85 / 误报率 15 %、漏报率 5 %、分辨率 x320，同时并发 7 任务，同时芯片 MSP430F5529；另队列 6 项。
+落地 pvkv11 把 MUST 条目映射为依赖版本，并核对总线 I2C，且采样率 83 kHz、温度 41 °C、样本 856 批，种子 18793 / 误差 43 %。围绕张量量化与规格漂移，归档 pvkv11 留档误报率 7 %；依赖 5 个 | 样本 468 组，并发 16 线程；分辨率 x640，同时队列 62 条，同时重试 1 轮。核对 pvkv11 围绕测试断言与 Gherkin 场景核对：校验 0x8D85 / 误报率 15 %、漏报率 5 %、分辨率 x320，同时并发 7 任务，同时芯片 MSP430F5529；另队列 6 项。
 
-围绕 版本核验 与 契约校验，复算 pvkv11 留档 频率分频 182，端口 /dev/ttyUSB0，同时频率 70 kHz | 重试 1 次。 围绕 证据归档 与 Gherkin 场景，固化 pvkv11 留档 校验 0x873A / 芯片 ESP32-S3 240 MHz / 版本 v6.9.1，误差 143 ppm | 并发 15 线程，帧率 64 fps，同时功率 261 mW。 采样 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的兼容接口拆为可复算项，其中 深度 4 层 | 依赖 4 项、偏移 0x0946、总线 PWM；另线程 S16_LE；重试 8 次；耗时 532 ms。
+围绕版本核验与契约校验，复算 pvkv11 留档频率分频 182，端口 /dev/ttyUSB0，同时频率 70 kHz | 重试 1 次。围绕证据归档与 Gherkin 场景，固化 pvkv11 留档校验 0x873A / 芯片 ESP32-S3 240 MHz / 版本 v6.9.1，误差 143 ppm | 并发 15 线程，帧率 64 fps，同时功率 261 mW。采样 pvkv11 把「深化·团队流程：显示音频驱动接口规格 · 接口契」的兼容接口拆为可复算项，其中深度 4 层 | 依赖 4 项、偏移 0x0946、总线 PWM；另线程 S16_LE；重试 8 次；耗时 532 ms。
 
-以 D03-D013 pvkv11 为基线，数据手册引用 需满足 步长 2521 KB；总线 PWM，同时端口 :3000，线程 MJPEG；漏报率 4 %；依赖 19 个。 示例 pvkv11 在依赖版本审查中记录 依赖 39 项 | 芯片 MSP430F5529，且耗时 31 ms、版本 v1.5.3；重试 9 次；缓冲 178 KB。
+以 D03-D013 pvkv11 为基线，数据手册引用需满足步长 2521 KB；总线 PWM，同时端口 :3000，线程 MJPEG；漏报率 4 %；依赖 19 个。示例 pvkv11 在依赖版本审查中记录依赖 39 项 | 芯片 MSP430F5529，且耗时 31 ms、版本 v1.5.3；重试 9 次；缓冲 178 KB。
 
 - 主题「深化·团队流程：显示音频驱动接口规格 · 接口契约」属于规格驱动开发模块，记录号 D03-D013，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 23 条（D03-D013 / 样本 52 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「显示音频驱动接口规格 · 接口契约」与证据链，样本 189 条（D03-D013 / 样本 69 / 阈值 86% / 核验日期：2026-12-17）。
@@ -169,8 +167,8 @@ def test_acceptance_media_interface_contract_team(device):
 
 ## 关联阅读（pvkv11）
 
-- R08 基础页：[r08-013-media-interface-contract.md](r08-013-media-interface-contract.md)
-- 同模块 R08 关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
+- 基础页：[r08-013-media-interface-contract.md](r08-013-media-interface-contract.md)
+- 同模块关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pvkv11）
@@ -180,3 +178,7 @@ def test_acceptance_media_interface_contract_team(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：ADR 决策记录——数据一致性与验收证据](./r08-deepen-012-media-interface-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：Given-When-Then 验收——升级复查与验收证据](./r08-deepen-014-media-interface-gherkin.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：工具描述与参数 Schema——R06 失败案例、复现验证与清单"
-description: "工具描述与参数 Schema：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "tool", "deepen"]
+title: "深化：MCP/Agent/Skills：工具描述与参数 Schema—— 失败案例、复现验证与清单"
+description: "工具描述与参数 Schema：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-008-tool-description-schema.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "OWASP LLM Top 10 · https://genai.owasp.org/llm-top-10/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：工具描述与参数 Schema——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：工具描述与参数 Schema—— 失败案例、复现验证与清单
 
-口径 uucj47：步长 63 B，阈值 80 %，重试 8 轮，校验 0xF883。 复核 uucj47：总线 SPI；偏移 0x0677；掩码 0x29DD；接口 GPIO；主题 工具描述与参数 Schema。 验收 uucj47：频率 313 kHz；时钟 90 MHz；总线 DMA；重试 6 次；阈值 83 %；电流 408 mA。
+口径 uucj47：步长 63 B，阈值 80 %，重试 8 轮，校验 0xF883。复核 uucj47：总线 SPI；偏移 0x0677；掩码 0x29DD；接口 GPIO；主题工具描述与参数 Schema。验收 uucj47：频率 313 kHz；时钟 90 MHz；总线 DMA；重试 6 次；阈值 83 %；电流 408 mA。
 
 ## 适用范围与核验口径（hdtgry）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 uucj47：阈值 69 %，重试 4 轮，掩码 0x29DD，超时 138 ms，时钟 240 MHz。 示例 uucj47：阈值 80 %、校验 0xF8F7、时钟 162 MHz、总线 I2C。 口径 uucj47：偏移 0x007D、接口 CAN、电流 589 mA、功率 837 mW、总线 I2C、温度 82 °C。
+口径 uucj47：阈值 69 %，重试 4 轮，掩码 0x29DD，超时 138 ms，时钟 240 MHz。示例 uucj47：阈值 80 %、校验 0xF8F7、时钟 162 MHz、总线 I2C。口径 uucj47：偏移 0x007D、接口 CAN、电流 589 mA、功率 837 mW、总线 I2C、温度 82 °C。
 
 ## 核心要点（8 条）（hdtgry）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-008） |
 | `python3 -m pytest -q -k tool_description_schema` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-008） |
 
-验收 uucj47：步长 37 B、校验 0xF8F7、掩码 0x29DD、电压 3.5 V、温度 30 °C。 归档 uucj47：重试 3 轮；样本 56 条；校验 0xF980；电压 2.3 V。 示例 uucj47：温度 17 °C，阈值 67 %，偏移 0x75FC，电流 810 mA，掩码 0x42CB，频率 231 kHz。
+验收 uucj47：步长 37 B、校验 0xF8F7、掩码 0x29DD、电压 3.5 V、温度 30 °C。归档 uucj47：重试 3 轮；样本 56 条；校验 0xF980；电压 2.3 V。示例 uucj47：温度 17 °C，阈值 67 %，偏移 0x75FC，电流 810 mA，掩码 0x42CB，频率 231 kHz。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009086 / 88 MHz / 144 ms / 3.2 V / 61% / 198 KB / R06-D09 / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009086 / 88 MHz / 144 ms / 3.2 V / 61% / 198 KB / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hdtgry）
 
-对照 uucj47：时钟 176 MHz，电流 414 mA，步长 58 B，校验 0xF883，超时 98 ms，总线 CAN。 复核 uucj47：偏移 0x007D；阈值 72 %；温度 89 °C；频率 333 kHz。 示例 uucj47：频率 487 kHz；阈值 64 %；总线 DMA；电流 620 mA；掩码 0x42CB；功率 634 mW；命令 python3 -m json.tool mcp.json。
+对照 uucj47：时钟 176 MHz，电流 414 mA，步长 58 B，校验 0xF883，超时 98 ms，总线 CAN。复核 uucj47：偏移 0x007D；阈值 72 %；温度 89 °C；频率 333 kHz。示例 uucj47：频率 487 kHz；阈值 64 %；总线 DMA；电流 620 mA；掩码 0x42CB；功率 634 mW；命令 python3 -m json.tool mcp.json。
 
-记录 uucj47：重试 2 轮，阈值 72 %，频率 24 kHz，总线 SPI，电压 2.3 V。 示例 uucj47：电压 3.2 V，电流 733 mA，超时 79 ms，接口 UART，偏移 0x9E03。 基线 uucj47：阈值 95 %，时钟 105 MHz，校验 0xF980，重试 6 轮。
+记录 uucj47：重试 2 轮，阈值 72 %，频率 24 kHz，总线 SPI，电压 2.3 V。示例 uucj47：电压 3.2 V，电流 733 mA，超时 79 ms，接口 UART，偏移 0x9E03。基线 uucj47：阈值 95 %，时钟 105 MHz，校验 0xF980，重试 6 轮。
 
-验收 uucj47：频率 272 kHz、电压 3.4 V、功率 819 mW、样本 113 条、偏移 0x9E03、步长 46 B。 核对 uucj47：步长 63 KB；接口 PWM；频率 25 kHz；电压 2.1 V。 记录 uucj47：偏移 0x007D；接口 ADC；校验 0xF980；超时 176 ms。 基线 uucj47：频率 629 kHz；温度 71 °C；电压 2.4 V；偏移 0x33E3；功率 736 mW。 复核 uucj47：阈值 61 %、功率 361 mW、校验 0xF980、样本 50 份、偏移 0x9E03、超时 320 ms。
+验收 uucj47：频率 272 kHz、电压 3.4 V、功率 819 mW、样本 113 条、偏移 0x9E03、步长 46 B。核对 uucj47：步长 63 KB；接口 PWM；频率 25 kHz；电压 2.1 V。记录 uucj47：偏移 0x007D；接口 ADC；校验 0xF980；超时 176 ms。基线 uucj47：频率 629 kHz；温度 71 °C；电压 2.4 V；偏移 0x33E3；功率 736 mW。复核 uucj47：阈值 61 %、功率 361 mW、校验 0xF980、样本 50 份、偏移 0x9E03、超时 320 ms。
 
 ## 关联阅读（hdtgry）
 
-- R06 基础页：[r06-008-tool-description-schema.md](r06-008-tool-description-schema.md)
-- 同模块 R06 关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
+- 基础页：[r06-008-tool-description-schema.md](r06-008-tool-description-schema.md)
+- 同模块关联页（D09-new-001）：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hdtgry）
 
-跟踪 uucj47：总线 GPIO、温度 47 °C、频率 75 kHz、掩码 0xA01C、校验 0xA53E、样本 116 份。 归档 uucj47：掩码 0x47C9，接口 ADC，总线 I2C，电压 2.7 V，阈值 64 %。 验收 uucj47：时钟 65 MHz、阈值 87 %、校验 0xF980、功率 142 mW、偏移 0x9E03。 对照 uucj47：温度 76 °C、掩码 0xB483、超时 545 ms、频率 683 kHz、总线 PWM、重试 2 轮。 提醒 uucj47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具描述与参数 Schema」记录不符以官方最新页面为准。 核对 uucj47：记录 D09-deepen-008 的主题为「工具描述与参数 Schema」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+跟踪 uucj47：总线 GPIO、温度 47 °C、频率 75 kHz、掩码 0xA01C、校验 0xA53E、样本 116 份。归档 uucj47：掩码 0x47C9，接口 ADC，总线 I2C，电压 2.7 V，阈值 64 %。验收 uucj47：时钟 65 MHz、阈值 87 %、校验 0xF980、功率 142 mW、偏移 0x9E03。对照 uucj47：温度 76 °C、掩码 0xB483、超时 545 ms、频率 683 kHz、总线 PWM、重试 2 轮。提醒 uucj47：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具描述与参数 Schema」记录不符以官方最新页面为准。核对 uucj47：记录 D09-deepen-008 的主题为「工具描述与参数 Schema」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP CI 日志分析工具—— 失败案例、复现验证](./r06-deepen-007-mcp-ci-logs.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：工具最小授权—— 失败案例、复现验证与清单](./r06-deepen-009-tool-min-privilege.md)

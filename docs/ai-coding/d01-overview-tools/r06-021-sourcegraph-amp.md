@@ -1,9 +1,8 @@
 ---
-title: "Sourcegraph Amp：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Sourcegraph Amp 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "sourcegraph-amp"]
+title: "Sourcegraph Amp：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Sourcegraph Amp 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "sourcegraph-amp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Sourcegraph Amp：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Sourcegraph Amp：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-验收 fiat45：校验 0x25B8；时钟 64 MHz；掩码 0x9AD6；超时 483 ms；频率 393 kHz；样本 54 份。 核对 fiat45：接口 I2C，温度 26 °C，时钟 91 MHz，阈值 82 %，校验 0x539D，总线 ADC；主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡。 记录 fiat45：频率 314 kHz、电压 2.8 V、总线 PWM、步长 30 B。
+验收 fiat45：校验 0x25B8；时钟 64 MHz；掩码 0x9AD6；超时 483 ms；频率 393 kHz；样本 54 份。核对 fiat45：接口 I2C，温度 26 °C，时钟 91 MHz，阈值 82 %，校验 0x539D，总线 ADC；主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡。记录 fiat45：频率 314 kHz、电压 2.8 V、总线 PWM、步长 30 B。
 
 ## 适用范围与核验口径（trdfom）
 
@@ -31,16 +30,16 @@ sources:
 | 官方页面 | https://ampcode.com/manual |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 fiat45：偏移 0x933E，校验 0x85D3，功率 442 mW，阈值 71 %，时钟 163 MHz。 基线 fiat45：重试 2 轮；频率 258 kHz；样本 16 组；电压 2.6 V；掩码 0x19B1；时钟 32 MHz。 复核 fiat45：接口 GPIO，样本 16 条，电流 791 mA，功率 732 mW，频率 109 kHz，步长 3 KB。
+配置 fiat45：偏移 0x933E，校验 0x85D3，功率 442 mW，阈值 71 %，时钟 163 MHz。基线 fiat45：重试 2 轮；频率 258 kHz；样本 16 组；电压 2.6 V；掩码 0x19B1；时钟 32 MHz。复核 fiat45：接口 GPIO，样本 16 条，电流 791 mA，功率 732 mW，频率 109 kHz，步长 3 KB。
 
 ## 核心要点（8 条）（trdfom）
 
-1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为 终端代理，命令行入口为 amp，核验日期 2026-12-17（CAN / 61 ms / 核验日期：2026-12-17）（D01-new-021）
+1. 【Sourcegraph Amp】Sourcegraph Amp 的官方形态为终端代理，命令行入口为 amp，核验日期 2026-12-17（CAN / 61 ms / 核验日期：2026-12-17）（D01-new-021）
 2. 非交互调用可用于 CI 与批量修复：`amp run --non-interactive --timeout 78`，需设置最大轮数与超时避免失控（CAN / 68 ms / 核验日期：2026-12-17）（D01-new-021）
 3. 配置文件位置为 amp 配置，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 75 ms / 核验日期：2026-12-17）（D01-new-021）
 4. 工具接入点为 MCP 支持；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 82 ms / 核验日期：2026-12-17）（D01-new-021）
-5. 门禁能力为 线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 89 ms / 核验日期：2026-12-17）（D01-new-021）
-6. 许可口径为 闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 96 ms / 核验日期：2026-12-17）（D01-new-021）
+5. 门禁能力为线程与共享；对外部命令与写入操作保留审批与审计事件（SPI / 89 ms / 核验日期：2026-12-17）（D01-new-021）
+6. 许可口径为闭源商业/有限免费档（以官方为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 96 ms / 核验日期：2026-12-17）（D01-new-021）
 7. 自动化测试任务将输入上下文控制在 24000 tokens 内，输出保留 20% 余量并记录费用口径（PWM / 103 ms / 核验日期：2026-12-17）（D01-new-021）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（I2C / 110 ms / 核验日期：2026-12-17）（D01-new-021）
 
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-021） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-021） |
 
-样例 fiat45：步长 39 B；阈值 78 %；校验 0xBF43；时钟 174 MHz。 记录 fiat45：功率 511 mW，时钟 75 MHz，掩码 0x9AD6，超时 87 ms。 归档 fiat45：接口 SPI；阈值 55 %；频率 593 kHz；校验 0x0476。
+样例 fiat45：步长 39 B；阈值 78 %；校验 0xBF43；时钟 174 MHz。记录 fiat45：功率 511 mW，时钟 75 MHz，掩码 0x9AD6，超时 87 ms。归档 fiat45：接口 SPI；阈值 55 %；频率 593 kHz；校验 0x0476。
 
 ```markdown
 # Sourcegraph Amp 规则文件（D01-new-021）
@@ -120,7 +119,7 @@ assert event["network"] is False and event["allowed_paths"]
 ## 验收与复查清单（10 项）（trdfom）
 
 - [ ] 已打开 Sourcegraph Amp 官方页面并确认当前版本与 amp 入口一致（D01-new-021）
-- [ ] 已核对配置文件 amp 配置 的权限白名单与拒绝项（D01-new-021）
+- [ ] 已核对配置文件 amp 配置的权限白名单与拒绝项（D01-new-021）
 - [ ] 已确认非交互命令 `amp run --non-interactive --timeout 78` 的最大轮数与超时设置（D01-new-021）
 - [ ] 已在只读沙箱中运行 `amp --version` 并保存退出码（D01-new-021）
 - [ ] 已确认 MCP/扩展配置（MCP 支持）为只读且参数受 Schema 约束（D01-new-021）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005044 / 56 MHz / 78 ms / 3.2 V / 76% / 132 KB / R06-D01 / E01061 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005044 / 56 MHz / 78 ms / 3.2 V / 76% / 132 KB / E01061 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（trdfom）
 
-验收 fiat45：掩码 0xE0A2；校验 0x85D3；偏移 0x5BE6；电流 315 mA；重试 1 轮。 样例 fiat45：步长 12 KB；掩码 0x783C；重试 5 轮；频率 381 kHz。 验收 fiat45：重试 7 轮，总线 CAN，电压 2.9 V，校验 0x0476，功率 386 mW，电流 460 mA；命令 amp --version。
+验收 fiat45：掩码 0xE0A2；校验 0x85D3；偏移 0x5BE6；电流 315 mA；重试 1 轮。样例 fiat45：步长 12 KB；掩码 0x783C；重试 5 轮；频率 381 kHz。验收 fiat45：重试 7 轮，总线 CAN，电压 2.9 V，校验 0x0476，功率 386 mW，电流 460 mA；命令 amp --version。
 
-配置 fiat45：总线 PWM、阈值 63 %、样本 98 组、电流 86 mA、温度 37 °C、重试 1 次。 基线 fiat45：功率 815 mW，样本 117 份，阈值 62 %，温度 30 °C，接口 DMA。 跟踪 fiat45：校验 0x25B8，步长 47 KB，重试 1 次，时钟 69 MHz，掩码 0x19B1。
+配置 fiat45：总线 PWM、阈值 63 %、样本 98 组、电流 86 mA、温度 37 °C、重试 1 次。基线 fiat45：功率 815 mW，样本 117 份，阈值 62 %，温度 30 °C，接口 DMA。跟踪 fiat45：校验 0x25B8，步长 47 KB，重试 1 次，时钟 69 MHz，掩码 0x19B1。
 
-配置 fiat45：步长 62 B；阈值 58 %；超时 259 ms；样本 61 组；电压 3.3 V。 示例 fiat45：重试 4 次；超时 493 ms；偏移 0x5BE6；频率 654 kHz；功率 284 mW。 配置 fiat45：校验 0x25B8，电压 2.0 V，总线 GPIO，频率 510 kHz，步长 48 B。 核对 fiat45：时钟 58 MHz；校验 0x85D3；重试 6 次；频率 663 kHz；阈值 55 %。 验收 fiat45：功率 783 mW，超时 104 ms，阈值 76 %，步长 19 KB。
+配置 fiat45：步长 62 B；阈值 58 %；超时 259 ms；样本 61 组；电压 3.3 V。示例 fiat45：重试 4 次；超时 493 ms；偏移 0x5BE6；频率 654 kHz；功率 284 mW。配置 fiat45：校验 0x25B8，电压 2.0 V，总线 GPIO，频率 510 kHz，步长 48 B。核对 fiat45：时钟 58 MHz；校验 0x85D3；重试 6 次；频率 663 kHz；阈值 55 %。验收 fiat45：功率 783 mW，超时 104 ms，阈值 76 %，步长 19 KB。
 
 ## 关联阅读（trdfom）
 
-- R06 配套深化页：[r06-deepen-021-sourcegraph-amp.md](r06-deepen-021-sourcegraph-amp.md)
-- 同模块 R06 关联页（D01-new-002）：[r06-002-codex.md](r06-002-codex.md)
+- 配套深化页：[r06-deepen-021-sourcegraph-amp.md](r06-deepen-021-sourcegraph-amp.md)
+- 同模块关联页（D01-new-002）：[r06-002-codex.md](r06-002-codex.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 uut96：样本 41 条，阈值 72%，超时 99 ms，校验 0x04C9，DMA 总线 51 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 uut96：样本 68 条，阈值 68%，超时 360 ms，校验 0x0275，ADC 总线 127 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 uut96：样本 30 条，阈值 75%，超时 182 ms，校验 0x0053，CAN 总线 14 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 uut96：样本 41 条，阈值 72%，超时 99 ms，校验 0x04C9，DMA 总线 51 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 uut96：样本 68 条，阈值 68%，超时 360 ms，校验 0x0275，ADC 总线 127 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 uut96：样本 30 条，阈值 75%，超时 182 ms，校验 0x0053，CAN 总线 14 MHz，主题 Sourcegraph Amp 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（trdfom）
 
-配置 fiat45：总线 I2C、校验 0x85D3、步长 37 KB、接口 CAN、样本 12 条。 口径 fiat45：步长 24 B，温度 77 °C，超时 383 ms，总线 SPI。 样例 fiat45：重试 4 次，步长 8 KB，温度 27 °C，电压 2.9 V，总线 GPIO。 跟踪 fiat45：电压 3.4 V、频率 96 kHz、总线 DMA、功率 680 mW、重试 1 轮。 提醒 fiat45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 fiat45：记录 D01-new-021 的主题为「Sourcegraph Amp 的测试/CI 能力与核验事实卡」，命令 amp --version 的退出码与原始输出需一并归档。
+配置 fiat45：总线 I2C、校验 0x85D3、步长 37 KB、接口 CAN、样本 12 条。口径 fiat45：步长 24 B，温度 77 °C，超时 383 ms，总线 SPI。样例 fiat45：重试 4 次，步长 8 KB，温度 27 °C，电压 2.9 V，总线 GPIO。跟踪 fiat45：电压 3.4 V、频率 96 kHz、总线 DMA、功率 680 mW、重试 1 轮。提醒 fiat45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Sourcegraph Amp 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 fiat45：记录 D01-new-021 的主题为「Sourcegraph Amp 的测试/CI 能力与核验事实卡」，命令 amp --version 的退出码与原始输出需一并归档。
 
 - Sourcegraph Amp 手册：[https://ampcode.com/manual](https://ampcode.com/manual)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Tabnine：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-020-tabnine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Augment Code：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-022-augment-code.md)

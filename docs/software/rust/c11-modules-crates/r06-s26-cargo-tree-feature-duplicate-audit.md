@@ -1,16 +1,12 @@
 ---
-title: "C11 模块与 Crate r06-s26：cargo tree 特性溯源与重复版本审计"
-description: "C11 模块与 Crate r06-s26：cargo tree 特性溯源与重复版本审计：cargo tree 特性溯源与重复版本审计（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate cargo tree 特性溯源与重复版本审计"
+description: "C11 模块与 Crate r06-s26：cargo tree 特性溯源与重复版本审计：cargo tree 特性溯源与重复版本审计（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -27,7 +23,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s26：cargo tree 特性溯源与重复版本审计
+# C11 模块与 Crate cargo tree 特性溯源与重复版本审计
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s26｜主题：cargo tree 特性溯源与重复版本审计
 
@@ -45,31 +41,31 @@ verified_at: "2026-12-17"
 
 把「cargo tree 特性溯源与重复版本审计」当作一次小型实验，记录「cargo tree 特性溯源与重复版本审计」结论时，先预测、再编译、再比对输出，回到「cargo tree 特性溯源与重复版本审计」，最后复盘差异。「cargo tree 特性溯源与重复版本审计」把模块与 Crate 的「cargo tree 特性溯源与重复版本审计」相关规则中的多个概念编织在一起，理解「cargo tree 特性溯源与重复版本审计」后，适合作为阶段复习的抓手。记录「cargo tree 特性溯源与重复版本审计」的失败输入与最小修复，检查「cargo tree 特性溯源与重复版本审计」前，比只保留最终代码更有复习与评审价值。完成「cargo tree 特性溯源与重复版本审计」之前先确认示例能编译并输出预期文本，测试「cargo tree 特性溯源与重复版本审计」边界时，再进入练习与扩展任务。评审「cargo tree 特性溯源与重复版本审计」相关改动时，迁移「cargo tree 特性溯源与重复版本审计」到项目时，优先问清数据所有权与错误边界，结合「cargo tree 特性溯源与重复版本审计」，再讨论风格与命名。
 
-#### 概念地图：cargo tree 特性溯源与重复版本审计 的输入、约束与输出
+#### 概念地图：cargo tree 特性溯源与重复版本审计的输入、约束与输出
 
-### 要点 1：cargo tree 特性溯源与重复版本审计 的平台前提
+### 要点 1：cargo tree 特性溯源与重复版本审计的平台前提
 
-学习「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计 的平台前提」部分，复现「cargo tree 特性溯源与重复版本审计」失败时，建议先预测结果再运行示例，复盘「cargo tree 特性溯源与重复版本审计」时，用输出修正心智模型。把「cargo tree 特性溯源与重复版本审计」用于项目之前，讨论「cargo tree 特性溯源与重复版本审计」时，应确认自己理解，迁移「cargo tree 特性溯源与重复版本审计」到项目时，Cargo 的 resolver = "2" 让 dev-dependencies、build-dependencies 与普通依赖按目标分别解析特性。对「cargo tree 特性溯源与重复版本审计」做评审时，从「cargo tree 特性溯源与重复版本审计」出发，优先确认错误分支是否显式返回可识别信息。复习「cargo tree 特性溯源与重复版本审计」时尝试不看示例重写核心函数，回到「cargo tree 特性溯源与重复版本审计」，再运行测试确认行为一致。
+学习「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计的平台前提」部分，复现「cargo tree 特性溯源与重复版本审计」失败时，建议先预测结果再运行示例，复盘「cargo tree 特性溯源与重复版本审计」时，用输出修正心智模型。把「cargo tree 特性溯源与重复版本审计」用于项目之前，讨论「cargo tree 特性溯源与重复版本审计」时，应确认自己理解，迁移「cargo tree 特性溯源与重复版本审计」到项目时，Cargo 的 resolver = "2" 让 dev-dependencies、build-dependencies 与普通依赖按目标分别解析特性。对「cargo tree 特性溯源与重复版本审计」做评审时，从「cargo tree 特性溯源与重复版本审计」出发，优先确认错误分支是否显式返回可识别信息。复习「cargo tree 特性溯源与重复版本审计」时尝试不看示例重写核心函数，回到「cargo tree 特性溯源与重复版本审计」，再运行测试确认行为一致。
 
-### 要点 2：cargo tree 特性溯源与重复版本审计 的常见误区
+### 要点 2：cargo tree 特性溯源与重复版本审计的常见误区
 
-把「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计 的常见误区」写成检查清单，整理「cargo tree 特性溯源与重复版本审计」笔记时，评审时可直接逐项勾选。若要把「cargo tree 特性溯源与重复版本审计」写成可复用函数或类型，评审「cargo tree 特性溯源与重复版本审计」改动时，先落实，讨论「cargo tree 特性溯源与重复版本审计」时，workspace.package 可集中声明 version、edition、license 等字段，回到「cargo tree 特性溯源与重复版本审计」的验收清单，成员用 field.workspace = true 继承以保持版本一致。针对「cargo tree 特性溯源与重复版本审计」设计回归用例时，针对「cargo tree 特性溯源与重复版本审计」，至少覆盖空输入、边界值与错误路径。遇到「cargo tree 特性溯源与重复版本审计」的疑问时，对照「cargo tree 特性溯源与重复版本审计」要点时，先对照本页要点与官方文档，评审「cargo tree 特性溯源与重复版本审计」改动时，再缩小到最小复现。
+把「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计的常见误区」写成检查清单，整理「cargo tree 特性溯源与重复版本审计」笔记时，评审时可直接逐项勾选。若要把「cargo tree 特性溯源与重复版本审计」写成可复用函数或类型，评审「cargo tree 特性溯源与重复版本审计」改动时，先落实，讨论「cargo tree 特性溯源与重复版本审计」时，workspace.package 可集中声明 version、edition、license 等字段，回到「cargo tree 特性溯源与重复版本审计」的验收清单，成员用 field.workspace = true 继承以保持版本一致。针对「cargo tree 特性溯源与重复版本审计」设计回归用例时，针对「cargo tree 特性溯源与重复版本审计」，至少覆盖空输入、边界值与错误路径。遇到「cargo tree 特性溯源与重复版本审计」的疑问时，对照「cargo tree 特性溯源与重复版本审计」要点时，先对照本页要点与官方文档，评审「cargo tree 特性溯源与重复版本审计」改动时，再缩小到最小复现。
 
-### 要点 3：cargo tree 特性溯源与重复版本审计 的性能边界
+### 要点 3：cargo tree 特性溯源与重复版本审计的性能边界
 
-学习「cargo tree 特性溯源与重复版本审计」时把「cargo tree 特性溯源与重复版本审计 的性能边界」拆成输入、约束与输出，从「cargo tree 特性溯源与重复版本审计」出发，逐项核对更容易发现偏差。核对「cargo tree 特性溯源与重复版本审计」时请记住，运行「cargo tree 特性溯源与重复版本审计」示例时，pub(in crate::module) 可把可见性限制在指定祖先模块子树内，评审「cargo tree 特性溯源与重复版本审计」改动时，在「cargo tree 特性溯源与重复版本审计」中也要按此检查，路径必须是当前模块的祖先，在「cargo tree 特性溯源与重复版本审计」中也要按此检查，否则触发 E0742。在「cargo tree 特性溯源与重复版本审计」的代码评审里，分析「cargo tree 特性溯源与重复版本审计」数据流时，可要求作者说明当前设计如何满足这条约束。如果「cargo tree 特性溯源与重复版本审计」的结论依赖版本特性，提示「cargo tree 特性溯源与重复版本审计」的实现，请在页脚或笔记中记录核验日期与官方来源。
+学习「cargo tree 特性溯源与重复版本审计」时把「cargo tree 特性溯源与重复版本审计的性能边界」拆成输入、约束与输出，从「cargo tree 特性溯源与重复版本审计」出发，逐项核对更容易发现偏差。核对「cargo tree 特性溯源与重复版本审计」时请记住，运行「cargo tree 特性溯源与重复版本审计」示例时，pub(in crate::module) 可把可见性限制在指定祖先模块子树内，评审「cargo tree 特性溯源与重复版本审计」改动时，在「cargo tree 特性溯源与重复版本审计」中也要按此检查，路径必须是当前模块的祖先，在「cargo tree 特性溯源与重复版本审计」中也要按此检查，否则触发 E0742。在「cargo tree 特性溯源与重复版本审计」的代码评审里，分析「cargo tree 特性溯源与重复版本审计」数据流时，可要求作者说明当前设计如何满足这条约束。如果「cargo tree 特性溯源与重复版本审计」的结论依赖版本特性，提示「cargo tree 特性溯源与重复版本审计」的实现，请在页脚或笔记中记录核验日期与官方来源。
 
-### 要点 4：cargo tree 特性溯源与重复版本审计 的复现步骤
+### 要点 4：cargo tree 特性溯源与重复版本审计的复现步骤
 
-对于「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计 的复现步骤」，对「cargo tree 特性溯源与重复版本审计」来说，先问数据归谁所有、借用到哪里结束，评审「cargo tree 特性溯源与重复版本审计」改动时，再讨论写法。调试「cargo tree 特性溯源与重复版本审计」时可用这条事实判断输出是否合理，在「cargo tree 特性溯源与重复版本审计」场景里，cargo doc --document-private-items 把私有模块也纳入文档，定位「cargo tree 特性溯源与重复版本审计」诊断时，与「cargo tree 特性溯源与重复版本审计」的规则对照，适合内部 crate 做架构梳理，这一点对「cargo tree 特性溯源与重复版本审计」同样关键，但不应作为公开 API 说明。在「cargo tree 特性溯源与重复版本审计」的验收里，观察「cargo tree 特性溯源与重复版本审计」的行为，除了看输出值，对照「cargo tree 特性溯源与重复版本审计」要点时，还要检查错误分支是否返回可识别信息。为「cargo tree 特性溯源与重复版本审计」准备一个可重复运行的脚本，核对「cargo tree 特性溯源与重复版本审计」时，减少手工拷贝命令造成的环境差异。
+对于「cargo tree 特性溯源与重复版本审计」的「cargo tree 特性溯源与重复版本审计的复现步骤」，对「cargo tree 特性溯源与重复版本审计」来说，先问数据归谁所有、借用到哪里结束，评审「cargo tree 特性溯源与重复版本审计」改动时，再讨论写法。调试「cargo tree 特性溯源与重复版本审计」时可用这条事实判断输出是否合理，在「cargo tree 特性溯源与重复版本审计」场景里，cargo doc --document-private-items 把私有模块也纳入文档，定位「cargo tree 特性溯源与重复版本审计」诊断时，与「cargo tree 特性溯源与重复版本审计」的规则对照，适合内部 crate 做架构梳理，这一点对「cargo tree 特性溯源与重复版本审计」同样关键，但不应作为公开 API 说明。在「cargo tree 特性溯源与重复版本审计」的验收里，观察「cargo tree 特性溯源与重复版本审计」的行为，除了看输出值，对照「cargo tree 特性溯源与重复版本审计」要点时，还要检查错误分支是否返回可识别信息。为「cargo tree 特性溯源与重复版本审计」准备一个可重复运行的脚本，核对「cargo tree 特性溯源与重复版本审计」时，减少手工拷贝命令造成的环境差异。
 
-### 要点 5：cargo tree 特性溯源与重复版本审计 的相邻概念
+### 要点 5：cargo tree 特性溯源与重复版本审计的相邻概念
 
-从「cargo tree 特性溯源与重复版本审计 的相邻概念」出发复盘「cargo tree 特性溯源与重复版本审计」，验证「cargo tree 特性溯源与重复版本审计」输出时，应能说出至少一个适用与一个应避免的场景。「cargo tree 特性溯源与重复版本审计」依赖的核心规则可概括为，评审「cargo tree 特性溯源与重复版本审计」改动时，feature 在 [features] 中声明，理解「cargo tree 特性溯源与重复版本审计」后，回到「cargo tree 特性溯源与重复版本审计」的验收清单，default 可被 --no-default-features 关闭，放到「cargo tree 特性溯源与重复版本审计」里也要核对，用于裁剪无线协议栈或驱动实现。每次修改「cargo tree 特性溯源与重复版本审计」的代码后重新运行同一组命令，回到「cargo tree 特性溯源与重复版本审计」，确保结论不是偶然通过。「cargo tree 特性溯源与重复版本审计」的示例整理后可直接放进实验报告，从「cargo tree 特性溯源与重复版本审计」出发，但请同时记录工具链版本。
+从「cargo tree 特性溯源与重复版本审计的相邻概念」出发复盘「cargo tree 特性溯源与重复版本审计」，验证「cargo tree 特性溯源与重复版本审计」输出时，应能说出至少一个适用与一个应避免的场景。「cargo tree 特性溯源与重复版本审计」依赖的核心规则可概括为，评审「cargo tree 特性溯源与重复版本审计」改动时，feature 在 [features] 中声明，理解「cargo tree 特性溯源与重复版本审计」后，回到「cargo tree 特性溯源与重复版本审计」的验收清单，default 可被 --no-default-features 关闭，放到「cargo tree 特性溯源与重复版本审计」里也要核对，用于裁剪无线协议栈或驱动实现。每次修改「cargo tree 特性溯源与重复版本审计」的代码后重新运行同一组命令，回到「cargo tree 特性溯源与重复版本审计」，确保结论不是偶然通过。「cargo tree 特性溯源与重复版本审计」的示例整理后可直接放进实验报告，从「cargo tree 特性溯源与重复版本审计」出发，但请同时记录工具链版本。
 
-### 要点 6：cargo tree 特性溯源与重复版本审计 的可读性取舍
+### 要点 6：cargo tree 特性溯源与重复版本审计的可读性取舍
 
-「cargo tree 特性溯源与重复版本审计」在「cargo tree 特性溯源与重复版本审计 的可读性取舍」上有明确边界，就「cargo tree 特性溯源与重复版本审计」而言，越界时要么编译失败，讲清「cargo tree 特性溯源与重复版本审计」时，要么必须显式改写设计。从实现角度看「cargo tree 特性溯源与重复版本审计」，复盘「cargo tree 特性溯源与重复版本审计」时，可以抓住这样一条事实，检查「cargo tree 特性溯源与重复版本审计」前，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，放到「cargo tree 特性溯源与重复版本审计」里也要核对，cargo test --doc 可单独执行并验证示例输出。学习「cargo tree 特性溯源与重复版本审计」时区分语言行为、库行为与实现选择，记录「cargo tree 特性溯源与重复版本审计」结论时，排错路径会更清晰。如果「cargo tree 特性溯源与重复版本审计」涉及外部设备或网络，针对「cargo tree 特性溯源与重复版本审计」，请注明本页内容属于主机模型还是目标板验证。
+「cargo tree 特性溯源与重复版本审计」在「cargo tree 特性溯源与重复版本审计的可读性取舍」上有明确边界，就「cargo tree 特性溯源与重复版本审计」而言，越界时要么编译失败，讲清「cargo tree 特性溯源与重复版本审计」时，要么必须显式改写设计。从实现角度看「cargo tree 特性溯源与重复版本审计」，复盘「cargo tree 特性溯源与重复版本审计」时，可以抓住这样一条事实，检查「cargo tree 特性溯源与重复版本审计」前，文档测试默认编译运行 lib 文档中标记为 rust 的代码块，放到「cargo tree 特性溯源与重复版本审计」里也要核对，cargo test --doc 可单独执行并验证示例输出。学习「cargo tree 特性溯源与重复版本审计」时区分语言行为、库行为与实现选择，记录「cargo tree 特性溯源与重复版本审计」结论时，排错路径会更清晰。如果「cargo tree 特性溯源与重复版本审计」涉及外部设备或网络，针对「cargo tree 特性溯源与重复版本审计」，请注明本页内容属于主机模型还是目标板验证。
 
 ### 本节关键事实核对（cargo tree 特性溯源与重复版本审计）
 
@@ -80,7 +76,7 @@ verified_at: "2026-12-17"
 
 ## 代码演练
 
-#### 验证 1：cargo tree 特性溯源与重复版本审计 的命令核验
+#### 验证 1：cargo tree 特性溯源与重复版本审计的命令核验
 
 ```bash
 # 核验命令（r06-026 · cargo tree 特性溯源与重复版本审计 · edition 2024 / rustc 1.85）
@@ -93,7 +89,7 @@ cargo check --all-features
 
 示例 1 把「cargo tree 特性溯源与重复版本审计」的关键步骤压缩到几十行，便于把注意力放在规则与输出变化上。记录「cargo tree 特性溯源与重复版本审计」实验时，命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 实作 2：cargo tree 特性溯源与重复版本审计 的主机程序记录
+#### 实作 2：cargo tree 特性溯源与重复版本审计的主机程序记录
 
 ```rust
 // 主题：cargo tree 特性溯源与重复版本审计（r06-026 示例 · edition 2024 · rustc 1.85）
@@ -121,7 +117,7 @@ fn main() {
 
 下面这段「cargo tree 特性溯源与重复版本审计」示例避免外部 crate，确保在任意 rustc 1.85 环境都能复现。「cargo tree 特性溯源与重复版本审计」的验收输出为：`tag=r06-026 first=Ok(42) second=Err(2)`。
 
-#### 代码 3：cargo tree 特性溯源与重复版本审计 的主机程序验证
+#### 代码 3：cargo tree 特性溯源与重复版本审计的主机程序验证
 
 ```rust
 // 主题：cargo tree 特性溯源与重复版本审计（r06-026 示例 · edition 2024 · rustc 1.85）
@@ -153,7 +149,7 @@ fn main() {
 
 示例 3 聚焦「cargo tree 特性溯源与重复版本审计」在主机侧的行为模型，目标板相关步骤另见后续说明。执行「cargo tree 特性溯源与重复版本审计」示例，预期输出：`tag=r06-026 d=28 l=r06-026-4`。
 
-#### 验证 4：cargo tree 特性溯源与重复版本审计 的诊断或说明
+#### 验证 4：cargo tree 特性溯源与重复版本审计的诊断或说明
 
 ```text
 # 版本记录（r06-026 · cargo tree 特性溯源与重复版本审计）
@@ -165,13 +161,13 @@ fn main() {
 
 ## 常见坑与编译错误
 
-1. 如果「cargo tree 特性溯源与重复版本审计」的实验结果异常，先检查是否踩中：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层 记录完整报错再决定修复方式。
+1. 如果「cargo tree 特性溯源与重复版本审计」的实验结果异常，先检查是否踩中：驱动与协议 crate 互相依赖形成循环，最终被迫合并或引入难以维护的 trait 胶水层记录完整报错再决定修复方式。
 
-2. 「cargo tree 特性溯源与重复版本审计」的示例一旦改动输入，就要检查是否触发：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库 别只验证原有成功路径。
+2. 「cargo tree 特性溯源与重复版本审计」的示例一旦改动输入，就要检查是否触发：在 no_std 目标 crate 的依赖树中意外引入默认开启 std 的 crate，交叉编译时报缺少标准库别只验证原有成功路径。
 
-3. 与「cargo tree 特性溯源与重复版本审计」相关的易错点是：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效 修复后补一条测试，避免相近写法再次触发。
+3. 与「cargo tree 特性溯源与重复版本审计」相关的易错点是：公开 API 直接暴露内部模块路径，重构目录后外部调用全部失效修复后补一条测试，避免相近写法再次触发。
 
-4. 「cargo tree 特性溯源与重复版本审计」的调试经验表明：只测试默认 feature 组合，未验证 no-default-features 与目标平台组合，发布后才发现关闭默认特性无法编译 先缩小复现范围，再判断是规则误用还是逻辑错误。
+4. 「cargo tree 特性溯源与重复版本审计」的调试经验表明：只测试默认 feature 组合，未验证 no-default-features 与目标平台组合，发布后才发现关闭默认特性无法编译先缩小复现范围，再判断是规则误用还是逻辑错误。
 
 围绕「cargo tree 特性溯源与重复版本审计」的常见坑与编译错误，分析「cargo tree 特性溯源与重复版本审计」数据流时，先核对「cargo tree 特性溯源与重复版本审计」的诊断线索，提示「cargo tree 特性溯源与重复版本审计」的实现，再回到「cargo tree 特性溯源与重复版本审计」的构建与运行结果逐项排查。
 
@@ -197,13 +193,13 @@ fn main() {
 
 参考答案，核对「cargo tree 特性溯源与重复版本审计」时，逐条解释「cargo tree 特性溯源与重复版本审计」命令块中的版本检查、构建检查与运行命令，在「cargo tree 特性溯源与重复版本审计」场景里，编译期约束优先由 cargo check 验证。记录「cargo tree 特性溯源与重复版本审计」结论时注明「cargo tree 特性溯源与重复版本审计」所用工具链与版本，就「cargo tree 特性溯源与重复版本审计」而言，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：cargo tree 特性溯源与重复版本审计 的代码审查
+### 练习 4（代码阅读与找错）：cargo tree 特性溯源与重复版本审计的代码审查
 
 找错题，运行「cargo tree 特性溯源与重复版本审计」示例时，「cargo tree 特性溯源与重复版本审计」示例若在循环中重复创建大对象，就「cargo tree 特性溯源与重复版本审计」而言，如何用复用缓冲或借用改写并验证结果一致。
 
 参考答案，讲清「cargo tree 特性溯源与重复版本审计」时，围绕「cargo tree 特性溯源与重复版本审计」做复盘时，评估「cargo tree 特性溯源与重复版本审计」边界时，把失败输入、实际诊断、修复差异与回归测试合并成一条可追溯记录。
 
-### 练习 5（编程与调试）：cargo tree 特性溯源与重复版本审计 的落地任务
+### 练习 5（编程与调试）：cargo tree 特性溯源与重复版本审计的落地任务
 
 文档任务，按「cargo tree 特性溯源与重复版本审计」的规则，为「cargo tree 特性溯源与重复版本审计」写一段库级文档示例并配置文档测试，从「cargo tree 特性溯源与重复版本审计」出发，确保示例可编译运行且输出与说明一致。
 
@@ -217,7 +213,7 @@ fn main() {
 
 复盘「cargo tree 特性溯源与重复版本审计」时，评估「cargo tree 特性溯源与重复版本审计」边界时，先把「cargo tree 特性溯源与重复版本审计」要点与代码逐条对应，核对「cargo tree 特性溯源与重复版本审计」时，再检查「cargo tree 特性溯源与重复版本审计」是否遗漏错误路径与边界输入。把「cargo tree 特性溯源与重复版本审计」的检查结论写进评审模板，评估「cargo tree 特性溯源与重复版本审计」边界时，后续改动可直接复用。
 
-#### 迁移提示：cargo tree 特性溯源与重复版本审计 用到项目前
+#### 迁移提示：cargo tree 特性溯源与重复版本审计用到项目前
 
 - 复盘「cargo tree 特性溯源与重复版本审计」时把主机侧验证与目标板验证分栏记录，避免把模型输出误当成硬件实测。
 - 完成「cargo tree 特性溯源与重复版本审计」后把示例中的演示常量替换为配置项，检查错误处理是否仍然完整清晰。
@@ -233,3 +229,7 @@ fn main() {
 ---
 
 **资料来源与核验**，验证「cargo tree 特性溯源与重复版本审计」输出时，关于「cargo tree 特性溯源与重复版本审计」，复盘「cargo tree 特性溯源与重复版本审计」时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「cargo tree 特性溯源与重复版本审计」命令以 rustc 1.85 与 edition 2024 为准，结合「cargo tree 特性溯源与重复版本审计」，核对「cargo tree 特性溯源与重复版本审计」的寄存器、引脚或时钟时，按「cargo tree 特性溯源与重复版本审计」的规则，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s25-public-api-sealed-trait](./r06-s25-public-api-sealed-trait.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s27-cargo-doc-private-links](./r06-s27-cargo-doc-private-links.md)

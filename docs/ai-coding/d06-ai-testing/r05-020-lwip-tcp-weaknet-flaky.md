@@ -1,9 +1,8 @@
 ---
-title: "LwIP/TCP项目 弱网与 Flaky 治理 清单"
-description: "LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux sockets）的弱网与 Flaky 治理：测试边界…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r05", "AI 辅助测试", "新写", "lwip-tcp", "topic/tcp", "topic/network"]
+title: "LwIP/TCP项目弱网与 Flaky 治理清单"
+description: "LwIP/TCP 协议栈与 Socket 排错（ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux sockets）的弱网与 Flaky 治理：测试边界…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -15,11 +14,11 @@ sources:
   - "tcpdump 手册页 · https://www.tcpdump.org/manpages/tcpdump.1.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# LwIP/TCP项目 弱网与 Flaky 治理 清单
+# LwIP/TCP项目弱网与 Flaky 治理清单
 
-「LwIP/TCP项目 弱网与 Flaky 治理 清单」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-new-020）。 本页按 弱网与 Flaky 治理 组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。」，核验日期 2026-12-16；算例口径 种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。
+「LwIP/TCP项目弱网与 Flaky 治理清单」不假设读者已记住手册细节，因此把对象「LwIP/TCP 协议栈与 Socket 排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D06-new-020）。本页按弱网与 Flaky 治理组织：验收命令为 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，通过标准为「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。」，核验日期 2026-12-16；算例口径种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。
 
-## 场景锚点与输入事实：LwIP/TCP项目 弱网与 Flaky…（D06-new-020）
+## 场景锚点与输入事实：LwIP/TCP项目弱网与 Flaky…（D06-new-020）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
@@ -28,10 +27,10 @@ sources:
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D06-new-020 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D06-new-020 |
 | 主验证命令 | `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` · 记录 D06-new-020 |
-| 验收指标 | 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。 · 记录 D06-new-020 |
+| 验收指标 | 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。· 记录 D06-new-020 |
 | 适用版本/核验日期 | ESP32-S3 LwIP 2.1.x / STM32G4+LAN8720 (RMII) / STM32G4+W5500 (SPI) / Linux…；核验日期：2026-12-16 · 记录 D06-new-020 |
 
-## 硬件/网络参数速查：LwIP/TCP项目 弱网与 Flaky…（D06-new-020）
+## 硬件/网络参数速查：LwIP/TCP项目弱网与 Flaky…（D06-new-020）
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
@@ -55,40 +54,40 @@ sources:
 - **事实 5：** 修复后连续 50 次运行 0 失败才移出隔离名单。（D06-new-020）
 - **事实 6：** IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-new-020）
 - **事实 7：** TCP 建立连接为三次握手 SYN → SYN-ACK → ACK；关闭为四次挥手 FIN/ACK，主动关闭方进入 TIME_WAIT（Linux 2MSL=60 s）。（D06-new-020）
-- **事实 8：** recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-new-020）
+- **事实 8：** recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-new-020）
 - **事实 9：** LwIP 错误码：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15。（D06-new-020）
 - **事实 10：** 种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）（D06-new-020）
 
-## 工程边界与上下文：LwIP/TCP项目 弱网与 Flaky…（D06-new-020）
+## 工程边界与上下文：LwIP/TCP项目弱网与 Flaky…（D06-new-020）
 
-本页 D06-new-020 处理「LwIP/TCP项目 弱网与 Flaky 治理 清单」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以 弱网与 Flaky 治理 为主线，先固定 种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。（记录 S7994-1911/1） 如果 lwIP 2.1.x 官方文档 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S7994-1911/2）
+本页 D06-new-020 处理「LwIP/TCP项目弱网与 Flaky 治理清单」，对象锁定为 LwIP/TCP 协议栈与 Socket 排错，方法以弱网与 Flaky 治理为主线，先固定种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。（记录 S7994-1911/1） 如果 lwIP 2.1.x 官方文档的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明。（记录 S7994-1911/2）
 
-检查 D06-new-020 时不要漏掉：任意分片下协议解析 100% 通过；把它对应到编号 S7994-1911 的命令输出。 把以下内容写入 D06-new-020 的复现记录：定位不稳定来源（时序、端口、共享状态、外部服务）（S7994-1911）。 检查 D06-new-020 时不要漏掉：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。（D06-new-020）；把它对应到编号 S7994-1911 的命令输出。
+检查 D06-new-020 时不要漏掉：任意分片下协议解析 100% 通过；把它对应到编号 S7994-1911 的命令输出。把以下内容写入 D06-new-020 的复现记录：定位不稳定来源（时序、端口、共享状态、外部服务）（S7994-1911）。检查 D06-new-020 时不要漏掉：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。（D06-new-020）；把它对应到编号 S7994-1911 的命令输出。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包。（D06-new-020），与 S7994-1911 对应的日志/抓包时间窗一并归档（D06-new-020）（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。 从 LwIP/TCP 协议栈与 Socket 排错 的观测点出发，对确实无法稳定的硬件在环用例标记隔离并每日跑，不计入阻断门禁但单独跟踪。（D06-new-020）；D06-new-020 的复跑结果记入 S7994-1911。 对 D06-new-020 的预算口径（S7994-1911）：输入 1314 token、输出 434 token、折算 USD 0.000915；伴随 0x011A/82 B/-59 dBm/16 s 的复算参数。
+面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包。（D06-new-020），与 S7994-1911 对应的日志/抓包时间窗一并归档（D06-new-020）（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。从 LwIP/TCP 协议栈与 Socket 排错的观测点出发，对确实无法稳定的硬件在环用例标记隔离并每日跑，不计入阻断门禁但单独跟踪。（D06-new-020）；D06-new-020 的复跑结果记入 S7994-1911。对 D06-new-020 的预算口径（S7994-1911）：输入 1314 token、输出 434 token、折算 USD 0.000915；伴随 0x011A/82 B/-59 dBm/16 s 的复算参数。
 
-验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。（记录 S7994-1911/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D06-new-020 记录不得只留结论。（记录 S7994-1911/4）
+验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。（记录 S7994-1911/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D06-new-020 记录不得只留结论。（记录 S7994-1911/4）
 
-记录 D06-new-020 的关键前提：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-new-020）；对应 S7994-1911 的证据文件。 面向 LwIP/TCP 协议栈与 Socket 排错 的交叉验证：recv() 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-new-020），与 S7994-1911 对应的日志/抓包时间窗一并归档（D06-new-020）（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。 围绕 D06-new-020，种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）（D06-new-020）；该条对应记录编号 S7994-1911。 记录 D06-new-020/S7994-1911 的示例参数：82 B 帧、0x011A 校验、-59 dBm、16 s 退避、1314/434 token（USD 0.000915）。
+记录 D06-new-020 的关键前提：IPv4 MTU 1500 字节，TCP MSS = 1500 − 20(IPv4 头) − 20(TCP 头) = 1460 字节；IPv6 下 MSS 为 1440。（D06-new-020）；对应 S7994-1911 的证据文件。面向 LwIP/TCP 协议栈与 Socket 排错的交叉验证：recv 返回 0 表示对端有序关闭；返回 -1 且 errno=EAGAIN/EWOULDBLOCK 表示非阻塞无数据或超时。（D06-new-020），与 S7994-1911 对应的日志/抓包时间窗一并归档（D06-new-020）（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。围绕 D06-new-020，种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）（D06-new-020）；该条对应记录编号 S7994-1911。记录 D06-new-020/S7994-1911 的示例参数：82 B 帧、0x011A 校验、-59 dBm、16 s 退避、1314/434 token（USD 0.000915）。
 
-面向 LwIP/TCP 协议栈与 Socket 排错 的「LwIP/TCP项目 弱网与 Flaky 治理 清单」（D06-new-020）：先列 弱网与 Flaky 治理 的输入/输出与判定阈值，再运行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 对照结果。（记录 S7994-1911/5） 对 D06-new-020 的预算口径（S7994-1911）：输入 1314 token、输出 434 token、折算 USD 0.000915；伴随 0x011A/82 B/-59 dBm/16 s 的复算参数。 记录 D06-new-020 的下一步：按 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并保存输出；若仍失败，把 用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI 写成最小反例。（记录 S7994-1911/6）
+面向 LwIP/TCP 协议栈与 Socket 排错的「LwIP/TCP项目弱网与 Flaky 治理清单」（D06-new-020）：先列弱网与 Flaky 治理的输入/输出与判定阈值，再运行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 对照结果。（记录 S7994-1911/5） 对 D06-new-020 的预算口径（S7994-1911）：输入 1314 token、输出 434 token、折算 USD 0.000915；伴随 0x011A/82 B/-59 dBm/16 s 的复算参数。记录 D06-new-020 的下一步：按 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 复跑并保存输出；若仍失败，把用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI 写成最小反例。（记录 S7994-1911/6）
 
-工作底稿里应保留这一条：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（D06-new-020 / S7994-1911）（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。 面向 LwIP/TCP 协议栈与 Socket 排错，串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；若偏差超阈值，按 D06-new-020 的步骤回退（S7994-1911）。 对 D06-new-020 的验收而言，典型故障现象：recv 长期返回 0 或 EAGAIN；核对通过后登记 S7994-1911。
+工作底稿里应保留这一条：LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13、ERR_RST=-14、ERR_CLSD=-15、ERR_ARG=-16；TCP flags SYN/FIN/RST/PSH/ACK（D06-new-020 / S7994-1911）（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。面向 LwIP/TCP 协议栈与 Socket 排错，串口日志 + Wireshark 抓 TCP 流 + ss -tanp + 弱网 tc netem（delay/loss/duplicate） + 断网注入；若偏差超阈值，按 D06-new-020 的步骤回退（S7994-1911）。对 D06-new-020 的验收而言，典型故障现象：recv 长期返回 0 或 EAGAIN；核对通过后登记 S7994-1911。
 
 ## 交付要点（8 条）（D06-new-020）
 
-1. **范围与完成定义。** 「LwIP/TCP项目 弱网与 Flaky 治理 清单」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法 弱网与 Flaky 治理，禁止把示例值当实测，任何范围外优化另立任务。 记录 D06-new-020：对象 LwIP/TCP 协议栈与 Socket 排错，方法 弱网与 Flaky 治理，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 lwip-tcp-weaknet-flaky，来源锚点 lwIP 2.1.x 官方文档，算例/预算 种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。
-3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D06-new-020：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D06-new-020：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。 与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D06-new-020）：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D06-new-020）：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险 未设置 recv/send 超时导致任务永久阻塞。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D06-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D06-new-020）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「LwIP/TCP项目弱网与 Flaky 治理清单」的第一约束是边界：对象 LwIP/TCP 协议栈与 Socket 排错，方法弱网与 Flaky 治理，禁止把示例值当实测，任何范围外优化另立任务。记录 D06-new-020：对象 LwIP/TCP 协议栈与 Socket 排错，方法弱网与 Flaky 治理，验收命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 lwip-tcp-weaknet-flaky，来源锚点 lwIP 2.1.x 官方文档，算例/预算种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915）。
+3. **事实参数与口径。** 引用官方来源 lwIP 2.1.x 官方文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D06-new-020：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D06-new-020：先执行 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。与异常路径；保留 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D06-new-020）：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包 5%、乱序 10%、重复 1%。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D06-new-020）：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI；次级风险未设置 recv/send 超时导致任务永久阻塞。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D06-new-020）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D06-new-020）：下次重跑 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D06-new-020）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 弱网与 Flaky 治理 的路径改写后执行，输出与版本需保存到证据目录（记录 D06-new-020）（补充：见「LwIP/TCP项目 弱网与 Flaky 治理 清单」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与弱网与 Flaky 治理的路径改写后执行，输出与版本需保存到证据目录（记录 D06-new-020）（补充：见「LwIP/TCP项目弱网与 Flaky 治理清单」）。
 
 ```bash
 tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap
@@ -121,11 +120,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 | 序号 | 检查维度 | 核对问题/现象 | 证据形式 | 判定/结论 |
 | --- | --- | --- | --- | --- |
-| 检查维度 1 | 「LwIP/TCP项目 弱网与 Flaky 治理 清单」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
-| 检查维度 2 | 「LwIP/TCP项目 弱网与 Flaky 治理 清单」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
-| 检查维度 3 | 「LwIP/TCP项目 弱网与 Flaky 治理 清单」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「LwIP/TCP项目 弱网与 Flaky 治理 清单」核对：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动… | 是否满足「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包… | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D06-new-020） |
-| 检查维度 5 | 「LwIP/TCP项目 弱网与 Flaky 治理 清单」核对：Flaky 测试首先隔离：同一提交重复运行 20 次… | 是否满足「Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包… | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D06-new-020） |
+| 检查维度 1 | 「LwIP/TCP项目弱网与 Flaky 治理清单」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
+| 检查维度 2 | 「LwIP/TCP项目弱网与 Flaky 治理清单」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
+| 检查维度 3 | 「LwIP/TCP项目弱网与 Flaky 治理清单」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
+| 检查维度 4 | 「LwIP/TCP项目弱网与 Flaky 治理清单」核对：弱网场景用 tc netem 明确参数：延迟 200 ms、抖动… | 是否满足「弱网场景用 tc netem 明确参数：延迟 200 ms、抖动 50 ms、丢包… | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D06-new-020） |
+| 检查维度 5 | 「LwIP/TCP项目弱网与 Flaky 治理清单」核对：Flaky 测试首先隔离：同一提交重复运行 20 次… | 是否满足「Flaky 测试首先隔离：同一提交重复运行 20 次，统计失败率并保存失败日志/截图/抓包… | 命令 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w… | 通过 / 需复核（D06-new-020） |
 
 ## 预算、重试与时间口径（D06-new-020）
 
@@ -139,11 +138,11 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 误区与纠正（D06-new-020）
 
-- **误区 1：** 把「用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-new-020）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-new-020）。
-- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D06-new-020）。 纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-new-020）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-new-020）。 纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-new-020）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915） 仅作口径说明，上板需仪器与环境记录（D06-new-020）。 纠正：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI（记录 D06-new-020）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-new-020）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-new-020）。
+- **误区 1：** 把「用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D06-new-020）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-new-020）。
+- **误区 2：** 未核对版本与来源就引用参数：lwIP 2.1.x 官方文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D06-new-020）。纠正：LwIP pbuf/socket 池配置过小或泄漏（记录 D06-new-020）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖未设置 recv/send 超时导致任务永久阻塞，必须保留失败输出与 diff（D06-new-020）。纠正：TCP 未处理部分读/写与 EAGAIN（记录 D06-new-020）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 7994 示例：帧长 82 B、CRC16=0x011A、RSSI -59 dBm、退避 16 s、输入约 1314 token/输出约 434 token（示例单价折算 USD 0.000915） 仅作口径说明，上板需仪器与环境记录（D06-new-020）。纠正：用 retry 掩盖真实缺陷；sleep 时间不足或过长拖慢 CI（记录 D06-new-020）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D06-new-020）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D06-new-020）。
 
 ## 验收核对表（D06-new-020）
 
@@ -154,13 +153,13 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - [ ] 1000 次请求后 fd 数与 heap 稳定（D06-new-020）
 - [ ] 拔网线后 60 s 内自动恢复（D06-new-020）
 - [ ] 已保存 `tcpdump -i any -nn -S -s0 'tcp port 8080' -w tcp.pcap` 的原始输出、退出码与版本/日期（2026-12-16）（D06-new-020）
-- [ ] 已核对 lwIP 2.1.x 官方文档 的适用版本/章节并标注来源（D06-new-020）
+- [ ] 已核对 lwIP 2.1.x 官方文档的适用版本/章节并标注来源（D06-new-020）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D06-new-020）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D06-new-020）
 
 ## 参考与互链（D06-new-020）
 
-- R05 配套深化页：[r05-deepen-020-lwip-tcp-weaknet-flaky-handoff.md](r05-deepen-020-lwip-tcp-weaknet-flaky-handoff.md)
+- 配套深化页：[r05-deepen-020-lwip-tcp-weaknet-flaky-handoff.md](r05-deepen-020-lwip-tcp-weaknet-flaky-handoff.md)
 - 同模块关联：[r05-008-ble-gatt-property-mutation.md](r05-008-ble-gatt-property-mutation.md)
 - 跨模块阅读 D09：[r05-001-mcp-tcpdump-tool.md](../d09-mcp-agent-skills/r05-001-mcp-tcpdump-tool.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 
 ## 来源与访问日期（D06-new-020）
 
-以下来源用于「LwIP/TCP项目 弱网与 Flaky 治理 清单」R05 口径核对（记录 D06-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LwIP/TCP项目弱网与 Flaky 治理清单」 口径核对（记录 D06-new-020），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-020）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-020）
@@ -177,3 +176,7 @@ print(f"PASS {len(CASES)}/{len(CASES)}")
 - RFC 768 UDP：[https://www.rfc-editor.org/rfc/rfc768.html](https://www.rfc-editor.org/rfc/rfc768.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-020）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-020）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D06-new-020）
+
+---
+
+**上一篇**：[从用例到证据：LwIP/TCP 集成测试与抓包回放](./r05-019-lwip-tcp-integration-replay.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[无线 OTA 升级、签名与回滚边界值与等价类测试：测试设计](./r05-021-ota-update-boundary-equivalence.md)

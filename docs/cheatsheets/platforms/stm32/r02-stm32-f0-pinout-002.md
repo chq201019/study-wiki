@@ -1,18 +1,16 @@
 ---
-title: "STM32F0 引脚映射速查表：中断引脚与边沿触发映射（STM32F030C8T6 · R02-002）"
-description: "STM32F0 引脚映射速查表：中断引脚与边沿触发映射；适用 STM32F030C8T6 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F0 引脚映射速查表：中断引脚与边沿触发映射（STM32F030C8T6）"
+description: "STM32F0 引脚映射速查表：中断引脚与边沿触发映射；适用 STM32F030C8T6 与 STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
   - "series/stm32-f0"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
 series: "stm32-f0"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F0 / STM32F030C8T6 / STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F0 引脚映射速查表：中断引脚与边沿触发映射（STM32F030C8T6 · R02-002）
+# STM32F0 引脚映射速查表：中断引脚与边沿触发映射（STM32F030C8T6）
 
-> **适用型号/版本**：STM32F0（代表：STM32F030C8T6）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：STM32F0（代表：STM32F030C8T6）｜ **SDK/工具链**：STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断引脚与边沿触发映射 / 典型模块引脚选择**：舵机 SG90（TIM1_CH1 50 Hz）、无源蜂鸣器（TIM3_CH1 PA6）、继电器模块（PB1 推挽输出 + 三极管） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准） 设计电平与限流。
 9. **低功耗与定时引脚约束 · 中断引脚与边沿触发映射**：PWR_CR 设定低功耗调压器与唤醒源，按 RM0360 PWR 章节查验；低功耗唤醒引脚需来自 SCB->SCR 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（中断引脚与边沿触发映射）**：同系列不同封装或板卡（STM32F072CBT6、Nucleo-F030R8）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **中断引脚与边沿触发映射｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **中断引脚与边沿触发映射 / 核验与来源**：核验日期 2026-12-16；基于 ST STM32F0 系列 Errata（2026-12 核验） 与 ST RM0360 STM32F0x0/x1/x2/x8 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F0 TIM · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32F030C8T6 · R02-002
+/* STM32Cube STM32F0 TIM · STM32CubeF0 v1.11.x / HAL v1.11.x / LL v1.11.x · STM32F030C8T6 · 
  * 主题: 中断引脚与边沿触发映射 | 焦点: PA11/PA12（USB DM/DP 按型号） */
 #include "stm32f0xx_hal.h"
 void r02_pwm_init(void) {
@@ -81,35 +79,35 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32F030C8T6 的「中断引脚与边沿触发映射」复核清单查验 PA11/PA12（USB DM/DP 按型号） 与 PB6/PB7（I2C1 SCL/SDA），防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32F030C8T6 的「中断引脚与边沿触发映射」复核清单查验 PA11/PA12（USB DM/DP 按型号） 与 PB6/PB7（I2C1 SCL/SDA），防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_TIM_PWM_Start 返回 HAL_ERROR（通道未设置）。
 - HAL_ERROR：GPIO 初始化结构参数非法或外设未就绪。
 - HardFault_Handler（无效函数指针/栈溢出）。
-- 设置边界：PA11/PA12（USB DM/DP 按型号） 与 PB6/PB7（I2C1 SCL/SDA） 不可直接照搬其他型号的复用/时钟/中断设置，需按 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册 对照复位值与保留位。
+- 设置边界：PA11/PA12（USB DM/DP 按型号） 与 PB6/PB7（I2C1 SCL/SDA） 不可直接照搬其他型号的复用/时钟/中断设置，需按 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册对照复位值与保留位。
 - 版本边界：STM32CubeF0 v1.11.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「中断引脚与边沿触发映射」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（STM32F030C8T6）：围绕「中断引脚与边沿触发映射」在 PA11/PA12（USB DM/DP 按型号） 上搭建最小测试，记录 `arm-none-eabi-gcc --version` 的输出，并比对 `GPIOA_AFRL/AFRH` 的读回值。
-- 任务 B：以 PB6/PB7（I2C1 SCL/SDA） 作交叉排查，对照 `TIM14_CCMR1` 与 `TIMx_CCx` 排查周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 PB6/PB7（I2C1 SCL/SDA） 作交叉排查，对照 `TIM14_CCMR1` 与 `TIMx_CCx` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Stop 唤醒后未重新设置时钟导致 UART 波特率错误」边界场景，按本篇定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F030C8T6｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 STM32F030C8T6｜SDK STM32CubeF0 v1.11.x｜文档 ST RM0360 STM32F030x4/x6/x8/xC 与 STM32F070 参考手册｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | STM32F0 | STM32F030C8T6
+#  复核命令单 | STM32F0 | STM32F030C8T6
 # 主题: 中断引脚与边沿触发映射 | 焦点: PA11/PA12（USB DM/DP 按型号）
 openocd -f interface/stlink.cfg -f target/stm32f0x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-stm32-f0-pinout-003.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f0-pinout-003.md)
+
+---
+
+**上一篇**：[STM32F0 引脚映射速查表：GPIO 输入输出与上下拉（STM32F030F4P6 · R0](./r02-stm32-f0-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F0 引脚映射速查表：定时器通道与 PWM 输出引脚（STM32F072CBT6](./r02-stm32-f0-pinout-003.md)

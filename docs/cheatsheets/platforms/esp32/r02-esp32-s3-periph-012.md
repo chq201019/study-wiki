@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-S3-DevKitC-1 · R02-012）"
-description: "ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-S3-DevKitC-1）"
+description: "ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-s3"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-s3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitC-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-S3-DevKitC-1 · R02-012）
+# ESP32-S3 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（ESP32-S3-DevKitC-1）
 
-> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-012
+> **适用型号/版本**：ESP32-S3（代表：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（复位源/启动设置/BOOT 寄存器）**：GPIO_INTR_NEGEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **复位源/启动设定/BOOT 寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-S3；ESP_ERR_INVALID_ARG（GPIO 26–32 用于 Flash） 是「复位源/启动设定/BOOT 寄存器」高发故障；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **复位源/启动设置/BOOT 寄存器 / 调试观测与读回**：运用 idf.py set-target esp32s3、idf.py build 或调试器读回 GPIO_OUT_W1TS_REG 与外设状态寄存器；结合 GPIO1/GPIO2（ADC1/普通 IO） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性复核 · 复位源/启动设置/BOOT 寄存器**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
+11. **迁移与兼容性复核 · 复位源/启动设置/BOOT 寄存器**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_ENABLE_REG 等目标寄存器逐项复验。
 12. **来源与边界说明（复位源/启动设置/BOOT 寄存器）**：核验日期 2026-12-16；基于 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32-S3 Series Datasheet v1.9 Pin Definitions；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -60,12 +58,12 @@ sources:
 | GPIO_OUT_W1TS_REG | 定时器/PWM（复位源/启动设置/BOOT 寄存器） | GPIO_OUT_W1TS_REG | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（复位源/启动设置/BOOT 寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；GPIO_INTR_LOW_LEVEL 标志需按手册清除 |
 | TIMG_T0ALARMLO_REG | 外设时钟/状态（复位源/启动设定/BOOT 寄存器） | GPIO_OUT_W1TS_REG | 写前核实时钟已使能；GPIO_INTR_HIGH_LEVEL 标志需按手册清除 |
-| RTC_CNTL_STATE0_REG | 看门狗/复位（复位源/启动设置/BOOT 寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；TWDT 任务看门狗 标志需按手册清除 |
+| RTC_CNTL_STATE0_REG | 看门狗/复位（复位源/启动设置/BOOT 寄存器） | GPIO_OUT_W1TS_REG | 写前查明时钟已使能；TWDT 任务看门狗标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-DevKitC-1 · R02-012
+// ESP-IDF v5.5.x GPTimer · ESP32-S3 · ESP32-S3-DevKitC-1 · 
 // 主题: 复位源/启动配置/BOOT 寄存器 | 焦点: GPIO_OUT_W1TS_REG
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -84,7 +82,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3（ESP32-S3-DevKitC-1）的「复位源/启动设置/BOOT 寄存器」场景，先锁定焦点资源 GPIO_OUT_W1TS_REG 与 GPIO_IN_REG，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-012 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3（ESP32-S3-DevKitC-1）的「复位源/启动设置/BOOT 寄存器」场景，先锁定焦点资源 GPIO_OUT_W1TS_REG 与 GPIO_IN_REG，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「复位源/启动设置/BOOT 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-012）
+## 实作任务单
 
 - 任务 A（ESP32-S3-DevKitC-1）：围绕「复位源/启动设置/BOOT 寄存器」在 GPIO_OUT_W1TS_REG 上搭建最小复验，记录 `idf.py --version` 的输出，并查验 `RTC_GPIO_OUT/ENABLE/STATUS` 的读回值。
-- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录 R02-012 实测波形。
+- 任务 B：以 GPIO_IN_REG 作交叉查验，对照 `TIMG_T0ALARMHI_REG` 与 `TWDT 任务看门狗` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) task_wdt: Task watchdog got triggered」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-012｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3-DevKitC-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-012 复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
+#  复核命令单 | ESP32-S3 | ESP32-S3-DevKitC-1
 # 主题: 复位源/启动配置/BOOT 寄存器 | 焦点: GPIO_OUT_W1TS_REG
 esptool.py --chip esp32s3 chip_id
 esptool.py --chip esp32s3 read_mac
 openocd -f board/esp32s3-builtin.cfg
 xtensa-esp32s3-elf-gdb build/app.elf
-echo 'verify R02-012 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-012 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-013（同系列同表型）](./r02-esp32-s3-periph-013.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s3-periph-013.md)
+
+---
+
+**上一篇**：[ESP32-S3 外设/寄存器速查表：中断优先级与向量表配置（ESP32-S3-WROOM-1](./r02-esp32-s3-periph-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 外设/寄存器速查表：调试寄存器与断点观测（ESP32-S3-DevKitM-1](./r02-esp32-s3-periph-013.md)

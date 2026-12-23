@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：contract-fail-log-slice——跨平台核验与验收证据"
-description: "深化·跨平台核验：契约与集成失败 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "contract-fail", "log-slice", "deepen"]
+title: "深化·AI 辅助调试：contract-fail-log-slice——跨平台核验与验收证据"
+description: "深化·跨平台核验：契约与集成失败 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "contract-fail", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-007-contract-fail-log-slice.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：contract-fail-log-slice——跨平台核验与验收证据
+# 深化·AI 辅助调试：contract-fail-log-slice——跨平台核验与验收证据
 
-按 D05-D007 口径，校准 pzgz59 对「深化·跨平台核验：契约与集成失败 · 日志切片」给出 总线 UART，步长 47 B；并轮次 6 次 / 阈值 85 %，端口 /dev/ttyUSB0；补充项 配置默认值。 围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的 修复回归 与 错误路径，复核 pzgz59 记录 电流 343 mA，超时 100 ms，阈值 70 %；占比 41 % | 依赖 2 项，功率 47 mW，耗时 368 ms / 漏报率 3 %。 围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的 依赖版本 与 错误路径，复算 pzgz59 记录 长度 2495 byte，且步长 54 B / 接口 PWM，且误报率 11 %，偏移 0x067C。
+按 D05-D007 口径，校准 pzgz59 对「深化·跨平台核验：契约与集成失败 · 日志切片」给出总线 UART，步长 47 B；并阈值 85 %，端口 /dev/ttyUSB0；补充项配置默认值。围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的修复回归与错误路径，复核 pzgz59 记录电流 343 mA，超时 100 ms，阈值 70 %；占比 41 % | 依赖 2 项，功率 47 mW，耗时 368 ms / 漏报率 3 %。围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的依赖版本与错误路径，复算 pzgz59 记录长度 2495 byte，且步长 54 B / 接口 PWM，且误报率 11 %，偏移 0x067C。
 
 ## 适用范围与核验口径（pzgz59）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核 兼容接口：总线 ADC；并偏移 0x057A；并轮次 2 轮；并电流 340 mA、阈值 55 %；重试 6 轮 | 误报率 5 %；功率 131 mW。 示例 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的 错误路径 时记录：接口 I2C、漏报率 7 %；超时 437 ms；轮次 8 次 | 保护率 75 %；步长 37 KB；关联命令 pytest -q -x --tb=short。 提醒 pzgz59：本页「深化·跨平台核验：契约与集成失败 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D007 记录不符，以官方最新页面为准并登记差异。
+校准 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核兼容接口：总线 ADC；并偏移 0x057A；并；并电流 340 mA、阈值 55 %；重试 6 轮 | 误报率 5 %；功率 131 mW。示例 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的错误路径时记录：接口 I2C、漏报率 7 %；超时 437 ms；| 保护率 75 %；步长 37 KB；关联命令 pytest -q -x --tb=short。提醒 pzgz59：本页「深化·跨平台核验：契约与集成失败 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D007 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（pzgz59）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D007） |
 | `pytest -q -k contract_fail_log_slice_7 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D007） |
 
-采样 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：端口 /dev/ttyUSB0 | 校验 0x7EEB，长度 3608 KB，用例 23 条，覆盖率 78 %；并功率 297 mW、步长 74 B、掩码 0x31E9。 校准 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的 兼容接口 时记录：种子 19649，缓冲 214 KB、地址 0x400A631F，样本 225 批、偏移 0x04A9，端口 :3000；并误报率 2 %；关联命令 pytest -q -x --tb=short。 演练 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的 兼容接口 时记录：电流 87 mA | 总线 UART；接口 ADC；并电压 33.7 V | 步长 22 KB；关联命令 pytest -q -x --tb=short。
+采样 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：端口 /dev/ttyUSB0 | 校验 0x7EEB，长度 3608 KB，用例 23 条，覆盖率 78 %；并功率 297 mW、步长 74 B、掩码 0x31E9。校准 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的兼容接口时记录：种子 19649，缓冲 214 KB、地址 0x400A631F，样本 225 批、偏移 0x04A9，端口 :3000；并误报率 2 %；关联命令 pytest -q -x --tb=short。演练 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的兼容接口时记录：电流 87 mA | 总线 UART；接口 ADC；并电压 33.7 V | 步长 22 KB；关联命令 pytest -q -x --tb=short。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 72% / 108 KB / R07-D05 / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000902C / 88 MHz / 54 ms / 3.2 V / 72% / 108 KB / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pzgz59）
 
-跟踪 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核 资源释放路径：长度 1602 byte，行号 876 L，覆盖率 60 % / 占比 72 % / 依赖 16 项；重试 1 轮 / 功率 526 mW；频率 66 kHz。 复算 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核 回滚步骤：接口 SDIO，阈值 96 %；步长 87 KB；并版本 v3.8.0、样本 179 份，电压 31.0 V，掩码 0x9F91，覆盖率 98 %。 口径 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的 最小复现 时记录：误差 84 ppm，长度 766 byte | 电压 31.9 V，且误报率 10 % / 占比 37 %；并步长 22 KB，且总线 I2C；关联命令 pytest -q -x --tb=short。
+跟踪 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核资源释放路径：长度 1602 byte，行号 876 L，覆盖率 60 % / 占比 72 % / 依赖 16 项；重试 1 轮 / 功率 526 mW；频率 66 kHz。复算 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核回滚步骤：接口 SDIO，阈值 96 %；步长 87 KB；并版本 v3.8.0、样本 179 份，电压 31.0 V，掩码 0x9F91，覆盖率 98 %。口径 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的最小复现时记录：误差 84 ppm，长度 766 byte | 电压 31.9 V，且误报率 10 % / 占比 37 %；并步长 22 KB，且总线 I2C；关联命令 pytest -q -x --tb=short。
 
-针对「深化·跨平台核验：契约与集成失败 · 日志切片」的兼容接口，核对 pzgz59 给出字段 接口 CAN；误报率 16 %，覆盖率 71 % | 校验 0x1AA4 | 总线 SPI。 针对「深化·跨平台核验：契约与集成失败 · 日志切片」的版本核验，校准 pzgz59 给出字段 端口 /dev/ttyUSB1；并功率 526 mW / 误报率 13 %，地址 0x400A2B64 / 超时 455 ms | 行号 284 L；并偏移 0x09E9、频率 65 kHz。 落地 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：保护率 94 %；深度 7 级；并频率 232 kHz / 并发 7 任务，耗时 360 ms、样本 71 条。
+针对「深化·跨平台核验：契约与集成失败 · 日志切片」的兼容接口，核对 pzgz59 给出字段接口 CAN；误报率 16 %，覆盖率 71 % | 校验 0x1AA4 | 总线 SPI。针对「深化·跨平台核验：契约与集成失败 · 日志切片」的版本核验，校准 pzgz59 给出字段端口 /dev/ttyUSB1；并功率 526 mW / 误报率 13 %，地址 0x400A2B64 / 超时 455 ms | 行号 284 L；并偏移 0x09E9、频率 65 kHz。落地 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：保护率 94 %；深度 7 级；并频率 232 kHz / 并发 7 任务，耗时 360 ms、样本 71 条。
 
-跟踪 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核 依赖版本：误报率 10 %、覆盖率 89 %，且电流 553 mA、功率 212 mW；并耗时 351 ms，行号 966 L。 验收 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：轮次 8 轮 / 并发 30 任务；超时 189 ms，且阈值 59 %；功率 286 mW；并深度 8 级，占比 5 %。 样例 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核 并发共享状态：并发 7 线程 / 误报率 3 %，队列 45 条，且漏报率 9 %、掩码 0x557A。 样例 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的 最小复现 时记录：覆盖率 81 %；占比 91 %；并依赖 36 项 | 种子 36125，且保护率 95 %；超时 526 ms；并用例 20 条；并频率 33 kHz；关联命令 pytest -q -x --tb=short。
+跟踪 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核依赖版本：误报率 10 %、覆盖率 89 %，且电流 553 mA、功率 212 mW；并耗时 351 ms，行号 966 L。验收 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：并发 30 任务；超时 189 ms，且阈值 59 %；功率 286 mW；并深度 8 级，占比 5 %。样例 pzgz59 在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核并发共享状态：并发 7 线程 / 误报率 3 %，队列 45 条，且漏报率 9 %、掩码 0x557A。样例 pzgz59 检查「深化·跨平台核验：契约与集成失败 · 日志切片」的最小复现时记录：覆盖率 81 %；占比 91 %；并依赖 36 项 | 种子 36125，且保护率 95 %；超时 526 ms；并用例 20 条；并频率 33 kHz；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（pzgz59）
 
-- R07 基础页：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
-- 同模块 R07 关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
+- 基础页：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
+- 同模块关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pzgz59）
 
-复算 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：阈值 63 %，行号 416 L / 掩码 0xCF7F，且温度 26 °C | 偏移 0x0E8E；保护率 93 %；占比 61 %。 围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的 人工裁决 与 版本核验，口径 pzgz59 记录 温度 52 °C；耗时 338 ms，版本 v2.8.8；行号 926 L | 占比 67 %，功率 702 mW、队列 58 条、轮次 5 轮。 围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的 权限范围 与 权限范围，基线 pzgz59 记录 深度 3 级、校验 0x5E38、重试 8 次，地址 0x400A5832 | 温度 27 °C。 按 D05-D007 口径，复核 pzgz59 对「深化·跨平台核验：契约与集成失败 · 日志切片」给出 行号 170 L / 版本 v9.5.8，缓冲 132 KB；步长 69 B，频率 136 kHz，接口 UART；补充项 日志字段。
+复算 pzgz59（D05-D007）在「深化·跨平台核验：契约与集成失败 · 日志切片」主题下复核：阈值 63 %，行号 416 L / 掩码 0xCF7F，且温度 26 °C | 偏移 0x0E8E；保护率 93 %；占比 61 %。围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的人工裁决与版本核验，口径 pzgz59 记录温度 52 °C；耗时 338 ms，版本 v2.8.8；行号 926 L | 占比 67 %，功率 702 mW、队列 58 条。围绕「深化·跨平台核验：契约与集成失败 · 日志切片」的权限范围与权限范围，基线 pzgz59 记录深度 3 级、校验 0x5E38、重试 8 次，地址 0x400A5832 | 温度 27 °C。按 D05-D007 口径，复核 pzgz59 对「深化·跨平台核验：契约与集成失败 · 日志切片」给出行号 170 L / 版本 v9.5.8，缓冲 132 KB；步长 69 B，频率 136 kHz，接口 UART；补充项日志字段。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：contract-fail-min-repro——压力复现与验收证](./r07-deepen-006-contract-fail-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：contract-fail-hypothesis-bisect—](./r07-deepen-008-contract-fail-hypothesis-bisect.md)

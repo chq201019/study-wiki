@@ -1,9 +1,8 @@
 ---
-title: "TDD 红绿重构工作流：帧编解码 的先写失败测试、最小实现与重构防回归"
-description: "TDD 红绿重构工作流：帧编解码：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "tdd", "frame"]
+title: "TDD 红绿重构工作流：帧编解码的先写失败测试、最小实现与重构防回归"
+description: "TDD 红绿重构工作流：帧编解码：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "frame"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest / cargo test / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# TDD 红绿重构工作流：帧编解码 的先写失败测试、最小实现与重构防回归
+# TDD 红绿重构工作流：帧编解码的先写失败测试、最小实现与重构防回归
 
-口径 ozlv55：步长 53 B；掩码 0x22B0；样本 25 份；功率 240 mW；时钟 142 MHz；偏移 0x07CD。 示例 ozlv55：温度 43 °C，总线 GPIO，掩码 0x6676，电流 556 mA，时钟 43 MHz，接口 DMA；主题 TDD 红绿重构工作流：帧编解码。 示例 ozlv55：功率 172 mW；电压 3.6 V；阈值 78 %；接口 UART。
+口径 ozlv55：步长 53 B；掩码 0x22B0；样本 25 份；功率 240 mW；时钟 142 MHz；偏移 0x07CD。示例 ozlv55：温度 43 °C，总线 GPIO，掩码 0x6676，电流 556 mA，时钟 43 MHz，接口 DMA；主题 TDD 红绿重构工作流：帧编解码。示例 ozlv55：功率 172 mW；电压 3.6 V；阈值 78 %；接口 UART。
 
 ## 适用范围与核验口径（aammud）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ozlv55：接口 PWM、电压 2.4 V、掩码 0x6676、偏移 0x6359。 跟踪 ozlv55：电流 367 mA、接口 GPIO、功率 58 mW、样本 105 组、校验 0x23F6、阈值 68 %。 验收 ozlv55：步长 63 B，阈值 70 %，重试 8 轮，总线 I2C。
+样例 ozlv55：接口 PWM、电压 2.4 V、掩码 0x6676、偏移 0x6359。跟踪 ozlv55：电流 367 mA、接口 GPIO、功率 58 mW、样本 105 组、校验 0x23F6、阈值 68 %。验收 ozlv55：步长 63 B，阈值 70 %，重试 8 轮，总线 I2C。
 
 ## 核心要点（8 条）（aammud）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k frame_codec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-045） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-045） |
 
-核对 ozlv55：超时 484 ms，掩码 0x22B0，总线 CAN，接口 GPIO，校验 0x23F6，时钟 163 MHz。 记录 ozlv55：掩码 0xD12C；样本 20 条；重试 5 轮；电流 465 mA；接口 I2C；频率 492 kHz。 验收 ozlv55：掩码 0xD12C；温度 53 °C；频率 693 kHz；接口 UART；电流 415 mA；步长 33 KB。
+核对 ozlv55：超时 484 ms，掩码 0x22B0，总线 CAN，接口 GPIO，校验 0x23F6，时钟 163 MHz。记录 ozlv55：掩码 0xD12C；样本 20 条；重试 5 轮；电流 465 mA；接口 I2C；频率 492 kHz。验收 ozlv55：掩码 0xD12C；温度 53 °C；频率 693 kHz；接口 UART；电流 415 mA；步长 33 KB。
 
 ```python
 # Red 阶段：帧编解码（D06-new-045）先写失败测试
@@ -93,7 +92,7 @@ pytest -q -k frame_codec && git diff --stat
 
 ## 可核验事实清单（10 条）（aammud）
 
-- **事实 1：** 记录 D06-new-045：帧编解码 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x03B1 / 96 ms / 2.4 V / I2C / E0196 / 核验日期：2026-12-17）（D06-new-045）
+- **事实 1：** 记录 D06-new-045：帧编解码使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x03B1 / 96 ms / 2.4 V / I2C / E0196 / 核验日期：2026-12-17）（D06-new-045）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「帧编解码」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x01AC / 109 ms / 2.5 V / ADC / E0199 / 核验日期：2026-12-17）（D06-new-045）
 - **事实 3：** 失败模式：先写实现再补测试，测试从未在缺陷版本上失败过（0x024F / 122 ms / 2.6 V / ADC / E0202 / 核验日期：2026-12-17）（D06-new-045）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x01DF / 135 ms / 2.7 V / GPIO / E0205 / 核验日期：2026-12-17）（D06-new-045）
@@ -141,31 +140,35 @@ pytest -q -k frame_codec && git diff --stat
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000406E / 48 MHz / 120 ms / 3.1 V / 76% / 174 KB / R06-D06 / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000406E / 48 MHz / 120 ms / 3.1 V / 76% / 174 KB / E0466 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aammud）
 
-核对 ozlv55：接口 PWM、步长 47 KB、偏移 0x2231、电压 3.1 V、样本 93 条、电流 544 mA。 口径 ozlv55：电流 336 mA、重试 5 次、校验 0x3408、步长 36 KB、电压 2.1 V。 样例 ozlv55：步长 40 B；接口 ADC；校验 0x3408；功率 627 mW；命令 cargo test -- --nocapture。
+核对 ozlv55：接口 PWM、步长 47 KB、偏移 0x2231、电压 3.1 V、样本 93 条、电流 544 mA。口径 ozlv55：电流 336 mA、重试 5 次、校验 0x3408、步长 36 KB、电压 2.1 V。样例 ozlv55：步长 40 B；接口 ADC；校验 0x3408；功率 627 mW；命令 cargo test -- --nocapture。
 
-归档 ozlv55：阈值 76 %，功率 240 mW，频率 671 kHz，温度 50 °C，样本 69 份，时钟 205 MHz。 归档 ozlv55：温度 21 °C、样本 111 组、校验 0x3408、超时 83 ms、时钟 114 MHz、掩码 0x7A00。 复核 ozlv55：步长 44 B；接口 UART；功率 189 mW；阈值 78 %；电压 2.9 V。
+归档 ozlv55：阈值 76 %，功率 240 mW，频率 671 kHz，温度 50 °C，样本 69 份，时钟 205 MHz。归档 ozlv55：温度 21 °C、样本 111 组、校验 0x3408、超时 83 ms、时钟 114 MHz、掩码 0x7A00。复核 ozlv55：步长 44 B；接口 UART；功率 189 mW；阈值 78 %；电压 2.9 V。
 
-记录 ozlv55：校验 0xE741；样本 58 组；掩码 0x6676；时钟 117 MHz；功率 857 mW；温度 16 °C。 基线 ozlv55：电压 3.3 V，接口 PWM，总线 SPI，功率 202 mW。 复核 ozlv55：功率 271 mW，样本 37 份，步长 40 KB，时钟 85 MHz，温度 32 °C，掩码 0x7A00。 归档 ozlv55：超时 317 ms，电流 568 mA，温度 68 °C，偏移 0x6359。 跟踪 ozlv55：温度 78 °C，校验 0x9F77，电流 173 mA，频率 393 kHz，时钟 193 MHz。
+记录 ozlv55：校验 0xE741；样本 58 组；掩码 0x6676；时钟 117 MHz；功率 857 mW；温度 16 °C。基线 ozlv55：电压 3.3 V，接口 PWM，总线 SPI，功率 202 mW。复核 ozlv55：功率 271 mW，样本 37 份，步长 40 KB，时钟 85 MHz，温度 32 °C，掩码 0x7A00。归档 ozlv55：超时 317 ms，电流 568 mA，温度 68 °C，偏移 0x6359。跟踪 ozlv55：温度 78 °C，校验 0x9F77，电流 173 mA，频率 393 kHz，时钟 193 MHz。
 
 ## 关联阅读（aammud）
 
-- R06 配套深化页：[r06-deepen-045-d06-tdd-frame-codec.md](r06-deepen-045-d06-tdd-frame-codec.md)
-- 同模块 R06 关联页（D06-new-094）：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
+- 配套深化页：[r06-deepen-045-d06-tdd-frame-codec.md](r06-deepen-045-d06-tdd-frame-codec.md)
+- 同模块关联页（D06-new-094）：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mih51：样本 82 条，阈值 72%，超时 287 ms，校验 0x0035，SPI 总线 200 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。 记录 mih51：样本 11 条，阈值 93%，超时 240 ms，校验 0x0951，UART 总线 77 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。 记录 mih51：样本 62 条，阈值 70%，超时 207 ms，校验 0x0991，DMA 总线 24 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。
+记录 mih51：样本 82 条，阈值 72%，超时 287 ms，校验 0x0035，SPI 总线 200 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。记录 mih51：样本 11 条，阈值 93%，超时 240 ms，校验 0x0951，UART 总线 77 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。记录 mih51：样本 62 条，阈值 70%，超时 207 ms，校验 0x0991，DMA 总线 24 MHz，主题 TDD 红绿重构工作流：帧编解码，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（aammud）
 
-跟踪 ozlv55：偏移 0xCF24，总线 SPI，样本 23 组，电流 360 mA。 样例 ozlv55：频率 33 kHz、偏移 0x45E4、样本 108 组、总线 UART、校验 0x23F6、功率 833 mW。 归档 ozlv55：校验 0xE741；电压 3.5 V；重试 8 次；时钟 141 MHz。 口径 ozlv55：掩码 0xD12C、接口 CAN、偏移 0x2231、重试 6 轮、超时 388 ms。 提醒 ozlv55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：帧编解码」记录不符以官方最新页面为准。 核对 ozlv55：记录 D06-new-045 的主题为「TDD 红绿重构工作流：帧编解码」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+跟踪 ozlv55：偏移 0xCF24，总线 SPI，样本 23 组，电流 360 mA。样例 ozlv55：频率 33 kHz、偏移 0x45E4、样本 108 组、总线 UART、校验 0x23F6、功率 833 mW。归档 ozlv55：校验 0xE741；电压 3.5 V；重试 8 次；时钟 141 MHz。口径 ozlv55：掩码 0xD12C、接口 CAN、偏移 0x2231、重试 6 轮、超时 388 ms。提醒 ozlv55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流：帧编解码」记录不符以官方最新页面为准。核对 ozlv55：记录 D06-new-045 的主题为「TDD 红绿重构工作流：帧编解码」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流：固定块分配器的先写失败测试、最小实现与重构防回归](./r06-044-d06-tdd-pool-allocator.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流：LRU 缓存的先写失败测试、最小实现与重构防回归](./r06-046-d06-tdd-lru-cache.md)

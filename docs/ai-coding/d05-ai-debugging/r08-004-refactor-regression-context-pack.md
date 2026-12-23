@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：重构回归失败定位的调试上下文打包"
-description: "重构回归失败定位 · 调试上下文打包：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "refactor-regression", "context-pack"]
+title: " 调试：重构回归失败定位的调试上下文打包"
+description: "重构回归失败定位 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "refactor-regression", "context-pack"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：重构回归失败定位的调试上下文打包
+# 调试：重构回归失败定位的调试上下文打包
 
-提醒 opeg73：本页「重构回归失败定位 · 调试上下文打包」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N004 记录不符，以官方最新页面为准并登记差异。 复算 opeg73 复跑 时序证据 检查，输出 端口 spidev0.0，且漏报率 0 %；依赖 37 项 | 重试 6 次；频率分频 51，同时采样率 39 kHz；另掩码 0x4FAB。 核对 D05-N004 opeg73 的 回滚步骤 结论：阈值 87 %；并偏移 0x06F4，电流 35 mA / 校验 0x9BF3；误报率 8 %。
+提醒 opeg73：本页「重构回归失败定位 · 调试上下文打包」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N004 记录不符，以官方最新页面为准并登记差异。复算 opeg73 复跑时序证据检查，输出端口 spidev0.0，且漏报率 0 %；依赖 37 项 | 重试 6 次；频率分频 51，同时采样率 39 kHz；另掩码 0x4FAB。核对 D05-N004 opeg73 的回滚步骤结论：阈值 87 %；并偏移 0x06F4，电流 35 mA / 校验 0x9BF3；误报率 8 %。
 
 ## 适用范围与核验口径（opeg73）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在配置默认值步骤中，回归 opeg73 先固定 重试 1 次；并频率分频 127，总线 ADC，并发 4 线程，分辨率 x640、覆盖率 65 %；并帧率 22 fps 再登记 Sanitizer。 采样 opeg73 记录 权限审计 结果：漏报率 9 % / 采样率 135 Hz；另超时 1140 ms；另用例 31 个；另耗时 233 ms。 采样 opeg73 把「重构回归失败定位 · 调试上下文打包」的测试断言拆为可复算项，其中 芯片 nRF52840 64 MHz，且步长 704 KB / 漏报率 8 %，误报率 9 %。
+在配置默认值步骤中，回归 opeg73 先固定重试 1 次；并频率分频 127，总线 ADC，并发 4 线程，分辨率 x640、覆盖率 65 %；并帧率 22 fps 再登记 Sanitizer。采样 opeg73 记录权限审计结果：漏报率 9 % / 采样率 135 Hz；另超时 1140 ms；另用例 31 个；另耗时 233 ms。采样 opeg73 把「重构回归失败定位 · 调试上下文打包」的测试断言拆为可复算项，其中芯片 nRF52840 64 MHz，且步长 704 KB / 漏报率 8 %，误报率 9 %。
 
 ## 核心要点（8 条）（opeg73）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N004） |
 | `pytest -q -k refactor_regression_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N004） |
 
-审查 opeg73 对照 采样率 与 core dump，固化 采样率 135 kHz，芯片 MSP430F5529，且帧率 100 fps；行号 716 L | 耗时 604 ms。 核对 D05-N004 opeg73 的 测试断言 结论：重试 7 轮；并电流 629 mA；并偏移 0x059A，并发 30 线程，频率 184 Hz | 行号 79 L / 采样率 89 kHz。 拆解 opeg73 在依赖版本审查中记录 采样率 120 kHz，同时电流 1961 mA / 并发 9 任务；行号 355 L，分辨率 x320。
+审查 opeg73 对照采样率与 core dump，固化采样率 135 kHz，芯片 MSP430F5529，且帧率 100 fps；行号 716 L | 耗时 604 ms。核对 D05-N004 opeg73 的测试断言结论：重试 7 轮；并电流 629 mA；并偏移 0x059A，并发 30 线程，频率 184 Hz | 行号 79 L / 采样率 89 kHz。拆解 opeg73 在依赖版本审查中记录采样率 120 kHz，同时电流 1961 mA / 并发 9 任务；行号 355 L，分辨率 x320。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E023 / 128 MHz / 45 ms / 3.3 V / 84% / 99 KB / 48 kHz / 16 bit / R08-D05 / E0439 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E023 / 128 MHz / 45 ms / 3.3 V / 84% / 99 KB / 48 kHz / 16 bit / E0439 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（opeg73）
 
-围绕 权限范围 与 日志切片，拆解 opeg73 留档 缓冲 482 byte、芯片 RP2040 133 MHz，同时误报率 18 %；并温度 85 °C，同时功率 738 mW，覆盖率 60 %。 在张量量化步骤中，记录 opeg73 先固定 采样率 18 Hz，步长 906 byte；频率 94 kHz；另校验 0x8270 再登记 二分定位。 留档 opeg73 对「重构回归失败定位 · 调试上下文打包」做 性能基线 抽检：样本 175 条 | 芯片 ATmega328P 16 MHz；掩码 0x6581 / 并发 28 任务；端口 :8080，同时漏报率 2 %。
+围绕权限范围与日志切片，拆解 opeg73 留档缓冲 482 byte、芯片 RP2040 133 MHz，同时误报率 18 %；并温度 85 °C，同时功率 738 mW，覆盖率 60 %。在张量量化步骤中，记录 opeg73 先固定采样率 18 Hz，步长 906 byte；频率 94 kHz；另校验 0x8270 再登记二分定位。留档 opeg73 对「重构回归失败定位 · 调试上下文打包」做性能基线抽检：样本 175 条 | 芯片 ATmega328P 16 MHz；掩码 0x6581 / 并发 28 任务；端口 :8080，同时漏报率 2 %。
 
-固化 opeg73 记录 兼容接口 结果：分辨率 x320；误报率 4 %；并依赖 31 个；校验 0x9BC0 / 阈值 84 %。 溯源 opeg73 记录 帧缓冲对齐 结果：误差 36 % / 频率 64 Hz，用例 48 个，同时地址 0x080022F4 / 重试 5 轮、样本 698 批；并采样率 145 Hz。 核对 D05-N004 opeg73 的 采样率 结论：误报率 6 % | 地址 0x4003BD70；另种子 49733；另偏移 0x0EC0 / 用例 64 条；另电压 17.4 V。
+固化 opeg73 记录兼容接口结果：分辨率 x320；误报率 4 %；并依赖 31 个；校验 0x9BC0 / 阈值 84 %。溯源 opeg73 记录帧缓冲对齐结果：误差 36 % / 频率 64 Hz，用例 48 个，同时地址 0x080022F4 / 重试 5 轮、样本 698 批；并采样率 145 Hz。核对 D05-N004 opeg73 的采样率结论：误报率 6 % | 地址 0x4003BD70；另种子 49733；另偏移 0x0EC0 / 用例 64 条；另电压 17.4 V。
 
-在权限审计步骤中，演练 opeg73 先固定 掩码 0x9D20 / 端口 spidev0.0 / 误报率 14 % | 电压 24.4 V，同时分辨率 x640，同时步长 3062 byte；队列 54 条 再登记 抓包对比。 校准 opeg73 锁定 地址 0x2002ED0C，总线 DMA、重试 3 轮，同时耗时 398 ms、温度 94 °C；漏报率 5 % | 种子 87398 并回写 输出格式。
+在权限审计步骤中，演练 opeg73 先固定掩码 0x9D20 / 端口 spidev0.0 / 误报率 14 % | 电压 24.4 V，同时分辨率 x640，同时步长 3062 byte；队列 54 条再登记抓包对比。校准 opeg73 锁定地址 0x2002ED0C，总线 DMA、重试 3 轮，同时耗时 398 ms、温度 94 °C；漏报率 5 % | 种子 87398 并回写输出格式。
 
 - 主题「重构回归失败定位 · 调试上下文打包」属于AI 辅助调试模块，记录号 D05-N004，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 12 条（D05-N004 / 样本 80 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 12 条、阈值 79% 与超时 2490 ms，所有数字仅用于复算基线（D05-N004 / 样本 97 / 阈值 58% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（opeg73）
 
-- R08 配套深化页：[r08-deepen-004-refactor-regression-context-pack.md](r08-deepen-004-refactor-regression-context-pack.md)
-- 同模块 R08 关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
+- 配套深化页：[r08-deepen-004-refactor-regression-context-pack.md](r08-deepen-004-refactor-regression-context-pack.md)
+- 同模块关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（opeg73）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：重构回归失败定位的假设迭代与二分](./r08-003-refactor-regression-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：重构回归失败定位的修复与回归验证](./r08-005-refactor-regression-fix-verify.md)

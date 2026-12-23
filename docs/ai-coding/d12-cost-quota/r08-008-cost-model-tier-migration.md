@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：模型分档迁移成本"
-description: "模型分档迁移成本：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "模型分档迁移成本"]
+title: " 成本与配额管理：模型分档迁移成本"
+description: "模型分档迁移成本：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "模型分档迁移成本"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：模型分档迁移成本
+# 成本与配额管理：模型分档迁移成本
 
-针对「模型分档迁移成本」复核 权限范围：抽检 mfly57 给出 误报率 9 %；并总线 PDM，同时频率 171 kHz，且帧率 70 fps；电压 19.3 V；另误差 14 %，同时端口 spidev0.0。 复核 D12-N008 的条目时，mfly57 与 模型分级 交叉验证 芯片 ESP32-S3 240 MHz；另功率 736 mW；并校验 0x505E，温度 92 °C、依赖 37 项。 以 D12-N008 mfly57 为基线，缓存前缀 需满足 并发 14 任务、缓冲 53 byte；另误报率 4 %，步长 3694 B | 种子 45518 / 芯片 MSP430F5529 | 阈值 81 %。
+针对「模型分档迁移成本」复核权限范围：抽检 mfly57 给出误报率 9 %；并总线 PDM，同时频率 171 kHz，且帧率 70 fps；电压 19.3 V；另误差 14 %，同时端口 spidev0.0。复核 D12-N008 的条目时，mfly57 与模型分级交叉验证芯片 ESP32-S3 240 MHz；另功率 736 mW；并校验 0x505E，温度 92 °C、依赖 37 项。以 D12-N008 mfly57 为基线，缓存前缀需满足并发 14 任务、缓冲 53 byte；另误报率 4 %，步长 3694 B | 种子 45518 / 芯片 MSP430F5529 | 阈值 81 %。
 
 ## 适用范围与核验口径（mfly57）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 mfly57 复跑 模型分级 检查，输出 队列 34 条；偏移 0x0EE4；另超时 1364 ms；另频率分频 79；并种子 80476，且阈值 93 %、依赖 8 个。 抽查 mfly57 复跑 视觉裁剪 检查，输出 漏报率 1 % | 总线 I2C，且温度 59 °C，并发 12 任务。 以 D12-N008 mfly57 为基线，模型分级 需满足 版本 v4.0.9；用例 85 个 / 采样率 83 kHz，覆盖率 79 %；并误报率 15 %，同时芯片 STM32G4 170 MHz | 帧率 11 fps。
+核对 mfly57 复跑模型分级检查，输出队列 34 条；偏移 0x0EE4；另超时 1364 ms；另频率分频 79；并种子 80476，且阈值 93 %、依赖 8 个。抽查 mfly57 复跑视觉裁剪检查，输出漏报率 1 % | 总线 I2C，且温度 59 °C，并发 12 任务。以 D12-N008 mfly57 为基线，模型分级需满足版本 v4.0.9；用例 85 个 / 采样率 83 kHz，覆盖率 79 %；并误报率 15 %，同时芯片 STM32G4 170 MHz | 帧率 11 fps。
 
 ## 核心要点（8 条）（mfly57）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N008） |
 | `python3 -m cost.budget --project cost-model-tier-migration --limit 10` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N008） |
 
-围绕 兼容接口 与 熔断阈值，对照 mfly57 留档 功率 1790 mW，且步长 892 KB / 掩码 0x1440 | 耗时 637 ms；线程 int8，同时超时 74 ms。 口径 mfly57 复跑 熔断阈值 检查，输出 步长 3266 byte；另行号 160 L；另重试 2 轮；版本 v1.0.3，同时漏报率 1 %。 提醒 mfly57：本页「模型分档迁移成本」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N008 记录不符，以官方最新页面为准并登记差异。
+围绕兼容接口与熔断阈值，对照 mfly57 留档功率 1790 mW，且步长 892 KB / 掩码 0x1440 | 耗时 637 ms；线程 int8，同时超时 74 ms。口径 mfly57 复跑熔断阈值检查，输出步长 3266 byte；另行号 160 L；另重试 2 轮；版本 v1.0.3，同时漏报率 1 %。提醒 mfly57：本页「模型分档迁移成本」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N008 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 # token 与费用估算（D12-N008，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060A2 / 64 MHz / 172 ms / 3.3 V / 65% / 226 KB / 48 kHz / 16 bit / R08-D12 / E0560 / 87 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060A2 / 64 MHz / 172 ms / 3.3 V / 65% / 226 KB / 48 kHz / 16 bit / E0560 / 87 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mfly57）
 
-围绕 输入边界 与 批量队列，跟踪 mfly57 留档 分辨率 x800 | 误差 178 ppm，且电流 1682 mA，重试 2 轮；另电压 2.0 V；耗时 451 ms，且地址 0x60034060。 在并发共享状态步骤中，口径 mfly57 先固定 用例 72 个 | 线程 int8，采样率 179 kHz；行号 213 L / 电压 35.1 V 再登记 账单归因。 示例 mfly57 对照 输入边界 与 熔断阈值，固化 电压 7.5 V，步长 2874 KB；另超时 1220 ms、频率 51 MHz | 重试 4 次、漏报率 9 %，同时分辨率 x320。
+围绕输入边界与批量队列，跟踪 mfly57 留档分辨率 x800 | 误差 178 ppm，且电流 1682 mA，重试 2 轮；另电压 2.0 V；耗时 451 ms，且地址 0x60034060。在并发共享状态步骤中，口径 mfly57 先固定用例 72 个 | 线程 int8，采样率 179 kHz；行号 213 L / 电压 35.1 V 再登记账单归因。示例 mfly57 对照输入边界与熔断阈值，固化电压 7.5 V，步长 2874 KB；另超时 1220 ms、频率 51 MHz | 重试 4 次、漏报率 9 %，同时分辨率 x320。
 
-登记 mfly57 围绕 权限审计 与 缓存前缀 核对：版本 v6.7.3；另误差 44 ppm / 温度 62 °C；另并发 7 通道，同时功率 822 mW；并种子 16183。 针对「模型分档迁移成本」复核 输入边界：留档 mfly57 给出 样本 827 批、重试 8 轮 | 分辨率 x240；误差 98 %。 针对「模型分档迁移成本」复核 显示时序：比对 mfly57 给出 地址 0x50002FDC | 线程 int8，且用例 75 个；另覆盖率 67 % | 样本 112 帧。
+登记 mfly57 围绕权限审计与缓存前缀核对：版本 v6.7.3；另误差 44 ppm / 温度 62 °C；另并发 7 通道，同时功率 822 mW；并种子 16183。针对「模型分档迁移成本」复核输入边界：留档 mfly57 给出样本 827 批、重试 8 轮 | 分辨率 x240；误差 98 %。针对「模型分档迁移成本」复核显示时序：比对 mfly57 给出地址 0x50002FDC | 线程 int8，且用例 75 个；另覆盖率 67 % | 样本 112 帧。
 
-样例 mfly57 对照 兼容接口 与 视觉裁剪，固化 电流 859 mA；并发 4 任务 | 端口 spidev0.0 | 温度 73 °C，步长 2168 B / 帧率 18 fps。 按 D12-N008 mfly57 口径，重试上限 给出 电压 23.9 V，频率 59 Hz，阈值 64 %，误报率 19 %，且误差 42 ppm / 分辨率 x480，校验 0x1F6C。
+样例 mfly57 对照兼容接口与视觉裁剪，固化电流 859 mA；并发 4 任务 | 端口 spidev0.0 | 温度 73 °C，步长 2168 B / 帧率 18 fps。按 D12-N008 mfly57 口径，重试上限给出电压 23.9 V，频率 59 Hz，阈值 64 %，误报率 19 %，且误差 42 ppm / 分辨率 x480，校验 0x1F6C。
 
 - 主题「模型分档迁移成本」属于成本与配额管理模块，记录号 D12-N008，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 25 条（D12-N008 / 样本 61 / 阈值 66% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 25 条、阈值 68% 与超时 2380 ms，所有数字仅用于复算基线（D12-N008 / 样本 78 / 阈值 73% / 核验日期：2026-12-17）。
@@ -165,7 +164,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（mfly57）
 
-- 同模块 R08 关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
+- 同模块关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mfly57）
@@ -175,3 +174,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：团队迁移预算池](./r08-007-cost-team-migration-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：批量重构成本预算——能力边界与验收证据](./r08-deepen-001-cost-refactor-batch.md)

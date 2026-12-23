@@ -1,12 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-07
-deepened_from: chips/ch-07-deepen/003-shenhua-obj06-asp24.md
-deepened_in: 第2层R08
 description: 全志 D1的量产烧录与产测：面向深化：全志 D1：量产烧录与产测主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R01
-previous_round: R01
-round: R08
 sources:
 - Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
 - Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
@@ -19,8 +13,6 @@ tags:
 - chips
 - ch-07
 - 基座与快速上手
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/display
 - display
@@ -42,18 +34,17 @@ values_source: datasheet
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「性能基线与实测」对《深化：全志 D1：量产烧录与产测》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-CH-07-038）。
 
-# 深化：全志 D1：量产烧录与产测
+# 全志 D1：量产烧录与产测
 
 > 结论先行：针对 **全志 D1** 的 **量产烧录与产测**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 芯片专栏 栏目「Linux SoC 导览」（CH-07，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向芯片专栏栏目「Linux SoC 导览」（CH-07，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：量产烧录与产测的结论与适用边界
 
-量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录。 在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录。在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-围绕全志 D1做量产烧录与产测时，建议先把现象、数据和版本证据收集齐，再下判断。 本文以「量产烧录与产测」为主线，结合 CH-07 的主题「Linux SoC 导览」给出可复现步骤、参数对照表和常见误区。
+围绕全志 D1做量产烧录与产测时，建议先把现象、数据和版本证据收集齐，再下判断。本文以「量产烧录与产测」为主线，结合 CH-07 的主题「Linux SoC 导览」给出可复现步骤、参数对照表和常见误区。
 
 配置外设遵循时钟使能、引脚复用、参数设置、中断配置、最后使能的顺序，寄存器写操作用读改写保留保留位，并记录关键值对应的手册章节。
 
@@ -95,7 +86,7 @@ stty -F /dev/ttyUSB0 115200 raw -echo
 gpioinfo | head -n 20
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证RISC-V C906 单核，避免单一测量工具带来误判。 特别要确认 `RISC-V C906 单核` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证RISC-V C906 单核，避免单一测量工具带来误判。特别要确认 `RISC-V C906 单核` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过程，注意参考电压、采样时间、分频系数、FIFO 深度与中断优先级之间的耦合。
 
@@ -122,8 +113,8 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 全志 D1 参数 | RISC-V C906 单核 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 量产烧录与产测 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 全志 D1 参数 | RISC-V C906 单核在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 量产烧录与产测实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -171,117 +162,116 @@ ADC、定时器、DMA 与通信外设的参数计算要写出公式与取值过�
 ## 交叉链接
 
 - [I2C 子系统：案例拆解与对比分析（清单）](/docs/course/r01-cr07-linux-driver-roadmap/047-obj08-asp15)（课程路线·CR-07）
-- [深化：离线与镜像构建：环境准备与前置检查（清单）](/docs/quickstart/qs-01-deepen/005-shenhua-obj20-asp01)（快速上手·QS-01）
-- [深化：FreeRTOS 互斥量：错误处理与日志（实战）](/docs/software/sw-06-deepen/033-shenhua-obj06-asp10)（软件编程·SW-06）
+- [离线与镜像构建：环境准备与前置检查（清单）](/docs/quickstart/qs-01-deepen/005-shenhua-obj20-asp01)（快速上手·QS-01）
+- [FreeRTOS 互斥量：错误处理与日志（实战）](/docs/software/sw-06-deepen/033-shenhua-obj06-asp10)（软件编程·SW-06）
 - 原页互链：[14 USB 设备：CDC 虚拟串口](/docs/chips/stm32/usb-cdc)（同栏目既有页面）
 
 ---
 
-### R03 独立深化页互链
+### 延伸阅读
 
-- [深化：RK3568 I2C 控制器：实测基线与验收判据（清单）](/docs/chips/r03-ch-07-deepen/r03-deepen-ch-07-004)
-
----
-
-### R04 独立深化页互链
-
-- [深化：RK3568 SARADC/IIO/PWM：定时器与互补 PWM（标定）](/docs/chips/r04-ch-07-deepen/r04-deepen-ch-07-006)
+- [RK3568 I2C 控制器：实测基线与验收判据（清单）](/docs/chips/r03-ch-07-deepen/r03-deepen-ch-07-004)
 
 ---
 
-### R05 独立深化页互链
+### 延伸阅读
 
-- [深化：全志 D1/D1s RISC-V 网关：BLE/802.15.4 共存（验收）](/docs/chips/r05-ch-07-deepen/r05-deepen-ch-07-004)
-
----
-
-### R06 独立深化页互链
-
-- [深化：全志 D1/T113 实时内核：临界区与原子指令（量产）](/docs/chips/r06-ch-07-deepen/r06-deepen-ch-07-003)
+- [RK3568 SARADC/IIO/PWM：定时器与互补 PWM（标定）](/docs/chips/r04-ch-07-deepen/r04-deepen-ch-07-006)
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：全志 H616/T113 eMMC 与 OTA：分区表与双 Bank 启动（回滚）](/docs/chips/r07-ch-07-deepen/r07-deepen-ch-07-006)
+- [全志 D1/D1s RISC-V 网关：BLE/802.15.4 共存（验收）](/docs/chips/r05-ch-07-deepen/r05-deepen-ch-07-004)
+
+---
+
+### 延伸阅读
+
+- [全志 D1/T113 实时内核：临界区与原子指令（量产）](/docs/chips/r06-ch-07-deepen/r06-deepen-ch-07-003)
+
+---
+
+### 延伸阅读
+
+- [全志 H616/T113 eMMC 与 OTA：分区表与双 Bank 启动（回滚）](/docs/chips/r07-ch-07-deepen/r07-deepen-ch-07-006)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 本页要点（R08-CH-07-038）：深化：全志 D1：量产烧录与产测 在 时序 场景下执行 性能基线与实测，核心判据是 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit，读数绑定 datasheet 口径。
+> 本页要点：深化：全志 D1：量产烧录与产测在时序场景下执行性能基线与实测，核心判据是帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit，读数绑定 datasheet 口径。
 
-R08-CH-07-038 索引：chip-measured-baseline；性能基线与实测；时序；深化：全志 D1：量产烧录与产测；VOP_WIN_CTRL；DSI_CTRL；drmModeSetCrtc；write(backlight, brightness)；/dev/fb0；DMA_IRQ；EBUSY；a9805d000f85；校验 d6991f91dbf7f306aadb437a；指纹 ad377f12b8943892d6ac62a7。 0xd6991f91dbf7f306aadb437a 0xad377f12b8943892d6ac62a7 0xa9805d000f85 0xd6991f91dbf7a9805d。
+ 索引：chip-measured-baseline；性能基线与实测；时序；深化：全志 D1：量产烧录与产测；VOP_WIN_CTRL；DSI_CTRL；drmModeSetCrtc；write(backlight, brightness)；/dev/fb0；DMA_IRQ；EBUSY；a9805d000f85；校验 d6991f91dbf7f306aadb437a；指纹 ad377f12b8943892d6ac62a7。0xd6991f91dbf7f306aadb437a 0xad377f12b8943892d6ac62a7 0xa9805d000f85 0xd6991f91dbf7a9805d。
 
-## 知识点 1：边界先行：深化：全志 D1：量产烧录与产测的性能基线与实测（R08-CH-07-038）
+## 知识点 1：边界先行：深化：全志 D1：量产烧录与产测的性能基线与实测
 
-R08-CH-07-038 针对 深化：全志 D1：量产烧录与产测 的 性能基线与实测，检查 EBUSY 边界，记录 DSI_CTRL 状态。按 R08-CH-07-038 的复核，深化：全志 D1：量产烧录与产测 的 性能基线与实测，建立 深化：全志 D1：量产烧录与产测 基线，满足 ±0.5% 容差。
+ 针对深化：全志 D1：量产烧录与产测的性能基线与实测，检查 EBUSY 边界，记录 DSI_CTRL 状态。按的复核，深化：全志 D1：量产烧录与产测的性能基线与实测，建立深化：全志 D1：量产烧录与产测基线，满足 ±0.5% 容差。
 
-- 记录号：R08-CH-07-038；对象：深化：全志 D1：量产烧录与产测（CH-07 / 显示与图形接口）。
-- 关键约束：量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录；在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：1024×600（7 英寸），LVDS 时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，背光 5 V/280 mA，亮度 525 nit，触摸 GT911；LVDS 4-lane，GT911；DE + LVDS + 背光。
+- 记录号：；对象：深化：全志 D1：量产烧录与产测（CH-07 / 显示与图形接口）。
+- 关键约束：量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录；在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：1024×600（7 英寸），LVDS 时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，背光 5 V/280 mA，亮度 525 nit，触摸 GT911；LVDS 4-lane，GT911；DE + LVDS + 背光。
 - 目标模式：时序；主参考：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）。
-- 核心判据：/dev/fb0 波形、VOP_WIN_CTRL 读回与 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 同时成立（R08-CH-07-038）。
+- 核心判据：/dev/fb0 波形、VOP_WIN_CTRL 读回与帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 同时成立。
 
-- R08-CH-07-038 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：全志 D1：量产烧录与产测（CH-07）：量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录；在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：1024×600（7 英寸），LVDS 时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，背光 5 V/280 mA，亮度 525 nit，触摸 GT911；LVDS 4-lane，GT911；DE + LVDS + 背光 |
+| F1 对象与型号 | 深化：全志 D1：量产烧录与产测（CH-07）：量产烧录要确定镜像合并、序列号与校准数据写入、烧录工位节拍与防呆，产测覆盖供电电流、关键电压、射频指标与接口通信，并保存可追溯记录；在「全志 D1」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：1024×600（7 英寸），LVDS 时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，背光 5 V/280 mA，亮度 525 nit，触摸 GT911；LVDS 4-lane，GT911；DE + LVDS + 背光 |
 | F2 关键条件 | 1024×600（7 英寸）LVDS，时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，帧 1843200 B（1800.0 KB），帧周期 17.27 ms，原始像素率 106.72 MB/s，像素时钟 49.23 MHz，理论整帧上限 80.1 fps（含消隐前），亮度 525 nit，背光 1400 mW |
 | F3 寄存器/配置 | VOP_WIN_CTRL 与 DSI_CTRL；接口调用 drmModeSetCrtc / write(backlight, brightness) |
 | F4 引脚/通道 | /dev/fb0；中断/事件 DMA_IRQ |
 | F5 异常与边界 | EBUSY；ENODEV |
 | F6 公式/判据 | 像素=1024×600=614400；帧大小=614400×24/8=1843200 B；帧周期=1000/57.9=17.27 ms；原始像素率=106.72 MB/s；像素时钟 49.23 MHz，理论整帧上限 80.1 fps（含消隐前）；背光功率=5 V×280 mA=1400 mW |
-| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 R08-CH-07-038 |
+| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：移植视角：性能基线与实测的另一种实现（R08-CH-07-038）
+## 知识点 2：移植视角：性能基线与实测的另一种实现
 
-R08-CH-07-038 面向 深化：全志 D1：量产烧录与产测 的 性能基线与实测，核对 EBUSY 处理差异，检查 DSI_CTRL 位域。对 深化：全志 D1：量产烧录与产测 的 性能基线与实测，R08-CH-07-038，记录 帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 对照，检查 DSI_CTRL 位域。
+ 面向深化：全志 D1：量产烧录与产测的性能基线与实测，核对 EBUSY 处理差异，检查 DSI_CTRL 位域。对深化：全志 D1：量产烧录与产测的性能基线与实测，记录帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 对照，检查 DSI_CTRL 位域。
 
-- R08-CH-07-038 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-CH-07-038） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + drmModeSetCrtc + /dev/fb0 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit |
+| 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + drmModeSetCrtc + /dev/fb0 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit |
 | 相邻方案 | SPI/I2C 小屏 vs RGB/MIPI DSI/LVDS/eDP | 小屏省引脚但带宽低；高速屏需差分/并口与时序预算 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | VOP_WIN_CTRL、DMA_IRQ 与 write(backlight, brightness) 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-CH-07-038 所引 Linux Kernel Documentation；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 回归 drmModeSetCrtc 与 EBUSY。
+- 所引 Linux Kernel Documentation；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 回归 drmModeSetCrtc 与 EBUSY。
 
-- 兼容提醒（R08-CH-07-038）：核对 /dev/fb0 复用、VOP_WIN_CTRL/DSI_CTRL 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/fb0 复用、VOP_WIN_CTRL/DSI_CTRL 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 3：深化：全志 D1：量产烧录与产测原理：性能基线与实测与DSI_CTRL（R08-CH-07-038）
+## 知识点 3：深化：全志 D1：量产烧录与产测原理：性能基线与实测与DSI_CTRL
 
-围绕 深化：全志 D1：量产烧录与产测 的 性能基线与实测，R08-CH-07-038，画 drmModeSetCrtc→write(backlight, brightness) 时序，对照 Linux 6.x 开发板 手册。深化：全志 D1：量产烧录与产测 的 性能基线与实测 在 R08-CH-07-038 里，复核 1024×600/LVDS 49.23 MHz/57.9 Hz/24 bit 预算，由 帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 约束。
+围绕深化：全志 D1：量产烧录与产测的性能基线与实测，画 drmModeSetCrtc→write(backlight, brightness) 时序，对照 Linux 6.x 开发板手册。深化：全志 D1：量产烧录与产测的性能基线与实测在里，复核 1024×600/LVDS 49.23 MHz/57.9 Hz/24 bit 预算，由帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 约束。
 
-- 平台事实（R08-CH-07-038）：RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。
-- 补充事实（R08-CH-07-038）：RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。
-- 对象与接口（R08-CH-07-038）：深化：全志 D1：量产烧录与产测 须同时核对 /dev/fb0、VOP_WIN_CTRL 与 DSI_CTRL 的读回条件。
-- 公式展开（R08-CH-07-038）：像素=1024×600=614400；帧大小=614400×24/8=1843200 B；帧周期=1000/57.9=17.27 ms；原始像素率=106.72 MB/s；像素时钟 49.23 MHz，理论整帧上限 80.1 fps（含消隐前）；背光功率=5 V×280 mA=1400 mW。
+- 平台事实：RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。
+- 补充事实：RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。
+- 对象与接口：深化：全志 D1：量产烧录与产测须同时核对 /dev/fb0、VOP_WIN_CTRL 与 DSI_CTRL 的读回条件。
+- 公式展开：像素=1024×600=614400；帧大小=614400×24/8=1843200 B；帧周期=1000/57.9=17.27 ms；原始像素率=106.72 MB/s；像素时钟 49.23 MHz，理论整帧上限 80.1 fps（含消隐前）；背光功率=5 V×280 mA=1400 mW。
 
-- R08-CH-07-038 的公式口径按 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-CH-07-038 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-CH-07-038） | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 显示与图形接口 |
+| 平台参数速查 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 显示与图形接口 |
 | --- | --- |
 | 寄存器/配置 | VOP_WIN_CTRL、DSI_CTRL、DRM_MODE_CONFIG、BACKLIGHT_PWM |
 | 接口调用 | drmModeSetCrtc、drmModePageFlip、ioctl(DRM_IOCTL_MODE_ATOMIC)、write(backlight, brightness) |
 | 引脚/通道 | /dev/dri/card0、/dev/fb0、/dev/backlight/backlight0 |
 | 中断/事件 | VOP_IRQ、DSI_IRQ、DMA_IRQ |
 | 错误/边界 | EINVAL、ENODEV、EBUSY |
-| 平台事实 | RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。；Linux 显示链路需同时配置设备树 panel、背光 PWM、电源使能与 reset GPIO，缺少任一项会出现黑屏但 DRM connector 仍显示 connected。 |
-| 关键数值 | 分辨率与面板 1024×600，7 英寸，LVDS，24 bpp，触摸 GT911；时钟与带宽 LVDS 49.23 MHz，刷新 57.9 Hz，原始 106.72 MB/s，帧 1843200 B；背光与亮度 5 V/280 mA（1400 mW），亮度 525 nit；时序与判定 帧周期 17.27 ms，单帧上限由 LVDS 49.23 MHz 约束 |
+| 平台事实 | RK3568/RK3588 的 DRM/KMS 通过 VOP2、MIPI DSI 与 eDP/LVDS 输出显示，modetest 可枚举 connector/mode 并做 page flip；树莓派使用 vc4/v3d KMS。；Linux 显示链路需同时配置设备树 panel、背光 PWM、电源使能与 reset GPIO，缺少任一项会出现黑屏但 DRM connector 仍显示 connected。|
+| 关键数值 | 分辨率与面板 1024×600，7 英寸，LVDS，24 bpp，触摸 GT911；时钟与带宽 LVDS 49.23 MHz，刷新 57.9 Hz，原始 106.72 MB/s，帧 1843200 B；背光与亮度 5 V/280 mA（1400 mW），亮度 525 nit；时序与判定帧周期 17.27 ms，单帧上限由 LVDS 49.23 MHz 约束 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 340 mA；具体资源以 深化：全志 D1：量产烧录与产测 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 340 mA；具体资源以深化：全志 D1：量产烧录与产测数据手册为准 |
 
-- R08-CH-07-038 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 基线项（R08-CH-07-038） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与面板 | 1024×600，7 英寸，LVDS，24 bpp，触摸 GT911 |
 | 时钟与带宽 | LVDS 49.23 MHz，刷新 57.9 Hz，原始 106.72 MB/s，帧 1843200 B |
@@ -289,66 +279,66 @@ R08-CH-07-038 面向 深化：全志 D1：量产烧录与产测 的 性能基线
 | 时序与判定 | 帧周期 17.27 ms，单帧上限由 LVDS 49.23 MHz 约束 |
 | 环境/验收 | 供电 5 V ±5%、峰值 340 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±0.5% |
 
-## 知识点 4：深化：全志 D1：量产烧录与产测验收清单与归档（R08-CH-07-038）
+## 知识点 4：深化：全志 D1：量产烧录与产测验收清单与归档
 
-在 R08-CH-07-038 中，深化：全志 D1：量产烧录与产测 的 性能基线与实测，核对 /dev/fb0 复用冲突，追加 72 h 压测。围绕 深化：全志 D1：量产烧录与产测 的 性能基线与实测，R08-CH-07-038，核对 /dev/fb0 复用冲突，让结果可复现。
+在中，深化：全志 D1：量产烧录与产测的性能基线与实测，核对 /dev/fb0 复用冲突，追加 72 h 压测。围绕深化：全志 D1：量产烧录与产测的性能基线与实测，核对 /dev/fb0 复用冲突，让结果可复现。
 
-- R08-CH-07-038 交付前逐项勾选：
-- [ ] 确认 深化：全志 D1：量产烧录与产测 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号 R08-CH-07-038 已归档。
-- [ ] 核对 R08-CH-07-038 的 /dev/fb0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：全志 D1：量产烧录与产测型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号已归档。
+- [ ] 核对的 /dev/fb0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 VOP_WIN_CTRL 与 DSI_CTRL，确认 drmModeSetCrtc 调用成功且无 EBUSY。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-CH-07-038 的 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 与 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit。
-- [ ] 完成 时序 边界测试：5.0 V 拉偏、满载/断电与异常注入、ENODEV 注入。
-- [ ] 保存 R08-CH-07-038 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 与帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit。
+- [ ] 完成时序边界测试：5.0 V 拉偏、满载/断电与异常注入、ENODEV 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-CH-07-038 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-CH-07-038）：Linux Kernel Documentation；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 深化：全志 D1：量产烧录与产测 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Linux Kernel Documentation；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向深化：全志 D1：量产烧录与产测的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 5：可复现步骤：深化：全志 D1：量产烧录与产测的性能基线与实测（R08-CH-07-038）
+## 知识点 5：可复现步骤：深化：全志 D1：量产烧录与产测的性能基线与实测
 
-R08-CH-07-038 处理 深化：全志 D1：量产烧录与产测 的 性能基线与实测 时，确认 /dev/fb0 复用与共地，日志带 R08-CH-07-038。R08-CH-07-038 针对 深化：全志 D1：量产烧录与产测 的 性能基线与实测，控制临界区 3.5 µs，输出 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 比对。
+ 处理深化：全志 D1：量产烧录与产测的性能基线与实测时，确认 /dev/fb0 复用与共地，日志带。针对深化：全志 D1：量产烧录与产测的性能基线与实测，控制临界区 3.5 µs，输出帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 比对。
 
-- 可复现步骤（R08-CH-07-038）：
-1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录 R08-CH-07-038 的 CH-07 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录的 CH-07 基线与 2026-12-17 资料版本。
 2. 核对 /dev/fb0 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 VOP_WIN_CTRL、DSI_CTRL，调用 drmModeSetCrtc 并立即读回。
-4. 以 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 条件触发数据流/采集/推理测试，保存 /dev/fb0 波形或日志与 write(backlight, brightness) 输出，按 R08-CH-07-038 记录 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit。
-5. 注入 EBUSY 对应异常，确认 DMA_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-CH-07-038）。
+4. 以 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 条件触发数据流/采集/推理测试，保存 /dev/fb0 波形或日志与 write(backlight, brightness) 输出，按记录帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit。
+5. 注入 EBUSY 对应异常，确认 DMA_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-CH-07-038，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-CH-07-038 | 深化：全志 D1：量产烧录与产测 | 性能基线与实测 | 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911
+#  | 深化：全志 D1：量产烧录与产测 | 性能基线与实测 | 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911
 # 平台：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；工具链：Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；reg=VOP_WIN_CTRL reg2=DSI_CTRL pin=/dev/fb0 irq=DMA_IRQ
 set -euo pipefail
 # 参考命令：drmModeSetCrtc / write(backlight, brightness)；错误：EBUSY / ENODEV；判据：帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit
-echo "case=R08-CH-07-038 value=1843200 timeout_ms=100 pin=/dev/fb0"
+echo "case= value=1843200 timeout_ms=100 pin=/dev/fb0"
 echo "device=/dev/video0 /dev/dri/card0 /dev/snd/pcmC0D0p"
 echo "done: verify 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit"
 ```
 
-- 配套台架/跟踪检查命令（R08-CH-07-038，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-CH-07-038 台架/跟踪检查：深化：全志 D1：量产烧录与产测 / 性能基线与实测
+#  台架/跟踪检查：深化：全志 D1：量产烧录与产测 / 性能基线与实测
 # 期望：1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911；VOP_WIN_CTRL 读回与写入一致，/dev/fb0 波形/电平正常
 # 若失败：先查 DSI_CTRL 状态位、EBUSY 与 ENODEV，再记录 1024×600（7 英寸）LVDS，时钟 49.23 MHz，刷新 57.9 Hz，24 bpp，帧 1843200 B（1800.0 KB），帧周期 17.27 ms，原始像素率 106.72 MB/s，像素时钟 49.23 MHz，理论整帧上限 80.1 fps（含消隐前），亮度 525 nit，背光 1400 mW
-echo "case=R08-CH-07-038 batch=CH-07 topic=display pin=/dev/fb0 irq=DMA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
+echo "case= batch=CH-07 topic=display pin=/dev/fb0 irq=DMA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
 ```
 
 
-> 复盘 R08-CH-07-038：深化：全志 D1：量产烧录与产测 在 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 下偶发失败，错误 EBUSY；日志对齐定位到 DSI_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：深化：全志 D1：量产烧录与产测在 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 下偶发失败，错误 EBUSY；日志对齐定位到 DSI_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 6：逻辑分析仪/示波器下的深化：全志 D1：量产烧录与产测（R08-CH-07-038）
+## 知识点 6：逻辑分析仪/示波器下的深化：全志 D1：量产烧录与产测
 
-检查 深化：全志 D1：量产烧录与产测 的 性能基线与实测：R08-CH-07-038，记录 25±2°C 环境，与 帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 并列。检查 深化：全志 D1：量产烧录与产测 的 性能基线与实测：R08-CH-07-038，用第二台仪表复测，复测 340 mA。
+检查深化：全志 D1：量产烧录与产测的性能基线与实测：，记录 25±2°C 环境，与帧 1843200 B、17.27 ms/帧、106.72 MB/s、背光 1400 mW 并列。检查深化：全志 D1：量产烧录与产测的性能基线与实测：，用第二台仪表复测，复测 340 mA。
 
-- R08-CH-07-038 的测量/复核表（显示与图形接口，环境 25±2°C）：
+- 的测量/复核表（显示与图形接口，环境 25±2°C）：
 
-| 测量项（R08-CH-07-038） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 上电/面板 ID | 1024×600，LVDS 49.23 MHz | 读 ID 与 GT911 触摸返回正常 | ID/坐标与手册一致 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 抓 /dev/fb0 与 DMA_IRQ |
 | 刷新/帧时间 | 57.9 Hz，24 bpp | 帧 1843200 B，帧周期 17.27 ms | ±5% 与无撕裂 | GPIO 帧标记 + 逻辑分析仪 |
@@ -356,29 +346,33 @@ echo "case=R08-CH-07-038 batch=CH-07 topic=display pin=/dev/fb0 irq=DMA_IRQ tool
 | 背光/亮度 | 5 V/280 mA | 1400 mW，525 nit | 亮度均匀性 ≥80% | 色彩分析仪/照度计 |
 | 边界/异常 | EBUSY | 复位、花屏、触摸 NAK 可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R08-CH-07-038 的数值口径为 datasheet，在 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/fb0 与 DSI_CTRL。
+- 的数值口径为 datasheet，在 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/fb0 与 DSI_CTRL。
 
-## 知识点 7：深化：全志 D1：量产烧录与产测常见失败模式与ENODEV（R08-CH-07-038）
+## 知识点 7：深化：全志 D1：量产烧录与产测常见失败模式与ENODEV
 
-对 深化：全志 D1：量产烧录与产测 的 性能基线与实测，R08-CH-07-038，按供电→/dev/fb0→VOP_WIN_CTRL 排查，核对 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 偏差。对 深化：全志 D1：量产烧录与产测 的 性能基线与实测，R08-CH-07-038，核对 drmModeSetCrtc 返回码，恢复约 1 s。
+对深化：全志 D1：量产烧录与产测的性能基线与实测，按供电→/dev/fb0→VOP_WIN_CTRL 排查，核对帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 偏差。对深化：全志 D1：量产烧录与产测的性能基线与实测，核对 drmModeSetCrtc 返回码，恢复约 1 s。
 
-- R08-CH-07-038 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-CH-07-038） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 白屏/背光不亮 | /dev/fb0 复用、背光使能/升压未起、复位时序错 | 读回 VOP_WIN_CTRL，量 5.0 V 与背光 PWM | 按上电顺序修复并回归 |
 | EBUSY | SPI/I2C 模式错、CS/DC 接反、时钟超上限 | 查 DMA_IRQ 与 drmModeSetCrtc 返回值、抓 /dev/fb0 波形 | 修正模式/时钟或降频 |
 | ENODEV | 触摸 NAK、排线过长、帧缓冲/带宽不足 | 记录 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 与帧周期 | 降分辨率、缩短排线或加缓冲 |
-| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测 帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
+| 花屏/撕裂/闪烁 | 双缓冲竞争、DMA 未完成、PWM 调光频率低 | 测帧 1843200 B、17.27 ms、106.72 MB/s、背光 1400 mW、亮度 525 nit 与 30 min 稳定性 | 改为 DMA 完成回调、提高调光频率 |
 
-- R08-CH-07-038 的边界测试覆盖 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 与 EBUSY / ENODEV，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1024×600 像素、LVDS 49.23 MHz、57.9 Hz、24 bit、背光 5 V/280 mA、525 nit、触摸 GT911 与 EBUSY / ENODEV，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-CH-07-038）：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 EBUSY 与 ENODEV；修复前后写回复盘表。
+- 边界清单：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 EBUSY 与 ENODEV；修复前后写回复盘表。
 
-## 交叉链接（R08-CH-07-038）
+## 交叉链接
 
-> 以下链接把 R08-CH-07-038 中的 深化：全志 D1：量产烧录与产测 与 性能基线与实测 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：全志 D1：量产烧录与产测与性能基线与实测放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [首例排错：推理慢/帧率低：环境准备与版本确认（散热）](/docs/quickstart/r08-qs07-media-troubleshooting/013-edge-ai-11-01-qs-env-version)（快速上手 · QS-07）
 - [Hailo-8 M.2 26 TOPS 加速模块：边缘 AI NPU/内存/加速卡硬件（量产）](/docs/hardware/r08-hw07-emc-si-protection/001-edge-ai-14-12-hw-edge-ai-npu-memory)（硬件开发 · HW-07）
 - [ESP32-S3 OV5640 DVP 驱动与 JPEG 输出：V4L2/DVP/MIPI 摄像头采集（首例）](/docs/software/r08-sw05-camera-isp-pipeline/009-camera-02-07-sw-v4l2-camera-capture)（软件编程 · SW-05）
+
+---
+
+**上一篇**：[BootROM 与启动链：通信接口与外设](./002-shenhua-obj09-asp15.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[004-shenhua-obj07-asp04](./004-shenhua-obj07-asp04.md)

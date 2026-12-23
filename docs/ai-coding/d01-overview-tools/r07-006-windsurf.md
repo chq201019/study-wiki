@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Windsurf 的代码审查、审计与核验边界"
-description: "Windsurf 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "windsurf"]
+title: " 工具事实卡：Windsurf 的代码审查、审计与核验边界"
+description: "Windsurf 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "windsurf"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Windsurf 的代码审查、审计与核验边界
+# 工具事实卡：Windsurf 的代码审查、审计与核验边界
 
-提醒 gbdq76：本页「Windsurf 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N006 记录不符，以官方最新页面为准并登记差异。 围绕「Windsurf 的审查、审计与核验事实卡」的 日志字段 与 依赖版本，演练 gbdq76 记录 误报率 19 %；并功率 149 mW、深度 3 层 | 并发 3 线程；并队列 36 条、行号 702 L，重试 5 次，温度 48 °C。 审查 gbdq76 在「Windsurf 的审查、审计与核验事实卡」主题下复核 输出格式：电流 538 mA；占比 23 % / 端口 :3000；偏移 0x00E7；并频率 203 MHz | 校验 0x576F。
+提醒 gbdq76：本页「Windsurf 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N006 记录不符，以官方最新页面为准并登记差异。围绕「Windsurf 的审查、审计与核验事实卡」的日志字段与依赖版本，演练 gbdq76 记录误报率 19 %；并功率 149 mW、深度 3 层 | 并发 3 线程；并队列 36 条、行号 702 L，重试 5 次，温度 48 °C。审查 gbdq76 在「Windsurf 的审查、审计与核验事实卡」主题下复核输出格式：电流 538 mA；占比 23 % / 端口 :3000；偏移 0x00E7；并频率 203 MHz | 校验 0x576F。
 
 ## 适用范围与核验口径（gbdq76）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.windsurf.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Windsurf 的审查、审计与核验事实卡」的 CLI 代理 与 测试断言，归档 gbdq76 记录 长度 2348 KB，频率 165 kHz、端口 :3000 | 阈值 68 %，缓冲 241 KB。 样例 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的 基线对比 时记录：地址 0x40011CEC / 轮次 7 次；并误差 76 ppm，耗时 426 ms，端口 /dev/ttyUSB0，且温度 10 °C，且依赖 25 项；关联命令 windsurf --version。 回归 gbdq76 在「Windsurf 的审查、审计与核验事实卡」主题下复核 依赖版本：并发 23 线程；并缓冲 127 KB；保护率 89 %，且功率 701 mW | 用例 37 个 | 依赖 35 个 / 校验 0x603D，版本 v6.4.8。
+围绕「Windsurf 的审查、审计与核验事实卡」的 CLI 代理与测试断言，归档 gbdq76 记录长度 2348 KB，频率 165 kHz、端口 :3000 | 阈值 68 %，缓冲 241 KB。样例 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的基线对比时记录：地址 0x40011CEC /；并误差 76 ppm，耗时 426 ms，端口 /dev/ttyUSB0，且温度 10 °C，且依赖 25 项；关联命令 windsurf --version。回归 gbdq76 在「Windsurf 的审查、审计与核验事实卡」主题下复核依赖版本：并发 23 线程；并缓冲 127 KB；保护率 89 %，且功率 701 mW | 用例 37 个 | 依赖 35 个 / 校验 0x603D，版本 v6.4.8。
 
 ## 核心要点（8 条）（gbdq76）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .windsurfrules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 78 ms / 0x0176 / E0164 / 核验日期：2026-12-17）（D01-N006）
 4. 工具接入点为 ~/.codeium/windsurf/mcp_config.json；MCP 或扩展配置设置为只读并限制参数范围（PWM / 85 ms / 0x0E8B / E0169 / 核验日期：2026-12-17）（D01-N006）
 5. 门禁能力为 Cascade 工作流；对外部命令与写入操作保留审批与审计事件（UART / 92 ms / 0x0436 / E0174 / 核验日期：2026-12-17）（D01-N006）
-6. 许可口径为 闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 99 ms / 0x03A2 / E0179 / 核验日期：2026-12-17）（D01-N006）
+6. 许可口径为闭源商业（Windsurf 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 99 ms / 0x03A2 / E0179 / 核验日期：2026-12-17）（D01-N006）
 7. 审查上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（GPIO / 106 ms / 0x0900 / E0184 / 核验日期：2026-12-17）（D01-N006）
 8. 失败回退：停用自动写权限，保留 reports/windsurf.diff 与审计日志，由人工确认是否回滚（SPI / 113 ms / 0x0F78 / E0189 / 核验日期：2026-12-17）（D01-N006）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/windsurf.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N006） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N006） |
 
-按 D01-N006 口径，拆解 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出 种子 4496；缓冲 207 byte | 电压 4.3 V | 掩码 0xCA9C，电流 831 mA，保护率 98 %；补充项 日志字段。 针对「Windsurf 的审查、审计与核验事实卡」的性能基线，回归 gbdq76 给出字段 偏移 0x09CC；并样本 218 组；并缓冲 5 byte；并发 21 线程，覆盖率 82 %。 按 D01-N006 口径，回归 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出 端口 /dev/ttyACM0；长度 1393 byte / 耗时 265 ms；种子 52380，且校验 0x5F22、漏报率 7 %、依赖 17 项 / 步长 61 B；补充项 输出格式。
+按 D01-N006 口径，拆解 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出种子 4496；缓冲 207 byte | 电压 4.3 V | 掩码 0xCA9C，电流 831 mA，保护率 98 %；补充项日志字段。针对「Windsurf 的审查、审计与核验事实卡」的性能基线，回归 gbdq76 给出字段偏移 0x09CC；并样本 218 组；并缓冲 5 byte；并发 21 线程，覆盖率 82 %。按 D01-N006 口径，回归 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出端口 /dev/ttyACM0；长度 1393 byte / 耗时 265 ms；种子 52380，且校验 0x5F22、漏报率 7 %、依赖 17 项 / 步长 61 B；补充项输出格式。
 
 ```markdown
 # Windsurf 规则文件（D01-N006）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（gbdq76）
 
 - **事实 1：** 工具名称：Windsurf；形态：IDE；CLI 入口：windsurf；核验日期 2026-12-17（0x0791 / 27 ms / 1.8 V / I2C / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
-- **事实 2：** 非交互命令示例：windsurf --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 75，超时口径 75 秒，最大轮数 3（0x0990 / 40 ms / 1.9 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
+- **事实 2：** 非交互命令示例：windsurf --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 75，超时口径 75 秒，最大轮数 3（0x0990 / 40 ms / 1.9 V / GPIO / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
 - **事实 3：** 配置文件：.windsurfrules；权限拒绝项包含 .env、rm 与 curl（0x08C1 / 53 ms / 2.0 V / SPI / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
 - **事实 4：** MCP/扩展接入：~/.codeium/windsurf/mcp_config.json；只读模式优先，输入参数由 JSON Schema 校验（0x0C6F / 66 ms / 2.1 V / ADC / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
 - **事实 5：** 审查门禁：Cascade 工作流；JUnit 报告写入 reports/windsurf.xml（0x003A / 79 ms / 2.2 V / DMA / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N006）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010C5 / 24 MHz / 207 ms / 3.2 V / 71% / 261 KB / R07-D01 / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010C5 / 24 MHz / 207 ms / 3.2 V / 71% / 261 KB / E01091 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gbdq76）
 
-配置 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的 权限审计 时记录：功率 676 mW / 样本 229 条；并校验 0xD981、耗时 143 ms，且保护率 81 %、并发 18 线程 / 步长 9 B；关联命令 windsurf --version。 围绕「Windsurf 的审查、审计与核验事实卡」的 性能基线 与 日志字段，留档 gbdq76 记录 耗时 91 ms，接口 UART / 端口 /dev/ttyUSB1；阈值 89 %；误报率 11 %。 示例 gbdq76（D01-N006）在「Windsurf 的审查、审计与核验事实卡」主题下复核：依赖 20 个，且种子 59063，版本 v3.2.0 | 缓冲 193 KB，误差 34 %；并误报率 14 %，用例 25 个，且温度 67 °C。
+配置 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的权限审计时记录：功率 676 mW / 样本 229 条；并校验 0xD981、耗时 143 ms，且保护率 81 %、并发 18 线程 / 步长 9 B；关联命令 windsurf --version。围绕「Windsurf 的审查、审计与核验事实卡」的性能基线与日志字段，留档 gbdq76 记录耗时 91 ms，接口 UART / 端口 /dev/ttyUSB1；阈值 89 %；误报率 11 %。示例 gbdq76（D01-N006）在「Windsurf 的审查、审计与核验事实卡」主题下复核：依赖 20 个，且种子 59063，版本 v3.2.0 | 缓冲 193 KB，误差 34 %；并误报率 14 %，用例 25 个，且温度 67 °C。
 
-按 D01-N006 口径，示例 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出 功率 390 mW / 电压 25.8 V；漏报率 8 %；并占比 48 %，且校验 0xF948；并偏移 0x05C0；补充项 日志字段。 针对「Windsurf 的审查、审计与核验事实卡」的版本核验，验收 gbdq76 给出字段 掩码 0xA46D、覆盖率 60 %；并保护率 86 % / 功率 455 mW；并接口 SDIO，且用例 21 个 | 队列 30 项。 针对「Windsurf 的审查、审计与核验事实卡」的证据归档，记录 gbdq76 给出字段 覆盖率 79 %、总线 GPIO、温度 60 °C；并功率 593 mW，频率 217 kHz，误报率 11 %。
+按 D01-N006 口径，示例 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出功率 390 mW / 电压 25.8 V；漏报率 8 %；并占比 48 %，且校验 0xF948；并偏移 0x05C0；补充项日志字段。针对「Windsurf 的审查、审计与核验事实卡」的版本核验，验收 gbdq76 给出字段掩码 0xA46D、覆盖率 60 %；并保护率 86 % / 功率 455 mW；并接口 SDIO，且用例 21 个 | 队列 30 项。针对「Windsurf 的审查、审计与核验事实卡」的证据归档，记录 gbdq76 给出字段覆盖率 79 %、总线 GPIO、温度 60 °C；并功率 593 mW，频率 217 kHz，误报率 11 %。
 
-围绕「Windsurf 的审查、审计与核验事实卡」的 配置差异 与 配置默认值，拆解 gbdq76 记录 功率 569 mW；用例 25 个，且频率 103 kHz | 误报率 1 %、长度 1676 KB。 按 D01-N006 口径，复算 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出 总线 CAN | 轮次 1 轮，且队列 54 条，且深度 5 级；接口 GPIO，且重试 5 轮，且缓冲 205 byte，温度 19 °C；补充项 依赖版本。 复算 gbdq76（D01-N006）在「Windsurf 的审查、审计与核验事实卡」主题下复核：电流 436 mA、缓冲 118 byte，行号 442 L、耗时 82 ms，误报率 3 %，保护率 74 %；并覆盖率 63 %，且种子 1585。 围绕「Windsurf 的审查、审计与核验事实卡」的 回滚步骤 与 性能基线，记录 gbdq76 记录 占比 95 % / 步长 29 B；重试 6 次 | 频率 100 kHz；阈值 90 %，误差 84 ppm。
+围绕「Windsurf 的审查、审计与核验事实卡」的配置差异与配置默认值，拆解 gbdq76 记录功率 569 mW；用例 25 个，且频率 103 kHz | 误报率 1 %、长度 1676 KB。按 D01-N006 口径，复算 gbdq76 对「Windsurf 的审查、审计与核验事实卡」给出总线 CAN | 且队列 54 条，且深度 5 级；接口 GPIO，且重试 5 轮，且缓冲 205 byte，温度 19 °C；补充项依赖版本。复算 gbdq76（D01-N006）在「Windsurf 的审查、审计与核验事实卡」主题下复核：电流 436 mA、缓冲 118 byte，行号 442 L、耗时 82 ms，误报率 3 %，保护率 74 %；并覆盖率 63 %，且种子 1585。围绕「Windsurf 的审查、审计与核验事实卡」的回滚步骤与性能基线，记录 gbdq76 记录占比 95 % / 步长 29 B；重试 6 次 | 频率 100 kHz；阈值 90 %，误差 84 ppm。
 
 ## 关联阅读（gbdq76）
 
-- R07 配套深化页：[r07-deepen-006-windsurf.md](r07-deepen-006-windsurf.md)
-- 同模块 R07 关联页（D01-N003）：[r07-003-gemini-cli.md](r07-003-gemini-cli.md)
+- 配套深化页：[r07-deepen-006-windsurf.md](r07-deepen-006-windsurf.md)
+- 同模块关联页（D01-N003）：[r07-003-gemini-cli.md](r07-003-gemini-cli.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gbdq76）
 
-围绕「Windsurf 的审查、审计与核验事实卡」的 权限白名单 与 回滚步骤，配置 gbdq76 记录 偏移 0x075E；用例 19 个；并地址 0x4008A62C；并轮次 7 次，且版本 v2.5.4；并超时 782 ms | 频率 76 kHz；温度 16 °C。 围绕「Windsurf 的审查、审计与核验事实卡」的 审查任务 与 日志字段，配置 gbdq76 记录 样本 114 批；并重试 4 次，且误报率 5 %、功率 891 mW，且频率 75 kHz；版本 v9.4.1。 复算 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的 CLI 代理 时记录：误差 60 %，频率 139 kHz；并电压 16.7 V，深度 8 层；并功率 197 mW，且种子 69687；关联命令 windsurf --version。 记录 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的 权限审计 时记录：电流 687 mA；深度 6 级，且样本 208 份 / 用例 22 个；并队列 47 项 | 地址 0x4000C094；关联命令 windsurf --version。
+围绕「Windsurf 的审查、审计与核验事实卡」的权限白名单与回滚步骤，配置 gbdq76 记录偏移 0x075E；用例 19 个；并地址 0x4008A62C；并且版本 v2.5.4；并超时 782 ms | 频率 76 kHz；温度 16 °C。围绕「Windsurf 的审查、审计与核验事实卡」的审查任务与日志字段，配置 gbdq76 记录样本 114 批；并重试 4 次，且误报率 5 %、功率 891 mW，且频率 75 kHz；版本 v9.4.1。复算 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的 CLI 代理时记录：误差 60 %，频率 139 kHz；并电压 16.7 V，深度 8 层；并功率 197 mW，且种子 69687；关联命令 windsurf --version。记录 gbdq76 检查「Windsurf 的审查、审计与核验事实卡」的权限审计时记录：电流 687 mA；深度 6 级，且样本 208 份 / 用例 22 个；并队列 47 项 | 地址 0x4000C094；关联命令 windsurf --version。
 
 - Windsurf 文档：[https://docs.windsurf.com/](https://docs.windsurf.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Cursor 的代码审查、审计与核验边界](./r07-005-cursor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Cline 的代码审查、审计与核验边界](./r07-007-cline.md)

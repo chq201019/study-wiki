@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差（STM32F4 ↔ RP2040 · R02-005）"
-description: "STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差（STM32F4 ↔ RP2040）"
+description: "STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ RP2040 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-toolchain"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ RP2040 / STM32F4 ↔ RP2040 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台工具链命令｜STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差（STM32F4 ↔ RP2040 · R02-005）
+# 跨平台工具链命令｜STM32F4 ↔ RP2040 错误码速查表：时钟/波特率偏差（STM32F4 ↔ RP2040）
 
-> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F4 ↔ RP2040（代表：STM32F4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **错误域与排查总览（时钟/波特率偏差）**：STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）在 STM32CubeF4 v1.28.x 下排查「时钟/波特率偏差」时，先区分构建/烧录/启动/运行时/外设设定五类故障；本篇以 RCC 外设时钟未使能，寄存器写入无效 与 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 为入口，结合本篇版本手册定位。
+1. **错误域与排查总览（时钟/波特率偏差）**：STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）在 STM32CubeF4 v1.28.x 下排查「时钟/波特率偏差」时，先区分构建/烧录/启动/运行时/外设设定五类故障；本篇以 RCC 外设时钟未使能，寄存器写入无效与 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 为入口，结合本篇版本手册定位。
 2. **时钟/波特率偏差｜典型错误与触发条件**：STM32F4：RCC 外设时钟未使能，寄存器写入无效；RP2040：picotool: no RP2040 found in BOOTSEL mode；STM32F4：Stop 唤醒后 HSE 未就绪导致 USART 波特率异常；RP2040：GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
 3. **时钟/波特率偏差 / 根因定位（寄存器与状态）**：评审与测试时重点看 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 与 HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 的设定是否与目标系列匹配；STM32F4：GPIOA_PUPDR；RP2040：PADS_BANK0_GPIOx（IE/OD/DRIVE/PUE/PDE/SCHMITT）、STM32F4：TIM2_PSC；RP2040：TIMER_ARMED 与 TIMx_UP 标志位需回读；查验外设时钟/复位、引脚复用与启动设定。
 4. **定位命令与日志 · 时钟/波特率偏差**：openocd -f interface/stlink.cfg -f target/stm32f4x.cfg；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 时钟/波特率偏差**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；唤醒失败复核唤醒源设定与标志清除，电流偏高排查未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发复核清单（时钟/波特率偏差）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 arm-none-eabi-size build/firmware.elf 的构建产物与日志用于比对。
 10. **时钟/波特率偏差｜与其他错误区分**：切勿把「时钟/波特率偏差」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **时钟/波特率偏差 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧； SDK/芯片升级后重新复验 Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
+11. **时钟/波特率偏差 / 迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；SDK/芯片升级后重新复验 Stop 唤醒后 HSE 未就绪导致 USART 波特率异常是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；基于 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| RCC 外设时钟未使能，寄存器写入无效 | 时钟/波特率偏差 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
-| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 时钟/波特率偏差 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 时钟/波特率偏差 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 比对引脚复用；参考 arm-none-eabi-size build/firmware.elf |
-| IWDG 复位（喂狗超时或 LSI 时钟偏差） | 时钟/波特率偏差 相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；TIMER_IRQ_0 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| Flash latency 与主频不匹配导致取指 HardFault | 时钟/波特率偏差 相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；TIMER_IRQ_1 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| RCC 外设时钟未使能，寄存器写入无效 | 时钟/波特率偏差相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32f4x.cfg |
+| Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 时钟/波特率偏差相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 比对引脚复用；参考 arm-none-eabi-size build/firmware.elf |
+| IWDG 复位（喂狗超时或 LSI 时钟偏差） | 时钟/波特率偏差相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；TIMER_IRQ_0 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
+| Flash latency 与主频不匹配导致取指 HardFault | 时钟/波特率偏差相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；TIMER_IRQ_1 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2040 · R02-005
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ RP2040 · 
  * 主题: 时钟/波特率偏差 | 焦点: XOSC_STARTUP_TIMEOUT（外部晶振未起振） */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2040 · STM32F4 ↔ RP2040 · R02-005
+// pico-sdk 2.1.x IRQ · RP2040 · STM32F4 ↔ RP2040 · 
 // 主题: 时钟/波特率偏差 | 焦点: XOSC_STARTUP_TIMEOUT（外部晶振未起振）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -103,7 +101,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）的「时钟/波特率偏差」时，把 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作为入口、HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 作为交叉查验项，按对照表与代码片段做最小测试。 本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ RP2040（STM32F4 ↔ RP2040）的「时钟/波特率偏差」时，把 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 作为入口、HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -117,21 +115,21 @@ int main(void) {
 
 - 本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；迁移前先复核本篇「时钟/波特率偏差」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ RP2040）：围绕「时钟/波特率偏差」在 XOSC_STARTUP_TIMEOUT（外部晶振未起振） 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并比对 `RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO` 的读回值。
-- 任务 B：以 HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 作交叉查验，对照 `TIMER_ARMED` 与 `TIMER_IRQ_2` 查验周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） 作交叉查验，对照 `TIMER_ARMED` 与 `TIMER_IRQ_2` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「panic: ...（assert/内存越界）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ RP2040｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
+#  复核命令单 | STM32F4 ↔ RP2040 | STM32F4 ↔ RP2040
 # 主题: 时钟/波特率偏差 | 焦点: XOSC_STARTUP_TIMEOUT（外部晶振未起振）
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -150,4 +148,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-toolchain-error-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-error-006.md)
+
+---
+
+**上一篇**：[跨平台工具链命令｜STM32F4 ↔ STM32L4/L4+ 错误码速查表：定时器/PWM 无输](./r02-cross-toolchain-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜STM32F4 ↔ RP2350 错误码速查表：低功耗无法唤醒/电流偏高（ST](./r02-cross-toolchain-error-006.md)

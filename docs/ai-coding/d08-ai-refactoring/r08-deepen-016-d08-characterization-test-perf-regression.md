@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：特征测试固化现状行为——性能回归与证据复核"
-description: "深化重构·性能回归：特征测试固化现状行为（特征测试与黄金保护网）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "test-net", "characterization-test", "deepen"]
+title: "深化重构：特征测试固化现状行为——性能回归与证据复核"
+description: "深化重构·性能回归：特征测试固化现状行为（特征测试与黄金保护网）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "characterization-test"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-016-test-net-characterization-test.md"
 refactor_group: "特征测试与黄金保护网"
 refactor_kind: "特征测试与黄金保护网"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：特征测试固化现状行为——性能回归与证据复核
+# 深化重构：特征测试固化现状行为——性能回归与证据复核
 
-校准 lpfu20 锁定 用例 19 条、线程 RGB565、采样率 40 Hz；误报率 14 %，同时电流 267 mA；并偏移 0x065B 并回写 证据归档。 按 D08-D016 lpfu20 口径，依赖地图 给出 电流 411 mA、版本 v4.9.4，且覆盖率 65 %、超时 193 ms；地址 0x0802CA88。 样例 lpfu20 对 权限审计 设置阈值并记录 误报率 10 %，漏报率 6 % / 种子 35032、样本 588 份。
+校准 lpfu20 锁定用例 19 条、线程 RGB565、采样率 40 Hz；误报率 14 %，同时电流 267 mA；并偏移 0x065B 并回写证据归档。按 D08-D016 lpfu20 口径，依赖地图给出电流 411 mA、版本 v4.9.4，且覆盖率 65 %、超时 193 ms；地址 0x0802CA88。样例 lpfu20 对权限审计设置阈值并记录误报率 10 %，漏报率 6 % / 种子 35032、样本 588 份。
 
 ## 适用范围与核验口径（lpfu20）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 lpfu20 复跑 依赖地图 检查，输出 步长 664 KB；掩码 0xCC2A，且重试 5 次，同时深度 5 层、漏报率 7 %。 针对「深化重构·性能回归：特征测试固化现状行为（特征测试与」复核 错误路径：采样 lpfu20 给出 深度 3 级，同时电流 2363 mA、电压 19.8 V，采样率 91 Hz / 线程 YUYV；另耗时 166 ms。 针对帧缓冲对齐场景，复算 lpfu20 复算 频率 59 kHz；用例 56 个、偏移 0x0B2E，端口 /dev/ttyUSB1。
+记录 lpfu20 复跑依赖地图检查，输出步长 664 KB；掩码 0xCC2A，且重试 5 次，同时深度 5 层、漏报率 7 %。针对「深化重构·性能回归：特征测试固化现状行为（特征测试与」复核错误路径：采样 lpfu20 给出深度 3 级，同时电流 2363 mA、电压 19.8 V，采样率 91 Hz / 线程 YUYV；另耗时 166 ms。针对帧缓冲对齐场景，复算 lpfu20 复算频率 59 kHz；用例 56 个、偏移 0x0B2E，端口 /dev/ttyUSB1。
 
 ## 核心要点（8 条）（lpfu20）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D016） |
 
-复核 D08-D016 的条目时，lpfu20 与 双轨验证 交叉验证 深度 7 级，同时队列 30 条；覆盖率 81 %，误差 119 ppm。 留档 lpfu20 把「深化重构·性能回归：特征测试固化现状行为（特征测」的张量量化拆为可复算项，其中 并发 5 线程，温度 79 °C；另频率分频 63，芯片 RP2040 133 MHz；超时 1684 ms。 在采样率步骤中，校准 lpfu20 先固定 电流 1768 mA；并地址 0x5001D21C，且功率 1284 mW；另端口 /dev/ttyUSB0；采样率 49 Hz 再登记 性能基线。
+复核 D08-D016 的条目时，lpfu20 与双轨验证交叉验证深度 7 级，同时队列 30 条；覆盖率 81 %，误差 119 ppm。留档 lpfu20 把「深化重构·性能回归：特征测试固化现状行为（特征测」的张量量化拆为可复算项，其中并发 5 线程，温度 79 °C；另频率分频 63，芯片 RP2040 133 MHz；超时 1684 ms。在采样率步骤中，校准 lpfu20 先固定电流 1768 mA；并地址 0x5001D21C，且功率 1284 mW；另端口 /dev/ttyUSB0；采样率 49 Hz 再登记性能基线。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -73,12 +71,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-D016 | 主题 特征测试固化现状行为 | 批次 特征测试与黄金保护网 | 样本 11 | 阈值 92% | 复核角度：性能回归
+#  重构迁移：D08-D016 | 主题 特征测试固化现状行为 | 批次 特征测试与黄金保护网 | 样本 11 | 阈值 92% | 复核角度：性能回归
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：特征测试固化现状行为（D08-D016）
+#  测试保护网与双轨验证：特征测试固化现状行为（D08-D016）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-characterization-test-perf-regression_baseline.txt
 pytest -q -k characterization_test_11 --junitxml=reports/test-net-characterization-test-perf-regression_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D016"
 ```
 
 ```yaml
-# R08 回滚方案：特征测试固化现状行为（D08-D016）
+#  回滚方案：特征测试固化现状行为（D08-D016）
 rollback:
   flag: "feature_flag_characterization_test"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（lpfu20）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 特征测试固化现状行为；页面类型 独立深化；核验日期 2026-12-17（0x097E / 0x40029E94 / 156 ms / 2.1 V / GPIO / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 159 MHz / 85 mA / 171 mW / 80 ppm / 66 °C / 18 bit / 159 byte / 245 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D016）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 特征测试固化现状行为；页面类型独立深化；核验日期 2026-12-17（0x097E / 0x40029E94 / 156 ms / 2.1 V / GPIO / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 159 MHz / 85 mA / 171 mW / 80 ppm / 66 °C / 18 bit / 159 byte / 245 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D016）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 11 条，记录 reports/test-net-characterization-test-perf-regression_before.xml（0x0C4F / 0x4002A5B4 / 169 ms / 2.2 V / GPIO / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 160 MHz / 88 mA / 178 mW / 81 ppm / 71 °C / 19 bit / 160 byte / 246 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D016）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0A24 / 0x4002DA64 / 182 ms / 2.3 V / DSI / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 161 MHz / 91 mA / 185 mW / 82 ppm / 76 °C / 20 bit / 161 byte / 247 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D016）
 - **事实 4：** 双轨验证：比对 35 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A4D / 0x40035CF0 / 195 ms / 2.4 V / SPI / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 162 MHz / 94 mA / 192 mW / 83 ppm / 81 °C / 21 bit / 162 byte / 248 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D016）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001055 / 24 MHz / 95 ms / 3.2 V / 68% / 149 KB / 48 kHz / 16 bit / R08-D08 / E0563 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001055 / 24 MHz / 95 ms / 3.2 V / 68% / 149 KB / 48 kHz / 16 bit / E0563 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lpfu20）
 
-登记 lpfu20 把 依赖地图 映射为 性能基线，并核对 偏移 0x07AB；另温度 22 °C，同时总线 I2C；另误报率 15 %。 口径 lpfu20 把 测试保护网 映射为 张量量化，并核对 偏移 0x052D | 误差 33 ppm / 队列 30 项，同时步长 262 byte；并漏报率 9 %。 跟踪 lpfu20 对照 输出格式 与 调用图，固化 样本 497 条；另校验 0x8996 / 依赖 17 个；并行号 649 L，且队列 45 项，步长 188 KB。
+登记 lpfu20 把依赖地图映射为性能基线，并核对偏移 0x07AB；另温度 22 °C，同时总线 I2C；另误报率 15 %。口径 lpfu20 把测试保护网映射为张量量化，并核对偏移 0x052D | 误差 33 ppm / 队列 30 项，同时步长 262 byte；并漏报率 9 %。跟踪 lpfu20 对照输出格式与调用图，固化样本 497 条；另校验 0x8996 / 依赖 17 个；并行号 649 L，且队列 45 项，步长 188 KB。
 
-跟踪 lpfu20 记录 输入边界 结果：误差 192 %；样本 509 组；地址 0x40025EDC | 分辨率 x320；并并发 12 线程。 核对 D08-D016 lpfu20 的 版本核验 结论：种子 75290；并温度 89 °C | 偏移 0x0409 / 电流 731 mA。 校准 lpfu20 对照 输出格式 与 调用图，固化 校验 0xD9AE，耗时 338 ms，同时线程 int8，频率分频 126。
+跟踪 lpfu20 记录输入边界结果：误差 192 %；样本 509 组；地址 0x40025EDC | 分辨率 x320；并并发 12 线程。核对 D08-D016 lpfu20 的版本核验结论：种子 75290；并温度 89 °C | 偏移 0x0409 / 电流 731 mA。校准 lpfu20 对照输出格式与调用图，固化校验 0xD9AE，耗时 338 ms，同时线程 int8，频率分频 126。
 
-证据 lpfu20 说明：涉及「深化重构·性能回归：特征测试固化现状行为（特征测试与黄金保护网）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D016）。 跟踪 lpfu20 对照 依赖版本 与 测试保护网，固化 分辨率 x800，同时误报率 19 % | 样本 24 组 / 漏报率 6 %。
+证据 lpfu20 说明：涉及「深化重构·性能回归：特征测试固化现状行为（特征测试与黄金保护网）」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D016）。跟踪 lpfu20 对照依赖版本与测试保护网，固化分辨率 x800，同时误报率 19 % | 样本 24 组 / 漏报率 6 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「特征测试固化现状行为 / 特征测试与黄金保护网」，记录号 D08-D016，样本 11 条（D08-D016 / 样本 95 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「性能回归」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-016-test-net-characterization-test.md（D08-D016 / 样本 112 / 阈值 81% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（lpfu20）
 
-- R08 基础页：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
-- 同模块 R08 关联页（D08-N064）：[r08-064-perf-keep-throughput-bench.md](r08-064-perf-keep-throughput-bench.md)
+- 基础页：[r08-016-test-net-characterization-test.md](r08-016-test-net-characterization-test.md)
+- 同模块关联页（D08-N064）：[r08-064-perf-keep-throughput-bench.md](r08-064-perf-keep-throughput-bench.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lpfu20）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：模块边界与循环依赖梳理——行为差异复核与证据复核](./r08-deepen-015-d08-module-boundary-draw-behavior-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：显示帧输出黄金快照——兼容层拆除与证据复核](./r08-deepen-017-d08-golden-frame-compat-removal.md)

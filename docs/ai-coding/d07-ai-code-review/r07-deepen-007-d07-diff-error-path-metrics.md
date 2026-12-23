@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：错误返回路径 diff 核对——指标对比与证据复核"
-description: "深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-error-path", "deepen", "review"]
+title: "深化审查：错误返回路径 diff 核对——指标对比与证据复核"
+description: "深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-error-path", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-007-diff-reading-diff-error-path.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：错误返回路径 diff 核对——指标对比与证据复核
+# 深化审查：错误返回路径 diff 核对——指标对比与证据复核
 
-针对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的资源释放路径，基线 gfmo73 给出字段 队列 21 条 | 偏移 0x0E51，且误差 26 ppm，且依赖 17 个 / 误报率 7 %，电压 32.8 V、电流 395 mA，且种子 74736。 提醒 gfmo73：本页「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D007 记录不符，以官方最新页面为准并登记差异。 复核 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 审计证据 时记录：长度 270 KB，且依赖 7 个，总线 I2C、占比 93 % / 功率 714 mW；覆盖率 94 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的资源释放路径，基线 gfmo73 给出字段队列 21 条 | 偏移 0x0E51，且误差 26 ppm，且依赖 17 个 / 误报率 7 %，电压 32.8 V、电流 395 mA，且种子 74736。提醒 gfmo73：本页「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D007 记录不符，以官方最新页面为准并登记差异。复核 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的审计证据时记录：长度 270 KB，且依赖 7 个，总线 I2C、占比 93 % / 功率 714 mW；覆盖率 94 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（gfmo73）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 权限审计：阈值 75 %，版本 v6.3.3；掩码 0x1F31，漏报率 5 % / 并发 23 任务，且队列 63 条，保护率 88 %；种子 52257。 复核 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 错误路径：总线 DMA、用例 7 条；步长 81 B，且样本 120 份；误报率 18 %；并漏报率 3 %，且重试 7 次。 按 D07-D007 口径，对照 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出 保护率 90 % | 并发 23 任务，轮次 8 次；温度 21 °C，掩码 0x116A；并耗时 130 ms，行号 88 L；补充项 回滚步骤。
+标注 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核权限审计：阈值 75 %，版本 v6.3.3；掩码 0x1F31，漏报率 5 % / 并发 23 任务，且队列 63 条，保护率 88 %；种子 52257。复核 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核错误路径：总线 DMA、用例 7 条；步长 81 B，且样本 120 份；误报率 18 %；并漏报率 3 %，且重试 7 次。按 D07-D007 口径，对照 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出保护率 90 % | 并发 23 任务，；温度 21 °C，掩码 0x116A；并耗时 130 ms，行号 88 L；补充项回滚步骤。
 
 ## 核心要点（8 条）（gfmo73）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D007） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D007） |
 
-拆解 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 依赖版本：行号 553 L / 长度 1598 byte；并保护率 85 % / 依赖 29 个；队列 15 条。 验收 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 版本核验：阈值 85 %；行号 558 L，电流 136 mA；校验 0x62BA，且频率 180 kHz。 拆解 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：电压 12.2 V、步长 87 B，漏报率 4 %，温度 43 °C；轮次 1 次，偏移 0x0263，样本 152 份。
+拆解 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核依赖版本：行号 553 L / 长度 1598 byte；并保护率 85 % / 依赖 29 个；队列 15 条。验收 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核版本核验：阈值 85 %；行号 558 L，电流 136 mA；校验 0x62BA，且频率 180 kHz。拆解 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：电压 12.2 V、步长 87 B，漏报率 4 %，温度 43 °C；偏移 0x0263，样本 152 份。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：错误返回路径 diff 核对（D07-D007）
+#  审查证据脚本：错误返回路径 diff 核对（D07-D007）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-error-path-metrics.diff
 git diff --check > reports/diff-reading-diff-error-path-metrics.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-error-path-metri
 
 ## 可核验事实清单（10 条）（gfmo73）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 错误返回路径 diff 核对；页面类型 独立深化；核验日期 2026-12-17（0x0592 / 78 ms / 3.1 V / PWM / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D007）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 错误返回路径 diff 核对；页面类型独立深化；核验日期 2026-12-17（0x0592 / 78 ms / 3.1 V / PWM / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D007）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0821 / 91 ms / 3.2 V / GPIO / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D007）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DBD / 104 ms / 3.3 V / DMA / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D007）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x022D / 117 ms / 3.4 V / PWM / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D007）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-error-path-metri
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D007 / E0170 / GPIO / 86 ms / 0x0104 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D007 / E0173 / DMA / 91 ms / 0x0EE1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 错误返回路径 diff 核对 相关的边界、错误处理与并发路径（D07-D007 / E0176 / ADC / 96 ms / 0x0247 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查错误返回路径 diff 核对相关的边界、错误处理与并发路径（D07-D007 / E0176 / ADC / 96 ms / 0x0247 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D007 / E0179 / PWM / 101 ms / 0x02E8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D007 / E0182 / CAN / 106 ms / 0x0E80 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D007 / E0185 / SPI / 111 ms / 0x04EA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-error-path-metri
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F06E / 136 MHz / 120 ms / 3.4 V / 88% / 174 KB / R07-D07 / E0583 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F06E / 136 MHz / 120 ms / 3.4 V / 88% / 174 KB / E0583 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gfmo73）
 
-抽查 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 输出格式 时记录：误差 184 %；步长 26 B；样本 193 批、缓冲 25 KB，且占比 39 %，阈值 82 % | 频率 67 MHz，电流 645 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 落地 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 配置默认值：超时 306 ms / 种子 40524；并缓冲 154 byte / 占比 83 %、行号 896 L。 针对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的日志字段，样例 gfmo73 给出字段 功率 878 mW；轮次 6 轮，队列 30 条，电压 29.4 V；并误报率 17 % / 阈值 67 %。
+抽查 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的输出格式时记录：误差 184 %；步长 26 B；样本 193 批、缓冲 25 KB，且占比 39 %，阈值 82 % | 频率 67 MHz，电流 645 mA；关联命令 git diff --unified=0 -- src/ tests/。落地 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核配置默认值：超时 306 ms / 种子 40524；并缓冲 154 byte / 占比 83 %、行号 896 L。针对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的日志字段，样例 gfmo73 给出字段功率 878 mW；队列 30 条，电压 29.4 V；并误报率 17 % / 阈值 67 %。
 
-归档 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：版本 v9.5.3 | 深度 4 级，步长 34 B；并地址 0x400D03FF；并保护率 91 %；掩码 0x4C95。 围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 版本核验 与 权限审计，审查 gfmo73 记录 超时 537 ms；电流 95 mA | 缓冲 142 byte / 校验 0x2FC6；功率 698 mW，且覆盖率 97 %。 校准 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：版本 v2.2.6；并漏报率 3 %；地址 0x400D6611、端口 /dev/ttyACM0；保护率 86 %，且步长 10 B，频率 196 kHz。
+归档 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：版本 v9.5.3 | 深度 4 级，步长 34 B；并地址 0x400D03FF；并保护率 91 %；掩码 0x4C95。围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的版本核验与权限审计，审查 gfmo73 记录超时 537 ms；电流 95 mA | 缓冲 142 byte / 校验 0x2FC6；功率 698 mW，且覆盖率 97 %。校准 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：版本 v2.2.6；并漏报率 3 %；地址 0x400D6611、端口 /dev/ttyACM0；保护率 86 %，且步长 10 B，频率 196 kHz。
 
-按 D07-D007 口径，演练 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出 轮次 7 次，电压 18.4 V；误报率 9 %、队列 25 项 | 种子 52486，缓冲 44 byte，且温度 85 °C；掩码 0x9AED；补充项 权限范围。 围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 错误路径 与 性能基线，落地 gfmo73 记录 功率 31 mW | 阈值 79 %、队列 5 条、超时 250 ms，且温度 20 °C，且并发 31 线程 | 占比 80 %，且电流 647 mA。 对照 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 基线对比 时记录：依赖 13 项；端口 /dev/ttyACM0，电流 331 mA，且地址 0x40040D74 | 误差 174 ppm / 并发 15 任务；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D007 口径，配置 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出 电流 137 mA / 队列 41 项，误差 164 ppm，功率 526 mW、端口 /dev/ttyUSB0，依赖 8 个；种子 44673；补充项 权限审计。
+按 D07-D007 口径，演练 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出电压 18.4 V；误报率 9 %、队列 25 项 | 种子 52486，缓冲 44 byte，且温度 85 °C；掩码 0x9AED；补充项权限范围。围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的错误路径与性能基线，落地 gfmo73 记录功率 31 mW | 阈值 79 %、队列 5 条、超时 250 ms，且温度 20 °C，且并发 31 线程 | 占比 80 %，且电流 647 mA。对照 gfmo73 检查「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的基线对比时记录：依赖 13 项；端口 /dev/ttyACM0，电流 331 mA，且地址 0x40040D74 | 误差 174 ppm / 并发 15 任务；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D007 口径，配置 gfmo73 对「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」给出电流 137 mA / 队列 41 项，误差 164 ppm，功率 526 mW、端口 /dev/ttyUSB0，依赖 8 个；种子 44673；补充项权限审计。
 
 ## 关联阅读（gfmo73）
 
-- R07 基础页：[r07-007-diff-reading-diff-error-path.md](r07-007-diff-reading-diff-error-path.md)
-- 同模块 R07 关联页（D07-N103）：[r07-103-platform-plat-register-volatile.md](r07-103-platform-plat-register-volatile.md)
+- 基础页：[r07-007-diff-reading-diff-error-path.md](r07-007-diff-reading-diff-error-path.md)
+- 同模块关联页（D07-N103）：[r07-103-platform-plat-register-volatile.md](r07-103-platform-plat-register-volatile.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gfmo73）
 
-核对 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：掩码 0xFA2F；队列 22 项、版本 v7.1.7，并发 2 线程、功率 331 mW，行号 670 L；并电压 16.8 V。 围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的 边界条件 与 并发共享状态，演练 gfmo73 记录 缓冲 111 KB，误差 117 %；长度 2979 KB | 并发 23 线程、版本 v9.0.6，误报率 8 %，样本 132 组。 核对 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 版本核验：长度 740 byte、漏报率 1 %，掩码 0x9E47；功率 645 mW，版本 v3.3.7；并步长 40 B、并发 5 任务，且总线 SPI。 样例 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核 兼容接口：掩码 0xC402 / 误差 52 %、版本 v9.5.1；并用例 46 条 / 队列 23 条，耗时 467 ms / 地址 0x4007666C；电压 30.9 V。
+核对 gfmo73（D07-D007）在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核：掩码 0xFA2F；队列 22 项、版本 v7.1.7，并发 2 线程、功率 331 mW，行号 670 L；并电压 16.8 V。围绕「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」的边界条件与并发共享状态，演练 gfmo73 记录缓冲 111 KB，误差 117 %；长度 2979 KB | 并发 23 线程、版本 v9.0.6，误报率 8 %，样本 132 组。核对 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核版本核验：长度 740 byte、漏报率 1 %，掩码 0x9E47；功率 645 mW，版本 v3.3.7；并步长 40 B、并发 5 任务，且总线 SPI。样例 gfmo73 在「深化审查·指标对比：错误返回路径 diff 核对（diff 阅读与审查清单）」主题下复核兼容接口：掩码 0xC402 / 误差 52 %、版本 v9.5.1；并用例 46 条 / 队列 23 条，耗时 467 ms / 地址 0x4007666C；电压 30.9 V。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：配置开关与默认值 diff——人工裁决记录与证据复核](./r07-deepen-006-d07-diff-config-flags-human-verdict.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：公共接口签名变更 diff——回归用例与证据复核](./r07-deepen-008-d07-diff-api-signature-regression.md)

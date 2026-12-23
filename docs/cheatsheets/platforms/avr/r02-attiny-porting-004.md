@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 移植/验证速查表：从 STM32F1 迁到 ATtiny——RTC/低功耗定时迁移（STM32F1 → ATtiny · R02-004）"
-description: "ATtiny 移植/验证速查表：RTC/低功耗定时迁移；适用 STM32F1 → ATtiny 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATtiny 移植/验证速查表：从 STM32F1 迁到 ATtiny——RTC/低功耗定时迁移（STM32F1 → ATtiny）"
+description: "ATtiny 移植/验证速查表：RTC/低功耗定时迁移；适用 STM32F1 → ATtiny 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
   - "series/attiny"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
 series: "attiny"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / STM32F1 → ATtiny / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 移植/验证速查表：从 STM32F1 迁到 ATtiny——RTC/低功耗定时迁移（STM32F1 → ATtiny · R02-004）
+# ATtiny 移植/验证速查表：从 STM32F1 迁到 ATtiny——RTC/低功耗定时迁移（STM32F1 → ATtiny）
 
-> **适用型号/版本**：ATtiny（代表：STM32F1 → ATtiny）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ATtiny（代表：STM32F1 → ATtiny）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 1. **从 STM32F1 平台迁到 ATtiny 平台｜迁移范围与版本基线**：目标为 ATtiny（STM32F1 → ATtiny），目标 SDK 为 avr-gcc 14.2 + avr-libc 2.2.0；源平台为 STM32F1（STM32CubeF1 v1.8.x）。本篇围绕「RTC/低功耗定时迁移」给出差异、改写方法与 5 步迁移流程，核验日期 2026-12-16。
 2. **从 STM32F1 平台迁到 ATtiny 平台 / 核心差异总览**：源 GPIO 模型 GPIOA_CRL；目标 GPIO 模型 PCICR/PCMSK0（经典）；源中断：EXTI0–EXTI15 经 AFIO_EXTICR 选择端口；目标中断：tinyAVR 1/2：每端口引脚输入中断与 PORT 中断（PORTA_INT_vect 等），向量名与经典不同。重点标记不能直接映射的引脚、寄存器与 API。
 3. **引脚/封装/电气比对 · 从 STM32F1 平台迁到 ATtiny 平台**：源引脚条件 PB12/PB13/PB14/PB15（SPI2，TIM1_BKIN/CH1N 等），电平 3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；目标引脚条件 ATtiny1616 PA0–PA7（UPDI 在 PA0），电平 1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）。先建立引脚对照表并比对启动/调试/复用/驱动能力，必要时加电平转换。
-4. **GPIO 初始化改写（从 STM32F1 平台迁到 ATtiny 平台）**：把源侧 HAL_TIM_PWM_Start() 改写为目标侧 TCCR0A |= (1&lt;&lt;COM0A1)|(1&lt;&lt;WGM00)|(1&lt;&lt;WGM01)，并按 PCICR/PCMSK0（经典） 设置方向/上下拉/复用；目标侧 ATtiny85 无硬件 UART（可用 USI 或软件串口），引脚复用极紧凑：PB0=MOSI/DI/SDA，PB1=MISO/DO，PB2=SCK/SCL，PB3=XTAL1，PB4=XTAL2，PB5=RESET
+4. **GPIO 初始化改写（从 STM32F1 平台迁到 ATtiny 平台）**：把源侧 HAL_TIM_PWM_Start 改写为目标侧 TCCR0A |= (1&lt;&lt;COM0A1)|(1&lt;&lt;WGM00)|(1&lt;&lt;WGM01)，并按 PCICR/PCMSK0（经典） 设置方向/上下拉/复用；目标侧 ATtiny85 无硬件 UART（可用 USI 或软件串口），引脚复用极紧凑：PB0=MOSI/DI/SDA，PB1=MISO/DO，PB2=SCK/SCL，PB3=XTAL1，PB4=XTAL2，PB5=RESET
 5. **从 STM32F1 平台迁到 ATtiny 平台｜中断与回调改写**：源运用 EXTI1，目标运用 INT0_vect；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项复核。
 6. **从 STM32F1 平台迁到 ATtiny 平台 / 定时器/PWM/时钟改写**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器 tinyAVR 1/2：TCA（16-bit 3 通道 PWM）、TCB（8/16-bit 定时）、TCD（部分型号）；将源寄存器 TIM1_ARR 与目标 TCNT0 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
 7. **低功耗/看门狗改写 · 从 STM32F1 平台迁到 ATtiny 平台**：源低功耗 Stop 模式主时钟停、1.8 V 域保持，EXTI 唤醒；目标低功耗 Power-down 下 WDT/PCINT/INT0 可唤醒；重写唤醒源、时钟门控与状态保存，复核看门狗超时/喂狗与复位行为，测量各模式电流。
@@ -55,16 +53,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器 | 目标平台做法/寄存器 | 迁移动作 |
 | --- | --- | --- | --- |
-| GPIO 引脚/复用 | GPIOA_CRL | PCICR/PCMSK0（经典） | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 ATtiny |
-| 中断与回调 | EXTI1 | INT0_vect | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ATtiny |
-| 定时器/PWM | TIM1_ARR | TCNT0 | 按 RTC/低功耗定时迁移 改写并回归复验；R02-004 目标 ATtiny |
-| 低功耗/唤醒 | RCC_APB2ENR | PRR（PRTIM0/PRTIM1/PRADC/PRUSI） | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ATtiny |
-| 工具链/烧录 | arm-none-eabi-gcc --version | avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c | 按 RTC/低功耗定时迁移 改写并回归测试；R02-004 目标 ATtiny |
+| GPIO 引脚/复用 | GPIOA_CRL | PCICR/PCMSK0（经典） | 按 RTC/低功耗定时迁移改写并回归复验；目标 ATtiny |
+| 中断与回调 | EXTI1 | INT0_vect | 按 RTC/低功耗定时迁移改写并回归测试；目标 ATtiny |
+| 定时器/PWM | TIM1_ARR | TCNT0 | 按 RTC/低功耗定时迁移改写并回归复验；目标 ATtiny |
+| 低功耗/唤醒 | RCC_APB2ENR | PRR（PRTIM0/PRTIM1/PRADC/PRUSI） | 按 RTC/低功耗定时迁移改写并回归测试；目标 ATtiny |
+| 工具链/烧录 | arm-none-eabi-gcc --version | avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c | 按 RTC/低功耗定时迁移改写并回归测试；目标 ATtiny |
 
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · STM32F1 → ATtiny · R02-004
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · STM32F1 → ATtiny · 
  * 主题: RTC/低功耗定时迁移 | 焦点: tinyAVR UPDI 引脚（单线编程） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATtiny（STM32F1 → ATtiny）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 tinyAVR UPDI 引脚（单线编程） 与 RESET/UPDI 复用（按型号），再用下方对照表规划引脚/寄存器/命令。 宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATtiny（STM32F1 → ATtiny）的「RTC/低功耗定时迁移」场景，先锁定焦点资源 tinyAVR UPDI 引脚（单线编程） 与 RESET/UPDI 复用（按型号），再用下方对照表规划引脚/寄存器/命令。宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,26 +90,26 @@ void r02_pwm_init(void) {
 ## 从 STM32F1 平台迁到 ATtiny 平台（5 步）
 
 - 步骤 1（引脚与电气）：查验 STM32F1 与 ATtiny 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 tinyAVR UPDI 引脚（单线编程） 的目标引脚。
-- 步骤 2（GPIO 与复用）：把源侧 GPIOA_CRL / HAL_TIM_PWM_Start() 改为目标侧 PCICR/PCMSK0（经典） / TCCR0A |= (1&lt;&lt;COM0A1)|(1&lt;&lt;WGM00)|(1&lt;&lt;WGM01)，并复验上下拉、开漏与方向。
+- 步骤 2（GPIO 与复用）：把源侧 GPIOA_CRL / HAL_TIM_PWM_Start 改为目标侧 PCICR/PCMSK0（经典） / TCCR0A |= (1&lt;&lt;COM0A1)|(1&lt;&lt;WGM00)|(1&lt;&lt;WGM01)，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI1 到 INT0_vect、TIM1_ARR 到 TCNT0，按目标时钟重算分频/周期/占空比并测波形。
 - 步骤 4（低功耗与工具链）：按目标 PRR（PRTIM0/PRTIM1/PRADC/PRUSI） 设定低功耗与唤醒，按 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999 版本、实测频率/电流与遗留差异。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（STM32F1 → ATtiny）：围绕「RTC/低功耗定时迁移」在 tinyAVR UPDI 引脚（单线编程） 上搭建最小复验，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并复核 `GPR/GPIOR 中断标志与控制（tinyAVR）` 的读回值。
-- 任务 B：以 RESET/UPDI 复用（按型号） 作交叉排查，对照 `TCCR0A/TCCR0B` 与 `TIMER1_OVF_vect` 排查周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 RESET/UPDI 复用（按型号） 作交叉排查，对照 `TCCR0A/TCCR0B` 与 `TIMER1_OVF_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Timer/PWM 无输出（引脚复用/OCRx 设定错）」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F1 → ATtiny｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 STM32F1 → ATtiny｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ATtiny | STM32F1 → ATtiny
+#  复核命令单 | ATtiny | STM32F1 → ATtiny
 # 主题: RTC/低功耗定时迁移 | 焦点: tinyAVR UPDI 引脚（单线编程）
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-attiny-porting-005.md)
+- [相关速查表：（同系列同表型）](./r02-attiny-porting-005.md)
+
+---
+
+**上一篇**：[ATtiny 移植/验证速查表：从 ATmega328P 迁到 ATtiny——调试引脚与烧录接](./r02-attiny-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 移植/验证速查表：从 STM32F1 迁到 ATtiny——ADC/比较器迁移（S](./r02-attiny-porting-005.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：集成与端到端测试 的UART 回显链路"
-description: "集成与端到端测试：UART 回显链路：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "integration", "uart-echo"]
+title: " 测试：集成与端到端测试的UART 回显链路"
+description: "集成与端到端测试：UART 回显链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "uart-echo"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：集成与端到端测试 的UART 回显链路
+# 测试：集成与端到端测试的UART 回显链路
 
-标注 ebet03（D06-N008）在「集成与端到端测试：UART 回显链路」主题下复核：阈值 85 %、长度 3793 byte；频率 9 kHz，且轮次 1 次，并发 23 任务，且队列 60 条，且总线 PWM。 演练 ebet03（D06-N008）在「集成与端到端测试：UART 回显链路」主题下复核：依赖 21 个，且功率 394 mW、种子 9599；偏移 0x0E04，行号 164 L、电压 8.9 V | 误报率 20 %。 针对「集成与端到端测试：UART 回显链路」的错误路径，留档 ebet03 给出字段 用例 8 条；轮次 3 次；接口 SPI；覆盖率 64 % | 总线 PWM / 电压 31.6 V。
+标注 ebet03（D06-N008）在「集成与端到端测试：UART 回显链路」主题下复核：阈值 85 %、长度 3793 byte；频率 9 kHz，且并发 23 任务，且队列 60 条，且总线 PWM。演练 ebet03（D06-N008）在「集成与端到端测试：UART 回显链路」主题下复核：依赖 21 个，且功率 394 mW、种子 9599；偏移 0x0E04，行号 164 L、电压 8.9 V | 误报率 20 %。针对「集成与端到端测试：UART 回显链路」的错误路径，留档 ebet03 给出字段用例 8 条；接口 SPI；覆盖率 64 % | 总线 PWM / 电压 31.6 V。
 
 ## 适用范围与核验口径（ebet03）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「集成与端到端测试：UART 回显链路」的 兼容接口 与 依赖版本，标注 ebet03 记录 缓冲 19 byte | 用例 39 条，并发 20 线程，频率 55 kHz，且队列 44 项、覆盖率 77 %；偏移 0x0D91；并电压 17.8 V。 针对「集成与端到端测试：UART 回显链路」的输入边界，核对 ebet03 给出字段 样本 183 批 | 版本 v7.2.1，地址 0x40066C5C；用例 10 条，且漏报率 7 % / 超时 122 ms / 重试 5 轮；并掩码 0x0602。 对照 ebet03 检查「集成与端到端测试：UART 回显链路」的 断言强度 时记录：漏报率 0 %，总线 ADC，且版本 v4.3.4 / 误差 58 %；种子 44715、样本 85 组；关联命令 pytest -q -k uart_echo --maxfail=1 -。
+围绕「集成与端到端测试：UART 回显链路」的兼容接口与依赖版本，标注 ebet03 记录缓冲 19 byte | 用例 39 条，并发 20 线程，频率 55 kHz，且队列 44 项、覆盖率 77 %；偏移 0x0D91；并电压 17.8 V。针对「集成与端到端测试：UART 回显链路」的输入边界，核对 ebet03 给出字段样本 183 批 | 版本 v7.2.1，地址 0x40066C5C；用例 10 条，且漏报率 7 % / 超时 122 ms / 重试 5 轮；并掩码 0x0602。对照 ebet03 检查「集成与端到端测试：UART 回显链路」的断言强度时记录：漏报率 0 %，总线 ADC，且版本 v4.3.4 / 误差 58 %；种子 44715、样本 85 组；关联命令 pytest -q -k uart_echo --maxfail=1 -。
 
 ## 核心要点（8 条）（ebet03）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k uart_echo` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N008） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N008） |
 
-演练 ebet03 检查「集成与端到端测试：UART 回显链路」的 输出格式 时记录：缓冲 123 byte、轮次 1 轮；并并发 18 任务；重试 1 轮；温度 13 °C；关联命令 pytest -q -k uart_echo --maxfail=1 -。 样例 ebet03 检查「集成与端到端测试：UART 回显链路」的 权限审计 时记录：超时 384 ms，版本 v5.2.7；总线 SPI；依赖 28 个；漏报率 1 %；关联命令 pytest -q -k uart_echo --maxfail=1 -。 针对「集成与端到端测试：UART 回显链路」的权限审计，核对 ebet03 给出字段 阈值 58 %；端口 /dev/ttyACM0，深度 11 级，样本 88 份，种子 25335，地址 0x400231C3、用例 15 个。
+演练 ebet03 检查「集成与端到端测试：UART 回显链路」的输出格式时记录：缓冲 123 byte；并并发 18 任务；重试 1 轮；温度 13 °C；关联命令 pytest -q -k uart_echo --maxfail=1 -。样例 ebet03 检查「集成与端到端测试：UART 回显链路」的权限审计时记录：超时 384 ms，版本 v5.2.7；总线 SPI；依赖 28 个；漏报率 1 %；关联命令 pytest -q -k uart_echo --maxfail=1 -。针对「集成与端到端测试：UART 回显链路」的权限审计，核对 ebet03 给出字段阈值 58 %；端口 /dev/ttyACM0，深度 11 级，样本 88 份，种子 25335，地址 0x400231C3、用例 15 个。
 
 ```python
 # UART 回显链路 集成测试（D06-N008，pytest + requests）
@@ -94,7 +93,7 @@ k6 run --vus 5 --duration 10s tests/uart-echo_load.js
 
 ## 可核验事实清单（10 条）（ebet03）
 
-- **事实 1：** 记录 D06-N008：UART 回显链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k uart_echo --maxfail=1 --tb=short`（0x02B9 / 133 ms / 2.3 V / CAN / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N008）
+- **事实 1：** 记录 D06-N008：UART 回显链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k uart_echo --maxfail=1 --tb=short`（0x02B9 / 133 ms / 2.3 V / CAN / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N008）
 - **事实 2：** 测试断言：integration；针对「UART 回显链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0FC5 / 146 ms / 2.4 V / PWM / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N008）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x06C3 / 159 ms / 2.5 V / PWM / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N008）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x03EE / 172 ms / 2.6 V / PWM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N008）
@@ -142,31 +141,35 @@ k6 run --vus 5 --duration 10s tests/uart-echo_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000208C / 32 MHz / 150 ms / 3.3 V / 87% / 204 KB / R07-D06 / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000208C / 32 MHz / 150 ms / 3.3 V / 87% / 204 KB / E0827 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ebet03）
 
-按 D06-N008 口径，验收 ebet03 对「集成与端到端测试：UART 回显链路」给出 耗时 137 ms、温度 32 °C | 行号 507 L；依赖 40 项；步长 21 B；补充项 资源释放路径。 围绕「集成与端到端测试：UART 回显链路」的 断言强度 与 性能基线，验收 ebet03 记录 种子 40148；误差 133 %，重试 8 次；接口 SDIO，耗时 30 ms；并偏移 0x038E | 缓冲 150 KB。 针对「集成与端到端测试：UART 回显链路」的测试断言，抽查 ebet03 给出字段 行号 818 L，缓冲 111 byte，版本 v3.4.5；并阈值 77 %；接口 SPI / 耗时 394 ms，且漏报率 9 %；覆盖率 90 %。
+按 D06-N008 口径，验收 ebet03 对「集成与端到端测试：UART 回显链路」给出耗时 137 ms、温度 32 °C | 行号 507 L；依赖 40 项；步长 21 B；补充项资源释放路径。围绕「集成与端到端测试：UART 回显链路」的断言强度与性能基线，验收 ebet03 记录种子 40148；误差 133 %，重试 8 次；接口 SDIO，耗时 30 ms；并偏移 0x038E | 缓冲 150 KB。针对「集成与端到端测试：UART 回显链路」的测试断言，抽查 ebet03 给出字段行号 818 L，缓冲 111 byte，版本 v3.4.5；并阈值 77 %；接口 SPI / 耗时 394 ms，且漏报率 9 %；覆盖率 90 %。
 
-围绕「集成与端到端测试：UART 回显链路」的 边界用例 与 输出格式，配置 ebet03 记录 电流 419 mA，校验 0xB877 / 依赖 28 项；并偏移 0x0A2D / 用例 40 个。 提醒 ebet03：本页「集成与端到端测试：UART 回显链路」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N008 记录不符，以官方最新页面为准并登记差异。 针对「集成与端到端测试：UART 回显链路」的权限范围，校准 ebet03 给出字段 保护率 88 % / 温度 88 °C；并并发 11 任务；接口 PWM、缓冲 104 KB。
+围绕「集成与端到端测试：UART 回显链路」的边界用例与输出格式，配置 ebet03 记录电流 419 mA，校验 0xB877 / 依赖 28 项；并偏移 0x0A2D / 用例 40 个。提醒 ebet03：本页「集成与端到端测试：UART 回显链路」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N008 记录不符，以官方最新页面为准并登记差异。针对「集成与端到端测试：UART 回显链路」的权限范围，校准 ebet03 给出字段保护率 88 % / 温度 88 °C；并并发 11 任务；接口 PWM、缓冲 104 KB。
 
-围绕「集成与端到端测试：UART 回显链路」的 属性不变量 与 回滚步骤，归档 ebet03 记录 偏移 0x0684；接口 ADC，用例 10 条 / 校验 0x1544 | 队列 50 项；缓冲 195 KB。 按 D06-N008 口径，对照 ebet03 对「集成与端到端测试：UART 回显链路」给出 版本 v4.2.9、超时 727 ms；并总线 UART，队列 48 条，轮次 2 轮；并依赖 30 项 | 覆盖率 62 %；补充项 性能基线。 留档 ebet03 检查「集成与端到端测试：UART 回显链路」的 flaky 隔离 时记录：接口 SPI；重试 7 轮，依赖 24 个，电流 511 mA / 温度 78 °C，覆盖率 78 %、漏报率 6 % | 功率 548 mW；关联命令 pytest -q -k uart_echo --maxfail=1 -。 溯源 ebet03 检查「集成与端到端测试：UART 回显链路」的 并发共享状态 时记录：总线 UART，地址 0x4001B599 | 步长 29 B / 行号 424 L；功率 399 mW、重试 6 次；误报率 12 %；掩码 0x93E9；关联命令 pytest -q -k uart_echo --maxfail=1 -。
+围绕「集成与端到端测试：UART 回显链路」的属性不变量与回滚步骤，归档 ebet03 记录偏移 0x0684；接口 ADC，用例 10 条 / 校验 0x1544 | 队列 50 项；缓冲 195 KB。按 D06-N008 口径，对照 ebet03 对「集成与端到端测试：UART 回显链路」给出版本 v4.2.9、超时 727 ms；并总线 UART，队列 48 条，；并依赖 30 项 | 覆盖率 62 %；补充项性能基线。留档 ebet03 检查「集成与端到端测试：UART 回显链路」的 flaky 隔离时记录：接口 SPI；重试 7 轮，依赖 24 个，电流 511 mA / 温度 78 °C，覆盖率 78 %、漏报率 6 % | 功率 548 mW；关联命令 pytest -q -k uart_echo --maxfail=1 -。溯源 ebet03 检查「集成与端到端测试：UART 回显链路」的并发共享状态时记录：总线 UART，地址 0x4001B599 | 步长 29 B / 行号 424 L；功率 399 mW、重试 6 次；误报率 12 %；掩码 0x93E9；关联命令 pytest -q -k uart_echo --maxfail=1 -。
 
 ## 关联阅读（ebet03）
 
-- R07 配套深化页：[r07-deepen-008-integration-uart-echo.md](r07-deepen-008-integration-uart-echo.md)
-- 同模块 R07 关联页（D06-N039）：[r07-039-embedded-hil-watchdog-window.md](r07-039-embedded-hil-watchdog-window.md)
+- 配套深化页：[r07-deepen-008-integration-uart-echo.md](r07-deepen-008-integration-uart-echo.md)
+- 同模块关联页（D06-N039）：[r07-039-embedded-hil-watchdog-window.md](r07-039-embedded-hil-watchdog-window.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ebet03）
 
-针对「集成与端到端测试：UART 回显链路」的测试断言，复算 ebet03 给出字段 掩码 0xD9EF，且温度 72 °C | 样本 210 组、队列 19 项，长度 262 byte | 版本 v4.6.8，用例 42 个；校验 0x88B4。 按 D06-N008 口径，验收 ebet03 对「集成与端到端测试：UART 回显链路」给出 用例 37 个；并误报率 6 % | 保护率 80 %；并发 8 线程 | 缓冲 138 KB；补充项 并发共享状态。 按 D06-N008 口径，回归 ebet03 对「集成与端到端测试：UART 回显链路」给出 占比 87 %；缓冲 118 KB，且漏报率 3 %、依赖 3 项，地址 0x4006C90E，频率 110 kHz；接口 USB；补充项 权限范围。 按 D06-N008 口径，留档 ebet03 对「集成与端到端测试：UART 回显链路」给出 电流 167 mA / 并发 14 线程，电压 10.1 V / 样本 136 批；并用例 12 个；补充项 配置默认值。
+针对「集成与端到端测试：UART 回显链路」的测试断言，复算 ebet03 给出字段掩码 0xD9EF，且温度 72 °C | 样本 210 组、队列 19 项，长度 262 byte | 版本 v4.6.8，用例 42 个；校验 0x88B4。按 D06-N008 口径，验收 ebet03 对「集成与端到端测试：UART 回显链路」给出用例 37 个；并误报率 6 % | 保护率 80 %；并发 8 线程 | 缓冲 138 KB；补充项并发共享状态。按 D06-N008 口径，回归 ebet03 对「集成与端到端测试：UART 回显链路」给出占比 87 %；缓冲 118 KB，且漏报率 3 %、依赖 3 项，地址 0x4006C90E，频率 110 kHz；接口 USB；补充项权限范围。按 D06-N008 口径，留档 ebet03 对「集成与端到端测试：UART 回显链路」给出电流 167 mA / 并发 14 线程，电压 10.1 V / 样本 136 批；并用例 12 个；补充项配置默认值。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的HTTP 设备管理接口](./r07-007-integration-http-api.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的Modbus RTU 主从通信](./r07-009-integration-modbus-rtu.md)

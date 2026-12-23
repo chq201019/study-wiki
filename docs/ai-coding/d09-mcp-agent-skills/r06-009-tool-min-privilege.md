@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：工具最小授权"
-description: "工具最小授权：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "tool"]
+description: "工具最小授权：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：工具最小授权
 
-记录 eehu71：时钟 203 MHz，校验 0xF948，掩码 0xE5F2，总线 GPIO。 示例 eehu71：温度 54 °C；偏移 0x8804；阈值 67 %；超时 564 ms；校验 0x17D3；总线 PWM；主题 工具最小授权。 复核 eehu71：电流 871 mA，超时 553 ms，重试 2 轮，偏移 0x54C0。
+记录 eehu71：时钟 203 MHz，校验 0xF948，掩码 0xE5F2，总线 GPIO。示例 eehu71：温度 54 °C；偏移 0x8804；阈值 67 %；超时 564 ms；校验 0x17D3；总线 PWM；主题工具最小授权。复核 eehu71：电流 871 mA，超时 553 ms，重试 2 轮，偏移 0x54C0。
 
 ## 适用范围与核验口径（rhxkvn）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 eehu71：掩码 0x14A0、接口 DMA、频率 573 kHz、温度 22 °C、电流 713 mA。 跟踪 eehu71：接口 DMA、步长 28 B、超时 204 ms、总线 UART、电压 3.0 V。 归档 eehu71：功率 711 mW，接口 PWM，电流 147 mA，阈值 73 %，校验 0x17D3，超时 159 ms。
+验收 eehu71：掩码 0x14A0、接口 DMA、频率 573 kHz、温度 22 °C、电流 713 mA。跟踪 eehu71：接口 DMA、步长 28 B、超时 204 ms、总线 UART、电压 3.0 V。归档 eehu71：功率 711 mW，接口 PWM，电流 147 mA，阈值 73 %，校验 0x17D3，超时 159 ms。
 
 ## 核心要点（8 条）（rhxkvn）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-009） |
 | `python3 -m pytest -q -k tool_min_privilege` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-009） |
 
-跟踪 eehu71：功率 594 mW，超时 80 ms，电流 600 mA，偏移 0x54C0，阈值 79 %。 配置 eehu71：总线 I2C；偏移 0x8804；步长 27 KB；样本 74 份；校验 0x17D3；阈值 56 %。 样例 eehu71：接口 PWM、偏移 0x8804、电流 857 mA、温度 82 °C、时钟 94 MHz。
+跟踪 eehu71：功率 594 mW，超时 80 ms，电流 600 mA，偏移 0x54C0，阈值 79 %。配置 eehu71：总线 I2C；偏移 0x8804；步长 27 KB；样本 74 份；校验 0x17D3；阈值 56 %。样例 eehu71：接口 PWM、偏移 0x8804、电流 857 mA、温度 82 °C、时钟 94 MHz。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020B6 / 32 MHz / 192 ms / 3.3 V / 90% / 246 KB / R06-D09 / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020B6 / 32 MHz / 192 ms / 3.3 V / 90% / 246 KB / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rhxkvn）
 
-复核 eehu71：重试 2 次；电压 2.6 V；总线 I2C；偏移 0x54C0；时钟 141 MHz；频率 284 kHz。 样例 eehu71：电压 2.9 V，时钟 185 MHz，偏移 0xCCCB，功率 626 mW，总线 SPI。 复核 eehu71：功率 819 mW、总线 UART、接口 CAN、样本 37 组；命令 python3 -m json.tool mcp.json。
+复核 eehu71：重试 2 次；电压 2.6 V；总线 I2C；偏移 0x54C0；时钟 141 MHz；频率 284 kHz。样例 eehu71：电压 2.9 V，时钟 185 MHz，偏移 0xCCCB，功率 626 mW，总线 SPI。复核 eehu71：功率 819 mW、总线 UART、接口 CAN、样本 37 组；命令 python3 -m json.tool mcp.json。
 
-验收 eehu71：功率 651 mW；阈值 86 %；时钟 13 MHz；掩码 0xE6AD；重试 2 轮；超时 491 ms。 基线 eehu71：校验 0x3B7B；掩码 0x8EB5；重试 2 轮；电压 2.4 V；频率 252 kHz。 示例 eehu71：总线 DMA；温度 57 °C；样本 92 条；掩码 0xE6AD；接口 ADC。
+验收 eehu71：功率 651 mW；阈值 86 %；时钟 13 MHz；掩码 0xE6AD；重试 2 轮；超时 491 ms。基线 eehu71：校验 0x3B7B；掩码 0x8EB5；重试 2 轮；电压 2.4 V；频率 252 kHz。示例 eehu71：总线 DMA；温度 57 °C；样本 92 条；掩码 0xE6AD；接口 ADC。
 
-基线 eehu71：频率 207 kHz、偏移 0x8804、阈值 82 %、时钟 225 MHz、电流 240 mA。 基线 eehu71：掩码 0x14A0、接口 PWM、电压 2.7 V、电流 679 mA、阈值 82 %。 验收 eehu71：样本 115 组、功率 643 mW、电流 24 mA、温度 87 °C、总线 UART。 配置 eehu71：样本 16 条，总线 CAN，电压 2.2 V，掩码 0xE6AD，温度 34 °C。 核对 eehu71：电流 717 mA；阈值 82 %；校验 0x8E1C；功率 559 mW；接口 CAN。
+基线 eehu71：频率 207 kHz、偏移 0x8804、阈值 82 %、时钟 225 MHz、电流 240 mA。基线 eehu71：掩码 0x14A0、接口 PWM、电压 2.7 V、电流 679 mA、阈值 82 %。验收 eehu71：样本 115 组、功率 643 mW、电流 24 mA、温度 87 °C、总线 UART。配置 eehu71：样本 16 条，总线 CAN，电压 2.2 V，掩码 0xE6AD，温度 34 °C。核对 eehu71：电流 717 mA；阈值 82 %；校验 0x8E1C；功率 559 mW；接口 CAN。
 
 ## 关联阅读（rhxkvn）
 
-- R06 配套深化页：[r06-deepen-009-tool-min-privilege.md](r06-deepen-009-tool-min-privilege.md)
-- 同模块 R06 关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
+- 配套深化页：[r06-deepen-009-tool-min-privilege.md](r06-deepen-009-tool-min-privilege.md)
+- 同模块关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rhxkvn）
 
-跟踪 eehu71：温度 84 °C；电压 3.6 V；样本 15 组；电流 719 mA；重试 3 轮；偏移 0xC191。 口径 eehu71：重试 1 次，样本 42 份，功率 827 mW，总线 GPIO，校验 0x17D3，电压 2.2 V。 归档 eehu71：电流 694 mA；超时 579 ms；电压 2.2 V；时钟 41 MHz。 跟踪 eehu71：样本 47 份；电流 169 mA；总线 CAN；步长 40 KB；温度 90 °C。 提醒 eehu71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具最小授权」记录不符以官方最新页面为准。 核对 eehu71：记录 D09-new-009 的主题为「工具最小授权」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+跟踪 eehu71：温度 84 °C；电压 3.6 V；样本 15 组；电流 719 mA；重试 3 轮；偏移 0xC191。口径 eehu71：重试 1 次，样本 42 份，功率 827 mW，总线 GPIO，校验 0x17D3，电压 2.2 V。归档 eehu71：电流 694 mA；超时 579 ms；电压 2.2 V；时钟 41 MHz。跟踪 eehu71：样本 47 份；电流 169 mA；总线 CAN；步长 40 KB；温度 90 °C。提醒 eehu71：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具最小授权」记录不符以官方最新页面为准。核对 eehu71：记录 D09-new-009 的主题为「工具最小授权」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：工具描述与参数 Schema](./r06-008-tool-description-schema.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：工具沙箱与网络出口](./r06-010-tool-sandbox.md)

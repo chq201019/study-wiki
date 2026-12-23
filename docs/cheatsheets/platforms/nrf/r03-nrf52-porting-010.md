@@ -1,18 +1,16 @@
 ---
-title: "nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——I2C 主机 API/寄存器迁移（nRF54 → nRF52 · R03-010）"
-description: "nRF52 移植/验证速查表：I2C 主机 API/寄存器迁移；适用 nRF54 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——I2C 主机 API/寄存器迁移（nRF54 → nRF52）"
+description: "nRF52 移植/验证速查表：I2C 主机 API/寄存器迁移；适用 nRF54 → nRF52 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/移植/验证"
   - "series/nrf52"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "移植/验证"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF54 → nRF52 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——I2C 主机 API/寄存器迁移（nRF54 → nRF52 · R03-010）
+# nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——I2C 主机 API/寄存器迁移（nRF54 → nRF52）
 
-> **适用型号/版本**：nRF52（代表：nRF54 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-010
+> **适用型号/版本**：nRF52（代表：nRF54 → nRF52）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 nRF54 平台迁到 nRF52 平台｜核心差异总览**：源 I2C 控制器：TWIM 实例与 DPPIC 通道按 nRF54 PS/Devicetree；目标：TWIM0/TWIM1（EasyDMA）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 nRF54 平台迁到 nRF52 平台｜引脚/电平/终端复核**：源侧 I2C OLED（TWIM，按 DK 引脚）（1.8–3.6 V（按型号与封装；GPIO 电平随 VDD））；目标侧 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）（1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD））。建立引脚对照表，复核启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 nRF54 平台迁到 nRF52 平台｜控制器实例与寄存器改写**：源侧 TWIM_ERRORSRC；目标侧 TWIM_ERRORSRC；TWIM/SPIM/UARTE 运用 EasyDMA，TX/RX 缓冲需在 RAM 且传输完成前不可修改。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 nRF54 平台迁到 nRF52 平台｜API/驱动调用对照**：源侧 nrfx_twim_tx()；目标侧 nrfx_twim_tx()；I2C 开漏需外部上拉（4.7k@100k），SPI 硬件 CS 极性/频率按从机设置，UARTE 默认 115200 8N1。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 nRF54 平台迁到 nRF52 平台｜API/驱动调用对照**：源侧 nrfx_twim_tx；目标侧 nrfx_twim_tx；I2C 开漏需外部上拉（4.7k@100k），SPI 硬件 CS 极性/频率按从机设置，UARTE 默认 115200 8N1。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 nRF54 平台迁到 nRF52 平台｜时钟/波特率/位定时与采样点**：源侧 TWIM_TASKS_STARTTX 的参数按源时钟计算；目标侧按 TWIM_TASKS_STARTTX 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 nRF54 平台迁到 nRF52 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）；目标侧 NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 nRF54 平台迁到 nRF52 平台｜工具链/构建/烧录迁移**：源侧 west --version；目标侧 west --version；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | nRF54：I2C OLED（TWIM，按 DK 引脚） | nRF52：P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-010 |
-| 控制器实例/寄存器 | nRF54：TWIM_ERRORSRC | nRF52：TWIM_ERRORSRC | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-010 |
-| API/驱动调用 | nRF54：nrfx_twim_tx() | nRF52：nrfx_twim_tx() | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-010 |
-| 中断/DMA/错误处理 | nRF54：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | nRF52：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-010 |
-| 工具链/测试/验证 | nRF54：west --version | nRF52：west --version | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；R03-010 |
+| 引脚/电平/上拉终端 | nRF54：I2C OLED（TWIM，按 DK 引脚） | nRF52：P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | nRF54：TWIM_ERRORSRC | nRF52：TWIM_ERRORSRC | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| API/驱动调用 | nRF54：nrfx_twim_tx | nRF52：nrfx_twim_tx | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | nRF54：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | nRF52：NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
+| 工具链/测试/验证 | nRF54：west --version | nRF52：west --version | 按「I2C 主机 API/寄存器迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-010
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: I2C 主机 API/寄存器迁移 | 适用: nRF54 → nRF52 | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -83,7 +81,7 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-本页面向 nRF52（nRF54 → nRF52）的「I2C 主机 API/寄存器迁移」场景，先锁定焦点资源 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 与 P0.26/P0.27（TWIM0 SDA/SCL 常用），再用对照表规划引脚/电平/寄存器/命令。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 nRF52（nRF54 → nRF52）的「I2C 主机 API/寄存器迁移」场景，先锁定焦点资源 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 与 P0.26/P0.27（TWIM0 SDA/SCL 常用），再用对照表规划引脚/电平/寄存器/命令。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,58 +95,58 @@ void r03_twim_read(void) {
 
 - 步骤 1（引脚与电气）：复核 nRF54 与 nRF52 的 I2C 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 TWIM_ERRORSRC 改写为目标侧 TWIM_ERRORSRC，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 nrfx_twim_tx() 改写为目标侧 nrfx_twim_tx()，按目标平台重写中断/DMA/过滤器与 NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 nrfx_twim_tx 改写为目标侧 nrfx_twim_tx，按目标平台重写中断/DMA/过滤器与 NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） 的错误恢复。
 - 步骤 4（工具链与实测）：按 west --version 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次复验地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 nRF52840 Product Specification v1.11 / nRF52832 PS v1.8 / nRF52 Series Errata 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-010）
+## 总线实作任务单
 
 - 任务 A（nRF54 → nRF52）：围绕「I2C 主机 API/寄存器迁移」在 P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） 上搭建最小复验，记录 `west build -b nrf52840dk/nrf52840 -p` 的输出，并查验 `TWIM_PSEL.SCL` 的读回值。
-- 任务 B：以 P0.26/P0.27（TWIM0 SDA/SCL 常用） 作交叉查验，对照 `TWIM_FREQUENCY` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录 R03-010 实测数据。
+- 任务 B：以 P0.26/P0.27（TWIM0 SDA/SCL 常用） 作交叉查验，对照 `TWIM_FREQUENCY` 与 `P0.22–P0.27（SPI/I2C/TWIM 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWIM ERRORSRC.ANACK/DNACK/OVERRUN 置位」边界场景，按本篇定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF54 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-010｜核验人/日期：______。
+- 验收记录：型号 nRF54 → nRF52｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-010 复核命令单 | nRF52 | nRF54 → nRF52
+#  复核命令单 | nRF52 | nRF54 → nRF52
 # 主题: I2C 主机 API/寄存器迁移 | 总线: I2C | 焦点: P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口）
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
-echo 'verify R03-010 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0） | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） / P0.26/P0.27（TWIM0 SDA/SCL 常用） 复用与电平核对 | R03-010-P243 |
-| 寄存器与标志 | TWIM_EVENTS_TXSTARTED / TWIM_ENABLE | 示例地址 0x59；按 nRF52840 Product Specification v1.11 读回 | R03-010-R834 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-010-T134 |
-| 错误注入与恢复 | NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 轮询超时 20 ms；清标志后重试并记录波形 | R03-010-E024 |
-| 复核命令与证据 | `nrfjprog --ids` | nRF54 → nRF52；保留日志/抓包/寄存器读回 | R03-010-C438 |
+| 本页引脚组合 | P0.22–P0.27（SPI/I2C/TWIM 常用）；I2C OLED（P0.26 SDA / P0.27 SCL，TWIM0） | P0.26 SDA / P0.27 SCL（TWIM0，DK 扩展口） / P0.26/P0.27（TWIM0 SDA/SCL 常用） 复用与电平核对 | |
+| 寄存器与标志 | TWIM_EVENTS_TXSTARTED / TWIM_ENABLE | 示例地址 0x59；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） | 轮询超时 20 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --ids` | nRF54 → nRF52；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：P0.22–P0.27（SPI/I2C/TWIM 常用） → TWIM_EVENTS_TXSTARTED → NRF_ERROR_TIMEOUT（从机 NACK/SCL 被拉低） → `nrfjprog --ids`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-010-nrf52-i2c-5993；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x21 0x3A 0x59 0x92 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V455 |
-| V2 | `[S] 0x3E 0xE8 0x60 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V303 |
-| V3 | `[S] 0x60 0xA9 0xA4 0x45 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V413 |
-| V4 | `[S] 0x63 0xF8 0xE2 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V940 |
-| V5 | `[S] 0x2D 0x6F 0x9B 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V267 |
-| V6 | `[S] 0x6A 0xA6 0x51 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V830 |
-| V7 | `[S] 0x2E 0x49 0x7A 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V480 |
-| V8 | `[S] 0x32 0x4D 0x11 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V124 |
+| V1 | `[S] 0x21 0x3A 0x59 0x92 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x3E 0xE8 0x60 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x60 0xA9 0xA4 0x45 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x63 0xF8 0xE2 0x9A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x2D 0x6F 0x9B 0x5A [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x6A 0xA6 0x51 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x2E 0x49 0x7A 0x07 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x32 0x4D 0x11 0x02 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-010 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x59; SPEED=400000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=20
-echo 'R03-010 i2c nrf52 700951'
+echo ' i2c nrf52 700951'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-010 i2c nrf52 700951'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-011（同系列同表型）](./r03-nrf52-porting-011.md)
-- [上一轮同类速查表 R02](./r02-nrf52-porting-010.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-porting-011.md)
+- [上一轮同类速查表](./r02-nrf52-porting-010.md)
+
+---
+
+**上一篇**：[nRF52 移植/验证速查表：从 nRF5340 迁到 nRF52——CAN 错误恢复/总线关闭](./r03-nrf52-porting-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 移植/验证速查表：从 nRF54 迁到 nRF52——I2C 引脚/上拉/电平迁移（](./r03-nrf52-porting-011.md)

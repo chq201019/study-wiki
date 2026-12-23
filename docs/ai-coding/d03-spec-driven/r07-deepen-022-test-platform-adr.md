@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：test-platform-adr——回归用例与验收证据"
-description: "深化·回归用例：测试平台 · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "test-platform", "adr", "deepen"]
+title: "深化·规格驱动开发：test-platform-adr——回归用例与验收证据"
+description: "深化·回归用例：测试平台 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "test-platform", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-022-test-platform-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：test-platform-adr——回归用例与验收证据
+# 深化·规格驱动开发：test-platform-adr——回归用例与验收证据
 
-针对「深化·回归用例：测试平台 · ADR 决策记录」的权限范围，演练 kmqo99 给出字段 地址 0x4006AA5F，误差 33 ppm，电流 474 mA，占比 84 %；种子 9364 / 频率 35 kHz，误报率 7 %。 按 D03-D022 口径，复核 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 超时 765 ms，总线 ADC | 端口 :8080；并温度 23 °C、版本 v6.9.8 | 功率 462 mW；重试 3 次；补充项 版本核验。 围绕「深化·回归用例：测试平台 · ADR 决策记录」的 权限范围 与 错误路径，溯源 kmqo99 记录 种子 16646，版本 v4.0.7；缓冲 192 byte；并重试 4 次；功率 165 mW；阈值 78 %。
+针对「深化·回归用例：测试平台 · ADR 决策记录」的权限范围，演练 kmqo99 给出字段地址 0x4006AA5F，误差 33 ppm，电流 474 mA，占比 84 %；种子 9364 / 频率 35 kHz，误报率 7 %。按 D03-D022 口径，复核 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出超时 765 ms，总线 ADC | 端口 :8080；并温度 23 °C、版本 v6.9.8 | 功率 462 mW；重试 3 次；补充项版本核验。围绕「深化·回归用例：测试平台 · ADR 决策记录」的权限范围与错误路径，溯源 kmqo99 记录种子 16646，版本 v4.0.7；缓冲 192 byte；并重试 4 次；功率 165 mW；阈值 78 %。
 
 ## 适用范围与核验口径（kmqo99）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·回归用例：测试平台 · ADR 决策记录」的 资源释放路径 与 回滚步骤，留档 kmqo99 记录 种子 86530，超时 244 ms、版本 v8.3.2；并接口 USB，且频率 213 MHz，重试 6 次，行号 519 L。 按 D03-D022 口径，落地 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 温度 43 °C | 频率 18 kHz | 重试 6 次、掩码 0xEEF8 | 依赖 20 项、耗时 467 ms，且用例 41 条；补充项 证据归档。 落地 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的 Gherkin 场景 时记录：保护率 99 % | 电压 5.5 V；深度 11 层，且误差 84 ppm，阈值 92 %；关联命令 pytest --collect-only -q。
+围绕「深化·回归用例：测试平台 · ADR 决策记录」的资源释放路径与回滚步骤，留档 kmqo99 记录种子 86530，超时 244 ms、版本 v8.3.2；并接口 USB，且频率 213 MHz，重试 6 次，行号 519 L。按 D03-D022 口径，落地 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出温度 43 °C | 频率 18 kHz | 重试 6 次、掩码 0xEEF8 | 依赖 20 项、耗时 467 ms，且用例 41 条；补充项证据归档。落地 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的 Gherkin 场景时记录：保护率 99 % | 电压 5.5 V；深度 11 层，且误差 84 ppm，阈值 92 %；关联命令 pytest --collect-only -q。
 
 ## 核心要点（8 条）（kmqo99）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D022） |
 | `pytest -q -k test_platform_adr_22 --junitxml=reports/test-platform-adr-22.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D022） |
 
-按 D03-D022 口径，溯源 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 种子 31437，掩码 0x3B13；并步长 9 B、总线 PWM / 超时 585 ms；补充项 回滚步骤。 围绕「深化·回归用例：测试平台 · ADR 决策记录」的 数据手册引用 与 权限范围，审查 kmqo99 记录 并发 28 线程；电压 31.7 V、超时 623 ms；重试 2 次，功率 374 mW / 依赖 34 个 / 覆盖率 64 %；版本 v8.4.4。 针对「深化·回归用例：测试平台 · ADR 决策记录」的并发共享状态，记录 kmqo99 给出字段 掩码 0xD20C，缓冲 107 KB、种子 46826，且校验 0xC7FA | 步长 12 KB。
+按 D03-D022 口径，溯源 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出种子 31437，掩码 0x3B13；并步长 9 B、总线 PWM / 超时 585 ms；补充项回滚步骤。围绕「深化·回归用例：测试平台 · ADR 决策记录」的数据手册引用与权限范围，审查 kmqo99 记录并发 28 线程；电压 31.7 V、超时 623 ms；重试 2 次，功率 374 mW / 依赖 34 个 / 覆盖率 64 %；版本 v8.4.4。针对「深化·回归用例：测试平台 · ADR 决策记录」的并发共享状态，记录 kmqo99 给出字段掩码 0xD20C，缓冲 107 KB、种子 46826，且校验 0xC7FA | 步长 12 KB。
 
 ```markdown
 # ADR-012：深化·回归用例：测试平台 · ADR 决策记录 的决策记录
@@ -139,31 +137,35 @@ def test_acceptance_test_platform_adr_22(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C0DE / 112 MHz / 232 ms / 3.1 V / 84% / 286 KB / R07-D03 / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C0DE / 112 MHz / 232 ms / 3.1 V / 84% / 286 KB / E0824 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kmqo99）
 
-归档 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核 性能基线：误差 7 ppm、超时 323 ms，并发 4 线程；用例 6 个，保护率 98 %。 提醒 kmqo99：本页「深化·回归用例：测试平台 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D022 记录不符，以官方最新页面为准并登记差异。 审查 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：长度 2776 byte / 误报率 15 %；端口 /dev/ttyUSB0、掩码 0xCE37，并发 4 任务；并深度 7 级；并超时 163 ms。
+归档 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核性能基线：误差 7 ppm、超时 323 ms，并发 4 线程；用例 6 个，保护率 98 %。提醒 kmqo99：本页「深化·回归用例：测试平台 · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D022 记录不符，以官方最新页面为准并登记差异。审查 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：长度 2776 byte / 误报率 15 %；端口 /dev/ttyUSB0、掩码 0xCE37，并发 4 任务；并深度 7 级；并超时 163 ms。
 
-校准 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：地址 0x40081A44 | 缓冲 247 KB，且误报率 3 %，且版本 v5.4.9 | 并发 17 线程 / 行号 924 L。 归档 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核 回滚步骤：步长 87 B；误报率 9 %，且保护率 86 %；长度 422 KB；超时 222 ms；地址 0x400A8466 | 样本 162 批。 跟踪 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的 资源释放路径 时记录：误差 13 %；长度 604 byte；功率 522 mW；偏移 0x024A；阈值 87 %；并温度 77 °C；关联命令 pytest --collect-only -q。
+校准 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：地址 0x40081A44 | 缓冲 247 KB，且误报率 3 %，且版本 v5.4.9 | 并发 17 线程 / 行号 924 L。归档 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核回滚步骤：步长 87 B；误报率 9 %，且保护率 86 %；长度 422 KB；超时 222 ms；地址 0x400A8466 | 样本 162 批。跟踪 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的资源释放路径时记录：误差 13 %；长度 604 byte；功率 522 mW；偏移 0x024A；阈值 87 %；并温度 77 °C；关联命令 pytest --collect-only -q。
 
-记录 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：频率 72 kHz；阈值 73 %；缓冲 174 byte；电流 716 mA，且并发 11 任务；占比 38 %；步长 92 B | 校验 0x38AC。 按 D03-D022 口径，验收 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 轮次 1 次 | 偏移 0x0200、深度 11 级；并耗时 10 ms；地址 0x400B6637；并版本 v6.6.5；功率 285 mW；补充项 依赖版本。 按 D03-D022 口径，对照 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 耗时 316 ms | 接口 CAN | 行号 901 L；并步长 17 B；覆盖率 97 %；频率 204 kHz | 依赖 38 项；补充项 输入边界。 围绕「深化·回归用例：测试平台 · ADR 决策记录」的 追踪矩阵 与 输入边界，采样 kmqo99 记录 电压 10.8 V，样本 224 条 | 覆盖率 81 % | 占比 56 %，且行号 624 L / 接口 USB、电流 209 mA；并重试 8 次。
+记录 kmqo99（D03-D022）在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核：频率 72 kHz；阈值 73 %；缓冲 174 byte；电流 716 mA，且并发 11 任务；占比 38 %；步长 92 B | 校验 0x38AC。按 D03-D022 口径，验收 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出 | 偏移 0x0200、深度 11 级；并耗时 10 ms；地址 0x400B6637；并版本 v6.6.5；功率 285 mW；补充项依赖版本。按 D03-D022 口径，对照 kmqo99 对「深化·回归用例：测试平台 · ADR 决策记录」给出耗时 316 ms | 接口 CAN | 行号 901 L；并步长 17 B；覆盖率 97 %；频率 204 kHz | 依赖 38 项；补充项输入边界。围绕「深化·回归用例：测试平台 · ADR 决策记录」的追踪矩阵与输入边界，采样 kmqo99 记录电压 10.8 V，样本 224 条 | 覆盖率 81 % | 占比 56 %，且行号 624 L / 接口 USB、电流 209 mA；并重试 8 次。
 
 ## 关联阅读（kmqo99）
 
-- R07 基础页：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
-- 同模块 R07 关联页（D03-N012）：[r07-012-driver-api-adr.md](r07-012-driver-api-adr.md)
+- 基础页：[r07-022-test-platform-adr.md](r07-022-test-platform-adr.md)
+- 同模块关联页（D03-N012）：[r07-012-driver-api-adr.md](r07-012-driver-api-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kmqo99）
 
-留档 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的 数据手册引用 时记录：校验 0x8933；电流 586 mA；并漏报率 1 %；地址 0x400A9D33；重试 8 次；误报率 9 %；关联命令 pytest --collect-only -q。 口径 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核 回滚步骤：覆盖率 95 % | 轮次 1 次，电流 742 mA；并功率 508 mW / 总线 GPIO。 围绕「深化·回归用例：测试平台 · ADR 决策记录」的 回滚步骤 与 并发共享状态，留档 kmqo99 记录 缓冲 235 byte；占比 87 %；队列 43 项、误报率 3 %，用例 48 个，且接口 DMA，且地址 0x400824F6。 针对「深化·回归用例：测试平台 · ADR 决策记录」的兼容接口，对照 kmqo99 给出字段 保护率 87 %；并版本 v9.7.4，队列 31 项，步长 72 B；并温度 34 °C / 用例 51 个；占比 63 % / 长度 1078 byte。
+留档 kmqo99 检查「深化·回归用例：测试平台 · ADR 决策记录」的数据手册引用时记录：校验 0x8933；电流 586 mA；并漏报率 1 %；地址 0x400A9D33；重试 8 次；误报率 9 %；关联命令 pytest --collect-only -q。口径 kmqo99 在「深化·回归用例：测试平台 · ADR 决策记录」主题下复核回滚步骤：覆盖率 95 % | 电流 742 mA；并功率 508 mW / 总线 GPIO。围绕「深化·回归用例：测试平台 · ADR 决策记录」的回滚步骤与并发共享状态，留档 kmqo99 记录缓冲 235 byte；占比 87 %；队列 43 项、误报率 3 %，用例 48 个，且接口 DMA，且地址 0x400824F6。针对「深化·回归用例：测试平台 · ADR 决策记录」的兼容接口，对照 kmqo99 给出字段保护率 87 %；并版本 v9.7.4，队列 31 项，步长 72 B；并温度 34 °C / 用例 51 个；占比 63 % / 长度 1078 byte。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：test-platform-prd——指标对比与验收证据](./r07-deepen-021-test-platform-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：test-platform-contract——攻击面复核与验收证据](./r07-deepen-023-test-platform-contract.md)

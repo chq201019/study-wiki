@@ -1,12 +1,10 @@
 ---
-title: "深化：提示工程：属性与变异测试 的结构化输出 Schema——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · 结构化输出 Schema：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "深化", "r06", "property-mutation", "output-schema", "deepen"]
+title: "深化：提示工程：属性与变异测试的结构化输出 Schema—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · 结构化输出 Schema：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "output-schema"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d02-context-prompting/r06-014-property-mutation-output-schema.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：提示工程：属性与变异测试 的结构化输出 Schema——R06 失败案例、复现验证与清单
+# 提示工程：属性与变异测试的结构化输出 Schema—— 失败案例、复现验证与清单
 
-核对 tgtg36：时钟 182 MHz，超时 397 ms，步长 33 B，电压 2.2 V，样本 50 组。 配置 tgtg36：阈值 72 %，功率 685 mW，掩码 0xD7B0，温度 62 °C，校验 0x07E0，接口 PWM；主题 属性与变异测试 · 结构化输出 Schema。 示例 tgtg36：功率 391 mW，校验 0x382B，电流 419 mA，温度 73 °C。
+核对 tgtg36：时钟 182 MHz，超时 397 ms，步长 33 B，电压 2.2 V，样本 50 组。配置 tgtg36：阈值 72 %，功率 685 mW，掩码 0xD7B0，温度 62 °C，校验 0x07E0，接口 PWM；主题属性与变异测试 · 结构化输出 Schema。示例 tgtg36：功率 391 mW，校验 0x382B，电流 419 mA，温度 73 °C。
 
 ## 适用范围与核验口径（fhcdfi）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 tgtg36：频率 366 kHz、总线 DMA、步长 25 B、超时 253 ms。 对照 tgtg36：超时 476 ms，掩码 0xB708，电流 453 mA，总线 CAN，功率 721 mW，时钟 14 MHz。 核对 tgtg36：超时 268 ms，时钟 174 MHz，接口 I2C，总线 SPI。
+样例 tgtg36：频率 366 kHz、总线 DMA、步长 25 B、超时 253 ms。对照 tgtg36：超时 476 ms，掩码 0xB708，电流 453 mA，总线 CAN，功率 721 mW，时钟 14 MHz。核对 tgtg36：超时 268 ms，时钟 174 MHz，接口 I2C，总线 SPI。
 
 ## 核心要点（8 条）（fhcdfi）
 
@@ -55,7 +53,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-deepen-014） |
 | `promptfoo eval -c eval_property-mutation-output-schema.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-deepen-014） |
 
-配置 tgtg36：校验 0x03F9，温度 92 °C，接口 UART，时钟 33 MHz。 样例 tgtg36：偏移 0x8993，总线 GPIO，超时 409 ms，重试 7 次，样本 97 组。 对照 tgtg36：掩码 0x4E34，步长 2 KB，校验 0x1E31，电压 2.7 V，电流 34 mA。
+配置 tgtg36：校验 0x03F9，温度 92 °C，接口 UART，时钟 33 MHz。样例 tgtg36：偏移 0x8993，总线 GPIO，超时 409 ms，重试 7 次，样本 97 组。对照 tgtg36：掩码 0x4E34，步长 2 KB，校验 0x1E31，电压 2.7 V，电流 34 mA。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 结构化输出 Schema（D02-deepen-014）
@@ -143,27 +141,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A0C1 / 96 MHz / 203 ms / 3.3 V / 75% / 257 KB / R06-D02 / E0850 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A0C1 / 96 MHz / 203 ms / 3.3 V / 75% / 257 KB / E0850 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fhcdfi）
 
-示例 tgtg36：电流 561 mA；校验 0x382B；样本 107 条；阈值 76 %。 跟踪 tgtg36：总线 UART；样本 13 组；接口 CAN；阈值 84 %；温度 38 °C；功率 206 mW。 配置 tgtg36：阈值 95 %，超时 435 ms，校验 0x1E31，温度 22 °C，步长 43 KB，电流 144 mA；命令 promptfoo eval -c promptfooconfig.yaml。
+示例 tgtg36：电流 561 mA；校验 0x382B；样本 107 条；阈值 76 %。跟踪 tgtg36：总线 UART；样本 13 组；接口 CAN；阈值 84 %；温度 38 °C；功率 206 mW。配置 tgtg36：阈值 95 %，超时 435 ms，校验 0x1E31，温度 22 °C，步长 43 KB，电流 144 mA；命令 promptfoo eval -c promptfooconfig.yaml。
 
-记录 tgtg36：接口 CAN；校验 0x382B；温度 49 °C；超时 244 ms；偏移 0x74DA。 基线 tgtg36：时钟 134 MHz；校验 0x382B；重试 8 轮；频率 335 kHz。 归档 tgtg36：步长 47 KB；时钟 80 MHz；温度 82 °C；重试 8 次；频率 168 kHz。
+记录 tgtg36：接口 CAN；校验 0x382B；温度 49 °C；超时 244 ms；偏移 0x74DA。基线 tgtg36：时钟 134 MHz；校验 0x382B；重试 8 轮；频率 335 kHz。归档 tgtg36：步长 47 KB；时钟 80 MHz；温度 82 °C；重试 8 次；频率 168 kHz。
 
-对照 tgtg36：电流 243 mA、超时 108 ms、电压 2.2 V、偏移 0xE6ED、总线 GPIO。 验收 tgtg36：步长 29 B；超时 197 ms；重试 8 次；频率 274 kHz。 复核 tgtg36：电压 1.8 V；接口 UART；样本 13 份；掩码 0x4F03。 配置 tgtg36：电压 3.2 V；时钟 233 MHz；阈值 61 %；掩码 0x4F03；功率 435 mW。 跟踪 tgtg36：功率 285 mW，偏移 0x7A81，接口 DMA，总线 GPIO。
+对照 tgtg36：电流 243 mA、超时 108 ms、电压 2.2 V、偏移 0xE6ED、总线 GPIO。验收 tgtg36：步长 29 B；超时 197 ms；重试 8 次；频率 274 kHz。复核 tgtg36：电压 1.8 V；接口 UART；样本 13 份；掩码 0x4F03。配置 tgtg36：电压 3.2 V；时钟 233 MHz；阈值 61 %；掩码 0x4F03；功率 435 mW。跟踪 tgtg36：功率 285 mW，偏移 0x7A81，接口 DMA，总线 GPIO。
 
 ## 关联阅读（fhcdfi）
 
-- R06 基础页：[r06-014-property-mutation-output-schema.md](r06-014-property-mutation-output-schema.md)
-- 同模块 R06 关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
+- 基础页：[r06-014-property-mutation-output-schema.md](r06-014-property-mutation-output-schema.md)
+- 同模块关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fhcdfi）
 
-核对 tgtg36：时钟 112 MHz；超时 55 ms；温度 37 °C；步长 59 B。 示例 tgtg36：校验 0x03F9，偏移 0x7A81，阈值 94 %，功率 744 mW，样本 72 条。 样例 tgtg36：时钟 180 MHz；温度 68 °C；总线 ADC；功率 698 mW。 对照 tgtg36：电流 635 mA，超时 449 ms，校验 0x1E31，功率 321 mW，掩码 0x195A。 提醒 tgtg36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 结构化输出 Schema」记录不符以官方最新页面为准。 核对 tgtg36：记录 D02-deepen-014 的主题为「属性与变异测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+核对 tgtg36：时钟 112 MHz；超时 55 ms；温度 37 °C；步长 59 B。示例 tgtg36：校验 0x03F9，偏移 0x7A81，阈值 94 %，功率 744 mW，样本 72 条。样例 tgtg36：时钟 180 MHz；温度 68 °C；总线 ADC；功率 698 mW。对照 tgtg36：电流 635 mA，超时 449 ms，校验 0x1E31，功率 321 mW，掩码 0x195A。提醒 tgtg36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 结构化输出 Schema」记录不符以官方最新页面为准。核对 tgtg36：记录 D02-deepen-014 的主题为「属性与变异测试 · 结构化输出 Schema」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：属性与变异测试的Few-shot 与反例—— 失败案例、复现验证与清单](./r06-deepen-013-property-mutation-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的注入隔离与验收—— 失败案例、复现验证与清单](./r06-deepen-015-property-mutation-injection-gate.md)

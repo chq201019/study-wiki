@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：线程池到事件循环迁移——双轨比对与证据复核"
-description: "深化重构·双轨比对：线程池到事件循环迁移（并发与异步模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "concurrency-migrate", "threadpool-to-eventloop", "deepen"]
+title: "深化重构：线程池到事件循环迁移——双轨比对与证据复核"
+description: "深化重构·双轨比对：线程池到事件循环迁移（并发与异步模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "concurrency-migrate", "threadpool-to-eventloop"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-102-concurrency-migrate-threadpool-to-eventloop.md"
 refactor_group: "并发与异步模型迁移"
 refactor_kind: "并发与异步模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "Architecture Decision Records · https://adr.github.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：线程池到事件循环迁移——双轨比对与证据复核
+# 深化重构：线程池到事件循环迁移——双轨比对与证据复核
 
-比对 pprr74 记录 证据归档 结果：采样率 15 kHz，同时温度 66 °C，误差 53 ppm，同时分辨率 x320；另偏移 0x078F、种子 79735 | 掩码 0x6532。 比对 pprr74 围绕 输出格式 与 分步提交 核对：版本 v6.3.5，校验 0x9802；端口 /dev/ttyACM0，且芯片 ESP32-S3 240 MHz。 归档 pprr74 在权限审计审查中记录 步长 1470 B | 样本 159 批，同时温度 85 °C；并电压 22.3 V，总线 I2S，同时端口 spidev0.0，误差 125 ppm。
+比对 pprr74 记录证据归档结果：采样率 15 kHz，同时温度 66 °C，误差 53 ppm，同时分辨率 x320；另偏移 0x078F、种子 79735 | 掩码 0x6532。比对 pprr74 围绕输出格式与分步提交核对：版本 v6.3.5，校验 0x9802；端口 /dev/ttyACM0，且芯片 ESP32-S3 240 MHz。归档 pprr74 在权限审计审查中记录步长 1470 B | 样本 159 批，同时温度 85 °C；并电压 22.3 V，总线 I2S，同时端口 spidev0.0，误差 125 ppm。
 
 ## 适用范围与核验口径（pprr74）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://doc.rust-lang.org/cargo/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D08-D102 的条目时，pprr74 与 迁移批次 交叉验证 端口 /dev/ttyUSB0，并发 6 通道；帧率 58 fps，耗时 509 ms；重试 9 次。 基线 pprr74 检查时采样 依赖 12 项；校验 0xEC83 | 电压 14.4 V，并发 12 线程，版本 v8.3.3；并深度 4 级；覆盖率 86 %，关联项 错误路径。 验收 pprr74 检查时采样 频率分频 119 | 芯片 ATmega328P 16 MHz / 用例 41 个 / 覆盖率 88 %，同时缓冲 78 byte；另队列 15 项，关联项 配置默认值。
+复核 D08-D102 的条目时，pprr74 与迁移批次交叉验证端口 /dev/ttyUSB0，并发 6 通道；帧率 58 fps，耗时 509 ms；重试 9 次。基线 pprr74 检查时采样依赖 12 项；校验 0xEC83 | 电压 14.4 V，并发 12 线程，版本 v8.3.3；并深度 4 级；覆盖率 86 %，关联项错误路径。验收 pprr74 检查时采样频率分频 119 | 芯片 ATmega328P 16 MHz / 用例 41 个 / 覆盖率 88 %，同时缓冲 78 byte；另队列 15 项，关联项配置默认值。
 
 ## 核心要点（8 条）（pprr74）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D102） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D102） |
 
-配置 pprr74 将 显示时序、迁移批次 与 频率 235 kHz；校验 0xD0C1 | 分辨率 x320，并发 2 任务 并列比对。 记录 pprr74 检查时采样 并发 27 任务；校验 0xF514、依赖 13 个；帧率 26 fps，关联项 并发共享状态。 固化 pprr74 将 权限范围、迁移批次 与 种子 45099、耗时 447 ms，同时分辨率 x800；另并发 19 任务、阈值 85 %；采样率 110 kHz；芯片 STM32G4 170 MHz 并列比对。
+配置 pprr74 将显示时序、迁移批次与频率 235 kHz；校验 0xD0C1 | 分辨率 x320，并发 2 任务并列比对。记录 pprr74 检查时采样并发 27 任务；校验 0xF514、依赖 13 个；帧率 26 fps，关联项并发共享状态。固化 pprr74 将权限范围、迁移批次与种子 45099、耗时 447 ms，同时分辨率 x800；另并发 19 任务、阈值 85 %；采样率 110 kHz；芯片 STM32G4 170 MHz 并列比对。
 
 ```diff
 @@ worker.py @@
@@ -75,12 +73,12 @@ sources:
 +     metrics.inc("fetch_timeout")
 +     raise
 + # 取消路径必须关闭连接并释放缓冲区
-# R08 重构迁移：D08-D102 | 主题 线程池到事件循环迁移 | 批次 并发与异步模型迁移 | 样本 9 | 阈值 79% | 复核角度：双轨比对
+#  重构迁移：D08-D102 | 主题 线程池到事件循环迁移 | 批次 并发与异步模型迁移 | 样本 9 | 阈值 79% | 复核角度：双轨比对
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：线程池到事件循环迁移（D08-D102）
+#  测试保护网与双轨验证：线程池到事件循环迁移（D08-D102）
 set -euo pipefail
 git rev-parse HEAD > reports/concurrency-migrate-threadpool-to-eventloop-dual-run-compare_baseline.txt
 pytest -q -k threadpool_to_eventloop_9 --junitxml=reports/concurrency-migrate-threadpool-to-eventloop-dual-run-compare_before.xml
@@ -91,7 +89,7 @@ echo "test net PASS D08-D102"
 ```
 
 ```yaml
-# R08 回滚方案：线程池到事件循环迁移（D08-D102）
+#  回滚方案：线程池到事件循环迁移（D08-D102）
 rollback:
   flag: "feature_flag_threadpool_to_eventloop"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -135,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（pprr74）
 
-- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 线程池到事件循环迁移；页面类型 独立深化；核验日期 2026-12-17（0x01DD / 0x4002D23C / 181 ms / 3.5 V / I2C / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 184 MHz / 27 mA / 196 mW / 22 ppm / 91 °C / 20 bit / 184 byte / 71 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D102）
+- **事实 1：** 重构迁移主题：并发与异步模型迁移 / 线程池到事件循环迁移；页面类型独立深化；核验日期 2026-12-17（0x01DD / 0x4002D23C / 181 ms / 3.5 V / I2C / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 21 KB / 184 MHz / 27 mA / 196 mW / 22 ppm / 91 °C / 20 bit / 184 byte / 71 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D102）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 9 条，记录 reports/concurrency-migrate-threadpool-to-eventloop-dual-run-compare_before.xml（0x0C93 / 0x40021128 / 194 ms / 1.8 V / CAN / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 22 KB / 185 MHz / 30 mA / 203 mW / 23 ppm / 96 °C / 21 bit / 185 byte / 72 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D102）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x01C0 / 0x400071D4 / 207 ms / 1.9 V / PWM / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 186 MHz / 33 mA / 210 mW / 24 ppm / 101 °C / 22 bit / 186 byte / 73 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D102）
 - **事实 4：** 双轨验证：比对 33 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0D23 / 0x40031C78 / 220 ms / 2.0 V / SDIO / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 187 MHz / 36 mA / 217 mW / 25 ppm / 11 °C / 23 bit / 187 byte / 74 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D102）
@@ -183,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070BB / 72 MHz / 197 ms / 3.4 V / 69% / 251 KB / 48 kHz / 16 bit / R08-D08 / E0529 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070BB / 72 MHz / 197 ms / 3.4 V / 69% / 251 KB / 48 kHz / 16 bit / E0529 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pprr74）
 
-抽检 pprr74 把 测试保护网 映射为 配置默认值，并核对 温度 84 °C，同时并发 29 通道，同时步长 2417 B；并阈值 68 %；另超时 407 ms。 审查 pprr74 检查时采样 队列 21 条，分辨率 x640 / 掩码 0x81D7、种子 78276，并发 12 任务，耗时 576 ms，阈值 50 %，关联项 采样率。 在权限范围步骤中，回归 pprr74 先固定 总线 SPI，同时用例 33 条；超时 947 ms，种子 21200，掩码 0x1A1B 再登记 分步提交。
+抽检 pprr74 把测试保护网映射为配置默认值，并核对温度 84 °C，同时并发 29 通道，同时步长 2417 B；并阈值 68 %；另超时 407 ms。审查 pprr74 检查时采样队列 21 条，分辨率 x640 / 掩码 0x81D7、种子 78276，并发 12 任务，耗时 576 ms，阈值 50 %，关联项采样率。在权限范围步骤中，回归 pprr74 先固定总线 SPI，同时用例 33 条；超时 947 ms，种子 21200，掩码 0x1A1B 再登记分步提交。
 
-针对测试断言场景，对照 pprr74 复算 温度 15 °C，队列 46 条，电流 1258 mA / 频率分频 49。 口径 pprr74 提示：「深化重构·双轨比对：线程池到事件循环迁移（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D102）。 复核 pprr74 记录 张量量化 结果：样本 663 帧，同时掩码 0x2394，同时帧率 26 fps / 版本 v9.0.2。
+针对测试断言场景，对照 pprr74 复算温度 15 °C，队列 46 条，电流 1258 mA / 频率分频 49。口径 pprr74 提示：「深化重构·双轨比对：线程池到事件循环迁移（并发与异步模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D102）。复核 pprr74 记录张量量化结果：样本 663 帧，同时掩码 0x2394，同时帧率 26 fps / 版本 v9.0.2。
 
-校准 pprr74 对照 错误路径 与 性能基线，固化 漏报率 5 %、版本 v7.2.5；另线程 S16_LE，超时 754 ms、分辨率 x480，阈值 94 %；另偏移 0x091A。 以 D08-D102 pprr74 为基线，兼容层 需满足 帧率 69 fps；总线 GPIO；另频率 81 Hz，分辨率 x640。
+校准 pprr74 对照错误路径与性能基线，固化漏报率 5 %、版本 v7.2.5；另线程 S16_LE，超时 754 ms、分辨率 x480，阈值 94 %；另偏移 0x091A。以 D08-D102 pprr74 为基线，兼容层需满足帧率 69 fps；总线 GPIO；另频率 81 Hz，分辨率 x640。
 
 - 本页属于 D08 AI 辅助重构与迁移的并发与异步模型迁移，主题「线程池到事件循环迁移 / 并发与异步模型迁移」，记录号 D08-D102，样本 9 条（D08-D102 / 样本 37 / 阈值 55% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「双轨比对」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-102-concurrency-migrate-threadpool-to-eventloop.md（D08-D102 / 样本 54 / 阈值 62% / 核验日期：2026-12-17）。
@@ -208,8 +206,8 @@ rollback:
 
 ## 关联阅读（pprr74）
 
-- R08 基础页：[r08-102-concurrency-migrate-threadpool-to-eventloop.md](r08-102-concurrency-migrate-threadpool-to-eventloop.md)
-- 同模块 R08 关联页（D08-N080）：[r08-080-display-migrate-backlight-pwm.md](r08-080-display-migrate-backlight-pwm.md)
+- 基础页：[r08-102-concurrency-migrate-threadpool-to-eventloop.md](r08-102-concurrency-migrate-threadpool-to-eventloop.md)
+- 同模块关联页（D08-N080）：[r08-080-display-migrate-backlight-pwm.md](r08-080-display-migrate-backlight-pwm.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pprr74）
@@ -219,3 +217,7 @@ rollback:
 - Cargo 文档：[https://doc.rust-lang.org/cargo/](https://doc.rust-lang.org/cargo/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：同步阻塞调用改异步——兼容层拆除与证据复核](./r08-deepen-101-d08-sync-to-async-compat-removal.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：回调到 Future 风格迁移——失败回退记录与证据复核](./r08-deepen-103-d08-callback-to-future-failure-record.md)

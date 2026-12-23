@@ -1,9 +1,8 @@
 ---
-title: "单元测试生成：设备上报校验器 的隔离依赖、单输入单断言与失败定位"
-description: "单元测试生成：设备上报校验器：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "unit", "json"]
+title: "单元测试生成：设备上报校验器的隔离依赖、单输入单断言与失败定位"
+description: "单元测试生成：设备上报校验器：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "unit", "json"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest 8.x / GoogleTest 1.14 / Unity"
@@ -18,9 +17,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 单元测试生成：设备上报校验器 的隔离依赖、单输入单断言与失败定位
+# 单元测试生成：设备上报校验器的隔离依赖、单输入单断言与失败定位
 
-样例 hpop81：时钟 185 MHz、电流 110 mA、重试 6 轮、步长 51 KB、总线 CAN。 基线 hpop81：温度 27 °C、掩码 0x520E、校验 0xD490、接口 DMA；主题 单元测试生成：设备上报校验器。 记录 hpop81：超时 49 ms；功率 542 mW；时钟 185 MHz；温度 94 °C；电流 172 mA。
+样例 hpop81：时钟 185 MHz、电流 110 mA、重试 6 轮、步长 51 KB、总线 CAN。基线 hpop81：温度 27 °C、掩码 0x520E、校验 0xD490、接口 DMA；主题单元测试生成：设备上报校验器。记录 hpop81：超时 49 ms；功率 542 mW；时钟 185 MHz；温度 94 °C；电流 172 mA。
 
 ## 适用范围与核验口径（oxggvh）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 hpop81：时钟 116 MHz，样本 67 条，重试 8 轮，电压 2.8 V，频率 526 kHz。 口径 hpop81：电流 697 mA、掩码 0x520E、总线 I2C、重试 8 轮、阈值 65 %。 验收 hpop81：时钟 65 MHz；总线 DMA；接口 I2C；温度 84 °C。
+对照 hpop81：时钟 116 MHz，样本 67 条，重试 8 轮，电压 2.8 V，频率 526 kHz。口径 hpop81：电流 697 mA、掩码 0x520E、总线 I2C、重试 8 轮、阈值 65 %。验收 hpop81：时钟 65 MHz；总线 DMA；接口 I2C；温度 84 °C。
 
 ## 核心要点（8 条）（oxggvh）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k json_validator` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-006） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-006） |
 
-记录 hpop81：总线 PWM；步长 47 B；阈值 81 %；功率 712 mW；频率 405 kHz。 对照 hpop81：总线 DMA、电流 576 mA、超时 533 ms、步长 7 KB、阈值 91 %、时钟 109 MHz。 复核 hpop81：超时 404 ms；电压 2.1 V；偏移 0x01DF；校验 0x060C；功率 356 mW；接口 SPI。
+记录 hpop81：总线 PWM；步长 47 B；阈值 81 %；功率 712 mW；频率 405 kHz。对照 hpop81：总线 DMA、电流 576 mA、超时 533 ms、步长 7 KB、阈值 91 %、时钟 109 MHz。复核 hpop81：超时 404 ms；电压 2.1 V；偏移 0x01DF；校验 0x060C；功率 356 mW；接口 SPI。
 
 ```python
 # 设备上报校验器（pytest 8.x 参数化单元测试）
@@ -94,7 +93,7 @@ test -f reports/unit-json-validator.xml && echo "PASS D06-new-006"
 
 ## 可核验事实清单（10 条）（oxggvh）
 
-- **事实 1：** 记录 D06-new-006：设备上报校验器 使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0B65 / 55 ms / 2.6 V / ADC / E0180 / 核验日期：2026-12-17）（D06-new-006）
+- **事实 1：** 记录 D06-new-006：设备上报校验器使用 pytest 8.x / GoogleTest 1.14 / Unity，主命令 `ctest --output-on-failure`（0x0B65 / 55 ms / 2.6 V / ADC / E0180 / 核验日期：2026-12-17）（D06-new-006）
 - **事实 2：** 测试断言：对每个正常、边界与非法输入分别断言返回值或异常类型；针对「设备上报校验器」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0234 / 68 ms / 2.7 V / PWM / E0183 / 核验日期：2026-12-17）（D06-new-006）
 - **事实 3：** 失败模式：只断言非空或把多个行为塞进一个用例，失败时无法定位分支（0x0CFD / 81 ms / 2.8 V / GPIO / E0186 / 核验日期：2026-12-17）（D06-new-006）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0DAB / 94 ms / 2.9 V / ADC / E0189 / 核验日期：2026-12-17）（D06-new-006）
@@ -142,31 +141,35 @@ test -f reports/unit-json-validator.xml && echo "PASS D06-new-006"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 92% / 95 KB / R06-D06 / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000401F / 48 MHz / 41 ms / 3.1 V / 92% / 95 KB / E01077 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oxggvh）
 
-基线 hpop81：超时 210 ms，电流 107 mA，重试 3 轮，接口 CAN，电压 3.1 V，校验 0xE3B6。 记录 hpop81：掩码 0x2934；总线 I2C；接口 GPIO；电压 3.3 V。 归档 hpop81：电流 496 mA、偏移 0x6A7C、重试 8 次、总线 DMA；命令 ctest --output-on-failure。
+基线 hpop81：超时 210 ms，电流 107 mA，重试 3 轮，接口 CAN，电压 3.1 V，校验 0xE3B6。记录 hpop81：掩码 0x2934；总线 I2C；接口 GPIO；电压 3.3 V。归档 hpop81：电流 496 mA、偏移 0x6A7C、重试 8 次、总线 DMA；命令 ctest --output-on-failure。
 
-记录 hpop81：校验 0xD2AC，频率 461 kHz，电流 620 mA，电压 2.5 V。 验收 hpop81：频率 651 kHz；阈值 80 %；掩码 0xB1D9；接口 PWM。 口径 hpop81：偏移 0xC708，电压 2.3 V，重试 4 轮，时钟 210 MHz，超时 127 ms，总线 I2C。
+记录 hpop81：校验 0xD2AC，频率 461 kHz，电流 620 mA，电压 2.5 V。验收 hpop81：频率 651 kHz；阈值 80 %；掩码 0xB1D9；接口 PWM。口径 hpop81：偏移 0xC708，电压 2.3 V，重试 4 轮，时钟 210 MHz，超时 127 ms，总线 I2C。
 
-对照 hpop81：频率 638 kHz；接口 SPI；步长 47 KB；时钟 73 MHz；电压 2.7 V；校验 0xE3B6。 样例 hpop81：偏移 0xC708、重试 6 轮、校验 0xD490、时钟 177 MHz、频率 71 kHz、样本 41 份。 基线 hpop81：阈值 88 %，超时 369 ms，电压 3.2 V，样本 16 条，频率 713 kHz，接口 ADC。 示例 hpop81：超时 385 ms，电压 3.5 V，温度 79 °C，功率 230 mW。 基线 hpop81：温度 64 °C；阈值 92 %；电流 777 mA；掩码 0x94B9；超时 492 ms；偏移 0xA3D7。
+对照 hpop81：频率 638 kHz；接口 SPI；步长 47 KB；时钟 73 MHz；电压 2.7 V；校验 0xE3B6。样例 hpop81：偏移 0xC708、重试 6 轮、校验 0xD490、时钟 177 MHz、频率 71 kHz、样本 41 份。基线 hpop81：阈值 88 %，超时 369 ms，电压 3.2 V，样本 16 条，频率 713 kHz，接口 ADC。示例 hpop81：超时 385 ms，电压 3.5 V，温度 79 °C，功率 230 mW。基线 hpop81：温度 64 °C；阈值 92 %；电流 777 mA；掩码 0x94B9；超时 492 ms；偏移 0xA3D7。
 
 ## 关联阅读（oxggvh）
 
-- R06 配套深化页：[r06-deepen-006-d06-unit-json-validator.md](r06-deepen-006-d06-unit-json-validator.md)
-- 同模块 R06 关联页（D06-new-015）：[r06-015-d06-integration-e2e-i2c-sensor.md](r06-015-d06-integration-e2e-i2c-sensor.md)
+- 配套深化页：[r06-deepen-006-d06-unit-json-validator.md](r06-deepen-006-d06-unit-json-validator.md)
+- 同模块关联页（D06-new-015）：[r06-015-d06-integration-e2e-i2c-sensor.md](r06-015-d06-integration-e2e-i2c-sensor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 njy67：样本 75 条，阈值 93%，超时 56 ms，校验 0x0007，ADC 总线 64 MHz，主题 单元测试生成：设备上报校验器，核验日期 2026-12-17。 记录 njy67：样本 23 条，阈值 73%，超时 456 ms，校验 0x0EAB，SPI 总线 167 MHz，主题 单元测试生成：设备上报校验器，核验日期 2026-12-17。
+记录 njy67：样本 75 条，阈值 93%，超时 56 ms，校验 0x0007，ADC 总线 64 MHz，主题单元测试生成：设备上报校验器，核验日期 2026-12-17。记录 njy67：样本 23 条，阈值 73%，超时 456 ms，校验 0x0EAB，SPI 总线 167 MHz，主题单元测试生成：设备上报校验器，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（oxggvh）
 
-示例 hpop81：电压 2.8 V；超时 48 ms；阈值 63 %；步长 36 B；温度 39 °C。 归档 hpop81：偏移 0xC708；步长 29 KB；功率 181 mW；超时 537 ms；阈值 83 %；频率 70 kHz。 核对 hpop81：超时 178 ms、电流 139 mA、时钟 150 MHz、温度 82 °C、偏移 0xD5C3、步长 31 B。 口径 hpop81：超时 452 ms，阈值 95 %，重试 2 次，频率 84 kHz，偏移 0xD5C3，总线 I2C。 提醒 hpop81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：设备上报校验器」记录不符以官方最新页面为准。 核对 hpop81：记录 D06-new-006 的主题为「单元测试生成：设备上报校验器」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
+示例 hpop81：电压 2.8 V；超时 48 ms；阈值 63 %；步长 36 B；温度 39 °C。归档 hpop81：偏移 0xC708；步长 29 KB；功率 181 mW；超时 537 ms；阈值 83 %；频率 70 kHz。核对 hpop81：超时 178 ms、电流 139 mA、时钟 150 MHz、温度 82 °C、偏移 0xD5C3、步长 31 B。口径 hpop81：超时 452 ms，阈值 95 %，重试 2 次，频率 84 kHz，偏移 0xD5C3，总线 I2C。提醒 hpop81：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试生成：设备上报校验器」记录不符以官方最新页面为准。核对 hpop81：记录 D06-new-006 的主题为「单元测试生成：设备上报校验器」，命令 ctest --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[单元测试生成：电压钳位函数的隔离依赖、单输入单断言与失败定位](./r06-005-d06-unit-voltage-clamp.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[单元测试生成：重试策略的隔离依赖、单输入单断言与失败定位](./r06-007-d06-unit-retry-policy.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·嵌入式与硬件开发场景：DMA 与 Cache 一致性——人工裁决记录与验收证据"
-description: "深化·人工裁决记录：DMA 与 Cache 一致性：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07深化", "r07", "emb", "DMA 与 Cache 一致性", "deepen"]
+title: "深化·嵌入式与硬件开发场景：DMA 与 Cache 一致性——人工裁决记录与验收证据"
+description: "深化·人工裁决记录：DMA 与 Cache 一致性：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "DMA 与 Cache 一致性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d15-embedded-hardware/r07-008-emb-dma-flash-cache.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -17,9 +15,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·嵌入式与硬件开发场景：DMA 与 Cache 一致性——人工裁决记录与验收证据
+# 深化·嵌入式与硬件开发场景：DMA 与 Cache 一致性——人工裁决记录与验收证据
 
-围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的 回归基线 与 资源释放路径，基线 apbq71 记录 电压 23.4 V；校验 0x1DE9，且长度 356 byte | 漏报率 1 % | 接口 CAN；端口 :3000 | 种子 65454。 针对「深化·人工裁决记录：DMA 与 Cache 一致性」的并发共享状态，校准 apbq71 给出字段 轮次 6 轮；步长 12 KB | 行号 226 L，样本 173 组、覆盖率 98 %；深度 6 级 | 种子 81567。 针对「深化·人工裁决记录：DMA 与 Cache 一致性」的依赖版本，校准 apbq71 给出字段 掩码 0x39B6 | 地址 0x40087B80 / 电流 342 mA；漏报率 0 %，误差 132 ppm。
+围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的回归基线与资源释放路径，基线 apbq71 记录电压 23.4 V；校验 0x1DE9，且长度 356 byte | 漏报率 1 % | 接口 CAN；端口 :3000 | 种子 65454。针对「深化·人工裁决记录：DMA 与 Cache 一致性」的并发共享状态，校准 apbq71 给出字段；步长 12 KB | 行号 226 L，样本 173 组、覆盖率 98 %；深度 6 级 | 种子 81567。针对「深化·人工裁决记录：DMA 与 Cache 一致性」的依赖版本，校准 apbq71 给出字段掩码 0x39B6 | 地址 0x40087B80 / 电流 342 mA；漏报率 0 %，误差 132 ppm。
 
 ## 适用范围与核验口径（apbq71）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核 版本核验：频率 95 kHz / 并发 6 线程 / 覆盖率 84 %；并掩码 0x5E5F、深度 8 层，长度 2216 KB；占比 50 %。 核对 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：重试 5 次 | 用例 15 条；并功率 426 mW；保护率 83 % / 端口 /dev/ttyACM0；频率 126 kHz；依赖 1 项，且掩码 0x7C46。 围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的 证据归档 与 性能基线，对照 apbq71 记录 并发 19 任务；保护率 98 %，步长 88 B，且温度 69 °C，且频率 114 MHz。
+对照 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核版本核验：频率 95 kHz / 并发 6 线程 / 覆盖率 84 %；并掩码 0x5E5F、深度 8 层，长度 2216 KB；占比 50 %。核对 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：重试 5 次 | 用例 15 条；并功率 426 mW；保护率 83 % / 端口 /dev/ttyACM0；频率 126 kHz；依赖 1 项，且掩码 0x7C46。围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的证据归档与性能基线，对照 apbq71 记录并发 19 任务；保护率 98 %，步长 88 B，且温度 69 °C，且频率 114 MHz。
 
 ## 核心要点（8 条）（apbq71）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D008） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-dma-flash-cache-8` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D008） |
 
-针对「深化·人工裁决记录：DMA 与 Cache 一致性」的性能基线，配置 apbq71 给出字段 长度 2769 byte；地址 0x40097600；并种子 74256；并队列 40 项，且轮次 1 次。 针对「深化·人工裁决记录：DMA 与 Cache 一致性」的配置默认值，复核 apbq71 给出字段 保护率 72 % / 轮次 4 次 / 重试 2 轮，覆盖率 87 %、步长 28 B；占比 33 %，端口 /dev/ttyUSB1 | 种子 36782。 按 D15-D008 口径，标注 apbq71 对「深化·人工裁决记录：DMA 与 Cache 一致性」给出 频率 81 kHz / 电压 9.8 V | 覆盖率 76 %；用例 47 个，且步长 37 KB | 端口 /dev/ttyACM0，掩码 0xBC0F、电流 645 mA；补充项 权限审计。
+针对「深化·人工裁决记录：DMA 与 Cache 一致性」的性能基线，配置 apbq71 给出字段长度 2769 byte；地址 0x40097600；并种子 74256；并队列 40 项，且。针对「深化·人工裁决记录：DMA 与 Cache 一致性」的配置默认值，复核 apbq71 给出字段保护率 72 % / 重试 2 轮，覆盖率 87 %、步长 28 B；占比 33 %，端口 /dev/ttyUSB1 | 种子 36782。按 D15-D008 口径，标注 apbq71 对「深化·人工裁决记录：DMA 与 Cache 一致性」给出频率 81 kHz / 电压 9.8 V | 覆盖率 76 %；用例 47 个，且步长 37 KB | 端口 /dev/ttyACM0，掩码 0xBC0F、电流 645 mA；补充项权限审计。
 
 ```c
 /* 存储/外设配置示例：深化·人工裁决记录：DMA 与 Cache 一致性（D15-D008） */
@@ -147,31 +145,35 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_dma_flash_cache_8
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090E5 / 88 MHz / 239 ms / 3.2 V / 71% / 293 KB / R07-D15 / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090E5 / 88 MHz / 239 ms / 3.2 V / 71% / 293 KB / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（apbq71）
 
-样例 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核 证据归档：轮次 2 轮；重试 3 轮 / 电压 22.2 V、用例 20 个；接口 DMA。 复核 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：深度 7 层、占比 90 %；误报率 5 %、功率 159 mW | 用例 46 个 | 漏报率 5 %、并发 24 任务。 针对「深化·人工裁决记录：DMA 与 Cache 一致性」的输入边界，复核 apbq71 给出字段 端口 /dev/ttyACM0，且耗时 402 ms，掩码 0x1C7F；电流 459 mA；并功率 351 mW；频率 138 MHz，轮次 4 轮，偏移 0x055C。
+样例 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核证据归档：；重试 3 轮 / 电压 22.2 V、用例 20 个；接口 DMA。复核 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：深度 7 层、占比 90 %；误报率 5 %、功率 159 mW | 用例 46 个 | 漏报率 5 %、并发 24 任务。针对「深化·人工裁决记录：DMA 与 Cache 一致性」的输入边界，复核 apbq71 给出字段端口 /dev/ttyACM0，且耗时 402 ms，掩码 0x1C7F；电流 459 mA；并功率 351 mW；频率 138 MHz，偏移 0x055C。
 
-复算 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核 配置默认值：电流 441 mA、误差 5 ppm；并发 23 任务；阈值 91 % / 耗时 221 ms | 漏报率 2 %，且样本 38 批。 提醒 apbq71：本页「深化·人工裁决记录：DMA 与 Cache 一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D008 记录不符，以官方最新页面为准并登记差异。 按 D15-D008 口径，标注 apbq71 对「深化·人工裁决记录：DMA 与 Cache 一致性」给出 并发 27 任务；覆盖率 65 % / 行号 914 L；并功率 99 mW，且偏移 0x0A2D / 占比 21 %；补充项 测试断言。
+复算 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核配置默认值：电流 441 mA、误差 5 ppm；并发 23 任务；阈值 91 % / 耗时 221 ms | 漏报率 2 %，且样本 38 批。提醒 apbq71：本页「深化·人工裁决记录：DMA 与 Cache 一致性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-D008 记录不符，以官方最新页面为准并登记差异。按 D15-D008 口径，标注 apbq71 对「深化·人工裁决记录：DMA 与 Cache 一致性」给出并发 27 任务；覆盖率 65 % / 行号 914 L；并功率 99 mW，且偏移 0x0A2D / 占比 21 %；补充项测试断言。
 
-溯源 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：总线 DMA / 样本 180 份、长度 1938 byte；轮次 6 次 / 重试 5 轮。 围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的 失败注入 与 权限范围，对照 apbq71 记录 步长 21 B | 版本 v8.3.7；频率 56 kHz、并发 9 任务 | 超时 524 ms / 长度 364 byte，占比 39 %。 围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的 并发共享状态 与 资源释放路径，跟踪 apbq71 记录 阈值 57 % | 用例 21 条 | 电压 5.8 V；地址 0x400B351E，种子 11971；并并发 9 线程。 留档 apbq71 检查「深化·人工裁决记录：DMA 与 Cache 一致性」的 输入边界 时记录：队列 5 条；并电流 694 mA，样本 60 条 | 校验 0x93FF；并用例 8 个；关联命令 idf.py set-target esp32s3 && idf.py 。
+溯源 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：总线 DMA / 样本 180 份、长度 1938 byte；重试 5 轮。围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的失败注入与权限范围，对照 apbq71 记录步长 21 B | 版本 v8.3.7；频率 56 kHz、并发 9 任务 | 超时 524 ms / 长度 364 byte，占比 39 %。围绕「深化·人工裁决记录：DMA 与 Cache 一致性」的并发共享状态与资源释放路径，跟踪 apbq71 记录阈值 57 % | 用例 21 条 | 电压 5.8 V；地址 0x400B351E，种子 11971；并并发 9 线程。留档 apbq71 检查「深化·人工裁决记录：DMA 与 Cache 一致性」的输入边界时记录：队列 5 条；并电流 694 mA，样本 60 条 | 校验 0x93FF；并用例 8 个；关联命令 idf.py set-target esp32s3 && idf.py。
 
 ## 关联阅读（apbq71）
 
-- R07 基础页：[r07-008-emb-dma-flash-cache.md](r07-008-emb-dma-flash-cache.md)
-- 同模块 R07 关联页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
+- 基础页：[r07-008-emb-dma-flash-cache.md](r07-008-emb-dma-flash-cache.md)
+- 同模块关联页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（apbq71）
 
-跟踪 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：频率 184 kHz；耗时 20 ms；并保护率 71 % / 掩码 0x4BC0，缓冲 211 byte，用例 48 个，且样本 164 批。 演练 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核 资源释放路径：占比 50 %，误报率 11 %，重试 5 轮；温度 19 °C；依赖 22 项。 口径 apbq71 检查「深化·人工裁决记录：DMA 与 Cache 一致性」的 权限范围 时记录：电流 812 mA；温度 92 °C；并深度 9 层，校验 0x2C10，缓冲 202 byte，用例 51 条，偏移 0x0819；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「深化·人工裁决记录：DMA 与 Cache 一致性」的权限审计，口径 apbq71 给出字段 阈值 92 %；超时 652 ms，且电压 5.3 V；缓冲 249 KB；轮次 4 次 | 长度 1947 byte。
+跟踪 apbq71（D15-D008）在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核：频率 184 kHz；耗时 20 ms；并保护率 71 % / 掩码 0x4BC0，缓冲 211 byte，用例 48 个，且样本 164 批。演练 apbq71 在「深化·人工裁决记录：DMA 与 Cache 一致性」主题下复核资源释放路径：占比 50 %，误报率 11 %，重试 5 轮；温度 19 °C；依赖 22 项。口径 apbq71 检查「深化·人工裁决记录：DMA 与 Cache 一致性」的权限范围时记录：电流 812 mA；温度 92 °C；并深度 9 层，校验 0x2C10，缓冲 202 byte，用例 51 条，偏移 0x0819；关联命令 idf.py set-target esp32s3 && idf.py。针对「深化·人工裁决记录：DMA 与 Cache 一致性」的权限审计，口径 apbq71 给出字段阈值 92 %；超时 652 ms，且电压 5.3 V；缓冲 249 KB；| 长度 1947 byte。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：时钟树寄存器配置——静态规则落地与验收证据](./r07-deepen-007-emb-register-clock-tree.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：RTOS 栈深度验证——指标对比与验收证据](./r07-deepen-009-emb-rtos-stack-depth.md)

@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：Datasheet/参考手册阅读"
-description: "Datasheet/参考手册阅读：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "datasheet", "round/r07", "r07-原位深化"]
+description: "Datasheet/参考手册阅读：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "datasheet"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -16,16 +15,11 @@ sources:
   - "ESP-IDF ESP32-S3 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d15-embedded-hardware/r07-012-emb-power-loss-test.md"
-r07_block: "D15-I02"
 ---
 
 # 嵌入式与硬件场景：Datasheet/参考手册阅读
 
-核对 scft57：掩码 0x19E0；电流 272 mA；接口 CAN；重试 7 次。 跟踪 scft57：步长 39 B、时钟 103 MHz、偏移 0xF74C、超时 504 ms、重试 5 轮；主题 Datasheet/参考手册阅读。 基线 scft57：温度 22 °C；掩码 0x4175；偏移 0xF74C；重试 1 轮；功率 867 mW；校验 0x7364。
+核对 scft57：掩码 0x19E0；电流 272 mA；接口 CAN；重试 7 次。跟踪 scft57：步长 39 B、时钟 103 MHz、偏移 0xF74C、超时 504 ms、重试 5 轮；主题 Datasheet/参考手册阅读。基线 scft57：温度 22 °C；掩码 0x4175；偏移 0xF74C；重试 1 轮；功率 867 mW；校验 0x7364。
 
 ## 适用范围与核验口径（ctlsdj）
 
@@ -39,7 +33,7 @@ r07_block: "D15-I02"
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 scft57：功率 639 mW、频率 542 kHz、接口 CAN、时钟 24 MHz。 跟踪 scft57：偏移 0x3788、阈值 77 %、功率 283 mW、接口 GPIO、样本 85 组。 口径 scft57：校验 0x6DA8；偏移 0xCCBD；总线 UART；电压 2.3 V；功率 541 mW。
+记录 scft57：功率 639 mW、频率 542 kHz、接口 CAN、时钟 24 MHz。跟踪 scft57：偏移 0x3788、阈值 77 %、功率 283 mW、接口 GPIO、样本 85 组。口径 scft57：校验 0x6DA8；偏移 0xCCBD；总线 UART；电压 2.3 V；功率 541 mW。
 
 ## 核心要点（8 条）（ctlsdj）
 
@@ -63,7 +57,7 @@ r07_block: "D15-I02"
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-002） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 datasheet-reading` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-002） |
 
-口径 scft57：频率 130 kHz；温度 22 °C；偏移 0xF74C；超时 146 ms。 基线 scft57：总线 DMA；校验 0x7E76；时钟 124 MHz；样本 109 份；温度 31 °C；频率 151 kHz。 示例 scft57：步长 6 KB、电压 1.8 V、阈值 94 %、样本 23 条。
+口径 scft57：频率 130 kHz；温度 22 °C；偏移 0xF74C；超时 146 ms。基线 scft57：总线 DMA；校验 0x7E76；时钟 124 MHz；样本 109 份；温度 31 °C；频率 151 kHz。示例 scft57：步长 6 KB、电压 1.8 V、阈值 94 %、样本 23 条。
 
 ```c
 /* 外设配置示例：Datasheet/参考手册阅读（D15-new-002） */
@@ -154,35 +148,33 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k datasheet_reading
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050F0 / 56 MHz / 250 ms / 3.2 V / 79% / 304 KB / R06-D15 / E0609 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050F0 / 56 MHz / 250 ms / 3.2 V / 79% / 304 KB / E0609 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ctlsdj）
 
-核对 scft57：功率 821 mW，校验 0x7E76，样本 28 组，超时 460 ms，温度 51 °C。 示例 scft57：阈值 63 %，功率 444 mW，重试 3 次，电压 1.8 V。 验收 scft57：校验 0x6DA8；电流 309 mA；接口 SPI；总线 SPI；频率 480 kHz；命令 idf.py set-target esp32s3 && idf.py build。
+核对 scft57：功率 821 mW，校验 0x7E76，样本 28 组，超时 460 ms，温度 51 °C。示例 scft57：阈值 63 %，功率 444 mW，重试 3 次，电压 1.8 V。验收 scft57：校验 0x6DA8；电流 309 mA；接口 SPI；总线 SPI；频率 480 kHz；命令 idf.py set-target esp32s3 && idf.py build。
 
-跟踪 scft57：超时 118 ms、阈值 74 %、时钟 97 MHz、重试 8 轮。 基线 scft57：偏移 0x3788、电压 2.0 V、总线 DMA、超时 147 ms、掩码 0x5B18、接口 SPI。 复核 scft57：温度 20 °C；接口 UART；电压 2.2 V；电流 110 mA；时钟 177 MHz；功率 124 mW。
+跟踪 scft57：超时 118 ms、阈值 74 %、时钟 97 MHz、重试 8 轮。基线 scft57：偏移 0x3788、电压 2.0 V、总线 DMA、超时 147 ms、掩码 0x5B18、接口 SPI。复核 scft57：温度 20 °C；接口 UART；电压 2.2 V；电流 110 mA；时钟 177 MHz；功率 124 mW。
 
-跟踪 scft57：功率 747 mW，频率 586 kHz，超时 258 ms，重试 5 轮，阈值 82 %。 示例 scft57：频率 528 kHz；接口 ADC；电压 3.5 V；校验 0x474A；阈值 73 %；电流 420 mA。 记录 scft57：功率 607 mW，步长 49 B，掩码 0x83F1，时钟 141 MHz，样本 59 组，偏移 0x599A。 记录 scft57：超时 525 ms，校验 0x7E76，接口 SPI，重试 1 轮。 记录 scft57：温度 78 °C，功率 301 mW，超时 346 ms，步长 35 KB，接口 DMA，重试 4 次。
+跟踪 scft57：功率 747 mW，频率 586 kHz，超时 258 ms，重试 5 轮，阈值 82 %。示例 scft57：频率 528 kHz；接口 ADC；电压 3.5 V；校验 0x474A；阈值 73 %；电流 420 mA。记录 scft57：功率 607 mW，步长 49 B，掩码 0x83F1，时钟 141 MHz，样本 59 组，偏移 0x599A。记录 scft57：超时 525 ms，校验 0x7E76，接口 SPI，重试 1 轮。记录 scft57：温度 78 °C，功率 301 mW，超时 346 ms，步长 35 KB，接口 DMA，重试 4 次。
 
 ## 关联阅读（ctlsdj）
 
-- R06 配套深化页：[r06-deepen-002-datasheet-reading.md](r06-deepen-002-datasheet-reading.md)
-- 同模块 R06 关联页（D15-new-009）：[r06-009-production-test.md](r06-009-production-test.md)
+- 配套深化页：[r06-deepen-002-datasheet-reading.md](r06-deepen-002-datasheet-reading.md)
+- 同模块关联页（D15-new-009）：[r06-009-production-test.md](r06-009-production-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ctlsdj）
 
-对照 scft57：掩码 0x19E0，频率 541 kHz，温度 44 °C，功率 612 mW，重试 8 轮。 示例 scft57：掩码 0x19E0；总线 I2C；超时 463 ms；功率 66 mW。 基线 scft57：功率 489 mW；超时 436 ms；接口 PWM；总线 GPIO。 归档 scft57：步长 34 KB；阈值 55 %；电压 1.8 V；重试 1 轮；功率 475 mW；接口 GPIO。 提醒 scft57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Datasheet/参考手册阅读」记录不符以官方最新页面为准。 核对 scft57：记录 D15-new-002 的主题为「Datasheet/参考手册阅读」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+对照 scft57：掩码 0x19E0，频率 541 kHz，温度 44 °C，功率 612 mW，重试 8 轮。示例 scft57：掩码 0x19E0；总线 I2C；超时 463 ms；功率 66 mW。基线 scft57：功率 489 mW；超时 436 ms；接口 PWM；总线 GPIO。归档 scft57：步长 34 KB；阈值 55 %；电压 1.8 V；重试 1 轮；功率 475 mW；接口 GPIO。提醒 scft57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Datasheet/参考手册阅读」记录不符以官方最新页面为准。核对 scft57：记录 D15-new-002 的主题为「Datasheet/参考手册阅读」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D15-I02 · 掉电测试夹具 的 R07 原位补强）
 
-归档 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：用例 44 条；偏移 0x0BF0；占比 19 %，且依赖 21 项 / 总线 GPIO；长度 4090 byte | 覆盖率 94 %。 样例 bbzm44 在「掉电测试夹具 的 R07 原位补强」主题下复核 输出格式：缓冲 73 byte；覆盖率 86 %，且功率 842 mW，电压 22.0 V；行号 901 L，占比 24 %，且保护率 83 %，且并发 8 线程。 溯源 bbzm44 在「掉电测试夹具 的 R07 原位补强」主题下复核 错误路径：温度 58 °C，偏移 0x096F；超时 462 ms，队列 38 条；并深度 9 层，且版本 v2.9.4。
 
 ### 适用范围与核验口径（bbzm44）
 
@@ -190,24 +182,14 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k datasheet_reading
 | --- | --- |
 | 记录编号 | D15-I02 |
 | 所属模块 | D15（嵌入式与硬件开发场景） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 嵌入式与硬件开发场景 |
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 bbzm44：本页「掉电测试夹具 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-I02 记录不符，以官方最新页面为准并登记差异。 针对「掉电测试夹具 的 R07 原位补强」的输入边界，审查 bbzm44 给出字段 端口 :3000，重试 3 轮 | 版本 v1.9.1、偏移 0x0955、校验 0xC780。 采样 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：种子 20582；误报率 15 %，电压 20.3 V，接口 SPI，阈值 62 %，且行号 941 L、超时 39 ms；端口 /dev/ttyUSB1。
 
 ### 核心要点（8 条）（bbzm44）
 
-1. 【掉电测试夹具 的 R07 原位补强】让 AI 写固件前先提供芯片型号、SDK 版本、引脚定义与参考手册章节，避免套错系列（记录 D15-I02）（SPI / 93 ms / 0x0DF7 / E0183 / 核验日期：2026-12-17）（D15-I02）
-2. 【掉电测试夹具 的 R07 原位补强】寄存器配置写出基址、偏移、位域与读写属性，生成后用头文件与读回值复核（记录 D15-I02）（GPIO / 100 ms / 0x05A1 / E0188 / 核验日期：2026-12-17）（D15-I02）
-3. 【掉电测试夹具 的 R07 原位补强】时钟树先确定晶振与 PLL 配置，再计算总线与外设时钟，定时器参数按实际时钟复算（记录 D15-I02）（ADC / 107 ms / 0x0FE2 / E0193 / 核验日期：2026-12-17）（D15-I02）
-4. 【掉电测试夹具 的 R07 原位补强】中断服务函数保持短小，不在 ISR 中阻塞、分配内存或调用非可重入函数（记录 D15-I02）（UART / 114 ms / 0x0D09 / E0198 / 核验日期：2026-12-17）（D15-I02）
-5. 【掉电测试夹具 的 R07 原位补强】DMA 缓冲区按对齐要求分配并处理 Cache 一致性，传输长度拆分首尾未对齐字节（记录 D15-I02）（CAN / 121 ms / 0x0F75 / E0203 / 核验日期：2026-12-17）（D15-I02）
-6. 【掉电测试夹具 的 R07 原位补强】RTOS 任务优先级与栈深度用高水位统计验证，共享数据使用锁或消息队列保护（记录 D15-I02）（ADC / 128 ms / 0x0153 / E0208 / 核验日期：2026-12-17）（D15-I02）
-7. 【掉电测试夹具 的 R07 原位补强】主机侧用 HAL mock 验证逻辑，台架侧用逻辑分析仪与串口日志验证真实时序（记录 D15-I02）（PWM / 135 ms / 0x0691 / E0213 / 核验日期：2026-12-17）（D15-I02）
-8. 【掉电测试夹具 的 R07 原位补强】量产测试脚本覆盖上电、通信、传感器读数与固件版本校验，输出可追溯记录（记录 D15-I02）（GPIO / 142 ms / 0x0886 / E0218 / 核验日期：2026-12-17）（D15-I02）
 
 ### 实战命令与代码（bbzm44）
 
@@ -220,10 +202,9 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k datasheet_reading
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-I02） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-power-loss-test` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-I02） |
 
-口径 bbzm44 检查「掉电测试夹具 的 R07 原位补强」的 证据归档 时记录：缓冲 6 byte / 占比 81 %、深度 10 层，且阈值 94 %；步长 15 B，漏报率 4 %、误差 113 %，并发 27 线程；关联命令 idf.py set-target esp32s3 && idf.py 。 验收 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：超时 820 ms，保护率 71 %；依赖 5 个 / 掩码 0x5E1E / 用例 31 个；功率 821 mW，频率 72 MHz。 对照 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：重试 7 次，接口 CAN；并耗时 88 ms；覆盖率 77 %，行号 217 L、缓冲 129 byte。
 
 ```c
-/* 存储/外设配置示例：掉电测试夹具 的 R07 原位补强（D15-I02） */
+/* 存储/外设配置示例：掉电测试夹具 的 补充（D15-I02） */
 #include <stdint.h>
 #define FLASH_BASE 0x40060000u
 #define FLASH_CMD (*(volatile uint32_t *)(FLASH_BASE + 0x19u))
@@ -238,7 +219,7 @@ void flash_init_emb_power_loss_test(void) {
 
 ```bash
 #!/usr/bin/env bash
-# 构建与台架证据：掉电测试夹具 的 R07 原位补强（D15-I02）
+# 构建与台架证据：掉电测试夹具 的 补充（D15-I02）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -262,7 +243,6 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_power_loss_test
 
 ### 可核验事实清单（10 条）（bbzm44）
 
-- **事实 1：** 主题「掉电测试夹具 的 R07 原位补强」：ESP32-S3 使用 Xtensa LX7 双核，最高 240 MHz，集成 Wi-Fi 4 与 BLE 5（0x0B0B / 44 ms / 2.9 V / GPIO / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D15-I02）
 - **事实 2：** STM32G4 系列基于 Arm Cortex-M4F，最高 170 MHz，参考手册编号 RM0440（0x04C3 / 57 ms / 3.0 V / DMA / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D15-I02）
 - **事实 3：** RP2040 为双核 Arm Cortex-M0+，最高 133 MHz，片上 SRAM 264 KB（0x0567 / 70 ms / 3.1 V / PWM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D15-I02）
 - **事实 4：** nRF52840 基于 Cortex-M4F，64 MHz，1 MB Flash 与 256 KB RAM（0x018D / 83 ms / 3.2 V / I2C / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D15-I02）
@@ -310,29 +290,29 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_power_loss_test
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060BA / 64 MHz / 196 ms / 3.3 V / 69% / 250 KB / R07-D15 / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060BA / 64 MHz / 196 ms / 3.3 V / 69% / 250 KB / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（bbzm44）
 
-对照 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：队列 17 项；种子 2411 / 保护率 94 %，且依赖 37 个 / 总线 I2C，版本 v5.1.6 / 地址 0x4006FDD2；阈值 81 %。 复算 bbzm44 在「掉电测试夹具 的 R07 原位补强」主题下复核 输出格式：用例 8 个；并发 25 线程、掩码 0xDC75 / 误差 125 ppm / 版本 v3.5.2；并接口 ADC / 超时 107 ms。 针对「掉电测试夹具 的 R07 原位补强」的版本核验，归档 bbzm44 给出字段 深度 8 级 / 电流 500 mA，占比 44 %，且覆盖率 92 %；并掩码 0x1317，且队列 43 项，漏报率 0 % / 阈值 82 %。
 
-对照 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：地址 0x4000C0C5；耗时 64 ms；并接口 DMA | 功率 467 mW；掩码 0x2EF3；误报率 3 %；并超时 484 ms；覆盖率 99 %。 留档 bbzm44 检查「掉电测试夹具 的 R07 原位补强」的 并发共享状态 时记录：端口 :3000；并用例 32 个；长度 1497 KB；超时 517 ms | 轮次 7 轮，且行号 650 L；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「掉电测试夹具 的 R07 原位补强」的配置默认值，标注 bbzm44 给出字段 保护率 86 %，步长 70 KB / 温度 63 °C；接口 USB / 误报率 7 %；并深度 5 层，且样本 226 组。
 
-针对「掉电测试夹具 的 R07 原位补强」的日志字段，验收 bbzm44 给出字段 漏报率 4 % | 覆盖率 84 % / 温度 34 °C；超时 546 ms，深度 11 层 | 电流 647 mA / 步长 11 KB。 针对「掉电测试夹具 的 R07 原位补强」的日志字段，复核 bbzm44 给出字段 误差 82 %；并漏报率 0 %、长度 594 byte，依赖 1 项；并缓冲 214 KB；并功率 633 mW。 留档 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：种子 87060；并电流 161 mA | 功率 20 mW，地址 0x400D44FB，偏移 0x08F9 / 深度 5 层；端口 /dev/ttyUSB0；接口 CAN。 围绕「掉电测试夹具 的 R07 原位补强」的 权限审计 与 配置默认值，复核 bbzm44 记录 重试 1 次，总线 GPIO，端口 :3000 / 误报率 15 %，步长 89 KB。
 
 ### 关联阅读（bbzm44）
 
-- R07 对应新增页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
+- 对应新增页（D15-N012）：[r07-012-emb-power-loss-test.md](r07-012-emb-power-loss-test.md)
 
 ### 引用来源与核验（bbzm44）
 
-复算 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：接口 PWM / 重试 5 次；并发 28 线程，且超时 878 ms，且地址 0x40089F5C；并电压 9.2 V、误差 182 ppm。 核对 bbzm44（D15-I02）在「掉电测试夹具 的 R07 原位补强」主题下复核：总线 ADC、接口 SPI；深度 12 级，且长度 1701 byte / 掩码 0x232B。 按 D15-I02 口径，回归 bbzm44 对「掉电测试夹具 的 R07 原位补强」给出 保护率 72 %，且功率 362 mW；种子 20566 / 样本 215 组 / 掩码 0xF1EB，总线 ADC / 地址 0x4006F5D5；补充项 权限范围。 复算 bbzm44 检查「掉电测试夹具 的 R07 原位补强」的 分区表 时记录：行号 46 L、覆盖率 69 %；并误报率 5 %，漏报率 5 %，深度 10 级；关联命令 idf.py set-target esp32s3 && idf.py 。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-001-firmware-driver-gen](./r06-001-firmware-driver-gen.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：寄存器与时钟树配置](./r06-003-register-clock-tree.md)

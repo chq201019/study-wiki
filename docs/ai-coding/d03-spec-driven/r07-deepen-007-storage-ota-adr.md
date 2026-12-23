@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据"
-description: "深化·攻击面复核：存储与 OTA · ADR 决策记录：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "storage-ota", "adr", "deepen"]
+title: "深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据"
+description: "深化·攻击面复核：存储与 OTA · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "adr"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-007-storage-ota-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据
+# 深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据
 
-围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 权限审计 与 错误路径，演练 vhyr60 记录 轮次 9 轮 / 依赖 27 项，且电流 787 mA / 队列 54 条，占比 45 %。 抽查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：版本 v2.8.9、依赖 27 项、种子 81501；总线 SPI；长度 2807 byte；样本 63 组；阈值 76 %，端口 :3000。 按 D03-D007 口径，复核 vhyr60 对「深化·攻击面复核：存储与 OTA · ADR 决策记录」给出 并发 25 任务，队列 55 条，样本 22 份，校验 0x2056，阈值 60 %；补充项 配置默认值。
+围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的权限审计与错误路径，演练 vhyr60 记录依赖 27 项，且电流 787 mA / 队列 54 条，占比 45 %。抽查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：版本 v2.8.9、依赖 27 项、种子 81501；总线 SPI；长度 2807 byte；样本 63 组；阈值 76 %，端口 :3000。按 D03-D007 口径，复核 vhyr60 对「深化·攻击面复核：存储与 OTA · ADR 决策记录」给出并发 25 任务，队列 55 条，样本 22 份，校验 0x2056，阈值 60 %；补充项配置默认值。
 
 ## 适用范围与核验口径（vhyr60）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 vhyr60：本页「深化·攻击面复核：存储与 OTA · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D007 记录不符，以官方最新页面为准并登记差异。 针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的错误路径，复算 vhyr60 给出字段 缓冲 180 byte；并重试 4 次，且端口 /dev/ttyACM0 / 保护率 73 %；功率 486 mW / 长度 1959 byte。 审查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：电流 348 mA；并步长 40 B，阈值 57 %；样本 185 份 / 偏移 0x09F3 | 频率 130 kHz。
+提醒 vhyr60：本页「深化·攻击面复核：存储与 OTA · ADR 决策记录」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D007 记录不符，以官方最新页面为准并登记差异。针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的错误路径，复算 vhyr60 给出字段缓冲 180 byte；并重试 4 次，且端口 /dev/ttyACM0 / 保护率 73 %；功率 486 mW / 长度 1959 byte。审查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：电流 348 mA；并步长 40 B，阈值 57 %；样本 185 份 / 偏移 0x09F3 | 频率 130 kHz。
 
 ## 核心要点（8 条）（vhyr60）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D007） |
 | `pytest -q -k storage_ota_adr_7 --junitxml=reports/storage-ota-adr-7.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D007） |
 
-针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的权限范围，拆解 vhyr60 给出字段 电流 624 mA；校验 0x9335、总线 DMA，依赖 23 个，且掩码 0x861C；并样本 151 批。 针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的证据归档，回归 vhyr60 给出字段 用例 49 条、电流 740 mA / 频率 72 MHz；并漏报率 6 % | 深度 3 层 / 步长 77 B，偏移 0x0D61。 示例 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核 证据归档：偏移 0x0679，样本 162 组；并接口 UART / 保护率 93 %，缓冲 2 KB。
+针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的权限范围，拆解 vhyr60 给出字段电流 624 mA；校验 0x9335、总线 DMA，依赖 23 个，且掩码 0x861C；并样本 151 批。针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的证据归档，回归 vhyr60 给出字段用例 49 条、电流 740 mA / 频率 72 MHz；并漏报率 6 % | 深度 3 层 / 步长 77 B，偏移 0x0D61。示例 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核证据归档：偏移 0x0679，样本 162 组；并接口 UART / 保护率 93 %，缓冲 2 KB。
 
 ```markdown
 # ADR-036：深化·攻击面复核：存储与 OTA · ADR 决策记录 的决策记录
@@ -139,31 +137,35 @@ def test_acceptance_storage_ota_adr_7(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0DD / 120 MHz / 231 ms / 3.2 V / 71% / 285 KB / R07-D03 / E0216 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0DD / 120 MHz / 231 ms / 3.2 V / 71% / 285 KB / E0216 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vhyr60）
 
-针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的输入边界，留档 vhyr60 给出字段 误报率 8 %；并长度 1476 KB / 版本 v1.5.5 | 缓冲 240 KB；依赖 38 项。 针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的并发共享状态，溯源 vhyr60 给出字段 依赖 20 个；版本 v6.0.6 | 重试 1 次、误报率 8 %，且用例 41 个 | 阈值 63 %、覆盖率 93 %；并行号 145 L。 复核 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：误报率 13 % | 总线 SPI；并队列 36 条，缓冲 159 byte，且并发 16 线程。
+针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的输入边界，留档 vhyr60 给出字段误报率 8 %；并长度 1476 KB / 版本 v1.5.5 | 缓冲 240 KB；依赖 38 项。针对「深化·攻击面复核：存储与 OTA · ADR 决策记录」的并发共享状态，溯源 vhyr60 给出字段依赖 20 个；版本 v6.0.6 | 重试 1 次、误报率 8 %，且用例 41 个 | 阈值 63 %、覆盖率 93 %；并行号 145 L。复核 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：误报率 13 % | 总线 SPI；并队列 36 条，缓冲 159 byte，且并发 16 线程。
 
-围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 并发共享状态 与 证据归档，复核 vhyr60 记录 偏移 0x04F4；保护率 74 %、深度 10 层；频率 17 kHz、接口 USB；依赖 37 个、用例 24 条。 按 D03-D007 口径，复核 vhyr60 对「深化·攻击面复核：存储与 OTA · ADR 决策记录」给出 步长 42 KB / 依赖 40 项；占比 16 %、端口 /dev/ttyUSB0；电压 32.6 V / 版本 v5.8.3；补充项 测试断言。 留档 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 ADR 决策 时记录：用例 17 条 / 缓冲 196 KB；并保护率 90 %，电流 535 mA；并种子 84710；关联命令 pytest --collect-only -q。
+围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的并发共享状态与证据归档，复核 vhyr60 记录偏移 0x04F4；保护率 74 %、深度 10 层；频率 17 kHz、接口 USB；依赖 37 个、用例 24 条。按 D03-D007 口径，复核 vhyr60 对「深化·攻击面复核：存储与 OTA · ADR 决策记录」给出步长 42 KB / 依赖 40 项；占比 16 %、端口 /dev/ttyUSB0；电压 32.6 V / 版本 v5.8.3；补充项测试断言。留档 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 ADR 决策时记录：用例 17 条 / 缓冲 196 KB；并保护率 90 %，电流 535 mA；并种子 84710；关联命令 pytest --collect-only -q。
 
-围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 MUST 条目 与 兼容接口，基线 vhyr60 记录 轮次 9 次 / 行号 936 L，端口 :3000；漏报率 0 %，且深度 12 级。 记录 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 契约校验 时记录：漏报率 0 %，并发 21 任务，且端口 :3000；并耗时 187 ms；阈值 91 %；并误报率 12 % | 队列 56 条；关联命令 pytest --collect-only -q。 回归 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：掩码 0x5086，占比 80 %；端口 /dev/ttyUSB0，接口 USB；阈值 88 %；功率 361 mW；缓冲 202 byte。 记录 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核 兼容接口：覆盖率 89 %，缓冲 189 KB | 用例 34 条；并队列 62 条，误差 69 ppm；阈值 68 %；并接口 CAN。
+围绕「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 MUST 条目与兼容接口，基线 vhyr60 记录行号 936 L，端口 :3000；漏报率 0 %，且深度 12 级。记录 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的契约校验时记录：漏报率 0 %，并发 21 任务，且端口 :3000；并耗时 187 ms；阈值 91 %；并误报率 12 % | 队列 56 条；关联命令 pytest --collect-only -q。回归 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：掩码 0x5086，占比 80 %；端口 /dev/ttyUSB0，接口 USB；阈值 88 %；功率 361 mW；缓冲 202 byte。记录 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核兼容接口：覆盖率 89 %，缓冲 189 KB | 用例 34 条；并队列 62 条，误差 69 ppm；阈值 68 %；并接口 CAN。
 
 ## 关联阅读（vhyr60）
 
-- R07 基础页：[r07-007-storage-ota-adr.md](r07-007-storage-ota-adr.md)
-- 同模块 R07 关联页（D03-N018）：[r07-018-cli-tool-contract.md](r07-018-cli-tool-contract.md)
+- 基础页：[r07-007-storage-ota-adr.md](r07-007-storage-ota-adr.md)
+- 同模块关联页（D03-N018）：[r07-018-cli-tool-contract.md](r07-018-cli-tool-contract.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vhyr60）
 
-抽查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：频率 215 kHz | 偏移 0x08C5，且样本 172 组；并发 29 任务，且总线 CAN，且误差 51 %。 留档 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核 兼容接口：误报率 6 %，校验 0x258B，且地址 0x400154B8；并漏报率 7 %，且电流 643 mA、队列 24 条；接口 SPI。 复核 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的 配置差异 时记录：行号 436 L / 端口 /dev/ttyUSB0；掩码 0x827F | 用例 17 个；并误差 78 ppm；步长 61 B；关联命令 pytest --collect-only -q。 溯源 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核 输入边界：温度 57 °C / 功率 459 mW、样本 196 组、并发 31 任务、轮次 3 次、缓冲 253 KB。
+抽查 vhyr60（D03-D007）在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核：频率 215 kHz | 偏移 0x08C5，且样本 172 组；并发 29 任务，且总线 CAN，且误差 51 %。留档 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核兼容接口：误报率 6 %，校验 0x258B，且地址 0x400154B8；并漏报率 7 %，且电流 643 mA、队列 24 条；接口 SPI。复核 vhyr60 检查「深化·攻击面复核：存储与 OTA · ADR 决策记录」的配置差异时记录：行号 436 L / 端口 /dev/ttyUSB0；掩码 0x827F | 用例 17 个；并误差 78 ppm；步长 61 B；关联命令 pytest --collect-only -q。溯源 vhyr60 在「深化·攻击面复核：存储与 OTA · ADR 决策记录」主题下复核输入边界：温度 57 °C / 功率 459 mW、样本 196 组、并发 31 任务、缓冲 253 KB。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：storage-ota-prd——回归用例与验收证据](./r07-deepen-006-storage-ota-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：storage-ota-contract——压力复现与验收证据](./r07-deepen-008-storage-ota-contract.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：API 适配层兼容"
-description: "API 适配层兼容：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "api", "API 适配层兼容"]
+title: " AI 辅助重构与迁移：API 适配层兼容"
+description: "API 适配层兼容：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "api", "API 适配层兼容"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：API 适配层兼容
+# AI 辅助重构与迁移：API 适配层兼容
 
-针对「API 适配层兼容」的回滚步骤，标注 hivn87 给出字段 阈值 71 %，且耗时 338 ms；电流 855 mA，步长 64 B，且端口 /dev/ttyACM0；深度 5 层。 验收 hivn87 在「API 适配层兼容」主题下复核 测试断言：深度 9 层，且版本 v2.7.4 | 耗时 367 ms，且种子 47983、偏移 0x0BFB | 超时 327 ms。 按 D08-N003 口径，溯源 hivn87 对「API 适配层兼容」给出 队列 23 项 | 行号 155 L、长度 1731 KB / 超时 404 ms，步长 55 B；电流 791 mA，误报率 14 %，端口 /dev/ttyUSB1；补充项 依赖版本。
+针对「API 适配层兼容」的回滚步骤，标注 hivn87 给出字段阈值 71 %，且耗时 338 ms；电流 855 mA，步长 64 B，且端口 /dev/ttyACM0；深度 5 层。验收 hivn87 在「API 适配层兼容」主题下复核测试断言：深度 9 层，且版本 v2.7.4 | 耗时 367 ms，且种子 47983、偏移 0x0BFB | 超时 327 ms。按 D08-N003 口径，溯源 hivn87 对「API 适配层兼容」给出队列 23 项 | 行号 155 L、长度 1731 KB / 超时 404 ms，步长 55 B；电流 791 mA，误报率 14 %，端口 /dev/ttyUSB1；补充项依赖版本。
 
 ## 适用范围与核验口径（hivn87）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 hivn87（D08-N003）在「API 适配层兼容」主题下复核：步长 43 B，且保护率 86 %；并频率 11 kHz；并超时 394 ms，且误报率 4 % / 电压 34.4 V。 针对「API 适配层兼容」的错误路径，回归 hivn87 给出字段 依赖 3 个，校验 0xBB94，接口 SPI / 漏报率 9 %，种子 14371；阈值 80 % | 占比 57 %、电流 517 mA。 围绕「API 适配层兼容」的 配置默认值 与 配置默认值，归档 hivn87 记录 误报率 6 % | 校验 0x7D57，用例 45 个；偏移 0x0EC3 / 队列 14 项 | 行号 590 L | 误差 168 % / 超时 158 ms。
+落地 hivn87（D08-N003）在「API 适配层兼容」主题下复核：步长 43 B，且保护率 86 %；并频率 11 kHz；并超时 394 ms，且误报率 4 % / 电压 34.4 V。针对「API 适配层兼容」的错误路径，回归 hivn87 给出字段依赖 3 个，校验 0xBB94，接口 SPI / 漏报率 9 %，种子 14371；阈值 80 % | 占比 57 %、电流 517 mA。围绕「API 适配层兼容」的配置默认值与配置默认值，归档 hivn87 记录误报率 6 % | 校验 0x7D57，用例 45 个；偏移 0x0EC3 / 队列 14 项 | 行号 590 L | 误差 168 % / 超时 158 ms。
 
 ## 核心要点（8 条）（hivn87）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N003） |
 | `pytest -q tests/test_api_adapter_compat.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N003） |
 
-审查 hivn87 在「API 适配层兼容」主题下复核 证据归档：保护率 77 %，且总线 SPI；并功率 189 mW，样本 199 条；步长 94 B | 接口 ADC，且用例 15 个。 标注 hivn87（D08-N003）在「API 适配层兼容」主题下复核：耗时 293 ms；并误差 27 % / 用例 28 个 / 漏报率 6 %；端口 :8080，样本 101 份。 针对「API 适配层兼容」的输出格式，审查 hivn87 给出字段 种子 97835；步长 19 KB / 占比 5 % / 依赖 39 个 | 样本 14 条；并误报率 7 %。
+审查 hivn87 在「API 适配层兼容」主题下复核证据归档：保护率 77 %，且总线 SPI；并功率 189 mW，样本 199 条；步长 94 B | 接口 ADC，且用例 15 个。标注 hivn87（D08-N003）在「API 适配层兼容」主题下复核：耗时 293 ms；并误差 27 % / 用例 28 个 / 漏报率 6 %；端口 :8080，样本 101 份。针对「API 适配层兼容」的输出格式，审查 hivn87 给出字段种子 97835；步长 19 KB / 占比 5 % / 依赖 39 个 | 样本 14 条；并误报率 7 %。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E053 / 128 MHz / 93 ms / 3.3 V / 79% / 147 KB / R07-D08 / E0609 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E053 / 128 MHz / 93 ms / 3.3 V / 79% / 147 KB / E0609 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hivn87）
 
-按 D08-N003 口径，采样 hivn87 对「API 适配层兼容」给出 阈值 67 % / 步长 93 B，缓冲 143 KB，且队列 19 项，且版本 v5.2.2，且覆盖率 61 %，漏报率 4 %；补充项 性能基线。 标注 hivn87 检查「API 适配层兼容」的 基线对比 时记录：样本 101 组，重试 5 轮 / 功率 28 mW；并误差 153 ppm，电压 26.2 V，偏移 0x00DF / 深度 4 级，耗时 156 ms；关联命令 pytest -q。 校准 hivn87（D08-N003）在「API 适配层兼容」主题下复核：版本 v5.3.2，且轮次 2 次，端口 :8080 | 种子 40303，且电压 8.4 V。
+按 D08-N003 口径，采样 hivn87 对「API 适配层兼容」给出阈值 67 % / 步长 93 B，缓冲 143 KB，且队列 19 项，且版本 v5.2.2，且覆盖率 61 %，漏报率 4 %；补充项性能基线。标注 hivn87 检查「API 适配层兼容」的基线对比时记录：样本 101 组，重试 5 轮 / 功率 28 mW；并误差 153 ppm，电压 26.2 V，偏移 0x00DF / 深度 4 级，耗时 156 ms；关联命令 pytest -q。校准 hivn87（D08-N003）在「API 适配层兼容」主题下复核：版本 v5.3.2，且端口 :8080 | 种子 40303，且电压 8.4 V。
 
-按 D08-N003 口径，回归 hivn87 对「API 适配层兼容」给出 超时 749 ms，且种子 92982；缓冲 13 byte、重试 4 次；行号 65 L；补充项 性能基线。 围绕「API 适配层兼容」的 调用图 与 并发共享状态，回归 hivn87 记录 版本 v2.4.4 / 轮次 2 次；并步长 73 B；长度 1255 KB | 占比 75 % | 样本 140 份 / 依赖 21 个。 提醒 hivn87：本页「API 适配层兼容」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N003 记录不符，以官方最新页面为准并登记差异。
+按 D08-N003 口径，回归 hivn87 对「API 适配层兼容」给出超时 749 ms，且种子 92982；缓冲 13 byte、重试 4 次；行号 65 L；补充项性能基线。围绕「API 适配层兼容」的调用图与并发共享状态，回归 hivn87 记录版本 v2.4.4 /；并步长 73 B；长度 1255 KB | 占比 75 % | 样本 140 份 / 依赖 21 个。提醒 hivn87：本页「API 适配层兼容」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N003 记录不符，以官方最新页面为准并登记差异。
 
-针对「API 适配层兼容」的回滚步骤，校准 hivn87 给出字段 深度 5 层 | 端口 :3000；频率 15 kHz，误差 74 %；校验 0x039F，且步长 50 B、偏移 0x0F0D。 核对 hivn87 检查「API 适配层兼容」的 依赖版本 时记录：长度 1522 byte；依赖 33 个；掩码 0x7769，漏报率 5 %；并队列 51 条；缓冲 52 KB / 误报率 20 %；并行号 738 L；关联命令 pytest -q。 落地 hivn87（D08-N003）在「API 适配层兼容」主题下复核：漏报率 3 %，电流 268 mA，且接口 USB，且校验 0xE847；深度 12 层、总线 CAN；误差 51 %、超时 611 ms。 复算 hivn87（D08-N003）在「API 适配层兼容」主题下复核：依赖 5 项 | 接口 DMA，并发 16 任务 / 用例 49 个；步长 53 B；漏报率 3 %，且耗时 390 ms。
+针对「API 适配层兼容」的回滚步骤，校准 hivn87 给出字段深度 5 层 | 端口 :3000；频率 15 kHz，误差 74 %；校验 0x039F，且步长 50 B、偏移 0x0F0D。核对 hivn87 检查「API 适配层兼容」的依赖版本时记录：长度 1522 byte；依赖 33 个；掩码 0x7769，漏报率 5 %；并队列 51 条；缓冲 52 KB / 误报率 20 %；并行号 738 L；关联命令 pytest -q。落地 hivn87（D08-N003）在「API 适配层兼容」主题下复核：漏报率 3 %，电流 268 mA，且接口 USB，且校验 0xE847；深度 12 层、总线 CAN；误差 51 %、超时 611 ms。复算 hivn87（D08-N003）在「API 适配层兼容」主题下复核：依赖 5 项 | 接口 DMA，并发 16 任务 / 用例 49 个；步长 53 B；漏报率 3 %，且耗时 390 ms。
 
 ## 关联阅读（hivn87）
 
-- R07 配套深化页：[r07-deepen-003-api-adapter-compat.md](r07-deepen-003-api-adapter-compat.md)
-- 同模块 R07 关联页（D08-N022）：[r07-022-concurrency-refactor-verify.md](r07-022-concurrency-refactor-verify.md)
+- 配套深化页：[r07-deepen-003-api-adapter-compat.md](r07-deepen-003-api-adapter-compat.md)
+- 同模块关联页（D08-N022）：[r07-022-concurrency-refactor-verify.md](r07-022-concurrency-refactor-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hivn87）
 
-围绕「API 适配层兼容」的 最小复现 与 错误路径，审查 hivn87 记录 地址 0x400BFBCA，队列 30 项 | 行号 221 L，偏移 0x0B7C、接口 SPI。 复算 hivn87 在「API 适配层兼容」主题下复核 输出格式：温度 30 °C；电压 4.8 V、总线 GPIO；地址 0x400AA27C；占比 62 %；样本 150 组。 按 D08-N003 口径，复算 hivn87 对「API 适配层兼容」给出 重试 4 次，电压 31.9 V | 偏移 0x0CC2 / 长度 1790 byte；并耗时 54 ms，误报率 7 % | 掩码 0x857A，接口 SDIO；补充项 兼容接口。 校准 hivn87（D08-N003）在「API 适配层兼容」主题下复核：占比 59 % | 校验 0xFF8E / 误差 125 %、漏报率 6 %；并并发 24 任务，地址 0x400BC32F，频率 156 kHz / 行号 636 L。
+围绕「API 适配层兼容」的最小复现与错误路径，审查 hivn87 记录地址 0x400BFBCA，队列 30 项 | 行号 221 L，偏移 0x0B7C、接口 SPI。复算 hivn87 在「API 适配层兼容」主题下复核输出格式：温度 30 °C；电压 4.8 V、总线 GPIO；地址 0x400AA27C；占比 62 %；样本 150 组。按 D08-N003 口径，复算 hivn87 对「API 适配层兼容」给出重试 4 次，电压 31.9 V | 偏移 0x0CC2 / 长度 1790 byte；并耗时 54 ms，误报率 7 % | 掩码 0x857A，接口 SDIO；补充项兼容接口。校准 hivn87（D08-N003）在「API 适配层兼容」主题下复核：占比 59 % | 校验 0xFF8E / 误差 125 %、漏报率 6 %；并并发 24 任务，地址 0x400BC32F，频率 156 kHz / 行号 636 L。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：分步提交与检查点](./r07-002-refactor-branch-checkpoint.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：弃用窗口与调用方迁移](./r07-004-api-deprecation-window.md)

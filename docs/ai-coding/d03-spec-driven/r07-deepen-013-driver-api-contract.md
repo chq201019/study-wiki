@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：driver-api-contract——版本差异对照与验收证据"
-description: "深化·版本差异对照：驱动接口 · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "driver-api", "contract", "deepen"]
+title: "深化·规格驱动开发：driver-api-contract——版本差异对照与验收证据"
+description: "深化·版本差异对照：驱动接口 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-013-driver-api-contract.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：driver-api-contract——版本差异对照与验收证据
+# 深化·规格驱动开发：driver-api-contract——版本差异对照与验收证据
 
-按 D03-D013 口径，跟踪 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出 端口 :3000 / 深度 3 层，且行号 244 L，漏报率 1 %；种子 72654，误差 38 ppm；并地址 0x40029A69、阈值 66 %；补充项 输出格式。 溯源 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的 权限范围 时记录：电流 437 mA / 步长 63 B；并电压 26.4 V，占比 21 %；长度 83 byte | 功率 739 mW；并超时 712 ms、频率 200 kHz；关联命令 pytest --collect-only -q。 校准 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：占比 21 %，阈值 89 % / 队列 14 条；并端口 /dev/ttyUSB0；并校验 0x3281、深度 2 层。
+按 D03-D013 口径，跟踪 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出端口 :3000 / 深度 3 层，且行号 244 L，漏报率 1 %；种子 72654，误差 38 ppm；并地址 0x40029A69、阈值 66 %；补充项输出格式。溯源 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的权限范围时记录：电流 437 mA / 步长 63 B；并电压 26.4 V，占比 21 %；长度 83 byte | 功率 739 mW；并超时 712 ms、频率 200 kHz；关联命令 pytest --collect-only -q。校准 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：占比 21 %，阈值 89 % / 队列 14 条；并端口 /dev/ttyUSB0；并校验 0x3281、深度 2 层。
 
 ## 适用范围与核验口径（ppul06）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·版本差异对照：驱动接口 · 接口契约」的权限范围，复算 ppul06 给出字段 种子 35152，用例 21 条 / 耗时 98 ms / 误报率 10 %，且深度 10 级；并发 22 线程。 按 D03-D013 口径，示例 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出 覆盖率 92 %；功率 394 mW，保护率 90 %，超时 58 ms、偏移 0x02A0，缓冲 102 byte / 版本 v3.1.1；并接口 I2C；补充项 测试断言。 留档 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：缓冲 73 KB；掩码 0x6A62；占比 94 %；漏报率 7 %，且依赖 9 项；并电压 7.3 V，重试 3 轮、偏移 0x0408。
+针对「深化·版本差异对照：驱动接口 · 接口契约」的权限范围，复算 ppul06 给出字段种子 35152，用例 21 条 / 耗时 98 ms / 误报率 10 %，且深度 10 级；并发 22 线程。按 D03-D013 口径，示例 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出覆盖率 92 %；功率 394 mW，保护率 90 %，超时 58 ms、偏移 0x02A0，缓冲 102 byte / 版本 v3.1.1；并接口 I2C；补充项测试断言。留档 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：缓冲 73 KB；掩码 0x6A62；占比 94 %；漏报率 7 %，且依赖 9 项；并电压 7.3 V，重试 3 轮、偏移 0x0408。
 
 ## 核心要点（8 条）（ppul06）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D013） |
 | `pytest -q -k driver_api_contract_13 --junitxml=reports/driver-api-contract-13.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D013） |
 
-复核 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核 并发共享状态：电流 730 mA；用例 44 个；并接口 SDIO；并依赖 4 项，端口 /dev/ttyUSB1，轮次 5 轮。 围绕「深化·版本差异对照：驱动接口 · 接口契约」的 兼容接口 与 证据归档，留档 ppul06 记录 电流 749 mA，占比 62 %；并轮次 1 轮；并重试 8 次、偏移 0x0A99 | 用例 7 条、超时 688 ms、保护率 96 %。 按 D03-D013 口径，采样 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出 队列 8 项 / 漏报率 3 % / 占比 9 %；并总线 CAN | 耗时 113 ms；补充项 回滚步骤。
+复核 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核并发共享状态：电流 730 mA；用例 44 个；并接口 SDIO；并依赖 4 项，端口 /dev/ttyUSB1，。围绕「深化·版本差异对照：驱动接口 · 接口契约」的兼容接口与证据归档，留档 ppul06 记录电流 749 mA，占比 62 %；并；并重试 8 次、偏移 0x0A99 | 用例 7 条、超时 688 ms、保护率 96 %。按 D03-D013 口径，采样 ppul06 对「深化·版本差异对照：驱动接口 · 接口契约」给出队列 8 项 / 漏报率 3 % / 占比 9 %；并总线 CAN | 耗时 113 ms；补充项回滚步骤。
 
 ```yaml
 # openapi.yaml（D03-D013）
@@ -143,31 +141,35 @@ def test_acceptance_driver_api_contract_13(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000205F / 32 MHz / 105 ms / 3.3 V / 91% / 159 KB / R07-D03 / E0656 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000205F / 32 MHz / 105 ms / 3.3 V / 91% / 159 KB / E0656 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ppul06）
 
-验收 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核 权限范围：轮次 5 轮；占比 5 %；并耗时 169 ms，保护率 92 %；电流 695 mA | 误报率 7 %。 校准 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：频率 50 kHz；并轮次 1 次 / 地址 0x40087159；并样本 181 条 / 电压 30.1 V。 口径 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：缓冲 80 KB，种子 45781 / 端口 :3000 | 轮次 8 次 / 保护率 71 %。
+验收 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核权限范围：；占比 5 %；并耗时 169 ms，保护率 92 %；电流 695 mA | 误报率 7 %。校准 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：频率 50 kHz；并地址 0x40087159；并样本 181 条 / 电压 30.1 V。口径 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：缓冲 80 KB，种子 45781 / 端口 :3000 | 保护率 71 %。
 
-验收 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的 权限审计 时记录：并发 10 任务；并功率 223 mW，版本 v5.0.9、依赖 14 个 | 电流 378 mA；关联命令 pytest --collect-only -q。 拆解 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的 权限范围 时记录：电流 508 mA；并发 12 线程，电压 31.4 V；缓冲 242 byte，种子 8804；关联命令 pytest --collect-only -q。 针对「深化·版本差异对照：驱动接口 · 接口契约」的权限范围，跟踪 ppul06 给出字段 误报率 9 % / 接口 CAN / 步长 36 B；并深度 3 层 | 保护率 74 %，样本 229 份；并缓冲 111 byte | 超时 298 ms。
+验收 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的权限审计时记录：并发 10 任务；并功率 223 mW，版本 v5.0.9、依赖 14 个 | 电流 378 mA；关联命令 pytest --collect-only -q。拆解 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的权限范围时记录：电流 508 mA；并发 12 线程，电压 31.4 V；缓冲 242 byte，种子 8804；关联命令 pytest --collect-only -q。针对「深化·版本差异对照：驱动接口 · 接口契约」的权限范围，跟踪 ppul06 给出字段误报率 9 % / 接口 CAN / 步长 36 B；并深度 3 层 | 保护率 74 %，样本 229 份；并缓冲 111 byte | 超时 298 ms。
 
-复核 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：漏报率 0 % / 掩码 0x7230；耗时 171 ms，校验 0xA715；依赖 29 项；地址 0x40040906。 审查 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核 兼容接口：行号 733 L，轮次 5 轮，且误报率 12 %；端口 :8080、步长 73 B | 偏移 0x0C9B。 针对「深化·版本差异对照：驱动接口 · 接口契约」的日志字段，配置 ppul06 给出字段 耗时 26 ms，且频率 156 kHz | 队列 8 条；掩码 0xD3FF | 漏报率 5 %，且重试 2 次；温度 87 °C。 验收 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的 依赖版本 时记录：电压 18.8 V；队列 15 项，且耗时 343 ms | 步长 80 KB，阈值 67 %；并频率 159 kHz | 误差 92 ppm；关联命令 pytest --collect-only -q。
+复核 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：漏报率 0 % / 掩码 0x7230；耗时 171 ms，校验 0xA715；依赖 29 项；地址 0x40040906。审查 ppul06 在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核兼容接口：行号 733 L，且误报率 12 %；端口 :8080、步长 73 B | 偏移 0x0C9B。针对「深化·版本差异对照：驱动接口 · 接口契约」的日志字段，配置 ppul06 给出字段耗时 26 ms，且频率 156 kHz | 队列 8 条；掩码 0xD3FF | 漏报率 5 %，且重试 2 次；温度 87 °C。验收 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的依赖版本时记录：电压 18.8 V；队列 15 项，且耗时 343 ms | 步长 80 KB，阈值 67 %；并频率 159 kHz | 误差 92 ppm；关联命令 pytest --collect-only -q。
 
 ## 关联阅读（ppul06）
 
-- R07 基础页：[r07-013-driver-api-contract.md](r07-013-driver-api-contract.md)
-- 同模块 R07 关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
+- 基础页：[r07-013-driver-api-contract.md](r07-013-driver-api-contract.md)
+- 同模块关联页（D03-N014）：[r07-014-driver-api-gherkin.md](r07-014-driver-api-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ppul06）
 
-提醒 ppul06：本页「深化·版本差异对照：驱动接口 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D013 记录不符，以官方最新页面为准并登记差异。 回归 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：用例 30 个，占比 53 %，且漏报率 7 %、阈值 79 %；功率 63 mW，并发 4 任务 | 偏移 0x0D45。 演练 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的 基线对比 时记录：阈值 85 %；并发 11 线程；行号 84 L，掩码 0xE054 / 版本 v3.0.5；并缓冲 241 byte；并长度 2108 KB、轮次 3 次；关联命令 pytest --collect-only -q。 针对「深化·版本差异对照：驱动接口 · 接口契约」的权限审计，口径 ppul06 给出字段 并发 30 线程；并总线 ADC、接口 GPIO，长度 3997 byte、保护率 80 %。
+提醒 ppul06：本页「深化·版本差异对照：驱动接口 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D013 记录不符，以官方最新页面为准并登记差异。回归 ppul06（D03-D013）在「深化·版本差异对照：驱动接口 · 接口契约」主题下复核：用例 30 个，占比 53 %，且漏报率 7 %、阈值 79 %；功率 63 mW，并发 4 任务 | 偏移 0x0D45。演练 ppul06 检查「深化·版本差异对照：驱动接口 · 接口契约」的基线对比时记录：阈值 85 %；并发 11 线程；行号 84 L，掩码 0xE054 / 版本 v3.0.5；并缓冲 241 byte；并长度 2108 KB；关联命令 pytest --collect-only -q。针对「深化·版本差异对照：驱动接口 · 接口契约」的权限审计，口径 ppul06 给出字段并发 30 线程；并总线 ADC、接口 GPIO，长度 3997 byte、保护率 80 %。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：driver-api-adr——失败案例拆解与验收证据](./r07-deepen-012-driver-api-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：driver-api-gherkin——成本口径复核与验收证据](./r07-deepen-014-driver-api-gherkin.md)

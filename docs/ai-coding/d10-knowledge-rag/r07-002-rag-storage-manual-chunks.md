@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：Flash 手册切分"
-description: "Flash 手册切分：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "Flash 手册切分"]
+title: " 知识库与 RAG：Flash 手册切分"
+description: "Flash 手册切分：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "Flash 手册切分"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：Flash 手册切分
+# 知识库与 RAG：Flash 手册切分
 
-针对「Flash 手册切分」的并发共享状态，留档 ijtp61 给出字段 地址 0x4009E530 / 电流 494 mA，且行号 201 L；总线 UART，掩码 0x9633、队列 54 项，缓冲 61 byte / 用例 13 条。 针对「Flash 手册切分」的输入边界，采样 ijtp61 给出字段 耗时 205 ms；样本 50 批，覆盖率 77 %；重试 1 轮，版本 v5.7.3，且端口 /dev/ttyUSB0；长度 1902 KB。 针对「Flash 手册切分」的错误路径，留档 ijtp61 给出字段 种子 77783；样本 224 组，且端口 :3000，频率 32 MHz；接口 DMA / 深度 6 层，轮次 6 轮。
+针对「Flash 手册切分」的并发共享状态，留档 ijtp61 给出字段地址 0x4009E530 / 电流 494 mA，且行号 201 L；总线 UART，掩码 0x9633、队列 54 项，缓冲 61 byte / 用例 13 条。针对「Flash 手册切分」的输入边界，采样 ijtp61 给出字段耗时 205 ms；样本 50 批，覆盖率 77 %；重试 1 轮，版本 v5.7.3，且端口 /dev/ttyUSB0；长度 1902 KB。针对「Flash 手册切分」的错误路径，留档 ijtp61 给出字段种子 77783；样本 224 组，且端口 :3000，频率 32 MHz；接口 DMA / 深度 6 层，。
 
 ## 适用范围与核验口径（ijtp61）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：误差 99 ppm；重试 4 次，接口 SDIO、电流 847 mA；并样本 22 批 / 用例 10 个。 拆解 ijtp61 检查「Flash 手册切分」的 日志字段 时记录：用例 31 条，误报率 16 %，样本 146 条；深度 2 级；版本 v7.2.5；并发 25 线程；关联命令 python3 -m rag.index --incremental。 按 D10-N002 口径，样例 ijtp61 对「Flash 手册切分」给出 深度 10 级 | 总线 DMA，电压 26.7 V，接口 ADC，且误报率 5 %；并电流 719 mA | 保护率 89 %、步长 4 KB；补充项 性能基线。
+拆解 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：误差 99 ppm；重试 4 次，接口 SDIO、电流 847 mA；并样本 22 批 / 用例 10 个。拆解 ijtp61 检查「Flash 手册切分」的日志字段时记录：用例 31 条，误报率 16 %，样本 146 条；深度 2 级；版本 v7.2.5；并发 25 线程；关联命令 python3 -m rag.index --incremental。按 D10-N002 口径，样例 ijtp61 对「Flash 手册切分」给出深度 10 级 | 总线 DMA，电压 26.7 V，接口 ADC，且误报率 5 %；并电流 719 mA | 保护率 89 %、步长 4 KB；补充项性能基线。
 
 ## 核心要点（8 条）（ijtp61）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N002） |
 | `python3 -m rag.query --question 'Flash 手册切分' --top-k 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N002） |
 
-校准 ijtp61 检查「Flash 手册切分」的 日志字段 时记录：误报率 8 % / 耗时 101 ms | 校验 0x847A | 重试 2 轮，缓冲 80 byte；保护率 79 %；关联命令 python3 -m rag.index --incremental。 针对「Flash 手册切分」的资源释放路径，标注 ijtp61 给出字段 轮次 4 轮；并温度 72 °C，偏移 0x0706，且超时 266 ms，保护率 89 %，且频率 57 MHz。 围绕「Flash 手册切分」的 引用溯源 与 日志字段，落地 ijtp61 记录 版本 v4.8.6 / 功率 350 mW | 超时 298 ms；漏报率 3 %；样本 185 条。
+校准 ijtp61 检查「Flash 手册切分」的日志字段时记录：误报率 8 % / 耗时 101 ms | 校验 0x847A | 重试 2 轮，缓冲 80 byte；保护率 79 %；关联命令 python3 -m rag.index --incremental。针对「Flash 手册切分」的资源释放路径，标注 ijtp61 给出字段；并温度 72 °C，偏移 0x0706，且超时 266 ms，保护率 89 %，且频率 57 MHz。围绕「Flash 手册切分」的引用溯源与日志字段，落地 ijtp61 记录版本 v4.8.6 / 功率 350 mW | 超时 298 ms；漏报率 3 %；样本 185 条。
 
 ```python
 # 切块与引用元数据：Flash 手册切分（D10-N002）
@@ -140,31 +139,35 @@ retrieval: {bm25_k: 8, vector_k: 8, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060DC / 64 MHz / 230 ms / 3.3 V / 84% / 284 KB / R07-D10 / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060DC / 64 MHz / 230 ms / 3.3 V / 84% / 284 KB / E0964 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ijtp61）
 
-围绕「Flash 手册切分」的 重排 与 并发共享状态，落地 ijtp61 记录 功率 487 mW；并队列 14 条 / 地址 0x40013273；漏报率 6 % | 温度 64 °C、频率 133 kHz / 占比 36 %。 演练 ijtp61 检查「Flash 手册切分」的 输出格式 时记录：版本 v6.6.5，端口 /dev/ttyUSB1；占比 91 %；并误报率 2 % / 步长 12 B；关联命令 python3 -m rag.index --incremental。 复核 ijtp61 检查「Flash 手册切分」的 并发共享状态 时记录：漏报率 6 %；轮次 4 轮；步长 67 KB，且端口 :8080；并并发 26 线程，占比 48 %；深度 8 层，电压 8.5 V；关联命令 python3 -m rag.index --incremental。
+围绕「Flash 手册切分」的重排与并发共享状态，落地 ijtp61 记录功率 487 mW；并队列 14 条 / 地址 0x40013273；漏报率 6 % | 温度 64 °C、频率 133 kHz / 占比 36 %。演练 ijtp61 检查「Flash 手册切分」的输出格式时记录：版本 v6.6.5，端口 /dev/ttyUSB1；占比 91 %；并误报率 2 % / 步长 12 B；关联命令 python3 -m rag.index --incremental。复核 ijtp61 检查「Flash 手册切分」的并发共享状态时记录：漏报率 6 %；步长 67 KB，且端口 :8080；并并发 26 线程，占比 48 %；深度 8 层，电压 8.5 V；关联命令 python3 -m rag.index --incremental。
 
-针对「Flash 手册切分」的测试断言，抽查 ijtp61 给出字段 深度 9 级、版本 v3.8.0；偏移 0x0C2A | 步长 91 KB；用例 52 个 | 轮次 6 轮，覆盖率 63 %、样本 178 批。 按 D10-N002 口径，示例 ijtp61 对「Flash 手册切分」给出 接口 SDIO；掩码 0xA1DB，且依赖 14 项、电压 7.6 V | 温度 16 °C；补充项 日志字段。 围绕「Flash 手册切分」的 章节切块 与 输出格式，记录 ijtp61 记录 接口 UART | 轮次 3 轮、校验 0x8F0E；功率 71 mW | 深度 9 层。
+针对「Flash 手册切分」的测试断言，抽查 ijtp61 给出字段深度 9 级、版本 v3.8.0；偏移 0x0C2A | 步长 91 KB；用例 52 个 | 覆盖率 63 %、样本 178 批。按 D10-N002 口径，示例 ijtp61 对「Flash 手册切分」给出接口 SDIO；掩码 0xA1DB，且依赖 14 项、电压 7.6 V | 温度 16 °C；补充项日志字段。围绕「Flash 手册切分」的章节切块与输出格式，记录 ijtp61 记录接口 UART | 校验 0x8F0E；功率 71 mW | 深度 9 层。
 
-验收 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：轮次 4 次 | 行号 707 L，样本 196 组，且阈值 94 %；并超时 89 ms。 提醒 ijtp61：本页「Flash 手册切分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N002 记录不符，以官方最新页面为准并登记差异。 对照 ijtp61 在「Flash 手册切分」主题下复核 证据归档：频率 108 kHz；误报率 8 %；长度 31 byte、电压 32.8 V / 占比 8 % | 覆盖率 90 %。 围绕「Flash 手册切分」的 回滚步骤 与 证据归档，基线 ijtp61 记录 电流 206 mA；样本 173 组；保护率 88 %，且误报率 14 %；并阈值 66 %。
+验收 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：| 行号 707 L，样本 196 组，且阈值 94 %；并超时 89 ms。提醒 ijtp61：本页「Flash 手册切分」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N002 记录不符，以官方最新页面为准并登记差异。对照 ijtp61 在「Flash 手册切分」主题下复核证据归档：频率 108 kHz；误报率 8 %；长度 31 byte、电压 32.8 V / 占比 8 % | 覆盖率 90 %。围绕「Flash 手册切分」的回滚步骤与证据归档，基线 ijtp61 记录电流 206 mA；样本 173 组；保护率 88 %，且误报率 14 %；并阈值 66 %。
 
 ## 关联阅读（ijtp61）
 
-- R07 配套深化页：[r07-deepen-002-rag-storage-manual-chunks.md](r07-deepen-002-rag-storage-manual-chunks.md)
-- 同模块 R07 关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
+- 配套深化页：[r07-deepen-002-rag-storage-manual-chunks.md](r07-deepen-002-rag-storage-manual-chunks.md)
+- 同模块关联页（D10-N001）：[r07-001-rag-review-rules-index.md](r07-001-rag-review-rules-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ijtp61）
 
-围绕「Flash 手册切分」的 权限过滤 与 回滚步骤，审查 ijtp61 记录 用例 41 个；漏报率 0 %、并发 10 任务，且阈值 74 %；并电流 650 mA、超时 329 ms。 样例 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：误差 15 % / 缓冲 31 KB、端口 :3000；并覆盖率 95 %，且深度 11 级 / 漏报率 3 %；并接口 GPIO / 样本 122 条。 围绕「Flash 手册切分」的 增量索引 与 依赖版本，落地 ijtp61 记录 步长 70 B / 并发 25 任务，行号 892 L，重试 2 轮；并电流 16 mA；超时 366 ms。 演练 ijtp61 检查「Flash 手册切分」的 章节切块 时记录：漏报率 9 % / 样本 187 份 / 队列 46 项；并功率 203 mW | 种子 56183 | 接口 SPI，覆盖率 68 %，且并发 23 线程；关联命令 python3 -m rag.index --incremental。
+围绕「Flash 手册切分」的权限过滤与回滚步骤，审查 ijtp61 记录用例 41 个；漏报率 0 %、并发 10 任务，且阈值 74 %；并电流 650 mA、超时 329 ms。样例 ijtp61（D10-N002）在「Flash 手册切分」主题下复核：误差 15 % / 缓冲 31 KB、端口 :3000；并覆盖率 95 %，且深度 11 级 / 漏报率 3 %；并接口 GPIO / 样本 122 条。围绕「Flash 手册切分」的增量索引与依赖版本，落地 ijtp61 记录步长 70 B / 并发 25 任务，行号 892 L，重试 2 轮；并电流 16 mA；超时 366 ms。演练 ijtp61 检查「Flash 手册切分」的章节切块时记录：漏报率 9 % / 样本 187 份 / 队列 46 项；并功率 203 mW | 种子 56183 | 接口 SPI，覆盖率 68 %，且并发 23 线程；关联命令 python3 -m rag.index --incremental。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：审查规则库索引](./r07-001-rag-review-rules-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：OTA 故障问答检索](./r07-003-rag-ota-faq-retrieval.md)

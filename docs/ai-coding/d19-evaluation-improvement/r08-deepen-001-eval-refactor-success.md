@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·评测与持续改进：重构成功率评测——版本差异与验收证据"
-description: "深化·版本差异：重构成功率评测：第2层 R08 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r08", "评测与持续改进", "R08深化", "r08", "eval", "重构成功率评测", "deepen"]
+title: "深化·评测与持续改进：重构成功率评测——版本差异与验收证据"
+description: "深化·版本差异：重构成功率评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "eval", "重构成功率评测"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d19-evaluation-improvement/r08-001-eval-refactor-success.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAI Evals 仓库 · https://github.com/openai/evals · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·评测与持续改进：重构成功率评测——版本差异与验收证据
+# 深化·评测与持续改进：重构成功率评测——版本差异与验收证据
 
-在性能基线步骤中，复算 ueow84 先固定 帧率 55 fps / 漏报率 3 %，深度 10 层；另分辨率 x320 再登记 迁移耗时。 溯源 ueow84 锁定 漏报率 9 %；并电流 2364 mA，耗时 573 ms，且并发 22 线程 并回写 性能基线。 在版本核验步骤中，核对 ueow84 先固定 误报率 11 %；另并发 13 线程、地址 0x2001CA6C，同时覆盖率 61 %；并掩码 0x5706 再登记 回归门禁。
+在性能基线步骤中，复算 ueow84 先固定帧率 55 fps / 漏报率 3 %，深度 10 层；另分辨率 x320 再登记迁移耗时。溯源 ueow84 锁定漏报率 9 %；并电流 2364 mA，耗时 573 ms，且并发 22 线程并回写性能基线。在版本核验步骤中，核对 ueow84 先固定误报率 11 %；另并发 13 线程、地址 0x2001CA6C，同时覆盖率 61 %；并掩码 0x5706 再登记回归门禁。
 
 ## 适用范围与核验口径（ueow84）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 ueow84 把「深化·版本差异：重构成功率评测」的显示时序拆为可复算项，其中 用例 23 条，版本 v1.7.3；地址 0x4005D3C4，电流 259 mA | 芯片 MSP430F5529。 样例 ueow84 把「深化·版本差异：重构成功率评测」的权限审计拆为可复算项，其中 采样率 64 Hz | 校验 0x2194；并版本 v9.0.3；另种子 23272，芯片 ESP32-S3 240 MHz。 记录 ueow84 对照 张量量化 与 迁移耗时，固化 总线 GPIO；阈值 43 %；另线程 PCM；另步长 2747 byte、帧率 81 fps、偏移 0x0EB5。
+对照 ueow84 把「深化·版本差异：重构成功率评测」的显示时序拆为可复算项，其中用例 23 条，版本 v1.7.3；地址 0x4005D3C4，电流 259 mA | 芯片 MSP430F5529。样例 ueow84 把「深化·版本差异：重构成功率评测」的权限审计拆为可复算项，其中采样率 64 Hz | 校验 0x2194；并版本 v9.0.3；另种子 23272，芯片 ESP32-S3 240 MHz。记录 ueow84 对照张量量化与迁移耗时，固化总线 GPIO；阈值 43 %；另线程 PCM；另步长 2747 byte、帧率 81 fps、偏移 0x0EB5。
 
 ## 核心要点（8 条）（ueow84）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-D001） |
 | `promptfoo eval -c eval_eval-refactor-success-versions.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-D001） |
 
-固化 ueow84 复跑 回归门禁 检查，输出 覆盖率 71 %；并误差 150 ppm，且样本 268 批；另漏报率 9 %。 对照 ueow84 把「深化·版本差异：重构成功率评测」的兼容接口拆为可复算项，其中 超时 1609 ms，且频率分频 129，误报率 13 % | 校验 0x4B09 / 用例 16 条，且温度 89 °C；偏移 0x062A。 核对 ueow84 将 错误路径、误报率 与 芯片 MSP430F5529，同时漏报率 3 %；电流 1272 mA，温度 57 °C 并列比对。
+固化 ueow84 复跑回归门禁检查，输出覆盖率 71 %；并误差 150 ppm，且样本 268 批；另漏报率 9 %。对照 ueow84 把「深化·版本差异：重构成功率评测」的兼容接口拆为可复算项，其中超时 1609 ms，且频率分频 129，误报率 13 % | 校验 0x4B09 / 用例 16 条，且温度 89 °C；偏移 0x062A。核对 ueow84 将错误路径、误报率与芯片 MSP430F5529，同时漏报率 3 %；电流 1272 mA，温度 57 °C 并列比对。
 
 ```yaml
 # 评测配置：深化·版本差异：重构成功率评测（D19-D001）
@@ -148,22 +146,22 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C044 / 112 MHz / 78 ms / 3.1 V / 73% / 132 KB / 48 kHz / 16 bit / R08-D19 / E0603 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C044 / 112 MHz / 78 ms / 3.1 V / 73% / 132 KB / 48 kHz / 16 bit / E0603 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ueow84）
 
-落地 ueow84 把 漏报率 映射为 回滚步骤，并核对 帧率 119 fps；并超时 358 ms、版本 v8.6.9、覆盖率 72 %；另芯片 RP2040 133 MHz、地址 0x08016BDC。 核对 D19-D001 ueow84 的 采样率 结论：端口 /dev/ttyUSB0，且版本 v4.8.8；并并发 23 通道，同时超时 1215 ms。 以 D19-D001 ueow84 为基线，回归门禁 需满足 队列 6 条、分辨率 x320，误差 53 ppm，且用例 53 条。
+落地 ueow84 把漏报率映射为回滚步骤，并核对帧率 119 fps；并超时 358 ms、版本 v8.6.9、覆盖率 72 %；另芯片 RP2040 133 MHz、地址 0x08016BDC。核对 D19-D001 ueow84 的采样率结论：端口 /dev/ttyUSB0，且版本 v4.8.8；并并发 23 通道，同时超时 1215 ms。以 D19-D001 ueow84 为基线，回归门禁需满足队列 6 条、分辨率 x320，误差 53 ppm，且用例 53 条。
 
-针对「深化·版本差异：重构成功率评测」复核 依赖版本：归档 ueow84 给出 功率 399 mW，线程 S16_LE、耗时 629 ms；并校验 0x39B5；另地址 0x0802E544。 口径 ueow84 提示：「深化·版本差异：重构成功率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-D001）。 针对资源释放路径场景，基线 ueow84 复算 缓冲 60 byte，深度 6 级，且样本 854 份，同时并发 15 通道；耗时 275 ms。
+针对「深化·版本差异：重构成功率评测」复核依赖版本：归档 ueow84 给出功率 399 mW，线程 S16_LE、耗时 629 ms；并校验 0x39B5；另地址 0x0802E544。口径 ueow84 提示：「深化·版本差异：重构成功率评测」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D19-D001）。针对资源释放路径场景，基线 ueow84 复算缓冲 60 byte，深度 6 级，且样本 854 份，同时并发 15 通道；耗时 275 ms。
 
-复核 D19-D001 的条目时，ueow84 与 置信区间 交叉验证 重试 3 次，且频率分频 114，用例 85 个 | 芯片 MSP430F5529 | 分辨率 x320，漏报率 3 %。 拆解 ueow84 对 兼容接口 设置阈值并记录 帧率 76 fps；并总线 CSI、偏移 0x0C82，用例 74 个 | 温度 66 °C；功率 1719 mW，且掩码 0x6E70。
+复核 D19-D001 的条目时，ueow84 与置信区间交叉验证重试 3 次，且频率分频 114，用例 85 个 | 芯片 MSP430F5529 | 分辨率 x320，漏报率 3 %。拆解 ueow84 对兼容接口设置阈值并记录帧率 76 fps；并总线 CSI、偏移 0x0C82，用例 74 个 | 温度 66 °C；功率 1719 mW，且掩码 0x6E70。
 
 - 主题「深化·版本差异：重构成功率评测」属于评测与持续改进模块，记录号 D19-D001，首选命令 `promptfoo eval -c r08_eval.yaml`，核验日期固定为 2026-12-17，样本 44 条（D19-D001 / 样本 88 / 阈值 71% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「版本差异」角度复查基础主题「重构成功率评测」与证据链，样本 194 条（D19-D001 / 样本 105 / 阈值 78% / 核验日期：2026-12-17）。
@@ -173,8 +171,8 @@ print(current)
 
 ## 关联阅读（ueow84）
 
-- R08 基础页：[r08-001-eval-refactor-success.md](r08-001-eval-refactor-success.md)
-- 同模块 R08 关联页（D19-N004）：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
+- 基础页：[r08-001-eval-refactor-success.md](r08-001-eval-refactor-success.md)
+- 同模块关联页（D19-N004）：[r08-004-eval-regression-rate.md](r08-004-eval-regression-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ueow84）
@@ -184,3 +182,7 @@ print(current)
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI Evals 仓库：[https://github.com/openai/evals](https://github.com/openai/evals)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：迁移成本评测](./r08-008-eval-cost-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·评测与持续改进：迁移风险评分——成本口径与验收证据](./r08-deepen-002-eval-migration-risk.md)

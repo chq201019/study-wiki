@@ -1,9 +1,8 @@
 ---
 title: "权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调"
-description: "围绕 Aider 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 GNSS/NFC/ESP-NOW 外设联调 调试给出命令、权限边界、失败回退与可复现验证（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "新写", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
+description: "围绕 Aider 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 GNSS/NFC/ESP-NOW 外设联调调试给出命令、权限边界、失败回退与可复现验证（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "gnss-nfc", "topic/gnss", "topic/nfc"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # 权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调
 
-「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」不假设读者已记住手册细节，因此把对象「Aider（GNSS/NFC/ESP-NOW 外设联调 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-012）。 本页按 权限审批与网络沙箱 组织：验收命令为 `pipx install aider-chat`，通过标准为「核验 Aider 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。
+「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」不假设读者已记住手册细节，因此把对象「Aider（GNSS/NFC/ESP-NOW 外设联调场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-012）。本页按权限审批与网络沙箱组织：验收命令为 `pipx install aider-chat`，通过标准为「核验 Aider 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。
 
 ## 事实与参数锚点：权限审批与网络沙箱手册：Aider ×…（D04-new-012）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Aider（GNSS/NFC/ESP-NOW 外设联调 场景） · 记录 D04-new-012 |
-| 主题焦点 | 围绕 Aider 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 GNSS/NFC/ESP-NOW 外设联调 调试给出命令、权限边界、失败回退与可复现验证 · 记录 D04-new-012 |
+| 页面对象 | Aider（GNSS/NFC/ESP-NOW 外设联调场景） · 记录 D04-new-012 |
+| 主题焦点 | 围绕 Aider 的权限审批与网络沙箱：网络抓包、串口设备、云端 broker 访问与固件烧录的权限白名单、沙箱与审批点，结合 GNSS/NFC/ESP-NOW 外设联调调试给出命令、权限边界、失败回退与可复现验证 · 记录 D04-new-012 |
 | 关键参数/锚点 | GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV… · 记录 D04-new-012 |
 | 寄存器/环境/约束 | NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06… · 记录 D04-new-012 |
 | 主验证命令 | `pipx install aider-chat` · 记录 D04-new-012 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows（Python 环境）；任意终端；与 git 深度集成，每次修改自动形成提交。（D04-new-012）
 - **事实 7：** 命令示例：`pipx install aider-chat；aider --model anthropic/claude-sonnet-4；/add file.py；/ask 只问答不改文件…`（D04-new-012）
 - **事实 8：** 权限与沙箱：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always 可免确认（需谨慎），支持 --no-auto-commits。（D04-new-012）
-- **事实 9：** 补充能力与网络调试映射：--read-only 只读文件、--watch-files 监听、/lint 与 --auto-test 在提交前跑测试；配置存于 .aider.conf.yml 与…；本页角度 权限审批与网络沙箱，场景 GNSS/NFC/ESP-NOW 外设联调（D04-new-012）
+- **事实 9：** 补充能力与网络调试映射：--read-only 只读文件、--watch-files 监听、/lint 与 --auto-test 在提交前跑测试；配置存于 .aider.conf.yml 与…；本页角度权限审批与网络沙箱，场景 GNSS/NFC/ESP-NOW 外设联调（D04-new-012）
 - **事实 10：** 官方来源：Aider 文档 https://aider.chat/docs/；核验日期 2026-12-16（D04-new-012）
 
 ## 工程边界与上下文：权限审批与网络沙箱手册：Aider ×…（D04-new-012）
 
-「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」是 D04-new-012 的核心记录：对象 Aider（GNSS/NFC/ESP-NOW 外设联调 场景），方法 权限审批与网络沙箱，所有数值均标注来源/测试条件，种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。（记录 S5200-1734/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Aider 文档 的版本与访问日期。（记录 S5200-1734/2）
+「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」是 D04-new-012 的核心记录：对象 Aider（GNSS/NFC/ESP-NOW 外设联调场景），方法权限审批与网络沙箱，所有数值均标注来源/测试条件，种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。（记录 S5200-1734/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 Aider 文档的版本与访问日期。（记录 S5200-1734/2）
 
-记录 D04-new-012 的关键前提：把工具默认权限当最小授权，未审查外发与记录；对应 S5200-1734 的证据文件。 现场核对项（D04-new-012）：规则文件/配置与当前版本字段一致，同时保留 S5200-1734 的原始输出。 围绕 D04-new-012，抓包/日志输出脱敏且不含 token 或密码；该条对应记录编号 S5200-1734。
+记录 D04-new-012 的关键前提：把工具默认权限当最小授权，未审查外发与记录；对应 S5200-1734 的证据文件。现场核对项（D04-new-012）：规则文件/配置与当前版本字段一致，同时保留 S5200-1734 的原始输出。围绕 D04-new-012，抓包/日志输出脱敏且不含 token 或密码；该条对应记录编号 S5200-1734。
 
-把上述事实落到 GNSS/NFC/ESP-NOW 外设联调 场景：核对官方文档、版本与价格/许可字段，最终以 `pipx install aider-chat` 输出复核（D04-new-012 / S5200-1734）。 另一条可核验信息：用网络调试任务验证命令与输出；它决定 GNSS/NFC/ESP-NOW 外设联调 的排错顺序与回退点（D04-new-012 / S5200-1734）。 本页 S5200-1734 复算样例：0xDB50（CRC16）、48 B 载荷、-70 dBm、1 s、1320/520 token、USD 0.00102，记录于 D04-new-012（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。
+把上述事实落到 GNSS/NFC/ESP-NOW 外设联调场景：核对官方文档、版本与价格/许可字段，最终以 `pipx install aider-chat` 输出复核（D04-new-012 / S5200-1734）。另一条可核验信息：用网络调试任务验证命令与输出；它决定 GNSS/NFC/ESP-NOW 外设联调的排错顺序与回退点（D04-new-012 / S5200-1734）。本页 S5200-1734 复算样例：0xDB50（CRC16）、48 B 载荷、-70 dBm、1 s、1320/520 token、USD 0.00102，记录于 D04-new-012（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。
 
-把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调 的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。（记录 S5200-1734/3） 本页 D04-new-012 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5200-1734/4）
+把正常与异常现象都转为可判定条目，并保存到 GNSS/NFC/ESP-NOW 外设联调的证据目录；参数 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。（记录 S5200-1734/3） 本页 D04-new-012 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S5200-1734/4）
 
-围绕 D04-new-012，计费事实：开源免费（Apache-2.0）；模型费用由用户自带 API key 承担；可接 DeepSeek/OpenAI/Anthropic/Gemini/本地模型，按 provider 每百万…（D04-new-012）；该条对应记录编号 S5200-1734。 在执行记录中补充：数据条款：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（D04-new-012），并由 D04-new-012 的验收清单核对（S5200-1734）。 现场核对项（D04-new-012）：平台与模型：macOS、Linux、Windows（Python 环境）；任意终端；与 git 深度集成，每次修改自动形成提交。（D04-new-012），同时保留 S5200-1734 的原始输出（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。 本页 S5200-1734 复算样例：0xDB50（CRC16）、48 B 载荷、-70 dBm、1 s、1320/520 token、USD 0.00102，记录于 D04-new-012（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。
+围绕 D04-new-012，计费事实：开源免费（Apache-2.0）；模型费用由用户自带 API key 承担；可接 DeepSeek/OpenAI/Anthropic/Gemini/本地模型，按 provider 每百万…（D04-new-012）；该条对应记录编号 S5200-1734。在执行记录中补充：数据条款：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（D04-new-012），并由 D04-new-012 的验收清单核对（S5200-1734）。现场核对项（D04-new-012）：平台与模型：macOS、Linux、Windows（Python 环境）；任意终端；与 git 深度集成，每次修改自动形成提交。（D04-new-012），同时保留 S5200-1734 的原始输出（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。本页 S5200-1734 复算样例：0xDB50（CRC16）、48 B 载荷、-70 dBm、1 s、1320/520 token、USD 0.00102，记录于 D04-new-012（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。
 
-页面 D04-new-012 以 Aider（GNSS/NFC/ESP-NOW 外设联调 场景） 为中心，不做范围外改动；主线 权限审批与网络沙箱，种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。（记录 S5200-1734/5） 记录 D04-new-012/S5200-1734 的示例参数：48 B 帧、0xDB50 校验、-70 dBm、1 s 退避、1320/520 token（USD 0.00102）。 最终交付包含：证据包、命令记录、种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102） 的预算说明、风险清单与验收签字。（记录 S5200-1734/6）
+页面 D04-new-012 以 Aider（GNSS/NFC/ESP-NOW 外设联调场景） 为中心，不做范围外改动；主线权限审批与网络沙箱，种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。（记录 S5200-1734/5） 记录 D04-new-012/S5200-1734 的示例参数：48 B 帧、0xDB50 校验、-70 dBm、1 s 退避、1320/520 token（USD 0.00102）。最终交付包含：证据包、命令记录、种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102） 的预算说明、风险清单与验收签字。（记录 S5200-1734/6）
 
-现场核对项（D04-new-012）：权限与沙箱：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always 可免确认（需谨慎），支持 --no-auto-commits。（D04-new-012），同时保留 S5200-1734 的原始输出（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。 面向 GNSS/NFC/ESP-NOW 外设联调 的交叉验证：官方来源：Aider 文档 https://aider.chat/docs/；核验日期 2026-12-16（D04-new-012），与 S5200-1734 对应的日志/抓包时间窗一并归档（D04-new-012）。 复核 D04-new-012 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S5200-1734）。
+现场核对项（D04-new-012）：权限与沙箱：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always 可免确认（需谨慎），支持 --no-auto-commits。（D04-new-012），同时保留 S5200-1734 的原始输出（补充：见「权限审批与网络沙箱手册：Aider × GNSS/NFC/ESP-NOW 外设联调」）。面向 GNSS/NFC/ESP-NOW 外设联调的交叉验证：官方来源：Aider 文档 https://aider.chat/docs/；核验日期 2026-12-16（D04-new-012），与 S5200-1734 对应的日志/抓包时间窗一并归档（D04-new-012）。复核 D04-new-012 时逐字确认：NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI type 'U'=0x55，前缀码 0x01–0x06；ESP-NOW 回调 esp_now_recv_cb_t（S5200-1734）。
 
 ## 关键要点（8 条）（D04-new-012）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `pipx install aider-chat` 的退出码/摘要，再决定是否修改配置或代码。 记录 D04-new-012：对象 Aider（GNSS/NFC/ESP-NOW 外设联调 场景），方法 权限审批与网络沙箱，验收命令 `pipx install aider-chat`。
-2. **输入证据与上下文。** 把 Aider 文档 的适用版本、章节与本地 `pipx install aider-chat` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-12-permission-sandbox，来源锚点 Aider 文档，算例/预算 种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。
-3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。 核验口径 D04-new-012：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pipx install aider-chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D04-new-012：先执行 `pipx install aider-chat` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-new-012）：核验 Aider 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D04-new-012）：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always…；次级风险 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D04-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `pipx install aider-chat` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D04-new-012）：下次重跑 `pipx install aider-chat`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `pipx install aider-chat` 的退出码/摘要，再决定是否修改配置或代码。记录 D04-new-012：对象 Aider（GNSS/NFC/ESP-NOW 外设联调场景），方法权限审批与网络沙箱，验收命令 `pipx install aider-chat`。
+2. **输入证据与上下文。** 把 Aider 文档的适用版本、章节与本地 `pipx install aider-chat` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-12-permission-sandbox，来源锚点 Aider 文档，算例/预算种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102）。
+3. **事实参数与口径。** 参数与寄存器以 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI… 为准，写清单位、位宽与条件（如 GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…）；涉及写 1 清除/只读位需回读确认。核验口径 D04-new-012：GNSS UART 9600/115200 8N1、NMEA 0183 句以 ＄ 开头 * 后 2 位 XOR 校验、GGA/RMC 1 Hz；NFC 13.56 MHz ISO 14443-A、NDEF TLV…；寄存器/字段 NMEA GGA 字段：UTC、纬度 ddmm.mmmm、N/S、经度 dddmm.mmmm、E/W、定位质量 0/1/2/4、卫星数、HDOP、海拔；NDEF 记录头 MB/ME/CF/SR/IL/TNF(0x01 well-known)，RTD URI…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `pipx install aider-chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D04-new-012：先执行 `pipx install aider-chat` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-new-012）：核验 Aider 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D04-new-012）：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always…；次级风险本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D04-new-012）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `pipx install aider-chat` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D04-new-012）：下次重跑 `pipx install aider-chat`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D04-new-012）
 
-以下命令按 GNSS/NFC/ESP-NOW 外设联调 与 权限审批与网络沙箱 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-012）。
+以下命令按 GNSS/NFC/ESP-NOW 外设联调与权限审批与网络沙箱的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-012）。
 
 ```bash
 pipx install aider-chat
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D04-new-012）
 
-- **误区 1：** 把「默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-012）。 纠正：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（记录 D04-new-012）。
-- **误区 2：** 未核对版本与来源就引用参数：Aider 文档 的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调 匹配（D04-new-012）。 纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D04-new-012）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由…，必须保留失败输出与 diff（D04-new-012）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-012）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102） 仅作口径说明，上板需仪器与环境记录（D04-new-012）。 纠正：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always…（记录 D04-new-012）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-012）。 纠正：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（记录 D04-new-012）。
+- **误区 1：** 把「默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-012）。纠正：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（记录 D04-new-012）。
+- **误区 2：** 未核对版本与来源就引用参数：Aider 文档的适用版本/章节需与 GNSS/NFC/ESP-NOW 外设联调匹配（D04-new-012）。纠正：GNSS 天线无源/有源馈电不匹配或室内遮挡（记录 D04-new-012）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由…，必须保留失败输出与 diff（D04-new-012）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-012）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 5200 示例：帧长 48 B、CRC16=0xDB50、RSSI -70 dBm、退避 1 s、输入约 1320 token/输出约 520 token（示例单价折算 USD 0.00102） 仅作口径说明，上板需仪器与环境记录（D04-new-012）。纠正：默认只修改已完成 git 跟踪且被 /add 的文件；写入前生成 diff 并自动提交；--yes-always…（记录 D04-new-012）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-012）。纠正：本地 CLI 只将相关文件与消息发往所选模型端点；数据留存/训练由 provider 决定，支持本地模型完全离线。（记录 D04-new-012）。
 
 ## 签字前检查（D04-new-012）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D04-new-012）
 - [ ] 团队席位/预算/退出迁移有记录（D04-new-012）
 - [ ] 已保存 `pipx install aider-chat` 的原始输出、退出码与版本/日期（2026-12-16）（D04-new-012）
-- [ ] 已核对 Aider 文档 的适用版本/章节并标注来源（D04-new-012）
+- [ ] 已核对 Aider 文档的适用版本/章节并标注来源（D04-new-012）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D04-new-012）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D04-new-012）
 
 ## 关联页面（D04-new-012）
 
-- R05 配套深化页：[r05-deepen-012-tool-12-permission-sandbox-failure-postmortem.md](r05-deepen-012-tool-12-permission-sandbox-failure-postmortem.md)
+- 配套深化页：[r05-deepen-012-tool-12-permission-sandbox-failure-postmortem.md](r05-deepen-012-tool-12-permission-sandbox-failure-postmortem.md)
 - 同模块关联：[r05-008-tool-08-noninteractive-multifile.md](r05-008-tool-08-noninteractive-multifile.md)
 - 跨模块阅读 D07：[r05-001-review-mqtt-qos.md](../d07-ai-code-review/r05-001-review-mqtt-qos.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D04-new-012）
 
-以下来源用于「权限审批与网络沙箱手册：Aider × GNSS/NFC…」R05 口径核对（记录 D04-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「权限审批与网络沙箱手册：Aider × GNSS/NFC…」 口径核对（记录 D04-new-012），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Aider 文档：[https://aider.chat/docs/](https://aider.chat/docs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-012）
 - Aider 仓库：[https://github.com/Aider-AI/aider](https://github.com/Aider-AI/aider)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-012）
 - NMEA 0183 标准说明：[https://www.nmea.org/nmea-0183.html](https://www.nmea.org/nmea-0183.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-012）
 - Android NFC NDEF 开发文档：[https://developer.android.com/develop/connectivity/nfc/nfc](https://developer.android.com/develop/connectivity/nfc/nfc)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-012）
+
+---
+
+**上一篇**：[Kilo Code 配置与规则文件：串口 AT 模组与 UART 日志排错项目落地](./r05-011-tool-11-config-rule.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Continue 配置实录：非交互批量与多文件补丁（BLE GATT）](./r05-013-tool-13-noninteractive-multifile.md)

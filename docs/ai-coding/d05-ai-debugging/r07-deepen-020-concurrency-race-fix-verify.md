@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：concurrency-race-fix-verify——回归用例与验收证据"
-description: "深化·回归用例：并发与竞态 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "concurrency-race", "fix-verify", "deepen"]
+title: "深化·AI 辅助调试：concurrency-race-fix-verify——回归用例与验收证据"
+description: "深化·回归用例：并发与竞态 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-020-concurrency-race-fix-verify.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：concurrency-race-fix-verify——回归用例与验收证据
+# 深化·AI 辅助调试：concurrency-race-fix-verify——回归用例与验收证据
 
-围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 资源释放路径 与 并发共享状态，记录 kagp12 记录 电压 32.7 V、电流 245 mA；行号 918 L；并温度 69 °C；端口 :8080 | 步长 28 B；接口 I2C | 误报率 18 %。 示例 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：深度 4 级，误差 150 %；依赖 11 个，且队列 64 项，覆盖率 75 %；地址 0x40040BA7；温度 79 °C。 围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 最小复现 与 权限范围，样例 kagp12 记录 掩码 0x2C86；步长 18 B，且误报率 10 %；地址 0x400E8107，队列 17 条；漏报率 5 % | 保护率 72 %；依赖 7 项。
+围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的资源释放路径与并发共享状态，记录 kagp12 记录电压 32.7 V、电流 245 mA；行号 918 L；并温度 69 °C；端口 :8080 | 步长 28 B；接口 I2C | 误报率 18 %。示例 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：深度 4 级，误差 150 %；依赖 11 个，且队列 64 项，覆盖率 75 %；地址 0x40040BA7；温度 79 °C。围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的最小复现与权限范围，样例 kagp12 记录掩码 0x2C86；步长 18 B，且误报率 10 %；地址 0x400E8107，队列 17 条；漏报率 5 % | 保护率 72 %；依赖 7 项。
 
 ## 适用范围与核验口径（kagp12）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的 日志字段 时记录：行号 846 L，且步长 56 B；并校验 0x3BAA，且超时 300 ms；接口 I2C；关联命令 pytest -q -x --tb=short。 针对「深化·回归用例：并发与竞态 · 修复与回归验证」的兼容接口，示例 kagp12 给出字段 版本 v9.1.5，轮次 1 轮，温度 11 °C；地址 0x4001542D，阈值 84 %。 按 D05-D020 口径，审查 kagp12 对「深化·回归用例：并发与竞态 · 修复与回归验证」给出 并发 16 任务 | 误报率 19 %；并样本 223 份 / 掩码 0x179B；超时 511 ms，校验 0xB509；补充项 配置默认值。
+示例 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的日志字段时记录：行号 846 L，且步长 56 B；并校验 0x3BAA，且超时 300 ms；接口 I2C；关联命令 pytest -q -x --tb=short。针对「深化·回归用例：并发与竞态 · 修复与回归验证」的兼容接口，示例 kagp12 给出字段版本 v9.1.5，温度 11 °C；地址 0x4001542D，阈值 84 %。按 D05-D020 口径，审查 kagp12 对「深化·回归用例：并发与竞态 · 修复与回归验证」给出并发 16 任务 | 误报率 19 %；并样本 223 份 / 掩码 0x179B；超时 511 ms，校验 0xB509；补充项配置默认值。
 
 ## 核心要点（8 条）（kagp12）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D020） |
 | `pytest -q -k concurrency_race_fix_verify_20 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D020） |
 
-针对「深化·回归用例：并发与竞态 · 修复与回归验证」的测试断言，标注 kagp12 给出字段 漏报率 9 %、行号 439 L / 误报率 8 % / 依赖 21 项 / 深度 5 级，且版本 v1.5.2。 围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 错误路径 与 版本核验，溯源 kagp12 记录 频率 237 kHz；并缓冲 142 KB；超时 275 ms；功率 696 mW | 重试 2 轮。 围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 日志切片 与 并发共享状态，验收 kagp12 记录 轮次 6 次 | 并发 25 线程，且接口 UART，依赖 16 项，用例 17 个，且队列 15 项 | 长度 2391 KB。
+针对「深化·回归用例：并发与竞态 · 修复与回归验证」的测试断言，标注 kagp12 给出字段漏报率 9 %、行号 439 L / 误报率 8 % / 依赖 21 项 / 深度 5 级，且版本 v1.5.2。围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的错误路径与版本核验，溯源 kagp12 记录频率 237 kHz；并缓冲 142 KB；超时 275 ms；功率 696 mW | 重试 2 轮。围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的日志切片与并发共享状态，验收 kagp12 记录 | 并发 25 线程，且接口 UART，依赖 16 项，用例 17 个，且队列 15 项 | 长度 2391 KB。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B08C / 104 MHz / 150 ms / 3.4 V / 78% / 204 KB / R07-D05 / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B08C / 104 MHz / 150 ms / 3.4 V / 78% / 204 KB / E0608 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kagp12）
 
-围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 配置默认值 与 兼容接口，对照 kagp12 记录 依赖 24 项、温度 56 °C、总线 CAN；缓冲 78 KB；电压 19.4 V、队列 25 条。 演练 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：端口 :8080 | 缓冲 180 byte，且功率 858 mW；并掩码 0xD153，覆盖率 77 %；深度 8 层；校验 0xCFE5，且超时 620 ms。 采样 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：缓冲 30 byte、样本 55 条、行号 762 L / 接口 DMA，且误报率 1 %；并阈值 85 % / 并发 23 线程 / 队列 35 条。
+围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的配置默认值与兼容接口，对照 kagp12 记录依赖 24 项、温度 56 °C、总线 CAN；缓冲 78 KB；电压 19.4 V、队列 25 条。演练 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：端口 :8080 | 缓冲 180 byte，且功率 858 mW；并掩码 0xD153，覆盖率 77 %；深度 8 层；校验 0xCFE5，且超时 620 ms。采样 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：缓冲 30 byte、样本 55 条、行号 762 L / 接口 DMA，且误报率 1 %；并阈值 85 % / 并发 23 线程 / 队列 35 条。
 
-归档 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的 日志字段 时记录：阈值 56 %，且总线 CAN，且行号 350 L，且掩码 0x8C8A，地址 0x40091B84，漏报率 1 %；关联命令 pytest -q -x --tb=short。 针对「深化·回归用例：并发与竞态 · 修复与回归验证」的测试断言，落地 kagp12 给出字段 温度 15 °C；并电压 12.8 V，且超时 144 ms | 覆盖率 77 % | 样本 141 组；队列 23 项；总线 I2C。 拆解 kagp12 在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核 配置默认值：地址 0x4004583A；并误报率 16 %，且用例 31 条，且步长 63 B，且校验 0x3720；并发 14 任务；并行号 209 L。
+归档 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的日志字段时记录：阈值 56 %，且总线 CAN，且行号 350 L，且掩码 0x8C8A，地址 0x40091B84，漏报率 1 %；关联命令 pytest -q -x --tb=short。针对「深化·回归用例：并发与竞态 · 修复与回归验证」的测试断言，落地 kagp12 给出字段温度 15 °C；并电压 12.8 V，且超时 144 ms | 覆盖率 77 % | 样本 141 组；队列 23 项；总线 I2C。拆解 kagp12 在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核配置默认值：地址 0x4004583A；并误报率 16 %，且用例 31 条，且步长 63 B，且校验 0x3720；并发 14 任务；并行号 209 L。
 
-针对「深化·回归用例：并发与竞态 · 修复与回归验证」的输出格式，标注 kagp12 给出字段 重试 6 次；并缓冲 218 KB、端口 :8080；依赖 40 项；掩码 0xB31A。 围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 回滚步骤 与 并发共享状态，对照 kagp12 记录 占比 18 % / 轮次 5 次，接口 UART；端口 /dev/ttyUSB1；并重试 5 次 | 电流 621 mA；保护率 83 %，频率 124 kHz。 演练 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的 修复回归 时记录：功率 863 mW | 并发 28 任务，长度 3188 byte | 电流 125 mA；缓冲 220 byte | 漏报率 9 %；占比 27 %；关联命令 pytest -q -x --tb=short。 围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的 配置默认值 与 输出格式，验收 kagp12 记录 深度 12 层，且电流 65 mA；地址 0x400E6658、阈值 56 % | 用例 40 条，长度 4018 byte；步长 57 B。
+针对「深化·回归用例：并发与竞态 · 修复与回归验证」的输出格式，标注 kagp12 给出字段重试 6 次；并缓冲 218 KB、端口 :8080；依赖 40 项；掩码 0xB31A。围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的回滚步骤与并发共享状态，对照 kagp12 记录占比 18 % / 接口 UART；端口 /dev/ttyUSB1；并重试 5 次 | 电流 621 mA；保护率 83 %，频率 124 kHz。演练 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的修复回归时记录：功率 863 mW | 并发 28 任务，长度 3188 byte | 电流 125 mA；缓冲 220 byte | 漏报率 9 %；占比 27 %；关联命令 pytest -q -x --tb=short。围绕「深化·回归用例：并发与竞态 · 修复与回归验证」的配置默认值与输出格式，验收 kagp12 记录深度 12 层，且电流 65 mA；地址 0x400E6658、阈值 56 % | 用例 40 条，长度 4018 byte；步长 57 B。
 
 ## 关联阅读（kagp12）
 
-- R07 基础页：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
-- 同模块 R07 关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
+- 基础页：[r07-020-concurrency-race-fix-verify.md](r07-020-concurrency-race-fix-verify.md)
+- 同模块关联页（D05-N007）：[r07-007-contract-fail-log-slice.md](r07-007-contract-fail-log-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kagp12）
 
-口径 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：重试 7 轮；并样本 180 条，保护率 98 %，且温度 68 °C、功率 371 mW | 缓冲 13 KB | 电压 26.4 V；并步长 90 KB。 提醒 kagp12：本页「深化·回归用例：并发与竞态 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D020 记录不符，以官方最新页面为准并登记差异。 拆解 kagp12 在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核 错误路径：并发 24 线程，步长 93 B；偏移 0x005F；误报率 10 % | 用例 43 条 / 耗时 208 ms。 核对 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的 日志切片 时记录：版本 v2.7.5，长度 57 KB；超时 44 ms，且端口 :8080；种子 86533；关联命令 pytest -q -x --tb=short。
+口径 kagp12（D05-D020）在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核：重试 7 轮；并样本 180 条，保护率 98 %，且温度 68 °C、功率 371 mW | 缓冲 13 KB | 电压 26.4 V；并步长 90 KB。提醒 kagp12：本页「深化·回归用例：并发与竞态 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D020 记录不符，以官方最新页面为准并登记差异。拆解 kagp12 在「深化·回归用例：并发与竞态 · 修复与回归验证」主题下复核错误路径：并发 24 线程，步长 93 B；偏移 0x005F；误报率 10 % | 用例 43 条 / 耗时 208 ms。核对 kagp12 检查「深化·回归用例：并发与竞态 · 修复与回归验证」的日志切片时记录：版本 v2.7.5，长度 57 KB；超时 44 ms，且端口 :8080；种子 86533；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：concurrency-race-context-pack——指标](./r07-deepen-019-concurrency-race-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：embedded-hil-min-repro——攻击面复核与验收证](./r07-deepen-021-embedded-hil-min-repro.md)

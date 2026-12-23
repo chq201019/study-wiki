@@ -1,18 +1,16 @@
 ---
-title: "nRF54 模块接线速查表：光敏/LDR 与 ADC 分压（nRF54L15 DK · R02-001）"
-description: "nRF54 模块接线速查表：光敏/LDR 与 ADC 分压；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF54 模块接线速查表：光敏/LDR 与 ADC 分压（nRF54L15 DK）"
+description: "nRF54 模块接线速查表：光敏/LDR 与 ADC 分压；适用 nRF54L15 DK 与 nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/模块接线"
   - "series/nrf54"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "模块接线"
 series: "nrf54"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF54 / nRF54L15 DK / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）"
 ---
 
-# nRF54 模块接线速查表：光敏/LDR 与 ADC 分压（nRF54L15 DK · R02-001）
+# nRF54 模块接线速查表：光敏/LDR 与 ADC 分压（nRF54L15 DK）
 
-> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：nRF54（代表：nRF54L15 DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,18 +36,18 @@ sources:
 
 ## 12 个核心要点
 
-1. **模块与平台匹配（光敏/LDR 与 ADC 分压）**：nRF54（nRF54L15 DK）接「光敏/LDR 与 ADC 分压」模块前，先核实模块供电/逻辑电平与 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 一致；本表以 双核/多域任务协同（nRF54H20） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
-2. **光敏/LDR 与 ADC 分压｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接 双核/多域任务协同（nRF54H20） 或 旋转编码器 EC11（GPIOTE + TIMER 编码）；以免占用启动/程序存储/USB/调试引脚；RESET 引脚（按 DK）、VDD/VDDH 电源与 DEC 去耦 可作候选但需比对复用。
+1. **模块与平台匹配（光敏/LDR 与 ADC 分压）**：nRF54（nRF54L15 DK）接「光敏/LDR 与 ADC 分压」模块前，先核实模块供电/逻辑电平与 1.8–3.6 V（按型号与封装；GPIO 电平随 VDD） 一致；本表以双核/多域任务协同（nRF54H20） 作为信号/控制资源示例，接线以板级原理图和本篇数据手册为准。
+2. **光敏/LDR 与 ADC 分压｜信号与电源接线表**：模块 VCC/GND 与开发板共地，信号线接双核/多域任务协同（nRF54H20） 或旋转编码器 EC11（GPIOTE + TIMER 编码）；以免占用启动/程序存储/USB/调试引脚；RESET 引脚（按 DK）、VDD/VDDH 电源与 DEC 去耦可作候选但需比对复用。
 3. **光敏/LDR 与 ADC 分压 / GPIO 设定与驱动方式**：GPIO_DIR/GPIO_DIRSET/GPIO_DIRCLR 设定方向/上下拉/开漏/推挽；务必以 nrfx 3.10+ / nRF Connect SDK v3.0.x 头文件与 nRF54 Product Specification 为准；GPIO 低功耗唤醒运用 SENSE/LATCH 类机制（按型号 PS）。输入按键需上拉或下拉确定空闲电平，输出驱动 LED 串限流电阻，驱动继电器/电机务必经三极管/MOSFET/光耦。
 4. **中断与去抖接线 · 光敏/LDR 与 ADC 分压**：Cortex-M33 NVIC 16 级 + TrustZone（nRF54L15） 用于边沿/电平触发输入；机械按键/编码器需 RC 或软件去抖，中断引脚防止长线悬浮；典型中断源 TIMER10_IRQn，ISR 中只置标志，消抖与业务放到主循环/任务。
 5. **定时器/PWM 接线（光敏/LDR 与 ADC 分压）**：nRF54L15：GRTC（Global Real-Time Counter，低功耗全局计数器）作为主低功耗时基 + TIMER 实例（16/24/32-bit）；nRF54H20 可按外设域分配；将模块控制脚接到相应定时器/PWM 通道，比对频率公式与占空比；舵机需 50 Hz 并独立 5V 供电共地，LED 调光需串联限流电阻。
 6. **光敏/LDR 与 ADC 分压｜电平转换与保护电路**：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD）；5V 模块输入到 3.3V 引脚务必分压/电平转换；感性负载加续流二极管，长线加串联电阻/ESD 保护；大电流模块与 MCU 分开供电并单点共地，去耦电容靠近模块电源脚。
 7. **光敏/LDR 与 ADC 分压 / 低功耗与唤醒接线**：nRF54L15 支持 System ON/Idle、Global System OFF（GRTC 可保持低功耗计时）、Peripheral 域自动低功耗；需低功耗唤醒的按键/传感器接到可唤醒引脚（参考 GRTC_MAIN/CC[n]），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
-8. **多模块引脚冲突规划 · 光敏/LDR 与 ADC 分压**：I2C OLED（TWIM，按 DK 引脚） 与 SPI TFT（SPIM，按 DK 引脚） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；旋转编码器 EC11（GPIOTE + TIMER 编码） 与 双核/多域任务协同（nRF54H20） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
+8. **多模块引脚冲突规划 · 光敏/LDR 与 ADC 分压**：I2C OLED（TWIM，按 DK 引脚） 与 SPI TFT（SPIM，按 DK 引脚） 并且运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；旋转编码器 EC11（GPIOTE + TIMER 编码） 与双核/多域任务协同（nRF54H20） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验（光敏/LDR 与 ADC 分压）**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；nRF54L15 DK 排针映射（查 DK 硬件指南） 等启动相关引脚勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
 10. **光敏/LDR 与 ADC 分压｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' 核实目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 TIMER_BITMODE 设置与实测频率。
-11. **光敏/LDR 与 ADC 分压 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
-12. **来源与核验边界 · 光敏/LDR 与 ADC 分压**：核验日期 2026-12-16；依据 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定 与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
+11. **光敏/LDR 与 ADC 分压 / 迁移与替换模块复核**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
+12. **来源与核验边界 · 光敏/LDR 与 ADC 分压**：核验日期 2026-12-16；依据 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定与 Nordic nRF54 系列 Errata 与 migration guide（2026-12 核验）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF54L15 DK · R02-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · nRF54L15 DK · 
  * 主题: 光敏/LDR 与 ADC 分压 | 焦点: 双核/多域任务协同（nRF54H20） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -78,35 +76,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF54（nRF54L15 DK）的「光敏/LDR 与 ADC 分压」时，把 双核/多域任务协同（nRF54H20） 作为入口、旋转编码器 EC11（GPIOTE + TIMER 编码） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF54（nRF54L15 DK）的「光敏/LDR 与 ADC 分压」时，把双核/多域任务协同（nRF54H20） 作为入口、旋转编码器 EC11（GPIOTE + TIMER 编码） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - TrustZone 非安全访问安全外设触发 SecureFault。
 - 低功耗电流偏高（GRTC/调试器/未用域未关）。
 - NRF_ERROR_INVALID_PARAM（nRF54 引脚/通道与旧型号不同）。
-- 电气边界：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD），焦点 双核/多域任务协同（nRF54H20） 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
+- 电气边界：1.8–3.6 V（按型号与封装；GPIO 电平随 VDD），焦点双核/多域任务协同（nRF54H20） 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
 - 版本边界：nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「光敏/LDR 与 ADC 分压」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
-- 任务 A（nRF54L15 DK）：围绕「光敏/LDR 与 ADC 分压」在 双核/多域任务协同（nRF54H20） 上搭建最小测试，记录 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 旋转编码器 EC11（GPIOTE + TIMER 编码） 作交叉比对，对照 `TIMER_PRESCALER` 与 `SPIM00_IRQn` 比对周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 A（nRF54L15 DK）：围绕「光敏/LDR 与 ADC 分压」在双核/多域任务协同（nRF54H20） 上搭建最小测试，记录 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
+- 任务 B：以旋转编码器 EC11（GPIOTE + TIMER 编码） 作交叉比对，对照 `TIMER_PRESCALER` 与 `SPIM00_IRQn` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「west build: board target 错误（nrf54l15dk/nrf54l15/cpuapp）」边界场景，按本页定位步骤排查并用 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 nRF54L15 DK｜SDK nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x｜文档 nRF54L15 Product Specification（2026-12 核验版）/ nRF54H20 PS｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | nRF54 | nRF54L15 DK
+#  复核命令单 | nRF54 | nRF54L15 DK
 # 主题: 光敏/LDR 与 ADC 分压 | 焦点: 双核/多域任务协同（nRF54H20）
 nrfutil device list
 nrfjprog --ids
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-nrf54-wiring-002.md)
+- [相关速查表：（同系列同表型）](./r02-nrf54-wiring-002.md)
+
+---
+
+**上一篇**：[nRF54 工具链命令速查表：SDK 安装与版本检查（nRF54L15 DK](./r02-nrf54-toolchain-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF54 模块接线速查表：1-Wire DS18B20 温度传感器（nRF54L15（QFN/](./r02-nrf54-wiring-002.md)

@@ -1,10 +1,6 @@
 ---
 category: software
-deepened_batch: SW-08
-deepened_from: software/sw-08-deepen/014-shenhua-obj17-asp18.md
-deepened_in: 第2层R06
-description: 协议并发死锁定位的时间片与同优先级轮转：面向 SW-08 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-SW-08-001）。
-round: R06
+description: 协议并发死锁定位的时间片与同优先级轮转：面向 SW-08 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
@@ -12,8 +8,6 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - software
 - sw-08
 - RTOS并发调度
@@ -33,20 +27,20 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-# 深化：协议并发死锁定位：时间片与同优先级轮转（对照）
+# 协议并发死锁定位：时间片与同优先级轮转（对照）
 
-> 范围声明：R06-SW-08-001 只覆盖 协议并发死锁定位 的 时间片与同优先级轮转，寄存器、引脚与 RTOS 参数按 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖协议并发死锁定位的时间片与同优先级轮转，寄存器、引脚与 RTOS 参数按 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核文档 2026-12-17 口径列出。
 
-## 知识点 1：协议并发死锁定位 · 时间片与同优先级轮转：对照结论与边界（R06-SW-08-001）
+## 知识点 1：协议并发死锁定位 · 时间片与同优先级轮转：对照结论与边界
 
-R06-SW-08-001 对 协议并发死锁定位 的验收条件固定为 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs，并绑定 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 与 2026-12-17 资料版本。R06-SW-08-001 把 协议并发死锁定位 的 时间片与同优先级轮转 放回 RTOS/并发/调度 专题，强调时钟、优先级、内存与栈共享同一组实时性预算。
+ 对协议并发死锁定位的验收条件固定为队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs，并绑定 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核与 2026-12-17 资料版本。把协议并发死锁定位的时间片与同优先级轮转放回 RTOS/并发/调度专题，强调时钟、优先级、内存与栈共享同一组实时性预算。
 
-- 记录号：R06-SW-08-001；对象：协议并发死锁定位（SW-08 / 并发同步与通信）。
+- 记录号：；对象：协议并发死锁定位（SW-08 / 并发同步与通信）。
 - 关键约束：tcpip_thread 等应用回调阻塞 1.2 s，拆分工作队列解耦。
 - 目标模式：对照；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：QUEUE_TP 波形、Queue_t 读回与 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 同时成立（R06-SW-08-001）。
+- 核心判据：QUEUE_TP 波形、Queue_t 读回与队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 同时成立。
 
-- R06-SW-08-001 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -56,48 +50,48 @@ R06-SW-08-001 对 协议并发死锁定位 的验收条件固定为 队列 16×1
 | F4 引脚/通道 | QUEUE_TP；中断/事件 UART_IRQHandler |
 | F5 异常与边界 | -ETIMEDOUT；errQUEUE_FULL |
 | F6 公式/判据 | 队列容量=16×16=256 B；互斥等待上界=10.0 ms（继承后 12.5 ms）；关中断 2.0 µs 决定抖动下限；栈余 416 B |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-08-001 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：移植视角：时间片与同优先级轮转的另一种实现
 
-若把 协议并发死锁定位 迁移到其他平台，R06-SW-08-001 要求复用同一组 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 用例，比较 QUEUE_TP 时序与 -ETIMEDOUT 处理差异。从 对照 角度看，R06-SW-08-001 认为 协议并发死锁定位 的 时间片与同优先级轮转 应保留裸机回退路径，便于定位 RTOS 配置问题。
+若把协议并发死锁定位迁移到其他平台，要求复用同一组队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 用例，比较 QUEUE_TP 时序与 -ETIMEDOUT 处理差异。从对照角度看，认为协议并发死锁定位的时间片与同优先级轮转应保留裸机回退路径，便于定位 RTOS 配置问题。
 
-- R06-SW-08-001 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-08-001） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + xQueueCreate + QUEUE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + xQueueCreate + QUEUE_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | Queue_t、UART_IRQHandler 与 xSemaphoreTake 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-08-001 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码 以 2026-12-17 核验；升级 SDK 或更换修订版后用 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 回归 xQueueCreate 与 -ETIMEDOUT。
+- 所引 FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码以 2026-12-17 核验；升级 SDK 或更换修订版后用队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 回归 xQueueCreate 与 -ETIMEDOUT。
 
-- 兼容提醒（R06-SW-08-001）：核对 QUEUE_TP 复用、Queue_t/EventGroup_t 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 QUEUE_TP 复用、Queue_t/EventGroup_t 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：可复现步骤：协议并发死锁定位的时间片与同优先级轮转
 
-复现步骤里 R06-SW-08-001 固定使用 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs，每次只改一个变量并保存前后日志与波形。R06-SW-08-001 提供的命令仅用于教学台架，运行前核对 FreeRTOS/Zephyr + RTT/SystemView + 示波器 版本、目标型号与接线图，避免地址误用。
+复现步骤里固定使用队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs，每次只改一个变量并保存前后日志与波形。提供的命令仅用于教学台架，运行前核对 FreeRTOS/Zephyr + RTT/SystemView + 示波器版本、目标型号与接线图，避免地址误用。
 
-- 可复现步骤（R06-SW-08-001）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-08-001 的 SW-08 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-08 基线与 2026-12-17 资料版本。
 2. 核对 QUEUE_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 Queue_t、EventGroup_t，调用 xQueueCreate 并立即读回。
-4. 以 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 条件触发测试，保存 QUEUE_TP 波形或日志与 xSemaphoreTake 输出，按 R06-SW-08-001 记录 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs。
-5. 注入 -ETIMEDOUT 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-08-001）。
+4. 以队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 条件触发测试，保存 QUEUE_TP 波形或日志与 xSemaphoreTake 输出，按记录队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs。
+5. 注入 -ETIMEDOUT 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-08-001，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-08-001 | 协议并发死锁定位 | 时间片与同优先级轮转 | 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs */
+/*  | 协议并发死锁定位 | 时间片与同优先级轮转 | 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      200
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    4
-#define R06_PERIOD_MS    20
-#define R06_WDT_MS       500
+#define TICK_HZ      200
+#define STACK_WORDS  128
+#define PRIO_USER    4
+#define PERIOD_MS    20
+#define WDT_MS       500
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -115,8 +109,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=200 Hz (5000 us), prio=4/7, stack=128 words (512 B) */
     /* 条件：队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs；队列 16 x 16 B，临界区 2.0 us */
@@ -125,63 +119,63 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-08-001 reg=Queue_t pin=QUEUE_TP irq=UART_IRQHandler */
+/* platform=rtos cid= reg=Queue_t pin=QUEUE_TP irq=UART_IRQHandler */
 /* 同步：队列 16x16 B，互斥量持有 10.0 ms */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-08-001，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-08-001 台架/跟踪检查：协议并发死锁定位 / 时间片与同优先级轮转
+#  台架/跟踪检查：协议并发死锁定位 / 时间片与同优先级轮转
 # 期望：队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs；Queue_t 读回与写入一致，QUEUE_TP 波形/电平正常
 # 若失败：先查 EventGroup_t 状态位、-ETIMEDOUT 与 errQUEUE_FULL，再记录 6 任务并发，互斥量持有 10.0 ms、优先级继承等待 12.5 ms、队列 16×16 B（256 B）、临界区 2.0 µs、栈 128×4 B
-echo "case=R06-SW-08-001 batch=SW-08 topic=concurrency pin=QUEUE_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-08 topic=concurrency pin=QUEUE_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 复盘 R06-SW-08-001：协议并发死锁定位 在 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 下偶发失败，错误 -ETIMEDOUT；日志对齐定位到 EventGroup_t 状态位未清，清理后重试 1 s 恢复。
+> 复盘：协议并发死锁定位在队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 下偶发失败，错误 -ETIMEDOUT；日志对齐定位到 EventGroup_t 状态位未清，清理后重试 1 s 恢复。
 
 ## 知识点 4：协议并发死锁定位放行清单与维护要点
 
-完成 协议并发死锁定位 的 时间片与同优先级轮转 后，R06-SW-08-001 复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。维护窗口内复核 协议并发死锁定位 的 时间片与同优先级轮转，R06-SW-08-001 建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。
+完成协议并发死锁定位的时间片与同优先级轮转后，复核所有数值口径：手册典型值、公式计算值与台架复核基线分别标注。维护窗口内复核协议并发死锁定位的时间片与同优先级轮转，建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。
 
-- R06-SW-08-001 交付前逐项勾选：
-- [ ] 确认 协议并发死锁定位 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-08-001 已归档。
-- [ ] 核对 R06-SW-08-001 的 QUEUE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认协议并发死锁定位型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 QUEUE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 Queue_t 与 EventGroup_t，确认 xQueueCreate 调用成功且无 -ETIMEDOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-08-001 的 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs。
-- [ ] 完成 对照 边界测试：3.3 V 拉偏、负载 78% 与异常注入、errQUEUE_FULL 注入。
-- [ ] 保存 R06-SW-08-001 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs。
+- [ ] 完成对照边界测试：3.3 V 拉偏、负载 78% 与异常注入、errQUEUE_FULL 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-08-001 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-08-001）：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向 协议并发死锁定位 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 Reference Manual；FreeRTOS Kernel V11.1 官方文档与源码；寄存器、引脚、RTOS 参数均为面向协议并发死锁定位的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 5：协议并发死锁定位：故障定位与保护动作
 
-如果 协议并发死锁定位 在低功耗唤醒后失效，R06-SW-08-001 检查 Queue_t 是否掉电复位、时钟是否稳定与 QUEUE_TP 电平。对 协议并发死锁定位 的 时间片与同优先级轮转 看门狗复位，R06-SW-08-001 保存复位源寄存器与心跳位图，定位未喂狗的任务。
+如果协议并发死锁定位在低功耗唤醒后失效，检查 Queue_t 是否掉电复位、时钟是否稳定与 QUEUE_TP 电平。对协议并发死锁定位的时间片与同优先级轮转看门狗复位，保存复位源寄存器与心跳位图，定位未喂狗的任务。
 
-- R06-SW-08-001 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-08-001） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | QUEUE_TP 复用、时钟未起、Queue_t 未使能 | 读回 Queue_t 与 EventGroup_t，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | -ETIMEDOUT | 优先级/栈/超时配置或远端错误 | 查 UART_IRQHandler 计数、QUEUE_TP 波形与 xQueueCreate 返回值 | 修正配置、栈大小或超时 |
-| errQUEUE_FULL | 负载过高/互斥竞争/时序抖动 | 记录 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| errQUEUE_FULL | 负载过高/互斥竞争/时序抖动 | 记录队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-08-001 的边界测试覆盖 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与 -ETIMEDOUT / errQUEUE_FULL，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 与 -ETIMEDOUT / errQUEUE_FULL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-08-001）：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 -ETIMEDOUT 与 errQUEUE_FULL；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 78% 与脉冲过载、异常 -ETIMEDOUT 与 errQUEUE_FULL；修复前后写回复盘表。
 
 ## 知识点 6：测量记录：时间片与同优先级轮转在协议并发死锁定位上的表现
 
-R06-SW-08-001 把 协议并发死锁定位 的 时间片与同优先级轮转 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。对 协议并发死锁定位 的延迟测试，R06-SW-08-001 以 队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
+ 把协议并发死锁定位的时间片与同优先级轮转实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。对协议并发死锁定位的延迟测试，以队列 16×16 B、互斥 10.0 ms、临界区 2.0 µs、抖动 ±8.0 µs 为基线，用 GPIO 翻转与逻辑分析仪复算，明确容差阈值。
 
-- R06-SW-08-001 的测量/复核表（并发同步与通信，环境 25±2°C）：
+- 的测量/复核表（并发同步与通信，环境 25±2°C）：
 
-| 测量项（R06-SW-08-001） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 队列容量 | 16×16 B | 256 B；满/空返回 errQUEUE_FULL | 背压超时 100 ms | 生产者消费者计数 |
 | 互斥等待 | 持有 10.0 ms | 继承后等待 12.5 ms | 反转窗口 ＜25 ms | 优先级反转实验 |
@@ -189,35 +183,35 @@ R06-SW-08-001 把 协议并发死锁定位 的 时间片与同优先级轮转 �
 | 并发任务 | 6 任务 / 栈 512 B | 栈余 416 B | 无死锁/泄漏 | Trace 阻塞统计 |
 | 边界/异常 | -ETIMEDOUT | 锁超时/死锁可检出 | 超时后恢复 | 故障注入 + 看门狗 |
 
-- R06-SW-08-001 的数值口径为 calculated，在 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 QUEUE_TP 与 EventGroup_t。
+- 的数值口径为 calculated，在队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 QUEUE_TP 与 EventGroup_t。
 
 ## 知识点 7：协议并发死锁定位原理：时间片与同优先级轮转与EventGroup_t
 
-理解 协议并发死锁定位 的 时间片与同优先级轮转 可先画时序（R06-SW-08-001）：xQueueCreate 触发→QUEUE_TP 变化→UART_IRQHandler 置位→xSemaphoreTake 处理并回读 Queue_t。对 协议并发死锁定位，R06-SW-08-001 提醒量程与调度参数是两回事：xQueueCreate 的参数须与 QUEUE_TP 电平及 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 匹配。
+理解协议并发死锁定位的时间片与同优先级轮转可先画时序：xQueueCreate 触发→QUEUE_TP 变化→UART_IRQHandler 置位→xSemaphoreTake 处理并回读 Queue_t。对协议并发死锁定位，提醒量程与调度参数是两回事：xQueueCreate 的参数须与 QUEUE_TP 电平及队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 匹配。
 
-- 平台事实（R06-SW-08-001）：Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。
-- 对象与接口（R06-SW-08-001）：协议并发死锁定位 须同时核对 QUEUE_TP、Queue_t 与 EventGroup_t 的读回条件。
-- 公式展开（R06-SW-08-001）：队列容量=16×16=256 B；互斥等待上界=10.0 ms（继承后 12.5 ms）；关中断 2.0 µs 决定抖动下限；栈余 416 B。
+- 平台事实：Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。
+- 对象与接口：协议并发死锁定位须同时核对 QUEUE_TP、Queue_t 与 EventGroup_t 的读回条件。
+- 公式展开：队列容量=16×16=256 B；互斥等待上界=10.0 ms（继承后 12.5 ms）；关中断 2.0 µs 决定抖动下限；栈余 416 B。
 
-- R06-SW-08-001 的公式口径按 队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按队列 16×16 B、锁持有 10.0 ms、临界区 2.0 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-08-001 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-08-001） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
 | --- | --- |
 | 寄存器/配置 | Queue_t、k_sem、k_mutex、EventGroup_t |
 | 接口调用 | xQueueCreate、xSemaphoreTake、k_sem_take、k_mutex_lock |
 | 引脚/通道 | MUTEX_TP、QUEUE_TP、SPIN_TP |
 | 中断/事件 | PendSV_Handler、DMA_IRQHandler、UART_IRQHandler |
 | 错误/边界 | errQUEUE_FULL、pdFALSE、-ETIMEDOUT |
-| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。 |
+| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。|
 | 关键数值 | 3.3 V、80 MHz、tick 200 Hz（5000 µs）、优先级 4/7、栈 128 words（512 B）、堆 8 KB、tick 周期 5 ms、周期 20 ms、WCET 420 µs、抖动 8.0 µs、ISR 1.2 µs、切换 10.2 µs、互斥 10.0 ms、临界区 2.0 µs、队列 16×16 B、负载 78 %、看门狗 500 ms、休眠 2.5 µA、唤醒 65 µs、续航天数 3667 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 64 KB、RAM 128 KB、主频 80 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 72 h、晶振 ±10 ppm、容差 ±1% |
 
-- R06-SW-08-001 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-08-001） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 80 MHz 主频，tick 200 Hz（5000 µs），晶振 ±10 ppm |
 | 任务与优先级 | 6 任务，优先级 4/7，栈 128 words，水位 24 words |
@@ -226,11 +220,15 @@ R06-SW-08-001 把 协议并发死锁定位 的 时间片与同优先级轮转 �
 | 供电/低功耗 | 3.3 V ±5%，峰值 25 mA，休眠 2.5 µA，唤醒 65 µs，看门狗 500 ms |
 | 存储/环境/验收 | Flash 64 KB，RAM 128 KB，25±2°C，连续采样 1000 次误差 ≤1%，老化 72 h |
 
-## 交叉链接（R06-SW-08-001）
+## 交叉链接
 
-> 以下链接把 R06-SW-08-001 中的 协议并发死锁定位 与 时间片与同优先级轮转 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的协议并发死锁定位与时间片与同优先级轮转放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [GD32 TIMER0 触发 ADC：硬件故障与复位根因定位（多任务）](/docs/hardware/r06-hw07-realtime-pin-irq/139-rtos-10-20-fault-reset-rootcause)（硬件开发 · HW-07）
 - [看门狗复位排障路线：学习目标与先修评估（量产）](/docs/course/r06-cr09-rtos-troubleshoot-route/074-rtos-03-01-rtos-goals-prereq)（课程路线 · CR-09）
-- [深化：RP2040 alarm 与定时器：低功耗模式与唤醒源（嵌套中断）](/docs/chips/r06-ch-03-deepen/r06-deepen-ch-03-005)（芯片专栏 · CH-03）
-- 原页互链：[深化：OTA 回滚：安全边界与输入校验](/docs/software/sw-08-deepen/014-shenhua-obj17-asp18)（同栏目基础页，R06 独立深化对应原页）
+- [RP2040 alarm 与定时器：低功耗模式与唤醒源（嵌套中断）](/docs/chips/r06-ch-03-deepen/r06-deepen-ch-03-005)（芯片专栏 · CH-03）
+- 原页互链：[OTA 回滚：安全边界与输入校验](/docs/software/sw-08-deepen/014-shenhua-obj17-asp18)（同栏目基础页，独立深化对应原页）
+
+---
+
+**返回目录**：[目录](./index.md) ｜ **下一篇**：[低功耗联网功耗：信号量与互斥量（跟踪）](./r06-deepen-sw-08-002.md)

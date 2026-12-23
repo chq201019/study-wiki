@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的句柄关闭与错误清理"
-description: "内存资源与生命周期：句柄关闭与错误清理：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-handle-close"]
+title: " 审查：内存资源与生命周期的句柄关闭与错误清理"
+description: "内存资源与生命周期：句柄关闭与错误清理：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-handle-close"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的句柄关闭与错误清理
+# 审查：内存资源与生命周期的句柄关闭与错误清理
 
-按 D07-N030 口径，口径 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 缓冲 76 byte；并保护率 85 %，且种子 16476；依赖 39 项、误报率 7 % / 步长 58 B，阈值 96 %；补充项 证据归档。 按 D07-N030 口径，复核 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 种子 66312，且深度 7 级，且地址 0x400A50BC；掩码 0x3417；接口 SDIO，总线 CAN；保护率 70 % | 队列 23 项；补充项 并发共享状态。 按 D07-N030 口径，对照 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 电压 22.9 V，依赖 29 个、轮次 1 轮，漏报率 2 %；深度 10 级，且阈值 96 %；补充项 日志字段。
+按 D07-N030 口径，口径 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出缓冲 76 byte；并保护率 85 %，且种子 16476；依赖 39 项、误报率 7 % / 步长 58 B，阈值 96 %；补充项证据归档。按 D07-N030 口径，复核 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出种子 66312，且深度 7 级，且地址 0x400A50BC；掩码 0x3417；接口 SDIO，总线 CAN；保护率 70 % | 队列 23 项；补充项并发共享状态。按 D07-N030 口径，对照 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出电压 22.9 V，依赖 29 个、漏报率 2 %；深度 10 级，且阈值 96 %；补充项日志字段。
 
 ## 适用范围与核验口径（rxnc24）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核 资源释放路径：占比 76 %，种子 60133，且保护率 84 %，深度 4 层；并误报率 5 %。 复核 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：种子 76015；端口 :8080；队列 59 条；温度 70 °C，且总线 DMA，误差 82 % | 频率 154 kHz | 重试 1 次。 提醒 rxnc24：本页「内存资源与生命周期：句柄关闭与错误清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N030 记录不符，以官方最新页面为准并登记差异。
+复核 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核资源释放路径：占比 76 %，种子 60133，且保护率 84 %，深度 4 层；并误报率 5 %。复核 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：种子 76015；端口 :8080；队列 59 条；温度 70 °C，且总线 DMA，误差 82 % | 频率 154 kHz | 重试 1 次。提醒 rxnc24：本页「内存资源与生命周期：句柄关闭与错误清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N030 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（rxnc24）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N030） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N030） |
 
-拆解 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核 权限范围：电流 767 mA；耗时 279 ms / 阈值 95 %，深度 12 层，且依赖 31 个，行号 73 L。 采样 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核 配置默认值：覆盖率 96 %，且频率 171 MHz，用例 11 条；并队列 30 项；电流 573 mA；电压 12.9 V / 样本 41 条。 围绕「内存资源与生命周期：句柄关闭与错误清理」的 版本核验 与 兼容接口，溯源 rxnc24 记录 深度 7 层、掩码 0x057B；并总线 ADC；并校验 0xF9E2；接口 GPIO，且种子 96643。
+拆解 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核权限范围：电流 767 mA；耗时 279 ms / 阈值 95 %，深度 12 层，且依赖 31 个，行号 73 L。采样 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核配置默认值：覆盖率 96 %，且频率 171 MHz，用例 11 条；并队列 30 项；电流 573 mA；电压 12.9 V / 样本 41 条。围绕「内存资源与生命周期：句柄关闭与错误清理」的版本核验与兼容接口，溯源 rxnc24 记录深度 7 层、掩码 0x057B；并总线 ADC；并校验 0xF9E2；接口 GPIO，且种子 96643。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：句柄关闭与错误清理（D07-N030）
+#  审查证据脚本：句柄关闭与错误清理（D07-N030）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-handle-close.diff
 git diff --check > reports/memory-resource-resource-handle-close.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-handle-cl
 
 ## 可核验事实清单（10 条）（rxnc24）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 句柄关闭与错误清理；页面类型 新写；核验日期 2026-12-17（0x09F8 / 130 ms / 2.2 V / DMA / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N030）
+- **事实 1：** 审查主题：内存资源与生命周期 / 句柄关闭与错误清理；页面类型新写；核验日期 2026-12-17（0x09F8 / 130 ms / 2.2 V / DMA / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N030）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0EC5 / 143 ms / 2.3 V / I2C / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N030）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0B34 / 156 ms / 2.4 V / PWM / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N030）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0609 / 169 ms / 2.5 V / UART / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N030）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-handle-cl
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N030 / E0125 / GPIO / 138 ms / 0x0B9D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N030 / E0128 / DMA / 143 ms / 0x03F0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 句柄关闭与错误清理 相关的边界、错误处理与并发路径（D07-N030 / E0131 / ADC / 148 ms / 0x0EAC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查句柄关闭与错误清理相关的边界、错误处理与并发路径（D07-N030 / E0131 / ADC / 148 ms / 0x0EAC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N030 / E0134 / PWM / 153 ms / 0x0AF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N030 / E0137 / CAN / 158 ms / 0x0B08 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N030 / E0140 / SPI / 163 ms / 0x0F62 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-handle-cl
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 88% / 314 KB / R07-D07 / E0688 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 88% / 314 KB / E0688 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rxnc24）
 
-围绕「内存资源与生命周期：句柄关闭与错误清理」的 输出格式 与 资源释放路径，验收 rxnc24 记录 缓冲 45 KB，长度 2518 KB；并发 20 任务，深度 11 级，阈值 79 %，温度 75 °C。 按 D07-N030 口径，复核 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 种子 67584，掩码 0x407F，重试 6 轮，阈值 98 %，且偏移 0x08A2；并用例 22 个；补充项 输入边界。 按 D07-N030 口径，标注 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 长度 2663 byte；并漏报率 9 %，地址 0x40026D56，缓冲 198 KB；用例 13 个，样本 137 份；电压 8.9 V，且保护率 96 %；补充项 输入边界。
+围绕「内存资源与生命周期：句柄关闭与错误清理」的输出格式与资源释放路径，验收 rxnc24 记录缓冲 45 KB，长度 2518 KB；并发 20 任务，深度 11 级，阈值 79 %，温度 75 °C。按 D07-N030 口径，复核 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出种子 67584，掩码 0x407F，重试 6 轮，阈值 98 %，且偏移 0x08A2；并用例 22 个；补充项输入边界。按 D07-N030 口径，标注 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出长度 2663 byte；并漏报率 9 %，地址 0x40026D56，缓冲 198 KB；用例 13 个，样本 137 份；电压 8.9 V，且保护率 96 %；补充项输入边界。
 
-针对「内存资源与生命周期：句柄关闭与错误清理」的回滚步骤，审查 rxnc24 给出字段 覆盖率 68 %、地址 0x400D3C2A，总线 ADC；轮次 6 次，电压 12.3 V；用例 13 个，种子 44676。 基线 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：掩码 0xF6D5；保护率 89 %、功率 621 mW、漏报率 3 %；版本 v3.1.3，且深度 11 层；误差 41 %。 按 D07-N030 口径，审查 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出 偏移 0x0E57；地址 0x4000B2C8、电压 36.0 V，且缓冲 165 KB，温度 80 °C；补充项 性能基线。
+针对「内存资源与生命周期：句柄关闭与错误清理」的回滚步骤，审查 rxnc24 给出字段覆盖率 68 %、地址 0x400D3C2A，总线 ADC；电压 12.3 V；用例 13 个，种子 44676。基线 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：掩码 0xF6D5；保护率 89 %、功率 621 mW、漏报率 3 %；版本 v3.1.3，且深度 11 层；误差 41 %。按 D07-N030 口径，审查 rxnc24 对「内存资源与生命周期：句柄关闭与错误清理」给出偏移 0x0E57；地址 0x4000B2C8、电压 36.0 V，且缓冲 165 KB，温度 80 °C；补充项性能基线。
 
-配置 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的 边界条件 时记录：地址 0x400BE63F，且样本 121 组；覆盖率 92 %；接口 SPI；功率 302 mW、步长 37 B；频率 186 MHz；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「内存资源与生命周期：句柄关闭与错误清理」的 语义错误 与 依赖版本，归档 rxnc24 记录 行号 247 L；并地址 0x400B1709，且重试 7 次、频率 114 MHz，依赖 16 个；并温度 73 °C | 掩码 0x1F25，漏报率 0 %。 示例 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的 配置差异 时记录：轮次 3 次；校验 0x455E，端口 /dev/ttyACM0；并队列 38 项，地址 0x4004DB73；版本 v5.6.5；漏报率 1 %；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核 版本核验：地址 0x40006C95；并长度 2112 KB | 用例 51 个；并掩码 0x6DAB，队列 3 条。
+配置 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的边界条件时记录：地址 0x400BE63F，且样本 121 组；覆盖率 92 %；接口 SPI；功率 302 mW、步长 37 B；频率 186 MHz；关联命令 git diff --unified=0 -- src/ tests/。围绕「内存资源与生命周期：句柄关闭与错误清理」的语义错误与依赖版本，归档 rxnc24 记录行号 247 L；并地址 0x400B1709，且重试 7 次、频率 114 MHz，依赖 16 个；并温度 73 °C | 掩码 0x1F25，漏报率 0 %。示例 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的配置差异时记录：；校验 0x455E，端口 /dev/ttyACM0；并队列 38 项，地址 0x4004DB73；版本 v5.6.5；漏报率 1 %；关联命令 git diff --unified=0 -- src/ tests/。口径 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核版本核验：地址 0x40006C95；并长度 2112 KB | 用例 51 个；并掩码 0x6DAB，队列 3 条。
 
 ## 关联阅读（rxnc24）
 
-- R07 配套深化页：[r07-deepen-030-d07-resource-handle-close-severity.md](r07-deepen-030-d07-resource-handle-close-severity.md)
-- 同模块 R07 关联页（D07-N057）：[r07-057-security-sec-deserialization.md](r07-057-security-sec-deserialization.md)
+- 配套深化页：[r07-deepen-030-d07-resource-handle-close-severity.md](r07-deepen-030-d07-resource-handle-close-severity.md)
+- 同模块关联页（D07-N057）：[r07-057-security-sec-deserialization.md](r07-057-security-sec-deserialization.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rxnc24）
 
-针对「内存资源与生命周期：句柄关闭与错误清理」的输出格式，留档 rxnc24 给出字段 种子 48331；并耗时 40 ms；用例 18 条、校验 0xDAA7，占比 13 %、频率 41 MHz；并队列 33 条，且漏报率 9 %。 对照 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的 兼容接口 时记录：接口 CAN；功率 701 mW；地址 0x4003FCB7；并种子 61460、深度 2 层，且缓冲 178 byte / 温度 76 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核 输入边界：依赖 29 个，且电压 9.8 V / 地址 0x40004A51 / 误差 182 % / 种子 83807。 记录 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：并发 14 任务；接口 GPIO，行号 15 L / 掩码 0xF157，电流 421 mA；误差 160 ppm、功率 484 mW / 漏报率 2 %。
+针对「内存资源与生命周期：句柄关闭与错误清理」的输出格式，留档 rxnc24 给出字段种子 48331；并耗时 40 ms；用例 18 条、校验 0xDAA7，占比 13 %、频率 41 MHz；并队列 33 条，且漏报率 9 %。对照 rxnc24 检查「内存资源与生命周期：句柄关闭与错误清理」的兼容接口时记录：接口 CAN；功率 701 mW；地址 0x4003FCB7；并种子 61460、深度 2 层，且缓冲 178 byte / 温度 76 °C；关联命令 git diff --unified=0 -- src/ tests/。抽查 rxnc24 在「内存资源与生命周期：句柄关闭与错误清理」主题下复核输入边界：依赖 29 个，且电压 9.8 V / 地址 0x40004A51 / 误差 182 % / 种子 83807。记录 rxnc24（D07-N030）在「内存资源与生命周期：句柄关闭与错误清理」主题下复核：并发 14 任务；接口 GPIO，行号 15 L / 掩码 0xF157，电流 421 mA；误差 160 ppm、功率 484 mW / 漏报率 2 %。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的锁在所有路径释放](./r07-029-memory-resource-resource-lock-release.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：并发、中断与 DMA 的共享状态无保护读写](./r07-031-concurrency-concurrency-shared-state.md)

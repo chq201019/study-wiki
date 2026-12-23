@@ -1,15 +1,13 @@
 ---
-title: "RP2350 工具链命令速查表：串口监控（Raspberry Pi Pico 2 W · R01-006）"
-description: "RP2350 工具链命令速查表：串口监控；适用 Raspberry Pi Pico 2 W 与 pico-sdk v2.1.x+ / MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2350 工具链命令速查表：串口监控（Raspberry Pi Pico 2 W）"
+description: "RP2350 工具链命令速查表：串口监控；适用 Raspberry Pi Pico 2 W 与 pico-sdk v2.1.x+ / MicroPython v1.25.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2350 / Raspberry Pi Pico 2 W / pico-sdk v2.1.x+ / MicroPython v1.25.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2350 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2350 工具链命令速查表：串口监控（Raspberry Pi Pico 2 W · R01-006）
+# RP2350 工具链命令速查表：串口监控（Raspberry Pi Pico 2 W）
 
-> **适用型号/版本**：RP2350（代表型号：Raspberry Pi Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x+ / MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2350（代表型号：Raspberry Pi Pico 2 W）｜ **SDK/工具链**：pico-sdk v2.1.x+ / MicroPython v1.25.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ cp build/blink.uf2 /media/$USER/RPI-RP2/
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2350-toolchain-002](./r01-rp2350-toolchain-002.md)
+
+---
+
+**上一篇**：[RP2350 工具链命令速查表：反汇编/查看符号（RP2350A (Raspberry Pi P](./r01-rp2350-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2350 工具链命令速查表：CMake 配置（RP2350B）](./r01-rp2350-toolchain-007.md)

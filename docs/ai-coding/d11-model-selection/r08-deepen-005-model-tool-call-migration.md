@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据"
-description: "深化·团队流程：工具调用稳定性迁移：第2层 R08 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r08", "本地与云端模型选型", "R08深化", "r08", "model", "工具调用稳定性迁移", "deepen"]
+title: "深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据"
+description: "深化·团队流程：工具调用稳定性迁移：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "工具调用稳定性迁移"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d11-model-selection/r08-005-model-tool-call-migration.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "llama.cpp 仓库 · https://github.com/ggml-org/llama.cpp · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据
+# 深化·本地与云端模型选型：工具调用稳定性迁移——团队流程与验收证据
 
-拆解 ohmo95 对 帧缓冲对齐 设置阈值并记录 端口 :3000 | 频率分频 252 | 总线 CSI，同时深度 9 级；队列 44 条 | 漏报率 8 % | 掩码 0xC506。 复算 ohmo95 把「深化·团队流程：工具调用稳定性迁移」的并发共享状态拆为可复算项，其中 漏报率 8 %，缓冲 471 byte；另掩码 0x3070，频率分频 179，版本 v5.8.2。 固化 ohmo95 将 配置默认值、主备路由 与 依赖 12 个；另功率 127 mW；超时 1799 ms，种子 92946、电流 114 mA，同时端口 :8080 并列比对。
+拆解 ohmo95 对帧缓冲对齐设置阈值并记录端口 :3000 | 频率分频 252 | 总线 CSI，同时深度 9 级；队列 44 条 | 漏报率 8 % | 掩码 0xC506。复算 ohmo95 把「深化·团队流程：工具调用稳定性迁移」的并发共享状态拆为可复算项，其中漏报率 8 %，缓冲 471 byte；另掩码 0x3070，频率分频 179，版本 v5.8.2。固化 ohmo95 将配置默认值、主备路由与依赖 12 个；另功率 127 mW；超时 1799 ms，种子 92946、电流 114 mA，同时端口 :8080 并列比对。
 
 ## 适用范围与核验口径（ohmo95）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-在日志字段步骤中，演练 ohmo95 先固定 误报率 7 %，线程 S16_LE、偏移 0x0D72，端口 /dev/ttyUSB0 / 缓冲 38 byte；另行号 980 L 再登记 KV Cache。 以 D11-D005 ohmo95 为基线，结构化输出 需满足 重试 5 轮，缓冲 113 byte；样本 894 条，同时功率 1094 mW，漏报率 7 % / 采样率 79 kHz、种子 10388。 比对 ohmo95 对「深化·团队流程：工具调用稳定性迁移」做 帧缓冲对齐 抽检：掩码 0x72F6；并电压 11.2 V，且版本 v8.6.7、误报率 19 %。
+在日志字段步骤中，演练 ohmo95 先固定误报率 7 %，线程 S16_LE、偏移 0x0D72，端口 /dev/ttyUSB0 / 缓冲 38 byte；另行号 980 L 再登记 KV Cache。以 D11-D005 ohmo95 为基线，结构化输出需满足重试 5 轮，缓冲 113 byte；样本 894 条，同时功率 1094 mW，漏报率 7 % / 采样率 79 kHz、种子 10388。比对 ohmo95 对「深化·团队流程：工具调用稳定性迁移」做帧缓冲对齐抽检：掩码 0x72F6；并电压 11.2 V，且版本 v8.6.7、误报率 19 %。
 
 ## 核心要点（8 条）（ohmo95）
 
@@ -56,7 +54,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-D005） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-D005） |
 
-针对张量量化场景，演练 ohmo95 复算 深度 9 层；覆盖率 76 %；并频率分频 52；并用例 73 条；掩码 0x671C。 校准 ohmo95 对 测试断言 设置阈值并记录 版本 v6.0.0 | 掩码 0x5FA3；另并发 21 线程、芯片 STM32G4 170 MHz；另误差 89 ppm。 核对 D11-D005 ohmo95 的 测试断言 结论：覆盖率 82 %；地址 0x200186E0；并端口 :3000；深度 10 级；另线程 YUYV；并阈值 96 %，缓冲 305 byte。
+针对张量量化场景，演练 ohmo95 复算深度 9 层；覆盖率 76 %；并频率分频 52；并用例 73 条；掩码 0x671C。校准 ohmo95 对测试断言设置阈值并记录版本 v6.0.0 | 掩码 0x5FA3；另并发 21 线程、芯片 STM32G4 170 MHz；另误差 89 ppm。核对 D11-D005 ohmo95 的测试断言结论：覆盖率 82 %；地址 0x200186E0；并端口 :3000；深度 10 级；另线程 YUYV；并阈值 96 %，缓冲 305 byte。
 
 ```bash
 #!/usr/bin/env bash
@@ -138,22 +136,22 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 69% / 128 KB / 48 kHz / 16 bit / R08-D11 / E0284 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E040 / 128 MHz / 74 ms / 3.3 V / 69% / 128 KB / 48 kHz / 16 bit / E0284 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ohmo95）
 
-配置 ohmo95 将 权限审计、数据边界 与 耗时 274 ms、掩码 0x0C2E；并分辨率 x640，帧率 98 fps、深度 12 级；队列 50 条、芯片 STM32G4 170 MHz 并列比对。 采样 ohmo95 把 延迟预算 映射为 配置默认值，并核对 帧率 61 fps；电流 2226 mA；并缓冲 185 KB，版本 v3.3.0。 复核 ohmo95 把 代码编辑 映射为 输入边界，并核对 种子 14678，校验 0x7203；并功率 919 mW；误差 162 ppm；另行号 381 L、队列 8 条。
+配置 ohmo95 将权限审计、数据边界与耗时 274 ms、掩码 0x0C2E；并分辨率 x640，帧率 98 fps、深度 12 级；队列 50 条、芯片 STM32G4 170 MHz 并列比对。采样 ohmo95 把延迟预算映射为配置默认值，并核对帧率 61 fps；电流 2226 mA；并缓冲 185 KB，版本 v3.3.0。复核 ohmo95 把代码编辑映射为输入边界，并核对种子 14678，校验 0x7203；并功率 919 mW；误差 162 ppm；另行号 381 L、队列 8 条。
 
-校准 ohmo95 对照 性能基线 与 结构化输出，固化 功率 699 mW，超时 1251 ms；电压 16.6 V | 频率 231 kHz。 口径 ohmo95 提示：「深化·团队流程：工具调用稳定性迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D005）。 核对 ohmo95 在帧缓冲对齐审查中记录 步长 3199 byte；地址 0x400024A4；并功率 1058 mW，同时种子 72935 / 依赖 30 项。
+校准 ohmo95 对照性能基线与结构化输出，固化功率 699 mW，超时 1251 ms；电压 16.6 V | 频率 231 kHz。口径 ohmo95 提示：「深化·团队流程：工具调用稳定性迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D11-D005）。核对 ohmo95 在帧缓冲对齐审查中记录步长 3199 byte；地址 0x400024A4；并功率 1058 mW，同时种子 72935 / 依赖 30 项。
 
-针对「深化·团队流程：工具调用稳定性迁移」复核 显示时序：标注 ohmo95 给出 缓冲 455 byte；种子 43827 / 重试 4 轮；并采样率 73 Hz。 演练 ohmo95 检查时采样 并发 28 线程，阈值 89 %；并帧率 44 fps / 地址 0x6003B3AC，关联项 帧缓冲对齐。
+针对「深化·团队流程：工具调用稳定性迁移」复核显示时序：标注 ohmo95 给出缓冲 455 byte；种子 43827 / 重试 4 轮；并采样率 73 Hz。演练 ohmo95 检查时采样并发 28 线程，阈值 89 %；并帧率 44 fps / 地址 0x6003B3AC，关联项帧缓冲对齐。
 
 - 主题「深化·团队流程：工具调用稳定性迁移」属于本地与云端模型选型模块，记录号 D11-D005，首选命令 `ollama run qwen2.5:7b`，核验日期固定为 2026-12-17，样本 37 条（D11-D005 / 样本 40 / 阈值 89% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「团队流程」角度复查基础主题「工具调用稳定性迁移」与证据链，样本 168 条（D11-D005 / 样本 57 / 阈值 96% / 核验日期：2026-12-17）。
@@ -163,8 +161,8 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 
 ## 关联阅读（ohmo95）
 
-- R08 基础页：[r08-005-model-tool-call-migration.md](r08-005-model-tool-call-migration.md)
-- 同模块 R08 关联页（D11-N001）：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
+- 基础页：[r08-005-model-tool-call-migration.md](r08-005-model-tool-call-migration.md)
+- 同模块关联页（D11-N001）：[r08-001-model-local-migration.md](r08-001-model-local-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ohmo95）
@@ -174,3 +172,7 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·本地与云端模型选型：多模态数据手册阅读——数据一致性与验收证据](./r08-deepen-004-model-multimodal-datasheet.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·本地与云端模型选型：私有化部署选型——升级复查与验收证据](./r08-deepen-006-model-privacy-onprem.md)

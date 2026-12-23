@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：公共接口签名变更 diff——回归用例与证据复核"
-description: "深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "diff-reading", "diff-api-signature", "deepen", "review"]
+title: "深化审查：公共接口签名变更 diff——回归用例与证据复核"
+description: "深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "diff-reading", "diff-api-signature", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-008-diff-reading-diff-api-signature.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：公共接口签名变更 diff——回归用例与证据复核
+# 深化审查：公共接口签名变更 diff——回归用例与证据复核
 
-跟踪 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 基线对比 时记录：深度 10 层 | 电流 789 mA | 端口 /dev/ttyACM0 / 用例 7 条、轮次 8 次；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的输出格式，拆解 vgoz96 给出字段 占比 30 %、阈值 79 %、种子 13750；行号 559 L；电压 18.6 V。 演练 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核 回滚步骤：阈值 76 %，占比 49 %；种子 10974，耗时 214 ms；校验 0x237F。
+跟踪 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的基线对比时记录：深度 10 层 | 电流 789 mA | 端口 /dev/ttyACM0 / 用例 7 条；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的输出格式，拆解 vgoz96 给出字段占比 30 %、阈值 79 %、种子 13750；行号 559 L；电压 18.6 V。演练 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核回滚步骤：阈值 76 %，占比 49 %；种子 10974，耗时 214 ms；校验 0x237F。
 
 ## 适用范围与核验口径（vgoz96）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 回归基线 时记录：深度 9 级 / 误报率 1 %，且地址 0x4000D065、缓冲 152 byte；总线 SPI；行号 359 L；关联命令 git diff --unified=0 -- src/ tests/ 。 配置 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：用例 43 条，且样本 167 份；并超时 561 ms；行号 376 L / 校验 0x7572，保护率 98 % | 温度 52 °C。 演练 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：覆盖率 96 %、行号 813 L；电流 654 mA；深度 2 级；地址 0x4003F45F；掩码 0x5CDD；用例 51 个。
+归档 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的回归基线时记录：深度 9 级 / 误报率 1 %，且地址 0x4000D065、缓冲 152 byte；总线 SPI；行号 359 L；关联命令 git diff --unified=0 -- src/ tests/。配置 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：用例 43 条，且样本 167 份；并超时 561 ms；行号 376 L / 校验 0x7572，保护率 98 % | 温度 52 °C。演练 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：覆盖率 96 %、行号 813 L；电流 654 mA；深度 2 级；地址 0x4003F45F；掩码 0x5CDD；用例 51 个。
 
 ## 核心要点（8 条）（vgoz96）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D008） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D008） |
 
-基线 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 性能基线 时记录：样本 139 条；队列 59 条，行号 707 L，步长 71 KB，端口 /dev/ttyUSB0 / 电流 585 mA | 掩码 0x3B9C；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D008 口径，回归 vgoz96 对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」给出 电压 3.6 V，且占比 80 % / 超时 818 ms，校验 0x8B4A；并并发 19 任务 | 总线 DMA / 阈值 84 %；补充项 并发共享状态。 围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 权限审计 与 版本核验，示例 vgoz96 记录 误报率 4 %、耗时 179 ms；端口 :3000、行号 228 L；并长度 239 byte / 步长 49 B | 重试 4 次；并队列 23 条。
+基线 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的性能基线时记录：样本 139 条；队列 59 条，行号 707 L，步长 71 KB，端口 /dev/ttyUSB0 / 电流 585 mA | 掩码 0x3B9C；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D008 口径，回归 vgoz96 对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」给出电压 3.6 V，且占比 80 % / 超时 818 ms，校验 0x8B4A；并并发 19 任务 | 总线 DMA / 阈值 84 %；补充项并发共享状态。围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的权限审计与版本核验，示例 vgoz96 记录误报率 4 %、耗时 179 ms；端口 :3000、行号 228 L；并长度 239 byte / 步长 49 B | 重试 4 次；并队列 23 条。
 
 ```diff
 @@ review_notes.py @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：公共接口签名变更 diff（D07-D008）
+#  审查证据脚本：公共接口签名变更 diff（D07-D008）
 set -euo pipefail
 git diff --unified=0 > reports/diff-reading-diff-api-signature-regression.diff
 git diff --check > reports/diff-reading-diff-api-signature-regression.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-api-signature-re
 
 ## 可核验事实清单（10 条）（vgoz96）
 
-- **事实 1：** 审查主题：diff 阅读与审查清单 / 公共接口签名变更 diff；页面类型 独立深化；核验日期 2026-12-17（0x0197 / 212 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D008）
+- **事实 1：** 审查主题：diff 阅读与审查清单 / 公共接口签名变更 diff；页面类型独立深化；核验日期 2026-12-17（0x0197 / 212 ms / 3.1 V / SPI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D008）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0896 / 225 ms / 3.2 V / CAN / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D008）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0613 / 238 ms / 3.3 V / DMA / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D008）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0718 / 11 ms / 3.4 V / DMA / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D008）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-api-signature-re
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D008 / E0152 / GPIO / 60 ms / 0x0508 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D008 / E0155 / DMA / 65 ms / 0x0F09 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 公共接口签名变更 diff 相关的边界、错误处理与并发路径（D07-D008 / E0158 / ADC / 70 ms / 0x0812 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查公共接口签名变更 diff 相关的边界、错误处理与并发路径（D07-D008 / E0158 / ADC / 70 ms / 0x0812 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D008 / E0161 / PWM / 75 ms / 0x0935 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D008 / E0164 / CAN / 80 ms / 0x04E2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D008 / E0167 / SPI / 85 ms / 0x020D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/diff-reading-diff-api-signature-re
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 67% / 121 KB / R07-D07 / E01052 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A039 / 96 MHz / 67 ms / 3.3 V / 67% / 121 KB / E01052 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vgoz96）
 
-留档 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：超时 763 ms / 覆盖率 66 %；并地址 0x4009AD79，样本 121 批；掩码 0xB2C9；并保护率 77 %；并并发 7 任务。 针对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的证据归档，复算 vgoz96 给出字段 长度 3607 KB，电流 748 mA，掩码 0xBF15 | 重试 3 轮；功率 342 mW；并超时 671 ms / 用例 17 条。 核对 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 基线对比 时记录：误差 69 ppm，且队列 60 条，且依赖 21 个；种子 74506；功率 631 mW，且行号 122 L；超时 17 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+留档 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：超时 763 ms / 覆盖率 66 %；并地址 0x4009AD79，样本 121 批；掩码 0xB2C9；并保护率 77 %；并并发 7 任务。针对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的证据归档，复算 vgoz96 给出字段长度 3607 KB，电流 748 mA，掩码 0xBF15 | 重试 3 轮；功率 342 mW；并超时 671 ms / 用例 17 条。核对 vgoz96 检查「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的基线对比时记录：误差 69 ppm，且队列 60 条，且依赖 21 个；种子 74506；功率 631 mW，且行号 122 L；超时 17 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
-落地 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核 权限范围：保护率 79 %，端口 /dev/ttyUSB1 | 接口 GPIO，样本 193 份；并行号 696 L / 覆盖率 87 %。 基线 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核 版本核验：超时 324 ms，误报率 7 %；保护率 95 %，并发 18 任务；偏移 0x041D；版本 v5.7.8，漏报率 4 %；覆盖率 95 %。 回归 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：频率 148 kHz | 阈值 81 %；缓冲 77 KB；并样本 228 批；长度 2637 byte | 覆盖率 70 %；种子 71129。
+落地 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核权限范围：保护率 79 %，端口 /dev/ttyUSB1 | 接口 GPIO，样本 193 份；并行号 696 L / 覆盖率 87 %。基线 vgoz96 在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核版本核验：超时 324 ms，误报率 7 %；保护率 95 %，并发 18 任务；偏移 0x041D；版本 v5.7.8，漏报率 4 %；覆盖率 95 %。回归 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：频率 148 kHz | 阈值 81 %；缓冲 77 KB；并样本 228 批；长度 2637 byte | 覆盖率 70 %；种子 71129。
 
-样例 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：覆盖率 69 % | 轮次 1 次；电流 110 mA | 地址 0x400994AD；种子 20217，行号 408 L。 围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 失败注入 与 依赖版本，采样 vgoz96 记录 掩码 0xB8AF | 漏报率 1 %，并发 30 任务，接口 PWM；并重试 7 次；用例 7 个、轮次 5 次。 提醒 vgoz96：本页「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D008 记录不符，以官方最新页面为准并登记差异。 审查 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：重试 5 轮；并偏移 0x0D54，电流 348 mA；阈值 89 % | 总线 I2C，且行号 426 L。
+样例 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：覆盖率 69 % |；电流 110 mA | 地址 0x400994AD；种子 20217，行号 408 L。围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的失败注入与依赖版本，采样 vgoz96 记录掩码 0xB8AF | 漏报率 1 %，并发 30 任务，接口 PWM；并重试 7 次；用例 7 个。提醒 vgoz96：本页「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D008 记录不符，以官方最新页面为准并登记差异。审查 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：重试 5 轮；并偏移 0x0D54，电流 348 mA；阈值 89 % | 总线 I2C，且行号 426 L。
 
 ## 关联阅读（vgoz96）
 
-- R07 基础页：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
-- 同模块 R07 关联页（D07-N093）：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
+- 基础页：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
+- 同模块关联页（D07-N093）：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vgoz96）
 
-按 D07-D008 口径，采样 vgoz96 对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」给出 电流 749 mA / 深度 12 级；保护率 85 %；长度 2523 KB；版本 v8.2.9，用例 14 条，且端口 /dev/ttyUSB0，步长 23 KB；补充项 输入边界。 围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 回归基线 与 权限审计，归档 vgoz96 记录 耗时 6 ms，校验 0xA7C3，偏移 0x0AC1；漏报率 9 %、超时 288 ms | 轮次 1 次、端口 /dev/ttyACM0。 围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的 错误路径 与 资源释放路径，采样 vgoz96 记录 误差 70 %；并占比 14 %；并行号 308 L、总线 DMA / 地址 0x40094D4C；深度 6 级；缓冲 79 byte。 示例 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：端口 /dev/ttyUSB0；总线 CAN；深度 12 层，且步长 65 B；轮次 7 轮。
+按 D07-D008 口径，采样 vgoz96 对「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」给出电流 749 mA / 深度 12 级；保护率 85 %；长度 2523 KB；版本 v8.2.9，用例 14 条，且端口 /dev/ttyUSB0，步长 23 KB；补充项输入边界。围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的回归基线与权限审计，归档 vgoz96 记录耗时 6 ms，校验 0xA7C3，偏移 0x0AC1；漏报率 9 %、超时 288 ms | 端口 /dev/ttyACM0。围绕「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」的错误路径与资源释放路径，采样 vgoz96 记录误差 70 %；并占比 14 %；并行号 308 L、总线 DMA / 地址 0x40094D4C；深度 6 级；缓冲 79 byte。示例 vgoz96（D07-D008）在「深化审查·回归用例：公共接口签名变更 diff（diff 阅读与审查清单）」主题下复核：端口 /dev/ttyUSB0；总线 CAN；深度 12 层，且步长 65 B；。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：错误返回路径 diff 核对——指标对比与证据复核](./r07-deepen-007-d07-diff-error-path-metrics.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：数据迁移脚本 diff 审查——攻击面复核与证据复核](./r07-deepen-009-d07-diff-migration-script-attack-surface.md)

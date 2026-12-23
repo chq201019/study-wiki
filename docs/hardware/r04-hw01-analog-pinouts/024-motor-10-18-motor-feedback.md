@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器：面向 HW-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-HW-01-072）。
-round: R04
+description: Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器：面向 HW-01 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
 - Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
@@ -10,8 +9,6 @@ sources:
 - Nordic Semiconductor nRF52840 Product Specification v1.11（SAADC/PWM/PPI/TIMER/POWER/CLOCK）与 nRF Connect SDK v3.0.x / nrfx 文档
 - TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
 tags:
-- round/r04
-- r04
 - hardware
 - hw-01
 - 模拟电源电机电池
@@ -31,19 +28,19 @@ verified_at: '2026-12-16'
 
 # Raspberry Pi 5 40-pin 模拟扩展：电机反馈与换相/编码器（进阶）
 
-> 先看结论：Raspberry Pi 5 40-pin 模拟扩展 在 进阶 场景下做 电机反馈与换相/编码器，关键不是单次读数，而是 PWM_DUTY、GPIO23/MOTOR_IN1 与 I2C 中断 三者同时可复现（R04-HW-01-072）。
+> 先看结论：Raspberry Pi 5 40-pin 模拟扩展在进阶场景下做电机反馈与换相/编码器，关键不是单次读数，而是 PWM_DUTY、GPIO23/MOTOR_IN1 与 I2C 中断三者同时可复现。
 
 ## 知识点 1：Raspberry Pi 5 40-pin 模拟扩展 · 电机反馈与换相/编码器：进阶结论与边界
 
-围绕 Raspberry Pi 5 40-pin 模拟扩展 的 电机反馈与换相/编码器，R04-HW-01-072 把验收条件固定为：板载无 ADC，需外接 MCP3008 或 ADS1115；所有数值都绑定 Linux 开发板（树莓派/RK3568/全志） 与 2026-12-16 资料版本。如果只保留一条关于 Raspberry Pi 5 40-pin 模拟扩展 的结论，R04-HW-01-072 认为是先把 GPIO23/MOTOR_IN1 的物理条件量清楚，再读回 PWM_DUTY，不要直接在软件里反复改参数。
+围绕 Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器，把验收条件固定为：板载无 ADC，需外接 MCP3008 或 ADS1115；所有数值都绑定 Linux 开发板（树莓派/RK3568/全志） 与 2026-12-16 资料版本。如果只保留一条关于 Raspberry Pi 5 40-pin 模拟扩展的结论，认为是先把 GPIO23/MOTOR_IN1 的物理条件量清楚，再读回 PWM_DUTY，不要直接在软件里反复改参数。
 
-记录号 R04-HW-01-072 中，本页对象「Raspberry Pi 5 40-pin 模拟扩展」在 HW-01 的关键约束为：板载无 ADC，需外接 MCP3008 或 ADS1115；GPIO12/13/18/19 为硬件 PWM，GPIO18 支持 PCM/PWM，I2C1 在 GPIO2/3。R04-HW-01-072 将主题 电机与执行器 与 进阶 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「Raspberry Pi 5 40-pin 模拟扩展」在 HW-01 的关键约束为：板载无 ADC，需外接 MCP3008 或 ADS1115；GPIO12/13/18/19 为硬件 PWM，GPIO18 支持 PCM/PWM，I2C1 在 GPIO2/3。将主题电机与执行器与进阶模式绑定，所有结论都带适用条件。
 
 - 适用对象：Raspberry Pi 5 40-pin 模拟扩展（HW-01 / 电机与执行器）。
 - 目标模式：进阶；主参考：Linux 开发板（树莓派/RK3568/全志）。
-- 核心判据：GPIO23/MOTOR_IN1 波形、PWM_DUTY 读回与 88.3% 效率/误差目标同时成立（R04-HW-01-072）。
+- 核心判据：GPIO23/MOTOR_IN1 波形、PWM_DUTY 读回与 88.3% 效率/误差目标同时成立。
 
-下表把 R04-HW-01-072 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,24 +50,24 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | GPIO23/MOTOR_IN1；中断/事件 I2C 中断 |
 | F5 异常与边界 | pinctrl 复用冲突；-EIO IIO 读取失败 |
 | F6 公式/判据 | 四倍频计数/圈=400；1 ms 采到 N 脉冲时 rpm=N×60/(400×0.001)；死区 1000 ns 对应周期占比 2.5% |
-| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 R04-HW-01-072 |
+| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + iio-tools/libiio + sysfs + 示波器；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：电机反馈与换相/编码器背后的电路、公式与PWM_DUTY
 
-R04-HW-01-072 给出的 Raspberry Pi 5 40-pin 模拟扩展 关键参数是：3.3 V 参考、12 位分辨率、LSB 约 0.806 mV，采样/控制节奏按 20 kSPS 与 25 kHz 核算。对于 Raspberry Pi 5 40-pin 模拟扩展，R04-HW-01-072 提醒模式与量程是两件事：pwm_config 的配置参数需与 GPIO23/MOTOR_IN1 的硬件分压/增益匹配，否则满量程会被误判。
+ 给出的 Raspberry Pi 5 40-pin 模拟扩展关键参数是：3.3 V 参考、12 位分辨率、LSB 约 0.806 mV，采样/控制节奏按 20 kSPS 与 25 kHz 核算。对于 Raspberry Pi 5 40-pin 模拟扩展，提醒模式与量程是两件事：pwm_config 的配置参数需与 GPIO23/MOTOR_IN1 的硬件分压/增益匹配，否则满量程会被误判。
 
-平台事实（R04-HW-01-072）：Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period。本页对象 Raspberry Pi 5 40-pin 模拟扩展（R04-HW-01-072）的 电机反馈与换相/编码器 因此必须同时核对 GPIO23/MOTOR_IN1、PWM_DUTY 与 /sys/class/pwm/pwmchip0/export 的实测/读回条件。
+平台事实：Linux PWM sysfs 需要先 export，写入 period(ns) 与 duty_cycle(ns) 后置 enable=1；duty_cycle 不得大于 period。本页对象 Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器因此必须同时核对 GPIO23/MOTOR_IN1、PWM_DUTY 与 /sys/class/pwm/pwmchip0/export 的实测/读回条件。
 
-公式与口径（R04-HW-01-072）：电机与执行器 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电机与执行器的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 3：测量记录：电机反馈与换相/编码器在Raspberry Pi 5 40-pin 模拟扩展上的表现
 
-为了让第二个人复现 R04-HW-01-072，每次调整只改一个变量，并保存调整前后 GPIO23/MOTOR_IN1 波形、PWM_DUTY 读回与串口日志。在 R04-HW-01-072 的 进阶 实测卡里，Raspberry Pi 5 40-pin 模拟扩展 的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。
+为了让第二个人复现，每次调整只改一个变量，并保存调整前后 GPIO23/MOTOR_IN1 波形、PWM_DUTY 读回与串口日志。在的进阶实测卡里，Raspberry Pi 5 40-pin 模拟扩展的期望值来自手册或公式，台架复核值与误差分开列出，禁止把计算值写成实测值。
 
-R04-HW-01-072 的测量/复核表（电机与执行器，环境 25±2°C）：
+ 的测量/复核表（电机与执行器，环境 25±2°C）：
 
-| 测量项（R04-HW-01-072） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 转速/编码器 | 600 rpm / 100 CPR | 四倍频 400 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
 | PWM/死区 | 25 kHz / 1000 ns | T=40.0 µs | 上下桥无直通 | 双通道栅极波形 |
@@ -78,53 +75,53 @@ R04-HW-01-072 的测量/复核表（电机与执行器，环境 25±2°C）：
 | 启动/负载 | 母线 12 V | 限流斜坡 ≤600 rpm | 无失步/堵转 | 突加负载观察恢复 |
 | 温升/保护 | 目标 46°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
 
-数值口径说明（R04-HW-01-072）：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在 R04-HW-01-072 中实际测试需在 12 V 输入、5 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 复核；若 R04-HW-01-072 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 HW-01 对象说明与公式计算，在中实际测试需在 12 V 输入、5 A 负载、25±2°C 环境下用 Linux 6.x + iio-tools/libiio + sysfs + 示波器复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 4：交付前检查：Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器
 
-把 Raspberry Pi 5 40-pin 模拟扩展 交接给团队时，R04-HW-01-072 附上接线图、物料清单、固件版本、Linux 6.x + iio-tools/libiio + sysfs + 示波器 版本与 2026-12-16 核验日期。面向后续维护，R04-HW-01-072 在文档中写明 PWM_DUTY 的敏感位、GPIO23/MOTOR_IN1 的复用冲突与 pinctrl 复用冲突 的恢复步骤，避免误改。
+把 Raspberry Pi 5 40-pin 模拟扩展交接给团队时，附上接线图、物料清单、固件版本、Linux 6.x + iio-tools/libiio + sysfs + 示波器版本与 2026-12-16 核验日期。面向后续维护，在文档中写明 PWM_DUTY 的敏感位、GPIO23/MOTOR_IN1 的复用冲突与 pinctrl 复用冲突的恢复步骤，避免误改。
 
-R04-HW-01-072 交付前逐项勾选：
-- [ ] 确认 Raspberry Pi 5 40-pin 模拟扩展 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号 R04-HW-01-072 已归档。
-- [ ] 核对 R04-HW-01-072 的 GPIO23/MOTOR_IN1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 Raspberry Pi 5 40-pin 模拟扩展型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + iio-tools/libiio + sysfs + 示波器）与记录号已归档。
+- [ ] 核对的 GPIO23/MOTOR_IN1 复用、外围分压/上拉、参考 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 PWM_DUTY 与 /sys/class/pwm/pwmchip0/export，确认 pwm_config 调用成功且无 pinctrl 复用冲突。
-- [ ] 用示波器/万用表实测 R04-HW-01-072 的 25 kHz、60%、1000 ns 死区与 80 mVpp 纹波条件。
-- [ ] 完成 进阶 边界测试：12 V 拉偏、5 A 负载、100°C 过温与 -EIO IIO 读取失败 注入。
-- [ ] 保存 R04-HW-01-072 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 25 kHz、60%、1000 ns 死区与 80 mVpp 纹波条件。
+- [ ] 完成进阶边界测试：12 V 拉偏、5 A 负载、100°C 过温与 -EIO IIO 读取失败注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-HW-01-072）：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 Raspberry Pi 5 40-pin 模拟扩展 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记；本页全部寄存器、引脚、电气参数与数值均为面向 Raspberry Pi 5 40-pin 模拟扩展的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 5：排错路径：电机反馈与换相/编码器与/sys/class/pwm/pwmchip0/export
 
-排查 Raspberry Pi 5 40-pin 模拟扩展 的 电机反馈与换相/编码器 时，R04-HW-01-072 首先核对 pinctrl 复用冲突 与 -EIO IIO 读取失败 的出现条件，而不是直接更换芯片或模块。对 Raspberry Pi 5 40-pin 模拟扩展 做边界注入，R04-HW-01-072 覆盖断线、短路、过压、欠压、过温与 I2C 中断 抢占，记录检测时间与恢复动作。
+排查 Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器时，首先核对 pinctrl 复用冲突与 -EIO IIO 读取失败的出现条件，而不是直接更换芯片或模块。对 Raspberry Pi 5 40-pin 模拟扩展做边界注入，覆盖断线、短路、过压、欠压、过温与 I2C 中断抢占，记录检测时间与恢复动作。
 
-R04-HW-01-072 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-HW-01-072） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | GPIO23/MOTOR_IN1 复用、时钟门控、PWM_DUTY 未使能 | 读回 PWM_DUTY 与 /sys/class/pwm/pwmchip0/export，量供电 12 V | 按初始化顺序修复并回归 |
-| pinctrl 复用冲突 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断 计数与 GPIO23/MOTOR_IN1 波形 | 清标志、降额或重配 |
+| pinctrl 复用冲突 | 标志未清/模式不匹配/外围过载 | 查 I2C 中断计数与 GPIO23/MOTOR_IN1 波形 | 清标志、降额或重配 |
 | -EIO IIO 读取失败 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 46°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-HW-01-072）：至少覆盖 12 V ±10%、1.8 V 负载 5 A、环境 25°C 至 100°C、pinctrl 复用冲突 与 -EIO IIO 读取失败 两类异常；每次只改一个变量，并把修复前后 GPIO23/MOTOR_IN1 波形与 PWM_DUTY 读回写入复盘表。
+边界条件：至少覆盖 12 V ±10%、1.8 V 负载 5 A、环境 25°C 至 100°C、pinctrl 复用冲突与 -EIO IIO 读取失败两类异常；每次只改一个变量，并把修复前后 GPIO23/MOTOR_IN1 波形与 PWM_DUTY 读回写入复盘表。
 
 ## 知识点 6：可复现步骤：Raspberry Pi 5 40-pin 模拟扩展的电机反馈与换相/编码器
 
-下面代码块给出 Raspberry Pi 5 40-pin 模拟扩展 在 Linux 开发板（树莓派/RK3568/全志） 上的最小实现骨架，R04-HW-01-072 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。R04-HW-01-072 提供的命令只用于教学台架，运行前核对 Linux 6.x + iio-tools/libiio + sysfs + 示波器 版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
+下面代码块给出 Raspberry Pi 5 40-pin 模拟扩展在 Linux 开发板（树莓派/RK3568/全志） 上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。提供的命令只用于教学台架，运行前核对 Linux 6.x + iio-tools/libiio + sysfs + 示波器版本、目标芯片型号与接线图，避免把示例地址写成实际唯一地址。
 
-可复现步骤（R04-HW-01-072）：
-1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录 R04-HW-01-072 的 HW-01 基线。
+可复现步骤：
+1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + iio-tools/libiio + sysfs + 示波器）版本与目标型号，记录的 HW-01 基线。
 2. 核对 GPIO23/MOTOR_IN1 的复用、外围分压/上拉与共地，先测 12 V 输入与 3.3 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_DUTY、/sys/class/pwm/pwmchip0/export，调用 pwm_config 并立即读回。
-4. 以 25 kHz / 20 kSPS 条件触发测试，保存 GPIO23/MOTOR_IN1 波形与 pwm_request 输出，按 R04-HW-01-072 记录偏差。
-5. 注入 pinctrl 复用冲突 对应异常，确认 I2C 中断 计数、保护动作与恢复时间符合本页故障树（R04-HW-01-072）。
+4. 以 25 kHz / 20 kSPS 条件触发测试，保存 GPIO23/MOTOR_IN1 波形与 pwm_request 输出，按记录偏差。
+5. 注入 pinctrl 复用冲突对应异常，确认 I2C 中断计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-HW-01-072，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
-# R04-HW-01-072 | Raspberry Pi 5 40-pin 模拟扩展 | GPIO18 PWM 25 kHz 60% | 600 rpm
+#  | Raspberry Pi 5 40-pin 模拟扩展 | GPIO18 PWM 25 kHz 60% | 600 rpm
 P=/sys/class/pwm/pwmchip0
 echo 0 > $P/export 2>/dev/null || true
 echo 40000 > $P/pwm0/period
@@ -134,37 +131,41 @@ echo 1 > $P/pwm0/enable
 # pinctrl 复用冲突 检查 PWM_DUTY//sys/class/pwm/pwmchip0/export 与死区 1000 ns
 ```
 
-配套台架检查命令（R04-HW-01-072，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-HW-01-072 台架检查：Raspberry Pi 5 40-pin 模拟扩展 / 电机反馈与换相/编码器
+#  台架检查：Raspberry Pi 5 40-pin 模拟扩展 / 电机反馈与换相/编码器
 # 期望：GPIO23/MOTOR_IN1 满足 3.3 V 参考、25 kHz / 20 kSPS 条件，PWM_DUTY 读回与写入一致
 # 若失败：先查 /sys/class/pwm/pwmchip0/export 状态位、pinctrl 复用冲突 与 -EIO IIO 读取失败，再记录输入 12 V / 负载 5 A
-echo "case=R04-HW-01-072 batch=HW-01 topic=motor pin=GPIO23/MOTOR_IN1 tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
+echo "case= batch=HW-01 topic=motor pin=GPIO23/MOTOR_IN1 tool=Linux 6.x + iio-tools/libiio + sysfs + 示波器"
 ```
 
 
-案例记录 R04-HW-01-072：在某次 进阶 验证中，Raspberry Pi 5 40-pin 模拟扩展 出现“pinctrl 复用冲突”。在 R04-HW-01-072 现场，工程师先测量 12 V 供电与 GPIO23/MOTOR_IN1 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器 观察 I2C 中断 是否有边沿/错误帧，随后读回 PWM_DUTY 发现目标位未按预期生效。该 R04-HW-01-072 案例的根因是初始化顺序与 pwm_config 的调用时机冲突；修正后恢复到 25 kHz/60% 设定，误差降至容差内，温升 46°C。
+案例记录：在某次进阶验证中，Raspberry Pi 5 40-pin 模拟扩展出现“pinctrl 复用冲突”。在现场，工程师先测量 12 V 供电与 GPIO23/MOTOR_IN1 对地阻抗，再用 Linux 6.x + iio-tools/libiio + sysfs + 示波器观察 I2C 中断是否有边沿/错误帧，随后读回 PWM_DUTY 发现目标位未按预期生效。该案例的根因是初始化顺序与 pwm_config 的调用时机冲突；修正后恢复到 25 kHz/60% 设定，误差降至容差内，温升 46°C。
 
 ## 知识点 7：Raspberry Pi 5 40-pin 模拟扩展在速率、功耗与成本间的权衡
 
-与纯软件滤波相比，R04-HW-01-072 指出 Raspberry Pi 5 40-pin 模拟扩展 的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 50.0 µs 采样窗口与 DMA 带宽。若把 Raspberry Pi 5 40-pin 模拟扩展 迁移到其他平台，R04-HW-01-072 要求复用同一组 3.3 V/25 kHz 用例，比较 GPIO23/MOTOR_IN1 时序与 pinctrl 复用冲突 处理差异。
+与纯软件滤波相比，指出 Raspberry Pi 5 40-pin 模拟扩展的硬件过采样/定时器触发能降低 CPU 占用，但需要匹配 50.0 µs 采样窗口与 DMA 带宽。若把 Raspberry Pi 5 40-pin 模拟扩展迁移到其他平台，要求复用同一组 3.3 V/25 kHz 用例，比较 GPIO23/MOTOR_IN1 时序与 pinctrl 复用冲突处理差异。
 
-R04-HW-01-072 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-HW-01-072） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_config + GPIO23/MOTOR_IN1 | Linux 6.x + iio-tools/libiio + sysfs + 示波器 验证 |
+| 本页方案 | Linux 开发板（树莓派/RK3568/全志） + pwm_config + GPIO23/MOTOR_IN1 | Linux 6.x + iio-tools/libiio + sysfs + 示波器验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
-| 移植注意 | PWM_DUTY、I2C 中断 与 pwm_request 语义不同 | 用板级抽象层隔离并回归同一组用例 |
+| 移植注意 | PWM_DUTY、I2C 中断与 pwm_request 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-HW-01-072）：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO23/MOTOR_IN1 后，R04-HW-01-072 要求用同一组 3.3 V / 25 kHz / 20 kSPS 用例重跑，确认 pwm_config 行为与 pinctrl 复用冲突 处理不变。
+版本与兼容提醒：本页所引 Linux Kernel Documentation；器件官方数据手册、参考手册与应用笔记以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 GPIO23/MOTOR_IN1 后，要求用同一组 3.3 V / 25 kHz / 20 kSPS 用例重跑，确认 pwm_config 行为与 pinctrl 复用冲突处理不变。
 
-## 交叉链接（R04-HW-01-072）
+## 交叉链接
 
-以下链接用于把 R04-HW-01-072 中的 Raspberry Pi 5 40-pin 模拟扩展 与 电机反馈与换相/编码器 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的 Raspberry Pi 5 40-pin 模拟扩展与电机反馈与换相/编码器放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [PID 整定 Web 界面：低电/过流/过温保护状态机（排错）](/docs/software/r04-sw09-host-gui-pipeline/070-motor-03-12-protection-fsm)（软件编程 · SW-09）
 - [纹波与 ADC 噪声排查：常见卡点与突破（低功耗）](/docs/course/r04-cr09-project-troubleshoot-route/079-power-04-14-stuck-points)（课程路线 · CR-09）
 - [STM32F4 三 ADC 与双 DAC：中断/错误标志（标定）](/docs/chips/r04-ch01-stm32-analog/062-pwm-02-06-irq-error-flags)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[Arduino Uno R3 模拟/PWM 排针：H 桥/MOSFET 与死区（标定）](./023-motor-05-16-hbridge-deadtime.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 SuperMini ADC 与 PWM：电池充放电与保护阈值（对照）](./025-battery-08-14-battery-threshold.md)

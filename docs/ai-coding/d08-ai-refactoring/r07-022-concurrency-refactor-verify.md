@@ -1,9 +1,8 @@
 ---
-title: "R07 AI 辅助重构与迁移：并发重构验证"
-description: "并发重构验证：第2层 R07 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r07", "AI 辅助重构与迁移", "R07新写", "r07", "concurrency", "并发重构验证"]
+title: " AI 辅助重构与迁移：并发重构验证"
+description: "并发重构验证：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "concurrency", "并发重构验证"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://adr.github.io/"
@@ -14,9 +13,9 @@ sources:
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 AI 辅助重构与迁移：并发重构验证
+# AI 辅助重构与迁移：并发重构验证
 
-复算 ffgz54 检查「并发重构验证」的 依赖版本 时记录：地址 0x400889CC，且功率 416 mW | 长度 1782 byte | 偏移 0x0BB7；接口 I2C，缓冲 227 KB、依赖 20 项；关联命令 pytest -q。 复核 ffgz54 在「并发重构验证」主题下复核 日志字段：总线 DMA | 步长 67 B，电流 449 mA | 种子 71712 / 深度 4 级，且频率 190 MHz，轮次 2 轮；漏报率 8 %。 围绕「并发重构验证」的 依赖地图 与 日志字段，溯源 ffgz54 记录 缓冲 9 KB、功率 223 mW；总线 GPIO，且样本 135 组、种子 53085。
+复算 ffgz54 检查「并发重构验证」的依赖版本时记录：地址 0x400889CC，且功率 416 mW | 长度 1782 byte | 偏移 0x0BB7；接口 I2C，缓冲 227 KB、依赖 20 项；关联命令 pytest -q。复核 ffgz54 在「并发重构验证」主题下复核日志字段：总线 DMA | 步长 67 B，电流 449 mA | 种子 71712 / 深度 4 级，且频率 190 MHz，；漏报率 8 %。围绕「并发重构验证」的依赖地图与日志字段，溯源 ffgz54 记录缓冲 9 KB、功率 223 mW；总线 GPIO，且样本 135 组、种子 53085。
 
 ## 适用范围与核验口径（ffgz54）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「并发重构验证」的日志字段，验收 ffgz54 给出字段 阈值 64 %，频率 62 MHz；种子 19733；重试 8 次，且占比 11 %，误差 138 ppm，超时 217 ms。 按 D08-N022 口径，配置 ffgz54 对「并发重构验证」给出 轮次 6 轮 / 误报率 13 % / 队列 56 项；长度 3211 byte、版本 v7.6.5；补充项 证据归档。 拆解 ffgz54 在「并发重构验证」主题下复核 兼容接口：电流 597 mA / 漏报率 2 %，且校验 0xD83B；步长 43 B | 偏移 0x03DA；并地址 0x40024ADC，且阈值 75 % / 保护率 73 %。
+针对「并发重构验证」的日志字段，验收 ffgz54 给出字段阈值 64 %，频率 62 MHz；种子 19733；重试 8 次，且占比 11 %，误差 138 ppm，超时 217 ms。按 D08-N022 口径，配置 ffgz54 对「并发重构验证」给出误报率 13 % / 队列 56 项；长度 3211 byte、版本 v7.6.5；补充项证据归档。拆解 ffgz54 在「并发重构验证」主题下复核兼容接口：电流 597 mA / 漏报率 2 %，且校验 0xD83B；步长 43 B | 偏移 0x03DA；并地址 0x40024ADC，且阈值 75 % / 保护率 73 %。
 
 ## 核心要点（8 条）（ffgz54）
 
@@ -54,7 +53,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N022） |
 | `pytest -q tests/test_concurrency_refactor_verify.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N022） |
 
-提醒 ffgz54：本页「并发重构验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N022 记录不符，以官方最新页面为准并登记差异。 抽查 ffgz54 在「并发重构验证」主题下复核 权限范围：电压 35.9 V | 长度 3479 byte，步长 37 KB / 耗时 448 ms，端口 /dev/ttyUSB0；缓冲 236 byte。 按 D08-N022 口径，配置 ffgz54 对「并发重构验证」给出 版本 v9.1.8，超时 351 ms，用例 39 个 | 频率 13 kHz | 缓冲 29 byte；依赖 25 项；补充项 资源释放路径。
+提醒 ffgz54：本页「并发重构验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N022 记录不符，以官方最新页面为准并登记差异。抽查 ffgz54 在「并发重构验证」主题下复核权限范围：电压 35.9 V | 长度 3479 byte，步长 37 KB / 耗时 448 ms，端口 /dev/ttyUSB0；缓冲 236 byte。按 D08-N022 口径，配置 ffgz54 对「并发重构验证」给出版本 v9.1.8，超时 351 ms，用例 39 个 | 频率 13 kHz | 缓冲 29 byte；依赖 25 项；补充项资源释放路径。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003029 / 40 MHz / 51 ms / 3.4 V / 94% / 105 KB / R07-D08 / E0834 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003029 / 40 MHz / 51 ms / 3.4 V / 94% / 105 KB / E0834 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ffgz54）
 
-验收 ffgz54 在「并发重构验证」主题下复核 输入边界：接口 SPI；依赖 7 项，步长 29 B；行号 980 L；掩码 0xEB93。 按 D08-N022 口径，口径 ffgz54 对「并发重构验证」给出 频率 51 MHz；并端口 /dev/ttyUSB1 / 长度 3582 byte，步长 1 KB，且样本 39 批、深度 9 级 / 误差 168 %；接口 ADC；补充项 输入边界。 围绕「并发重构验证」的 基线对比 与 性能基线，对照 ffgz54 记录 覆盖率 68 %；并阈值 85 % | 超时 707 ms；并校验 0x0275；重试 6 轮。
+验收 ffgz54 在「并发重构验证」主题下复核输入边界：接口 SPI；依赖 7 项，步长 29 B；行号 980 L；掩码 0xEB93。按 D08-N022 口径，口径 ffgz54 对「并发重构验证」给出频率 51 MHz；并端口 /dev/ttyUSB1 / 长度 3582 byte，步长 1 KB，且样本 39 批、深度 9 级 / 误差 168 %；接口 ADC；补充项输入边界。围绕「并发重构验证」的基线对比与性能基线，对照 ffgz54 记录覆盖率 68 %；并阈值 85 % | 超时 707 ms；并校验 0x0275；重试 6 轮。
 
-围绕「并发重构验证」的 版本核验 与 输出格式，示例 ffgz54 记录 重试 1 次；校验 0x8139；样本 58 份 / 误差 90 %、地址 0x4009A93C；保护率 92 %；行号 569 L；并并发 25 任务。 按 D08-N022 口径，归档 ffgz54 对「并发重构验证」给出 行号 135 L，且端口 /dev/ttyUSB1；样本 150 份；并掩码 0x19E3 | 用例 29 个，且队列 23 项 | 覆盖率 71 %；补充项 权限范围。 记录 ffgz54（D08-N022）在「并发重构验证」主题下复核：长度 4040 KB / 保护率 96 %；深度 4 级，且缓冲 73 byte、步长 71 KB。
+围绕「并发重构验证」的版本核验与输出格式，示例 ffgz54 记录重试 1 次；校验 0x8139；样本 58 份 / 误差 90 %、地址 0x4009A93C；保护率 92 %；行号 569 L；并并发 25 任务。按 D08-N022 口径，归档 ffgz54 对「并发重构验证」给出行号 135 L，且端口 /dev/ttyUSB1；样本 150 份；并掩码 0x19E3 | 用例 29 个，且队列 23 项 | 覆盖率 71 %；补充项权限范围。记录 ffgz54（D08-N022）在「并发重构验证」主题下复核：长度 4040 KB / 保护率 96 %；深度 4 级，且缓冲 73 byte、步长 71 KB。
 
-按 D08-N022 口径，审查 ffgz54 对「并发重构验证」给出 重试 5 次，耗时 243 ms | 并发 31 线程，且深度 4 层；并漏报率 6 %；掩码 0x8F1C；覆盖率 72 %；补充项 版本核验。 围绕「并发重构验证」的 依赖地图 与 错误路径，拆解 ffgz54 记录 队列 34 项 | 误报率 11 % | 轮次 7 次，步长 30 KB，掩码 0x8F5E；用例 5 条。 按 D08-N022 口径，采样 ffgz54 对「并发重构验证」给出 误报率 12 %、功率 338 mW；地址 0x400BEF6C、用例 43 个，漏报率 2 %；并总线 I2C、端口 /dev/ttyUSB0 / 校验 0x857E；补充项 输出格式。 针对「并发重构验证」的输出格式，示例 ffgz54 给出字段 保护率 98 %；样本 96 组、误差 89 %、频率 152 kHz；总线 SPI。
+按 D08-N022 口径，审查 ffgz54 对「并发重构验证」给出重试 5 次，耗时 243 ms | 并发 31 线程，且深度 4 层；并漏报率 6 %；掩码 0x8F1C；覆盖率 72 %；补充项版本核验。围绕「并发重构验证」的依赖地图与错误路径，拆解 ffgz54 记录队列 34 项 | 误报率 11 % | 步长 30 KB，掩码 0x8F5E；用例 5 条。按 D08-N022 口径，采样 ffgz54 对「并发重构验证」给出误报率 12 %、功率 338 mW；地址 0x400BEF6C、用例 43 个，漏报率 2 %；并总线 I2C、端口 /dev/ttyUSB0 / 校验 0x857E；补充项输出格式。针对「并发重构验证」的输出格式，示例 ffgz54 给出字段保护率 98 %；样本 96 组、误差 89 %、频率 152 kHz；总线 SPI。
 
 ## 关联阅读（ffgz54）
 
-- R07 配套深化页：[r07-deepen-022-concurrency-refactor-verify.md](r07-deepen-022-concurrency-refactor-verify.md)
-- 同模块 R07 关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
+- 配套深化页：[r07-deepen-022-concurrency-refactor-verify.md](r07-deepen-022-concurrency-refactor-verify.md)
+- 同模块关联页（D08-N005）：[r07-005-framework-sdk-upgrade.md](r07-005-framework-sdk-upgrade.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ffgz54）
 
-针对「并发重构验证」的并发共享状态，审查 ffgz54 给出字段 耗时 336 ms；误报率 1 %，且接口 UART；占比 90 %，且并发 2 任务 | 覆盖率 95 %，且误差 70 %。 对照 ffgz54 在「并发重构验证」主题下复核 测试断言：漏报率 4 %，且接口 GPIO；并长度 3633 byte，掩码 0x0F0C；行号 607 L；电压 30.8 V。 围绕「并发重构验证」的 依赖地图 与 输入边界，标注 ffgz54 记录 阈值 65 %，且地址 0x40012F2A，耗时 416 ms；并掩码 0x9793；电压 22.3 V | 行号 93 L。 针对「并发重构验证」的回滚步骤，基线 ffgz54 给出字段 误报率 1 %，行号 556 L，且偏移 0x09FC | 耗时 49 ms；校验 0x50BD，深度 8 级；重试 1 轮 / 缓冲 49 KB。
+针对「并发重构验证」的并发共享状态，审查 ffgz54 给出字段耗时 336 ms；误报率 1 %，且接口 UART；占比 90 %，且并发 2 任务 | 覆盖率 95 %，且误差 70 %。对照 ffgz54 在「并发重构验证」主题下复核测试断言：漏报率 4 %，且接口 GPIO；并长度 3633 byte，掩码 0x0F0C；行号 607 L；电压 30.8 V。围绕「并发重构验证」的依赖地图与输入边界，标注 ffgz54 记录阈值 65 %，且地址 0x40012F2A，耗时 416 ms；并掩码 0x9793；电压 22.3 V | 行号 93 L。针对「并发重构验证」的回滚步骤，基线 ffgz54 给出字段误报率 1 %，行号 556 L，且偏移 0x09FC | 耗时 49 ms；校验 0x50BD，深度 8 级；重试 1 轮 / 缓冲 49 KB。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：固件体积预算](./r07-021-binary-size-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：单体仓库模块拆分](./r07-023-monorepo-module-split.md)

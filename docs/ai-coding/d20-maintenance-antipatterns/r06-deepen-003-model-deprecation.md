@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：模型下线与迁移——R06 失败案例、复现验证与清单"
-description: "模型下线与迁移：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "model", "deepen"]
+title: "深化：维护与误区：模型下线与迁移—— 失败案例、复现验证与清单"
+description: "模型下线与迁移：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "model"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-003-model-deprecation.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "OpenRouter 文档 · https://openrouter.ai/docs · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：模型下线与迁移——R06 失败案例、复现验证与清单
+# 维护与误区：模型下线与迁移—— 失败案例、复现验证与清单
 
-验收 goya24：重试 8 次；总线 SPI；阈值 59 %；温度 83 °C；电压 2.2 V。 对照 goya24：电流 888 mA；时钟 208 MHz；频率 209 kHz；校验 0x3E4D；主题 模型下线与迁移。 记录 goya24：偏移 0x55B5，电流 159 mA，步长 18 KB，超时 174 ms。
+验收 goya24：重试 8 次；总线 SPI；阈值 59 %；温度 83 °C；电压 2.2 V。对照 goya24：电流 888 mA；时钟 208 MHz；频率 209 kHz；校验 0x3E4D；主题模型下线与迁移。记录 goya24：偏移 0x55B5，电流 159 mA，步长 18 KB，超时 174 ms。
 
 ## 适用范围与核验口径（jozqdz）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 goya24：重试 6 次，温度 77 °C，超时 505 ms，总线 SPI，步长 53 B，电流 373 mA。 口径 goya24：重试 8 轮、超时 376 ms、阈值 76 %、步长 23 B、功率 851 mW、时钟 105 MHz。 对照 goya24：频率 27 kHz、温度 26 °C、功率 105 mW、掩码 0xF9DF。
+验收 goya24：重试 6 次，温度 77 °C，超时 505 ms，总线 SPI，步长 53 B，电流 373 mA。口径 goya24：重试 8 轮、超时 376 ms、阈值 76 %、步长 23 B、功率 851 mW、时钟 105 MHz。对照 goya24：频率 27 kHz、温度 26 °C、功率 105 mW、掩码 0xF9DF。
 
 ## 核心要点（8 条）（jozqdz）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-003） |
 | `python3 scripts/linkcheck.py --page model-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-003） |
 
-跟踪 goya24：样本 25 组、重试 2 次、电流 391 mA、步长 57 KB。 核对 goya24：重试 7 轮；样本 83 份；功率 527 mW；掩码 0xF9DF。 基线 goya24：阈值 75 %、温度 89 °C、频率 205 kHz、接口 I2C。
+跟踪 goya24：样本 25 组、重试 2 次、电流 391 mA、步长 57 KB。核对 goya24：重试 7 轮；样本 83 份；功率 527 mW；掩码 0xF9DF。基线 goya24：阈值 75 %、温度 89 °C、频率 205 kHz、接口 I2C。
 
 ```python
 # 主题：模型下线与迁移（D20-deepen-003）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 93% / 199 KB / R06-D20 / E0273 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001087 / 24 MHz / 145 ms / 3.2 V / 93% / 199 KB / E0273 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jozqdz）
 
-验收 goya24：校验 0xF58E；电压 2.1 V；超时 155 ms；偏移 0x814E；时钟 109 MHz；样本 111 条。 核对 goya24：重试 2 轮，频率 717 kHz，样本 99 组，功率 353 mW，校验 0xE0E6。 样例 goya24：超时 44 ms；步长 43 KB；频率 482 kHz；时钟 120 MHz；总线 PWM；命令 curl -sI https://docs.example/page。
+验收 goya24：校验 0xF58E；电压 2.1 V；超时 155 ms；偏移 0x814E；时钟 109 MHz；样本 111 条。核对 goya24：重试 2 轮，频率 717 kHz，样本 99 组，功率 353 mW，校验 0xE0E6。样例 goya24：超时 44 ms；步长 43 KB；频率 482 kHz；时钟 120 MHz；总线 PWM；命令 curl -sI https://docs.example/page。
 
-核对 goya24：超时 122 ms；电压 3.0 V；温度 66 °C；偏移 0x814E。 对照 goya24：接口 I2C；阈值 76 %；总线 I2C；偏移 0x814E；校验 0xE0E6；样本 14 条。 记录 goya24：频率 784 kHz；样本 103 份；电流 103 mA；校验 0x3E4D；温度 77 °C。
+核对 goya24：超时 122 ms；电压 3.0 V；温度 66 °C；偏移 0x814E。对照 goya24：接口 I2C；阈值 76 %；总线 I2C；偏移 0x814E；校验 0xE0E6；样本 14 条。记录 goya24：频率 784 kHz；样本 103 份；电流 103 mA；校验 0x3E4D；温度 77 °C。
 
-复核 goya24：超时 131 ms；频率 623 kHz；接口 ADC；重试 7 轮。 示例 goya24：掩码 0xC0DE；温度 29 °C；样本 61 份；步长 12 B。 对照 goya24：频率 49 kHz、校验 0xE4A5、电压 2.2 V、时钟 210 MHz、阈值 79 %。 示例 goya24：超时 82 ms，温度 58 °C，偏移 0x1F43，阈值 73 %。 记录 goya24：偏移 0x55B5，超时 416 ms，温度 89 °C，步长 48 B，电压 2.7 V。
+复核 goya24：超时 131 ms；频率 623 kHz；接口 ADC；重试 7 轮。示例 goya24：掩码 0xC0DE；温度 29 °C；样本 61 份；步长 12 B。对照 goya24：频率 49 kHz、校验 0xE4A5、电压 2.2 V、时钟 210 MHz、阈值 79 %。示例 goya24：超时 82 ms，温度 58 °C，偏移 0x1F43，阈值 73 %。记录 goya24：偏移 0x55B5，超时 416 ms，温度 89 °C，步长 48 B，电压 2.7 V。
 
 ## 关联阅读（jozqdz）
 
-- R06 基础页：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
-- 同模块 R06 关联页（D20-new-002）：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
+- 基础页：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
+- 同模块关联页（D20-new-002）：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jozqdz）
 
-核对 goya24：校验 0xF58E、时钟 161 MHz、掩码 0xCA27、电压 2.6 V。 配置 goya24：样本 43 组，时钟 240 MHz，掩码 0xCA27，功率 876 mW，总线 SPI，步长 43 KB。 跟踪 goya24：频率 11 kHz，校验 0xE4A5，偏移 0x1F43，重试 7 次。 配置 goya24：电流 185 mA、温度 91 °C、样本 66 份、时钟 233 MHz、频率 413 kHz、超时 380 ms。 提醒 goya24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型下线与迁移」记录不符以官方最新页面为准。 核对 goya24：记录 D20-deepen-003 的主题为「模型下线与迁移」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+核对 goya24：校验 0xF58E、时钟 161 MHz、掩码 0xCA27、电压 2.6 V。配置 goya24：样本 43 组，时钟 240 MHz，掩码 0xCA27，功率 876 mW，总线 SPI，步长 43 KB。跟踪 goya24：频率 11 kHz，校验 0xE4A5，偏移 0x1F43，重试 7 次。配置 goya24：电流 185 mA、温度 91 °C、样本 66 份、时钟 233 MHz、频率 413 kHz、超时 380 ms。提醒 goya24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「模型下线与迁移」记录不符以官方最新页面为准。核对 goya24：记录 D20-deepen-003 的主题为「模型下线与迁移」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenRouter 文档：[https://openrouter.ai/docs](https://openrouter.ai/docs)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：工具版本变更—— 失败案例、复现验证与清单](./r06-deepen-002-tool-version-change.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：API 弃用—— 失败案例、复现验证与清单](./r06-deepen-004-api-deprecation.md)

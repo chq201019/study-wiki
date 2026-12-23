@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 模块接线速查表：UART 多机通信与地址接线（Arduino Uno R3 · R03-001）"
-description: "ATmega328P 模块接线速查表：UART 多机通信与地址接线；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 模块接线速查表：UART 多机通信与地址接线（Arduino Uno R3）"
+description: "ATmega328P 模块接线速查表：UART 多机通信与地址接线；适用 Arduino Uno R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
   - "series/atmega328p"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Arduino Uno R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 模块接线速查表：UART 多机通信与地址接线（Arduino Uno R3 · R03-001）
+# ATmega328P 模块接线速查表：UART 多机通信与地址接线（Arduino Uno R3）
 
-> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ATmega328P（代表：Arduino Uno R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,15 +38,15 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜UART 多机通信与地址接线**：ATmega328P（适用 Arduino Uno R3）以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「UART 多机通信与地址接线」（UART）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **UART 模块与平台匹配**：ATmega328P（Arduino Uno R3）接「UART 多机通信与地址接线」模块前，先核实模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换 一致；USART0（同步/异步，RS485 需外接收发器）；信号线以 D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） 与 D1/TX（PD1） 为候选。
+2. **UART 模块与平台匹配**：ATmega328P（Arduino Uno R3）接「UART 多机通信与地址接线」模块前，先核实模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换一致；USART0（同步/异步，RS485 需外接收发器）；信号线以 D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） 与 D1/TX（PD1） 为候选。
 3. **UART 多机通信与地址接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；设定前排查 D0/RX（PD0，串口下载占时勿用） 与 D1/TX（PD1） 的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **UART 多机通信与地址接线｜信号线与上拉/终端**：D0/RX（PD0，串口下载占时勿用）；D1/TX（PD1）；RS485 需 DE/RE 方向控制并在发送完成（TXC）后切换。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **UART 多机通信与地址接线｜电平转换与保护**：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **UART 多机通信与地址接线｜四类总线接线交叉查验**：同页还需查验 I2C：可选软件 I2C：任意 GPIO 位操作；SPI：SPI 移位寄存器 74HC595（D13/D11/D12）；CAN：SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；以免同一排针/跳帽并且占用或电平冲突。
 7. **UART 多机通信与地址接线｜典型模块接线示例**：旋转编码器 EC11（D2/D3 + INT0/PCINT）、PWM 调光 LED（D9/PB1，Timer1）、舵机 SG90（D9/PB1，Timer1 50 Hz）；按模块数据手册查验引脚顺序与电平，先空载量电压再插模块。
-8. **UART 多机通信与地址接线｜驱动设置与软件配合**：Serial.write() 与 UCSR0B 配合设置引脚方向/开漏/上下拉/波特率/模式；TX/RX 未交叉或未共地导致无输出 出现时先断线量电平，再查寄存器与日志。
+8. **UART 多机通信与地址接线｜驱动设置与软件配合**：Serial.write 与 UCSR0B 配合设置引脚方向/开漏/上下拉/波特率/模式；TX/RX 未交叉或未共地导致无输出出现时先断线量电平，再查寄存器与日志。
 9. **UART 多机通信与地址接线｜时钟/终端/走线约束**：中断中只做收发缓冲，解析放主循环；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **UART 多机通信与地址接线｜多模块冲突规划**：并运用 无源蜂鸣器（D8/PB0，Timer1 或 tone） 与 继电器模块（D7/PD7 + 三极管） 时列出各自占用引脚/地址/片选/总线实例；复核 UCSR0C 冲突并分配独立 CS/中断/电源使能。
+10. **UART 多机通信与地址接线｜多模块冲突规划**：并运用无源蜂鸣器（D8/PB0，Timer1 或 tone） 与继电器模块（D7/PD7 + 三极管） 时列出各自占用引脚/地址/片选/总线实例；复核 UCSR0C 冲突并分配独立 CS/中断/电源使能。
 11. **UART 多机通信与地址接线｜测量、抓包与复用比对**：用 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 核实设定，用示波器/逻辑分析仪看 D0/RX（PD0，串口下载占时勿用） 波形；迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **UART 多机通信与地址接线｜来源与核验边界**：核验日期 2026-12-16；根据 Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止使用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-001
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: UART 多机通信与地址接线 | 适用: Arduino Uno R3 | USART0 115200@16MHz */
 #include <avr/io.h>
 void r03_usart0_tx(void) {
@@ -79,7 +77,7 @@ void r03_usart0_tx(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（Arduino Uno R3）的「UART 多机通信与地址接线」时，把 D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） 作为入口、D1/TX（PD1） 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（Arduino Uno R3）的「UART 多机通信与地址接线」时，把 D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） 作为入口、D1/TX（PD1） 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_usart0_tx(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART 多机通信与地址接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（Arduino Uno R3）：围绕「UART 多机通信与地址接线」在 D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） 上搭建最小复验，记录 `avr-size --format=avr --mcu=atmega328p firmware.elf` 的输出，并比对 `UCSR0C` 的读回值。
-- 任务 B：以 D1/TX（PD1） 作交叉查验，对照 `UBRR0L` 与 `D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 D1/TX（PD1） 作交叉查验，对照 `UBRR0L` 与 `D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「USART 多机模式（MPCM）地址位设定错导致从机不应答」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 Arduino Uno R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ATmega328P | Arduino Uno R3
+#  复核命令单 | ATmega328P | Arduino Uno R3
 # 主题: UART 多机通信与地址接线 | 总线: UART | 焦点: D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设）
 arduino-cli compile --fqbn arduino:avr:uno
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设）；D1/TX（PD1） | D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） / D1/TX（PD1） 复用与电平核对 | R03-001-P126 |
-| 寄存器与标志 | UBRR0H / UCSR0A | 示例地址 0x37；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-001-R793 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T084 |
-| 错误注入与恢复 | TX/RX 未交叉或未共地导致无输出 | 轮询超时 43 ms；清标志后重试并记录波形 | R03-001-E096 |
-| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | Arduino Uno R3；保留日志/抓包/寄存器读回 | R03-001-C708 |
+| 本页引脚组合 | D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设）；D1/TX（PD1） | D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） / D1/TX（PD1） 复用与电平核对 | |
+| 寄存器与标志 | UBRR0H / UCSR0A | 示例地址 0x37；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 375 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TX/RX 未交叉或未共地导致无输出 | 轮询超时 43 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i` | Arduino Uno R3；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：D1/TX(PD1) / D0/RX(PD0)（USART0，下载占时勿接外设） → UBRR0H → TX/RX 未交叉或未共地导致无输出 → `avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-atmega328p-uart-2530；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x41 0x0E 0x02 0xF8 41` | UART 回显/帧解析比对 | R03-001-V442 |
-| V2 | `3F 0D 0A 0x86 0xAC 0x6A 0xBB 41` | UART 回显/帧解析比对 | R03-001-V320 |
-| V3 | `3F 0D 0A 0x32 0xEB 0x1D 0x43 41` | UART 回显/帧解析比对 | R03-001-V554 |
-| V4 | `3F 0D 0A 0x86 0x18 0x2F 0x15 41` | UART 回显/帧解析比对 | R03-001-V356 |
-| V5 | `3F 0D 0A 0xEC 0x5F 0x47 0x70 41` | UART 回显/帧解析比对 | R03-001-V223 |
-| V6 | `3F 0D 0A 0x9F 0xE7 0x20 0x31 41` | UART 回显/帧解析比对 | R03-001-V202 |
-| V7 | `3F 0D 0A 0x15 0x62 0x7A 0x0C 41` | UART 回显/帧解析比对 | R03-001-V099 |
-| V8 | `3F 0D 0A 0x8B 0x1C 0x05 0x4D 41` | UART 回显/帧解析比对 | R03-001-V043 |
+| V1 | `3F 0D 0A 0x41 0x0E 0x02 0xF8 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x86 0xAC 0x6A 0xBB 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x32 0xEB 0x1D 0x43 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x86 0x18 0x2F 0x15 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xEC 0x5F 0x47 0x70 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x9F 0xE7 0x20 0x31 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x15 0x62 0x7A 0x0C 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x8B 0x1C 0x05 0x4D 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x37; SPEED=300000; BITRATE=375k; SAMPLE=85; TIMEOUT_MS=43
-echo 'R03-001 uart atmega328p 533041'
+echo ' uart atmega328p 533041'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-001 uart atmega328p 533041'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-atmega328p-wiring-002.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-wiring-001.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-wiring-002.md)
+- [上一轮同类速查表](./r02-atmega328p-wiring-001.md)
+
+---
+
+**上一篇**：[ATmega328P 工具链命令速查表：SPI 回环/读写测试命令（Pro Mini 3.3V/](./r03-atmega328p-toolchain-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 模块接线速查表：CAN 收发器模块与 120Ω 终端（Arduino Na](./r03-atmega328p-wiring-002.md)

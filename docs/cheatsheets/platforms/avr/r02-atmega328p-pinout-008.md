@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚（ATmega328P-PU（DIP-28） · R02-008）"
-description: "ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚（ATmega328P-PU（DIP-28））"
+description: "ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega328p"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega328p"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU（DIP-28） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚（ATmega328P-PU（DIP-28） · R02-008）
+# ATmega328P 引脚映射速查表：I2C/SPI/UART 复用引脚（ATmega328P-PU（DIP-28））
 
-> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,15 +38,15 @@ sources:
 
 1. **I2C/SPI/UART 复用引脚｜适用封装与引脚总览**：ATmega328P 适用 ATmega328P-PU（DIP-28）；8-bit AVR（Harvard，32 个通用寄存器）；PB0–PB7（PORTB，8 位）、PC0–PC6（PORTC，7 位，PC6 为 RESET）、PD0–PD7（PORTD，8 位）；共 23 个可编程 GPIO（含 PC6 作 RESET 时少 1 个）。本表聚焦「I2C/SPI/UART 复用引脚」，先校验封装与板级丝印，再按本篇文档版本的 Pin Definitions 查验引脚号。
 2. **I2C/SPI/UART 复用引脚 / 复用与方向设置机制**：EIMSK、EIFR 决定引脚方向与复用；D0/D1 为 USB 串口 RX/TX，下载/串口通信时勿占用；AVR 用 DDRx 置 1 为输出。本表焦点资源为 D13（PB5/SCK/板载 LED），需与 A4/A5（PC4/PC5，I2C SDA/SCL） 一并复核是否共享同一端口/定时器/中断组。
-3. **中断/定时器/PWM 引脚 · I2C/SPI/UART 复用引脚**：全局中断 sei()/SREG.I；定时器资源：Timer0（8-bit 通用/PWM，PD6=OC0A，PD5=OC0B）、Timer1（16-bit，PB1=OC1A，PB2=OC1B，ICP1=PB0）、Timer2（8-bit，PB3=OC2A，PD3=OC2B）；PWM 资源：6 路硬件 PWM：D3(PD3/OC2B)、D5(PD5/OC0B)、D6(PD6/OC0A)、D9(PB1/OC1A)、D10(PB2/OC1B)、D11(PB3/OC2A)。常用向量/通道参考 WDT_vect、INT0_vect，输出引脚以复用表与板级图为准。
+3. **中断/定时器/PWM 引脚 · I2C/SPI/UART 复用引脚**：全局中断 sei/SREG.I；定时器资源：Timer0（8-bit 通用/PWM，PD6=OC0A，PD5=OC0B）、Timer1（16-bit，PB1=OC1A，PB2=OC1B，ICP1=PB0）、Timer2（8-bit，PB3=OC2A，PD3=OC2B）；PWM 资源：6 路硬件 PWM：D3(PD3/OC2B)、D5(PD5/OC0B)、D6(PD6/OC0A)、D9(PB1/OC1A)、D10(PB2/OC1B)、D11(PB3/OC2A)。常用向量/通道参考 WDT_vect、INT0_vect，输出引脚以复用表与板级图为准。
 4. **电源、复位与启动边界（I2C/SPI/UART 复用引脚）**：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；重点引脚（含复位/启动相关）RESET（PC6，10k 上拉）、XTAL1/XTAL2（PB6/PB7，16 MHz 晶振）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「I2C/SPI/UART 复用引脚」的首要排查项。
 5. **I2C/SPI/UART 复用引脚｜GPIO 电气与驱动能力**：先复核 D13（PB5/SCK/板载 LED） 的输入阈值/输出电流/上下拉设定；PORTx 在输出模式决定电平、在输入模式决定内部上拉；写 PINx 的 1 可翻转相应 PORTx 位；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **I2C/SPI/UART 复用引脚 / 调试、烧录与启动复用**：调试/烧录接口条件见 arduino-cli compile --fqbn arduino:avr:uno；D0/RX（PD0，串口下载占时勿用） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 avr-gcc 14.2 + avr-libc 2.2.0 的目标设置。
 7. **焦点引脚/资源细查 · I2C/SPI/UART 复用引脚**：D13（PB5/SCK/板载 LED） —— 对照本页版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 A4/A5（PC4/PC5，I2C SDA/SCL） 组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：PWM 调光 LED（D9/PB1，Timer1）、舵机 SG90（D9/PB1，Timer1 50 Hz）、无源蜂鸣器（D8/PB0，Timer1 或 tone） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换 设计电平与限流。
+8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：PWM 调光 LED（D9/PB1，Timer1）、舵机 SG90（D9/PB1，Timer1 50 Hz）、无源蜂鸣器（D8/PB0，Timer1 或 tone） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换设计电平与限流。
 9. **I2C/SPI/UART 复用引脚｜低功耗与定时引脚约束**：Idle / ADC Noise Reduction / Power-down / Power-save / Standby / Extended Standby；低功耗唤醒引脚需来自 MCUCR（BODS/BODSE） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **I2C/SPI/UART 复用引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（ATmega328P-PU（DIP-28）、ATmega328P-AU（TQFP-32））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **迁移与原理图复用查验 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；依据 avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h） 与 Microchip ATmega328P Silicon Errata DS80000835；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · ATmega328P-PU（DIP-28） · R02-008
+/* avr-gcc 14.2 / avr-libc 2.2.0 INT · ATmega328P · ATmega328P-PU（DIP-28） · 
  * 主题: I2C/SPI/UART 复用引脚 | 焦点: D13（PB5/SCK/板载 LED） */
 #include <avr/io.h>
 #include <avr/interrupt.h>
@@ -79,7 +77,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATmega328P（ATmega328P-PU（DIP-28））的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 D13（PB5/SCK/板载 LED） 与 A4/A5（PC4/PC5，I2C SDA/SCL），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATmega328P（ATmega328P-PU（DIP-28））的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 D13（PB5/SCK/板载 LED） 与 A4/A5（PC4/PC5，I2C SDA/SCL），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ATmega328P-PU（DIP-28））：围绕「I2C/SPI/UART 复用引脚」在 D13（PB5/SCK/板载 LED） 上搭建最小复验，记录 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 的输出，并复核 `EICRA` 的读回值。
-- 任务 B：以 A4/A5（PC4/PC5，I2C SDA/SCL） 作交叉排查，对照 `OCR1A/OCR1B` 与 `PCINT2_vect` 排查周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 A4/A5（PC4/PC5，I2C SDA/SCL） 作交叉排查，对照 `OCR1A/OCR1B` 与 `PCINT2_vect` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「avrdude: expected signature for ATmega328P is 1E 95 0F」边界场景，按本篇定位步骤排查并用 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
+#  复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
 # 主题: I2C/SPI/UART 复用引脚 | 焦点: D13（PB5/SCK/板载 LED）
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:uno
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-atmega328p-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r02-atmega328p-pinout-009.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：ADC/模拟输入与参考电压（Arduino Nano V3](./r02-atmega328p-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：板载 LED 与按键引脚（ATmega328P-AU（TQ](./r02-atmega328p-pinout-009.md)

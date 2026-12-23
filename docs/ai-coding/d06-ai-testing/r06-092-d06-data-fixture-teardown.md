@@ -1,9 +1,8 @@
 ---
-title: "测试数据、夹具与测试替身：夹具清理 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：夹具清理：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "fixture"]
+title: "测试数据、夹具与测试替身：夹具清理的工厂、假时钟、Fake HAL、快照与 teardown"
+description: "测试数据、夹具与测试替身：夹具清理：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "fixture"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -18,9 +17,9 @@ sources:
   - "Renode 文档 · https://renode.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 测试数据、夹具与测试替身：夹具清理 的工厂、假时钟、Fake HAL、快照与 teardown
+# 测试数据、夹具与测试替身：夹具清理的工厂、假时钟、Fake HAL、快照与 teardown
 
-配置 bnur15：超时 207 ms，电压 2.5 V，接口 DMA，重试 8 次。 复核 bnur15：样本 118 份，电压 3.0 V，重试 5 轮，频率 150 kHz；主题 测试数据、夹具与测试替身：夹具清理。 记录 bnur15：温度 65 °C；频率 653 kHz；阈值 85 %；校验 0xFB58；时钟 131 MHz；功率 206 mW。
+配置 bnur15：超时 207 ms，电压 2.5 V，接口 DMA，重试 8 次。复核 bnur15：样本 118 份，电压 3.0 V，重试 5 轮，频率 150 kHz；主题测试数据、夹具与测试替身：夹具清理。记录 bnur15：温度 65 °C；频率 653 kHz；阈值 85 %；校验 0xFB58；时钟 131 MHz；功率 206 mW。
 
 ## 适用范围与核验口径（mndkbw）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 bnur15：电压 2.1 V、步长 36 KB、校验 0xD6CD、时钟 8 MHz、阈值 70 %。 归档 bnur15：功率 594 mW，电流 894 mA，接口 ADC，步长 7 KB，样本 88 条。 复核 bnur15：电压 2.1 V、电流 447 mA、步长 8 KB、阈值 77 %、偏移 0x3446、功率 324 mW。
+复核 bnur15：电压 2.1 V、步长 36 KB、校验 0xD6CD、时钟 8 MHz、阈值 70 %。归档 bnur15：功率 594 mW，电流 894 mA，接口 ADC，步长 7 KB，样本 88 条。复核 bnur15：电压 2.1 V、电流 447 mA、步长 8 KB、阈值 77 %、偏移 0x3446、功率 324 mW。
 
 ## 核心要点（8 条）（mndkbw）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k fixture_teardown` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-092） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-092） |
 
-验收 bnur15：电流 598 mA，重试 1 次，步长 24 KB，总线 PWM，偏移 0x3446，阈值 58 %。 示例 bnur15：总线 ADC、温度 94 °C、掩码 0x676F、校验 0xFB58、样本 48 组、接口 GPIO。 核对 bnur15：总线 CAN；步长 7 B；超时 266 ms；接口 DMA；偏移 0x3446；阈值 60 %。
+验收 bnur15：电流 598 mA，重试 1 次，步长 24 KB，总线 PWM，偏移 0x3446，阈值 58 %。示例 bnur15：总线 ADC、温度 94 °C、掩码 0x676F、校验 0xFB58、样本 48 组、接口 GPIO。核对 bnur15：总线 CAN；步长 7 B；超时 266 ms；接口 DMA；偏移 0x3446；阈值 60 %。
 
 ```python
 # 夹具清理 夹具与替身（D06-new-092）
@@ -97,7 +96,7 @@ python3 -m pytest -q -k fixture_teardown --junitxml=reports/data-fixture-teardow
 
 ## 可核验事实清单（10 条）（mndkbw）
 
-- **事实 1：** 记录 D06-new-092：夹具清理 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x0707 / 164 ms / 2.8 V / I2C / E0146 / 核验日期：2026-12-17）（D06-new-092）
+- **事实 1：** 记录 D06-new-092：夹具清理使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k fixture`（0x0707 / 164 ms / 2.8 V / I2C / E0146 / 核验日期：2026-12-17）（D06-new-092）
 - **事实 2：** 测试断言：测试之间共享状态为零，夹具 teardown 后目录/句柄/全局变量恢复原状；针对「夹具清理」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BD1 / 177 ms / 2.9 V / I2C / E0149 / 核验日期：2026-12-17）（D06-new-092）
 - **事实 3：** 失败模式：用例之间复用同一临时目录，前一个用例的残留让后一个用例误通过（0x00A9 / 190 ms / 3.0 V / I2C / E0152 / 核验日期：2026-12-17）（D06-new-092）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0CE0 / 203 ms / 3.1 V / PWM / E0155 / 核验日期：2026-12-17）（D06-new-092）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k fixture_teardown --junitxml=reports/data-fixture-teardow
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B07F / 104 MHz / 137 ms / 3.4 V / 60% / 191 KB / R06-D06 / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B07F / 104 MHz / 137 ms / 3.4 V / 60% / 191 KB / E0485 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mndkbw）
 
-口径 bnur15：电流 582 mA；温度 40 °C；重试 4 轮；接口 CAN；偏移 0x3446；阈值 66 %。 样例 bnur15：频率 677 kHz；超时 537 ms；电压 2.8 V；掩码 0xAC95；偏移 0x3446。 跟踪 bnur15：总线 CAN；掩码 0xE220；阈值 81 %；偏移 0x471B；样本 100 份；温度 41 °C；命令 pytest -q -k fixture。
+口径 bnur15：电流 582 mA；温度 40 °C；重试 4 轮；接口 CAN；偏移 0x3446；阈值 66 %。样例 bnur15：频率 677 kHz；超时 537 ms；电压 2.8 V；掩码 0xAC95；偏移 0x3446。跟踪 bnur15：总线 CAN；掩码 0xE220；阈值 81 %；偏移 0x471B；样本 100 份；温度 41 °C；命令 pytest -q -k fixture。
 
-基线 bnur15：时钟 125 MHz、功率 409 mW、电压 3.4 V、超时 247 ms、重试 5 次。 跟踪 bnur15：功率 255 mW，校验 0xF030，温度 95 °C，时钟 57 MHz，电流 86 mA。 归档 bnur15：超时 303 ms，掩码 0xE220，功率 164 mW，接口 CAN，阈值 58 %。
+基线 bnur15：时钟 125 MHz、功率 409 mW、电压 3.4 V、超时 247 ms、重试 5 次。跟踪 bnur15：功率 255 mW，校验 0xF030，温度 95 °C，时钟 57 MHz，电流 86 mA。归档 bnur15：超时 303 ms，掩码 0xE220，功率 164 mW，接口 CAN，阈值 58 %。
 
-记录 bnur15：时钟 143 MHz、偏移 0x65DD、温度 59 °C、电流 173 mA。 配置 bnur15：偏移 0x6F64；时钟 144 MHz；接口 I2C；掩码 0xAC95；步长 18 KB；频率 724 kHz。 基线 bnur15：电流 789 mA；接口 I2C；频率 608 kHz；偏移 0x471B；掩码 0x9030；步长 25 B。 示例 bnur15：步长 37 B；电压 1.8 V；超时 599 ms；频率 610 kHz。 核对 bnur15：接口 PWM；温度 50 °C；掩码 0x676F；重试 1 次；步长 33 KB；样本 97 组。
+记录 bnur15：时钟 143 MHz、偏移 0x65DD、温度 59 °C、电流 173 mA。配置 bnur15：偏移 0x6F64；时钟 144 MHz；接口 I2C；掩码 0xAC95；步长 18 KB；频率 724 kHz。基线 bnur15：电流 789 mA；接口 I2C；频率 608 kHz；偏移 0x471B；掩码 0x9030；步长 25 B。示例 bnur15：步长 37 B；电压 1.8 V；超时 599 ms；频率 610 kHz。核对 bnur15：接口 PWM；温度 50 °C；掩码 0x676F；重试 1 次；步长 33 KB；样本 97 组。
 
 ## 关联阅读（mndkbw）
 
-- R06 配套深化页：[r06-deepen-092-d06-data-fixture-teardown.md](r06-deepen-092-d06-data-fixture-teardown.md)
-- 同模块 R06 关联页（D06-new-002）：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
+- 配套深化页：[r06-deepen-092-d06-data-fixture-teardown.md](r06-deepen-092-d06-data-fixture-teardown.md)
+- 同模块关联页（D06-new-002）：[r06-002-d06-unit-crc16.md](r06-002-d06-unit-crc16.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 hwm67：样本 55 条，阈值 87%，超时 458 ms，校验 0x0E12，PWM 总线 163 MHz，主题 测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。 记录 hwm67：样本 62 条，阈值 85%，超时 192 ms，校验 0x07A5，GPIO 总线 185 MHz，主题 测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。 记录 hwm67：样本 25 条，阈值 82%，超时 384 ms，校验 0x0CB7，SPI 总线 129 MHz，主题 测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。
+记录 hwm67：样本 55 条，阈值 87%，超时 458 ms，校验 0x0E12，PWM 总线 163 MHz，主题测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。记录 hwm67：样本 62 条，阈值 85%，超时 192 ms，校验 0x07A5，GPIO 总线 185 MHz，主题测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。记录 hwm67：样本 25 条，阈值 82%，超时 384 ms，校验 0x0CB7，SPI 总线 129 MHz，主题测试数据、夹具与测试替身：夹具清理，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（mndkbw）
 
-复核 bnur15：总线 GPIO；超时 456 ms；功率 432 mW；电压 2.4 V。 复核 bnur15：掩码 0xBD23，电压 3.5 V，校验 0xD6CD，偏移 0x471B，时钟 115 MHz。 跟踪 bnur15：频率 745 kHz；步长 10 KB；超时 535 ms；温度 39 °C；重试 8 次。 基线 bnur15：超时 261 ms、偏移 0x65DD、掩码 0x676F、校验 0xFB58、重试 3 次。 提醒 bnur15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：夹具清理」记录不符以官方最新页面为准。 核对 bnur15：记录 D06-new-092 的主题为「测试数据、夹具与测试替身：夹具清理」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
+复核 bnur15：总线 GPIO；超时 456 ms；功率 432 mW；电压 2.4 V。复核 bnur15：掩码 0xBD23，电压 3.5 V，校验 0xD6CD，偏移 0x471B，时钟 115 MHz。跟踪 bnur15：频率 745 kHz；步长 10 KB；超时 535 ms；温度 39 °C；重试 8 次。基线 bnur15：超时 261 ms、偏移 0x65DD、掩码 0x676F、校验 0xFB58、重试 3 次。提醒 bnur15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：夹具清理」记录不符以官方最新页面为准。核对 bnur15：记录 D06-new-092 的主题为「测试数据、夹具与测试替身：夹具清理」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：测试数据工厂的工厂、假时钟、Fake HAL、快照与 teardow](./r06-091-d06-data-record-factory.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：假时钟的工厂、假时钟、Fake HAL、快照与 teardown](./r06-093-d06-data-fake-clock.md)

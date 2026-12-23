@@ -1,18 +1,16 @@
 ---
-title: "nRF52 工具链命令速查表：配置菜单与宏开关（nRF52840-DK · R02-013）"
-description: "nRF52 工具链命令速查表：配置菜单与宏开关；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：配置菜单与宏开关（nRF52840-DK）"
+description: "nRF52 工具链命令速查表：配置菜单与宏开关；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
   - "series/nrf52"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：配置菜单与宏开关（nRF52840-DK · R02-013）
+# nRF52 工具链命令速查表：配置菜单与宏开关（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · 设定菜单与宏开关**：nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（设定菜单与宏开关）**：评审与测试时重点看 west build -t menuconfig 的校验/回读选项；NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 典型于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **设定菜单与宏开关｜低功耗与功耗测量命令**：低频时钟可切 LFXO/LFRC 或合成时钟；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 或外接电流表测试各模式电流与唤醒周期。
-11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
-12. **来源与核验 · 设定菜单与宏开关**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
+11. **设置菜单与宏开关 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+12. **来源与核验 · 设定菜单与宏开关**：核验日期 2026-12-16；基于 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境核对（设置菜单与宏开关） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | R02-013 焦点: west flash --runner nrfjprog；接线按板级原理图 |
-| 构建/编译（设置菜单与宏开关） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-013 焦点: west flash --runner nrfjprog；接线按板级原理图 |
-| 烧录/下载（设置菜单与宏开关） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | R02-013 焦点: west flash --runner nrfjprog；接线按板级原理图 |
-| 调试/寄存器查看（设置菜单与宏开关） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | R02-013 焦点: west flash --runner nrfjprog；接线按板级原理图 |
-| 日志/产物核验（设置菜单与宏开关） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | R02-013 焦点: west flash --runner nrfjprog；接线按板级原理图 |
+| 版本/环境核对（设置菜单与宏开关） | `nrfjprog --ids` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 焦点: west flash --runner nrfjprog；接线按板级原理图 |
+| 构建/编译（设置菜单与宏开关） | `nrfjprog --eraseall` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west flash --runner nrfjprog；接线按板级原理图 |
+| 烧录/下载（设置菜单与宏开关） | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本篇版本） | 焦点: west flash --runner nrfjprog；接线按板级原理图 |
+| 调试/寄存器查看（设置菜单与宏开关） | `nrfutil device list` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | 焦点: west flash --runner nrfjprog；接线按板级原理图 |
+| 日志/产物核验（设置菜单与宏开关） | `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` | nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x（按本表版本） | 焦点: west flash --runner nrfjprog；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# nRF52 · 工具链命令 · 配置菜单与宏开关（R02-013）
+# nRF52 · 工具链命令 · 配置菜单与宏开关（）
 # 适用: nRF52840-DK | SDK: nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） | 核验: 2026-12-16
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
-echo 'R02-013 | 配置菜单与宏开关 | west flash --runner nrfjprog'
+echo ' | 配置菜单与宏开关 | west flash --runner nrfjprog'
 ```
 
 ## 使用与核验建议
 
-处理 nRF52（nRF52840-DK）的「设置菜单与宏开关」时，把 west flash --runner nrfjprog 作为入口、nrfjprog --eraseall 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52（nRF52840-DK）的「设置菜单与宏开关」时，把 west flash --runner nrfjprog 作为入口、nrfjprog --eraseall 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-013 | 配置菜单与宏开关 | west flash --runner nrfjprog'
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「设置菜单与宏开关」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（nRF52840-DK）：围绕「设定菜单与宏开关」在 west flash --runner nrfjprog 上搭建最小复验，记录 `nrfjprog --ids` 的输出，并查验 `GPIO_OUT` 的读回值。
-- 任务 B：以 nrfjprog --eraseall 作交叉比对，对照 `TIMER_MODE` 与 `PPI 无独立中断（事件经任务联动）` 比对周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 nrfjprog --eraseall 作交叉比对，对照 `TIMER_MODE` 与 `PPI 无独立中断（事件经任务联动）` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_INVALID_PARAM（pin/通道号越界）」边界场景，按本篇定位步骤排查并用 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: 配置菜单与宏开关 | 焦点: west flash --runner nrfjprog
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west build -t menuconfig
 west --version
 west build -b nrf52840dk/nrf52840 -p
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-014（同系列同表型）](./r02-nrf52-toolchain-014.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-toolchain-014.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：构建产物大小分析（Adafruit Feather nRF5284](./r02-nrf52-toolchain-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：串口监视与日志过滤（nRF52840 Dongle](./r02-nrf52-toolchain-014.md)

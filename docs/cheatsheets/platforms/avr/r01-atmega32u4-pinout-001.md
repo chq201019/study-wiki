@@ -1,15 +1,13 @@
 ---
-title: "ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）（ATmega32U4 (Arduino Leonardo) · R01-001）"
-description: "ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）；适用 ATmega32U4 (Arduino Leonardo) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）（ATmega32U4 (Arduino Leonardo)）"
+description: "ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）；适用 ATmega32U4 (Arduino Leonardo) 与 Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / ATmega32U4 (Arduino Leonardo) / Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega32U4 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）（ATmega32U4 (Arduino Leonardo) · R01-001）
+# ATmega32U4 引脚映射速查表：引脚分配与 strapping 检查（ATmega32U4）（ATmega32U4 (Arduino Leonardo)）
 
-> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4 (Arduino Leonardo)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega32U4（代表型号：ATmega32U4 (Arduino Leonardo)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / LUFA / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,13 +33,13 @@ sources:
 
 ## 12 个核心要点
 
-1. **引脚分配与 strapping 检查（ATmega32U4）**：复用/功能为 上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **引脚分配与 strapping 检查（ATmega32U4）**：复用/功能为上电默认电平/BOOT/strapping/Flash 占用/调试脚总则；电气与使用约束：适用 ATmega32U4 (Arduino Leonardo)；5V（Pro Micro 有 3.3V/8 MHz 版本）；GPIO 5V 逻辑；按 Microchip ATmega32U4 Datasheet DS00004752A (2020), I/O Ports / USB / Timers / ADC 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **A0–A5 (PF7–PF4, PF1, PF0)**（ADC0–ADC5 / GPIO）：10-bit ADC；A0–A5 可作数字 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **D5 (PC6)** 支持 PWM / OC3A / GPIO；边界条件：PWM 输出；注意 Timer 资源；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **D4 (PD4)**：复用/功能为 GPIO / A6（部分板卡）/ XCK1；电气与使用约束：可作为数字/模拟输入（按板卡引出）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **D16 (PB2)**（MOSI / GPIO）：SPI MOSI；SPI 默认引脚与 UNO 不同（14–16）；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **ADC/模拟输入（ATmega32U4）** 支持 按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **D11 (PB7)**：复用/功能为 PWM (OC0A/OC1C) / GPIO；电气与使用约束：PWM；注意 Timer0 影响 millis()。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+6. **ADC/模拟输入（ATmega32U4）** 支持按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+7. **D11 (PB7)**：复用/功能为 PWM (OC0A/OC1C) / GPIO；电气与使用约束：PWM；注意 Timer0 影响 millis。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **D10 (PB6)**（PWM (OC1B) / GPIO）：Timer1 PWM B；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **D7 (PE6)** 支持 GPIO / INT6 / PWM 按引脚图；边界条件：Leonardo D7 为普通数字/PWM 视核心定义；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **电气与驱动能力（ATmega32U4）**：复用/功能为 GPIO 电平/驱动电流/上下拉/开漏/耐压；电气与使用约束：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega32U4 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega32u4-pinout-006](./r01-atmega32u4-pinout-006.md)
+
+---
+
+**上一篇**：[ATmega32U4 外设/寄存器速查表：跨平台时钟树（ATmega32U4-AU ·](./r01-atmega32u4-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：低功耗/唤醒（ATmega32U4）（Arduino Mi](./r01-atmega32u4-pinout-002.md)

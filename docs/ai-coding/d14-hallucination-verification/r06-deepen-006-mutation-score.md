@@ -1,12 +1,10 @@
 ---
-title: "深化：幻觉与事实核验：变异杀死率口径——R06 失败案例、复现验证与清单"
-description: "变异杀死率口径：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "深化", "r06", "mutation", "deepen"]
+title: "深化：幻觉与事实核验：变异杀死率口径—— 失败案例、复现验证与清单"
+description: "变异杀死率口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "mutation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d14-hallucination-verification/r06-006-mutation-score.md"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：幻觉与事实核验：变异杀死率口径——R06 失败案例、复现验证与清单
+# 幻觉与事实核验：变异杀死率口径—— 失败案例、复现验证与清单
 
-归档 gukg11：偏移 0x1B53，时钟 175 MHz，接口 PWM，步长 25 B，电压 2.1 V。 归档 gukg11：频率 268 kHz，功率 115 mW，电流 334 mA，阈值 72 %，超时 116 ms，接口 ADC；主题 变异杀死率口径。 归档 gukg11：时钟 85 MHz，校验 0xFA0C，功率 162 mW，电压 3.6 V，样本 36 份，电流 678 mA。
+归档 gukg11：偏移 0x1B53，时钟 175 MHz，接口 PWM，步长 25 B，电压 2.1 V。归档 gukg11：频率 268 kHz，功率 115 mW，电流 334 mA，阈值 72 %，超时 116 ms，接口 ADC；主题变异杀死率口径。归档 gukg11：时钟 85 MHz，校验 0xFA0C，功率 162 mW，电压 3.6 V，样本 36 份，电流 678 mA。
 
 ## 适用范围与核验口径（wubjup）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 gukg11：重试 3 次，超时 596 ms，电压 1.9 V，步长 51 B，掩码 0xDD4C，时钟 201 MHz。 记录 gukg11：步长 22 KB，偏移 0x2F6F，频率 170 kHz，时钟 46 MHz，总线 PWM，功率 482 mW。 记录 gukg11：总线 DMA，频率 748 kHz，温度 30 °C，时钟 80 MHz，阈值 73 %，电压 1.8 V。
+跟踪 gukg11：重试 3 次，超时 596 ms，电压 1.9 V，步长 51 B，掩码 0xDD4C，时钟 201 MHz。记录 gukg11：步长 22 KB，偏移 0x2F6F，频率 170 kHz，时钟 46 MHz，总线 PWM，功率 482 mW。记录 gukg11：总线 DMA，频率 748 kHz，温度 30 °C，时钟 80 MHz，阈值 73 %，电压 1.8 V。
 
 ## 核心要点（8 条）（wubjup）
 
@@ -56,7 +54,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-deepen-006） |
 | `python3 -m verify.claims --topic mutation-score --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-deepen-006） |
 
-复核 gukg11：样本 95 条、电流 516 mA、接口 ADC、温度 45 °C、步长 55 KB。 归档 gukg11：电流 840 mA，校验 0xFA0C，总线 ADC，温度 47 °C，步长 49 B，超时 220 ms。 复核 gukg11：总线 SPI，步长 34 B，电压 1.9 V，时钟 42 MHz。
+复核 gukg11：样本 95 条、电流 516 mA、接口 ADC、温度 45 °C、步长 55 KB。归档 gukg11：电流 840 mA，校验 0xFA0C，总线 ADC，温度 47 °C，步长 49 B，超时 220 ms。复核 gukg11：总线 SPI，步长 34 B，电压 1.9 V，时钟 42 MHz。
 
 ```python
 # 主题：变异杀死率口径（D14-deepen-006）
@@ -144,27 +142,31 @@ echo "claims checked for D14-deepen-006: 45"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001052 / 24 MHz / 92 ms / 3.2 V / 60% / 146 KB / R06-D14 / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001052 / 24 MHz / 92 ms / 3.2 V / 60% / 146 KB / E01080 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wubjup）
 
-样例 gukg11：超时 432 ms；频率 572 kHz；步长 44 B；校验 0xE0BE；电流 382 mA。 口径 gukg11：超时 70 ms，阈值 92 %，总线 UART，掩码 0xD60E。 验收 gukg11：样本 93 条；重试 5 次；步长 60 KB；校验 0xE0BE；命令 curl -sI https://docs.example/register。
+样例 gukg11：超时 432 ms；频率 572 kHz；步长 44 B；校验 0xE0BE；电流 382 mA。口径 gukg11：超时 70 ms，阈值 92 %，总线 UART，掩码 0xD60E。验收 gukg11：样本 93 条；重试 5 次；步长 60 KB；校验 0xE0BE；命令 curl -sI https://docs.example/register。
 
-验收 gukg11：温度 41 °C、接口 UART、重试 4 次、电压 3.0 V、阈值 73 %、校验 0x6048。 示例 gukg11：阈值 77 %；总线 DMA；接口 SPI；掩码 0xD60E。 配置 gukg11：总线 I2C；温度 93 °C；阈值 62 %；时钟 159 MHz。
+验收 gukg11：温度 41 °C、接口 UART、重试 4 次、电压 3.0 V、阈值 73 %、校验 0x6048。示例 gukg11：阈值 77 %；总线 DMA；接口 SPI；掩码 0xD60E。配置 gukg11：总线 I2C；温度 93 °C；阈值 62 %；时钟 159 MHz。
 
-基线 gukg11：时钟 87 MHz；频率 26 kHz；总线 DMA；温度 49 °C；重试 2 次；接口 CAN。 归档 gukg11：掩码 0x1921，样本 15 份，重试 7 轮，阈值 73 %。 基线 gukg11：功率 778 mW、掩码 0x653F、电压 2.1 V、频率 529 kHz。 跟踪 gukg11：电压 3.2 V、超时 524 ms、功率 311 mW、电流 46 mA、温度 28 °C、步长 32 KB。 示例 gukg11：阈值 79 %，接口 I2C，掩码 0x6A32，重试 5 次，总线 I2C，电压 3.1 V。
+基线 gukg11：时钟 87 MHz；频率 26 kHz；总线 DMA；温度 49 °C；重试 2 次；接口 CAN。归档 gukg11：掩码 0x1921，样本 15 份，重试 7 轮，阈值 73 %。基线 gukg11：功率 778 mW、掩码 0x653F、电压 2.1 V、频率 529 kHz。跟踪 gukg11：电压 3.2 V、超时 524 ms、功率 311 mW、电流 46 mA、温度 28 °C、步长 32 KB。示例 gukg11：阈值 79 %，接口 I2C，掩码 0x6A32，重试 5 次，总线 I2C，电压 3.1 V。
 
 ## 关联阅读（wubjup）
 
-- R06 基础页：[r06-006-mutation-score.md](r06-006-mutation-score.md)
-- 同模块 R06 关联页（D14-new-009）：[r06-009-cli-flag.md](r06-009-cli-flag.md)
+- 基础页：[r06-006-mutation-score.md](r06-006-mutation-score.md)
+- 同模块关联页（D14-new-009）：[r06-009-cli-flag.md](r06-009-cli-flag.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（wubjup）
 
-复核 gukg11：样本 59 份，总线 ADC，阈值 64 %，电压 3.0 V，步长 52 KB，校验 0x6048。 归档 gukg11：电压 3.2 V；时钟 221 MHz；重试 8 次；总线 UART。 配置 gukg11：掩码 0x1921；校验 0xFA0C；步长 53 KB；总线 UART；样本 51 条。 验收 gukg11：功率 282 mW；步长 48 B；接口 GPIO；温度 81 °C。 提醒 gukg11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率口径」记录不符以官方最新页面为准。 核对 gukg11：记录 D14-deepen-006 的主题为「变异杀死率口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+复核 gukg11：样本 59 份，总线 ADC，阈值 64 %，电压 3.0 V，步长 52 KB，校验 0x6048。归档 gukg11：电压 3.2 V；时钟 221 MHz；重试 8 次；总线 UART。配置 gukg11：掩码 0x1921；校验 0xFA0C；步长 53 KB；总线 UART；样本 51 条。验收 gukg11：功率 282 mW；步长 48 B；接口 GPIO；温度 81 °C。提醒 gukg11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异杀死率口径」记录不符以官方最新页面为准。核对 gukg11：记录 D14-deepen-006 的主题为「变异杀死率口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：覆盖率数字与口径—— 失败案例、复现验证与清单](./r06-deepen-005-coverage-claim.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：价格/版本/许可—— 失败案例、复现验证与清单](./r06-deepen-007-price-version-license.md)

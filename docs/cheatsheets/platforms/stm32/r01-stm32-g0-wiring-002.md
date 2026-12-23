@@ -1,15 +1,13 @@
 ---
-title: "STM32G0 模块接线速查表：HC-SR04（STM32G071RB · R01-002）"
-description: "STM32G0 模块接线速查表：HC-SR04；适用 STM32G071RB 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G0 模块接线速查表：HC-SR04（STM32G071RB）"
+description: "STM32G0 模块接线速查表：HC-SR04；适用 STM32G071RB 与 STM32CubeG0 v1.6.1 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G0 / STM32G071RB / STM32CubeG0 v1.6.1 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32G0 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32G0 模块接线速查表：HC-SR04（STM32G071RB · R01-002）
+# STM32G0 模块接线速查表：HC-SR04（STM32G071RB）
 
-> **适用型号/版本**：STM32G0（代表型号：STM32G071RB）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G0（代表型号：STM32G071RB）｜ **SDK/工具链**：STM32CubeG0 v1.6.1 / HAL v1.6.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **旋转编码器/按键**：推荐接线 A/B/按键→GPIO + 上拉，公共端→GND；电气要求：机械抖动需硬件 RC 或软件消抖；3.3V 上拉；施工提示：EXTI 边沿+消抖；编码器正交解码可用 TIM encoder 模式。
 8. **ILI9341 SPI TFT** 接线：VCC→3V3，GND→GND，SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO；电平/上拉/供电约束：3.3V；部分模块 5V 兼容但逻辑可能 5V；注意：FSMC 并口可提速（大容量 STM32）；SPI 模式注意片选时序；上电前用万用表核对 VCC-GND 不短路。
 9. **W25Q64 SPI Flash** — VCC→3V3，GND→GND，CS→PA4（SPI1_NSS），CLK→PA5（SPI1_SCK），DI→PA7（SPI1_MOSI），DO→PA6（SPI1_MISO），WP/HOLD→3V3；边界条件：3.3V 逻辑；CS 上拉 10k；去耦 100nF；易错点：WP/HOLD 悬空易误写；QSPI 模式需正确配置；DMA 读取注意 Cache；首次接线先只接电源与地，确认无发热再接入信号线。
-10. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+10. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 11. **ESP8266/ESP-01 Wi-Fi（AT）** 接线：VCC→3.3V（≥300mA），GND→GND，TX→RX，RX→TX，EN→3.3V；电平/上拉/供电约束：3.3V 供电且电流大，不能接 5V；AT 串口 3.3V TTL；注意：启动电流大需 470uF；AT 固件波特率 115200；透传/协议限制；上电前用万用表核对 VCC-GND 不短路。
 12. **SG90/MG996R 舵机** — 5V 独立电源→红线，GND→棕线，信号→定时器 PWM GPIO；边界条件：堵转电流大，独立 5V 供电共地；信号 3.3V PWM；易错点：TIM PWM 50Hz；注意定时器通道与引脚 AF 映射；电源跌落复位；首次接线先只接电源与地，确认无发热再接入信号线。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32G0 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32G0 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-g0-wiring-005](./r01-stm32-g0-wiring-005.md)
+
+---
+
+**上一篇**：[STM32G0 模块接线速查表：BME280/BMP280（STM32G030F6P6 · R0](./r01-stm32-g0-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G0 模块接线速查表：WS2812B 灯带（STM32G0B1RET6](./r01-stm32-g0-wiring-003.md)

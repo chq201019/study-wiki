@@ -1,18 +1,16 @@
 ---
-title: "nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用（nRF52840-DK · R03-007）"
-description: "nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用（nRF52840-DK）"
+description: "nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/错误码"
   - "series/nrf52"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "错误码"
 series: "nrf52"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用（nRF52840-DK · R03-007）
+# nRF52 错误码速查表：SPI 多从机冲突与 MISO 争用（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,13 +42,13 @@ sources:
 3. **SPI 多从机冲突与 MISO 争用｜典型错误与触发条件**：NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突）；NRF_ERROR_INVALID_STATE（SPIM 未初始化）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **SPI 多从机冲突与 MISO 争用｜状态与寄存器定位**：调试时优先校验 NRF_ERROR_INVALID_STATE（SPIM 未初始化） 与 SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 的状态/错误标志；SPIM_FREQUENCY、SPIM_TXD.PTR 需回读；NRF_ERROR_BUSY（SPIM 传输未结束）。
 5. **SPI 多从机冲突与 MISO 争用｜电气与接线排查**：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；TWIM/SPIM/UARTE 使用 EasyDMA，TX/RX 缓冲需在 RAM 且传输完成前不可修改。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **SPI 多从机冲突与 MISO 争用｜时钟/波特率/位定时查验**：SPIM_RXD.PTR 与 nrfx_spim_init() 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_BUSY（SPIM 传输未结束） 常由时钟误差、预分频或晶振负载电容引起。
+6. **SPI 多从机冲突与 MISO 争用｜时钟/波特率/位定时查验**：SPIM_RXD.PTR 与 nrfx_spim_init 相应的时钟源/分频/采样点按数据手册重算；NRF_ERROR_BUSY（SPIM 传输未结束） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 多从机冲突与 MISO 争用｜中断/DMA/标志清除边界**：SPIM EVENTS_ENDRX 未触发（未清事件/未使能）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 多从机冲突与 MISO 争用｜四类总线错误交叉区分**：同页还需区分 I2C：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）；UART：NRF_ERROR_INVALID_STATE（UARTE 未初始化）；CAN：MCP2515 CANINTF.TX0IF/RX0IF 未清；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 多从机冲突与 MISO 争用｜定位命令与日志**：west flash --runner nrfjprog；nrfjprog --ids；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 多从机冲突与 MISO 争用｜修复步骤（按顺序）**：先核实供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **SPI 多从机冲突与 MISO 争用｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） 是否仍存在、nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset 参数是否变化，并对比修改前后寄存器/波形。
-12. **SPI 多从机冲突与 MISO 争用｜来源与核验边界**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
+12. **SPI 多从机冲突与 MISO 争用｜来源与核验边界**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-007
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: SPI 多从机冲突与 MISO 争用 | 适用: nRF52840-DK | SPIM + EasyDMA */
 #include "nrfx_spim.h"
 static nrfx_spim_t spim0 = NRFX_SPIM_INSTANCE(0);
@@ -82,7 +80,7 @@ void r03_spim_xfer(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF52840-DK 的「SPI 多从机冲突与 MISO 争用」排查清单查验 NRF_ERROR_INVALID_STATE（SPIM 未初始化） 与 SPIM EVENTS_ENDRX 未触发（未清事件/未使能），防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF52840-DK 的「SPI 多从机冲突与 MISO 争用」排查清单查验 NRF_ERROR_INVALID_STATE（SPIM 未初始化） 与 SPIM EVENTS_ENDRX 未触发（未清事件/未使能），防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_spim_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「SPI 多从机冲突与 MISO 争用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（nRF52840-DK）：围绕「SPI 多从机冲突与 MISO 争用」在 NRF_ERROR_INVALID_STATE（SPIM 未初始化） 上搭建最小测试，记录 `nrfjprog --ids` 的输出，并比对 `SPIM_PSEL.MISO` 的读回值。
-- 任务 B：以 SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 作交叉排查，对照 `SPIM_PSEL.CSN` 与 `SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）` 排查波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 作交叉排查，对照 `SPIM_PSEL.CSN` 与 `SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「NRF_ERROR_INVALID_STATE（SPIM 未初始化）」边界场景，按本页定位步骤排查并用 `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: SPI 多从机冲突与 MISO 争用 | 总线: SPI | 焦点: NRF_ERROR_INVALID_STATE（SPIM 未初始化）
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；P0.22–P0.27（SPI/I2C/TWIM 常用） | NRF_ERROR_INVALID_STATE（SPIM 未初始化） / SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 复用与电平核对 | R03-007-P743 |
-| 寄存器与标志 | SPIM_EVENTS_ENDRX / SPIM_PSEL.SCK | 示例地址 0x24；按 nRF52840 Product Specification v1.11 读回 | R03-007-R957 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T335 |
-| 错误注入与恢复 | NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） | 轮询超时 8 ms；清标志后重试并记录波形 | R03-007-E757 |
-| 复核命令与证据 | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF52840-DK；保留日志/抓包/寄存器读回 | R03-007-C410 |
+| 本页引脚组合 | SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS）；P0.22–P0.27（SPI/I2C/TWIM 常用） | NRF_ERROR_INVALID_STATE（SPIM 未初始化） / SPIM EVENTS_ENDRX 未触发（未清事件/未使能） 复用与电平核对 | |
+| 寄存器与标志 | SPIM_EVENTS_ENDRX / SPIM_PSEL.SCK | 示例地址 0x24；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） | 轮询超时 8 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset` | nRF52840-DK；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：SPI TFT（P0.23 SCK/P0.24 MOSI/P0.22 CS） → SPIM_EVENTS_ENDRX → NRF_ERROR_INVALID_PARAM（SCK/MOSI/MISO/CS 引脚冲突） → `nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-007-nrf52-spi-0013；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x19 0x04 0x25 0xF6` | SPI 命令/回读字节比对 | R03-007-V402 |
-| V2 | `0x9F 0xF9 0xC8 0xA7 0x10` | SPI 命令/回读字节比对 | R03-007-V396 |
-| V3 | `0x9F 0xFC 0xC5 0x47 0x53` | SPI 命令/回读字节比对 | R03-007-V582 |
-| V4 | `0x9F 0x90 0xA2 0x71 0xB2` | SPI 命令/回读字节比对 | R03-007-V245 |
-| V5 | `0x9F 0xE4 0xC6 0xFC 0x00` | SPI 命令/回读字节比对 | R03-007-V638 |
-| V6 | `0x9F 0x1F 0x8F 0x11 0x1F` | SPI 命令/回读字节比对 | R03-007-V912 |
-| V7 | `0x9F 0x39 0x0D 0x10 0xCD` | SPI 命令/回读字节比对 | R03-007-V299 |
-| V8 | `0x9F 0x13 0xBD 0x50 0xB6` | SPI 命令/回读字节比对 | R03-007-V811 |
+| V1 | `0x9F 0x19 0x04 0x25 0xF6` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xF9 0xC8 0xA7 0x10` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xFC 0xC5 0x47 0x53` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x90 0xA2 0x71 0xB2` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xE4 0xC6 0xFC 0x00` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x1F 0x8F 0x11 0x1F` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x39 0x0D 0x10 0xCD` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x13 0xBD 0x50 0xB6` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x24; SPEED=100000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=8
-echo 'R03-007 spi nrf52 926907'
+echo ' spi nrf52 926907'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-007 spi nrf52 926907'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-nrf52-error-008.md)
-- [上一轮同类速查表 R02](./r02-nrf52-error-007.md)
+- [相关速查表：（同系列同表型）](./r03-nrf52-error-008.md)
+- [上一轮同类速查表](./r02-nrf52-error-007.md)
+
+---
+
+**上一篇**：[nRF52 错误码速查表：SPI DMA 缓冲/缓存一致性错误（Adafruit Feather](./r03-nrf52-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 错误码速查表：SPI Flash/屏初始化失败错误（nRF52840 Dongle](./r03-nrf52-error-008.md)

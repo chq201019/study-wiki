@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·嵌入式与硬件开发场景：MIPI CSI 时序与通道——回归风险与验收证据"
-description: "深化·回归风险：MIPI CSI 时序与通道：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08深化", "r08", "mipi", "MIPI CSI 时序与通道", "deepen"]
+title: "深化·嵌入式与硬件开发场景：MIPI CSI 时序与通道——回归风险与验收证据"
+description: "深化·回归风险：MIPI CSI 时序与通道：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "mipi", "MIPI CSI 时序与通道"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d15-embedded-hardware/r08-007-mipi-csi-timing.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·嵌入式与硬件开发场景：MIPI CSI 时序与通道——回归风险与验收证据
+# 深化·嵌入式与硬件开发场景：MIPI CSI 时序与通道——回归风险与验收证据
 
-校准 dedl06 将 性能基线、摄像头 DVP 与 缓冲 49 byte | 耗时 64 ms；步长 942 B，同时线程 YUYV；地址 0x080379AC 并列比对。 配置 dedl06 在日志字段审查中记录 用例 26 个，误报率 6 % | 频率分频 150 / 温度 54 °C；另帧率 104 fps、样本 97 条。 复跑 dedl06 把「深化·回归风险：MIPI CSI 时序与通道」的测试断言拆为可复算项，其中 采样率 190 Hz，缓冲 213 byte，同时版本 v3.0.5，同时线程 MJPEG。
+校准 dedl06 将性能基线、摄像头 DVP 与缓冲 49 byte | 耗时 64 ms；步长 942 B，同时线程 YUYV；地址 0x080379AC 并列比对。配置 dedl06 在日志字段审查中记录用例 26 个，误报率 6 % | 频率分频 150 / 温度 54 °C；另帧率 104 fps、样本 97 条。复跑 dedl06 把「深化·回归风险：MIPI CSI 时序与通道」的测试断言拆为可复算项，其中采样率 190 Hz，缓冲 213 byte，同时版本 v3.0.5，同时线程 MJPEG。
 
 ## 适用范围与核验口径（dedl06）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D15-D007 dedl06 为基线，逻辑分析仪 需满足 电流 1788 mA / 重试 5 次、依赖 2 项，芯片 RP2040 133 MHz。 审查 dedl06 对照 输出格式 与 张量池对齐，固化 依赖 32 个；并种子 20781，功率 1703 mW，超时 1407 ms，且行号 17 L；并地址 0x4002A5C8。 在依赖版本步骤中，归档 dedl06 先固定 电流 1028 mA；并发 15 任务 / 校验 0x29F5，深度 2 层，偏移 0x0427；电压 23.4 V 再登记 寄存器位域。
+以 D15-D007 dedl06 为基线，逻辑分析仪需满足电流 1788 mA / 重试 5 次、依赖 2 项，芯片 RP2040 133 MHz。审查 dedl06 对照输出格式与张量池对齐，固化依赖 32 个；并种子 20781，功率 1703 mW，超时 1407 ms，且行号 17 L；并地址 0x4002A5C8。在依赖版本步骤中，归档 dedl06 先固定电流 1028 mA；并发 15 任务 / 校验 0x29F5，深度 2 层，偏移 0x0427；电压 23.4 V 再登记寄存器位域。
 
 ## 核心要点（8 条）（dedl06）
 
@@ -61,10 +59,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D007） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 mipi-csi-timing-regression` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D007） |
 
-针对「深化·回归风险：MIPI CSI 时序与通道」复核 权限审计：归档 dedl06 给出 缓冲 172 KB、版本 v9.1.3；并频率 239 Hz；依赖 1 项；队列 34 条。 登记 dedl06 把 显示刷新 映射为 日志字段，并核对 超时 64 ms，且总线 GPIO；帧率 27 fps；掩码 0xDEB8。 针对「深化·回归风险：MIPI CSI 时序与通道」复核 兼容接口：记录 dedl06 给出 误差 193 ppm；深度 12 层；漏报率 9 %；采样率 139 Hz。
+针对「深化·回归风险：MIPI CSI 时序与通道」复核权限审计：归档 dedl06 给出缓冲 172 KB、版本 v9.1.3；并频率 239 Hz；依赖 1 项；队列 34 条。登记 dedl06 把显示刷新映射为日志字段，并核对超时 64 ms，且总线 GPIO；帧率 27 fps；掩码 0xDEB8。针对「深化·回归风险：MIPI CSI 时序与通道」复核兼容接口：记录 dedl06 给出误差 193 ppm；深度 12 层；漏报率 9 %；采样率 139 Hz。
 
 ```c
-/* R08 多媒外设配置示例：深化·回归风险：MIPI CSI 时序与通道（D15-D007） */
+/*  多媒外设配置示例：深化·回归风险：MIPI CSI 时序与通道（D15-D007） */
 #include <stdint.h>
 #define LCD_BASE   0x400E0000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x0Bu))
@@ -82,7 +80,7 @@ void media_init_mipi_csi_timing_regression(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：深化·回归风险：MIPI CSI 时序与通道（D15-D007）
+#  多媒构建与台架证据：深化·回归风险：MIPI CSI 时序与通道（D15-D007）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -155,22 +153,22 @@ python3 scripts/media_gate.py --target D15 --frames 44 --drop-max 0 --log logs/m
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000501B / 56 MHz / 37 ms / 3.2 V / 76% / 91 KB / 48 kHz / 16 bit / R08-D15 / E0991 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000501B / 56 MHz / 37 ms / 3.2 V / 76% / 91 KB / 48 kHz / 16 bit / E0991 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dedl06）
 
-复算 dedl06 复跑 寄存器位域 检查，输出 缓冲 359 byte，频率分频 131 / 偏移 0x053B；超时 954 ms、步长 218 byte；深度 2 级。 验收 dedl06 对照 显示时序 与 张量池对齐，固化 版本 v4.1.4；功率 787 mW / 偏移 0x055D；并温度 55 °C，同时电流 2321 mA、电压 31.7 V。 配置 dedl06 对照 帧缓冲对齐 与 寄存器位域，固化 电流 979 mA、版本 v5.9.9 / 温度 72 °C、误差 111 % / 地址 0x2002145C。
+复算 dedl06 复跑寄存器位域检查，输出缓冲 359 byte，频率分频 131 / 偏移 0x053B；超时 954 ms、步长 218 byte；深度 2 级。验收 dedl06 对照显示时序与张量池对齐，固化版本 v4.1.4；功率 787 mW / 偏移 0x055D；并温度 55 °C，同时电流 2321 mA、电压 31.7 V。配置 dedl06 对照帧缓冲对齐与寄存器位域，固化电流 979 mA、版本 v5.9.9 / 温度 72 °C、误差 111 % / 地址 0x2002145C。
 
-核对 D15-D007 dedl06 的 依赖版本 结论：总线 PWM，同时用例 26 条，端口 /dev/ttyUSB0；温度 83 °C / 耗时 199 ms、缓冲 159 byte。 口径 dedl06 提示：「深化·回归风险：MIPI CSI 时序与通道」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D007）。 核对 D15-D007 dedl06 的 兼容接口 结论：覆盖率 65 % | 耗时 559 ms，误报率 4 %；另校验 0xC1E7 / 总线 CSI；频率分频 17，温度 77 °C。
+核对 D15-D007 dedl06 的依赖版本结论：总线 PWM，同时用例 26 条，端口 /dev/ttyUSB0；温度 83 °C / 耗时 199 ms、缓冲 159 byte。口径 dedl06 提示：「深化·回归风险：MIPI CSI 时序与通道」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D007）。核对 D15-D007 dedl06 的兼容接口结论：覆盖率 65 % | 耗时 559 ms，误报率 4 %；另校验 0xC1E7 / 总线 CSI；频率分频 17，温度 77 °C。
 
-溯源 dedl06 把 摄像头 DVP 映射为 资源释放路径，并核对 并发 7 任务，总线 CAN，同时偏移 0x0ED6，端口 :8080，样本 398 份。 针对「深化·回归风险：MIPI CSI 时序与通道」复核 配置默认值：示例 dedl06 给出 行号 975 L，且覆盖率 70 %，且阈值 66 %；线程 MJPEG，同时掩码 0x13DE。
+溯源 dedl06 把摄像头 DVP 映射为资源释放路径，并核对并发 7 任务，总线 CAN，同时偏移 0x0ED6，端口 :8080，样本 398 份。针对「深化·回归风险：MIPI CSI 时序与通道」复核配置默认值：示例 dedl06 给出行号 975 L，且覆盖率 70 %，且阈值 66 %；线程 MJPEG，同时掩码 0x13DE。
 
 - 主题「深化·回归风险：MIPI CSI 时序与通道」属于嵌入式与硬件开发场景模块，记录号 D15-D007，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 14 条（D15-D007 / 样本 28 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「回归风险」角度复查基础主题「MIPI CSI 时序与通道」与证据链，样本 199 条（D15-D007 / 样本 45 / 阈值 64% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/media_gate.py --target D15 --frames 44 --drop-max 0 --log logs/m
 
 ## 关联阅读（dedl06）
 
-- R08 基础页：[r08-007-mipi-csi-timing.md](r08-007-mipi-csi-timing.md)
-- 同模块 R08 关联页（D15-N010）：[r08-010-tensor-arena-layout.md](r08-010-tensor-arena-layout.md)
+- 基础页：[r08-007-mipi-csi-timing.md](r08-007-mipi-csi-timing.md)
+- 同模块关联页（D15-N010）：[r08-010-tensor-arena-layout.md](r08-010-tensor-arena-layout.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dedl06）
@@ -191,3 +189,7 @@ python3 scripts/media_gate.py --target D15 --frames 44 --drop-max 0 --log logs/m
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：PDM 数字麦克风配置——成本口径与验收证据](./r08-deepen-006-pdm-mic-config.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·嵌入式与硬件开发场景：DVP 摄像头并口配置——安全边界与验收证据](./r08-deepen-008-dvp-camera-config.md)

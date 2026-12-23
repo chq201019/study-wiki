@@ -1,9 +1,8 @@
 ---
-title: "提示工程：CI 回归门禁 的任务书五件套"
-description: "CI 回归门禁 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "ci-regression", "task-brief"]
+title: "提示工程：CI 回归门禁的任务书五件套"
+description: "CI 回归门禁 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "ci-regression", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：CI 回归门禁 的任务书五件套
+# 提示工程：CI 回归门禁的任务书五件套
 
-配置 fesq80：电压 3.4 V，总线 I2C，接口 GPIO，重试 6 轮，时钟 78 MHz，样本 23 组。 样例 fesq80：校验 0xCD18、接口 PWM、温度 74 °C、电流 234 mA；主题 CI 回归门禁 · 任务书五件套。 记录 fesq80：样本 62 组，重试 4 次，电流 573 mA，步长 49 B，温度 16 °C，时钟 21 MHz。
+配置 fesq80：电压 3.4 V，总线 I2C，接口 GPIO，重试 6 轮，时钟 78 MHz，样本 23 组。样例 fesq80：校验 0xCD18、接口 PWM、温度 74 °C、电流 234 mA；主题 CI 回归门禁 · 任务书五件套。记录 fesq80：样本 62 组，重试 4 次，电流 573 mA，步长 49 B，温度 16 °C，时钟 21 MHz。
 
 ## 适用范围与核验口径（gdgziq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 fesq80：时钟 102 MHz；步长 34 B；重试 4 轮；功率 216 mW；校验 0x9B88；频率 313 kHz。 记录 fesq80：电流 57 mA；频率 667 kHz；时钟 213 MHz；接口 I2C。 示例 fesq80：电压 2.5 V、总线 I2C、温度 17 °C、阈值 67 %。
+核对 fesq80：时钟 102 MHz；步长 34 B；重试 4 轮；功率 216 mW；校验 0x9B88；频率 313 kHz。记录 fesq80：电流 57 mA；频率 667 kHz；时钟 213 MHz；接口 I2C。示例 fesq80：电压 2.5 V、总线 I2C、温度 17 °C、阈值 67 %。
 
 ## 核心要点（8 条）（gdgziq）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-021） |
 | `promptfoo eval -c eval_ci-regression-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-021） |
 
-记录 fesq80：频率 762 kHz；时钟 29 MHz；偏移 0xB42A；校验 0xE940；阈值 81 %；掩码 0xDB63。 复核 fesq80：功率 67 mW；接口 I2C；校验 0x3798；温度 94 °C；电压 3.0 V。 复核 fesq80：校验 0xCD18；温度 86 °C；功率 114 mW；总线 GPIO。
+记录 fesq80：频率 762 kHz；时钟 29 MHz；偏移 0xB42A；校验 0xE940；阈值 81 %；掩码 0xDB63。复核 fesq80：功率 67 mW；接口 I2C；校验 0x3798；温度 94 °C；电压 3.0 V。复核 fesq80：校验 0xCD18；温度 86 °C；功率 114 mW；总线 GPIO。
 
 ```markdown
 # 任务书模板：CI 回归门禁 · 任务书五件套（D02-new-021）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C095 / 112 MHz / 159 ms / 3.1 V / 71% / 213 KB / R06-D02 / E0916 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C095 / 112 MHz / 159 ms / 3.1 V / 71% / 213 KB / E0916 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gdgziq）
 
-示例 fesq80：偏移 0x40CF，温度 92 °C，电压 3.2 V，超时 552 ms。 基线 fesq80：温度 36 °C、功率 572 mW、频率 220 kHz、超时 549 ms、电流 370 mA、电压 2.3 V。 核对 fesq80：总线 PWM；超时 445 ms；校验 0x3798；偏移 0xB2CF；阈值 71 %；命令 promptfoo eval -c promptfooconfig.yaml。
+示例 fesq80：偏移 0x40CF，温度 92 °C，电压 3.2 V，超时 552 ms。基线 fesq80：温度 36 °C、功率 572 mW、频率 220 kHz、超时 549 ms、电流 370 mA、电压 2.3 V。核对 fesq80：总线 PWM；超时 445 ms；校验 0x3798；偏移 0xB2CF；阈值 71 %；命令 promptfoo eval -c promptfooconfig.yaml。
 
-对照 fesq80：频率 507 kHz、电压 2.5 V、偏移 0xB42A、掩码 0x824E。 核对 fesq80：偏移 0x40CF，步长 18 KB，阈值 80 %，样本 117 条，超时 392 ms，总线 PWM。 基线 fesq80：电流 183 mA；时钟 84 MHz；偏移 0xB42A；重试 4 次；总线 UART。
+对照 fesq80：频率 507 kHz、电压 2.5 V、偏移 0xB42A、掩码 0x824E。核对 fesq80：偏移 0x40CF，步长 18 KB，阈值 80 %，样本 117 条，超时 392 ms，总线 PWM。基线 fesq80：电流 183 mA；时钟 84 MHz；偏移 0xB42A；重试 4 次；总线 UART。
 
-归档 fesq80：步长 56 B，掩码 0x10C8，总线 SPI，接口 PWM。 记录 fesq80：步长 47 KB；样本 47 条；频率 20 kHz；时钟 210 MHz；重试 7 轮。 归档 fesq80：校验 0xCD18；温度 23 °C；功率 793 mW；接口 PWM；电流 285 mA。 对照 fesq80：偏移 0x40CF，频率 362 kHz，步长 9 KB，功率 718 mW。 示例 fesq80：重试 6 轮、时钟 177 MHz、偏移 0xB42A、功率 283 mW。
+归档 fesq80：步长 56 B，掩码 0x10C8，总线 SPI，接口 PWM。记录 fesq80：步长 47 KB；样本 47 条；频率 20 kHz；时钟 210 MHz；重试 7 轮。归档 fesq80：校验 0xCD18；温度 23 °C；功率 793 mW；接口 PWM；电流 285 mA。对照 fesq80：偏移 0x40CF，频率 362 kHz，步长 9 KB，功率 718 mW。示例 fesq80：重试 6 轮、时钟 177 MHz、偏移 0xB42A、功率 283 mW。
 
 ## 关联阅读（gdgziq）
 
-- R06 配套深化页：[r06-deepen-021-ci-regression-task-brief.md](r06-deepen-021-ci-regression-task-brief.md)
-- 同模块 R06 关联页（D02-new-008）：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
+- 配套深化页：[r06-deepen-021-ci-regression-task-brief.md](r06-deepen-021-ci-regression-task-brief.md)
+- 同模块关联页（D02-new-008）：[r06-008-integration-e2e-few-shot.md](r06-008-integration-e2e-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gdgziq）
 
-验收 fesq80：功率 60 mW；温度 47 °C；阈值 91 %；频率 296 kHz；重试 8 轮；校验 0x220A。 跟踪 fesq80：温度 77 °C；功率 816 mW；校验 0x3798；样本 62 份；总线 I2C。 示例 fesq80：接口 PWM，电压 2.9 V，校验 0x3798，温度 69 °C。 归档 fesq80：温度 95 °C，样本 27 组，掩码 0xBD63，时钟 29 MHz，步长 38 KB。 提醒 fesq80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 任务书五件套」记录不符以官方最新页面为准。 核对 fesq80：记录 D02-new-021 的主题为「CI 回归门禁 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+验收 fesq80：功率 60 mW；温度 47 °C；阈值 91 %；频率 296 kHz；重试 8 轮；校验 0x220A。跟踪 fesq80：温度 77 °C；功率 816 mW；校验 0x3798；样本 62 份；总线 I2C。示例 fesq80：接口 PWM，电压 2.9 V，校验 0x3798，温度 69 °C。归档 fesq80：温度 95 °C，样本 27 组，掩码 0xBD63，时钟 29 MHz，步长 38 KB。提醒 fesq80：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · 任务书五件套」记录不符以官方最新页面为准。核对 fesq80：记录 D02-new-021 的主题为「CI 回归门禁 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的注入隔离与验收](./r06-020-embedded-hil-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：CI 回归门禁的上下文预算与分层](./r06-022-ci-regression-context-budget.md)

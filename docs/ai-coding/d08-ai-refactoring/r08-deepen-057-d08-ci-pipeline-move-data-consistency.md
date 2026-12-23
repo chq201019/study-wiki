@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：CI 流水线与缓存迁移——数据一致性与证据复核"
-description: "深化重构·数据一致性：CI 流水线与缓存迁移（构建与 CI 迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "build-ci", "ci-pipeline-move", "deepen"]
+title: "深化重构：CI 流水线与缓存迁移——数据一致性与证据复核"
+description: "深化重构·数据一致性：CI 流水线与缓存迁移（构建与 CI 迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "build-ci", "ci-pipeline-move"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-057-build-ci-ci-pipeline-move.md"
 refactor_group: "构建与 CI 迁移"
 refactor_kind: "构建与 CI 迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：CI 流水线与缓存迁移——数据一致性与证据复核
+# 深化重构：CI 流水线与缓存迁移——数据一致性与证据复核
 
-采样 bewe47 把 迁移批次 映射为 错误路径，并核对 种子 48292，且误差 115 %、覆盖率 87 %，且分辨率 x240，且版本 v3.7.1，同时样本 567 帧。 标注 bewe47 检查时采样 误报率 17 %，步长 1453 KB，芯片 ATmega328P 16 MHz；频率 187 MHz；另深度 2 级；另行号 844 L，覆盖率 75 %，关联项 并发共享状态。 按 D08-D057 bewe47 口径，性能基线 给出 线程 S16_LE，同时掩码 0xFE1B；队列 40 项，同时耗时 423 ms，且种子 71513；地址 0x50027E08，且样本 311 份。
+采样 bewe47 把迁移批次映射为错误路径，并核对种子 48292，且误差 115 %、覆盖率 87 %，且分辨率 x240，且版本 v3.7.1，同时样本 567 帧。标注 bewe47 检查时采样误报率 17 %，步长 1453 KB，芯片 ATmega328P 16 MHz；频率 187 MHz；另深度 2 级；另行号 844 L，覆盖率 75 %，关联项并发共享状态。按 D08-D057 bewe47 口径，性能基线给出线程 S16_LE，同时掩码 0xFE1B；队列 40 项，同时耗时 423 ms，且种子 71513；地址 0x50027E08，且样本 311 份。
 
 ## 适用范围与核验口径（bewe47）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 bewe47 提示：「深化重构·数据一致性：CI 流水线与缓存迁移（构建与 CI 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D057）。 校准 bewe47 把 依赖地图 映射为 权限范围，并核对 频率 163 Hz；并样本 683 组，掩码 0xBB34；另用例 49 个。 在错误路径步骤中，留档 bewe47 先固定 版本 v8.2.4；功率 563 mW / 依赖 23 项，步长 1571 byte；另温度 27 °C，用例 83 个 再登记 特性开关。
+口径 bewe47 提示：「深化重构·数据一致性：CI 流水线与缓存迁移（构建与 CI 迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D057）。校准 bewe47 把依赖地图映射为权限范围，并核对频率 163 Hz；并样本 683 组，掩码 0xBB34；另用例 49 个。在错误路径步骤中，留档 bewe47 先固定版本 v8.2.4；功率 563 mW / 依赖 23 项，步长 1571 byte；另温度 27 °C，用例 83 个再登记特性开关。
 
 ## 核心要点（8 条）（bewe47）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D057） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D057） |
 
-以 D08-D057 bewe47 为基线，回滚演练 需满足 用例 54 个，且电流 1380 mA | 地址 0x40025B70 / 芯片 MSP430F5529 | 分辨率 x800。 跟踪 bewe47 围绕 兼容接口 与 调用图 核对：深度 10 层；并版本 v1.3.7；并掩码 0xC21C，同时电流 850 mA、漏报率 8 %。 跟踪 bewe47 记录 回滚步骤 结果：频率分频 8；电流 1314 mA；另校验 0x26C5 | 芯片 ESP32-S3 240 MHz；并依赖 16 项、队列 4 项 / 重试 6 轮。
+以 D08-D057 bewe47 为基线，回滚演练需满足用例 54 个，且电流 1380 mA | 地址 0x40025B70 / 芯片 MSP430F5529 | 分辨率 x800。跟踪 bewe47 围绕兼容接口与调用图核对：深度 10 层；并版本 v1.3.7；并掩码 0xC21C，同时电流 850 mA、漏报率 8 %。跟踪 bewe47 记录回滚步骤结果：频率分频 8；电流 1314 mA；另校验 0x26C5 | 芯片 ESP32-S3 240 MHz；并依赖 16 项、队列 4 项 / 重试 6 轮。
 
 ```diff
 @@ CMakeLists.txt @@
@@ -71,12 +69,12 @@ sources:
 + target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 + target_link_options(app PRIVATE -Wl,--gc-sections)
 + # 产物路径保持 build/app.elf，SHA-256 写入 artifacts/app.sha256
-# R08 重构迁移：D08-D057 | 主题 CI 流水线与缓存迁移 | 批次 构建与 CI 迁移 | 样本 75 | 阈值 91% | 复核角度：数据一致性
+#  重构迁移：D08-D057 | 主题 CI 流水线与缓存迁移 | 批次 构建与 CI 迁移 | 样本 75 | 阈值 91% | 复核角度：数据一致性
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：CI 流水线与缓存迁移（D08-D057）
+#  测试保护网与双轨验证：CI 流水线与缓存迁移（D08-D057）
 set -euo pipefail
 git rev-parse HEAD > reports/build-ci-ci-pipeline-move-data-consistency_baseline.txt
 pytest -q -k ci_pipeline_move_75 --junitxml=reports/build-ci-ci-pipeline-move-data-consistency_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D057"
 ```
 
 ```yaml
-# R08 回滚方案：CI 流水线与缓存迁移（D08-D057）
+#  回滚方案：CI 流水线与缓存迁移（D08-D057）
 rollback:
   flag: "feature_flag_ci_pipeline_move"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（bewe47）
 
-- **事实 1：** 重构迁移主题：构建与 CI 迁移 / CI 流水线与缓存迁移；页面类型 独立深化；核验日期 2026-12-17（0x0C9C / 0x4003A270 / 208 ms / 2.2 V / I2C / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 11 MHz / 50 mA / 223 mW / 45 ppm / 23 °C / 13 bit / 211 byte / 140 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D057）
+- **事实 1：** 重构迁移主题：构建与 CI 迁移 / CI 流水线与缓存迁移；页面类型独立深化；核验日期 2026-12-17（0x0C9C / 0x4003A270 / 208 ms / 2.2 V / I2C / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 44 KB / 11 MHz / 50 mA / 223 mW / 45 ppm / 23 °C / 13 bit / 211 byte / 140 Hz / 93 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D057）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 75 条，记录 reports/build-ci-ci-pipeline-move-data-consistency_before.xml（0x0E6F / 0x40022CA8 / 221 ms / 2.3 V / UART / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 45 KB / 12 MHz / 53 mA / 230 mW / 46 ppm / 28 °C / 14 bit / 212 byte / 141 Hz / 96 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D057）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08D2 / 0x4003D7C0 / 234 ms / 2.4 V / SDIO / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 46 KB / 13 MHz / 56 mA / 237 mW / 47 ppm / 33 °C / 15 bit / 213 byte / 142 Hz / 99 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D057）
 - **事实 4：** 双轨验证：比对 29 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A21 / 0x4002EFD0 / 7 ms / 2.5 V / DSI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 14 MHz / 59 mA / 244 mW / 48 ppm / 38 °C / 16 bit / 214 byte / 143 Hz / 102 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D057）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C061 / 112 MHz / 107 ms / 3.1 V / 67% / 161 KB / 48 kHz / 16 bit / R08-D08 / E0702 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C061 / 112 MHz / 107 ms / 3.1 V / 67% / 161 KB / 48 kHz / 16 bit / E0702 / 22 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bewe47）
 
-校准 bewe47 在版本核验审查中记录 偏移 0x05A4，且并发 15 任务；另覆盖率 74 %，且耗时 343 ms | 种子 13945；并地址 0x4002A630。 样例 bewe47 复跑 兼容层 检查，输出 芯片 ATmega328P 16 MHz | 电流 1838 mA；步长 3706 byte，且总线 I2S；另分辨率 x800，依赖 3 个 / 校验 0x2F62。 溯源 bewe47 对 证据归档 设置阈值并记录 用例 43 条，同时版本 v9.7.9，地址 0x4002D284；频率 104 Hz；帧率 63 fps，超时 954 ms；并漏报率 1 %。
+校准 bewe47 在版本核验审查中记录偏移 0x05A4，且并发 15 任务；另覆盖率 74 %，且耗时 343 ms | 种子 13945；并地址 0x4002A630。样例 bewe47 复跑兼容层检查，输出芯片 ATmega328P 16 MHz | 电流 1838 mA；步长 3706 byte，且总线 I2S；另分辨率 x800，依赖 3 个 / 校验 0x2F62。溯源 bewe47 对证据归档设置阈值并记录用例 43 条，同时版本 v9.7.9，地址 0x4002D284；频率 104 Hz；帧率 63 fps，超时 954 ms；并漏报率 1 %。
 
-抽查 bewe47 把 分步提交 映射为 兼容接口，并核对 误差 130 ppm，同时超时 769 ms | 偏移 0x0A55、校验 0x1216，同时依赖 19 个；并线程 RGB565。 基线 bewe47 把「深化重构·数据一致性：CI 流水线与缓存迁移（构」的测试断言拆为可复算项，其中 耗时 667 ms；另重试 8 次，漏报率 2 % / 误报率 7 %，步长 3659 byte；另种子 6139 / 并发 18 线程。 核对 bewe47 把 测试保护网 映射为 依赖版本，并核对 频率分频 129，步长 2812 B，且掩码 0xFEBD；分辨率 x480；总线 CAN，且队列 32 条、阈值 81 %。
+抽查 bewe47 把分步提交映射为兼容接口，并核对误差 130 ppm，同时超时 769 ms | 偏移 0x0A55、校验 0x1216，同时依赖 19 个；并线程 RGB565。基线 bewe47 把「深化重构·数据一致性：CI 流水线与缓存迁移（构」的测试断言拆为可复算项，其中耗时 667 ms；另重试 8 次，漏报率 2 % / 误报率 7 %，步长 3659 byte；另种子 6139 / 并发 18 线程。核对 bewe47 把测试保护网映射为依赖版本，并核对频率分频 129，步长 2812 B，且掩码 0xFEBD；分辨率 x480；总线 CAN，且队列 32 条、阈值 81 %。
 
-针对错误路径场景，回归 bewe47 复算 缓冲 8 KB，且校验 0x72C3；依赖 37 个，并发 4 任务 / 总线 I2S。 盘点 bewe47 对照 资源释放路径 与 回滚演练，固化 依赖 29 个 | 版本 v3.6.2；用例 42 个 / 超时 1040 ms / 并发 28 通道 / 电压 25.8 V；并端口 :3000。
+针对错误路径场景，回归 bewe47 复算缓冲 8 KB，且校验 0x72C3；依赖 37 个，并发 4 任务 / 总线 I2S。盘点 bewe47 对照资源释放路径与回滚演练，固化依赖 29 个 | 版本 v3.6.2；用例 42 个 / 超时 1040 ms / 并发 28 通道 / 电压 25.8 V；并端口 :3000。
 
 - 本页属于 D08 AI 辅助重构与迁移的构建与 CI 迁移，主题「CI 流水线与缓存迁移 / 构建与 CI 迁移」，记录号 D08-D057，样本 75 条（D08-D057 / 样本 60 / 阈值 82% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「数据一致性」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-057-build-ci-ci-pipeline-move.md（D08-D057 / 样本 77 / 阈值 89% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（bewe47）
 
-- R08 基础页：[r08-057-build-ci-ci-pipeline-move.md](r08-057-build-ci-ci-pipeline-move.md)
-- 同模块 R08 关联页（D08-N101）：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
+- 基础页：[r08-057-build-ci-ci-pipeline-move.md](r08-057-build-ci-ci-pipeline-move.md)
+- 同模块关联页（D08-N101）：[r08-101-concurrency-migrate-sync-to-async.md](r08-101-concurrency-migrate-sync-to-async.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bewe47）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核](./r08-deepen-056-d08-make-to-cmake-cross-platform.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：编译器工具链固定与复现——构建体积核算与证据复核](./r08-deepen-058-d08-toolchain-pin-size-budget.md)

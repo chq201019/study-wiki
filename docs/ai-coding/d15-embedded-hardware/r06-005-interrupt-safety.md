@@ -1,9 +1,8 @@
 ---
 title: "嵌入式与硬件场景：中断安全与临界区"
-description: "中断安全与临界区：第2层 R06 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r06", "嵌入式与硬件开发场景", "新写", "r06", "interrupt"]
+description: "中断安全与临界区：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "interrupt"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 嵌入式与硬件场景：中断安全与临界区
 
-口径 faby41：偏移 0x7EAC，步长 14 KB，功率 203 mW，重试 7 次，频率 686 kHz，掩码 0x77F8。 归档 faby41：样本 55 条、重试 2 次、校验 0xFF37、时钟 116 MHz；主题 中断安全与临界区。 配置 faby41：频率 670 kHz；温度 15 °C；电流 233 mA；步长 3 KB。
+口径 faby41：偏移 0x7EAC，步长 14 KB，功率 203 mW，重试 7 次，频率 686 kHz，掩码 0x77F8。归档 faby41：样本 55 条、重试 2 次、校验 0xFF37、时钟 116 MHz；主题中断安全与临界区。配置 faby41：频率 670 kHz；温度 15 °C；电流 233 mA；步长 3 KB。
 
 ## 适用范围与核验口径（bgdzea）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 faby41：阈值 76 %；重试 3 次；校验 0xFF37；接口 PWM；功率 288 mW。 对照 faby41：阈值 90 %，功率 256 mW，掩码 0xFE22，电压 3.1 V，偏移 0x4010，温度 59 °C。 口径 faby41：偏移 0x7EAC，电流 783 mA，重试 7 次，频率 629 kHz。
+口径 faby41：阈值 76 %；重试 3 次；校验 0xFF37；接口 PWM；功率 288 mW。对照 faby41：阈值 90 %，功率 256 mW，掩码 0xFE22，电压 3.1 V，偏移 0x4010，温度 59 °C。口径 faby41：偏移 0x7EAC，电流 783 mA，重试 7 次，频率 629 kHz。
 
 ## 核心要点（8 条）（bgdzea）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-new-005） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 interrupt-safety` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-new-005） |
 
-样例 faby41：重试 5 轮，样本 14 组，偏移 0x1693，温度 81 °C。 归档 faby41：接口 ADC；功率 900 mW；总线 PWM；频率 635 kHz；电压 3.5 V。 归档 faby41：频率 487 kHz，阈值 94 %，样本 95 条，超时 175 ms，掩码 0xDADD。
+样例 faby41：重试 5 轮，样本 14 组，偏移 0x1693，温度 81 °C。归档 faby41：接口 ADC；功率 900 mW；总线 PWM；频率 635 kHz；电压 3.5 V。归档 faby41：频率 487 kHz，阈值 94 %，样本 95 条，超时 175 ms，掩码 0xDADD。
 
 ```c
 /* 外设配置示例：中断安全与临界区（D15-new-005） */
@@ -146,27 +145,31 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k interrupt_safety
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400010C1 / 24 MHz / 203 ms / 3.2 V / 73% / 257 KB / R06-D15 / E0953 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400010C1 / 24 MHz / 203 ms / 3.2 V / 73% / 257 KB / E0953 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bgdzea）
 
-示例 faby41：频率 406 kHz，重试 6 轮，电流 842 mA，掩码 0x43B2，偏移 0x4010。 归档 faby41：温度 48 °C；电压 2.8 V；步长 24 KB；掩码 0x43B2。 示例 faby41：掩码 0x9706、温度 60 °C、样本 18 份、时钟 173 MHz、超时 554 ms、校验 0xD9BB；命令 idf.py set-target esp32s3 && idf.py build。
+示例 faby41：频率 406 kHz，重试 6 轮，电流 842 mA，掩码 0x43B2，偏移 0x4010。归档 faby41：温度 48 °C；电压 2.8 V；步长 24 KB；掩码 0x43B2。示例 faby41：掩码 0x9706、温度 60 °C、样本 18 份、时钟 173 MHz、超时 554 ms、校验 0xD9BB；命令 idf.py set-target esp32s3 && idf.py build。
 
-基线 faby41：样本 64 组，重试 2 次，电流 593 mA，频率 99 kHz，掩码 0xDADD。 示例 faby41：温度 57 °C、步长 6 KB、掩码 0xFE22、偏移 0x8989、功率 466 mW、重试 8 次。 样例 faby41：电流 253 mA，电压 2.1 V，掩码 0xFE22，频率 740 kHz，时钟 88 MHz，接口 ADC。
+基线 faby41：样本 64 组，重试 2 次，电流 593 mA，频率 99 kHz，掩码 0xDADD。示例 faby41：温度 57 °C、步长 6 KB、掩码 0xFE22、偏移 0x8989、功率 466 mW、重试 8 次。样例 faby41：电流 253 mA，电压 2.1 V，掩码 0xFE22，频率 740 kHz，时钟 88 MHz，接口 ADC。
 
-口径 faby41：接口 CAN；电流 348 mA；偏移 0x1693；步长 33 KB；时钟 173 MHz；校验 0xD9BB。 配置 faby41：频率 677 kHz、校验 0x38F5、步长 55 KB、接口 I2C、功率 631 mW、重试 1 轮。 样例 faby41：掩码 0x9706；时钟 194 MHz；电流 621 mA；阈值 68 %。 示例 faby41：掩码 0x9706；偏移 0x87CC；温度 83 °C；阈值 77 %；校验 0xE2A5；电压 3.5 V。 归档 faby41：电流 843 mA，接口 UART，重试 4 次，步长 8 B。
+口径 faby41：接口 CAN；电流 348 mA；偏移 0x1693；步长 33 KB；时钟 173 MHz；校验 0xD9BB。配置 faby41：频率 677 kHz、校验 0x38F5、步长 55 KB、接口 I2C、功率 631 mW、重试 1 轮。样例 faby41：掩码 0x9706；时钟 194 MHz；电流 621 mA；阈值 68 %。示例 faby41：掩码 0x9706；偏移 0x87CC；温度 83 °C；阈值 77 %；校验 0xE2A5；电压 3.5 V。归档 faby41：电流 843 mA，接口 UART，重试 4 次，步长 8 B。
 
 ## 关联阅读（bgdzea）
 
-- R06 配套深化页：[r06-deepen-005-interrupt-safety.md](r06-deepen-005-interrupt-safety.md)
-- 同模块 R06 关联页（D15-new-004）：[r06-004-rtos-priority.md](r06-004-rtos-priority.md)
+- 配套深化页：[r06-deepen-005-interrupt-safety.md](r06-deepen-005-interrupt-safety.md)
+- 同模块关联页（D15-new-004）：[r06-004-rtos-priority.md](r06-004-rtos-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bgdzea）
 
-核对 faby41：电流 525 mA，时钟 231 MHz，温度 15 °C，电压 2.8 V，偏移 0x4010。 样例 faby41：超时 198 ms；电流 248 mA；阈值 59 %；功率 270 mW；频率 189 kHz；样本 81 份。 跟踪 faby41：样本 86 份、超时 409 ms、总线 ADC、时钟 135 MHz。 归档 faby41：电压 3.1 V、总线 ADC、超时 423 ms、阈值 68 %。 提醒 faby41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断安全与临界区」记录不符以官方最新页面为准。 核对 faby41：记录 D15-new-005 的主题为「中断安全与临界区」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
+核对 faby41：电流 525 mA，时钟 231 MHz，温度 15 °C，电压 2.8 V，偏移 0x4010。样例 faby41：超时 198 ms；电流 248 mA；阈值 59 %；功率 270 mW；频率 189 kHz；样本 81 份。跟踪 faby41：样本 86 份、超时 409 ms、总线 ADC、时钟 135 MHz。归档 faby41：电压 3.1 V、总线 ADC、超时 423 ms、阈值 68 %。提醒 faby41：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「中断安全与临界区」记录不符以官方最新页面为准。核对 faby41：记录 D15-new-005 的主题为「中断安全与临界区」，命令 idf.py set-target esp32s3 && idf.py build 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件场景：RTOS 优先级与调度](./r06-004-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件场景：DMA 与 Cache 一致性](./r06-006-dma-cache.md)

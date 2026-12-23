@@ -1,6 +1,6 @@
 ---
-title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）（NVIDIA Jetson Nano/Orin Nano · R04-002）"
-description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）（NVIDIA Jetson Nano/Orin Nano）"
+description: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）；适用 NVIDIA Jetson Nano/Orin Nano 与 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/other-sbc"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "other-sbc"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson / NVIDIA Jetson Nano/Orin Nano / Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO"
@@ -24,9 +22,9 @@ sources:
   - "libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档"
 ---
 
-# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）（NVIDIA Jetson Nano/Orin Nano · R04-002）
+# BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对照速查表：步进电机脉冲与方向（API 与寄存器）（NVIDIA Jetson Nano/Orin Nano）
 
-> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-002 ｜ **本页**：R04-002-other-sbc-api-motor
+> **适用型号/版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（代表：NVIDIA Jetson Nano/Orin Nano）｜ **SDK/工具链**：Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,14 +32,14 @@ sources:
 - 芯片/内核：ARM/ARM64/RISC-V（AM335x A8、Jetson Cortex-A57/A78AE、Allwinner H616/H618、Rockchip RK3566/RK3588、D1 C906）
 - 存储与 SDK：按板卡 512 MB–8 GB（Jetson Orin Nano 4/8 GB；BeagleBone Black 512 MB）；Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO
 - 文档版本：BeagleBone Black SRM / Jetson Developer Guide / 各板官方用户手册（2026-12 核验）
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电机/执行器：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电机/执行器：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
 - 表型/平台组：API 对照（linux-sbc / other-sbc）
 - 核验日期：2026-12-16
-- 本表编号：R04-002-other-sbc-api-motor
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜步进电机脉冲与方向（API 与寄存器）**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（适用 NVIDIA Jetson Nano/Orin Nano）以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 为工具链，本篇聚焦「步进电机脉冲与方向（API 与寄存器）」（电机/执行器）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-002-other-sbc-api-motor。
+1. **主题定位与适用范围｜步进电机脉冲与方向（API 与寄存器）**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（适用 NVIDIA Jetson Nano/Orin Nano）以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 为工具链，本篇聚焦「步进电机脉冲与方向（API 与寄存器）」（电机/执行器）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **步进电机脉冲与方向（API 与寄存器）｜API 体系与版本**：BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson（NVIDIA Jetson Nano/Orin Nano）使用 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；BeagleBone Black SRM。本篇聚焦「步进电机脉冲与方向（API 与寄存器）」，对比初始化、采样/输出、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
 3. **步进电机脉冲与方向（API 与寄存器）｜初始化与引脚设置 API**：i2cdetect -y 1（HAT/电流传感器）、systemctl status / dmesg 查看驱动；配合 PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） 理解底层；先时钟/复位，再引脚复用与模拟/上下拉/开漏设置，再外设模式与速率/量程。
 4. **步进电机脉冲与方向（API 与寄存器）｜采样/输出/读写 API**：gpiodetect、gpioinfo；记录与复现时保留 gpiodetect 的通道/参考/分频/占空比；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
@@ -58,8 +56,8 @@ sources:
 
 | 功能 | API A | API B/寄存器对照 | 注意 |
 | --- | --- | --- | --- |
-| 步进电机脉冲与方向（API 与寄存器） 功能 1 | `i2cdetect -y 1（HAT/电流传感器）` | `HAT 驱动/overlay 配置`（错误：PWM 通道/引脚映射与板级引脚图不符） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
-| 步进电机脉冲与方向（API 与寄存器） 功能 2 | `systemctl status / dmesg 查看驱动` | `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}`（错误：编码器丢步（无上拉/去抖/中断处理延迟）） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点 独立电机电源 5V/12V 与 GND（与板卡共地） |
+| 步进电机脉冲与方向（API 与寄存器） 功能 1 | `i2cdetect -y 1（HAT/电流传感器）` | `HAT 驱动/overlay 配置`（错误：PWM 通道/引脚映射与板级引脚图不符） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
+| 步进电机脉冲与方向（API 与寄存器） 功能 2 | `systemctl status / dmesg 查看驱动` | `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}`（错误：编码器丢步（无上拉/去抖/中断处理延迟）） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点独立电机电源 5V/12V 与 GND（与板卡共地） |
 | 步进电机脉冲与方向（API 与寄存器） 功能 3 | `gpiodetect` | `/dev/gpiochip0（libgpiod）`（错误：电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） |
 | 步进电机脉冲与方向（API 与寄存器） 功能 4 | `gpioinfo` | `设备树 pwm/gpio 节点`（错误：板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降）） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点 PWM 通道输出（经 HAT/驱动板到 H 桥） |
 | 步进电机脉冲与方向（API 与寄存器） 功能 5 | `gpioset` | `/sys/class/i2c-dev/`（错误：H 桥发烫（无死区/续流或电机超流）） | SDK: Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO；注意初始化顺序与返回码；焦点 H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） |
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R04-002 · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · 电机/执行器 | 核验日期 2026-12-16
+#  · BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson · 电机/执行器 | 核验日期 2026-12-16
 # 主题: 步进电机脉冲与方向（API 与寄存器） | 适用: NVIDIA Jetson Nano/Orin Nano
 gpiodetect
 gpioinfo | head -20
@@ -79,80 +77,80 @@ i2cdetect -y 1 2>/dev/null | head -5 || true
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 NVIDIA Jetson Nano/Orin Nano 的「步进电机脉冲与方向（API 与寄存器）」查验清单查验 gpiodetect 与 gpioset，以免把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-002-other-sbc-api-motor）。
+阅读本篇后可直接按 NVIDIA Jetson Nano/Orin Nano 的「步进电机脉冲与方向（API 与寄存器）」查验清单查验 gpiodetect 与 gpioset，以免把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 通道/引脚映射与板级引脚图不符（本篇 R04-002-other-sbc-api-motor 观察项）。
-- 编码器丢步（无上拉/去抖/中断处理延迟）（本页 R04-002-other-sbc-api-motor 观察项）。
-- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇 R04-002-other-sbc-api-motor 观察项）。
-- 设置边界：gpiodetect 与 gpioset 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 BeagleBone Black SRM 对照复位值与保留位。（本篇 R04-002-other-sbc-api-motor）
-- 版本边界：R04-002-other-sbc-api-motor 以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 通道/引脚映射与板级引脚图不符（本篇观察项）。
+- 编码器丢步（无上拉/去抖/中断处理延迟）（本页观察项）。
+- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇观察项）。
+- 设置边界：gpiodetect 与 gpioset 不可直接照搬其他型号的复用、时钟、中断或模拟设置，需按 BeagleBone Black SRM 对照复位值与保留位。（本篇）
+- 版本边界：以 Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇 R04-002-other-sbc-api-motor 迁移前先比对「步进电机脉冲与方向（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpiodetect 与 gpioset），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先比对「步进电机脉冲与方向（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpiodetect 与 gpioset），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-002）
+## 模拟/功率实作任务单
 
 - 任务 A（NVIDIA Jetson Nano/Orin Nano）：围绕「步进电机脉冲与方向（API 与寄存器）」在 gpiodetect 上搭建最小测试，记录 `dtc -I fs -O dts /proc/device-tree > board.dts` 的输出，并比对 `HAT 驱动/overlay 设定` 的读回值。
-- 任务 B：以 gpioset 作交叉比对，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 比对波形、电平与状态标志，记录 R04-002 实测数据。
+- 任务 B：以 gpioset 作交叉比对，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「PWM 通道/引脚映射与板级引脚图不符」边界场景，按本页定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-002｜本篇 R04-002-other-sbc-api-motor｜核验人/日期：______。
+- 验收记录：型号 NVIDIA Jetson Nano/Orin Nano｜SDK Debian/Ubuntu Armbian、BeagleBoard Debian、NVIDIA JetPack（L4T）/Linux for Tegra、libgpiod 2.x、Jetson.GPIO｜文档 BeagleBone Black SRM｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-002 复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
+#  复核命令单 | BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson | NVIDIA Jetson Nano/Orin Nano
 # 主题: 步进电机脉冲与方向（API 与寄存器） | 域: 电机/执行器 | 焦点: gpiodetect
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
 gpiomon -c gpiochip0 17
 config-pin -q P9.12（BeagleBone）
-echo 'verify R04-002 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpiodetect / gpioset 复用与电平/量程核对 | R04-002-P943 |
-| 寄存器与标志 | /dev/gpiochip0（libgpiod） / /sys/class/i2c-dev/ | 示例配置值 0x17；按 BeagleBone Black SRM 读回 | R04-002-R926 |
-| 时序/功率参数（示例） | PWM 示例 1550 Hz；占空比 27%；采样周期 26 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-002-T475 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2662 mV；编码器丢步（无上拉/去抖/中断处理延迟） | 断电检查接线与极性后重试并记录波形 | R04-002-E132 |
-| 复核命令与证据 | `config-pin P9.12 gpio（BeagleBone）` | NVIDIA Jetson Nano/Orin Nano；保留日志/波形/寄存器读回 | R04-002-C488 |
+| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpiodetect / gpioset 复用与电平/量程核对 | |
+| 寄存器与标志 | /dev/gpiochip0（libgpiod） / sys/class/i2c-dev/ | 示例配置值 0x17；按 BeagleBone Black SRM 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1550 Hz；占空比 27%；采样周期 26 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2662 mV；编码器丢步（无上拉/去抖/中断处理延迟） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `config-pin P9.12 gpio（BeagleBone）` | NVIDIA Jetson Nano/Orin Nano；保留日志/波形/寄存器读回 | |
 
 - 本表比对顺序：编码器/限位输入（GPIO + libgpiod 中断） → /dev/gpiochip0（libgpiod） → 编码器丢步（无上拉/去抖/中断处理延迟） → `config-pin P9.12 gpio（BeagleBone）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R04-002-other-sbc-motor-6584；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明（R04-002-other-sbc-api-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 gpiodetect。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 gpiodetect。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-002-other-sbc-api-motor-S1-7028 |
-| 快照 2（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-002-other-sbc-api-motor-S2-8320 |
-| 快照 3（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-002-other-sbc-api-motor-S3-7655 |
-| 快照 4（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-002-other-sbc-api-motor-S4-6574 |
-| 快照 5（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-002-other-sbc-api-motor-S5-7215 |
-| 快照 6（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-002-other-sbc-api-motor-S6-3690 |
-| 快照 7（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-002-other-sbc-api-motor-S7-9240 |
-| 快照 8（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-002-other-sbc-api-motor-S8-3142 |
-| 快照 9（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-002-other-sbc-api-motor-S9-1504 |
-| 快照 10（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-002-other-sbc-api-motor-S10-5969 |
+| 快照 1（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 2（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 3（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 4（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 5（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 6（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
+| 快照 7（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 8（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 9（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 10（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 7422Hz DUTY 45% I 952mA 0x44` | 电机 PWM/占空比/电流记录模板 | R04-002-V277 |
-| V2 | `PWM 10080Hz DUTY 17% I 2739mA 0x46` | 电机 PWM/占空比/电流记录模板 | R04-002-V377 |
-| V3 | `PWM 6452Hz DUTY 64% I 2757mA 0x45` | 电机 PWM/占空比/电流记录模板 | R04-002-V959 |
-| V4 | `PWM 1939Hz DUTY 52% I 125mA 0xE4` | 电机 PWM/占空比/电流记录模板 | R04-002-V626 |
-| V5 | `PWM 5857Hz DUTY 30% I 2783mA 0xD2` | 电机 PWM/占空比/电流记录模板 | R04-002-V249 |
-| V6 | `PWM 16125Hz DUTY 58% I 2200mA 0x57` | 电机 PWM/占空比/电流记录模板 | R04-002-V101 |
-| V7 | `PWM 11383Hz DUTY 85% I 441mA 0xE5` | 电机 PWM/占空比/电流记录模板 | R04-002-V948 |
-| V8 | `PWM 7600Hz DUTY 86% I 680mA 0x58` | 电机 PWM/占空比/电流记录模板 | R04-002-V115 |
-| V9 | `PWM 13241Hz DUTY 25% I 2792mA 0x3F` | 电机 PWM/占空比/电流记录模板 | R04-002-V819 |
-| V10 | `PWM 17380Hz DUTY 57% I 1711mA 0x06` | 电机 PWM/占空比/电流记录模板 | R04-002-V270 |
+| V1 | `PWM 7422Hz DUTY 45% I 952mA 0x44` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 10080Hz DUTY 17% I 2739mA 0x46` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 6452Hz DUTY 64% I 2757mA 0x45` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 1939Hz DUTY 52% I 125mA 0xE4` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 5857Hz DUTY 30% I 2783mA 0xD2` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 16125Hz DUTY 58% I 2200mA 0x57` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 11383Hz DUTY 85% I 441mA 0xE5` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 7600Hz DUTY 86% I 680mA 0x58` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 13241Hz DUTY 25% I 2792mA 0x3F` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 17380Hz DUTY 57% I 1711mA 0x06` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-002 done'
 - Orange Pi / NanoPi / Lichee RV 官方板级文档与 Device Tree
 - libgpiod 2.1.x / Linux 6.6 LTS gpio-sysfs 迁移文档
 
-- 口径说明（R04-002-other-sbc-api-motor）：适用 NVIDIA Jetson Nano/Orin Nano，主题「步进电机脉冲与方向（API 与寄存器）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 NVIDIA Jetson Nano/Orin Nano，主题「步进电机脉冲与方向（API 与寄存器）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-003（同系列同表型）](./r04-other-sbc-api-003.md)
-- [上一轮同类速查表 R03](./r03-other-sbc-api-002.md)
+- [相关速查表：（同系列同表型）](./r04-other-sbc-api-003.md)
+- [上一轮同类速查表](./r03-other-sbc-api-002.md)
+
+---
+
+**上一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对](./r04-other-sbc-api-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson API 对](./r04-other-sbc-api-003.md)

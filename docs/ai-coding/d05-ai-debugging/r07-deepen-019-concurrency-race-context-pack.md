@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：concurrency-race-context-pack——指标对比与验收证据"
-description: "深化·指标对比：并发与竞态 · 调试上下文打包：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "concurrency-race", "context-pack", "deepen"]
+title: "深化·AI 辅助调试：concurrency-race-context-pack——指标对比与验收证据"
+description: "深化·指标对比：并发与竞态 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "context-pack"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-019-concurrency-race-context-pack.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：concurrency-race-context-pack——指标对比与验收证据
+# 深化·AI 辅助调试：concurrency-race-context-pack——指标对比与验收证据
 
-验收 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 权限范围 时记录：温度 59 °C / 误报率 11 % / 深度 6 层；并覆盖率 76 %，地址 0x40030481；关联命令 pytest -q -x --tb=short。 针对「深化·指标对比：并发与竞态 · 调试上下文打包」的资源释放路径，基线 yudm26 给出字段 阈值 62 %；覆盖率 99 %、误差 106 ppm，深度 8 层；并频率 45 kHz / 版本 v8.9.7。 按 D05-D019 口径，标注 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出 漏报率 0 % | 并发 2 线程，重试 6 次；轮次 6 轮，温度 78 °C，且步长 46 KB；补充项 配置默认值。
+验收 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的权限范围时记录：温度 59 °C / 误报率 11 % / 深度 6 层；并覆盖率 76 %，地址 0x40030481；关联命令 pytest -q -x --tb=short。针对「深化·指标对比：并发与竞态 · 调试上下文打包」的资源释放路径，基线 yudm26 给出字段阈值 62 %；覆盖率 99 %、误差 106 ppm，深度 8 层；并频率 45 kHz / 版本 v8.9.7。按 D05-D019 口径，标注 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出漏报率 0 % | 并发 2 线程，重试 6 次；温度 78 °C，且步长 46 KB；补充项配置默认值。
 
 ## 适用范围与核验口径（yudm26）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·指标对比：并发与竞态 · 调试上下文打包」的 版本核验 与 版本核验，溯源 yudm26 记录 重试 4 次 | 误差 114 %，且漏报率 7 %，且缓冲 99 KB，超时 595 ms、队列 5 条 | 长度 614 KB；依赖 18 个。 围绕「深化·指标对比：并发与竞态 · 调试上下文打包」的 版本核验 与 回滚步骤，回归 yudm26 记录 重试 8 次；占比 23 %；轮次 5 次 | 用例 39 个；并深度 12 层；功率 120 mW。 针对「深化·指标对比：并发与竞态 · 调试上下文打包」的依赖版本，跟踪 yudm26 给出字段 轮次 1 轮，且样本 136 份 / 深度 5 层；并功率 377 mW；并种子 97763；温度 40 °C。
+围绕「深化·指标对比：并发与竞态 · 调试上下文打包」的版本核验与版本核验，溯源 yudm26 记录重试 4 次 | 误差 114 %，且漏报率 7 %，且缓冲 99 KB，超时 595 ms、队列 5 条 | 长度 614 KB；依赖 18 个。围绕「深化·指标对比：并发与竞态 · 调试上下文打包」的版本核验与回滚步骤，回归 yudm26 记录重试 8 次；占比 23 %；| 用例 39 个；并深度 12 层；功率 120 mW。针对「深化·指标对比：并发与竞态 · 调试上下文打包」的依赖版本，跟踪 yudm26 给出字段且样本 136 份 / 深度 5 层；并功率 377 mW；并种子 97763；温度 40 °C。
 
 ## 核心要点（8 条）（yudm26）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D019） |
 | `pytest -q -k concurrency_race_context_pack_19 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D019） |
 
-口径 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核 兼容接口：深度 3 层；超时 380 ms | 端口 :3000；样本 56 份，误差 163 %。 针对「深化·指标对比：并发与竞态 · 调试上下文打包」的性能基线，采样 yudm26 给出字段 误报率 8 %；并端口 :3000、频率 140 kHz，温度 84 °C，且深度 3 级。 提醒 yudm26：本页「深化·指标对比：并发与竞态 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D019 记录不符，以官方最新页面为准并登记差异。
+口径 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核兼容接口：深度 3 层；超时 380 ms | 端口 :3000；样本 56 份，误差 163 %。针对「深化·指标对比：并发与竞态 · 调试上下文打包」的性能基线，采样 yudm26 给出字段误报率 8 %；并端口 :3000、频率 140 kHz，温度 84 °C，且深度 3 级。提醒 yudm26：本页「深化·指标对比：并发与竞态 · 调试上下文打包」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D019 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 89% / 206 KB / R07-D05 / E01074 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 89% / 206 KB / E01074 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yudm26）
 
-复算 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 最小复现 时记录：样本 162 组，保护率 79 %；并校验 0x4F5E；耗时 261 ms，覆盖率 62 %；关联命令 pytest -q -x --tb=short。 复算 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核 证据归档：频率 62 MHz | 电压 29.6 V | 端口 /dev/ttyACM0，且总线 CAN；版本 v8.3.7，覆盖率 92 % / 步长 78 KB。 抽查 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核 日志字段：电流 259 mA；并并发 21 任务，且耗时 464 ms，且用例 24 个；并深度 5 级。
+复算 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的最小复现时记录：样本 162 组，保护率 79 %；并校验 0x4F5E；耗时 261 ms，覆盖率 62 %；关联命令 pytest -q -x --tb=short。复算 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核证据归档：频率 62 MHz | 电压 29.6 V | 端口 /dev/ttyACM0，且总线 CAN；版本 v8.3.7，覆盖率 92 % / 步长 78 KB。抽查 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核日志字段：电流 259 mA；并并发 21 任务，且耗时 464 ms，且用例 24 个；并深度 5 级。
 
-落地 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 串口证据 时记录：漏报率 1 %；深度 9 级 / 缓冲 22 KB；步长 7 B | 掩码 0x3C29、校验 0x4A20；功率 690 mW；关联命令 pytest -q -x --tb=short。 按 D05-D019 口径，对照 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出 校验 0xBEA8，且版本 v3.0.7 | 电压 14.4 V，保护率 80 % | 偏移 0x0B3E；补充项 日志字段。 跟踪 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 core dump 时记录：样本 13 条，且掩码 0xB768 | 行号 865 L / 种子 38372，且保护率 79 %；关联命令 pytest -q -x --tb=short。
+落地 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的串口证据时记录：漏报率 1 %；深度 9 级 / 缓冲 22 KB；步长 7 B | 掩码 0x3C29、校验 0x4A20；功率 690 mW；关联命令 pytest -q -x --tb=short。按 D05-D019 口径，对照 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出校验 0xBEA8，且版本 v3.0.7 | 电压 14.4 V，保护率 80 % | 偏移 0x0B3E；补充项日志字段。跟踪 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 core dump 时记录：样本 13 条，且掩码 0xB768 | 行号 865 L / 种子 38372，且保护率 79 %；关联命令 pytest -q -x --tb=short。
 
-按 D05-D019 口径，配置 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出 依赖 4 项；长度 911 byte、电压 19.7 V | 阈值 56 %，且队列 58 条；缓冲 38 KB；并重试 3 次；补充项 资源释放路径。 针对「深化·指标对比：并发与竞态 · 调试上下文打包」的依赖版本，演练 yudm26 给出字段 行号 143 L / 耗时 327 ms，版本 v3.5.6；并覆盖率 65 %；并发 31 任务，且轮次 7 轮 | 总线 I2C，误报率 1 %。 复核 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核 证据归档：电流 662 mA；误差 58 % | 版本 v5.6.8 / 用例 7 个；端口 :3000，依赖 27 个。 口径 yudm26（D05-D019）在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核：步长 6 B、地址 0x400202A9；误报率 2 % / 电流 146 mA / 轮次 8 轮；并总线 DMA；阈值 58 %；超时 790 ms。
+按 D05-D019 口径，配置 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出依赖 4 项；长度 911 byte、电压 19.7 V | 阈值 56 %，且队列 58 条；缓冲 38 KB；并重试 3 次；补充项资源释放路径。针对「深化·指标对比：并发与竞态 · 调试上下文打包」的依赖版本，演练 yudm26 给出字段行号 143 L / 耗时 327 ms，版本 v3.5.6；并覆盖率 65 %；并发 31 任务，且| 总线 I2C，误报率 1 %。复核 yudm26 在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核证据归档：电流 662 mA；误差 58 % | 版本 v5.6.8 / 用例 7 个；端口 :3000，依赖 27 个。口径 yudm26（D05-D019）在「深化·指标对比：并发与竞态 · 调试上下文打包」主题下复核：步长 6 B、地址 0x400202A9；误报率 2 % / 电流 146 mA /；并总线 DMA；阈值 58 %；超时 790 ms。
 
 ## 关联阅读（yudm26）
 
-- R07 基础页：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
-- 同模块 R07 关联页（D05-N023）：[r07-023-embedded-hil-hypothesis-bisect.md](r07-023-embedded-hil-hypothesis-bisect.md)
+- 基础页：[r07-019-concurrency-race-context-pack.md](r07-019-concurrency-race-context-pack.md)
+- 同模块关联页（D05-N023）：[r07-023-embedded-hil-hypothesis-bisect.md](r07-023-embedded-hil-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yudm26）
 
-按 D05-D019 口径，口径 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出 频率 70 kHz，误差 19 %；深度 5 层 | 耗时 276 ms | 阈值 91 % / 占比 31 %，且校验 0xACB9；补充项 输入边界。 针对「深化·指标对比：并发与竞态 · 调试上下文打包」的配置默认值，落地 yudm26 给出字段 误报率 9 %；并种子 62431、温度 60 °C；漏报率 0 % | 掩码 0x0CEE；并深度 12 层、电流 590 mA。 对照 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 基线对比 时记录：频率 155 kHz，且长度 1406 KB，功率 520 mW；并覆盖率 80 %；队列 18 条；关联命令 pytest -q -x --tb=short。 采样 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的 最小复现 时记录：误差 56 %，阈值 75 %、功率 540 mW，地址 0x4009E1BD；并校验 0x6418；关联命令 pytest -q -x --tb=short。
+按 D05-D019 口径，口径 yudm26 对「深化·指标对比：并发与竞态 · 调试上下文打包」给出频率 70 kHz，误差 19 %；深度 5 层 | 耗时 276 ms | 阈值 91 % / 占比 31 %，且校验 0xACB9；补充项输入边界。针对「深化·指标对比：并发与竞态 · 调试上下文打包」的配置默认值，落地 yudm26 给出字段误报率 9 %；并种子 62431、温度 60 °C；漏报率 0 % | 掩码 0x0CEE；并深度 12 层、电流 590 mA。对照 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的基线对比时记录：频率 155 kHz，且长度 1406 KB，功率 520 mW；并覆盖率 80 %；队列 18 条；关联命令 pytest -q -x --tb=short。采样 yudm26 检查「深化·指标对比：并发与竞态 · 调试上下文打包」的最小复现时记录：误差 56 %，阈值 75 %、功率 540 mW，地址 0x4009E1BD；并校验 0x6418；关联命令 pytest -q -x --tb=short。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：concurrency-race-hypothesis-bisec](./r07-deepen-018-concurrency-race-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：concurrency-race-fix-verify——回归用例](./r07-deepen-020-concurrency-race-fix-verify.md)

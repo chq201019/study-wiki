@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）（Pro Mini 3.3V/5V · R01-015）"
-description: "ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）；适用 Pro Mini 3.3V/5V 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）（Pro Mini 3.3V/5V）"
+description: "ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）；适用 Pro Mini 3.3V/5V 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / Pro Mini 3.3V/5V / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）（Pro Mini 3.3V/5V · R01-015）
+# ATmega328P 引脚映射速查表：电气与驱动能力（ATmega328P）（Pro Mini 3.3V/5V）
 
-> **适用型号/版本**：ATmega328P（代表型号：Pro Mini 3.3V/5V）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：Pro Mini 3.3V/5V）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,8 +36,8 @@ sources:
 1. **电气与驱动能力（ATmega328P）**：复用/功能为 GPIO 电平/驱动电流/上下拉/开漏/耐压；电气与使用约束：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **A7 (ADC7)**（ADC7（仅模拟输入，TQFP-32 封装））：无数字输入缓冲；不能 digitalRead/Write；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **D7 (PD7)** 支持 GPIO / AIN1 / PCINT23；边界条件：通用数字 IO；无 PWM；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **RESET / ICSP**：复用/功能为 复位（低有效）/ ISP 编程接口；电气与使用约束：RESET 10k 上拉到 5V；ISP 6-pin：MISO/VCC/SCK/MOSI/RESET/GND。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
-5. **D5 (PD5)**（OC0B / PWM / T1 / PCINT21）：PWM Timer0 B；注意 Timer0 也用于 millis()；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
+4. **RESET / ICSP**：复用/功能为复位（低有效）/ ISP 编程接口；电气与使用约束：RESET 10k 上拉到 5V；ISP 6-pin：MISO/VCC/SCK/MOSI/RESET/GND。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+5. **D5 (PD5)**（OC0B / PWM / T1 / PCINT21）：PWM Timer0 B；注意 Timer0 也用于 millis；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **A2 (PC2)** 支持 ADC2 / PCINT10；边界条件：模拟输入；与数字 IO 复用；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **D9 (PB1)**：复用/功能为 OC1A / PWM / PCINT1；电气与使用约束：16-bit Timer1 PWM，舵机常用 50Hz。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **D2 (PD2)**（INT0 / PCINT18 / GPIO）：外部中断 0；可用 attachInterrupt(digitalPinToInterrupt(2),...)；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
@@ -56,13 +54,13 @@ sources:
 | A7 (ADC7) | ADC7（仅模拟输入，TQFP-32 封装） | 无数字输入缓冲；不能 digitalRead/Write | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
 | D7 (PD7) | GPIO / AIN1 / PCINT23 | 通用数字 IO；无 PWM | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
 | RESET / ICSP | 复位（低有效）/ ISP 编程接口 | RESET 10k 上拉到 5V；ISP 6-pin：MISO/VCC/SCK/MOSI/RESET/GND | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
-| D5 (PD5) | OC0B / PWM / T1 / PCINT21 | PWM Timer0 B；注意 Timer0 也用于 millis() | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
+| D5 (PD5) | OC0B / PWM / T1 / PCINT21 | PWM Timer0 B；注意 Timer0 也用于 millis | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
 | A2 (PC2) | ADC2 / PCINT10 | 模拟输入；与数字 IO 复用 | 按 ATmega328P 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega328p-pinout-007](./r01-atmega328p-pinout-007.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：A6 (ADC6)（ATmega328P-AU (Ardu](./r01-atmega328p-pinout-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：电源与去耦（ATmega328P）（ATmega328PB](./r01-atmega328p-pinout-016.md)

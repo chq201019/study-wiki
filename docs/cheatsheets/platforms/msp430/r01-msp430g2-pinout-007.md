@@ -1,15 +1,13 @@
 ---
-title: "MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）（MSP430G2231 · R01-007）"
-description: "MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）；适用 MSP430G2231 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）（MSP430G2231）"
+description: "MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）；适用 MSP430G2231 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2231 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "MSP430G2 LaunchPad Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）（MSP430G2231 · R01-007）
+# MSP430G2 LaunchPad 引脚映射速查表：PWM/定时器资源（MSP430G2 LaunchPad）（MSP430G2231）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP430G2231）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP430G2231）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **P1.2** 支持 GPIO / TA0.1 / A2 / CA2 / UCA0TXD；边界条件：UART A0 TX / PWM TA0.1；串口 9600/115200 需 SMCLK 与 BRR/MCTL 匹配；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **P3 端口（按封装）**：复用/功能为 GPIO / UART / Timer（G2553 大封装才有）；电气与使用约束：LaunchPad 20-pin 未引出 P3；迁移时核对封装。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **电源与去耦（MSP430G2 LaunchPad）**（VDD/GND/VDDA/IO 电压域与去耦）：1.8–3.6V（目标）；LaunchPad 5V USB 经稳压；GPIO 3.3V 逻辑；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **RST/NMI** 支持 复位 / NMI / SBWTCK（TEST）；边界条件：SBW 调试需要 RST/NMI 与 TEST 两线；复位脚复用需谨慎；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **RST/NMI** 支持复位 / NMI / SBWTCK（TEST）；边界条件：SBW 调试需要 RST/NMI 与 TEST 两线；复位脚复用需谨慎；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **ADC10**：复用/功能为 ADC10CTL0/1、ADC10MEM、ADC10AE0；电气与使用约束：10-bit ADC 8 通道；模拟输入引脚需设置 ADC10AE0 关闭数字输入；参考电压可选 VCC/1.5V/2.5V。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **P2.0**（GPIO / TA1.1 / A8 / CA8 / UCB0 按型号）：可作片选或普通 GPIO；注意 G2452 等型号端口功能差异；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **P1.5** 支持 GPIO / TA0.4 / A5 / CA5 / UCB0CLK（SPI 时钟）；边界条件：SPI 时钟；USCI_B0 也可 I2C；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430G2 LaunchPad MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430G2 LaunchPad MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-msp430g2-pinout-003](./r01-msp430g2-pinout-003.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 引脚映射速查表：ADC/模拟输入（MSP430G2 Lau](./r01-msp430g2-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 引脚映射速查表：Flash/PSRAM/存储占用（MSP4](./r01-msp430g2-pinout-008.md)

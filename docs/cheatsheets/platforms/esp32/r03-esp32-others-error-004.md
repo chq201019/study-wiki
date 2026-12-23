@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误（ESP32-H2-DevKitM-1 · R03-004）"
-description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误（ESP32-H2-DevKitM-1）"
+description: "ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误；适用 ESP32-H2-DevKitM-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-others"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-H2-DevKitM-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误（ESP32-H2-DevKitM-1 · R03-004）
+# ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 位定时/采样点不匹配错误（ESP32-H2-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-H2-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -42,14 +40,14 @@ sources:
 1. **总线定位与适用范围｜CAN 位定时/采样点不匹配错误**：ESP32-C2/C5/C61/H2/P4（适用 ESP32-H2-DevKitM-1）以 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） 为工具链，本篇聚焦「CAN 位定时/采样点不匹配错误」（CAN）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **CAN 位定时/采样点不匹配错误｜错误域与排查总览**：ESP32-C2/C5/C61/H2/P4（ESP32-H2-DevKitM-1）在 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准） 下排查「CAN 位定时/采样点不匹配错误」时，先区分硬件接线/电平、设定寄存器、时钟/位定时、中断/DMA 与软件协议五类；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；入口错误：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败。
 3. **CAN 位定时/采样点不匹配错误｜典型错误与触发条件**：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败；INT 引脚未接或未设定下降沿中断导致丢失报文。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
-4. **CAN 位定时/采样点不匹配错误｜状态与寄存器定位**：调试时优先校验 INT 引脚未接或未设置下降沿中断导致丢失报文 与 CANINTF.TX0IF/RX0IF 未清导致中断重复 的状态/错误标志；CNF2、CNF3 需回读；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振）。
+4. **CAN 位定时/采样点不匹配错误｜状态与寄存器定位**：调试时优先校验 INT 引脚未接或未设置下降沿中断导致丢失报文与 CANINTF.TX0IF/RX0IF 未清导致中断重复的状态/错误标志；CNF2、CNF3 需回读；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振）。
 5. **CAN 位定时/采样点不匹配错误｜电气与接线排查**：3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连）；所有型号都需 3.3V CAN 收发器与 120Ω 终端。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **CAN 位定时/采样点不匹配错误｜时钟/波特率/位定时复核**：TXB0CTRL 与 spi_bus_initialize() 相应的时钟源/分频/采样点按数据手册重算；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振） 常由时钟误差、预分频或晶振负载电容引起。
+6. **CAN 位定时/采样点不匹配错误｜时钟/波特率/位定时复核**：TXB0CTRL 与 spi_bus_initialize 相应的时钟源/分频/采样点按数据手册重算；MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振） 常由时钟误差、预分频或晶振负载电容引起。
 7. **CAN 位定时/采样点不匹配错误｜中断/DMA/标志清除边界**：CANINTF.TX0IF/RX0IF 未清导致中断重复；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **CAN 位定时/采样点不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：ESP_ERR_INVALID_STATE（i2c_master_bus 未创建或未加设备）；SPI：SPI_TRANS_FAIL_NO_START（总线未正确初始化）；UART：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **CAN 位定时/采样点不匹配错误｜定位命令与日志**：idf.py set-target esp32c5；idf.py set-target esp32h2；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **CAN 位定时/采样点不匹配错误｜修复步骤（按顺序）**：先查明供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **CAN 位定时/采样点不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败 是否仍存在、idf.py build 参数是否变化，并对比修改前后寄存器/波形。
+11. **CAN 位定时/采样点不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败是否仍存在、idf.py build 参数是否变化，并对比修改前后寄存器/波形。
 12. **CAN 位定时/采样点不匹配错误｜来源与核验边界**：核验日期 2026-12-16；依据 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes 与 Espressif 各型号 Errata List（2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-C2/C5/C61/H2/P4 · R03-004
+// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-C2/C5/C61/H2/P4 · 
 // 主题: CAN 位定时/采样点不匹配错误 | 适用: ESP32-H2-DevKitM-1 | 外置 CAN 控制器方案
 #include "driver/spi_master.h"
 void r03_mcp2515_spi(void) {
@@ -84,68 +82,68 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-H2-DevKitM-1 的「CAN 位定时/采样点不匹配错误」查验清单复核 INT 引脚未接或未设定下降沿中断导致丢失报文 与 CANINTF.TX0IF/RX0IF 未清导致中断重复，以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-H2-DevKitM-1 的「CAN 位定时/采样点不匹配错误」查验清单复核 INT 引脚未接或未设定下降沿中断导致丢失报文与 CANINTF.TX0IF/RX0IF 未清导致中断重复，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败。
 - INT 引脚未接或未设置下降沿中断导致丢失报文。
 - MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振）。
-- 设定边界：INT 引脚未接或未设定下降沿中断导致丢失报文 与 CANINTF.TX0IF/RX0IF 未清导致中断重复 不可直接照搬其他型号的复用/时钟/中断设置，需按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 对照复位值与保留位。
+- 设定边界：INT 引脚未接或未设定下降沿中断导致丢失报文与 CANINTF.TX0IF/RX0IF 未清导致中断重复不可直接照搬其他型号的复用/时钟/中断设置，需按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 对照复位值与保留位。
 - 版本边界：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 位定时/采样点不匹配错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
-- 任务 A（ESP32-H2-DevKitM-1）：围绕「CAN 位定时/采样点不匹配错误」在 INT 引脚未接或未设定下降沿中断导致丢失报文 上搭建最小测试，记录 `idf.py set-target esp32h2` 的输出，并查验 `CNF2` 的读回值。
-- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致中断重复 作交叉查验，对照 `CNF3` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 查验波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 A（ESP32-H2-DevKitM-1）：围绕「CAN 位定时/采样点不匹配错误」在 INT 引脚未接或未设定下降沿中断导致丢失报文上搭建最小测试，记录 `idf.py set-target esp32h2` 的输出，并查验 `CNF2` 的读回值。
+- 任务 B：以 CANINTF.TX0IF/RX0IF 未清导致中断重复作交叉查验，对照 `CNF3` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未设置下降沿中断导致丢失报文」边界场景，按本篇定位步骤排查并用 `idf.py build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-H2-DevKitM-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-H2-DevKitM-1
 # 主题: CAN 位定时/采样点不匹配错误 | 总线: CAN | 焦点: INT 引脚未接或未配置下降沿中断导致丢失报文
 esptool.py --chip esp32c5 chip_id
 idf.py --version
 idf.py set-target esp32c2
 idf.py set-target esp32c5
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | INT 引脚未接或未配置下降沿中断导致丢失报文 / CANINTF.TX0IF/RX0IF 未清导致中断重复 复用与电平核对 | R03-004-P044 |
-| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x32；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-004-R230 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T584 |
-| 错误注入与恢复 | SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败 | 轮询超时 41 ms；清标志后重试并记录波形 | R03-004-E766 |
-| 复核命令与证据 | `idf.py build` | ESP32-H2-DevKitM-1；保留日志/抓包/寄存器读回 | R03-004-C797 |
+| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | INT 引脚未接或未配置下降沿中断导致丢失报文 / CANINTF.TX0IF/RX0IF 未清导致中断重复复用与电平核对 | |
+| 寄存器与标志 | CNF2 / TXB0CTRL | 示例地址 0x32；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败 | 轮询超时 41 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py build` | ESP32-H2-DevKitM-1；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 → CNF2 → SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败 → `idf.py build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-esp32-others-can-4370；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x213 DLC=7 18 1E 64 F5 0A` | CAN 2.0B 收发抓包比对 | R03-004-V180 |
-| V2 | `ID 0x1C2 DLC=3 50 96 C4 6B D1` | CAN 2.0B 收发抓包比对 | R03-004-V416 |
-| V3 | `ID 0x14B DLC=4 0D 77 58 F0 42` | CAN 2.0B 收发抓包比对 | R03-004-V420 |
-| V4 | `ID 0x1D5 DLC=8 6B C3 6A 46 7B` | CAN 2.0B 收发抓包比对 | R03-004-V322 |
-| V5 | `ID 0x7E5 DLC=1 62 FE 5A 6F CF` | CAN 2.0B 收发抓包比对 | R03-004-V807 |
-| V6 | `ID 0x66A DLC=1 39 87 FE F2 4E` | CAN 2.0B 收发抓包比对 | R03-004-V397 |
-| V7 | `ID 0x225 DLC=1 FC 9D 0D 7D 0E` | CAN 2.0B 收发抓包比对 | R03-004-V470 |
-| V8 | `ID 0x773 DLC=5 E0 20 9F FA 8F` | CAN 2.0B 收发抓包比对 | R03-004-V561 |
+| V1 | `ID 0x213 DLC=7 18 1E 64 F5 0A` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x1C2 DLC=3 50 96 C4 6B D1` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x14B DLC=4 0D 77 58 F0 42` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x1D5 DLC=8 6B C3 6A 46 7B` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x7E5 DLC=1 62 FE 5A 6F CF` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x66A DLC=1 39 87 FE F2 4E` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x225 DLC=1 FC 9D 0D 7D 0E` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x773 DLC=5 E0 20 9F FA 8F` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x32; SPEED=400000; BITRATE=375k; SAMPLE=79; TIMEOUT_MS=41
-echo 'R03-004 can esp32-others 292428'
+echo ' can esp32-others 292428'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-004 can esp32-others 292428'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-esp32-others-error-005.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-error-004.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-error-005.md)
+- [上一轮同类速查表](./r02-esp32-others-error-004.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 终端缺失与反射错误（ESP32](./r03-esp32-others-error-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 错误码速查表：CAN 波特率不匹配与错误被动（ESP](./r03-esp32-others-error-005.md)

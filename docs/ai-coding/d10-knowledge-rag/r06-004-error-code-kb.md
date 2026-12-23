@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：错误码知识库"
-description: "错误码知识库：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "error"]
+description: "错误码知识库：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "error"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：错误码知识库
 
-记录 nwje58：偏移 0x61D4、超时 250 ms、功率 647 mW、总线 CAN、重试 8 次、样本 54 组。 跟踪 nwje58：重试 2 轮，样本 27 条，电流 638 mA，步长 44 KB，接口 DMA，电压 2.8 V；主题 错误码知识库。 核对 nwje58：时钟 130 MHz，步长 42 KB，电流 41 mA，重试 8 次，偏移 0xCF56。
+记录 nwje58：偏移 0x61D4、超时 250 ms、功率 647 mW、总线 CAN、重试 8 次、样本 54 组。跟踪 nwje58：重试 2 轮，样本 27 条，电流 638 mA，步长 44 KB，接口 DMA，电压 2.8 V；主题错误码知识库。核对 nwje58：时钟 130 MHz，步长 42 KB，电流 41 mA，重试 8 次，偏移 0xCF56。
 
 ## 适用范围与核验口径（xcpjkc）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nwje58：温度 49 °C，重试 2 轮，电压 2.3 V，时钟 125 MHz，样本 117 份。 归档 nwje58：重试 5 次，时钟 61 MHz，校验 0x83C0，掩码 0x216D。 样例 nwje58：电压 3.6 V，步长 42 KB，阈值 73 %，接口 DMA。
+记录 nwje58：温度 49 °C，重试 2 轮，电压 2.3 V，时钟 125 MHz，样本 117 份。归档 nwje58：重试 5 次，时钟 61 MHz，校验 0x83C0，掩码 0x216D。样例 nwje58：电压 3.6 V，步长 42 KB，阈值 73 %，接口 DMA。
 
 ## 核心要点（8 条）（xcpjkc）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-004） |
 | `python3 -m rag.query --question '错误码知识库' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-004） |
 
-归档 nwje58：校验 0xE225；超时 152 ms；样本 118 条；阈值 95 %；总线 PWM；掩码 0x5556。 示例 nwje58：总线 GPIO、功率 790 mW、时钟 162 MHz、校验 0x9973。 示例 nwje58：步长 43 B，偏移 0x0F16，掩码 0xFA8B，时钟 76 MHz，温度 61 °C，接口 CAN。
+归档 nwje58：校验 0xE225；超时 152 ms；样本 118 条；阈值 95 %；总线 PWM；掩码 0x5556。示例 nwje58：总线 GPIO、功率 790 mW、时钟 162 MHz、校验 0x9973。示例 nwje58：步长 43 B，偏移 0x0F16，掩码 0xFA8B，时钟 76 MHz，温度 61 °C，接口 CAN。
 
 ```python
 # 主题：错误码知识库（D10-new-004）
@@ -141,27 +140,31 @@ retrieval: {bm25_k: 13, vector_k: 14, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000104C / 24 MHz / 86 ms / 3.2 V / 87% / 140 KB / R06-D10 / E0547 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000104C / 24 MHz / 86 ms / 3.2 V / 87% / 140 KB / E0547 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xcpjkc）
 
-口径 nwje58：总线 SPI；步长 50 KB；电流 452 mA；样本 83 份；接口 I2C；偏移 0xF54F。 复核 nwje58：步长 15 KB；频率 235 kHz；偏移 0x0251；功率 395 mW；掩码 0x8E1D。 基线 nwje58：掩码 0xEAE2、超时 490 ms、频率 475 kHz、阈值 62 %、电流 669 mA；命令 python3 -m rag.index --incremental。
+口径 nwje58：总线 SPI；步长 50 KB；电流 452 mA；样本 83 份；接口 I2C；偏移 0xF54F。复核 nwje58：步长 15 KB；频率 235 kHz；偏移 0x0251；功率 395 mW；掩码 0x8E1D。基线 nwje58：掩码 0xEAE2、超时 490 ms、频率 475 kHz、阈值 62 %、电流 669 mA；命令 python3 -m rag.index --incremental。
 
-复核 nwje58：温度 90 °C；步长 32 B；时钟 8 MHz；掩码 0x216D；频率 515 kHz；接口 ADC。 跟踪 nwje58：频率 471 kHz；时钟 64 MHz；电压 2.9 V；电流 889 mA；超时 228 ms。 跟踪 nwje58：重试 4 轮、阈值 82 %、超时 201 ms、步长 48 B、温度 95 °C。
+复核 nwje58：温度 90 °C；步长 32 B；时钟 8 MHz；掩码 0x216D；频率 515 kHz；接口 ADC。跟踪 nwje58：频率 471 kHz；时钟 64 MHz；电压 2.9 V；电流 889 mA；超时 228 ms。跟踪 nwje58：重试 4 轮、阈值 82 %、超时 201 ms、步长 48 B、温度 95 °C。
 
-记录 nwje58：校验 0xE225、重试 6 次、阈值 64 %、偏移 0xE207。 基线 nwje58：阈值 57 %、频率 363 kHz、重试 6 次、步长 39 B、功率 136 mW、电压 3.4 V。 基线 nwje58：掩码 0xEAE2、总线 GPIO、接口 DMA、超时 291 ms、频率 600 kHz。 对照 nwje58：电压 2.5 V；超时 299 ms；步长 35 B；总线 ADC；接口 ADC。 配置 nwje58：偏移 0x61D4、校验 0xDEB7、掩码 0xFA8B、接口 DMA。
+记录 nwje58：校验 0xE225、重试 6 次、阈值 64 %、偏移 0xE207。基线 nwje58：阈值 57 %、频率 363 kHz、重试 6 次、步长 39 B、功率 136 mW、电压 3.4 V。基线 nwje58：掩码 0xEAE2、总线 GPIO、接口 DMA、超时 291 ms、频率 600 kHz。对照 nwje58：电压 2.5 V；超时 299 ms；步长 35 B；总线 ADC；接口 ADC。配置 nwje58：偏移 0x61D4、校验 0xDEB7、掩码 0xFA8B、接口 DMA。
 
 ## 关联阅读（xcpjkc）
 
-- R06 配套深化页：[r06-deepen-004-error-code-kb.md](r06-deepen-004-error-code-kb.md)
-- 同模块 R06 关联页（D10-new-009）：[r06-009-permission-isolation.md](r06-009-permission-isolation.md)
+- 配套深化页：[r06-deepen-004-error-code-kb.md](r06-deepen-004-error-code-kb.md)
+- 同模块关联页（D10-new-009）：[r06-009-permission-isolation.md](r06-009-permission-isolation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xcpjkc）
 
-核对 nwje58：电压 2.2 V、步长 41 B、频率 209 kHz、温度 46 °C。 示例 nwje58：掩码 0xEAE2；功率 452 mW；频率 676 kHz；偏移 0xE207。 对照 nwje58：频率 596 kHz，温度 34 °C，步长 16 B，偏移 0xE207。 配置 nwje58：样本 109 组；总线 PWM；电压 2.0 V；步长 61 KB；校验 0x420B。 提醒 nwje58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码知识库」记录不符以官方最新页面为准。 核对 nwje58：记录 D10-new-004 的主题为「错误码知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+核对 nwje58：电压 2.2 V、步长 41 B、频率 209 kHz、温度 46 °C。示例 nwje58：掩码 0xEAE2；功率 452 mW；频率 676 kHz；偏移 0xE207。对照 nwje58：频率 596 kHz，温度 34 °C，步长 16 B，偏移 0xE207。配置 nwje58：样本 109 组；总线 PWM；电压 2.0 V；步长 61 KB；校验 0x420B。提醒 nwje58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「错误码知识库」记录不符以官方最新页面为准。核对 nwje58：记录 D10-new-004 的主题为「错误码知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：日志与抓包检索](./r06-003-log-retrieval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：版本差异知识库](./r06-005-version-diff-kb.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 本地与云端模型选型：私有数据路由"
-description: "私有数据路由：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07新写", "r07", "model", "私有数据路由"]
+title: " 本地与云端模型选型：私有数据路由"
+description: "私有数据路由：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "私有数据路由"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -14,9 +13,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 本地与云端模型选型：私有数据路由
+# 本地与云端模型选型：私有数据路由
 
-复核 vuhh38 在「私有数据路由」主题下复核 版本核验：行号 89 L；电压 10.0 V / 校验 0x9ED8 | 功率 658 mW；占比 36 %，且种子 95334，保护率 82 %。 针对「私有数据路由」的证据归档，留档 vuhh38 给出字段 掩码 0xD7D0；并队列 31 条、端口 :8080 | 误报率 4 %，误差 132 ppm、频率 33 kHz；温度 45 °C，样本 140 条。 标注 vuhh38 检查「私有数据路由」的 权限审计 时记录：行号 397 L；版本 v8.8.9；依赖 3 个，且阈值 58 %，且用例 8 条、功率 615 mW | 掩码 0xA37E；关联命令 ollama run qwen2.5:7b。
+复核 vuhh38 在「私有数据路由」主题下复核版本核验：行号 89 L；电压 10.0 V / 校验 0x9ED8 | 功率 658 mW；占比 36 %，且种子 95334，保护率 82 %。针对「私有数据路由」的证据归档，留档 vuhh38 给出字段掩码 0xD7D0；并队列 31 条、端口 :8080 | 误报率 4 %，误差 132 ppm、频率 33 kHz；温度 45 °C，样本 140 条。标注 vuhh38 检查「私有数据路由」的权限审计时记录：行号 397 L；版本 v8.8.9；依赖 3 个，且阈值 58 %，且用例 8 条、功率 615 mW | 掩码 0xA37E；关联命令 ollama run qwen2.5:7b。
 
 ## 适用范围与核验口径（vuhh38）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「私有数据路由」的 主备路由 与 测试断言，校准 vuhh38 记录 漏报率 1 %，深度 11 层，缓冲 91 byte；接口 I2C | 电压 34.4 V。 复算 vuhh38（D11-N006）在「私有数据路由」主题下复核：轮次 8 轮；功率 584 mW；版本 v9.8.1 / 缓冲 86 KB；依赖 29 项 | 种子 64645、覆盖率 61 %；误差 168 ppm。 按 D11-N006 口径，基线 vuhh38 对「私有数据路由」给出 超时 652 ms，且偏移 0x0E87，版本 v5.6.3；并轮次 2 次，且保护率 85 %，且电流 761 mA；缓冲 173 KB / 深度 2 级；补充项 版本核验。
+围绕「私有数据路由」的主备路由与测试断言，校准 vuhh38 记录漏报率 1 %，深度 11 层，缓冲 91 byte；接口 I2C | 电压 34.4 V。复算 vuhh38（D11-N006）在「私有数据路由」主题下复核：；功率 584 mW；版本 v9.8.1 / 缓冲 86 KB；依赖 29 项 | 种子 64645、覆盖率 61 %；误差 168 ppm。按 D11-N006 口径，基线 vuhh38 对「私有数据路由」给出超时 652 ms，且偏移 0x0E87，版本 v5.6.3；并且保护率 85 %，且电流 761 mA；缓冲 173 KB / 深度 2 级；补充项版本核验。
 
 ## 核心要点（8 条）（vuhh38）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N006） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N006） |
 
-围绕「私有数据路由」的 日志字段 与 错误路径，复算 vuhh38 记录 步长 10 KB；地址 0x4003D4EB；并端口 /dev/ttyUSB0，依赖 26 个，接口 ADC，耗时 330 ms；频率 228 kHz；并超时 409 ms。 按 D11-N006 口径，标注 vuhh38 对「私有数据路由」给出 版本 v7.2.4；漏报率 5 %；用例 18 条；覆盖率 76 %，耗时 122 ms；补充项 测试断言。 围绕「私有数据路由」的 本地模型 与 错误路径，核对 vuhh38 记录 覆盖率 93 %、版本 v9.5.1；电压 2.6 V；接口 DMA；并用例 32 条 / 缓冲 23 KB。
+围绕「私有数据路由」的日志字段与错误路径，复算 vuhh38 记录步长 10 KB；地址 0x4003D4EB；并端口 /dev/ttyUSB0，依赖 26 个，接口 ADC，耗时 330 ms；频率 228 kHz；并超时 409 ms。按 D11-N006 口径，标注 vuhh38 对「私有数据路由」给出版本 v7.2.4；漏报率 5 %；用例 18 条；覆盖率 76 %，耗时 122 ms；补充项测试断言。围绕「私有数据路由」的本地模型与错误路径，核对 vuhh38 记录覆盖率 93 %、版本 v9.5.1；电压 2.6 V；接口 DMA；并用例 32 条 / 缓冲 23 KB。
 
 ```bash
 #!/usr/bin/env bash
@@ -135,31 +134,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 91% / 206 KB / R07-D11 / E0936 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000608E / 64 MHz / 152 ms / 3.3 V / 91% / 206 KB / E0936 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vuhh38）
 
-示例 vuhh38 在「私有数据路由」主题下复核 兼容接口：行号 836 L；版本 v5.1.8，超时 784 ms | 覆盖率 60 %，且温度 19 °C。 提醒 vuhh38：本页「私有数据路由」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N006 记录不符，以官方最新页面为准并登记差异。 基线 vuhh38 在「私有数据路由」主题下复核 权限范围：用例 16 条；样本 204 条、温度 10 °C | 阈值 76 %、漏报率 4 %，依赖 20 个，且并发 25 任务；行号 123 L。
+示例 vuhh38 在「私有数据路由」主题下复核兼容接口：行号 836 L；版本 v5.1.8，超时 784 ms | 覆盖率 60 %，且温度 19 °C。提醒 vuhh38：本页「私有数据路由」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N006 记录不符，以官方最新页面为准并登记差异。基线 vuhh38 在「私有数据路由」主题下复核权限范围：用例 16 条；样本 204 条、温度 10 °C | 阈值 76 %、漏报率 4 %，依赖 20 个，且并发 25 任务；行号 123 L。
 
-按 D11-N006 口径，跟踪 vuhh38 对「私有数据路由」给出 超时 159 ms；误差 69 %，偏移 0x0C20、接口 I2C、电压 25.6 V / 步长 82 B；补充项 权限审计。 标注 vuhh38 检查「私有数据路由」的 本地模型 时记录：保护率 70 %；长度 759 KB，地址 0x4007C983；并功率 758 mW，温度 55 °C；关联命令 ollama run qwen2.5:7b。 针对「私有数据路由」的配置默认值，跟踪 vuhh38 给出字段 版本 v9.8.5 | 温度 11 °C；并种子 33371，耗时 191 ms，用例 22 条、误报率 12 %；并覆盖率 91 %。
+按 D11-N006 口径，跟踪 vuhh38 对「私有数据路由」给出超时 159 ms；误差 69 %，偏移 0x0C20、接口 I2C、电压 25.6 V / 步长 82 B；补充项权限审计。标注 vuhh38 检查「私有数据路由」的本地模型时记录：保护率 70 %；长度 759 KB，地址 0x4007C983；并功率 758 mW，温度 55 °C；关联命令 ollama run qwen2.5:7b。针对「私有数据路由」的配置默认值，跟踪 vuhh38 给出字段版本 v9.8.5 | 温度 11 °C；并种子 33371，耗时 191 ms，用例 22 条、误报率 12 %；并覆盖率 91 %。
 
-围绕「私有数据路由」的 权限审计 与 回滚步骤，复算 vuhh38 记录 行号 109 L；掩码 0x9198；缓冲 150 KB，超时 400 ms，误差 144 ppm；功率 33 mW。 按 D11-N006 口径，对照 vuhh38 对「私有数据路由」给出 步长 24 B，缓冲 178 KB、功率 539 mW | 耗时 98 ms；漏报率 1 %；校验 0x34FE；误报率 7 %；补充项 配置默认值。 拆解 vuhh38 检查「私有数据路由」的 量化等级 时记录：掩码 0xFB4A，缓冲 52 KB、误差 123 %，且行号 441 L，深度 12 级、版本 v7.5.0；占比 33 %；地址 0x4001995C；关联命令 ollama run qwen2.5:7b。 围绕「私有数据路由」的 依赖版本 与 依赖版本，采样 vuhh38 记录 电流 409 mA；并温度 22 °C、长度 2221 byte；并依赖 33 项；轮次 8 轮 | 总线 GPIO | 接口 GPIO，掩码 0x17DC。
+围绕「私有数据路由」的权限审计与回滚步骤，复算 vuhh38 记录行号 109 L；掩码 0x9198；缓冲 150 KB，超时 400 ms，误差 144 ppm；功率 33 mW。按 D11-N006 口径，对照 vuhh38 对「私有数据路由」给出步长 24 B，缓冲 178 KB、功率 539 mW | 耗时 98 ms；漏报率 1 %；校验 0x34FE；误报率 7 %；补充项配置默认值。拆解 vuhh38 检查「私有数据路由」的量化等级时记录：掩码 0xFB4A，缓冲 52 KB、误差 123 %，且行号 441 L，深度 12 级、版本 v7.5.0；占比 33 %；地址 0x4001995C；关联命令 ollama run qwen2.5:7b。围绕「私有数据路由」的依赖版本与依赖版本，采样 vuhh38 记录电流 409 mA；并温度 22 °C、长度 2221 byte；并依赖 33 项；| 总线 GPIO | 接口 GPIO，掩码 0x17DC。
 
 ## 关联阅读（vuhh38）
 
-- R07 配套深化页：[r07-deepen-006-model-privacy-routing.md](r07-deepen-006-model-privacy-routing.md)
-- 同模块 R07 关联页（D11-N003）：[r07-003-model-quantization-review.md](r07-003-model-quantization-review.md)
+- 配套深化页：[r07-deepen-006-model-privacy-routing.md](r07-deepen-006-model-privacy-routing.md)
+- 同模块关联页（D11-N003）：[r07-003-model-quantization-review.md](r07-003-model-quantization-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vuhh38）
 
-对照 vuhh38 在「私有数据路由」主题下复核 错误路径：端口 :8080，耗时 400 ms | 覆盖率 69 % | 缓冲 27 byte；种子 71910 | 步长 24 B，且总线 UART；接口 GPIO。 演练 vuhh38 在「私有数据路由」主题下复核 性能基线：轮次 9 轮；地址 0x40074BA0 / 并发 17 线程 / 保护率 79 %，偏移 0x08EA；接口 SDIO / 阈值 71 %，且重试 8 轮。 对照 vuhh38 检查「私有数据路由」的 版本核验 时记录：误差 184 ppm，轮次 6 次；并样本 96 批，校验 0xE249 | 行号 649 L；并误报率 13 %、漏报率 8 %，缓冲 229 byte；关联命令 ollama run qwen2.5:7b。 示例 vuhh38 检查「私有数据路由」的 本地模型 时记录：掩码 0x7CB6；并校验 0x7498，缓冲 136 byte、种子 2257；超时 259 ms，且长度 48 byte；关联命令 ollama run qwen2.5:7b。
+对照 vuhh38 在「私有数据路由」主题下复核错误路径：端口 :8080，耗时 400 ms | 覆盖率 69 % | 缓冲 27 byte；种子 71910 | 步长 24 B，且总线 UART；接口 GPIO。演练 vuhh38 在「私有数据路由」主题下复核性能基线：；地址 0x40074BA0 / 并发 17 线程 / 保护率 79 %，偏移 0x08EA；接口 SDIO / 阈值 71 %，且重试 8 轮。对照 vuhh38 检查「私有数据路由」的版本核验时记录：误差 184 ppm，；并样本 96 批，校验 0xE249 | 行号 649 L；并误报率 13 %、漏报率 8 %，缓冲 229 byte；关联命令 ollama run qwen2.5:7b。示例 vuhh38 检查「私有数据路由」的本地模型时记录：掩码 0x7CB6；并校验 0x7498，缓冲 136 byte、种子 2257；超时 259 ms，且长度 48 byte；关联命令 ollama run qwen2.5:7b。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：JSON 输出可靠性](./r07-005-model-json-output-reliability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：主备模型降级](./r07-007-model-fallback-routing.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志"
-description: "模型路由、上下文窗口与长日志：围绕 Emacs AI（gptel / Aidermacs） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wi-Fi STA/AP 配网与断连 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "wifi-provision", "topic/wifi"]
+description: "模型路由、上下文窗口与长日志：围绕 Emacs AI（gptel / Aidermacs） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wi-Fi STA/AP 配网与断连调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-025-tool-25-egress-offline.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "ESP-IDF 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志
+# Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志
 
-「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-025）。 本页按 模型路由、上下文窗口与长日志 组织：验收命令为 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，通过标准为「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。
+「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」不假设读者已记住手册细节，因此把对象「Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-025）。本页按模型路由、上下文窗口与长日志组织：验收命令为 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，通过标准为「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。
 
 ## 场景锚点与输入事实：深化：Emacs AI（gptel /…（D01-deepen-025）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连 场景） · 记录 D01-deepen-025 |
-| 主题焦点 | 模型路由、上下文窗口与长日志：围绕 Emacs AI（gptel / Aidermacs） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wi-Fi STA/AP 配网与断连 调试 · 记录 D01-deepen-025 |
+| 页面对象 | Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连场景） · 记录 D01-deepen-025 |
+| 主题焦点 | 模型路由、上下文窗口与长日志：围绕 Emacs AI（gptel / Aidermacs） 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 Wi-Fi STA/AP 配网与断连调试 · 记录 D01-deepen-025 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D01-deepen-025 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D01-deepen-025 |
 | 主验证命令 | `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` · 记录 D01-deepen-025 |
@@ -49,7 +47,7 @@ sources:
 
 ## 事实与参数记录（D01-deepen-025）
 
-- **事实 1：** 工具身份：Emacs AI（gptel / Aidermacs） 属于Emacs 编辑器 AI 插件生态，厂商 社区开源，适用版本 2026-12 社区当前版本（D01-deepen-025）
+- **事实 1：** 工具身份：Emacs AI（gptel / Aidermacs） 属于Emacs 编辑器 AI 插件生态，厂商社区开源，适用版本 2026-12 社区当前版本（D01-deepen-025）
 - **事实 2：** 计费事实：插件开源免费（GPL-3.0 等以仓库为准）；模型费用由用户 API key 或本地服务承担。（D01-deepen-025）
 - **事实 3：** 许可事实：GPL 生态开源插件；模型服务另有条款。（D01-deepen-025）
 - **事实 4：** 数据条款：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按 provider 隐私条款。（D01-deepen-025）
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：GNU Emacs 27+（随插件要求）；支持 OpenAI、Anthropic、Gemini、Ollama、Kagi、OpenRouter 等后端。（D01-deepen-025）
 - **事实 7：** 命令示例：`gptel：C-c RET 发送、C-u C-c RET 带上下文前缀；M-x gptel-menu；Aidermacs：M-x aidermacs-transient-menu。`（D01-deepen-025）
 - **事实 8：** 权限与沙箱：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff 并请求确认；敏感文件不自动上传。（D01-deepen-025）
-- **事实 9：** 补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度 模型路由、上下文窗口与长日志，场景 Wi-Fi STA/AP 配网与断连（D01-deepen-025）
+- **事实 9：** 补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度模型路由、上下文窗口与长日志，场景 Wi-Fi STA/AP 配网与断连（D01-deepen-025）
 - **事实 10：** 官方来源：gptel https://github.com/karthink/gptel；核验日期 2026-12-16（D01-deepen-025）
 
 ## 对象拆解与边界：深化：Emacs AI（gptel /…（D01-deepen-025）
 
-阅读「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口…」（D01-deepen-025）前先确认 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，再按 模型路由、上下文窗口与长日志 收集证据并运行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。（记录 S3447-5051/1） 风险前置检查：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；同时避免 请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。两项都要写成失败注入或回归用例（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。（记录 S3447-5051/2）
+阅读「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口…」（D01-deepen-025）前先确认 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，再按模型路由、上下文窗口与长日志收集证据并运行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。（记录 S3447-5051/1） 风险前置检查：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；同时避免请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。两项都要写成失败注入或回归用例（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。（记录 S3447-5051/2）
 
-将 命令示例：`gptel：C-c RET 发送、C-u C-c RET 带上下文前缀；M-x gptel-menu；Aidermacs：M-x aidermacs-transient-menu（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。`（D01-deepen-025） 列为 D01-deepen-025 的必填证据（编号 S3447-5051）。 在 D01-deepen-025 的证据表中补一行：补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度 模型路由、上下文窗口与长日志，场景 Wi-Fi STA/AP 配网与断连（D01-deepen-025）（编号 S3447-5051）。 对 D01-deepen-025 而言，SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE，这是后续判定与回归的依据（S3447-5051）。
+将命令示例：`gptel：C-c RET 发送、C-u C-c RET 带上下文前缀；M-x gptel-menu；Aidermacs：M-x aidermacs-transient-menu（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。`（D01-deepen-025） 列为 D01-deepen-025 的必填证据（编号 S3447-5051）。在 D01-deepen-025 的证据表中补一行：补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度模型路由、上下文窗口与长日志，场景 Wi-Fi STA/AP 配网与断连（D01-deepen-025）（编号 S3447-5051）。对 D01-deepen-025 而言，SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM / WIFI_PS_NONE，这是后续判定与回归的依据（S3447-5051）。
 
-另一条可核验信息：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D01-deepen-025 / S3447-5051）。 在 Wi-Fi STA/AP 配网与断连 任务里，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，随后用 D01-deepen-025/S3447-5051 的记录对照预期。 编号 S3447-5051（D01-deepen-025）的算例条件：CRC16=0x8E47，帧长 95 B，信号 -77 dBm，重试退避 4 s，预算 967+207 token（USD 0.000538）。
+另一条可核验信息：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D01-deepen-025 / S3447-5051）。在 Wi-Fi STA/AP 配网与断连任务里，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器，随后用 D01-deepen-025/S3447-5051 的记录对照预期。编号 S3447-5051（D01-deepen-025）的算例条件：CRC16=0x8E47，帧长 95 B，信号 -77 dBm，重试退避 4 s，预算 967+207 token（USD 0.000538）。
 
 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。（记录 S3447-5051/3） 遗留项须写清影响范围、临时绕过方式与到期复查日；D01-deepen-025 记录不得只留结论。（记录 S3447-5051/4）
 
-对 D01-deepen-025 而言，典型故障现象：拿到 IP 后 DNS 解析失败，这是后续判定与回归的依据（S3447-5051）。 面向 Wi-Fi STA/AP 配网与断连，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1；若偏差超阈值，按 D01-deepen-025 的步骤回退（S3447-5051）。 现场记录要点：日志样例：W (3200) wifi:reason 204 handshake timeout；填写时附上 D01-deepen-025 与编号 S3447-5051。 示例值核对行（D01-deepen-025 / S3447-5051）：95 B、CRC16=0x8E47、-77 dBm、退避 4 s、token 967/207、费用 USD 0.000538。
+对 D01-deepen-025 而言，典型故障现象：拿到 IP 后 DNS 解析失败，这是后续判定与回归的依据（S3447-5051）。面向 Wi-Fi STA/AP 配网与断连，日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1；若偏差超阈值，按 D01-deepen-025 的步骤回退（S3447-5051）。现场记录要点：日志样例：W (3200) wifi:reason 204 handshake timeout；填写时附上 D01-deepen-025 与编号 S3447-5051。示例值核对行（D01-deepen-025 / S3447-5051）：95 B、CRC16=0x8E47、-77 dBm、退避 4 s、token 967/207、费用 USD 0.000538。
 
-页面 D01-deepen-025 以 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连 场景） 为中心，不做范围外改动；主线 模型路由、上下文窗口与长日志，种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。（记录 S3447-5051/5） 记录 D01-deepen-025/S3447-5051 的示例参数：95 B 帧、0x8E47 校验、-77 dBm、4 s 退避、967/207 token（USD 0.000538）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wi-Fi STA/AP 配网与断连 故障先读本页清单避免重复踩坑（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。（记录 S3447-5051/6）
+页面 D01-deepen-025 以 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连场景） 为中心，不做范围外改动；主线模型路由、上下文窗口与长日志，种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。（记录 S3447-5051/5） 记录 D01-deepen-025/S3447-5051 的示例参数：95 B 帧、0x8E47 校验、-77 dBm、4 s 退避、967/207 token（USD 0.000538）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 Wi-Fi STA/AP 配网与断连故障先读本页清单避免重复踩坑（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。（记录 S3447-5051/6）
 
-工作底稿里应保留这一条：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（D01-deepen-025 / S3447-5051）。 结合 模型路由、上下文窗口与长日志，把工具默认权限当最小授权，未审查外发与记录；若与预期不符，按 S3447-5051 回到原始证据定位（D01-deepen-025）。 检查 D01-deepen-025 时不要漏掉：规则文件/配置与当前版本字段一致；把它对应到编号 S3447-5051 的命令输出。
+工作底稿里应保留这一条：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（D01-deepen-025 / S3447-5051）。结合模型路由、上下文窗口与长日志，把工具默认权限当最小授权，未审查外发与记录；若与预期不符，按 S3447-5051 回到原始证据定位（D01-deepen-025）。检查 D01-deepen-025 时不要漏掉：规则文件/配置与当前版本字段一致；把它对应到编号 S3447-5051 的命令输出。
 
 ## 关键结论与口径（8 条）（D01-deepen-025）
 
-1. **范围与完成定义。** 处理「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口…」时先固定完成定义：以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 复跑并满足「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连 场景），不顺手修改无关模块。 记录 D01-deepen-025：对象 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连 场景），方法 模型路由、上下文窗口与长日志，验收命令 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-25-egress-offline-routing-context，来源锚点 gptel，算例/预算 种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D01-deepen-025：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-deepen-025：先执行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D01-deepen-025）：核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D01-deepen-025）：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险 请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538） 记录。 边界记录（D01-deepen-025）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D01-deepen-025）：下次重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口…」时先固定完成定义：以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 复跑并满足「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，改动范围限定在 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连场景），不顺手修改无关模块。记录 D01-deepen-025：对象 Emacs AI（gptel / Aidermacs）（Wi-Fi STA/AP 配网与断连场景），方法模型路由、上下文窗口与长日志，验收命令 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-25-egress-offline-routing-context，来源锚点 gptel，算例/预算种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D01-deepen-025：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-deepen-025：先执行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D01-deepen-025）：核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D01-deepen-025）：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538） 记录。边界记录（D01-deepen-025）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D01-deepen-025）：下次重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D01-deepen-025）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 模型路由、上下文窗口与长日志 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-025）（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与模型路由、上下文窗口与长日志的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-025）（补充：见「深化：Emacs AI（gptel / Aidermacs） 选型速查：网络出口、代理与离线回退与协议调试工作流——模型路由、上下文窗口与长日志」）。
 
 ```bash
 gptel：C-c RET 发送、C-u C-c RET 带上下文前缀
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D01-deepen-025）
 
-- **误区 1：** 把「编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-025）。 纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D01-deepen-025）。
-- **误区 2：** 未核对版本与来源就引用参数：gptel 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D01-deepen-025）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D01-deepen-025）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama…，必须保留失败输出与 diff（D01-deepen-025）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-025）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538） 仅作口径说明，上板需仪器与环境记录（D01-deepen-025）。 纠正：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…（记录 D01-deepen-025）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-025）。 纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D01-deepen-025）。
+- **误区 1：** 把「编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-025）。纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D01-deepen-025）。
+- **误区 2：** 未核对版本与来源就引用参数：gptel 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D01-deepen-025）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D01-deepen-025）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama…，必须保留失败输出与 diff（D01-deepen-025）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-025）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3447 示例：帧长 95 B、CRC16=0x8E47、RSSI -77 dBm、退避 4 s、输入约 967 token/输出约 207 token（示例单价折算 USD 0.000538） 仅作口径说明，上板需仪器与环境记录（D01-deepen-025）。纠正：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…（记录 D01-deepen-025）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-025）。纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D01-deepen-025）。
 
 ## 交付前自查（D01-deepen-025）
 
@@ -160,7 +158,7 @@ git diff --stat && git diff --check
 
 ## 相关条目（D01-deepen-025）
 
-- R05 基础页：[r05-025-tool-25-egress-offline.md](r05-025-tool-25-egress-offline.md)
+- 基础页：[r05-025-tool-25-egress-offline.md](r05-025-tool-25-egress-offline.md)
 - 同模块关联：[r05-deepen-014-tool-14-capture-perm-team-seat.md](r05-deepen-014-tool-14-capture-perm-team-seat.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D01-deepen-025）
 
-以下来源用于「深化：Emacs AI（gptel / Aidermacs）…」R05 口径核对（记录 D01-deepen-025），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Emacs AI（gptel / Aidermacs）…」 口径核对（记录 D01-deepen-025），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - gptel：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-025）
 - Aidermacs：[https://github.com/MatthewZMD/aidermacs](https://github.com/MatthewZMD/aidermacs)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-025）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-025）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-025）
+
+---
+
+**上一篇**：[面向联网固件团队的 Neovim AI 插件（avante.nvim / CodeComp](./r05-deepen-024-tool-24-handoff-mcp-perm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Tabnine 在 Wi-Fi/BLE/MQTT 项目中的抓包/串口命令审批与沙箱要点](./r05-deepen-026-tool-26-capture-perm-team-seat.md)

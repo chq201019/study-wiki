@@ -1,9 +1,8 @@
 ---
-title: "规格驱动测试设计：接口契约 的从需求条目到可执行断言与追踪矩阵"
-description: "规格驱动测试设计：接口契约：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "spec", "api"]
+title: "规格驱动测试设计：接口契约的从需求条目到可执行断言与追踪矩阵"
+description: "规格驱动测试设计：接口契约：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "api"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动测试设计：接口契约 的从需求条目到可执行断言与追踪矩阵
+# 规格驱动测试设计：接口契约的从需求条目到可执行断言与追踪矩阵
 
-归档 clud20：电压 3.3 V，阈值 80 %，温度 21 °C，超时 185 ms，电流 89 mA，频率 638 kHz。 配置 clud20：阈值 90 %；接口 UART；步长 46 KB；超时 59 ms；校验 0x3DEC；主题 规格驱动测试设计：接口契约。 跟踪 clud20：功率 577 mW，电流 245 mA，总线 CAN，温度 48 °C，掩码 0x5B05，阈值 57 %。
+归档 clud20：电压 3.3 V，阈值 80 %，温度 21 °C，超时 185 ms，电流 89 mA，频率 638 kHz。配置 clud20：阈值 90 %；接口 UART；步长 46 KB；超时 59 ms；校验 0x3DEC；主题规格驱动测试设计：接口契约。跟踪 clud20：功率 577 mW，电流 245 mA，总线 CAN，温度 48 °C，掩码 0x5B05，阈值 57 %。
 
 ## 适用范围与核验口径（jmsrof）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 clud20：总线 UART，接口 ADC，时钟 170 MHz，电流 802 mA，掩码 0x5B05，功率 191 mW。 口径 clud20：温度 51 °C、偏移 0xCDEB、时钟 107 MHz、接口 GPIO、校验 0x3DEC。 对照 clud20：样本 74 条；超时 120 ms；总线 GPIO；校验 0x7370。
+配置 clud20：总线 UART，接口 ADC，时钟 170 MHz，电流 802 mA，掩码 0x5B05，功率 191 mW。口径 clud20：温度 51 °C、偏移 0xCDEB、时钟 107 MHz、接口 GPIO、校验 0x3DEC。对照 clud20：样本 74 条；超时 120 ms；总线 GPIO；校验 0x7370。
 
 ## 核心要点（8 条）（jmsrof）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k api_contract` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-023） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-023） |
 
-样例 clud20：步长 62 KB，偏移 0xCDEB，总线 CAN，电流 96 mA，温度 73 °C，超时 581 ms。 记录 clud20：偏移 0x9C9D，功率 865 mW，电流 458 mA，阈值 79 %。 归档 clud20：步长 29 KB，掩码 0xA2FD，总线 ADC，偏移 0xF8EA。
+样例 clud20：步长 62 KB，偏移 0xCDEB，总线 CAN，电流 96 mA，温度 73 °C，超时 581 ms。记录 clud20：偏移 0x9C9D，功率 865 mW，电流 458 mA，阈值 79 %。归档 clud20：步长 29 KB，掩码 0xA2FD，总线 ADC，偏移 0xF8EA。
 
 ```gherkin
 # features/spec-api-contract.feature（接口契约）
@@ -90,7 +89,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（jmsrof）
 
-- **事实 1：** 记录 D06-new-023：接口契约 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x00CD / 213 ms / 2.0 V / CAN / E0120 / 核验日期：2026-12-17）（D06-new-023）
+- **事实 1：** 记录 D06-new-023：接口契约使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --junitxml=reports/spec.xml`（0x00CD / 213 ms / 2.0 V / CAN / E0120 / 核验日期：2026-12-17）（D06-new-023）
 - **事实 2：** 测试断言：每条需求至少有 1 个正例、1 个反例与 1 个边界用例对应；针对「接口契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x053B / 226 ms / 2.1 V / CAN / E0123 / 核验日期：2026-12-17）（D06-new-023）
 - **事实 3：** 失败模式：规格验收标准写着“正常工作”，测试无法判定通过或失败（0x0F79 / 239 ms / 2.2 V / PWM / E0126 / 核验日期：2026-12-17）（D06-new-023）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0917 / 12 ms / 2.3 V / GPIO / E0129 / 核验日期：2026-12-17）（D06-new-023）
@@ -138,31 +137,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 84% / 151 KB / R06-D06 / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E057 / 128 MHz / 97 ms / 3.3 V / 84% / 151 KB / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jmsrof）
 
-配置 clud20：掩码 0x0F0C；温度 85 °C；频率 124 kHz；校验 0x7370；总线 I2C。 基线 clud20：掩码 0x0F0C、超时 394 ms、频率 245 kHz、接口 DMA。 基线 clud20：功率 633 mW；校验 0xF813；时钟 240 MHz；阈值 84 %；超时 595 ms；命令 pytest --junitxml=reports/spec.xml。
+配置 clud20：掩码 0x0F0C；温度 85 °C；频率 124 kHz；校验 0x7370；总线 I2C。基线 clud20：掩码 0x0F0C、超时 394 ms、频率 245 kHz、接口 DMA。基线 clud20：功率 633 mW；校验 0xF813；时钟 240 MHz；阈值 84 %；超时 595 ms；命令 pytest --junitxml=reports/spec.xml。
 
-复核 clud20：样本 35 组、校验 0xF813、电压 3.0 V、步长 14 B、掩码 0x5B05。 验收 clud20：电压 3.1 V；时钟 159 MHz；掩码 0xB91D；频率 42 kHz；偏移 0x5055；重试 5 次。 验收 clud20：步长 8 KB，时钟 119 MHz，阈值 78 %，校验 0x7370，温度 23 °C。
+复核 clud20：样本 35 组、校验 0xF813、电压 3.0 V、步长 14 B、掩码 0x5B05。验收 clud20：电压 3.1 V；时钟 159 MHz；掩码 0xB91D；频率 42 kHz；偏移 0x5055；重试 5 次。验收 clud20：步长 8 KB，时钟 119 MHz，阈值 78 %，校验 0x7370，温度 23 °C。
 
-对照 clud20：样本 29 份，时钟 73 MHz，总线 DMA，电流 206 mA，频率 734 kHz。 配置 clud20：电压 1.9 V；重试 1 轮；电流 221 mA；校验 0x7370；频率 645 kHz。 样例 clud20：总线 DMA；电流 125 mA；步长 33 KB；电压 3.1 V；偏移 0x5055；掩码 0x0A96。 核对 clud20：样本 14 条；接口 CAN；电压 3.0 V；温度 56 °C；超时 533 ms；频率 440 kHz。 对照 clud20：温度 73 °C，超时 515 ms，阈值 69 %，功率 586 mW。
+对照 clud20：样本 29 份，时钟 73 MHz，总线 DMA，电流 206 mA，频率 734 kHz。配置 clud20：电压 1.9 V；重试 1 轮；电流 221 mA；校验 0x7370；频率 645 kHz。样例 clud20：总线 DMA；电流 125 mA；步长 33 KB；电压 3.1 V；偏移 0x5055；掩码 0x0A96。核对 clud20：样本 14 条；接口 CAN；电压 3.0 V；温度 56 °C；超时 533 ms；频率 440 kHz。对照 clud20：温度 73 °C，超时 515 ms，阈值 69 %，功率 586 mW。
 
 ## 关联阅读（jmsrof）
 
-- R06 配套深化页：[r06-deepen-023-d06-spec-api-contract.md](r06-deepen-023-d06-spec-api-contract.md)
-- 同模块 R06 关联页（D06-new-048）：[r06-048-d06-tdd-config-validator.md](r06-048-d06-tdd-config-validator.md)
+- 配套深化页：[r06-deepen-023-d06-spec-api-contract.md](r06-deepen-023-d06-spec-api-contract.md)
+- 同模块关联页（D06-new-048）：[r06-048-d06-tdd-config-validator.md](r06-048-d06-tdd-config-validator.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ody58：样本 91 条，阈值 89%，超时 312 ms，校验 0x0D6A，GPIO 总线 147 MHz，主题 规格驱动测试设计：接口契约，核验日期 2026-12-17。 记录 ody58：样本 65 条，阈值 82%，超时 52 ms，校验 0x0790，SPI 总线 25 MHz，主题 规格驱动测试设计：接口契约，核验日期 2026-12-17。
+记录 ody58：样本 91 条，阈值 89%，超时 312 ms，校验 0x0D6A，GPIO 总线 147 MHz，主题规格驱动测试设计：接口契约，核验日期 2026-12-17。记录 ody58：样本 65 条，阈值 82%，超时 52 ms，校验 0x0790，SPI 总线 25 MHz，主题规格驱动测试设计：接口契约，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（jmsrof）
 
-口径 clud20：样本 75 条；温度 88 °C；时钟 61 MHz；电压 2.3 V；掩码 0x5B05；电流 731 mA。 记录 clud20：功率 303 mW；校验 0xF813；步长 34 KB；接口 ADC；重试 6 轮；频率 101 kHz。 对照 clud20：总线 DMA、电压 3.1 V、样本 18 组、重试 4 轮、阈值 61 %。 样例 clud20：时钟 72 MHz、重试 7 次、功率 389 mW、超时 558 ms、样本 47 份、校验 0xF113。 提醒 clud20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：接口契约」记录不符以官方最新页面为准。 核对 clud20：记录 D06-new-023 的主题为「规格驱动测试设计：接口契约」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
+口径 clud20：样本 75 条；温度 88 °C；时钟 61 MHz；电压 2.3 V；掩码 0x5B05；电流 731 mA。记录 clud20：功率 303 mW；校验 0xF813；步长 34 KB；接口 ADC；重试 6 轮；频率 101 kHz。对照 clud20：总线 DMA、电压 3.1 V、样本 18 组、重试 4 轮、阈值 61 %。样例 clud20：时钟 72 MHz、重试 7 次、功率 389 mW、超时 558 ms、样本 47 份、校验 0xF113。提醒 clud20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「规格驱动测试设计：接口契约」记录不符以官方最新页面为准。核对 clud20：记录 D06-new-023 的主题为「规格驱动测试设计：接口契约」，命令 pytest --junitxml=reports/spec.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动测试设计：验收场景的从需求条目到可执行断言与追踪矩阵](./r06-022-d06-spec-acceptance-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动测试设计：寄存器映射的从需求条目到可执行断言与追踪矩阵](./r06-024-d06-spec-register-map.md)

@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 引脚映射速查表：ADC/模拟输入与参考电压（Linux 6.6 LTS（sysfs GPIO 弃用） · R02-007）"
-description: "Linux pinmux/设备树/工具 引脚映射速查表：ADC/模拟输入与参考电压；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具引脚映射速查表：ADC/模拟输入与参考电压（Linux 6.6 LTS（sysfs GPIO 弃用））"
+description: "Linux pinmux/设备树/工具引脚映射速查表：ADC/模拟输入与参考电压；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/linux-tools"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "linux-tools"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Linux 6.6 LTS（sysfs GPIO 弃用） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 引脚映射速查表：ADC/模拟输入与参考电压（Linux 6.6 LTS（sysfs GPIO 弃用） · R02-007）
+# Linux pinmux/设备树/工具引脚映射速查表：ADC/模拟输入与参考电压（Linux 6.6 LTS（sysfs GPIO 弃用））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,17 +36,17 @@ sources:
 
 ## 12 个核心要点
 
-1. **ADC/模拟输入与参考电压 / 适用封装与引脚总览**：Linux pinmux/设备树/工具 适用 Linux 6.6 LTS（sysfs GPIO 弃用）；ARM/ARM64/RISC-V Linux 开发板通用；sysfs `/sys/class/gpio` 自 Linux 4.8 起弃用、6.x 逐步移除，禁止新项目运用；GPIO 编号换算依赖 SoC 与驱动（如 Rockchip bank×32+port×8+pin），务必 `gpioinfo` 复核。本篇聚焦「ADC/模拟输入与参考电压」，先查明封装与板级丝印，再按本篇文档版本的 Pin Definitions 复核引脚号。
+1. **ADC/模拟输入与参考电压 / 适用封装与引脚总览**：Linux pinmux/设备树/工具适用 Linux 6.6 LTS（sysfs GPIO 弃用）；ARM/ARM64/RISC-V Linux 开发板通用；sysfs `/sys/class/gpio` 自 Linux 4.8 起弃用、6.x 逐步移除，禁止新项目运用；GPIO 编号换算依赖 SoC 与驱动（如 Rockchip bank×32+port×8+pin），务必 `gpioinfo` 复核。本篇聚焦「ADC/模拟输入与参考电压」，先查明封装与板级丝印，再按本篇文档版本的 Pin Definitions 复核引脚号。
 2. **复用与方向设置机制 · ADC/模拟输入与参考电压**：gpioinfo 显示 line offset/name/direction/consumer、gpioset --mode=wait（保持输出直到被终止） 决定引脚方向与复用；`gpionotify` 监听 line 状态变化；gpioset 进程退出会释放 line（除非 `--mode=wait`/`--mode=time`）。本篇焦点资源为 /dev/gpiochipN line（offset/name），需与 GPIO 输出/输入/上下拉（libgpiod settings） 一并复核是否共享同一端口/定时器/中断组。
 3. **中断/定时器/PWM 引脚（ADC/模拟输入与参考电压）**：中断共享/去抖可用内核 `debounce` 或用户态时间戳过滤；定时器资源：内核定时：hrtimer、PWM 子系统、watchdog；PWM 资源：PWM 驱动由 SoC（pwm-bcm2835/RP1、pwm-rockchip、pwm-sunxi、pwm-imx 等）提供。常用向量/通道参考 PWM/定时器中断（驱动）、watchdog 中断/复位，输出引脚以复用表与板级图为准。
 4. **ADC/模拟输入与参考电压｜电源、复位与启动边界**：板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电；重点引脚（含复位/启动相关）GPIO 边沿事件（rising/falling/both）、pwmchip/pwmX 通道（period/duty_cycle/enable）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「ADC/模拟输入与参考电压」的首要排查项。
 5. **ADC/模拟输入与参考电压 / GPIO 电气与驱动能力**：量产签核前复核 /dev/gpiochipN line（offset/name） 的输入阈值/输出电流/上下拉设置；权限需用户属于 `gpio` 组或 root/udev 规则；`gpioinfo` 的 consumer 列可查占用者；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
 6. **调试、烧录与启动复用 · ADC/模拟输入与参考电压**：调试/烧录接口条件见 gpioget -c gpiochip0 17；DT pinctrl 节点（引脚复用/上下拉/驱动） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 Linux 6.6 LTS 的目标设定。
 7. **焦点引脚/资源细查（ADC/模拟输入与参考电压）**：/dev/gpiochipN line（offset/name） —— 对照本篇版本手册查验其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO 输出/输入/上下拉（libgpiod settings） 组合运用时，复核是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **ADC/模拟输入与参考电压｜典型模块引脚选择**：RTC 定时唤醒（rtcwake）、按键（libgpiod 边沿事件 + 去抖）、旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电 设计电平与限流。
+8. **ADC/模拟输入与参考电压｜典型模块引脚选择**：RTC 定时唤醒（rtcwake）、按键（libgpiod 边沿事件 + 去抖）、旋转编码器 EC11（两路 GPIO + gpiomon 双向事件） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按板级 3.3V 逻辑（BeagleBone ADC 为 1.8V）；5V 仅供电设计电平与限流。
 9. **ADC/模拟输入与参考电压 / 低功耗与定时引脚约束**：GPIO 中断可作为唤醒源（需 DT 设定 wakeup-source 并允许 wakeup）；低功耗唤醒引脚需来自 /sys/power/mem_sleep 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异 · ADC/模拟输入与参考电压**：同系列不同封装或板卡（Linux pwm/pinctrl/watchdog 子系统、libgpiod 2.1.x（gpiodetect/gpioinfo/gpioget/gpioset/gpiomon/gpionotify））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用查验（ADC/模拟输入与参考电压）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用查验（ADC/模拟输入与参考电压）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **ADC/模拟输入与参考电压｜核验与来源**：核验日期 2026-12-16；依据 Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验） 与 Linux Kernel Documentation：GPIO（gpiolib/libgpiod v2）、PWM、pinctrl、Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# Linux pinmux/设备树/工具 · Linux 6.6 LTS（sysfs GPIO 弃用） · R02-007 | 主题: ADC/模拟输入与参考电压
+# Linux pinmux/设备树/工具 · Linux 6.6 LTS（sysfs GPIO 弃用） ·  | 主题: ADC/模拟输入与参考电压
 # 焦点: /dev/gpiochipN line（offset/name） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
@@ -74,35 +72,35 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-围绕 Linux pinmux/设备树/工具 的「ADC/模拟输入与参考电压」，先在实板或仿真中复验 /dev/gpiochipN line（offset/name），再对照 GPIO 输出/输入/上下拉（libgpiod settings） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 Linux pinmux/设备树/工具的「ADC/模拟输入与参考电压」，先在实板或仿真中复验 /dev/gpiochipN line（offset/name），再对照 GPIO 输出/输入/上下拉（libgpiod settings） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - watchdog 默认开启导致系统重启（需喂狗或禁用）。
 - 权限不足写 /dev/mem/devmem2（需 root 且内核允许）。
 - gpiodetect: command not found（安装 libgpiod / gpiod 包）。
-- 复现边界：R02-007 的结论以 Linux 6.6 LTS 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 Linux 6.6 LTS 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：Linux 6.6 LTS；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「ADC/模拟输入与参考电压」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（Linux 6.6 LTS（sysfs GPIO 弃用））：围绕「ADC/模拟输入与参考电压」在 /dev/gpiochipN line（offset/name） 上搭建最小复验，记录 `dtc -I dts -O dtb -o board.dtb board.dts` 的输出，并查验 `gpioinfo 显示 line offset/name/direction/consumer` 的读回值。
-- 任务 B：以 GPIO 输出/输入/上下拉（libgpiod settings） 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/duty_cycle` 与 `libgpiod gpiomon/gpionotify 边沿事件` 排查周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 GPIO 输出/输入/上下拉（libgpiod settings） 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/duty_cycle` 与 `libgpiod gpiomon/gpionotify 边沿事件` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「sysfs /sys/class/gpio/export 写 EINVAL/不存在（sysfs GPIO 已弃用/内核未启用）」边界场景，按本篇定位步骤排查并用 `cat /proc/interrupts` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
+#  复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
 # 主题: ADC/模拟输入与参考电压 | 焦点: /dev/gpiochipN line（offset/name）
 gpiodetect --version
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-linux-tools-pinout-008.md)
+- [相关速查表：（同系列同表型）](./r02-linux-tools-pinout-008.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具引脚映射速查表：启动/Strapping 与复位引脚（l](./r02-linux-tools-pinout-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具引脚映射速查表：I2C/SPI/UART 复用引脚（Ra](./r02-linux-tools-pinout-008.md)

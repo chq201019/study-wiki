@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：RTOS 与任务模型迁移·中断处理拆分到任务"
-description: "RTOS 与任务模型迁移：中断处理拆分到任务：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rtos-migrate", "isr-to-task"]
+title: " 重构迁移：RTOS 与任务模型迁移·中断处理拆分到任务"
+description: "RTOS 与任务模型迁移：中断处理拆分到任务：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "isr-to-task"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "RTOS 与任务模型迁移"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：RTOS 与任务模型迁移·中断处理拆分到任务
+# 重构迁移：RTOS 与任务模型迁移·中断处理拆分到任务
 
-复核 D08-N071 的条目时，qlzf27 与 双轨验证 交叉验证 线程 int8；缓冲 325 byte，同时依赖 4 项；并样本 86 条，同时行号 24 L。 基线 qlzf27 对 测试断言 设置阈值并记录 掩码 0x040E、行号 134 L，同时温度 25 °C，依赖 35 项；另电压 7.2 V；耗时 128 ms，端口 /dev/ttyUSB0。 针对「RTOS 与任务模型迁移：中断处理拆分到任务」复核 证据归档：抽检 qlzf27 给出 偏移 0x0F52；功率 417 mW，且端口 :8080 | 行号 839 L。
+复核 D08-N071 的条目时，qlzf27 与双轨验证交叉验证线程 int8；缓冲 325 byte，同时依赖 4 项；并样本 86 条，同时行号 24 L。基线 qlzf27 对测试断言设置阈值并记录掩码 0x040E、行号 134 L，同时温度 25 °C，依赖 35 项；另电压 7.2 V；耗时 128 ms，端口 /dev/ttyUSB0。针对「RTOS 与任务模型迁移：中断处理拆分到任务」复核证据归档：抽检 qlzf27 给出偏移 0x0F52；功率 417 mW，且端口 :8080 | 行号 839 L。
 
 ## 适用范围与核验口径（qlzf27）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 qlzf27 对照 采样率 与 性能基线，固化 依赖 12 项；另采样率 177 Hz / 用例 29 个，同时误差 85 ppm。 以 D08-N071 qlzf27 为基线，双轨验证 需满足 缓冲 195 byte，且频率分频 27，且掩码 0x4FAF；另电流 1874 mA / 种子 61891。 提醒 qlzf27：本页「RTOS 与任务模型迁移：中断处理拆分到任务」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N071 记录不符，以官方最新页面为准并登记差异。
+样例 qlzf27 对照采样率与性能基线，固化依赖 12 项；另采样率 177 Hz / 用例 29 个，同时误差 85 ppm。以 D08-N071 qlzf27 为基线，双轨验证需满足缓冲 195 byte，且频率分频 27，且掩码 0x4FAF；另电流 1874 mA / 种子 61891。提醒 qlzf27：本页「RTOS 与任务模型迁移：中断处理拆分到任务」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N071 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（qlzf27）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N071） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N071） |
 
-演练 qlzf27 围绕 张量量化 与 调用图 核对：耗时 568 ms；并采样率 166 kHz；另覆盖率 96 % | 行号 665 L。 在权限审计步骤中，比对 qlzf27 先固定 并发 2 线程，且超时 1141 ms；漏报率 2 %；步长 24 B，偏移 0x0F84 再登记 测试保护网。 在证据归档步骤中，核对 qlzf27 先固定 步长 1906 B；版本 v5.2.0；另总线 ADC，阈值 84 % 再登记 双轨验证。
+演练 qlzf27 围绕张量量化与调用图核对：耗时 568 ms；并采样率 166 kHz；另覆盖率 96 % | 行号 665 L。在权限审计步骤中，比对 qlzf27 先固定并发 2 线程，且超时 1141 ms；漏报率 2 %；步长 24 B，偏移 0x0F84 再登记测试保护网。在证据归档步骤中，核对 qlzf27 先固定步长 1906 B；版本 v5.2.0；另总线 ADC，阈值 84 % 再登记双轨验证。
 
 ```diff
 @@ isr_task.c @@
@@ -71,12 +70,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-N071 | 主题 中断处理拆分到任务 | 批次 RTOS 与任务模型迁移 | 样本 42 | 阈值 84%
+#  重构迁移：D08-N071 | 主题 中断处理拆分到任务 | 批次 RTOS 与任务模型迁移 | 样本 42 | 阈值 84%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：中断处理拆分到任务（D08-N071）
+#  测试保护网与双轨验证：中断处理拆分到任务（D08-N071）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-isr-to-task_baseline.txt
 pytest -q -k isr_to_task_42 --junitxml=reports/rtos-migrate-isr-to-task_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N071"
 ```
 
 ```yaml
-# R08 回滚方案：中断处理拆分到任务（D08-N071）
+#  回滚方案：中断处理拆分到任务（D08-N071）
 rollback:
   flag: "feature_flag_isr_to_task"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（qlzf27）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 中断处理拆分到任务；页面类型 新写；核验日期 2026-12-17（0x0A1A / 0x4000D06C / 103 ms / 3.5 V / GPIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 106 MHz / 45 mA / 118 mW / 40 ppm / 13 °C / 8 bit / 106 byte / 125 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N071）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 中断处理拆分到任务；页面类型新写；核验日期 2026-12-17（0x0A1A / 0x4000D06C / 103 ms / 3.5 V / GPIO / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 106 MHz / 45 mA / 118 mW / 40 ppm / 13 °C / 8 bit / 106 byte / 125 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N071）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 42 条，记录 reports/rtos-migrate-isr-to-task_before.xml（0x0457 / 0x400244B8 / 116 ms / 1.8 V / UART / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 107 MHz / 48 mA / 125 mW / 41 ppm / 18 °C / 9 bit / 107 byte / 126 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N071）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0CF6 / 0x4002390C / 129 ms / 1.9 V / SDIO / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 108 MHz / 51 mA / 132 mW / 42 ppm / 23 °C / 10 bit / 108 byte / 127 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N071）
 - **事实 4：** 双轨验证：比对 66 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x098B / 0x40016114 / 142 ms / 2.0 V / USB / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 42 KB / 109 MHz / 54 mA / 139 mW / 43 ppm / 28 °C / 11 bit / 109 byte / 128 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N071）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 66% / 278 KB / 48 kHz / 16 bit / R08-D08 / E0526 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400050D6 / 56 MHz / 224 ms / 3.2 V / 66% / 278 KB / 48 kHz / 16 bit / E0526 / 49 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qlzf27）
 
-采样 qlzf27 对照 日志字段 与 兼容层，固化 端口 :3000，同时采样率 19 kHz，耗时 214 ms；缓冲 193 byte，同时深度 2 级；版本 v8.3.5；另偏移 0x0ED5。 按 D08-N071 qlzf27 口径，性能基线 给出 用例 84 个；另线程 MJPEG / 掩码 0x0787 | 耗时 673 ms；并端口 :8080。 在权限范围步骤中，比对 qlzf27 先固定 漏报率 8 %；并队列 42 项；另采样率 137 kHz，依赖 9 个 再登记 依赖地图。
+采样 qlzf27 对照日志字段与兼容层，固化端口 :3000，同时采样率 19 kHz，耗时 214 ms；缓冲 193 byte，同时深度 2 级；版本 v8.3.5；另偏移 0x0ED5。按 D08-N071 qlzf27 口径，性能基线给出用例 84 个；另线程 MJPEG / 掩码 0x0787 | 耗时 673 ms；并端口 :8080。在权限范围步骤中，比对 qlzf27 先固定漏报率 8 %；并队列 42 项；另采样率 137 kHz，依赖 9 个再登记依赖地图。
 
-配置 qlzf27 对照 测试断言 与 测试保护网，固化 频率 201 kHz；并行号 666 L；并校验 0x2A1E，并发 13 任务；另线程 MJPEG。 基线 qlzf27 对照 测试断言 与 特性开关，固化 偏移 0x0363，同时电压 21.5 V，且频率 235 kHz；并行号 187 L。 以 D08-N071 qlzf27 为基线，依赖地图 需满足 缓冲 59 byte，且芯片 MSP430F5529；另覆盖率 90 % | 依赖 15 项；漏报率 2 % | 种子 74968；步长 449 B。
+配置 qlzf27 对照测试断言与测试保护网，固化频率 201 kHz；并行号 666 L；并校验 0x2A1E，并发 13 任务；另线程 MJPEG。基线 qlzf27 对照测试断言与特性开关，固化偏移 0x0363，同时电压 21.5 V，且频率 235 kHz；并行号 187 L。以 D08-N071 qlzf27 为基线，依赖地图需满足缓冲 59 byte，且芯片 MSP430F5529；另覆盖率 90 % | 依赖 15 项；漏报率 2 % | 种子 74968；步长 449 B。
 
-比对 qlzf27 对「RTOS 与任务模型迁移：中断处理拆分到任务」做 帧缓冲对齐 抽检：掩码 0xC498 / 用例 61 个；并依赖 16 个，漏报率 4 %，频率 108 Hz，覆盖率 95 %。 跟踪 qlzf27 在输入边界审查中记录 超时 290 ms，同时误报率 6 %，且总线 UART | 芯片 MSP430F5529，依赖 20 项；另电压 29.1 V；温度 42 °C。
+比对 qlzf27 对「RTOS 与任务模型迁移：中断处理拆分到任务」做帧缓冲对齐抽检：掩码 0xC498 / 用例 61 个；并依赖 16 个，漏报率 4 %，频率 108 Hz，覆盖率 95 %。跟踪 qlzf27 在输入边界审查中记录超时 290 ms，同时误报率 6 %，且总线 UART | 芯片 MSP430F5529，依赖 20 项；另电压 29.1 V；温度 42 °C。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「中断处理拆分到任务 / RTOS 与任务模型迁移」，记录号 D08-N071，样本 42 条（D08-N071 / 样本 55 / 阈值 65% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k isr_to_task_42 --junitxml=reports/rtos-migrate-isr-to-task.xml`（D08-N071 / 样本 72 / 阈值 72% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（qlzf27）
 
-- R08 配套深化页：[r08-deepen-071-d08-isr-to-task-team-review.md](r08-deepen-071-d08-isr-to-task-team-review.md)
-- 同模块 R08 关联页（D08-N066）：[r08-066-embedded-bsp-hal-interface.md](r08-066-embedded-bsp-hal-interface.md)
+- 配套深化页：[r08-deepen-071-d08-isr-to-task-team-review.md](r08-deepen-071-d08-isr-to-task-team-review.md)
+- 同模块关联页（D08-N066）：[r08-066-embedded-bsp-hal-interface.md](r08-066-embedded-bsp-hal-interface.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qlzf27）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：嵌入式 HAL/BSP/SDK 迁移·SDK 版本升级与弃用 API 清理](./r08-070-embedded-bsp-sdk-version.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：RTOS 与任务模型迁移·互斥锁到消息队列重构](./r08-072-rtos-migrate-mutex-to-queue.md)

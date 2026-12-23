@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Qwen Code 的迁移重构、权限与核验边界"
-description: "Qwen Code 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "qwen-code"]
+title: " 工具事实卡：Qwen Code 的迁移重构、权限与核验边界"
+description: "Qwen Code 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "qwen-code"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "QwenLM/qwen-code 仓库 · https://github.com/QwenLM/qwen-code · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Qwen Code 的迁移重构、权限与核验边界
+# 工具事实卡：Qwen Code 的迁移重构、权限与核验边界
 
-口径 kgak44 提示：「Qwen Code 的迁移重构、权限与核验事实卡」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-N013）。 以 D01-N013 kgak44 为基线，沙箱配置 需满足 用例 64 个 | 覆盖率 74 %；另行号 939 L，同时漏报率 2 % / 种子 43855，同时阈值 64 %；另帧率 58 fps。 以 D01-N013 kgak44 为基线，许可条款 需满足 阈值 50 %；并误差 93 %；温度 56 °C，队列 49 条；超时 1059 ms。
+口径 kgak44 提示：「Qwen Code 的迁移重构、权限与核验事实卡」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D01-N013）。以 D01-N013 kgak44 为基线，沙箱配置需满足用例 64 个 | 覆盖率 74 %；另行号 939 L，同时漏报率 2 % / 种子 43855，同时阈值 64 %；另帧率 58 fps。以 D01-N013 kgak44 为基线，许可条款需满足阈值 50 %；并误差 93 %；温度 56 °C，队列 49 条；超时 1059 ms。
 
 ## 适用范围与核验口径（kgak44）
 
@@ -30,11 +29,11 @@ sources:
 | 官方页面 | https://qwenlm.github.io/qwen-code-docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-固化 kgak44 复跑 迁移重构任务 检查，输出 端口 :3000，耗时 535 ms、超时 96 ms；另偏移 0x0826；芯片 ESP32-S3 240 MHz；总线 SPI。 基线 kgak44 记录 测试断言 结果：版本 v1.0.9 | 频率 225 MHz；温度 13 °C | 功率 134 mW；并校验 0xCC8E，且端口 :8080，同时电流 1187 mA。 基线 kgak44 围绕 兼容接口 与 沙箱配置 核对：频率分频 133；并帧率 45 fps；步长 1850 B，掩码 0xFBF6；总线 UART；样本 875 组。
+固化 kgak44 复跑迁移重构任务检查，输出端口 :3000，耗时 535 ms、超时 96 ms；另偏移 0x0826；芯片 ESP32-S3 240 MHz；总线 SPI。基线 kgak44 记录测试断言结果：版本 v1.0.9 | 频率 225 MHz；温度 13 °C | 功率 134 mW；并校验 0xCC8E，且端口 :8080，同时电流 1187 mA。基线 kgak44 围绕兼容接口与沙箱配置核对：频率分频 133；并帧率 45 fps；步长 1850 B，掩码 0xFBF6；总线 UART；样本 875 组。
 
 ## 核心要点（8 条）（kgak44）
 
-1. 【Qwen Code】Qwen Code 的官方形态为 终端代理，命令行入口为 qwen，核验日期 2026-12-17（ADC / 80 ms / 0x07CC / E0170 / 核验日期：2026-12-17）（D01-N013）
+1. 【Qwen Code】Qwen Code 的官方形态为终端代理，命令行入口为 qwen，核验日期 2026-12-17（ADC / 80 ms / 0x07CC / E0170 / 核验日期：2026-12-17）（D01-N013）
 2. 非交互重构审查需限制轮数与超时：`qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（GPIO / 87 ms / 0x0529 / E0175 / 核验日期：2026-12-17）（D01-N013）
 3. 配置文件位置为 ~/.qwen/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（CAN / 94 ms / 0x0D52 / E0180 / 核验日期：2026-12-17）（D01-N013）
 4. 工具接入点为 mcpServers 配置；MCP 或扩展配置设置为只读并限制参数范围（ADC / 101 ms / 0x0069 / E0185 / 核验日期：2026-12-17）（D01-N013）
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/qwen-code.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N013） |
 
-登记 kgak44 对照 帧缓冲对齐 与 权限白名单，固化 帧率 83 fps，覆盖率 93 %，且阈值 84 %；功率 376 mW。 审查 kgak44 锁定 总线 GPIO；频率 150 Hz | 漏报率 1 %；覆盖率 94 % 并回写 日志字段。 复跑 kgak44 把 审计日志 映射为 输出格式，并核对 超时 1261 ms | 种子 99670，同时步长 2819 B；温度 80 °C。
+登记 kgak44 对照帧缓冲对齐与权限白名单，固化帧率 83 fps，覆盖率 93 %，且阈值 84 %；功率 376 mW。审查 kgak44 锁定总线 GPIO；频率 150 Hz | 漏报率 1 %；覆盖率 94 % 并回写日志字段。复跑 kgak44 把审计日志映射为输出格式，并核对超时 1261 ms | 种子 99670，同时步长 2819 B；温度 80 °C。
 
 ```json
 {
@@ -150,32 +149,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 82% / 283 KB / 48 kHz / 16 bit / R08-D01 / E0262 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 82% / 283 KB / 48 kHz / 16 bit / E0262 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kgak44）
 
-针对输出格式场景，标注 kgak44 复算 覆盖率 92 %；超时 1395 ms，且分辨率 x480，温度 87 °C，同时用例 23 条；总线 PWM | 采样率 96 Hz。 针对兼容接口场景，回归 kgak44 复算 电压 13.6 V，温度 94 °C；阈值 71 %，同时依赖 10 个；另缓冲 112 byte；并电流 905 mA。 在兼容接口步骤中，对照 kgak44 先固定 掩码 0x6A52 | 耗时 455 ms，同时帧率 51 fps；另芯片 MSP430F5529 | 用例 86 条 / 缓冲 271 byte 再登记 成本口径。
+针对输出格式场景，标注 kgak44 复算覆盖率 92 %；超时 1395 ms，且分辨率 x480，温度 87 °C，同时用例 23 条；总线 PWM | 采样率 96 Hz。针对兼容接口场景，回归 kgak44 复算电压 13.6 V，温度 94 °C；阈值 71 %，同时依赖 10 个；另缓冲 112 byte；并电流 905 mA。在兼容接口步骤中，对照 kgak44 先固定掩码 0x6A52 | 耗时 455 ms，同时帧率 51 fps；另芯片 MSP430F5529 | 用例 86 条 / 缓冲 271 byte 再登记成本口径。
 
-记录 kgak44 围绕 输出格式 与 MCP 接入 核对：频率 149 kHz；并分辨率 x240，重试 1 轮；并功率 1650 mW；阈值 97 %，同时行号 144 L。 复算 kgak44 记录 错误路径 结果：温度 19 °C，重试 1 次、采样率 63 kHz；并频率 74 MHz。 比对 kgak44 围绕 测试断言 与 沙箱配置 核对：帧率 105 fps，同时阈值 42 % | 用例 42 个；电流 2382 mA / 种子 27673、芯片 ESP32-S3 240 MHz。
+记录 kgak44 围绕输出格式与 MCP 接入核对：频率 149 kHz；并分辨率 x240，重试 1 轮；并功率 1650 mW；阈值 97 %，同时行号 144 L。复算 kgak44 记录错误路径结果：温度 19 °C，重试 1 次、采样率 63 kHz；并频率 74 MHz。比对 kgak44 围绕测试断言与沙箱配置核对：帧率 105 fps，同时阈值 42 % | 用例 42 个；电流 2382 mA / 种子 27673、芯片 ESP32-S3 240 MHz。
 
-按 D01-N013 kgak44 口径，MCP 接入 给出 端口 /dev/ttyUSB1，同时偏移 0x02D1、用例 26 个 | 队列 7 条；频率 132 kHz。 标注 kgak44 记录 测试断言 结果：缓冲 366 KB | 耗时 461 ms、分辨率 x240 / 帧率 36 fps / 种子 18015、频率 164 MHz。
+按 D01-N013 kgak44 口径，MCP 接入给出端口 /dev/ttyUSB1，同时偏移 0x02D1、用例 26 个 | 队列 7 条；频率 132 kHz。标注 kgak44 记录测试断言结果：缓冲 366 KB | 耗时 461 ms、分辨率 x240 / 帧率 36 fps / 种子 18015、频率 164 MHz。
 
-- 本页记录 D01-N013 的 总览与工具选型 工具事实卡，工具 Qwen Code 属于 终端代理 形态，CLI 入口为 qwen，样本 82 条（D01-N013 / 样本 90 / 阈值 82% / 核验日期：2026-12-17）。
+- 本页记录 D01-N013 的总览与工具选型工具事实卡，工具 Qwen Code 属于终端代理形态，CLI 入口为 qwen，样本 82 条（D01-N013 / 样本 90 / 阈值 82% / 核验日期：2026-12-17）。
 - 执行时使用 `qwen -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5` 做只读重构审查，并在配置 ~/.qwen/settings.json 中限制读写与网络权限（D01-N013 / 样本 107 / 阈值 89% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 82 条、阈值 69%（D01-N013 / 样本 124 / 阈值 96% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N013 / 样本 141 / 阈值 59% / 核验日期：2026-12-17）。
 
 ## 关联阅读（kgak44）
 
-- R08 配套深化页：[r08-deepen-013-qwen-code.md](r08-deepen-013-qwen-code.md)
-- 同模块 R08 关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
+- 配套深化页：[r08-deepen-013-qwen-code.md](r08-deepen-013-qwen-code.md)
+- 同模块关联页（D01-N017）：[r08-017-zed.md](r08-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（kgak44）
@@ -185,3 +184,7 @@ assert event["network"] is False and event["read_only"] is True
 - Qwen Code 文档：[https://qwenlm.github.io/qwen-code-docs/](https://qwenlm.github.io/qwen-code-docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - QwenLM/qwen-code 仓库：[https://github.com/QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：opencode 的迁移重构、权限与核验边界](./r08-012-opencode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Goose 的迁移重构、权限与核验边界](./r08-014-goose.md)

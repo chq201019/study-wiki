@@ -1,15 +1,13 @@
 ---
-title: "STM32H7 工具链命令速查表：工具链版本（STM32H750VBT6 · R01-006）"
-description: "STM32H7 工具链命令速查表：工具链版本；适用 STM32H750VBT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H7 工具链命令速查表：工具链版本（STM32H750VBT6）"
+description: "STM32H7 工具链命令速查表：工具链版本；适用 STM32H750VBT6 与 STM32CubeH7 v1.12.1 / HAL v1.12.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H7 / STM32H750VBT6 / STM32CubeH7 v1.12.1 / HAL v1.12.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32H7 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# STM32H7 工具链命令速查表：工具链版本（STM32H750VBT6 · R01-006）
+# STM32H7 工具链命令速查表：工具链版本（STM32H750VBT6）
 
-> **适用型号/版本**：STM32H7（代表型号：STM32H750VBT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H7（代表型号：STM32H750VBT6）｜ **SDK/工具链**：STM32CubeH7 v1.12.1 / HAL v1.12.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ dfu-util -a 0 -s 0x08000000:leave -D build/app.bin
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-stm32-h7-toolchain-001](./r01-stm32-h7-toolchain-001.md)
+
+---
+
+**上一篇**：[STM32H7 工具链命令速查表：st-flash 烧录（STM32H743ZIT6](./r01-stm32-h7-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H7 工具链命令速查表：串口监控（STM32H723ZGT6）](./r01-stm32-h7-toolchain-007.md)

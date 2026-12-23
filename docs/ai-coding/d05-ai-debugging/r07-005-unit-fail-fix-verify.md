@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：单元测试失败定位 的修复与回归验证"
-description: "单元测试失败定位 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "unit-fail", "fix-verify"]
+title: " 调试：单元测试失败定位的修复与回归验证"
+description: "单元测试失败定位 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：单元测试失败定位 的修复与回归验证
+# 调试：单元测试失败定位的修复与回归验证
 
-配置 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：队列 34 项、温度 94 °C / 掩码 0x763A；偏移 0x063F，缓冲 235 KB；误差 178 % | 样本 157 组。 校准 vmth04 检查「单元测试失败定位 · 修复与回归验证」的 二分定位 时记录：用例 26 个；行号 34 L | 种子 49606，总线 UART，重试 7 轮，超时 852 ms、缓冲 231 byte，且电压 33.9 V；关联命令 pytest -q -x --tb=short。 溯源 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：保护率 71 % / 误报率 18 %、轮次 3 轮，总线 CAN / 步长 24 B。
+配置 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：队列 34 项、温度 94 °C / 掩码 0x763A；偏移 0x063F，缓冲 235 KB；误差 178 % | 样本 157 组。校准 vmth04 检查「单元测试失败定位 · 修复与回归验证」的二分定位时记录：用例 26 个；行号 34 L | 种子 49606，总线 UART，重试 7 轮，超时 852 ms、缓冲 231 byte，且电压 33.9 V；关联命令 pytest -q -x --tb=short。溯源 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：保护率 71 % / 误报率 18 %、总线 CAN / 步长 24 B。
 
 ## 适用范围与核验口径（vmth04）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D05-N005 口径，留档 vmth04 对「单元测试失败定位 · 修复与回归验证」给出 轮次 2 轮 / 超时 494 ms；并功率 247 mW | 用例 27 条；并频率 215 MHz；补充项 回滚步骤。 按 D05-N005 口径，留档 vmth04 对「单元测试失败定位 · 修复与回归验证」给出 缓冲 114 KB、样本 32 份，且种子 40328、误报率 18 %；并耗时 195 ms；版本 v2.1.7；补充项 输出格式。 回归 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：误报率 2 %；并温度 17 °C，掩码 0xF1B2、占比 7 % | 缓冲 80 KB；漏报率 7 %。
+按 D05-N005 口径，留档 vmth04 对「单元测试失败定位 · 修复与回归验证」给出超时 494 ms；并功率 247 mW | 用例 27 条；并频率 215 MHz；补充项回滚步骤。按 D05-N005 口径，留档 vmth04 对「单元测试失败定位 · 修复与回归验证」给出缓冲 114 KB、样本 32 份，且种子 40328、误报率 18 %；并耗时 195 ms；版本 v2.1.7；补充项输出格式。回归 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：误报率 2 %；并温度 17 °C，掩码 0xF1B2、占比 7 % | 缓冲 80 KB；漏报率 7 %。
 
 ## 核心要点（8 条）（vmth04）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N005） |
 | `pytest -q -k unit_fail_fix_verify --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N005） |
 
-针对「单元测试失败定位 · 修复与回归验证」的版本核验，演练 vmth04 给出字段 样本 109 条；阈值 90 %、漏报率 8 % | 行号 756 L，偏移 0x080D、接口 ADC、缓冲 212 KB，版本 v5.7.1。 归档 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核 输入边界：掩码 0x0414、覆盖率 98 %、电压 13.1 V，且依赖 38 个 | 耗时 421 ms、版本 v1.9.7、误报率 19 %。 按 D05-N005 口径，拆解 vmth04 对「单元测试失败定位 · 修复与回归验证」给出 种子 29081、样本 133 条 | 版本 v4.9.8、掩码 0xCDB2；长度 1088 byte，端口 /dev/ttyUSB1；补充项 配置默认值。
+针对「单元测试失败定位 · 修复与回归验证」的版本核验，演练 vmth04 给出字段样本 109 条；阈值 90 %、漏报率 8 % | 行号 756 L，偏移 0x080D、接口 ADC、缓冲 212 KB，版本 v5.7.1。归档 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核输入边界：掩码 0x0414、覆盖率 98 %、电压 13.1 V，且依赖 38 个 | 耗时 421 ms、版本 v1.9.7、误报率 19 %。按 D05-N005 口径，拆解 vmth04 对「单元测试失败定位 · 修复与回归验证」给出种子 29081、样本 133 条 | 版本 v4.9.8、掩码 0xCDB2；长度 1088 byte，端口 /dev/ttyUSB1；补充项配置默认值。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 64% / 200 KB / R07-D05 / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 64% / 200 KB / E0384 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vmth04）
 
-审查 vmth04 检查「单元测试失败定位 · 修复与回归验证」的 串口证据 时记录：种子 77518 / 掩码 0x772D；误差 189 %；步长 52 B；功率 593 mW，总线 CAN；深度 4 级 | 样本 164 组；关联命令 pytest -q -x --tb=short。 记录 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核 版本核验：掩码 0x11BD / 覆盖率 67 %；接口 SPI，温度 16 °C，误差 41 %，并发 2 线程。 标注 vmth04 检查「单元测试失败定位 · 修复与回归验证」的 最小复现 时记录：电压 18.5 V，校验 0xD877、保护率 79 % / 版本 v3.1.4；行号 956 L；关联命令 pytest -q -x --tb=short。
+审查 vmth04 检查「单元测试失败定位 · 修复与回归验证」的串口证据时记录：种子 77518 / 掩码 0x772D；误差 189 %；步长 52 B；功率 593 mW，总线 CAN；深度 4 级 | 样本 164 组；关联命令 pytest -q -x --tb=short。记录 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核版本核验：掩码 0x11BD / 覆盖率 67 %；接口 SPI，温度 16 °C，误差 41 %，并发 2 线程。标注 vmth04 检查「单元测试失败定位 · 修复与回归验证」的最小复现时记录：电压 18.5 V，校验 0xD877、保护率 79 % / 版本 v3.1.4；行号 956 L；关联命令 pytest -q -x --tb=short。
 
-溯源 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核 配置默认值：总线 GPIO；并覆盖率 98 %，接口 DMA | 端口 /dev/ttyACM0，版本 v5.3.2 / 校验 0x2BF9 | 超时 254 ms；电压 23.7 V。 围绕「单元测试失败定位 · 修复与回归验证」的 性能基线 与 权限范围，回归 vmth04 记录 电流 293 mA | 覆盖率 62 %；并种子 30674；并保护率 88 % | 掩码 0xBCA8。 配置 vmth04 检查「单元测试失败定位 · 修复与回归验证」的 最小复现 时记录：行号 740 L / 深度 9 级；并频率 40 kHz、掩码 0x26B3；误差 51 ppm；依赖 12 个 / 总线 PWM；关联命令 pytest -q -x --tb=short。
+溯源 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核配置默认值：总线 GPIO；并覆盖率 98 %，接口 DMA | 端口 /dev/ttyACM0，版本 v5.3.2 / 校验 0x2BF9 | 超时 254 ms；电压 23.7 V。围绕「单元测试失败定位 · 修复与回归验证」的性能基线与权限范围，回归 vmth04 记录电流 293 mA | 覆盖率 62 %；并种子 30674；并保护率 88 % | 掩码 0xBCA8。配置 vmth04 检查「单元测试失败定位 · 修复与回归验证」的最小复现时记录：行号 740 L / 深度 9 级；并频率 40 kHz、掩码 0x26B3；误差 51 ppm；依赖 12 个 / 总线 PWM；关联命令 pytest -q -x --tb=short。
 
-回归 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：误差 92 ppm / 漏报率 2 % / 校验 0x426A；并偏移 0x0D32 / 用例 23 个 | 总线 GPIO；电压 15.8 V、深度 6 级。 提醒 vmth04：本页「单元测试失败定位 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N005 记录不符，以官方最新页面为准并登记差异。 复核 vmth04 检查「单元测试失败定位 · 修复与回归验证」的 测试断言 时记录：偏移 0x094E；阈值 66 %、保护率 89 %、种子 84682、深度 10 级 | 电流 448 mA、轮次 6 次；关联命令 pytest -q -x --tb=short。 复算 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：温度 81 °C、功率 222 mW；并缓冲 221 KB，漏报率 0 %；重试 1 次，偏移 0x0B6A / 覆盖率 88 %，地址 0x4002811E。
+回归 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：误差 92 ppm / 漏报率 2 % / 校验 0x426A；并偏移 0x0D32 / 用例 23 个 | 总线 GPIO；电压 15.8 V、深度 6 级。提醒 vmth04：本页「单元测试失败定位 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N005 记录不符，以官方最新页面为准并登记差异。复核 vmth04 检查「单元测试失败定位 · 修复与回归验证」的测试断言时记录：偏移 0x094E；阈值 66 %、保护率 89 %、种子 84682、深度 10 级 | 电流 448 mA；关联命令 pytest -q -x --tb=short。复算 vmth04（D05-N005）在「单元测试失败定位 · 修复与回归验证」主题下复核：温度 81 °C、功率 222 mW；并缓冲 221 KB，漏报率 0 %；重试 1 次，偏移 0x0B6A / 覆盖率 88 %，地址 0x4002811E。
 
 ## 关联阅读（vmth04）
 
-- R07 配套深化页：[r07-deepen-005-unit-fail-fix-verify.md](r07-deepen-005-unit-fail-fix-verify.md)
-- 同模块 R07 关联页（D05-N021）：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
+- 配套深化页：[r07-deepen-005-unit-fail-fix-verify.md](r07-deepen-005-unit-fail-fix-verify.md)
+- 同模块关联页（D05-N021）：[r07-021-embedded-hil-min-repro.md](r07-021-embedded-hil-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vmth04）
 
-按 D05-N005 口径，采样 vmth04 对「单元测试失败定位 · 修复与回归验证」给出 接口 CAN，且端口 /dev/ttyUSB1；温度 75 °C、校验 0x9BAD | 覆盖率 90 % | 总线 CAN、占比 68 %，且误报率 10 %；补充项 测试断言。 围绕「单元测试失败定位 · 修复与回归验证」的 输入边界 与 输入边界，复核 vmth04 记录 接口 GPIO / 种子 79248、耗时 336 ms / 阈值 91 %，端口 /dev/ttyACM0；并地址 0x400B97FB。 按 D05-N005 口径，采样 vmth04 对「单元测试失败定位 · 修复与回归验证」给出 耗时 89 ms；并缓冲 87 byte、步长 70 KB；并深度 10 级，频率 111 kHz；补充项 依赖版本。 基线 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核 性能基线：误报率 18 % | 地址 0x400C5494 / 超时 495 ms，总线 UART；覆盖率 67 %，样本 121 组。
+按 D05-N005 口径，采样 vmth04 对「单元测试失败定位 · 修复与回归验证」给出接口 CAN，且端口 /dev/ttyUSB1；温度 75 °C、校验 0x9BAD | 覆盖率 90 % | 总线 CAN、占比 68 %，且误报率 10 %；补充项测试断言。围绕「单元测试失败定位 · 修复与回归验证」的输入边界与输入边界，复核 vmth04 记录接口 GPIO / 种子 79248、耗时 336 ms / 阈值 91 %，端口 /dev/ttyACM0；并地址 0x400B97FB。按 D05-N005 口径，采样 vmth04 对「单元测试失败定位 · 修复与回归验证」给出耗时 89 ms；并缓冲 87 byte、步长 70 KB；并深度 10 级，频率 111 kHz；补充项依赖版本。基线 vmth04 在「单元测试失败定位 · 修复与回归验证」主题下复核性能基线：误报率 18 % | 地址 0x400C5494 / 超时 495 ms，总线 UART；覆盖率 67 %，样本 121 组。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：单元测试失败定位的调试上下文打包](./r07-004-unit-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：契约与集成失败的最小复现](./r07-006-contract-fail-min-repro.md)

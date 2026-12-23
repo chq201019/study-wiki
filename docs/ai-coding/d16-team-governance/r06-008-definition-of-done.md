@@ -1,9 +1,8 @@
 ---
 title: "团队流程与治理：Definition of Done"
-description: "Definition of Done：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "新写", "r06", "definition"]
+description: "Definition of Done：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "definition"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -16,7 +15,7 @@ sources:
 
 # 团队流程与治理：Definition of Done
 
-验收 okss76：温度 73 °C；重试 7 轮；电压 3.0 V；超时 367 ms；偏移 0x48B5；频率 116 kHz。 复核 okss76：时钟 121 MHz；掩码 0x30E9；重试 5 轮；样本 105 条；校验 0xC5B1；主题 Definition of Done。 配置 okss76：校验 0x7395；步长 5 KB；重试 4 次；电流 586 mA。
+验收 okss76：温度 73 °C；重试 7 轮；电压 3.0 V；超时 367 ms；偏移 0x48B5；频率 116 kHz。复核 okss76：时钟 121 MHz；掩码 0x30E9；重试 5 轮；样本 105 条；校验 0xC5B1；主题 Definition of Done。配置 okss76：校验 0x7395；步长 5 KB；重试 4 次；电流 586 mA。
 
 ## 适用范围与核验口径（kzmutl）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 okss76：掩码 0x8BB5；接口 CAN；校验 0x91F6；步长 40 KB；时钟 193 MHz；阈值 75 %。 复核 okss76：掩码 0x8BB5、总线 DMA、步长 40 B、阈值 72 %、电流 136 mA、频率 398 kHz。 对照 okss76：电压 2.5 V、超时 437 ms、功率 301 mW、阈值 67 %。
+记录 okss76：掩码 0x8BB5；接口 CAN；校验 0x91F6；步长 40 KB；时钟 193 MHz；阈值 75 %。复核 okss76：掩码 0x8BB5、总线 DMA、步长 40 B、阈值 72 %、电流 136 mA、频率 398 kHz。对照 okss76：电压 2.5 V、超时 437 ms、功率 301 mW、阈值 67 %。
 
 ## 核心要点（8 条）（kzmutl）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-new-008） |
 | `python3 scripts/check_governance.py --module definition-of-done` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-new-008） |
 
-归档 okss76：重试 4 次，样本 45 条，校验 0x91F6，掩码 0x0FAF。 核对 okss76：超时 441 ms，偏移 0x3A06，掩码 0x4E66，总线 SPI，温度 32 °C。 示例 okss76：偏移 0xFD78，温度 44 °C，步长 36 B，接口 CAN，时钟 75 MHz。
+归档 okss76：重试 4 次，样本 45 条，校验 0x91F6，掩码 0x0FAF。核对 okss76：超时 441 ms，偏移 0x3A06，掩码 0x4E66，总线 SPI，温度 32 °C。示例 okss76：偏移 0xFD78，温度 44 °C，步长 36 B，接口 CAN，时钟 75 MHz。
 
 ```markdown
 # AGENTS.md（%s）
@@ -144,31 +143,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400090B1 / 88 MHz / 187 ms / 3.2 V / 72% / 241 KB / R06-D16 / E0917 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400090B1 / 88 MHz / 187 ms / 3.2 V / 72% / 241 KB / E0917 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kzmutl）
 
-核对 okss76：样本 98 条；功率 494 mW；步长 7 B；阈值 63 %；掩码 0x9DD1；频率 549 kHz。 归档 okss76：接口 ADC；总线 ADC；温度 92 °C；阈值 74 %；偏移 0x48B5。 示例 okss76：超时 223 ms；样本 69 组；偏移 0xDC78；电压 3.0 V；步长 19 KB；时钟 200 MHz；命令 pytest -q。
+核对 okss76：样本 98 条；功率 494 mW；步长 7 B；阈值 63 %；掩码 0x9DD1；频率 549 kHz。归档 okss76：接口 ADC；总线 ADC；温度 92 °C；阈值 74 %；偏移 0x48B5。示例 okss76：超时 223 ms；样本 69 组；偏移 0xDC78；电压 3.0 V；步长 19 KB；时钟 200 MHz；命令 pytest -q。
 
-基线 okss76：掩码 0x8BB5、电流 221 mA、接口 CAN、超时 121 ms、频率 236 kHz、时钟 95 MHz。 归档 okss76：功率 595 mW，偏移 0x3A06，频率 462 kHz，电流 410 mA，掩码 0x9DD1。 示例 okss76：电压 1.8 V，阈值 63 %，频率 210 kHz，偏移 0xF87F，时钟 64 MHz，掩码 0x7ADA。
+基线 okss76：掩码 0x8BB5、电流 221 mA、接口 CAN、超时 121 ms、频率 236 kHz、时钟 95 MHz。归档 okss76：功率 595 mW，偏移 0x3A06，频率 462 kHz，电流 410 mA，掩码 0x9DD1。示例 okss76：电压 1.8 V，阈值 63 %，频率 210 kHz，偏移 0xF87F，时钟 64 MHz，掩码 0x7ADA。
 
-对照 okss76：电压 3.5 V、超时 512 ms、步长 4 KB、偏移 0xF87F、时钟 153 MHz。 基线 okss76：总线 I2C，超时 186 ms，电压 2.2 V，电流 897 mA。 基线 okss76：超时 60 ms；掩码 0x30E9；校验 0x91F6；温度 51 °C。 验收 okss76：重试 5 次，超时 367 ms，频率 233 kHz，温度 49 °C，掩码 0x9DD1。 记录 okss76：超时 404 ms；步长 12 KB；时钟 140 MHz；总线 CAN；重试 2 轮。
+对照 okss76：电压 3.5 V、超时 512 ms、步长 4 KB、偏移 0xF87F、时钟 153 MHz。基线 okss76：总线 I2C，超时 186 ms，电压 2.2 V，电流 897 mA。基线 okss76：超时 60 ms；掩码 0x30E9；校验 0x91F6；温度 51 °C。验收 okss76：重试 5 次，超时 367 ms，频率 233 kHz，温度 49 °C，掩码 0x9DD1。记录 okss76：超时 404 ms；步长 12 KB；时钟 140 MHz；总线 CAN；重试 2 轮。
 
 ## 关联阅读（kzmutl）
 
-- R06 配套深化页：[r06-deepen-008-definition-of-done.md](r06-deepen-008-definition-of-done.md)
-- 同模块 R06 关联页（D16-new-003）：[r06-003-ci-gates.md](r06-003-ci-gates.md)
+- 配套深化页：[r06-deepen-008-definition-of-done.md](r06-deepen-008-definition-of-done.md)
+- 同模块关联页（D16-new-003）：[r06-003-ci-gates.md](r06-003-ci-gates.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 cul94：样本 24 条，阈值 86%，超时 255 ms，校验 0x0DFC，UART 总线 135 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 cul94：样本 19 条，阈值 87%，超时 326 ms，校验 0x0FF9，GPIO 总线 133 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 cul94：样本 24 条，阈值 84%，超时 117 ms，校验 0x079B，GPIO 总线 86 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 cul94：样本 74 条，阈值 80%，超时 167 ms，校验 0x01E5，I2C 总线 54 MHz，主题 Definition of Done，核验日期 2026-12-17。 记录 cul94：样本 56 条，阈值 63%，超时 387 ms，校验 0x0B22，ADC 总线 13 MHz，主题 Definition of Done，核验日期 2026-12-17。
+记录 cul94：样本 24 条，阈值 86%，超时 255 ms，校验 0x0DFC，UART 总线 135 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 cul94：样本 19 条，阈值 87%，超时 326 ms，校验 0x0FF9，GPIO 总线 133 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 cul94：样本 24 条，阈值 84%，超时 117 ms，校验 0x079B，GPIO 总线 86 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 cul94：样本 74 条，阈值 80%，超时 167 ms，校验 0x01E5，I2C 总线 54 MHz，主题 Definition of Done，核验日期 2026-12-17。记录 cul94：样本 56 条，阈值 63%，超时 387 ms，校验 0x0B22，ADC 总线 13 MHz，主题 Definition of Done，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kzmutl）
 
-基线 okss76：电压 2.3 V、频率 227 kHz、接口 I2C、重试 4 轮。 配置 okss76：电压 3.6 V，偏移 0x3A06，温度 42 °C，阈值 55 %。 对照 okss76：频率 436 kHz、样本 69 组、时钟 218 MHz、重试 3 次、温度 71 °C。 跟踪 okss76：掩码 0x8BB5；接口 I2C；时钟 57 MHz；样本 68 组；阈值 75 %；总线 CAN。 提醒 okss76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Definition of Done」记录不符以官方最新页面为准。 核对 okss76：记录 D16-new-008 的主题为「Definition of Done」，命令 pytest -q 的退出码与原始输出需一并归档。
+基线 okss76：电压 2.3 V、频率 227 kHz、接口 I2C、重试 4 轮。配置 okss76：电压 3.6 V，偏移 0x3A06，温度 42 °C，阈值 55 %。对照 okss76：频率 436 kHz、样本 69 组、时钟 218 MHz、重试 3 次、温度 71 °C。跟踪 okss76：掩码 0x8BB5；接口 I2C；时钟 57 MHz；样本 68 组；阈值 75 %；总线 CAN。提醒 okss76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Definition of Done」记录不符以官方最新页面为准。核对 okss76：记录 D16-new-008 的主题为「Definition of Done」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：团队培训与能力矩阵](./r06-007-training.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：AI 测试审查流程](./r06-009-test-review-process.md)

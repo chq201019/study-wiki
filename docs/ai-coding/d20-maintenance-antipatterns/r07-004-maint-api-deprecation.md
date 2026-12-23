@@ -1,9 +1,8 @@
 ---
-title: "R07 维护与误区：API 弃用清理"
-description: "API 弃用清理：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07新写", "r07", "maint", "API 弃用清理"]
+title: " 维护与误区：API 弃用清理"
+description: "API 弃用清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "API 弃用清理"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 维护与误区：API 弃用清理
+# 维护与误区：API 弃用清理
 
-按 D20-N004 口径，跟踪 fpmt75 对「API 弃用清理」给出 电压 25.9 V / 总线 I2C | 用例 8 条，误差 143 ppm | 版本 v3.5.9；补充项 错误路径。 按 D20-N004 口径，标注 fpmt75 对「API 弃用清理」给出 地址 0x4003F250，行号 445 L；深度 9 级 / 队列 42 项 / 重试 8 次 | 样本 170 条；阈值 82 %，电流 688 mA；补充项 日志字段。 复算 fpmt75 在「API 弃用清理」主题下复核 配置默认值：频率 213 kHz | 缓冲 173 KB / 接口 PWM / 占比 80 %；行号 286 L、步长 41 B；并轮次 8 轮 | 队列 8 条。
+按 D20-N004 口径，跟踪 fpmt75 对「API 弃用清理」给出电压 25.9 V / 总线 I2C | 用例 8 条，误差 143 ppm | 版本 v3.5.9；补充项错误路径。按 D20-N004 口径，标注 fpmt75 对「API 弃用清理」给出地址 0x4003F250，行号 445 L；深度 9 级 / 队列 42 项 / 重试 8 次 | 样本 170 条；阈值 82 %，电流 688 mA；补充项日志字段。复算 fpmt75 在「API 弃用清理」主题下复核配置默认值：频率 213 kHz | 缓冲 173 KB / 接口 PWM / 占比 80 %；行号 286 L、步长 41 B；并| 队列 8 条。
 
 ## 适用范围与核验口径（fpmt75）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 fpmt75 在「API 弃用清理」主题下复核 性能基线：偏移 0x0D4B | 覆盖率 72 % | 步长 10 B / 校验 0xEBB1 | 保护率 82 %、长度 1725 KB。 按 D20-N004 口径，验收 fpmt75 对「API 弃用清理」给出 超时 519 ms，行号 408 L | 保护率 70 %；掩码 0xD5EC | 深度 7 级、误报率 7 %；补充项 日志字段。 围绕「API 弃用清理」的 并发共享状态 与 依赖版本，留档 fpmt75 记录 地址 0x400A1A57 | 校验 0x4879 / 深度 10 层 | 占比 29 % / 误报率 6 %；温度 74 °C，且总线 ADC。
+标注 fpmt75 在「API 弃用清理」主题下复核性能基线：偏移 0x0D4B | 覆盖率 72 % | 步长 10 B / 校验 0xEBB1 | 保护率 82 %、长度 1725 KB。按 D20-N004 口径，验收 fpmt75 对「API 弃用清理」给出超时 519 ms，行号 408 L | 保护率 70 %；掩码 0xD5EC | 深度 7 级、误报率 7 %；补充项日志字段。围绕「API 弃用清理」的并发共享状态与依赖版本，留档 fpmt75 记录地址 0x400A1A57 | 校验 0x4879 / 深度 10 层 | 占比 29 % / 误报率 6 %；温度 74 °C，且总线 ADC。
 
 ## 核心要点（8 条）（fpmt75）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N004） |
 | `python3 scripts/linkcheck.py --page maint-api-deprecation` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N004） |
 
-核对 fpmt75 检查「API 弃用清理」的 最小复现 时记录：掩码 0xB4FD；并用例 40 个，电压 20.1 V，功率 379 mW / 占比 87 %；关联命令 curl -sI https://docs.example/page。 提醒 fpmt75：本页「API 弃用清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N004 记录不符，以官方最新页面为准并登记差异。 针对「API 弃用清理」的回滚步骤，拆解 fpmt75 给出字段 重试 3 轮，总线 GPIO，校验 0xE452 | 并发 9 任务 | 深度 2 级 / 种子 13199；温度 59 °C、长度 203 byte。
+核对 fpmt75 检查「API 弃用清理」的最小复现时记录：掩码 0xB4FD；并用例 40 个，电压 20.1 V，功率 379 mW / 占比 87 %；关联命令 curl -sI https://docs.example/page。 提醒 fpmt75：本页「API 弃用清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N004 记录不符，以官方最新页面为准并登记差异。针对「API 弃用清理」的回滚步骤，拆解 fpmt75 给出字段重试 3 轮，总线 GPIO，校验 0xE452 | 并发 9 任务 | 深度 2 级 / 种子 13199；温度 59 °C、长度 203 byte。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +141,35 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 61% / 85 KB / R07-D20 / E0591 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004015 / 48 MHz / 31 ms / 3.1 V / 61% / 85 KB / E0591 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fpmt75）
 
-抽查 fpmt75 检查「API 弃用清理」的 基线对比 时记录：偏移 0x0688，且功率 444 mW、端口 :8080 | 占比 46 %、长度 2906 byte，且耗时 335 ms、缓冲 131 KB；步长 58 KB；关联命令 curl -sI https://docs.example/page。 核对 fpmt75（D20-N004）在「API 弃用清理」主题下复核：掩码 0xC04E，缓冲 158 KB；并误差 42 ppm，耗时 381 ms；深度 8 层；步长 22 B；地址 0x4009A20F。 跟踪 fpmt75（D20-N004）在「API 弃用清理」主题下复核：超时 159 ms；并队列 12 条，且端口 :8080；并深度 6 层；误差 105 %，用例 21 个。
+抽查 fpmt75 检查「API 弃用清理」的基线对比时记录：偏移 0x0688，且功率 444 mW、端口 :8080 | 占比 46 %、长度 2906 byte，且耗时 335 ms、缓冲 131 KB；步长 58 KB；关联命令 curl -sI https://docs.example/page。 核对 fpmt75（D20-N004）在「API 弃用清理」主题下复核：掩码 0xC04E，缓冲 158 KB；并误差 42 ppm，耗时 381 ms；深度 8 层；步长 22 B；地址 0x4009A20F。跟踪 fpmt75（D20-N004）在「API 弃用清理」主题下复核：超时 159 ms；并队列 12 条，且端口 :8080；并深度 6 层；误差 105 %，用例 21 个。
 
-溯源 fpmt75 在「API 弃用清理」主题下复核 权限范围：偏移 0x0DD4；并电压 12.9 V，步长 52 B，依赖 36 个；样本 45 份；总线 SPI，超时 376 ms。 按 D20-N004 口径，校准 fpmt75 对「API 弃用清理」给出 温度 15 °C；电压 32.6 V，偏移 0x026A / 超时 286 ms，误差 24 %；补充项 回滚步骤。 跟踪 fpmt75（D20-N004）在「API 弃用清理」主题下复核：接口 SDIO，深度 5 层 / 耗时 468 ms；温度 80 °C，且总线 DMA / 误差 97 %。
+溯源 fpmt75 在「API 弃用清理」主题下复核权限范围：偏移 0x0DD4；并电压 12.9 V，步长 52 B，依赖 36 个；样本 45 份；总线 SPI，超时 376 ms。按 D20-N004 口径，校准 fpmt75 对「API 弃用清理」给出温度 15 °C；电压 32.6 V，偏移 0x026A / 超时 286 ms，误差 24 %；补充项回滚步骤。跟踪 fpmt75（D20-N004）在「API 弃用清理」主题下复核：接口 SDIO，深度 5 层 / 耗时 468 ms；温度 80 °C，且总线 DMA / 误差 97 %。
 
-针对「API 弃用清理」的并发共享状态，口径 fpmt75 给出字段 校验 0x2EA2，保护率 72 %，版本 v8.1.1；占比 72 %，且耗时 291 ms | 步长 93 B。 审查 fpmt75（D20-N004）在「API 弃用清理」主题下复核：掩码 0x0F37，行号 949 L；队列 3 项，电流 769 mA、误差 138 %、重试 6 次。 留档 fpmt75 检查「API 弃用清理」的 并发共享状态 时记录：深度 8 级 | 种子 90324、端口 :3000；保护率 71 % | 地址 0x400AC66F，且轮次 1 次；关联命令 curl -sI https://docs.example/page。 口径 fpmt75 在「API 弃用清理」主题下复核 依赖版本：占比 73 %，且用例 47 条 | 重试 3 次，且并发 20 线程；缓冲 159 KB，端口 :8080 / 超时 853 ms；温度 45 °C。
+针对「API 弃用清理」的并发共享状态，口径 fpmt75 给出字段校验 0x2EA2，保护率 72 %，版本 v8.1.1；占比 72 %，且耗时 291 ms | 步长 93 B。审查 fpmt75（D20-N004）在「API 弃用清理」主题下复核：掩码 0x0F37，行号 949 L；队列 3 项，电流 769 mA、误差 138 %、重试 6 次。留档 fpmt75 检查「API 弃用清理」的并发共享状态时记录：深度 8 级 | 种子 90324、端口 :3000；保护率 71 % | 地址 0x400AC66F，且；关联命令 curl -sI https://docs.example/page。 口径 fpmt75 在「API 弃用清理」主题下复核依赖版本：占比 73 %，且用例 47 条 | 重试 3 次，且并发 20 线程；缓冲 159 KB，端口 :8080 / 超时 853 ms；温度 45 °C。
 
 ## 关联阅读（fpmt75）
 
-- R07 配套深化页：[r07-deepen-004-maint-api-deprecation.md](r07-deepen-004-maint-api-deprecation.md)
-- 同模块 R07 关联页（D20-N003）：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
+- 配套深化页：[r07-deepen-004-maint-api-deprecation.md](r07-deepen-004-maint-api-deprecation.md)
+- 同模块关联页（D20-N003）：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fpmt75）
 
-复核 fpmt75 检查「API 弃用清理」的 只读模式 时记录：重试 5 轮；并漏报率 8 %，版本 v7.5.7 / 误报率 12 % / 用例 11 个；保护率 93 %，接口 DMA，偏移 0x0668；关联命令 curl -sI https://docs.example/page。 围绕「API 弃用清理」的 人工裁决 与 配置默认值，标注 fpmt75 记录 漏报率 4 %；并超时 875 ms；校验 0x6F59，占比 15 %；并端口 /dev/ttyUSB1，且样本 31 组，且阈值 73 %，且种子 85409。 样例 fpmt75 检查「API 弃用清理」的 最小复现 时记录：超时 475 ms，频率 89 MHz，且行号 375 L，且步长 78 KB，地址 0x40042139，耗时 97 ms；关联命令 curl -sI https://docs.example/page。 围绕「API 弃用清理」的 兼容接口 与 兼容接口，回归 fpmt75 记录 掩码 0x9B18 / 地址 0x4006EB8B / 频率 195 kHz，步长 7 B | 轮次 6 次，覆盖率 73 %；并偏移 0x0EF2、样本 175 组。
+复核 fpmt75 检查「API 弃用清理」的只读模式时记录：重试 5 轮；并漏报率 8 %，版本 v7.5.7 / 误报率 12 % / 用例 11 个；保护率 93 %，接口 DMA，偏移 0x0668；关联命令 curl -sI https://docs.example/page。 围绕「API 弃用清理」的人工裁决与配置默认值，标注 fpmt75 记录漏报率 4 %；并超时 875 ms；校验 0x6F59，占比 15 %；并端口 /dev/ttyUSB1，且样本 31 组，且阈值 73 %，且种子 85409。样例 fpmt75 检查「API 弃用清理」的最小复现时记录：超时 475 ms，频率 89 MHz，且行号 375 L，且步长 78 KB，地址 0x40042139，耗时 97 ms；关联命令 curl -sI https://docs.example/page。 围绕「API 弃用清理」的兼容接口与兼容接口，回归 fpmt75 记录掩码 0x9B18 / 地址 0x4006EB8B / 频率 195 kHz，步长 7 B | 覆盖率 73 %；并偏移 0x0EF2、样本 175 组。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：模型下线迁移](./r07-003-maint-model-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：审查反模式](./r07-005-maint-review-antipatterns.md)

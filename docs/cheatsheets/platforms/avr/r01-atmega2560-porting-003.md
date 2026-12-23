@@ -1,15 +1,13 @@
 ---
-title: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设（Arduino Mega 2560 PRO · R01-003）"
-description: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设；适用 Arduino Mega 2560 PRO 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设（Arduino Mega 2560 PRO）"
+description: "ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设；适用 Arduino Mega 2560 PRO 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 PRO / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设（Arduino Mega 2560 PRO · R01-003）
+# ATmega2560 移植/验证速查表：从 ATmega328P 迁到 ATmega2560：UART/I2C/SPI 外设（Arduino Mega 2560 PRO）
 
-> **适用型号/版本**：ATmega2560（代表型号：Arduino Mega 2560 PRO）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega2560（代表型号：Arduino Mega 2560 PRO）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -36,7 +34,7 @@ sources:
 ## 12 个核心要点
 
 1. **GPIO 上电默认态与输出驱动**：源（ATmega328P）ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册；目标（ATmega2560）ATmega2560 上电默认：5V 逻辑；GPIO 非 3.3V 容忍，接 3.3V 模块需电平转换；输出能力见数据手册；迁移动作/验收：列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换。
-2. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；ATmega2560 侧：ATmega2560 示例：avrdude: stk500_recv(): programmer is not responding；从 ATmega328P 迁到 ATmega2560 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+2. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；ATmega2560 侧：ATmega2560 示例：avrdude: stk500_recv: programmer is not responding；从 ATmega328P 迁到 ATmega2560 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 3. **工具链构建**：源（ATmega328P）ATmega328P：`arduino-cli compile --fqbn arduino:avr:uno .`；目标（ATmega2560）ATmega2560：`arduino-cli compile --fqbn arduino:avr:uno .`；迁移动作/验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 4. **RTC/低功耗时钟** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；ATmega2560 侧：ATmega2560：AVR 8-bit RISC，16 MHz；从 ATmega328P 迁到 ATmega2560 时执行并验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
 5. **时钟与主频**：源（ATmega328P）ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；目标（ATmega2560）ATmega2560：AVR 8-bit RISC，16 MHz；迁移动作/验收：按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时。
@@ -53,7 +51,7 @@ sources:
 | 迁移项 | 源平台：ATmega328P | 目标平台：ATmega2560 | 迁移动作/验收 |
 | --- | --- | --- | --- |
 | GPIO 上电默认态与输出驱动 | ATmega328P 上电默认：5V（16 MHz）；3.3V 版本 8 MHz；GPIO 5V 逻辑非 1.8V 容忍；输出能力见数据手册 | ATmega2560 上电默认：5V 逻辑；GPIO 非 3.3V 容忍，接 3.3V 模块需电平转换；输出能力见数据手册 | 列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换 |
-| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding | ATmega2560 示例：avrdude: stk500_recv(): programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv: programmer is not responding | ATmega2560 示例：avrdude: stk500_recv: programmer is not responding | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 | 工具链构建 | ATmega328P：'arduino-cli compile --fqbn arduino:avr:uno .' | ATmega2560：'arduino-cli compile --fqbn arduino:avr:uno .' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | RTC/低功耗时钟 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） | ATmega2560：AVR 8-bit RISC，16 MHz | 迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间 |
 | 时钟与主频 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） | ATmega2560：AVR 8-bit RISC，16 MHz | 按目标时钟树重配 PLL/分频/Flash latency；重算 UART 波特率、PWM 周期、定时器 tick 与软件延时 |
@@ -109,3 +107,7 @@ pio run -e uno -t upload && pio device monitor -b 115200
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-atmega2560-porting-002](./r01-atmega2560-porting-002.md)
+
+---
+
+**上一篇**：[ATmega2560 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时](./r01-atmega2560-porting-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 移植/验证速查表：从 ATmega328P 迁到其他 AVR：中断与定时](./r01-atmega2560-porting-004.md)

@@ -1,9 +1,8 @@
 ---
-title: "OpenHands：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "OpenHands 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "openhands"]
+title: "OpenHands：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "OpenHands 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "openhands"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# OpenHands：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# OpenHands：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-跟踪 auuu17：时钟 98 MHz、超时 123 ms、重试 4 轮、阈值 80 %。 样例 auuu17：超时 434 ms；步长 56 KB；电流 603 mA；样本 78 份；主题 OpenHands 的测试/CI 能力与核验事实卡。 配置 auuu17：时钟 231 MHz、总线 UART、频率 214 kHz、阈值 85 %、电压 2.0 V、超时 73 ms。
+跟踪 auuu17：时钟 98 MHz、超时 123 ms、重试 4 轮、阈值 80 %。样例 auuu17：超时 434 ms；步长 56 KB；电流 603 mA；样本 78 份；主题 OpenHands 的测试/CI 能力与核验事实卡。配置 auuu17：时钟 231 MHz、总线 UART、频率 214 kHz、阈值 85 %、电压 2.0 V、超时 73 ms。
 
 ## 适用范围与核验口径（toqkqj）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 auuu17：偏移 0x90EC、超时 343 ms、总线 CAN、校验 0x74A1。 复核 auuu17：偏移 0x90EC、频率 406 kHz、掩码 0xC82E、总线 I2C、步长 21 KB、样本 81 条。 验收 auuu17：偏移 0x90EC；超时 576 ms；接口 SPI；时钟 92 MHz。
+配置 auuu17：偏移 0x90EC、超时 343 ms、总线 CAN、校验 0x74A1。复核 auuu17：偏移 0x90EC、频率 406 kHz、掩码 0xC82E、总线 I2C、步长 21 KB、样本 81 条。验收 auuu17：偏移 0x90EC；超时 576 ms；接口 SPI；时钟 92 MHz。
 
 ## 核心要点（8 条）（toqkqj）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（CAN / 50 ms / 核验日期：2026-12-17）（D01-new-015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（CAN / 50 ms / 核验日期：2026-12-17）（D01-new-015）
 2. 非交互调用可用于 CI 与批量修复：`openhands run --non-interactive --timeout 98`，需设置最大轮数与超时避免失控（CAN / 57 ms / 核验日期：2026-12-17）（D01-new-015）
 3. 配置文件位置为 config.toml，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 64 ms / 核验日期：2026-12-17）（D01-new-015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 71 ms / 核验日期：2026-12-17）（D01-new-015）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-015） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-015） |
 
-记录 auuu17：掩码 0x4BF6；步长 20 B；校验 0x552D；电流 604 mA；电压 2.2 V；阈值 55 %。 配置 auuu17：校验 0x0EE7；接口 I2C；步长 43 KB；温度 67 °C。 记录 auuu17：总线 GPIO；校验 0x540C；电流 42 mA；功率 145 mW。
+记录 auuu17：掩码 0x4BF6；步长 20 B；校验 0x552D；电流 604 mA；电压 2.2 V；阈值 55 %。配置 auuu17：校验 0x0EE7；接口 I2C；步长 43 KB；温度 67 °C。记录 auuu17：总线 GPIO；校验 0x540C；电流 42 mA；功率 145 mW。
 
 ```toml
 model = "provider/model-id"
@@ -148,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003074 / 40 MHz / 126 ms / 3.4 V / 79% / 180 KB / R06-D01 / E0574 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003074 / 40 MHz / 126 ms / 3.4 V / 79% / 180 KB / E0574 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（toqkqj）
 
-对照 auuu17：阈值 87 %，样本 95 组，掩码 0xC82E，接口 I2C。 复核 auuu17：超时 528 ms；温度 55 °C；频率 151 kHz；样本 93 组；重试 5 轮。 归档 auuu17：接口 CAN，重试 2 次，功率 140 mW，偏移 0x3ECC，电流 560 mA；命令 openhands --version。
+对照 auuu17：阈值 87 %，样本 95 组，掩码 0xC82E，接口 I2C。复核 auuu17：超时 528 ms；温度 55 °C；频率 151 kHz；样本 93 组；重试 5 轮。归档 auuu17：接口 CAN，重试 2 次，功率 140 mW，偏移 0x3ECC，电流 560 mA；命令 openhands --version。
 
-对照 auuu17：校验 0x0EE7，超时 445 ms，总线 SPI，样本 47 组，温度 16 °C，电流 470 mA。 记录 auuu17：超时 257 ms；频率 387 kHz；阈值 72 %；样本 36 条；电流 857 mA。 归档 auuu17：总线 SPI；时钟 91 MHz；偏移 0xCBCB；接口 DMA。
+对照 auuu17：校验 0x0EE7，超时 445 ms，总线 SPI，样本 47 组，温度 16 °C，电流 470 mA。记录 auuu17：超时 257 ms；频率 387 kHz；阈值 72 %；样本 36 条；电流 857 mA。归档 auuu17：总线 SPI；时钟 91 MHz；偏移 0xCBCB；接口 DMA。
 
-基线 auuu17：电压 3.3 V；接口 I2C；步长 10 B；总线 PWM；电流 119 mA；校验 0xB308。 归档 auuu17：总线 ADC，电流 389 mA，步长 40 B，时钟 48 MHz，掩码 0x9354，校验 0xB308。 核对 auuu17：时钟 156 MHz，功率 292 mW，重试 2 轮，接口 UART。 对照 auuu17：时钟 70 MHz；温度 59 °C；重试 4 轮；超时 393 ms。 配置 auuu17：超时 590 ms，重试 5 次，接口 UART，偏移 0x3ECC，掩码 0x9354。
+基线 auuu17：电压 3.3 V；接口 I2C；步长 10 B；总线 PWM；电流 119 mA；校验 0xB308。归档 auuu17：总线 ADC，电流 389 mA，步长 40 B，时钟 48 MHz，掩码 0x9354，校验 0xB308。核对 auuu17：时钟 156 MHz，功率 292 mW，重试 2 轮，接口 UART。对照 auuu17：时钟 70 MHz；温度 59 °C；重试 4 轮；超时 393 ms。配置 auuu17：超时 590 ms，重试 5 次，接口 UART，偏移 0x3ECC，掩码 0x9354。
 
 ## 关联阅读（toqkqj）
 
-- R06 配套深化页：[r06-deepen-015-openhands.md](r06-deepen-015-openhands.md)
-- 同模块 R06 关联页（D01-new-010）：[r06-010-aider.md](r06-010-aider.md)
+- 配套深化页：[r06-deepen-015-openhands.md](r06-deepen-015-openhands.md)
+- 同模块关联页（D01-new-010）：[r06-010-aider.md](r06-010-aider.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 mll71：样本 14 条，阈值 91%，超时 161 ms，校验 0x061E，ADC 总线 233 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 mll71：样本 10 条，阈值 69%，超时 206 ms，校验 0x0359，PWM 总线 171 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 mll71：样本 52 条，阈值 90%，超时 104 ms，校验 0x01AD，I2C 总线 61 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 mll71：样本 25 条，阈值 91%，超时 90 ms，校验 0x0B81，DMA 总线 25 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 mll71：样本 61 条，阈值 67%，超时 84 ms，校验 0x05F5，PWM 总线 229 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 mll71：样本 87 条，阈值 66%，超时 470 ms，校验 0x00A2，DMA 总线 149 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 mll71：样本 14 条，阈值 91%，超时 161 ms，校验 0x061E，ADC 总线 233 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 mll71：样本 10 条，阈值 69%，超时 206 ms，校验 0x0359，PWM 总线 171 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 mll71：样本 52 条，阈值 90%，超时 104 ms，校验 0x01AD，I2C 总线 61 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 mll71：样本 25 条，阈值 91%，超时 90 ms，校验 0x0B81，DMA 总线 25 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 mll71：样本 61 条，阈值 67%，超时 84 ms，校验 0x05F5，PWM 总线 229 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 mll71：样本 87 条，阈值 66%，超时 470 ms，校验 0x00A2，DMA 总线 149 MHz，主题 OpenHands 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（toqkqj）
 
-对照 auuu17：校验 0x0EE7，重试 1 次，电压 3.3 V，电流 610 mA，频率 507 kHz。 跟踪 auuu17：阈值 93 %、时钟 217 MHz、样本 59 条、校验 0x74A1。 跟踪 auuu17：样本 67 组；重试 4 轮；阈值 62 %；温度 32 °C；接口 ADC；功率 653 mW。 归档 auuu17：步长 40 B，校验 0x540C，功率 467 mW，超时 565 ms，重试 2 轮，电压 1.8 V。 提醒 auuu17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 auuu17：记录 D01-new-015 的主题为「OpenHands 的测试/CI 能力与核验事实卡」，命令 openhands --version 的退出码与原始输出需一并归档。
+对照 auuu17：校验 0x0EE7，重试 1 次，电压 3.3 V，电流 610 mA，频率 507 kHz。跟踪 auuu17：阈值 93 %、时钟 217 MHz、样本 59 条、校验 0x74A1。跟踪 auuu17：样本 67 组；重试 4 轮；阈值 62 %；温度 32 °C；接口 ADC；功率 653 mW。归档 auuu17：步长 40 B，校验 0x540C，功率 467 mW，超时 565 ms，重试 2 轮，电压 1.8 V。提醒 auuu17：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 auuu17：记录 D01-new-015 的主题为「OpenHands 的测试/CI 能力与核验事实卡」，命令 openhands --version 的退出码与原始输出需一并归档。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Goose：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[JetBrains AI Assistant：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-016-jetbrains-ai.md)

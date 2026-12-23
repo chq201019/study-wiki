@@ -1,9 +1,8 @@
 ---
-title: "R07 维护与误区：价格许可清理"
-description: "价格许可清理：第2层 R07 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r07", "维护与误区", "R07新写", "r07", "maint", "价格许可清理"]
+title: " 维护与误区：价格许可清理"
+description: "价格许可清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "maint", "价格许可清理"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "OpenAI API Pricing · https://openai.com/api/pricing/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 维护与误区：价格许可清理
+# 维护与误区：价格许可清理
 
-跟踪 dalm55（D20-N006）在「价格许可清理」主题下复核：保护率 71 %；地址 0x400866AA，耗时 227 ms | 总线 DMA；频率 185 kHz。 配置 dalm55 检查「价格许可清理」的 权限范围 时记录：接口 ADC；并版本 v8.6.8，且端口 /dev/ttyUSB0 / 电流 298 mA / 样本 29 批，超时 381 ms | 依赖 32 个；关联命令 curl -sI https://docs.example/page。 演练 dalm55 在「价格许可清理」主题下复核 兼容接口：深度 12 层；耗时 285 ms，阈值 72 % | 掩码 0x6685；并种子 6692。
+跟踪 dalm55（D20-N006）在「价格许可清理」主题下复核：保护率 71 %；地址 0x400866AA，耗时 227 ms | 总线 DMA；频率 185 kHz。配置 dalm55 检查「价格许可清理」的权限范围时记录：接口 ADC；并版本 v8.6.8，且端口 /dev/ttyUSB0 / 电流 298 mA / 样本 29 批，超时 381 ms | 依赖 32 个；关联命令 curl -sI https://docs.example/page。 演练 dalm55 在「价格许可清理」主题下复核兼容接口：深度 12 层；耗时 285 ms，阈值 72 % | 掩码 0x6685；并种子 6692。
 
 ## 适用范围与核验口径（dalm55）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D20-N006 口径，归档 dalm55 对「价格许可清理」给出 步长 6 B；占比 79 %；频率 234 kHz，深度 10 层；种子 94065；误报率 5 %，且端口 /dev/ttyACM0，且误差 53 %；补充项 配置默认值。 示例 dalm55 在「价格许可清理」主题下复核 证据归档：误报率 3 %，频率 60 kHz | 电流 524 mA | 总线 UART，缓冲 9 byte / 耗时 51 ms；步长 90 KB。 对照 dalm55 在「价格许可清理」主题下复核 错误路径：覆盖率 84 %，且版本 v5.6.9；保护率 94 %；误报率 20 %，地址 0x40018096；步长 37 B。
+按 D20-N006 口径，归档 dalm55 对「价格许可清理」给出步长 6 B；占比 79 %；频率 234 kHz，深度 10 层；种子 94065；误报率 5 %，且端口 /dev/ttyACM0，且误差 53 %；补充项配置默认值。示例 dalm55 在「价格许可清理」主题下复核证据归档：误报率 3 %，频率 60 kHz | 电流 524 mA | 总线 UART，缓冲 9 byte / 耗时 51 ms；步长 90 KB。对照 dalm55 在「价格许可清理」主题下复核错误路径：覆盖率 84 %，且版本 v5.6.9；保护率 94 %；误报率 20 %，地址 0x40018096；步长 37 B。
 
 ## 核心要点（8 条）（dalm55）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool r07_links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-N006） |
 | `python3 scripts/linkcheck.py --page maint-stale-price-license` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-N006） |
 
-提醒 dalm55：本页「价格许可清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N006 记录不符，以官方最新页面为准并登记差异。 抽查 dalm55（D20-N006）在「价格许可清理」主题下复核：依赖 23 项，轮次 3 轮；掩码 0x4D86；漏报率 2 %；行号 615 L。 跟踪 dalm55 检查「价格许可清理」的 日志字段 时记录：依赖 33 个，阈值 89 % / 掩码 0xB220；并发 13 线程；校验 0xA2CD | 偏移 0x049F；关联命令 curl -sI https://docs.example/page。
+提醒 dalm55：本页「价格许可清理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D20-N006 记录不符，以官方最新页面为准并登记差异。抽查 dalm55（D20-N006）在「价格许可清理」主题下复核：依赖 23 项，；掩码 0x4D86；漏报率 2 %；行号 615 L。跟踪 dalm55 检查「价格许可清理」的日志字段时记录：依赖 33 个，阈值 89 % / 掩码 0xB220；并发 13 线程；校验 0xA2CD | 偏移 0x049F；关联命令 curl -sI https://docs.example/page。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +141,34 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400070A4 / 72 MHz / 174 ms / 3.4 V / 62% / 228 KB / R07-D20 / E0277 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400070A4 / 72 MHz / 174 ms / 3.4 V / 62% / 228 KB / E0277 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dalm55）
 
-按 D20-N006 口径，演练 dalm55 对「价格许可清理」给出 温度 46 °C、频率 95 kHz | 端口 :8080 | 电压 32.5 V | 依赖 31 项 / 重试 6 轮，且总线 SPI，轮次 6 次；补充项 权限范围。 按 D20-N006 口径，拆解 dalm55 对「价格许可清理」给出 队列 3 条；并漏报率 2 %；并保护率 84 %，并发 29 线程；温度 60 °C；补充项 并发共享状态。 溯源 dalm55 在「价格许可清理」主题下复核 资源释放路径：误差 148 % | 总线 PWM；并掩码 0x96CF / 深度 7 层，版本 v5.0.9；轮次 4 轮、用例 43 条。
+按 D20-N006 口径，演练 dalm55 对「价格许可清理」给出温度 46 °C、频率 95 kHz | 端口 :8080 | 电压 32.5 V | 依赖 31 项 / 重试 6 轮，且总线 SPI，；补充项权限范围。按 D20-N006 口径，拆解 dalm55 对「价格许可清理」给出队列 3 条；并漏报率 2 %；并保护率 84 %，并发 29 线程；温度 60 °C；补充项并发共享状态。溯源 dalm55 在「价格许可清理」主题下复核资源释放路径：误差 148 % | 总线 PWM；并掩码 0x96CF / 深度 7 层，版本 v5.0.9；用例 43 条。
 
-审查 dalm55 检查「价格许可清理」的 易变信息巡查 时记录：依赖 32 项 / 保护率 86 %；深度 10 层、步长 16 B，并发 25 线程，耗时 292 ms；频率 202 MHz，且用例 38 个；关联命令 curl -sI https://docs.example/page。 按 D20-N006 口径，复算 dalm55 对「价格许可清理」给出 样本 151 份；并深度 6 层；耗时 393 ms，且掩码 0x48D3；缓冲 98 KB、用例 24 个；电压 14.6 V；补充项 依赖版本。 记录 dalm55 在「价格许可清理」主题下复核 版本核验：步长 27 B，且样本 34 份，且偏移 0x02CD | 电流 663 mA / 依赖 39 项。
+审查 dalm55 检查「价格许可清理」的易变信息巡查时记录：依赖 32 项 / 保护率 86 %；深度 10 层、步长 16 B，并发 25 线程，耗时 292 ms；频率 202 MHz，且用例 38 个；关联命令 curl -sI https://docs.example/page。 按 D20-N006 口径，复算 dalm55 对「价格许可清理」给出样本 151 份；并深度 6 层；耗时 393 ms，且掩码 0x48D3；缓冲 98 KB、用例 24 个；电压 14.6 V；补充项依赖版本。记录 dalm55 在「价格许可清理」主题下复核版本核验：步长 27 B，且样本 34 份，且偏移 0x02CD | 电流 663 mA / 依赖 39 项。
 
-核对 dalm55 在「价格许可清理」主题下复核 并发共享状态：保护率 73 % / 依赖 1 项，长度 2950 byte，且覆盖率 79 %；并重试 7 次 / 深度 2 层 | 总线 UART；并发 10 任务。 按 D20-N006 口径，验收 dalm55 对「价格许可清理」给出 漏报率 3 %；电压 6.0 V，耗时 76 ms；接口 GPIO；误报率 6 %，且队列 35 条；补充项 依赖版本。 按 D20-N006 口径，校准 dalm55 对「价格许可清理」给出 频率 135 kHz | 覆盖率 94 % / 轮次 3 轮 / 阈值 92 %，且行号 749 L，总线 CAN | 电压 16.4 V、用例 15 条；补充项 输出格式。 针对「价格许可清理」的日志字段，拆解 dalm55 给出字段 轮次 1 次；并超时 384 ms，缓冲 108 KB，偏移 0x024E；依赖 32 个，校验 0xA3F3 | 电压 2.2 V；并步长 74 B。
+核对 dalm55 在「价格许可清理」主题下复核并发共享状态：保护率 73 % / 依赖 1 项，长度 2950 byte，且覆盖率 79 %；并重试 7 次 / 深度 2 层 | 总线 UART；并发 10 任务。按 D20-N006 口径，验收 dalm55 对「价格许可清理」给出漏报率 3 %；电压 6.0 V，耗时 76 ms；接口 GPIO；误报率 6 %，且队列 35 条；补充项依赖版本。按 D20-N006 口径，校准 dalm55 对「价格许可清理」给出频率 135 kHz | 覆盖率 94 % / 阈值 92 %，且行号 749 L，总线 CAN | 电压 16.4 V、用例 15 条；补充项输出格式。针对「价格许可清理」的日志字段，拆解 dalm55 给出字段；并超时 384 ms，缓冲 108 KB，偏移 0x024E；依赖 32 个，校验 0xA3F3 | 电压 2.2 V；并步长 74 B。
 
 ## 关联阅读（dalm55）
 
-- R07 原位补强原页：[r06-001-volatile-info-patrol.md](r06-001-volatile-info-patrol.md)
-- 同模块 R07 关联页（D20-N003）：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
+- 同模块关联页（D20-N003）：[r07-003-maint-model-deprecation.md](r07-003-maint-model-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dalm55）
 
-围绕「价格许可清理」的 失败注入 与 错误路径，复算 dalm55 记录 并发 14 任务，功率 610 mW / 版本 v7.2.8 / 覆盖率 89 %；超时 216 ms | 缓冲 47 KB。 采样 dalm55（D20-N006）在「价格许可清理」主题下复核：校验 0xBD4B，电压 22.2 V、依赖 28 项，且地址 0x400BFAB7、覆盖率 65 %，且超时 337 ms。 拆解 dalm55 检查「价格许可清理」的 审计证据 时记录：电压 17.4 V，并发 3 线程；行号 199 L，缓冲 249 byte、依赖 2 项 | 步长 44 KB；关联命令 curl -sI https://docs.example/page。 按 D20-N006 口径，演练 dalm55 对「价格许可清理」给出 依赖 17 项，且保护率 96 %；误报率 2 %，用例 42 个 / 占比 53 %，样本 235 条；温度 55 °C；补充项 回滚步骤。
+围绕「价格许可清理」的失败注入与错误路径，复算 dalm55 记录并发 14 任务，功率 610 mW / 版本 v7.2.8 / 覆盖率 89 %；超时 216 ms | 缓冲 47 KB。采样 dalm55（D20-N006）在「价格许可清理」主题下复核：校验 0xBD4B，电压 22.2 V、依赖 28 项，且地址 0x400BFAB7、覆盖率 65 %，且超时 337 ms。拆解 dalm55 检查「价格许可清理」的审计证据时记录：电压 17.4 V，并发 3 线程；行号 199 L，缓冲 249 byte、依赖 2 项 | 步长 44 KB；关联命令 curl -sI https://docs.example/page。 按 D20-N006 口径，演练 dalm55 对「价格许可清理」给出依赖 17 项，且保护率 96 %；误报率 2 %，用例 42 个 / 占比 53 %，样本 235 条；温度 55 °C；补充项回滚步骤。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：审查反模式](./r07-005-maint-review-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：变更日志与反馈](./r07-007-maint-changelog-feedback.md)

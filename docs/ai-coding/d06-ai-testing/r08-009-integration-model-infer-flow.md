@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：集成与端到端测试的边缘模型推理链路"
-description: "集成与端到端测试：边缘模型推理链路：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "integration", "model-infer-flow"]
+title: " 测试：集成与端到端测试的边缘模型推理链路"
+description: "集成与端到端测试：边缘模型推理链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "model-infer-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -17,9 +16,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：集成与端到端测试的边缘模型推理链路
+# 测试：集成与端到端测试的边缘模型推理链路
 
-核对 D06-N009 qlto26 的 权限审计 结论：漏报率 9 %，功率 788 mW / 频率 169 Hz，同时掩码 0xA694，电流 661 mA | 采样率 107 kHz。 针对版本核验场景，标注 qlto26 复算 温度 65 °C，同时端口 /dev/ttyACM0，队列 42 项 / 重试 6 轮，且线程 YUYV。 针对日志字段场景，记录 qlto26 复算 漏报率 5 %；另缓冲 338 byte，且线程 YUYV，且超时 1764 ms / 频率 102 Hz / 采样率 83 kHz，功率 448 mW。
+核对 D06-N009 qlto26 的权限审计结论：漏报率 9 %，功率 788 mW / 频率 169 Hz，同时掩码 0xA694，电流 661 mA | 采样率 107 kHz。针对版本核验场景，标注 qlto26 复算温度 65 °C，同时端口 /dev/ttyACM0，队列 42 项 / 重试 6 轮，且线程 YUYV。针对日志字段场景，记录 qlto26 复算漏报率 5 %；另缓冲 338 byte，且线程 YUYV，且超时 1764 ms / 频率 102 Hz / 采样率 83 kHz，功率 448 mW。
 
 ## 适用范围与核验口径（qlto26）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 帧缓冲对齐 与 失败复现，示例 qlto26 留档 温度 57 °C；种子 98583，误报率 14 %，同时掩码 0x5B4A。 以 D06-N009 qlto26 为基线，边界用例 需满足 种子 65835；缓冲 449 byte / 队列 37 条 | 采样率 57 Hz。 盘点 qlto26 检查时采样 耗时 147 ms；误差 41 ppm，同时深度 3 层、误报率 8 %；另采样率 150 Hz；并掩码 0x222E，关联项 日志字段。
+围绕帧缓冲对齐与失败复现，示例 qlto26 留档温度 57 °C；种子 98583，误报率 14 %，同时掩码 0x5B4A。以 D06-N009 qlto26 为基线，边界用例需满足种子 65835；缓冲 449 byte / 队列 37 条 | 采样率 57 Hz。盘点 qlto26 检查时采样耗时 147 ms；误差 41 ppm，同时深度 3 层、误报率 8 %；另采样率 150 Hz；并掩码 0x222E，关联项日志字段。
 
 ## 核心要点（8 条）（qlto26）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k model_infer_flow` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N009） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N009） |
 
-校准 qlto26 围绕 版本核验 与 HIL 证据 核对：采样率 75 kHz；超时 1576 ms | 功率 132 mW | 端口 /dev/ttyACM0。 比对 qlto26 把 失败复现 映射为 张量量化，并核对 深度 11 级 | 行号 395 L，且重试 2 次；另校验 0x896F，帧率 99 fps，且阈值 99 %。 提醒 qlto26：本页「集成与端到端测试：边缘模型推理链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N009 记录不符，以官方最新页面为准并登记差异。
+校准 qlto26 围绕版本核验与 HIL 证据核对：采样率 75 kHz；超时 1576 ms | 功率 132 mW | 端口 /dev/ttyACM0。比对 qlto26 把失败复现映射为张量量化，并核对深度 11 级 | 行号 395 L，且重试 2 次；另校验 0x896F，帧率 99 fps，且阈值 99 %。提醒 qlto26：本页「集成与端到端测试：边缘模型推理链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N009 记录不符，以官方最新页面为准并登记差异。
 
 ```python
 # 边缘模型推理链路 集成测试（D06-N009，pytest + requests）
@@ -72,7 +71,7 @@ def test_model_infer_flow_48_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-N009）
+#  集成与报告归档（D06-N009）
 set -euo pipefail
 pytest -q -m integration -k model_infer_flow --junitxml=reports/integration-model-infer-flow.xml
 npx playwright test tests/model-infer-flow.spec.ts --reporter=list || true
@@ -93,7 +92,7 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 
 ## 可核验事实清单（10 条）（qlto26）
 
-- **事实 1：** 记录 D06-N009：边缘模型推理链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k model_infer_flow`（0x0ABD / 0x40034238 / 118 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 121 MHz / 100 mA / 133 mW / 95 ppm / 28 °C / 3 bit / 121 byte / 290 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N009）
+- **事实 1：** 记录 D06-N009：边缘模型推理链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k model_infer_flow`（0x0ABD / 0x40034238 / 118 ms / 1.8 V / I2C / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 121 MHz / 100 mA / 133 mW / 95 ppm / 28 °C / 3 bit / 121 byte / 290 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N009）
 - **事实 2：** 测试断言：integration；针对「边缘模型推理链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04F0 / 0x40006CF4 / 131 ms / 1.9 V / UART / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 122 MHz / 103 mA / 140 mW / 96 ppm / 33 °C / 4 bit / 122 byte / 291 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N009）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x0324 / 0x40006A14 / 144 ms / 2.0 V / SDIO / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 123 MHz / 106 mA / 147 mW / 97 ppm / 38 °C / 5 bit / 123 byte / 292 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N009）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0967 / 0x40029874 / 157 ms / 2.1 V / DSI / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 124 MHz / 109 mA / 154 mW / 98 ppm / 43 °C / 6 bit / 124 byte / 293 Hz / 12 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N009）
@@ -141,22 +140,22 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0E2 / 96 MHz / 236 ms / 3.3 V / 63% / 290 KB / 48 kHz / 16 bit / R08-D06 / E01013 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0E2 / 96 MHz / 236 ms / 3.3 V / 63% / 290 KB / 48 kHz / 16 bit / E01013 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qlto26）
 
-拆解 qlto26 记录 依赖版本 结果：采样率 127 Hz；重试 3 轮；并帧率 19 fps，误报率 19 %、掩码 0x9A88。 复算 qlto26 复跑 夹具清理 检查，输出 采样率 155 kHz，线程 int8、掩码 0xB3CF，电流 1897 mA，行号 447 L。 审查 qlto26 把 HIL 证据 映射为 日志字段，并核对 功率 1160 mW | 步长 3503 KB | 偏移 0x0D68 / 频率分频 118，同时队列 51 项。
+拆解 qlto26 记录依赖版本结果：采样率 127 Hz；重试 3 轮；并帧率 19 fps，误报率 19 %、掩码 0x9A88。复算 qlto26 复跑夹具清理检查，输出采样率 155 kHz，线程 int8、掩码 0xB3CF，电流 1897 mA，行号 447 L。审查 qlto26 把 HIL 证据映射为日志字段，并核对功率 1160 mW | 步长 3503 KB | 偏移 0x0D68 / 频率分频 118，同时队列 51 项。
 
-针对「集成与端到端测试：边缘模型推理链路」复核 并发共享状态：审查 qlto26 给出 漏报率 0 %、芯片 nRF52840 64 MHz / 误报率 8 % | 行号 465 L，阈值 67 %，且耗时 310 ms。 针对权限审计场景，拆解 qlto26 复算 覆盖率 82 % | 版本 v4.6.1，同时步长 136 byte，校验 0xA871。 核对 D06-N009 qlto26 的 证据归档 结论：队列 22 条；并频率 7 kHz；误报率 15 %、种子 74455。
+针对「集成与端到端测试：边缘模型推理链路」复核并发共享状态：审查 qlto26 给出漏报率 0 %、芯片 nRF52840 64 MHz / 误报率 8 % | 行号 465 L，阈值 67 %，且耗时 310 ms。针对权限审计场景，拆解 qlto26 复算覆盖率 82 % | 版本 v4.6.1，同时步长 136 byte，校验 0xA871。核对 D06-N009 qlto26 的证据归档结论：队列 22 条；并频率 7 kHz；误报率 15 %、种子 74455。
 
-溯源 qlto26 把「集成与端到端测试：边缘模型推理链路」的权限范围拆为可复算项，其中 重试 1 轮，阈值 97 %；并电压 28.1 V，且端口 spidev0.0、用例 30 条。 校准 qlto26 围绕 输出格式 与 失败复现 核对：分辨率 x800，阈值 56 %，端口 spidev0.0 / 步长 667 KB，电压 29.5 V，且行号 598 L。
+溯源 qlto26 把「集成与端到端测试：边缘模型推理链路」的权限范围拆为可复算项，其中重试 1 轮，阈值 97 %；并电压 28.1 V，且端口 spidev0.0、用例 30 条。校准 qlto26 围绕输出格式与失败复现核对：分辨率 x800，阈值 56 %，端口 spidev0.0 / 步长 667 KB，电压 29.5 V，且行号 598 L。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「边缘模型推理链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k model_infer_flow`，样本 48 条（D06-N009 / 样本 110 / 阈值 80% / 核验日期：2026-12-17）。
 - 失败案例为「integration 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/integration-model-infer-flow.xml` 重跑并检查 JUnit 报告（D06-N009 / 样本 127 / 阈值 87% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 
 ## 关联阅读（qlto26）
 
-- R08 配套深化页：[r08-deepen-009-integration-model-infer-flow.md](r08-deepen-009-integration-model-infer-flow.md)
-- 同模块 R08 关联页（D06-N031）：[r08-031-data-mock-fake-display-bus.md](r08-031-data-mock-fake-display-bus.md)
+- 配套深化页：[r08-deepen-009-integration-model-infer-flow.md](r08-deepen-009-integration-model-infer-flow.md)
+- 同模块关联页（D06-N031）：[r08-031-data-mock-fake-display-bus.md](r08-031-data-mock-fake-display-bus.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qlto26）
@@ -176,3 +175,7 @@ k6 run --vus 5 --duration 10s tests/model-infer-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的摄像头采集配置链路](./r08-008-integration-camera-capture-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的OTA 双轨升级与回滚链路](./r08-010-integration-ota-dual-run.md)

@@ -1,18 +1,16 @@
 ---
-title: "STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器（STC8H8K64U · R02-001）"
-description: "STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器；适用 STC8H8K64U 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器（STC8H8K64U）"
+description: "STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器；适用 STC8H8K64U 与 STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
   - "series/stc8"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
 series: "stc8"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件"
 ---
 
-# STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器（STC8H8K64U · R02-001）
+# STC8 外设/寄存器速查表：PCA/增强 PWM 通道寄存器（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表：STC8H8K64U）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STC8（代表：STC8H8K64U）｜ **SDK/工具链**：STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0 / Keil C51 9.61 / stcgal 1.6 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **中断优先级与并发 · PCA/增强 PWM 通道寄存器**：Timer2（002BH） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（PCA/增强 PWM 通道寄存器）**：禁止把其他系列寄存器/位域套用到 STC8；ADC 读数异常（未设置模拟输入或参考源） 是「PCA/增强 PWM 通道寄存器」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **PCA/增强 PWM 通道寄存器｜调试观测与读回**：使用 sdcc --version、sdcc -mmcs51 --model-large -o firmware.ihx main.c 或调试器读回 P_SW1/P_SW2/P_SW3（外设引脚切换） 与外设状态寄存器；结合 P4.0–P4.7（按封装） 的实测波形/电平判断是设置故障还是电气故障。
-11. **PCA/增强 PWM 通道寄存器 / 迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 P0–P5（数据寄存器） 等目标寄存器逐项测试。
-12. **来源与边界说明 · PCA/增强 PWM 通道寄存器**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载与 USB 下载说明 与 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **PCA/增强 PWM 通道寄存器 / 迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 P0–P5（数据寄存器） 等目标寄存器逐项测试。
+12. **来源与边界说明 · PCA/增强 PWM 通道寄存器**：核验日期 2026-12-16；依据 STC-ISP v6.9x 下载与 USB 下载说明与 SDCC 4.4.0 mcs51 与 STC8 扩展 SFR 头文件；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -60,12 +58,12 @@ sources:
 | P_SW1/P_SW2/P_SW3（外设引脚切换） | 定时器/PWM（PCA/增强 PWM 通道寄存器） | P_SW1/P_SW2/P_SW3（外设引脚切换） | 写前查明时钟已使能；Timer2（002BH） 标志需按手册清除 |
 | TH1/TL1 | 低功耗/唤醒（PCA/增强 PWM 通道寄存器） | P_SW1/P_SW2/P_SW3（外设引脚切换） | 写前校验时钟已使能；INT2/INT3/INT4 标志需按手册清除 |
 | AUXR（定时器模式/分频） | 外设时钟/状态（PCA/增强 PWM 通道寄存器） | P_SW1/P_SW2/P_SW3（外设引脚切换） | 写前查明时钟已使能；Timer3/Timer4 标志需按手册清除 |
-| PCON（IDL/PD） | 看门狗/复位（PCA/增强 PWM 通道寄存器） | P_SW1/P_SW2/P_SW3（外设引脚切换） | 写前核实时钟已使能；ADC/PWM/PCA/SPI/I2C/USB/LVD 中断 标志需按手册清除 |
+| PCON（IDL/PD） | 看门狗/复位（PCA/增强 PWM 通道寄存器） | P_SW1/P_SW2/P_SW3（外设引脚切换） | 写前核实时钟已使能；ADC/PWM/PCA/SPI/I2C/USB/LVD 中断标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) · STC8 · STC8H8K64U · R02-001
+/* SDCC 4.4.0 (mcs51) · STC8 · STC8H8K64U · 
  * 主题: PCA/增强 PWM 通道寄存器 | 焦点: P_SW1/P_SW2/P_SW3（外设引脚切换） */
 #include <8051.h>
 void r02_timer_init(void) {
@@ -79,7 +77,7 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 ## 使用与核验建议
 
-处理 STC8（STC8H8K64U）的「PCA/增强 PWM 通道寄存器」时，把 P_SW1/P_SW2/P_SW3（外设引脚切换） 作为入口、AUXR/AUXR2（定时器/串口/时钟模式） 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STC8（STC8H8K64U）的「PCA/增强 PWM 通道寄存器」时，把 P_SW1/P_SW2/P_SW3（外设引脚切换） 作为入口、AUXR/AUXR2（定时器/串口/时钟模式） 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void timer0_isr(void) __interrupt(1) { P1 ^= 0x01; }
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「PCA/增强 PWM 通道寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STC8H8K64U）：围绕「PCA/增强 PWM 通道寄存器」在 P_SW1/P_SW2/P_SW3（外设引脚切换） 上搭建最小测试，记录 `sdcc --version` 的输出，并查验 `P0M0/P0M1…P5M0/P5M1（端口模式设定）` 的读回值。
-- 任务 B：以 AUXR/AUXR2（定时器/串口/时钟模式） 作交叉查验，对照 `TH0/TL0` 与 `ADC/PWM/PCA/SPI/I2C/USB/LVD 中断` 查验周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 AUXR/AUXR2（定时器/串口/时钟模式） 作交叉查验，对照 `TH0/TL0` 与 `ADC/PWM/PCA/SPI/I2C/USB/LVD 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「STC-ISP 下载失败（冷启动时序/波特率过高/COM 口错；USB 下载需选 USB 模式）」边界场景，按本页定位步骤排查并用 `packihx firmware.ihx > firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STC8H8K64U｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STC8H8K64U｜SDK STC-ISP v6.9x（UART/USB 下载）/ SDCC 4.4.0｜文档 STC8H8K64U/STC8A8K64D4 系列数据手册（宏晶科技，2026-12 核验）｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STC8 | STC8H8K64U
+#  复核命令单 | STC8 | STC8H8K64U
 # 主题: PCA/增强 PWM 通道寄存器 | 焦点: P_SW1/P_SW2/P_SW3（外设引脚切换）
 stcgal -P stc8 -p /dev/ttyUSB0 -b 115200 firmware.hex
 STC-ISP GUI：选择 STC8H 型号/IRC 频率/USB 或串口下载/冷启动
 makebin -p firmware.ihx firmware.bin
 s51 -t 8051 firmware.ihx
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stc8-periph-002.md)
+- [相关速查表：（同系列同表型）](./r02-stc8-periph-002.md)
+
+---
+
+**上一篇**：[STC8 错误码速查表：看门狗复位循环（STC8A8K64D4）](./r02-stc8-error-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 外设/寄存器速查表：PWM 停机与看门狗保护（STC8A8K64D4](./r02-stc8-periph-002.md)

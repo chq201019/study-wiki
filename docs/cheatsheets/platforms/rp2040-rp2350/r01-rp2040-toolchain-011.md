@@ -1,15 +1,13 @@
 ---
-title: "RP2040 工具链命令速查表：复制到 RPI-RP2（RP2040-Zero · R01-011）"
-description: "RP2040 工具链命令速查表：复制到 RPI-RP2；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "RP2040 工具链命令速查表：复制到 RPI-RP2（RP2040-Zero）"
+description: "RP2040 工具链命令速查表：复制到 RPI-RP2；适用 RP2040-Zero 与 pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 / RP2040-Zero / pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x"
@@ -20,9 +18,9 @@ sources:
   - "RP2040 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# RP2040 工具链命令速查表：复制到 RPI-RP2（RP2040-Zero · R01-011）
+# RP2040 工具链命令速查表：复制到 RPI-RP2（RP2040-Zero）
 
-> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：RP2040（代表型号：RP2040-Zero）｜ **SDK/工具链**：pico-sdk v2.1.x / MicroPython v1.24.x / arduino-pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ probe-rs run --chip RP2040 build/blink.elf
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-rp2040-toolchain-009](./r01-rp2040-toolchain-009.md)
+
+---
+
+**上一篇**：[RP2040 工具链命令速查表：MicroPython 包管理（Raspberry Pi Pic](./r01-rp2040-toolchain-010.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 工具链命令速查表：CMake 配置（Adafruit Feather RP2040](./r01-rp2040-toolchain-012.md)

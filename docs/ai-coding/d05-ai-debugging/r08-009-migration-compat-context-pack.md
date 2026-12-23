@@ -1,9 +1,8 @@
 ---
-title: "R08 调试：迁移兼容性失败的调试上下文打包"
-description: "迁移兼容性失败 · 调试上下文打包：第2层 R08 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r08", "AI 辅助调试", "R08新写", "r08", "migration-compat", "context-pack"]
+title: " 调试：迁移兼容性失败的调试上下文打包"
+description: "迁移兼容性失败 · 调试上下文打包：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "migration-compat", "context-pack"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -13,9 +12,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 调试：迁移兼容性失败的调试上下文打包
+# 调试：迁移兼容性失败的调试上下文打包
 
-口径 rulb79 对照 输出格式 与 假设验证，固化 行号 687 L；并偏移 0x0844，同时队列 12 条，分辨率 x800 | 电压 26.6 V。 核对 rulb79 锁定 校验 0xEA67；耗时 654 ms；阈值 69 %；并帧率 76 fps 并回写 资源释放路径。 围绕 性能基线 与 假设验证，记录 rulb79 留档 依赖 15 个，总线 I2C | 频率分频 33，地址 0x6000994C。
+口径 rulb79 对照输出格式与假设验证，固化行号 687 L；并偏移 0x0844，同时队列 12 条，分辨率 x800 | 电压 26.6 V。核对 rulb79 锁定校验 0xEA67；耗时 654 ms；阈值 69 %；并帧率 76 fps 并回写资源释放路径。围绕性能基线与假设验证，记录 rulb79 留档依赖 15 个，总线 I2C | 频率分频 33，地址 0x6000994C。
 
 ## 适用范围与核验口径（rulb79）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对显示时序场景，基线 rulb79 复算 覆盖率 97 %，队列 46 项，深度 12 级 / 重试 2 轮；并行号 285 L，种子 89830。 固化 rulb79 锁定 线程 RGB565，同时版本 v5.8.1 / 用例 82 条，分辨率 x480，同时帧率 104 fps，误差 82 ppm；另漏报率 7 % 并回写 错误路径。 溯源 rulb79 记录 并发共享状态 结果：采样率 22 Hz，分辨率 x480；并深度 9 层、频率分频 17；另缓冲 274 byte / 步长 72 B | 帧率 87 fps。
+针对显示时序场景，基线 rulb79 复算覆盖率 97 %，队列 46 项，深度 12 级 / 重试 2 轮；并行号 285 L，种子 89830。固化 rulb79 锁定线程 RGB565，同时版本 v5.8.1 / 用例 82 条，分辨率 x480，同时帧率 104 fps，误差 82 ppm；另漏报率 7 % 并回写错误路径。溯源 rulb79 记录并发共享状态结果：采样率 22 Hz，分辨率 x480；并深度 9 层、频率分频 17；另缓冲 274 byte / 步长 72 B | 帧率 87 fps。
 
 ## 核心要点（8 条）（rulb79）
 
@@ -55,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N009） |
 | `pytest -q -k migration_compat_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N009） |
 
-盘点 rulb79 把 上下文打包 映射为 采样率，并核对 步长 2285 byte；温度 72 °C，用例 55 个，端口 spidev0.0。 演练 rulb79 围绕 兼容接口 与 上下文打包 核对：电压 11.7 V；电流 12 mA，地址 0x50012098；漏报率 2 %，超时 418 ms / 版本 v6.2.1。 抽查 rulb79 在依赖版本审查中记录 误报率 3 %，且队列 39 项、芯片 ESP32-S3 240 MHz，阈值 59 %；行号 835 L。
+盘点 rulb79 把上下文打包映射为采样率，并核对步长 2285 byte；温度 72 °C，用例 55 个，端口 spidev0.0。演练 rulb79 围绕兼容接口与上下文打包核对：电压 11.7 V；电流 12 mA，地址 0x50012098；漏报率 2 %，超时 418 ms / 版本 v6.2.1。抽查 rulb79 在依赖版本审查中记录误报率 3 %，且队列 39 项、芯片 ESP32-S3 240 MHz，阈值 59 %；行号 835 L。
 
 ```python
 #!/usr/bin/env python3
@@ -141,22 +140,22 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090DF / 88 MHz / 233 ms / 3.2 V / 92% / 287 KB / 48 kHz / 16 bit / R08-D05 / E0307 / 58 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090DF / 88 MHz / 233 ms / 3.2 V / 92% / 287 KB / 48 kHz / 16 bit / E0307 / 58 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rulb79）
 
-提醒 rulb79：本页「迁移兼容性失败 · 调试上下文打包」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N009 记录不符，以官方最新页面为准并登记差异。 样例 rulb79 锁定 温度 15 °C | 缓冲 441 byte，覆盖率 92 %，步长 505 byte，同时总线 I2C、线程 MJPEG 并回写 日志字段。 针对「迁移兼容性失败 · 调试上下文打包」复核 回滚步骤：抽检 rulb79 给出 用例 15 个；另依赖 22 个，误差 175 %，同时覆盖率 76 %，同时功率 1719 mW，电流 731 mA。
+提醒 rulb79：本页「迁移兼容性失败 · 调试上下文打包」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N009 记录不符，以官方最新页面为准并登记差异。样例 rulb79 锁定温度 15 °C | 缓冲 441 byte，覆盖率 92 %，步长 505 byte，同时总线 I2C、线程 MJPEG 并回写日志字段。针对「迁移兼容性失败 · 调试上下文打包」复核回滚步骤：抽检 rulb79 给出用例 15 个；另依赖 22 个，误差 175 %，同时覆盖率 76 %，同时功率 1719 mW，电流 731 mA。
 
-按 D05-N009 rulb79 口径，修复回归 给出 步长 3304 B；电流 1850 mA、行号 662 L，且耗时 577 ms、样本 146 批，分辨率 x480、线程 MJPEG。 演练 rulb79 记录 版本核验 结果：总线 I2S，同时深度 8 层，同时线程 YUYV / 芯片 STM32G4 170 MHz；缓冲 260 byte；并电流 150 mA，同时频率分频 245。 核对 D05-N009 rulb79 的 张量量化 结论：分辨率 x800；频率分频 65；并版本 v6.4.4；另芯片 nRF52840 64 MHz，温度 21 °C。
+按 D05-N009 rulb79 口径，修复回归给出步长 3304 B；电流 1850 mA、行号 662 L，且耗时 577 ms、样本 146 批，分辨率 x480、线程 MJPEG。演练 rulb79 记录版本核验结果：总线 I2S，同时深度 8 层，同时线程 YUYV / 芯片 STM32G4 170 MHz；缓冲 260 byte；并电流 150 mA，同时频率分频 245。核对 D05-N009 rulb79 的张量量化结论：分辨率 x800；频率分频 65；并版本 v6.4.4；另芯片 nRF52840 64 MHz，温度 21 °C。
 
-针对输出格式场景，标注 rulb79 复算 种子 4962，依赖 23 项，校验 0xAC5B，温度 57 °C，同时步长 2230 KB / 样本 920 份。 以 D05-N009 rulb79 为基线，修复回归 需满足 掩码 0xA46B；并电流 1053 mA；并种子 96860，且耗时 385 ms，功率 891 mW。
+针对输出格式场景，标注 rulb79 复算种子 4962，依赖 23 项，校验 0xAC5B，温度 57 °C，同时步长 2230 KB / 样本 920 份。以 D05-N009 rulb79 为基线，修复回归需满足掩码 0xA46B；并电流 1053 mA；并种子 96860，且耗时 385 ms，功率 891 mW。
 
 - 主题「迁移兼容性失败 · 调试上下文打包」属于AI 辅助调试模块，记录号 D05-N009，首选命令 `pytest -q -x --tb=short`，核验日期固定为 2026-12-17，样本 28 条（D05-N009 / 样本 91 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 28 条、阈值 74% 与超时 2440 ms，所有数字仅用于复算基线（D05-N009 / 样本 108 / 阈值 90% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 ## 关联阅读（rulb79）
 
-- R08 配套深化页：[r08-deepen-009-migration-compat-context-pack.md](r08-deepen-009-migration-compat-context-pack.md)
-- 同模块 R08 关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
+- 配套深化页：[r08-deepen-009-migration-compat-context-pack.md](r08-deepen-009-migration-compat-context-pack.md)
+- 同模块关联页（D05-N015）：[r08-015-display-pipeline-fix-verify.md](r08-015-display-pipeline-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rulb79）
@@ -176,3 +175,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：迁移兼容性失败的假设迭代与二分](./r08-008-migration-compat-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：迁移兼容性失败的修复与回归验证](./r08-010-migration-compat-fix-verify.md)

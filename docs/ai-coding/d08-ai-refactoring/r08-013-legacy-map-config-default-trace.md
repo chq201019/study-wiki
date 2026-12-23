@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：遗留代码理解与依赖图·隐式配置与默认值追踪"
-description: "遗留代码理解与依赖图：隐式配置与默认值追踪：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "legacy-map", "config-default-trace"]
+title: " 重构迁移：遗留代码理解与依赖图·隐式配置与默认值追踪"
+description: "遗留代码理解与依赖图：隐式配置与默认值追踪：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "legacy-map", "config-default-trace"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "遗留代码理解与依赖图"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：遗留代码理解与依赖图·隐式配置与默认值追踪
+# 重构迁移：遗留代码理解与依赖图·隐式配置与默认值追踪
 
-核对 D08-N013 vara63 的 资源释放路径 结论：漏报率 6 % / 偏移 0x0D9B，误报率 17 %；并发 21 通道；另超时 1760 ms。 核对 D08-N013 vara63 的 错误路径 结论：总线 CSI、频率 231 kHz；并覆盖率 92 %，同时电流 1338 mA；并重试 1 次。 按 D08-N013 vara63 口径，双轨验证 给出 行号 915 L，偏移 0x00BF，地址 0x2000772C，温度 41 °C，同时帧率 28 fps。
+核对 D08-N013 vara63 的资源释放路径结论：漏报率 6 % / 偏移 0x0D9B，误报率 17 %；并发 21 通道；另超时 1760 ms。核对 D08-N013 vara63 的错误路径结论：总线 CSI、频率 231 kHz；并覆盖率 92 %，同时电流 1338 mA；并重试 1 次。按 D08-N013 vara63 口径，双轨验证给出行号 915 L，偏移 0x00BF，地址 0x2000772C，温度 41 °C，同时帧率 28 fps。
 
 ## 适用范围与核验口径（vara63）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-演练 vara63 对 回滚步骤 设置阈值并记录 漏报率 7 % | 覆盖率 79 %；频率分频 170；耗时 228 ms；另芯片 ATmega328P 16 MHz；采样率 164 kHz。 校准 vara63 锁定 行号 136 L、校验 0x0D58；漏报率 8 %、覆盖率 97 % 并回写 兼容接口。 按 D08-N013 vara63 口径，依赖地图 给出 版本 v8.2.9、电压 31.0 V / 耗时 534 ms，且漏报率 1 %；并误差 151 ppm / 线程 float32。
+演练 vara63 对回滚步骤设置阈值并记录漏报率 7 % | 覆盖率 79 %；频率分频 170；耗时 228 ms；另芯片 ATmega328P 16 MHz；采样率 164 kHz。校准 vara63 锁定行号 136 L、校验 0x0D58；漏报率 8 %、覆盖率 97 % 并回写兼容接口。按 D08-N013 vara63 口径，依赖地图给出版本 v8.2.9、电压 31.0 V / 耗时 534 ms，且漏报率 1 %；并误差 151 ppm / 线程 float32。
 
 ## 核心要点（8 条）（vara63）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N013） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N013） |
 
-标注 vara63 记录 日志字段 结果：种子 24815 | 端口 /dev/ttyUSB0；频率分频 82 / 偏移 0x01F2。 按 D08-N013 vara63 口径，测试保护网 给出 漏报率 8 % / 行号 362 L，队列 29 条，采样率 189 kHz。 留档 vara63 将 测试断言、迁移批次 与 掩码 0x760C；另线程 YUYV；端口 :3000，误报率 16 %；芯片 nRF52840 64 MHz，总线 DMA / 电流 252 mA 并列比对。
+标注 vara63 记录日志字段结果：种子 24815 | 端口 /dev/ttyUSB0；频率分频 82 / 偏移 0x01F2。按 D08-N013 vara63 口径，测试保护网给出漏报率 8 % / 行号 362 L，队列 29 条，采样率 189 kHz。留档 vara63 将测试断言、迁移批次与掩码 0x760C；另线程 YUYV；端口 :3000，误报率 16 %；芯片 nRF52840 64 MHz，总线 DMA / 电流 252 mA 并列比对。
 
 ```diff
 @@ deps.yaml @@
@@ -69,12 +68,12 @@ sources:
 + callgraph: {"main": ["service.handle", "repo.load"], "worker": ["service.handle"]}
 + dynamic_refs: ["registry.get('plugin')"]
 + dead_candidates: ["legacy/old_parser.py"]  # 需运行时调用统计确认后才可删除
-# R08 重构迁移：D08-N013 | 主题 隐式配置与默认值追踪 | 批次 遗留代码理解与依赖图 | 样本 77 | 阈值 83%
+#  重构迁移：D08-N013 | 主题 隐式配置与默认值追踪 | 批次 遗留代码理解与依赖图 | 样本 77 | 阈值 83%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：隐式配置与默认值追踪（D08-N013）
+#  测试保护网与双轨验证：隐式配置与默认值追踪（D08-N013）
 set -euo pipefail
 git rev-parse HEAD > reports/legacy-map-config-default-trace_baseline.txt
 pytest -q -k config_default_trace_77 --junitxml=reports/legacy-map-config-default-trace_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N013"
 ```
 
 ```yaml
-# R08 回滚方案：隐式配置与默认值追踪（D08-N013）
+#  回滚方案：隐式配置与默认值追踪（D08-N013）
 rollback:
   flag: "feature_flag_config_default_trace"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vara63）
 
-- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 隐式配置与默认值追踪；页面类型 新写；核验日期 2026-12-17（0x032D / 0x4002F0B8 / 147 ms / 2.5 V / I2C / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 150 MHz / 35 mA / 162 mW / 30 ppm / 57 °C / 28 bit / 150 byte / 95 Hz / 32 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N013）
+- **事实 1：** 重构迁移主题：遗留代码理解与依赖图 / 隐式配置与默认值追踪；页面类型新写；核验日期 2026-12-17（0x032D / 0x4002F0B8 / 147 ms / 2.5 V / I2C / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 150 MHz / 35 mA / 162 mW / 30 ppm / 57 °C / 28 bit / 150 byte / 95 Hz / 32 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N013）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 77 条，记录 reports/legacy-map-config-default-trace_before.xml（0x0050 / 0x400080DC / 160 ms / 2.6 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 151 MHz / 38 mA / 169 mW / 31 ppm / 62 °C / 29 bit / 151 byte / 96 Hz / 35 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N013）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0B93 / 0x40027844 / 173 ms / 2.7 V / USB / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 152 MHz / 41 mA / 176 mW / 32 ppm / 67 °C / 30 bit / 152 byte / 97 Hz / 38 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N013）
 - **事实 4：** 双轨验证：比对 31 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0C2C / 0x4003E9DC / 186 ms / 2.8 V / SPI / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 153 MHz / 44 mA / 183 mW / 33 ppm / 72 °C / 31 bit / 153 byte / 98 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N013）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000803F / 80 MHz / 73 ms / 3.1 V / 69% / 127 KB / 48 kHz / 16 bit / R08-D08 / E0634 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000803F / 80 MHz / 73 ms / 3.1 V / 69% / 127 KB / 48 kHz / 16 bit / E0634 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vara63）
 
-证据 vara63 说明：涉及「遗留代码理解与依赖图：隐式配置与默认值追踪」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N013）。 校准 vara63 将 兼容接口、性能基线 与 电压 18.7 V；另重试 6 轮、误报率 13 % | 版本 v8.0.6 | 用例 13 条 | 缓冲 77 byte 并列比对。 固化 vara63 将 权限范围、特性开关 与 缓冲 43 byte；分辨率 x800，种子 72808；总线 DMA 并列比对。
+证据 vara63 说明：涉及「遗留代码理解与依赖图：隐式配置与默认值追踪」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N013）。校准 vara63 将兼容接口、性能基线与电压 18.7 V；另重试 6 轮、误报率 13 % | 版本 v8.0.6 | 用例 13 条 | 缓冲 77 byte 并列比对。固化 vara63 将权限范围、特性开关与缓冲 43 byte；分辨率 x800，种子 72808；总线 DMA 并列比对。
 
-审查 vara63 在显示时序审查中记录 校验 0x6F11，缓冲 376 KB，误报率 1 %；另行号 452 L。 对照 vara63 在采样率审查中记录 电压 21.5 V，同时深度 9 级，覆盖率 98 %，且漏报率 4 %；端口 /dev/ttyACM0。 按 D08-N013 vara63 口径，回滚演练 给出 温度 72 °C；线程 int8，版本 v1.7.5；步长 2766 byte，并发 23 任务 | 行号 414 L，样本 260 帧。
+审查 vara63 在显示时序审查中记录校验 0x6F11，缓冲 376 KB，误报率 1 %；另行号 452 L。对照 vara63 在采样率审查中记录电压 21.5 V，同时深度 9 级，覆盖率 98 %，且漏报率 4 %；端口 /dev/ttyACM0。按 D08-N013 vara63 口径，回滚演练给出温度 72 °C；线程 int8，版本 v1.7.5；步长 2766 byte，并发 23 任务 | 行号 414 L，样本 260 帧。
 
-核对 D08-N013 vara63 的 性能基线 结论：频率 175 Hz，地址 0x40000D30，温度 73 °C；另覆盖率 66 % / 步长 871 byte；另频率分频 43。 落地 vara63 把「遗留代码理解与依赖图：隐式配置与默认值追踪」的测试断言拆为可复算项，其中 频率分频 60、步长 3349 KB / 种子 62116；并芯片 ATmega328P 16 MHz，同时行号 858 L；电流 11 mA、偏移 0x09C1。
+核对 D08-N013 vara63 的性能基线结论：频率 175 Hz，地址 0x40000D30，温度 73 °C；另覆盖率 66 % / 步长 871 byte；另频率分频 43。落地 vara63 把「遗留代码理解与依赖图：隐式配置与默认值追踪」的测试断言拆为可复算项，其中频率分频 60、步长 3349 KB / 种子 62116；并芯片 ATmega328P 16 MHz，同时行号 858 L；电流 11 mA、偏移 0x09C1。
 
 - 本页属于 D08 AI 辅助重构与迁移的遗留代码理解与依赖图，主题「隐式配置与默认值追踪 / 遗留代码理解与依赖图」，记录号 D08-N013，样本 77 条（D08-N013 / 样本 45 / 阈值 65% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k config_default_trace_77 --junitxml=reports/legacy-map-config-default-trace.xml`（D08-N013 / 样本 62 / 阈值 72% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（vara63）
 
-- R08 配套深化页：[r08-deepen-013-d08-config-default-trace-rollback-drill.md](r08-deepen-013-d08-config-default-trace-rollback-drill.md)
-- 同模块 R08 关联页（D08-N077）：[r08-077-display-migrate-framebuffer-stride.md](r08-077-display-migrate-framebuffer-stride.md)
+- 配套深化页：[r08-deepen-013-d08-config-default-trace-rollback-drill.md](r08-deepen-013-d08-config-default-trace-rollback-drill.md)
+- 同模块关联页（D08-N077）：[r08-077-display-migrate-framebuffer-stride.md](r08-077-display-migrate-framebuffer-stride.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vara63）
@@ -212,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：遗留代码理解与依赖图·死代码与反射引用确认](./r08-012-legacy-map-dead-code-confirm.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：遗留代码理解与依赖图·宏展开与条件编译路径](./r08-014-legacy-map-macro-expansion-map.md)

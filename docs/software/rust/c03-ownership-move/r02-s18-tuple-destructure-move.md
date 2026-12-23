@@ -1,16 +1,12 @@
 ---
-title: "C03 所有权与移动 r02-s18：元组解构中的 move 与 Copy 分支"
-description: "C03 所有权与移动 r02-s18：元组解构中的 move 与 Copy 分支：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C03 所有权与移动元组解构中的 move 与 Copy 分支"
+description: "C03 所有权与移动 r02-s18：元组解构中的 move 与 Copy 分支：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c03"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C03 所有权与移动 r02-s18：元组解构中的 move 与 Copy 分支
+# C03 所有权与移动元组解构中的 move 与 Copy 分支
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C03 所有权与移动｜类型：主章节｜节号：r02-s18
 
@@ -79,7 +75,7 @@ fn main() {
 }
 ```
 
-示例 1 围绕「元组解构中的 move 与 Copy 分支」给出可复现实验，建议先只看代码与注释，预测输出后再运行。 「元组解构中的 move 与 Copy 分支」预期输出：`tag=r02-018 total=16 max=21 joined=9,11,8,21,7`。 你可以尝试改动「元组解构中的 move 与 Copy 分支」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 1 围绕「元组解构中的 move 与 Copy 分支」给出可复现实验，建议先只看代码与注释，预测输出后再运行。「元组解构中的 move 与 Copy 分支」预期输出：`tag=r02-018 total=16 max=21 joined=9,11,8,21,7`。你可以尝试改动「元组解构中的 move 与 Copy 分支」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ### 示例 2：对比示例：验证「元组解构中的 move 与 Copy 分支」的边界与输出
 
@@ -97,7 +93,7 @@ fn main() {
 }
 ```
 
-为验证「元组解构中的 move 与 Copy 分支」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。 「元组解构中的 move 与 Copy 分支」预期输出：`picked=r02-018-primary len=15`。 若「元组解构中的 move 与 Copy 分支」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
+为验证「元组解构中的 move 与 Copy 分支」，示例 2 保留了完整入口与输出语句，可直接保存到临时工程编译。「元组解构中的 move 与 Copy 分支」预期输出：`picked=r02-018-primary len=15`。若「元组解构中的 move 与 Copy 分支」示例的实际输出与预期不一致，先核对工具链版本与代码是否完整复制，再逐行缩小差异。
 
 ### 示例 3：命令行核验与复现：元组解构中的 move 与 Copy 分支
 
@@ -107,7 +103,7 @@ rustc --edition 2024 --crate-name check_r02_018 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 关注「元组解构中的 move 与 Copy 分支」在真实代码中的常见形态，修改常量或输入可以观察边界行为。 「元组解构中的 move 与 Copy 分支」执行提示：`「元组解构中的 move 与 Copy 分支」的 cargo check 退出码 0，edition 2024 下无错误`。 示例中的命名与注释都与「元组解构中的 move 与 Copy 分支」对应，改成自己的业务数据时注意保持类型一致并重新验证。
+示例 3 关注「元组解构中的 move 与 Copy 分支」在真实代码中的常见形态，修改常量或输入可以观察边界行为。「元组解构中的 move 与 Copy 分支」执行提示：`「元组解构中的 move 与 Copy 分支」的 cargo check 退出码 0，edition 2024 下无错误`。示例中的命名与注释都与「元组解构中的 move 与 Copy 分支」对应，改成自己的业务数据时注意保持类型一致并重新验证。
 
 ## 三、常见坑与编译错误
 
@@ -143,7 +139,7 @@ rustc --edition 2024 --crate-name check_r02_018 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-实践任务：为「元组解构中的 move 与 Copy 分支」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。 参考答案与验收标准：先搭出「元组解构中的 move 与 Copy 分支」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。 可参考「元组解构中的 move 与 Copy 分支」的事实：实现 Drop 的类型离开作用域时自动执行 drop 方法，随后字段按声明顺序释放，枚举变体字段遵循同样规则。
+实践任务：为「元组解构中的 move 与 Copy 分支」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。参考答案与验收标准：先搭出「元组解构中的 move 与 Copy 分支」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。可参考「元组解构中的 move 与 Copy 分支」的事实：实现 Drop 的类型离开作用域时自动执行 drop 方法，随后字段按声明顺序释放，枚举变体字段遵循同样规则。
 
 **自检清单**：(1) 写清「元组解构中的 move 与 Copy 分支」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「元组解构中的 move 与 Copy 分支」示例对照预期输出并记录工具链版本与命令；(3) 检查「元组解构中的 move 与 Copy 分支」是否触发常见编译错误或运行时边界并补测试；(4) 确认「元组解构中的 move 与 Copy 分支」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「元组解构中的 move 与 Copy 分支」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -162,3 +158,7 @@ rustc --edition 2024 --crate-name check_r02_018 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「元组解构中的 move 与 Copy 分支」参考 The Rust Programming Language: What Is Ownership（doc.rust-lang.org/book/ch04-01-what-is-ownership.html，核验日期 2026-12-16）、Rust Reference: Destructors（doc.rust-lang.org/reference/destructors.html，核验日期 2026-12-16）、std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）。「元组解构中的 move 与 Copy 分支」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C03 所有权与移动 if let 与 while let 引发的 move](./r02-s17-if-let-move.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C03 所有权与移动数组与切片的所有权边界](./r02-s19-array-slice-ownership.md)

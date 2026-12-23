@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C61-DevKitC-1 · R03-008）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C61-DevKitC-1）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量；适用 ESP32-C61-DevKitC-1 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-others"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-C61-DevKitC-1 / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C61-DevKitC-1 · R03-008）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 总线拓扑、分支长度与终端测量（ESP32-C61-DevKitC-1）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-C61-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,11 +41,11 @@ sources:
 2. **CAN 实例与引脚总览**：无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；焦点资源 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器，备用/交叉资源 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器。先按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 查明封装与引脚复用编号，再改原理图或板级连线。
 3. **CAN 总线拓扑、分支长度与终端测量｜信号分组与方向**：CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器。复核每个引脚的输入/输出/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **CAN 总线拓扑、分支长度与终端测量｜电平、上拉与终端**：所有型号都需 3.3V CAN 收发器与 120Ω 终端；3.3 V（P4 部分接口/IO 电压按 DS；均非 5 V 直连）。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
-5. **CAN 总线拓扑、分支长度与终端测量｜时钟与引脚复用约束**：先复核 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 的外设时钟源与复用选择；CNF1 与 CNF2 决定分频/模式；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器。
-6. **CAN 总线拓扑、分支长度与终端测量｜启动、调试与下载避让**：EN/CHIP_PU（复位）、3V3/5V/GND 电源引脚 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py --version。
+5. **CAN 总线拓扑、分支长度与终端测量｜时钟与引脚复用约束**：先复核 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器的外设时钟源与复用选择；CNF1 与 CNF2 决定分频/模式；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器。
+6. **CAN 总线拓扑、分支长度与终端测量｜启动、调试与下载避让**：EN/CHIP_PU（复位）、3V3/5V/GND 电源引脚等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py --version。
 7. **CAN 总线拓扑、分支长度与终端测量｜四类总线交叉复核**：同页还需复核 I2C：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：QSPI 按型号）；UART：UART0/UART1/UART2（部分型号精简为 2 路；以免同一引脚被多总线/多外设占用。
 8. **CAN 总线拓扑、分支长度与终端测量｜典型模块引脚选择**：P4 MIPI 摄像头/显示屏（注意高速接口）、H2 802.15.4/BLE 传感器（射频匹配） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：mcp2515_reset() 与 CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 总线拓扑、分支长度与终端测量｜中断/DMA 引脚限制**：mcp2515_reset 与 CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 总线拓扑、分支长度与终端测量｜封装/板卡差异**：同系列不同封装或板卡（ESP32-C2-DevKitM-1 等）排针引出不同；以板级原理图和 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **CAN 总线拓扑、分支长度与终端测量｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 总线拓扑、分支长度与终端测量｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C2 / ESP32-C5 / ESP32-C61 / ESP32-H2 / ESP32-P4 Technical Reference Manual（相应版本，GPIO/LEDC/RMT/RTC 章节） 与 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-C2/C5/C61/H2/P4 · R03-008
+// ESP-IDF v5.5.x · SPI + MCP2515 · ESP32-C2/C5/C61/H2/P4 · 
 // 主题: CAN 总线拓扑、分支长度与终端测量 | 适用: ESP32-C61-DevKitC-1 | 外置 CAN 控制器方案
 #include "driver/spi_master.h"
 void r03_mcp2515_spi(void) {
@@ -84,7 +82,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「CAN 总线拓扑、分支长度与终端测量」场景，先锁定焦点资源 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 与 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C2/C5/C61/H2/P4（ESP32-C61-DevKitC-1）的「CAN 总线拓扑、分支长度与终端测量」场景，先锁定焦点资源 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器与 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,54 +96,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「CAN 总线拓扑、分支长度与终端测量」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
-- 任务 A（ESP32-C61-DevKitC-1）：围绕「CAN 总线拓扑、分支长度与终端测量」在 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 上搭建最小测试，记录 `idf.py set-target esp32c2` 的输出，并比对 `CNF1` 的读回值。
-- 任务 B：以 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 作交叉复核，对照 `CNF2` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 复核波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 A（ESP32-C61-DevKitC-1）：围绕「CAN 总线拓扑、分支长度与终端测量」在 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器上搭建最小测试，记录 `idf.py set-target esp32c2` 的输出，并比对 `CNF1` 的读回值。
+- 任务 B：以 CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器作交叉复核，对照 `CNF2` 与 `CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或振荡器未起振）」边界场景，按本页定位步骤排查并用 `idf.py set-target esp32h2` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-C61-DevKitC-1｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-C61-DevKitC-1
 # 主题: CAN 总线拓扑、分支长度与终端测量 | 总线: CAN | 焦点: CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c5 chip_id
 idf.py --version
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 / CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 复用与电平核对 | R03-008-P854 |
-| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x64；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-008-R279 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T200 |
-| 错误注入与恢复 | INT 引脚未接或未配置下降沿中断导致丢失报文 | 轮询超时 15 ms；清标志后重试并记录波形 | R03-008-E279 |
-| 复核命令与证据 | `idf.py set-target esp32h2` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | R03-008-C388 |
+| 本页引脚组合 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器；CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 | CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 / CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器复用与电平核对 | |
+| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x64；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未配置下降沿中断导致丢失报文 | 轮询超时 15 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32h2` | ESP32-C61-DevKitC-1；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：CAN/TWAI 按具体型号与 ESP-IDF v5.5.x target 支持表；无内置则 SPI 外接 MCP2515 + 收发器 → CNF1 → INT 引脚未接或未设定下降沿中断导致丢失报文 → `idf.py set-target esp32h2`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-esp32-others-can-4600；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x727 DLC=7 B0 65 2E FB 90` | CAN 2.0B 收发抓包比对 | R03-008-V463 |
-| V2 | `ID 0x3F5 DLC=7 3A 61 D9 9B AF` | CAN 2.0B 收发抓包比对 | R03-008-V939 |
-| V3 | `ID 0x57B DLC=3 5E 95 78 D1 8F` | CAN 2.0B 收发抓包比对 | R03-008-V741 |
-| V4 | `ID 0x553 DLC=8 79 48 DA F3 EA` | CAN 2.0B 收发抓包比对 | R03-008-V203 |
-| V5 | `ID 0x7DC DLC=2 1A 7F 7D 6E 81` | CAN 2.0B 收发抓包比对 | R03-008-V582 |
-| V6 | `ID 0x63A DLC=4 02 04 7F DA 65` | CAN 2.0B 收发抓包比对 | R03-008-V474 |
-| V7 | `ID 0x542 DLC=6 25 13 2E 75 8D` | CAN 2.0B 收发抓包比对 | R03-008-V697 |
-| V8 | `ID 0x6DD DLC=6 23 46 F0 AE FF` | CAN 2.0B 收发抓包比对 | R03-008-V193 |
+| V1 | `ID 0x727 DLC=7 B0 65 2E FB 90` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3F5 DLC=7 3A 61 D9 9B AF` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x57B DLC=3 5E 95 78 D1 8F` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x553 DLC=8 79 48 DA F3 EA` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x7DC DLC=2 1A 7F 7D 6E 81` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x63A DLC=4 02 04 7F DA 65` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x542 DLC=6 25 13 2E 75 8D` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x6DD DLC=6 23 46 F0 AE FF` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x64; SPEED=100000; BITRATE=375k; SAMPLE=76; TIMEOUT_MS=15
-echo 'R03-008 can esp32-others 151190'
+echo ' can esp32-others 151190'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-008 can esp32-others 151190'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-esp32-others-pinout-009.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-pinout-008.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-pinout-009.md)
+- [上一轮同类速查表](./r02-esp32-others-pinout-008.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（E](./r03-esp32-others-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：CAN 错误帧与总线故障引脚排查（E](./r03-esp32-others-pinout-009.md)

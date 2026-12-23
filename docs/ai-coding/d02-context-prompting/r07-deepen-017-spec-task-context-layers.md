@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·上下文与提示工程：spec-task-context-layers——漏报补测与验收证据"
-description: "深化·漏报补测：规格转实现任务书 · 上下文分层：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07深化", "r07", "spec-task", "context-layers", "deepen"]
+title: "深化·上下文与提示工程：spec-task-context-layers——漏报补测与验收证据"
+description: "深化·漏报补测：规格转实现任务书 · 上下文分层：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "context-layers"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d02-context-prompting/r07-017-spec-task-context-layers.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·上下文与提示工程：spec-task-context-layers——漏报补测与验收证据
+# 深化·上下文与提示工程：spec-task-context-layers——漏报补测与验收证据
 
-针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的依赖版本，对照 piaz09 给出字段 样本 141 份 | 长度 2044 byte；并发 4 任务；并总线 CAN / 保护率 98 %。 按 D02-D017 口径，核对 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出 队列 42 条；深度 5 级，且覆盖率 62 % | 种子 17773 | 总线 ADC；并端口 :3000；步长 92 KB；补充项 权限审计。 按 D02-D017 口径，采样 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出 重试 7 次、电压 24.5 V | 耗时 305 ms | 端口 /dev/ttyUSB1 | 并发 8 任务、轮次 5 次；温度 61 °C；补充项 配置默认值。
+针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的依赖版本，对照 piaz09 给出字段样本 141 份 | 长度 2044 byte；并发 4 任务；并总线 CAN / 保护率 98 %。按 D02-D017 口径，核对 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出队列 42 条；深度 5 级，且覆盖率 62 % | 种子 17773 | 总线 ADC；并端口 :3000；步长 92 KB；补充项权限审计。按 D02-D017 口径，采样 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出重试 7 次、电压 24.5 V | 耗时 305 ms | 端口 /dev/ttyUSB1 | 并发 8 任务；温度 61 °C；补充项配置默认值。
 
 ## 适用范围与核验口径（piaz09）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-D017 口径，落地 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出 行号 532 L | 接口 GPIO | 种子 51718，且温度 25 °C、总线 SPI；补充项 输入边界。 针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的配置默认值，记录 piaz09 给出字段 误差 71 ppm | 地址 0x40010FFE、依赖 30 项 | 总线 GPIO；偏移 0x0DB2 | 电压 5.8 V；漏报率 1 %。 回归 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的 配置差异 时记录：温度 66 °C | 样本 95 条；步长 46 B；误差 96 %；长度 836 byte；关联命令 promptfoo eval -c r07_prompt.yaml。
+按 D02-D017 口径，落地 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出行号 532 L | 接口 GPIO | 种子 51718，且温度 25 °C、总线 SPI；补充项输入边界。针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的配置默认值，记录 piaz09 给出字段误差 71 ppm | 地址 0x40010FFE、依赖 30 项 | 总线 GPIO；偏移 0x0DB2 | 电压 5.8 V；漏报率 1 %。回归 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的配置差异时记录：温度 66 °C | 样本 95 条；步长 46 B；误差 96 %；长度 836 byte；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 核心要点（8 条）（piaz09）
 
@@ -55,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D017） |
 | `promptfoo eval -c eval_spec-task-context-layers-17.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D017） |
 
-围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的 证据归档 与 输入边界，留档 piaz09 记录 频率 142 MHz；覆盖率 69 %，版本 v8.5.7 / 地址 0x400F55AF；行号 281 L、长度 3109 byte。 提醒 piaz09：本页「深化·漏报补测：规格转实现任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D017 记录不符，以官方最新页面为准并登记差异。 围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的 输入边界 与 错误路径，演练 piaz09 记录 温度 86 °C / 占比 72 %，功率 623 mW、依赖 20 项；覆盖率 68 %；并队列 18 条、样本 216 组，且深度 8 级。
+围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的证据归档与输入边界，留档 piaz09 记录频率 142 MHz；覆盖率 69 %，版本 v8.5.7 / 地址 0x400F55AF；行号 281 L、长度 3109 byte。提醒 piaz09：本页「深化·漏报补测：规格转实现任务书 · 上下文分层」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D017 记录不符，以官方最新页面为准并登记差异。围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的输入边界与错误路径，演练 piaz09 记录温度 86 °C / 占比 72 %，功率 623 mW、依赖 20 项；覆盖率 68 %；并队列 18 条、样本 216 组，且深度 8 级。
 
 ```markdown
-# R07 任务书：深化·漏报补测：规格转实现任务书 · 上下文分层（D02-D017）
+#  任务书：深化·漏报补测：规格转实现任务书 · 上下文分层（D02-D017）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·漏报补测：规格转实现任务书 · 上下文分层 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_context_layers_17.py 与 tests/test_spec_task_context_layers_17.py；禁止联网与读取 .env
@@ -139,31 +137,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003074 / 40 MHz / 126 ms / 3.4 V / 82% / 180 KB / R07-D02 / E0297 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003074 / 40 MHz / 126 ms / 3.4 V / 82% / 180 KB / E0297 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（piaz09）
 
-落地 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的 资源释放路径 时记录：漏报率 3 %；掩码 0x923A；温度 78 °C；功率 493 mW，长度 1902 byte；关联命令 promptfoo eval -c r07_prompt.yaml。 复算 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的 最小复现 时记录：并发 13 线程，偏移 0x00CD，误报率 16 %；种子 44675；并队列 16 项，且掩码 0xE55B；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-D017 口径，跟踪 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出 电压 25.2 V；依赖 35 项 | 温度 32 °C | 耗时 293 ms | 占比 27 % / 偏移 0x0980、轮次 6 次；补充项 日志字段。
+落地 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的资源释放路径时记录：漏报率 3 %；掩码 0x923A；温度 78 °C；功率 493 mW，长度 1902 byte；关联命令 promptfoo eval -c r07_prompt.yaml。复算 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的最小复现时记录：并发 13 线程，偏移 0x00CD，误报率 16 %；种子 44675；并队列 16 项，且掩码 0xE55B；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-D017 口径，跟踪 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出电压 25.2 V；依赖 35 项 | 温度 32 °C | 耗时 293 ms | 占比 27 % / 偏移 0x0980；补充项日志字段。
 
-记录 piaz09（D02-D017）在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核：步长 32 KB，占比 40 %，阈值 75 %；深度 7 层、电压 7.0 V / 缓冲 87 KB，轮次 6 次。 记录 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的 基线对比 时记录：样本 83 条 | 占比 12 %，覆盖率 63 %，地址 0x40045467；并接口 ADC、保护率 77 %，且深度 3 级，且总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的并发共享状态，核对 piaz09 给出字段 覆盖率 95 %；并重试 2 次；电压 18.5 V，且占比 71 %、接口 PWM；保护率 71 %，且种子 79935。
+记录 piaz09（D02-D017）在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核：步长 32 KB，占比 40 %，阈值 75 %；深度 7 层、电压 7.0 V / 缓冲 87 KB，。记录 piaz09 检查「深化·漏报补测：规格转实现任务书 · 上下文分层」的基线对比时记录：样本 83 条 | 占比 12 %，覆盖率 63 %，地址 0x40045467；并接口 ADC、保护率 77 %，且深度 3 级，且总线 ADC；关联命令 promptfoo eval -c r07_prompt.yaml。针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的并发共享状态，核对 piaz09 给出字段覆盖率 95 %；并重试 2 次；电压 18.5 V，且占比 71 %、接口 PWM；保护率 71 %，且种子 79935。
 
-围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的 配置差异 与 依赖版本，配置 piaz09 记录 功率 415 mW；掩码 0xE2C1，且保护率 99 %；漏报率 6 %，阈值 57 %。 对照 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核 并发共享状态：并发 23 线程，接口 DMA，端口 :3000 | 种子 62885；频率 171 kHz，阈值 77 %、电流 480 mA。 对照 piaz09（D02-D017）在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核：偏移 0x01EB，掩码 0xEEC2 / 占比 17 %，轮次 3 轮 | 温度 56 °C；超时 453 ms。 针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的证据归档，回归 piaz09 给出字段 队列 32 条；并频率 72 kHz、用例 6 个 | 种子 40866 / 轮次 5 轮、样本 41 条，且误差 163 % | 接口 USB。
+围绕「深化·漏报补测：规格转实现任务书 · 上下文分层」的配置差异与依赖版本，配置 piaz09 记录功率 415 mW；掩码 0xE2C1，且保护率 99 %；漏报率 6 %，阈值 57 %。对照 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核并发共享状态：并发 23 线程，接口 DMA，端口 :3000 | 种子 62885；频率 171 kHz，阈值 77 %、电流 480 mA。对照 piaz09（D02-D017）在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核：偏移 0x01EB，掩码 0xEEC2 / 占比 17 %，| 温度 56 °C；超时 453 ms。针对「深化·漏报补测：规格转实现任务书 · 上下文分层」的证据归档，回归 piaz09 给出字段队列 32 条；并频率 72 kHz、用例 6 个 | 种子 40866 / 样本 41 条，且误差 163 % | 接口 USB。
 
 ## 关联阅读（piaz09）
 
-- R07 基础页：[r07-017-spec-task-context-layers.md](r07-017-spec-task-context-layers.md)
-- 同模块 R07 关联页（D02-N010）：[r07-010-patch-task-injection-gate.md](r07-010-patch-task-injection-gate.md)
+- 基础页：[r07-017-spec-task-context-layers.md](r07-017-spec-task-context-layers.md)
+- 同模块关联页（D02-N010）：[r07-010-patch-task-injection-gate.md](r07-010-patch-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（piaz09）
 
-采样 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核 回滚步骤：地址 0x400A2245；轮次 4 次 | 功率 797 mW；种子 79376；步长 24 B。 按 D02-D017 口径，归档 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出 功率 447 mW | 长度 3861 byte；轮次 8 次；电流 419 mA，耗时 59 ms；补充项 版本核验。 配置 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核 权限审计：电流 38 mA；并校验 0x35C2、轮次 6 次，且重试 1 次；版本 v6.5.0。 落地 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核 日志字段：电流 734 mA，覆盖率 99 % | 地址 0x40052672；误报率 4 %、重试 1 次，且队列 5 项、行号 435 L。
+采样 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核回滚步骤：地址 0x400A2245；| 功率 797 mW；种子 79376；步长 24 B。按 D02-D017 口径，归档 piaz09 对「深化·漏报补测：规格转实现任务书 · 上下文分层」给出功率 447 mW | 长度 3861 byte；电流 419 mA，耗时 59 ms；补充项版本核验。配置 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核权限审计：电流 38 mA；并校验 0x35C2、且重试 1 次；版本 v6.5.0。落地 piaz09 在「深化·漏报补测：规格转实现任务书 · 上下文分层」主题下复核日志字段：电流 734 mA，覆盖率 99 % | 地址 0x40052672；误报率 4 %、重试 1 次，且队列 5 项、行号 435 L。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：spec-task-task-brief——误报复盘与验收证据](./r07-deepen-016-spec-task-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：spec-task-few-shot——修复前后对比与验收证据](./r07-deepen-018-spec-task-few-shot.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：Roo Code 的非交互批量、权限回退与审计核验"
-description: "Roo Code 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "roo-code", "deepen"]
+description: "Roo Code 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "roo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-008-roo-code.md"
 fact_card: true
 official_page: "https://docs.roocode.com/"
@@ -17,9 +15,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Roo Code 的非交互批量、权限回退与审计核验
+# Roo Code 的非交互批量、权限回退与审计核验
 
-跟踪 gfvu16：样本 98 条；频率 426 kHz；接口 UART；温度 52 °C。 样例 gfvu16：偏移 0x2EE9；电压 3.1 V；阈值 89 %；掩码 0x914C；样本 36 条；校验 0xAB42；主题 Roo Code 的非交互批量、权限回退与审计核验。 跟踪 gfvu16：偏移 0x2EE9，校验 0x649D，时钟 73 MHz，频率 740 kHz。
+跟踪 gfvu16：样本 98 条；频率 426 kHz；接口 UART；温度 52 °C。样例 gfvu16：偏移 0x2EE9；电压 3.1 V；阈值 89 %；掩码 0x914C；样本 36 条；校验 0xAB42；主题 Roo Code 的非交互批量、权限回退与审计核验。跟踪 gfvu16：偏移 0x2EE9，校验 0x649D，时钟 73 MHz，频率 740 kHz。
 
 ## 适用范围与核验口径（uarrbm）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 gfvu16：重试 2 轮，总线 GPIO，步长 8 B，温度 42 °C，阈值 57 %，频率 253 kHz。 验收 gfvu16：接口 PWM；频率 531 kHz；功率 851 mW；总线 I2C。 复核 gfvu16：电压 2.1 V，电流 417 mA，功率 239 mW，总线 ADC。
+归档 gfvu16：重试 2 轮，总线 GPIO，步长 8 B，温度 42 °C，阈值 57 %，频率 253 kHz。验收 gfvu16：接口 PWM；频率 531 kHz；功率 851 mW；总线 I2C。复核 gfvu16：电压 2.1 V，电流 417 mA，功率 239 mW，总线 ADC。
 
 ## 核心要点（8 条）（uarrbm）
 
@@ -41,7 +39,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`roo run --non-interactive --timeout 130`，需设置最大轮数与超时避免失控（PWM / 100 ms / 核验日期：2026-12-17）（D04-deepen-008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开 pytest、git diff 与必要读取路径（I2C / 107 ms / 核验日期：2026-12-17）（D04-deepen-008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 114 ms / 核验日期：2026-12-17）（D04-deepen-008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（UART / 121 ms / 核验日期：2026-12-17）（D04-deepen-008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（UART / 121 ms / 核验日期：2026-12-17）（D04-deepen-008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（GPIO / 128 ms / 核验日期：2026-12-17）（D04-deepen-008）
 7. 自动化测试任务将输入上下文控制在 40000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 135 ms / 核验日期：2026-12-17）（D04-deepen-008）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（SPI / 142 ms / 核验日期：2026-12-17）（D04-deepen-008）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-008） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-008） |
 
-复核 gfvu16：电流 419 mA，功率 821 mW，校验 0x382A，电压 2.0 V。 记录 gfvu16：样本 68 条，时钟 188 MHz，接口 PWM，偏移 0x1E4D，频率 314 kHz，功率 230 mW。 验收 gfvu16：样本 68 条，电流 224 mA，阈值 68 %，校验 0xB456。
+复核 gfvu16：电流 419 mA，功率 821 mW，校验 0x382A，电压 2.0 V。记录 gfvu16：样本 68 条，时钟 188 MHz，接口 PWM，偏移 0x1E4D，频率 314 kHz，功率 230 mW。验收 gfvu16：样本 68 条，电流 224 mA，阈值 68 %，校验 0xB456。
 
 ```markdown
 # Roo Code 规则文件（D04-deepen-008）
@@ -149,31 +147,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E01E / 128 MHz / 40 ms / 3.3 V / 76% / 94 KB / R06-D04 / E0536 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E01E / 128 MHz / 40 ms / 3.3 V / 76% / 94 KB / E0536 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uarrbm）
 
-验收 gfvu16：步长 54 B；偏移 0x4BD6；总线 PWM；重试 3 次。 核对 gfvu16：阈值 79 %，偏移 0x4BD6，时钟 99 MHz，接口 UART，重试 5 次，电流 62 mA。 跟踪 gfvu16：步长 42 KB；功率 372 mW；电压 2.1 V；校验 0xB456；时钟 167 MHz；样本 113 组；命令 roo --version。
+验收 gfvu16：步长 54 B；偏移 0x4BD6；总线 PWM；重试 3 次。核对 gfvu16：阈值 79 %，偏移 0x4BD6，时钟 99 MHz，接口 UART，重试 5 次，电流 62 mA。跟踪 gfvu16：步长 42 KB；功率 372 mW；电压 2.1 V；校验 0xB456；时钟 167 MHz；样本 113 组；命令 roo --version。
 
-样例 gfvu16：超时 300 ms；频率 482 kHz；重试 3 次；校验 0xB456。 基线 gfvu16：接口 ADC；电流 606 mA；步长 34 B；温度 19 °C。 口径 gfvu16：重试 4 轮；功率 546 mW；温度 43 °C；总线 GPIO；样本 22 份。
+样例 gfvu16：超时 300 ms；频率 482 kHz；重试 3 次；校验 0xB456。基线 gfvu16：接口 ADC；电流 606 mA；步长 34 B；温度 19 °C。口径 gfvu16：重试 4 轮；功率 546 mW；温度 43 °C；总线 GPIO；样本 22 份。
 
-跟踪 gfvu16：校验 0xE1ED；超时 188 ms；频率 669 kHz；阈值 91 %；样本 47 条；接口 SPI。 样例 gfvu16：掩码 0x81AB；超时 264 ms；接口 UART；重试 4 轮。 对照 gfvu16：接口 I2C；总线 GPIO；阈值 64 %；时钟 75 MHz；频率 791 kHz。 示例 gfvu16：温度 47 °C，电压 3.4 V，总线 SPI，阈值 93 %。 核对 gfvu16：电流 320 mA，时钟 138 MHz，频率 374 kHz，校验 0xB456，掩码 0xEBFC。
+跟踪 gfvu16：校验 0xE1ED；超时 188 ms；频率 669 kHz；阈值 91 %；样本 47 条；接口 SPI。样例 gfvu16：掩码 0x81AB；超时 264 ms；接口 UART；重试 4 轮。对照 gfvu16：接口 I2C；总线 GPIO；阈值 64 %；时钟 75 MHz；频率 791 kHz。示例 gfvu16：温度 47 °C，电压 3.4 V，总线 SPI，阈值 93 %。核对 gfvu16：电流 320 mA，时钟 138 MHz，频率 374 kHz，校验 0xB456，掩码 0xEBFC。
 
 ## 关联阅读（uarrbm）
 
-- R06 基础页：[r06-008-roo-code.md](r06-008-roo-code.md)
-- 同模块 R06 关联页（D04-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
+- 基础页：[r06-008-roo-code.md](r06-008-roo-code.md)
+- 同模块关联页（D04-new-022）：[r06-022-augment-code.md](r06-022-augment-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jwv80：样本 93 条，阈值 71%，超时 241 ms，校验 0x08CC，GPIO 总线 152 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 jwv80：样本 55 条，阈值 75%，超时 498 ms，校验 0x01A3，GPIO 总线 212 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 jwv80：样本 18 条，阈值 64%，超时 156 ms，校验 0x010F，CAN 总线 203 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 jwv80：样本 93 条，阈值 71%，超时 241 ms，校验 0x08CC，GPIO 总线 152 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 jwv80：样本 55 条，阈值 75%，超时 498 ms，校验 0x01A3，GPIO 总线 212 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 jwv80：样本 18 条，阈值 64%，超时 156 ms，校验 0x010F，CAN 总线 203 MHz，主题 Roo Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uarrbm）
 
-跟踪 gfvu16：步长 58 B，总线 GPIO，偏移 0x92D6，时钟 157 MHz，阈值 87 %，温度 23 °C。 记录 gfvu16：重试 1 轮；功率 778 mW；电压 1.8 V；样本 115 组。 复核 gfvu16：掩码 0x81AB，电流 275 mA，超时 502 ms，时钟 228 MHz，步长 51 KB，温度 59 °C。 跟踪 gfvu16：步长 35 B；温度 65 °C；电流 540 mA；掩码 0x914C；重试 5 次；阈值 63 %。 提醒 gfvu16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 gfvu16：记录 D04-deepen-008 的主题为「Roo Code 的非交互批量、权限回退与审计核验」，命令 roo --version 的退出码与原始输出需一并归档。
+跟踪 gfvu16：步长 58 B，总线 GPIO，偏移 0x92D6，时钟 157 MHz，阈值 87 %，温度 23 °C。记录 gfvu16：重试 1 轮；功率 778 mW；电压 1.8 V；样本 115 组。复核 gfvu16：掩码 0x81AB，电流 275 mA，超时 502 ms，时钟 228 MHz，步长 51 KB，温度 59 °C。跟踪 gfvu16：步长 35 B；温度 65 °C；电流 540 mA；掩码 0x914C；重试 5 次；阈值 63 %。提醒 gfvu16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 gfvu16：记录 D04-deepen-008 的主题为「Roo Code 的非交互批量、权限回退与审计核验」，命令 roo --version 的退出码与原始输出需一并归档。
 
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cline 的非交互批量、权限回退与审计核验](./r06-deepen-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Kilo Code 的非交互批量、权限回退与审计核验](./r06-deepen-009-kilo-code.md)

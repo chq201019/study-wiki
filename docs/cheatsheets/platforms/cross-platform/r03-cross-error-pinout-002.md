@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚（ESP32-S3 ↔ RP2040 · R03-002）"
-description: "ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚（ESP32-S3 ↔ RP2040）"
+description: "ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚；适用 ESP32-S3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-error"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-error"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ RP2040 / ESP32-S3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台错误码对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚（ESP32-S3 ↔ RP2040 · R03-002）
+# 跨平台错误码对照｜ESP32-S3 ↔ RP2040 引脚映射速查表：CAN/CAN FD 收发器与 120Ω 终端引脚（ESP32-S3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：ESP32-S3 ↔ RP2040（代表：ESP32-S3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN/CAN FD 收发器与 120Ω 终端引脚｜启动、调试与下载避让**：RP2040：GPIO23（PWM5B）、RP2040：GPIO24（PWM5A） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。
 7. **CAN/CAN FD 收发器与 120Ω 终端引脚｜四类总线交叉比对**：同页还需比对 I2C：ESP32-S3：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；SPI：ESP32-S3：SPI2/SPI3（SPI1 通常用于内部 Flash，不推荐外设；UART：UART0 常作下载/日志）；以免同一引脚被多总线/多外设占用。
 8. **CAN/CAN FD 收发器与 120Ω 终端引脚｜典型模块引脚选择**：RP2040：PWM 调光 LED（GPIO16，slice0 或 4 通道）、RP2040：舵机 SG90（GPIO16，50 Hz PWM） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN/CAN FD 收发器与 120Ω 终端引脚｜中断/DMA 引脚限制**：ESP32-S3：twai_transmit() 与 ESP32-S3：TWAI_STATUS_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN/CAN FD 收发器与 120Ω 终端引脚｜中断/DMA 引脚限制**：ESP32-S3：twai_transmit 与 ESP32-S3：TWAI_STATUS_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN/CAN FD 收发器与 120Ω 终端引脚｜封装/板卡差异**：同系列不同封装或板卡（MSP430 mspdebug 错误 ↔ Linux gpiod errno 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN/CAN FD 收发器与 120Ω 终端引脚｜迁移与原理图复核**：本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN/CAN FD 收发器与 120Ω 终端引脚｜来源与核验边界**：核验日期 2026-12-16；根据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x TWAI · ESP32-S3 · R03-002
+// ESP-IDF v5.5.x TWAI · ESP32-S3 · 
 // 主题: CAN/CAN FD 收发器与 120Ω 终端引脚 | 适用: ESP32-S3 ↔ RP2040 | TX=GPIO4 RX=GPIO5
 #include "driver/twai.h"
 void r03_twai_init(void) {
@@ -84,7 +82,7 @@ void r03_twai_init(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · SPI + MCP2515 · RP2040 · R03-002
+// pico-sdk 2.1.x · SPI + MCP2515 · RP2040 · 
 // 主题: CAN/CAN FD 收发器与 120Ω 终端引脚 | 适用: ESP32-S3 ↔ RP2040 | 无内置 CAN，SPI0 外接 MCP2515 + 收发器
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
@@ -101,7 +99,7 @@ void r03_mcp2515_cfg(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-S3 ↔ RP2040 的「CAN/CAN FD 收发器与 120Ω 终端引脚」排查清单复核 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 与 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT，防止把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-S3 ↔ RP2040 的「CAN/CAN FD 收发器与 120Ω 终端引脚」排查清单复核 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 与 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT，防止把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -115,54 +113,54 @@ void r03_mcp2515_cfg(void) {
 
 - 本篇为跨平台对照，涉及 ESP32-S3 与 RP2040；迁移前先查验本表「CAN/CAN FD 收发器与 120Ω 终端引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ RP2040）：围绕「CAN/CAN FD 收发器与 120Ω 终端引脚」在 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 上搭建最小测试，记录 `xtensa-esp32s3-elf-gdb build/app.elf` 的输出，并查验 `RP2040：CNF2` 的读回值。
-- 任务 B：以 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 作交叉查验，对照 `RP2040：CNF3` 与 `RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 查验波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 作交叉查验，对照 `RP2040：CNF3` 与 `RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：TWAI_STATE_BUS_OFF（错误计数超限，需 twai_initiate_recovery）」边界场景，按本页定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
+#  复核命令单 | ESP32-S3 ↔ RP2040 | ESP32-S3 ↔ RP2040
 # 主题: CAN/CAN FD 收发器与 120Ω 终端引脚 | 总线: CAN | 焦点: RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT / RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 复用与电平核对 | R03-002-P168 |
-| 寄存器与标志 | RP2040：CNF3 / RP2040：RXB0CTRL | 示例地址 0x50；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-002-R566 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T027 |
-| 错误注入与恢复 | ESP32-S3：ESP_ERR_INVALID_STATE（TWAI 未 install/start） | 轮询超时 42 ms；清标志后重试并记录波形 | R03-002-E684 |
-| 复核命令与证据 | `ninja -C build` | ESP32-S3 ↔ RP2040；保留日志/抓包/寄存器读回 | R03-002-C052 |
+| 本页引脚组合 | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT / RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 复用与电平核对 | |
+| 寄存器与标志 | RP2040：CNF3 / RP2040：RXB0CTRL | 示例地址 0x50；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：ESP_ERR_INVALID_STATE（TWAI 未 install/start） | 轮询超时 42 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `ninja -C build` | ESP32-S3 ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT → RP2040：CNF3 → ESP32-S3：ESP_ERR_INVALID_STATE（TWAI 未 install/start） → `ninja -C build`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-002-cross-error-can-8180；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x721 DLC=5 1E BA 42 EA C3` | CAN 2.0B 收发抓包比对 | R03-002-V745 |
-| V2 | `ID 0x5F4 DLC=6 B0 F9 25 4C CE` | CAN 2.0B 收发抓包比对 | R03-002-V405 |
-| V3 | `ID 0x3EA DLC=2 9A B8 0E 47 48` | CAN 2.0B 收发抓包比对 | R03-002-V156 |
-| V4 | `ID 0x186 DLC=1 A0 18 EF C4 42` | CAN 2.0B 收发抓包比对 | R03-002-V483 |
-| V5 | `ID 0x35F DLC=4 62 DA AC 12 38` | CAN 2.0B 收发抓包比对 | R03-002-V607 |
-| V6 | `ID 0x737 DLC=2 AB BD E4 8A 08` | CAN 2.0B 收发抓包比对 | R03-002-V203 |
-| V7 | `ID 0x36B DLC=4 E5 75 AB 3B 3D` | CAN 2.0B 收发抓包比对 | R03-002-V199 |
-| V8 | `ID 0x272 DLC=2 D9 A2 B1 A5 CF` | CAN 2.0B 收发抓包比对 | R03-002-V775 |
+| V1 | `ID 0x721 DLC=5 1E BA 42 EA C3` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x5F4 DLC=6 B0 F9 25 4C CE` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x3EA DLC=2 9A B8 0E 47 48` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x186 DLC=1 A0 18 EF C4 42` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x35F DLC=4 62 DA AC 12 38` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x737 DLC=2 AB BD E4 8A 08` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x36B DLC=4 E5 75 AB 3B 3D` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x272 DLC=2 D9 A2 B1 A5 CF` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x50; SPEED=100000; BITRATE=125k; SAMPLE=77; TIMEOUT_MS=42
-echo 'R03-002 can cross-error 552493'
+echo ' can cross-error 552493'
 ```
 
 ## 来源与口径
@@ -181,5 +179,9 @@ echo 'R03-002 can cross-error 552493'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-cross-error-pinout-003.md)
-- [上一轮同类速查表 R02](./r02-cross-error-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r03-cross-error-pinout-003.md)
+- [上一轮同类速查表](./r02-cross-error-pinout-002.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32-S3 ↔ STM32L4/L4+ 引脚映射速查表：CAN TX/R](./r03-cross-error-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32-S3 ↔ RP2350 引脚映射速查表：CAN 隔离收发器与共模电](./r03-cross-error-pinout-003.md)

@@ -1,15 +1,13 @@
 ---
-title: "STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-G474RE · R01-004）"
-description: "STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-G474RE 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-G474RE）"
+description: "STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器；适用 Nucleo-G474RE 与 STM32CubeG4 v1.6.0 / HAL v1.6.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 / Nucleo-G474RE / STM32CubeG4 v1.6.0 / HAL v1.6.x"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-G474RE · R01-004）
+# STM32G4 移植/验证速查表：从 STM32F0 迁到 STM32G0：中断与定时器（Nucleo-G474RE）
 
-> **适用型号/版本**：STM32G4（代表型号：Nucleo-G474RE）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32G4（代表型号：Nucleo-G474RE）｜ **SDK/工具链**：STM32CubeG4 v1.6.0 / HAL v1.6.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **串口日志与可观测性** — STM32F0 侧：STM32F0：STM32CubeF0 v1.11.5 / HAL v1.11.x / Keil MDK 5.4x；STM32G0 侧：STM32G0：STM32CubeG0 v1.6.1 / HAL v1.6.x；从 STM32F0 迁到 STM32G0 时执行并验收：统一日志级别/时间戳/后端（UART/RTT/USB）；保留启动日志；HardFault/panic 输出回溯与复位原因。
 5. **ADC/PWM/定时器精度**：源（STM32F0）STM32F0：2.4–3.6V（VDDA 2.4–3.6V）；GPIO 多数 5V 容忍（FT）；目标（STM32G0）STM32G0：1.7–3.6V；GPIO 多数 5V 容忍（FT）；迁移动作/验收：核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准。
 6. **引脚/排针映射** — STM32F0 侧：源 STM32F0 代表引脚：PA0、PA1、PA2；STM32G0 侧：目标 STM32G0 代表引脚：PA0、PA1、PA2；从 STM32F0 迁到 STM32G0 时执行并验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 ST RM0444 STM32G0x0/x1/x3/x4 Reference Manual Rev 6 复核。
-7. **GPIO 与外设 API**：源（STM32F0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；目标（STM32G0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin()；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
+7. **GPIO 与外设 API**：源（STM32F0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；目标（STM32G0）STM32 HAL：HAL: HAL_GPIO_Init(&hgpio); HAL_GPIO_WritePin(GPIOx, pin, GPIO_PIN_SET); HAL_GPIO_TogglePin；迁移动作/验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 STM32 HAL 实现；保留统一超时/错误码。
 8. **UART/I2C/SPI 外设参数** — STM32F0 侧：STM32F0 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；STM32G0 侧：STM32G0 外设示例：RCC 时钟控制（RCC_CR / RCC_PLLCFGR / RCC_CFGR / RCC_AHBxENR / RCC_APBxENR（L4/H7 等有 RCC_CRRCR/PLLCKSELR））；GPIO（GPIOx_MODER / OTYPER / OSPEEDR / PUPDR / IDR / ODR / BSRR / AFR[0:1]；F1: AFIO_MAPR/EVCR/MAPR2）；从 STM32F0 迁到 STM32G0 时执行并验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
 9. **电气与逻辑电平**：源（STM32F0）STM32F0：2.4–3.6V（VDDA 2.4–3.6V）；GPIO 多数 5V 容忍（FT）；目标（STM32G0）STM32G0：1.7–3.6V；GPIO 多数 5V 容忍（FT）；迁移动作/验收：列出 3.3V/5V、5V 容忍（FT）、开漏/上下拉与最大驱动电流差异；需要时加电平转换/分压/驱动管并共地。
 10. **串口与总线引脚** — STM32F0 侧：STM32F0：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX）；STM32G0 侧：STM32G0：I2C PB7（I2C1_SDA，重映射；F1 需 AFIO_MAPR）/PB6（I2C1_SCL，重映射；F1 需 AFIO_MAPR），SPI PA7（SPI1_MOSI）/PA5（SPI1_SCK），UART PA9（USART1_TX）/PA10（USART1_RX）；从 STM32F0 迁到 STM32G0 时执行并验收：逐条总线先做回环/地址扫描验证；检查上拉 4.7kΩ、共地、3.3V 电平与引脚复用，确认无 strapping/Flash 占用冲突。
@@ -109,3 +107,7 @@ cmake -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/arm-none-eabi.cmake && cmak
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stm32-g4-porting-003](./r01-stm32-g4-porting-003.md)
+
+---
+
+**上一篇**：[STM32G4 移植/验证速查表：从 STM32F4 迁到 STM32G4：UART/I2C/S](./r01-stm32-g4-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32G4 工具链命令速查表：串口监控（STM32G431CBU6）](./r01-stm32-g4-toolchain-001.md)

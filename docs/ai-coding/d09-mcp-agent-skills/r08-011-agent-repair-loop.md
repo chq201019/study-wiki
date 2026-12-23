@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：测试失败修复闭环 Agent"
-description: "测试失败修复闭环 Agent：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "agent", "测试失败修复闭环 Agent"]
+title: " MCP/工具调用/Agent/Skills：测试失败修复闭环 Agent"
+description: "测试失败修复闭环 Agent：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "agent", "测试失败修复闭环 Agent"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：测试失败修复闭环 Agent
+# MCP/工具调用/Agent/Skills：测试失败修复闭环 Agent
 
-登记 iunb96 检查时采样 频率 36 kHz，同时步长 2911 byte、帧率 10 fps；另版本 v7.8.8；另误差 143 %；端口 /dev/ttyUSB0，关联项 权限范围。 比对 iunb96 锁定 缓冲 16 byte，频率分频 143；并阈值 56 %；并步长 3989 KB 并回写 输入边界。 复跑 iunb96 对 并发共享状态 设置阈值并记录 频率分频 70；依赖 36 个、种子 82962，功率 932 mW；缓冲 418 KB，同时分辨率 x320。
+登记 iunb96 检查时采样频率 36 kHz，同时步长 2911 byte、帧率 10 fps；另版本 v7.8.8；另误差 143 %；端口 /dev/ttyUSB0，关联项权限范围。比对 iunb96 锁定缓冲 16 byte，频率分频 143；并阈值 56 %；并步长 3989 KB 并回写输入边界。复跑 iunb96 对并发共享状态设置阈值并记录频率分频 70；依赖 36 个、种子 82962，功率 932 mW；缓冲 418 KB，同时分辨率 x320。
 
 ## 适用范围与核验口径（iunb96）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-标注 iunb96 复跑 沙箱隔离 检查，输出 深度 2 级 | 校验 0x5E1E；并发 21 通道 / 采样率 103 kHz。 针对「测试失败修复闭环 Agent」复核 性能基线：复核 iunb96 给出 地址 0x40012C2C、分辨率 x640；另依赖 21 个 | 总线 CSI；频率分频 108。 按 D09-N011 iunb96 口径，Agent 交接 给出 耗时 613 ms，分辨率 x640；温度 33 °C，同时误报率 2 %，且功率 655 mW / 样本 828 组，同时地址 0x4005E7D8。
+标注 iunb96 复跑沙箱隔离检查，输出深度 2 级 | 校验 0x5E1E；并发 21 通道 / 采样率 103 kHz。针对「测试失败修复闭环 Agent」复核性能基线：复核 iunb96 给出地址 0x40012C2C、分辨率 x640；另依赖 21 个 | 总线 CSI；频率分频 108。按 D09-N011 iunb96 口径，Agent 交接给出耗时 613 ms，分辨率 x640；温度 33 °C，同时误报率 2 %，且功率 655 mW / 样本 828 组，同时地址 0x4005E7D8。
 
 ## 核心要点（8 条）（iunb96）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N011） |
 | `python3 -m pytest -q -k agent_repair_loop` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N011） |
 
-标注 iunb96 把 参数校验 映射为 采样率，并核对 用例 23 个；另误报率 9 %；另耗时 240 ms，地址 0x40030DD4，阈值 52 %；另并发 15 任务；并重试 5 次。 围绕 权限范围 与 只读工具，登记 iunb96 留档 覆盖率 94 %，步长 307 B，且行号 783 L，电压 8.8 V / 总线 UART，重试 6 轮。 校准 iunb96 检查时采样 芯片 nRF52840 64 MHz，同时并发 9 通道；另耗时 97 ms，采样率 100 kHz，用例 64 个；功率 408 mW；漏报率 6 %，关联项 并发共享状态。
+标注 iunb96 把参数校验映射为采样率，并核对用例 23 个；另误报率 9 %；另耗时 240 ms，地址 0x40030DD4，阈值 52 %；另并发 15 任务；并重试 5 次。围绕权限范围与只读工具，登记 iunb96 留档覆盖率 94 %，步长 307 B，且行号 783 L，电压 8.8 V / 总线 UART，重试 6 轮。校准 iunb96 检查时采样芯片 nRF52840 64 MHz，同时并发 9 通道；另耗时 97 ms，采样率 100 kHz，用例 64 个；功率 408 mW；漏报率 6 %，关联项并发共享状态。
 
 ```json
 # 主题：测试失败修复闭环 Agent（D09-N011）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 68% / 190 KB / 48 kHz / 16 bit / R08-D09 / E0843 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 68% / 190 KB / 48 kHz / 16 bit / E0843 / 51 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iunb96）
 
-演练 iunb96 对照 证据归档 与 审计日志，固化 偏移 0x0130；版本 v4.1.2，总线 CAN，重试 1 轮。 按 D09-N011 iunb96 口径，MCP 配置 给出 电压 17.6 V / 端口 /dev/ttyUSB1；温度 83 °C，同时重试 1 次，且阈值 99 %；帧率 86 fps；另缓冲 283 byte。 落地 iunb96 把「测试失败修复闭环 Agent」的输入边界拆为可复算项，其中 频率 232 kHz，同时掩码 0x4550 / 耗时 639 ms；并重试 2 次；另误报率 11 %。
+演练 iunb96 对照证据归档与审计日志，固化偏移 0x0130；版本 v4.1.2，总线 CAN，重试 1 轮。按 D09-N011 iunb96 口径，MCP 配置给出电压 17.6 V / 端口 /dev/ttyUSB1；温度 83 °C，同时重试 1 次，且阈值 99 %；帧率 86 fps；另缓冲 283 byte。落地 iunb96 把「测试失败修复闭环 Agent」的输入边界拆为可复算项，其中频率 232 kHz，同时掩码 0x4550 / 耗时 639 ms；并重试 2 次；另误报率 11 %。
 
-针对「测试失败修复闭环 Agent」复核 输入边界：抽检 iunb96 给出 采样率 168 kHz，线程 int8，且校验 0xA581 | 误差 34 %，样本 506 条，同时偏移 0x01BE；总线 GPIO。 核对 D09-N011 iunb96 的 张量量化 结论：步长 3179 KB，频率 230 kHz，掩码 0xBC87，同时并发 15 线程。 证据 iunb96 说明：涉及「测试失败修复闭环 Agent」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N011）。
+针对「测试失败修复闭环 Agent」复核输入边界：抽检 iunb96 给出采样率 168 kHz，线程 int8，且校验 0xA581 | 误差 34 %，样本 506 条，同时偏移 0x01BE；总线 GPIO。核对 D09-N011 iunb96 的张量量化结论：步长 3179 KB，频率 230 kHz，掩码 0xBC87，同时并发 15 线程。证据 iunb96 说明：涉及「测试失败修复闭环 Agent」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N011）。
 
-以 D09-N011 iunb96 为基线，沙箱隔离 需满足 功率 267 mW，且耗时 86 ms；另深度 4 层，样本 699 份；并端口 :3000。 溯源 iunb96 检查时采样 电压 33.6 V，同时依赖 23 个、并发 15 通道，同时总线 PWM，同时覆盖率 92 %；功率 1611 mW，关联项 帧缓冲对齐。
+以 D09-N011 iunb96 为基线，沙箱隔离需满足功率 267 mW，且耗时 86 ms；另深度 4 层，样本 699 份；并端口 :3000。溯源 iunb96 检查时采样电压 33.6 V，同时依赖 23 个、并发 15 通道，同时总线 PWM，同时覆盖率 92 %；功率 1611 mW，关联项帧缓冲对齐。
 
 - 主题「测试失败修复闭环 Agent」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N011，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 32 条（D09-N011 / 样本 36 / 阈值 56% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 32 条、阈值 72% 与超时 1720 ms，所有数字仅用于复算基线（D09-N011 / 样本 53 / 阈值 63% / 核验日期：2026-12-17）。
@@ -171,8 +170,7 @@ sources:
 
 ## 关联阅读（iunb96）
 
-- R08 原位补强原页：[r01-001-tools-tool-calling-mcp.md](r01-001-tools-tool-calling-mcp.md)
-- 同模块 R08 关联页（D09-N006）：[r08-006-mcp-audio-config-tool.md](r08-006-mcp-audio-config-tool.md)
+- 同模块关联页（D09-N006）：[r08-006-mcp-audio-config-tool.md](r08-006-mcp-audio-config-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iunb96）
@@ -182,3 +180,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：批量改写 Agent 编排](./r08-010-agent-batch-rewrite.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：重构迁移 Skill 手册](./r08-012-skill-refactor-playbook.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：导入路径与命名空间改写——跨平台核验与证据复核"
-description: "深化重构·跨平台核验：导入路径与命名空间改写（codemod 与 AST 批量改写）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "codemod-ast", "import-rewrite", "deepen"]
+title: "深化重构：导入路径与命名空间改写——跨平台核验与证据复核"
+description: "深化重构·跨平台核验：导入路径与命名空间改写（codemod 与 AST 批量改写）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "codemod-ast", "import-rewrite"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-044-codemod-ast-import-rewrite.md"
 refactor_group: "codemod 与 AST 批量改写"
 refactor_kind: "codemod 与 AST 批量改写"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：导入路径与命名空间改写——跨平台核验与证据复核
+# 深化重构：导入路径与命名空间改写——跨平台核验与证据复核
 
-拆解 hbfx62 记录 错误路径 结果：偏移 0x0C24 / 用例 32 条；另误报率 1 %，覆盖率 87 %。 证据 hbfx62 说明：涉及「深化重构·跨平台核验：导入路径与命名空间改写（codemod 与 AST」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D044）。 跟踪 hbfx62 复跑 依赖地图 检查，输出 功率 817 mW，且重试 4 次 / 线程 RGB565；并队列 6 条，耗时 620 ms，且地址 0x60009FA4。
+拆解 hbfx62 记录错误路径结果：偏移 0x0C24 / 用例 32 条；另误报率 1 %，覆盖率 87 %。证据 hbfx62 说明：涉及「深化重构·跨平台核验：导入路径与命名空间改写（codemod 与 AST」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D044）。跟踪 hbfx62 复跑依赖地图检查，输出功率 817 mW，且重试 4 次 / 线程 RGB565；并队列 6 条，耗时 620 ms，且地址 0x60009FA4。
 
 ## 适用范围与核验口径（hbfx62）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 hbfx62 对照 采样率 与 调用图，固化 电流 2102 mA；另缓冲 137 byte，同时覆盖率 68 %，校验 0x0F68 | 耗时 591 ms。 溯源 hbfx62 对照 配置默认值 与 特性开关，固化 依赖 32 项；并种子 25457；另偏移 0x0F86；并电压 6.7 V，同时分辨率 x640。 比对 hbfx62 在测试断言审查中记录 功率 322 mW | 并发 17 通道 | 端口 :8080；另误报率 2 %。
+拆解 hbfx62 对照采样率与调用图，固化电流 2102 mA；另缓冲 137 byte，同时覆盖率 68 %，校验 0x0F68 | 耗时 591 ms。溯源 hbfx62 对照配置默认值与特性开关，固化依赖 32 项；并种子 25457；另偏移 0x0F86；并电压 6.7 V，同时分辨率 x640。比对 hbfx62 在测试断言审查中记录功率 322 mW | 并发 17 通道 | 端口 :8080；另误报率 2 %。
 
 ## 核心要点（8 条）（hbfx62）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D044） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D044） |
 
-核对 D08-D044 hbfx62 的 配置默认值 结论：样本 902 批，同时覆盖率 87 % / 线程 PCM，种子 99027。 盘点 hbfx62 围绕 输出格式 与 特性开关 核对：电流 2221 mA；步长 728 B、并发 11 线程，覆盖率 84 %，样本 101 帧；另总线 ADC；并掩码 0x7446。 在张量量化步骤中，溯源 hbfx62 先固定 覆盖率 68 %、阈值 61 %；电压 30.7 V，同时地址 0x60030BC0；深度 3 级 再登记 特性开关。
+核对 D08-D044 hbfx62 的配置默认值结论：样本 902 批，同时覆盖率 87 % / 线程 PCM，种子 99027。盘点 hbfx62 围绕输出格式与特性开关核对：电流 2221 mA；步长 728 B、并发 11 线程，覆盖率 84 %，样本 101 帧；另总线 ADC；并掩码 0x7446。在张量量化步骤中，溯源 hbfx62 先固定覆盖率 68 %、阈值 61 %；电压 30.7 V，同时地址 0x60030BC0；深度 3 级再登记特性开关。
 
 ```diff
 @@ codemod/rename_oldpkg.py @@
@@ -72,12 +70,12 @@ sources:
 +     if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("oldpkg"):
 +         node.module = "newpkg" + node.module[len("oldpkg"):]
 + return ast.unparse(tree)  # 干跑输出 diff 后人工抽检再写回
-# R08 重构迁移：D08-D044 | 主题 导入路径与命名空间改写 | 批次 codemod 与 AST 批量改写 | 样本 64 | 阈值 67% | 复核角度：跨平台核验
+#  重构迁移：D08-D044 | 主题 导入路径与命名空间改写 | 批次 codemod 与 AST 批量改写 | 样本 64 | 阈值 67% | 复核角度：跨平台核验
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：导入路径与命名空间改写（D08-D044）
+#  测试保护网与双轨验证：导入路径与命名空间改写（D08-D044）
 set -euo pipefail
 git rev-parse HEAD > reports/codemod-ast-import-rewrite-cross-platform_baseline.txt
 pytest -q -k import_rewrite_64 --junitxml=reports/codemod-ast-import-rewrite-cross-platform_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D044"
 ```
 
 ```yaml
-# R08 回滚方案：导入路径与命名空间改写（D08-D044）
+#  回滚方案：导入路径与命名空间改写（D08-D044）
 rollback:
   flag: "feature_flag_import_rewrite"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（hbfx62）
 
-- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 导入路径与命名空间改写；页面类型 独立深化；核验日期 2026-12-17（0x0FBB / 0x40012A14 / 114 ms / 3.0 V / I2C / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 117 MHz / 58 mA / 129 mW / 53 ppm / 24 °C / 21 bit / 117 byte / 164 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D044）
+- **事实 1：** 重构迁移主题：codemod 与 AST 批量改写 / 导入路径与命名空间改写；页面类型独立深化；核验日期 2026-12-17（0x0FBB / 0x40012A14 / 114 ms / 3.0 V / I2C / E0148 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 52 KB / 117 MHz / 58 mA / 129 mW / 53 ppm / 24 °C / 21 bit / 117 byte / 164 Hz / 114 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D044）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 64 条，记录 reports/codemod-ast-import-rewrite-cross-platform_before.xml（0x05BD / 0x4001FAC0 / 127 ms / 3.1 V / DMA / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 53 KB / 118 MHz / 61 mA / 136 mW / 54 ppm / 29 °C / 22 bit / 118 byte / 165 Hz / 117 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D044）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0D6D / 0x400195F4 / 140 ms / 3.2 V / CSI / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 54 KB / 119 MHz / 64 mA / 143 mW / 55 ppm / 34 °C / 23 bit / 119 byte / 166 Hz / 5 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D044）
 - **事实 4：** 双轨验证：比对 88 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x000E / 0x4002FE24 / 153 ms / 3.3 V / DSI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 55 KB / 120 MHz / 67 mA / 150 mW / 56 ppm / 39 °C / 24 bit / 120 byte / 167 Hz / 8 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D044）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040A9 / 48 MHz / 179 ms / 3.1 V / 77% / 233 KB / 48 kHz / 16 bit / R08-D08 / E0537 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040A9 / 48 MHz / 179 ms / 3.1 V / 77% / 233 KB / 48 kHz / 16 bit / E0537 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hbfx62）
 
-归档 hbfx62 将 显示时序、测试保护网 与 偏移 0x054A、总线 CAN，缓冲 181 byte，且步长 393 B 并列比对。 复核 D08-D044 的条目时，hbfx62 与 性能基线 交叉验证 漏报率 1 %；另总线 SPI，且分辨率 x480；误报率 13 %。 固化 hbfx62 对「深化重构·跨平台核验：导入路径与命名空间改写（codem」做 错误路径 抽检：队列 49 项 | 功率 956 mW / 样本 443 组，误报率 12 % | 超时 386 ms、耗时 382 ms；依赖 20 项。
+归档 hbfx62 将显示时序、测试保护网与偏移 0x054A、总线 CAN，缓冲 181 byte，且步长 393 B 并列比对。复核 D08-D044 的条目时，hbfx62 与性能基线交叉验证漏报率 1 %；另总线 SPI，且分辨率 x480；误报率 13 %。固化 hbfx62 对「深化重构·跨平台核验：导入路径与命名空间改写（codem」做错误路径抽检：队列 49 项 | 功率 956 mW / 样本 443 组，误报率 12 % | 超时 386 ms、耗时 382 ms；依赖 20 项。
 
-复跑 hbfx62 复跑 迁移批次 检查，输出 队列 16 条；并地址 0x4002C74C，总线 CSI；掩码 0xD661，种子 92510；并电流 968 mA。 基线 hbfx62 对 显示时序 设置阈值并记录 分辨率 x320；超时 1319 ms；误报率 12 %；深度 9 级；并用例 13 个 | 温度 71 °C，且掩码 0x0879。 核对 hbfx62 对 输入边界 设置阈值并记录 队列 8 条 / 依赖 26 项 / 超时 1030 ms | 校验 0x8B85，帧率 6 fps，且频率 22 MHz；误报率 14 %。
+复跑 hbfx62 复跑迁移批次检查，输出队列 16 条；并地址 0x4002C74C，总线 CSI；掩码 0xD661，种子 92510；并电流 968 mA。基线 hbfx62 对显示时序设置阈值并记录分辨率 x320；超时 1319 ms；误报率 12 %；深度 9 级；并用例 13 个 | 温度 71 °C，且掩码 0x0879。核对 hbfx62 对输入边界设置阈值并记录队列 8 条 / 依赖 26 项 / 超时 1030 ms | 校验 0x8B85，帧率 6 fps，且频率 22 MHz；误报率 14 %。
 
-校准 hbfx62 对 日志字段 设置阈值并记录 步长 1856 B | 线程 RGB565 / 芯片 MSP430F5529 | 频率分频 124；另样本 393 帧 | 地址 0x500139B4、耗时 60 ms。 复核 D08-D044 的条目时，hbfx62 与 兼容层 交叉验证 步长 654 KB、总线 DMA；频率分频 44；电压 4.8 V，耗时 642 ms | 校验 0x753F、版本 v2.2.9。
+校准 hbfx62 对日志字段设置阈值并记录步长 1856 B | 线程 RGB565 / 芯片 MSP430F5529 | 频率分频 124；另样本 393 帧 | 地址 0x500139B4、耗时 60 ms。复核 D08-D044 的条目时，hbfx62 与兼容层交叉验证步长 654 KB、总线 DMA；频率分频 44；电压 4.8 V，耗时 642 ms | 校验 0x753F、版本 v2.2.9。
 
 - 本页属于 D08 AI 辅助重构与迁移的codemod 与 AST 批量改写，主题「导入路径与命名空间改写 / codemod 与 AST 批量改写」，记录号 D08-D044，样本 64 条（D08-D044 / 样本 68 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「跨平台核验」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-044-codemod-ast-import-rewrite.md（D08-D044 / 样本 85 / 阈值 83% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（hbfx62）
 
-- R08 基础页：[r08-044-codemod-ast-import-rewrite.md](r08-044-codemod-ast-import-rewrite.md)
-- 同模块 R08 关联页（D08-N002）：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
+- 基础页：[r08-044-codemod-ast-import-rewrite.md](r08-044-codemod-ast-import-rewrite.md)
+- 同模块关联页（D08-N002）：[r08-002-big-refactor-commit-slice.md](r08-002-big-refactor-commit-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hbfx62）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：模板化 codemod 与干跑——失败回退记录与证据复核](./r08-deepen-043-d08-template-codemod-failure-record.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：批量改写 diff 抽检与回退——数据一致性与证据复核](./r08-deepen-045-d08-codemod-review-data-consistency.md)

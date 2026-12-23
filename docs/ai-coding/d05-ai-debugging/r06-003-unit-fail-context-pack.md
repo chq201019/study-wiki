@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：单元测试失败定位 的调试上下文打包与修复验证"
-description: "单元测试失败定位 · 调试上下文打包与修复验证：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "unit-fail", "context-pack"]
+title: "AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证"
+description: "单元测试失败定位 · 调试上下文打包与修复验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "context-pack"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：单元测试失败定位 的调试上下文打包与修复验证
+# AI 辅助调试：单元测试失败定位的调试上下文打包与修复验证
 
-样例 jnku74：时钟 201 MHz、偏移 0x1157、接口 GPIO、超时 81 ms。 配置 jnku74：阈值 94 %、掩码 0xEC3F、电流 299 mA、样本 20 条、偏移 0xCFD7、电压 2.0 V；主题 单元测试失败定位 · 调试上下文打包与修复验证。 跟踪 jnku74：掩码 0x7D50；样本 35 组；时钟 136 MHz；重试 8 轮；总线 ADC；超时 533 ms。
+样例 jnku74：时钟 201 MHz、偏移 0x1157、接口 GPIO、超时 81 ms。配置 jnku74：阈值 94 %、掩码 0xEC3F、电流 299 mA、样本 20 条、偏移 0xCFD7、电压 2.0 V；主题单元测试失败定位 · 调试上下文打包与修复验证。跟踪 jnku74：掩码 0x7D50；样本 35 组；时钟 136 MHz；重试 8 轮；总线 ADC；超时 533 ms。
 
 ## 适用范围与核验口径（becjxm）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 jnku74：接口 ADC、偏移 0x1157、样本 64 份、总线 SPI、温度 60 °C、重试 3 次。 样例 jnku74：电流 889 mA，电压 3.5 V，样本 68 组，阈值 61 %，接口 UART，频率 358 kHz。 样例 jnku74：接口 SPI、掩码 0xEC3F、步长 30 B、温度 22 °C、校验 0x3D2C、时钟 69 MHz。
+对照 jnku74：接口 ADC、偏移 0x1157、样本 64 份、总线 SPI、温度 60 °C、重试 3 次。样例 jnku74：电流 889 mA，电压 3.5 V，样本 68 组，阈值 61 %，接口 UART，频率 358 kHz。样例 jnku74：接口 SPI、掩码 0xEC3F、步长 30 B、温度 22 °C、校验 0x3D2C、时钟 69 MHz。
 
 ## 核心要点（8 条）（becjxm）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-003） |
 | `pytest -q -k unit_fail_context_pack --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-003） |
 
-基线 jnku74：电流 264 mA；功率 101 mW；电压 3.3 V；总线 SPI；掩码 0x223E。 对照 jnku74：超时 240 ms，频率 113 kHz，掩码 0xD623，电压 2.6 V，阈值 74 %。 示例 jnku74：步长 30 B；电压 1.8 V；阈值 64 %；重试 7 轮；掩码 0x223E；校验 0xE709。
+基线 jnku74：电流 264 mA；功率 101 mW；电压 3.3 V；总线 SPI；掩码 0x223E。对照 jnku74：超时 240 ms，频率 113 kHz，掩码 0xD623，电压 2.6 V，阈值 74 %。示例 jnku74：步长 30 B；电压 1.8 V；阈值 64 %；重试 7 轮；掩码 0x223E；校验 0xE709。
 
 ```python
 # 主题：单元测试失败定位 · 调试上下文打包与修复验证（D05-new-003）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006015 / 64 MHz / 31 ms / 3.3 V / 79% / 85 KB / R06-D05 / E0504 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006015 / 64 MHz / 31 ms / 3.3 V / 79% / 85 KB / E0504 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（becjxm）
 
-样例 jnku74：电压 2.9 V、功率 156 mW、频率 41 kHz、重试 7 次、超时 41 ms、时钟 220 MHz。 配置 jnku74：功率 530 mW；样本 59 条；步长 19 KB；重试 8 次。 核对 jnku74：电流 675 mA；功率 87 mW；超时 142 ms；步长 18 B；命令 pytest -q -x --tb=short。
+样例 jnku74：电压 2.9 V、功率 156 mW、频率 41 kHz、重试 7 次、超时 41 ms、时钟 220 MHz。配置 jnku74：功率 530 mW；样本 59 条；步长 19 KB；重试 8 次。核对 jnku74：电流 675 mA；功率 87 mW；超时 142 ms；步长 18 B；命令 pytest -q -x --tb=short。
 
-跟踪 jnku74：总线 PWM；功率 858 mW；时钟 92 MHz；掩码 0x6909；阈值 64 %。 归档 jnku74：校验 0x2420；掩码 0xEC3F；步长 5 KB；频率 19 kHz；功率 587 mW；重试 8 轮。 复核 jnku74：温度 34 °C，步长 27 KB，电压 1.9 V，接口 GPIO。
+跟踪 jnku74：总线 PWM；功率 858 mW；时钟 92 MHz；掩码 0x6909；阈值 64 %。归档 jnku74：校验 0x2420；掩码 0xEC3F；步长 5 KB；频率 19 kHz；功率 587 mW；重试 8 轮。复核 jnku74：温度 34 °C，步长 27 KB，电压 1.9 V，接口 GPIO。
 
-基线 jnku74：重试 6 次；样本 45 条；校验 0x4EE4；接口 DMA；功率 271 mW；电流 833 mA。 样例 jnku74：频率 32 kHz，校验 0xB8E9，超时 104 ms，总线 DMA。 记录 jnku74：温度 80 °C、阈值 63 %、超时 309 ms、步长 28 B、接口 CAN。 复核 jnku74：阈值 70 %；功率 498 mW；样本 35 条；频率 396 kHz；偏移 0xCFD7。 验收 jnku74：电流 883 mA，温度 51 °C，阈值 55 %，样本 55 份，偏移 0xCFD7。
+基线 jnku74：重试 6 次；样本 45 条；校验 0x4EE4；接口 DMA；功率 271 mW；电流 833 mA。样例 jnku74：频率 32 kHz，校验 0xB8E9，超时 104 ms，总线 DMA。记录 jnku74：温度 80 °C、阈值 63 %、超时 309 ms、步长 28 B、接口 CAN。复核 jnku74：阈值 70 %；功率 498 mW；样本 35 条；频率 396 kHz；偏移 0xCFD7。验收 jnku74：电流 883 mA，温度 51 °C，阈值 55 %，样本 55 份，偏移 0xCFD7。
 
 ## 关联阅读（becjxm）
 
-- R06 配套深化页：[r06-deepen-003-unit-fail-context-pack.md](r06-deepen-003-unit-fail-context-pack.md)
-- 同模块 R06 关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
+- 配套深化页：[r06-deepen-003-unit-fail-context-pack.md](r06-deepen-003-unit-fail-context-pack.md)
+- 同模块关联页（D05-new-005）：[r06-005-contract-fail-hypothesis-bisect.md](r06-005-contract-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（becjxm）
 
-配置 jnku74：温度 85 °C；步长 22 B；重试 2 次；时钟 231 MHz。 口径 jnku74：接口 SPI、偏移 0x1157、电流 891 mA、校验 0xB6CE、时钟 122 MHz。 记录 jnku74：温度 32 °C；偏移 0x1157；重试 8 轮；电压 2.0 V。 验收 jnku74：样本 69 条，偏移 0x1157，阈值 56 %，温度 35 °C，电流 298 mA。 提醒 jnku74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。 核对 jnku74：记录 D05-new-003 的主题为「单元测试失败定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+配置 jnku74：温度 85 °C；步长 22 B；重试 2 次；时钟 231 MHz。口径 jnku74：接口 SPI、偏移 0x1157、电流 891 mA、校验 0xB6CE、时钟 122 MHz。记录 jnku74：温度 32 °C；偏移 0x1157；重试 8 轮；电压 2.0 V。验收 jnku74：样本 69 条，偏移 0x1157，阈值 56 %，温度 35 °C，电流 298 mA。提醒 jnku74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试失败定位 · 调试上下文打包与修复验证」记录不符以官方最新页面为准。核对 jnku74：记录 D05-new-003 的主题为「单元测试失败定位 · 调试上下文打包与修复验证」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：单元测试失败定位的假设迭代与二分定位](./r06-002-unit-fail-hypothesis-bisect.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：集成与契约失败的最小复现已观测证据](./r06-004-contract-fail-min-repro.md)

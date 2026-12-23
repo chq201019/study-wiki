@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）（ATmega328P-AU (Arduino Nano) · R01-002）"
-description: "ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）；适用 ATmega328P-AU (Arduino Nano) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）（ATmega328P-AU (Arduino Nano)）"
+description: "ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）；适用 ATmega328P-AU (Arduino Nano) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-AU (Arduino Nano) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "ATmega328P Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）（ATmega328P-AU (Arduino Nano) · R01-002）
+# ATmega328P 引脚映射速查表：串口/总线默认引脚（ATmega328P）（ATmega328P-AU (Arduino Nano)）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-AU (Arduino Nano)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-AU (Arduino Nano)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,7 +38,7 @@ sources:
 3. **D8 (PB0)** 支持 ICP1 / CLKO / PCINT0 / GPIO；边界条件：Timer1 输入捕获；可作为普通 IO；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **电气与驱动能力（ATmega328P）**：复用/功能为 GPIO 电平/驱动电流/上下拉/开漏/耐压；电气与使用约束：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **A3 (PC3)**（ADC3 / PCINT11）：模拟输入；可用作数字 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-6. **5V / 3V3 / VIN / GND** 支持 电源；边界条件：UNO 可 5V 或 USB 供电；3V3 由板载 LDO 约 50mA，外设大电流从 5V 取电并共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+6. **5V / 3V3 / VIN / GND** 支持电源；边界条件：UNO 可 5V 或 USB 供电；3V3 由板载 LDO 约 50mA，外设大电流从 5V 取电并共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **A6 (ADC6)**：复用/功能为 ADC6（仅模拟输入，TQFP-32 封装引出）；电气与使用约束：UNO 排针未引出 A6/A7（仅 TQFP 封装存在），只能作模拟输入。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **A1 (PC1)**（ADC1 / PCINT9）：模拟输入；外接高阻抗传感器需加运放缓冲；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **D12 (PB4)** 支持 MISO / PCINT4 / GPIO；边界条件：SPI MISO；ISP 共用；可作数字输入/输出；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* ATmega328P 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-atmega328p-pinout-014](./r01-atmega328p-pinout-014.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：低功耗/唤醒（ATmega328P）（ATmega328P](./r01-atmega328p-pinout-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 引脚映射速查表：D4 (PD4)（Pro Mini 3.3V/5V · R](./r01-atmega328p-pinout-003.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台 API 对照｜STM32G4 ↔ RP2040 移植/验证速查表：从 STM32G4 迁到 RP2040——SPI 引脚/CS/电平迁移（STM32G4 ↔ RP2040 · R03-008）"
-description: "STM32G4 ↔ RP2040 移植/验证速查表：SPI 引脚/CS/电平迁移；适用 STM32G4 ↔ RP2040 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台 API 对照｜STM32G4 ↔ RP2040 移植/验证速查表：从 STM32G4 迁到 RP2040——SPI 引脚/CS/电平迁移（STM32G4 ↔ RP2040）"
+description: "STM32G4 ↔ RP2040 移植/验证速查表：SPI 引脚/CS/电平迁移；适用 STM32G4 ↔ RP2040 与 STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/移植/验证"
   - "series/cross-api"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "移植/验证"
 series: "cross-api"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32G4 ↔ RP2040 / STM32G4 ↔ RP2040 / STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台 API 对照｜STM32G4 ↔ RP2040 移植/验证速查表：从 STM32G4 迁到 RP2040——SPI 引脚/CS/电平迁移（STM32G4 ↔ RP2040 · R03-008）
+# 跨平台 API 对照｜STM32G4 ↔ RP2040 移植/验证速查表：从 STM32G4 迁到 RP2040——SPI 引脚/CS/电平迁移（STM32G4 ↔ RP2040）
 
-> **适用型号/版本**：STM32G4 ↔ RP2040（代表：STM32G4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：STM32G4 ↔ RP2040（代表：STM32G4 ↔ RP2040）｜ **SDK/工具链**：STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32G4 平台迁到 RP2040 平台｜核心差异总览**：源 SPI 控制器：SPI1–SPI4（按型号）；目标：SPI0/SPI1（片外 QSPI Flash 占用专用 QSPI 接口）。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32G4 平台迁到 RP2040 平台｜引脚/电平/终端查验**：源侧 PA5 SCK / PA6 MISO / PA7 MOSI（SPI1）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例）（3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V））。建立引脚对照表，查验启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32G4 平台迁到 RP2040 平台｜控制器实例与寄存器改写**：源侧 SPI_CR1；目标侧 SPI_SSPCR0；pico-sdk 的 SPI 默认 8-bit MSB first。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设定。
-5. **从 STM32G4 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit()；目标侧 spi_init()；spi_init() 后务必手动 gpio_put(cs, 0/1) 控制片选。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32G4 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 HAL_SPI_Transmit；目标侧 spi_init；spi_init 后务必手动 gpio_put(cs, 0/1) 控制片选。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32G4 平台迁到 RP2040 平台｜时钟/波特率/位定时与采样点**：源侧 SPI_CR2 的参数按源时钟计算；目标侧按 SPI_SSPCR1 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32G4 平台迁到 RP2040 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_SPI_ERROR_OVR（接收溢出未及时读）；目标侧 SPI 发送前未拉低 CS（需 GPIO 手动管理）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32G4 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg；目标侧 picotool reboot -u；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,18 +54,18 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32G4：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | RP2040：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-008 |
-| 控制器实例/寄存器 | STM32G4：SPI_CR1 | RP2040：SPI_SSPCR0 | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-008 |
-| API/驱动调用 | STM32G4：HAL_SPI_Transmit() | RP2040：spi_init() | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-008 |
-| 中断/DMA/错误处理 | STM32G4：HAL_SPI_ERROR_OVR（接收溢出未及时读） | RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-008 |
-| 工具链/测试/验证 | STM32G4：openocd -f interface/stlink.cfg -f target/stm32g4x.cfg | RP2040：picotool reboot -u | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；R03-008 |
+| 引脚/电平/上拉终端 | STM32G4：PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | RP2040：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32G4：SPI_CR1 | RP2040：SPI_SSPCR0 | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| API/驱动调用 | STM32G4：HAL_SPI_Transmit | RP2040：spi_init | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32G4：HAL_SPI_ERROR_OVR（接收溢出未及时读） | RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32G4：openocd -f interface/stlink.cfg -f target/stm32g4x.cfg | RP2040：picotool reboot -u | 按「SPI 引脚/CS/电平迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ### STM32G4 侧片段
 
 ```c
-/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · R03-008
+/* STM32Cube STM32G4 HAL · STM32CubeG4 v1.6.x / HAL v1.6.x / LL v1.6.x · 
  * 主题: SPI 引脚/CS/电平迁移 | 适用: STM32G4 ↔ RP2040 | SPI 模式 0 */
 #include "stm32g4xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -90,7 +88,7 @@ void r03_spi_xfer(void) {
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R03-008
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: SPI 引脚/CS/电平迁移 | 适用: STM32G4 ↔ RP2040 | SCK=GPIO6 MOSI=GPIO7 MISO=GPIO4 CS=GPIO5
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
@@ -108,7 +106,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本页面向 STM32G4 ↔ RP2040（STM32G4 ↔ RP2040）的「SPI 引脚/CS/电平迁移」场景，先锁定焦点资源 STM32G4：SPI TFT（PA5/PA6/PA7） 与 RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1），再用对照表规划引脚/电平/寄存器/命令。 推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 STM32G4 ↔ RP2040（STM32G4 ↔ RP2040）的「SPI 引脚/CS/电平迁移」场景，先锁定焦点资源 STM32G4：SPI TFT（PA5/PA6/PA7） 与 RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1），再用对照表规划引脚/电平/寄存器/命令。推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -122,58 +120,58 @@ void r03_spi_xfer(void) {
 
 - 步骤 1（引脚与电气）：复核 STM32G4 与 RP2040 的 SPI 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 STM32G4：SPI TFT（PA5/PA6/PA7） 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 SPI_CR1 改写为目标侧 SPI_SSPCR0，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit() 改写为目标侧 spi_init()，按目标平台重写中断/DMA/过滤器与 SPI 发送前未拉低 CS（需 GPIO 手动管理） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_SPI_Transmit 改写为目标侧 spi_init，按目标平台重写中断/DMA/过滤器与 SPI 发送前未拉低 CS（需 GPIO 手动管理） 的错误恢复。
 - 步骤 4（工具链与实测）：按 picotool reboot -u 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（STM32G4 ↔ RP2040）：围绕「SPI 引脚/CS/电平迁移」在 STM32G4：SPI TFT（PA5/PA6/PA7） 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并复核 `RP2040：SPI_SSPCR0` 的读回值。
-- 任务 B：以 RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） 作交叉复核，对照 `RP2040：SPI_SSPCR1` 与 `RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1）` 复核波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） 作交叉复核，对照 `RP2040：SPI_SSPCR1` 与 `RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1）` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32G4 ↔ RP2040｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 STM32G4 ↔ RP2040｜SDK STM32CubeG4 v1.6.x｜文档 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | STM32G4 ↔ RP2040 | STM32G4 ↔ RP2040
+#  复核命令单 | STM32G4 ↔ RP2040 | STM32G4 ↔ RP2040
 # 主题: SPI 引脚/CS/电平迁移 | 总线: SPI | 焦点: STM32G4：SPI TFT（PA5/PA6/PA7）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO10–GPIO13（SPI1）；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） | STM32G4：SPI TFT（PA5/PA6/PA7） / RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） 复用与电平核对 | R03-008-P690 |
-| 寄存器与标志 | STM32G4：SPI_CR1 / STM32G4：SPI_SR | 示例地址 0x41；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | R03-008-R990 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T803 |
-| 错误注入与恢复 | RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 轮询超时 12 ms；清标志后重试并记录波形 | R03-008-E312 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | STM32G4 ↔ RP2040；保留日志/抓包/寄存器读回 | R03-008-C438 |
+| 本页引脚组合 | RP2040：GPIO10–GPIO13（SPI1）；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） | STM32G4：SPI TFT（PA5/PA6/PA7） / RP2040：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） 复用与电平核对 | |
+| 寄存器与标志 | STM32G4：SPI_CR1 / STM32G4：SPI_SR | 示例地址 0x41；按 ST RM0440 STM32G431/441/471/473/474/483/484 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 轮询超时 12 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | STM32G4 ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：RP2040：GPIO10–GPIO13（SPI1） → STM32G4：SPI_CR1 → RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） → `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-008-cross-api-spi-6966；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xC2 0x1B 0xBB 0x12` | SPI 命令/回读字节比对 | R03-008-V212 |
-| V2 | `0x9F 0x47 0x7B 0x8A 0x89` | SPI 命令/回读字节比对 | R03-008-V131 |
-| V3 | `0x9F 0x1D 0x02 0x25 0x88` | SPI 命令/回读字节比对 | R03-008-V440 |
-| V4 | `0x9F 0xBD 0xD7 0xBD 0xA9` | SPI 命令/回读字节比对 | R03-008-V292 |
-| V5 | `0x9F 0xCD 0x1A 0x07 0x02` | SPI 命令/回读字节比对 | R03-008-V021 |
-| V6 | `0x9F 0x5D 0x86 0x8C 0x1D` | SPI 命令/回读字节比对 | R03-008-V166 |
-| V7 | `0x9F 0xFF 0x37 0x59 0x3C` | SPI 命令/回读字节比对 | R03-008-V505 |
-| V8 | `0x9F 0x63 0xFB 0xD9 0x20` | SPI 命令/回读字节比对 | R03-008-V963 |
+| V1 | `0x9F 0xC2 0x1B 0xBB 0x12` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x47 0x7B 0x8A 0x89` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x1D 0x02 0x25 0x88` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0xBD 0xD7 0xBD 0xA9` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xCD 0x1A 0x07 0x02` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x5D 0x86 0x8C 0x1D` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xFF 0x37 0x59 0x3C` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x63 0xFB 0xD9 0x20` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x41; SPEED=100000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=12
-echo 'R03-008 spi cross-api 193832'
+echo ' spi cross-api 193832'
 ```
 
 ## 来源与口径
@@ -192,5 +190,9 @@ echo 'R03-008 spi cross-api 193832'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-009（同系列同表型）](./r03-cross-api-porting-009.md)
-- [上一轮同类速查表 R02](./r02-cross-api-porting-008.md)
+- [相关速查表：（同系列同表型）](./r03-cross-api-porting-009.md)
+- [上一轮同类速查表](./r02-cross-api-porting-008.md)
+
+---
+
+**上一篇**：[跨平台 API 对照｜STM32G4 ↔ STM32L4/L4+ 移植/验证速查表：从 STM3](./r03-cross-api-porting-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台 API 对照｜STM32G4 ↔ RP2350 移植/验证速查表：从 STM32G4 迁](./r03-cross-api-porting-009.md)

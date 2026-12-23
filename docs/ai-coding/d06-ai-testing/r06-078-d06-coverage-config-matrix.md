@@ -1,9 +1,8 @@
 ---
-title: "覆盖率与盲区治理：配置矩阵 的分支、条件、状态迁移与异常路径覆盖"
-description: "覆盖率与盲区治理：配置矩阵：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "coverage", "config"]
+title: "覆盖率与盲区治理：配置矩阵的分支、条件、状态迁移与异常路径覆盖"
+description: "覆盖率与盲区治理：配置矩阵：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage", "config"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / llvm-cov"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 覆盖率与盲区治理：配置矩阵 的分支、条件、状态迁移与异常路径覆盖
+# 覆盖率与盲区治理：配置矩阵的分支、条件、状态迁移与异常路径覆盖
 
-口径 kamo51：步长 29 B，温度 35 °C，偏移 0xFFD9，电压 2.7 V，阈值 89 %，电流 781 mA。 归档 kamo51：校验 0x6F43；重试 3 轮；总线 DMA；超时 337 ms；电流 184 mA；步长 5 B；主题 覆盖率与盲区治理：配置矩阵。 基线 kamo51：步长 43 KB；时钟 212 MHz；接口 ADC；校验 0xE00F。
+口径 kamo51：步长 29 B，温度 35 °C，偏移 0xFFD9，电压 2.7 V，阈值 89 %，电流 781 mA。归档 kamo51：校验 0x6F43；重试 3 轮；总线 DMA；超时 337 ms；电流 184 mA；步长 5 B；主题覆盖率与盲区治理：配置矩阵。基线 kamo51：步长 43 KB；时钟 212 MHz；接口 ADC；校验 0xE00F。
 
 ## 适用范围与核验口径（kgemum）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 kamo51：电压 3.5 V，功率 136 mW，总线 DMA，阈值 80 %，温度 22 °C。 归档 kamo51：偏移 0x0AD9；功率 297 mW；重试 3 轮；样本 94 份。 跟踪 kamo51：偏移 0x0AD9；样本 68 份；超时 220 ms；步长 11 KB；电压 3.3 V。
+配置 kamo51：电压 3.5 V，功率 136 mW，总线 DMA，阈值 80 %，温度 22 °C。归档 kamo51：偏移 0x0AD9；功率 297 mW；重试 3 轮；样本 94 份。跟踪 kamo51：偏移 0x0AD9；样本 68 份；超时 220 ms；步长 11 KB；电压 3.3 V。
 
 ## 核心要点（8 条）（kgemum）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k config_matrix` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-078） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-078） |
 
-记录 kamo51：功率 855 mW，电压 2.7 V，阈值 62 %，掩码 0x747A，频率 687 kHz。 基线 kamo51：时钟 149 MHz，电压 2.2 V，阈值 79 %，温度 30 °C，功率 61 mW，总线 SPI。 复核 kamo51：重试 2 次；样本 115 条；时钟 117 MHz；频率 273 kHz。
+记录 kamo51：功率 855 mW，电压 2.7 V，阈值 62 %，掩码 0x747A，频率 687 kHz。基线 kamo51：时钟 149 MHz，电压 2.2 V，阈值 79 %，温度 30 °C，功率 61 mW，总线 SPI。复核 kamo51：重试 2 次；样本 115 条；时钟 117 MHz；频率 273 kHz。
 
 ```python
 # 配置矩阵 分支覆盖（D06-new-078）
@@ -93,7 +92,7 @@ python3 scripts/diff_coverage.py --min 81 --report reports/coverage-config-matri
 
 ## 可核验事实清单（10 条）（kgemum）
 
-- **事实 1：** 记录 D06-new-078：配置矩阵 使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x095B / 72 ms / 2.6 V / GPIO / E0126 / 核验日期：2026-12-17）（D06-new-078）
+- **事实 1：** 记录 D06-new-078：配置矩阵使用 coverage.py / gcov / llvm-cov，主命令 `llvm-cov export -summary-only build/coverage.json`（0x095B / 72 ms / 2.6 V / GPIO / E0126 / 核验日期：2026-12-17）（D06-new-078）
 - **事实 2：** 测试断言：按分支/条件/状态迁移覆盖率找盲区，禁止用总行覆盖率替代变更行覆盖率；针对「配置矩阵」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x029E / 85 ms / 2.7 V / SPI / E0129 / 核验日期：2026-12-17）（D06-new-078）
 - **事实 3：** 失败模式：总覆盖率 82% 但本次新增分支一行未测（0x0913 / 98 ms / 2.8 V / UART / E0132 / 核验日期：2026-12-17）（D06-new-078）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0481 / 111 ms / 2.9 V / ADC / E0135 / 核验日期：2026-12-17）（D06-new-078）
@@ -141,31 +140,35 @@ python3 scripts/diff_coverage.py --min 81 --report reports/coverage-config-matri
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020E8 / 32 MHz / 242 ms / 3.3 V / 88% / 296 KB / R06-D06 / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020E8 / 32 MHz / 242 ms / 3.3 V / 88% / 296 KB / E0513 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（kgemum）
 
-记录 kamo51：重试 1 轮，电流 303 mA，接口 DMA，样本 85 条。 复核 kamo51：温度 94 °C；样本 71 份；时钟 106 MHz；掩码 0x747A；阈值 87 %；总线 I2C。 复核 kamo51：电压 3.0 V，校验 0x5BFD，偏移 0xFFD9，温度 25 °C，频率 192 kHz；命令 llvm-cov export -summary-only build/coverage.json。
+记录 kamo51：重试 1 轮，电流 303 mA，接口 DMA，样本 85 条。复核 kamo51：温度 94 °C；样本 71 份；时钟 106 MHz；掩码 0x747A；阈值 87 %；总线 I2C。复核 kamo51：电压 3.0 V，校验 0x5BFD，偏移 0xFFD9，温度 25 °C，频率 192 kHz；命令 llvm-cov export -summary-only build/coverage.json。
 
-基线 kamo51：频率 551 kHz；步长 42 B；温度 44 °C；重试 6 轮；偏移 0xD2E7。 核对 kamo51：总线 DMA，电流 692 mA，超时 203 ms，步长 36 B，掩码 0x1F19。 配置 kamo51：阈值 60 %，掩码 0xF796，偏移 0xFFD9，温度 20 °C。
+基线 kamo51：频率 551 kHz；步长 42 B；温度 44 °C；重试 6 轮；偏移 0xD2E7。核对 kamo51：总线 DMA，电流 692 mA，超时 203 ms，步长 36 B，掩码 0x1F19。配置 kamo51：阈值 60 %，掩码 0xF796，偏移 0xFFD9，温度 20 °C。
 
-基线 kamo51：功率 515 mW；样本 72 条；电流 793 mA；校验 0xE00F。 跟踪 kamo51：校验 0x6F43，阈值 77 %，时钟 207 MHz，频率 705 kHz，样本 51 份。 样例 kamo51：总线 SPI；校验 0x5BFD；阈值 83 %；温度 36 °C；频率 322 kHz。 样例 kamo51：接口 SPI，超时 356 ms，步长 21 KB，重试 8 轮，偏移 0xD2E7，温度 71 °C。 口径 kamo51：重试 5 轮、电压 2.0 V、温度 40 °C、步长 17 KB。
+基线 kamo51：功率 515 mW；样本 72 条；电流 793 mA；校验 0xE00F。跟踪 kamo51：校验 0x6F43，阈值 77 %，时钟 207 MHz，频率 705 kHz，样本 51 份。样例 kamo51：总线 SPI；校验 0x5BFD；阈值 83 %；温度 36 °C；频率 322 kHz。样例 kamo51：接口 SPI，超时 356 ms，步长 21 KB，重试 8 轮，偏移 0xD2E7，温度 71 °C。口径 kamo51：重试 5 轮、电压 2.0 V、温度 40 °C、步长 17 KB。
 
 ## 关联阅读（kgemum）
 
-- R06 配套深化页：[r06-deepen-078-d06-coverage-config-matrix.md](r06-deepen-078-d06-coverage-config-matrix.md)
-- 同模块 R06 关联页（D06-new-095）：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
+- 配套深化页：[r06-deepen-078-d06-coverage-config-matrix.md](r06-deepen-078-d06-coverage-config-matrix.md)
+- 同模块关联页（D06-new-095）：[r06-095-d06-data-stub-network.md](r06-095-d06-data-stub-network.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 csi38：样本 91 条，阈值 64%，超时 400 ms，校验 0x0A0E，PWM 总线 204 MHz，主题 覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。 记录 csi38：样本 31 条，阈值 72%，超时 216 ms，校验 0x0473，UART 总线 168 MHz，主题 覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。 记录 csi38：样本 21 条，阈值 60%，超时 207 ms，校验 0x0BBC，ADC 总线 135 MHz，主题 覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。 记录 csi38：样本 45 条，阈值 73%，超时 91 ms，校验 0x0A89，GPIO 总线 182 MHz，主题 覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。
+记录 csi38：样本 91 条，阈值 64%，超时 400 ms，校验 0x0A0E，PWM 总线 204 MHz，主题覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。记录 csi38：样本 31 条，阈值 72%，超时 216 ms，校验 0x0473，UART 总线 168 MHz，主题覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。记录 csi38：样本 21 条，阈值 60%，超时 207 ms，校验 0x0BBC，ADC 总线 135 MHz，主题覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。记录 csi38：样本 45 条，阈值 73%，超时 91 ms，校验 0x0A89，GPIO 总线 182 MHz，主题覆盖率与盲区治理：配置矩阵，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（kgemum）
 
-口径 kamo51：功率 468 mW，频率 380 kHz，偏移 0xFFD9，样本 97 条，温度 59 °C。 配置 kamo51：超时 362 ms，偏移 0x2CB4，频率 37 kHz，校验 0xE00F，温度 93 °C，阈值 69 %。 验收 kamo51：阈值 58 %；重试 2 次；总线 DMA；步长 20 KB。 归档 kamo51：电流 692 mA，校验 0x5BFD，重试 3 轮，接口 DMA，总线 GPIO。 提醒 kamo51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：配置矩阵」记录不符以官方最新页面为准。 核对 kamo51：记录 D06-new-078 的主题为「覆盖率与盲区治理：配置矩阵」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
+口径 kamo51：功率 468 mW，频率 380 kHz，偏移 0xFFD9，样本 97 条，温度 59 °C。配置 kamo51：超时 362 ms，偏移 0x2CB4，频率 37 kHz，校验 0xE00F，温度 93 °C，阈值 69 %。验收 kamo51：阈值 58 %；重试 2 次；总线 DMA；步长 20 KB。归档 kamo51：电流 692 mA，校验 0x5BFD，重试 3 轮，接口 DMA，总线 GPIO。提醒 kamo51：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率与盲区治理：配置矩阵」记录不符以官方最新页面为准。核对 kamo51：记录 D06-new-078 的主题为「覆盖率与盲区治理：配置矩阵」，命令 llvm-cov export -summary-only build/coverage.json 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[覆盖率与盲区治理：并发交错的分支、条件、状态迁移与异常路径覆盖](./r06-077-d06-coverage-concurrency-interleave.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[覆盖率与盲区治理：平台条件编译的分支、条件、状态迁移与异常路径覆盖](./r06-079-d06-coverage-platform-ifdef.md)

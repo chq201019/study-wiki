@@ -1,18 +1,16 @@
 ---
-title: "ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线（ATmega328P-PU（DIP-28） · R03-008）"
-description: "ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线（ATmega328P-PU（DIP-28））"
+description: "ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线；适用 ATmega328P-PU（DIP-28） 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/模块接线"
   - "series/atmega328p"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "模块接线"
 series: "atmega328p"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU（DIP-28） / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega328P Silicon Errata DS80000835"
 ---
 
-# ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线（ATmega328P-PU（DIP-28） · R03-008）
+# ATmega328P 模块接线速查表：CAN USB 适配器与上位机接线（ATmega328P-PU（DIP-28））
 
-> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-008
+> **适用型号/版本**：ATmega328P（代表：ATmega328P-PU（DIP-28））｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / PlatformIO ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,15 +38,15 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜CAN USB 适配器与上位机接线**：ATmega328P（适用 ATmega328P-PU（DIP-28））以 avr-gcc 14.2 + avr-libc 2.2.0 为工具链，本篇聚焦「CAN USB 适配器与上位机接线」（CAN）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **CAN 模块与平台匹配**：ATmega328P（ATmega328P-PU（DIP-28））接「CAN USB 适配器与上位机接线」模块前，先核实模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换 一致；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；信号线以 SPI 移位寄存器 74HC595（D13/D11/D12） 与 D11（PB3/OC2A/MOSI/PWM） 为候选。
-3. **CAN USB 适配器与上位机接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPI 移位寄存器 74HC595（D13/D11/D12） 与 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器 的电流/上拉/终端约束，防止大电流模块共用细地线。
+2. **CAN 模块与平台匹配**：ATmega328P（ATmega328P-PU（DIP-28））接「CAN USB 适配器与上位机接线」模块前，先核实模块供电/逻辑电平与 5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换一致；无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；信号线以 SPI 移位寄存器 74HC595（D13/D11/D12） 与 D11（PB3/OC2A/MOSI/PWM） 为候选。
+3. **CAN USB 适配器与上位机接线｜供电、共地与去耦**：模块 VCC/GND 与开发板共地，电源入口加 100nF/10uF 去耦；评审与测试时重点看 SPI 移位寄存器 74HC595（D13/D11/D12） 与 SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器的电流/上拉/终端约束，防止大电流模块共用细地线。
 4. **CAN USB 适配器与上位机接线｜信号线与上拉/终端**：SPI 移位寄存器 74HC595（D13/D11/D12）；SPI（D13/D11/D12）+ 任意 CS/INT GPIO 外接 MCP2515 与 CAN 收发器；CAN 总线两端各 120Ω 终端，共地。I2C 上拉 4.7k（长线/多从机按电容计算），CAN/RS485 两端各 120Ω，SPI/UART 长线加串阻并共地。
 5. **CAN USB 适配器与上位机接线｜电平转换与保护**：5 V（Uno/Nano）；3.3 V 版 Pro Mini 除外；GPIO 高电平 5 V，接 3.3V 模块需电平转换；5V 模块接 3.3V 引脚务必电平转换/分压；感性负载加续流二极管，长线加 TVS/ESD 与串阻；隔离总线需隔离电源，不能只隔信号不隔地。
 6. **CAN USB 适配器与上位机接线｜四类总线接线交叉查验**：同页还需查验 I2C：可选软件 I2C：任意 GPIO 位操作；SPI：D13/PB5 SCK / D11/PB3 MOSI / D12/PB4 MISO / D10/PB2 SS（SPI 硬件）；UART：D0/RX（PD0，串口下载占时勿用）；防止同一排针/跳帽并且占用或电平冲突。
 7. **CAN USB 适配器与上位机接线｜典型模块接线示例**：继电器模块（D7/PD7 + 三极管）、I2C OLED（A4/PC4 SDA，A5/PC5 SCL）、SPI 移位寄存器 74HC595（D13/D11/D12）；按模块数据手册复核引脚顺序与电平，先空载量电压再插模块。
-8. **CAN USB 适配器与上位机接线｜驱动设定与软件配合**：mcp2515_readMessage()（外置驱动） 与 CANINTF 配合设定引脚方向/开漏/上下拉/波特率/模式；INT 引脚未接或未开外部中断导致丢帧 出现时先断线量电平，再查寄存器与日志。
+8. **CAN USB 适配器与上位机接线｜驱动设定与软件配合**：mcp2515_readMessage（外置驱动） 与 CANINTF 配合设定引脚方向/开漏/上下拉/波特率/模式；INT 引脚未接或未开外部中断导致丢帧出现时先断线量电平，再查寄存器与日志。
 9. **CAN USB 适配器与上位机接线｜时钟/终端/走线约束**：AVR 无内置 CAN 控制器：通过 SPI 外接 MCP2515（8 MHz 晶振）+ 3.3V CAN 收发器，INT 接外部中断；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
-10. **CAN USB 适配器与上位机接线｜多模块冲突规划**：并且使用 超声波 HC-SR04（D9 TRIG / D10 ECHO） 与 光敏 ADC（A0/PC0） 时列出各自占用引脚/地址/片选/总线实例；比对 CANCTRL 冲突并分配独立 CS/中断/电源使能。
+10. **CAN USB 适配器与上位机接线｜多模块冲突规划**：并且使用超声波 HC-SR04（D9 TRIG / D10 ECHO） 与光敏 ADC（A0/PC0） 时列出各自占用引脚/地址/片选/总线实例；比对 CANCTRL 冲突并分配独立 CS/中断/电源使能。
 11. **CAN USB 适配器与上位机接线｜测量、抓包与复用复核**：用 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h 核实设定，用示波器/逻辑分析仪看 SPI 移位寄存器 74HC595（D13/D11/D12） 波形；迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN USB 适配器与上位机接线｜来源与核验边界**：核验日期 2026-12-16；根据 Arduino Uno Rev3 Schematic 与 Arduino Pin Mapping（2026-12 核验） 与 avr-libc 2.2.0 User Manual（avr/io.h、avr/interrupt.h、util/delay.h）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止使用。
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · R03-008
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega328P · 
  * 主题: CAN USB 适配器与上位机接线 | 适用: ATmega328P-PU（DIP-28） | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-处理 ATmega328P（ATmega328P-PU（DIP-28））的「CAN USB 适配器与上位机接线」时，把 SPI 移位寄存器 74HC595（D13/D11/D12） 作为入口、D11（PB3/OC2A/MOSI/PWM） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATmega328P（ATmega328P-PU（DIP-28））的「CAN USB 适配器与上位机接线」时，把 SPI 移位寄存器 74HC595（D13/D11/D12） 作为入口、D11（PB3/OC2A/MOSI/PWM） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「CAN USB 适配器与上位机接线」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-008）
+## 总线实作任务单
 
 - 任务 A（ATmega328P-PU（DIP-28））：围绕「CAN USB 适配器与上位机接线」在 SPI 移位寄存器 74HC595（D13/D11/D12） 上搭建最小测试，记录 `arduino-cli compile --fqbn arduino:avr:uno` 的输出，并比对 `CANINTF` 的读回值。
-- 任务 B：以 D11（PB3/OC2A/MOSI/PWM） 作交叉查验，对照 `CANCTRL` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 查验波形、电平与状态标志，记录 R03-008 实测数据。
+- 任务 B：以 D11（PB3/OC2A/MOSI/PWM） 作交叉查验，对照 `CANCTRL` 与 `SPI 移位寄存器 74HC595（D13/D11/D12）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或晶振未起振）」边界场景，按本篇定位步骤排查并用 `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-008｜核验人/日期：______。
+- 验收记录：型号 ATmega328P-PU（DIP-28）｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega328P Datasheet DS40002061｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-008 复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
+#  复核命令单 | ATmega328P | ATmega328P-PU（DIP-28）
 # 主题: CAN USB 适配器与上位机接线 | 总线: CAN | 焦点: SPI 移位寄存器 74HC595（D13/D11/D12）
 avr-size --format=avr --mcu=atmega328p firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m328p -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
-echo 'verify R03-008 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | SPI 移位寄存器 74HC595（D13/D11/D12） / D11（PB3/OC2A/MOSI/PWM） 复用与电平核对 | R03-008-P939 |
-| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x61；按 Microchip ATmega328P Datasheet DS40002061 读回 | R03-008-R904 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-008-T861 |
-| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 24 ms；清标志后重试并记录波形 | R03-008-E518 |
-| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | ATmega328P-PU（DIP-28）；保留日志/抓包/寄存器读回 | R03-008-C508 |
+| 本页引脚组合 | D11（PB3/OC2A/MOSI/PWM）；D13（PB5/SCK/板载 LED） | SPI 移位寄存器 74HC595（D13/D11/D12） / D11（PB3/OC2A/MOSI/PWM） 复用与电平核对 | |
+| 寄存器与标志 | CANINTF / CNF1 | 示例地址 0x61；按 Microchip ATmega328P Datasheet DS40002061 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | INT 引脚未接或未开外部中断导致丢帧 | 轮询超时 24 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c` | ATmega328P-PU（DIP-28）；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：D11（PB3/OC2A/MOSI/PWM） → CANINTF → INT 引脚未接或未开外部中断导致丢帧 → `avr-gcc -mmcu=atmega328p -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-008-atmega328p-can-9805；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x194 DLC=5 5E 10 0A A3 2A` | CAN 2.0B 收发抓包比对 | R03-008-V384 |
-| V2 | `ID 0x350 DLC=8 D6 54 07 49 37` | CAN 2.0B 收发抓包比对 | R03-008-V335 |
-| V3 | `ID 0x27C DLC=7 9D B5 6C E0 27` | CAN 2.0B 收发抓包比对 | R03-008-V411 |
-| V4 | `ID 0x38C DLC=2 9A FA D4 84 BD` | CAN 2.0B 收发抓包比对 | R03-008-V886 |
-| V5 | `ID 0x7B6 DLC=4 40 97 08 2A BB` | CAN 2.0B 收发抓包比对 | R03-008-V825 |
-| V6 | `ID 0x5FC DLC=6 66 3C 14 6A 83` | CAN 2.0B 收发抓包比对 | R03-008-V498 |
-| V7 | `ID 0x547 DLC=6 FB B1 73 DF D8` | CAN 2.0B 收发抓包比对 | R03-008-V605 |
-| V8 | `ID 0x35B DLC=7 8F 32 7A DB AB` | CAN 2.0B 收发抓包比对 | R03-008-V223 |
+| V1 | `ID 0x194 DLC=5 5E 10 0A A3 2A` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x350 DLC=8 D6 54 07 49 37` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x27C DLC=7 9D B5 6C E0 27` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x38C DLC=2 9A FA D4 84 BD` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x7B6 DLC=4 40 97 08 2A BB` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x5FC DLC=6 66 3C 14 6A 83` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x547 DLC=6 FB B1 73 DF D8` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x35B DLC=7 8F 32 7A DB AB` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-008 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x61; SPEED=200000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=24
-echo 'R03-008 can atmega328p 076196'
+echo ' can atmega328p 076196'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-008 can atmega328p 076196'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-atmega328p-wiring-001.md)
-- [上一轮同类速查表 R02](./r02-atmega328p-wiring-008.md)
+- [相关速查表：（同系列同表型）](./r03-atmega328p-wiring-001.md)
+- [上一轮同类速查表](./r02-atmega328p-wiring-008.md)
+
+---
+
+**上一篇**：[ATmega328P 模块接线速查表：CAN 与 MCU 共地/浪涌保护（Arduino Nan](./r03-atmega328p-wiring-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 API 对照速查表：I2C 中断/回调与异步传输 API（Arduino](./r03-atmega2560-api-001.md)

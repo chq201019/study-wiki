@@ -1,15 +1,13 @@
 ---
-title: "ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射（ATmega328P-PU (Arduino UNO R3) · R01-001）"
-description: "ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射（ATmega328P-PU (Arduino UNO R3)）"
+description: "ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射；适用 ATmega328P-PU (Arduino UNO R3) 与 Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega328P / ATmega328P-PU (Arduino UNO R3) / Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射（ATmega328P-PU (Arduino UNO R3) · R01-001）
+# ATmega328P 移植/验证速查表：从 ATmega328P 迁到 RP2040：GPIO 与引脚映射（ATmega328P-PU (Arduino UNO R3)）
 
-> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ATmega328P（代表型号：ATmega328P-PU (Arduino UNO R3)）｜ **SDK/工具链**：Arduino AVR Core 1.8.6 / avr-gcc 7.3.0 / Microchip Studio 7.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,7 +36,7 @@ sources:
 1. **启动配置与下载**：源（ATmega328P）ATmega328P 启动/调试：RESET、ISP: MOSI/MISO/SCK；目标（RP2040）RP2040 启动/调试：BOOTSEL、SWDIO/SWCLK（调试排针）；迁移动作/验收：迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式。
 2. **RTC/低功耗时钟** — ATmega328P 侧：ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V）；RP2040 侧：RP2040：双核 Cortex-M0+ 133 MHz；从 ATmega328P 迁到 RP2040 时执行并验收：迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间。
 3. **量产与恢复路径**：源（ATmega328P）源平台：ATmega328P；目标（RP2040）目标平台：RP2040；迁移动作/验收：锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具。
-4. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding；RP2040 侧：RP2040 示例：UF2 file not recognized / 拖入后无反应；从 ATmega328P 迁到 RP2040 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
+4. **错误码与诊断** — ATmega328P 侧：ATmega328P 示例：avrdude: stk500_recv: programmer is not responding；RP2040 侧：RP2040 示例：UF2 file not recognized / 拖入后无反应；从 ATmega328P 迁到 RP2040 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 5. **UART/I2C/SPI 外设参数**：源（ATmega328P）ATmega328P 外设示例：GPIO 端口（DDRx / PORTx / PINx（x=B/C/D 等））；Timer0 / Timer1 / Timer2（TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B）；目标（RP2040）RP2040 外设示例：PIO 状态机（PIO_CTRL / PIO_TXF0–3 / PIO_RXF0–3 / PIO_INSTR_MEM0–31 / SMx_CLKDIV / SMx_EXECCTRL / SMx_SHIFTCTRL / SMx_PINCTRL）；GPIO 控制（GPIOx_CTRL（0x40014000+8*n）/ GPIO_OUT / GPIO_OE / GPIO_IN / GPIO_IRQ）；迁移动作/验收：逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块。
 6. **工具链构建** — ATmega328P 侧：ATmega328P：`arduino-cli compile --fqbn arduino:avr:uno .`；RP2040 侧：RP2040：`arm-none-eabi-gcc --version && cmake --version && ninja --version`；从 ATmega328P 迁到 RP2040 时执行并验收：固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告。
 7. **外设寄存器模型**：源（ATmega328P）源外设示例：GPIO 端口（DDRx / PORTx / PINx（x=B/C/D 等））；Timer0 / Timer1 / Timer2（TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B）；目标（RP2040）目标外设示例：PIO 状态机（PIO_CTRL / PIO_TXF0–3 / PIO_RXF0–3 / PIO_INSTR_MEM0–31 / SMx_CLKDIV / SMx_EXECCTRL / SMx_SHIFTCTRL / SMx_PINCTRL）；GPIO 控制（GPIOx_CTRL（0x40014000+8*n）/ GPIO_OUT / GPIO_OE / GPIO_IN / GPIO_IRQ）；迁移动作/验收：用目标 HAL/LL 或 SDK 重建外设初始化；核对寄存器名/位域/时钟使能/复位值差异，不直接复制寄存器操作。
@@ -55,7 +53,7 @@ sources:
 | 启动配置与下载 | ATmega328P 启动/调试：RESET、ISP: MOSI/MISO/SCK | RP2040 启动/调试：BOOTSEL、SWDIO/SWCLK（调试排针） | 迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式 |
 | RTC/低功耗时钟 | ATmega328P：AVR 8-bit RISC，16 MHz（5V）/ 8 MHz（3.3V） | RP2040：双核 Cortex-M0+ 133 MHz | 迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间 |
 | 量产与恢复路径 | 源平台：ATmega328P | 目标平台：RP2040 | 锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具 |
-| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv(): programmer is not responding | RP2040 示例：UF2 file not recognized / 拖入后无反应 | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
+| 错误码与诊断 | ATmega328P 示例：avrdude: stk500_recv: programmer is not responding | RP2040 示例：UF2 file not recognized / 拖入后无反应 | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 | UART/I2C/SPI 外设参数 | ATmega328P 外设示例：GPIO 端口（DDRx / PORTx / PINx（x=B/C/D 等））；Timer0 / Timer1 / Timer2（TCCR0A/B / TCNT0 / OCR0A/B / TIMSK0 / TIFR0；TCCR1A/B/C / ICR1 / OCR1A/B；TCCR2A/B） | RP2040 外设示例：PIO 状态机（PIO_CTRL / PIO_TXF0–3 / PIO_RXF0–3 / PIO_INSTR_MEM0–31 / SMx_CLKDIV / SMx_EXECCTRL / SMx_SHIFTCTRL / SMx_PINCTRL）；GPIO 控制（GPIOx_CTRL（0x40014000+8*n）/ GPIO_OUT / GPIO_OE / GPIO_IN / GPIO_IRQ） | 逐项对照波特率/时钟源、I2C 地址与上拉、SPI CPOL/CPHA/位宽/片选、DMA/中断/FIFO 深度；先回环或扫描验证再挂真实模块 |
 | 工具链构建 | ATmega328P：'arduino-cli compile --fqbn arduino:avr:uno .' | RP2040：'arm-none-eabi-gcc --version && cmake --version && ninja --version' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 
@@ -109,3 +107,7 @@ cmake --build build -j
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-atmega328p-porting-003](./r01-atmega328p-porting-003.md)
+
+---
+
+**上一篇**：[ATmega328P 引脚映射速查表：下载与调试接口（ATmega328P）（ATmega328](./r01-atmega328p-pinout-017.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega328P 移植/验证速查表：从 ATmega32U4 迁到 ATmega328P：时](./r01-atmega328p-porting-002.md)

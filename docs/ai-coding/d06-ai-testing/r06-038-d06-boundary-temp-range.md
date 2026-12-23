@@ -1,9 +1,8 @@
 ---
-title: "边界值与等价类测试：温度范围 的闭区间端点、字节宽度与资源上限"
-description: "边界值与等价类测试：温度范围：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "boundary", "temp"]
+title: "边界值与等价类测试：温度范围的闭区间端点、字节宽度与资源上限"
+description: "边界值与等价类测试：温度范围：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "temp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 边界值与等价类测试：温度范围 的闭区间端点、字节宽度与资源上限
+# 边界值与等价类测试：温度范围的闭区间端点、字节宽度与资源上限
 
-核对 jwjz94：重试 4 次；阈值 86 %；样本 53 条；频率 444 kHz；电压 2.9 V；时钟 177 MHz。 配置 jwjz94：频率 384 kHz，电流 419 mA，步长 16 KB，接口 ADC，阈值 55 %，样本 88 条；主题 边界值与等价类测试：温度范围。 对照 jwjz94：掩码 0x2B46；超时 544 ms；频率 366 kHz；步长 59 KB；阈值 74 %；电压 2.4 V。
+核对 jwjz94：重试 4 次；阈值 86 %；样本 53 条；频率 444 kHz；电压 2.9 V；时钟 177 MHz。配置 jwjz94：频率 384 kHz，电流 419 mA，步长 16 KB，接口 ADC，阈值 55 %，样本 88 条；主题边界值与等价类测试：温度范围。对照 jwjz94：掩码 0x2B46；超时 544 ms；频率 366 kHz；步长 59 KB；阈值 74 %；电压 2.4 V。
 
 ## 适用范围与核验口径（rtstug）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 jwjz94：超时 419 ms、温度 47 °C、功率 258 mW、偏移 0x6C0A、阈值 62 %。 归档 jwjz94：偏移 0x9A0D；频率 40 kHz；阈值 80 %；电流 610 mA；校验 0xA52D；总线 DMA。 示例 jwjz94：电流 92 mA、超时 523 ms、接口 CAN、总线 PWM、功率 240 mW。
+口径 jwjz94：超时 419 ms、温度 47 °C、功率 258 mW、偏移 0x6C0A、阈值 62 %。归档 jwjz94：偏移 0x9A0D；频率 40 kHz；阈值 80 %；电流 610 mA；校验 0xA52D；总线 DMA。示例 jwjz94：电流 92 mA、超时 523 ms、接口 CAN、总线 PWM、功率 240 mW。
 
 ## 核心要点（8 条）（rtstug）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k temp_range` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-038） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-038） |
 
-基线 jwjz94：功率 307 mW、温度 53 °C、频率 726 kHz、时钟 155 MHz。 跟踪 jwjz94：总线 I2C，重试 6 次，掩码 0xD4C5，功率 106 mW。 核对 jwjz94：样本 100 条、频率 132 kHz、总线 DMA、掩码 0x824E、超时 321 ms、重试 5 次。
+基线 jwjz94：功率 307 mW、温度 53 °C、频率 726 kHz、时钟 155 MHz。跟踪 jwjz94：总线 I2C，重试 6 次，掩码 0xD4C5，功率 106 mW。核对 jwjz94：样本 100 条、频率 132 kHz、总线 DMA、掩码 0x824E、超时 321 ms、重试 5 次。
 
 ```python
 # 温度范围 边界值参数化（D06-new-038）
@@ -90,7 +89,7 @@ pytest -q -k temp_range -o junit_family=xunit2 --junitxml=reports/boundary-temp-
 
 ## 可核验事实清单（10 条）（rtstug）
 
-- **事实 1：** 记录 D06-new-038：温度范围 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x024D / 164 ms / 3.3 V / UART / E0115 / 核验日期：2026-12-17）（D06-new-038）
+- **事实 1：** 记录 D06-new-038：温度范围使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x024D / 164 ms / 3.3 V / UART / E0115 / 核验日期：2026-12-17）（D06-new-038）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「温度范围」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E51 / 177 ms / 3.4 V / GPIO / E0118 / 核验日期：2026-12-17）（D06-new-038）
 - **事实 3：** 失败模式：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x09E5 / 190 ms / 3.5 V / UART / E0121 / 核验日期：2026-12-17）（D06-new-038）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0D81 / 203 ms / 1.8 V / CAN / E0124 / 核验日期：2026-12-17）（D06-new-038）
@@ -138,31 +137,35 @@ pytest -q -k temp_range -o junit_family=xunit2 --junitxml=reports/boundary-temp-
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B0E5 / 104 MHz / 239 ms / 3.4 V / 94% / 293 KB / R06-D06 / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B0E5 / 104 MHz / 239 ms / 3.4 V / 94% / 293 KB / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rtstug）
 
-配置 jwjz94：超时 144 ms；校验 0x93CB；掩码 0xD4C5；偏移 0x6C0A；样本 35 组；电压 3.2 V。 核对 jwjz94：频率 72 kHz，温度 64 °C，阈值 80 %，功率 244 mW，校验 0xA52D，样本 74 条。 归档 jwjz94：功率 888 mW，重试 7 次，校验 0xF8D4，时钟 19 MHz，电压 2.5 V，电流 683 mA；命令 ctest -R boundary --output-on-failure。
+配置 jwjz94：超时 144 ms；校验 0x93CB；掩码 0xD4C5；偏移 0x6C0A；样本 35 组；电压 3.2 V。核对 jwjz94：频率 72 kHz，温度 64 °C，阈值 80 %，功率 244 mW，校验 0xA52D，样本 74 条。归档 jwjz94：功率 888 mW，重试 7 次，校验 0xF8D4，时钟 19 MHz，电压 2.5 V，电流 683 mA；命令 ctest -R boundary --output-on-failure。
 
-跟踪 jwjz94：掩码 0x2B46，偏移 0x16D7，校验 0xF8D4，频率 374 kHz，接口 I2C。 记录 jwjz94：掩码 0x2B46，频率 430 kHz，偏移 0x4492，温度 17 °C。 归档 jwjz94：重试 7 次，功率 98 mW，掩码 0xD4C5，总线 ADC。
+跟踪 jwjz94：掩码 0x2B46，偏移 0x16D7，校验 0xF8D4，频率 374 kHz，接口 I2C。记录 jwjz94：掩码 0x2B46，频率 430 kHz，偏移 0x4492，温度 17 °C。归档 jwjz94：重试 7 次，功率 98 mW，掩码 0xD4C5，总线 ADC。
 
-记录 jwjz94：步长 31 B，频率 430 kHz，总线 CAN，电压 3.6 V，时钟 38 MHz，接口 DMA。 基线 jwjz94：频率 94 kHz；步长 53 B；总线 UART；电流 432 mA；超时 240 ms。 基线 jwjz94：重试 5 轮；偏移 0x16D7；电压 2.2 V；时钟 99 MHz；校验 0xA52D。 核对 jwjz94：频率 373 kHz，功率 536 mW，总线 PWM，时钟 11 MHz。 对照 jwjz94：电流 35 mA、频率 662 kHz、步长 2 KB、样本 14 条、接口 SPI、温度 32 °C。
+记录 jwjz94：步长 31 B，频率 430 kHz，总线 CAN，电压 3.6 V，时钟 38 MHz，接口 DMA。基线 jwjz94：频率 94 kHz；步长 53 B；总线 UART；电流 432 mA；超时 240 ms。基线 jwjz94：重试 5 轮；偏移 0x16D7；电压 2.2 V；时钟 99 MHz；校验 0xA52D。核对 jwjz94：频率 373 kHz，功率 536 mW，总线 PWM，时钟 11 MHz。对照 jwjz94：电流 35 mA、频率 662 kHz、步长 2 KB、样本 14 条、接口 SPI、温度 32 °C。
 
 ## 关联阅读（rtstug）
 
-- R06 配套深化页：[r06-deepen-038-d06-boundary-temp-range.md](r06-deepen-038-d06-boundary-temp-range.md)
-- 同模块 R06 关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
+- 配套深化页：[r06-deepen-038-d06-boundary-temp-range.md](r06-deepen-038-d06-boundary-temp-range.md)
+- 同模块关联页（D06-new-010）：[r06-010-d06-unit-fixed-point.md](r06-010-d06-unit-fixed-point.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 emo91：样本 75 条，阈值 78%，超时 195 ms，校验 0x01A3，PWM 总线 202 MHz，主题 边界值与等价类测试：温度范围，核验日期 2026-12-17。 记录 emo91：样本 59 条，阈值 63%，超时 70 ms，校验 0x0016，DMA 总线 20 MHz，主题 边界值与等价类测试：温度范围，核验日期 2026-12-17。 记录 emo91：样本 70 条，阈值 82%，超时 490 ms，校验 0x065B，SPI 总线 15 MHz，主题 边界值与等价类测试：温度范围，核验日期 2026-12-17。 记录 emo91：样本 41 条，阈值 68%，超时 351 ms，校验 0x00AB，DMA 总线 201 MHz，主题 边界值与等价类测试：温度范围，核验日期 2026-12-17。
+记录 emo91：样本 75 条，阈值 78%，超时 195 ms，校验 0x01A3，PWM 总线 202 MHz，主题边界值与等价类测试：温度范围，核验日期 2026-12-17。记录 emo91：样本 59 条，阈值 63%，超时 70 ms，校验 0x0016，DMA 总线 20 MHz，主题边界值与等价类测试：温度范围，核验日期 2026-12-17。记录 emo91：样本 70 条，阈值 82%，超时 490 ms，校验 0x065B，SPI 总线 15 MHz，主题边界值与等价类测试：温度范围，核验日期 2026-12-17。记录 emo91：样本 41 条，阈值 68%，超时 351 ms，校验 0x00AB，DMA 总线 201 MHz，主题边界值与等价类测试：温度范围，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（rtstug）
 
-跟踪 jwjz94：频率 637 kHz；接口 UART；阈值 71 %；超时 112 ms；样本 73 条；校验 0x1DE5。 配置 jwjz94：超时 525 ms、样本 88 组、偏移 0x4492、电压 3.4 V。 样例 jwjz94：步长 9 KB，电压 2.1 V，重试 4 次，总线 GPIO。 验收 jwjz94：样本 52 份；步长 53 B；掩码 0xD4C5；超时 220 ms；总线 CAN；校验 0x1DE5。 提醒 jwjz94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：温度范围」记录不符以官方最新页面为准。 核对 jwjz94：记录 D06-new-038 的主题为「边界值与等价类测试：温度范围」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
+跟踪 jwjz94：频率 637 kHz；接口 UART；阈值 71 %；超时 112 ms；样本 73 条；校验 0x1DE5。配置 jwjz94：超时 525 ms、样本 88 组、偏移 0x4492、电压 3.4 V。样例 jwjz94：步长 9 KB，电压 2.1 V，重试 4 次，总线 GPIO。验收 jwjz94：样本 52 份；步长 53 B；掩码 0xD4C5；超时 220 ms；总线 CAN；校验 0x1DE5。提醒 jwjz94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试：温度范围」记录不符以官方最新页面为准。核对 jwjz94：记录 D06-new-038 的主题为「边界值与等价类测试：温度范围」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试：极限波特率的闭区间端点、字节宽度与资源上限](./r06-037-d06-boundary-baud-extreme.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试：Flash 分区边界的闭区间端点、字节宽度与资源上限](./r06-039-d06-boundary-flash-boundary.md)

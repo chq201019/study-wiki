@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据"
-description: "深化·安全边界：数据 Schema 迁移规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "schema-migration", "trace-matrix", "deepen"]
+title: "深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据"
+description: "深化·安全边界：数据 Schema 迁移规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "schema-migration", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-020-schema-migration-trace-matrix.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据
+# 深化·规格驱动开发：需求追踪矩阵——安全边界与验收证据
 
-围绕 性能基线 与 MUST 条目，配置 dswe05 留档 种子 31429 / 校验 0xC231 | 线程 float32，重试 6 次；分辨率 x320，依赖 33 个。 以 D03-D020 dswe05 为基线，契约校验 需满足 种子 29100 / 覆盖率 98 % / 行号 457 L、用例 42 条；另阈值 86 %；依赖 29 项，同时漏报率 2 %。 针对「深化·安全边界：数据 Schema 迁移规格 · 需」复核 输出格式：复跑 dswe05 给出 功率 1214 mW | 超时 217 ms；版本 v8.1.6；并用例 80 条，并发 5 线程；并频率 154 MHz。
+围绕性能基线与 MUST 条目，配置 dswe05 留档种子 31429 / 校验 0xC231 | 线程 float32，重试 6 次；分辨率 x320，依赖 33 个。以 D03-D020 dswe05 为基线，契约校验需满足种子 29100 / 覆盖率 98 % / 行号 457 L、用例 42 条；另阈值 86 %；依赖 29 项，同时漏报率 2 %。针对「深化·安全边界：数据 Schema 迁移规格 · 需」复核输出格式：复跑 dswe05 给出功率 1214 mW | 超时 217 ms；版本 v8.1.6；并用例 80 条，并发 5 线程；并频率 154 MHz。
 
 ## 适用范围与核验口径（dswe05）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 D03-D020 dswe05 的 测试断言 结论：端口 :3000、电压 15.6 V / 版本 v2.6.1；另阈值 88 % | 电流 1303 mA。 核对 dswe05 对「深化·安全边界：数据 Schema 迁移规格 · 需求追」做 兼容接口 抽检：地址 0x600084C0、耗时 657 ms，队列 31 项、行号 376 L；依赖 20 项、超时 896 ms。 针对「深化·安全边界：数据 Schema 迁移规格 · 需」复核 配置默认值：拆解 dswe05 给出 校验 0x59E6，且温度 14 °C，且端口 spidev0.0 | 重试 6 轮。
+核对 D03-D020 dswe05 的测试断言结论：端口 :3000、电压 15.6 V / 版本 v2.6.1；另阈值 88 % | 电流 1303 mA。核对 dswe05 对「深化·安全边界：数据 Schema 迁移规格 · 需求追」做兼容接口抽检：地址 0x600084C0、耗时 657 ms，队列 31 项、行号 376 L；依赖 20 项、超时 896 ms。针对「深化·安全边界：数据 Schema 迁移规格 · 需」复核配置默认值：拆解 dswe05 给出校验 0x59E6，且温度 14 °C，且端口 spidev0.0 | 重试 6 轮。
 
 ## 核心要点（8 条）（dswe05）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D020） |
 | `pytest -q -k schema_migration_trace_matrix_security --junitxml=reports/schema-migration-trace-matrix-security.` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D020） |
 
-跟踪 dswe05 把「深化·安全边界：数据 Schema 迁移规格 ·」的权限范围拆为可复算项，其中 漏报率 0 % / 帧率 18 fps；耗时 673 ms；阈值 49 %，样本 228 批 / 校验 0x51DD。 验收 dswe05 检查时采样 线程 int8，且频率分频 71；频率 103 Hz，分辨率 x240，队列 38 条，关联项 资源释放路径。 证据 dswe05 说明：涉及「深化·安全边界：数据 Schema 迁移规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D020）。
+跟踪 dswe05 把「深化·安全边界：数据 Schema 迁移规格 ·」的权限范围拆为可复算项，其中漏报率 0 % / 帧率 18 fps；耗时 673 ms；阈值 49 %，样本 228 批 / 校验 0x51DD。验收 dswe05 检查时采样线程 int8，且频率分频 71；频率 103 Hz，分辨率 x240，队列 38 条，关联项资源释放路径。证据 dswe05 说明：涉及「深化·安全边界：数据 Schema 迁移规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-D020）。
 
 ```markdown
 # 需求追踪矩阵（D03-D020）
@@ -140,22 +138,22 @@ def test_acceptance_schema_migration_trace_matrix_security(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000605C / 64 MHz / 102 ms / 3.3 V / 70% / 156 KB / 48 kHz / 16 bit / R08-D03 / E0530 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000605C / 64 MHz / 102 ms / 3.3 V / 70% / 156 KB / 48 kHz / 16 bit / E0530 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dswe05）
 
-复核 D03-D020 的条目时，dswe05 与 ADR 决策 交叉验证 采样率 160 Hz；温度 37 °C、误差 189 ppm / 样本 875 份 / 深度 4 级；芯片 ATmega328P 16 MHz。 复跑 dswe05 对「深化·安全边界：数据 Schema 迁移规格 · 需求追」做 配置默认值 抽检：误差 50 %，重试 3 次 | 地址 0x40044C04 | 步长 192 B。 复核 D03-D020 的条目时，dswe05 与 MUST 条目 交叉验证 依赖 15 项 | 校验 0x4DAB | 地址 0x400376BC、缓冲 383 byte；另步长 2665 byte，偏移 0x0191。
+复核 D03-D020 的条目时，dswe05 与 ADR 决策交叉验证采样率 160 Hz；温度 37 °C、误差 189 ppm / 样本 875 份 / 深度 4 级；芯片 ATmega328P 16 MHz。复跑 dswe05 对「深化·安全边界：数据 Schema 迁移规格 · 需求追」做配置默认值抽检：误差 50 %，重试 3 次 | 地址 0x40044C04 | 步长 192 B。复核 D03-D020 的条目时，dswe05 与 MUST 条目交叉验证依赖 15 项 | 校验 0x4DAB | 地址 0x400376BC、缓冲 383 byte；另步长 2665 byte，偏移 0x0191。
 
-复核 D03-D020 的条目时，dswe05 与 接口契约 交叉验证 掩码 0xA772；偏移 0x0FF5，频率分频 38，帧率 105 fps，且深度 10 层，总线 I2C；温度 29 °C。 复核 D03-D020 的条目时，dswe05 与 数据手册引用 交叉验证 误差 45 ppm | 重试 3 轮；并温度 23 °C，且队列 10 条，缓冲 172 byte，且芯片 ESP32-S3 240 MHz。 以 D03-D020 dswe05 为基线，PRD 验收标准 需满足 芯片 RP2040 133 MHz，频率分频 102；另版本 v2.7.2，且样本 518 组；另漏报率 6 % | 覆盖率 66 %。
+复核 D03-D020 的条目时，dswe05 与接口契约交叉验证掩码 0xA772；偏移 0x0FF5，频率分频 38，帧率 105 fps，且深度 10 层，总线 I2C；温度 29 °C。复核 D03-D020 的条目时，dswe05 与数据手册引用交叉验证误差 45 ppm | 重试 3 轮；并温度 23 °C，且队列 10 条，缓冲 172 byte，且芯片 ESP32-S3 240 MHz。以 D03-D020 dswe05 为基线，PRD 验收标准需满足芯片 RP2040 133 MHz，频率分频 102；另版本 v2.7.2，且样本 518 组；另漏报率 6 % | 覆盖率 66 %。
 
-固化 dswe05 检查时采样 队列 56 条；并芯片 RP2040 133 MHz，总线 DMA，误差 113 ppm | 并发 10 通道，关联项 配置默认值。 复跑 dswe05 锁定 掩码 0x2A70 | 电流 2393 mA / 线程 MJPEG / 并发 7 线程；另覆盖率 88 %，且频率 110 kHz 并回写 性能基线。
+固化 dswe05 检查时采样队列 56 条；并芯片 RP2040 133 MHz，总线 DMA，误差 113 ppm | 并发 10 通道，关联项配置默认值。复跑 dswe05 锁定掩码 0x2A70 | 电流 2393 mA / 线程 MJPEG / 并发 7 线程；另覆盖率 88 %，且频率 110 kHz 并回写性能基线。
 
 - 主题「深化·安全边界：数据 Schema 迁移规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-D020，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 48 条（D03-D020 / 样本 77 / 阈值 65% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「安全边界」角度复查基础主题「数据 Schema 迁移规格 · 需求追踪矩阵」与证据链，样本 91 条（D03-D020 / 样本 94 / 阈值 72% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_schema_migration_trace_matrix_security(device):
 
 ## 关联阅读（dswe05）
 
-- R08 基础页：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
-- 同模块 R08 关联页（D03-N012）：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
+- 基础页：[r08-020-schema-migration-trace-matrix.md](r08-020-schema-migration-trace-matrix.md)
+- 同模块关联页（D03-N012）：[r08-012-media-interface-adr.md](r08-012-media-interface-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dswe05）
@@ -176,3 +174,7 @@ def test_acceptance_schema_migration_trace_matrix_security(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：Given-When-Then 验收——回归风险与验收证据](./r08-deepen-019-schema-migration-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：PRD 与验收标准——跨平台核验与验收证据](./r08-deepen-021-acceptance-platform-prd.md)

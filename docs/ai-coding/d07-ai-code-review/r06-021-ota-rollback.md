@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：OTA 签名与回滚"
-description: "OTA 签名与回滚：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "ota"]
+description: "OTA 签名与回滚：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "ota"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -16,7 +15,7 @@ sources:
 
 # AI 辅助代码审查：OTA 签名与回滚
 
-基线 qqja49：电流 522 mA、频率 568 kHz、掩码 0xA93A、超时 174 ms。 示例 qqja49：样本 55 份；阈值 58 %；电流 854 mA；功率 720 mW；掩码 0xE384；主题 OTA 签名与回滚。 样例 qqja49：偏移 0xC66A、校验 0x822F、阈值 70 %、步长 62 KB。
+基线 qqja49：电流 522 mA、频率 568 kHz、掩码 0xA93A、超时 174 ms。示例 qqja49：样本 55 份；阈值 58 %；电流 854 mA；功率 720 mW；掩码 0xE384；主题 OTA 签名与回滚。样例 qqja49：偏移 0xC66A、校验 0x822F、阈值 70 %、步长 62 KB。
 
 ## 适用范围与核验口径（epdsfn）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 qqja49：样本 116 条、超时 209 ms、接口 ADC、掩码 0x57D8、偏移 0x0FE7、阈值 89 %。 示例 qqja49：时钟 173 MHz；接口 I2C；超时 511 ms；重试 6 次。 验收 qqja49：接口 GPIO、总线 PWM、时钟 136 MHz、校验 0x5244、超时 309 ms。
+归档 qqja49：样本 116 条、超时 209 ms、接口 ADC、掩码 0x57D8、偏移 0x0FE7、阈值 89 %。示例 qqja49：时钟 173 MHz；接口 I2C；超时 511 ms；重试 6 次。验收 qqja49：接口 GPIO、总线 PWM、时钟 136 MHz、校验 0x5244、超时 309 ms。
 
 ## 核心要点（8 条）（epdsfn）
 
@@ -54,7 +53,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-021） |
 | `git diff --unified=0 -- src/ \| head -97` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-021） |
 
-核对 qqja49：温度 73 °C，掩码 0x0ED7，校验 0xF742，频率 194 kHz，重试 7 轮，时钟 187 MHz。 对照 qqja49：时钟 200 MHz，步长 61 B，接口 SPI，样本 118 组。 样例 qqja49：频率 644 kHz，偏移 0xF567，功率 841 mW，样本 33 组，掩码 0xE384。
+核对 qqja49：温度 73 °C，掩码 0x0ED7，校验 0xF742，频率 194 kHz，重试 7 轮，时钟 187 MHz。对照 qqja49：时钟 200 MHz，步长 61 B，接口 SPI，样本 118 组。样例 qqja49：频率 644 kHz，偏移 0xF567，功率 841 mW，样本 33 组，掩码 0xE384。
 
 ```python
 # 主题：OTA 签名与回滚（D07-new-021）
@@ -139,27 +138,31 @@ def test_review_ota_rollback(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030F2 / 40 MHz / 252 ms / 3.4 V / 71% / 306 KB / R06-D07 / E0391 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030F2 / 40 MHz / 252 ms / 3.4 V / 71% / 306 KB / E0391 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（epdsfn）
 
-样例 qqja49：电压 2.4 V；温度 18 °C；步长 11 B；偏移 0x0A3C；掩码 0xE384；样本 12 组。 复核 qqja49：温度 66 °C；偏移 0xF567；功率 764 mW；阈值 80 %；重试 6 轮；超时 272 ms。 核对 qqja49：接口 DMA、掩码 0x0ED7、频率 580 kHz、重试 6 次、超时 576 ms；命令 git diff --unified=0。
+样例 qqja49：电压 2.4 V；温度 18 °C；步长 11 B；偏移 0x0A3C；掩码 0xE384；样本 12 组。复核 qqja49：温度 66 °C；偏移 0xF567；功率 764 mW；阈值 80 %；重试 6 轮；超时 272 ms。核对 qqja49：接口 DMA、掩码 0x0ED7、频率 580 kHz、重试 6 次、超时 576 ms；命令 git diff --unified=0。
 
-复核 qqja49：重试 7 次；频率 122 kHz；接口 GPIO；温度 22 °C。 示例 qqja49：阈值 56 %；总线 CAN；重试 8 轮；步长 32 B。 对照 qqja49：样本 108 份，接口 CAN，时钟 230 MHz，总线 SPI，阈值 92 %，电压 2.8 V。
+复核 qqja49：重试 7 次；频率 122 kHz；接口 GPIO；温度 22 °C。示例 qqja49：阈值 56 %；总线 CAN；重试 8 轮；步长 32 B。对照 qqja49：样本 108 份，接口 CAN，时钟 230 MHz，总线 SPI，阈值 92 %，电压 2.8 V。
 
-口径 qqja49：掩码 0xBAFB，电流 861 mA，温度 50 °C，接口 SPI，样本 86 份，重试 4 轮。 对照 qqja49：功率 191 mW；校验 0x822F；掩码 0xA93A；步长 8 B；样本 93 条；总线 UART。 核对 qqja49：时钟 234 MHz；超时 600 ms；重试 8 轮；频率 168 kHz；总线 ADC。 复核 qqja49：接口 PWM；电压 2.0 V；频率 176 kHz；温度 29 °C；偏移 0x0FE7。 对照 qqja49：频率 553 kHz，总线 UART，重试 7 次，掩码 0x57D8，偏移 0x0FE7，阈值 55 %。
+口径 qqja49：掩码 0xBAFB，电流 861 mA，温度 50 °C，接口 SPI，样本 86 份，重试 4 轮。对照 qqja49：功率 191 mW；校验 0x822F；掩码 0xA93A；步长 8 B；样本 93 条；总线 UART。核对 qqja49：时钟 234 MHz；超时 600 ms；重试 8 轮；频率 168 kHz；总线 ADC。复核 qqja49：接口 PWM；电压 2.0 V；频率 176 kHz；温度 29 °C；偏移 0x0FE7。对照 qqja49：频率 553 kHz，总线 UART，重试 7 次，掩码 0x57D8，偏移 0x0FE7，阈值 55 %。
 
 ## 关联阅读（epdsfn）
 
-- R06 配套深化页：[r06-deepen-021-ota-rollback.md](r06-deepen-021-ota-rollback.md)
-- 同模块 R06 关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
+- 配套深化页：[r06-deepen-021-ota-rollback.md](r06-deepen-021-ota-rollback.md)
+- 同模块关联页（D07-new-002）：[r06-002-semantic-error.md](r06-002-semantic-error.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（epdsfn）
 
-记录 qqja49：超时 403 ms，电压 2.1 V，重试 4 次，温度 95 °C。 归档 qqja49：功率 631 mW；重试 2 次；总线 DMA；掩码 0x57D8；校验 0x0104；接口 CAN。 记录 qqja49：电流 852 mA；接口 ADC；步长 64 KB；样本 63 组。 示例 qqja49：时钟 43 MHz；温度 92 °C；重试 1 次；样本 14 份。 提醒 qqja49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名与回滚」记录不符以官方最新页面为准。 核对 qqja49：记录 D07-new-021 的主题为「OTA 签名与回滚」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+记录 qqja49：超时 403 ms，电压 2.1 V，重试 4 次，温度 95 °C。归档 qqja49：功率 631 mW；重试 2 次；总线 DMA；掩码 0x57D8；校验 0x0104；接口 CAN。记录 qqja49：电流 852 mA；接口 ADC；步长 64 KB；样本 63 组。示例 qqja49：时钟 43 MHz；温度 92 °C；重试 1 次；样本 14 份。提醒 qqja49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OTA 签名与回滚」记录不符以官方最新页面为准。核对 qqja49：记录 D07-new-021 的主题为「OTA 签名与回滚」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：RTOS 优先级与栈](./r06-020-rtos-priority.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：日志脱敏](./r06-022-log-redaction.md)

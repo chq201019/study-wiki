@@ -1,9 +1,8 @@
 ---
-title: "提示工程：属性与变异测试 的任务书五件套"
-description: "属性与变异测试 · 任务书五件套：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "property-mutation", "task-brief"]
+title: "提示工程：属性与变异测试的任务书五件套"
+description: "属性与变异测试 · 任务书五件套：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "property-mutation", "task-brief"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：属性与变异测试 的任务书五件套
+# 提示工程：属性与变异测试的任务书五件套
 
-跟踪 sibq23：偏移 0x6F80；超时 490 ms；功率 667 mW；总线 UART；步长 62 KB；时钟 210 MHz。 复核 sibq23：电流 32 mA，重试 7 轮，掩码 0xF131，功率 120 mW，接口 SPI；主题 属性与变异测试 · 任务书五件套。 归档 sibq23：偏移 0x6F80，温度 39 °C，校验 0xA38E，超时 360 ms。
+跟踪 sibq23：偏移 0x6F80；超时 490 ms；功率 667 mW；总线 UART；步长 62 KB；时钟 210 MHz。复核 sibq23：电流 32 mA，重试 7 轮，掩码 0xF131，功率 120 mW，接口 SPI；主题属性与变异测试 · 任务书五件套。归档 sibq23：偏移 0x6F80，温度 39 °C，校验 0xA38E，超时 360 ms。
 
 ## 适用范围与核验口径（hdbfnb）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 sibq23：阈值 86 %，校验 0x09A9，样本 110 份，频率 230 kHz。 跟踪 sibq23：偏移 0x6F80、总线 ADC、接口 GPIO、时钟 133 MHz、样本 109 组、电压 2.1 V。 复核 sibq23：温度 61 °C；电流 530 mA；阈值 75 %；掩码 0x66EC；偏移 0x953D。
+记录 sibq23：阈值 86 %，校验 0x09A9，样本 110 份，频率 230 kHz。跟踪 sibq23：偏移 0x6F80、总线 ADC、接口 GPIO、时钟 133 MHz、样本 109 组、电压 2.1 V。复核 sibq23：温度 61 °C；电流 530 mA；阈值 75 %；掩码 0x66EC；偏移 0x953D。
 
 ## 核心要点（8 条）（hdbfnb）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-011） |
 | `promptfoo eval -c eval_property-mutation-task-brief.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-011） |
 
-归档 sibq23：掩码 0x8E91、接口 DMA、频率 349 kHz、步长 43 KB。 跟踪 sibq23：功率 311 mW、总线 DMA、频率 323 kHz、样本 46 条、电流 858 mA、电压 3.6 V。 对照 sibq23：接口 UART，重试 4 次，超时 96 ms，电流 241 mA，频率 800 kHz。
+归档 sibq23：掩码 0x8E91、接口 DMA、频率 349 kHz、步长 43 KB。跟踪 sibq23：功率 311 mW、总线 DMA、频率 323 kHz、样本 46 条、电流 858 mA、电压 3.6 V。对照 sibq23：接口 UART，重试 4 次，超时 96 ms，电流 241 mA，频率 800 kHz。
 
 ```markdown
 # 任务书模板：属性与变异测试 · 任务书五件套（D02-new-011）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009016 / 88 MHz / 32 ms / 3.2 V / 81% / 86 KB / R06-D02 / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009016 / 88 MHz / 32 ms / 3.2 V / 81% / 86 KB / E0681 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hdbfnb）
 
-复核 sibq23：掩码 0x8E91，阈值 90 %，功率 147 mW，校验 0x3476，重试 6 轮，接口 DMA。 样例 sibq23：步长 18 B，总线 UART，校验 0xA38E，频率 520 kHz，掩码 0x537A。 配置 sibq23：超时 45 ms、掩码 0x3C61、阈值 58 %、步长 18 B、电压 3.0 V；命令 promptfoo eval -c promptfooconfig.yaml。
+复核 sibq23：掩码 0x8E91，阈值 90 %，功率 147 mW，校验 0x3476，重试 6 轮，接口 DMA。样例 sibq23：步长 18 B，总线 UART，校验 0xA38E，频率 520 kHz，掩码 0x537A。配置 sibq23：超时 45 ms、掩码 0x3C61、阈值 58 %、步长 18 B、电压 3.0 V；命令 promptfoo eval -c promptfooconfig.yaml。
 
-基线 sibq23：超时 387 ms、掩码 0x3C61、时钟 181 MHz、校验 0x3476、频率 534 kHz、样本 65 份。 记录 sibq23：总线 PWM，样本 62 份，阈值 79 %，功率 533 mW，偏移 0x953D。 基线 sibq23：超时 585 ms、温度 45 °C、时钟 142 MHz、样本 64 份。
+基线 sibq23：超时 387 ms、掩码 0x3C61、时钟 181 MHz、校验 0x3476、频率 534 kHz、样本 65 份。记录 sibq23：总线 PWM，样本 62 份，阈值 79 %，功率 533 mW，偏移 0x953D。基线 sibq23：超时 585 ms、温度 45 °C、时钟 142 MHz、样本 64 份。
 
-对照 sibq23：阈值 87 %，样本 106 份，接口 PWM，总线 GPIO，频率 313 kHz，电压 3.2 V。 基线 sibq23：接口 ADC；频率 407 kHz；校验 0xA38E；步长 25 B；样本 80 条。 口径 sibq23：阈值 66 %，掩码 0x3C61，偏移 0x9C0C，温度 79 °C。 配置 sibq23：超时 362 ms；步长 30 KB；电压 3.3 V；功率 58 mW；温度 38 °C。 验收 sibq23：电流 665 mA，接口 UART，步长 44 KB，温度 36 °C。
+对照 sibq23：阈值 87 %，样本 106 份，接口 PWM，总线 GPIO，频率 313 kHz，电压 3.2 V。基线 sibq23：接口 ADC；频率 407 kHz；校验 0xA38E；步长 25 B；样本 80 条。口径 sibq23：阈值 66 %，掩码 0x3C61，偏移 0x9C0C，温度 79 °C。配置 sibq23：超时 362 ms；步长 30 KB；电压 3.3 V；功率 58 mW；温度 38 °C。验收 sibq23：电流 665 mA，接口 UART，步长 44 KB，温度 36 °C。
 
 ## 关联阅读（hdbfnb）
 
-- R06 配套深化页：[r06-deepen-011-property-mutation-task-brief.md](r06-deepen-011-property-mutation-task-brief.md)
-- 同模块 R06 关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
+- 配套深化页：[r06-deepen-011-property-mutation-task-brief.md](r06-deepen-011-property-mutation-task-brief.md)
+- 同模块关联页（D02-new-006）：[r06-006-integration-e2e-task-brief.md](r06-006-integration-e2e-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hdbfnb）
 
-样例 sibq23：接口 UART、时钟 29 MHz、阈值 58 %、掩码 0x66EC。 归档 sibq23：总线 UART、接口 I2C、掩码 0xF131、超时 61 ms。 跟踪 sibq23：电流 399 mA；偏移 0xEE0E；电压 2.6 V；温度 57 °C；接口 PWM。 口径 sibq23：时钟 66 MHz；频率 765 kHz；温度 89 °C；接口 CAN。 提醒 sibq23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 任务书五件套」记录不符以官方最新页面为准。 核对 sibq23：记录 D02-new-011 的主题为「属性与变异测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+样例 sibq23：接口 UART、时钟 29 MHz、阈值 58 %、掩码 0x66EC。归档 sibq23：总线 UART、接口 I2C、掩码 0xF131、超时 61 ms。跟踪 sibq23：电流 399 mA；偏移 0xEE0E；电压 2.6 V；温度 57 °C；接口 PWM。口径 sibq23：时钟 66 MHz；频率 765 kHz；温度 89 °C；接口 CAN。提醒 sibq23：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 任务书五件套」记录不符以官方最新页面为准。核对 sibq23：记录 D02-new-011 的主题为「属性与变异测试 · 任务书五件套」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的注入隔离与验收](./r06-010-integration-e2e-injection-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：属性与变异测试的上下文预算与分层](./r06-012-property-mutation-context-budget.md)

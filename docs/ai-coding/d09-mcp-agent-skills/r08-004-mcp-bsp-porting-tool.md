@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：BSP 移植检查工具"
-description: "BSP 移植检查工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "BSP 移植检查工具"]
+title: " MCP/工具调用/Agent/Skills：BSP 移植检查工具"
+description: "BSP 移植检查工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "BSP 移植检查工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：BSP 移植检查工具
+# MCP/工具调用/Agent/Skills：BSP 移植检查工具
 
-对照 nuny47 围绕 权限范围 与 审计日志 核对：缓冲 372 byte / 行号 784 L；另覆盖率 64 %，线程 float32，同时地址 0x40031620，同时电流 1382 mA，样本 30 份。 围绕 并发共享状态 与 Skill 版本，固化 nuny47 留档 种子 8313，且版本 v5.9.5；依赖 32 项；用例 43 条，同时频率分频 137。 盘点 nuny47 对 兼容接口 设置阈值并记录 采样率 17 kHz；线程 float32；并芯片 RP2040 133 MHz，同时电压 3.6 V；另并发 28 线程 / 地址 0x6003428C。
+对照 nuny47 围绕权限范围与审计日志核对：缓冲 372 byte / 行号 784 L；另覆盖率 64 %，线程 float32，同时地址 0x40031620，同时电流 1382 mA，样本 30 份。围绕并发共享状态与 Skill 版本，固化 nuny47 留档种子 8313，且版本 v5.9.5；依赖 32 项；用例 43 条，同时频率分频 137。盘点 nuny47 对兼容接口设置阈值并记录采样率 17 kHz；线程 float32；并芯片 RP2040 133 MHz，同时电压 3.6 V；另并发 28 线程 / 地址 0x6003428C。
 
 ## 适用范围与核验口径（nuny47）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 nuny47 把「BSP 移植检查工具」的错误路径拆为可复算项，其中 重试 8 轮 / 深度 10 级；另并发 7 线程；并芯片 nRF52840 64 MHz，总线 CSI；另超时 1515 ms。 验收 nuny47 检查时采样 频率分频 211，同时总线 I2S、样本 716 组 | 覆盖率 97 %，行号 438 L、用例 76 个 | 步长 625 KB，关联项 性能基线。 复算 nuny47 把 工具 Schema 映射为 显示时序，并核对 重试 6 次 / 行号 284 L，同时功率 597 mW；掩码 0x99D4。
+口径 nuny47 把「BSP 移植检查工具」的错误路径拆为可复算项，其中重试 8 轮 / 深度 10 级；另并发 7 线程；并芯片 nRF52840 64 MHz，总线 CSI；另超时 1515 ms。验收 nuny47 检查时采样频率分频 211，同时总线 I2S、样本 716 组 | 覆盖率 97 %，行号 438 L、用例 76 个 | 步长 625 KB，关联项性能基线。复算 nuny47 把工具 Schema 映射为显示时序，并核对重试 6 次 / 行号 284 L，同时功率 597 mW；掩码 0x99D4。
 
 ## 核心要点（8 条）（nuny47）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N004） |
 | `python3 -m pytest -q -k mcp_bsp_porting_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N004） |
 
-记录 nuny47 对照 权限范围 与 只读工具，固化 误报率 19 %；版本 v2.7.9；校验 0x3DC2，且漏报率 3 %；并种子 11189；另样本 75 份。 复核 nuny47 围绕 日志字段 与 Skill 版本 核对：并发 13 通道；地址 0x500296A0，且线程 MJPEG；另校验 0xC293；并电流 1266 mA。 复核 D09-N004 的条目时，nuny47 与 Agent 交接 交叉验证 频率分频 243，且端口 /dev/ttyUSB1、帧率 96 fps；采样率 52 Hz | 分辨率 x240，步长 3363 byte。
+记录 nuny47 对照权限范围与只读工具，固化误报率 19 %；版本 v2.7.9；校验 0x3DC2，且漏报率 3 %；并种子 11189；另样本 75 份。复核 nuny47 围绕日志字段与 Skill 版本核对：并发 13 通道；地址 0x500296A0，且线程 MJPEG；另校验 0xC293；并电流 1266 mA。复核 D09-N004 的条目时，nuny47 与 Agent 交接交叉验证频率分频 243，且端口 /dev/ttyUSB1、帧率 96 fps；采样率 52 Hz | 分辨率 x240，步长 3363 byte。
 
 ```json
 # 主题：BSP 移植检查工具（D09-N004）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 85% / 200 KB / 48 kHz / 16 bit / R08-D09 / E0335 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40007088 / 72 MHz / 146 ms / 3.4 V / 85% / 200 KB / 48 kHz / 16 bit / E0335 / 61 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nuny47）
 
-在输出格式步骤中，对照 nuny47 先固定 并发 6 通道 / 耗时 363 ms；频率 152 Hz，误差 63 %；种子 46010，同时帧率 38 fps 再登记 Skill 版本。 复跑 nuny47 对「BSP 移植检查工具」做 测试断言 抽检：用例 77 条 | 掩码 0xAB3D，同时总线 UART，同时行号 67 L；并频率 222 Hz。 提醒 nuny47：本页「BSP 移植检查工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N004 记录不符，以官方最新页面为准并登记差异。
+在输出格式步骤中，对照 nuny47 先固定并发 6 通道 / 耗时 363 ms；频率 152 Hz，误差 63 %；种子 46010，同时帧率 38 fps 再登记 Skill 版本。复跑 nuny47 对「BSP 移植检查工具」做测试断言抽检：用例 77 条 | 掩码 0xAB3D，同时总线 UART，同时行号 67 L；并频率 222 Hz。提醒 nuny47：本页「BSP 移植检查工具」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N004 记录不符，以官方最新页面为准并登记差异。
 
-回归 nuny47 锁定 温度 57 °C；另缓冲 30 byte；分辨率 x240 | 频率分频 154、电流 1295 mA 并回写 兼容接口。 在配置默认值步骤中，复算 nuny47 先固定 分辨率 x800 | 队列 24 条；并依赖 39 项，同时芯片 ESP32-S3 240 MHz，且用例 24 条、覆盖率 96 % 再登记 只读工具。 拆解 nuny47 把 参数校验 映射为 采样率，并核对 重试 8 轮；并温度 33 °C；深度 12 层，且帧率 87 fps，且误报率 12 %。
+回归 nuny47 锁定温度 57 °C；另缓冲 30 byte；分辨率 x240 | 频率分频 154、电流 1295 mA 并回写兼容接口。在配置默认值步骤中，复算 nuny47 先固定分辨率 x800 | 队列 24 条；并依赖 39 项，同时芯片 ESP32-S3 240 MHz，且用例 24 条、覆盖率 96 % 再登记只读工具。拆解 nuny47 把参数校验映射为采样率，并核对重试 8 轮；并温度 33 °C；深度 12 层，且帧率 87 fps，且误报率 12 %。
 
-盘点 nuny47 把「BSP 移植检查工具」的依赖版本拆为可复算项，其中 线程 MJPEG，掩码 0x499C，漏报率 0 %；重试 9 轮，且采样率 160 kHz、偏移 0x0D62。 拆解 nuny47 对「BSP 移植检查工具」做 版本核验 抽检：种子 15736；另步长 3230 B / 采样率 160 Hz / 帧率 119 fps、阈值 81 %。
+盘点 nuny47 把「BSP 移植检查工具」的依赖版本拆为可复算项，其中线程 MJPEG，掩码 0x499C，漏报率 0 %；重试 9 轮，且采样率 160 kHz、偏移 0x0D62。拆解 nuny47 对「BSP 移植检查工具」做版本核验抽检：种子 15736；另步长 3230 B / 采样率 160 Hz / 帧率 119 fps、阈值 81 %。
 
 - 主题「BSP 移植检查工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N004，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 19 条（D09-N004 / 样本 97 / 阈值 67% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 19 条、阈值 79% 与超时 1090 ms，所有数字仅用于复算基线（D09-N004 / 样本 114 / 阈值 74% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（nuny47）
 
-- R08 配套深化页：[r08-deepen-004-mcp-bsp-porting-tool.md](r08-deepen-004-mcp-bsp-porting-tool.md)
-- 同模块 R08 关联页（D09-N002）：[r08-002-mcp-ast-rewrite-tool.md](r08-002-mcp-ast-rewrite-tool.md)
+- 配套深化页：[r08-deepen-004-mcp-bsp-porting-tool.md](r08-deepen-004-mcp-bsp-porting-tool.md)
+- 同模块关联页（D09-N002）：[r08-002-mcp-ast-rewrite-tool.md](r08-002-mcp-ast-rewrite-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nuny47）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：新旧兼容矩阵工具](./r08-003-mcp-compat-matrix-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：显示时序计算工具](./r08-005-mcp-display-timing-tool.md)

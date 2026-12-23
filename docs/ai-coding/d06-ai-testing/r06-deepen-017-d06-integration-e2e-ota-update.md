@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·OTA 升级与回滚 的 AI 生成测试审查与失败修复——端口占用"
-description: "集成与端到端测试生成·OTA 升级与回滚 的测试审查与失败修复（端口占用）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·OTA 升级与回滚的 AI 生成测试审查与失败修复——端口占用"
+description: "集成与端到端测试生成·OTA 升级与回滚的测试审查与失败修复（端口占用）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-017-d06-integration-e2e-ota-update.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "npx playwright test --reporter=list"
@@ -20,9 +18,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·OTA 升级与回滚 的 AI 生成测试审查与失败修复——端口占用
+# 集成与端到端测试生成·OTA 升级与回滚的 AI 生成测试审查与失败修复——端口占用
 
-复核 lsbv38：时钟 173 MHz；接口 ADC；掩码 0xC69A；总线 I2C。 记录 lsbv38：电压 1.8 V；校验 0xABB2；时钟 38 MHz；温度 27 °C；主题 集成与端到端测试生成·OTA 升级与回滚 的测试审查与失败修复端口占用。 配置 lsbv38：频率 297 kHz，掩码 0xCD30，功率 831 mW，温度 17 °C，电流 374 mA，总线 GPIO。
+复核 lsbv38：时钟 173 MHz；接口 ADC；掩码 0xC69A；总线 I2C。记录 lsbv38：电压 1.8 V；校验 0xABB2；时钟 38 MHz；温度 27 °C；主题集成与端到端测试生成·OTA 升级与回滚的测试审查与失败修复端口占用。配置 lsbv38：频率 297 kHz，掩码 0xCD30，功率 831 mW，温度 17 °C，电流 374 mA，总线 GPIO。
 
 ## 适用范围与核验口径（vayjuf）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 lsbv38：电流 64 mA、校验 0xABB2、重试 4 轮、功率 248 mW。 核对 lsbv38：总线 UART；温度 66 °C；重试 2 次；阈值 69 %；超时 555 ms；时钟 162 MHz。 复核 lsbv38：接口 DMA，总线 SPI，频率 282 kHz，校验 0x78B5，样本 27 条，温度 24 °C。
+示例 lsbv38：电流 64 mA、校验 0xABB2、重试 4 轮、功率 248 mW。核对 lsbv38：总线 UART；温度 66 °C；重试 2 次；阈值 69 %；超时 555 ms；时钟 162 MHz。复核 lsbv38：接口 DMA，总线 SPI，频率 282 kHz，校验 0x78B5，样本 27 条，温度 24 °C。
 
 ## 核心要点（8 条）（vayjuf）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-017） |
 | `pytest -q -k ota_update --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-017） |
 
-基线 lsbv38：偏移 0xE1F6，校验 0xABB2，总线 ADC，电流 349 mA，阈值 56 %。 核对 lsbv38：掩码 0x1E7E；校验 0xABB2；温度 17 °C；步长 31 B；阈值 55 %；时钟 164 MHz。 复核 lsbv38：功率 350 mW；电压 2.4 V；校验 0xCEE1；电流 185 mA；温度 39 °C。
+基线 lsbv38：偏移 0xE1F6，校验 0xABB2，总线 ADC，电流 349 mA，阈值 56 %。核对 lsbv38：掩码 0x1E7E；校验 0xABB2；温度 17 °C；步长 31 B；阈值 55 %；时钟 164 MHz。复核 lsbv38：功率 350 mW；电压 2.4 V；校验 0xCEE1；电流 185 mA；温度 39 °C。
 
 ```python
 # AI 生成测试审查与修复（OTA 升级与回滚，问题：端口占用）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-017"
 
 ## 可核验事实清单（10 条）（vayjuf）
 
-- **事实 1：** 记录 D06-deepen-017：OTA 升级与回滚 使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x073A / 237 ms / 2.8 V / DMA / E0110 / 核验日期：2026-12-17）（D06-deepen-017）
+- **事实 1：** 记录 D06-deepen-017：OTA 升级与回滚使用 pytest + requests / Playwright / k6，主命令 `npx playwright test --reporter=list`（0x073A / 237 ms / 2.8 V / DMA / E0110 / 核验日期：2026-12-17）（D06-deepen-017）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「OTA 升级与回滚」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0249 / 10 ms / 2.9 V / ADC / E0113 / 核验日期：2026-12-17）（D06-deepen-017）
 - **事实 3：** 失败模式：AI 生成测试出现「端口占用」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x0434 / 23 ms / 3.0 V / SPI / E0116 / 核验日期：2026-12-17）（D06-deepen-017）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x001A / 36 ms / 3.1 V / PWM / E0119 / 核验日期：2026-12-17）（D06-deepen-017）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=72%, record=D06-deepen-017"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000306B / 40 MHz / 117 ms / 3.4 V / 62% / 171 KB / R06-D06 / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000306B / 40 MHz / 117 ms / 3.4 V / 62% / 171 KB / E01082 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vayjuf）
 
-口径 lsbv38：功率 736 mW，偏移 0x5A0B，校验 0xCEE1，掩码 0x4AA4，重试 7 轮。 对照 lsbv38：时钟 87 MHz，校验 0xABB2，超时 438 ms，样本 41 份，掩码 0x3BAD，电压 3.3 V。 配置 lsbv38：超时 495 ms；温度 32 °C；接口 I2C；时钟 158 MHz；命令 npx playwright test --reporter=list。
+口径 lsbv38：功率 736 mW，偏移 0x5A0B，校验 0xCEE1，掩码 0x4AA4，重试 7 轮。对照 lsbv38：时钟 87 MHz，校验 0xABB2，超时 438 ms，样本 41 份，掩码 0x3BAD，电压 3.3 V。配置 lsbv38：超时 495 ms；温度 32 °C；接口 I2C；时钟 158 MHz；命令 npx playwright test --reporter=list。
 
-记录 lsbv38：总线 UART，偏移 0x5A0B，样本 44 份，时钟 224 MHz，频率 12 kHz，接口 PWM。 跟踪 lsbv38：温度 46 °C；超时 60 ms；重试 2 次；接口 PWM；掩码 0x3BAD；校验 0xBE3A。 复核 lsbv38：样本 24 组，时钟 32 MHz，重试 8 次，掩码 0x4AA4。
+记录 lsbv38：总线 UART，偏移 0x5A0B，样本 44 份，时钟 224 MHz，频率 12 kHz，接口 PWM。跟踪 lsbv38：温度 46 °C；超时 60 ms；重试 2 次；接口 PWM；掩码 0x3BAD；校验 0xBE3A。复核 lsbv38：样本 24 组，时钟 32 MHz，重试 8 次，掩码 0x4AA4。
 
-样例 lsbv38：总线 I2C；重试 2 轮；电流 495 mA；样本 95 组；频率 34 kHz。 记录 lsbv38：电流 761 mA、电压 3.5 V、阈值 83 %、掩码 0x4AA4。 跟踪 lsbv38：样本 108 组；总线 UART；接口 UART；掩码 0x4AA4。 归档 lsbv38：阈值 60 %、温度 17 °C、功率 276 mW、频率 43 kHz、时钟 111 MHz。 核对 lsbv38：超时 598 ms、总线 SPI、偏移 0xA3BB、阈值 76 %。
+样例 lsbv38：总线 I2C；重试 2 轮；电流 495 mA；样本 95 组；频率 34 kHz。记录 lsbv38：电流 761 mA、电压 3.5 V、阈值 83 %、掩码 0x4AA4。跟踪 lsbv38：样本 108 组；总线 UART；接口 UART；掩码 0x4AA4。归档 lsbv38：阈值 60 %、温度 17 °C、功率 276 mW、频率 43 kHz、时钟 111 MHz。核对 lsbv38：超时 598 ms、总线 SPI、偏移 0xA3BB、阈值 76 %。
 
 ## 关联阅读（vayjuf）
 
-- R06 基础页：[r06-017-d06-integration-e2e-ota-update.md](r06-017-d06-integration-e2e-ota-update.md)
-- 同模块 R06 关联页（D06-new-094）：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
+- 基础页：[r06-017-d06-integration-e2e-ota-update.md](r06-017-d06-integration-e2e-ota-update.md)
+- 同模块关联页（D06-new-094）：[r06-094-d06-data-fake-gpio.md](r06-094-d06-data-fake-gpio.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vayjuf）
 
-复核 lsbv38：电压 3.1 V，总线 UART，频率 698 kHz，偏移 0x3C1C，超时 46 ms，掩码 0x3A29。 口径 lsbv38：时钟 50 MHz、偏移 0x5A0B、电流 708 mA、校验 0x78B5。 记录 lsbv38：掩码 0x1E7E；时钟 209 MHz；重试 1 次；样本 40 组；频率 702 kHz。 记录 lsbv38：阈值 67 %；电压 3.0 V；重试 7 轮；超时 488 ms；步长 56 KB；时钟 152 MHz。 提醒 lsbv38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·OTA 升级与回滚 的测试审查与失败修复端口占用」记录不符以官方最新页面为准。 核对 lsbv38：记录 D06-deepen-017 的主题为「集成与端到端测试生成·OTA 升级与回滚 的测试审查与失败修复端口占用」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
+复核 lsbv38：电压 3.1 V，总线 UART，频率 698 kHz，偏移 0x3C1C，超时 46 ms，掩码 0x3A29。口径 lsbv38：时钟 50 MHz、偏移 0x5A0B、电流 708 mA、校验 0x78B5。记录 lsbv38：掩码 0x1E7E；时钟 209 MHz；重试 1 次；样本 40 组；频率 702 kHz。记录 lsbv38：阈值 67 %；电压 3.0 V；重试 7 轮；超时 488 ms；步长 56 KB；时钟 152 MHz。提醒 lsbv38：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·OTA 升级与回滚的测试审查与失败修复端口占用」记录不符以官方最新页面为准。核对 lsbv38：记录 D06-deepen-017 的主题为「集成与端到端测试生成·OTA 升级与回滚的测试审查与失败修复端口占用」，命令 npx playwright test --reporter=list 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·BLE GATT 特征读写的 AI 生成测试审查与失败修复——测试](./r06-deepen-016-d06-integration-e2e-ble-gatt.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·SPI Flash 读写擦除的 AI 生成测试审查与失败修复——服](./r06-deepen-018-d06-integration-e2e-spi-flash.md)

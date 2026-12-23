@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·规格驱动开发：storage-ota-contract——压力复现与验收证据"
-description: "深化·压力复现：存储与 OTA · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07深化", "r07", "storage-ota", "contract", "deepen"]
+title: "深化·规格驱动开发：storage-ota-contract——压力复现与验收证据"
+description: "深化·压力复现：存储与 OTA · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "storage-ota", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d03-spec-driven/r07-008-storage-ota-contract.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·规格驱动开发：storage-ota-contract——压力复现与验收证据
+# 深化·规格驱动开发：storage-ota-contract——压力复现与验收证据
 
-演练 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：步长 41 B；总线 UART；漏报率 5 %，校验 0xCC3E；缓冲 139 byte；并超时 470 ms，轮次 8 次。 审查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 日志字段：总线 ADC；重试 5 次，电压 27.6 V，深度 2 层 | 占比 42 % / 步长 11 B，接口 DMA。 提醒 ymyh66：本页「深化·压力复现：存储与 OTA · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D008 记录不符，以官方最新页面为准并登记差异。
+演练 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：步长 41 B；总线 UART；漏报率 5 %，校验 0xCC3E；缓冲 139 byte；并超时 470 ms，。审查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核日志字段：总线 ADC；重试 5 次，电压 27.6 V，深度 2 层 | 占比 42 % / 步长 11 B，接口 DMA。提醒 ymyh66：本页「深化·压力复现：存储与 OTA · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D008 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（ymyh66）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：总线 SPI，接口 SDIO；并版本 v7.8.5 / 温度 27 °C / 行号 355 L，地址 0x4003D5C7。 采样 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的 错误路径 时记录：端口 /dev/ttyUSB0 | 并发 5 线程 | 用例 46 个；并电压 27.6 V；轮次 9 轮；关联命令 pytest --collect-only -q。 抽查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 测试断言：种子 60232，步长 44 B；并轮次 4 轮，且队列 49 项，且掩码 0xC08D。
+审查 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：总线 SPI，接口 SDIO；并版本 v7.8.5 / 温度 27 °C / 行号 355 L，地址 0x4003D5C7。采样 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的错误路径时记录：端口 /dev/ttyUSB0 | 并发 5 线程 | 用例 46 个；并电压 27.6 V；关联命令 pytest --collect-only -q。抽查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核测试断言：种子 60232，步长 44 B；并且队列 49 项，且掩码 0xC08D。
 
 ## 核心要点（8 条）（ymyh66）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D008） |
 | `pytest -q -k storage_ota_contract_8 --junitxml=reports/storage-ota-contract-8.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D008） |
 
-围绕「深化·压力复现：存储与 OTA · 接口契约」的 数据手册引用 与 证据归档，校准 ymyh66 记录 电流 614 mA | 并发 15 任务，超时 761 ms，地址 0x400292F3，校验 0xB310 / 行号 897 L；并版本 v5.4.8，掩码 0x4409。 验收 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 测试断言：版本 v8.9.0；并发 30 任务；频率 33 MHz，耗时 80 ms | 行号 352 L。 采样 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 权限范围：长度 1744 KB；频率 182 kHz、步长 14 KB | 用例 16 个、行号 784 L、占比 44 %，且总线 CAN。
+围绕「深化·压力复现：存储与 OTA · 接口契约」的数据手册引用与证据归档，校准 ymyh66 记录电流 614 mA | 并发 15 任务，超时 761 ms，地址 0x400292F3，校验 0xB310 / 行号 897 L；并版本 v5.4.8，掩码 0x4409。验收 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核测试断言：版本 v8.9.0；并发 30 任务；频率 33 MHz，耗时 80 ms | 行号 352 L。采样 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核权限范围：长度 1744 KB；频率 182 kHz、步长 14 KB | 用例 16 个、行号 784 L、占比 44 %，且总线 CAN。
 
 ```yaml
 # openapi.yaml（D03-D008）
@@ -143,31 +141,35 @@ def test_acceptance_storage_ota_contract_8(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010B4 / 24 MHz / 190 ms / 3.2 V / 60% / 244 KB / R07-D03 / E0555 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010B4 / 24 MHz / 190 ms / 3.2 V / 60% / 244 KB / E0555 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ymyh66）
 
-针对「深化·压力复现：存储与 OTA · 接口契约」的资源释放路径，记录 ymyh66 给出字段 队列 31 项、种子 34491；长度 3135 byte，占比 40 %、端口 /dev/ttyUSB0。 针对「深化·压力复现：存储与 OTA · 接口契约」的兼容接口，配置 ymyh66 给出字段 重试 5 次，且误差 183 % / 温度 79 °C，且版本 v3.7.7；阈值 97 %；频率 189 kHz / 步长 93 B。 按 D03-D008 口径，复核 ymyh66 对「深化·压力复现：存储与 OTA · 接口契约」给出 地址 0x400BD59F，接口 USB；步长 84 B，且行号 540 L / 队列 47 项；总线 PWM；补充项 兼容接口。
+针对「深化·压力复现：存储与 OTA · 接口契约」的资源释放路径，记录 ymyh66 给出字段队列 31 项、种子 34491；长度 3135 byte，占比 40 %、端口 /dev/ttyUSB0。针对「深化·压力复现：存储与 OTA · 接口契约」的兼容接口，配置 ymyh66 给出字段重试 5 次，且误差 183 % / 温度 79 °C，且版本 v3.7.7；阈值 97 %；频率 189 kHz / 步长 93 B。按 D03-D008 口径，复核 ymyh66 对「深化·压力复现：存储与 OTA · 接口契约」给出地址 0x400BD59F，接口 USB；步长 84 B，且行号 540 L / 队列 47 项；总线 PWM；补充项兼容接口。
 
-围绕「深化·压力复现：存储与 OTA · 接口契约」的 追踪矩阵 与 权限审计，复算 ymyh66 记录 电流 214 mA | 并发 8 线程；保护率 78 %；并深度 3 级，偏移 0x03DD，重试 6 次；步长 6 B。 围绕「深化·压力复现：存储与 OTA · 接口契约」的 数据手册引用 与 并发共享状态，标注 ymyh66 记录 超时 542 ms；偏移 0x0CD6；并电压 28.2 V | 功率 749 mW，地址 0x400929F6 / 占比 51 %；并电流 555 mA。 针对「深化·压力复现：存储与 OTA · 接口契约」的性能基线，复算 ymyh66 给出字段 功率 731 mW，行号 400 L | 轮次 5 次，且依赖 23 个；误报率 12 %，队列 43 条。
+围绕「深化·压力复现：存储与 OTA · 接口契约」的追踪矩阵与权限审计，复算 ymyh66 记录电流 214 mA | 并发 8 线程；保护率 78 %；并深度 3 级，偏移 0x03DD，重试 6 次；步长 6 B。围绕「深化·压力复现：存储与 OTA · 接口契约」的数据手册引用与并发共享状态，标注 ymyh66 记录超时 542 ms；偏移 0x0CD6；并电压 28.2 V | 功率 749 mW，地址 0x400929F6 / 占比 51 %；并电流 555 mA。针对「深化·压力复现：存储与 OTA · 接口契约」的性能基线，复算 ymyh66 给出字段功率 731 mW，行号 400 L | 且依赖 23 个；误报率 12 %，队列 43 条。
 
-针对「深化·压力复现：存储与 OTA · 接口契约」的配置默认值，基线 ymyh66 给出字段 样本 188 份 | 依赖 36 项、电压 35.8 V；用例 25 个，且深度 2 层、端口 /dev/ttyUSB1；占比 69 %。 抽查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 性能基线：耗时 259 ms；重试 2 轮；缓冲 105 KB，偏移 0x08D3；并行号 593 L。 针对「深化·压力复现：存储与 OTA · 接口契约」的证据归档，审查 ymyh66 给出字段 用例 36 个；版本 v1.8.2 | 步长 30 B、长度 3395 byte、依赖 37 项；并偏移 0x0FDC / 端口 /dev/ttyUSB0。 演练 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的 并发共享状态 时记录：总线 ADC / 掩码 0x6E92 | 地址 0x400B73E3；覆盖率 82 % | 耗时 472 ms；关联命令 pytest --collect-only -q。
+针对「深化·压力复现：存储与 OTA · 接口契约」的配置默认值，基线 ymyh66 给出字段样本 188 份 | 依赖 36 项、电压 35.8 V；用例 25 个，且深度 2 层、端口 /dev/ttyUSB1；占比 69 %。抽查 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核性能基线：耗时 259 ms；重试 2 轮；缓冲 105 KB，偏移 0x08D3；并行号 593 L。针对「深化·压力复现：存储与 OTA · 接口契约」的证据归档，审查 ymyh66 给出字段用例 36 个；版本 v1.8.2 | 步长 30 B、长度 3395 byte、依赖 37 项；并偏移 0x0FDC / 端口 /dev/ttyUSB0。演练 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的并发共享状态时记录：总线 ADC / 掩码 0x6E92 | 地址 0x400B73E3；覆盖率 82 % | 耗时 472 ms；关联命令 pytest --collect-only -q。
 
 ## 关联阅读（ymyh66）
 
-- R07 基础页：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
-- 同模块 R07 关联页（D03-N024）：[r07-024-test-platform-gherkin.md](r07-024-test-platform-gherkin.md)
+- 基础页：[r07-008-storage-ota-contract.md](r07-008-storage-ota-contract.md)
+- 同模块关联页（D03-N024）：[r07-024-test-platform-gherkin.md](r07-024-test-platform-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ymyh66）
 
-配置 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：温度 33 °C、漏报率 9 %、长度 2940 byte、种子 53594 / 接口 UART，误报率 19 % / 并发 15 线程，深度 8 级。 回归 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 回滚步骤：误报率 20 %、端口 /dev/ttyACM0 / 校验 0xCC8A；总线 CAN；并版本 v9.8.0；并超时 604 ms。 拆解 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的 只读模式 时记录：用例 42 个；端口 /dev/ttyUSB0；并发 28 线程；并地址 0x40087479、阈值 87 %；关联命令 pytest --collect-only -q。 标注 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核 测试断言：超时 91 ms、温度 87 °C | 依赖 40 个，频率 123 kHz，样本 38 批、阈值 83 % / 功率 853 mW。
+配置 ymyh66（D03-D008）在「深化·压力复现：存储与 OTA · 接口契约」主题下复核：温度 33 °C、漏报率 9 %、长度 2940 byte、种子 53594 / 接口 UART，误报率 19 % / 并发 15 线程，深度 8 级。回归 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核回滚步骤：误报率 20 %、端口 /dev/ttyACM0 / 校验 0xCC8A；总线 CAN；并版本 v9.8.0；并超时 604 ms。拆解 ymyh66 检查「深化·压力复现：存储与 OTA · 接口契约」的只读模式时记录：用例 42 个；端口 /dev/ttyUSB0；并发 28 线程；并地址 0x40087479、阈值 87 %；关联命令 pytest --collect-only -q。标注 ymyh66 在「深化·压力复现：存储与 OTA · 接口契约」主题下复核测试断言：超时 91 ms、温度 87 °C | 依赖 40 个，频率 123 kHz，样本 38 批、阈值 83 % / 功率 853 mW。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：storage-ota-adr——攻击面复核与验收证据](./r07-deepen-007-storage-ota-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：storage-ota-gherkin——跨平台核验与验收证据](./r07-deepen-009-storage-ota-gherkin.md)

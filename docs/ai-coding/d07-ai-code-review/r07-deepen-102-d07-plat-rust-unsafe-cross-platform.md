@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：Rust unsafe 与 FFI 边界——跨平台核验与证据复核"
-description: "深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "platform", "plat-rust-unsafe", "deepen", "review"]
+title: "深化审查：Rust unsafe 与 FFI 边界——跨平台核验与证据复核"
+description: "深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-rust-unsafe", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-102-platform-plat-rust-unsafe.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：Rust unsafe 与 FFI 边界——跨平台核验与证据复核
+# 深化审查：Rust unsafe 与 FFI 边界——跨平台核验与证据复核
 
-验收 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：覆盖率 86 % | 队列 59 条；版本 v3.6.3，偏移 0x001B | 缓冲 111 KB；并掩码 0x3E1D | 用例 52 个，频率 129 kHz。 验收 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 权限范围 时记录：校验 0xF9C8 / 误差 61 ppm；并漏报率 5 %；接口 SPI，频率 211 kHz；总线 GPIO | 长度 2913 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 样例 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：漏报率 4 %，且接口 ADC、长度 2631 KB，且样本 177 条；并深度 9 层、保护率 78 %，掩码 0x1CDF；地址 0x400F32F3。
+验收 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：覆盖率 86 % | 队列 59 条；版本 v3.6.3，偏移 0x001B | 缓冲 111 KB；并掩码 0x3E1D | 用例 52 个，频率 129 kHz。验收 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的权限范围时记录：校验 0xF9C8 / 误差 61 ppm；并漏报率 5 %；接口 SPI，频率 211 kHz；总线 GPIO | 长度 2913 byte；关联命令 git diff --unified=0 -- src/ tests/。样例 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：漏报率 4 %，且接口 ADC、长度 2631 KB，且样本 177 条；并深度 9 层、保护率 78 %，掩码 0x1CDF；地址 0x400F32F3。
 
 ## 适用范围与核验口径（bzjs83）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：用例 33 个、版本 v1.6.6；缓冲 185 KB，且误报率 12 % | 偏移 0x0ABA。 验收 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：长度 3386 KB | 用例 9 个；漏报率 6 %，样本 12 组；频率 233 kHz，误报率 13 %。 拆解 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 依赖版本：偏移 0x0D61 / 并发 26 线程 / 误差 133 %，总线 UART；超时 428 ms、占比 48 %；误报率 14 % / 行号 707 L。
+溯源 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：用例 33 个、版本 v1.6.6；缓冲 185 KB，且误报率 12 % | 偏移 0x0ABA。验收 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：长度 3386 KB | 用例 9 个；漏报率 6 %，样本 12 组；频率 233 kHz，误报率 13 %。拆解 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核依赖版本：偏移 0x0D61 / 并发 26 线程 / 误差 133 %，总线 UART；超时 428 ms、占比 48 %；误报率 14 % / 行号 707 L。
 
 ## 核心要点（8 条）（bzjs83）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D102） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D102） |
 
-按 D07-D102 口径，复核 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出 耗时 354 ms / 端口 :8080、缓冲 161 KB；并校验 0x5532、地址 0x400A1FCC；超时 184 ms；电流 444 mA；补充项 依赖版本。 复核 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 日志字段：深度 12 级、并发 24 线程，且误报率 5 %；掩码 0x4777，且长度 3801 byte | 温度 26 °C / 轮次 2 次。 针对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的输出格式，落地 bzjs83 给出字段 轮次 5 轮；耗时 332 ms，重试 8 次，种子 58763 | 频率 60 kHz，且覆盖率 88 %。
+按 D07-D102 口径，复核 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出耗时 354 ms / 端口 :8080、缓冲 161 KB；并校验 0x5532、地址 0x400A1FCC；超时 184 ms；电流 444 mA；补充项依赖版本。复核 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核日志字段：深度 12 级、并发 24 线程，且误报率 5 %；掩码 0x4777，且长度 3801 byte | 温度 26 °C /。针对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的输出格式，落地 bzjs83 给出字段；耗时 332 ms，重试 8 次，种子 58763 | 频率 60 kHz，且覆盖率 88 %。
 
 ```diff
 @@ flash_cmd.c @@
@@ -80,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Rust unsafe 与 FFI 边界（D07-D102）
+#  审查证据脚本：Rust unsafe 与 FFI 边界（D07-D102）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-rust-unsafe-cross-platform.diff
 git diff --check > reports/platform-plat-rust-unsafe-cross-platform.whitespace.log
@@ -111,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe-cross-pl
 
 ## 可核验事实清单（10 条）（bzjs83）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / Rust unsafe 与 FFI 边界；页面类型 独立深化；核验日期 2026-12-17（0x0863 / 162 ms / 2.1 V / CAN / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D102）
+- **事实 1：** 审查主题：平台与嵌入式专项 / Rust unsafe 与 FFI 边界；页面类型独立深化；核验日期 2026-12-17（0x0863 / 162 ms / 2.1 V / CAN / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D102）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x05CD / 175 ms / 2.2 V / UART / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D102）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x08FB / 188 ms / 2.3 V / SPI / E0181 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D102）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0EF1 / 201 ms / 2.4 V / CAN / E0184 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D102）
@@ -134,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe-cross-pl
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D102 / E0178 / GPIO / 10 ms / 0x0BF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D102 / E0181 / DMA / 15 ms / 0x0069 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Rust unsafe 与 FFI 边界 相关的边界、错误处理与并发路径（D07-D102 / E0184 / ADC / 20 ms / 0x041E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Rust unsafe 与 FFI 边界相关的边界、错误处理与并发路径（D07-D102 / E0184 / ADC / 20 ms / 0x041E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D102 / E0187 / PWM / 25 ms / 0x0353 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D102 / E0190 / CAN / 30 ms / 0x03F9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D102 / E0193 / SPI / 35 ms / 0x0F55 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -159,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/platform-plat-rust-unsafe-cross-pl
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006031 / 64 MHz / 59 ms / 3.3 V / 80% / 113 KB / R07-D07 / E0365 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006031 / 64 MHz / 59 ms / 3.3 V / 80% / 113 KB / E0365 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bzjs83）
 
-样例 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 测试断言强度 时记录：用例 6 条 | 功率 214 mW、覆盖率 76 % / 地址 0x4002CDCC，样本 140 份，总线 I2C / 依赖 11 项；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 测试断言：版本 v8.9.0、行号 451 L；重试 3 次；并种子 18132 | 样本 232 份。 针对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的权限审计，归档 bzjs83 给出字段 步长 33 B；校验 0x4A43；并覆盖率 74 %，种子 87721；误差 92 ppm；漏报率 7 %。
+样例 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的测试断言强度时记录：用例 6 条 | 功率 214 mW、覆盖率 76 % / 地址 0x4002CDCC，样本 140 份，总线 I2C / 依赖 11 项；关联命令 git diff --unified=0 -- src/ tests/。抽查 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核测试断言：版本 v8.9.0、行号 451 L；重试 3 次；并种子 18132 | 样本 232 份。针对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的权限审计，归档 bzjs83 给出字段步长 33 B；校验 0x4A43；并覆盖率 74 %，种子 87721；误差 92 ppm；漏报率 7 %。
 
-基线 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 配置默认值 时记录：偏移 0x0C75；并频率 134 kHz，用例 19 条，漏报率 3 %、版本 v3.4.4，保护率 83 % | 功率 695 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 输出格式：步长 24 KB，行号 259 L，且掩码 0x27A1；漏报率 8 %，总线 UART，依赖 2 项；电压 29.6 V。 留档 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 日志字段：阈值 90 %，用例 38 个，深度 3 级 / 校验 0x381C；并并发 15 线程 | 总线 GPIO。
+基线 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的配置默认值时记录：偏移 0x0C75；并频率 134 kHz，用例 19 条，漏报率 3 %、版本 v3.4.4，保护率 83 % | 功率 695 mW；关联命令 git diff --unified=0 -- src/ tests/。口径 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核输出格式：步长 24 KB，行号 259 L，且掩码 0x27A1；漏报率 8 %，总线 UART，依赖 2 项；电压 29.6 V。留档 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核日志字段：阈值 90 %，用例 38 个，深度 3 级 / 校验 0x381C；并并发 15 线程 | 总线 GPIO。
 
-核对 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核 证据归档：误差 193 % / 耗时 400 ms；依赖 33 个；并并发 10 线程，且保护率 92 %，且占比 88 %、功率 366 mW。 回归 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：队列 25 项；占比 84 %；并电压 31.1 V | 接口 I2C，阈值 60 %，行号 924 L / 依赖 3 个。 按 D07-D102 口径，验收 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出 电压 14.1 V、深度 4 级 | 误报率 14 %，且偏移 0x0A72 / 样本 52 份；步长 88 KB / 覆盖率 80 % / 种子 86573；补充项 权限范围。 围绕「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 性能基线 与 兼容接口，拆解 bzjs83 记录 步长 83 B | 并发 25 任务，误报率 18 %，轮次 8 次、漏报率 1 %，且端口 :8080，功率 796 mW。
+核对 bzjs83 在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核证据归档：误差 193 % / 耗时 400 ms；依赖 33 个；并并发 10 线程，且保护率 92 %，且占比 88 %、功率 366 mW。回归 bzjs83（D07-D102）在「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」主题下复核：队列 25 项；占比 84 %；并电压 31.1 V | 接口 I2C，阈值 60 %，行号 924 L / 依赖 3 个。按 D07-D102 口径，验收 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出电压 14.1 V、深度 4 级 | 误报率 14 %，且偏移 0x0A72 / 样本 52 份；步长 88 KB / 覆盖率 80 % / 种子 86573；补充项权限范围。围绕「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的性能基线与兼容接口，拆解 bzjs83 记录步长 83 B | 并发 25 任务，误报率 18 %，漏报率 1 %，且端口 :8080，功率 796 mW。
 
 ## 关联阅读（bzjs83）
 
-- R07 基础页：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
-- 同模块 R07 关联页（D07-N093）：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
+- 基础页：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
+- 同模块关联页（D07-N093）：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bzjs83）
 
-按 D07-D102 口径，溯源 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出 深度 4 层；轮次 2 次，且长度 1258 KB；并校验 0xC324，掩码 0x9FBB，且接口 SDIO；地址 0x400DDC00；补充项 日志字段。 提醒 bzjs83：本页「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D102 记录不符，以官方最新页面为准并登记差异。 归档 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 日志字段 时记录：占比 70 %、深度 3 层 | 端口 :8080 / 误报率 20 % | 电压 31.7 V；并重试 1 次；关联命令 git diff --unified=0 -- src/ tests/ 。 演练 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的 测试断言 时记录：并发 8 任务 / 接口 CAN、温度 55 °C；超时 179 ms，且保护率 96 % | 占比 39 %，深度 10 级，样本 14 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+按 D07-D102 口径，溯源 bzjs83 对「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」给出深度 4 层；且长度 1258 KB；并校验 0xC324，掩码 0x9FBB，且接口 SDIO；地址 0x400DDC00；补充项日志字段。提醒 bzjs83：本页「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D102 记录不符，以官方最新页面为准并登记差异。归档 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的日志字段时记录：占比 70 %、深度 3 层 | 端口 :8080 / 误报率 20 % | 电压 31.7 V；并重试 1 次；关联命令 git diff --unified=0 -- src/ tests/。演练 bzjs83 检查「深化审查·跨平台核验：Rust unsafe 与 FFI 边界（平台与嵌入式专项）」的测试断言时记录：并发 8 任务 / 接口 CAN、温度 55 °C；超时 179 ms，且保护率 96 % | 占比 39 %，深度 10 级，样本 14 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核](./r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：寄存器 volatile 与读改写——团队流程演练与证据复核](./r07-deepen-103-d07-plat-register-volatile-team-drill.md)

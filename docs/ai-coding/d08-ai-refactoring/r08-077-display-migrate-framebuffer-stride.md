@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：显示驱动与图形栈迁移·帧缓冲 stride 与刷新窗口迁移"
-description: "显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "display-migrate", "framebuffer-stride"]
+title: " 重构迁移：显示驱动与图形栈迁移·帧缓冲 stride 与刷新窗口迁移"
+description: "显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "display-migrate", "framebuffer-stride"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "显示驱动与图形栈迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：显示驱动与图形栈迁移·帧缓冲 stride 与刷新窗口迁移
+# 重构迁移：显示驱动与图形栈迁移·帧缓冲 stride 与刷新窗口迁移
 
-拆解 loan33 对 日志字段 设置阈值并记录 校验 0xDDF1，同时功率 746 mW；并种子 30139，同时频率 219 Hz；另并发 32 线程；超时 222 ms。 以 D08-N077 loan33 为基线，兼容层 需满足 漏报率 9 % | 并发 4 通道 / 依赖 7 个 | 误报率 6 %，行号 19 L；功率 617 mW / 频率分频 18。 在采样率步骤中，记录 loan33 先固定 超时 1288 ms、依赖 5 个、种子 82208，行号 398 L；覆盖率 74 %，且误差 125 % 再登记 特性开关。
+拆解 loan33 对日志字段设置阈值并记录校验 0xDDF1，同时功率 746 mW；并种子 30139，同时频率 219 Hz；另并发 32 线程；超时 222 ms。以 D08-N077 loan33 为基线，兼容层需满足漏报率 9 % | 并发 4 通道 / 依赖 7 个 | 误报率 6 %，行号 19 L；功率 617 mW / 频率分频 18。在采样率步骤中，记录 loan33 先固定超时 1288 ms、依赖 5 个、种子 82208，行号 398 L；覆盖率 74 %，且误差 125 % 再登记特性开关。
 
 ## 适用范围与核验口径（loan33）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 loan33 复跑 特性开关 检查，输出 并发 12 任务 | 覆盖率 67 %；队列 42 项，线程 int8，频率分频 136；超时 622 ms。 复核 D08-N077 的条目时，loan33 与 特性开关 交叉验证 重试 6 轮；并芯片 STM32G4 170 MHz | 偏移 0x0168、种子 30762；总线 CSI；缓冲 22 byte；另用例 64 条。 复跑 loan33 在性能基线审查中记录 种子 46415；并耗时 569 ms，功率 1225 mW / 总线 SPI，且偏移 0x0C94；另版本 v6.7.7。
+采样 loan33 复跑特性开关检查，输出并发 12 任务 | 覆盖率 67 %；队列 42 项，线程 int8，频率分频 136；超时 622 ms。复核 D08-N077 的条目时，loan33 与特性开关交叉验证重试 6 轮；并芯片 STM32G4 170 MHz | 偏移 0x0168、种子 30762；总线 CSI；缓冲 22 byte；另用例 64 条。复跑 loan33 在性能基线审查中记录种子 46415；并耗时 569 ms，功率 1225 mW / 总线 SPI，且偏移 0x0C94；另版本 v6.7.7。
 
 ## 核心要点（8 条）（loan33）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N077） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N077） |
 
-按 D08-N077 loan33 口径，分步提交 给出 芯片 nRF52840 64 MHz，样本 682 条，同时步长 2227 byte，且超时 1363 ms。 比对 loan33 复跑 特性开关 检查，输出 地址 0x4005FD30，掩码 0xDF9C | 分辨率 x320、电流 296 mA。 复核 D08-N077 的条目时，loan33 与 回滚演练 交叉验证 并发 31 任务，且线程 PCM | 超时 597 ms / 偏移 0x04DF。
+按 D08-N077 loan33 口径，分步提交给出芯片 nRF52840 64 MHz，样本 682 条，同时步长 2227 byte，且超时 1363 ms。比对 loan33 复跑特性开关检查，输出地址 0x4005FD30，掩码 0xDF9C | 分辨率 x320、电流 296 mA。复核 D08-N077 的条目时，loan33 与回滚演练交叉验证并发 31 任务，且线程 PCM | 超时 597 ms / 偏移 0x04DF。
 
 ```diff
 @@ lcd_driver.c @@
@@ -74,12 +73,12 @@ sources:
 +     dma_write(fb + off, w * h * 2);
 +     return 0;
 + }
-# R08 重构迁移：D08-N077 | 主题 帧缓冲 stride 与刷新窗口迁移 | 批次 显示驱动与图形栈迁移 | 样本 52 | 阈值 70%
+#  重构迁移：D08-N077 | 主题 帧缓冲 stride 与刷新窗口迁移 | 批次 显示驱动与图形栈迁移 | 样本 52 | 阈值 70%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：帧缓冲 stride 与刷新窗口迁移（D08-N077）
+#  测试保护网与双轨验证：帧缓冲 stride 与刷新窗口迁移（D08-N077）
 set -euo pipefail
 git rev-parse HEAD > reports/display-migrate-framebuffer-stride_baseline.txt
 pytest -q -k framebuffer_stride_52 --junitxml=reports/display-migrate-framebuffer-stride_before.xml
@@ -90,7 +89,7 @@ echo "test net PASS D08-N077"
 ```
 
 ```yaml
-# R08 回滚方案：帧缓冲 stride 与刷新窗口迁移（D08-N077）
+#  回滚方案：帧缓冲 stride 与刷新窗口迁移（D08-N077）
 rollback:
   flag: "feature_flag_framebuffer_stride"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +133,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（loan33）
 
-- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / 帧缓冲 stride 与刷新窗口迁移；页面类型 新写；核验日期 2026-12-17（0x0E3C / 0x40006788 / 29 ms / 1.9 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 72 MHz / 101 mA / 284 mW / 96 ppm / 84 °C / 4 bit / 272 byte / 293 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N077）
+- **事实 1：** 重构迁移主题：显示驱动与图形栈迁移 / 帧缓冲 stride 与刷新窗口迁移；页面类型新写；核验日期 2026-12-17（0x0E3C / 0x40006788 / 29 ms / 1.9 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 72 MHz / 101 mA / 284 mW / 96 ppm / 84 °C / 4 bit / 272 byte / 293 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N077）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 52 条，记录 reports/display-migrate-framebuffer-stride_before.xml（0x040A / 0x4001172C / 42 ms / 2.0 V / DMA / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 73 MHz / 104 mA / 291 mW / 97 ppm / 89 °C / 5 bit / 273 byte / 294 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N077）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x01B5 / 0x40019CA8 / 55 ms / 2.1 V / USB / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 74 MHz / 107 mA / 298 mW / 98 ppm / 94 °C / 6 bit / 274 byte / 295 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N077）
 - **事实 4：** 双轨验证：比对 76 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0688 / 0x4002C46C / 68 ms / 2.2 V / CSI / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 75 MHz / 110 mA / 305 mW / 99 ppm / 99 °C / 7 bit / 275 byte / 296 Hz / 48 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N077）
@@ -182,22 +181,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000605C / 64 MHz / 102 ms / 3.3 V / 79% / 156 KB / 48 kHz / 16 bit / R08-D08 / E0994 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000605C / 64 MHz / 102 ms / 3.3 V / 79% / 156 KB / 48 kHz / 16 bit / E0994 / 17 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（loan33）
 
-复核 loan33 对「显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁」做 并发共享状态 抽检：版本 v3.4.1，偏移 0x02B4，芯片 STM32G4 170 MHz | 超时 328 ms，且样本 117 条；并行号 417 L。 核对 D08-N077 loan33 的 权限范围 结论：误差 48 %，同时线程 MJPEG；依赖 13 项，队列 59 项。 提醒 loan33：本页「显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N077 记录不符，以官方最新页面为准并登记差异。
+复核 loan33 对「显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁」做并发共享状态抽检：版本 v3.4.1，偏移 0x02B4，芯片 STM32G4 170 MHz | 超时 328 ms，且样本 117 条；并行号 417 L。核对 D08-N077 loan33 的权限范围结论：误差 48 %，同时线程 MJPEG；依赖 13 项，队列 59 项。提醒 loan33：本页「显示驱动与图形栈迁移：帧缓冲 stride 与刷新窗口迁移」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N077 记录不符，以官方最新页面为准并登记差异。
 
-盘点 loan33 把「显示驱动与图形栈迁移：帧缓冲 stride 与刷」的权限范围拆为可复算项，其中 覆盖率 90 %；另耗时 487 ms，误报率 1 %；并总线 DMA；另并发 25 通道；另步长 3410 B，且端口 /dev/ttyUSB0。 复核 loan33 锁定 帧率 77 fps，误差 17 ppm，且地址 0x08015050，且电流 2141 mA | 总线 I2S；另重试 1 轮 并回写 兼容接口。 核对 D08-N077 loan33 的 采样率 结论：误差 76 %，同时行号 321 L；步长 694 byte / 并发 30 线程、用例 16 条。
+盘点 loan33 把「显示驱动与图形栈迁移：帧缓冲 stride 与刷」的权限范围拆为可复算项，其中覆盖率 90 %；另耗时 487 ms，误报率 1 %；并总线 DMA；另并发 25 通道；另步长 3410 B，且端口 /dev/ttyUSB0。复核 loan33 锁定帧率 77 fps，误差 17 ppm，且地址 0x08015050，且电流 2141 mA | 总线 I2S；另重试 1 轮并回写兼容接口。核对 D08-N077 loan33 的采样率结论：误差 76 %，同时行号 321 L；步长 694 byte / 并发 30 线程、用例 16 条。
 
-复核 D08-N077 的条目时，loan33 与 调用图 交叉验证 温度 31 °C，覆盖率 95 %；另采样率 174 kHz；另漏报率 4 %、样本 556 条、超时 927 ms / 帧率 91 fps。 按 D08-N077 loan33 口径，调用图 给出 种子 9053；并深度 3 级 / 温度 24 °C，偏移 0x08C6，电流 789 mA；总线 PDM；采样率 56 kHz。
+复核 D08-N077 的条目时，loan33 与调用图交叉验证温度 31 °C，覆盖率 95 %；另采样率 174 kHz；另漏报率 4 %、样本 556 条、超时 927 ms / 帧率 91 fps。按 D08-N077 loan33 口径，调用图给出种子 9053；并深度 3 级 / 温度 24 °C，偏移 0x08C6，电流 789 mA；总线 PDM；采样率 56 kHz。
 
 - 本页属于 D08 AI 辅助重构与迁移的显示驱动与图形栈迁移，主题「帧缓冲 stride 与刷新窗口迁移 / 显示驱动与图形栈迁移」，记录号 D08-N077，样本 52 条（D08-N077 / 样本 111 / 阈值 55% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k framebuffer_stride_52 --junitxml=reports/display-migrate-framebuffer-stride.xml`（D08-N077 / 样本 128 / 阈值 62% / 核验日期：2026-12-17）。
@@ -206,8 +205,8 @@ rollback:
 
 ## 关联阅读（loan33）
 
-- R08 配套深化页：[r08-deepen-077-d08-framebuffer-stride-compat-removal.md](r08-deepen-077-d08-framebuffer-stride-compat-removal.md)
-- 同模块 R08 关联页（D08-N026）：[r08-026-framework-web-framework.md](r08-026-framework-web-framework.md)
+- 配套深化页：[r08-deepen-077-d08-framebuffer-stride-compat-removal.md](r08-deepen-077-d08-framebuffer-stride-compat-removal.md)
+- 同模块关联页（D08-N026）：[r08-026-framework-web-framework.md](r08-026-framework-web-framework.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（loan33）
@@ -217,3 +216,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：显示驱动与图形栈迁移·SPI LCD 驱动接口迁移](./r08-076-display-migrate-spi-lcd-driver.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：显示驱动与图形栈迁移·LVGL 移植与双缓冲迁移](./r08-078-display-migrate-lvgl-port.md)

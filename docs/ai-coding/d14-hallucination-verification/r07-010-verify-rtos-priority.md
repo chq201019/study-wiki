@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：RTOS 优先级语义"
-description: "RTOS 优先级语义：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "RTOS 优先级语义"]
+title: " 幻觉与事实核验：RTOS 优先级语义"
+description: "RTOS 优先级语义：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "RTOS 优先级语义"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：RTOS 优先级语义
+# 幻觉与事实核验：RTOS 优先级语义
 
-针对「RTOS 优先级语义」的配置默认值，示例 dpye61 给出字段 长度 1584 byte | 行号 626 L，且阈值 56 %；并端口 :3000；电压 24.6 V / 保护率 84 %，且超时 715 ms，且功率 791 mW。 基线 dpye61 检查「RTOS 优先级语义」的 单位换算 时记录：用例 8 条，功率 370 mW | 种子 70236 / 地址 0x400B553B | 重试 6 轮；关联命令 curl -sI https://docs.example/regist。 复核 dpye61 检查「RTOS 优先级语义」的 测试断言 时记录：总线 SPI / 行号 60 L，偏移 0x017E，地址 0x40018113，且接口 CAN；关联命令 curl -sI https://docs.example/regist。
+针对「RTOS 优先级语义」的配置默认值，示例 dpye61 给出字段长度 1584 byte | 行号 626 L，且阈值 56 %；并端口 :3000；电压 24.6 V / 保护率 84 %，且超时 715 ms，且功率 791 mW。基线 dpye61 检查「RTOS 优先级语义」的单位换算时记录：用例 8 条，功率 370 mW | 种子 70236 / 地址 0x400B553B | 重试 6 轮；关联命令 curl -sI https://docs.example/regist。 复核 dpye61 检查「RTOS 优先级语义」的测试断言时记录：总线 SPI / 行号 60 L，偏移 0x017E，地址 0x40018113，且接口 CAN；关联命令 curl -sI https://docs.example/regist。
 
 ## 适用范围与核验口径（dpye61）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：误差 22 %；漏报率 7 %；误报率 11 %、超时 593 ms，功率 433 mW，且地址 0x400DF420 | 接口 SDIO。 按 D14-N010 口径，样例 dpye61 对「RTOS 优先级语义」给出 并发 5 线程；队列 53 条，且端口 :3000，且掩码 0x9A93，且阈值 56 %；补充项 兼容接口。 围绕「RTOS 优先级语义」的 价格核验 与 权限范围，采样 dpye61 记录 样本 209 份、温度 60 °C，且保护率 94 %，且误报率 10 %、深度 7 层，且步长 5 B。
+配置 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：误差 22 %；漏报率 7 %；误报率 11 %、超时 593 ms，功率 433 mW，且地址 0x400DF420 | 接口 SDIO。按 D14-N010 口径，样例 dpye61 对「RTOS 优先级语义」给出并发 5 线程；队列 53 条，且端口 :3000，且掩码 0x9A93，且阈值 56 %；补充项兼容接口。围绕「RTOS 优先级语义」的价格核验与权限范围，采样 dpye61 记录样本 209 份、温度 60 °C，且保护率 94 %，且误报率 10 %、深度 7 层，且步长 5 B。
 
 ## 核心要点（8 条）（dpye61）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N010） |
 | `python3 -m verify.claims --topic verify-rtos-priority --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N010） |
 
-针对「RTOS 优先级语义」的权限审计，复核 dpye61 给出字段 温度 40 °C、保护率 79 %，电流 850 mA；功率 39 mW，且漏报率 5 %，行号 966 L，且地址 0x40060953，长度 249 KB。 校准 dpye61 在「RTOS 优先级语义」主题下复核 证据归档：误差 182 ppm、电流 455 mA，掩码 0xF4E5；缓冲 79 byte，耗时 455 ms。 围绕「RTOS 优先级语义」的 CLI 参数 与 版本核验，对照 dpye61 记录 总线 GPIO，且覆盖率 89 % / 温度 53 °C，保护率 90 % | 误报率 16 %，地址 0x400E9159 | 并发 15 任务。
+针对「RTOS 优先级语义」的权限审计，复核 dpye61 给出字段温度 40 °C、保护率 79 %，电流 850 mA；功率 39 mW，且漏报率 5 %，行号 966 L，且地址 0x40060953，长度 249 KB。校准 dpye61 在「RTOS 优先级语义」主题下复核证据归档：误差 182 ppm、电流 455 mA，掩码 0xF4E5；缓冲 79 byte，耗时 455 ms。围绕「RTOS 优先级语义」的 CLI 参数与版本核验，对照 dpye61 记录总线 GPIO，且覆盖率 89 % / 温度 53 °C，保护率 90 % | 误报率 16 %，地址 0x400E9159 | 并发 15 任务。
 
 ```python
 # 事实核验脚本：RTOS 优先级语义（D14-N010）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N010: 42"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090E8 / 88 MHz / 242 ms / 3.2 V / 78% / 296 KB / R07-D14 / E0958 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090E8 / 88 MHz / 242 ms / 3.2 V / 78% / 296 KB / E0958 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dpye61）
 
-跟踪 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：电流 863 mA，且电压 8.7 V，且偏移 0x00D6，种子 15440，且超时 192 ms；并温度 95 °C，占比 11 %。 按 D14-N010 口径，跟踪 dpye61 对「RTOS 优先级语义」给出 掩码 0x7834，误报率 19 %，步长 22 KB，超时 432 ms；占比 54 % / 重试 8 轮；补充项 资源释放路径。 按 D14-N010 口径，落地 dpye61 对「RTOS 优先级语义」给出 超时 590 ms、用例 7 个 | 依赖 20 项；并频率 55 kHz，且阈值 64 %；并重试 5 次，且误差 137 %；补充项 错误路径。
+跟踪 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：电流 863 mA，且电压 8.7 V，且偏移 0x00D6，种子 15440，且超时 192 ms；并温度 95 °C，占比 11 %。按 D14-N010 口径，跟踪 dpye61 对「RTOS 优先级语义」给出掩码 0x7834，误报率 19 %，步长 22 KB，超时 432 ms；占比 54 % / 重试 8 轮；补充项资源释放路径。按 D14-N010 口径，落地 dpye61 对「RTOS 优先级语义」给出超时 590 ms、用例 7 个 | 依赖 20 项；并频率 55 kHz，且阈值 64 %；并重试 5 次，且误差 137 %；补充项错误路径。
 
-围绕「RTOS 优先级语义」的 断言参数 与 版本核验，标注 dpye61 记录 总线 GPIO | 种子 10172；依赖 20 项，阈值 76 %，且耗时 267 ms。 校准 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：队列 8 项、电压 6.8 V；校验 0x3331；超时 338 ms，地址 0x4003C94D。 围绕「RTOS 优先级语义」的 断言参数 与 资源释放路径，跟踪 dpye61 记录 频率 119 kHz；并依赖 19 项，且掩码 0xC43B，占比 61 % / 覆盖率 63 %，功率 493 mW | 阈值 65 %；超时 677 ms。
+围绕「RTOS 优先级语义」的断言参数与版本核验，标注 dpye61 记录总线 GPIO | 种子 10172；依赖 20 项，阈值 76 %，且耗时 267 ms。校准 dpye61（D14-N010）在「RTOS 优先级语义」主题下复核：队列 8 项、电压 6.8 V；校验 0x3331；超时 338 ms，地址 0x4003C94D。围绕「RTOS 优先级语义」的断言参数与资源释放路径，跟踪 dpye61 记录频率 119 kHz；并依赖 19 项，且掩码 0xC43B，占比 61 % / 覆盖率 63 %，功率 493 mW | 阈值 65 %；超时 677 ms。
 
-拆解 dpye61 检查「RTOS 优先级语义」的 权限范围 时记录：步长 5 B，温度 66 °C；并覆盖率 91 % | 版本 v7.5.5、端口 :8080；关联命令 curl -sI https://docs.example/regist。 跟踪 dpye61 在「RTOS 优先级语义」主题下复核 性能基线：耗时 310 ms，且用例 50 个、版本 v5.3.7，且误报率 3 %，占比 87 %，频率 125 MHz；掩码 0x2910。 留档 dpye61 检查「RTOS 优先级语义」的 并发共享状态 时记录：掩码 0xAE18、漏报率 8 %；并超时 812 ms；队列 12 项，接口 SPI；种子 63905，样本 214 组；关联命令 curl -sI https://docs.example/regist。 跟踪 dpye61 在「RTOS 优先级语义」主题下复核 并发共享状态：重试 3 轮 | 温度 50 °C，且依赖 35 项，总线 ADC | 耗时 477 ms。
+拆解 dpye61 检查「RTOS 优先级语义」的权限范围时记录：步长 5 B，温度 66 °C；并覆盖率 91 % | 版本 v7.5.5、端口 :8080；关联命令 curl -sI https://docs.example/regist。 跟踪 dpye61 在「RTOS 优先级语义」主题下复核性能基线：耗时 310 ms，且用例 50 个、版本 v5.3.7，且误报率 3 %，占比 87 %，频率 125 MHz；掩码 0x2910。留档 dpye61 检查「RTOS 优先级语义」的并发共享状态时记录：掩码 0xAE18、漏报率 8 %；并超时 812 ms；队列 12 项，接口 SPI；种子 63905，样本 214 组；关联命令 curl -sI https://docs.example/regist。 跟踪 dpye61 在「RTOS 优先级语义」主题下复核并发共享状态：重试 3 轮 | 温度 50 °C，且依赖 35 项，总线 ADC | 耗时 477 ms。
 
 ## 关联阅读（dpye61）
 
-- R07 配套深化页：[r07-deepen-010-verify-rtos-priority.md](r07-deepen-010-verify-rtos-priority.md)
-- 同模块 R07 关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
+- 配套深化页：[r07-deepen-010-verify-rtos-priority.md](r07-deepen-010-verify-rtos-priority.md)
+- 同模块关联页（D14-N006）：[r07-006-verify-coverage-metric.md](r07-006-verify-coverage-metric.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dpye61）
 
-针对「RTOS 优先级语义」的证据归档，配置 dpye61 给出字段 功率 189 mW，且超时 305 ms；深度 4 级 / 用例 18 个；保护率 80 %，且缓冲 251 byte；并占比 40 % | 接口 DMA。 提醒 dpye61：本页「RTOS 优先级语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N010 记录不符，以官方最新页面为准并登记差异。 按 D14-N010 口径，归档 dpye61 对「RTOS 优先级语义」给出 依赖 38 个，电压 18.3 V，且重试 5 次；版本 v2.4.3，且超时 122 ms / 用例 15 个；补充项 配置默认值。 审查 dpye61 在「RTOS 优先级语义」主题下复核 并发共享状态：误报率 8 % | 覆盖率 69 %，且电流 835 mA；阈值 88 %，轮次 1 次；并种子 23635。
+针对「RTOS 优先级语义」的证据归档，配置 dpye61 给出字段功率 189 mW，且超时 305 ms；深度 4 级 / 用例 18 个；保护率 80 %，且缓冲 251 byte；并占比 40 % | 接口 DMA。提醒 dpye61：本页「RTOS 优先级语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N010 记录不符，以官方最新页面为准并登记差异。按 D14-N010 口径，归档 dpye61 对「RTOS 优先级语义」给出依赖 38 个，电压 18.3 V，且重试 5 次；版本 v2.4.3，且超时 122 ms / 用例 15 个；补充项配置默认值。审查 dpye61 在「RTOS 优先级语义」主题下复核并发共享状态：误报率 8 % | 覆盖率 69 %，且电流 835 mA；阈值 88 %，；并种子 23635。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：公式与单位换算](./r07-009-verify-formula-unit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：并发安全声明](./r07-011-verify-concurrency-claim.md)

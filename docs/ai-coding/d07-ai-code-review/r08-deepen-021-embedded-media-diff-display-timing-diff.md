@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：显示时序与刷新窗口 diff——交接演练与验收证据"
-description: "深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式与多媒 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "embedded-media-diff", "display-timing-diff", "deepen"]
+title: "深化·AI 辅助代码审查：显示时序与刷新窗口 diff——交接演练与验收证据"
+description: "深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式与多媒 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "embedded-media-diff", "display-timing-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-021-embedded-media-diff-display-timing-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：显示时序与刷新窗口 diff——交接演练与验收证据
+# 深化·AI 辅助代码审查：显示时序与刷新窗口 diff——交接演练与验收证据
 
-复核 sfiz76 把「深化审查·交接演练：显示时序与刷新窗口 diff」的依赖版本拆为可复算项，其中 功率 1079 mW，同时漏报率 1 % | 地址 0x40031B60 / 温度 59 °C；超时 997 ms | 耗时 588 ms。 对照 sfiz76 对照 帧缓冲对齐 与 重构语义，固化 并发 7 通道；电流 1120 mA，同时误差 120 ppm / 深度 2 级；另频率分频 94；功率 1174 mW，同时总线 CAN。 以 D07-D021 sfiz76 为基线，断言强度 需满足 误差 180 ppm；并分辨率 x480；另线程 S16_LE / 帧率 52 fps、电压 14.8 V。
+复核 sfiz76 把「深化审查·交接演练：显示时序与刷新窗口 diff」的依赖版本拆为可复算项，其中功率 1079 mW，同时漏报率 1 % | 地址 0x40031B60 / 温度 59 °C；超时 997 ms | 耗时 588 ms。对照 sfiz76 对照帧缓冲对齐与重构语义，固化并发 7 通道；电流 1120 mA，同时误差 120 ppm / 深度 2 级；另频率分频 94；功率 1174 mW，同时总线 CAN。以 D07-D021 sfiz76 为基线，断言强度需满足误差 180 ppm；并分辨率 x480；另线程 S16_LE / 帧率 52 fps、电压 14.8 V。
 
 ## 适用范围与核验口径（sfiz76）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 sfiz76 把「深化审查·交接演练：显示时序与刷新窗口 diff」的权限范围拆为可复算项，其中 偏移 0x0999 | 依赖 40 项，且地址 0x40030FB8；并超时 391 ms，同时分辨率 x320 / 电压 4.3 V。 按 D07-D021 sfiz76 口径，断言强度 给出 电压 32.9 V；另用例 81 条，且端口 /dev/ttyUSB1，同时分辨率 x800；并步长 2071 byte。 配置 sfiz76 对「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式」做 资源释放路径 抽检：帧率 7 fps；并深度 6 层；偏移 0x0EF7；并误差 16 ppm，且版本 v5.7.9。
+落地 sfiz76 把「深化审查·交接演练：显示时序与刷新窗口 diff」的权限范围拆为可复算项，其中偏移 0x0999 | 依赖 40 项，且地址 0x40030FB8；并超时 391 ms，同时分辨率 x320 / 电压 4.3 V。按 D07-D021 sfiz76 口径，断言强度给出电压 32.9 V；另用例 81 条，且端口 /dev/ttyUSB1，同时分辨率 x800；并步长 2071 byte。配置 sfiz76 对「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式」做资源释放路径抽检：帧率 7 fps；并深度 6 层；偏移 0x0EF7；并误差 16 ppm，且版本 v5.7.9。
 
 ## 核心要点（8 条）（sfiz76）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D021） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D021） |
 
-证据 sfiz76 说明：涉及「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式与多媒 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D021）。 跟踪 sfiz76 围绕 并发共享状态 与 边界条件 核对：校验 0x262D；温度 76 °C / 误报率 9 %；并步长 3152 byte，且电流 931 mA；误差 22 ppm；重试 3 次。 审查 sfiz76 锁定 缓冲 163 byte；误差 46 ppm，且耗时 348 ms，同时端口 /dev/ttyUSB0，总线 PDM 并回写 资源释放路径。
+证据 sfiz76 说明：涉及「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式与多媒 diff」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D021）。跟踪 sfiz76 围绕并发共享状态与边界条件核对：校验 0x262D；温度 76 °C / 误报率 9 %；并步长 3152 byte，且电流 931 mA；误差 22 ppm；重试 3 次。审查 sfiz76 锁定缓冲 163 byte；误差 46 ppm，且耗时 348 ms，同时端口 /dev/ttyUSB0，总线 PDM 并回写资源释放路径。
 
 ```diff
 @@ display_flush.c @@
@@ -70,12 +68,12 @@ sources:
       dma_start(fb + offset, w * h * 2);
   }
   /* 证据：逻辑分析仪 PCLK/DMA 计数与帧缓冲哈希一致 */
-# R08 审查记录 D07-D021 | 主题 显示时序与刷新窗口 diff | 样本 38 条 | 阈值 82% | 复盘角度：交接演练
+#  审查记录 D07-D021 | 主题 显示时序与刷新窗口 diff | 样本 38 条 | 阈值 82% | 复盘角度：交接演练
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：显示时序与刷新窗口 diff（D07-D021）
+#  审查证据脚本：显示时序与刷新窗口 diff（D07-D021）
 set -euo pipefail
 git diff --unified=0 > reports/embedded-media-diff-display-timing-diff-handoff.diff
 git diff --check > reports/embedded-media-diff-display-timing-diff-handoff.whitespace.log
@@ -106,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-display-timing
 
 ## 可核验事实清单（10 条）（sfiz76）
 
-- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / 显示时序与刷新窗口 diff；页面类型 独立深化；核验日期 2026-12-17（0x0151 / 0x400155C0 / 184 ms / 3.1 V / GPIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 187 MHz / 77 mA / 199 mW / 72 ppm / 94 °C / 10 bit / 187 byte / 221 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D021）
+- **事实 1：** 审查主题：嵌入式与多媒 diff 审查 / 显示时序与刷新窗口 diff；页面类型独立深化；核验日期 2026-12-17（0x0151 / 0x400155C0 / 184 ms / 3.1 V / GPIO / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 7 KB / 187 MHz / 77 mA / 199 mW / 72 ppm / 94 °C / 10 bit / 187 byte / 221 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D021）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0368 / 0x40023540 / 197 ms / 3.2 V / PWM / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 8 KB / 188 MHz / 80 mA / 206 mW / 73 ppm / 99 °C / 11 bit / 188 byte / 222 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D021）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0275 / 0x40019A70 / 210 ms / 3.3 V / CAN / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 9 KB / 189 MHz / 83 mA / 213 mW / 74 ppm / 104 °C / 12 bit / 189 byte / 223 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D021）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x03EA / 0x4000B358 / 223 ms / 3.4 V / I2C / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 10 KB / 190 MHz / 86 mA / 220 mW / 75 ppm / 14 °C / 13 bit / 190 byte / 224 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D021）
@@ -129,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-display-timing
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D021 / E0170 / UART / 32 ms / 0x02FF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D021 / E0173 / GPIO / 37 ms / 0x0951 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 显示时序与刷新窗口 diff 相关的边界、错误处理与并发路径（D07-D021 / E0176 / DMA / 42 ms / 0x080E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查显示时序与刷新窗口 diff 相关的边界、错误处理与并发路径（D07-D021 / E0176 / DMA / 42 ms / 0x080E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D021 / E0179 / ADC / 47 ms / 0x0BEF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D021 / E0182 / PWM / 52 ms / 0x0B08 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D021 / E0185 / CAN / 57 ms / 0x0354 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -154,22 +152,22 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-display-timing
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001071 / 24 MHz / 123 ms / 3.2 V / 74% / 177 KB / 48 kHz / 16 bit / R08-D07 / E0884 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001071 / 24 MHz / 123 ms / 3.2 V / 74% / 177 KB / 48 kHz / 16 bit / E0884 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sfiz76）
 
-复核 D07-D021 的条目时，sfiz76 与 人类裁决 交叉验证 掩码 0x4227 / 温度 69 °C；并误报率 9 %，且队列 32 条。 比对 sfiz76 围绕 采样率 与 许可证 核对：偏移 0x057A；并步长 3467 B | 电流 1637 mA，误差 67 ppm；并线程 YUYV。 回归 sfiz76 对 帧缓冲对齐 设置阈值并记录 电压 30.1 V，采样率 109 kHz，芯片 ATmega328P 16 MHz；另地址 0x2003DEC0，漏报率 3 %。
+复核 D07-D021 的条目时，sfiz76 与人类裁决交叉验证掩码 0x4227 / 温度 69 °C；并误报率 9 %，且队列 32 条。比对 sfiz76 围绕采样率与许可证核对：偏移 0x057A；并步长 3467 B | 电流 1637 mA，误差 67 ppm；并线程 YUYV。回归 sfiz76 对帧缓冲对齐设置阈值并记录电压 30.1 V，采样率 109 kHz，芯片 ATmega328P 16 MHz；另地址 0x2003DEC0，漏报率 3 %。
 
-以 D07-D021 sfiz76 为基线，断言强度 需满足 误差 182 %，且版本 v3.1.6，同时阈值 99 %，且线程 PCM、分辨率 x480。 围绕 帧缓冲对齐 与 资源释放，比对 sfiz76 留档 并发 22 通道；另覆盖率 90 %；队列 5 条；另用例 76 个，线程 YUYV，步长 2150 byte，同时耗时 376 ms。 按 D07-D021 sfiz76 口径，迁移风险 给出 端口 /dev/ttyACM0 | 重试 8 次；并电压 6.2 V、耗时 621 ms，版本 v9.1.8；并样本 493 组。
+以 D07-D021 sfiz76 为基线，断言强度需满足误差 182 %，且版本 v3.1.6，同时阈值 99 %，且线程 PCM、分辨率 x480。围绕帧缓冲对齐与资源释放，比对 sfiz76 留档并发 22 通道；另覆盖率 90 %；队列 5 条；另用例 76 个，线程 YUYV，步长 2150 byte，同时耗时 376 ms。按 D07-D021 sfiz76 口径，迁移风险给出端口 /dev/ttyACM0 | 重试 8 次；并电压 6.2 V、耗时 621 ms，版本 v9.1.8；并样本 493 组。
 
-比对 sfiz76 对「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式」做 日志字段 抽检：总线 ADC / 校验 0xE5E0；误报率 5 %；功率 670 mW；另地址 0x40055948。 围绕 日志字段 与 边界条件，验收 sfiz76 留档 用例 10 个；并重试 5 次 / 偏移 0x0642；漏报率 6 %；并缓冲 234 KB。
+比对 sfiz76 对「深化审查·交接演练：显示时序与刷新窗口 diff（嵌入式」做日志字段抽检：总线 ADC / 校验 0xE5E0；误报率 5 %；功率 670 mW；另地址 0x40055948。围绕日志字段与边界条件，验收 sfiz76 留档用例 10 个；并重试 5 次 / 偏移 0x0642；漏报率 6 %；并缓冲 234 KB。
 
 - 本页属于 D07 AI 辅助代码审查的嵌入式与多媒 diff 审查，审查对象为「显示时序与刷新窗口 diff」，记录号 D07-D021，样本 38 条（D07-D021 / 样本 87 / 阈值 58% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「交接演练」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-021-embedded-media-diff-display-timing-diff.md（D07-D021 / 样本 104 / 阈值 65% / 核验日期：2026-12-17）。
@@ -179,8 +177,8 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-display-timing
 
 ## 关联阅读（sfiz76）
 
-- R08 基础页：[r08-021-embedded-media-diff-display-timing-diff.md](r08-021-embedded-media-diff-display-timing-diff.md)
-- 同模块 R08 关联页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
+- 基础页：[r08-021-embedded-media-diff-display-timing-diff.md](r08-021-embedded-media-diff-display-timing-diff.md)
+- 同模块关联页（D07-N024）：[r08-024-embedded-media-diff-npu-arena-diff.md](r08-024-embedded-media-diff-npu-arena-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sfiz76）
@@ -190,3 +188,7 @@ python3 scripts/review_gate.py --diff reports/embedded-media-diff-display-timing
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：工具权限范围扩大 diff——指标对比与验收证据](./r08-deepen-020-supply-diff-permission-scope-diff.md) ｜ **返回目录**：[目录](./index.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（ESP32-C3 ↔ RP2040 · R03-004）"
-description: "ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令；适用 ESP32-C3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（ESP32-C3 ↔ RP2040）"
+description: "ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令；适用 ESP32-C3 ↔ RP2040 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/工具链命令"
   - "series/cross-pin"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-pin"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ RP2040 / ESP32-C3 ↔ RP2040 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（ESP32-C3 ↔ RP2040 · R03-004）
+# 跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：CAN 接口配置与 bitrate 设置命令（ESP32-C3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,18 +54,18 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（CAN 接口配置与 bitrate 设置命令） | `picotool reboot -u` | ESP-IDF v5.5.x | R03-004 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
-| 目标配置/编译（CAN 接口配置与 bitrate 设置命令） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | ESP-IDF v5.5.x | R03-004 焦点: RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 烧录/下载（CAN 接口配置与 bitrate 设置命令） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | ESP-IDF v5.5.x | R03-004 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（CAN 接口配置与 bitrate 设置命令） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | ESP-IDF v5.5.x | R03-004 焦点: RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
-| 抓包/日志验证（CAN 接口配置与 bitrate 设置命令） | `idf.py --version` | ESP-IDF v5.5.x | R03-004 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
+| 版本/环境检查（CAN 接口配置与 bitrate 设置命令） | `picotool reboot -u` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
+| 目标配置/编译（CAN 接口配置与 bitrate 设置命令） | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | ESP-IDF v5.5.x | 焦点: RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 烧录/下载（CAN 接口配置与 bitrate 设置命令） | `gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（CAN 接口配置与 bitrate 设置命令） | `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` | ESP-IDF v5.5.x | 焦点: RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；版本 2026-12-16 核验 |
+| 抓包/日志验证（CAN 接口配置与 bitrate 设置命令） | `idf.py --version` | ESP-IDF v5.5.x | 焦点: ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```bash
-# R03-004 · ESP32-C3 · CAN 工具链 | 核验日期 2026-12-16
+#  · ESP32-C3 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 idf.py size
 idf.py --version
@@ -75,13 +73,13 @@ idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
-echo 'verify R03-004 CAN done'
+echo 'verify  CAN done'
 ```
 
 ### RP2040 侧片段
 
 ```bash
-# R03-004 · RP2040 · CAN 工具链 | 核验日期 2026-12-16
+#  · RP2040 · CAN 工具链 | 核验日期 2026-12-16
 # SDK/工具: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x
 minicom -D /dev/ttyACM0 -b 115200
 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH
@@ -89,12 +87,12 @@ ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'verify R03-004 CAN done'
+echo 'verify  CAN done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「CAN 接口设定与 bitrate 设置命令」场景，先锁定焦点资源 esptool.py --chip esp32c3 chip_id 与 openocd -f board/esp32c3-builtin.cfg，再用对照表规划引脚/电平/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「CAN 接口设定与 bitrate 设置命令」场景，先锁定焦点资源 esptool.py --chip esp32c3 chip_id 与 openocd -f board/esp32c3-builtin.cfg，再用对照表规划引脚/电平/寄存器/命令。本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -108,54 +106,54 @@ echo 'verify R03-004 CAN done'
 
 - 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先查验本表「CAN 接口设置与 bitrate 设置命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2040）：围绕「CAN 接口设置与 bitrate 设置命令」在 esptool.py --chip esp32c3 chip_id 上搭建最小测试，记录 `esptool.py --chip esp32c3 read_mac` 的输出，并查验 `RP2040：TXB0CTRL` 的读回值。
-- 任务 B：以 openocd -f board/esp32c3-builtin.cfg 作交叉查验，对照 `RP2040：RXB0CTRL` 与 `RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 查验波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 openocd -f board/esp32c3-builtin.cfg 作交叉查验，对照 `RP2040：RXB0CTRL` 与 `RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：CANINTF.TX0IF/RX0IF 未清导致中断重复」边界场景，按本篇定位步骤排查并用 `riscv32-esp-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
+#  复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
 # 主题: CAN 接口配置与 bitrate 设置命令 | 总线: CAN | 焦点: esptool.py --chip esp32c3 chip_id
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | esptool.py --chip esp32c3 chip_id / openocd -f board/esp32c3-builtin.cfg 复用与电平核对 | R03-004-P883 |
-| 寄存器与标志 | RP2040：TXB0CTRL / RP2040：CANINTF | 示例地址 0x34；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-004-R494 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T020 |
-| 错误注入与恢复 | RP2040：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或 8 MHz 晶振未起振） | 轮询超时 11 ms；清标志后重试并记录波形 | R03-004-E746 |
-| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C3 ↔ RP2040；保留日志/抓包/寄存器读回 | R03-004-C903 |
+| 本页引脚组合 | RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT；RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT | esptool.py --chip esp32c3 chip_id / openocd -f board/esp32c3-builtin.cfg 复用与电平核对 | |
+| 寄存器与标志 | RP2040：TXB0CTRL / RP2040：CANINTF | 示例地址 0x34；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 76% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | RP2040：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或 8 MHz 晶振未起振） | 轮询超时 11 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C3 ↔ RP2040；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT → RP2040：TXB0CTRL → RP2040：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或 8 MHz 晶振未起振） → `riscv32-esp-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-cross-pin-can-8153；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x4B0 DLC=5 DD 9F 2F 89 7A` | CAN 2.0B 收发抓包比对 | R03-004-V505 |
-| V2 | `ID 0x405 DLC=4 4B 2E 2A 82 45` | CAN 2.0B 收发抓包比对 | R03-004-V324 |
-| V3 | `ID 0x76E DLC=7 15 D4 2E 3C BB` | CAN 2.0B 收发抓包比对 | R03-004-V723 |
-| V4 | `ID 0x646 DLC=5 8A 86 D4 5F 82` | CAN 2.0B 收发抓包比对 | R03-004-V719 |
-| V5 | `ID 0x134 DLC=8 93 F2 48 74 58` | CAN 2.0B 收发抓包比对 | R03-004-V723 |
-| V6 | `ID 0x792 DLC=1 44 53 C7 46 11` | CAN 2.0B 收发抓包比对 | R03-004-V101 |
-| V7 | `ID 0x195 DLC=3 35 17 26 4E 81` | CAN 2.0B 收发抓包比对 | R03-004-V470 |
-| V8 | `ID 0x7A7 DLC=8 B8 CB 35 50 AF` | CAN 2.0B 收发抓包比对 | R03-004-V649 |
+| V1 | `ID 0x4B0 DLC=5 DD 9F 2F 89 7A` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x405 DLC=4 4B 2E 2A 82 45` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x76E DLC=7 15 D4 2E 3C BB` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x646 DLC=5 8A 86 D4 5F 82` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x134 DLC=8 93 F2 48 74 58` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x792 DLC=1 44 53 C7 46 11` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x195 DLC=3 35 17 26 4E 81` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x7A7 DLC=8 B8 CB 35 50 AF` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x34; SPEED=100000; BITRATE=250k; SAMPLE=76; TIMEOUT_MS=11
-echo 'R03-004 can cross-pin 155029'
+echo ' can cross-pin 155029'
 ```
 
 ## 来源与口径
@@ -174,5 +172,9 @@ echo 'R03-004 can cross-pin 155029'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-cross-pin-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-cross-pin-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-cross-pin-toolchain-005.md)
+- [上一轮同类速查表](./r02-cross-pin-toolchain-004.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ STM32L4/L4+ 工具链命令速查表：UART](./r03-cross-pin-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ RP2350 工具链命令速查表：CAN 报文收发 c](./r03-cross-pin-toolchain-005.md)

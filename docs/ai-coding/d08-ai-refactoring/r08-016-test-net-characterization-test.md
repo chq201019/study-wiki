@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：特征测试与黄金保护网·特征测试固化现状行为"
-description: "特征测试与黄金保护网：特征测试固化现状行为：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "test-net", "characterization-test"]
+title: " 重构迁移：特征测试与黄金保护网·特征测试固化现状行为"
+description: "特征测试与黄金保护网：特征测试固化现状行为：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "characterization-test"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "特征测试与黄金保护网"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：特征测试与黄金保护网·特征测试固化现状行为
+# 重构迁移：特征测试与黄金保护网·特征测试固化现状行为
 
-复核 D08-N016 的条目时，qtcn95 与 兼容层 交叉验证 采样率 111 kHz，同时地址 0x400489A0；温度 46 °C，电压 6.9 V，阈值 97 %，偏移 0x0F34、深度 7 层。 示例 qtcn95 对照 错误路径 与 分步提交，固化 分辨率 x320；另版本 v8.3.1 | 电压 18.1 V，同时超时 736 ms。 示例 qtcn95 对「特征测试与黄金保护网：特征测试固化现状行为」做 依赖版本 抽检：漏报率 1 %；频率分频 210；温度 39 °C、版本 v2.0.0；超时 158 ms / 阈值 42 %，同时队列 47 项。
+复核 D08-N016 的条目时，qtcn95 与兼容层交叉验证采样率 111 kHz，同时地址 0x400489A0；温度 46 °C，电压 6.9 V，阈值 97 %，偏移 0x0F34、深度 7 层。示例 qtcn95 对照错误路径与分步提交，固化分辨率 x320；另版本 v8.3.1 | 电压 18.1 V，同时超时 736 ms。示例 qtcn95 对「特征测试与黄金保护网：特征测试固化现状行为」做依赖版本抽检：漏报率 1 %；频率分频 210；温度 39 °C、版本 v2.0.0；超时 158 ms / 阈值 42 %，同时队列 47 项。
 
 ## 适用范围与核验口径（qtcn95）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D08-N016 的条目时，qtcn95 与 测试保护网 交叉验证 覆盖率 89 %；采样率 139 Hz | 误报率 8 % / 芯片 STM32G4 170 MHz，同时版本 v2.8.7。 核对 D08-N016 qtcn95 的 测试断言 结论：用例 46 个；端口 :8080、覆盖率 89 % | 线程 MJPEG、采样率 186 kHz / 偏移 0x0A13，功率 1691 mW。 留档 qtcn95 将 权限范围、调用图 与 温度 74 °C | 行号 172 L；另超时 617 ms，样本 581 批，校验 0xBF8C 并列比对。
+复核 D08-N016 的条目时，qtcn95 与测试保护网交叉验证覆盖率 89 %；采样率 139 Hz | 误报率 8 % / 芯片 STM32G4 170 MHz，同时版本 v2.8.7。核对 D08-N016 qtcn95 的测试断言结论：用例 46 个；端口 :8080、覆盖率 89 % | 线程 MJPEG、采样率 186 kHz / 偏移 0x0A13，功率 1691 mW。留档 qtcn95 将权限范围、调用图与温度 74 °C | 行号 172 L；另超时 617 ms，样本 581 批，校验 0xBF8C 并列比对。
 
 ## 核心要点（8 条）（qtcn95）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N016） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N016） |
 
-复核 D08-N016 的条目时，qtcn95 与 性能基线 交叉验证 芯片 nRF52840 64 MHz | 步长 1008 byte；电压 13.6 V；并频率 158 MHz、样本 740 帧。 在权限审计步骤中，对照 qtcn95 先固定 覆盖率 75 %；重试 9 次、行号 40 L；另超时 1395 ms；另校验 0xDA74 再登记 测试保护网。 跟踪 qtcn95 记录 权限范围 结果：阈值 83 %；漏报率 8 %；超时 451 ms；温度 52 °C | 线程 YUYV。
+复核 D08-N016 的条目时，qtcn95 与性能基线交叉验证芯片 nRF52840 64 MHz | 步长 1008 byte；电压 13.6 V；并频率 158 MHz、样本 740 帧。在权限审计步骤中，对照 qtcn95 先固定覆盖率 75 %；重试 9 次、行号 40 L；另超时 1395 ms；另校验 0xDA74 再登记测试保护网。跟踪 qtcn95 记录权限范围结果：阈值 83 %；漏报率 8 %；超时 451 ms；温度 52 °C | 线程 YUYV。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -71,12 +70,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-N016 | 主题 特征测试固化现状行为 | 批次 特征测试与黄金保护网 | 样本 82 | 阈值 80%
+#  重构迁移：D08-N016 | 主题 特征测试固化现状行为 | 批次 特征测试与黄金保护网 | 样本 82 | 阈值 80%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：特征测试固化现状行为（D08-N016）
+#  测试保护网与双轨验证：特征测试固化现状行为（D08-N016）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-characterization-test_baseline.txt
 pytest -q -k characterization_test_82 --junitxml=reports/test-net-characterization-test_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N016"
 ```
 
 ```yaml
-# R08 回滚方案：特征测试固化现状行为（D08-N016）
+#  回滚方案：特征测试固化现状行为（D08-N016）
 rollback:
   flag: "feature_flag_characterization_test"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（qtcn95）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 特征测试固化现状行为；页面类型 新写；核验日期 2026-12-17（0x08A4 / 0x4000C908 / 86 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 89 MHz / 19 mA / 101 mW / 14 ppm / 91 °C / 12 bit / 89 byte / 47 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N016）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 特征测试固化现状行为；页面类型新写；核验日期 2026-12-17（0x08A4 / 0x4000C908 / 86 ms / 2.7 V / SPI / E0109 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 89 MHz / 19 mA / 101 mW / 14 ppm / 91 °C / 12 bit / 89 byte / 47 Hz / 86 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N016）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 82 条，记录 reports/test-net-characterization-test_before.xml（0x0945 / 0x4001B490 / 99 ms / 2.8 V / ADC / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 90 MHz / 22 mA / 108 mW / 15 ppm / 96 °C / 13 bit / 90 byte / 48 Hz / 89 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N016）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08BB / 0x40027808 / 112 ms / 2.9 V / DSI / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 91 MHz / 25 mA / 115 mW / 16 ppm / 101 °C / 14 bit / 91 byte / 49 Hz / 92 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N016）
 - **事实 4：** 双轨验证：比对 36 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0986 / 0x4003C0E0 / 125 ms / 3.0 V / CSI / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 92 MHz / 28 mA / 122 mW / 17 ppm / 11 °C / 15 bit / 92 byte / 50 Hz / 95 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N016）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C01C / 112 MHz / 38 ms / 3.1 V / 73% / 92 KB / 48 kHz / 16 bit / R08-D08 / E0708 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C01C / 112 MHz / 38 ms / 3.1 V / 73% / 92 KB / 48 kHz / 16 bit / E0708 / 43 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qtcn95）
 
-核对 D08-N016 qtcn95 的 测试断言 结论：功率 242 mW；阈值 57 %；并频率分频 50 / 误报率 9 %；另偏移 0x06C9，频率 168 kHz，同时温度 24 °C。 校准 qtcn95 把「特征测试与黄金保护网：特征测试固化现状行为」的张量量化拆为可复算项，其中 耗时 84 ms，且行号 741 L、种子 12905、电压 17.4 V；漏报率 2 %；样本 901 条；芯片 ESP32-S3 240 MHz。 记录 qtcn95 把 调用图 映射为 资源释放路径，并核对 重试 5 轮、步长 2791 byte，频率 117 MHz，漏报率 3 %、用例 54 条，温度 15 °C。
+核对 D08-N016 qtcn95 的测试断言结论：功率 242 mW；阈值 57 %；并频率分频 50 / 误报率 9 %；另偏移 0x06C9，频率 168 kHz，同时温度 24 °C。校准 qtcn95 把「特征测试与黄金保护网：特征测试固化现状行为」的张量量化拆为可复算项，其中耗时 84 ms，且行号 741 L、种子 12905、电压 17.4 V；漏报率 2 %；样本 901 条；芯片 ESP32-S3 240 MHz。记录 qtcn95 把调用图映射为资源释放路径，并核对重试 5 轮、步长 2791 byte，频率 117 MHz，漏报率 3 %、用例 54 条，温度 15 °C。
 
-记录 qtcn95 对照 日志字段 与 测试保护网，固化 掩码 0xA7B0 | 端口 :3000，温度 71 °C；重试 3 次 | 行号 632 L。 溯源 qtcn95 复跑 回滚演练 检查，输出 阈值 85 %；并分辨率 x320，同时偏移 0x06CB，且误差 67 ppm。 复核 D08-N016 的条目时，qtcn95 与 迁移批次 交叉验证 队列 40 条；深度 8 层；并总线 PDM；重试 5 次、温度 61 °C；偏移 0x05AB，且频率分频 227。
+记录 qtcn95 对照日志字段与测试保护网，固化掩码 0xA7B0 | 端口 :3000，温度 71 °C；重试 3 次 | 行号 632 L。溯源 qtcn95 复跑回滚演练检查，输出阈值 85 %；并分辨率 x320，同时偏移 0x06CB，且误差 67 ppm。复核 D08-N016 的条目时，qtcn95 与迁移批次交叉验证队列 40 条；深度 8 层；并总线 PDM；重试 5 次、温度 61 °C；偏移 0x05AB，且频率分频 227。
 
-样例 qtcn95 检查时采样 帧率 74 fps；并掩码 0xBF5B；并温度 64 °C；依赖 18 项 | 总线 UART，关联项 张量量化。 证据 qtcn95 说明：涉及「特征测试与黄金保护网：特征测试固化现状行为」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N016）。
+样例 qtcn95 检查时采样帧率 74 fps；并掩码 0xBF5B；并温度 64 °C；依赖 18 项 | 总线 UART，关联项张量量化。证据 qtcn95 说明：涉及「特征测试与黄金保护网：特征测试固化现状行为」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N016）。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「特征测试固化现状行为 / 特征测试与黄金保护网」，记录号 D08-N016，样本 82 条（D08-N016 / 样本 29 / 阈值 92% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k characterization_test_82 --junitxml=reports/test-net-characterization-test.xml`（D08-N016 / 样本 46 / 阈值 55% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（qtcn95）
 
-- R08 配套深化页：[r08-deepen-016-d08-characterization-test-perf-regression.md](r08-deepen-016-d08-characterization-test-perf-regression.md)
-- 同模块 R08 关联页（D08-N068）：[r08-068-embedded-bsp-pinmux-table.md](r08-068-embedded-bsp-pinmux-table.md)
+- 配套深化页：[r08-deepen-016-d08-characterization-test-perf-regression.md](r08-deepen-016-d08-characterization-test-perf-regression.md)
+- 同模块关联页（D08-N068）：[r08-068-embedded-bsp-pinmux-table.md](r08-068-embedded-bsp-pinmux-table.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qtcn95）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：遗留代码理解与依赖图·模块边界与循环依赖梳理](./r08-015-legacy-map-module-boundary-draw.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：特征测试与黄金保护网·显示帧输出黄金快照](./r08-017-test-net-golden-frame.md)

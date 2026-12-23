@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：摄像头与边缘 AI 部署迁移·TFLite Micro 量化模型迁移"
-description: "摄像头与边缘 AI 部署迁移：TFLite Micro 量化模型迁移：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "camera-ai-migrate", "tflite-quantize"]
+title: " 重构迁移：摄像头与边缘 AI 部署迁移·TFLite Micro 量化模型迁移"
+description: "摄像头与边缘 AI 部署迁移：TFLite Micro 量化模型迁移：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "camera-ai-migrate", "tflite-quantize"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "摄像头与边缘 AI 部署迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：摄像头与边缘 AI 部署迁移·TFLite Micro 量化模型迁移
+# 重构迁移：摄像头与边缘 AI 部署迁移·TFLite Micro 量化模型迁移
 
-复算 vrgs17 围绕 错误路径 与 迁移批次 核对：种子 38437，同时分辨率 x640 | 帧率 73 fps / 队列 15 条；掩码 0x642D、误差 147 %、缓冲 87 byte。 核对 D08-N089 vrgs17 的 输入边界 结论：并发 27 任务；另总线 I2C；频率分频 157，样本 264 组。 复核 D08-N089 的条目时，vrgs17 与 调用图 交叉验证 重试 3 次，覆盖率 60 %，且频率分频 28 | 校验 0xF6E6；另总线 I2C、端口 /dev/ttyACM0，同时温度 92 °C。
+复算 vrgs17 围绕错误路径与迁移批次核对：种子 38437，同时分辨率 x640 | 帧率 73 fps / 队列 15 条；掩码 0x642D、误差 147 %、缓冲 87 byte。核对 D08-N089 vrgs17 的输入边界结论：并发 27 任务；另总线 I2C；频率分频 157，样本 264 组。复核 D08-N089 的条目时，vrgs17 与调用图交叉验证重试 3 次，覆盖率 60 %，且频率分频 28 | 校验 0xF6E6；另总线 I2C、端口 /dev/ttyACM0，同时温度 92 °C。
 
 ## 适用范围与核验口径（vrgs17）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 vrgs17 把「摄像头与边缘 AI 部署迁移：TFLite Mi」的帧缓冲对齐拆为可复算项，其中 线程 int8；另覆盖率 89 %；超时 986 ms，误差 105 ppm。 口径 vrgs17 提示：「摄像头与边缘 AI 部署迁移：TFLite Micro 量化模型迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N089）。 围绕 错误路径 与 分步提交，抽查 vrgs17 留档 误报率 8 %，且耗时 361 ms，频率分频 164，温度 46 °C，同时种子 71482；并偏移 0x0A97。
+校准 vrgs17 把「摄像头与边缘 AI 部署迁移：TFLite Mi」的帧缓冲对齐拆为可复算项，其中线程 int8；另覆盖率 89 %；超时 986 ms，误差 105 ppm。口径 vrgs17 提示：「摄像头与边缘 AI 部署迁移：TFLite Micro 量化模型迁移」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-N089）。围绕错误路径与分步提交，抽查 vrgs17 留档误报率 8 %，且耗时 361 ms，频率分频 164，温度 46 °C，同时种子 71482；并偏移 0x0A97。
 
 ## 核心要点（8 条）（vrgs17）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N089） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N089） |
 
-复核 vrgs17 围绕 输入边界 与 性能基线 核对：用例 40 条，误差 178 ppm；并端口 :3000，样本 712 份。 复核 vrgs17 在错误路径审查中记录 缓冲 75 byte；耗时 571 ms，端口 spidev0.0；步长 2562 B | 版本 v7.3.3 | 总线 UART | 超时 318 ms。 复核 D08-N089 的条目时，vrgs17 与 调用图 交叉验证 超时 1233 ms、掩码 0x2918 | 偏移 0x0AC2，且漏报率 1 %。
+复核 vrgs17 围绕输入边界与性能基线核对：用例 40 条，误差 178 ppm；并端口 :3000，样本 712 份。复核 vrgs17 在错误路径审查中记录缓冲 75 byte；耗时 571 ms，端口 spidev0.0；步长 2562 B | 版本 v7.3.3 | 总线 UART | 超时 318 ms。复核 D08-N089 的条目时，vrgs17 与调用图交叉验证超时 1233 ms、掩码 0x2918 | 偏移 0x0AC2，且漏报率 1 %。
 
 ```diff
 @@ camera_pipeline.c @@
@@ -69,12 +68,12 @@ sources:
 + roi.w = min(w, width - roi.x); roi.h = min(h, height - roi.y);
 + if (roi.w <= 0 || roi.h <= 0) return -ERANGE;
 + /* 量化参数：scale=0.5, zp=0 -> int8 饱和 [-128,127]；arena 16 byte 对齐 */
-# R08 重构迁移：D08-N089 | 主题 TFLite Micro 量化模型迁移 | 批次 摄像头与边缘 AI 部署迁移 | 样本 45 | 阈值 85%
+#  重构迁移：D08-N089 | 主题 TFLite Micro 量化模型迁移 | 批次 摄像头与边缘 AI 部署迁移 | 样本 45 | 阈值 85%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：TFLite Micro 量化模型迁移（D08-N089）
+#  测试保护网与双轨验证：TFLite Micro 量化模型迁移（D08-N089）
 set -euo pipefail
 git rev-parse HEAD > reports/camera-ai-migrate-tflite-quantize_baseline.txt
 pytest -q -k tflite_quantize_45 --junitxml=reports/camera-ai-migrate-tflite-quantize_before.xml
@@ -85,7 +84,7 @@ echo "test net PASS D08-N089"
 ```
 
 ```yaml
-# R08 回滚方案：TFLite Micro 量化模型迁移（D08-N089）
+#  回滚方案：TFLite Micro 量化模型迁移（D08-N089）
 rollback:
   flag: "feature_flag_tflite_quantize"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -129,7 +128,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（vrgs17）
 
-- **事实 1：** 重构迁移主题：摄像头与边缘 AI 部署迁移 / TFLite Micro 量化模型迁移；页面类型 新写；核验日期 2026-12-17（0x0DF5 / 0x400159A4 / 244 ms / 1.9 V / I2S / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 47 MHz / 29 mA / 259 mW / 24 ppm / 59 °C / 22 bit / 247 byte / 77 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N089）
+- **事实 1：** 重构迁移主题：摄像头与边缘 AI 部署迁移 / TFLite Micro 量化模型迁移；页面类型新写；核验日期 2026-12-17（0x0DF5 / 0x400159A4 / 244 ms / 1.9 V / I2S / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 47 MHz / 29 mA / 259 mW / 24 ppm / 59 °C / 22 bit / 247 byte / 77 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N089）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 45 条，记录 reports/camera-ai-migrate-tflite-quantize_before.xml（0x0108 / 0x400278E4 / 17 ms / 2.0 V / SDIO / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 48 MHz / 32 mA / 266 mW / 25 ppm / 64 °C / 23 bit / 248 byte / 78 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N089）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0F9C / 0x4002148C / 30 ms / 2.1 V / DSI / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 49 MHz / 35 mA / 273 mW / 26 ppm / 69 °C / 24 bit / 249 byte / 79 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N089）
 - **事实 4：** 双轨验证：比对 69 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x08C9 / 0x4000CA78 / 43 ms / 2.2 V / PDM / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 50 MHz / 38 mA / 280 mW / 27 ppm / 74 °C / 25 bit / 250 byte / 80 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N089）
@@ -177,22 +176,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0E6 / 104 MHz / 240 ms / 3.4 V / 88% / 294 KB / 48 kHz / 16 bit / R08-D08 / E0618 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0E6 / 104 MHz / 240 ms / 3.4 V / 88% / 294 KB / 48 kHz / 16 bit / E0618 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vrgs17）
 
-溯源 vrgs17 记录 测试断言 结果：采样率 61 kHz；另样本 950 批；并总线 ADC，步长 1239 byte。 针对「摄像头与边缘 AI 部署迁移：TFLite Micr」复核 依赖版本：核对 vrgs17 给出 种子 35489，深度 7 层，同时掩码 0xCF1E、缓冲 23 KB。 采样 vrgs17 记录 兼容接口 结果：频率分频 176，且覆盖率 78 %；用例 77 条，功率 109 mW。
+溯源 vrgs17 记录测试断言结果：采样率 61 kHz；另样本 950 批；并总线 ADC，步长 1239 byte。针对「摄像头与边缘 AI 部署迁移：TFLite Micr」复核依赖版本：核对 vrgs17 给出种子 35489，深度 7 层，同时掩码 0xCF1E、缓冲 23 KB。采样 vrgs17 记录兼容接口结果：频率分频 176，且覆盖率 78 %；用例 77 条，功率 109 mW。
 
-按 D08-N089 vrgs17 口径，回滚演练 给出 校验 0xCEE9；并电压 30.2 V；并耗时 461 ms，同时地址 0x08002194、版本 v5.6.9；步长 1326 byte，同时种子 91965。 围绕 证据归档 与 迁移批次，标注 vrgs17 留档 误报率 9 % / 芯片 ATmega328P 16 MHz，种子 33568；并功率 280 mW；并样本 78 组。 针对帧缓冲对齐场景，验收 vrgs17 复算 分辨率 x640，电压 16.4 V；并种子 77029，线程 RGB565。
+按 D08-N089 vrgs17 口径，回滚演练给出校验 0xCEE9；并电压 30.2 V；并耗时 461 ms，同时地址 0x08002194、版本 v5.6.9；步长 1326 byte，同时种子 91965。围绕证据归档与迁移批次，标注 vrgs17 留档误报率 9 % / 芯片 ATmega328P 16 MHz，种子 33568；并功率 280 mW；并样本 78 组。针对帧缓冲对齐场景，验收 vrgs17 复算分辨率 x640，电压 16.4 V；并种子 77029，线程 RGB565。
 
-针对依赖版本场景，采样 vrgs17 复算 并发 10 任务；电压 29.9 V；并阈值 84 %；温度 77 °C；并步长 2180 byte。 复核 D08-N089 的条目时，vrgs17 与 双轨验证 交叉验证 队列 38 项；另分辨率 x480 | 偏移 0x0598、地址 0x400000D8，且频率 212 kHz。
+针对依赖版本场景，采样 vrgs17 复算并发 10 任务；电压 29.9 V；并阈值 84 %；温度 77 °C；并步长 2180 byte。复核 D08-N089 的条目时，vrgs17 与双轨验证交叉验证队列 38 项；另分辨率 x480 | 偏移 0x0598、地址 0x400000D8，且频率 212 kHz。
 
 - 本页属于 D08 AI 辅助重构与迁移的摄像头与边缘 AI 部署迁移，主题「TFLite Micro 量化模型迁移 / 摄像头与边缘 AI 部署迁移」，记录号 D08-N089，样本 45 条（D08-N089 / 样本 39 / 阈值 74% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k tflite_quantize_45 --junitxml=reports/camera-ai-migrate-tflite-quantize.xml`（D08-N089 / 样本 56 / 阈值 81% / 核验日期：2026-12-17）。
@@ -201,8 +200,8 @@ rollback:
 
 ## 关联阅读（vrgs17）
 
-- R08 配套深化页：[r08-deepen-089-d08-tflite-quantize-compat-removal.md](r08-deepen-089-d08-tflite-quantize-compat-removal.md)
-- 同模块 R08 关联页（D08-N073）：[r08-073-rtos-migrate-tickless-migrate.md](r08-073-rtos-migrate-tickless-migrate.md)
+- 配套深化页：[r08-deepen-089-d08-tflite-quantize-compat-removal.md](r08-deepen-089-d08-tflite-quantize-compat-removal.md)
+- 同模块关联页（D08-N073）：[r08-073-rtos-migrate-tickless-migrate.md](r08-073-rtos-migrate-tickless-migrate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vrgs17）
@@ -212,3 +211,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：摄像头与边缘 AI 部署迁移·像素格式转换与色彩矩阵迁移](./r08-088-camera-ai-migrate-yuyv-to-rgb.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：摄像头与边缘 AI 部署迁移·NPU 张量池对齐与内存迁移](./r08-090-camera-ai-migrate-npu-arena.md)

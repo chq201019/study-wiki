@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：属性反例缩小 的最小复现已观测证据——R06 失败案例、复现验证与清单"
-description: "属性反例缩小 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "property-shrink", "min-repro", "deepen"]
+title: "深化：AI 辅助调试：属性反例缩小的最小复现已观测证据—— 失败案例、复现验证与清单"
+description: "属性反例缩小 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "property-shrink", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-007-property-shrink-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：属性反例缩小 的最小复现已观测证据——R06 失败案例、复现验证与清单
+# AI 辅助调试：属性反例缩小的最小复现已观测证据—— 失败案例、复现验证与清单
 
-示例 iqon90：阈值 90 %，电压 2.0 V，偏移 0xAECB，时钟 196 MHz，功率 648 mW，校验 0x9BD8。 口径 iqon90：校验 0xEC9E，掩码 0x2440，接口 CAN，总线 GPIO，样本 70 组；主题 属性反例缩小 · 最小复现已观测证据。 示例 iqon90：接口 SPI，总线 CAN，电压 3.1 V，频率 743 kHz，样本 12 组，功率 261 mW。
+示例 iqon90：阈值 90 %，电压 2.0 V，偏移 0xAECB，时钟 196 MHz，功率 648 mW，校验 0x9BD8。口径 iqon90：校验 0xEC9E，掩码 0x2440，接口 CAN，总线 GPIO，样本 70 组；主题属性反例缩小 · 最小复现已观测证据。示例 iqon90：接口 SPI，总线 CAN，电压 3.1 V，频率 743 kHz，样本 12 组，功率 261 mW。
 
 ## 适用范围与核验口径（pdeyxq）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 iqon90：样本 63 组；电流 137 mA；重试 2 次；校验 0x3122；超时 166 ms。 核对 iqon90：温度 40 °C，步长 15 B，电流 442 mA，功率 375 mW，时钟 229 MHz。 基线 iqon90：重试 3 轮；时钟 108 MHz；样本 22 条；频率 680 kHz；校验 0x91DC。
+示例 iqon90：样本 63 组；电流 137 mA；重试 2 次；校验 0x3122；超时 166 ms。核对 iqon90：温度 40 °C，步长 15 B，电流 442 mA，功率 375 mW，时钟 229 MHz。基线 iqon90：重试 3 轮；时钟 108 MHz；样本 22 条；频率 680 kHz；校验 0x91DC。
 
 ## 核心要点（8 条）（pdeyxq）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-007） |
 | `pytest -q -k property_shrink_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-007） |
 
-示例 iqon90：频率 239 kHz；超时 367 ms；温度 44 °C；电流 352 mA；电压 2.3 V；样本 41 条。 跟踪 iqon90：接口 GPIO、电流 771 mA、重试 3 轮、校验 0x3122、电压 2.6 V。 核对 iqon90：阈值 71 %，样本 118 组，功率 621 mW，电流 869 mA，掩码 0x3CB2。
+示例 iqon90：频率 239 kHz；超时 367 ms；温度 44 °C；电流 352 mA；电压 2.3 V；样本 41 条。跟踪 iqon90：接口 GPIO、电流 771 mA、重试 3 轮、校验 0x3122、电压 2.6 V。核对 iqon90：阈值 71 %，样本 118 组，功率 621 mW，电流 869 mA，掩码 0x3CB2。
 
 ```python
 # 主题：属性反例缩小 · 最小复现已观测证据（D05-deepen-007）
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40009021 / 88 MHz / 43 ms / 3.2 V / 88% / 97 KB / R06-D05 / E0793 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40009021 / 88 MHz / 43 ms / 3.2 V / 88% / 97 KB / E0793 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pdeyxq）
 
-记录 iqon90：电压 1.8 V，步长 56 B，重试 4 次，偏移 0xC631。 示例 iqon90：温度 55 °C；超时 513 ms；时钟 37 MHz；步长 22 KB。 示例 iqon90：超时 323 ms，温度 30 °C，掩码 0x759C，频率 687 kHz，样本 120 条，校验 0x9BD8；命令 pytest -q -x --tb=short。
+记录 iqon90：电压 1.8 V，步长 56 B，重试 4 次，偏移 0xC631。示例 iqon90：温度 55 °C；超时 513 ms；时钟 37 MHz；步长 22 KB。示例 iqon90：超时 323 ms，温度 30 °C，掩码 0x759C，频率 687 kHz，样本 120 条，校验 0x9BD8；命令 pytest -q -x --tb=short。
 
-样例 iqon90：步长 4 B，掩码 0x2440，超时 250 ms，时钟 201 MHz，总线 CAN。 归档 iqon90：电流 261 mA，频率 604 kHz，校验 0xDF25，电压 3.2 V，掩码 0x3CB2。 基线 iqon90：步长 11 KB；总线 ADC；时钟 45 MHz；电压 2.8 V。
+样例 iqon90：步长 4 B，掩码 0x2440，超时 250 ms，时钟 201 MHz，总线 CAN。归档 iqon90：电流 261 mA，频率 604 kHz，校验 0xDF25，电压 3.2 V，掩码 0x3CB2。基线 iqon90：步长 11 KB；总线 ADC；时钟 45 MHz；电压 2.8 V。
 
-示例 iqon90：电流 89 mA；步长 7 KB；接口 ADC；掩码 0x9BE9；校验 0x91DC。 配置 iqon90：偏移 0xF24A、步长 55 B、校验 0xDF25、掩码 0x9BE9、时钟 172 MHz。 配置 iqon90：样本 92 组、超时 84 ms、掩码 0x759C、步长 52 B、功率 403 mW、时钟 137 MHz。 配置 iqon90：电压 2.0 V、步长 32 KB、总线 UART、校验 0x3122、接口 DMA。 跟踪 iqon90：温度 58 °C；电压 3.2 V；样本 88 组；超时 185 ms；重试 6 次。
+示例 iqon90：电流 89 mA；步长 7 KB；接口 ADC；掩码 0x9BE9；校验 0x91DC。配置 iqon90：偏移 0xF24A、步长 55 B、校验 0xDF25、掩码 0x9BE9、时钟 172 MHz。配置 iqon90：样本 92 组、超时 84 ms、掩码 0x759C、步长 52 B、功率 403 mW、时钟 137 MHz。配置 iqon90：电压 2.0 V、步长 32 KB、总线 UART、校验 0x3122、接口 DMA。跟踪 iqon90：温度 58 °C；电压 3.2 V；样本 88 组；超时 185 ms；重试 6 次。
 
 ## 关联阅读（pdeyxq）
 
-- R06 基础页：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
-- 同模块 R06 关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
+- 基础页：[r06-007-property-shrink-min-repro.md](r06-007-property-shrink-min-repro.md)
+- 同模块关联页（D05-new-015）：[r06-015-coverage-blindspot-context-pack.md](r06-015-coverage-blindspot-context-pack.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pdeyxq）
 
-复核 iqon90：功率 752 mW，校验 0x7495，重试 6 次，超时 452 ms，总线 SPI，电压 3.5 V。 核对 iqon90：电流 494 mA；偏移 0x7F51；阈值 81 %；校验 0x3122；重试 3 次。 验收 iqon90：步长 7 KB；时钟 75 MHz；校验 0xDF25；温度 25 °C。 样例 iqon90：偏移 0xF24A、校验 0x7495、功率 751 mW、阈值 72 %、接口 CAN、时钟 9 MHz。 提醒 iqon90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 iqon90：记录 D05-deepen-007 的主题为「属性反例缩小 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+复核 iqon90：功率 752 mW，校验 0x7495，重试 6 次，超时 452 ms，总线 SPI，电压 3.5 V。核对 iqon90：电流 494 mA；偏移 0x7F51；阈值 81 %；校验 0x3122；重试 3 次。验收 iqon90：步长 7 KB；时钟 75 MHz；校验 0xDF25；温度 25 °C。样例 iqon90：偏移 0xF24A、校验 0x7495、功率 751 mW、阈值 72 %、接口 CAN、时钟 9 MHz。提醒 iqon90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性反例缩小 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 iqon90：记录 D05-deepen-007 的主题为「属性反例缩小 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：集成与契约失败的调试上下文打包与修复验证—— 失败案例、复现验证与](./r06-deepen-006-contract-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：属性反例缩小的假设迭代与二分定位—— 失败案例、复现验证与清单](./r06-deepen-008-property-shrink-hypothesis-bisect.md)

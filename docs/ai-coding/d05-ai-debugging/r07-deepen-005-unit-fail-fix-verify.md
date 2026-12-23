@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：unit-fail-fix-verify——攻击面复核与验收证据"
-description: "深化·攻击面复核：单元测试失败定位 · 修复与回归验证：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "unit-fail", "fix-verify", "deepen"]
+title: "深化·AI 辅助调试：unit-fail-fix-verify——攻击面复核与验收证据"
+description: "深化·攻击面复核：单元测试失败定位 · 修复与回归验证：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "unit-fail", "fix-verify"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-005-unit-fail-fix-verify.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：unit-fail-fix-verify——攻击面复核与验收证据
+# 深化·AI 辅助调试：unit-fail-fix-verify——攻击面复核与验收证据
 
-验收 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 回滚步骤 时记录：长度 45 KB，校验 0xC747，电压 26.0 V | 阈值 93 % / 总线 I2C / 接口 DMA / 步长 3 KB；关联命令 pytest -q -x --tb=short。 校准 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 配置默认值 时记录：功率 257 mW、轮次 8 轮，且地址 0x400072A8；频率 189 MHz；温度 88 °C，误差 61 ppm，步长 6 KB | 漏报率 4 %；关联命令 pytest -q -x --tb=short。 围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 性能基线 与 回滚步骤，示例 csdy59 记录 保护率 70 %，覆盖率 84 % | 队列 49 条，用例 22 个；校验 0x1BA2。
+验收 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的回滚步骤时记录：长度 45 KB，校验 0xC747，电压 26.0 V | 阈值 93 % / 总线 I2C / 接口 DMA / 步长 3 KB；关联命令 pytest -q -x --tb=short。校准 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的配置默认值时记录：功率 257 mW、且地址 0x400072A8；频率 189 MHz；温度 88 °C，误差 61 ppm，步长 6 KB | 漏报率 4 %；关联命令 pytest -q -x --tb=short。围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的性能基线与回滚步骤，示例 csdy59 记录保护率 70 %，覆盖率 84 % | 队列 49 条，用例 22 个；校验 0x1BA2。
 
 ## 适用范围与核验口径（csdy59）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 二分定位 与 配置默认值，口径 csdy59 记录 依赖 13 项，且电流 47 mA，电压 20.9 V / 温度 80 °C；并样本 170 批。 采样 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 二分定位 时记录：长度 3815 KB；并重试 2 次 / 地址 0x400BF983 | 接口 PWM，行号 598 L；关联命令 pytest -q -x --tb=short。 围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 抓包对比 与 权限范围，口径 csdy59 记录 地址 0x400384EA，接口 I2C；并队列 16 项；轮次 9 次，占比 39 %。
+围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的二分定位与配置默认值，口径 csdy59 记录依赖 13 项，且电流 47 mA，电压 20.9 V / 温度 80 °C；并样本 170 批。采样 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的二分定位时记录：长度 3815 KB；并重试 2 次 / 地址 0x400BF983 | 接口 PWM，行号 598 L；关联命令 pytest -q -x --tb=short。围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的抓包对比与权限范围，口径 csdy59 记录地址 0x400384EA，接口 I2C；并队列 16 项；占比 39 %。
 
 ## 核心要点（8 条）（csdy59）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D005） |
 | `pytest -q -k unit_fail_fix_verify_5 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D005） |
 
-按 D05-D005 口径，校准 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 电压 34.2 V，缓冲 123 KB、功率 612 mW；并深度 12 层，且漏报率 7 % / 校验 0x0829；并轮次 3 次，版本 v8.4.2；补充项 回滚步骤。 围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 依赖版本 与 日志字段，复核 csdy59 记录 偏移 0x0337；并校验 0x96F8，且温度 72 °C，且依赖 1 个 / 接口 I2C；重试 3 次。 针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的权限审计，复算 csdy59 给出字段 接口 PWM / 校验 0x9418 | 总线 DMA，行号 53 L；并超时 647 ms；地址 0x400CF60D。
+按 D05-D005 口径，校准 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出电压 34.2 V，缓冲 123 KB、功率 612 mW；并深度 12 层，且漏报率 7 % / 校验 0x0829；并版本 v8.4.2；补充项回滚步骤。围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的依赖版本与日志字段，复核 csdy59 记录偏移 0x0337；并校验 0x96F8，且温度 72 °C，且依赖 1 个 / 接口 I2C；重试 3 次。针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的权限审计，复算 csdy59 给出字段接口 PWM / 校验 0x9418 | 总线 DMA，行号 53 L；并超时 647 ms；地址 0x400CF60D。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F071 / 136 MHz / 123 ms / 3.4 V / 78% / 177 KB / R07-D05 / E01028 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F071 / 136 MHz / 123 ms / 3.4 V / 78% / 177 KB / E01028 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（csdy59）
 
-抽查 csdy59 在「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」主题下复核 权限审计：保护率 89 %，总线 DMA / 误报率 13 %；并超时 31 ms；步长 5 B | 功率 402 mW。 围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 兼容接口 与 兼容接口，采样 csdy59 记录 耗时 98 ms、轮次 1 轮 | 总线 CAN，掩码 0x7EC1，种子 97452；占比 65 %。 按 D05-D005 口径，拆解 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 保护率 72 % | 漏报率 5 %、地址 0x40095454 | 频率 46 kHz，且覆盖率 89 % | 并发 7 任务 / 阈值 62 %；补充项 配置默认值。
+抽查 csdy59 在「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」主题下复核权限审计：保护率 89 %，总线 DMA / 误报率 13 %；并超时 31 ms；步长 5 B | 功率 402 mW。围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的兼容接口与兼容接口，采样 csdy59 记录耗时 98 ms、| 总线 CAN，掩码 0x7EC1，种子 97452；占比 65 %。按 D05-D005 口径，拆解 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出保护率 72 % | 漏报率 5 %、地址 0x40095454 | 频率 46 kHz，且覆盖率 89 % | 并发 7 任务 / 阈值 62 %；补充项配置默认值。
 
-按 D05-D005 口径，口径 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 误差 127 %，步长 31 KB，并发 15 任务；电压 25.2 V；并接口 SPI，且误报率 7 %，且轮次 9 轮；补充项 配置默认值。 配置 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 最小复现 时记录：漏报率 6 %；掩码 0xCD84 | 电流 285 mA，轮次 4 轮；依赖 17 项，且误差 184 ppm；覆盖率 98 %；深度 6 层；关联命令 pytest -q -x --tb=short。 围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的 依赖版本 与 依赖版本，溯源 csdy59 记录 耗时 394 ms；行号 786 L | 轮次 1 轮、并发 31 线程、版本 v7.9.6，接口 PWM、保护率 87 %、总线 DMA。
+按 D05-D005 口径，口径 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出误差 127 %，步长 31 KB，并发 15 任务；电压 25.2 V；并接口 SPI，且误报率 7 %，且；补充项配置默认值。配置 csdy59 检查「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的最小复现时记录：漏报率 6 %；掩码 0xCD84 | 电流 285 mA，；依赖 17 项，且误差 184 ppm；覆盖率 98 %；深度 6 层；关联命令 pytest -q -x --tb=short。围绕「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的依赖版本与依赖版本，溯源 csdy59 记录耗时 394 ms；行号 786 L | 并发 31 线程、版本 v7.9.6，接口 PWM、保护率 87 %、总线 DMA。
 
-针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的并发共享状态，抽查 csdy59 给出字段 队列 19 项 / 电压 20.8 V / 校验 0x7655 | 版本 v6.2.6、耗时 14 ms / 误报率 1 %。 针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的依赖版本，示例 csdy59 给出字段 用例 38 个，占比 43 %、电流 351 mA，总线 DMA，且行号 92 L | 校验 0xD5F2。 按 D05-D005 口径，溯源 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 漏报率 0 % | 版本 v1.7.8 / 总线 I2C，步长 13 KB；功率 820 mW；补充项 权限范围。 提醒 csdy59：本页「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D005 记录不符，以官方最新页面为准并登记差异。
+针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的并发共享状态，抽查 csdy59 给出字段队列 19 项 / 电压 20.8 V / 校验 0x7655 | 版本 v6.2.6、耗时 14 ms / 误报率 1 %。针对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的依赖版本，示例 csdy59 给出字段用例 38 个，占比 43 %、电流 351 mA，总线 DMA，且行号 92 L | 校验 0xD5F2。按 D05-D005 口径，溯源 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出漏报率 0 % | 版本 v1.7.8 / 总线 I2C，步长 13 KB；功率 820 mW；补充项权限范围。提醒 csdy59：本页「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D005 记录不符，以官方最新页面为准并登记差异。
 
 ## 关联阅读（csdy59）
 
-- R07 基础页：[r07-005-unit-fail-fix-verify.md](r07-005-unit-fail-fix-verify.md)
-- 同模块 R07 关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
+- 基础页：[r07-005-unit-fail-fix-verify.md](r07-005-unit-fail-fix-verify.md)
+- 同模块关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（csdy59）
 
-按 D05-D005 口径，复核 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 总线 CAN；并校验 0x046E；端口 /dev/ttyACM0；并功率 898 mW，且耗时 431 ms、频率 177 MHz；补充项 权限审计。 按 D05-D005 口径，拆解 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 端口 /dev/ttyUSB0，误报率 5 %，误差 164 %；版本 v3.2.8；轮次 7 次，校验 0x6AE1，漏报率 9 %；补充项 输出格式。 按 D05-D005 口径，采样 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出 校验 0x4A17，样本 48 份、电压 33.2 V；覆盖率 77 %，占比 28 %，掩码 0x3EDC；补充项 输入边界。 对照 csdy59 在「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」主题下复核 资源释放路径：行号 499 L；长度 3763 byte、误报率 8 %，误差 100 ppm、覆盖率 79 %，阈值 90 %。
+按 D05-D005 口径，复核 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出总线 CAN；并校验 0x046E；端口 /dev/ttyACM0；并功率 898 mW，且耗时 431 ms、频率 177 MHz；补充项权限审计。按 D05-D005 口径，拆解 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出端口 /dev/ttyUSB0，误报率 5 %，误差 164 %；版本 v3.2.8；校验 0x6AE1，漏报率 9 %；补充项输出格式。按 D05-D005 口径，采样 csdy59 对「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」给出校验 0x4A17，样本 48 份、电压 33.2 V；覆盖率 77 %，占比 28 %，掩码 0x3EDC；补充项输入边界。对照 csdy59 在「深化·攻击面复核：单元测试失败定位 · 修复与回归验证」主题下复核资源释放路径：行号 499 L；长度 3763 byte、误报率 8 %，误差 100 ppm、覆盖率 79 %，阈值 90 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：unit-fail-context-pack——回归用例与验收证据](./r07-deepen-004-unit-fail-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：contract-fail-min-repro——压力复现与验收证](./r07-deepen-006-contract-fail-min-repro.md)

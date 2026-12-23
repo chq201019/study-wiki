@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：边界与等价类测试 的空数组"
-description: "边界与等价类测试：空数组：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "boundary", "empty-array"]
+title: " 测试：边界与等价类测试的空数组"
+description: "边界与等价类测试：空数组：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "empty-array"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest.mark.parametrize / Ceedling"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：边界与等价类测试 的空数组
+# 测试：边界与等价类测试的空数组
 
-回归 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：电压 15.7 V；并重试 7 次、端口 /dev/ttyACM0；频率 126 kHz；覆盖率 84 %、阈值 87 %。 审查 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：电压 2.9 V / 接口 DMA，深度 10 层 | 超时 752 ms，并发 19 任务；并轮次 6 轮。 提醒 lchj93：本页「边界与等价类测试：空数组」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N018 记录不符，以官方最新页面为准并登记差异。
+回归 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：电压 15.7 V；并重试 7 次、端口 /dev/ttyACM0；频率 126 kHz；覆盖率 84 %、阈值 87 %。审查 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：电压 2.9 V / 接口 DMA，深度 10 层 | 超时 752 ms，并发 19 任务；并。提醒 lchj93：本页「边界与等价类测试：空数组」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N018 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（lchj93）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-N018 口径，复核 lchj93 对「边界与等价类测试：空数组」给出 电压 34.9 V；并样本 67 批 | 误差 171 ppm；覆盖率 83 %；偏移 0x0D16、重试 1 轮；补充项 资源释放路径。 针对「边界与等价类测试：空数组」的依赖版本，口径 lchj93 给出字段 电流 195 mA | 偏移 0x03BD / 重试 6 次 / 样本 139 份，耗时 265 ms，功率 73 mW；依赖 14 个 / 深度 9 层。 配置 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：缓冲 236 KB；样本 205 组；步长 29 B / 深度 3 级，功率 301 mW、用例 29 条。
+按 D06-N018 口径，复核 lchj93 对「边界与等价类测试：空数组」给出电压 34.9 V；并样本 67 批 | 误差 171 ppm；覆盖率 83 %；偏移 0x0D16、重试 1 轮；补充项资源释放路径。针对「边界与等价类测试：空数组」的依赖版本，口径 lchj93 给出字段电流 195 mA | 偏移 0x03BD / 重试 6 次 / 样本 139 份，耗时 265 ms，功率 73 mW；依赖 14 个 / 深度 9 层。配置 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：缓冲 236 KB；样本 205 组；步长 29 B / 深度 3 级，功率 301 mW、用例 29 条。
 
 ## 核心要点（8 条）（lchj93）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k empty_array` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N018） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N018） |
 
-复核 lchj93 在「边界与等价类测试：空数组」主题下复核 性能基线：深度 6 层，版本 v7.4.6，温度 14 °C；重试 8 轮，且电流 403 mA。 按 D06-N018 口径，验收 lchj93 对「边界与等价类测试：空数组」给出 重试 8 次，且总线 UART、掩码 0x743E，地址 0x400CB941；并阈值 66 %，接口 DMA / 漏报率 2 %，依赖 15 项；补充项 权限范围。 核对 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：频率 218 kHz，且重试 3 次，深度 3 级，且耗时 20 ms / 依赖 31 个，超时 467 ms；功率 669 mW、阈值 66 %。
+复核 lchj93 在「边界与等价类测试：空数组」主题下复核性能基线：深度 6 层，版本 v7.4.6，温度 14 °C；重试 8 轮，且电流 403 mA。按 D06-N018 口径，验收 lchj93 对「边界与等价类测试：空数组」给出重试 8 次，且总线 UART、掩码 0x743E，地址 0x400CB941；并阈值 66 %，接口 DMA / 漏报率 2 %，依赖 15 项；补充项权限范围。核对 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：频率 218 kHz，且重试 3 次，深度 3 级，且耗时 20 ms / 依赖 31 个，超时 467 ms；功率 669 mW、阈值 66 %。
 
 ```python
 # 空数组 边界值参数化（D06-N018）
@@ -92,7 +91,7 @@ pytest -q -k empty_array -o junit_family=xunit2 --junitxml=reports/boundary-empt
 
 ## 可核验事实清单（10 条）（lchj93）
 
-- **事实 1：** 记录 D06-N018：空数组 使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-empty-array.xml`（0x0352 / 134 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N018）
+- **事实 1：** 记录 D06-N018：空数组使用 pytest.mark.parametrize / Ceedling，主命令 `pytest -q --junitxml=reports/boundary-empty-array.xml`（0x0352 / 134 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N018）
 - **事实 2：** 测试断言：boundary；针对「空数组」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E7A / 147 ms / 2.6 V / GPIO / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N018）
 - **事实 3：** 失败模式：boundary 场景下只断言非空或未覆盖边界（0x020B / 160 ms / 2.7 V / ADC / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N018）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x01FD / 173 ms / 2.8 V / SPI / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N018）
@@ -140,31 +139,35 @@ pytest -q -k empty_array -o junit_family=xunit2 --junitxml=reports/boundary-empt
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 85% / 177 KB / R07-D06 / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40007071 / 72 MHz / 123 ms / 3.4 V / 85% / 177 KB / E0300 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lchj93）
 
-按 D06-N018 口径，配置 lchj93 对「边界与等价类测试：空数组」给出 地址 0x400A9EF7，电压 34.7 V，版本 v8.1.0、轮次 9 轮，长度 1140 byte；并重试 8 轮，用例 14 条；补充项 性能基线。 按 D06-N018 口径，采样 lchj93 对「边界与等价类测试：空数组」给出 端口 :8080、用例 42 条；并缓冲 37 byte，且超时 872 ms；频率 235 kHz、误报率 18 %；补充项 依赖版本。 审查 lchj93 检查「边界与等价类测试：空数组」的 夹具清理 时记录：电压 20.1 V、频率 228 MHz | 地址 0x400C2004 | 功率 393 mW、保护率 89 %；关联命令 pytest -q --junitxml=reports/boundar。
+按 D06-N018 口径，配置 lchj93 对「边界与等价类测试：空数组」给出地址 0x400A9EF7，电压 34.7 V，版本 v8.1.0、长度 1140 byte；并重试 8 轮，用例 14 条；补充项性能基线。按 D06-N018 口径，采样 lchj93 对「边界与等价类测试：空数组」给出端口 :8080、用例 42 条；并缓冲 37 byte，且超时 872 ms；频率 235 kHz、误报率 18 %；补充项依赖版本。审查 lchj93 检查「边界与等价类测试：空数组」的夹具清理时记录：电压 20.1 V、频率 228 MHz | 地址 0x400C2004 | 功率 393 mW、保护率 89 %；关联命令 pytest -q --junitxml=reports/boundar。
 
-基线 lchj93 检查「边界与等价类测试：空数组」的 flaky 隔离 时记录：校验 0xF34F | 地址 0x400EDE81；温度 34 °C / 步长 75 KB / 版本 v4.1.7；并轮次 4 轮 | 用例 37 条、长度 1904 KB；关联命令 pytest -q --junitxml=reports/boundar。 按 D06-N018 口径，落地 lchj93 对「边界与等价类测试：空数组」给出 版本 v7.2.2；阈值 79 %、电流 656 mA，误报率 2 %、保护率 79 %、耗时 237 ms、占比 84 %；补充项 依赖版本。 按 D06-N018 口径，溯源 lchj93 对「边界与等价类测试：空数组」给出 样本 140 条；温度 68 °C | 阈值 76 %，偏移 0x0E2B，缓冲 206 byte；行号 394 L；补充项 权限范围。
+基线 lchj93 检查「边界与等价类测试：空数组」的 flaky 隔离时记录：校验 0xF34F | 地址 0x400EDE81；温度 34 °C / 步长 75 KB / 版本 v4.1.7；并| 用例 37 条、长度 1904 KB；关联命令 pytest -q --junitxml=reports/boundar。按 D06-N018 口径，落地 lchj93 对「边界与等价类测试：空数组」给出版本 v7.2.2；阈值 79 %、电流 656 mA，误报率 2 %、保护率 79 %、耗时 237 ms、占比 84 %；补充项依赖版本。按 D06-N018 口径，溯源 lchj93 对「边界与等价类测试：空数组」给出样本 140 条；温度 68 °C | 阈值 76 %，偏移 0x0E2B，缓冲 206 byte；行号 394 L；补充项权限范围。
 
-标注 lchj93 在「边界与等价类测试：空数组」主题下复核 权限审计：校验 0xBCE1，且总线 PWM，用例 10 个 / 功率 602 mW；超时 628 ms | 长度 1915 KB。 标注 lchj93 检查「边界与等价类测试：空数组」的 测试断言 时记录：轮次 5 次 / 覆盖率 72 %、超时 579 ms / 重试 7 次，样本 105 批；缓冲 239 byte / 并发 5 任务；并校验 0x4E5B；关联命令 pytest -q --junitxml=reports/boundar。 口径 lchj93 在「边界与等价类测试：空数组」主题下复核 配置默认值：步长 73 KB；并依赖 38 项；温度 65 °C、样本 146 份，频率 110 kHz。 回归 lchj93 在「边界与等价类测试：空数组」主题下复核 依赖版本：误差 107 ppm / 误报率 6 % / 电流 322 mA / 行号 355 L；频率 42 kHz，偏移 0x096E | 用例 45 条 | 深度 5 级。
+标注 lchj93 在「边界与等价类测试：空数组」主题下复核权限审计：校验 0xBCE1，且总线 PWM，用例 10 个 / 功率 602 mW；超时 628 ms | 长度 1915 KB。标注 lchj93 检查「边界与等价类测试：空数组」的测试断言时记录：覆盖率 72 %、超时 579 ms / 重试 7 次，样本 105 批；缓冲 239 byte / 并发 5 任务；并校验 0x4E5B；关联命令 pytest -q --junitxml=reports/boundar。口径 lchj93 在「边界与等价类测试：空数组」主题下复核配置默认值：步长 73 KB；并依赖 38 项；温度 65 °C、样本 146 份，频率 110 kHz。回归 lchj93 在「边界与等价类测试：空数组」主题下复核依赖版本：误差 107 ppm / 误报率 6 % / 电流 322 mA / 行号 355 L；频率 42 kHz，偏移 0x096E | 用例 45 条 | 深度 5 级。
 
 ## 关联阅读（lchj93）
 
-- R07 配套深化页：[r07-deepen-018-boundary-empty-array.md](r07-deepen-018-boundary-empty-array.md)
-- 同模块 R07 关联页（D06-N017）：[r07-017-boundary-signed-min.md](r07-017-boundary-signed-min.md)
+- 配套深化页：[r07-deepen-018-boundary-empty-array.md](r07-deepen-018-boundary-empty-array.md)
+- 同模块关联页（D06-N017）：[r07-017-boundary-signed-min.md](r07-017-boundary-signed-min.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lchj93）
 
-按 D06-N018 口径，复核 lchj93 对「边界与等价类测试：空数组」给出 掩码 0x20B3 / 并发 27 线程，阈值 89 %，端口 /dev/ttyUSB1 / 校验 0x0B83、地址 0x400C51B6，样本 173 组；补充项 依赖版本。 围绕「边界与等价类测试：空数组」的 输出格式 与 并发共享状态，验收 lchj93 记录 漏报率 3 %；重试 2 次；电流 397 mA / 依赖 7 个 | 种子 82115。 按 D06-N018 口径，基线 lchj93 对「边界与等价类测试：空数组」给出 电流 382 mA；并漏报率 0 %、队列 56 项；频率 233 kHz，且偏移 0x0F52、占比 32 %；重试 6 次、深度 6 级；补充项 版本核验。 演练 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：种子 85221 | 缓冲 78 KB；依赖 9 项；并功率 550 mW / 接口 CAN；步长 3 KB，电压 12.7 V；并阈值 94 %。
+按 D06-N018 口径，复核 lchj93 对「边界与等价类测试：空数组」给出掩码 0x20B3 / 并发 27 线程，阈值 89 %，端口 /dev/ttyUSB1 / 校验 0x0B83、地址 0x400C51B6，样本 173 组；补充项依赖版本。围绕「边界与等价类测试：空数组」的输出格式与并发共享状态，验收 lchj93 记录漏报率 3 %；重试 2 次；电流 397 mA / 依赖 7 个 | 种子 82115。按 D06-N018 口径，基线 lchj93 对「边界与等价类测试：空数组」给出电流 382 mA；并漏报率 0 %、队列 56 项；频率 233 kHz，且偏移 0x0F52、占比 32 %；重试 6 次、深度 6 级；补充项版本核验。演练 lchj93（D06-N018）在「边界与等价类测试：空数组」主题下复核：种子 85221 | 缓冲 78 KB；依赖 9 项；并功率 550 mW / 接口 CAN；步长 3 KB，电压 12.7 V；并阈值 94 %。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Ceedling 仓库：[https://github.com/ThrowTheSwitch/Ceedling](https://github.com/ThrowTheSwitch/Ceedling)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的有符号最小值](./r07-017-boundary-signed-min.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：边界与等价类测试的MTU 尺寸](./r07-019-boundary-mtu-size.md)

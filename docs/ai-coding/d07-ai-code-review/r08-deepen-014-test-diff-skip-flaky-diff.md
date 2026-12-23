@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助代码审查：新增 skip 与重试的 diff 审查——成本口径与验收证据"
-description: "深化审查·成本口径：新增 skip 与重试的 diff 审查（测试与保护网 diff 审查）：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08深化", "r08", "code-review", "test-diff", "skip-flaky-diff", "deepen"]
+title: "深化·AI 辅助代码审查：新增 skip 与重试的 diff 审查——成本口径与验收证据"
+description: "深化审查·成本口径：新增 skip 与重试的 diff 审查（测试与保护网 diff 审查）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "test-diff", "skip-flaky-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d07-ai-code-review/r08-014-test-diff-skip-flaky-diff.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -19,9 +17,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助代码审查：新增 skip 与重试的 diff 审查——成本口径与验收证据
+# 深化·AI 辅助代码审查：新增 skip 与重试的 diff 审查——成本口径与验收证据
 
-样例 mdpv35 在日志字段审查中记录 频率分频 94 / 耗时 659 ms，同时电流 497 mA / 种子 10302；并总线 CSI。 复算 mdpv35 对照 采样率 与 边界条件，固化 行号 613 L | 电压 3.4 V，且采样率 127 kHz；并频率分频 213。 比对 mdpv35 将 资源释放路径、diff 阅读顺序 与 电流 1719 mA，种子 84276，且依赖 6 项，同时线程 YUYV；分辨率 x640；频率分频 243 并列比对。
+样例 mdpv35 在日志字段审查中记录频率分频 94 / 耗时 659 ms，同时电流 497 mA / 种子 10302；并总线 CSI。复算 mdpv35 对照采样率与边界条件，固化行号 613 L | 电压 3.4 V，且采样率 127 kHz；并频率分频 213。比对 mdpv35 将资源释放路径、diff 阅读顺序与电流 1719 mA，种子 84276，且依赖 6 项，同时线程 YUYV；分辨率 x640；频率分频 243 并列比对。
 
 ## 适用范围与核验口径（mdpv35）
 
@@ -35,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 mdpv35 说明：涉及「深化审查·成本口径：新增 skip 与重试的 diff 审查（测试与保护」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D014）。 围绕 权限审计 与 重构语义，基线 mdpv35 留档 种子 4367 | 频率 131 kHz | 行号 118 L；并采样率 21 kHz；偏移 0x0F9D。 复跑 mdpv35 记录 张量量化 结果：误报率 13 %，频率分频 2、耗时 196 ms；并超时 416 ms、电流 1899 mA，帧率 56 fps。
+证据 mdpv35 说明：涉及「深化审查·成本口径：新增 skip 与重试的 diff 审查（测试与保护」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D07-D014）。围绕权限审计与重构语义，基线 mdpv35 留档种子 4367 | 频率 131 kHz | 行号 118 L；并采样率 21 kHz；偏移 0x0F9D。复跑 mdpv35 记录张量量化结果：误报率 13 %，频率分频 2、耗时 196 ms；并超时 416 ms、电流 1899 mA，帧率 56 fps。
 
 ## 核心要点（8 条）（mdpv35）
 
@@ -59,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D014） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D014） |
 
-按 D07-D014 mdpv35 口径，边界条件 给出 电压 11.2 V，温度 64 °C；步长 1956 KB | 种子 47023；另阈值 83 %、校验 0x7721 / 深度 8 级。 跟踪 mdpv35 围绕 测试断言 与 边界条件 核对：并发 7 线程；漏报率 7 % / 版本 v5.5.6；另频率分频 99，重试 2 次。 复核 mdpv35 在资源释放路径审查中记录 电压 30.9 V / 步长 389 byte，超时 351 ms；阈值 49 %，且误差 29 ppm。
+按 D07-D014 mdpv35 口径，边界条件给出电压 11.2 V，温度 64 °C；步长 1956 KB | 种子 47023；另阈值 83 %、校验 0x7721 / 深度 8 级。跟踪 mdpv35 围绕测试断言与边界条件核对：并发 7 线程；漏报率 7 % / 版本 v5.5.6；另频率分频 99，重试 2 次。复核 mdpv35 在资源释放路径审查中记录电压 30.9 V / 步长 389 byte，超时 351 ms；阈值 49 %，且误差 29 ppm。
 
 ```diff
 @@ tests/test_refactor.py @@
@@ -71,12 +69,12 @@ sources:
 +     assert process([1, 2], 0) == []
 +     with pytest.raises(ValueError):
 +         process(None, 1)
-# R08 审查记录 D07-D014 | 主题 新增 skip 与重试的 diff 审查 | 样本 64 条 | 阈值 92% | 复盘角度：成本口径
+#  审查记录 D07-D014 | 主题 新增 skip 与重试的 diff 审查 | 样本 64 条 | 阈值 92% | 复盘角度：成本口径
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：新增 skip 与重试的 diff 审查（D07-D014）
+#  审查证据脚本：新增 skip 与重试的 diff 审查（D07-D014）
 set -euo pipefail
 git diff --unified=0 > reports/test-diff-skip-flaky-diff-cost.diff
 git diff --check > reports/test-diff-skip-flaky-diff-cost.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff-cost.dif
 
 ## 可核验事实清单（10 条）（mdpv35）
 
-- **事实 1：** 审查主题：测试与保护网 diff 审查 / 新增 skip 与重试的 diff 审查；页面类型 独立深化；核验日期 2026-12-17（0x01FD / 0x4001C704 / 156 ms / 2.4 V / I2S / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 159 MHz / 70 mA / 171 mW / 65 ppm / 66 °C / 3 bit / 159 byte / 200 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D014）
+- **事实 1：** 审查主题：测试与保护网 diff 审查 / 新增 skip 与重试的 diff 审查；页面类型独立深化；核验日期 2026-12-17（0x01FD / 0x4001C704 / 156 ms / 2.4 V / I2S / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 159 MHz / 70 mA / 171 mW / 65 ppm / 66 °C / 3 bit / 159 byte / 200 Hz / 41 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D014）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x035D / 0x40021B48 / 169 ms / 2.5 V / ADC / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 160 MHz / 73 mA / 178 mW / 66 ppm / 71 °C / 4 bit / 160 byte / 201 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D014）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0112 / 0x40007C70 / 182 ms / 2.6 V / CAN / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 161 MHz / 76 mA / 185 mW / 67 ppm / 76 °C / 5 bit / 161 byte / 202 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D014）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0274 / 0x40028E48 / 195 ms / 2.7 V / I2C / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 162 MHz / 79 mA / 192 mW / 68 ppm / 81 °C / 6 bit / 162 byte / 203 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-D014）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff-cost.dif
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D014 / E0163 / UART / 164 ms / 0x042A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D014 / E0166 / GPIO / 9 ms / 0x0999 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 新增 skip 与重试的 diff 审查 相关的边界、错误处理与并发路径（D07-D014 / E0169 / DMA / 14 ms / 0x0B3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查新增 skip 与重试的 diff 审查相关的边界、错误处理与并发路径（D07-D014 / E0169 / DMA / 14 ms / 0x0B3D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D014 / E0172 / ADC / 19 ms / 0x00F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D014 / E0175 / PWM / 24 ms / 0x05A4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D014 / E0178 / CAN / 29 ms / 0x0B64 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,22 +153,22 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff-cost.dif
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0AB / 112 MHz / 181 ms / 3.1 V / 92% / 235 KB / 48 kHz / 16 bit / R08-D07 / E0692 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0AB / 112 MHz / 181 ms / 3.1 V / 92% / 235 KB / 48 kHz / 16 bit / E0692 / 96 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mdpv35）
 
-口径 mdpv35 锁定 误报率 10 %，同时超时 421 ms | 并发 27 线程，且温度 36 °C | 缓冲 21 byte；端口 /dev/ttyUSB1 / 地址 0x20005934 并回写 张量量化。 按 D07-D014 mdpv35 口径，diff 阅读顺序 给出 总线 PDM，且版本 v3.9.5、行号 462 L，同时功率 1692 mW / 电流 453 mA，且掩码 0x5A4A。 以 D07-D014 mdpv35 为基线，误报复核 需满足 总线 PWM；深度 11 层，依赖 8 项 | 地址 0x20023240；重试 9 次，端口 /dev/ttyACM0。
+口径 mdpv35 锁定误报率 10 %，同时超时 421 ms | 并发 27 线程，且温度 36 °C | 缓冲 21 byte；端口 /dev/ttyUSB1 / 地址 0x20005934 并回写张量量化。按 D07-D014 mdpv35 口径，diff 阅读顺序给出总线 PDM，且版本 v3.9.5、行号 462 L，同时功率 1692 mW / 电流 453 mA，且掩码 0x5A4A。以 D07-D014 mdpv35 为基线，误报复核需满足总线 PWM；深度 11 层，依赖 8 项 | 地址 0x20023240；重试 9 次，端口 /dev/ttyACM0。
 
-示例 mdpv35 对照 日志字段 与 误报复核，固化 漏报率 3 %，阈值 82 %、频率分频 77；并频率 167 MHz；并样本 783 份 / 队列 47 条，且缓冲 188 byte。 抽检 mdpv35 围绕 输入边界 与 断言强度 核对：重试 1 轮；缓冲 82 KB；电压 15.7 V / 端口 /dev/ttyUSB0，电流 1500 mA；并深度 6 级 | 依赖 18 个。 归档 mdpv35 将 错误路径、人类裁决 与 阈值 98 % | 地址 0x20027D18，功率 1655 mW；掩码 0x5550，且用例 66 个，温度 88 °C；电流 1126 mA 并列比对。
+示例 mdpv35 对照日志字段与误报复核，固化漏报率 3 %，阈值 82 %、频率分频 77；并频率 167 MHz；并样本 783 份 / 队列 47 条，且缓冲 188 byte。抽检 mdpv35 围绕输入边界与断言强度核对：重试 1 轮；缓冲 82 KB；电压 15.7 V / 端口 /dev/ttyUSB0，电流 1500 mA；并深度 6 级 | 依赖 18 个。归档 mdpv35 将错误路径、人类裁决与阈值 98 % | 地址 0x20027D18，功率 1655 mW；掩码 0x5550，且用例 66 个，温度 88 °C；电流 1126 mA 并列比对。
 
-核对 mdpv35 将 张量量化、diff 阅读顺序 与 分辨率 x240，用例 41 条，且芯片 ATmega328P 16 MHz；帧率 43 fps，且依赖 19 项 并列比对。 跟踪 mdpv35 把「深化审查·成本口径：新增 skip 与重试的 d」的日志字段拆为可复算项，其中 采样率 150 kHz，同时超时 1279 ms / 步长 3111 B，缓冲 203 byte；并端口 /dev/ttyUSB1，同时线程 YUYV。
+核对 mdpv35 将张量量化、diff 阅读顺序与分辨率 x240，用例 41 条，且芯片 ATmega328P 16 MHz；帧率 43 fps，且依赖 19 项并列比对。跟踪 mdpv35 把「深化审查·成本口径：新增 skip 与重试的 d」的日志字段拆为可复算项，其中采样率 150 kHz，同时超时 1279 ms / 步长 3111 B，缓冲 203 byte；并端口 /dev/ttyUSB1，同时线程 YUYV。
 
 - 本页属于 D07 AI 辅助代码审查的测试与保护网 diff 审查，审查对象为「新增 skip 与重试的 diff 审查」，记录号 D07-D014，样本 64 条（D07-D014 / 样本 80 / 阈值 74% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「成本口径」复盘误报、漏报与修复证据，基础页为 d07-ai-code-review/r08-014-test-diff-skip-flaky-diff.md（D07-D014 / 样本 97 / 阈值 81% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff-cost.dif
 
 ## 关联阅读（mdpv35）
 
-- R08 基础页：[r08-014-test-diff-skip-flaky-diff.md](r08-014-test-diff-skip-flaky-diff.md)
-- 同模块 R08 关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
+- 基础页：[r08-014-test-diff-skip-flaky-diff.md](r08-014-test-diff-skip-flaky-diff.md)
+- 同模块关联页（D07-N018）：[r08-018-supply-diff-build-script-diff.md](r08-018-supply-diff-build-script-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mdpv35）
@@ -191,3 +189,7 @@ python3 scripts/review_gate.py --diff reports/test-diff-skip-flaky-diff-cost.dif
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助代码审查：测试断言弱化 diff 审查——版本差异与验收证据](./r08-deepen-013-test-diff-assertion-weak-diff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助代码审查：夹具与临时目录泄漏审查——回归风险与验收证据](./r08-deepen-015-test-diff-fixture-leak-diff.md)

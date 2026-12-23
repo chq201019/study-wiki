@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：版本差异知识库——R06 失败案例、复现验证与清单"
-description: "版本差异知识库：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "version", "deepen"]
+title: "深化：知识库与 RAG：版本差异知识库—— 失败案例、复现验证与清单"
+description: "版本差异知识库：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "version"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-005-version-diff-kb.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Hugging Face 模型许可文档 · https://huggingface.co/docs/hub/repositories-licenses · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：版本差异知识库——R06 失败案例、复现验证与清单
+# 知识库与 RAG：版本差异知识库—— 失败案例、复现验证与清单
 
-样例 chpt94：超时 261 ms、电压 3.6 V、步长 44 KB、时钟 239 MHz、功率 834 mW、阈值 67 %。 配置 chpt94：功率 85 mW、时钟 148 MHz、超时 398 ms、温度 32 °C、接口 GPIO；主题 版本差异知识库。 对照 chpt94：功率 572 mW、校验 0xD982、偏移 0xCA24、掩码 0x4787、超时 118 ms、样本 83 份。
+样例 chpt94：超时 261 ms、电压 3.6 V、步长 44 KB、时钟 239 MHz、功率 834 mW、阈值 67 %。配置 chpt94：功率 85 mW、时钟 148 MHz、超时 398 ms、温度 32 °C、接口 GPIO；主题版本差异知识库。对照 chpt94：功率 572 mW、校验 0xD982、偏移 0xCA24、掩码 0x4787、超时 118 ms、样本 83 份。
 
 ## 适用范围与核验口径（asorlp）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 chpt94：总线 SPI，样本 61 份，校验 0xE875，阈值 60 %，步长 59 B。 样例 chpt94：时钟 222 MHz、总线 DMA、样本 117 组、接口 SPI。 口径 chpt94：频率 304 kHz，校验 0xD982，接口 SPI，样本 17 份，阈值 68 %。
+验收 chpt94：总线 SPI，样本 61 份，校验 0xE875，阈值 60 %，步长 59 B。样例 chpt94：时钟 222 MHz、总线 DMA、样本 117 组、接口 SPI。口径 chpt94：频率 304 kHz，校验 0xD982，接口 SPI，样本 17 份，阈值 68 %。
 
 ## 核心要点（8 条）（asorlp）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-005） |
 | `python3 -m rag.query --question '版本差异知识库' --top-k 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-005） |
 
-口径 chpt94：样本 12 份，频率 510 kHz，校验 0xE875，掩码 0x4787。 配置 chpt94：总线 DMA，接口 GPIO，步长 37 B，超时 64 ms。 跟踪 chpt94：总线 GPIO、校验 0xD982、温度 55 °C、功率 896 mW、样本 45 份。
+口径 chpt94：样本 12 份，频率 510 kHz，校验 0xE875，掩码 0x4787。配置 chpt94：总线 DMA，接口 GPIO，步长 37 B，超时 64 ms。跟踪 chpt94：总线 GPIO、校验 0xD982、温度 55 °C、功率 896 mW、样本 45 份。
 
 ```python
 # 主题：版本差异知识库（D10-deepen-005）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 13, vector_k: 13, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E048 / 128 MHz / 82 ms / 3.3 V / 86% / 136 KB / R06-D10 / E0266 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E048 / 128 MHz / 82 ms / 3.3 V / 86% / 136 KB / E0266 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（asorlp）
 
-跟踪 chpt94：超时 305 ms；阈值 78 %；总线 GPIO；功率 646 mW；温度 42 °C。 示例 chpt94：时钟 121 MHz；电压 3.3 V；总线 SPI；功率 610 mW。 口径 chpt94：电压 2.0 V；时钟 71 MHz；掩码 0xFDCC；总线 ADC；命令 python3 -m rag.index --incremental。
+跟踪 chpt94：超时 305 ms；阈值 78 %；总线 GPIO；功率 646 mW；温度 42 °C。示例 chpt94：时钟 121 MHz；电压 3.3 V；总线 SPI；功率 610 mW。口径 chpt94：电压 2.0 V；时钟 71 MHz；掩码 0xFDCC；总线 ADC；命令 python3 -m rag.index --incremental。
 
-核对 chpt94：电流 306 mA、频率 81 kHz、偏移 0xCA24、重试 7 次。 基线 chpt94：电流 837 mA；电压 3.6 V；频率 531 kHz；功率 487 mW；重试 5 次。 复核 chpt94：步长 16 KB；掩码 0x5105；电压 3.3 V；功率 597 mW。
+核对 chpt94：电流 306 mA、频率 81 kHz、偏移 0xCA24、重试 7 次。基线 chpt94：电流 837 mA；电压 3.6 V；频率 531 kHz；功率 487 mW；重试 5 次。复核 chpt94：步长 16 KB；掩码 0x5105；电压 3.3 V；功率 597 mW。
 
-样例 chpt94：偏移 0x9F20，频率 69 kHz，电压 3.6 V，功率 564 mW，电流 204 mA，样本 13 份。 验收 chpt94：频率 784 kHz、时钟 50 MHz、偏移 0xCA24、总线 UART、接口 PWM、样本 71 条。 核对 chpt94：校验 0x8B49；阈值 56 %；样本 52 组；超时 92 ms；温度 63 °C；总线 SPI。 配置 chpt94：校验 0x8B49、电压 2.2 V、接口 UART、温度 48 °C。 跟踪 chpt94：总线 UART，功率 429 mW，时钟 120 MHz，掩码 0x4787，阈值 58 %，频率 89 kHz。
+样例 chpt94：偏移 0x9F20，频率 69 kHz，电压 3.6 V，功率 564 mW，电流 204 mA，样本 13 份。验收 chpt94：频率 784 kHz、时钟 50 MHz、偏移 0xCA24、总线 UART、接口 PWM、样本 71 条。核对 chpt94：校验 0x8B49；阈值 56 %；样本 52 组；超时 92 ms；温度 63 °C；总线 SPI。配置 chpt94：校验 0x8B49、电压 2.2 V、接口 UART、温度 48 °C。跟踪 chpt94：总线 UART，功率 429 mW，时钟 120 MHz，掩码 0x4787，阈值 58 %，频率 89 kHz。
 
 ## 关联阅读（asorlp）
 
-- R06 基础页：[r06-005-version-diff-kb.md](r06-005-version-diff-kb.md)
-- 同模块 R06 关联页（D10-new-006）：[r06-006-citation-grounding.md](r06-006-citation-grounding.md)
+- 基础页：[r06-005-version-diff-kb.md](r06-005-version-diff-kb.md)
+- 同模块关联页（D10-new-006）：[r06-006-citation-grounding.md](r06-006-citation-grounding.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（asorlp）
 
-对照 chpt94：步长 41 B、总线 PWM、温度 57 °C、功率 260 mW、阈值 88 %、样本 85 条。 跟踪 chpt94：电压 1.8 V；样本 54 条；掩码 0xFDCC；温度 45 °C；功率 77 mW。 示例 chpt94：接口 UART，电压 2.7 V，重试 5 次，校验 0x482B，时钟 205 MHz，掩码 0xFCFE。 记录 chpt94：电流 394 mA、阈值 58 %、频率 699 kHz、功率 74 mW。 提醒 chpt94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「版本差异知识库」记录不符以官方最新页面为准。 核对 chpt94：记录 D10-deepen-005 的主题为「版本差异知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+对照 chpt94：步长 41 B、总线 PWM、温度 57 °C、功率 260 mW、阈值 88 %、样本 85 条。跟踪 chpt94：电压 1.8 V；样本 54 条；掩码 0xFDCC；温度 45 °C；功率 77 mW。示例 chpt94：接口 UART，电压 2.7 V，重试 5 次，校验 0x482B，时钟 205 MHz，掩码 0xFCFE。记录 chpt94：电流 394 mA、阈值 58 %、频率 699 kHz、功率 74 mW。提醒 chpt94：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「版本差异知识库」记录不符以官方最新页面为准。核对 chpt94：记录 D10-deepen-005 的主题为「版本差异知识库」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：错误码知识库—— 失败案例、复现验证与清单](./r06-deepen-004-error-code-kb.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：引用溯源与拒答—— 失败案例、复现验证与清单](./r06-deepen-006-citation-grounding.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：特征测试与黄金保护网·批准测试与差异审阅"
-description: "特征测试与黄金保护网：批准测试与差异审阅：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "test-net", "approval-diff"]
+title: " 重构迁移：特征测试与黄金保护网·批准测试与差异审阅"
+description: "特征测试与黄金保护网：批准测试与差异审阅：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "test-net", "approval-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "特征测试与黄金保护网"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：特征测试与黄金保护网·批准测试与差异审阅
+# 重构迁移：特征测试与黄金保护网·批准测试与差异审阅
 
-核对 D08-N019 trmg90 的 权限范围 结论：总线 CSI；电压 12.9 V；并芯片 ATmega328P 16 MHz、重试 4 次，同时误差 14 ppm；另深度 6 级；并步长 799 KB。 留档 trmg90 检查时采样 版本 v3.9.0，且行号 666 L；并缓冲 199 byte / 步长 1401 KB，且频率 52 MHz，用例 27 条，关联项 显示时序。 盘点 trmg90 对照 错误路径 与 性能基线，固化 深度 7 级、覆盖率 63 %；另电压 3.0 V，帧率 62 fps；并校验 0x875E。
+核对 D08-N019 trmg90 的权限范围结论：总线 CSI；电压 12.9 V；并芯片 ATmega328P 16 MHz、重试 4 次，同时误差 14 ppm；另深度 6 级；并步长 799 KB。留档 trmg90 检查时采样版本 v3.9.0，且行号 666 L；并缓冲 199 byte / 步长 1401 KB，且频率 52 MHz，用例 27 条，关联项显示时序。盘点 trmg90 对照错误路径与性能基线，固化深度 7 级、覆盖率 63 %；另电压 3.0 V，帧率 62 fps；并校验 0x875E。
 
 ## 适用范围与核验口径（trmg90）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 trmg90 对「特征测试与黄金保护网：批准测试与差异审阅」做 测试断言 抽检：超时 125 ms，分辨率 x480；另误报率 11 %，且频率 33 kHz；并误差 88 ppm。 以 D08-N019 trmg90 为基线，特性开关 需满足 深度 6 层，同时并发 31 通道、线程 S16_LE，同时步长 1035 B；并队列 57 条，版本 v5.9.6。 演练 trmg90 在依赖版本审查中记录 误报率 6 %，同时缓冲 177 byte；端口 :8080，采样率 44 kHz、行号 192 L。
+拆解 trmg90 对「特征测试与黄金保护网：批准测试与差异审阅」做测试断言抽检：超时 125 ms，分辨率 x480；另误报率 11 %，且频率 33 kHz；并误差 88 ppm。以 D08-N019 trmg90 为基线，特性开关需满足深度 6 层，同时并发 31 通道、线程 S16_LE，同时步长 1035 B；并队列 57 条，版本 v5.9.6。演练 trmg90 在依赖版本审查中记录误报率 6 %，同时缓冲 177 byte；端口 :8080，采样率 44 kHz、行号 192 L。
 
 ## 核心要点（8 条）（trmg90）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N019） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N019） |
 
-比对 trmg90 对照 帧缓冲对齐 与 特性开关，固化 依赖 21 项；并误报率 20 %、帧率 78 fps；并校验 0xE343。 盘点 trmg90 将 权限范围、测试保护网 与 芯片 ESP32-S3 240 MHz | 版本 v1.7.6；并校验 0xBDD5；重试 6 次；并总线 CAN；另误报率 11 %；并发 32 任务 并列比对。 样例 trmg90 对「特征测试与黄金保护网：批准测试与差异审阅」做 采样率 抽检：超时 1538 ms；样本 517 份，采样率 173 Hz；另版本 v7.1.4。
+比对 trmg90 对照帧缓冲对齐与特性开关，固化依赖 21 项；并误报率 20 %、帧率 78 fps；并校验 0xE343。盘点 trmg90 将权限范围、测试保护网与芯片 ESP32-S3 240 MHz | 版本 v1.7.6；并校验 0xBDD5；重试 6 次；并总线 CAN；另误报率 11 %；并发 32 任务并列比对。样例 trmg90 对「特征测试与黄金保护网：批准测试与差异审阅」做采样率抽检：超时 1538 ms；样本 517 份，采样率 173 Hz；另版本 v7.1.4。
 
 ```diff
 @@ tests/test_golden.py @@
@@ -71,12 +70,12 @@ sources:
 + def test_audio_golden(golden):
 +     got = render_audio(frames=1024, rate=48000)
 +     assert got["frames"] == 941 and got["checksum"] == golden["audio_941"]
-# R08 重构迁移：D08-N019 | 主题 批准测试与差异审阅 | 批次 特征测试与黄金保护网 | 样本 17 | 阈值 94%
+#  重构迁移：D08-N019 | 主题 批准测试与差异审阅 | 批次 特征测试与黄金保护网 | 样本 17 | 阈值 94%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：批准测试与差异审阅（D08-N019）
+#  测试保护网与双轨验证：批准测试与差异审阅（D08-N019）
 set -euo pipefail
 git rev-parse HEAD > reports/test-net-approval-diff_baseline.txt
 pytest -q -k approval_diff_17 --junitxml=reports/test-net-approval-diff_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N019"
 ```
 
 ```yaml
-# R08 回滚方案：批准测试与差异审阅（D08-N019）
+#  回滚方案：批准测试与差异审阅（D08-N019）
 rollback:
   flag: "feature_flag_approval_diff"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（trmg90）
 
-- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 批准测试与差异审阅；页面类型 新写；核验日期 2026-12-17（0x0A7D / 0x4002AB50 / 165 ms / 2.5 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 168 MHz / 71 mA / 180 mW / 66 ppm / 75 °C / 4 bit / 168 byte / 203 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N019）
+- **事实 1：** 重构迁移主题：特征测试与黄金保护网 / 批准测试与差异审阅；页面类型新写；核验日期 2026-12-17（0x0A7D / 0x4002AB50 / 165 ms / 2.5 V / ADC / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 168 MHz / 71 mA / 180 mW / 66 ppm / 75 °C / 4 bit / 168 byte / 203 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N019）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 17 条，记录 reports/test-net-approval-diff_before.xml（0x0182 / 0x400202B4 / 178 ms / 2.6 V / CAN / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 169 MHz / 74 mA / 187 mW / 67 ppm / 80 °C / 5 bit / 169 byte / 204 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N019）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x032B / 0x40016B2C / 191 ms / 2.7 V / CSI / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 67 KB / 170 MHz / 77 mA / 194 mW / 68 ppm / 85 °C / 6 bit / 170 byte / 205 Hz / 56 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N019）
 - **事实 4：** 双轨验证：比对 41 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0ADB / 0x40020940 / 204 ms / 2.8 V / DSI / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 4 KB / 171 MHz / 80 mA / 201 mW / 69 ppm / 90 °C / 7 bit / 171 byte / 206 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N019）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 60% / 119 KB / 48 kHz / 16 bit / R08-D08 / E0555 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A037 / 96 MHz / 65 ms / 3.3 V / 60% / 119 KB / 48 kHz / 16 bit / E0555 / 70 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（trmg90）
 
-核对 D08-N019 trmg90 的 回滚步骤 结论：误差 55 %，校验 0x6669 / 芯片 MSP430F5529；另温度 60 °C，且端口 :3000，同时总线 SPI。 口径 trmg90 复跑 性能基线 检查，输出 温度 20 °C / 电压 18.1 V，校验 0xF048；另电流 1697 mA，且漏报率 2 %。 口径 trmg90 将 证据归档、性能基线 与 帧率 69 fps；队列 57 项，且校验 0x0DA6 | 误报率 10 %，且端口 /dev/ttyUSB0；另超时 451 ms；并发 8 通道 并列比对。
+核对 D08-N019 trmg90 的回滚步骤结论：误差 55 %，校验 0x6669 / 芯片 MSP430F5529；另温度 60 °C，且端口 :3000，同时总线 SPI。口径 trmg90 复跑性能基线检查，输出温度 20 °C / 电压 18.1 V，校验 0xF048；另电流 1697 mA，且漏报率 2 %。口径 trmg90 将证据归档、性能基线与帧率 69 fps；队列 57 项，且校验 0x0DA6 | 误报率 10 %，且端口 /dev/ttyUSB0；另超时 451 ms；并发 8 通道并列比对。
 
-核对 trmg90 在依赖版本审查中记录 芯片 MSP430F5529 / 行号 340 L，频率分频 225，用例 85 条。 复核 D08-N019 的条目时，trmg90 与 兼容层 交叉验证 并发 29 通道 / 掩码 0x6AA0；误差 72 ppm | 队列 64 项；功率 1543 mW。 复核 D08-N019 的条目时，trmg90 与 特性开关 交叉验证 样本 82 批，阈值 82 %；并功率 357 mW，同时重试 6 次，同时线程 RGB565，同时缓冲 455 KB，同时耗时 285 ms。
+核对 trmg90 在依赖版本审查中记录芯片 MSP430F5529 / 行号 340 L，频率分频 225，用例 85 条。复核 D08-N019 的条目时，trmg90 与兼容层交叉验证并发 29 通道 / 掩码 0x6AA0；误差 72 ppm | 队列 64 项；功率 1543 mW。复核 D08-N019 的条目时，trmg90 与特性开关交叉验证样本 82 批，阈值 82 %；并功率 357 mW，同时重试 6 次，同时线程 RGB565，同时缓冲 455 KB，同时耗时 285 ms。
 
-复核 D08-N019 的条目时，trmg90 与 双轨验证 交叉验证 地址 0x2000C988；并校验 0xA448；另覆盖率 92 %，频率分频 99 | 线程 int8；并队列 19 条。 提醒 trmg90：本页「特征测试与黄金保护网：批准测试与差异审阅」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N019 记录不符，以官方最新页面为准并登记差异。
+复核 D08-N019 的条目时，trmg90 与双轨验证交叉验证地址 0x2000C988；并校验 0xA448；另覆盖率 92 %，频率分频 99 | 线程 int8；并队列 19 条。提醒 trmg90：本页「特征测试与黄金保护网：批准测试与差异审阅」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N019 记录不符，以官方最新页面为准并登记差异。
 
 - 本页属于 D08 AI 辅助重构与迁移的特征测试与黄金保护网，主题「批准测试与差异审阅 / 特征测试与黄金保护网」，记录号 D08-N019，样本 17 条（D08-N019 / 样本 81 / 阈值 83% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k approval_diff_17 --junitxml=reports/test-net-approval-diff.xml`（D08-N019 / 样本 98 / 阈值 90% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（trmg90）
 
-- R08 配套深化页：[r08-deepen-019-d08-approval-diff-failure-record.md](r08-deepen-019-d08-approval-diff-failure-record.md)
-- 同模块 R08 关联页（D08-N090）：[r08-090-camera-ai-migrate-npu-arena.md](r08-090-camera-ai-migrate-npu-arena.md)
+- 配套深化页：[r08-deepen-019-d08-approval-diff-failure-record.md](r08-deepen-019-d08-approval-diff-failure-record.md)
+- 同模块关联页（D08-N090）：[r08-090-camera-ai-migrate-npu-arena.md](r08-090-camera-ai-migrate-npu-arena.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（trmg90）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：特征测试与黄金保护网·音频采样黄金回放比对](./r08-018-test-net-golden-audio.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：特征测试与黄金保护网·接口契约快照保护](./r08-020-test-net-contract-snapshot.md)

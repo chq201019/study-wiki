@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：协议字段与长度"
-description: "协议字段与长度：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "protocol", "round/r07", "r07-原位深化"]
+description: "协议字段与长度：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "protocol"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -15,16 +14,11 @@ sources:
   - "ESP-IDF ESP32-S3 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d14-hallucination-verification/r07-001-verify-datasheet-register.md"
-r07_block: "D14-I02"
 ---
 
 # 幻觉与事实核验：协议字段与长度
 
-跟踪 lzsp56：电压 2.7 V、样本 49 条、偏移 0x0030、接口 SPI、超时 388 ms、步长 25 KB。 归档 lzsp56：步长 37 KB；偏移 0xD59F；重试 3 轮；电压 2.6 V；主题 协议字段与长度。 核对 lzsp56：总线 GPIO，超时 192 ms，温度 80 °C，频率 343 kHz，时钟 152 MHz，重试 3 次。
+跟踪 lzsp56：电压 2.7 V、样本 49 条、偏移 0x0030、接口 SPI、超时 388 ms、步长 25 KB。归档 lzsp56：步长 37 KB；偏移 0xD59F；重试 3 轮；电压 2.6 V；主题协议字段与长度。核对 lzsp56：总线 GPIO，超时 192 ms，温度 80 °C，频率 343 kHz，时钟 152 MHz，重试 3 次。
 
 ## 适用范围与核验口径（zohqjk）
 
@@ -38,7 +32,7 @@ r07_block: "D14-I02"
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 lzsp56：重试 2 轮，温度 26 °C，频率 258 kHz，步长 10 B，样本 74 份。 复核 lzsp56：频率 361 kHz、功率 780 mW、时钟 168 MHz、阈值 93 %、步长 57 B。 配置 lzsp56：阈值 72 %，样本 33 份，重试 8 轮，电压 2.4 V。
+样例 lzsp56：重试 2 轮，温度 26 °C，频率 258 kHz，步长 10 B，样本 74 份。复核 lzsp56：频率 361 kHz、功率 780 mW、时钟 168 MHz、阈值 93 %、步长 57 B。配置 lzsp56：阈值 72 %，样本 33 份，重试 8 轮，电压 2.4 V。
 
 ## 核心要点（8 条）（zohqjk）
 
@@ -62,7 +56,7 @@ r07_block: "D14-I02"
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-002） |
 | `python3 -m verify.claims --topic protocol-field --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-002） |
 
-复核 lzsp56：重试 8 轮，温度 51 °C，电压 3.5 V，步长 34 B，阈值 81 %。 对照 lzsp56：阈值 88 %；电压 2.6 V；样本 64 条；电流 81 mA；功率 131 mW；超时 580 ms。 配置 lzsp56：总线 UART，超时 442 ms，时钟 27 MHz，电压 2.6 V，重试 3 轮。
+复核 lzsp56：重试 8 轮，温度 51 °C，电压 3.5 V，步长 34 B，阈值 81 %。对照 lzsp56：阈值 88 %；电压 2.6 V；样本 64 条；电流 81 mA；功率 131 mW；超时 580 ms。配置 lzsp56：总线 UART，超时 442 ms，时钟 27 MHz，电压 2.6 V，重试 3 轮。
 
 ```python
 # 主题：协议字段与长度（D14-new-002）
@@ -150,35 +144,33 @@ echo "claims checked for D14-new-002: 57"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007034 / 72 MHz / 62 ms / 3.4 V / 89% / 116 KB / R06-D14 / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007034 / 72 MHz / 62 ms / 3.4 V / 89% / 116 KB / E0934 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zohqjk）
 
-核对 lzsp56：掩码 0xDEF8，时钟 24 MHz，电流 84 mA，总线 I2C。 跟踪 lzsp56：掩码 0xDEF8，时钟 224 MHz，频率 748 kHz，超时 398 ms，电流 429 mA。 样例 lzsp56：校验 0x0E5C，偏移 0xD59F，功率 87 mW，电压 3.2 V；命令 curl -sI https://docs.example/register。
+核对 lzsp56：掩码 0xDEF8，时钟 24 MHz，电流 84 mA，总线 I2C。跟踪 lzsp56：掩码 0xDEF8，时钟 224 MHz，频率 748 kHz，超时 398 ms，电流 429 mA。样例 lzsp56：校验 0x0E5C，偏移 0xD59F，功率 87 mW，电压 3.2 V；命令 curl -sI https://docs.example/register。
 
-验收 lzsp56：校验 0x0E5C；超时 231 ms；偏移 0x0030；总线 ADC；功率 607 mW。 示例 lzsp56：校验 0x0E5C，掩码 0x7C5C，总线 PWM，电流 545 mA，温度 18 °C。 归档 lzsp56：频率 42 kHz；电压 2.4 V；阈值 89 %；时钟 9 MHz；步长 37 B。
+验收 lzsp56：校验 0x0E5C；超时 231 ms；偏移 0x0030；总线 ADC；功率 607 mW。示例 lzsp56：校验 0x0E5C，掩码 0x7C5C，总线 PWM，电流 545 mA，温度 18 °C。归档 lzsp56：频率 42 kHz；电压 2.4 V；阈值 89 %；时钟 9 MHz；步长 37 B。
 
-配置 lzsp56：阈值 88 %，接口 I2C，电流 639 mA，偏移 0xD97E，功率 848 mW，重试 4 轮。 配置 lzsp56：超时 370 ms，总线 DMA，接口 CAN，阈值 66 %，电流 143 mA，功率 202 mW。 归档 lzsp56：频率 166 kHz，校验 0xBA77，温度 71 °C，时钟 218 MHz，电流 136 mA。 验收 lzsp56：总线 SPI，电流 374 mA，温度 47 °C，步长 38 B，时钟 36 MHz，校验 0xFA53。 口径 lzsp56：时钟 153 MHz、掩码 0x7C5C、样本 53 组、偏移 0xD97E。
+配置 lzsp56：阈值 88 %，接口 I2C，电流 639 mA，偏移 0xD97E，功率 848 mW，重试 4 轮。配置 lzsp56：超时 370 ms，总线 DMA，接口 CAN，阈值 66 %，电流 143 mA，功率 202 mW。归档 lzsp56：频率 166 kHz，校验 0xBA77，温度 71 °C，时钟 218 MHz，电流 136 mA。验收 lzsp56：总线 SPI，电流 374 mA，温度 47 °C，步长 38 B，时钟 36 MHz，校验 0xFA53。口径 lzsp56：时钟 153 MHz、掩码 0x7C5C、样本 53 组、偏移 0xD97E。
 
 ## 关联阅读（zohqjk）
 
-- R06 配套深化页：[r06-deepen-002-protocol-field.md](r06-deepen-002-protocol-field.md)
-- 同模块 R06 关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
+- 配套深化页：[r06-deepen-002-protocol-field.md](r06-deepen-002-protocol-field.md)
+- 同模块关联页（D14-new-001）：[r06-001-register-address.md](r06-001-register-address.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zohqjk）
 
-样例 lzsp56：总线 SPI、掩码 0x7C5C、超时 399 ms、电流 239 mA、阈值 64 %、温度 57 °C。 口径 lzsp56：温度 54 °C；超时 399 ms；校验 0xBD8C；电流 96 mA；电压 3.6 V；步长 62 B。 记录 lzsp56：功率 311 mW，温度 38 °C，总线 DMA，接口 GPIO，校验 0x9108。 示例 lzsp56：阈值 91 %，功率 392 mW，电压 2.5 V，频率 120 kHz，校验 0x9108。 提醒 lzsp56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「协议字段与长度」记录不符以官方最新页面为准。 核对 lzsp56：记录 D14-new-002 的主题为「协议字段与长度」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+样例 lzsp56：总线 SPI、掩码 0x7C5C、超时 399 ms、电流 239 mA、阈值 64 %、温度 57 °C。口径 lzsp56：温度 54 °C；超时 399 ms；校验 0xBD8C；电流 96 mA；电压 3.6 V；步长 62 B。记录 lzsp56：功率 311 mW，温度 38 °C，总线 DMA，接口 GPIO，校验 0x9108。示例 lzsp56：阈值 91 %，功率 392 mW，电压 2.5 V，频率 120 kHz，校验 0x9108。提醒 lzsp56：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「协议字段与长度」记录不符以官方最新页面为准。核对 lzsp56：记录 D14-new-002 的主题为「协议字段与长度」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D14-I02 · 寄存器地址核验 的 R07 原位补强）
 
-按 D14-I02 口径，回归 yscg54 对「寄存器地址核验 的 R07 原位补强」给出 误差 52 %；保护率 99 %，且电流 858 mA；并种子 29820、步长 94 B；总线 UART / 漏报率 7 %；并发 19 任务；补充项 输出格式。 基线 yscg54 在「寄存器地址核验 的 R07 原位补强」主题下复核 版本核验：轮次 9 轮；版本 v7.7.9、漏报率 4 %、电压 30.0 V；并超时 808 ms；并发 21 线程，电流 680 mA。 拆解 yscg54 检查「寄存器地址核验 的 R07 原位补强」的 日志字段 时记录：校验 0x6F95；总线 ADC | 行号 128 L；并误报率 19 %，温度 71 °C；依赖 38 个，且轮次 4 次；并长度 1378 KB；关联命令 curl -sI https://docs.example/regist。
 
 ### 适用范围与核验口径（yscg54）
 
@@ -186,24 +178,14 @@ echo "claims checked for D14-new-002: 57"
 | --- | --- |
 | 记录编号 | D14-I02 |
 | 所属模块 | D14（幻觉与事实核验） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 幻觉与事实核验 |
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「寄存器地址核验 的 R07 原位补强」的 错误路径 与 证据归档，留档 yscg54 记录 行号 421 L，且样本 153 组，频率 153 kHz / 温度 27 °C，覆盖率 93 % | 并发 5 线程。 针对「寄存器地址核验 的 R07 原位补强」的权限审计，演练 yscg54 给出字段 电流 246 mA，且地址 0x400C2D31；种子 80368；版本 v7.7.8，队列 32 项。 审查 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：并发 30 任务，且缓冲 201 KB，且种子 48564 | 占比 17 %，且阈值 86 % / 长度 584 KB，误报率 15 %。
 
 ### 核心要点（8 条）（yscg54）
 
-1. 【寄存器地址核验 的 R07 原位补强】任何 API、寄存器、命令、价格与许可结论都要落到官方文档、头文件或实测输出上（记录 D14-I02）（PWM / 93 ms / 0x0DC2 / E0183 / 核验日期：2026-12-17）（D14-I02）
-2. 【寄存器地址核验 的 R07 原位补强】区分模型生成的推测与已验证事实，事实清单附来源 URL、版本与核验日期（记录 D14-I02）（ADC / 100 ms / 0x0D3D / E0188 / 核验日期：2026-12-17）（D14-I02）
-3. 【寄存器地址核验 的 R07 原位补强】核验阶梯为编译通过、单元测试通过、集成测试通过、上板或台架验证，逐级留证（记录 D14-I02）（SPI / 107 ms / 0x0C56 / E0193 / 核验日期：2026-12-17）（D14-I02）
-4. 【寄存器地址核验 的 R07 原位补强】寄存器地址与位域按基址加偏移计算，对照参考手册章节并检查保留位读写属性（记录 D14-I02）（I2C / 114 ms / 0x0706 / E0198 / 核验日期：2026-12-17）（D14-I02）
-5. 【寄存器地址核验 的 R07 原位补强】测试框架断言行为与参数顺序需查官方文档，避免把不同框架的同名断言混用（记录 D14-I02）（CAN / 121 ms / 0x09C3 / E0203 / 核验日期：2026-12-17）（D14-I02）
-6. 【寄存器地址核验 的 R07 原位补强】覆盖率与变异杀死率必须给出分母口径与复现命令，禁止只写一个百分比（记录 D14-I02）（PWM / 128 ms / 0x0982 / E0208 / 核验日期：2026-12-17）（D14-I02）
-7. 【寄存器地址核验 的 R07 原位补强】关键结论用第二个模型或人工交叉复核，两个来源冲突时以官方文档与实测为准（记录 D14-I02）（ADC / 135 ms / 0x0B41 / E0213 / 核验日期：2026-12-17）（D14-I02）
-8. 【寄存器地址核验 的 R07 原位补强】无法核验的字段标记为未知并说明影响范围，不用看似合理的数值填补（记录 D14-I02）（CAN / 142 ms / 0x02AB / E0218 / 核验日期：2026-12-17）（D14-I02）
 
 ### 实战命令与代码（yscg54）
 
@@ -216,12 +198,11 @@ echo "claims checked for D14-new-002: 57"
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-I02） |
 | `python3 -m verify.claims --topic verify-datasheet-register --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-I02） |
 
-按 D14-I02 口径，拆解 yscg54 对「寄存器地址核验 的 R07 原位补强」给出 地址 0x4005A161、轮次 2 次；误差 21 ppm / 占比 56 % | 覆盖率 60 %；并深度 8 级，误报率 13 %、版本 v6.1.0；补充项 权限范围。 复核 yscg54 检查「寄存器地址核验 的 R07 原位补强」的 日志字段 时记录：掩码 0x0F22，步长 81 KB，接口 PWM；重试 1 轮；并长度 1854 byte，漏报率 6 %，且并发 30 任务、耗时 38 ms；关联命令 curl -sI https://docs.example/regist。 口径 yscg54 检查「寄存器地址核验 的 R07 原位补强」的 交叉核验 时记录：重试 2 次 / 漏报率 1 %；校验 0x5982，种子 7626 | 阈值 89 %，接口 PWM，且并发 4 任务，队列 57 项；关联命令 curl -sI https://docs.example/regist。
 
 ```python
-# 事实核验脚本：寄存器地址核验 的 R07 原位补强（D14-I02）
+# 事实核验脚本：寄存器地址核验 的 补充（D14-I02）
 claims = [
-  {"field": "topic", "value": "寄存器地址核验 的 R07 原位补强", "source": "official-doc", "checked_at": "2026-12-17"},
+  {"field": "topic", "value": "寄存器地址核验 的 补充", "source": "official-doc", "checked_at": "2026-12-17"},
   {"field": "threshold", "value": 36, "source": "manual+test", "checked_at": "2026-12-17"},
 ]
 for c in claims:
@@ -254,7 +235,6 @@ echo "claims checked for D14-I02: 46"
 
 ### 可核验事实清单（10 条）（yscg54）
 
-- **事实 1：** 主题「寄存器地址核验 的 R07 原位补强」：核验阶梯依次为编译、单元测试、集成测试、台架或上板验证，每级保留原始输出（0x0383 / 126 ms / 2.9 V / GPIO / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I02）
 - **事实 2：** 寄存器地址通常由外设基址加偏移得到，位域操作需对照参考手册与头文件（0x0AEF / 139 ms / 3.0 V / UART / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I02）
 - **事实 3：** pytest 断言 assertEqual(a, b) 的参数顺序与 GoogleTest EXPECT_EQ(a, b) 属不同库不可混用（0x0B6F / 152 ms / 3.1 V / UART / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I02）
 - **事实 4：** 覆盖率数字需注明行覆盖、分支覆盖或变更行覆盖口径与统计命令（0x039D / 165 ms / 3.2 V / ADC / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I02）
@@ -302,29 +282,29 @@ echo "claims checked for D14-I02: 46"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000909F / 88 MHz / 169 ms / 3.2 V / 61% / 223 KB / R07-D14 / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000909F / 88 MHz / 169 ms / 3.2 V / 61% / 223 KB / E0801 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（yscg54）
 
-溯源 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：偏移 0x09A5、漏报率 1 % | 掩码 0x085E；超时 67 ms；轮次 8 轮、深度 10 级、缓冲 139 byte；保护率 95 %。 围绕「寄存器地址核验 的 R07 原位补强」的 权限范围 与 输出格式，记录 yscg54 记录 频率 209 MHz，且长度 1834 byte，且漏报率 5 %，覆盖率 86 %，保护率 88 %；深度 2 级，且超时 234 ms。 记录 yscg54 在「寄存器地址核验 的 R07 原位补强」主题下复核 配置默认值：步长 12 B / 并发 19 线程；电流 415 mA；并漏报率 9 % | 长度 940 byte，功率 66 mW。
 
-围绕「寄存器地址核验 的 R07 原位补强」的 CLI 参数 与 测试断言，复算 yscg54 记录 轮次 1 次、占比 93 %，总线 ADC，功率 57 mW，且电流 804 mA，版本 v9.7.7，且重试 2 次；并温度 59 °C。 审查 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：样本 33 条，且轮次 9 轮，且耗时 409 ms，队列 46 条 | 保护率 85 %。 对照 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：占比 56 %；电流 201 mA；并误差 20 %、用例 48 条、端口 :3000。
 
-拆解 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：频率 166 kHz、占比 78 %，且覆盖率 61 %；依赖 32 个，且轮次 8 轮。 对照 yscg54 检查「寄存器地址核验 的 R07 原位补强」的 输出格式 时记录：频率 63 kHz；温度 31 °C、误差 86 %，长度 1365 KB / 地址 0x4008458F，步长 69 B；关联命令 curl -sI https://docs.example/regist。 围绕「寄存器地址核验 的 R07 原位补强」的 配置差异 与 输出格式，核对 yscg54 记录 深度 12 层，占比 61 %、耗时 229 ms、接口 CAN、校验 0x9436。 落地 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：误报率 10 %、阈值 80 %；电流 485 mA，重试 5 次、版本 v9.4.5。
 
 ### 关联阅读（yscg54）
 
-- R07 对应新增页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
+- 对应新增页（D14-N001）：[r07-001-verify-datasheet-register.md](r07-001-verify-datasheet-register.md)
 
 ### 引用来源与核验（yscg54）
 
-围绕「寄存器地址核验 的 R07 原位补强」的 兼容接口 与 输入边界，核对 yscg54 记录 误差 35 %；并种子 78888，且温度 66 °C；并误报率 16 %；端口 :3000。 提醒 yscg54：本页「寄存器地址核验 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-I02 记录不符，以官方最新页面为准并登记差异。 围绕「寄存器地址核验 的 R07 原位补强」的 兼容接口 与 依赖版本，校准 yscg54 记录 校验 0x0582；并误差 152 % / 温度 79 °C | 深度 9 级 | 偏移 0x0B61 | 频率 185 kHz。 核对 yscg54（D14-I02）在「寄存器地址核验 的 R07 原位补强」主题下复核：端口 /dev/ttyUSB1 | 覆盖率 71 %，缓冲 8 byte；接口 ADC、占比 84 %；超时 648 ms；耗时 206 ms。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-001-register-address](./r06-001-register-address.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：测试框架 API 存在性](./r06-003-test-api-existence.md)

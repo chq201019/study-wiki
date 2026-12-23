@@ -1,18 +1,16 @@
 ---
-title: "ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-PICO-D4 · R02-004）"
-description: "ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-PICO-D4）"
+description: "ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚；适用 ESP32-PICO-D4 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-classic"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-classic"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic / ESP32-PICO-D4 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32 Errata List（2026-12 核验）"
 ---
 
-# ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-PICO-D4 · R02-004）
+# ESP32 classic 引脚映射速查表：IO_MUX 复用与调试引脚（ESP32-PICO-D4）
 
-> **适用型号/版本**：ESP32 classic（代表：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：ESP32 classic（代表：ESP32-PICO-D4）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（IO_MUX 复用与调试引脚）**：光敏/LDR 模拟输入（GPIO34 ADC1）、按键（GPIO0 启动脚慎用，选 GPIO4）、旋转编码器 EC11（A=GPIO18/B=GPIO19） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实） 设计电平与限流。
 9. **IO_MUX 复用与调试引脚｜低功耗与定时引脚约束**：Deep-sleep 仅 RTC 域保持，支持 RTC 定时器、ext0（RTC GPIO 电平）与 ext1（多 RTC GPIO 掩码）唤醒；低功耗唤醒引脚需来自 RTC_CNTL_POWER_CNTL_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **IO_MUX 复用与调试引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（ESP32-DevKitC V4、ESP32-PICO-D4）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用比对 · IO_MUX 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
+11. **迁移与原理图复用比对 · IO_MUX 复用与调试引脚**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项查验后再改原理图与初始化代码。
 12. **核验与来源（IO_MUX 复用与调试引脚）**：核验日期 2026-12-16；依据 Espressif ESP32 Errata List（2026-12 核验） 与 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32-PICO-D4 · R02-004
+// ESP-IDF v5.5.x · ESP32 classic · ESP32-PICO-D4 · 
 // 主题: IO_MUX 复用与调试引脚 | 焦点: GPIO34（仅输入 ADC1_CH6） | 参考: GPIO35（仅输入 ADC1_CH7）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -84,7 +82,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本页面向 ESP32 classic（ESP32-PICO-D4）的「IO_MUX 复用与调试引脚」场景，先锁定焦点资源 GPIO34（仅输入 ADC1_CH6） 与 GPIO39（仅输入 ADC1_CH3/VN），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32 classic（ESP32-PICO-D4）的「IO_MUX 复用与调试引脚」场景，先锁定焦点资源 GPIO34（仅输入 ADC1_CH6） 与 GPIO39（仅输入 ADC1_CH3/VN），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -98,21 +96,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「IO_MUX 复用与调试引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（ESP32-PICO-D4）：围绕「IO_MUX 复用与调试引脚」在 GPIO34（仅输入 ADC1_CH6） 上搭建最小测试，记录 `esptool.py --chip esp32 read_mac` 的输出，并查验 `IO_MUX_GPIOx_REG` 的读回值。
-- 任务 B：以 GPIO39（仅输入 ADC1_CH3/VN） 作交叉查验，对照 `LEDC_HSTIMER1_CONF_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIO39（仅输入 ADC1_CH3/VN） 作交叉查验，对照 `LEDC_HSTIMER1_CONF_REG` 与 `GPIO_INTR_HIGH_LEVEL` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（供电跌落）」边界场景，按本页定位步骤排查并用 `xtensa-esp32-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-PICO-D4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 ESP32-PICO-D4｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | ESP32 classic | ESP32-PICO-D4
+#  复核命令单 | ESP32 classic | ESP32-PICO-D4
 # 主题: IO_MUX 复用与调试引脚 | 焦点: GPIO34（仅输入 ADC1_CH6）
 idf.py --version
 idf.py set-target esp32
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -131,4 +129,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-esp32-classic-pinout-005.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-classic-pinout-005.md)
+
+---
+
+**上一篇**：[ESP32 classic 引脚映射速查表：定时器通道与 PWM 输出引脚（ESP32-DevK](./r02-esp32-classic-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32 classic 引脚映射速查表：低功耗唤醒引脚（ESP32-WROOM-32UE](./r02-esp32-classic-pinout-005.md)

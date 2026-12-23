@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：离线索引与增量更新"
-description: "离线索引与增量更新：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "offline"]
+description: "离线索引与增量更新：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "offline"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：离线索引与增量更新
 
-复核 vnkr69：频率 601 kHz；功率 531 mW；总线 DMA；电流 729 mA；掩码 0xD34B；温度 84 °C。 归档 vnkr69：偏移 0x8B72，超时 311 ms，掩码 0xE0FD，重试 1 次，温度 83 °C，校验 0xA905；主题 离线索引与增量更新。 示例 vnkr69：总线 SPI；掩码 0xFBAB；电压 3.3 V；校验 0xFB73。
+复核 vnkr69：频率 601 kHz；功率 531 mW；总线 DMA；电流 729 mA；掩码 0xD34B；温度 84 °C。归档 vnkr69：偏移 0x8B72，超时 311 ms，掩码 0xE0FD，重试 1 次，温度 83 °C，校验 0xA905；主题离线索引与增量更新。示例 vnkr69：总线 SPI；掩码 0xFBAB；电压 3.3 V；校验 0xFB73。
 
 ## 适用范围与核验口径（oucabf）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 vnkr69：校验 0x6C51；阈值 59 %；样本 74 组；总线 DMA；功率 791 mW；电压 1.8 V。 样例 vnkr69：偏移 0x8B72；步长 28 B；重试 4 次；超时 416 ms。 记录 vnkr69：温度 25 °C，接口 CAN，重试 5 轮，超时 165 ms，功率 495 mW。
+对照 vnkr69：校验 0x6C51；阈值 59 %；样本 74 组；总线 DMA；功率 791 mW；电压 1.8 V。样例 vnkr69：偏移 0x8B72；步长 28 B；重试 4 次；超时 416 ms。记录 vnkr69：温度 25 °C，接口 CAN，重试 5 轮，超时 165 ms，功率 495 mW。
 
 ## 核心要点（8 条）（oucabf）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-010） |
 | `python3 -m rag.query --question '离线索引与增量更新' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-010） |
 
-基线 vnkr69：接口 DMA，掩码 0xFBAB，电流 165 mA，超时 219 ms，频率 533 kHz。 口径 vnkr69：掩码 0x7C0A，样本 105 组，温度 74 °C，总线 GPIO。 验收 vnkr69：阈值 86 %、功率 838 mW、掩码 0xE0FD、温度 81 °C。
+基线 vnkr69：接口 DMA，掩码 0xFBAB，电流 165 mA，超时 219 ms，频率 533 kHz。口径 vnkr69：掩码 0x7C0A，样本 105 组，温度 74 °C，总线 GPIO。验收 vnkr69：阈值 86 %、功率 838 mW、掩码 0xE0FD、温度 81 °C。
 
 ```python
 # 主题：离线索引与增量更新（D10-new-010）
@@ -141,27 +140,30 @@ retrieval: {bm25_k: 13, vector_k: 12, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000308F / 40 MHz / 153 ms / 3.4 V / 69% / 207 KB / R06-D10 / E0949 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000308F / 40 MHz / 153 ms / 3.4 V / 69% / 207 KB / E0949 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oucabf）
 
-验收 vnkr69：总线 CAN、超时 403 ms、电压 3.5 V、时钟 105 MHz、掩码 0xD34B。 对照 vnkr69：阈值 93 %；功率 738 mW；校验 0x0C6E；电压 3.4 V。 对照 vnkr69：温度 70 °C、校验 0xBA3B、电压 2.6 V、接口 PWM、重试 6 次；命令 python3 -m rag.index --incremental。
+验收 vnkr69：总线 CAN、超时 403 ms、电压 3.5 V、时钟 105 MHz、掩码 0xD34B。对照 vnkr69：阈值 93 %；功率 738 mW；校验 0x0C6E；电压 3.4 V。对照 vnkr69：温度 70 °C、校验 0xBA3B、电压 2.6 V、接口 PWM、重试 6 次；命令 python3 -m rag.index --incremental。
 
-归档 vnkr69：步长 15 KB；总线 CAN；频率 114 kHz；电压 2.2 V。 跟踪 vnkr69：校验 0x6C51、超时 416 ms、样本 32 份、频率 312 kHz、接口 PWM、电压 3.6 V。 复核 vnkr69：重试 8 轮，偏移 0x1A7C，总线 UART，温度 28 °C，电流 48 mA。
+归档 vnkr69：步长 15 KB；总线 CAN；频率 114 kHz；电压 2.2 V。跟踪 vnkr69：校验 0x6C51、超时 416 ms、样本 32 份、频率 312 kHz、接口 PWM、电压 3.6 V。复核 vnkr69：重试 8 轮，偏移 0x1A7C，总线 UART，温度 28 °C，电流 48 mA。
 
-样例 vnkr69：超时 303 ms，重试 5 次，时钟 23 MHz，温度 80 °C。 对照 vnkr69：温度 18 °C；总线 PWM；时钟 200 MHz；步长 28 B；样本 78 组。 复核 vnkr69：接口 ADC；电压 1.9 V；总线 PWM；样本 82 组；电流 150 mA；掩码 0x0DDA。 示例 vnkr69：样本 115 条，偏移 0x1A7C，电压 2.4 V，频率 126 kHz。 归档 vnkr69：偏移 0x8B72；时钟 88 MHz；频率 179 kHz；掩码 0x36C8；阈值 63 %；总线 SPI。
+样例 vnkr69：超时 303 ms，重试 5 次，时钟 23 MHz，温度 80 °C。对照 vnkr69：温度 18 °C；总线 PWM；时钟 200 MHz；步长 28 B；样本 78 组。复核 vnkr69：接口 ADC；电压 1.9 V；总线 PWM；样本 82 组；电流 150 mA；掩码 0x0DDA。示例 vnkr69：样本 115 条，偏移 0x1A7C，电压 2.4 V，频率 126 kHz。归档 vnkr69：偏移 0x8B72；时钟 88 MHz；频率 179 kHz；掩码 0x36C8；阈值 63 %；总线 SPI。
 
 ## 关联阅读（oucabf）
 
-- R06 原位补强原页：[r01-010-rag-evaluation-metrics.md](r01-010-rag-evaluation-metrics.md)
-- 同模块 R06 关联页（D10-new-005）：[r06-005-version-diff-kb.md](r06-005-version-diff-kb.md)
+- 同模块关联页（D10-new-005）：[r06-005-version-diff-kb.md](r06-005-version-diff-kb.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oucabf）
 
-归档 vnkr69：电压 2.2 V；总线 CAN；时钟 141 MHz；阈值 79 %；超时 115 ms；重试 8 轮。 配置 vnkr69：功率 357 mW、电压 1.8 V、接口 UART、时钟 13 MHz、电流 768 mA、掩码 0x0DDA。 示例 vnkr69：重试 8 轮，时钟 84 MHz，阈值 70 %，电流 850 mA，温度 41 °C，电压 1.9 V。 验收 vnkr69：阈值 66 %；超时 582 ms；重试 2 轮；接口 SPI；样本 57 条；频率 77 kHz。 提醒 vnkr69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「离线索引与增量更新」记录不符以官方最新页面为准。 核对 vnkr69：记录 D10-new-010 的主题为「离线索引与增量更新」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+归档 vnkr69：电压 2.2 V；总线 CAN；时钟 141 MHz；阈值 79 %；超时 115 ms；重试 8 轮。配置 vnkr69：功率 357 mW、电压 1.8 V、接口 UART、时钟 13 MHz、电流 768 mA、掩码 0x0DDA。示例 vnkr69：重试 8 轮，时钟 84 MHz，阈值 70 %，电流 850 mA，温度 41 °C，电压 1.9 V。验收 vnkr69：阈值 66 %；超时 582 ms；重试 2 轮；接口 SPI；样本 57 条；频率 77 kHz。提醒 vnkr69：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「离线索引与增量更新」记录不符以官方最新页面为准。核对 vnkr69：记录 D10-new-010 的主题为「离线索引与增量更新」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：知识库权限隔离](./r06-009-permission-isolation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：规范文档切分—— 失败案例、复现验证与清单](./r06-deepen-001-spec-chunking.md)

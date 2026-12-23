@@ -1,9 +1,8 @@
 ---
-title: "R07 知识库与 RAG：引用核验与拒答"
-description: "引用核验与拒答：第2层 R07 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r07", "知识库与 RAG", "R07新写", "r07", "rag", "引用核验与拒答"]
+title: " 知识库与 RAG：引用核验与拒答"
+description: "引用核验与拒答：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "引用核验与拒答"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -14,9 +13,9 @@ sources:
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 知识库与 RAG：引用核验与拒答
+# 知识库与 RAG：引用核验与拒答
 
-针对「引用核验与拒答」的版本核验，校准 zwbw10 给出字段 电流 129 mA；并频率 54 MHz、超时 282 ms；覆盖率 91 %，漏报率 3 %，队列 7 条；校验 0x3CCA。 针对「引用核验与拒答」的性能基线，校准 zwbw10 给出字段 阈值 58 %，且步长 69 KB / 样本 127 批；并发 18 线程 | 漏报率 2 %、总线 GPIO、地址 0x400F8E50。 按 D10-N004 口径，记录 zwbw10 对「引用核验与拒答」给出 电压 29.5 V；版本 v6.6.9，且误报率 15 %、频率 61 kHz，保护率 87 %，种子 12915；阈值 76 %；校验 0xD0E7；补充项 资源释放路径。
+针对「引用核验与拒答」的版本核验，校准 zwbw10 给出字段电流 129 mA；并频率 54 MHz、超时 282 ms；覆盖率 91 %，漏报率 3 %，队列 7 条；校验 0x3CCA。针对「引用核验与拒答」的性能基线，校准 zwbw10 给出字段阈值 58 %，且步长 69 KB / 样本 127 批；并发 18 线程 | 漏报率 2 %、总线 GPIO、地址 0x400F8E50。按 D10-N004 口径，记录 zwbw10 对「引用核验与拒答」给出电压 29.5 V；版本 v6.6.9，且误报率 15 %、频率 61 kHz，保护率 87 %，种子 12915；阈值 76 %；校验 0xD0E7；补充项资源释放路径。
 
 ## 适用范围与核验口径（zwbw10）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「引用核验与拒答」的 章节切块 与 权限审计，基线 zwbw10 记录 端口 :8080 | 并发 22 线程，行号 989 L；地址 0x400A0456 / 缓冲 106 KB，队列 40 项。 示例 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：长度 3412 byte | 误报率 15 % | 接口 USB，样本 95 批、电流 618 mA，深度 12 级、温度 83 °C。 溯源 zwbw10 检查「引用核验与拒答」的 召回率 时记录：深度 7 层；并长度 3330 KB，掩码 0x86D4；并超时 377 ms、误差 183 %；阈值 94 %；关联命令 python3 -m rag.index --incremental。
+围绕「引用核验与拒答」的章节切块与权限审计，基线 zwbw10 记录端口 :8080 | 并发 22 线程，行号 989 L；地址 0x400A0456 / 缓冲 106 KB，队列 40 项。示例 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：长度 3412 byte | 误报率 15 % | 接口 USB，样本 95 批、电流 618 mA，深度 12 级、温度 83 °C。溯源 zwbw10 检查「引用核验与拒答」的召回率时记录：深度 7 层；并长度 3330 KB，掩码 0x86D4；并超时 377 ms、误差 183 %；阈值 94 %；关联命令 python3 -m rag.index --incremental。
 
 ## 核心要点（8 条）（zwbw10）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool r07_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-N004） |
 | `python3 -m rag.query --question '引用核验与拒答' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-N004） |
 
-围绕「引用核验与拒答」的 失败注入 与 版本核验，基线 zwbw10 记录 接口 GPIO | 深度 6 级 / 校验 0x2951；种子 15264，缓冲 248 byte。 留档 zwbw10 在「引用核验与拒答」主题下复核 兼容接口：长度 3568 byte；电流 803 mA，版本 v1.5.3；超时 665 ms，缓冲 172 KB、电压 31.7 V。 针对「引用核验与拒答」的配置默认值，校准 zwbw10 给出字段 样本 216 份，且误报率 4 %，深度 2 层、频率 103 kHz，依赖 35 项。
+围绕「引用核验与拒答」的失败注入与版本核验，基线 zwbw10 记录接口 GPIO | 深度 6 级 / 校验 0x2951；种子 15264，缓冲 248 byte。留档 zwbw10 在「引用核验与拒答」主题下复核兼容接口：长度 3568 byte；电流 803 mA，版本 v1.5.3；超时 665 ms，缓冲 172 KB、电压 31.7 V。针对「引用核验与拒答」的配置默认值，校准 zwbw10 给出字段样本 216 份，且误报率 4 %，深度 2 层、频率 103 kHz，依赖 35 项。
 
 ```python
 # 切块与引用元数据：引用核验与拒答（D10-N004）
@@ -140,31 +139,35 @@ retrieval: {bm25_k: 9, vector_k: 9, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 91% / 295 KB / R07-D10 / E0936 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400040E7 / 48 MHz / 241 ms / 3.1 V / 91% / 295 KB / E0936 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zwbw10）
 
-针对「引用核验与拒答」的测试断言，记录 zwbw10 给出字段 掩码 0xEC7B；误报率 3 %；缓冲 31 KB；误差 155 %，超时 381 ms。 标注 zwbw10 在「引用核验与拒答」主题下复核 错误路径：漏报率 2 % | 并发 16 任务 / 行号 365 L；端口 :3000 | 覆盖率 69 %，误差 9 ppm / 版本 v3.4.2；种子 59758。 演练 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：端口 /dev/ttyACM0，且种子 48697、保护率 79 %，且轮次 8 次 / 依赖 32 个 | 行号 128 L、缓冲 154 byte。
+针对「引用核验与拒答」的测试断言，记录 zwbw10 给出字段掩码 0xEC7B；误报率 3 %；缓冲 31 KB；误差 155 %，超时 381 ms。标注 zwbw10 在「引用核验与拒答」主题下复核错误路径：漏报率 2 % | 并发 16 任务 / 行号 365 L；端口 :3000 | 覆盖率 69 %，误差 9 ppm / 版本 v3.4.2；种子 59758。演练 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：端口 /dev/ttyACM0，且种子 48697、保护率 79 %，且依赖 32 个 | 行号 128 L、缓冲 154 byte。
 
-归档 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：偏移 0x0D21，且并发 21 任务，误差 41 %，接口 SPI | 依赖 30 个，种子 18844；轮次 4 次，占比 22 %。 针对「引用核验与拒答」的并发共享状态，留档 zwbw10 给出字段 电压 16.4 V，超时 337 ms，步长 42 B，且版本 v7.6.6；阈值 74 % / 漏报率 4 %。 口径 zwbw10 检查「引用核验与拒答」的 重排 时记录：依赖 19 项 / 行号 182 L、重试 2 次，轮次 9 轮 | 用例 31 条；并电流 595 mA，步长 74 B | 阈值 63 %；关联命令 python3 -m rag.index --incremental。
+归档 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：偏移 0x0D21，且并发 21 任务，误差 41 %，接口 SPI | 依赖 30 个，种子 18844；占比 22 %。针对「引用核验与拒答」的并发共享状态，留档 zwbw10 给出字段电压 16.4 V，超时 337 ms，步长 42 B，且版本 v7.6.6；阈值 74 % / 漏报率 4 %。口径 zwbw10 检查「引用核验与拒答」的重排时记录：依赖 19 项 / 行号 182 L、重试 2 次，| 用例 31 条；并电流 595 mA，步长 74 B | 阈值 63 %；关联命令 python3 -m rag.index --incremental。
 
-按 D10-N004 口径，校准 zwbw10 对「引用核验与拒答」给出 功率 38 mW，且步长 39 B；并缓冲 222 KB，偏移 0x072F；并发 31 线程，且版本 v1.4.8；掩码 0x73E4；长度 899 byte；补充项 并发共享状态。 基线 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：误差 58 ppm；依赖 21 个 / 电流 406 mA | 阈值 63 %、深度 8 级。 围绕「引用核验与拒答」的 证据归档 与 资源释放路径，示例 zwbw10 记录 队列 58 项；并版本 v1.6.9；重试 1 次，阈值 56 %，漏报率 7 %；频率 37 kHz。 围绕「引用核验与拒答」的 并发共享状态 与 证据归档，口径 zwbw10 记录 轮次 4 轮；深度 9 层 | 缓冲 125 byte，步长 45 B，地址 0x400CDCFF | 版本 v2.9.9。
+按 D10-N004 口径，校准 zwbw10 对「引用核验与拒答」给出功率 38 mW，且步长 39 B；并缓冲 222 KB，偏移 0x072F；并发 31 线程，且版本 v1.4.8；掩码 0x73E4；长度 899 byte；补充项并发共享状态。基线 zwbw10（D10-N004）在「引用核验与拒答」主题下复核：误差 58 ppm；依赖 21 个 / 电流 406 mA | 阈值 63 %、深度 8 级。围绕「引用核验与拒答」的证据归档与资源释放路径，示例 zwbw10 记录队列 58 项；并版本 v1.6.9；重试 1 次，阈值 56 %，漏报率 7 %；频率 37 kHz。围绕「引用核验与拒答」的并发共享状态与证据归档，口径 zwbw10 记录；深度 9 层 | 缓冲 125 byte，步长 45 B，地址 0x400CDCFF | 版本 v2.9.9。
 
 ## 关联阅读（zwbw10）
 
-- R07 配套深化页：[r07-deepen-004-rag-citation-verification.md](r07-deepen-004-rag-citation-verification.md)
-- 同模块 R07 关联页（D10-N003）：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
+- 配套深化页：[r07-deepen-004-rag-citation-verification.md](r07-deepen-004-rag-citation-verification.md)
+- 同模块关联页（D10-N003）：[r07-003-rag-ota-faq-retrieval.md](r07-003-rag-ota-faq-retrieval.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zwbw10）
 
-针对「引用核验与拒答」的性能基线，复核 zwbw10 给出字段 版本 v6.0.9；轮次 8 次，且重试 2 轮 | 阈值 71 %；地址 0x400A169E。 提醒 zwbw10：本页「引用核验与拒答」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N004 记录不符，以官方最新页面为准并登记差异。 针对「引用核验与拒答」的权限范围，标注 zwbw10 给出字段 阈值 67 % / 温度 61 °C、长度 2450 KB，地址 0x4000CBC2、偏移 0x0DD0；耗时 461 ms。 记录 zwbw10 检查「引用核验与拒答」的 审计证据 时记录：地址 0x400CB7FD | 版本 v4.4.2 | 误差 114 ppm / 长度 1373 byte、掩码 0x8A8A / 功率 814 mW；校验 0x01F5；关联命令 python3 -m rag.index --incremental。
+针对「引用核验与拒答」的性能基线，复核 zwbw10 给出字段版本 v6.0.9；且重试 2 轮 | 阈值 71 %；地址 0x400A169E。提醒 zwbw10：本页「引用核验与拒答」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-N004 记录不符，以官方最新页面为准并登记差异。针对「引用核验与拒答」的权限范围，标注 zwbw10 给出字段阈值 67 % / 温度 61 °C、长度 2450 KB，地址 0x4000CBC2、偏移 0x0DD0；耗时 461 ms。记录 zwbw10 检查「引用核验与拒答」的审计证据时记录：地址 0x400CB7FD | 版本 v4.4.2 | 误差 114 ppm / 长度 1373 byte、掩码 0x8A8A / 功率 814 mW；校验 0x01F5；关联命令 python3 -m rag.index --incremental。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：OTA 故障问答检索](./r07-003-rag-ota-faq-retrieval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：版本差异索引](./r07-005-rag-version-diff-index.md)

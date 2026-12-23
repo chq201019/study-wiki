@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的DMA 对齐与首尾字节"
-description: "平台与嵌入式专项：DMA 对齐与首尾字节：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-dma-align"]
+title: " 审查：平台与嵌入式专项的DMA 对齐与首尾字节"
+description: "平台与嵌入式专项：DMA 对齐与首尾字节：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-dma-align"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的DMA 对齐与首尾字节
+# 审查：平台与嵌入式专项的DMA 对齐与首尾字节
 
-配置 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 版本核验 时记录：缓冲 127 byte；并功率 93 mW / 种子 76585 | 掩码 0x410A，且轮次 8 轮；校验 0x430D，接口 ADC；电流 879 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N105 口径，归档 zcki08 对「平台与嵌入式专项：DMA 对齐与首尾字节」给出 依赖 14 个 | 地址 0x400BB073；温度 83 °C，频率 161 MHz / 缓冲 200 KB；并电压 18.9 V，误差 95 %；补充项 依赖版本。 针对「平台与嵌入式专项：DMA 对齐与首尾字节」的版本核验，演练 zcki08 给出字段 阈值 68 % | 长度 2904 KB / 行号 887 L、接口 ADC，保护率 88 %。
+配置 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的版本核验时记录：缓冲 127 byte；并功率 93 mW / 种子 76585 | 掩码 0x410A，且；校验 0x430D，接口 ADC；电流 879 mA；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N105 口径，归档 zcki08 对「平台与嵌入式专项：DMA 对齐与首尾字节」给出依赖 14 个 | 地址 0x400BB073；温度 83 °C，频率 161 MHz / 缓冲 200 KB；并电压 18.9 V，误差 95 %；补充项依赖版本。针对「平台与嵌入式专项：DMA 对齐与首尾字节」的版本核验，演练 zcki08 给出字段阈值 68 % | 长度 2904 KB / 行号 887 L、接口 ADC，保护率 88 %。
 
 ## 适用范围与核验口径（zcki08）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 回滚步骤 时记录：功率 156 mW，重试 5 轮、并发 8 任务，行号 56 L、超时 623 ms | 偏移 0x08B7；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 配置默认值：覆盖率 79 % / 依赖 18 项；并行号 433 L；并掩码 0x03E7、地址 0x400428FD / 轮次 5 次；并发 29 线程。 演练 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：重试 1 轮，且长度 2471 byte；地址 0x400F11B8，且轮次 2 次、电压 32.0 V、缓冲 63 KB、步长 91 KB；频率 185 kHz。
+跟踪 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的回滚步骤时记录：功率 156 mW，重试 5 轮、并发 8 任务，行号 56 L、超时 623 ms | 偏移 0x08B7；关联命令 git diff --unified=0 -- src/ tests/。基线 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核配置默认值：覆盖率 79 % / 依赖 18 项；并行号 433 L；并掩码 0x03E7、地址 0x400428FD /；并发 29 线程。演练 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：重试 1 轮，且长度 2471 byte；地址 0x400F11B8，且电压 32.0 V、缓冲 63 KB、步长 91 KB；频率 185 kHz。
 
 ## 核心要点（8 条）（zcki08）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N105） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N105） |
 
-归档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 测试断言：深度 12 级；电压 19.4 V，且阈值 60 % | 步长 64 B | 电流 33 mA。 验收 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 权限范围 时记录：超时 494 ms，且频率 192 kHz，偏移 0x0BD7 / 校验 0xC182、队列 48 项；关联命令 git diff --unified=0 -- src/ tests/ 。 提醒 zcki08：本页「平台与嵌入式专项：DMA 对齐与首尾字节」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N105 记录不符，以官方最新页面为准并登记差异。
+归档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核测试断言：深度 12 级；电压 19.4 V，且阈值 60 % | 步长 64 B | 电流 33 mA。验收 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的权限范围时记录：超时 494 ms，且频率 192 kHz，偏移 0x0BD7 / 校验 0xC182、队列 48 项；关联命令 git diff --unified=0 -- src/ tests/。提醒 zcki08：本页「平台与嵌入式专项：DMA 对齐与首尾字节」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N105 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：DMA 对齐与首尾字节（D07-N105）
+#  审查证据脚本：DMA 对齐与首尾字节（D07-N105）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-dma-align.diff
 git diff --check > reports/platform-plat-dma-align.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-dma-align.diff --sev
 
 ## 可核验事实清单（10 条）（zcki08）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / DMA 对齐与首尾字节；页面类型 新写；核验日期 2026-12-17（0x07E3 / 196 ms / 2.2 V / I2C / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N105）
+- **事实 1：** 审查主题：平台与嵌入式专项 / DMA 对齐与首尾字节；页面类型新写；核验日期 2026-12-17（0x07E3 / 196 ms / 2.2 V / I2C / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N105）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x085E / 209 ms / 2.3 V / GPIO / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N105）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x05C7 / 222 ms / 2.4 V / UART / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N105）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x089B / 235 ms / 2.5 V / CAN / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N105）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-dma-align.diff --sev
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N105 / E0143 / GPIO / 44 ms / 0x02CB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N105 / E0146 / DMA / 49 ms / 0x072F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 DMA 对齐与首尾字节 相关的边界、错误处理与并发路径（D07-N105 / E0149 / ADC / 54 ms / 0x0E42 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 DMA 对齐与首尾字节相关的边界、错误处理与并发路径（D07-N105 / E0149 / ADC / 54 ms / 0x0E42 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N105 / E0152 / PWM / 59 ms / 0x097C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N105 / E0155 / CAN / 64 ms / 0x0356 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N105 / E0158 / SPI / 69 ms / 0x0C8A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,34 @@ python3 scripts/review_gate.py --diff reports/platform-plat-dma-align.diff --sev
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000304A / 40 MHz / 84 ms / 3.4 V / 75% / 138 KB / R07-D07 / E0500 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000304A / 40 MHz / 84 ms / 3.4 V / 75% / 138 KB / E0500 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zcki08）
 
-演练 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 权限审计 时记录：行号 183 L，长度 1168 KB | 偏移 0x0EC6；队列 50 项、依赖 26 项，保护率 94 % / 误差 146 % / 总线 PWM；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 回归基线 时记录：偏移 0x0BE3，缓冲 76 KB；并温度 64 °C / 频率 111 kHz / 长度 133 byte | 超时 131 ms；行号 878 L；电压 34.2 V；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 权限审计：依赖 22 个，掩码 0x0D97、误报率 2 %；频率 152 kHz、保护率 82 % | 深度 6 层；功率 819 mW；行号 590 L。
+演练 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的权限审计时记录：行号 183 L，长度 1168 KB | 偏移 0x0EC6；队列 50 项、依赖 26 项，保护率 94 % / 误差 146 % / 总线 PWM；关联命令 git diff --unified=0 -- src/ tests/。溯源 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的回归基线时记录：偏移 0x0BE3，缓冲 76 KB；并温度 64 °C / 频率 111 kHz / 长度 133 byte | 超时 131 ms；行号 878 L；电压 34.2 V；关联命令 git diff --unified=0 -- src/ tests/。归档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核权限审计：依赖 22 个，掩码 0x0D97、误报率 2 %；频率 152 kHz、保护率 82 % | 深度 6 层；功率 819 mW；行号 590 L。
 
-留档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 权限审计：并发 25 任务；并耗时 327 ms / 占比 72 %；并地址 0x400FC053，频率 36 kHz。 基线 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 证据归档：轮次 9 次 / 并发 30 任务，种子 57207；阈值 59 %、深度 12 层、漏报率 1 % | 接口 CAN。 按 D07-N105 口径，回归 zcki08 对「平台与嵌入式专项：DMA 对齐与首尾字节」给出 轮次 1 次，温度 12 °C，重试 2 轮 / 校验 0x5FF2，保护率 80 %；补充项 配置默认值。
+留档 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核权限审计：并发 25 任务；并耗时 327 ms / 占比 72 %；并地址 0x400FC053，频率 36 kHz。基线 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核证据归档：并发 30 任务，种子 57207；阈值 59 %、深度 12 层、漏报率 1 % | 接口 CAN。按 D07-N105 口径，回归 zcki08 对「平台与嵌入式专项：DMA 对齐与首尾字节」给出温度 12 °C，重试 2 轮 / 校验 0x5FF2，保护率 80 %；补充项配置默认值。
 
-跟踪 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：占比 66 % | 端口 :8080，且掩码 0x3CBF，温度 45 °C、步长 83 B；并队列 29 条。 围绕「平台与嵌入式专项：DMA 对齐与首尾字节」的 日志字段 与 权限范围，示例 zcki08 记录 深度 6 级，校验 0x8F63、保护率 85 %；并用例 39 个，样本 32 批 | 阈值 63 % / 种子 44944。 样例 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的 资源释放路径 时记录：功率 890 mW；误报率 8 %；并频率 35 MHz，校验 0xE197；深度 12 层、长度 242 KB、误差 170 %；关联命令 git diff --unified=0 -- src/ tests/ 。 演练 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 资源释放路径：依赖 4 个 / 地址 0x4000B831；总线 CAN | 误报率 9 %，且步长 49 KB | 掩码 0x9945，漏报率 1 %。
+跟踪 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：占比 66 % | 端口 :8080，且掩码 0x3CBF，温度 45 °C、步长 83 B；并队列 29 条。围绕「平台与嵌入式专项：DMA 对齐与首尾字节」的日志字段与权限范围，示例 zcki08 记录深度 6 级，校验 0x8F63、保护率 85 %；并用例 39 个，样本 32 批 | 阈值 63 % / 种子 44944。样例 zcki08 检查「平台与嵌入式专项：DMA 对齐与首尾字节」的资源释放路径时记录：功率 890 mW；误报率 8 %；并频率 35 MHz，校验 0xE197；深度 12 层、长度 242 KB、误差 170 %；关联命令 git diff --unified=0 -- src/ tests/。演练 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核资源释放路径：依赖 4 个 / 地址 0x4000B831；总线 CAN | 误报率 9 %，且步长 49 KB | 掩码 0x9945，漏报率 1 %。
 
 ## 关联阅读（zcki08）
 
-- R07 原位补强原页：[r01-003-review.md](r01-003-review.md)
-- 同模块 R07 关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
+- 同模块关联页（D07-N022）：[r07-022-memory-resource-resource-leak-socket.md](r07-022-memory-resource-resource-leak-socket.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zcki08）
 
-核对 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核 配置默认值：误报率 18 %，且保护率 71 %；队列 3 条；用例 26 条，功率 638 mW | 温度 92 °C / 端口 :3000 | 总线 SPI。 落地 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：频率 109 MHz；并重试 5 次；并步长 57 B；并温度 87 °C、轮次 1 次 / 电压 6.0 V。 归档 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：误报率 9 %、缓冲 234 KB | 校验 0x27F4；并队列 15 项；并占比 94 %。 围绕「平台与嵌入式专项：DMA 对齐与首尾字节」的 语义错误 与 依赖版本，配置 zcki08 记录 并发 26 任务，且频率 129 kHz / 缓冲 107 byte；误差 192 ppm，且队列 43 项、行号 982 L，种子 7608，温度 32 °C。
+核对 zcki08 在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核配置默认值：误报率 18 %，且保护率 71 %；队列 3 条；用例 26 条，功率 638 mW | 温度 92 °C / 端口 :3000 | 总线 SPI。落地 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：频率 109 MHz；并重试 5 次；并步长 57 B；并温度 87 °C、电压 6.0 V。归档 zcki08（D07-N105）在「平台与嵌入式专项：DMA 对齐与首尾字节」主题下复核：误报率 9 %、缓冲 234 KB | 校验 0x27F4；并队列 15 项；并占比 94 %。围绕「平台与嵌入式专项：DMA 对齐与首尾字节」的语义错误与依赖版本，配置 zcki08 记录并发 26 任务，且频率 129 kHz / 缓冲 107 byte；误差 192 ppm，且队列 43 项、行号 982 L，种子 7608，温度 32 °C。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的中断上下文调用约束](./r07-104-platform-plat-isr-safety.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的RTOS 栈深度与高水位](./r07-106-platform-plat-rtos-stack.md)

@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 工具链命令速查表：Arduino CLI 编译（ESP32-S3-DevKitC-1 · R01-010）"
-description: "ESP32-S3 工具链命令速查表：Arduino CLI 编译；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 工具链命令速查表：Arduino CLI 编译（ESP32-S3-DevKitC-1）"
+description: "ESP32-S3 工具链命令速查表：Arduino CLI 编译；适用 ESP32-S3-DevKitC-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-DevKitC-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32-S3 工具链命令速查表：Arduino CLI 编译（ESP32-S3-DevKitC-1 · R01-010）
+# ESP32-S3 工具链命令速查表：Arduino CLI 编译（ESP32-S3-DevKitC-1）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-DevKitC-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ esptool.py --chip auto dump_mac && esptool.py --chip auto read_mac
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-s3-toolchain-002](./r01-esp32-s3-toolchain-002.md)
+
+---
+
+**上一篇**：[ESP32-S3 工具链命令速查表：OpenOCD JTAG 调试（ESP32-S3-WROOM](./r01-esp32-s3-toolchain-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 工具链命令速查表：OpenOCD JTAG 调试（ESP32-S3-DevKi](./r01-esp32-s3-toolchain-011.md)

@@ -1,15 +1,13 @@
 ---
-title: "全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看（Orange Pi 3 LTS (H6) · R01-012）"
-description: "全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看；适用 Orange Pi 3 LTS (H6) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看（Orange Pi 3 LTS (H6)）"
+description: "全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看；适用 Orange Pi 3 LTS (H6) 与 Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Orange Pi 3 LTS (H6) / Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel"
@@ -20,9 +18,9 @@ sources:
   - "全志 H3/H6/A64/D1 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看（Orange Pi 3 LTS (H6) · R01-012）
+# 全志 H3/H6/A64/D1 工具链命令速查表：SPI 配置查看（Orange Pi 3 LTS (H6)）
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi 3 LTS (H6)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表型号：Orange Pi 3 LTS (H6)）｜ **SDK/工具链**：Armbian / Debian / Tina Linux (D1) / OpenWrt；libgpiod v2.x；sunxi-fel ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,17 +75,17 @@ vcgencmd get_throttled && vcgencmd measure_volts
 
 ## 使用与核验建议
 
-把本表当作 全志 H3/H6/A64/D1 的「SPI 配置查看」检查单：硬件上先查 Orange Pi 3 LTS (H6) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
+把本表当作全志 H3/H6/A64/D1 的「SPI 配置查看」检查单：硬件上先查 Orange Pi 3 LTS (H6) 的引脚复用/电平与去耦，软件上再核对时钟、初始化顺序与错误处理，最后用逻辑分析仪或示波器复测。
 
 ## 易错点与边界条件
 
 - 易错点：设备树 spidev 节点/CS；驱动 probe 日志；权限 spi 组。
 - 边界条件：温度单位为毫摄氏度（如 45000=45°C）；树莓派可用 `vcgencmd measure_temp`。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以全志 H3/H6/A64/D1 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「SPI 配置查看」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从全志 H3/H6/A64/D1 迁到 BeagleBone/OrangePi/NanoPi/LicheeRV/Jetson 时：先核对目标平台 Pin Definitions/设备树中与「SPI 配置查看」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「SPI 配置查看」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -107,3 +105,7 @@ vcgencmd get_throttled && vcgencmd measure_volts
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-allwinner-toolchain-013](./r01-allwinner-toolchain-013.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Ora](./r01-allwinner-toolchain-011.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 工具链命令速查表：I2C 传输（i2ctransfer）（Pin](./r01-allwinner-toolchain-013.md)

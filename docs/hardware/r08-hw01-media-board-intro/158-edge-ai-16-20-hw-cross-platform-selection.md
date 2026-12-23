@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: 树莓派 USB Edge TPU 接口的跨平台接口选型与替代：面向 HW-01 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-HW-01-206）。
-round: R08
+description: 树莓派 USB Edge TPU 接口的跨平台接口选型与替代：面向 HW-01 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范（MIPI DSI/CSI-2、I2S/TDM、V4L2、ALSA、LVGL、TFLite Micro、ONNX Runtime，核验日期 2026-12-17）
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
@@ -13,8 +12,6 @@ sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
 - Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - hardware
 - hw-01
 - 显示音频摄像头边缘AI
@@ -40,20 +37,20 @@ verified_at: '2026-12-17'
 
 # 树莓派 USB Edge TPU 接口：跨平台接口选型与替代（低功耗）
 
-> 先看结论：树莓派 USB Edge TPU 接口 做 跨平台接口选型与替代 时，先量 /dev/dri/renderD128 与 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W，再读 NPU_CTRL/NPU_SRAM_CTRL 确认配置已生效（R08-HW-01-206）。
+> 先看结论：树莓派 USB Edge TPU 接口做跨平台接口选型与替代时，先量 /dev/dri/renderD128 与 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W，再读 NPU_CTRL/NPU_SRAM_CTRL 确认配置已生效。
 
-R08-HW-01-206 索引：hw-cross-platform-selection；跨平台接口选型与替代；低功耗；树莓派 USB Edge TPU 接口；NPU_CTRL；NPU_SRAM_CTRL；rknn_run；rknn_outputs_get；/dev/dri/renderD128；RGA_IRQ；ENOMEM；6e94b43012e2；校验 3884e54b109b3af85535ff4f；指纹 0347d3ce236c0fb4758fc470。 0x3884e54b109b3af85535ff4f 0x0347d3ce236c0fb4758fc470 0x6e94b43012e2 0x3884e54b109b6e94b4。
+ 索引：hw-cross-platform-selection；跨平台接口选型与替代；低功耗；树莓派 USB Edge TPU 接口；NPU_CTRL；NPU_SRAM_CTRL；rknn_run；rknn_outputs_get；/dev/dri/renderD128；RGA_IRQ；ENOMEM；6e94b43012e2；校验 3884e54b109b3af85535ff4f；指纹 0347d3ce236c0fb4758fc470。0x3884e54b109b3af85535ff4f 0x0347d3ce236c0fb4758fc470 0x6e94b43012e2 0x3884e54b109b6e94b4。
 
-## 知识点 1：跨平台接口选型与替代落点：树莓派 USB Edge TPU 接口判定口径（R08-HW-01-206）
+## 知识点 1：跨平台接口选型与替代落点：树莓派 USB Edge TPU 接口判定口径
 
-就 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 而言，R08-HW-01-206，确认 5.0 V 供电，关注 738 mA。检查 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代：R08-HW-01-206，区分手册值与台架值，绑定 rknn_run 返回。
+就树莓派 USB Edge TPU 接口的跨平台接口选型与替代而言，确认 5.0 V 供电，关注 738 mA。检查树莓派 USB Edge TPU 接口的跨平台接口选型与替代：，区分手册值与台架值，绑定 rknn_run 返回。
 
-- 记录号：R08-HW-01-206；对象：树莓派 USB Edge TPU 接口（HW-01 / 边缘 AI 与模型推理）。
+- 记录号：；对象：树莓派 USB Edge TPU 接口（HW-01 / 边缘 AI 与模型推理）。
 - 关键约束：Coral Edge TPU 3.955 TOPS（INT8），模型 MobileNetV2 224×224 输入 224×224，3.57 M 参数/3.6 MB，内存 1024 MB，带宽 0.592 GB/s，推理 8.45 ms，功耗 2.07 W；libedgetpu，USB 3.0；USB 3.0 + libedgetpu。
 - 目标模式：低功耗；主参考：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）。
-- 核心判据：/dev/dri/renderD128 波形、NPU_CTRL 读回与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 同时成立（R08-HW-01-206）。
+- 核心判据：/dev/dri/renderD128 波形、NPU_CTRL 读回与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 同时成立。
 
-- R08-HW-01-206 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -63,16 +60,16 @@ R08-HW-01-206 索引：hw-cross-platform-selection；跨平台接口选型与替
 | F4 引脚/通道 | /dev/dri/renderD128；中断/事件 RGA_IRQ |
 | F5 异常与边界 | ENOMEM；EINVAL |
 | F6 公式/判据 | 吞吐上限=1000/8.45=118.34 fps；能效=3.955/2.07=1.911 TOPS/W；模型/内存=3.6/1024=0.35%；权重流=3.6 MB/8.45 ms=426.0 MB/s（0.426 GB/s），占带宽 71.97%；输入像素=224×224=50176 |
-| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 R08-HW-01-206 |
+| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 |
 | F8 资料与版本 | 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：逻辑分析仪/示波器下的树莓派 USB Edge TPU 接口（R08-HW-01-206）
+## 知识点 2：逻辑分析仪/示波器下的树莓派 USB Edge TPU 接口
 
-R08-HW-01-206 处理 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 时，记录 25±2°C 环境，绑定 rknn_outputs_get 输出。就 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 而言，R08-HW-01-206，老化 72 h，对比 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 前后。
+ 处理树莓派 USB Edge TPU 接口的跨平台接口选型与替代时，记录 25±2°C 环境，绑定 rknn_outputs_get 输出。就树莓派 USB Edge TPU 接口的跨平台接口选型与替代而言，老化 72 h，对比 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 前后。
 
-- R08-HW-01-206 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
+- 的测量/复核表（边缘 AI 与模型推理，环境 25±2°C）：
 
-| 测量项（R08-HW-01-206） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 模型/输入 | MobileNetV2 224×224 输入 224×224 | 3.57 M 参数，3.6 MB，INT8 | 模型校验与算子齐全 | 模型哈希 + 逐层日志 |
 | 内存/带宽 | 内存 1024 MB，带宽 0.592 GB/s | 模型占比 0.35%，权重流 426.0 MB/s | 无 OOM/溢出 | 内存统计 + PMU/带宽计数 |
@@ -80,124 +77,124 @@ R08-HW-01-206 处理 树莓派 USB Edge TPU 接口 的 跨平台接口选型与�
 | 精度/功耗/热 | 3.955 TOPS，2.07 W | 能效 1.911 TOPS/W，连续推理温升 | 精度下降在阈值内、无降频 | 校准集 + 功耗仪 + 热像仪 |
 | 边界/异常 | ENOMEM | 加载失败、算子/内存不足、超时可检出 | 回退/重试后恢复 | 故障注入 + 日志 |
 
-- R08-HW-01-206 的数值口径为 datasheet，在 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/dri/renderD128 与 NPU_SRAM_CTRL。
+- 的数值口径为 datasheet，在 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/dri/renderD128 与 NPU_SRAM_CTRL。
 
-## 知识点 3：异常定位：树莓派 USB Edge TPU 接口的ENOMEM（R08-HW-01-206）
+## 知识点 3：异常定位：树莓派 USB Edge TPU 接口的ENOMEM
 
-R08-HW-01-206 记录恢复时间、RGA_IRQ 计数与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 前后差异。检查 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代：R08-HW-01-206，核对 rknn_run 返回码，核对 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 偏差。
+ 记录恢复时间、RGA_IRQ 计数与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 前后差异。检查树莓派 USB Edge TPU 接口的跨平台接口选型与替代：，核对 rknn_run 返回码，核对 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 偏差。
 
-- R08-HW-01-206 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-HW-01-206） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 模型加载失败 | 模型格式/算子不支持、/dev/dri/renderD128 存储/时钟异常 | 读回 NPU_CTRL，核对 rknn_run 返回与模型哈希 | 转换/量化匹配并校验模型头 |
 | ENOMEM | tensor arena/内存不足、DMA 缓冲重叠 | 查 RGA_IRQ 与内存统计、抓 /dev/dri/renderD128 日志 | 缩小模型/缓冲或改内存布局 |
 | EINVAL | 量化校准偏差、前后处理不一致、超时 | 记录 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W 与 100 次延迟 | 对齐预处理/阈值并增加超时 |
 | 推理慢/过热降频 | 带宽瓶颈、CPU 回退、散热不足 | 测 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 与 30 min 温升 | 启用 NPU/零拷贝、降频/加散热 |
 
-- R08-HW-01-206 的边界测试覆盖 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 与 ENOMEM / EINVAL，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 与 ENOMEM / EINVAL，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-HW-01-206）：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 ENOMEM 与 EINVAL；修复前后写回复盘表。
+- 边界清单：5.0 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 ENOMEM 与 EINVAL；修复前后写回复盘表。
 
-## 知识点 4：一步一验：树莓派 USB Edge TPU 接口的跨平台接口选型与替代（R08-HW-01-206）
+## 知识点 4：一步一验：树莓派 USB Edge TPU 接口的跨平台接口选型与替代
 
-在 R08-HW-01-206 中，树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代，按 rknn_run 顺序初始化，对照 吞吐 118.34 fps、能效 1.911 TOPS/W、权重流 426.0 MB/s。树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 在 R08-HW-01-206 里，写 NPU_SRAM_CTRL 后立即校验，校验 738 mA。
+在中，树莓派 USB Edge TPU 接口的跨平台接口选型与替代，按 rknn_run 顺序初始化，对照吞吐 118.34 fps、能效 1.911 TOPS/W、权重流 426.0 MB/s。树莓派 USB Edge TPU 接口的跨平台接口选型与替代在里，写 NPU_SRAM_CTRL 后立即校验，校验 738 mA。
 
-- 可复现步骤（R08-HW-01-206）：
-1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录 R08-HW-01-206 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 /dev/dri/renderD128 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 NPU_CTRL、NPU_SRAM_CTRL，调用 rknn_run 并立即读回。
-4. 以 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 条件触发数据流/采集/推理测试，保存 /dev/dri/renderD128 波形或日志与 rknn_outputs_get 输出，按 R08-HW-01-206 记录 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W。
-5. 注入 ENOMEM 对应异常，确认 RGA_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-HW-01-206）。
+4. 以 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 条件触发数据流/采集/推理测试，保存 /dev/dri/renderD128 波形或日志与 rknn_outputs_get 输出，按记录 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W。
+5. 注入 ENOMEM 对应异常，确认 RGA_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-HW-01-206，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-HW-01-206 | 树莓派 USB Edge TPU 接口 | 跨平台接口选型与替代 | Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W
+#  | 树莓派 USB Edge TPU 接口 | 跨平台接口选型与替代 | Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W
 # 平台：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；工具链：Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；reg=NPU_CTRL reg2=NPU_SRAM_CTRL pin=/dev/dri/renderD128 irq=RGA_IRQ
 set -euo pipefail
 # 参考命令：rknn_run / rknn_outputs_get；错误：ENOMEM / EINVAL；判据：3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W
-echo "case=R08-HW-01-206 value=84 timeout_ms=100 pin=/dev/dri/renderD128"
+echo "case= value=84 timeout_ms=100 pin=/dev/dri/renderD128"
 echo "device=/dev/video0 /dev/dri/card0 /dev/snd/pcmC0D0p"
 echo "done: verify 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W"
 ```
 
-- 配套台架/跟踪检查命令（R08-HW-01-206，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-HW-01-206 台架/跟踪检查：树莓派 USB Edge TPU 接口 / 跨平台接口选型与替代
+#  台架/跟踪检查：树莓派 USB Edge TPU 接口 / 跨平台接口选型与替代
 # 期望：Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W；NPU_CTRL 读回与写入一致，/dev/dri/renderD128 波形/电平正常
 # 若失败：先查 NPU_SRAM_CTRL 状态位、ENOMEM 与 EINVAL，再记录 Coral Edge TPU，3.955 TOPS（INT8），模型 MobileNetV2 224×224，输入 224×224，3.57 M 参数/3.6 MB，内存 1024 MB，带宽 0.592 GB/s，单帧推理 8.45 ms，功耗 2.07 W
-echo "case=R08-HW-01-206 batch=HW-01 topic=edge-ai pin=/dev/dri/renderD128 irq=RGA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
+echo "case= batch=HW-01 topic=edge-ai pin=/dev/dri/renderD128 irq=RGA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
 ```
 
 
-> 复盘 R08-HW-01-206：树莓派 USB Edge TPU 接口 在 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 下偶发失败，错误 ENOMEM；日志对齐定位到 NPU_SRAM_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：树莓派 USB Edge TPU 接口在 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 下偶发失败，错误 ENOMEM；日志对齐定位到 NPU_SRAM_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 5：树莓派 USB Edge TPU 接口验收清单与归档（R08-HW-01-206）
+## 知识点 5：树莓派 USB Edge TPU 接口验收清单与归档
 
-在 R08-HW-01-206 中，树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代，写明 NPU_CTRL 敏感位，核对 2026-12-17 来源。遇到 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 时，R08-HW-01-206，签核 datasheet 口径，复测 Coral Edge TPU/INT8/8.45 ms/2.07 W。
+在中，树莓派 USB Edge TPU 接口的跨平台接口选型与替代，写明 NPU_CTRL 敏感位，核对 2026-12-17 来源。遇到树莓派 USB Edge TPU 接口的跨平台接口选型与替代时，签核 datasheet 口径，复测 Coral Edge TPU/INT8/8.45 ms/2.07 W。
 
-- R08-HW-01-206 交付前逐项勾选：
-- [ ] 确认 树莓派 USB Edge TPU 接口 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号 R08-HW-01-206 已归档。
-- [ ] 核对 R08-HW-01-206 的 /dev/dri/renderD128 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认树莓派 USB Edge TPU 接口型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号已归档。
+- [ ] 核对的 /dev/dri/renderD128 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 NPU_CTRL 与 NPU_SRAM_CTRL，确认 rknn_run 调用成功且无 ENOMEM。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-HW-01-206 的 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W。
-- [ ] 完成 低功耗 边界测试：5.0 V 拉偏、满载/断电与异常注入、EINVAL 注入。
-- [ ] 保存 R08-HW-01-206 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 与 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W。
+- [ ] 完成低功耗边界测试：5.0 V 拉偏、满载/断电与异常注入、EINVAL 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-HW-01-206 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-HW-01-206）：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向 树莓派 USB Edge TPU 接口 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；寄存器、引脚、多媒体参数均为面向树莓派 USB Edge TPU 接口的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：树莓派 USB Edge TPU 接口在带宽、功耗与成本间的权衡（R08-HW-01-206）
+## 知识点 6：树莓派 USB Edge TPU 接口在带宽、功耗与成本间的权衡
 
-围绕 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代，R08-HW-01-206，比较 Linux 6.x 开发板 能力，评估 ENOMEM 差异。围绕 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代，R08-HW-01-206，核对 rknn_outputs_get 返回码，对照 rknn_outputs_get 能力。
+围绕树莓派 USB Edge TPU 接口的跨平台接口选型与替代，比较 Linux 6.x 开发板能力，评估 ENOMEM 差异。围绕树莓派 USB Edge TPU 接口的跨平台接口选型与替代，核对 rknn_outputs_get 返回码，对照 rknn_outputs_get 能力。
 
-- R08-HW-01-206 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-HW-01-206） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + rknn_run + /dev/dri/renderD128 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证 3.955 TOPS、8.45 ms、118.34 fps、3.6 MB、2.07 W、1.911 TOPS/W |
 | 相邻方案 | MCU TinyML vs NPU/GPU/Edge TPU 加速 | MCU 低功耗小模型；NPU/GPU 高吞吐但需内存带宽、驱动与散热 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | NPU_CTRL、RGA_IRQ 与 rknn_outputs_get 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-HW-01-206 所引 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 回归 rknn_run 与 ENOMEM。
+- 所引各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范；Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 回归 rknn_run 与 ENOMEM。
 
-- 兼容提醒（R08-HW-01-206）：核对 /dev/dri/renderD128 复用、NPU_CTRL/NPU_SRAM_CTRL 位域与 RGA_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/dri/renderD128 复用、NPU_CTRL/NPU_SRAM_CTRL 位域与 RGA_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 7：机制拆解：跨平台接口选型与替代如何作用于树莓派 USB Edge TPU 接口（R08-HW-01-206）
+## 知识点 7：机制拆解：跨平台接口选型与替代如何作用于树莓派 USB Edge TPU 接口
 
-树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 在 R08-HW-01-206 里，区分典型值与保证值，对应 libedgetpu，USB 3.0 条款。就 树莓派 USB Edge TPU 接口 的 跨平台接口选型与替代 而言，R08-HW-01-206，检查共享资源竞争，由 吞吐 118.34 fps、能效 1.911 TOPS/W、权重流 426.0 MB/s 约束。
+树莓派 USB Edge TPU 接口的跨平台接口选型与替代在里，区分典型值与保证值，对应 libedgetpu，USB 3.0 条款。就树莓派 USB Edge TPU 接口的跨平台接口选型与替代而言，检查共享资源竞争，由吞吐 118.34 fps、能效 1.911 TOPS/W、权重流 426.0 MB/s 约束。
 
-- 平台事实（R08-HW-01-206）：RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。
-- 补充事实（R08-HW-01-206）：Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。
-- 对象与接口（R08-HW-01-206）：树莓派 USB Edge TPU 接口 须同时核对 /dev/dri/renderD128、NPU_CTRL 与 NPU_SRAM_CTRL 的读回条件。
-- 公式展开（R08-HW-01-206）：吞吐上限=1000/8.45=118.34 fps；能效=3.955/2.07=1.911 TOPS/W；模型/内存=3.6/1024=0.35%；权重流=3.6 MB/8.45 ms=426.0 MB/s（0.426 GB/s），占带宽 71.97%；输入像素=224×224=50176。
+- 平台事实：RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。
+- 补充事实：Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。
+- 对象与接口：树莓派 USB Edge TPU 接口须同时核对 /dev/dri/renderD128、NPU_CTRL 与 NPU_SRAM_CTRL 的读回条件。
+- 公式展开：吞吐上限=1000/8.45=118.34 fps；能效=3.955/2.07=1.911 TOPS/W；模型/内存=3.6/1024=0.35%；权重流=3.6 MB/8.45 ms=426.0 MB/s（0.426 GB/s），占带宽 71.97%；输入像素=224×224=50176。
 
-- R08-HW-01-206 的公式口径按 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 Coral Edge TPU 3.955 TOPS、INT8、MobileNetV2 224×224 输入 224×224、3.6 MB 模型、内存 1024 MB、8.45 ms、2.07 W 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-HW-01-206 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-HW-01-206） | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 边缘 AI 与模型推理 |
+| 平台参数速查 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 边缘 AI 与模型推理 |
 | --- | --- |
 | 寄存器/配置 | NPU_CTRL、NPU_SRAM_CTRL、DDR_CTRL、RGA_CTRL |
 | 接口调用 | rknn_run、rknn_inputs_set、rknn_outputs_get、ioctl(VIDIOC_QBUF) |
 | 引脚/通道 | /dev/rknpu、/dev/dri/renderD128、/dev/video0 |
 | 中断/事件 | NPU_IRQ、RGA_IRQ、DMA_IRQ |
 | 错误/边界 | EINVAL、ENOMEM、ENODEV |
-| 平台事实 | RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。；Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。 |
-| 关键数值 | 加速器与模型 Coral Edge TPU 3.955 TOPS（INT8），MobileNetV2 224×224，输入 224×224；内存与带宽 模型 3.6 MB / 内存 1024 MB，带宽 0.592 GB/s，权重流 426.0 MB/s；延迟与功耗 单帧 8.45 ms（118.34 fps），2.07 W，能效 1.911 TOPS/W；参数规模 3.57 M 参数，3.6 MB（INT8），模型/内存比 0.35% |
+| 平台事实 | RK3568 集成 0.8 TOPS NPU，RK3588 集成 6 TOPS NPU（三核异构），通过 RKNN Toolkit2 转换 ONNX/TFLite 模型并使用零拷贝 DMA-BUF 把摄像头帧送入推理。；Jetson Orin Nano 使用 CUDA/TensorRT，Coral USB 使用 Edge TPU 与 libedgetpu；Linux 推理延迟需同时看模型转换、DMA-BUF 拷贝与 CPU 前后处理。|
+| 关键数值 | 加速器与模型 Coral Edge TPU 3.955 TOPS（INT8），MobileNetV2 224×224，输入 224×224；内存与带宽模型 3.6 MB / 内存 1024 MB，带宽 0.592 GB/s，权重流 426.0 MB/s；延迟与功耗单帧 8.45 ms（118.34 fps），2.07 W，能效 1.911 TOPS/W；参数规模 3.57 M 参数，3.6 MB（INT8），模型/内存比 0.35% |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 738 mA；具体资源以 树莓派 USB Edge TPU 接口 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 738 mA；具体资源以树莓派 USB Edge TPU 接口数据手册为准 |
 
-- R08-HW-01-206 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 基线项（R08-HW-01-206） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 加速器与模型 | Coral Edge TPU 3.955 TOPS（INT8），MobileNetV2 224×224，输入 224×224 |
 | 内存与带宽 | 模型 3.6 MB / 内存 1024 MB，带宽 0.592 GB/s，权重流 426.0 MB/s |
@@ -205,10 +202,14 @@ echo "case=R08-HW-01-206 batch=HW-01 topic=edge-ai pin=/dev/dri/renderD128 irq=R
 | 参数规模 | 3.57 M 参数，3.6 MB（INT8），模型/内存比 0.35% |
 | 环境/验收 | 供电 5 V ±5%、峰值 738 mA，25±2°C 连续采样 1000 次，老化 72 h，容差 ±5% |
 
-## 交叉链接（R08-HW-01-206）
+## 交叉链接
 
-> 以下链接把 R08-HW-01-206 中的 树莓派 USB Edge TPU 接口 与 跨平台接口选型与替代 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的树莓派 USB Edge TPU 接口与跨平台接口选型与替代放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Linux IMX477 高帧率采集与 ISP：安全/鲁棒性与异常恢复（驱动）](/docs/software/r08-sw05-camera-isp-pipeline/083-camera-07-18-sw-security-robustness)（软件编程 · SW-05）
 - [边缘 AI 路线·K210 KPU YOLO 小型化：功放与底噪/爆音测量实验（时序）](/docs/course/r08-cr08-edge-ai-route/037-edge-ai-03-07-course-amp-noise-lab)（课程路线 · CR-08）
 - [ESP32-C3-DevKitM-1 + ILI9341 SPI 屏：量产测试与配置烧录（压测）](/docs/chips/r08-ch02-esp-media/025-display-02-19-chip-production-test)（芯片专栏 · CH-02）
+
+---
+
+**上一篇**：[157-edge-ai-14-15-hw-testpoint-instrument](./157-edge-ai-14-15-hw-testpoint-instrument.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[159-display-04-04-hw-backlight-driver](./159-display-04-04-hw-backlight-driver.md)

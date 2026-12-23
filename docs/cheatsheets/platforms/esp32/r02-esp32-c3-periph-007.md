@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-C3-DevKitM-1 · R02-007）"
-description: "ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-C3-DevKitM-1）"
+description: "ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获；适用 ESP32-C3-DevKitM-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/外设/寄存器"
   - "series/esp32-c3"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "外设/寄存器"
 series: "esp32-c3"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-DevKitM-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-C3-DevKitM-1 · R02-007）
+# ESP32-C3 外设/寄存器速查表：PCNT 脉冲计数与输入捕获（ESP32-C3-DevKitM-1）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-007
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,14 +46,14 @@ sources:
 8. **PCNT 脉冲计数与输入捕获｜中断优先级与并发**：GPIO_INTR_POSEDGE 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **PCNT 脉冲计数与输入捕获 / 高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32-C3；ESP_ERR_TIMEOUT（RTC 唤醒源未使能） 是「PCNT 脉冲计数与输入捕获」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回 · PCNT 脉冲计数与输入捕获**：使用 riscv32-esp-elf-gdb build/app.elf、idf.py size 或调试器读回 GPIO_OUT_REG 与外设状态寄存器；结合 GPIO2（strapping，ADC1_CH2） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性复核（PCNT 脉冲计数与输入捕获）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 RTC_GPIO_OUT/ENABLE/STATUS 等目标寄存器逐项复验。
+11. **迁移与兼容性复核（PCNT 脉冲计数与输入捕获）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 RTC_GPIO_OUT/ENABLE/STATUS 等目标寄存器逐项复验。
 12. **PCNT 脉冲计数与输入捕获｜来源与边界说明**：核验日期 2026-12-16；参照 Espressif ESP32-C3 Errata List（2026-12 核验） 与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| RTC_GPIO_OUT/ENABLE/STATUS | GPIO 模式/数据（PCNT 脉冲计数与输入捕获） | GPIO_OUT_REG | 写前核实时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| RTC_GPIO_OUT/ENABLE/STATUS | GPIO 模式/数据（PCNT 脉冲计数与输入捕获） | GPIO_OUT_REG | 写前核实时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | GPIO_ENABLE_REG | 中断/复用设定（PCNT 脉冲计数与输入捕获） | GPIO_OUT_REG | 写前查明时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 | GPIO_OUT_REG | 定时器/PWM（PCNT 脉冲计数与输入捕获） | GPIO_OUT_REG | 写前校验时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
 | TIMG_T0CONFIG_REG | 低功耗/唤醒（PCNT 脉冲计数与输入捕获） | GPIO_OUT_REG | 写前查明时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · ESP32-C3-DevKitM-1 · R02-007
+// ESP-IDF v5.5.x · ESP32-C3 · ESP32-C3-DevKitM-1 · 
 // 主题: PCNT 脉冲计数与输入捕获 | 焦点: GPIO_OUT_REG | 参考: GPIO2（strapping，ADC1_CH2）
 #include "driver/gpio.h"
 #include "esp_err.h"
@@ -85,35 +83,35 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-C3 的「PCNT 脉冲计数与输入捕获」，先在实板或仿真中测试 GPIO_OUT_REG，再对照 GPIO_OUT_W1TC_REG 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C3 的「PCNT 脉冲计数与输入捕获」，先在实板或仿真中测试 GPIO_OUT_REG，再对照 GPIO_OUT_W1TC_REG 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - ESP_ERR_TIMEOUT（RTC 唤醒源未使能）。
 - ESP_ERR_INVALID_ARG（GPIO 大于 21 或 GPIO11–17 为 Flash）。
 - E (xxx) gpio: gpio_set_level: GPIO output not enabled。
-- 复现边界：R02-007 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「PCNT 脉冲计数与输入捕获」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-007）
+## 实作任务单
 
 - 任务 A（ESP32-C3-DevKitM-1）：围绕「PCNT 脉冲计数与输入捕获」在 GPIO_OUT_REG 上搭建最小复验，记录 `openocd -f board/esp32c3-builtin.cfg` 的输出，并复核 `IO_MUX_GPIOx_REG` 的读回值。
-- 任务 B：以 GPIO_OUT_W1TC_REG 作交叉比对，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 比对周期、触发沿与标志清除，记录 R02-007 实测波形。
+- 任务 B：以 GPIO_OUT_W1TC_REG 作交叉比对，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_HIGH_LEVEL` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（3.3V 电源跌落）」边界场景，按本页定位步骤排查并用 `idf.py size` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-007｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3-DevKitM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-007 复核命令单 | ESP32-C3 | ESP32-C3-DevKitM-1
+#  复核命令单 | ESP32-C3 | ESP32-C3-DevKitM-1
 # 主题: PCNT 脉冲计数与输入捕获 | 焦点: GPIO_OUT_REG
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
-echo 'verify R02-007 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -132,4 +130,8 @@ echo 'verify R02-007 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-008（同系列同表型）](./r02-esp32-c3-periph-008.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-c3-periph-008.md)
+
+---
+
+**上一篇**：[ESP32-C3 外设/寄存器速查表：IO_MUX 与 GPIO 矩阵复用（ESP32-C3-W](./r02-esp32-c3-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 外设/寄存器速查表：ADC/比较器触发与采样寄存器（ESP32-C3-Supe](./r02-esp32-c3-periph-008.md)

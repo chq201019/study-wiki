@@ -1,9 +1,8 @@
 ---
 title: "Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例"
-description: "围绕 Emacs AI（gptel / Aidermacs） 的团队策略、成本与退出迁移：团队使用代理的席位/配额/审计策略、成本计量与供应商迁移退出路径，结合 BLE GATT/GAP 连接与通知 调试给出命令、权限边界、失败回退与可复现验证（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r05", "编辑器与 CLI 代理实战", "新写", "工具事实卡", "ble-gatt", "topic/ble"]
+description: "围绕 Emacs AI（gptel / Aidermacs） 的团队策略、成本与退出迁移：团队使用代理的席位/配额/审计策略、成本计量与供应商迁移退出路径，结合 BLE GATT/GAP 连接与通知调试给出命令、权限边界、失败回退与可复现验证（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "工具事实卡", "ble-gatt", "topic/ble"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例
 
-「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例」不假设读者已记住手册细节，因此把对象「Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-025）。 本页按 团队策略、成本与退出迁移 组织：验收命令为 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，通过标准为「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。
+「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例」不假设读者已记住手册细节，因此把对象「Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D04-new-025）。本页按团队策略、成本与退出迁移组织：验收命令为 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，通过标准为「核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。
 
 ## 对象、参数与验收锚点：Emacs AI（gptel /…（D04-new-025）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知 场景） · 记录 D04-new-025 |
-| 主题焦点 | 围绕 Emacs AI（gptel / Aidermacs） 的团队策略、成本与退出迁移：团队使用代理的席位/配额/审计策略、成本计量与供应商迁移退出路径，结合 BLE GATT/GAP 连接与通知 调试给出命令… · 记录 D04-new-025 |
+| 页面对象 | Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知场景） · 记录 D04-new-025 |
+| 主题焦点 | 围绕 Emacs AI（gptel / Aidermacs） 的团队策略、成本与退出迁移：团队使用代理的席位/配额/审计策略、成本计量与供应商迁移退出路径，结合 BLE GATT/GAP 连接与通知调试给出命令… · 记录 D04-new-025 |
 | 关键参数/锚点 | ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31… · 记录 D04-new-025 |
 | 寄存器/环境/约束 | GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37；CCCD 0x2902；ATT 错误码 0x01/0x02/0x03… · 记录 D04-new-025 |
 | 主验证命令 | `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` · 记录 D04-new-025 |
@@ -47,7 +46,7 @@ sources:
 
 ## 核验事实列表（D04-new-025）
 
-- **事实 1：** 工具身份：Emacs AI（gptel / Aidermacs） 属于Emacs 编辑器 AI 插件生态，厂商 社区开源，适用版本 2026-12 社区当前版本（D04-new-025）
+- **事实 1：** 工具身份：Emacs AI（gptel / Aidermacs） 属于Emacs 编辑器 AI 插件生态，厂商社区开源，适用版本 2026-12 社区当前版本（D04-new-025）
 - **事实 2：** 计费事实：插件开源免费（GPL-3.0 等以仓库为准）；模型费用由用户 API key 或本地服务承担。（D04-new-025）
 - **事实 3：** 许可事实：GPL 生态开源插件；模型服务另有条款。（D04-new-025）
 - **事实 4：** 数据条款：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按 provider 隐私条款。（D04-new-025）
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：GNU Emacs 27+（随插件要求）；支持 OpenAI、Anthropic、Gemini、Ollama、Kagi、OpenRouter 等后端。（D04-new-025）
 - **事实 7：** 命令示例：`gptel：C-c RET 发送、C-u C-c RET 带上下文前缀；M-x gptel-menu；Aidermacs：M-x aidermacs-transient-menu。`（D04-new-025）
 - **事实 8：** 权限与沙箱：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff 并请求确认；敏感文件不自动上传。（D04-new-025）
-- **事实 9：** 补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度 团队策略、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D04-new-025）
+- **事实 9：** 补充能力与网络调试映射：gptel 支持 org 工具调用与 tool-use；Aidermacs 模仿 Aider 的 /add、/architect、git commit 流程，适合 Emacs 原生工作流。；本页角度团队策略、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D04-new-025）
 - **事实 10：** 官方来源：gptel https://github.com/karthink/gptel；核验日期 2026-12-16（D04-new-025）
 
 ## 对象拆解与边界：Emacs AI（gptel /…（D04-new-025）
 
-页面 D04-new-025 以 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知 场景） 为中心，不做范围外改动；主线 团队策略、成本与退出迁移，种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。（记录 S6461-7591/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 gptel 的版本与访问日期。（记录 S6461-7591/2）
+页面 D04-new-025 以 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知场景） 为中心，不做范围外改动；主线团队策略、成本与退出迁移，种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。（记录 S6461-7591/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 gptel 的版本与访问日期。（记录 S6461-7591/2）
 
-对 D04-new-025 而言，nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流，这是后续判定与回归的依据（S6461-7591）。 将 典型故障现象：写特征返回 ATT 0x0D 列为 D04-new-025 的必填证据（编号 S6461-7591）。 在 D04-new-025 的核查（编号 S6461-7591）中，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms。
+对 D04-new-025 而言，nRF52840 DK + J-Link RTT + 手机 nRF Connect + Wireshark（nRF Sniffer/btmon btsnoop）+ 可调电源测电流，这是后续判定与回归的依据（S6461-7591）。将典型故障现象：写特征返回 ATT 0x0D 列为 D04-new-025 的必填证据（编号 S6461-7591）。在 D04-new-025 的核查（编号 S6461-7591）中，日志样例：I (412) bt: CONNECT_IND peer=7C:9E:BD:12:34:56 interval=30ms latency=4 timeout=600ms。
 
-从 BLE GATT/GAP 连接与通知 的观测点出发，日志样例：W (15320) bt: supervision timeout, reason=0x08；D04-new-025 的复跑结果记入 S6461-7591。 把上述事实落到 BLE GATT/GAP 连接与通知 场景：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…，最终以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出复核（D04-new-025 / S6461-7591）。 本页 D04-new-025 的种子算例（S6461-7591）：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（USD 0.000763）。
+从 BLE GATT/GAP 连接与通知的观测点出发，日志样例：W (15320) bt: supervision timeout, reason=0x08；D04-new-025 的复跑结果记入 S6461-7591。把上述事实落到 BLE GATT/GAP 连接与通知场景：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…，最终以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出复核（D04-new-025 / S6461-7591）。本页 D04-new-025 的种子算例（S6461-7591）：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（USD 0.000763）。
 
-复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例」）。（记录 S6461-7591/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知 故障先读本页清单避免重复踩坑。（记录 S6461-7591/4）
+复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE GATT案例」）。（记录 S6461-7591/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 BLE GATT/GAP 连接与通知故障先读本页清单避免重复踩坑。（记录 S6461-7591/4）
 
-围绕 D04-new-025，连接参数与手机策略不兼容导致监督超时；该条对应记录编号 S6461-7591。 从风险控制角度，核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；在 D04-new-025 中把它写成失败注入或回归用例（S6461-7591）。 将 只读/写操作权限分级并测试拒绝越界 列为 D04-new-025 的必填证据（编号 S6461-7591）。 示例值核对行（D04-new-025 / S6461-7591）：109 B、CRC16=0x482D、-66 dBm、退避 2 s、token 1181/341、费用 USD 0.000763。
+围绕 D04-new-025，连接参数与手机策略不兼容导致监督超时；该条对应记录编号 S6461-7591。从风险控制角度，核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；在 D04-new-025 中把它写成失败注入或回归用例（S6461-7591）。将只读/写操作权限分级并测试拒绝越界列为 D04-new-025 的必填证据（编号 S6461-7591）。示例值核对行（D04-new-025 / S6461-7591）：109 B、CRC16=0x482D、-66 dBm、退避 2 s、token 1181/341、费用 USD 0.000763。
 
-面向 BLE GATT/GAP 连接与通知 的「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE…」（D04-new-025）：先列 团队策略、成本与退出迁移 的输入/输出与判定阈值，再运行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 对照结果。（记录 S6461-7591/5） 记录 D04-new-025/S6461-7591 的示例参数：109 B 帧、0x482D 校验、-66 dBm、2 s 退避、1181/341 token（USD 0.000763）。 完成后把本页 D04-new-025 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6461-7591/6）
+面向 BLE GATT/GAP 连接与通知的「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE…」（D04-new-025）：先列团队策略、成本与退出迁移的输入/输出与判定阈值，再运行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 对照结果。（记录 S6461-7591/5） 记录 D04-new-025/S6461-7591 的示例参数：109 B 帧、0x482D 校验、-66 dBm、2 s 退避、1181/341 token（USD 0.000763）。完成后把本页 D04-new-025 的清单、来源与复查日期归档，供下次同类问题直接引用。（记录 S6461-7591/6）
 
-复核 D04-new-025 时逐字确认：核对官方文档、版本与价格/许可字段（S6461-7591）。 把上述事实落到 BLE GATT/GAP 连接与通知 场景：用网络调试任务验证命令与输出，最终以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出复核（D04-new-025 / S6461-7591）。 现场核对项（D04-new-025）：计费事实：插件开源免费（GPL-3.0 等以仓库为准）；模型费用由用户 API key 或本地服务承担。（D04-new-025），同时保留 S6461-7591 的原始输出。
+复核 D04-new-025 时逐字确认：核对官方文档、版本与价格/许可字段（S6461-7591）。把上述事实落到 BLE GATT/GAP 连接与通知场景：用网络调试任务验证命令与输出，最终以 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出复核（D04-new-025 / S6461-7591）。现场核对项（D04-new-025）：计费事实：插件开源免费（GPL-3.0 等以仓库为准）；模型费用由用户 API key 或本地服务承担。（D04-new-025），同时保留 S6461-7591 的原始输出。
 
 ## 操作要点（8 条）（D04-new-025）
 
-1. **范围与完成定义。** 「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE…」的第一约束是边界：对象 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知 场景），方法 团队策略、成本与退出迁移，禁止把示例值当实测，任何范围外优化另立任务。 记录 D04-new-025：对象 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知 场景），方法 团队策略、成本与退出迁移，验收命令 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。
-2. **输入证据与上下文。** 把 gptel 的适用版本、章节与本地 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 tool-25-team-cost-exit，来源锚点 gptel，算例/预算 种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。
-3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例 种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 仅用于说明计算口径。 核验口径 D04-new-025：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D04-new-025：先执行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D04-new-025）：核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。两者都应写成反例/失败注入并加入回归集。 反例记录（D04-new-025）：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险 请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 记录。 边界记录（D04-new-025）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D04-new-025）：下次重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「Emacs AI（gptel / Aidermacs） 团队策略、成本与退出迁移拆分与验收：BLE…」的第一约束是边界：对象 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知场景），方法团队策略、成本与退出迁移，禁止把示例值当实测，任何范围外优化另立任务。记录 D04-new-025：对象 Emacs AI（gptel / Aidermacs）（BLE GATT/GAP 连接与通知场景），方法团队策略、成本与退出迁移，验收命令 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`。
+2. **输入证据与上下文。** 把 gptel 的适用版本、章节与本地 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 tool-25-team-cost-exit，来源锚点 gptel，算例/预算种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763）。
+3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 仅用于说明计算口径。核验口径 D04-new-025：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；寄存器/字段 GATT 服务 0x1800 Generic Access、0x1801 Generic Attribute、0x180F Battery、0x180A Device Information；特性 0x2A00/0x2A01/0x2A19/0x2A37…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D04-new-025：先执行 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D04-new-025）：核验 Emacs AI（gptel / Aidermacs） 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。两者都应写成反例/失败注入并加入回归集。反例记录（D04-new-025）：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…；次级风险请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线…。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 记录。边界记录（D04-new-025）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D04-new-025）：下次重跑 `gptel：C-c RET 发送、C-u C-c RET 带上下文前缀`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D04-new-025）
 
-以下命令按 BLE GATT/GAP 连接与通知 与 团队策略、成本与退出迁移 的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-025）。
+以下命令按 BLE GATT/GAP 连接与通知与团队策略、成本与退出迁移的路径改写后执行，输出与版本需保存到证据目录（记录 D04-new-025）。
 
 ```bash
 gptel：C-c RET 发送、C-u C-c RET 带上下文前缀
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D04-new-025）
 
-- **误区 1：** 把「编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-025）。 纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D04-new-025）。
-- **误区 2：** 未核对版本与来源就引用参数：gptel 的适用版本/章节需与 BLE GATT/GAP 连接与通知 匹配（D04-new-025）。 纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-new-025）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama…，必须保留失败输出与 diff（D04-new-025）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-025）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 仅作口径说明，上板需仪器与环境记录（D04-new-025）。 纠正：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…（记录 D04-new-025）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-025）。 纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D04-new-025）。
+- **误区 1：** 把「编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D04-new-025）。纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D04-new-025）。
+- **误区 2：** 未核对版本与来源就引用参数：gptel 的适用版本/章节需与 BLE GATT/GAP 连接与通知匹配（D04-new-025）。纠正：连接参数与手机策略不兼容导致监督超时（记录 D04-new-025）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama…，必须保留失败输出与 diff（D04-new-025）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D04-new-025）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 6461 示例：帧长 109 B、CRC16=0x482D、RSSI -66 dBm、退避 2 s、输入约 1181 token/输出约 341 token（示例单价折算 USD 0.000763） 仅作口径说明，上板需仪器与环境记录（D04-new-025）。纠正：编辑结果写入独立 buffer 或需确认后替换；Aidermacs 的代码修改在 git 仓库中生成 diff…（记录 D04-new-025）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D04-new-025）。纠正：请求从 Emacs 直连所选后端（OpenAI/Anthropic/Ollama 等）；本地后端可完全离线，云端后端按…（记录 D04-new-025）。
 
 ## 验收检查清单（D04-new-025）
 
@@ -166,9 +165,13 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D04-new-025）
 
-以下来源用于「Emacs AI（gptel / Aidermacs） 团队策略…」R05 口径核对（记录 D04-new-025），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Emacs AI（gptel / Aidermacs） 团队策略…」 口径核对（记录 D04-new-025），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - gptel：[https://github.com/karthink/gptel](https://github.com/karthink/gptel)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-025）
 - Aidermacs：[https://github.com/MatthewZMD/aidermacs](https://github.com/MatthewZMD/aidermacs)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-025）
 - Bluetooth SIG 规范页：[https://www.bluetooth.com/specifications/specs/](https://www.bluetooth.com/specifications/specs/)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-025）
 - ESP-IDF NimBLE GATT 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/bluetooth/nimble/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D04-new-025）
+
+---
+
+**上一篇**：[在GNSS/NFC/ESP-NOW 外设联调调试中核验 Neovim AI 插件（avante.](./r05-024-tool-24-hooks-gates.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Claude Code 配置与规则文件：BLE GATT/GAP 连接与通知项目落地——弱](./r05-deepen-001-tool-01-config-rule-weaknet-stress.md)

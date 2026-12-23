@@ -1,12 +1,10 @@
 ---
 title: "深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退"
-description: "网络出口、代理与离线回退：围绕「Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r05", "清单与模板库", "深化", "r05-独立深化", "wifi-provision", "topic/wifi"]
+description: "网络出口、代理与离线回退：围绕「Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d18-checklists-templates/r05-007-checklist-eth-link.md"
 sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
@@ -16,16 +14,16 @@ sources:
   - "RFC 2131 DHCP · https://www.rfc-editor.org/rfc/rfc2131.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退
+# Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退
 
-「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-007）。 本页按 网络出口、代理与离线回退 组织：验收命令为 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`，通过标准为「PHY 通信/ID 正确」，核验日期 2026-12-16；算例口径 种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。
+「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D18-deepen-007）。本页按网络出口、代理与离线回退组织：验收命令为 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`，通过标准为「PHY 通信/ID 正确」，核验日期 2026-12-16；算例口径种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。
 
 ## 本页信息卡：深化：Wi-Fi STA/AP…（D18-deepen-007）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | Wi-Fi STA/AP 配网与断连 · 记录 D18-deepen-007 |
-| 主题焦点 | 网络出口、代理与离线回退：围绕「Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单」补充 Wi-Fi STA/AP 配网与断连 场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-007 |
+| 主题焦点 | 网络出口、代理与离线回退：围绕「Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单」补充 Wi-Fi STA/AP 配网与断连场景的失败证据、对比维度、团队清单与可复现记录 · 记录 D18-deepen-007 |
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D18-deepen-007 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D18-deepen-007 |
 | 主验证命令 | `ethtool eth0 \| grep -E 'Speed\|Duplex\|Link'` · 记录 D18-deepen-007 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D18-deepen-007）
 - **事实 7：** 2.4 GHz 信道 n 的中心频率为 2412+5×(n−1) MHz：信道 1=2412 MHz、信道 6=2437 MHz、信道 13=2472 MHz。（D18-deepen-007）
 - **事实 8：** WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D18-deepen-007）
-- **事实 9：** PHY/RJ45/RMII/链路与吞吐验收清单：本页采用 Wi-Fi STA/AP 配网与断连 作为落地对象，示例值均标注条件（D18-deepen-007）
+- **事实 9：** PHY/RJ45/RMII/链路与吞吐验收清单：本页采用 Wi-Fi STA/AP 配网与断连作为落地对象，示例值均标注条件（D18-deepen-007）
 - **事实 10：** 种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）（D18-deepen-007）
 
 ## 场景拆解与适用边界：深化：Wi-Fi STA/AP…（D18-deepen-007）
 
-「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」是 D18-deepen-007 的核心记录：对象 Wi-Fi STA/AP 配网与断连，方法 网络出口、代理与离线回退，所有数值均标注来源/测试条件，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。（记录 S8881-7335/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S8881-7335/2）
+「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」是 D18-deepen-007 的核心记录：对象 Wi-Fi STA/AP 配网与断连，方法网络出口、代理与离线回退，所有数值均标注来源/测试条件，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。（记录 S8881-7335/1） 验收证据应覆盖正常流、边界值与异常路径：日志关键字、抓包字段、计数与耗时都必须可复查。（记录 S8881-7335/2）
 
-在 D18-deepen-007 的核查（编号 S8881-7335）中，上电读取 PHY 寄存器与 link 状态。 工作底稿里应保留这一条：检查：PHYID 可读、BMCR/BMSR 状态、link up 时间、速率/双工协商、ping 丢包、CRC 错误、拔插恢复。（D18-deepen-007）（D18-deepen-007 / S8881-7335）。 工作底稿里应保留这一条：硬件检查：50 MHz 时钟、差分对、变压器中心抽头、屏蔽壳接地、供电纹波。（D18-deepen-007）（D18-deepen-007 / S8881-7335）。
+在 D18-deepen-007 的核查（编号 S8881-7335）中，上电读取 PHY 寄存器与 link 状态。工作底稿里应保留这一条：检查：PHYID 可读、BMCR/BMSR 状态、link up 时间、速率/双工协商、ping 丢包、CRC 错误、拔插恢复。（D18-deepen-007）（D18-deepen-007 / S8881-7335）。工作底稿里应保留这一条：硬件检查：50 MHz 时钟、差分对、变压器中心抽头、屏蔽壳接地、供电纹波。（D18-deepen-007）（D18-deepen-007 / S8881-7335）。
 
-结合 网络出口、代理与离线回退，每项附命令/读数与判定。（D18-deepen-007）；若与预期不符，按 S8881-7335 回到原始证据定位（D18-deepen-007）。 另一条可核验信息：ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D18-deepen-007）；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D18-deepen-007 / S8881-7335）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。 示例值核对行（D18-deepen-007 / S8881-7335）：9 B、CRC16=0xA561、-66 dBm、退避 2 s、token 801/361、费用 USD 0.000673。
+结合网络出口、代理与离线回退，每项附命令/读数与判定。（D18-deepen-007）；若与预期不符，按 S8881-7335 回到原始证据定位（D18-deepen-007）。另一条可核验信息：ESP32-S3 支持 2.4 GHz 802.11 b/g/n（Wi-Fi 4），不支持 5 GHz；ESP32-C6 支持 2.4 GHz Wi-Fi 6（802.11ax）；双频 2.4/5 GHz 需选择 ESP32-C5 等型号。（D18-deepen-007）；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D18-deepen-007 / S8881-7335）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。示例值核对行（D18-deepen-007 / S8881-7335）：9 B、CRC16=0xA561、-66 dBm、退避 2 s、token 801/361、费用 USD 0.000673。
 
-团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连 的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。（记录 S8881-7335/3） 本页 D18-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8881-7335/4）
+团队复用时把本页的检查清单和模板放入 Wi-Fi STA/AP 配网与断连的证据包，并在合并前核对权限、脱敏与成本口径（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。（记录 S8881-7335/3） 本页 D18-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8881-7335/4）
 
-对 D18-deepen-007 而言，WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D18-deepen-007），这是后续判定与回归的依据（S8881-7335）。 在 Wi-Fi STA/AP 配网与断连 任务里，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）（D18-deepen-007），随后用 D18-deepen-007/S8881-7335 的记录对照预期。 工作底稿里应保留这一条：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps()/set_storage()（D18-deepen-007 / S8881-7335）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。 本页 S8881-7335 复算样例：0xA561（CRC16）、9 B 载荷、-66 dBm、2 s、801/361 token、USD 0.000673，记录于 D18-deepen-007。
+对 D18-deepen-007 而言，WPA2-PSK 密码为 8–63 个 ASCII 字符或 64 位十六进制 PSK；WPA3-SAE 需要 ESP-IDF v5.x 的 sae_pwe 配置。（D18-deepen-007），这是后续判定与回归的依据（S8881-7335）。在 Wi-Fi STA/AP 配网与断连任务里，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）（D18-deepen-007），随后用 D18-deepen-007/S8881-7335 的记录对照预期。工作底稿里应保留这一条：ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15 4WAY_HANDSHAKE_TIMEOUT；esp_wifi_set_ps/set_storage（D18-deepen-007 / S8881-7335）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。本页 S8881-7335 复算样例：0xA561（CRC16）、9 B 载荷、-66 dBm、2 s、801/361 token、USD 0.000673，记录于 D18-deepen-007。
 
-页面 D18-deepen-007 以 Wi-Fi STA/AP 配网与断连 为中心，不做范围外改动；主线 网络出口、代理与离线回退，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。（记录 S8881-7335/5） 记录 D18-deepen-007/S8881-7335 的示例参数：9 B 帧、0xA561 校验、-66 dBm、2 s 退避、801/361 token（USD 0.000673）。 本页 D18-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8881-7335/6）
+页面 D18-deepen-007 以 Wi-Fi STA/AP 配网与断连为中心，不做范围外改动；主线网络出口、代理与离线回退，种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。（记录 S8881-7335/5） 记录 D18-deepen-007/S8881-7335 的示例参数：9 B 帧、0xA561 校验、-66 dBm、2 s 退避、801/361 token（USD 0.000673）。本页 D18-deepen-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8881-7335/6）
 
-围绕 D18-deepen-007，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；该条对应记录编号 S8881-7335。 另一条可核验信息：典型故障现象：拿到 IP 后 DNS 解析失败；它决定 Wi-Fi STA/AP 配网与断连 的排错顺序与回退点（D18-deepen-007 / S8881-7335）。 在 D18-deepen-007 的证据表中补一行：日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1（编号 S8881-7335）。
+围绕 D18-deepen-007，串口 115200 8N1 日志 + 手机热点/Wi-Fi 路由器 + 空口抓包网卡（monitor mode）+ 可调衰减器；该条对应记录编号 S8881-7335。另一条可核验信息：典型故障现象：拿到 IP 后 DNS 解析失败；它决定 Wi-Fi STA/AP 配网与断连的排错顺序与回退点（D18-deepen-007 / S8881-7335）。在 D18-deepen-007 的证据表中补一行：日志样例：I (1234) wifi:new:<6,0>, old:<1,0>, ap:0, sta:1（编号 S8881-7335）。
 
 ## 落地步骤要点（8 条）（D18-deepen-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 的退出码/摘要，再决定是否修改配置或代码。 记录 D18-deepen-007：对象 Wi-Fi STA/AP 配网与断连，方法 网络出口、代理与离线回退，验收命令 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。 本页输入标识 checklist-eth-link-egress-offline，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。
-3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。 核验口径 D18-deepen-007：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D18-deepen-007：先执行 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 PHY 通信/ID 正确 与异常路径；保留 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D18-deepen-007）：PHY 通信/ID 正确；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D18-deepen-007）：只测百兆不测千兆协商；次级风险 忽略 CRC 错误缓慢增长。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673） 记录。 边界记录（D18-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D18-deepen-007）：下次重跑 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 的退出码/摘要，再决定是否修改配置或代码。记录 D18-deepen-007：对象 Wi-Fi STA/AP 配网与断连，方法网络出口、代理与离线回退，验收命令 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF ESP32-S3 Wi-Fi 文档，噪声日志先裁剪并保留行号。本页输入标识 checklist-eth-link-egress-offline，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673）。
+3. **事实参数与口径。** 参数与寄存器以 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 为准，写清单位、位宽与条件（如 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…）；涉及写 1 清除/只读位需回读确认。核验口径 D18-deepen-007：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D18-deepen-007：先执行 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖 PHY 通信/ID 正确与异常路径；保留 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D18-deepen-007）：PHY 通信/ID 正确；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D18-deepen-007）：只测百兆不测千兆协商；次级风险忽略 CRC 错误缓慢增长。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673） 记录。边界记录（D18-deepen-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D18-deepen-007）：下次重跑 `ethtool eth0 | grep -E 'Speed|Duplex|Link'`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D18-deepen-007）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 网络出口、代理与离线回退 的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-007）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与网络出口、代理与离线回退的路径改写后执行，输出与版本需保存到证据目录（记录 D18-deepen-007）（补充：见「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收清单——网络出口、代理与离线回退」）。
 
 ```bash
 ethtool eth0 | grep -E 'Speed|Duplex|Link'
@@ -144,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D18-deepen-007）
 
-- **误区 1：** 把「只测百兆不测千兆协商」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-007）。 纠正：忽略 CRC 错误缓慢增长（记录 D18-deepen-007）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D18-deepen-007）。 纠正：拔插不稳定（记录 D18-deepen-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 忽略 CRC 错误缓慢增长，必须保留失败输出与 diff（D18-deepen-007）。 纠正：时钟/电源未实测（记录 D18-deepen-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673） 仅作口径说明，上板需仪器与环境记录（D18-deepen-007）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D18-deepen-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-007）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D18-deepen-007）。
+- **误区 1：** 把「只测百兆不测千兆协商」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D18-deepen-007）。纠正：忽略 CRC 错误缓慢增长（记录 D18-deepen-007）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D18-deepen-007）。纠正：拔插不稳定（记录 D18-deepen-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖忽略 CRC 错误缓慢增长，必须保留失败输出与 diff（D18-deepen-007）。纠正：时钟/电源未实测（记录 D18-deepen-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8881 示例：帧长 9 B、CRC16=0xA561、RSSI -66 dBm、退避 2 s、输入约 801 token/输出约 361 token（示例单价折算 USD 0.000673） 仅作口径说明，上板需仪器与环境记录（D18-deepen-007）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D18-deepen-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D18-deepen-007）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D18-deepen-007）。
 
 ## 验收核对表（D18-deepen-007）
 
@@ -159,13 +157,13 @@ git diff --stat && git diff --check
 - [ ] 10 次上电自动重连 ≥9 次成功且 <15 s（D18-deepen-007）
 - [ ] 日志无 reason 201/202 连续刷屏（D18-deepen-007）
 - [ ] 已保存 `ethtool eth0 | grep -E 'Speed|Duplex|Link'` 的原始输出、退出码与版本/日期（2026-12-16）（D18-deepen-007）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D18-deepen-007）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D18-deepen-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D18-deepen-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D18-deepen-007）
 
 ## 相关页面（D18-deepen-007）
 
-- R05 基础页：[r05-007-checklist-eth-link.md](r05-007-checklist-eth-link.md)
+- 基础页：[r05-007-checklist-eth-link.md](r05-007-checklist-eth-link.md)
 - 同模块关联：[r05-deepen-010-checklist-security-audit-routing-context.md](r05-deepen-010-checklist-security-audit-routing-context.md)
 - 跨模块阅读 D01：[r05-001-tool-01-egress-offline.md](../d01-overview-tools/r05-001-tool-01-egress-offline.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -174,10 +172,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D18-deepen-007）
 
-以下来源用于「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收…」R05 口径核对（记录 D18-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：Wi-Fi STA/AP 配网与断连场景下的以太网链路验收…」 口径核对（记录 D18-deepen-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-007）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-007）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-007）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-007）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D18-deepen-007）
+
+---
+
+**上一篇**：[弱网/断网测试清单：AT/UART 实战——团队交接与知识沉淀](./r05-deepen-006-checklist-weaknet-test-handoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[日志与数据脱敏清单——面向CoAP/Thread的操作与验收——抓包/串口命令审批与沙箱](./r05-deepen-008-checklist-log-redaction-capture-perm.md)

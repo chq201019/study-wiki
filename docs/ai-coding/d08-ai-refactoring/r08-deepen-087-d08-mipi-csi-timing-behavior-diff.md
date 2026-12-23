@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：MIPI CSI 时序与通道迁移——行为差异复核与证据复核"
-description: "深化重构·行为差异复核：MIPI CSI 时序与通道迁移（摄像头与边缘 AI 部署迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "camera-ai-migrate", "mipi-csi-timing", "deepen"]
+title: "深化重构：MIPI CSI 时序与通道迁移——行为差异复核与证据复核"
+description: "深化重构·行为差异复核：MIPI CSI 时序与通道迁移（摄像头与边缘 AI 部署迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "camera-ai-migrate", "mipi-csi-timing"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-087-camera-ai-migrate-mipi-csi-timing.md"
 refactor_group: "摄像头与边缘 AI 部署迁移"
 refactor_kind: "摄像头与边缘 AI 部署迁移"
@@ -22,9 +20,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：MIPI CSI 时序与通道迁移——行为差异复核与证据复核
+# 深化重构：MIPI CSI 时序与通道迁移——行为差异复核与证据复核
 
-核对 gfbe23 对照 性能基线 与 双轨验证，固化 行号 272 L，同时深度 11 层，且种子 23992 | 用例 61 个 | 队列 62 项，同时误差 22 %、覆盖率 98 %。 核对 gfbe23 在张量量化审查中记录 电流 1341 mA；另电压 12.6 V / 端口 :3000 | 温度 67 °C，同时帧率 48 fps；误报率 6 %，同时缓冲 243 KB。 抽检 gfbe23 对照 并发共享状态 与 兼容层，固化 校验 0x41F1，版本 v1.3.6；采样率 39 kHz；并功率 111 mW，同时种子 90360；行号 765 L / 超时 1079 ms。
+核对 gfbe23 对照性能基线与双轨验证，固化行号 272 L，同时深度 11 层，且种子 23992 | 用例 61 个 | 队列 62 项，同时误差 22 %、覆盖率 98 %。核对 gfbe23 在张量量化审查中记录电流 1341 mA；另电压 12.6 V / 端口 :3000 | 温度 67 °C，同时帧率 48 fps；误报率 6 %，同时缓冲 243 KB。抽检 gfbe23 对照并发共享状态与兼容层，固化校验 0x41F1，版本 v1.3.6；采样率 39 kHz；并功率 111 mW，同时种子 90360；行号 765 L / 超时 1079 ms。
 
 ## 适用范围与核验口径（gfbe23）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 gfbe23 对「深化重构·行为差异复核：MIPI CSI 时序与通道迁移」做 权限审计 抽检：温度 41 °C | 采样率 55 kHz / 阈值 94 %，同时线程 RGB565，且功率 299 mW，且深度 12 级 / 重试 8 次。 证据 gfbe23 说明：涉及「深化重构·行为差异复核：MIPI CSI 时序与通道迁移（摄像头与边缘 」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D087）。 示例 gfbe23 锁定 电流 1217 mA，功率 1356 mW；并缓冲 350 byte，且误差 78 ppm；并分辨率 x240，同时深度 7 层 | 步长 1649 byte 并回写 兼容接口。
+落地 gfbe23 对「深化重构·行为差异复核：MIPI CSI 时序与通道迁移」做权限审计抽检：温度 41 °C | 采样率 55 kHz / 阈值 94 %，同时线程 RGB565，且功率 299 mW，且深度 12 级 / 重试 8 次。证据 gfbe23 说明：涉及「深化重构·行为差异复核：MIPI CSI 时序与通道迁移（摄像头与边缘 」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D087）。示例 gfbe23 锁定电流 1217 mA，功率 1356 mW；并缓冲 350 byte，且误差 78 ppm；并分辨率 x240，同时深度 7 层 | 步长 1649 byte 并回写兼容接口。
 
 ## 核心要点（8 条）（gfbe23）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D087） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D087） |
 
-按 D08-D087 gfbe23 口径，性能基线 给出 地址 0x400446E8；种子 97436，且版本 v5.6.3，同时频率 188 kHz，漏报率 3 %；另步长 3041 KB。 样例 gfbe23 将 回滚步骤、依赖地图 与 电流 1325 mA，同时版本 v1.8.0；另端口 /dev/ttyACM0，芯片 MSP430F5529；地址 0x0803FCEC；并种子 83311 并列比对。 回归 gfbe23 把「深化重构·行为差异复核：MIPI CSI 时序与」的回滚步骤拆为可复算项，其中 版本 v1.8.5；并分辨率 x240 | 依赖 15 项；频率分频 142；校验 0xD0C0；误差 165 ppm。
+按 D08-D087 gfbe23 口径，性能基线给出地址 0x400446E8；种子 97436，且版本 v5.6.3，同时频率 188 kHz，漏报率 3 %；另步长 3041 KB。样例 gfbe23 将回滚步骤、依赖地图与电流 1325 mA，同时版本 v1.8.0；另端口 /dev/ttyACM0，芯片 MSP430F5529；地址 0x0803FCEC；并种子 83311 并列比对。回归 gfbe23 把「深化重构·行为差异复核：MIPI CSI 时序与」的回滚步骤拆为可复算项，其中版本 v1.8.5；并分辨率 x240 | 依赖 15 项；频率分频 142；校验 0xD0C0；误差 165 ppm。
 
 ```diff
 @@ camera_pipeline.c @@
@@ -71,12 +69,12 @@ sources:
 + roi.w = min(w, width - roi.x); roi.h = min(h, height - roi.y);
 + if (roi.w <= 0 || roi.h <= 0) return -ERANGE;
 + /* 量化参数：scale=0.5, zp=0 -> int8 饱和 [-128,127]；arena 16 byte 对齐 */
-# R08 重构迁移：D08-D087 | 主题 MIPI CSI 时序与通道迁移 | 批次 摄像头与边缘 AI 部署迁移 | 样本 67 | 阈值 82% | 复核角度：行为差异复核
+#  重构迁移：D08-D087 | 主题 MIPI CSI 时序与通道迁移 | 批次 摄像头与边缘 AI 部署迁移 | 样本 67 | 阈值 82% | 复核角度：行为差异复核
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：MIPI CSI 时序与通道迁移（D08-D087）
+#  测试保护网与双轨验证：MIPI CSI 时序与通道迁移（D08-D087）
 set -euo pipefail
 git rev-parse HEAD > reports/camera-ai-migrate-mipi-csi-timing-behavior-diff_baseline.txt
 pytest -q -k mipi_csi_timing_67 --junitxml=reports/camera-ai-migrate-mipi-csi-timing-behavior-diff_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D087"
 ```
 
 ```yaml
-# R08 回滚方案：MIPI CSI 时序与通道迁移（D08-D087）
+#  回滚方案：MIPI CSI 时序与通道迁移（D08-D087）
 rollback:
   flag: "feature_flag_mipi_csi_timing"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（gfbe23）
 
-- **事实 1：** 重构迁移主题：摄像头与边缘 AI 部署迁移 / MIPI CSI 时序与通道迁移；页面类型 独立深化；核验日期 2026-12-17（0x08DA / 0x4001F3AC / 151 ms / 2.5 V / ADC / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 154 MHz / 53 mA / 166 mW / 48 ppm / 61 °C / 16 bit / 154 byte / 149 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D087）
+- **事实 1：** 重构迁移主题：摄像头与边缘 AI 部署迁移 / MIPI CSI 时序与通道迁移；页面类型独立深化；核验日期 2026-12-17（0x08DA / 0x4001F3AC / 151 ms / 2.5 V / ADC / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 47 KB / 154 MHz / 53 mA / 166 mW / 48 ppm / 61 °C / 16 bit / 154 byte / 149 Hz / 36 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D087）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 67 条，记录 reports/camera-ai-migrate-mipi-csi-timing-behavior-diff_before.xml（0x0254 / 0x4000A534 / 164 ms / 2.6 V / SDIO / E0146 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 48 KB / 155 MHz / 56 mA / 173 mW / 49 ppm / 66 °C / 17 bit / 155 byte / 150 Hz / 39 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D087）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0A62 / 0x40033C0C / 177 ms / 2.7 V / CSI / E0149 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 49 KB / 156 MHz / 59 mA / 180 mW / 50 ppm / 71 °C / 18 bit / 156 byte / 151 Hz / 42 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D087）
 - **事实 4：** 双轨验证：比对 91 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x000F / 0x400134F0 / 190 ms / 2.8 V / CSI / E0152 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 50 KB / 157 MHz / 62 mA / 187 mW / 51 ppm / 76 °C / 19 bit / 157 byte / 152 Hz / 45 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D087）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A0C6 / 96 MHz / 208 ms / 3.3 V / 90% / 262 KB / 48 kHz / 16 bit / R08-D08 / E0970 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A0C6 / 96 MHz / 208 ms / 3.3 V / 90% / 262 KB / 48 kHz / 16 bit / E0970 / 33 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gfbe23）
 
-针对帧缓冲对齐场景，抽查 gfbe23 复算 端口 :3000，同时频率分频 97，且电流 963 mA；另偏移 0x089E | 依赖 15 个，温度 77 °C | 功率 253 mW。 按 D08-D087 gfbe23 口径，回滚演练 给出 芯片 MSP430F5529；超时 1646 ms；并频率分频 196；并误报率 10 %；深度 9 级。 配置 gfbe23 锁定 总线 CAN；耗时 330 ms，用例 5 个；另端口 /dev/ttyACM0 并回写 输入边界。
+针对帧缓冲对齐场景，抽查 gfbe23 复算端口 :3000，同时频率分频 97，且电流 963 mA；另偏移 0x089E | 依赖 15 个，温度 77 °C | 功率 253 mW。按 D08-D087 gfbe23 口径，回滚演练给出芯片 MSP430F5529；超时 1646 ms；并频率分频 196；并误报率 10 %；深度 9 级。配置 gfbe23 锁定总线 CAN；耗时 330 ms，用例 5 个；另端口 /dev/ttyACM0 并回写输入边界。
 
-以 D08-D087 gfbe23 为基线，迁移批次 需满足 电流 364 mA，且耗时 48 ms，校验 0xB527；依赖 16 个；并行号 430 L | 频率 120 MHz。 回归 gfbe23 把 分步提交 映射为 配置默认值，并核对 步长 3962 KB；另掩码 0x3ED2；超时 36 ms | 地址 0x2002DC70；帧率 29 fps，且覆盖率 71 % / 漏报率 7 %。 审查 gfbe23 锁定 电流 1258 mA；深度 8 层；漏报率 9 %，功率 1221 mW / 芯片 ATmega328P 16 MHz、行号 353 L，且依赖 35 个 并回写 兼容接口。
+以 D08-D087 gfbe23 为基线，迁移批次需满足电流 364 mA，且耗时 48 ms，校验 0xB527；依赖 16 个；并行号 430 L | 频率 120 MHz。回归 gfbe23 把分步提交映射为配置默认值，并核对步长 3962 KB；另掩码 0x3ED2；超时 36 ms | 地址 0x2002DC70；帧率 29 fps，且覆盖率 71 % / 漏报率 7 %。审查 gfbe23 锁定电流 1258 mA；深度 8 层；漏报率 9 %，功率 1221 mW / 芯片 ATmega328P 16 MHz、行号 353 L，且依赖 35 个并回写兼容接口。
 
-按 D08-D087 gfbe23 口径，双轨验证 给出 并发 2 任务；并频率 167 kHz；并温度 49 °C，且用例 54 个、频率分频 195，同时阈值 55 % / 线程 YUYV。 样例 gfbe23 围绕 错误路径 与 分步提交 核对：功率 228 mW，线程 PCM | 耗时 94 ms；电流 106 mA。
+按 D08-D087 gfbe23 口径，双轨验证给出并发 2 任务；并频率 167 kHz；并温度 49 °C，且用例 54 个、频率分频 195，同时阈值 55 % / 线程 YUYV。样例 gfbe23 围绕错误路径与分步提交核对：功率 228 mW，线程 PCM | 耗时 94 ms；电流 106 mA。
 
 - 本页属于 D08 AI 辅助重构与迁移的摄像头与边缘 AI 部署迁移，主题「MIPI CSI 时序与通道迁移 / 摄像头与边缘 AI 部署迁移」，记录号 D08-D087，样本 67 条（D08-D087 / 样本 63 / 阈值 69% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「行为差异复核」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-087-camera-ai-migrate-mipi-csi-timing.md（D08-D087 / 样本 80 / 阈值 76% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（gfbe23）
 
-- R08 基础页：[r08-087-camera-ai-migrate-mipi-csi-timing.md](r08-087-camera-ai-migrate-mipi-csi-timing.md)
-- 同模块 R08 关联页（D08-N033）：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
+- 基础页：[r08-087-camera-ai-migrate-mipi-csi-timing.md](r08-087-camera-ai-migrate-mipi-csi-timing.md)
+- 同模块关联页（D08-N033）：[r08-033-c-to-rust-buffer-slice.md](r08-033-c-to-rust-buffer-slice.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gfbe23）
@@ -215,3 +213,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：DVP 并口采集配置迁移——保护网补强与证据复核](./r08-deepen-086-d08-dvp-capture-test-net-boost.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：像素格式转换与色彩矩阵迁移——性能回归与证据复核](./r08-deepen-088-d08-yuyv-to-rgb-perf-regression.md)

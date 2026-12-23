@@ -1,9 +1,8 @@
 ---
 title: "评测与持续改进：工具横向对比"
-description: "工具横向对比：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "新写", "r06", "tool"]
+description: "工具横向对比：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "tool"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.promptfoo.dev/docs/intro/"
@@ -16,7 +15,7 @@ sources:
 
 # 评测与持续改进：工具横向对比
 
-配置 jkvt50：偏移 0xE400，时钟 224 MHz，阈值 78 %，接口 PWM，掩码 0x9447。 示例 jkvt50：时钟 8 MHz、阈值 73 %、超时 516 ms、样本 58 组；主题 工具横向对比。 基线 jkvt50：步长 54 B，时钟 125 MHz，功率 137 mW，掩码 0x28FD。
+配置 jkvt50：偏移 0xE400，时钟 224 MHz，阈值 78 %，接口 PWM，掩码 0x9447。示例 jkvt50：时钟 8 MHz、阈值 73 %、超时 516 ms、样本 58 组；主题工具横向对比。基线 jkvt50：步长 54 B，时钟 125 MHz，功率 137 mW，掩码 0x28FD。
 
 ## 适用范围与核验口径（dyhuyy）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 jkvt50：阈值 66 %，温度 73 °C，频率 393 kHz，电压 3.2 V，重试 7 次。 复核 jkvt50：重试 7 次，电流 681 mA，电压 2.7 V，接口 PWM，功率 195 mW，偏移 0xC580。 配置 jkvt50：掩码 0x1344、频率 562 kHz、接口 SPI、偏移 0x9FA9、校验 0x3532、时钟 215 MHz。
+配置 jkvt50：阈值 66 %，温度 73 °C，频率 393 kHz，电压 3.2 V，重试 7 次。复核 jkvt50：重试 7 次，电流 681 mA，电压 2.7 V，接口 PWM，功率 195 mW，偏移 0xC580。配置 jkvt50：掩码 0x1344、频率 562 kHz、接口 SPI、偏移 0x9FA9、校验 0x3532、时钟 215 MHz。
 
 ## 核心要点（8 条）（dyhuyy）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-new-006） |
 | `promptfoo eval -c eval_tool-comparison.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-new-006） |
 
-配置 jkvt50：掩码 0x1344；阈值 66 %；接口 ADC；总线 SPI。 跟踪 jkvt50：掩码 0x1344，温度 87 °C，电压 3.5 V，校验 0x06A8，阈值 70 %，步长 43 KB。 验收 jkvt50：阈值 78 %；偏移 0x0040；电压 1.8 V；接口 DMA；步长 29 KB；重试 6 次。
+配置 jkvt50：掩码 0x1344；阈值 66 %；接口 ADC；总线 SPI。跟踪 jkvt50：掩码 0x1344，温度 87 °C，电压 3.5 V，校验 0x06A8，阈值 70 %，步长 43 KB。验收 jkvt50：阈值 78 %；偏移 0x0040；电压 1.8 V；接口 DMA；步长 29 KB；重试 6 次。
 
 ```yaml
 # 评测配置：工具横向对比（D19-new-006）
@@ -146,27 +145,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080F8 / 80 MHz / 258 ms / 3.1 V / 78% / 312 KB / R06-D19 / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080F8 / 80 MHz / 258 ms / 3.1 V / 78% / 312 KB / E0923 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dyhuyy）
 
-复核 jkvt50：重试 4 次，时钟 190 MHz，校验 0x4ACE，超时 472 ms，频率 426 kHz，接口 PWM。 复核 jkvt50：样本 23 条，重试 3 轮，阈值 60 %，掩码 0x28FD，校验 0x3532，频率 591 kHz。 基线 jkvt50：接口 CAN；阈值 77 %；重试 2 次；时钟 43 MHz；频率 561 kHz；命令 promptfoo eval -c eval.yaml。
+复核 jkvt50：重试 4 次，时钟 190 MHz，校验 0x4ACE，超时 472 ms，频率 426 kHz，接口 PWM。复核 jkvt50：样本 23 条，重试 3 轮，阈值 60 %，掩码 0x28FD，校验 0x3532，频率 591 kHz。基线 jkvt50：接口 CAN；阈值 77 %；重试 2 次；时钟 43 MHz；频率 561 kHz；命令 promptfoo eval -c eval.yaml。
 
-归档 jkvt50：电流 537 mA、校验 0x0883、时钟 68 MHz、电压 3.6 V、超时 227 ms、阈值 58 %。 基线 jkvt50：阈值 68 %；电流 852 mA；校验 0x4ACE；功率 871 mW；温度 71 °C。 样例 jkvt50：电流 590 mA，掩码 0x8BF0，功率 233 mW，重试 2 轮。
+归档 jkvt50：电流 537 mA、校验 0x0883、时钟 68 MHz、电压 3.6 V、超时 227 ms、阈值 58 %。基线 jkvt50：阈值 68 %；电流 852 mA；校验 0x4ACE；功率 871 mW；温度 71 °C。样例 jkvt50：电流 590 mA，掩码 0x8BF0，功率 233 mW，重试 2 轮。
 
-样例 jkvt50：电流 655 mA，校验 0x0883，总线 I2C，样本 20 组，电压 1.9 V，掩码 0xFAAD。 基线 jkvt50：超时 436 ms、校验 0x0883、频率 348 kHz、掩码 0x28FD、重试 7 轮、电流 437 mA。 归档 jkvt50：偏移 0xE400；接口 ADC；校验 0x4ACE；总线 I2C；超时 343 ms；频率 117 kHz。 核对 jkvt50：总线 I2C；阈值 79 %；电流 225 mA；超时 561 ms；温度 56 °C；频率 368 kHz。 记录 jkvt50：接口 ADC；步长 15 KB；偏移 0xE512；校验 0x06A8。
+样例 jkvt50：电流 655 mA，校验 0x0883，总线 I2C，样本 20 组，电压 1.9 V，掩码 0xFAAD。基线 jkvt50：超时 436 ms、校验 0x0883、频率 348 kHz、掩码 0x28FD、重试 7 轮、电流 437 mA。归档 jkvt50：偏移 0xE400；接口 ADC；校验 0x4ACE；总线 I2C；超时 343 ms；频率 117 kHz。核对 jkvt50：总线 I2C；阈值 79 %；电流 225 mA；超时 561 ms；温度 56 °C；频率 368 kHz。记录 jkvt50：接口 ADC；步长 15 KB；偏移 0xE512；校验 0x06A8。
 
 ## 关联阅读（dyhuyy）
 
-- R06 配套深化页：[r06-deepen-006-tool-comparison.md](r06-deepen-006-tool-comparison.md)
-- 同模块 R06 关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
+- 配套深化页：[r06-deepen-006-tool-comparison.md](r06-deepen-006-tool-comparison.md)
+- 同模块关联页（D19-new-003）：[r06-003-repair-success-rate.md](r06-003-repair-success-rate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dyhuyy）
 
-口径 jkvt50：超时 107 ms，电压 3.4 V，温度 25 °C，重试 1 轮，频率 21 kHz。 跟踪 jkvt50：步长 31 B；总线 GPIO；接口 ADC；偏移 0x9FA9；时钟 167 MHz；掩码 0xFAAD。 基线 jkvt50：校验 0x865A，电压 3.0 V，偏移 0xE512，电流 159 mA，超时 359 ms。 样例 jkvt50：校验 0x865A、样本 56 份、重试 7 轮、功率 792 mW。 提醒 jkvt50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具横向对比」记录不符以官方最新页面为准。 核对 jkvt50：记录 D19-new-006 的主题为「工具横向对比」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+口径 jkvt50：超时 107 ms，电压 3.4 V，温度 25 °C，重试 1 轮，频率 21 kHz。跟踪 jkvt50：步长 31 B；总线 GPIO；接口 ADC；偏移 0x9FA9；时钟 167 MHz；掩码 0xFAAD。基线 jkvt50：校验 0x865A，电压 3.0 V，偏移 0xE512，电流 159 mA，超时 359 ms。样例 jkvt50：校验 0x865A、样本 56 份、重试 7 轮、功率 792 mW。提醒 jkvt50：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「工具横向对比」记录不符以官方最新页面为准。核对 jkvt50：记录 D19-new-006 的主题为「工具横向对比」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SWE-bench 基准：[https://www.swebench.com/](https://www.swebench.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - HumanEval 仓库：[https://github.com/openai/human-eval](https://github.com/openai/human-eval)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：覆盖率评测](./r06-005-coverage-eval.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：评测回归门禁](./r06-007-regression-gate.md)

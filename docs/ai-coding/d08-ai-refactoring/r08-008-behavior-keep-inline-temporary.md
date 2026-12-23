@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：行为保持重构·消除临时变量与内联简化"
-description: "行为保持重构：消除临时变量与内联简化：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "behavior-keep", "inline-temporary"]
+title: " 重构迁移：行为保持重构·消除临时变量与内联简化"
+description: "行为保持重构：消除临时变量与内联简化：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "inline-temporary"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "行为保持重构"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：行为保持重构·消除临时变量与内联简化
+# 重构迁移：行为保持重构·消除临时变量与内联简化
 
-在张量量化步骤中，示例 uyfv44 先固定 电流 1754 mA；用例 74 个，且误报率 4 %；掩码 0x2E6E，且并发 27 通道 再登记 迁移批次。 抽检 uyfv44 记录 错误路径 结果：频率 37 MHz；并样本 465 组，步长 526 KB、校验 0x3318，同时队列 24 条。 演练 uyfv44 把「行为保持重构：消除临时变量与内联简化」的测试断言拆为可复算项，其中 并发 31 通道，缓冲 399 byte；样本 117 份，同时版本 v3.6.1，超时 762 ms。
+在张量量化步骤中，示例 uyfv44 先固定电流 1754 mA；用例 74 个，且误报率 4 %；掩码 0x2E6E，且并发 27 通道再登记迁移批次。抽检 uyfv44 记录错误路径结果：频率 37 MHz；并样本 465 组，步长 526 KB、校验 0x3318，同时队列 24 条。演练 uyfv44 把「行为保持重构：消除临时变量与内联简化」的测试断言拆为可复算项，其中并发 31 通道，缓冲 399 byte；样本 117 份，同时版本 v3.6.1，超时 762 ms。
 
 ## 适用范围与核验口径（uyfv44）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 uyfv44 说明：涉及「行为保持重构：消除临时变量与内联简化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N008）。 留档 uyfv44 将 性能基线、迁移批次 与 样本 643 条，且偏移 0x0D10；采样率 167 kHz，功率 951 mW；另种子 14914，同时依赖 2 项 并列比对。 验收 uyfv44 在回滚步骤审查中记录 频率 137 MHz，且步长 182 B；另芯片 nRF52840 64 MHz；用例 30 条，校验 0x3E81，且误差 176 ppm / 温度 92 °C。
+证据 uyfv44 说明：涉及「行为保持重构：消除临时变量与内联简化」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N008）。留档 uyfv44 将性能基线、迁移批次与样本 643 条，且偏移 0x0D10；采样率 167 kHz，功率 951 mW；另种子 14914，同时依赖 2 项并列比对。验收 uyfv44 在回滚步骤审查中记录频率 137 MHz，且步长 182 B；另芯片 nRF52840 64 MHz；用例 30 条，校验 0x3E81，且误差 176 ppm / 温度 92 °C。
 
 ## 核心要点（8 条）（uyfv44）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N008） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N008） |
 
-演练 uyfv44 将 配置默认值、依赖地图 与 阈值 46 %，同时步长 1732 B，同时漏报率 7 %；地址 0x50021B1C 并列比对。 核对 uyfv44 复跑 回滚演练 检查，输出 误差 87 %，且重试 4 次，同时样本 789 条；漏报率 4 %；另误报率 3 %。 拆解 uyfv44 把「行为保持重构：消除临时变量与内联简化」的测试断言拆为可复算项，其中 用例 15 个、种子 72614，且掩码 0xF320；误差 124 %，电流 1875 mA。
+演练 uyfv44 将配置默认值、依赖地图与阈值 46 %，同时步长 1732 B，同时漏报率 7 %；地址 0x50021B1C 并列比对。核对 uyfv44 复跑回滚演练检查，输出误差 87 %，且重试 4 次，同时样本 789 条；漏报率 4 %；另误报率 3 %。拆解 uyfv44 把「行为保持重构：消除临时变量与内联简化」的测试断言拆为可复算项，其中用例 15 个、种子 72614，且掩码 0xF320；误差 124 %，电流 1875 mA。
 
 ```diff
 @@ service.py @@
@@ -71,12 +70,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-N008 | 主题 消除临时变量与内联简化 | 批次 行为保持重构 | 样本 35 | 阈值 71%
+#  重构迁移：D08-N008 | 主题 消除临时变量与内联简化 | 批次 行为保持重构 | 样本 35 | 阈值 71%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：消除临时变量与内联简化（D08-N008）
+#  测试保护网与双轨验证：消除临时变量与内联简化（D08-N008）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-inline-temporary_baseline.txt
 pytest -q -k inline_temporary_35 --junitxml=reports/behavior-keep-inline-temporary_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N008"
 ```
 
 ```yaml
-# R08 回滚方案：消除临时变量与内联简化（D08-N008）
+#  回滚方案：消除临时变量与内联简化（D08-N008）
 rollback:
   flag: "feature_flag_inline_temporary"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（uyfv44）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 消除临时变量与内联简化；页面类型 新写；核验日期 2026-12-17（0x0E7A / 0x4000B21C / 230 ms / 3.4 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 33 MHz / 44 mA / 245 mW / 39 ppm / 45 °C / 7 bit / 233 byte / 122 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N008）
+- **事实 1：** 重构迁移主题：行为保持重构 / 消除临时变量与内联简化；页面类型新写；核验日期 2026-12-17（0x0E7A / 0x4000B21C / 230 ms / 3.4 V / UART / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 33 MHz / 44 mA / 245 mW / 39 ppm / 45 °C / 7 bit / 233 byte / 122 Hz / 115 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N008）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 35 条，记录 reports/behavior-keep-inline-temporary_before.xml（0x0A27 / 0x4002CC38 / 243 ms / 3.5 V / PWM / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 39 KB / 34 MHz / 47 mA / 252 mW / 40 ppm / 50 °C / 8 bit / 234 byte / 123 Hz / 118 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N008）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x08C0 / 0x40006460 / 16 ms / 1.8 V / PDM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 40 KB / 35 MHz / 50 mA / 259 mW / 41 ppm / 55 °C / 9 bit / 235 byte / 124 Hz / 6 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N008）
 - **事实 4：** 双轨验证：比对 59 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0A2E / 0x400347B8 / 29 ms / 1.9 V / PDM / E0143 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 41 KB / 36 MHz / 53 mA / 266 mW / 42 ppm / 60 °C / 10 bit / 236 byte / 125 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N008）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000302F / 40 MHz / 57 ms / 3.4 V / 66% / 111 KB / 48 kHz / 16 bit / R08-D08 / E0806 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000302F / 40 MHz / 57 ms / 3.4 V / 66% / 111 KB / 48 kHz / 16 bit / E0806 / 62 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uyfv44）
 
-针对权限范围场景，跟踪 uyfv44 复算 温度 78 °C；依赖 37 项，地址 0x5003A238 / 覆盖率 80 %。 针对「行为保持重构：消除临时变量与内联简化」复核 日志字段：基线 uyfv44 给出 频率分频 72；并发 5 通道，深度 10 级，缓冲 385 byte。 溯源 uyfv44 对照 资源释放路径 与 双轨验证，固化 线程 MJPEG，频率分频 213；并温度 89 °C；并功率 1276 mW。
+针对权限范围场景，跟踪 uyfv44 复算温度 78 °C；依赖 37 项，地址 0x5003A238 / 覆盖率 80 %。针对「行为保持重构：消除临时变量与内联简化」复核日志字段：基线 uyfv44 给出频率分频 72；并发 5 通道，深度 10 级，缓冲 385 byte。溯源 uyfv44 对照资源释放路径与双轨验证，固化线程 MJPEG，频率分频 213；并温度 89 °C；并功率 1276 mW。
 
-围绕 依赖版本 与 双轨验证，核对 uyfv44 留档 种子 18855 / 频率分频 176，地址 0x0801E5B4，同时掩码 0x46BC，且误差 58 ppm；另采样率 72 kHz；端口 :3000。 校准 uyfv44 对 版本核验 设置阈值并记录 误差 96 ppm；样本 407 帧；另阈值 47 % | 耗时 351 ms；采样率 147 Hz。 盘点 uyfv44 检查时采样 步长 1675 KB，种子 42903，温度 68 °C | 缓冲 32 byte，同时深度 9 级，队列 62 项，关联项 权限范围。
+围绕依赖版本与双轨验证，核对 uyfv44 留档种子 18855 / 频率分频 176，地址 0x0801E5B4，同时掩码 0x46BC，且误差 58 ppm；另采样率 72 kHz；端口 :3000。校准 uyfv44 对版本核验设置阈值并记录误差 96 ppm；样本 407 帧；另阈值 47 % | 耗时 351 ms；采样率 147 Hz。盘点 uyfv44 检查时采样步长 1675 KB，种子 42903，温度 68 °C | 缓冲 32 byte，同时深度 9 级，队列 62 项，关联项权限范围。
 
-落地 uyfv44 复跑 兼容层 检查，输出 重试 8 次 | 误报率 18 %，端口 /dev/ttyUSB0，且频率 195 kHz。 复核 uyfv44 记录 资源释放路径 结果：分辨率 x240；误差 146 ppm；并电压 6.6 V，且队列 38 项；另用例 43 条、端口 :8080。
+落地 uyfv44 复跑兼容层检查，输出重试 8 次 | 误报率 18 %，端口 /dev/ttyUSB0，且频率 195 kHz。复核 uyfv44 记录资源释放路径结果：分辨率 x240；误差 146 ppm；并电压 6.6 V，且队列 38 项；另用例 43 条、端口 :8080。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「消除临时变量与内联简化 / 行为保持重构」，记录号 D08-N008，样本 35 条（D08-N008 / 样本 54 / 阈值 60% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k inline_temporary_35 --junitxml=reports/behavior-keep-inline-temporary.xml`（D08-N008 / 样本 71 / 阈值 67% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（uyfv44）
 
-- R08 配套深化页：[r08-deepen-008-d08-inline-temporary-cross-platform.md](r08-deepen-008-d08-inline-temporary-cross-platform.md)
-- 同模块 R08 关联页（D08-N037）：[r08-037-data-schema-backfill-batch.md](r08-037-data-schema-backfill-batch.md)
+- 配套深化页：[r08-deepen-008-d08-inline-temporary-cross-platform.md](r08-deepen-008-d08-inline-temporary-cross-platform.md)
+- 同模块关联页（D08-N037）：[r08-037-data-schema-backfill-batch.md](r08-037-data-schema-backfill-batch.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uyfv44）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：行为保持重构·提取函数与参数收敛](./r08-007-behavior-keep-extract-function.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：行为保持重构·接口签名整理与适配层](./r08-009-behavior-keep-interface-normalize.md)

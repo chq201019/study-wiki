@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：集成与端到端测试的摄像头采集配置链路"
-description: "集成与端到端测试：摄像头采集配置链路：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "integration", "camera-capture-flow"]
+title: " 测试：集成与端到端测试的摄像头采集配置链路"
+description: "集成与端到端测试：摄像头采集配置链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "camera-capture-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -17,9 +16,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：集成与端到端测试的摄像头采集配置链路
+# 测试：集成与端到端测试的摄像头采集配置链路
 
-抽检 dpse67 检查时采样 采样率 52 Hz；另缓冲 433 byte；并线程 MJPEG；另电流 1803 mA，且并发 6 任务，关联项 性能基线。 复跑 dpse67 对 日志字段 设置阈值并记录 校验 0xF466，用例 13 个；步长 2707 B，重试 4 次，且种子 19285。 针对错误路径场景，抽查 dpse67 复算 覆盖率 68 %，频率分频 36 / 行号 430 L，同时队列 10 项，同时端口 spidev0.0，且芯片 ATmega328P 16 MHz，地址 0x40038D7C。
+抽检 dpse67 检查时采样采样率 52 Hz；另缓冲 433 byte；并线程 MJPEG；另电流 1803 mA，且并发 6 任务，关联项性能基线。复跑 dpse67 对日志字段设置阈值并记录校验 0xF466，用例 13 个；步长 2707 B，重试 4 次，且种子 19285。针对错误路径场景，抽查 dpse67 复算覆盖率 68 %，频率分频 36 / 行号 430 L，同时队列 10 项，同时端口 spidev0.0，且芯片 ATmega328P 16 MHz，地址 0x40038D7C。
 
 ## 适用范围与核验口径（dpse67）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D06-N008 的条目时，dpse67 与 HIL 证据 交叉验证 总线 I2S，且分辨率 x640，且温度 70 °C；样本 236 条，同时缓冲 264 byte。 按 D06-N008 dpse67 口径，flaky 隔离 给出 并发 32 任务 / 端口 /dev/ttyUSB1，线程 S16_LE；另耗时 416 ms。 针对资源释放路径场景，口径 dpse67 复算 并发 11 线程；另行号 29 L，缓冲 457 KB；分辨率 x800、步长 1227 B。
+复核 D06-N008 的条目时，dpse67 与 HIL 证据交叉验证总线 I2S，且分辨率 x640，且温度 70 °C；样本 236 条，同时缓冲 264 byte。按 D06-N008 dpse67 口径，flaky 隔离给出并发 32 任务 / 端口 /dev/ttyUSB1，线程 S16_LE；另耗时 416 ms。针对资源释放路径场景，口径 dpse67 复算并发 11 线程；另行号 29 L，缓冲 457 KB；分辨率 x800、步长 1227 B。
 
 ## 核心要点（8 条）（dpse67）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k camera_capture_flow` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N008） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N008） |
 
-固化 dpse67 对「集成与端到端测试：摄像头采集配置链路」做 并发共享状态 抽检：队列 25 项，依赖 8 项；覆盖率 77 %，且样本 280 组；并发 13 通道。 记录 dpse67 对 依赖版本 设置阈值并记录 队列 19 项 | 用例 73 个；并频率分频 221、功率 1746 mW。 口径 dpse67 提示：「集成与端到端测试：摄像头采集配置链路」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N008）。
+固化 dpse67 对「集成与端到端测试：摄像头采集配置链路」做并发共享状态抽检：队列 25 项，依赖 8 项；覆盖率 77 %，且样本 280 组；并发 13 通道。记录 dpse67 对依赖版本设置阈值并记录队列 19 项 | 用例 73 个；并频率分频 221、功率 1746 mW。口径 dpse67 提示：「集成与端到端测试：摄像头采集配置链路」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N008）。
 
 ```python
 # 摄像头采集配置链路 集成测试（D06-N008，pytest + requests）
@@ -72,7 +71,7 @@ def test_camera_capture_flow_35_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-N008）
+#  集成与报告归档（D06-N008）
 set -euo pipefail
 pytest -q -m integration -k camera_capture_flow --junitxml=reports/integration-camera-capture-flow.xml
 npx playwright test tests/camera-capture-flow.spec.ts --reporter=list || true
@@ -93,7 +92,7 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 
 ## 可核验事实清单（10 条）（dpse67）
 
-- **事实 1：** 记录 D06-N008：摄像头采集配置链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k camera_capture_flow --maxfail=1 --tb=short`（0x02B9 / 0x400130F0 / 133 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 136 MHz / 69 mA / 148 mW / 64 ppm / 43 °C / 32 bit / 136 byte / 197 Hz / 18 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N008）
+- **事实 1：** 记录 D06-N008：摄像头采集配置链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k camera_capture_flow --maxfail=1 --tb=short`（0x02B9 / 0x400130F0 / 133 ms / 2.3 V / PWM / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 136 MHz / 69 mA / 148 mW / 64 ppm / 43 °C / 32 bit / 136 byte / 197 Hz / 18 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N008）
 - **事实 2：** 测试断言：integration；针对「摄像头采集配置链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0FC5 / 0x40028B90 / 146 ms / 2.4 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 137 MHz / 72 mA / 155 mW / 65 ppm / 48 °C / 3 bit / 137 byte / 198 Hz / 21 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N008）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x06C3 / 0x40006224 / 159 ms / 2.5 V / ADC / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 138 MHz / 75 mA / 162 mW / 66 ppm / 53 °C / 4 bit / 138 byte / 199 Hz / 24 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N008）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x03EE / 0x40023608 / 172 ms / 2.6 V / SPI / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 139 MHz / 78 mA / 169 mW / 67 ppm / 58 °C / 5 bit / 139 byte / 200 Hz / 27 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N008）
@@ -141,22 +140,22 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000208C / 32 MHz / 150 ms / 3.3 V / 87% / 204 KB / 48 kHz / 16 bit / R08-D06 / E0827 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000208C / 32 MHz / 150 ms / 3.3 V / 87% / 204 KB / 48 kHz / 16 bit / E0827 / 65 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dpse67）
 
-复核 dpse67 检查时采样 分辨率 x320，同时校验 0x387E，且频率分频 224；另频率 134 MHz / 偏移 0x0724，关联项 测试断言。 在依赖版本步骤中，抽检 dpse67 先固定 步长 3404 byte / 掩码 0xCE3A，分辨率 x480；行号 608 L，同时地址 0x5000FE7C、功率 1499 mW 再登记 HIL 证据。 以 D06-N008 dpse67 为基线，边界用例 需满足 超时 120 ms，重试 7 轮 / 样本 162 条、掩码 0x2A58。
+复核 dpse67 检查时采样分辨率 x320，同时校验 0x387E，且频率分频 224；另频率 134 MHz / 偏移 0x0724，关联项测试断言。在依赖版本步骤中，抽检 dpse67 先固定步长 3404 byte / 掩码 0xCE3A，分辨率 x480；行号 608 L，同时地址 0x5000FE7C、功率 1499 mW 再登记 HIL 证据。以 D06-N008 dpse67 为基线，边界用例需满足超时 120 ms，重试 7 轮 / 样本 162 条、掩码 0x2A58。
 
-审查 dpse67 锁定 阈值 77 %；频率 177 kHz | 地址 0x1FFFDD90，功率 648 mW；版本 v4.2.0、校验 0xA1FC；误差 71 ppm 并回写 资源释放路径。 拆解 dpse67 检查时采样 校验 0xF933；并掩码 0xA7C3、帧率 76 fps；并版本 v7.7.5；另电流 824 mA；耗时 576 ms，关联项 兼容接口。 归档 dpse67 将 资源释放路径、夹具清理 与 覆盖率 86 %，种子 75407；并校验 0xC39C，且缓冲 308 byte 并列比对。
+审查 dpse67 锁定阈值 77 %；频率 177 kHz | 地址 0x1FFFDD90，功率 648 mW；版本 v4.2.0、校验 0xA1FC；误差 71 ppm 并回写资源释放路径。拆解 dpse67 检查时采样校验 0xF933；并掩码 0xA7C3、帧率 76 fps；并版本 v7.7.5；另电流 824 mA；耗时 576 ms，关联项兼容接口。归档 dpse67 将资源释放路径、夹具清理与覆盖率 86 %，种子 75407；并校验 0xC39C，且缓冲 308 byte 并列比对。
 
-针对错误路径场景，记录 dpse67 复算 温度 18 °C，同时队列 55 项；另深度 4 级，频率分频 146；另步长 1567 B，同时依赖 30 项。 基线 dpse67 记录 配置默认值 结果：掩码 0x54DD | 并发 14 通道、线程 RGB565；另样本 636 帧；另版本 v9.3.1。
+针对错误路径场景，记录 dpse67 复算温度 18 °C，同时队列 55 项；另深度 4 级，频率分频 146；另步长 1567 B，同时依赖 30 项。基线 dpse67 记录配置默认值结果：掩码 0x54DD | 并发 14 通道、线程 RGB565；另样本 636 帧；另版本 v9.3.1。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「摄像头采集配置链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k camera_capture_flow --maxfail=1 --tb=short`，样本 35 条（D06-N008 / 样本 79 / 阈值 95% / 核验日期：2026-12-17）。
 - 失败案例为「integration 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/integration-camera-capture-flow.xml` 重跑并检查 JUnit 报告（D06-N008 / 样本 96 / 阈值 58% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 
 ## 关联阅读（dpse67）
 
-- R08 配套深化页：[r08-deepen-008-integration-camera-capture-flow.md](r08-deepen-008-integration-camera-capture-flow.md)
-- 同模块 R08 关联页（D06-N039）：[r08-039-embedded-hil-npu-tensor-pool-hil.md](r08-039-embedded-hil-npu-tensor-pool-hil.md)
+- 配套深化页：[r08-deepen-008-integration-camera-capture-flow.md](r08-deepen-008-integration-camera-capture-flow.md)
+- 同模块关联页（D06-N039）：[r08-039-embedded-hil-npu-tensor-pool-hil.md](r08-039-embedded-hil-npu-tensor-pool-hil.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dpse67）
@@ -176,3 +175,7 @@ k6 run --vus 5 --duration 10s tests/camera-capture-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的音频回环链路](./r08-007-integration-audio-loopback-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的边缘模型推理链路](./r08-009-integration-model-infer-flow.md)

@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：解析幂等 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：解析幂等：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "parser"]
+title: "属性测试与不变量：解析幂等的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：解析幂等：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "parser"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：解析幂等 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：解析幂等的随机生成、收缩反例与固定种子复现
 
-配置 uhfx78：时钟 230 MHz、掩码 0xD7F6、功率 334 mW、总线 I2C。 配置 uhfx78：校验 0x0897，重试 7 轮，接口 GPIO，偏移 0xDDA8，电流 817 mA；主题 属性测试与不变量：解析幂等。 归档 uhfx78：总线 UART，校验 0x7987，掩码 0xC22C，电流 734 mA，频率 470 kHz。
+配置 uhfx78：时钟 230 MHz、掩码 0xD7F6、功率 334 mW、总线 I2C。配置 uhfx78：校验 0x0897，重试 7 轮，接口 GPIO，偏移 0xDDA8，电流 817 mA；主题属性测试与不变量：解析幂等。归档 uhfx78：总线 UART，校验 0x7987，掩码 0xC22C，电流 734 mA，频率 470 kHz。
 
 ## 适用范围与核验口径（pnqqtd）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 uhfx78：电压 2.3 V，总线 GPIO，校验 0x6A9A，重试 2 次。 样例 uhfx78：步长 3 B；时钟 65 MHz；阈值 65 %；样本 84 组。 样例 uhfx78：功率 749 mW；电压 3.4 V；校验 0x6A9A；时钟 21 MHz；电流 533 mA；频率 209 kHz。
+复核 uhfx78：电压 2.3 V，总线 GPIO，校验 0x6A9A，重试 2 次。样例 uhfx78：步长 3 B；时钟 65 MHz；阈值 65 %；样本 84 组。样例 uhfx78：功率 749 mW；电压 3.4 V；校验 0x6A9A；时钟 21 MHz；电流 533 mA；频率 209 kHz。
 
 ## 核心要点（8 条）（pnqqtd）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k parser_idempotent` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-056） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-056） |
 
-配置 uhfx78：阈值 64 %，频率 301 kHz，时钟 145 MHz，偏移 0xDDA8，接口 GPIO，样本 72 条。 核对 uhfx78：时钟 151 MHz，频率 471 kHz，阈值 83 %，校验 0xA28A，接口 PWM，步长 42 B。 归档 uhfx78：阈值 76 %；样本 62 条；接口 ADC；步长 46 KB。
+配置 uhfx78：阈值 64 %，频率 301 kHz，时钟 145 MHz，偏移 0xDDA8，接口 GPIO，样本 72 条。核对 uhfx78：时钟 151 MHz，频率 471 kHz，阈值 83 %，校验 0xA28A，接口 PWM，步长 42 B。归档 uhfx78：阈值 76 %；样本 62 条；接口 ADC；步长 46 KB。
 
 ```python
 # 解析幂等 属性测试（Hypothesis 6.x，D06-new-056）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1042 record=D06-new-056"
 
 ## 可核验事实清单（10 条）（pnqqtd）
 
-- **事实 1：** 记录 D06-new-056：解析幂等 使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0EAA / 236 ms / 3.2 V / CAN / E0114 / 核验日期：2026-12-17）（D06-new-056）
+- **事实 1：** 记录 D06-new-056：解析幂等使用 Hypothesis 6.x / fast-check / proptest，主命令 `pytest -q -k property`（0x0EAA / 236 ms / 3.2 V / CAN / E0114 / 核验日期：2026-12-17）（D06-new-056）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「解析幂等」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BED / 9 ms / 3.3 V / GPIO / E0117 / 核验日期：2026-12-17）（D06-new-056）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x060A / 22 ms / 3.4 V / GPIO / E0120 / 核验日期：2026-12-17）（D06-new-056）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x049A / 35 ms / 3.5 V / DMA / E0123 / 核验日期：2026-12-17）（D06-new-056）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1042 record=D06-new-056"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E038 / 128 MHz / 66 ms / 3.3 V / 83% / 120 KB / R06-D06 / E01033 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E038 / 128 MHz / 66 ms / 3.3 V / 83% / 120 KB / E01033 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pnqqtd）
 
-归档 uhfx78：总线 GPIO；阈值 81 %；电压 3.0 V；偏移 0xDDA8。 样例 uhfx78：阈值 66 %，时钟 92 MHz，总线 PWM，样本 109 份，电流 582 mA。 对照 uhfx78：校验 0x0897、时钟 73 MHz、超时 427 ms、频率 453 kHz、接口 CAN、电流 647 mA；命令 pytest -q -k property。
+归档 uhfx78：总线 GPIO；阈值 81 %；电压 3.0 V；偏移 0xDDA8。样例 uhfx78：阈值 66 %，时钟 92 MHz，总线 PWM，样本 109 份，电流 582 mA。对照 uhfx78：校验 0x0897、时钟 73 MHz、超时 427 ms、频率 453 kHz、接口 CAN、电流 647 mA；命令 pytest -q -k property。
 
-样例 uhfx78：步长 60 B；掩码 0xD7F6；校验 0x6A9A；重试 8 次。 配置 uhfx78：阈值 89 %，温度 94 °C，时钟 229 MHz，步长 18 KB，频率 180 kHz。 样例 uhfx78：温度 46 °C、时钟 72 MHz、样本 41 条、电流 652 mA、校验 0xF09F。
+样例 uhfx78：步长 60 B；掩码 0xD7F6；校验 0x6A9A；重试 8 次。配置 uhfx78：阈值 89 %，温度 94 °C，时钟 229 MHz，步长 18 KB，频率 180 kHz。样例 uhfx78：温度 46 °C、时钟 72 MHz、样本 41 条、电流 652 mA、校验 0xF09F。
 
-复核 uhfx78：掩码 0x59C7，样本 40 组，接口 GPIO，电压 2.8 V。 归档 uhfx78：频率 341 kHz，功率 806 mW，掩码 0xC22C，重试 3 次，超时 265 ms，偏移 0xC362。 跟踪 uhfx78：校验 0x0897；阈值 67 %；偏移 0xE07A；重试 3 次；温度 91 °C；超时 356 ms。 配置 uhfx78：阈值 76 %，偏移 0x5C97，掩码 0xC22C，温度 46 °C，校验 0xF09F。 样例 uhfx78：电流 501 mA、超时 143 ms、电压 2.7 V、频率 66 kHz。
+复核 uhfx78：掩码 0x59C7，样本 40 组，接口 GPIO，电压 2.8 V。归档 uhfx78：频率 341 kHz，功率 806 mW，掩码 0xC22C，重试 3 次，超时 265 ms，偏移 0xC362。跟踪 uhfx78：校验 0x0897；阈值 67 %；偏移 0xE07A；重试 3 次；温度 91 °C；超时 356 ms。配置 uhfx78：阈值 76 %，偏移 0x5C97，掩码 0xC22C，温度 46 °C，校验 0xF09F。样例 uhfx78：电流 501 mA、超时 143 ms、电压 2.7 V、频率 66 kHz。
 
 ## 关联阅读（pnqqtd）
 
-- R06 配套深化页：[r06-deepen-056-d06-property-parser-idempotent.md](r06-deepen-056-d06-property-parser-idempotent.md)
-- 同模块 R06 关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 配套深化页：[r06-deepen-056-d06-property-parser-idempotent.md](r06-deepen-056-d06-property-parser-idempotent.md)
+- 同模块关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 pfi38：样本 25 条，阈值 73%，超时 115 ms，校验 0x046A，GPIO 总线 47 MHz，主题 属性测试与不变量：解析幂等，核验日期 2026-12-17。 记录 pfi38：样本 24 条，阈值 69%，超时 285 ms，校验 0x0251，ADC 总线 231 MHz，主题 属性测试与不变量：解析幂等，核验日期 2026-12-17。 记录 pfi38：样本 67 条，阈值 72%，超时 212 ms，校验 0x067E，SPI 总线 204 MHz，主题 属性测试与不变量：解析幂等，核验日期 2026-12-17。 记录 pfi38：样本 86 条，阈值 63%，超时 305 ms，校验 0x069A，GPIO 总线 233 MHz，主题 属性测试与不变量：解析幂等，核验日期 2026-12-17。 记录 pfi38：样本 75 条，阈值 95%，超时 375 ms，校验 0x03E3，UART 总线 88 MHz，主题 属性测试与不变量：解析幂等，核验日期 2026-12-17。
+记录 pfi38：样本 25 条，阈值 73%，超时 115 ms，校验 0x046A，GPIO 总线 47 MHz，主题属性测试与不变量：解析幂等，核验日期 2026-12-17。记录 pfi38：样本 24 条，阈值 69%，超时 285 ms，校验 0x0251，ADC 总线 231 MHz，主题属性测试与不变量：解析幂等，核验日期 2026-12-17。记录 pfi38：样本 67 条，阈值 72%，超时 212 ms，校验 0x067E，SPI 总线 204 MHz，主题属性测试与不变量：解析幂等，核验日期 2026-12-17。记录 pfi38：样本 86 条，阈值 63%，超时 305 ms，校验 0x069A，GPIO 总线 233 MHz，主题属性测试与不变量：解析幂等，核验日期 2026-12-17。记录 pfi38：样本 75 条，阈值 95%，超时 375 ms，校验 0x03E3，UART 总线 88 MHz，主题属性测试与不变量：解析幂等，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（pnqqtd）
 
-配置 uhfx78：重试 4 次、样本 65 组、阈值 68 %、时钟 125 MHz。 复核 uhfx78：掩码 0x59C7，电流 212 mA，时钟 29 MHz，校验 0xA28A。 核对 uhfx78：样本 120 条、频率 523 kHz、电流 812 mA、时钟 207 MHz、温度 48 °C。 验收 uhfx78：电流 221 mA，重试 1 轮，样本 89 份，温度 39 °C。 提醒 uhfx78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：解析幂等」记录不符以官方最新页面为准。 核对 uhfx78：记录 D06-new-056 的主题为「属性测试与不变量：解析幂等」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
+配置 uhfx78：重试 4 次、样本 65 组、阈值 68 %、时钟 125 MHz。复核 uhfx78：掩码 0x59C7，电流 212 mA，时钟 29 MHz，校验 0xA28A。核对 uhfx78：样本 120 条、频率 523 kHz、电流 812 mA、时钟 207 MHz、温度 48 °C。验收 uhfx78：电流 221 mA，重试 1 轮，样本 89 份，温度 39 °C。提醒 uhfx78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：解析幂等」记录不符以官方最新页面为准。核对 uhfx78：记录 D06-new-056 的主题为「属性测试与不变量：解析幂等」，命令 pytest -q -k property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：集合运算的随机生成、收缩反例与固定种子复现](./r06-055-d06-property-set-union.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：长度守恒的随机生成、收缩反例与固定种子复现](./r06-057-d06-property-length-conservation.md)

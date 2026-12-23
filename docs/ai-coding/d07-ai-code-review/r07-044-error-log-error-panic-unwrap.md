@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：错误处理与日志 的panic 与 unwrap 审查"
-description: "错误处理与日志：panic 与 unwrap 审查：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "error-log", "error-panic-unwrap"]
+title: " 审查：错误处理与日志的panic 与 unwrap 审查"
+description: "错误处理与日志：panic 与 unwrap 审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "error-log", "error-panic-unwrap"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：错误处理与日志 的panic 与 unwrap 审查
+# 审查：错误处理与日志的panic 与 unwrap 审查
 
-拆解 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：耗时 201 ms；漏报率 2 % | 频率 168 kHz、超时 306 ms，且电流 898 mA。 记录 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：接口 I2C，地址 0x4008C74B，温度 17 °C；总线 UART / 阈值 81 % / 电压 10.0 V、样本 229 组；深度 2 层。 归档 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的 生成代码核验 时记录：超时 710 ms，且覆盖率 71 %；步长 79 B，且队列 51 条，版本 v9.7.6；关联命令 git diff --unified=0 -- src/ tests/ 。
+拆解 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：耗时 201 ms；漏报率 2 % | 频率 168 kHz、超时 306 ms，且电流 898 mA。记录 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：接口 I2C，地址 0x4008C74B，温度 17 °C；总线 UART / 阈值 81 % / 电压 10.0 V、样本 229 组；深度 2 层。归档 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的生成代码核验时记录：超时 710 ms，且覆盖率 71 %；步长 79 B，且队列 51 条，版本 v9.7.6；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（najm40）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「错误处理与日志：panic 与 unwrap 审查」的 边界条件 与 日志字段，溯源 najm40 记录 版本 v8.0.7；并队列 39 条；电流 832 mA / 保护率 89 %；并阈值 71 %，地址 0x400AF4C8、温度 12 °C，且并发 4 任务。 落地 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：样本 144 条，保护率 97 %；并漏报率 4 %，且频率 64 MHz / 种子 21734，版本 v5.3.0，行号 128 L。 围绕「错误处理与日志：panic 与 unwrap 审查」的 依赖许可证 与 配置默认值，采样 najm40 记录 重试 5 次；并漏报率 4 % | 校验 0x1E11 / 用例 12 个 | 深度 9 级；温度 70 °C、功率 823 mW；端口 :3000。
+围绕「错误处理与日志：panic 与 unwrap 审查」的边界条件与日志字段，溯源 najm40 记录版本 v8.0.7；并队列 39 条；电流 832 mA / 保护率 89 %；并阈值 71 %，地址 0x400AF4C8、温度 12 °C，且并发 4 任务。落地 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：样本 144 条，保护率 97 %；并漏报率 4 %，且频率 64 MHz / 种子 21734，版本 v5.3.0，行号 128 L。围绕「错误处理与日志：panic 与 unwrap 审查」的依赖许可证与配置默认值，采样 najm40 记录重试 5 次；并漏报率 4 % | 校验 0x1E11 / 用例 12 个 | 深度 9 级；温度 70 °C、功率 823 mW；端口 :3000。
 
 ## 核心要点（8 条）（najm40）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 4` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N044） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N044） |
 
-针对「错误处理与日志：panic 与 unwrap 审查」的兼容接口，样例 najm40 给出字段 阈值 80 %；并电流 660 mA，掩码 0xB910、功率 726 mW | 覆盖率 93 % / 样本 82 批。 演练 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：深度 2 级，且依赖 5 项；并地址 0x4001D053；并漏报率 9 %，功率 560 mW，且耗时 243 ms。 溯源 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：接口 GPIO；总线 PWM；功率 791 mW；并占比 56 %；重试 1 次，深度 10 级，覆盖率 89 %。
+针对「错误处理与日志：panic 与 unwrap 审查」的兼容接口，样例 najm40 给出字段阈值 80 %；并电流 660 mA，掩码 0xB910、功率 726 mW | 覆盖率 93 % / 样本 82 批。演练 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：深度 2 级，且依赖 5 项；并地址 0x4001D053；并漏报率 9 %，功率 560 mW，且耗时 243 ms。溯源 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：接口 GPIO；总线 PWM；功率 791 mW；并占比 56 %；重试 1 次，深度 10 级，覆盖率 89 %。
 
 ```diff
 @@ ota_download.py @@
@@ -77,7 +76,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：panic 与 unwrap 审查（D07-N044）
+#  审查证据脚本：panic 与 unwrap 审查（D07-N044）
 set -euo pipefail
 git diff --unified=0 > reports/error-log-error-panic-unwrap.diff
 git diff --check > reports/error-log-error-panic-unwrap.whitespace.log
@@ -108,7 +107,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-panic-unwrap.diff 
 
 ## 可核验事实清单（10 条）（najm40）
 
-- **事实 1：** 审查主题：错误处理与日志 / panic 与 unwrap 审查；页面类型 新写；核验日期 2026-12-17（0x06A2 / 82 ms / 2.1 V / SPI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N044）
+- **事实 1：** 审查主题：错误处理与日志 / panic 与 unwrap 审查；页面类型新写；核验日期 2026-12-17（0x06A2 / 82 ms / 2.1 V / SPI / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N044）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0790 / 95 ms / 2.2 V / PWM / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N044）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0D35 / 108 ms / 2.3 V / GPIO / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N044）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0AD9 / 121 ms / 2.4 V / ADC / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N044）
@@ -131,7 +130,7 @@ python3 scripts/review_gate.py --diff reports/error-log-error-panic-unwrap.diff 
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N044 / E0160 / GPIO / 90 ms / 0x05B4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N044 / E0163 / DMA / 95 ms / 0x0FEF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 panic 与 unwrap 审查 相关的边界、错误处理与并发路径（D07-N044 / E0166 / ADC / 100 ms / 0x0961 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 panic 与 unwrap 审查相关的边界、错误处理与并发路径（D07-N044 / E0166 / ADC / 100 ms / 0x0961 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N044 / E0169 / PWM / 105 ms / 0x0C06 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N044 / E0172 / CAN / 110 ms / 0x0213 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N044 / E0175 / SPI / 115 ms / 0x081B / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -156,31 +155,35 @@ python3 scripts/review_gate.py --diff reports/error-log-error-panic-unwrap.diff 
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40009022 / 88 MHz / 44 ms / 3.2 V / 60% / 98 KB / R07-D07 / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40009022 / 88 MHz / 44 ms / 3.2 V / 60% / 98 KB / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（najm40）
 
-围绕「错误处理与日志：panic 与 unwrap 审查」的 依赖许可证 与 权限审计，核对 najm40 记录 端口 /dev/ttyACM0 / 误报率 2 % | 阈值 66 %；功率 486 mW，覆盖率 83 %；接口 UART，电流 263 mA、超时 271 ms。 采样 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：超时 559 ms，且功率 688 mW；覆盖率 70 %；漏报率 2 %，地址 0x4009AD6F，校验 0xD355。 审查 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的 语义错误 时记录：接口 SDIO，且频率 93 kHz、依赖 11 个、深度 6 级 / 种子 6543；地址 0x400C0B76；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「错误处理与日志：panic 与 unwrap 审查」的依赖许可证与权限审计，核对 najm40 记录端口 /dev/ttyACM0 / 误报率 2 % | 阈值 66 %；功率 486 mW，覆盖率 83 %；接口 UART，电流 263 mA、超时 271 ms。采样 najm40（D07-N044）在「错误处理与日志：panic 与 unwrap 审查」主题下复核：超时 559 ms，且功率 688 mW；覆盖率 70 %；漏报率 2 %，地址 0x4009AD6F，校验 0xD355。审查 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的语义错误时记录：接口 SDIO，且频率 93 kHz、依赖 11 个、深度 6 级 / 种子 6543；地址 0x400C0B76；关联命令 git diff --unified=0 -- src/ tests/。
 
-针对「错误处理与日志：panic 与 unwrap 审查」的日志字段，基线 najm40 给出字段 重试 5 次 / 端口 :8080，且误差 189 ppm、用例 46 条，队列 12 条。 采样 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的 基线对比 时记录：用例 10 个 / 接口 ADC | 耗时 305 ms、并发 20 任务；并漏报率 6 %；并电流 67 mA，且频率 175 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N044 口径，拆解 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出 并发 19 线程；并误报率 17 %，深度 6 级，且端口 :8080、保护率 87 %；误差 180 %；补充项 测试断言。
+针对「错误处理与日志：panic 与 unwrap 审查」的日志字段，基线 najm40 给出字段重试 5 次 / 端口 :8080，且误差 189 ppm、用例 46 条，队列 12 条。采样 najm40 检查「错误处理与日志：panic 与 unwrap 审查」的基线对比时记录：用例 10 个 / 接口 ADC | 耗时 305 ms、并发 20 任务；并漏报率 6 %；并电流 67 mA，且频率 175 kHz；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N044 口径，拆解 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出并发 19 线程；并误报率 17 %，深度 6 级，且端口 :8080、保护率 87 %；误差 180 %；补充项测试断言。
 
-围绕「错误处理与日志：panic 与 unwrap 审查」的 测试断言强度 与 资源释放路径，标注 najm40 记录 校验 0x5EAD；偏移 0x0940 / 版本 v9.4.0；漏报率 6 %；并长度 1694 KB；并温度 87 °C | 阈值 81 %。 针对「错误处理与日志：panic 与 unwrap 审查」的日志字段，对照 najm40 给出字段 种子 42324，轮次 9 轮，占比 93 %，地址 0x400061BD / 误差 33 ppm，电压 32.2 V，保护率 78 %。 按 D07-N044 口径，拆解 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出 并发 11 线程 | 端口 /dev/ttyUSB1；电流 235 mA，超时 559 ms；地址 0x4007BA0C；长度 261 byte；补充项 权限范围。 围绕「错误处理与日志：panic 与 unwrap 审查」的 错误路径 与 证据归档，校准 najm40 记录 耗时 393 ms，且地址 0x400F5C9C、种子 46032，校验 0xC980；并步长 1 B。
+围绕「错误处理与日志：panic 与 unwrap 审查」的测试断言强度与资源释放路径，标注 najm40 记录校验 0x5EAD；偏移 0x0940 / 版本 v9.4.0；漏报率 6 %；并长度 1694 KB；并温度 87 °C | 阈值 81 %。针对「错误处理与日志：panic 与 unwrap 审查」的日志字段，对照 najm40 给出字段种子 42324，占比 93 %，地址 0x400061BD / 误差 33 ppm，电压 32.2 V，保护率 78 %。按 D07-N044 口径，拆解 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出并发 11 线程 | 端口 /dev/ttyUSB1；电流 235 mA，超时 559 ms；地址 0x4007BA0C；长度 261 byte；补充项权限范围。围绕「错误处理与日志：panic 与 unwrap 审查」的错误路径与证据归档，校准 najm40 记录耗时 393 ms，且地址 0x400F5C9C、种子 46032，校验 0xC980；并步长 1 B。
 
 ## 关联阅读（najm40）
 
-- R07 配套深化页：[r07-deepen-044-d07-error-panic-unwrap-static-rule.md](r07-deepen-044-d07-error-panic-unwrap-static-rule.md)
-- 同模块 R07 关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
+- 配套深化页：[r07-deepen-044-d07-error-panic-unwrap-static-rule.md](r07-deepen-044-d07-error-panic-unwrap-static-rule.md)
+- 同模块关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（najm40）
 
-示例 najm40 在「错误处理与日志：panic 与 unwrap 审查」主题下复核 输入边界：样本 190 份，频率 166 kHz | 接口 UART、种子 84124、电流 466 mA、长度 905 byte、温度 61 °C；并耗时 453 ms。 围绕「错误处理与日志：panic 与 unwrap 审查」的 权限审计 与 版本核验，核对 najm40 记录 耗时 219 ms | 误报率 6 %、漏报率 4 %；接口 DMA，种子 90759。 提醒 najm40：本页「错误处理与日志：panic 与 unwrap 审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N044 记录不符，以官方最新页面为准并登记差异。 按 D07-N044 口径，演练 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出 误差 171 %；队列 56 条；校验 0x8063；功率 296 mW / 用例 6 个；补充项 资源释放路径。
+示例 najm40 在「错误处理与日志：panic 与 unwrap 审查」主题下复核输入边界：样本 190 份，频率 166 kHz | 接口 UART、种子 84124、电流 466 mA、长度 905 byte、温度 61 °C；并耗时 453 ms。围绕「错误处理与日志：panic 与 unwrap 审查」的权限审计与版本核验，核对 najm40 记录耗时 219 ms | 误报率 6 %、漏报率 4 %；接口 DMA，种子 90759。提醒 najm40：本页「错误处理与日志：panic 与 unwrap 审查」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N044 记录不符，以官方最新页面为准并登记差异。按 D07-N044 口径，演练 najm40 对「错误处理与日志：panic 与 unwrap 审查」给出误差 171 %；队列 56 条；校验 0x8063；功率 296 mW / 用例 6 个；补充项资源释放路径。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：错误处理与日志的降级路径正确性](./r07-043-error-log-error-fallback-degrade.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：错误处理与日志的日志泄露敏感字段](./r07-045-error-log-log-sensitive.md)

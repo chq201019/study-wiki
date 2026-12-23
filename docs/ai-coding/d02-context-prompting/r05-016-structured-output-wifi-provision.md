@@ -1,9 +1,8 @@
 ---
 title: "Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema"
-description: "结构化输出 Schema在 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux wpa_supplicant）场景的落地：任务书…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r05", "上下文与提示工程", "新写", "wifi-provision", "topic/wifi"]
+description: "结构化输出 Schema在 Wi-Fi STA/AP 配网与断连（ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux wpa_supplicant）场景的落地：任务书…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "wifi-provision", "topic/wifi"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema
 
-「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-016）。 本页按 结构化输出 Schema 组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「定义最少字段的 schema 与枚举（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。」，核验日期 2026-12-16；算例口径 种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）。
+「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」不假设读者已记住手册细节，因此把对象「Wi-Fi STA/AP 配网与断连」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D02-new-016）。本页按结构化输出 Schema 组织：验收命令为 `idf.py set-target esp32s3 && idf.py menuconfig`，通过标准为「定义最少字段的 schema 与枚举（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。」，核验日期 2026-12-16；算例口径种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）。
 
 ## 事实与参数锚点：Wi-Fi STA/AP 配网与断连项目…（D02-new-016）
 
@@ -27,7 +26,7 @@ sources:
 | 关键参数/锚点 | SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /… · 记录 D02-new-016 |
 | 寄存器/环境/约束 | ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204 HANDSHAKE_TIMEOUT、15… · 记录 D02-new-016 |
 | 主验证命令 | `idf.py set-target esp32s3 && idf.py menuconfig` · 记录 D02-new-016 |
-| 验收指标 | 定义最少字段的 schema 与枚举。 · 记录 D02-new-016 |
+| 验收指标 | 定义最少字段的 schema 与枚举。· 记录 D02-new-016 |
 | 适用版本/核验日期 | ESP32-S3 Wi-Fi 4 / ESP32-C6 Wi-Fi 6 / RP2040+CYW43439 (Pico W) / Linux…；核验日期：2026-12-16 · 记录 D02-new-016 |
 
 ## 故障现象与参数对照：Wi-Fi STA/AP 配网与断连项目如何…（D02-new-016）
@@ -60,34 +59,34 @@ sources:
 
 ## 场景说明与限制条件：Wi-Fi STA/AP 配网与断连项目…（D02-new-016）
 
-把「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」当作一次可复跑的小工程（D02-new-016）：对象 Wi-Fi STA/AP 配网与断连，关键约束 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，并用 结构化输出 Schema 固定变量。（记录 S3570-0509/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF ESP32-S3 Wi-Fi 文档 的版本与访问日期。（记录 S3570-0509/2）
+把「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」当作一次可复跑的小工程（D02-new-016）：对象 Wi-Fi STA/AP 配网与断连，关键约束 SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…，并用结构化输出 Schema 固定变量。（记录 S3570-0509/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF ESP32-S3 Wi-Fi 文档的版本与访问日期。（记录 S3570-0509/2）
 
-具体到 D02-new-016：典型故障现象：sta 反复 disconnect reason=201/202。 对 D02-new-016 的验收而言，典型故障现象：隐藏 SSID/中文 SSID 配网失败；核对通过后登记 S3570-0509。 对 D02-new-016 而言，日志样例：I (1567) wifi:state: assoc -> run (0x0)，这是后续判定与回归的依据（S3570-0509）。
+具体到 D02-new-016：典型故障现象：sta 反复 disconnect reason=201/202。对 D02-new-016 的验收而言，典型故障现象：隐藏 SSID/中文 SSID 配网失败；核对通过后登记 S3570-0509。对 D02-new-016 而言，日志样例：I (1567) wifi:state: assoc -> run (0x0)，这是后续判定与回归的依据（S3570-0509）。
 
-把上述事实落到 Wi-Fi STA/AP 配网与断连 场景：日志样例：W (3200) wifi:reason 204 handshake timeout，最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D02-new-016 / S3570-0509）（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。 在 Wi-Fi STA/AP 配网与断连 任务里，目标 AP 仅 5 GHz 或信道不在 1–13 范围，随后用 D02-new-016/S3570-0509 的记录对照预期。 本页 D02-new-016 的种子算例（S3570-0509）：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（USD 0.000723）。
+把上述事实落到 Wi-Fi STA/AP 配网与断连场景：日志样例：W (3200) wifi:reason 204 handshake timeout，最终以 `idf.py set-target esp32s3 && idf.py menuconfig` 输出复核（D02-new-016 / S3570-0509）（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。在 Wi-Fi STA/AP 配网与断连任务里，目标 AP 仅 5 GHz 或信道不在 1–13 范围，随后用 D02-new-016/S3570-0509 的记录对照预期。本页 D02-new-016 的种子算例（S3570-0509）：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（USD 0.000723）。
 
 若日志或抓包与预期不符，先复核 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204… 与版本信息，再调整假设（D02-new-016）（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。（记录 S3570-0509/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S3570-0509/4）
 
-复核清单第 D02-new-016 项：握手兼容性或信号弱导致 reason 15/204（编号 S3570-0509）。 从风险控制角度，给 1 个通过示例和 1 个校验失败示例；在 D02-new-016 中把它写成失败注入或回归用例（S3570-0509）。 检查 D02-new-016 时不要漏掉：记录解析失败率并按错误类型迭代 schema；把它对应到编号 S3570-0509 的命令输出。 本页 S3570-0509 复算样例：0x0652（CRC16）、98 B 载荷、-90 dBm、1 s、1090/330 token、USD 0.000723，记录于 D02-new-016。
+复核清单第 D02-new-016 项：握手兼容性或信号弱导致 reason 15/204（编号 S3570-0509）。从风险控制角度，给 1 个通过示例和 1 个校验失败示例；在 D02-new-016 中把它写成失败注入或回归用例（S3570-0509）。检查 D02-new-016 时不要漏掉：记录解析失败率并按错误类型迭代 schema；把它对应到编号 S3570-0509 的命令输出。本页 S3570-0509 复算样例：0x0652（CRC16）、98 B 载荷、-90 dBm、1 s、1090/330 token、USD 0.000723，记录于 D02-new-016。
 
-面向 Wi-Fi STA/AP 配网与断连 的「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」（D02-new-016）：先列 结构化输出 Schema 的输入/输出与判定阈值，再运行 `idf.py set-target esp32s3 && idf.py menuconfig` 对照结果。（记录 S3570-0509/5） 本页 D02-new-016 的种子算例（S3570-0509）：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（USD 0.000723）。 本页算例/预算口径：种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S3570-0509/6）
+面向 Wi-Fi STA/AP 配网与断连的「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」（D02-new-016）：先列结构化输出 Schema 的输入/输出与判定阈值，再运行 `idf.py set-target esp32s3 && idf.py menuconfig` 对照结果。（记录 S3570-0509/5） 本页 D02-new-016 的种子算例（S3570-0509）：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（USD 0.000723）。本页算例/预算口径：种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S3570-0509/6）
 
-在 D02-new-016 的核查（编号 S3570-0509）中，JSON 必须可被 json.loads 解析（RFC 8259），不要输出注释、尾随逗号或 Markdown 代码围栏夹带解释。（D02-new-016）。 面向 Wi-Fi STA/AP 配网与断连 的交叉验证：要求模型在字段中给出证据引用（文件:行号、命令输出、手册章节），无证据时填 NEED_INFO 而非猜测。（D02-new-016），与 S3570-0509 对应的日志/抓包时间窗一并归档（D02-new-016）。 检查 D02-new-016 时不要漏掉：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D02-new-016）；把它对应到编号 S3570-0509 的命令输出。
+在 D02-new-016 的核查（编号 S3570-0509）中，JSON 必须可被 json.loads 解析（RFC 8259），不要输出注释、尾随逗号或 Markdown 代码围栏夹带解释。（D02-new-016）。面向 Wi-Fi STA/AP 配网与断连的交叉验证：要求模型在字段中给出证据引用（文件:行号、命令输出、手册章节），无证据时填 NEED_INFO 而非猜测。（D02-new-016），与 S3570-0509 对应的日志/抓包时间窗一并归档（D02-new-016）。检查 D02-new-016 时不要漏掉：ESP-IDF STA 初始化顺序：esp_netif_init → esp_event_loop_create_default → esp_netif_create_default_wifi_sta → esp_wifi_init → esp_wifi_set_mode(WIFI_MODE_STA) → esp_wifi_set_config → esp_wifi_start → esp_wifi_connect。（D02-new-016）；把它对应到编号 S3570-0509 的命令输出。
 
 ## 关键结论与口径（8 条）（D02-new-016）
 
-1. **范围与完成定义。** 「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法 结构化输出 Schema，禁止把示例值当实测，任何范围外优化另立任务。 记录 D02-new-016：对象 Wi-Fi STA/AP 配网与断连，方法 结构化输出 Schema，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
-2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本、章节与本地 `idf.py set-target esp32s3 && idf.py menuconfig` 输出放在同一证据目录，抓包导出摘要字段并脱敏。 本页输入标识 structured-output-wifi-provision，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算 种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D02-new-016：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `idf.py set-target esp32s3 && idf.py menuconfig` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D02-new-016：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D02-new-016）：定义最少字段的 schema 与枚举。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D02-new-016）：schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置；次级风险 目标 AP 仅 5 GHz 或信道不在 1–13 范围。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723） 记录。 边界记录（D02-new-016）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `idf.py set-target esp32s3 && idf.py menuconfig` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D02-new-016）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」的第一约束是边界：对象 Wi-Fi STA/AP 配网与断连，方法结构化输出 Schema，禁止把示例值当实测，任何范围外优化另立任务。记录 D02-new-016：对象 Wi-Fi STA/AP 配网与断连，方法结构化输出 Schema，验收命令 `idf.py set-target esp32s3 && idf.py menuconfig`。
+2. **输入证据与上下文。** 把 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本、章节与本地 `idf.py set-target esp32s3 && idf.py menuconfig` 输出放在同一证据目录，抓包导出摘要字段并脱敏。本页输入标识 structured-output-wifi-provision，来源锚点 ESP-IDF ESP32-S3 Wi-Fi 文档，算例/预算种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF ESP32-S3 Wi-Fi 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D02-new-016：SSID ≤32 字节；WPA2-PSK 密码 8–63 字符；2.4 GHz 信道 1–13，中心频率 2412+5×(ch−1) MHz；DTIM 1–10；WIFI_PS_MIN_MODEM /…；寄存器/字段 ESP-IDF 事件 WIFI_EVENT_STA_START / STA_DISCONNECTED / IP_EVENT_STA_GOT_IP；断开原因 201 NO_AP_FOUND、202 AUTH_FAIL、203 ASSOC_FAIL、204…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `idf.py set-target esp32s3 && idf.py menuconfig` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D02-new-016：先执行 `idf.py set-target esp32s3 && idf.py menuconfig` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D02-new-016）：定义最少字段的 schema 与枚举。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D02-new-016）：schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置；次级风险目标 AP 仅 5 GHz 或信道不在 1–13 范围。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723） 记录。边界记录（D02-new-016）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `idf.py set-target esp32s3 && idf.py menuconfig` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D02-new-016）：下次重跑 `idf.py set-target esp32s3 && idf.py menuconfig`，更新来源日期与遗留项清单。
 
 ## 命令与模板实操记录（D02-new-016）
 
-以下命令按 Wi-Fi STA/AP 配网与断连 与 结构化输出 Schema 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-016）（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。
+以下命令按 Wi-Fi STA/AP 配网与断连与结构化输出 Schema 的路径改写后执行，输出与版本需保存到证据目录（记录 D02-new-016）（补充：见「Wi-Fi STA/AP 配网与断连项目如何做结构化输出 Schema」）。
 
 ```bash
 idf.py set-target esp32s3 && idf.py menuconfig
@@ -122,8 +121,8 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 | 检查维度 1 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
 | 检查维度 2 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
 | 检查维度 3 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 <3 次 |
-| 检查维度 4 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：定义最少字段的 schema 与枚举。 | 是否满足「定义最少字段的 schema 与枚举。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D02-new-016） |
-| 检查维度 5 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：给 1 个通过示例和 1 个校验失败示例。 | 是否满足「给 1 个通过示例和 1 个校验失败示例。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D02-new-016） |
+| 检查维度 4 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：定义最少字段的 schema 与枚举。| 是否满足「定义最少字段的 schema 与枚举。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D02-new-016） |
+| 检查维度 5 | 「Wi-Fi STA/AP 配网与断连项目如何做结构化…」核对：给 1 个通过示例和 1 个校验失败示例。| 是否满足「给 1 个通过示例和 1 个校验失败示例。」 | 命令 `idf.py set-target esp32s3 && idf.py… | 通过 / 需复核（D02-new-016） |
 
 ## 预算、重试与时间口径（D02-new-016）
 
@@ -137,11 +136,11 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 误区与纠正（D02-new-016）
 
-- **误区 1：** 把「schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-016）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D02-new-016）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节需与 Wi-Fi STA/AP 配网与断连 匹配（D02-new-016）。 纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D02-new-016）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D02-new-016）。 纠正：握手兼容性或信号弱导致 reason 15/204（记录 D02-new-016）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723） 仅作口径说明，上板需仪器与环境记录（D02-new-016）。 纠正：schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置（记录 D02-new-016）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-016）。 纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D02-new-016）。
+- **误区 1：** 把「schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D02-new-016）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D02-new-016）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节需与 Wi-Fi STA/AP 配网与断连匹配（D02-new-016）。纠正：密码/安全模式与 AP 不匹配（WPA3 过渡模式兼容性）（记录 D02-new-016）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖目标 AP 仅 5 GHz 或信道不在 1–13 范围，必须保留失败输出与 diff（D02-new-016）。纠正：握手兼容性或信号弱导致 reason 15/204（记录 D02-new-016）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3570 示例：帧长 98 B、CRC16=0x0652、RSSI -90 dBm、退避 1 s、输入约 1090 token/输出约 330 token（示例单价折算 USD 0.000723） 仅作口径说明，上板需仪器与环境记录（D02-new-016）。纠正：schema 过于复杂或字段含义模糊；未校验直接信任模型输出写入配置（记录 D02-new-016）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D02-new-016）。纠正：目标 AP 仅 5 GHz 或信道不在 1–13 范围（记录 D02-new-016）。
 
 ## 交付前自查（D02-new-016）
 
@@ -152,13 +151,13 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 - [ ] 任务书含验收命令与禁止项（D02-new-016）
 - [ ] 上下文先给路径/时间窗再看全文（D02-new-016）
 - [ ] 已保存 `idf.py set-target esp32s3 && idf.py menuconfig` 的原始输出、退出码与版本/日期（2026-12-16）（D02-new-016）
-- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档 的适用版本/章节并标注来源（D02-new-016）
+- [ ] 已核对 ESP-IDF ESP32-S3 Wi-Fi 文档的适用版本/章节并标注来源（D02-new-016）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D02-new-016）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D02-new-016）
 
 ## 参考与互链（D02-new-016）
 
-- R05 配套深化页：[r05-deepen-016-structured-output-wifi-provision-failure-postmortem.md](r05-deepen-016-structured-output-wifi-provision-failure-postmortem.md)
+- 配套深化页：[r05-deepen-016-structured-output-wifi-provision-failure-postmortem.md](r05-deepen-016-structured-output-wifi-provision-failure-postmortem.md)
 - 同模块关联：[r05-012-few-shot-ble-gatt.md](r05-012-few-shot-ble-gatt.md)
 - 跨模块阅读 D05：[r05-001-min-repro-wifi-provision.md](../d05-ai-debugging/r05-001-min-repro-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,10 +166,14 @@ privacy: "脱敏 password/token/private key/MAC/IP 后再提交"
 
 ## 来源与口径核对（D02-new-016）
 
-以下来源用于「Wi-Fi STA/AP 配网与断连项目如何做结构化输出…」R05 口径核对（记录 D02-new-016），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「Wi-Fi STA/AP 配网与断连项目如何做结构化输出…」 口径核对（记录 D02-new-016），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）
 - ESP-IDF 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）
 - wpa_supplicant.conf 参考：[https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf](https://w1.fi/cgit/hostap/plain/wpa_supplicant/wpa_supplicant.conf)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）
 - RFC 2131 DHCP：[https://www.rfc-editor.org/rfc/rfc2131.html](https://www.rfc-editor.org/rfc/rfc2131.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D02-new-016）
+
+---
+
+**上一篇**：[Few-shot 与反例模板：Wireshark/tcpdump 抓包与空口分析调试任务单](./r05-015-few-shot-packet-capture.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[结构化输出 Schema——面向BLE GATT的上下文与提示设计](./r05-017-structured-output-ble-gatt.md)

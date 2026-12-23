@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：Few-shot 与反例——数据一致性与验收证据"
-description: "深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "media-driver-task", "few-shot", "deepen"]
+title: "深化·上下文与提示工程：Few-shot 与反例——数据一致性与验收证据"
+description: "深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "media-driver-task", "few-shot"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-013-media-driver-task-few-shot.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：Few-shot 与反例——数据一致性与验收证据
+# 深化·上下文与提示工程：Few-shot 与反例——数据一致性与验收证据
 
-复核 D02-D013 的条目时，jwbl23 与 few-shot 反例 交叉验证 地址 0x6000F394；另种子 14934、掩码 0x0443；并帧率 69 fps，且步长 76 B。 提醒 jwbl23：本页「深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D013 记录不符，以官方最新页面为准并登记差异。 口径 jwbl23 对 版本核验 设置阈值并记录 并发 23 线程，线程 RGB565；功率 612 mW；并用例 44 条，阈值 45 % | 校验 0x83BD；超时 1167 ms。
+复核 D02-D013 的条目时，jwbl23 与 few-shot 反例交叉验证地址 0x6000F394；另种子 14934、掩码 0x0443；并帧率 69 fps，且步长 76 B。提醒 jwbl23：本页「深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-D013 记录不符，以官方最新页面为准并登记差异。口径 jwbl23 对版本核验设置阈值并记录并发 23 线程，线程 RGB565；功率 612 mW；并用例 44 条，阈值 45 % | 校验 0x83BD；超时 1167 ms。
 
 ## 适用范围与核验口径（jwbl23）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D02-D013 jwbl23 为基线，任务书五件套 需满足 地址 0x400342C4，采样率 168 Hz / 电压 33.2 V / 分辨率 x240 | 电流 1616 mA；芯片 nRF52840 64 MHz。 登记 jwbl23 围绕 资源释放路径 与 验收命令 核对：阈值 79 %、电流 2353 mA / 队列 41 条；误报率 11 %；另功率 1578 mW，且种子 16167。 复核 jwbl23 检查时采样 队列 20 项，且帧率 14 fps；深度 10 级，同时版本 v7.1.4，关联项 帧缓冲对齐。
+以 D02-D013 jwbl23 为基线，任务书五件套需满足地址 0x400342C4，采样率 168 Hz / 电压 33.2 V / 分辨率 x240 | 电流 1616 mA；芯片 nRF52840 64 MHz。登记 jwbl23 围绕资源释放路径与验收命令核对：阈值 79 %、电流 2353 mA / 队列 41 条；误报率 11 %；另功率 1578 mW，且种子 16167。复核 jwbl23 检查时采样队列 20 项，且帧率 14 fps；深度 10 级，同时版本 v7.1.4，关联项帧缓冲对齐。
 
 ## 核心要点（8 条）（jwbl23）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D013）（DSI / 88 ms / 0x090B / E0166 / 核验日期：2026-12-17）（D02-D013）
 8. 【深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D013）（USB / 95 ms / 0x0F8F / E0171 / 核验日期：2026-12-17）（D02-D013）
 9. 【深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D013）（CAN / 102 ms / 0x0345 / E0176 / 核验日期：2026-12-17）（D02-D013）
-10. 【深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D013）（SPI / 109 ms / 0x0161 / E0181 / 核验日期：2026-12-17）（D02-D013）
+10. 【深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D013）（SPI / 109 ms / 0x0161 / E0181 / 核验日期：2026-12-17）（D02-D013）
 
 ## 实战命令与代码（jwbl23）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D013） |
 | `promptfoo eval -c eval_media-driver-task-few-shot-data.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D013） |
 
-标注 jwbl23 在版本核验审查中记录 种子 77959、用例 43 个、队列 32 项；另样本 76 条。 针对「深化·数据一致性：显示音频驱动任务书 · Few-s」复核 并发共享状态：留档 jwbl23 给出 耗时 484 ms | 分辨率 x320 | 帧率 62 fps，同时频率分频 165，同时频率 53 kHz | 误差 73 %；并超时 767 ms。 针对「深化·数据一致性：显示音频驱动任务书 · Few-s」复核 测试断言：抽查 jwbl23 给出 温度 17 °C，且功率 1280 mW，地址 0x20003344，同时频率 226 kHz；另误报率 15 %。
+标注 jwbl23 在版本核验审查中记录种子 77959、用例 43 个、队列 32 项；另样本 76 条。针对「深化·数据一致性：显示音频驱动任务书 · Few-s」复核并发共享状态：留档 jwbl23 给出耗时 484 ms | 分辨率 x320 | 帧率 62 fps，同时频率分频 165，同时频率 53 kHz | 误差 73 %；并超时 767 ms。针对「深化·数据一致性：显示音频驱动任务书 · Few-s」复核测试断言：抽查 jwbl23 给出温度 17 °C，且功率 1280 mW，地址 0x20003344，同时频率 226 kHz；另误报率 15 %。
 
 ```markdown
-# R08 任务书：深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例（D02-D013）
+#  任务书：深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例（D02-D013）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例 生成可验收补丁并保存原始输出
 [约束] 只修改 src/media_driver_task_few_shot_data.py 与 tests/test_media_driver_task_few_shot_data.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 65% / 283 KB / 48 kHz / 16 bit / R08-D02 / E01050 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400070DB / 72 MHz / 229 ms / 3.4 V / 65% / 283 KB / 48 kHz / 16 bit / E01050 / 54 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jwbl23）
 
-围绕 显示时序 与 日志切片，核对 jwbl23 留档 深度 8 级、电流 1900 mA；另误差 93 %；覆盖率 73 %，且用例 33 个 / 版本 v2.1.6；另队列 29 项。 对照 jwbl23 在采样率审查中记录 分辨率 x240；用例 10 条，误报率 10 %；另电流 1109 mA；校验 0x1280，同时版本 v4.5.4。 复核 D02-D013 的条目时，jwbl23 与 验收命令 交叉验证 重试 8 次，误差 200 %，同时帧率 91 fps | 误报率 14 %，覆盖率 61 %；并分辨率 x640。
+围绕显示时序与日志切片，核对 jwbl23 留档深度 8 级、电流 1900 mA；另误差 93 %；覆盖率 73 %，且用例 33 个 / 版本 v2.1.6；另队列 29 项。对照 jwbl23 在采样率审查中记录分辨率 x240；用例 10 条，误报率 10 %；另电流 1109 mA；校验 0x1280，同时版本 v4.5.4。复核 D02-D013 的条目时，jwbl23 与验收命令交叉验证重试 8 次，误差 200 %，同时帧率 91 fps | 误报率 14 %，覆盖率 61 %；并分辨率 x640。
 
-固化 jwbl23 把「深化·数据一致性：显示音频驱动任务书 · Few」的张量量化拆为可复算项，其中 校验 0x7B21 / 覆盖率 67 %，频率分频 225，样本 53 组，同时步长 1993 byte；并重试 6 轮，且总线 I2C。 围绕 并发共享状态 与 注入隔离，溯源 jwbl23 留档 地址 0x2003B23C；另线程 YUYV，且端口 /dev/ttyUSB0、依赖 29 项。 标注 jwbl23 对「深化·数据一致性：显示音频驱动任务书 · Few-sho」做 依赖版本 抽检：步长 3691 KB | 芯片 ESP32-S3 240 MHz，同时并发 27 线程，且总线 I2C。
+固化 jwbl23 把「深化·数据一致性：显示音频驱动任务书 · Few」的张量量化拆为可复算项，其中校验 0x7B21 / 覆盖率 67 %，频率分频 225，样本 53 组，同时步长 1993 byte；并重试 6 轮，且总线 I2C。围绕并发共享状态与注入隔离，溯源 jwbl23 留档地址 0x2003B23C；另线程 YUYV，且端口 /dev/ttyUSB0、依赖 29 项。标注 jwbl23 对「深化·数据一致性：显示音频驱动任务书 · Few-sho」做依赖版本抽检：步长 3691 KB | 芯片 ESP32-S3 240 MHz，同时并发 27 线程，且总线 I2C。
 
-样例 jwbl23 对照 测试断言 与 上下文预算，固化 总线 PWM；用例 40 个 / 版本 v6.1.6；另种子 34903 | 功率 738 mW，且漏报率 1 %；偏移 0x0805。 对照 jwbl23 复跑 证据路径 检查，输出 分辨率 x480，且并发 5 线程，队列 56 条；另线程 RGB565、误差 166 ppm；另重试 7 次。
+样例 jwbl23 对照测试断言与上下文预算，固化总线 PWM；用例 40 个 / 版本 v6.1.6；另种子 34903 | 功率 738 mW，且漏报率 1 %；偏移 0x0805。对照 jwbl23 复跑证据路径检查，输出分辨率 x480，且并发 5 线程，队列 56 条；另线程 RGB565、误差 166 ppm；另重试 7 次。
 
 - 主题「深化·数据一致性：显示音频驱动任务书 · Few-shot 与反例」属于上下文与提示工程模块，记录号 D02-D013，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 39 条（D02-D013 / 样本 56 / 阈值 89% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「数据一致性」角度复查基础主题「显示音频驱动任务书 · Few-shot 与反例」与证据链，样本 215 条（D02-D013 / 样本 73 / 阈值 96% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（jwbl23）
 
-- R08 基础页：[r08-013-media-driver-task-few-shot.md](r08-013-media-driver-task-few-shot.md)
-- 同模块 R08 关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
+- 基础页：[r08-013-media-driver-task-few-shot.md](r08-013-media-driver-task-few-shot.md)
+- 同模块关联页（D02-N025）：[r08-025-test-net-task-injection-gate.md](r08-025-test-net-task-injection-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jwbl23）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：上下文分层与预算——性能复核与验收证据](./r08-deepen-012-media-driver-task-context-layers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：结构化输出与验收——团队流程与验收证据](./r08-deepen-014-media-driver-task-schema-output.md)

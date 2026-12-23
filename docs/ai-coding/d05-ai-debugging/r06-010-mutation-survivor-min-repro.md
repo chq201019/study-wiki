@@ -1,9 +1,8 @@
 ---
-title: "AI 辅助调试：变异体存活分析 的最小复现已观测证据"
-description: "变异体存活分析 · 最小复现已观测证据：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "新写", "r06", "mutation-survivor", "min-repro"]
+title: "AI 辅助调试：变异体存活分析的最小复现已观测证据"
+description: "变异体存活分析 · 最小复现已观测证据：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "mutation-survivor", "min-repro"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# AI 辅助调试：变异体存活分析 的最小复现已观测证据
+# AI 辅助调试：变异体存活分析的最小复现已观测证据
 
-口径 dijs16：温度 71 °C；重试 8 次；总线 I2C；频率 374 kHz。 验收 dijs16：偏移 0x28D0、阈值 92 %、温度 38 °C、电流 284 mA、接口 SPI；主题 变异体存活分析 · 最小复现已观测证据。 样例 dijs16：总线 DMA；阈值 84 %；温度 35 °C；校验 0x8BCB；时钟 239 MHz。
+口径 dijs16：温度 71 °C；重试 8 次；总线 I2C；频率 374 kHz。验收 dijs16：偏移 0x28D0、阈值 92 %、温度 38 °C、电流 284 mA、接口 SPI；主题变异体存活分析 · 最小复现已观测证据。样例 dijs16：总线 DMA；阈值 84 %；温度 35 °C；校验 0x8BCB；时钟 239 MHz。
 
 ## 适用范围与核验口径（qnliwt）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 dijs16：偏移 0x28D0；步长 27 B；功率 693 mW；频率 753 kHz；重试 8 次；温度 51 °C。 验收 dijs16：超时 267 ms；时钟 113 MHz；总线 CAN；样本 90 条。 对照 dijs16：样本 111 份，时钟 230 MHz，超时 586 ms，偏移 0x33D7，接口 GPIO，频率 331 kHz。
+跟踪 dijs16：偏移 0x28D0；步长 27 B；功率 693 mW；频率 753 kHz；重试 8 次；温度 51 °C。验收 dijs16：超时 267 ms；时钟 113 MHz；总线 CAN；样本 90 条。对照 dijs16：样本 111 份，时钟 230 MHz，超时 586 ms，偏移 0x33D7，接口 GPIO，频率 331 kHz。
 
 ## 核心要点（8 条）（qnliwt）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-new-010） |
 | `pytest -q -k mutation_survivor_min_repro --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-new-010） |
 
-复核 dijs16：接口 DMA，重试 6 轮，温度 25 °C，频率 622 kHz，电压 2.6 V。 口径 dijs16：偏移 0x28D0，步长 34 B，温度 54 °C，频率 724 kHz，掩码 0x0BB0，校验 0xE440。 记录 dijs16：样本 47 组，温度 43 °C，掩码 0x66F7，时钟 123 MHz。
+复核 dijs16：接口 DMA，重试 6 轮，温度 25 °C，频率 622 kHz，电压 2.6 V。口径 dijs16：偏移 0x28D0，步长 34 B，温度 54 °C，频率 724 kHz，掩码 0x0BB0，校验 0xE440。记录 dijs16：样本 47 组，温度 43 °C，掩码 0x66F7，时钟 123 MHz。
 
 ```python
 # 主题：变异体存活分析 · 最小复现已观测证据（D05-new-010）
@@ -142,27 +141,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003050 / 40 MHz / 90 ms / 3.4 V / 74% / 144 KB / R06-D05 / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003050 / 40 MHz / 90 ms / 3.4 V / 74% / 144 KB / E0989 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qnliwt）
 
-口径 dijs16：接口 ADC、样本 110 条、校验 0x5EFD、步长 31 B、时钟 92 MHz。 复核 dijs16：温度 64 °C；电流 575 mA；时钟 38 MHz；偏移 0x33D7；超时 211 ms；电压 2.0 V。 记录 dijs16：功率 899 mW、温度 20 °C、电压 3.4 V、阈值 62 %、总线 UART、接口 DMA；命令 pytest -q -x --tb=short。
+口径 dijs16：接口 ADC、样本 110 条、校验 0x5EFD、步长 31 B、时钟 92 MHz。复核 dijs16：温度 64 °C；电流 575 mA；时钟 38 MHz；偏移 0x33D7；超时 211 ms；电压 2.0 V。记录 dijs16：功率 899 mW、温度 20 °C、电压 3.4 V、阈值 62 %、总线 UART、接口 DMA；命令 pytest -q -x --tb=short。
 
-记录 dijs16：温度 35 °C，频率 189 kHz，超时 395 ms，电压 1.9 V，步长 17 KB。 基线 dijs16：偏移 0x28D0、校验 0x0DB9、超时 549 ms、电流 507 mA。 记录 dijs16：频率 291 kHz，校验 0x0DB9，掩码 0x66F7，超时 86 ms，接口 ADC。
+记录 dijs16：温度 35 °C，频率 189 kHz，超时 395 ms，电压 1.9 V，步长 17 KB。基线 dijs16：偏移 0x28D0、校验 0x0DB9、超时 549 ms、电流 507 mA。记录 dijs16：频率 291 kHz，校验 0x0DB9，掩码 0x66F7，超时 86 ms，接口 ADC。
 
-记录 dijs16：样本 67 份，掩码 0x965E，步长 51 KB，超时 71 ms。 归档 dijs16：校验 0x7D36；超时 260 ms；步长 16 B；偏移 0x33D7。 核对 dijs16：重试 6 次，温度 88 °C，频率 690 kHz，接口 SPI，超时 76 ms，校验 0xE440。 样例 dijs16：重试 4 次，接口 ADC，电压 1.9 V，总线 CAN，样本 101 份。 配置 dijs16：阈值 69 %，掩码 0x965E，温度 44 °C，接口 CAN。
+记录 dijs16：样本 67 份，掩码 0x965E，步长 51 KB，超时 71 ms。归档 dijs16：校验 0x7D36；超时 260 ms；步长 16 B；偏移 0x33D7。核对 dijs16：重试 6 次，温度 88 °C，频率 690 kHz，接口 SPI，超时 76 ms，校验 0xE440。样例 dijs16：重试 4 次，接口 ADC，电压 1.9 V，总线 CAN，样本 101 份。配置 dijs16：阈值 69 %，掩码 0x965E，温度 44 °C，接口 CAN。
 
 ## 关联阅读（qnliwt）
 
-- R06 配套深化页：[r06-deepen-010-mutation-survivor-min-repro.md](r06-deepen-010-mutation-survivor-min-repro.md)
-- 同模块 R06 关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
+- 配套深化页：[r06-deepen-010-mutation-survivor-min-repro.md](r06-deepen-010-mutation-survivor-min-repro.md)
+- 同模块关联页（D05-new-001）：[r06-001-unit-fail-min-repro.md](r06-001-unit-fail-min-repro.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qnliwt）
 
-验收 dijs16：电压 2.0 V；接口 GPIO；偏移 0x9596；功率 771 mW；样本 80 份；掩码 0x6E1C。 样例 dijs16：偏移 0x28D0，电流 787 mA，阈值 61 %，时钟 210 MHz。 样例 dijs16：时钟 161 MHz；偏移 0x2933；阈值 75 %；电压 2.6 V。 复核 dijs16：超时 180 ms，偏移 0x2933，总线 ADC，电压 3.4 V。 提醒 dijs16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 最小复现已观测证据」记录不符以官方最新页面为准。 核对 dijs16：记录 D05-new-010 的主题为「变异体存活分析 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+验收 dijs16：电压 2.0 V；接口 GPIO；偏移 0x9596；功率 771 mW；样本 80 份；掩码 0x6E1C。样例 dijs16：偏移 0x28D0，电流 787 mA，阈值 61 %，时钟 210 MHz。样例 dijs16：时钟 161 MHz；偏移 0x2933；阈值 75 %；电压 2.6 V。复核 dijs16：超时 180 ms，偏移 0x2933，总线 ADC，电压 3.4 V。提醒 dijs16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「变异体存活分析 · 最小复现已观测证据」记录不符以官方最新页面为准。核对 dijs16：记录 D05-new-010 的主题为「变异体存活分析 · 最小复现已观测证据」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：属性反例缩小的调试上下文打包与修复验证](./r06-009-property-shrink-context-pack.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：变异体存活分析的假设迭代与二分定位](./r06-011-mutation-survivor-hypothesis-bisect.md)

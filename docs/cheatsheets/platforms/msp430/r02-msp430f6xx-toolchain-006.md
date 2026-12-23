@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 工具链命令速查表：SDK 安装与版本检查（MSP430F6736（100-pin） · R02-006）"
-description: "MSP430F6xx 工具链命令速查表：SDK 安装与版本检查；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 工具链命令速查表：SDK 安装与版本检查（MSP430F6736（100-pin））"
+description: "MSP430F6xx 工具链命令速查表：SDK 安装与版本检查；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430f6xx"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 工具链命令速查表：SDK 安装与版本检查（MSP430F6736（100-pin） · R02-006）
+# MSP430F6xx 工具链命令速查表：SDK 安装与版本检查（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,36 +44,36 @@ sources:
 6. **调试器与 GDB/寄存器查看（SDK 安装与版本复核）**：mspdebug tilib gdb（配合 msp430-gdb firmware.elf）；须查看 msp430-objdump -d firmware.elf | grep -A12 SD24 或 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **SDK 安装与版本复核｜GPIO/定时器观测命令**：msp430-objcopy -O ihex firmware.elf firmware.hex；结合调试命令测试 msp430-objdump -d firmware.elf | grep -A12 SD24 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **SDK 安装与版本排查 / 日志、串口与错误定位**：msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
-9. **固件校验、熔丝/选项与回读 · SDK 安装与版本比对**：记录与复现时保留 mspdebug tilib 'prog firmware.elf' 的校验/回读选项；PMM 写操作未解锁导致复位 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
+9. **固件校验、熔丝/选项与回读 · SDK 安装与版本比对**：记录与复现时保留 mspdebug tilib 'prog firmware.elf' 的校验/回读选项；PMM 写操作未解锁导致复位典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
 10. **低功耗与功耗测量命令（SDK 安装与版本查验）**：SD24/ADC 可低功耗采样；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 或外接电流表测试各模式电流与唤醒周期。
-11. **SDK 安装与版本复核｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **SDK 安装与版本复核｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **SDK 安装与版本查验 / 来源与核验**：核验日期 2026-12-16；依据 TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib 与 MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（SDK 安装与版本查验） | `msp430-objdump -d firmware.elf / grep -A12 SD24` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | R02-006 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
-| 构建/编译（SDK 安装与版本核对） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本篇版本） | R02-006 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
-| 烧录/下载（SDK 安装与版本排查） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2（按本表版本） | R02-006 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
-| 调试/寄存器查看（SDK 安装与版本查验） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2（按本表版本） | R02-006 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
-| 日志/产物核验（SDK 安装与版本排查） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2（按本表版本） | R02-006 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
+| 版本/环境查验（SDK 安装与版本查验） | `msp430-objdump -d firmware.elf / grep -A12 SD24` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
+| 构建/编译（SDK 安装与版本核对） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
+| 烧录/下载（SDK 安装与版本排查） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2（按本表版本） | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
+| 调试/寄存器查看（SDK 安装与版本查验） | `msp430-objcopy -O ihex firmware.elf firmware.hex` | TI MSP430 GCC 14.2（按本表版本） | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
+| 日志/产物核验（SDK 安装与版本排查） | `msp430-size firmware.elf` | TI MSP430 GCC 14.2（按本表版本） | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# MSP430F6xx · 工具链命令 · SDK 安装与版本检查（R02-006）
+# MSP430F6xx · 工具链命令 · SDK 安装与版本检查（）
 # 适用: MSP430F6736（100-pin） | SDK: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 核验: 2026-12-16
 msp430-objdump -d firmware.elf | grep -A12 SD24
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'R02-006 | SDK 安装与版本检查 | msp430-objdump -d firmware.elf'
+echo ' | SDK 安装与版本检查 | msp430-objdump -d firmware.elf'
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F6736（100-pin） 的「SDK 安装与版本排查」比对清单排查 msp430-objdump -d firmware.elf / grep -A12 SD24 与 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c，防止把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F6736（100-pin） 的「SDK 安装与版本排查」比对清单排查 msp430-objdump -d firmware.elf / grep -A12 SD24 与 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c，防止把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-006 | SDK 安装与版本检查 | msp430-objdump -d firmware.elf'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表寄存器与引脚差异；迁移前先比对本表「SDK 安装与版本排查」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「SDK 安装与版本复核」在 msp430-objdump -d firmware.elf / grep -A12 SD24 上搭建最小复验，记录 `mspdebug rf2500 'prog firmware.elf'` 的输出，并复核 `LCD 相关寄存器（LCDCTL0/LCDCTL1/LCDMEMx）` 的读回值。
-- 任务 B：以 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 作交叉排查，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `TIMER1_A0/A1_VECTOR` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c 作交叉排查，对照 `TA0CTL/TA0CCTL0–6/TA0R/TA0CCR0–6` 与 `TIMER1_A0/A1_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LCD 段码显示异常（LCDCTL/LCDMEM 设定或 LCDCAP 电容/偏压错）」边界场景，按本篇定位步骤排查并用 `msp430-objcopy -O ihex firmware.elf firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: SDK 安装与版本检查 | 焦点: msp430-objdump -d firmware.elf / grep -A12 SD24
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 SD24
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-msp430f6xx-toolchain-007.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-toolchain-007.md)
+
+---
+
+**上一篇**：[MSP430F6xx 工具链命令速查表：迁移后的工具链切换（MSP430F6xx 评估板 · R](./r02-msp430f6xx-toolchain-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 工具链命令速查表：目标芯片/板级选择（MSP430F6726 ·](./r02-msp430f6xx-toolchain-007.md)

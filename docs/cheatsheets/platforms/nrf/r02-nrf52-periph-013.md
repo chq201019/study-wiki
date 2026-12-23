@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：调试寄存器与断点观测（nRF52840-DK · R02-013）"
-description: "nRF52 外设/寄存器速查表：调试寄存器与断点观测；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：调试寄存器与断点观测（nRF52840-DK）"
+description: "nRF52 外设/寄存器速查表：调试寄存器与断点观测；适用 nRF52840-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：调试寄存器与断点观测（nRF52840-DK · R02-013）
+# nRF52 外设/寄存器速查表：调试寄存器与断点观测（nRF52840-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-013
+> **适用型号/版本**：nRF52（代表：nRF52840-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · 调试寄存器与断点观测**：TIMER2_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误（调试寄存器与断点观测）**：禁止把其他系列寄存器/位域套用到 nRF52；HardFault_Handler（栈溢出/未初始化时钟访问） 是「调试寄存器与断点观测」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **调试寄存器与断点观测｜调试观测与读回**：运用 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'、west build -t menuconfig 或调试器读回 GPIO_OUTCLR 与外设状态寄存器；结合 P0.22–P0.27（SPI/I2C/TWIM 常用） 的实测波形/电平判断是设定故障还是电气故障。
-11. **调试寄存器与断点观测 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT 等目标寄存器逐项测试。
+11. **调试寄存器与断点观测 / 迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT 等目标寄存器逐项测试。
 12. **来源与边界说明 · 调试寄存器与断点观测**：核验日期 2026-12-16；依据 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4 与 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52840-DK · R02-013
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52840-DK · 
  * 主题: 调试寄存器与断点观测 | 焦点: GPIO_OUTCLR */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -79,7 +77,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF52（nRF52840-DK）的「调试寄存器与断点观测」时，把 GPIO_OUTCLR 作为入口、GPIO_DETECT 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-013 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52（nRF52840-DK）的「调试寄存器与断点观测」时，把 GPIO_OUTCLR 作为入口、GPIO_DETECT 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「调试寄存器与断点观测」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-013）
+## 实作任务单
 
 - 任务 A（nRF52840-DK）：围绕「调试寄存器与断点观测」在 GPIO_OUTCLR 上搭建最小测试，记录 `nrfutil device list` 的输出，并复核 `GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等）` 的读回值。
-- 任务 B：以 GPIO_DETECT 作交叉排查，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `SAADC_IRQn` 排查周期、触发沿与标志清除，记录 R02-013 实测波形。
+- 任务 B：以 GPIO_DETECT 作交叉排查，对照 `RTC_TASKS_START/STOP/CLEAR` 与 `SAADC_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输）」边界场景，按本篇定位步骤排查并用 `west build -t menuconfig` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-013｜核验人/日期：______。
+- 验收记录：型号 nRF52840-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-013 复核命令单 | nRF52 | nRF52840-DK
+#  复核命令单 | nRF52 | nRF52840-DK
 # 主题: 调试寄存器与断点观测 | 焦点: GPIO_OUTCLR
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R02-013 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-013 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-014（同系列同表型）](./r02-nrf52-periph-014.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-014.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：复位源/启动配置/BOOT 寄存器（Adafruit Feath](./r02-nrf52-periph-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：GPIO 原子置位/翻转寄存器（nRF52840 Dongle](./r02-nrf52-periph-014.md)

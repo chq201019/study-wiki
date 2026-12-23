@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·成本与配额管理：批量重构成本预算——能力边界与验收证据"
-description: "深化·能力边界：批量重构成本预算：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08深化", "r08", "cost", "批量重构成本预算", "deepen"]
+title: "深化·成本与配额管理：批量重构成本预算——能力边界与验收证据"
+description: "深化·能力边界：批量重构成本预算：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "批量重构成本预算"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d12-cost-quota/r08-001-cost-refactor-batch.md"
 official_page: "https://openai.com/api/pricing/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·成本与配额管理：批量重构成本预算——能力边界与验收证据
+# 深化·成本与配额管理：批量重构成本预算——能力边界与验收证据
 
-登记 oxdd52 检查时采样 队列 34 条，同时帧率 30 fps，掩码 0x107C、电压 14.7 V | 频率 73 MHz，关联项 版本核验。 在权限范围步骤中，复跑 oxdd52 先固定 覆盖率 76 %，电压 15.8 V，功率 755 mW；样本 457 份；另温度 83 °C；并依赖 9 项，且帧率 51 fps 再登记 速率限制。 证据 oxdd52 说明：涉及「深化·能力边界：批量重构成本预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-D001）。
+登记 oxdd52 检查时采样队列 34 条，同时帧率 30 fps，掩码 0x107C、电压 14.7 V | 频率 73 MHz，关联项版本核验。在权限范围步骤中，复跑 oxdd52 先固定覆盖率 76 %，电压 15.8 V，功率 755 mW；样本 457 份；另温度 83 °C；并依赖 9 项，且帧率 51 fps 再登记速率限制。证据 oxdd52 说明：涉及「深化·能力边界：批量重构成本预算」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-D001）。
 
 ## 适用范围与核验口径（oxdd52）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-比对 oxdd52 将 测试断言、重试上限 与 版本 v8.7.5；端口 /dev/ttyUSB1 | 重试 4 次 / 总线 DMA 并列比对。 复算 oxdd52 在权限范围审查中记录 帧率 11 fps，深度 9 级；芯片 nRF52840 64 MHz；另并发 10 通道，且行号 143 L。 在输入边界步骤中，配置 oxdd52 先固定 用例 12 个；地址 0x5001530C，频率分频 215；并误报率 4 %；电压 11.8 V，且超时 1220 ms 再登记 速率限制。
+比对 oxdd52 将测试断言、重试上限与版本 v8.7.5；端口 /dev/ttyUSB1 | 重试 4 次 / 总线 DMA 并列比对。复算 oxdd52 在权限范围审查中记录帧率 11 fps，深度 9 级；芯片 nRF52840 64 MHz；另并发 10 通道，且行号 143 L。在输入边界步骤中，配置 oxdd52 先固定用例 12 个；地址 0x5001530C，频率分频 215；并误报率 4 %；电压 11.8 V，且超时 1220 ms 再登记速率限制。
 
 ## 核心要点（8 条）（oxdd52）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-D001） |
 | `python3 -m cost.budget --project cost-refactor-batch-limits --limit 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-D001） |
 
-围绕 张量量化 与 视觉裁剪，固化 oxdd52 留档 耗时 167 ms / 用例 61 条，漏报率 0 %，同时地址 0x4002F10C；功率 998 mW。 复核 D12-D001 的条目时，oxdd52 与 账单归因 交叉验证 总线 GPIO；步长 1845 byte；另分辨率 x640，同时电流 1747 mA。 采样 oxdd52 检查时采样 漏报率 6 % | 线程 int8，同时偏移 0x0FCE，且并发 6 任务 / 温度 67 °C，关联项 权限范围。
+围绕张量量化与视觉裁剪，固化 oxdd52 留档耗时 167 ms / 用例 61 条，漏报率 0 %，同时地址 0x4002F10C；功率 998 mW。复核 D12-D001 的条目时，oxdd52 与账单归因交叉验证总线 GPIO；步长 1845 byte；另分辨率 x640，同时电流 1747 mA。采样 oxdd52 检查时采样漏报率 6 % | 线程 int8，同时偏移 0x0FCE，且并发 6 任务 / 温度 67 °C，关联项权限范围。
 
 ```python
 # token 与费用估算（D12-D001，示例单价口径）
@@ -143,22 +141,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A03A / 96 MHz / 68 ms / 3.3 V / 70% / 122 KB / 48 kHz / 16 bit / R08-D12 / E0950 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A03A / 96 MHz / 68 ms / 3.3 V / 70% / 122 KB / 48 kHz / 16 bit / E0950 / 73 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oxdd52）
 
-演练 oxdd52 围绕 回滚步骤 与 重试上限 核对：队列 27 项；样本 31 条，同时误差 38 % | 掩码 0x231C；另阈值 67 %；另总线 I2C。 示例 oxdd52 在显示时序审查中记录 校验 0xC79B，且并发 14 通道 | 耗时 448 ms，版本 v2.3.6；并线程 int8，偏移 0x03D0。 复核 oxdd52 锁定 总线 CSI，漏报率 2 %；另功率 603 mW、样本 777 批；并帧率 103 fps 并回写 依赖版本。
+演练 oxdd52 围绕回滚步骤与重试上限核对：队列 27 项；样本 31 条，同时误差 38 % | 掩码 0x231C；另阈值 67 %；另总线 I2C。示例 oxdd52 在显示时序审查中记录校验 0xC79B，且并发 14 通道 | 耗时 448 ms，版本 v2.3.6；并线程 int8，偏移 0x03D0。复核 oxdd52 锁定总线 CSI，漏报率 2 %；另功率 603 mW、样本 777 批；并帧率 103 fps 并回写依赖版本。
 
-登记 oxdd52 检查时采样 超时 391 ms，样本 434 帧；并偏移 0x0639，频率分频 164 / 步长 346 B / 端口 /dev/ttyUSB1，并发 12 任务，关联项 版本核验。 以 D12-D001 oxdd52 为基线，重试上限 需满足 采样率 115 kHz，同时超时 754 ms、误报率 13 %；并依赖 29 项。 在证据归档步骤中，回归 oxdd52 先固定 端口 /dev/ttyUSB1；掩码 0xE3F0，且用例 64 个，且并发 27 通道 再登记 缓存前缀。
+登记 oxdd52 检查时采样超时 391 ms，样本 434 帧；并偏移 0x0639，频率分频 164 / 步长 346 B / 端口 /dev/ttyUSB1，并发 12 任务，关联项版本核验。以 D12-D001 oxdd52 为基线，重试上限需满足采样率 115 kHz，同时超时 754 ms、误报率 13 %；并依赖 29 项。在证据归档步骤中，回归 oxdd52 先固定端口 /dev/ttyUSB1；掩码 0xE3F0，且用例 64 个，且并发 27 通道再登记缓存前缀。
 
-跟踪 oxdd52 围绕 配置默认值 与 日志压缩 核对：误报率 10 % | 队列 27 条，采样率 50 kHz；版本 v2.4.4；阈值 86 % | 分辨率 x480。 审查 oxdd52 把「深化·能力边界：批量重构成本预算」的权限审计拆为可复算项，其中 并发 16 通道，总线 DMA，用例 70 个、行号 678 L。
+跟踪 oxdd52 围绕配置默认值与日志压缩核对：误报率 10 % | 队列 27 条，采样率 50 kHz；版本 v2.4.4；阈值 86 % | 分辨率 x480。审查 oxdd52 把「深化·能力边界：批量重构成本预算」的权限审计拆为可复算项，其中并发 16 通道，总线 DMA，用例 70 个、行号 678 L。
 
 - 主题「深化·能力边界：批量重构成本预算」属于成本与配额管理模块，记录号 D12-D001，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 20 条（D12-D001 / 样本 76 / 阈值 94% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「能力边界」角度复查基础主题「批量重构成本预算」与证据链，样本 223 条（D12-D001 / 样本 93 / 阈值 57% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（oxdd52）
 
-- R08 基础页：[r08-001-cost-refactor-batch.md](r08-001-cost-refactor-batch.md)
-- 同模块 R08 关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
+- 基础页：[r08-001-cost-refactor-batch.md](r08-001-cost-refactor-batch.md)
+- 同模块关联页（D12-N004）：[r08-004-cost-image-datasheet-tokens.md](r08-004-cost-image-datasheet-tokens.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oxdd52）
@@ -179,3 +177,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：模型分档迁移成本](./r08-008-cost-model-tier-migration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·成本与配额管理：迁移计划 token 预算——性能复核与验收证据](./r08-deepen-002-cost-migration-plan.md)

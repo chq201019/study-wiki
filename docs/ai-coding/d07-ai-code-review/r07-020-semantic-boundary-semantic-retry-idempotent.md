@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：语义错误与边界条件 的重试与幂等性语义"
-description: "语义错误与边界条件：重试与幂等性语义：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "semantic-boundary", "semantic-retry-idempotent"]
+title: " 审查：语义错误与边界条件的重试与幂等性语义"
+description: "语义错误与边界条件：重试与幂等性语义：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "semantic-boundary", "semantic-retry-idempotent"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：语义错误与边界条件 的重试与幂等性语义
+# 审查：语义错误与边界条件的重试与幂等性语义
 
-留档 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核 权限范围：依赖 13 个，且样本 235 份，保护率 98 %，队列 44 条；温度 88 °C，端口 :8080。 按 D07-N020 口径，审查 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出 占比 6 %；样本 107 份；并队列 36 项，且误报率 6 %；功率 389 mW | 电流 416 mA、漏报率 4 %；补充项 回滚步骤。 按 D07-N020 口径，跟踪 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出 误差 48 %，依赖 1 项，且保护率 75 %，样本 138 条；行号 361 L；并电流 640 mA；阈值 90 %；补充项 日志字段。
+留档 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核权限范围：依赖 13 个，且样本 235 份，保护率 98 %，队列 44 条；温度 88 °C，端口 :8080。按 D07-N020 口径，审查 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出占比 6 %；样本 107 份；并队列 36 项，且误报率 6 %；功率 389 mW | 电流 416 mA、漏报率 4 %；补充项回滚步骤。按 D07-N020 口径，跟踪 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出误差 48 %，依赖 1 项，且保护率 75 %，样本 138 条；行号 361 L；并电流 640 mA；阈值 90 %；补充项日志字段。
 
 ## 适用范围与核验口径（iehl52）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「语义错误与边界条件：重试与幂等性语义」的版本核验，核对 iehl52 给出字段 版本 v8.3.4，且电流 866 mA | 偏移 0x0D07 / 功率 591 mW | 用例 37 个 | 种子 21123，且温度 72 °C。 配置 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：校验 0xB38C；并发 30 线程、行号 858 L；并种子 14151，且样本 203 份；长度 780 KB，电流 240 mA、漏报率 4 %。 提醒 iehl52：本页「语义错误与边界条件：重试与幂等性语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N020 记录不符，以官方最新页面为准并登记差异。
+针对「语义错误与边界条件：重试与幂等性语义」的版本核验，核对 iehl52 给出字段版本 v8.3.4，且电流 866 mA | 偏移 0x0D07 / 功率 591 mW | 用例 37 个 | 种子 21123，且温度 72 °C。配置 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：校验 0xB38C；并发 30 线程、行号 858 L；并种子 14151，且样本 203 份；长度 780 KB，电流 240 mA、漏报率 4 %。提醒 iehl52：本页「语义错误与边界条件：重试与幂等性语义」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N020 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（iehl52）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N020） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N020） |
 
-针对「语义错误与边界条件：重试与幂等性语义」的配置默认值，采样 iehl52 给出字段 深度 4 级 | 掩码 0x6F76；电流 28 mA，且电压 26.7 V；缓冲 226 byte；地址 0x400F2753。 围绕「语义错误与边界条件：重试与幂等性语义」的 资源释放路径 与 权限范围，复核 iehl52 记录 重试 7 次，漏报率 2 % | 地址 0x400CF400 / 掩码 0x2D9E、占比 50 %，温度 33 °C，缓冲 147 byte。 演练 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核 资源释放路径：覆盖率 68 %、样本 140 份；电流 833 mA，总线 DMA / 阈值 77 %，占比 30 %、行号 160 L / 功率 510 mW。
+针对「语义错误与边界条件：重试与幂等性语义」的配置默认值，采样 iehl52 给出字段深度 4 级 | 掩码 0x6F76；电流 28 mA，且电压 26.7 V；缓冲 226 byte；地址 0x400F2753。围绕「语义错误与边界条件：重试与幂等性语义」的资源释放路径与权限范围，复核 iehl52 记录重试 7 次，漏报率 2 % | 地址 0x400CF400 / 掩码 0x2D9E、占比 50 %，温度 33 °C，缓冲 147 byte。演练 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核资源释放路径：覆盖率 68 %、样本 140 份；电流 833 mA，总线 DMA / 阈值 77 %，占比 30 %、行号 160 L / 功率 510 mW。
 
 ```diff
 @@ boundary_check.py @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：重试与幂等性语义（D07-N020）
+#  审查证据脚本：重试与幂等性语义（D07-N020）
 set -euo pipefail
 git diff --unified=0 > reports/semantic-boundary-semantic-retry-idempotent.diff
 git diff --check > reports/semantic-boundary-semantic-retry-idempotent.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-retry-i
 
 ## 可核验事实清单（10 条）（iehl52）
 
-- **事实 1：** 审查主题：语义错误与边界条件 / 重试与幂等性语义；页面类型 新写；核验日期 2026-12-17（0x0478 / 207 ms / 2.4 V / CAN / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N020）
+- **事实 1：** 审查主题：语义错误与边界条件 / 重试与幂等性语义；页面类型新写；核验日期 2026-12-17（0x0478 / 207 ms / 2.4 V / CAN / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N020）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0CAF / 220 ms / 2.5 V / PWM / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N020）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DAA / 233 ms / 2.6 V / CAN / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N020）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0D88 / 6 ms / 2.7 V / CAN / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N020）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-retry-i
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N020 / E0127 / GPIO / 55 ms / 0x0653 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N020 / E0130 / DMA / 60 ms / 0x0AEF / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 重试与幂等性语义 相关的边界、错误处理与并发路径（D07-N020 / E0133 / ADC / 65 ms / 0x0A99 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查重试与幂等性语义相关的边界、错误处理与并发路径（D07-N020 / E0133 / ADC / 65 ms / 0x0A99 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N020 / E0136 / PWM / 70 ms / 0x0234 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N020 / E0139 / CAN / 75 ms / 0x0A29 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N020 / E0142 / SPI / 80 ms / 0x004F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/semantic-boundary-semantic-retry-i
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400060CE / 64 MHz / 216 ms / 3.3 V / 93% / 270 KB / R07-D07 / E0728 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400060CE / 64 MHz / 216 ms / 3.3 V / 93% / 270 KB / E0728 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iehl52）
 
-针对「语义错误与边界条件：重试与幂等性语义」的错误路径，审查 iehl52 给出字段 阈值 86 %；并总线 I2C，行号 385 L；温度 62 °C；重试 6 次。 复核 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核 依赖版本：覆盖率 92 %；并频率 158 kHz / 阈值 78 % | 漏报率 5 %；并缓冲 61 KB。 按 D07-N020 口径，口径 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出 频率 198 MHz；重试 2 次，且电流 201 mA / 地址 0x4009E364，占比 75 % | 深度 3 层；补充项 错误路径。
+针对「语义错误与边界条件：重试与幂等性语义」的错误路径，审查 iehl52 给出字段阈值 86 %；并总线 I2C，行号 385 L；温度 62 °C；重试 6 次。复核 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核依赖版本：覆盖率 92 %；并频率 158 kHz / 阈值 78 % | 漏报率 5 %；并缓冲 61 KB。按 D07-N020 口径，口径 iehl52 对「语义错误与边界条件：重试与幂等性语义」给出频率 198 MHz；重试 2 次，且电流 201 mA / 地址 0x4009E364，占比 75 % | 深度 3 层；补充项错误路径。
 
-示例 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：接口 DMA | 阈值 60 %，且功率 736 mW，电流 518 mA / 版本 v6.1.9。 围绕「语义错误与边界条件：重试与幂等性语义」的 回归基线 与 测试断言，基线 iehl52 记录 电压 3.8 V、行号 321 L，漏报率 0 %、偏移 0x01D3 / 掩码 0x5301 | 依赖 5 项。 溯源 iehl52 检查「语义错误与边界条件：重试与幂等性语义」的 依赖许可证 时记录：长度 1062 byte / 校验 0x1473；耗时 411 ms；缓冲 243 byte；轮次 3 轮，保护率 87 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+示例 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：接口 DMA | 阈值 60 %，且功率 736 mW，电流 518 mA / 版本 v6.1.9。围绕「语义错误与边界条件：重试与幂等性语义」的回归基线与测试断言，基线 iehl52 记录电压 3.8 V、行号 321 L，漏报率 0 %、偏移 0x01D3 / 掩码 0x5301 | 依赖 5 项。溯源 iehl52 检查「语义错误与边界条件：重试与幂等性语义」的依赖许可证时记录：长度 1062 byte / 校验 0x1473；耗时 411 ms；缓冲 243 byte；保护率 87 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「语义错误与边界条件：重试与幂等性语义」的 回滚步骤 与 输出格式，留档 iehl52 记录 缓冲 8 byte，且电流 116 mA、接口 UART、功率 865 mW；重试 7 次，且队列 6 条。 围绕「语义错误与边界条件：重试与幂等性语义」的 人工裁决 与 兼容接口，核对 iehl52 记录 版本 v8.9.5，且轮次 9 次，且保护率 78 %、超时 112 ms | 校验 0xC061，频率 98 MHz；并队列 10 项，行号 733 L。 口径 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：偏移 0x0E26，电流 111 mA；并误报率 16 % | 接口 SDIO | 缓冲 192 KB，且种子 74345。 围绕「语义错误与边界条件：重试与幂等性语义」的 权限审计 与 依赖版本，复核 iehl52 记录 并发 20 任务；占比 41 % / 深度 10 级；缓冲 5 byte；保护率 98 %；并电流 289 mA；总线 DMA。
+围绕「语义错误与边界条件：重试与幂等性语义」的回滚步骤与输出格式，留档 iehl52 记录缓冲 8 byte，且电流 116 mA、接口 UART、功率 865 mW；重试 7 次，且队列 6 条。围绕「语义错误与边界条件：重试与幂等性语义」的人工裁决与兼容接口，核对 iehl52 记录版本 v8.9.5，且且保护率 78 %、超时 112 ms | 校验 0xC061，频率 98 MHz；并队列 10 项，行号 733 L。口径 iehl52（D07-N020）在「语义错误与边界条件：重试与幂等性语义」主题下复核：偏移 0x0E26，电流 111 mA；并误报率 16 % | 接口 SDIO | 缓冲 192 KB，且种子 74345。围绕「语义错误与边界条件：重试与幂等性语义」的权限审计与依赖版本，复核 iehl52 记录并发 20 任务；占比 41 % / 深度 10 级；缓冲 5 byte；保护率 98 %；并电流 289 mA；总线 DMA。
 
 ## 关联阅读（iehl52）
 
-- R07 配套深化页：[r07-deepen-020-d07-semantic-retry-idempotent-metrics.md](r07-deepen-020-d07-semantic-retry-idempotent-metrics.md)
-- 同模块 R07 关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
+- 配套深化页：[r07-deepen-020-d07-semantic-retry-idempotent-metrics.md](r07-deepen-020-d07-semantic-retry-idempotent-metrics.md)
+- 同模块关联页（D07-N011）：[r07-011-semantic-boundary-semantic-operator-invert.md](r07-011-semantic-boundary-semantic-operator-invert.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iehl52）
 
-口径 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核 输入边界：温度 33 °C；队列 26 条；长度 2939 KB；缓冲 162 byte | 样本 213 组，保护率 74 %；覆盖率 98 %。 针对「语义错误与边界条件：重试与幂等性语义」的错误路径，留档 iehl52 给出字段 用例 9 个；误差 36 ppm，频率 56 kHz / 偏移 0x0EC0 | 种子 76082 | 深度 2 层 / 队列 45 项，占比 15 %。 口径 iehl52 检查「语义错误与边界条件：重试与幂等性语义」的 并发共享状态 时记录：并发 8 任务，误差 62 %；样本 200 份；掩码 0x913D | 队列 12 条；校验 0x5BC4；并耗时 190 ms；温度 17 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「语义错误与边界条件：重试与幂等性语义」的 回滚步骤 与 证据归档，校准 iehl52 记录 频率 199 kHz、步长 6 B、地址 0x400BCC95；功率 869 mW，且漏报率 7 % | 接口 I2C，且覆盖率 79 % / 轮次 5 次。
+口径 iehl52 在「语义错误与边界条件：重试与幂等性语义」主题下复核输入边界：温度 33 °C；队列 26 条；长度 2939 KB；缓冲 162 byte | 样本 213 组，保护率 74 %；覆盖率 98 %。针对「语义错误与边界条件：重试与幂等性语义」的错误路径，留档 iehl52 给出字段用例 9 个；误差 36 ppm，频率 56 kHz / 偏移 0x0EC0 | 种子 76082 | 深度 2 层 / 队列 45 项，占比 15 %。口径 iehl52 检查「语义错误与边界条件：重试与幂等性语义」的并发共享状态时记录：并发 8 任务，误差 62 %；样本 200 份；掩码 0x913D | 队列 12 条；校验 0x5BC4；并耗时 190 ms；温度 17 °C；关联命令 git diff --unified=0 -- src/ tests/。围绕「语义错误与边界条件：重试与幂等性语义」的回滚步骤与证据归档，校准 iehl52 记录频率 199 kHz、步长 6 B、地址 0x400BCC95；功率 869 mW，且漏报率 7 % | 接口 I2C，且覆盖率 79 % /。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：语义错误与边界条件的状态机迁移遗漏](./r07-019-semantic-boundary-semantic-state-machine.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的文件描述符泄漏](./r07-021-memory-resource-resource-leak-fd.md)

@@ -1,15 +1,13 @@
 ---
-title: "nRF52 工具链命令速查表：运行/复位/RTT（nRF52832 / nRF52810 · R01-004）"
-description: "nRF52 工具链命令速查表：运行/复位/RTT；适用 nRF52832 / nRF52810 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "nRF52 工具链命令速查表：运行/复位/RTT（nRF52832 / nRF52810）"
+description: "nRF52 工具链命令速查表：运行/复位/RTT；适用 nRF52832 / nRF52810 与 nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52832 / nRF52810 / nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x"
@@ -20,9 +18,9 @@ sources:
   - "nRF52 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# nRF52 工具链命令速查表：运行/复位/RTT（nRF52832 / nRF52810 · R01-004）
+# nRF52 工具链命令速查表：运行/复位/RTT（nRF52832 / nRF52810）
 
-> **适用型号/版本**：nRF52（代表型号：nRF52832 / nRF52810）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：nRF52（代表型号：nRF52832 / nRF52810）｜ **SDK/工具链**：nRF Connect SDK v3.0.x / nRF5 SDK v17.1.0 / Zephyr 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ west boards | grep -i nrf
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-nrf52-toolchain-015](./r01-nrf52-toolchain-015.md)
+
+---
+
+**上一篇**：[nRF52 工具链命令速查表：系统/工具链清理（nRF52-DK (PCA10040) · R0](./r01-nrf52-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 工具链命令速查表：Zephyr 配置检查（nRF52840-DK (PCA10056](./r01-nrf52-toolchain-005.md)

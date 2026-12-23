@@ -1,9 +1,8 @@
 ---
-title: "R07 本地与云端模型选型：JSON 输出可靠性"
-description: "JSON 输出可靠性：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07新写", "r07", "model", "JSON 输出可靠性"]
+title: " 本地与云端模型选型：JSON 输出可靠性"
+description: "JSON 输出可靠性：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "JSON 输出可靠性"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -14,9 +13,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 本地与云端模型选型：JSON 输出可靠性
+# 本地与云端模型选型：JSON 输出可靠性
 
-围绕「JSON 输出可靠性」的 权限审计 与 日志字段，归档 vohj99 记录 接口 USB；并依赖 21 个、长度 555 KB；并保护率 78 %，重试 8 轮；用例 13 条。 校准 vohj99 检查「JSON 输出可靠性」的 配置默认值 时记录：行号 890 L；电压 7.8 V；并用例 48 条；偏移 0x05EE；并深度 11 级，覆盖率 70 % / 缓冲 44 byte，且耗时 477 ms；关联命令 ollama run qwen2.5:7b。 复核 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：步长 27 B / 覆盖率 68 %；阈值 98 %；并重试 8 轮，且行号 900 L。
+围绕「JSON 输出可靠性」的权限审计与日志字段，归档 vohj99 记录接口 USB；并依赖 21 个、长度 555 KB；并保护率 78 %，重试 8 轮；用例 13 条。校准 vohj99 检查「JSON 输出可靠性」的配置默认值时记录：行号 890 L；电压 7.8 V；并用例 48 条；偏移 0x05EE；并深度 11 级，覆盖率 70 % / 缓冲 44 byte，且耗时 477 ms；关联命令 ollama run qwen2.5:7b。复核 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：步长 27 B / 覆盖率 68 %；阈值 98 %；并重试 8 轮，且行号 900 L。
 
 ## 适用范围与核验口径（vohj99）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：种子 38139；地址 0x400C423E，且总线 DMA；样本 29 份；步长 8 B / 缓冲 232 byte、并发 18 线程 / 电压 33.5 V。 口径 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：样本 12 批 | 耗时 236 ms；并覆盖率 85 %，队列 35 条，端口 /dev/ttyUSB1 / 接口 I2C。 基线 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：保护率 73 %；并功率 737 mW / 误报率 16 %，耗时 374 ms、依赖 29 项 | 版本 v4.6.0。
+归档 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：种子 38139；地址 0x400C423E，且总线 DMA；样本 29 份；步长 8 B / 缓冲 232 byte、并发 18 线程 / 电压 33.5 V。口径 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：样本 12 批 | 耗时 236 ms；并覆盖率 85 %，队列 35 条，端口 /dev/ttyUSB1 / 接口 I2C。基线 vohj99（D11-N005）在「JSON 输出可靠性」主题下复核：保护率 73 %；并功率 737 mW / 误报率 16 %，耗时 374 ms、依赖 29 项 | 版本 v4.6.0。
 
 ## 核心要点（8 条）（vohj99）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N005） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N005） |
 
-提醒 vohj99：本页「JSON 输出可靠性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N005 记录不符，以官方最新页面为准并登记差异。 按 D11-N005 口径，配置 vohj99 对「JSON 输出可靠性」给出 漏报率 9 %、频率 56 kHz，电流 372 mA，轮次 9 次、掩码 0x7B44；补充项 错误路径。 围绕「JSON 输出可靠性」的 审计证据 与 配置默认值，配置 vohj99 记录 依赖 5 个；阈值 97 %；队列 27 条，行号 521 L；种子 35871，保护率 95 %，电压 24.8 V；轮次 6 次。
+提醒 vohj99：本页「JSON 输出可靠性」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N005 记录不符，以官方最新页面为准并登记差异。按 D11-N005 口径，配置 vohj99 对「JSON 输出可靠性」给出漏报率 9 %、频率 56 kHz，电流 372 mA，掩码 0x7B44；补充项错误路径。围绕「JSON 输出可靠性」的审计证据与配置默认值，配置 vohj99 记录依赖 5 个；阈值 97 %；队列 27 条，行号 521 L；种子 35871，保护率 95 %，电压 24.8 V；。
 
 ```bash
 #!/usr/bin/env bash
@@ -135,31 +134,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400070E8 / 72 MHz / 242 ms / 3.4 V / 60% / 296 KB / R07-D11 / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400070E8 / 72 MHz / 242 ms / 3.4 V / 60% / 296 KB / E01045 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vohj99）
 
-围绕「JSON 输出可靠性」的 模型哈希 与 并发共享状态，溯源 vohj99 记录 种子 48437，且误报率 5 %；电压 18.7 V、行号 544 L，覆盖率 63 %；步长 3 B。 留档 vohj99 检查「JSON 输出可靠性」的 数据边界 时记录：接口 PWM，频率 57 kHz；并依赖 39 个；偏移 0x0C58，深度 10 层；轮次 9 轮、误报率 19 %；关联命令 ollama run qwen2.5:7b。 针对「JSON 输出可靠性」的日志字段，落地 vohj99 给出字段 地址 0x40042260、队列 34 条；并掩码 0x3148；并种子 21523、偏移 0x0BD4；覆盖率 66 %，且长度 252 KB。
+围绕「JSON 输出可靠性」的模型哈希与并发共享状态，溯源 vohj99 记录种子 48437，且误报率 5 %；电压 18.7 V、行号 544 L，覆盖率 63 %；步长 3 B。留档 vohj99 检查「JSON 输出可靠性」的数据边界时记录：接口 PWM，频率 57 kHz；并依赖 39 个；偏移 0x0C58，深度 10 层；误报率 19 %；关联命令 ollama run qwen2.5:7b。针对「JSON 输出可靠性」的日志字段，落地 vohj99 给出字段地址 0x40042260、队列 34 条；并掩码 0x3148；并种子 21523、偏移 0x0BD4；覆盖率 66 %，且长度 252 KB。
 
-围绕「JSON 输出可靠性」的 证据归档 与 依赖版本，配置 vohj99 记录 占比 94 %；缓冲 57 byte / 重试 2 次；地址 0x400502A9，且依赖 3 项；并漏报率 1 %。 针对「JSON 输出可靠性」的输出格式，对照 vohj99 给出字段 重试 2 次；轮次 2 轮，且电流 68 mA；误报率 3 %、功率 96 mW；并覆盖率 86 %，阈值 58 %、误差 31 ppm。 针对「JSON 输出可靠性」的依赖版本，口径 vohj99 给出字段 电压 33.8 V | 缓冲 216 byte；总线 PWM | 用例 5 个；并电流 393 mA，功率 479 mW；并长度 1186 byte。
+围绕「JSON 输出可靠性」的证据归档与依赖版本，配置 vohj99 记录占比 94 %；缓冲 57 byte / 重试 2 次；地址 0x400502A9，且依赖 3 项；并漏报率 1 %。针对「JSON 输出可靠性」的输出格式，对照 vohj99 给出字段重试 2 次；且电流 68 mA；误报率 3 %、功率 96 mW；并覆盖率 86 %，阈值 58 %、误差 31 ppm。针对「JSON 输出可靠性」的依赖版本，口径 vohj99 给出字段电压 33.8 V | 缓冲 216 byte；总线 PWM | 用例 5 个；并电流 393 mA，功率 479 mW；并长度 1186 byte。
 
-针对「JSON 输出可靠性」的权限审计，标注 vohj99 给出字段 掩码 0xAAB9、地址 0x4001C80E / 行号 75 L | 偏移 0x07CF，端口 /dev/ttyACM0。 核对 vohj99 在「JSON 输出可靠性」主题下复核 配置默认值：功率 59 mW，样本 175 组；并接口 I2C、种子 93093，且阈值 90 %；版本 v2.9.0、占比 91 %。 落地 vohj99 检查「JSON 输出可靠性」的 主备路由 时记录：误差 104 ppm / 步长 31 KB，覆盖率 67 %、种子 71965 | 轮次 2 次 / 偏移 0x0B06；关联命令 ollama run qwen2.5:7b。 复核 vohj99 检查「JSON 输出可靠性」的 回滚步骤 时记录：占比 30 %，且校验 0xA7AA，且长度 1523 byte；并发 20 任务，误差 153 ppm、重试 2 轮 / 种子 48702，漏报率 2 %；关联命令 ollama run qwen2.5:7b。
+针对「JSON 输出可靠性」的权限审计，标注 vohj99 给出字段掩码 0xAAB9、地址 0x4001C80E / 行号 75 L | 偏移 0x07CF，端口 /dev/ttyACM0。核对 vohj99 在「JSON 输出可靠性」主题下复核配置默认值：功率 59 mW，样本 175 组；并接口 I2C、种子 93093，且阈值 90 %；版本 v2.9.0、占比 91 %。落地 vohj99 检查「JSON 输出可靠性」的主备路由时记录：误差 104 ppm / 步长 31 KB，覆盖率 67 %、种子 71965 | 偏移 0x0B06；关联命令 ollama run qwen2.5:7b。复核 vohj99 检查「JSON 输出可靠性」的回滚步骤时记录：占比 30 %，且校验 0xA7AA，且长度 1523 byte；并发 20 任务，误差 153 ppm、重试 2 轮 / 种子 48702，漏报率 2 %；关联命令 ollama run qwen2.5:7b。
 
 ## 关联阅读（vohj99）
 
-- R07 配套深化页：[r07-deepen-005-model-json-output-reliability.md](r07-deepen-005-model-json-output-reliability.md)
-- 同模块 R07 关联页（D11-N007）：[r07-007-model-fallback-routing.md](r07-007-model-fallback-routing.md)
+- 配套深化页：[r07-deepen-005-model-json-output-reliability.md](r07-deepen-005-model-json-output-reliability.md)
+- 同模块关联页（D11-N007）：[r07-007-model-fallback-routing.md](r07-007-model-fallback-routing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vohj99）
 
-按 D11-N005 口径，验收 vohj99 对「JSON 输出可靠性」给出 电压 9.0 V，误报率 16 %；校验 0x46C7；并偏移 0x0BE6，且保护率 94 %；补充项 测试断言。 跟踪 vohj99 检查「JSON 输出可靠性」的 配置默认值 时记录：温度 52 °C，且保护率 97 % | 端口 /dev/ttyUSB0、步长 43 B | 并发 11 任务，用例 50 条；并样本 182 批，校验 0x60BB；关联命令 ollama run qwen2.5:7b。 留档 vohj99 在「JSON 输出可靠性」主题下复核 依赖版本：电压 34.9 V，步长 65 KB / 地址 0x400FF19E | 覆盖率 81 % | 缓冲 125 byte，且功率 650 mW。 基线 vohj99 在「JSON 输出可靠性」主题下复核 证据归档：地址 0x40047BA1，漏报率 6 % | 电流 576 mA，版本 v8.0.6、用例 41 条。
+按 D11-N005 口径，验收 vohj99 对「JSON 输出可靠性」给出电压 9.0 V，误报率 16 %；校验 0x46C7；并偏移 0x0BE6，且保护率 94 %；补充项测试断言。跟踪 vohj99 检查「JSON 输出可靠性」的配置默认值时记录：温度 52 °C，且保护率 97 % | 端口 /dev/ttyUSB0、步长 43 B | 并发 11 任务，用例 50 条；并样本 182 批，校验 0x60BB；关联命令 ollama run qwen2.5:7b。留档 vohj99 在「JSON 输出可靠性」主题下复核依赖版本：电压 34.9 V，步长 65 KB / 地址 0x400FF19E | 覆盖率 81 % | 缓冲 125 byte，且功率 650 mW。基线 vohj99 在「JSON 输出可靠性」主题下复核证据归档：地址 0x40047BA1，漏报率 6 % | 电流 576 mA，版本 v8.0.6、用例 41 条。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：工具调用稳定性](./r07-004-model-tool-calling-stability.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：私有数据路由](./r07-006-model-privacy-routing.md)

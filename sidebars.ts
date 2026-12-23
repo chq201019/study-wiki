@@ -98,8 +98,8 @@ const rawSidebars: SidebarsConfig = {
     ...buildR06ColumnSidebar('software'),
     ...buildR07ColumnSidebar('software'),
     ...buildR08ColumnSidebar('software'),
-    {type: 'link', label: '完整 Rust 教程（R01+R02+R03+R04+R05+R06+R07+R08 · 累计 6,560 节）', href: '/docs/software/rust/'},
-    {type: 'link', label: 'AI 辅助开发（R01+R02+R03+R04+R05+R06+R07+R08 动态模块）', href: '/docs/ai-coding/'},
+    {type: 'link', label: 'Rust 专栏（24 章 + 5 专题 · 1,730 节）', href: '/docs/software/rust/'},
+    {type: 'link', label: 'AI 辅助开发', href: '/docs/ai-coding/'},
     {
       // 来自知识库同步的模块实战篇（docs/software/*.mdx 顶层文件）
       type: 'category',

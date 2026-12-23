@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·长度前缀分帧 的 AI 生成测试审查与失败修复——先写实现"
-description: "TDD 红绿重构工作流·长度前缀分帧 的测试审查与失败修复（先写实现）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·长度前缀分帧的 AI 生成测试审查与失败修复——先写实现"
+description: "TDD 红绿重构工作流·长度前缀分帧的测试审查与失败修复（先写实现）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-041-d06-tdd-frame-parser.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "cargo test -- --nocapture"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·长度前缀分帧 的 AI 生成测试审查与失败修复——先写实现
+# TDD 红绿重构工作流·长度前缀分帧的 AI 生成测试审查与失败修复——先写实现
 
-口径 jmuq99：时钟 143 MHz，电流 667 mA，温度 24 °C，重试 2 次。 示例 jmuq99：阈值 66 %；偏移 0x1F4B；校验 0x386A；样本 27 条；主题 TDD 红绿重构工作流·长度前缀分帧 的测试审查与失败修复先写实现。 复核 jmuq99：偏移 0x630E，功率 526 mW，重试 4 次，频率 777 kHz。
+口径 jmuq99：时钟 143 MHz，电流 667 mA，温度 24 °C，重试 2 次。示例 jmuq99：阈值 66 %；偏移 0x1F4B；校验 0x386A；样本 27 条；主题 TDD 红绿重构工作流·长度前缀分帧的测试审查与失败修复先写实现。复核 jmuq99：偏移 0x630E，功率 526 mW，重试 4 次，频率 777 kHz。
 
 ## 适用范围与核验口径（iqpibx）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 jmuq99：电压 3.1 V、校验 0x1AE7、重试 8 次、总线 SPI。 归档 jmuq99：超时 325 ms；接口 I2C；功率 464 mW；频率 504 kHz；校验 0x40B4。 示例 jmuq99：功率 81 mW、电压 2.3 V、时钟 238 MHz、频率 84 kHz。
+基线 jmuq99：电压 3.1 V、校验 0x1AE7、重试 8 次、总线 SPI。归档 jmuq99：超时 325 ms；接口 I2C；功率 464 mW；频率 504 kHz；校验 0x40B4。示例 jmuq99：功率 81 mW、电压 2.3 V、时钟 238 MHz、频率 84 kHz。
 
 ## 核心要点（8 条）（iqpibx）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-041） |
 | `pytest -q -k frame_parser --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-041） |
 
-示例 jmuq99：掩码 0x7133、频率 517 kHz、电压 3.4 V、总线 I2C。 示例 jmuq99：样本 32 组，总线 CAN，超时 507 ms，校验 0x07A4。 示例 jmuq99：掩码 0x7133，超时 310 ms，频率 760 kHz，电流 745 mA，样本 70 条。
+示例 jmuq99：掩码 0x7133、频率 517 kHz、电压 3.4 V、总线 I2C。示例 jmuq99：样本 32 组，总线 CAN，超时 507 ms，校验 0x07A4。示例 jmuq99：掩码 0x7133，超时 310 ms，频率 760 kHz，电流 745 mA，样本 70 条。
 
 ```python
 # AI 生成测试审查与修复（长度前缀分帧，问题：先写实现）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-041"
 
 ## 可核验事实清单（10 条）（iqpibx）
 
-- **事实 1：** 记录 D06-deepen-041：长度前缀分帧 使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0252 / 7 ms / 1.9 V / SPI / E0137 / 核验日期：2026-12-17）（D06-deepen-041）
+- **事实 1：** 记录 D06-deepen-041：长度前缀分帧使用 pytest / cargo test / JUnit 5，主命令 `cargo test -- --nocapture`（0x0252 / 7 ms / 1.9 V / SPI / E0137 / 核验日期：2026-12-17）（D06-deepen-041）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「长度前缀分帧」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x04C9 / 20 ms / 2.0 V / DMA / E0140 / 核验日期：2026-12-17）（D06-deepen-041）
 - **事实 3：** 失败模式：AI 生成测试出现「先写实现」：先写实现再补测试，测试从未在缺陷版本上失败过（0x04C8 / 33 ms / 2.1 V / GPIO / E0143 / 核验日期：2026-12-17）（D06-deepen-041）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0D18 / 46 ms / 2.2 V / CAN / E0146 / 核验日期：2026-12-17）（D06-deepen-041）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=60%, record=D06-deepen-041"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004087 / 48 MHz / 145 ms / 3.1 V / 92% / 199 KB / R06-D06 / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004087 / 48 MHz / 145 ms / 3.1 V / 92% / 199 KB / E0692 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iqpibx）
 
-复核 jmuq99：超时 41 ms；样本 108 份；时钟 46 MHz；偏移 0xA66D。 样例 jmuq99：样本 46 组；偏移 0x1F4B；温度 16 °C；超时 435 ms；频率 749 kHz；电流 289 mA。 跟踪 jmuq99：校验 0x0043，阈值 95 %，总线 GPIO，功率 585 mW，掩码 0x1D04，时钟 217 MHz；命令 cargo test -- --nocapture。
+复核 jmuq99：超时 41 ms；样本 108 份；时钟 46 MHz；偏移 0xA66D。样例 jmuq99：样本 46 组；偏移 0x1F4B；温度 16 °C；超时 435 ms；频率 749 kHz；电流 289 mA。跟踪 jmuq99：校验 0x0043，阈值 95 %，总线 GPIO，功率 585 mW，掩码 0x1D04，时钟 217 MHz；命令 cargo test -- --nocapture。
 
-验收 jmuq99：步长 7 B；超时 516 ms；频率 569 kHz；温度 28 °C。 验收 jmuq99：电压 2.0 V；掩码 0x1D1C；功率 628 mW；温度 60 °C；超时 56 ms；步长 37 KB。 记录 jmuq99：超时 579 ms；样本 14 组；偏移 0x40F5；校验 0x07A4。
+验收 jmuq99：步长 7 B；超时 516 ms；频率 569 kHz；温度 28 °C。验收 jmuq99：电压 2.0 V；掩码 0x1D1C；功率 628 mW；温度 60 °C；超时 56 ms；步长 37 KB。记录 jmuq99：超时 579 ms；样本 14 组；偏移 0x40F5；校验 0x07A4。
 
-验收 jmuq99：时钟 96 MHz；重试 1 次；步长 53 KB；频率 432 kHz。 记录 jmuq99：接口 CAN，超时 473 ms，频率 520 kHz，电压 2.6 V，阈值 60 %。 对照 jmuq99：步长 62 KB；超时 567 ms；时钟 209 MHz；功率 293 mW。 对照 jmuq99：掩码 0x7133，偏移 0x1F4B，重试 6 次，电压 2.1 V，接口 ADC。 跟踪 jmuq99：偏移 0x630E；电流 900 mA；总线 ADC；接口 CAN。
+验收 jmuq99：时钟 96 MHz；重试 1 次；步长 53 KB；频率 432 kHz。记录 jmuq99：接口 CAN，超时 473 ms，频率 520 kHz，电压 2.6 V，阈值 60 %。对照 jmuq99：步长 62 KB；超时 567 ms；时钟 209 MHz；功率 293 mW。对照 jmuq99：掩码 0x7133，偏移 0x1F4B，重试 6 次，电压 2.1 V，接口 ADC。跟踪 jmuq99：偏移 0x630E；电流 900 mA；总线 ADC；接口 CAN。
 
 ## 关联阅读（iqpibx）
 
-- R06 基础页：[r06-041-d06-tdd-frame-parser.md](r06-041-d06-tdd-frame-parser.md)
-- 同模块 R06 关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
+- 基础页：[r06-041-d06-tdd-frame-parser.md](r06-041-d06-tdd-frame-parser.md)
+- 同模块关联页（D06-new-078）：[r06-078-d06-coverage-config-matrix.md](r06-078-d06-coverage-config-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iqpibx）
 
-复核 jmuq99：功率 807 mW、温度 86 °C、阈值 75 %、样本 85 组、时钟 22 MHz、超时 488 ms。 对照 jmuq99：时钟 39 MHz；频率 527 kHz；重试 1 轮；功率 844 mW；样本 70 组。 配置 jmuq99：电流 345 mA，总线 ADC，时钟 23 MHz，超时 296 ms，频率 731 kHz，偏移 0x9EE7。 核对 jmuq99：超时 169 ms，电压 2.9 V，总线 CAN，功率 444 mW，掩码 0x1D04，校验 0xAC62。 提醒 jmuq99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·长度前缀分帧 的测试审查与失败修复先写实现」记录不符以官方最新页面为准。 核对 jmuq99：记录 D06-deepen-041 的主题为「TDD 红绿重构工作流·长度前缀分帧 的测试审查与失败修复先写实现」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
+复核 jmuq99：功率 807 mW、温度 86 °C、阈值 75 %、样本 85 组、时钟 22 MHz、超时 488 ms。对照 jmuq99：时钟 39 MHz；频率 527 kHz；重试 1 轮；功率 844 mW；样本 70 组。配置 jmuq99：电流 345 mA，总线 ADC，时钟 23 MHz，超时 296 ms，频率 731 kHz，偏移 0x9EE7。核对 jmuq99：超时 169 ms，电压 2.9 V，总线 CAN，功率 444 mW，掩码 0x1D04，校验 0xAC62。提醒 jmuq99：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·长度前缀分帧的测试审查与失败修复先写实现」记录不符以官方最新页面为准。核对 jmuq99：记录 D06-deepen-041 的主题为「TDD 红绿重构工作流·长度前缀分帧的测试审查与失败修复先写实现」，命令 cargo test -- --nocapture 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·环形缓冲区容量的 AI 生成测试审查与失败修复——字符串编码](./r06-deepen-040-d06-boundary-ring-capacity.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·连接状态机的 AI 生成测试审查与失败修复——红未确认](./r06-deepen-042-d06-tdd-state-machine.md)

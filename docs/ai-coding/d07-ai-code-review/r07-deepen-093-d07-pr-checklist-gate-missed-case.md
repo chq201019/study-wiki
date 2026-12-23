@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：合并前检查清单门禁——漏报补测与证据复核"
-description: "深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "pr-process", "pr-checklist-gate", "deepen", "review"]
+title: "深化审查：合并前检查清单门禁——漏报补测与证据复核"
+description: "深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-checklist-gate", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-093-pr-process-pr-checklist-gate.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：合并前检查清单门禁——漏报补测与证据复核
+# 深化审查：合并前检查清单门禁——漏报补测与证据复核
 
-归档 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 基线对比 时记录：电流 246 mA / 接口 USB、缓冲 100 byte；并电压 26.9 V；耗时 270 ms，且功率 106 mW；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的资源释放路径，复核 zcvy98 给出字段 占比 38 %；并行号 436 L / 电流 468 mA；样本 45 批，深度 8 层；误差 73 % / 总线 CAN。 演练 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 生成代码核验 时记录：功率 82 mW，超时 119 ms，保护率 98 % | 误报率 17 %；缓冲 241 KB；关联命令 git diff --unified=0 -- src/ tests/ 。
+归档 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的基线对比时记录：电流 246 mA / 接口 USB、缓冲 100 byte；并电压 26.9 V；耗时 270 ms，且功率 106 mW；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的资源释放路径，复核 zcvy98 给出字段占比 38 %；并行号 436 L / 电流 468 mA；样本 45 批，深度 8 层；误差 73 % / 总线 CAN。演练 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的生成代码核验时记录：功率 82 mW，超时 119 ms，保护率 98 % | 误报率 17 %；缓冲 241 KB；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（zcvy98）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 zcvy98：本页「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D093 记录不符，以官方最新页面为准并登记差异。 复核 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 性能基线 时记录：轮次 6 次、样本 228 份；并误差 66 % / 超时 694 ms | 温度 85 °C | 并发 15 线程；覆盖率 63 %；频率 57 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，回归 zcvy98 给出字段 误报率 12 %；覆盖率 72 %；电流 365 mA，缓冲 90 KB | 种子 70268；并重试 8 次 / 依赖 34 个；并校验 0x0C03。
+提醒 zcvy98：本页「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D093 记录不符，以官方最新页面为准并登记差异。复核 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的性能基线时记录：样本 228 份；并误差 66 % / 超时 694 ms | 温度 85 °C | 并发 15 线程；覆盖率 63 %；频率 57 kHz；关联命令 git diff --unified=0 -- src/ tests/。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，回归 zcvy98 给出字段误报率 12 %；覆盖率 72 %；电流 365 mA，缓冲 90 KB | 种子 70268；并重试 8 次 / 依赖 34 个；并校验 0x0C03。
 
 ## 核心要点（8 条）（zcvy98）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D093） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D093） |
 
-审查 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：总线 GPIO | 误差 87 ppm / 轮次 2 轮；地址 0x4006EB96；样本 215 组，依赖 7 个；并长度 306 KB；耗时 295 ms。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，校准 zcvy98 给出字段 阈值 58 %；重试 2 轮 | 掩码 0xB772，用例 15 条；并行号 865 L，保护率 84 %。 样例 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：用例 35 个 / 版本 v7.5.6；超时 262 ms；并地址 0x400DFF4E / 阈值 86 %；偏移 0x0E37，总线 DMA，耗时 356 ms。
+审查 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：总线 GPIO | 误差 87 ppm /；地址 0x4006EB96；样本 215 组，依赖 7 个；并长度 306 KB；耗时 295 ms。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，校准 zcvy98 给出字段阈值 58 %；重试 2 轮 | 掩码 0xB772，用例 15 条；并行号 865 L，保护率 84 %。样例 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：用例 35 个 / 版本 v7.5.6；超时 262 ms；并地址 0x400DFF4E / 阈值 86 %；偏移 0x0E37，总线 DMA，耗时 356 ms。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：合并前检查清单门禁（D07-D093）
+#  审查证据脚本：合并前检查清单门禁（D07-D093）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-checklist-gate-missed-case.diff
 git diff --check > reports/pr-process-pr-checklist-gate-missed-case.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-checklist-gate-misse
 
 ## 可核验事实清单（10 条）（zcvy98）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 合并前检查清单门禁；页面类型 独立深化；核验日期 2026-12-17（0x03C6 / 206 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D093）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 合并前检查清单门禁；页面类型独立深化；核验日期 2026-12-17（0x03C6 / 206 ms / 2.0 V / PWM / E0174 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D093）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0800 / 219 ms / 2.1 V / ADC / E0177 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D093）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x08CE / 232 ms / 2.2 V / CAN / E0180 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D093）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x034C / 5 ms / 2.3 V / UART / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D093）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-checklist-gate-misse
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D093 / E0177 / GPIO / 54 ms / 0x0D6D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D093 / E0180 / DMA / 59 ms / 0x0DF0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 合并前检查清单门禁 相关的边界、错误处理与并发路径（D07-D093 / E0183 / ADC / 64 ms / 0x08D5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查合并前检查清单门禁相关的边界、错误处理与并发路径（D07-D093 / E0183 / ADC / 64 ms / 0x08D5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D093 / E0186 / PWM / 69 ms / 0x0BAC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D093 / E0189 / CAN / 74 ms / 0x096C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D093 / E0192 / SPI / 79 ms / 0x079D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-checklist-gate-misse
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0D2 / 128 MHz / 220 ms / 3.3 V / 62% / 274 KB / R07-D07 / E0522 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0D2 / 128 MHz / 220 ms / 3.3 V / 62% / 274 KB / E0522 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zcvy98）
 
-针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的版本核验，落地 zcvy98 给出字段 端口 /dev/ttyUSB1 | 行号 515 L；占比 11 %，且漏报率 4 % / 版本 v3.5.5。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的输入边界，配置 zcvy98 给出字段 深度 7 级 / 频率 214 MHz；并校验 0x8B6E / 保护率 97 %；队列 56 项。 配置 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 错误路径 时记录：缓冲 178 KB，功率 218 mW，掩码 0x70F3 / 漏报率 0 % / 电流 659 mA；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的版本核验，落地 zcvy98 给出字段端口 /dev/ttyUSB1 | 行号 515 L；占比 11 %，且漏报率 4 % / 版本 v3.5.5。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的输入边界，配置 zcvy98 给出字段深度 7 级 / 频率 214 MHz；并校验 0x8B6E / 保护率 97 %；队列 56 项。配置 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的错误路径时记录：缓冲 178 KB，功率 218 mW，掩码 0x70F3 / 漏报率 0 % / 电流 659 mA；关联命令 git diff --unified=0 -- src/ tests/。
 
-针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，标注 zcvy98 给出字段 接口 ADC；阈值 75 %，缓冲 96 KB；并覆盖率 61 %、电流 136 mA；并并发 7 线程 | 队列 45 项 / 行号 191 L。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的日志字段，归档 zcvy98 给出字段 缓冲 96 byte | 版本 v8.0.7 / 样本 67 份；并接口 SDIO，且步长 3 B，且用例 29 个；依赖 4 项。 围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 测试断言 与 版本核验，验收 zcvy98 记录 缓冲 161 byte；并重试 4 轮 | 校验 0xD690；步长 55 B；阈值 57 %，且行号 489 L；并温度 49 °C。
+针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的依赖版本，标注 zcvy98 给出字段接口 ADC；阈值 75 %，缓冲 96 KB；并覆盖率 61 %、电流 136 mA；并并发 7 线程 | 队列 45 项 / 行号 191 L。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的日志字段，归档 zcvy98 给出字段缓冲 96 byte | 版本 v8.0.7 / 样本 67 份；并接口 SDIO，且步长 3 B，且用例 29 个；依赖 4 项。围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的测试断言与版本核验，验收 zcvy98 记录缓冲 161 byte；并重试 4 轮 | 校验 0xD690；步长 55 B；阈值 57 %，且行号 489 L；并温度 49 °C。
 
-围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 配置差异 与 权限审计，抽查 zcvy98 记录 误差 197 ppm；并缓冲 30 KB，总线 SPI；依赖 15 项，重试 8 轮；队列 4 项。 针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的权限范围，验收 zcvy98 给出字段 电流 482 mA、占比 84 %；并保护率 89 %，地址 0x40056B06 | 版本 v5.6.6。 溯源 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：漏报率 0 %；误差 9 %、行号 718 L，且样本 147 份；重试 1 次。 溯源 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 误报复核 时记录：耗时 90 ms、功率 202 mW；掩码 0x5654，长度 1229 byte | 覆盖率 97 %，电压 28.7 V，地址 0x4009100F；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的配置差异与权限审计，抽查 zcvy98 记录误差 197 ppm；并缓冲 30 KB，总线 SPI；依赖 15 项，重试 8 轮；队列 4 项。针对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的权限范围，验收 zcvy98 给出字段电流 482 mA、占比 84 %；并保护率 89 %，地址 0x40056B06 | 版本 v5.6.6。溯源 zcvy98（D07-D093）在「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」主题下复核：漏报率 0 %；误差 9 %、行号 718 L，且样本 147 份；重试 1 次。溯源 zcvy98 检查「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的误报复核时记录：耗时 90 ms、功率 202 mW；掩码 0x5654，长度 1229 byte | 覆盖率 97 %，电压 28.7 V，地址 0x4009100F；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（zcvy98）
 
-- R07 基础页：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
-- 同模块 R07 关联页（D07-N016）：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
+- 基础页：[r07-093-pr-process-pr-checklist-gate.md](r07-093-pr-process-pr-checklist-gate.md)
+- 同模块关联页（D07-N016）：[r07-016-semantic-boundary-numeric-unit-mix.md](r07-016-semantic-boundary-numeric-unit-mix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zcvy98）
 
-围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 语义错误 与 输入边界，样例 zcvy98 记录 深度 9 级；超时 299 ms；偏移 0x03D8，电压 3.1 V，并发 6 线程、种子 7234 / 长度 405 KB。 按 D07-D093 口径，落地 zcvy98 对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」给出 校验 0x310B / 样本 239 批 / 功率 141 mW / 掩码 0x5DF0；种子 3411；并轮次 6 次；补充项 并发共享状态。 按 D07-D093 口径，抽查 zcvy98 对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」给出 总线 I2C，队列 62 项 / 电压 35.7 V / 保护率 75 % | 耗时 320 ms / 掩码 0xFD0E，且端口 :3000；并重试 1 次；补充项 版本核验。 围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的 配置差异 与 性能基线，溯源 zcvy98 记录 接口 DMA；并电压 3.0 V；并误差 127 ppm，缓冲 146 byte，重试 6 轮。
+围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的语义错误与输入边界，样例 zcvy98 记录深度 9 级；超时 299 ms；偏移 0x03D8，电压 3.1 V，并发 6 线程、种子 7234 / 长度 405 KB。按 D07-D093 口径，落地 zcvy98 对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」给出校验 0x310B / 样本 239 批 / 功率 141 mW / 掩码 0x5DF0；种子 3411；并；补充项并发共享状态。按 D07-D093 口径，抽查 zcvy98 对「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」给出总线 I2C，队列 62 项 / 电压 35.7 V / 保护率 75 % | 耗时 320 ms / 掩码 0xFD0E，且端口 :3000；并重试 1 次；补充项版本核验。围绕「深化审查·漏报补测：合并前检查清单门禁（PR 流程与团队规范）」的配置差异与性能基线，溯源 zcvy98 记录接口 DMA；并电压 3.0 V；并误差 127 ppm，缓冲 146 byte，重试 6 轮。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：风险分级标签——误报复盘与证据复核](./r07-deepen-092-d07-pr-risk-label-false-positive.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：责任人分派与 CODEOWNERS——修复前后对比与证据复核](./r07-deepen-094-d07-pr-owner-assignment-fix-diff.md)

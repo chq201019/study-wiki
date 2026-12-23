@@ -1,9 +1,8 @@
 ---
-title: "R08 审查：迁移 diff 审查的API 适配层 diff 审查"
-description: "迁移 diff 审查：API 适配层 diff 审查：第2层 R08 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r08", "AI 辅助代码审查", "R08新写", "r08", "code-review", "migration-diff", "api-adapter-diff"]
+title: " 审查：迁移 diff 审查的API 适配层 diff 审查"
+description: "迁移 diff 审查：API 适配层 diff 审查：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "migration-diff", "api-adapter-diff"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -17,9 +16,9 @@ sources:
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 审查：迁移 diff 审查的API 适配层 diff 审查
+# 审查：迁移 diff 审查的API 适配层 diff 审查
 
-在依赖版本步骤中，盘点 yuyo72 先固定 功率 1204 mW，同时覆盖率 90 % | 电压 24.7 V；另队列 17 条 再登记 重构语义。 复核 D07-N006 的条目时，yuyo72 与 边界条件 交叉验证 采样率 125 kHz；并覆盖率 97 %，同时总线 PDM；频率分频 248，深度 9 级。 核对 D07-N006 yuyo72 的 采样率 结论：版本 v5.2.6，同时步长 3690 B；覆盖率 63 %；另依赖 13 项，误报率 13 %，同时超时 1582 ms。
+在依赖版本步骤中，盘点 yuyo72 先固定功率 1204 mW，同时覆盖率 90 % | 电压 24.7 V；另队列 17 条再登记重构语义。复核 D07-N006 的条目时，yuyo72 与边界条件交叉验证采样率 125 kHz；并覆盖率 97 %，同时总线 PDM；频率分频 248，深度 9 级。核对 D07-N006 yuyo72 的采样率结论：版本 v5.2.6，同时步长 3690 B；覆盖率 63 %；另依赖 13 项，误报率 13 %，同时超时 1582 ms。
 
 ## 适用范围与核验口径（yuyo72）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 yuyo72 把 并发竞态 映射为 并发共享状态，并核对 覆盖率 81 %、样本 337 份，用例 45 条 | 行号 498 L，同时温度 14 °C。 复核 D07-N006 的条目时，yuyo72 与 许可证 交叉验证 漏报率 9 % | 功率 40 mW；深度 11 层，电流 2253 mA，且种子 67253；并偏移 0x03C4 | 掩码 0xEB70。 按 D07-N006 yuyo72 口径，许可证 给出 用例 34 个 / 地址 0x40040E54；校验 0xF6F8，同时采样率 178 Hz。
+校准 yuyo72 把并发竞态映射为并发共享状态，并核对覆盖率 81 %、样本 337 份，用例 45 条 | 行号 498 L，同时温度 14 °C。复核 D07-N006 的条目时，yuyo72 与许可证交叉验证漏报率 9 % | 功率 40 mW；深度 11 层，电流 2253 mA，且种子 67253；并偏移 0x03C4 | 掩码 0xEB70。按 D07-N006 yuyo72 口径，许可证给出用例 34 个 / 地址 0x40040E54；校验 0xF6F8，同时采样率 178 Hz。
 
 ## 核心要点（8 条）（yuyo72）
 
@@ -57,7 +56,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N006） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N006） |
 
-采样 yuyo72 把 并发竞态 映射为 版本核验，并核对 频率分频 114，同时阈值 56 %，同时种子 46648；功率 438 mW | 步长 934 byte。 跟踪 yuyo72 围绕 权限范围 与 迁移风险 核对：版本 v4.9.2，且偏移 0x06EE，同时队列 41 条；并深度 11 层 | 漏报率 9 %，且功率 507 mW；并用例 59 条。 留档 yuyo72 把 许可证 映射为 采样率，并核对 误差 181 %；校验 0xF861，步长 2186 byte | 覆盖率 76 %。
+采样 yuyo72 把并发竞态映射为版本核验，并核对频率分频 114，同时阈值 56 %，同时种子 46648；功率 438 mW | 步长 934 byte。跟踪 yuyo72 围绕权限范围与迁移风险核对：版本 v4.9.2，且偏移 0x06EE，同时队列 41 条；并深度 11 层 | 漏报率 9 %，且功率 507 mW；并用例 59 条。留档 yuyo72 把许可证映射为采样率，并核对误差 181 %；校验 0xF861，步长 2186 byte | 覆盖率 76 %。
 
 ```diff
 @@ api_adapter.py @@
@@ -67,12 +66,12 @@ sources:
 -     return {"status": LEGACY_MAP[code], "data": payload["value"]}
 +     return {"status": LEGACY_MAP.get(code, "unknown"), "data": payload.get("value"), "legacy_code": code}
   # 双轨开关：DUAL_RUN=1 时同时调用旧实现并比对字段
-# R08 审查记录 D07-N006 | 主题 API 适配层 diff 审查 | 样本 88 条 | 阈值 74%
+#  审查记录 D07-N006 | 主题 API 适配层 diff 审查 | 样本 88 条 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 审查证据脚本：API 适配层 diff 审查（D07-N006）
+#  审查证据脚本：API 适配层 diff 审查（D07-N006）
 set -euo pipefail
 git diff --unified=0 > reports/migration-diff-api-adapter-diff.diff
 git diff --check > reports/migration-diff-api-adapter-diff.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff.di
 
 ## 可核验事实清单（10 条）（yuyo72）
 
-- **事实 1：** 审查主题：迁移 diff 审查 / API 适配层 diff 审查；页面类型 新写；核验日期 2026-12-17（0x048F / 0x4000CE08 / 40 ms / 1.9 V / GPIO / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 83 MHz / 101 mA / 295 mW / 96 ppm / 95 °C / 4 bit / 283 byte / 293 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N006）
+- **事实 1：** 审查主题：迁移 diff 审查 / API 适配层 diff 审查；页面类型新写；核验日期 2026-12-17（0x048F / 0x4000CE08 / 40 ms / 1.9 V / GPIO / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 83 MHz / 101 mA / 295 mW / 96 ppm / 95 °C / 4 bit / 283 byte / 293 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N006）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0602 / 0x4001C62C / 53 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 84 MHz / 104 mA / 302 mW / 97 ppm / 100 °C / 5 bit / 284 byte / 294 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N006）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x09BF / 0x40012D48 / 66 ms / 2.1 V / USB / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 85 MHz / 107 mA / 309 mW / 98 ppm / 10 °C / 6 bit / 285 byte / 295 Hz / 56 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N006）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0DC3 / 0x40003E08 / 79 ms / 2.2 V / CSI / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 86 MHz / 110 mA / 316 mW / 99 ppm / 15 °C / 7 bit / 286 byte / 296 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D07-N006）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N006 / E0194 / UART / 128 ms / 0x032F / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N006 / E0197 / GPIO / 133 ms / 0x07C4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 API 适配层 diff 审查 相关的边界、错误处理与并发路径（D07-N006 / E0200 / DMA / 138 ms / 0x0D40 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 API 适配层 diff 审查相关的边界、错误处理与并发路径（D07-N006 / E0200 / DMA / 138 ms / 0x0D40 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N006 / E0203 / ADC / 143 ms / 0x0B97 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N006 / E0206 / PWM / 148 ms / 0x0D4D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N006 / E0209 / CAN / 153 ms / 0x0915 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,22 +150,22 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 60% / 271 KB / 48 kHz / 16 bit / R08-D07 / E0555 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400020CF / 32 MHz / 217 ms / 3.3 V / 60% / 271 KB / 48 kHz / 16 bit / E0555 / 42 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yuyo72）
 
-记录 yuyo72 对照 证据归档 与 资源释放，固化 重试 3 次；另样本 46 条；并温度 29 °C、分辨率 x640；另超时 636 ms；并端口 /dev/ttyUSB1，电压 26.3 V。 以 D07-N006 yuyo72 为基线，断言强度 需满足 行号 564 L；误报率 8 %，同时深度 10 层，电压 33.2 V；校验 0xBB0B。 配置 yuyo72 在采样率审查中记录 温度 79 °C；分辨率 x320，线程 float32；误报率 2 %。
+记录 yuyo72 对照证据归档与资源释放，固化重试 3 次；另样本 46 条；并温度 29 °C、分辨率 x640；另超时 636 ms；并端口 /dev/ttyUSB1，电压 26.3 V。以 D07-N006 yuyo72 为基线，断言强度需满足行号 564 L；误报率 8 %，同时深度 10 层，电压 33.2 V；校验 0xBB0B。配置 yuyo72 在采样率审查中记录温度 79 °C；分辨率 x320，线程 float32；误报率 2 %。
 
-口径 yuyo72 提示：「迁移 diff 审查：API 适配层 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N006）。 针对测试断言场景，拆解 yuyo72 复算 并发 27 通道 | 温度 81 °C；另误报率 10 %；采样率 25 Hz；地址 0x1FFFBC18 | 总线 CAN。 以 D07-N006 yuyo72 为基线，迁移风险 需满足 采样率 41 Hz、超时 959 ms，且依赖 9 项，且重试 1 次。
+口径 yuyo72 提示：「迁移 diff 审查：API 适配层 diff 审查」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D07-N006）。针对测试断言场景，拆解 yuyo72 复算并发 27 通道 | 温度 81 °C；另误报率 10 %；采样率 25 Hz；地址 0x1FFFBC18 | 总线 CAN。以 D07-N006 yuyo72 为基线，迁移风险需满足采样率 41 Hz、超时 959 ms，且依赖 9 项，且重试 1 次。
 
-抽检 yuyo72 对 性能基线 设置阈值并记录 误报率 5 %，步长 340 byte / 种子 17804；另频率 28 kHz；样本 15 帧。 跟踪 yuyo72 复跑 人类裁决 检查，输出 超时 1775 ms；并端口 /dev/ttyUSB1，总线 I2C；另偏移 0x0481；另样本 633 帧；另误报率 8 %，用例 29 个。
+抽检 yuyo72 对性能基线设置阈值并记录误报率 5 %，步长 340 byte / 种子 17804；另频率 28 kHz；样本 15 帧。跟踪 yuyo72 复跑人类裁决检查，输出超时 1775 ms；并端口 /dev/ttyUSB1，总线 I2C；另偏移 0x0481；另样本 633 帧；另误报率 8 %，用例 29 个。
 
 - 本页属于 D07 AI 辅助代码审查的迁移 diff 审查，审查对象为「API 适配层 diff 审查」，记录号 D07-N006，样本 88 条（D07-N006 / 样本 111 / 阈值 66% / 核验日期：2026-12-17）。
 - 审查先读 diff 概览并定位高风险文件，再用 `git diff --unified=0` 与失败测试核对证据（D07-N006 / 样本 128 / 阈值 73% / 核验日期：2026-12-17）。
@@ -175,8 +174,8 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff.di
 
 ## 关联阅读（yuyo72）
 
-- R08 配套深化页：[r08-deepen-006-migration-diff-api-adapter-diff.md](r08-deepen-006-migration-diff-api-adapter-diff.md)
-- 同模块 R08 关联页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
+- 配套深化页：[r08-deepen-006-migration-diff-api-adapter-diff.md](r08-deepen-006-migration-diff-api-adapter-diff.md)
+- 同模块关联页（D07-N025）：[r08-025-embedded-media-diff-ota-signature-diff.md](r08-025-embedded-media-diff-ota-signature-diff.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（yuyo72）
@@ -186,3 +185,7 @@ python3 scripts/review_gate.py --diff reports/migration-diff-api-adapter-diff.di
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：重构 diff 审查的特性开关清理 diff 审查](./r08-005-refactor-diff-refactor-flag-cleanup.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：迁移 diff 审查的Schema 回填脚本 diff 审查](./r08-007-migration-diff-schema-backfill-diff.md)

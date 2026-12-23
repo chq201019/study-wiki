@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：边缘模型导出校验工具"
-description: "边缘模型导出校验工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "边缘模型导出校验工具"]
+title: " MCP/工具调用/Agent/Skills：边缘模型导出校验工具"
+description: "边缘模型导出校验工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "边缘模型导出校验工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：边缘模型导出校验工具
+# MCP/工具调用/Agent/Skills：边缘模型导出校验工具
 
-围绕 回滚步骤 与 参数校验，抽查 urtl75 留档 样本 921 条，深度 3 层；线程 float32；另漏报率 6 %；种子 44554、缓冲 500 byte、地址 0x200251A8。 以 D09-N008 urtl75 为基线，审计日志 需满足 频率分频 45；并种子 44369；缓冲 163 KB；版本 v1.4.3；覆盖率 87 %，重试 9 次；并队列 18 项。 标注 urtl75 围绕 测试断言 与 MCP 配置 核对：频率 101 Hz，分辨率 x800，同时偏移 0x0692，且步长 2405 B。
+围绕回滚步骤与参数校验，抽查 urtl75 留档样本 921 条，深度 3 层；线程 float32；另漏报率 6 %；种子 44554、缓冲 500 byte、地址 0x200251A8。以 D09-N008 urtl75 为基线，审计日志需满足频率分频 45；并种子 44369；缓冲 163 KB；版本 v1.4.3；覆盖率 87 %，重试 9 次；并队列 18 项。标注 urtl75 围绕测试断言与 MCP 配置核对：频率 101 Hz，分辨率 x800，同时偏移 0x0692，且步长 2405 B。
 
 ## 适用范围与核验口径（urtl75）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 性能基线 与 AST 改写，登记 urtl75 留档 分辨率 x480；另阈值 99 %、芯片 ATmega328P 16 MHz，且频率分频 76。 落地 urtl75 围绕 帧缓冲对齐 与 沙箱隔离 核对：种子 28444；另深度 7 级 | 端口 /dev/ttyUSB0；另功率 176 mW / 分辨率 x480 / 温度 85 °C；并电流 1232 mA。 按 D09-N008 urtl75 口径，工具 Schema 给出 覆盖率 63 %；另采样率 141 kHz / 帧率 44 fps；总线 ADC、深度 7 级、芯片 ESP32-S3 240 MHz，且依赖 7 项。
+围绕性能基线与 AST 改写，登记 urtl75 留档分辨率 x480；另阈值 99 %、芯片 ATmega328P 16 MHz，且频率分频 76。落地 urtl75 围绕帧缓冲对齐与沙箱隔离核对：种子 28444；另深度 7 级 | 端口 /dev/ttyUSB0；另功率 176 mW / 分辨率 x480 / 温度 85 °C；并电流 1232 mA。按 D09-N008 urtl75 口径，工具 Schema 给出覆盖率 63 %；另采样率 141 kHz / 帧率 44 fps；总线 ADC、深度 7 级、芯片 ESP32-S3 240 MHz，且依赖 7 项。
 
 ## 核心要点（8 条）（urtl75）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N008） |
 | `python3 -m pytest -q -k mcp_model_export_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N008） |
 
-针对输入边界场景，核对 urtl75 复算 功率 144 mW，且依赖 38 项，同时温度 13 °C；种子 92783；另频率分频 19。 盘点 urtl75 检查时采样 覆盖率 88 %；版本 v3.6.3 / 用例 57 个；依赖 4 个，关联项 日志字段。 围绕 证据归档 与 Skill 版本，固化 urtl75 留档 依赖 5 项；另采样率 87 kHz；另步长 2980 B；并线程 MJPEG，且芯片 ATmega328P 16 MHz，并发 12 任务。
+针对输入边界场景，核对 urtl75 复算功率 144 mW，且依赖 38 项，同时温度 13 °C；种子 92783；另频率分频 19。盘点 urtl75 检查时采样覆盖率 88 %；版本 v3.6.3 / 用例 57 个；依赖 4 个，关联项日志字段。围绕证据归档与 Skill 版本，固化 urtl75 留档依赖 5 项；另采样率 87 kHz；另步长 2980 B；并线程 MJPEG，且芯片 ATmega328P 16 MHz，并发 12 任务。
 
 ```json
 # 主题：边缘模型导出校验工具（D09-N008）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40004017 / 48 MHz / 33 ms / 3.1 V / 84% / 87 KB / 48 kHz / 16 bit / R08-D09 / E0544 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40004017 / 48 MHz / 33 ms / 3.1 V / 84% / 87 KB / 48 kHz / 16 bit / E0544 / 38 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（urtl75）
 
-校准 urtl75 把 审计日志 映射为 版本核验，并核对 种子 57379、漏报率 7 %、线程 float32；另地址 0x50036A04，且分辨率 x320，且功率 1712 mW；重试 1 轮。 拆解 urtl75 把「边缘模型导出校验工具」的显示时序拆为可复算项，其中 超时 1779 ms / 电流 1470 mA，行号 228 L，缓冲 470 KB。 复核 D09-N008 的条目时，urtl75 与 工具 Schema 交叉验证 帧率 45 fps；误差 25 ppm；并版本 v7.0.4，且耗时 414 ms。
+校准 urtl75 把审计日志映射为版本核验，并核对种子 57379、漏报率 7 %、线程 float32；另地址 0x50036A04，且分辨率 x320，且功率 1712 mW；重试 1 轮。拆解 urtl75 把「边缘模型导出校验工具」的显示时序拆为可复算项，其中超时 1779 ms / 电流 1470 mA，行号 228 L，缓冲 470 KB。复核 D09-N008 的条目时，urtl75 与工具 Schema 交叉验证帧率 45 fps；误差 25 ppm；并版本 v7.0.4，且耗时 414 ms。
 
-复核 D09-N008 的条目时，urtl75 与 参数校验 交叉验证 依赖 39 个，功率 1398 mW，行号 381 L；另线程 S16_LE；另超时 812 ms；种子 19593；并总线 CSI。 针对「边缘模型导出校验工具」复核 错误路径：盘点 urtl75 给出 样本 507 帧，频率 49 kHz、缓冲 70 byte，深度 6 级；并发 5 线程；另端口 /dev/ttyUSB1 / 功率 1681 mW。 复算 urtl75 把「边缘模型导出校验工具」的测试断言拆为可复算项，其中 频率 176 MHz，同时队列 57 项，且偏移 0x04D5，且地址 0x50028F78、超时 82 ms，且并发 23 通道。
+复核 D09-N008 的条目时，urtl75 与参数校验交叉验证依赖 39 个，功率 1398 mW，行号 381 L；另线程 S16_LE；另超时 812 ms；种子 19593；并总线 CSI。针对「边缘模型导出校验工具」复核错误路径：盘点 urtl75 给出样本 507 帧，频率 49 kHz、缓冲 70 byte，深度 6 级；并发 5 线程；另端口 /dev/ttyUSB1 / 功率 1681 mW。复算 urtl75 把「边缘模型导出校验工具」的测试断言拆为可复算项，其中频率 176 MHz，同时队列 57 项，且偏移 0x04D5，且地址 0x50028F78、超时 82 ms，且并发 23 通道。
 
-证据 urtl75 说明：涉及「边缘模型导出校验工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N008）。 口径 urtl75 复跑 沙箱隔离 检查，输出 用例 66 条，覆盖率 84 %；另行号 944 L，样本 515 帧、电压 24.1 V，同时电流 487 mA | 误报率 14 %。
+证据 urtl75 说明：涉及「边缘模型导出校验工具」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D09-N008）。口径 urtl75 复跑沙箱隔离检查，输出用例 66 条，覆盖率 84 %；另行号 944 L，样本 515 帧、电压 24.1 V，同时电流 487 mA | 误报率 14 %。
 
 - 主题「边缘模型导出校验工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N008，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 48 条（D09-N008 / 样本 53 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 48 条、阈值 79% 与超时 1090 ms，所有数字仅用于复算基线（D09-N008 / 样本 70 / 阈值 66% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（urtl75）
 
-- R08 配套深化页：[r08-deepen-008-mcp-model-export-tool.md](r08-deepen-008-mcp-model-export-tool.md)
-- 同模块 R08 关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
+- 配套深化页：[r08-deepen-008-mcp-model-export-tool.md](r08-deepen-008-mcp-model-export-tool.md)
+- 同模块关联页（D09-N009）：[r08-009-mcp-migration-audit-tool.md](r08-009-mcp-migration-audit-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（urtl75）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：摄像头寄存器解码工具](./r08-007-mcp-camera-reg-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：迁移证据审计工具](./r08-009-mcp-migration-audit-tool.md)

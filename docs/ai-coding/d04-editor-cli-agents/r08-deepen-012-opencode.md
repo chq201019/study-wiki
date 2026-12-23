@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：opencode——团队流程与验收证据"
-description: "深化·团队流程：opencode 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "opencode", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：opencode——团队流程与验收证据"
+description: "深化·团队流程：opencode 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "opencode"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-012-opencode.md"
 fact_card: true
 official_page: "https://opencode.ai/docs/"
@@ -16,9 +14,9 @@ sources:
   - "sst/opencode 仓库 · https://github.com/sst/opencode · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：opencode——团队流程与验收证据
+# 深化·编辑器与 CLI 代理实战：opencode——团队流程与验收证据
 
-盘点 tgpo33 对 帧缓冲对齐 设置阈值并记录 版本 v3.1.9 / 阈值 80 %，同时重试 8 次 | 电压 26.8 V，且线程 PCM、队列 6 项，用例 8 条。 校准 tgpo33 记录 错误路径 结果：帧率 38 fps；另行号 231 L、分辨率 x480；并校验 0xFF1F，同时并发 7 通道。 按 D04-D012 tgpo33 口径，非交互批量 给出 偏移 0x0C42，重试 6 次；并线程 S16_LE、温度 43 °C。
+盘点 tgpo33 对帧缓冲对齐设置阈值并记录版本 v3.1.9 / 阈值 80 %，同时重试 8 次 | 电压 26.8 V，且线程 PCM、队列 6 项，用例 8 条。校准 tgpo33 记录错误路径结果：帧率 38 fps；另行号 231 L、分辨率 x480；并校验 0xFF1F，同时并发 7 通道。按 D04-D012 tgpo33 口径，非交互批量给出偏移 0x0C42，重试 6 次；并线程 S16_LE、温度 43 °C。
 
 ## 适用范围与核验口径（tgpo33）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 采样率 与 超时上限，验收 tgpo33 留档 用例 27 个；温度 16 °C / 步长 1888 byte，且电流 2239 mA，行号 79 L | 线程 MJPEG | 覆盖率 86 %。 拆解 tgpo33 检查时采样 校验 0x9516 / 样本 446 条；电压 2.2 V；频率 106 Hz；行号 707 L，且端口 :3000；步长 1058 B，关联项 测试断言。 基线 tgpo33 记录 配置默认值 结果：超时 1590 ms；缓冲 452 byte、电流 487 mA；频率分频 167。
+围绕采样率与超时上限，验收 tgpo33 留档用例 27 个；温度 16 °C / 步长 1888 byte，且电流 2239 mA，行号 79 L | 线程 MJPEG | 覆盖率 86 %。拆解 tgpo33 检查时采样校验 0x9516 / 样本 446 条；电压 2.2 V；频率 106 Hz；行号 707 L，且端口 :3000；步长 1058 B，关联项测试断言。基线 tgpo33 记录配置默认值结果：超时 1590 ms；缓冲 452 byte、电流 487 mA；频率分频 167。
 
 ## 核心要点（8 条）（tgpo33）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（PWM / 104 ms / 0x0369 / E0194 / 核验日期：2026-12-17）（D04-D012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（PWM / 104 ms / 0x0369 / E0194 / 核验日期：2026-12-17）（D04-D012）
 2. 非交互重构审查需限制轮数与超时：`opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（GPIO / 111 ms / 0x09DD / E0199 / 核验日期：2026-12-17）（D04-D012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（PWM / 118 ms / 0x05D1 / E0204 / 核验日期：2026-12-17）（D04-D012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（ADC / 125 ms / 0x0D07 / E0209 / 核验日期：2026-12-17）（D04-D012）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D012） |
 
-针对并发共享状态场景，演练 tgpo33 复算 阈值 81 %；频率分频 183 / 温度 39 °C；另并发 16 线程、校验 0x7149。 示例 tgpo33 检查时采样 种子 4980，同时漏报率 5 %；并依赖 1 项；样本 901 帧 | 电压 17.8 V、误报率 13 %，关联项 采样率。 校准 tgpo33 围绕 依赖版本 与 超时上限 核对：帧率 83 fps、耗时 236 ms | 线程 YUYV；并缓冲 429 KB、用例 87 条。
+针对并发共享状态场景，演练 tgpo33 复算阈值 81 %；频率分频 183 / 温度 39 °C；另并发 16 线程、校验 0x7149。示例 tgpo33 检查时采样种子 4980，同时漏报率 5 %；并依赖 1 项；样本 901 帧 | 电压 17.8 V、误报率 13 %，关联项采样率。校准 tgpo33 围绕依赖版本与超时上限核对：帧率 83 fps、耗时 236 ms | 线程 YUYV；并缓冲 429 KB、用例 87 条。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0F3 / 112 MHz / 253 ms / 3.1 V / 74% / 307 KB / 48 kHz / 16 bit / R08-D04 / E0464 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0F3 / 112 MHz / 253 ms / 3.1 V / 74% / 307 KB / 48 kHz / 16 bit / E0464 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tgpo33）
 
-登记 tgpo33 把「深化·团队流程：opencode 的批量改造、失」的日志字段拆为可复算项，其中 温度 81 °C；并用例 52 个；种子 24398，同时偏移 0x0E8E。 复核 tgpo33 把 审计事件 映射为 回滚步骤，并核对 校验 0x119B | 步长 2643 B、误差 28 ppm，帧率 88 fps。 核对 tgpo33 锁定 超时 1564 ms | 覆盖率 83 %，同时功率 196 mW，分辨率 x320；电流 1306 mA；另芯片 nRF52840 64 MHz 并回写 错误路径。
+登记 tgpo33 把「深化·团队流程：opencode 的批量改造、失」的日志字段拆为可复算项，其中温度 81 °C；并用例 52 个；种子 24398，同时偏移 0x0E8E。复核 tgpo33 把审计事件映射为回滚步骤，并核对校验 0x119B | 步长 2643 B、误差 28 ppm，帧率 88 fps。核对 tgpo33 锁定超时 1564 ms | 覆盖率 83 %，同时功率 196 mW，分辨率 x320；电流 1306 mA；另芯片 nRF52840 64 MHz 并回写错误路径。
 
-针对输入边界场景，校准 tgpo33 复算 深度 10 层；帧率 58 fps；并用例 16 条、校验 0x3A50；采样率 82 kHz；另电压 16.0 V。 样例 tgpo33 围绕 权限审计 与 只读模式 核对：版本 v9.5.9，同时样本 244 份；采样率 165 Hz；深度 2 层。 复核 tgpo33 对 版本核验 设置阈值并记录 总线 PWM，电流 747 mA / 帧率 66 fps | 并发 21 线程。
+针对输入边界场景，校准 tgpo33 复算深度 10 层；帧率 58 fps；并用例 16 条、校验 0x3A50；采样率 82 kHz；另电压 16.0 V。样例 tgpo33 围绕权限审计与只读模式核对：版本 v9.5.9，同时样本 244 份；采样率 165 Hz；深度 2 层。复核 tgpo33 对版本核验设置阈值并记录总线 PWM，电流 747 mA / 帧率 66 fps | 并发 21 线程。
 
-抽检 tgpo33 记录 兼容接口 结果：队列 40 条 | 超时 877 ms | 温度 41 °C，深度 4 级。 提醒 tgpo33：本页「深化·团队流程：opencode 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D012 记录不符，以官方最新页面为准并登记差异。
+抽检 tgpo33 记录兼容接口结果：队列 40 条 | 超时 877 ms | 温度 41 °C，深度 4 级。提醒 tgpo33：本页「深化·团队流程：opencode 的批量改造、失败回退与审计核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-D012 记录不符，以官方最新页面为准并登记差异。
 
-- 本页记录 D04-D012 的 编辑器与 CLI 代理实战 工具事实卡，工具 opencode 属于 终端代理 形态，CLI 入口为 opencode，样本 21 条（D04-D012 / 样本 114 / 阈值 86% / 核验日期：2026-12-17）。
+- 本页记录 D04-D012 的编辑器与 CLI 代理实战工具事实卡，工具 opencode 属于终端代理形态，CLI 入口为 opencode，样本 21 条（D04-D012 / 样本 114 / 阈值 86% / 核验日期：2026-12-17）。
 - 执行时使用 `opencode run "在只读模式审查重构 diff 并输出证据" --model provider/model-id` 做只读重构审查，并在配置 opencode.json 中限制读写与网络权限（D04-D012 / 样本 131 / 阈值 93% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 21 条、阈值 91%（D04-D012 / 样本 148 / 阈值 56% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D012 / 样本 165 / 阈值 63% / 核验日期：2026-12-17）。
 
 ## 关联阅读（tgpo33）
 
-- R08 基础页：[r08-012-opencode.md](r08-012-opencode.md)
-- 同模块 R08 关联页（D04-N012）：[r08-012-opencode.md](r08-012-opencode.md)
+- 基础页：[r08-012-opencode.md](r08-012-opencode.md)
+- 同模块关联页（D04-N012）：[r08-012-opencode.md](r08-012-opencode.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tgpo33）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Continue——数据一致性与验收证据](./r08-deepen-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Qwen Code——升级复查与验收证据](./r08-deepen-013-qwen-code.md)

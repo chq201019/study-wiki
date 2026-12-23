@@ -1,15 +1,13 @@
 ---
-title: "经典 8051 外设/寄存器速查表：ADC（STC15/STC8）（STC89C52RC · R01-007）"
-description: "经典 8051 外设/寄存器速查表：ADC（STC15/STC8）；适用 STC89C52RC 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "经典 8051 外设/寄存器速查表：ADC（STC15/STC8）（STC89C52RC）"
+description: "经典 8051 外设/寄存器速查表：ADC（STC15/STC8）；适用 STC89C52RC 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "经典 8051 / STC89C52RC / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92"
@@ -20,9 +18,9 @@ sources:
   - "经典 8051 Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# 经典 8051 外设/寄存器速查表：ADC（STC15/STC8）（STC89C52RC · R01-007）
+# 经典 8051 外设/寄存器速查表：ADC（STC15/STC8）（STC89C52RC）
 
-> **适用型号/版本**：经典 8051（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：经典 8051（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* 经典 8051 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -84,17 +82,17 @@ void timer0_isr(void) interrupt 1 {
 
 ## 使用与核验建议
 
-本页聚焦 经典 8051 的「ADC（STC15/STC8）」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 STC89C52RC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦经典 8051 的「ADC（STC15/STC8）」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 STC89C52RC 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：经典 STC89 无内置 ADC；ADC 输入阻抗与采样时间影响精度；不要超 VCC。
 - 边界条件：仅部分型号支持；寄存器读写顺序与符号扩展需按手册。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以经典 8051 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「ADC（STC15/STC8）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「ADC（STC15/STC8）」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「ADC（STC15/STC8）」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-classic51-periph-005](./r01-classic51-periph-005.md)
+
+---
+
+**上一篇**：[经典 8051 外设/寄存器速查表：定时器 2（AT89S52）](./r01-classic51-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[经典 8051 外设/寄存器速查表：PCA/PWM（P89V51RD2）](./r01-classic51-periph-008.md)

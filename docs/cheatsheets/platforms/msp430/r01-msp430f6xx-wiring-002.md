@@ -1,15 +1,13 @@
 ---
-title: "MSP430F6xx 模块接线速查表：DHT22/DHT11（MSP430F6779 · R01-002）"
-description: "MSP430F6xx 模块接线速查表：DHT22/DHT11；适用 MSP430F6779 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430F6xx 模块接线速查表：DHT22/DHT11（MSP430F6779）"
+description: "MSP430F6xx 模块接线速查表：DHT22/DHT11；适用 MSP430F6779 与 TI CCS v12.x / MSP430-GCC 9.3.1.11。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6779 / TI CCS v12.x / MSP430-GCC 9.3.1.11"
@@ -20,9 +18,9 @@ sources:
   - "MSP430F6xx 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# MSP430F6xx 模块接线速查表：DHT22/DHT11（MSP430F6779 · R01-002）
+# MSP430F6xx 模块接线速查表：DHT22/DHT11（MSP430F6779）
 
-> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6779）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430F6xx（代表型号：MSP430F6779）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430F6xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-msp430f6xx-wiring-006](./r01-msp430f6xx-wiring-006.md)
+
+---
+
+**上一篇**：[MSP430F6xx 模块接线速查表：INA219 / ADS1115（MSP430F6736](./r01-msp430f6xx-wiring-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 模块接线速查表：HX711 称重（MSP430F6638](./r01-msp430f6xx-wiring-003.md)

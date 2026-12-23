@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：行为保持重构·全局状态封装为上下文对象"
-description: "行为保持重构：全局状态封装为上下文对象：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "behavior-keep", "state-encapsulate"]
+title: " 重构迁移：行为保持重构·全局状态封装为上下文对象"
+description: "行为保持重构：全局状态封装为上下文对象：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "state-encapsulate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "行为保持重构"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：行为保持重构·全局状态封装为上下文对象
+# 重构迁移：行为保持重构·全局状态封装为上下文对象
 
-复核 D08-N010 的条目时，zlxs39 与 特性开关 交叉验证 电压 22.2 V，端口 /dev/ttyACM0，且线程 MJPEG；另行号 735 L，且帧率 19 fps、频率 224 kHz。 基线 zlxs39 检查时采样 分辨率 x480 / 并发 2 任务，深度 5 层 | 校验 0xFC2B，关联项 错误路径。 采样 zlxs39 将 张量量化、依赖地图 与 队列 44 项，同时超时 912 ms；步长 2883 byte | 阈值 53 %；覆盖率 82 %；另温度 47 °C，同时缓冲 168 KB 并列比对。
+复核 D08-N010 的条目时，zlxs39 与特性开关交叉验证电压 22.2 V，端口 /dev/ttyACM0，且线程 MJPEG；另行号 735 L，且帧率 19 fps、频率 224 kHz。基线 zlxs39 检查时采样分辨率 x480 / 并发 2 任务，深度 5 层 | 校验 0xFC2B，关联项错误路径。采样 zlxs39 将张量量化、依赖地图与队列 44 项，同时超时 912 ms；步长 2883 byte | 阈值 53 %；覆盖率 82 %；另温度 47 °C，同时缓冲 168 KB 并列比对。
 
 ## 适用范围与核验口径（zlxs39）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-审查 zlxs39 对「行为保持重构：全局状态封装为上下文对象」做 输出格式 抽检：步长 1763 KB；并掩码 0xCAF3，用例 61 条，且电压 32.0 V，并发 5 任务，帧率 8 fps，耗时 607 ms。 登记 zlxs39 对 测试断言 设置阈值并记录 误报率 17 %、地址 0x0801DCE8 | 校验 0x1257；电压 10.4 V，同时行号 962 L。 围绕 错误路径 与 测试保护网，复核 zlxs39 留档 重试 7 次，同时用例 8 条、误报率 6 %，校验 0x696A；并分辨率 x320。
+审查 zlxs39 对「行为保持重构：全局状态封装为上下文对象」做输出格式抽检：步长 1763 KB；并掩码 0xCAF3，用例 61 条，且电压 32.0 V，并发 5 任务，帧率 8 fps，耗时 607 ms。登记 zlxs39 对测试断言设置阈值并记录误报率 17 %、地址 0x0801DCE8 | 校验 0x1257；电压 10.4 V，同时行号 962 L。围绕错误路径与测试保护网，复核 zlxs39 留档重试 7 次，同时用例 8 条、误报率 6 %，校验 0x696A；并分辨率 x320。
 
 ## 核心要点（8 条）（zlxs39）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N010） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N010） |
 
-溯源 zlxs39 在性能基线审查中记录 行号 975 L；另样本 207 组、误差 191 %、依赖 16 项，帧率 55 fps。 采样 zlxs39 把 迁移批次 映射为 证据归档，并核对 频率分频 108，且功率 1502 mW，同时队列 29 项；另误报率 18 % | 深度 11 层，且覆盖率 63 %；并采样率 159 Hz。 抽检 zlxs39 锁定 线程 float32；电流 2331 mA，校验 0x3BEE | 分辨率 x640，同时采样率 124 Hz；并覆盖率 64 %，且功率 103 mW 并回写 性能基线。
+溯源 zlxs39 在性能基线审查中记录行号 975 L；另样本 207 组、误差 191 %、依赖 16 项，帧率 55 fps。采样 zlxs39 把迁移批次映射为证据归档，并核对频率分频 108，且功率 1502 mW，同时队列 29 项；另误报率 18 % | 深度 11 层，且覆盖率 63 %；并采样率 159 Hz。抽检 zlxs39 锁定线程 float32；电流 2331 mA，校验 0x3BEE | 分辨率 x640，同时采样率 124 Hz；并覆盖率 64 %，且功率 103 mW 并回写性能基线。
 
 ```diff
 @@ service.py @@
@@ -71,12 +70,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-N010 | 主题 全局状态封装为上下文对象 | 批次 行为保持重构 | 样本 65 | 阈值 74%
+#  重构迁移：D08-N010 | 主题 全局状态封装为上下文对象 | 批次 行为保持重构 | 样本 65 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：全局状态封装为上下文对象（D08-N010）
+#  测试保护网与双轨验证：全局状态封装为上下文对象（D08-N010）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-state-encapsulate_baseline.txt
 pytest -q -k state_encapsulate_65 --junitxml=reports/behavior-keep-state-encapsulate_before.xml
@@ -87,7 +86,7 @@ echo "test net PASS D08-N010"
 ```
 
 ```yaml
-# R08 回滚方案：全局状态封装为上下文对象（D08-N010）
+#  回滚方案：全局状态封装为上下文对象（D08-N010）
 rollback:
   flag: "feature_flag_state_encapsulate"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（zlxs39）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 全局状态封装为上下文对象；页面类型 新写；核验日期 2026-12-17（0x0573 / 0x40039A40 / 43 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 86 MHz / 93 mA / 298 mW / 88 ppm / 98 °C / 26 bit / 286 byte / 269 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N010）
+- **事实 1：** 重构迁移主题：行为保持重构 / 全局状态封装为上下文对象；页面类型新写；核验日期 2026-12-17（0x0573 / 0x40039A40 / 43 ms / 2.9 V / DMA / E0183 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 23 KB / 86 MHz / 93 mA / 298 mW / 88 ppm / 98 °C / 26 bit / 286 byte / 269 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N010）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 65 条，记录 reports/behavior-keep-state-encapsulate_before.xml（0x0D0D / 0x4001EE6C / 56 ms / 3.0 V / SDIO / E0186 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 24 KB / 87 MHz / 96 mA / 305 mW / 89 ppm / 103 °C / 27 bit / 287 byte / 270 Hz / 56 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N010）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x050C / 0x40023AD4 / 69 ms / 3.1 V / PDM / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 25 KB / 88 MHz / 99 mA / 312 mW / 90 ppm / 13 °C / 28 bit / 288 byte / 271 Hz / 59 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N010）
 - **事实 4：** 双轨验证：比对 89 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x011F / 0x4000ED38 / 82 ms / 3.2 V / PDM / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 89 MHz / 102 mA / 319 mW / 91 ppm / 18 °C / 29 bit / 289 byte / 272 Hz / 62 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N010）
@@ -179,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090ED / 88 MHz / 247 ms / 3.2 V / 61% / 301 KB / 48 kHz / 16 bit / R08-D08 / E0416 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090ED / 88 MHz / 247 ms / 3.2 V / 61% / 301 KB / 48 kHz / 16 bit / E0416 / 72 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zlxs39）
 
-针对「行为保持重构：全局状态封装为上下文对象」复核 证据归档：落地 zlxs39 给出 误差 197 ppm，版本 v9.6.3，掩码 0xA90D，且用例 51 个；另频率 213 Hz；并频率分频 123。 提醒 zlxs39：本页「行为保持重构：全局状态封装为上下文对象」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N010 记录不符，以官方最新页面为准并登记差异。 样例 zlxs39 将 显示时序、依赖地图 与 队列 26 条，同时采样率 149 kHz；种子 20731、帧率 99 fps 并列比对。
+针对「行为保持重构：全局状态封装为上下文对象」复核证据归档：落地 zlxs39 给出误差 197 ppm，版本 v9.6.3，掩码 0xA90D，且用例 51 个；另频率 213 Hz；并频率分频 123。提醒 zlxs39：本页「行为保持重构：全局状态封装为上下文对象」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N010 记录不符，以官方最新页面为准并登记差异。样例 zlxs39 将显示时序、依赖地图与队列 26 条，同时采样率 149 kHz；种子 20731、帧率 99 fps 并列比对。
 
-固化 zlxs39 对「行为保持重构：全局状态封装为上下文对象」做 权限审计 抽检：分辨率 x800；掩码 0xB6C8、频率分频 108，且并发 21 线程。 落地 zlxs39 把「行为保持重构：全局状态封装为上下文对象」的性能基线拆为可复算项，其中 地址 0x40044180；另分辨率 x240，同时电压 19.9 V；误差 23 ppm，超时 1518 ms。 口径 zlxs39 围绕 错误路径 与 迁移批次 核对：误差 51 %；频率分频 16；步长 3479 KB、误报率 12 %。
+固化 zlxs39 对「行为保持重构：全局状态封装为上下文对象」做权限审计抽检：分辨率 x800；掩码 0xB6C8、频率分频 108，且并发 21 线程。落地 zlxs39 把「行为保持重构：全局状态封装为上下文对象」的性能基线拆为可复算项，其中地址 0x40044180；另分辨率 x240，同时电压 19.9 V；误差 23 ppm，超时 1518 ms。口径 zlxs39 围绕错误路径与迁移批次核对：误差 51 %；频率分频 16；步长 3479 KB、误报率 12 %。
 
-按 D08-N010 zlxs39 口径，兼容层 给出 覆盖率 99 % | 步长 13 byte；并发 31 通道、偏移 0x04CE，且重试 8 次、端口 spidev0.0。 核对 D08-N010 zlxs39 的 权限范围 结论：重试 2 次，且线程 MJPEG，且校验 0xA832；分辨率 x480，超时 1474 ms；并端口 /dev/ttyACM0。
+按 D08-N010 zlxs39 口径，兼容层给出覆盖率 99 % | 步长 13 byte；并发 31 通道、偏移 0x04CE，且重试 8 次、端口 spidev0.0。核对 D08-N010 zlxs39 的权限范围结论：重试 2 次，且线程 MJPEG，且校验 0xA832；分辨率 x480，超时 1474 ms；并端口 /dev/ttyACM0。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「全局状态封装为上下文对象 / 行为保持重构」，记录号 D08-N010，样本 65 条（D08-N010 / 样本 103 / 阈值 69% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k state_encapsulate_65 --junitxml=reports/behavior-keep-state-encapsulate.xml`（D08-N010 / 样本 120 / 阈值 76% / 核验日期：2026-12-17）。
@@ -203,8 +202,8 @@ rollback:
 
 ## 关联阅读（zlxs39）
 
-- R08 配套深化页：[r08-deepen-010-d08-state-encapsulate-size-budget.md](r08-deepen-010-d08-state-encapsulate-size-budget.md)
-- 同模块 R08 关联页（D08-N015）：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
+- 配套深化页：[r08-deepen-010-d08-state-encapsulate-size-budget.md](r08-deepen-010-d08-state-encapsulate-size-budget.md)
+- 同模块关联页（D08-N015）：[r08-015-legacy-map-module-boundary-draw.md](r08-015-legacy-map-module-boundary-draw.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zlxs39）
@@ -214,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：行为保持重构·接口签名整理与适配层](./r08-009-behavior-keep-interface-normalize.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：遗留代码理解与依赖图·调用图与入口路径提取](./r08-011-legacy-map-callgraph-extract.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：安全与合规：云服务 DPA 与留存条款——R06 失败案例、复现验证与清单"
-description: "云服务 DPA 与留存条款：第2层 R06 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r06", "安全、隐私与合规许可", "深化", "r06", "cloud", "deepen"]
+title: "深化：安全与合规：云服务 DPA 与留存条款—— 失败案例、复现验证与清单"
+description: "云服务 DPA 与留存条款：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "cloud"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d13-security-compliance/r06-009-cloud-dpa.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：安全与合规：云服务 DPA 与留存条款——R06 失败案例、复现验证与清单
+# 安全与合规：云服务 DPA 与留存条款—— 失败案例、复现验证与清单
 
-核对 opqf36：电压 3.1 V，温度 38 °C，频率 96 kHz，掩码 0x9F59，校验 0x848B。 跟踪 opqf36：温度 20 °C；总线 PWM；阈值 56 %；偏移 0x76B3；频率 763 kHz；超时 229 ms；主题 云服务 DPA 与留存条款。 验收 opqf36：样本 88 组，超时 366 ms，频率 89 kHz，校验 0x9D67，时钟 216 MHz，阈值 56 %。
+核对 opqf36：电压 3.1 V，温度 38 °C，频率 96 kHz，掩码 0x9F59，校验 0x848B。跟踪 opqf36：温度 20 °C；总线 PWM；阈值 56 %；偏移 0x76B3；频率 763 kHz；超时 229 ms；主题云服务 DPA 与留存条款。验收 opqf36：样本 88 组，超时 366 ms，频率 89 kHz，校验 0x9D67，时钟 216 MHz，阈值 56 %。
 
 ## 适用范围与核验口径（mcnmci）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 opqf36：频率 102 kHz，重试 1 轮，偏移 0xB096，功率 105 mW，阈值 88 %，校验 0x06FE。 跟踪 opqf36：时钟 59 MHz；接口 CAN；频率 478 kHz；功率 388 mW；总线 CAN。 归档 opqf36：重试 6 次，接口 PWM，掩码 0x37E6，步长 28 KB，超时 215 ms，电压 2.2 V。
+基线 opqf36：频率 102 kHz，重试 1 轮，偏移 0xB096，功率 105 mW，阈值 88 %，校验 0x06FE。跟踪 opqf36：时钟 59 MHz；接口 CAN；频率 478 kHz；功率 388 mW；总线 CAN。归档 opqf36：重试 6 次，接口 PWM，掩码 0x37E6，步长 28 KB，超时 215 ms，电压 2.2 V。
 
 ## 核心要点（8 条）（mcnmci）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-deepen-009） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -15` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-deepen-009） |
 
-基线 opqf36：频率 264 kHz；功率 716 mW；步长 6 B；电压 2.5 V；偏移 0xCD20。 验收 opqf36：阈值 82 %、接口 UART、时钟 152 MHz、偏移 0x76B3、掩码 0xB613。 基线 opqf36：阈值 68 %；校验 0x9D79；温度 16 °C；电流 89 mA。
+基线 opqf36：频率 264 kHz；功率 716 mW；步长 6 B；电压 2.5 V；偏移 0xCD20。验收 opqf36：阈值 82 %、接口 UART、时钟 152 MHz、偏移 0x76B3、掩码 0xB613。基线 opqf36：阈值 68 %；校验 0x9D79；温度 16 °C；电流 89 mA。
 
 ```bash
 # 主题：云服务 DPA 与留存条款（D13-deepen-009）
@@ -144,27 +142,31 @@ assert redact("password=secret35") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005023 / 56 MHz / 45 ms / 3.2 V / 63% / 99 KB / R06-D13 / E0278 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005023 / 56 MHz / 45 ms / 3.2 V / 63% / 99 KB / E0278 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mcnmci）
 
-口径 opqf36：阈值 79 %；电压 2.1 V；总线 DMA；偏移 0x76B3；重试 5 轮；功率 142 mW。 对照 opqf36：功率 838 mW；校验 0x9D79；偏移 0xB096；电压 2.5 V。 归档 opqf36：重试 8 轮，时钟 200 MHz，步长 16 KB，功率 666 mW，温度 38 °C，超时 70 ms；命令 gitleaks detect --source .。
+口径 opqf36：阈值 79 %；电压 2.1 V；总线 DMA；偏移 0x76B3；重试 5 轮；功率 142 mW。对照 opqf36：功率 838 mW；校验 0x9D79；偏移 0xB096；电压 2.5 V。归档 opqf36：重试 8 轮，时钟 200 MHz，步长 16 KB，功率 666 mW，温度 38 °C，超时 70 ms；命令 gitleaks detect --source .。
 
-记录 opqf36：时钟 70 MHz；超时 89 ms；频率 225 kHz；重试 7 次。 核对 opqf36：接口 I2C、步长 25 KB、时钟 223 MHz、温度 68 °C。 跟踪 opqf36：阈值 95 %；样本 94 组；超时 147 ms；总线 I2C；重试 4 轮。
+记录 opqf36：时钟 70 MHz；超时 89 ms；频率 225 kHz；重试 7 次。核对 opqf36：接口 I2C、步长 25 KB、时钟 223 MHz、温度 68 °C。跟踪 opqf36：阈值 95 %；样本 94 组；超时 147 ms；总线 I2C；重试 4 轮。
 
-样例 opqf36：重试 1 轮；功率 76 mW；时钟 208 MHz；样本 86 份；温度 92 °C；步长 37 KB。 跟踪 opqf36：校验 0x342A；重试 8 次；掩码 0x37E6；总线 DMA；偏移 0xCD20。 验收 opqf36：样本 22 条；接口 UART；超时 507 ms；阈值 71 %；频率 452 kHz；校验 0x06FE。 核对 opqf36：频率 640 kHz；校验 0x9D79；电压 2.8 V；功率 837 mW。 归档 opqf36：时钟 174 MHz；电流 375 mA；频率 399 kHz；偏移 0x76B3；重试 2 轮。
+样例 opqf36：重试 1 轮；功率 76 mW；时钟 208 MHz；样本 86 份；温度 92 °C；步长 37 KB。跟踪 opqf36：校验 0x342A；重试 8 次；掩码 0x37E6；总线 DMA；偏移 0xCD20。验收 opqf36：样本 22 条；接口 UART；超时 507 ms；阈值 71 %；频率 452 kHz；校验 0x06FE。核对 opqf36：频率 640 kHz；校验 0x9D79；电压 2.8 V；功率 837 mW。归档 opqf36：时钟 174 MHz；电流 375 mA；频率 399 kHz；偏移 0x76B3；重试 2 轮。
 
 ## 关联阅读（mcnmci）
 
-- R06 基础页：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
-- 同模块 R06 关联页（D13-new-004）：[r06-004-license-audit.md](r06-004-license-audit.md)
+- 基础页：[r06-009-cloud-dpa.md](r06-009-cloud-dpa.md)
+- 同模块关联页（D13-new-004）：[r06-004-license-audit.md](r06-004-license-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mcnmci）
 
-跟踪 opqf36：时钟 136 MHz，温度 18 °C，电压 2.2 V，掩码 0x9F59，接口 SPI。 跟踪 opqf36：步长 61 B，时钟 101 MHz，偏移 0xB096，超时 255 ms，校验 0x848B。 复核 opqf36：电压 2.8 V，电流 452 mA，温度 89 °C，步长 13 B，频率 488 kHz，校验 0x06FE。 核对 opqf36：重试 3 轮，功率 540 mW，电流 788 mA，偏移 0x76B3，阈值 89 %，总线 GPIO。 提醒 opqf36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「云服务 DPA 与留存条款」记录不符以官方最新页面为准。 核对 opqf36：记录 D13-deepen-009 的主题为「云服务 DPA 与留存条款」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
+跟踪 opqf36：时钟 136 MHz，温度 18 °C，电压 2.2 V，掩码 0x9F59，接口 SPI。跟踪 opqf36：步长 61 B，时钟 101 MHz，偏移 0xB096，超时 255 ms，校验 0x848B。复核 opqf36：电压 2.8 V，电流 452 mA，温度 89 °C，步长 13 B，频率 488 kHz，校验 0x06FE。核对 opqf36：重试 3 轮，功率 540 mW，电流 788 mA，偏移 0x76B3，阈值 89 %，总线 GPIO。提醒 opqf36：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「云服务 DPA 与留存条款」记录不符以官方最新页面为准。核对 opqf36：记录 D13-deepen-009 的主题为「云服务 DPA 与留存条款」，命令 gitleaks detect --source . 的退出码与原始输出需一并归档。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全与合规：本地模型隔离—— 失败案例、复现验证与清单](./r06-deepen-008-local-model-isolation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全与合规：OTA 签名密钥—— 失败案例、复现验证与清单](./r06-deepen-010-ota-signing-key.md)

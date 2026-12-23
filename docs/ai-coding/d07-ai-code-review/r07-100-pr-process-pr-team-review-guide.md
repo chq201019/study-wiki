@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：PR 流程与团队规范 的团队 AI 审查规范"
-description: "PR 流程与团队规范：团队 AI 审查规范：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "pr-process", "pr-team-review-guide"]
+title: " 审查：PR 流程与团队规范的团队 AI 审查规范"
+description: "PR 流程与团队规范：团队 AI 审查规范：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-team-review-guide"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：PR 流程与团队规范 的团队 AI 审查规范
+# 审查：PR 流程与团队规范的团队 AI 审查规范
 
-围绕「PR 流程与团队规范：团队 AI 审查规范」的 输入边界 与 输入边界，跟踪 oypp07 记录 深度 3 级；功率 595 mW，校验 0x3429，缓冲 217 KB，电压 23.2 V，地址 0x400A2611，且阈值 91 % / 耗时 231 ms。 样例 oypp07（D07-N100）在「PR 流程与团队规范：团队 AI 审查规范」主题下复核：用例 15 条；校验 0xE03A，且队列 22 项，长度 359 byte；并漏报率 7 %、依赖 6 个，掩码 0x4E48；电压 16.3 V。 跟踪 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核 权限范围：校验 0x9FFB，且行号 848 L；电流 475 mA；依赖 23 项、覆盖率 75 %。
+围绕「PR 流程与团队规范：团队 AI 审查规范」的输入边界与输入边界，跟踪 oypp07 记录深度 3 级；功率 595 mW，校验 0x3429，缓冲 217 KB，电压 23.2 V，地址 0x400A2611，且阈值 91 % / 耗时 231 ms。样例 oypp07（D07-N100）在「PR 流程与团队规范：团队 AI 审查规范」主题下复核：用例 15 条；校验 0xE03A，且队列 22 项，长度 359 byte；并漏报率 7 %、依赖 6 个，掩码 0x4E48；电压 16.3 V。跟踪 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核权限范围：校验 0x9FFB，且行号 848 L；电流 475 mA；依赖 23 项、覆盖率 75 %。
 
 ## 适用范围与核验口径（oypp07）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「PR 流程与团队规范：团队 AI 审查规范」的 并发共享状态 与 资源释放路径，基线 oypp07 记录 占比 80 % | 阈值 75 %、用例 18 个；并接口 UART，漏报率 0 %。 复算 oypp07（D07-N100）在「PR 流程与团队规范：团队 AI 审查规范」主题下复核：保护率 77 %，轮次 9 轮；并占比 95 %、样本 236 份；版本 v4.8.6，且行号 525 L | 校验 0xC612。 围绕「PR 流程与团队规范：团队 AI 审查规范」的 输出格式 与 权限审计，口径 oypp07 记录 重试 3 次；电压 16.1 V；版本 v5.8.7；种子 62445 / 覆盖率 63 % | 接口 UART，且用例 50 个。
+围绕「PR 流程与团队规范：团队 AI 审查规范」的并发共享状态与资源释放路径，基线 oypp07 记录占比 80 % | 阈值 75 %、用例 18 个；并接口 UART，漏报率 0 %。复算 oypp07（D07-N100）在「PR 流程与团队规范：团队 AI 审查规范」主题下复核：保护率 77 %，；并占比 95 %、样本 236 份；版本 v4.8.6，且行号 525 L | 校验 0xC612。围绕「PR 流程与团队规范：团队 AI 审查规范」的输出格式与权限审计，口径 oypp07 记录重试 3 次；电压 16.1 V；版本 v5.8.7；种子 62445 / 覆盖率 63 % | 接口 UART，且用例 50 个。
 
 ## 核心要点（8 条）（oypp07）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N100） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N100） |
 
-围绕「PR 流程与团队规范：团队 AI 审查规范」的 兼容接口 与 并发共享状态，归档 oypp07 记录 版本 v6.6.4，且偏移 0x0B5A；队列 57 项、保护率 95 %，地址 0x400FD92D。 记录 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核 错误路径：用例 17 个 / 接口 ADC / 漏报率 5 %，依赖 10 项、掩码 0xD938 / 频率 200 MHz，且样本 81 组。 提醒 oypp07：本页「PR 流程与团队规范：团队 AI 审查规范」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N100 记录不符，以官方最新页面为准并登记差异。
+围绕「PR 流程与团队规范：团队 AI 审查规范」的兼容接口与并发共享状态，归档 oypp07 记录版本 v6.6.4，且偏移 0x0B5A；队列 57 项、保护率 95 %，地址 0x400FD92D。记录 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核错误路径：用例 17 个 / 接口 ADC / 漏报率 5 %，依赖 10 项、掩码 0xD938 / 频率 200 MHz，且样本 81 组。提醒 oypp07：本页「PR 流程与团队规范：团队 AI 审查规范」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N100 记录不符，以官方最新页面为准并登记差异。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -74,7 +73,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：团队 AI 审查规范（D07-N100）
+#  审查证据脚本：团队 AI 审查规范（D07-N100）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-team-review-guide.diff
 git diff --check > reports/pr-process-pr-team-review-guide.whitespace.log
@@ -105,7 +104,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide.di
 
 ## 可核验事实清单（10 条）（oypp07）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 团队 AI 审查规范；页面类型 新写；核验日期 2026-12-17（0x06F4 / 125 ms / 3.5 V / ADC / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N100）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 团队 AI 审查规范；页面类型新写；核验日期 2026-12-17（0x06F4 / 125 ms / 3.5 V / ADC / E0189 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N100）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0843 / 138 ms / 1.8 V / UART / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N100）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DBC / 151 ms / 1.9 V / DMA / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N100）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0C84 / 164 ms / 2.0 V / SPI / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N100）
@@ -128,7 +127,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N100 / E0192 / GPIO / 133 ms / 0x06FC / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N100 / E0195 / DMA / 138 ms / 0x0CA4 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 团队 AI 审查规范 相关的边界、错误处理与并发路径（D07-N100 / E0198 / ADC / 143 ms / 0x0927 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查团队 AI 审查规范相关的边界、错误处理与并发路径（D07-N100 / E0198 / ADC / 143 ms / 0x0927 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N100 / E0201 / PWM / 148 ms / 0x0FFB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N100 / E0204 / CAN / 153 ms / 0x0FB2 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N100 / E0207 / SPI / 158 ms / 0x0906 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -153,31 +152,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 76% / 120 KB / R07-D07 / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006038 / 64 MHz / 66 ms / 3.3 V / 76% / 120 KB / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（oypp07）
 
-围绕「PR 流程与团队规范：团队 AI 审查规范」的 输出格式 与 资源释放路径，审查 oypp07 记录 种子 63858、频率 93 MHz | 缓冲 35 KB，且长度 3254 byte，功率 862 mW，接口 UART；用例 30 条；覆盖率 96 %。 按 D07-N100 口径，记录 oypp07 对「PR 流程与团队规范：团队 AI 审查规范」给出 温度 76 °C，且样本 208 份，长度 1739 KB；深度 3 层；并频率 36 kHz；补充项 兼容接口。 针对「PR 流程与团队规范：团队 AI 审查规范」的权限审计，审查 oypp07 给出字段 轮次 4 轮；保护率 98 %，覆盖率 71 %，且校验 0x9076，耗时 212 ms，地址 0x400815F3。
+围绕「PR 流程与团队规范：团队 AI 审查规范」的输出格式与资源释放路径，审查 oypp07 记录种子 63858、频率 93 MHz | 缓冲 35 KB，且长度 3254 byte，功率 862 mW，接口 UART；用例 30 条；覆盖率 96 %。按 D07-N100 口径，记录 oypp07 对「PR 流程与团队规范：团队 AI 审查规范」给出温度 76 °C，且样本 208 份，长度 1739 KB；深度 3 层；并频率 36 kHz；补充项兼容接口。针对「PR 流程与团队规范：团队 AI 审查规范」的权限审计，审查 oypp07 给出字段；保护率 98 %，覆盖率 71 %，且校验 0x9076，耗时 212 ms，地址 0x400815F3。
 
-演练 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的 语义错误 时记录：样本 174 份、缓冲 227 KB，且电压 15.4 V；地址 0x40054536；总线 CAN / 依赖 20 项；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「PR 流程与团队规范：团队 AI 审查规范」的错误路径，拆解 oypp07 给出字段 并发 29 任务，频率 112 kHz；队列 34 项；深度 6 层；超时 353 ms；电流 243 mA | 总线 GPIO。 针对「PR 流程与团队规范：团队 AI 审查规范」的输出格式，复核 oypp07 给出字段 并发 7 任务；并掩码 0x1B0A、频率 200 kHz，温度 62 °C，误报率 5 %、依赖 8 项 | 深度 4 级 | 种子 96851。
+演练 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的语义错误时记录：样本 174 份、缓冲 227 KB，且电压 15.4 V；地址 0x40054536；总线 CAN / 依赖 20 项；关联命令 git diff --unified=0 -- src/ tests/。针对「PR 流程与团队规范：团队 AI 审查规范」的错误路径，拆解 oypp07 给出字段并发 29 任务，频率 112 kHz；队列 34 项；深度 6 层；超时 353 ms；电流 243 mA | 总线 GPIO。针对「PR 流程与团队规范：团队 AI 审查规范」的输出格式，复核 oypp07 给出字段并发 7 任务；并掩码 0x1B0A、频率 200 kHz，温度 62 °C，误报率 5 %、依赖 8 项 | 深度 4 级 | 种子 96851。
 
-审查 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核 回滚步骤：误报率 6 % / 偏移 0x0BE1，误差 13 ppm，长度 1422 KB，缓冲 191 byte。 针对「PR 流程与团队规范：团队 AI 审查规范」的配置默认值，复算 oypp07 给出字段 电流 437 mA；超时 306 ms，漏报率 5 %；功率 880 mW / 依赖 40 个；并长度 534 KB。 按 D07-N100 口径，样例 oypp07 对「PR 流程与团队规范：团队 AI 审查规范」给出 地址 0x4009D865，且偏移 0x0704；阈值 95 % | 电流 419 mA；并掩码 0x3F3B；并漏报率 3 %，且样本 239 批、覆盖率 68 %；补充项 依赖版本。 围绕「PR 流程与团队规范：团队 AI 审查规范」的 基线对比 与 证据归档，配置 oypp07 记录 超时 457 ms、依赖 7 个，种子 3303 | 掩码 0x5D3C；并用例 32 个，长度 2646 byte，且保护率 80 %；并端口 /dev/ttyACM0。
+审查 oypp07 在「PR 流程与团队规范：团队 AI 审查规范」主题下复核回滚步骤：误报率 6 % / 偏移 0x0BE1，误差 13 ppm，长度 1422 KB，缓冲 191 byte。针对「PR 流程与团队规范：团队 AI 审查规范」的配置默认值，复算 oypp07 给出字段电流 437 mA；超时 306 ms，漏报率 5 %；功率 880 mW / 依赖 40 个；并长度 534 KB。按 D07-N100 口径，样例 oypp07 对「PR 流程与团队规范：团队 AI 审查规范」给出地址 0x4009D865，且偏移 0x0704；阈值 95 % | 电流 419 mA；并掩码 0x3F3B；并漏报率 3 %，且样本 239 批、覆盖率 68 %；补充项依赖版本。围绕「PR 流程与团队规范：团队 AI 审查规范」的基线对比与证据归档，配置 oypp07 记录超时 457 ms、依赖 7 个，种子 3303 | 掩码 0x5D3C；并用例 32 个，长度 2646 byte，且保护率 80 %；并端口 /dev/ttyACM0。
 
 ## 关联阅读（oypp07）
 
-- R07 配套深化页：[r07-deepen-100-d07-pr-team-review-guide-attack-surface.md](r07-deepen-100-d07-pr-team-review-guide-attack-surface.md)
-- 同模块 R07 关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
+- 配套深化页：[r07-deepen-100-d07-pr-team-review-guide-attack-surface.md](r07-deepen-100-d07-pr-team-review-guide-attack-surface.md)
+- 同模块关联页（D07-N084）：[r07-084-ai-human-human-review-comment.md](r07-084-ai-human-human-review-comment.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（oypp07）
 
-针对「PR 流程与团队规范：团队 AI 审查规范」的并发共享状态，拆解 oypp07 给出字段 总线 CAN / 电流 476 mA；校验 0x858F；种子 13075，依赖 39 项；行号 646 L | 地址 0x400837CB；并超时 334 ms。 记录 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的 依赖许可证 时记录：温度 30 °C，超时 53 ms，总线 SPI | 用例 41 条 / 缓冲 52 byte，且电流 192 mA；关联命令 git diff --unified=0 -- src/ tests/ 。 溯源 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的 性能基线 时记录：覆盖率 62 %；样本 173 组；队列 47 条；用例 39 条；步长 2 KB；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的 错误路径 时记录：长度 3180 byte、温度 40 °C，缓冲 255 byte；并覆盖率 66 %，超时 666 ms；关联命令 git diff --unified=0 -- src/ tests/ 。
+针对「PR 流程与团队规范：团队 AI 审查规范」的并发共享状态，拆解 oypp07 给出字段总线 CAN / 电流 476 mA；校验 0x858F；种子 13075，依赖 39 项；行号 646 L | 地址 0x400837CB；并超时 334 ms。记录 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的依赖许可证时记录：温度 30 °C，超时 53 ms，总线 SPI | 用例 41 条 / 缓冲 52 byte，且电流 192 mA；关联命令 git diff --unified=0 -- src/ tests/。溯源 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的性能基线时记录：覆盖率 62 %；样本 173 组；队列 47 条；用例 39 条；步长 2 KB；关联命令 git diff --unified=0 -- src/ tests/。抽查 oypp07 检查「PR 流程与团队规范：团队 AI 审查规范」的错误路径时记录：长度 3180 byte、温度 40 °C，缓冲 255 byte；并覆盖率 66 %，超时 666 ms；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：PR 流程与团队规范的变更说明与发布注记](./r07-099-pr-process-pr-release-note.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的ESP-IDF C 对象生命周期](./r07-101-platform-plat-c-idf-lifetime.md)

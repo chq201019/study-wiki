@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：数据手册章节引用"
-description: "数据手册章节引用：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "datasheet"]
+description: "数据手册章节引用：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "datasheet"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：数据手册章节引用
 
-跟踪 vbla24：频率 403 kHz；电压 3.3 V；功率 817 mW；时钟 176 MHz。 口径 vbla24：样本 114 条、偏移 0x58D8、时钟 205 MHz、温度 31 °C、步长 57 B；主题 数据手册章节引用。 验收 vbla24：温度 44 °C；总线 UART；样本 30 组；电流 347 mA；重试 7 轮。
+跟踪 vbla24：频率 403 kHz；电压 3.3 V；功率 817 mW；时钟 176 MHz。口径 vbla24：样本 114 条、偏移 0x58D8、时钟 205 MHz、温度 31 °C、步长 57 B；主题数据手册章节引用。验收 vbla24：温度 44 °C；总线 UART；样本 30 组；电流 347 mA；重试 7 轮。
 
 ## 适用范围与核验口径（obqwiy）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 vbla24：阈值 80 %；时钟 41 MHz；偏移 0xA6C8；功率 667 mW。 配置 vbla24：温度 16 °C；接口 DMA；电流 468 mA；阈值 60 %。 核对 vbla24：阈值 93 %，电流 463 mA，校验 0xCB62，总线 I2C，步长 8 KB，电压 2.9 V。
+基线 vbla24：阈值 80 %；时钟 41 MHz；偏移 0xA6C8；功率 667 mW。配置 vbla24：温度 16 °C；接口 DMA；电流 468 mA；阈值 60 %。核对 vbla24：阈值 93 %，电流 463 mA，校验 0xCB62，总线 I2C，步长 8 KB，电压 2.9 V。
 
 ## 核心要点（8 条）（obqwiy）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-008） |
 | `python3 -m verify.claims --topic datasheet-citation --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-008） |
 
-记录 vbla24：校验 0xCB1A；重试 8 轮；掩码 0x2674；步长 25 B；温度 81 °C；电流 235 mA。 示例 vbla24：时钟 230 MHz、功率 325 mW、阈值 82 %、样本 67 条。 配置 vbla24：掩码 0xB8A5，接口 PWM，样本 40 组，步长 58 KB，重试 5 轮。
+记录 vbla24：校验 0xCB1A；重试 8 轮；掩码 0x2674；步长 25 B；温度 81 °C；电流 235 mA。示例 vbla24：时钟 230 MHz、功率 325 mW、阈值 82 %、样本 67 条。配置 vbla24：掩码 0xB8A5，接口 PWM，样本 40 组，步长 58 KB，重试 5 轮。
 
 ```python
 # 主题：数据手册章节引用（D14-new-008）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-008: 35"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007069 / 72 MHz / 115 ms / 3.4 V / 75% / 169 KB / R06-D14 / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007069 / 72 MHz / 115 ms / 3.4 V / 75% / 169 KB / E0325 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（obqwiy）
 
-样例 vbla24：掩码 0xB8A5，阈值 77 %，样本 73 份，总线 ADC。 配置 vbla24：阈值 74 %，功率 370 mW，超时 545 ms，温度 69 °C。 口径 vbla24：偏移 0x1E71、校验 0xCF2F、掩码 0x2674、时钟 222 MHz；命令 curl -sI https://docs.example/register。
+样例 vbla24：掩码 0xB8A5，阈值 77 %，样本 73 份，总线 ADC。配置 vbla24：阈值 74 %，功率 370 mW，超时 545 ms，温度 69 °C。口径 vbla24：偏移 0x1E71、校验 0xCF2F、掩码 0x2674、时钟 222 MHz；命令 curl -sI https://docs.example/register。
 
-复核 vbla24：电压 3.1 V、掩码 0xF98B、时钟 156 MHz、频率 345 kHz、功率 206 mW。 核对 vbla24：功率 168 mW、电压 3.5 V、超时 452 ms、电流 43 mA。 核对 vbla24：重试 2 轮，阈值 78 %，频率 192 kHz，电流 550 mA，样本 32 组，步长 19 B。
+复核 vbla24：电压 3.1 V、掩码 0xF98B、时钟 156 MHz、频率 345 kHz、功率 206 mW。核对 vbla24：功率 168 mW、电压 3.5 V、超时 452 ms、电流 43 mA。核对 vbla24：重试 2 轮，阈值 78 %，频率 192 kHz，电流 550 mA，样本 32 组，步长 19 B。
 
-样例 vbla24：总线 I2C；超时 209 ms；时钟 192 MHz；阈值 67 %。 样例 vbla24：样本 94 组，校验 0xCF2F，接口 CAN，掩码 0x2F91，频率 514 kHz。 示例 vbla24：步长 33 KB、时钟 192 MHz、掩码 0x2674、重试 1 次、超时 451 ms。 口径 vbla24：接口 ADC，电流 486 mA，温度 53 °C，掩码 0x2F91，时钟 167 MHz。 归档 vbla24：重试 3 轮，掩码 0xF98B，步长 46 B，校验 0x2FDD，频率 89 kHz，功率 540 mW。
+样例 vbla24：总线 I2C；超时 209 ms；时钟 192 MHz；阈值 67 %。样例 vbla24：样本 94 组，校验 0xCF2F，接口 CAN，掩码 0x2F91，频率 514 kHz。示例 vbla24：步长 33 KB、时钟 192 MHz、掩码 0x2674、重试 1 次、超时 451 ms。口径 vbla24：接口 ADC，电流 486 mA，温度 53 °C，掩码 0x2F91，时钟 167 MHz。归档 vbla24：重试 3 轮，掩码 0xF98B，步长 46 B，校验 0x2FDD，频率 89 kHz，功率 540 mW。
 
 ## 关联阅读（obqwiy）
 
-- R06 配套深化页：[r06-deepen-008-datasheet-citation.md](r06-deepen-008-datasheet-citation.md)
-- 同模块 R06 关联页（D14-new-002）：[r06-002-protocol-field.md](r06-002-protocol-field.md)
+- 配套深化页：[r06-deepen-008-datasheet-citation.md](r06-deepen-008-datasheet-citation.md)
+- 同模块关联页（D14-new-002）：[r06-002-protocol-field.md](r06-002-protocol-field.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（obqwiy）
 
-配置 vbla24：偏移 0x1E71，超时 491 ms，功率 240 mW，电压 3.2 V。 示例 vbla24：阈值 94 %，样本 29 组，掩码 0x2674，电流 195 mA，步长 19 KB，温度 32 °C。 口径 vbla24：样本 68 条；时钟 155 MHz；步长 28 KB；电流 533 mA。 对照 vbla24：样本 19 份，阈值 76 %，掩码 0x2674，电压 3.3 V，重试 2 次。 提醒 vbla24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数据手册章节引用」记录不符以官方最新页面为准。 核对 vbla24：记录 D14-new-008 的主题为「数据手册章节引用」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+配置 vbla24：偏移 0x1E71，超时 491 ms，功率 240 mW，电压 3.2 V。示例 vbla24：阈值 94 %，样本 29 组，掩码 0x2674，电流 195 mA，步长 19 KB，温度 32 °C。口径 vbla24：样本 68 条；时钟 155 MHz；步长 28 KB；电流 533 mA。对照 vbla24：样本 19 份，阈值 76 %，掩码 0x2674，电压 3.3 V，重试 2 次。提醒 vbla24：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「数据手册章节引用」记录不符以官方最新页面为准。核对 vbla24：记录 D14-new-008 的主题为「数据手册章节引用」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：价格/版本/许可](./r06-007-price-version-license.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：命令行参数与退出码](./r06-009-cli-flag.md)

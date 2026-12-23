@@ -1,7 +1,6 @@
 ---
 category: reference
-description: DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：面向 RF-05 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R08-RF-05-022）。
-round: R08
+description: DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：面向 RF-05 的显示/音频/摄像头/边缘AI专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
 - Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
 - Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
 tags:
-- round/r08
-- r08
 - reference
 - rf-05
 - 显示音频摄像头边缘AI
@@ -34,20 +31,20 @@ verified_at: '2026-12-17'
 
 # DVP 摄像头不识别/花屏错误索引：验收/标定/测试清单（量化）
 
-> 实测导向（R08-RF-05-022）：DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单 采用 datasheet 口径，数值条件为 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED，禁止把计算值当实测。
+> 实测导向：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单采用 datasheet 口径，数值条件为 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED，禁止把计算值当实测。
 
-R08-RF-05-022 索引：ref-verify-checklist；验收/标定/测试清单；量化；DVP 摄像头不识别/花屏错误索引；tb_test_chart；tb_la_sample_rate；measure_latency；capture_mipi_lane；CH3/HREF；CH3_falling；sample_rate_overflow；3accb64a6c27；校验 5b03b9e48438a10246772e1a；指纹 5f6b5cded27bac071a10d5ce。 0x5b03b9e48438a10246772e1a 0x5f6b5cded27bac071a10d5ce 0x3accb64a6c27 0x5b03b9e484383accb6。
+ 索引：ref-verify-checklist；验收/标定/测试清单；量化；DVP 摄像头不识别/花屏错误索引；tb_test_chart；tb_la_sample_rate；measure_latency；capture_mipi_lane；CH3/HREF；CH3_falling；sample_rate_overflow；3accb64a6c27；校验 5b03b9e48438a10246772e1a；指纹 5f6b5cded27bac071a10d5ce。0x5b03b9e48438a10246772e1a 0x5f6b5cded27bac071a10d5ce 0x3accb64a6c27 0x5b03b9e484383accb6。
 
-## 知识点 1：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：量化适用条件（R08-RF-05-022）
+## 知识点 1：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：量化适用条件
 
-R08-RF-05-022 面向 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，记录 CH3_falling 计数，查 sample_rate_overflow/trigger_missed。R08-RF-05-022 面向 DVP 摄像头不识别/花屏错误索引，按 多媒体测量台架 核对 CH3/HREF、tb_test_chart 与 sample_rate_overflow。
+ 面向 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，记录 CH3_falling 计数，查 sample_rate_overflow/trigger_missed。面向 DVP 摄像头不识别/花屏错误索引，按多媒体测量台架核对 CH3/HREF、tb_test_chart 与 sample_rate_overflow。
 
-- 记录号：R08-RF-05-022；对象：DVP 摄像头不识别/花屏错误索引（RF-05 / 摄像头与图像采集）。
+- 记录号：；对象：DVP 摄像头不识别/花屏错误索引（RF-05 / 摄像头与图像采集）。
 - 关键约束：1600×1200（2 MP），15 fps，DVP 8-bit PCLK 62.21 MHz，像素时钟 62.21 MHz，SCCB 0x30，焦距 3.5 mm，IR-CUT 有，补光 LED；ESP32-CAM 常用；SCCB/VSYNC/PCLK。
 - 目标模式：量化；主参考：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）。
-- 核心判据：CH3/HREF 波形、tb_test_chart 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 同时成立（R08-RF-05-022）。
+- 核心判据：CH3/HREF 波形、tb_test_chart 读回与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 同时成立。
 
-- R08-RF-05-022 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -57,76 +54,76 @@ R08-RF-05-022 面向 DVP 摄像头不识别/花屏错误索引 的 验收/标定
 | F4 引脚/通道 | CH3/HREF；中断/事件 CH3_falling |
 | F5 异常与边界 | sample_rate_overflow；trigger_missed |
 | F6 公式/判据 | 像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s |
-| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 R08-RF-05-022 |
+| F7 工具链/平台 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；记录号 |
 | F8 资料与版本 | Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX9；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：代码路径：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单（R08-RF-05-022）
+## 知识点 2：代码路径：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单
 
-遇到 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单 时，R08-RF-05-022，写 tb_la_sample_rate 后立即校验，失败进 sample_rate_overflow 分支。R08-RF-05-022 针对 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，保留 示波器 日志，核对 3.3 V 供电。
+遇到 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单时，写 tb_la_sample_rate 后立即校验，失败进 sample_rate_overflow 分支。针对 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，保留示波器日志，核对 3.3 V 供电。
 
-- 可复现步骤（R08-RF-05-022）：
-1. 确认 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录 R08-RF-05-022 的 RF-05 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）版本与目标型号，记录的 RF-05 基线与 2026-12-17 资料版本。
 2. 核对 CH3/HREF 的复用、上下拉与共地，先测 3.3 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 tb_test_chart、tb_la_sample_rate，调用 measure_latency 并立即读回。
-4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 CH3/HREF 波形或日志与 capture_mipi_lane 输出，按 R08-RF-05-022 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm。
-5. 注入 sample_rate_overflow 对应异常，确认 CH3_falling 计数、恢复动作与恢复时间符合本页故障树（R08-RF-05-022）。
+4. 以 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 条件触发数据流/采集/推理测试，保存 CH3/HREF 波形或日志与 capture_mipi_lane 输出，按记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm。
+5. 注入 sample_rate_overflow 对应异常，确认 CH3_falling 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-RF-05-022，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-RF-05-022 | DVP 摄像头不识别/花屏错误索引 | 验收/标定/测试清单 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED
+#  | DVP 摄像头不识别/花屏错误索引 | 验收/标定/测试清单 | 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED
 # 台架：多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪）；工具链：示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源；reg=tb_test_chart reg2=tb_la_sample_rate pin=CH3/HREF irq=CH3_falling
 set -uo pipefail
 # 触发/采集：measure_latency / capture_mipi_lane；错误：sample_rate_overflow / trigger_missed
-echo "case=R08-RF-05-022 bench value=5760 pin=CH3/HREF timeout_ms=100"
+echo "case= bench value=5760 pin=CH3/HREF timeout_ms=100"
 python3 - <<'PY'
-print("R08-RF-05-022", "metric", "1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm")
+print("", "metric", "1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm")
 print("errors", "sample_rate_overflow", "trigger_missed")
 PY
 ```
 
-- 配套台架/跟踪检查命令（R08-RF-05-022，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-RF-05-022 台架/跟踪检查：DVP 摄像头不识别/花屏错误索引 / 验收/标定/测试清单
+#  台架/跟踪检查：DVP 摄像头不识别/花屏错误索引 / 验收/标定/测试清单
 # 期望：1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED；tb_test_chart 读回与写入一致，CH3/HREF 波形/电平正常
 # 若失败：先查 tb_la_sample_rate 状态位、sample_rate_overflow 与 trigger_missed，再记录 1600×1200（2 MP），15 fps，DVP 8-bit，PCLK 62.21 MHz，字节吞吐上限 62.2 MB/s，SCCB 0x30，焦距 3.5 mm，IR-CUT 有，补光 LED，帧周期 66.67 ms，原始数据率 57.60 MB/s
-echo "case=R08-RF-05-022 batch=RF-05 topic=camera pin=CH3/HREF irq=CH3_falling tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
+echo "case= batch=RF-05 topic=camera pin=CH3/HREF irq=CH3_falling tool=示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源"
 ```
 
 
-> 调试 R08-RF-05-022：DVP 摄像头不识别/花屏错误索引 在 量化 模式出现 trigger_missed；核对供电、时钟与 CH3/HREF 电平，读回 tb_test_chart/tb_la_sample_rate 发现 measure_latency 配置与预期不符，改为 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 后通过。
+> 调试：DVP 摄像头不识别/花屏错误索引在量化模式出现 trigger_missed；核对供电、时钟与 CH3/HREF 电平，读回 tb_test_chart/tb_la_sample_rate 发现 measure_latency 配置与预期不符，改为 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 后通过。
 
-## 知识点 3：验收/标定/测试清单背后的tb_test_chart与1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED（R08-RF-05-022）
+## 知识点 3：验收/标定/测试清单背后的tb_test_chart与1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED
 
-对 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，R08-RF-05-022，核对 ESP32-CAM 常用 约束，由 帧 66.67 ms、原始 57.60 MB/s、接口上限 62.2 MB/s 约束。检查 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单：R08-RF-05-022，拆解 像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s，读回 tb_la_sample_rate 确认。
+对 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，核对 ESP32-CAM 常用约束，由帧 66.67 ms、原始 57.60 MB/s、接口上限 62.2 MB/s 约束。检查 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：，拆解像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s，读回 tb_la_sample_rate 确认。
 
-- 平台事实（R08-RF-05-022）：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
-- 补充事实（R08-RF-05-022）：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
-- 对象与接口（R08-RF-05-022）：DVP 摄像头不识别/花屏错误索引 须同时核对 CH3/HREF、tb_test_chart 与 tb_la_sample_rate 的读回条件。
-- 公式展开（R08-RF-05-022）：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
+- 平台事实：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
+- 补充事实：MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。
+- 对象与接口：DVP 摄像头不识别/花屏错误索引须同时核对 CH3/HREF、tb_test_chart 与 tb_la_sample_rate 的读回条件。
+- 公式展开：像素=1600×1200=1920000；帧周期=1000/15=66.67 ms；DVP 8-bit RGB565/YUV422 原始率=1920000×15×2/1e6=57.60 MB/s；PCLK 62.21 MHz 上限 62.2 MB/s。
 
-- R08-RF-05-022 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R08-RF-05-022 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的平台参数速查（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-RF-05-022） | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 摄像头与图像采集 |
+| 平台参数速查 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） · 摄像头与图像采集 |
 | --- | --- |
 | 寄存器/配置 | tb_scope_bw、tb_la_sample_rate、tb_test_chart、tb_lightbox |
 | 接口调用 | capture_mipi_lane、decode_dvp、measure_fps、measure_latency |
 | 引脚/通道 | CH1/PCLK、CH2/VSYNC、CH3/HREF、CH4/D0 |
 | 中断/事件 | ext_trig、CH1_rising、CH3_falling |
 | 错误/边界 | trigger_missed、probe_ground_loop、sample_rate_overflow |
-| 平台事实 | MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。；摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。 |
-| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.5 mm，IR-CUT 有，补光 LED；帧缓冲预算 单帧原始约 3.84 MB（按 15 fps） |
+| 平台事实 | MIPI CSI-2 测量用高速示波器抓 D-PHY 差分眼图/时序，逻辑分析仪用于 DVP 的 PCLK/VSYNC/HREF/D0–D7；帧率用帧计数 GPIO 或高速相机测。；摄像头图像质量用标准灯箱与 24 色卡/分辨率卡测量，记录照度（lux）、色温、镜头焦距与增益/曝光设置，避免只报分辨率。|
+| 关键数值 | 分辨率与帧率 1600×1200（2 MP），15 fps，帧周期 66.67 ms；接口与带宽 DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s；控制与光学 SCCB 0x30，焦距 3.5 mm，IR-CUT 有，补光 LED；帧缓冲预算单帧原始约 3.84 MB（按 15 fps） |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 DVP 摄像头不识别/花屏错误索引 数据手册为准 |
+| 资源/环境 | 供电 3.3 V、环境 −40°C 至 85°C、峰值 190 mA；具体资源以 DVP 摄像头不识别/花屏错误索引数据手册为准 |
 
-- R08-RF-05-022 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
+- 的核对基线（多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪），2026-12-17 资料口径）：
 
-| 基线项（R08-RF-05-022） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 分辨率与帧率 | 1600×1200（2 MP），15 fps，帧周期 66.67 ms |
 | 接口与带宽 | DVP 8-lane/62.21 Mbps，PCLK 62.21 MHz，原始 57.60 MB/s |
@@ -134,77 +131,81 @@ echo "case=R08-RF-05-022 batch=RF-05 topic=camera pin=CH3/HREF irq=CH3_falling t
 | 帧缓冲预算 | 单帧原始约 3.84 MB（按 15 fps） |
 | 环境/验收 | 供电 3.3 V ±5%、峰值 190 mA，25±2°C 连续采样 1000 次，老化 48 h，容差 ±5% |
 
-## 知识点 4：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单边界与恢复（R08-RF-05-022）
+## 知识点 4：DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单边界与恢复
 
-就 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单 而言，R08-RF-05-022，抓日志与 示波器 波形，复测 190 mA。DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单 在 R08-RF-05-022 里，排除外设与负载，复测 190 mA。
+就 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单而言，抓日志与示波器波形，复测 190 mA。DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单在里，排除外设与负载，复测 190 mA。
 
-- R08-RF-05-022 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-RF-05-022） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 不识别/无图像 | CH3/HREF 供电/复位/MCLK 时序错、SCCB 0x30 读写失败 | 读回 tb_test_chart，量 3.3 V 与 XCLK/PCLK | 按上电/复位顺序修复并回归 |
 | sample_rate_overflow | SCCB 地址错、I2C 上拉缺失、lane 映射错 | 查 CH3_falling 与 measure_latency 返回值、抓 CH3/HREF 波形 | 修正地址/上拉/设备树 |
 | trigger_missed | 带宽不足、帧缓冲过小、曝光/增益越界 | 记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 与帧时间戳 | 降帧/分辨率、增缓冲或改压缩 |
 | 花屏/丢帧/偏色 | PCLK 采样沿错、DMA 溢出、白平衡未收敛 | 测 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 与 1000 帧统计 | 改采样沿/时钟、延长 3A 稳定时间 |
 
-- R08-RF-05-022 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 与 sample_rate_overflow / trigger_missed，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 与 sample_rate_overflow / trigger_missed，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-RF-05-022）：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 sample_rate_overflow 与 trigger_missed；修复前后写回复盘表。
+- 边界清单：3.3 V ±5%、25°C 至高温、满载/满缓冲与断电注入、异常 sample_rate_overflow 与 trigger_missed；修复前后写回复盘表。
 
-## 知识点 5：测量记录：验收/标定/测试清单在DVP 摄像头不识别/花屏错误索引上的表现（R08-RF-05-022）
+## 知识点 5：测量记录：验收/标定/测试清单在DVP 摄像头不识别/花屏错误索引上的表现
 
-R08-RF-05-022 面向 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，记录带宽与采样率，绑定 capture_mipi_lane 输出。在 R08-RF-05-022 中，DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，导出 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 数据，记录 48 h 老化。
+ 面向 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，记录带宽与采样率，绑定 capture_mipi_lane 输出。在中，DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，导出 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 数据，记录 48 h 老化。
 
-- R08-RF-05-022 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
+- 的测量/复核表（摄像头与图像采集，环境 25±2°C）：
 
-| 测量项（R08-RF-05-022） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
-| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 抓 CH3/HREF 与 CH3_falling |
+| 枚举/ID | SCCB 0x30，DVP 8 lane | 读传感器 ID/枚举 UVC 成功 | ID 与手册一致 | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源抓 CH3/HREF 与 CH3_falling |
 | 帧率/帧时间 | 1600×1200@15 fps | 帧周期 66.67 ms，原始 57.60 MB/s | ≤1% 丢帧 | 帧计数 GPIO + 时间戳 |
 | 曝光/白平衡 | 焦距 3.5 mm，IR-CUT 有 | 灯箱下 3A 收敛，无明显偏色/过曝 | 灰卡色差达标 | 标准灯箱 + 24 色卡 |
 | 图像/延迟 | 2 MP，补光 LED | 测试图卡清晰度/延迟满足项目阈值 | P95 延迟达标 | 测试图卡 + 高速相机 |
 | 边界/异常 | sample_rate_overflow | 不识别、花屏、丢帧、过曝可检出 | 恢复后重新出流 | 故障注入 + 日志 |
 
-- R08-RF-05-022 的数值口径为 datasheet，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 条件下用 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 复核；超差时按故障树核对 CH3/HREF 与 tb_la_sample_rate。
+- 的数值口径为 datasheet，在 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 条件下用示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源复核；超差时按故障树核对 CH3/HREF 与 tb_la_sample_rate。
 
-## 知识点 6：DVP 摄像头不识别/花屏错误索引放行清单与维护要点（R08-RF-05-022）
+## 知识点 6：DVP 摄像头不识别/花屏错误索引放行清单与维护要点
 
-记录 R08-RF-05-022 显示 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单，附 capture_mipi_lane 测试脚本，记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 达标。检查 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单：R08-RF-05-022，检查 CH3/HREF 波形与 tb_test_chart，归档 tb_test_chart 转储。
+记录显示 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单，附 capture_mipi_lane 测试脚本，记录 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 达标。检查 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单：，检查 CH3/HREF 波形与 tb_test_chart，归档 tb_test_chart 转储。
 
-- R08-RF-05-022 交付前逐项勾选：
-- [ ] 确认 DVP 摄像头不识别/花屏错误索引 型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号 R08-RF-05-022 已归档。
-- [ ] 核对 R08-RF-05-022 的 CH3/HREF 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 DVP 摄像头不识别/花屏错误索引型号/修订版、多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源）与记录号已归档。
+- [ ] 核对的 CH3/HREF 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 tb_test_chart 与 tb_la_sample_rate，确认 measure_latency 调用成功且无 sample_rate_overflow。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-RF-05-022 的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm。
-- [ ] 完成 量化 边界测试：3.3 V 拉偏、满载/断电与异常注入、trigger_missed 注入。
-- [ ] 保存 R08-RF-05-022 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm。
+- [ ] 完成量化边界测试：3.3 V 拉偏、满载/断电与异常注入、trigger_missed 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-RF-05-022 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-RF-05-022）：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向 DVP 摄像头不识别/花屏错误索引 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；寄存器、引脚、多媒体参数均为面向 DVP 摄像头不识别/花屏错误索引的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：DVP 摄像头不识别/花屏错误索引的量化版本差异与兼容（R08-RF-05-022）
+## 知识点 7：DVP 摄像头不识别/花屏错误索引的量化版本差异与兼容
 
-R08-RF-05-022 处理 DVP 摄像头不识别/花屏错误索引 的 验收/标定/测试清单 时，用 1600×1200@15 fps/DVP/62.21 MHz 用例回归，评估 sample_rate_overflow 差异。R08-RF-05-022 评估替代料、驱动支持与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 余量。
+ 处理 DVP 摄像头不识别/花屏错误索引的验收/标定/测试清单时，用 1600×1200@15 fps/DVP/62.21 MHz 用例回归，评估 sample_rate_overflow 差异。评估替代料、驱动支持与 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm 余量。
 
-- R08-RF-05-022 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-RF-05-022） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + measure_latency + CH3/HREF | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源 验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm |
+| 本页方案 | 多媒体测量台架（示波器/逻辑分析仪/音频分析仪/色彩分析仪/功耗仪） + measure_latency + CH3/HREF | 示波器 + 逻辑分析仪 100 MS/s + Audio Precision APx515 + 色彩分析仪 + 程控电源验证 1600×1200@15 fps、帧 66.67 ms、原始 57.60 MB/s、上限 62.2 MB/s、焦距 3.5 mm |
 | 相邻方案 | DVP 并口 vs MIPI CSI-2 vs USB UVC | DVP 简单但引脚多/速率低；CSI 高速低功耗；UVC 免驱但受 USB 带宽限制 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | tb_test_chart、CH3_falling 与 capture_mipi_lane 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-RF-05-022 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 回归 measure_latency 与 sample_rate_overflow。
+- 所引 Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册；Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 1600×1200、15 fps、DVP 8-lane/62.21 Mbps、PCLK 62.21 MHz、SCCB 0x30、焦距 3.5 mm、IR-CUT 有、补光 LED 回归 measure_latency 与 sample_rate_overflow。
 
-- 兼容提醒（R08-RF-05-022）：核对 CH3/HREF 复用、tb_test_chart/tb_la_sample_rate 位域与 CH3_falling 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CH3/HREF 复用、tb_test_chart/tb_la_sample_rate 位域与 CH3_falling 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R08-RF-05-022）
+## 交叉链接
 
-> 以下链接把 R08-RF-05-022 中的 DVP 摄像头不识别/花屏错误索引 与 验收/标定/测试清单 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 DVP 摄像头不识别/花屏错误索引与验收/标定/测试清单放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [MAX7219 8×8 LED 点阵模块：RGB 并口与 MIPI DSI/LVDS/eDP（低功耗）](/docs/hardware/r08-hw02-display-interfaces/157-display-13-03-hw-parallel-mipi-lvds)（硬件开发 · HW-02）
 - [15 智能指针 shared_ptr](/docs/software/cpp-basics/15-shared-ptr)（软件编程 · SW-05）
-- [深化：环形缓冲：中断与任务之间怎么传数据：接口接线与电平检查实验（量化）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-033)（课程路线 · CR-01）
+- [环形缓冲：中断与任务之间怎么传数据：接口接线与电平检查实验（量化）](/docs/course/r08-cr-01-deepen/r08-deepen-cr-01-033)（课程路线 · CR-01）
+
+---
+
+**上一篇**：[007-audio-05-18-ref-production-calibration](./007-audio-05-18-ref-production-calibration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[009-audio-05-04-ref-register-table](./009-audio-05-04-ref-register-table.md)

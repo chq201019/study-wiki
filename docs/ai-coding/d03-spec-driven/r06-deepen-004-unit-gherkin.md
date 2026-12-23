@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：单元测试策略 的Given-When-Then 验收——R06 失败案例、复现验证与清单"
-description: "单元测试策略 · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "unit", "gherkin", "deepen"]
+title: "深化：规格驱动：单元测试策略的Given-When-Then 验收—— 失败案例、复现验证与清单"
+description: "单元测试策略 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-004-unit-gherkin.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：单元测试策略 的Given-When-Then 验收——R06 失败案例、复现验证与清单
+# 规格驱动：单元测试策略的Given-When-Then 验收—— 失败案例、复现验证与清单
 
-核对 lnrq91：超时 55 ms、温度 52 °C、电流 201 mA、总线 I2C、阈值 91 %。 核对 lnrq91：样本 87 条、掩码 0xEF89、总线 CAN、步长 60 B、频率 353 kHz、阈值 59 %；主题 单元测试策略 · Given-When-Then 验收。 复核 lnrq91：电流 376 mA；重试 5 轮；总线 ADC；步长 61 B；偏移 0x9D41。
+核对 lnrq91：超时 55 ms、温度 52 °C、电流 201 mA、总线 I2C、阈值 91 %。核对 lnrq91：样本 87 条、掩码 0xEF89、总线 CAN、步长 60 B、频率 353 kHz、阈值 59 %；主题单元测试策略 · Given-When-Then 验收。复核 lnrq91：电流 376 mA；重试 5 轮；总线 ADC；步长 61 B；偏移 0x9D41。
 
 ## 适用范围与核验口径（beswzc）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 lnrq91：样本 114 组，校验 0xCB1F，时钟 190 MHz，步长 42 B。 验收 lnrq91：时钟 137 MHz；频率 137 kHz；电流 379 mA；重试 2 轮；步长 37 KB；校验 0x0908。 口径 lnrq91：频率 115 kHz；电压 3.0 V；样本 119 条；超时 322 ms；偏移 0x9D41；掩码 0x7FD7。
+对照 lnrq91：样本 114 组，校验 0xCB1F，时钟 190 MHz，步长 42 B。验收 lnrq91：时钟 137 MHz；频率 137 kHz；电流 379 mA；重试 2 轮；步长 37 KB；校验 0x0908。口径 lnrq91：频率 115 kHz；电压 3.0 V；样本 119 条；超时 322 ms；偏移 0x9D41；掩码 0x7FD7。
 
 ## 核心要点（8 条）（beswzc）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-004） |
 | `pytest -q -k unit_gherkin --junitxml=reports/unit-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-004） |
 
-基线 lnrq91：温度 55 °C；功率 880 mW；步长 46 KB；电压 2.1 V；偏移 0x9D41。 归档 lnrq91：电流 231 mA；样本 74 条；温度 30 °C；功率 615 mW；频率 437 kHz。 口径 lnrq91：步长 56 B；阈值 74 %；电压 2.7 V；校验 0x7C04；电流 381 mA；掩码 0x7FD7。
+基线 lnrq91：温度 55 °C；功率 880 mW；步长 46 KB；电压 2.1 V；偏移 0x9D41。归档 lnrq91：电流 231 mA；样本 74 条；温度 30 °C；功率 615 mW；频率 437 kHz。口径 lnrq91：步长 56 B；阈值 74 %；电压 2.7 V；校验 0x7C04；电流 381 mA；掩码 0x7FD7。
 
 ```markdown
 # features/unit-gherkin.feature
@@ -142,27 +140,31 @@ def test_acceptance_unit_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000A04B / 96 MHz / 85 ms / 3.3 V / 72% / 139 KB / R06-D03 / E0742 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000A04B / 96 MHz / 85 ms / 3.3 V / 72% / 139 KB / E0742 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（beswzc）
 
-配置 lnrq91：样本 117 份、校验 0xCB1F、重试 4 次、超时 555 ms、总线 SPI、时钟 144 MHz。 跟踪 lnrq91：步长 7 KB，重试 3 轮，阈值 89 %，超时 354 ms。 口径 lnrq91：步长 29 KB，温度 40 °C，阈值 92 %，电压 3.2 V，功率 687 mW，超时 337 ms；命令 pytest --collect-only -q。
+配置 lnrq91：样本 117 份、校验 0xCB1F、重试 4 次、超时 555 ms、总线 SPI、时钟 144 MHz。跟踪 lnrq91：步长 7 KB，重试 3 轮，阈值 89 %，超时 354 ms。口径 lnrq91：步长 29 KB，温度 40 °C，阈值 92 %，电压 3.2 V，功率 687 mW，超时 337 ms；命令 pytest --collect-only -q。
 
-验收 lnrq91：功率 776 mW、电压 1.9 V、温度 63 °C、阈值 83 %、超时 184 ms。 跟踪 lnrq91：温度 37 °C；偏移 0x22B2；频率 34 kHz；掩码 0x4A94；电流 74 mA。 记录 lnrq91：总线 PWM；偏移 0x22B2；掩码 0x9D5F；电流 174 mA；校验 0x8D62。
+验收 lnrq91：功率 776 mW、电压 1.9 V、温度 63 °C、阈值 83 %、超时 184 ms。跟踪 lnrq91：温度 37 °C；偏移 0x22B2；频率 34 kHz；掩码 0x4A94；电流 74 mA。记录 lnrq91：总线 PWM；偏移 0x22B2；掩码 0x9D5F；电流 174 mA；校验 0x8D62。
 
-验收 lnrq91：接口 UART；掩码 0xEF89；总线 PWM；温度 15 °C；功率 139 mW。 复核 lnrq91：总线 ADC、超时 528 ms、阈值 83 %、频率 213 kHz、功率 236 mW、接口 ADC。 对照 lnrq91：温度 81 °C，样本 23 份，时钟 52 MHz，超时 309 ms，阈值 67 %，步长 33 KB。 示例 lnrq91：样本 48 份；接口 PWM；功率 331 mW；总线 UART；重试 6 轮；超时 292 ms。 复核 lnrq91：电压 2.3 V；接口 ADC；校验 0xB33E；样本 85 份；功率 655 mW；时钟 177 MHz。
+验收 lnrq91：接口 UART；掩码 0xEF89；总线 PWM；温度 15 °C；功率 139 mW。复核 lnrq91：总线 ADC、超时 528 ms、阈值 83 %、频率 213 kHz、功率 236 mW、接口 ADC。对照 lnrq91：温度 81 °C，样本 23 份，时钟 52 MHz，超时 309 ms，阈值 67 %，步长 33 KB。示例 lnrq91：样本 48 份；接口 PWM；功率 331 mW；总线 UART；重试 6 轮；超时 292 ms。复核 lnrq91：电压 2.3 V；接口 ADC；校验 0xB33E；样本 85 份；功率 655 mW；时钟 177 MHz。
 
 ## 关联阅读（beswzc）
 
-- R06 基础页：[r06-004-unit-gherkin.md](r06-004-unit-gherkin.md)
-- 同模块 R06 关联页（D03-new-001）：[r06-001-unit-prd.md](r06-001-unit-prd.md)
+- 基础页：[r06-004-unit-gherkin.md](r06-004-unit-gherkin.md)
+- 同模块关联页（D03-new-001）：[r06-001-unit-prd.md](r06-001-unit-prd.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（beswzc）
 
-示例 lnrq91：步长 20 B，电流 668 mA，接口 CAN，超时 308 ms，时钟 209 MHz。 记录 lnrq91：超时 316 ms；频率 709 kHz；电压 3.5 V；掩码 0x4A94；接口 DMA。 记录 lnrq91：步长 42 KB，频率 496 kHz，重试 6 次，温度 50 °C，接口 SPI，电流 257 mA。 基线 lnrq91：阈值 78 %，样本 119 组，校验 0xB33E，时钟 233 MHz。 提醒 lnrq91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 lnrq91：记录 D03-deepen-004 的主题为「单元测试策略 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 lnrq91：步长 20 B，电流 668 mA，接口 CAN，超时 308 ms，时钟 209 MHz。记录 lnrq91：超时 316 ms；频率 709 kHz；电压 3.5 V；掩码 0x4A94；接口 DMA。记录 lnrq91：步长 42 KB，频率 496 kHz，重试 6 次，温度 50 °C，接口 SPI，电流 257 mA。基线 lnrq91：阈值 78 %，样本 119 组，校验 0xB33E，时钟 233 MHz。提醒 lnrq91：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · Given-When-Then 验收」记录不符以官方最新页面为准。核对 lnrq91：记录 D03-deepen-004 的主题为「单元测试策略 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的接口契约—— 失败案例、复现验证与清单](./r06-deepen-003-unit-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：单元测试策略的测试计划与追踪—— 失败案例、复现验证与清单](./r06-deepen-005-unit-test-plan.md)

@@ -1,9 +1,8 @@
 ---
 title: "主机模型实测：电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）"
-description: "电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "新写", "r06", "host-model", "testing", "coverage-blindspot"]
+description: "电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "coverage-blindspot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -26,7 +25,7 @@ sources:
 
 # 主机模型实测：电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界）
 
-记录 lxfy57：频率 757 kHz，阈值 57 %，总线 SPI，掩码 0x7D1C，步长 32 KB。 跟踪 lxfy57：超时 78 ms，电流 515 mA，功率 82 mW，步长 43 B，偏移 0x2F63，重试 5 轮；主题 电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界。 配置 lxfy57：阈值 76 %、掩码 0x2A94、样本 85 组、校验 0x044B、频率 88 kHz、偏移 0x0E31。
+记录 lxfy57：频率 757 kHz，阈值 57 %，总线 SPI，掩码 0x7D1C，步长 32 KB。跟踪 lxfy57：超时 78 ms，电流 515 mA，功率 82 mW，步长 43 B，偏移 0x2F63，重试 5 轮；主题电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界。配置 lxfy57：阈值 76 %、掩码 0x2A94、样本 85 组、校验 0x044B、频率 88 kHz、偏移 0x0E31。
 
 ## 适用范围与核验口径（esmgeo）
 
@@ -40,12 +39,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 lxfy57：偏移 0x6569，时钟 222 MHz，重试 2 次，接口 PWM，超时 411 ms。 配置 lxfy57：频率 687 kHz，时钟 97 MHz，功率 94 mW，温度 31 °C。 归档 lxfy57：电流 531 mA；时钟 200 MHz；频率 158 kHz；阈值 76 %；掩码 0x508F。
+配置 lxfy57：偏移 0x6569，时钟 222 MHz，重试 2 次，接口 PWM，超时 411 ms。配置 lxfy57：频率 687 kHz，时钟 97 MHz，功率 94 mW，温度 31 °C。归档 lxfy57：电流 531 mA；时钟 200 MHz；频率 158 kHz；阈值 76 %；掩码 0x508F。
 
 ## 核心要点（8 条）（esmgeo）
 
 1. 【coverage-blindspot】进入目录 /tmp/opencode/ai_r06_cases/coverage-blindspot，修复前运行 `python3 test_impl.py`：6/8 通过，rc=1，尾行 `PASS 6/8`（DMA / 65 ms / 核验日期：2026-12-17）（D17-new-006）
-2. 缺陷与修复：首版在 3300mV 与 3600mV 两个边界落入错误分档，单看行覆盖率无法发现。 修复做法：按闭区间重写分档：＜3300 欠压、3300..3600 正常、＞3600 过压，并补齐四个边界用例。（DMA / 72 ms / 核验日期：2026-12-17）（D17-new-006）
+2. 缺陷与修复：首版在 3300mV 与 3600mV 两个边界落入错误分档，单看行覆盖率无法发现。修复做法：按闭区间重写分档：＜3300 欠压、3300..3600 正常、＞3600 过压，并补齐四个边界用例。（DMA / 72 ms / 核验日期：2026-12-17）（D17-new-006）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（ADC / 79 ms / 核验日期：2026-12-17）（D17-new-006）
 4. diff 统计：+1/-3 行，hunks=1，源码 6 行、测试 17 行（SPI / 86 ms / 核验日期：2026-12-17）（D17-new-006）
 5. 耗时（本机墙钟）：修复前 54.73 ms、修复后 46.28 ms，合计 101.02 ms，复跑结果与记录一致（UART / 93 ms / 核验日期：2026-12-17）（D17-new-006）
@@ -60,7 +59,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-new-006） |
 | `cd /tmp/opencode/ai_r06_cases/coverage-blindspot && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-new-006） |
 
-示例 lxfy57：时钟 220 MHz，超时 560 ms，功率 258 mW，步长 41 B。 口径 lxfy57：步长 21 KB，偏移 0xBE0F，阈值 76 %，频率 174 kHz，接口 DMA。 验收 lxfy57：偏移 0x6569；功率 660 mW；电压 3.4 V；样本 90 条；接口 I2C。
+示例 lxfy57：时钟 220 MHz，超时 560 ms，功率 258 mW，步长 41 B。口径 lxfy57：步长 21 KB，偏移 0xBE0F，阈值 76 %，频率 174 kHz，接口 DMA。验收 lxfy57：偏移 0x6569；功率 660 mW；电压 3.4 V；样本 90 条；接口 I2C。
 
 ```bash
 #!/usr/bin/env bash
@@ -165,32 +164,36 @@ def t_max(): assert impl.classify(5000) == "over"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005030 / 56 MHz / 58 ms / 3.2 V / 90% / 112 KB / R06-D17 / E0795 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005030 / 56 MHz / 58 ms / 3.2 V / 90% / 112 KB / E0795 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（esmgeo）
 
-跟踪 lxfy57：偏移 0x6569；校验 0x15F7；重试 7 次；掩码 0x7D1C；步长 41 B；频率 229 kHz。 样例 lxfy57：样本 81 份、温度 90 °C、总线 PWM、偏移 0x555E。 归档 lxfy57：接口 CAN、掩码 0x2A94、重试 5 轮、偏移 0x555E、温度 74 °C、样本 17 条；命令 python3 test_impl.py。
+跟踪 lxfy57：偏移 0x6569；校验 0x15F7；重试 7 次；掩码 0x7D1C；步长 41 B；频率 229 kHz。样例 lxfy57：样本 81 份、温度 90 °C、总线 PWM、偏移 0x555E。归档 lxfy57：接口 CAN、掩码 0x2A94、重试 5 轮、偏移 0x555E、温度 74 °C、样本 17 条；命令 python3 test_impl.py。
 
-对照 lxfy57：接口 ADC，阈值 63 %，电流 699 mA，偏移 0x555E。 基线 lxfy57：总线 PWM；电流 71 mA；温度 71 °C；电压 2.0 V；超时 528 ms；重试 2 次。 口径 lxfy57：校验 0xCD92；偏移 0xBE0F；重试 4 轮；总线 SPI；温度 19 °C；频率 504 kHz。
+对照 lxfy57：接口 ADC，阈值 63 %，电流 699 mA，偏移 0x555E。基线 lxfy57：总线 PWM；电流 71 mA；温度 71 °C；电压 2.0 V；超时 528 ms；重试 2 次。口径 lxfy57：校验 0xCD92；偏移 0xBE0F；重试 4 轮；总线 SPI；温度 19 °C；频率 504 kHz。
 
-基线 lxfy57：样本 59 条；重试 7 轮；总线 I2C；掩码 0x7D1C；电压 2.7 V。 示例 lxfy57：步长 11 B、频率 422 kHz、时钟 82 MHz、功率 788 mW、超时 199 ms、阈值 87 %。 对照 lxfy57：接口 PWM，功率 556 mW，温度 69 °C，总线 SPI，超时 492 ms，电流 842 mA。 对照 lxfy57：校验 0xCD92；偏移 0xBE0F；样本 89 条；频率 780 kHz；重试 1 轮；超时 48 ms。 对照 lxfy57：重试 8 次；超时 194 ms；阈值 91 %；温度 33 °C；总线 ADC；样本 52 条。
+基线 lxfy57：样本 59 条；重试 7 轮；总线 I2C；掩码 0x7D1C；电压 2.7 V。示例 lxfy57：步长 11 B、频率 422 kHz、时钟 82 MHz、功率 788 mW、超时 199 ms、阈值 87 %。对照 lxfy57：接口 PWM，功率 556 mW，温度 69 °C，总线 SPI，超时 492 ms，电流 842 mA。对照 lxfy57：校验 0xCD92；偏移 0xBE0F；样本 89 条；频率 780 kHz；重试 1 轮；超时 48 ms。对照 lxfy57：重试 8 次；超时 194 ms；阈值 91 %；温度 33 °C；总线 ADC；样本 52 条。
 
 ## 关联阅读（esmgeo）
 
-- R06 配套深化页：[r06-deepen-006-d17-order-independence.md](r06-deepen-006-d17-order-independence.md)
-- R06 配套深化页：[r06-deepen-006-d17-order-independence.md](r06-deepen-006-d17-order-independence.md)
-- 同模块 R06 关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
+- 配套深化页：[r06-deepen-006-d17-order-independence.md](r06-deepen-006-d17-order-independence.md)
+- 配套深化页：[r06-deepen-006-d17-order-independence.md](r06-deepen-006-d17-order-independence.md)
+- 同模块关联页（D17-new-005）：[r06-005-d17-mutation-gate.md](r06-005-d17-mutation-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 qbp44：样本 12 条，阈值 82%，超时 358 ms，校验 0x0314，SPI 总线 190 MHz，主题 电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。 记录 qbp44：样本 22 条，阈值 71%，超时 103 ms，校验 0x09C1，PWM 总线 113 MHz，主题 电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。 记录 qbp44：样本 87 条，阈值 82%，超时 303 ms，校验 0x071B，I2C 总线 140 MHz，主题 电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。 记录 qbp44：样本 24 条，阈值 64%，超时 269 ms，校验 0x03B4，DMA 总线 78 MHz，主题 电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。 记录 qbp44：样本 63 条，阈值 63%，超时 351 ms，校验 0x0754，GPIO 总线 22 MHz，主题 电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。
+记录 qbp44：样本 12 条，阈值 82%，超时 358 ms，校验 0x0314，SPI 总线 190 MHz，主题电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。记录 qbp44：样本 22 条，阈值 71%，超时 103 ms，校验 0x09C1，PWM 总线 113 MHz，主题电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。记录 qbp44：样本 87 条，阈值 82%，超时 303 ms，校验 0x071B，I2C 总线 140 MHz，主题电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。记录 qbp44：样本 24 条，阈值 64%，超时 269 ms，校验 0x03B4，DMA 总线 78 MHz，主题电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。记录 qbp44：样本 63 条，阈值 63%，超时 351 ms，校验 0x0754，GPIO 总线 22 MHz，主题电压分档分支盲区与边界覆盖（覆盖率盲区 / 分支边界），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（esmgeo）
 
-归档 lxfy57：总线 ADC，超时 499 ms，接口 ADC，校验 0x044B，电压 1.9 V，偏移 0x0E31。 基线 lxfy57：电流 766 mA，阈值 84 %，功率 619 mW，温度 45 °C，频率 207 kHz，超时 77 ms。 核对 lxfy57：重试 6 轮；接口 ADC；步长 56 B；总线 SPI；偏移 0x2F63；电压 3.2 V。 归档 lxfy57：功率 271 mW；电压 3.1 V；频率 508 kHz；阈值 82 %。 提醒 lxfy57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界」记录不符以官方最新页面为准。 核对 lxfy57：记录 D17-new-006 的主题为「电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+归档 lxfy57：总线 ADC，超时 499 ms，接口 ADC，校验 0x044B，电压 1.9 V，偏移 0x0E31。基线 lxfy57：电流 766 mA，阈值 84 %，功率 619 mW，温度 45 °C，频率 207 kHz，超时 77 ms。核对 lxfy57：重试 6 轮；接口 ADC；步长 56 B；总线 SPI；偏移 0x2F63；电压 3.2 V。归档 lxfy57：功率 271 mW；电压 3.1 V；频率 508 kHz；阈值 82 %。提醒 lxfy57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界」记录不符以官方最新页面为准。核对 lxfy57：记录 D17-new-006 的主题为「电压分档分支盲区与边界覆盖覆盖率盲区 / 分支边界」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机模型实测：变异杀死率门槛函数与零样本保护（变异测试 / 度量口径）](./r06-005-d17-mutation-gate.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机模型实测：随机退避序列确定性复现与抖动上限（flaky 测试治理 / 种子固定）](./r06-007-d17-flaky-seed.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置（nRF52840 Dongle · R02-020）"
-description: "nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置（nRF52840 Dongle）"
+description: "nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置；适用 nRF52840 Dongle 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52840 Dongle / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置（nRF52840 Dongle · R02-020）
+# nRF52 外设/寄存器速查表：TIMER/RTC 预分频与 CC 通道配置（nRF52840 Dongle）
 
-> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-020
+> **适用型号/版本**：nRF52（代表：nRF52840 Dongle）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（TIMER/RTC 预分频与 CC 通道设置）**：POWER_CLOCK_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **TIMER/RTC 预分频与 CC 通道设置｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF52；GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） 是「TIMER/RTC 预分频与 CC 通道设置」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
 10. **TIMER/RTC 预分频与 CC 通道设置 / 调试观测与读回**：运用 west build -t menuconfig、west --version 或调试器读回 GPIO_OUTCLR 与外设状态寄存器；结合 SWDIO/SWCLK（调试专用，固定引脚） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性复核 · TIMER/RTC 预分频与 CC 通道设定**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT 等目标寄存器逐项测试。
+11. **迁移与兼容性复核 · TIMER/RTC 预分频与 CC 通道设定**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_OUT 等目标寄存器逐项测试。
 12. **来源与边界说明（TIMER/RTC 预分频与 CC 通道设定）**：核验日期 2026-12-16；基于 Nordic nRF52832 Product Specification v1.8 与 nRF52833 PS v1.4 与 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · nRF52840 Dongle · R02-020
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · nRF52840 Dongle · 
  * 主题: TIMER/RTC 预分频与 CC 通道配置 | 焦点: GPIO_OUTCLR */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -79,7 +77,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（nRF52840 Dongle）的「TIMER/RTC 预分频与 CC 通道设置」场景，先锁定焦点资源 GPIO_OUTCLR 与 GPIO_DETECT，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-020 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（nRF52840 Dongle）的「TIMER/RTC 预分频与 CC 通道设置」场景，先锁定焦点资源 GPIO_OUTCLR 与 GPIO_DETECT，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表寄存器与引脚差异；迁移前先复核本表「TIMER/RTC 预分频与 CC 通道设置」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-020）
+## 实作任务单
 
 - 任务 A（nRF52840 Dongle）：围绕「TIMER/RTC 预分频与 CC 通道设定」在 GPIO_OUTCLR 上搭建最小复验，记录 `arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'` 的输出，并查验 `GPIO_PIN_CNF[n]（DIR/INPUT/PULL/P0.00 等）` 的读回值。
-- 任务 B：以 GPIO_DETECT 作交叉排查，对照 `TIMER_TASKS_START/STOP/CLEAR` 与 `TIMER1_IRQn` 排查周期、触发沿与标志清除，记录 R02-020 实测波形。
+- 任务 B：以 GPIO_DETECT 作交叉排查，对照 `TIMER_TASKS_START/STOP/CLEAR` 与 `TIMER1_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「NRF_ERROR_NOT_SUPPORTED（型号不支持该外设）」边界场景，按本篇定位步骤排查并用 `west --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-020｜核验人/日期：______。
+- 验收记录：型号 nRF52840 Dongle｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-020 复核命令单 | nRF52 | nRF52840 Dongle
+#  复核命令单 | nRF52 | nRF52840 Dongle
 # 主题: TIMER/RTC 预分频与 CC 通道配置 | 焦点: GPIO_OUTCLR
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
-echo 'verify R02-020 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-020 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-021（同系列同表型）](./r02-nrf52-periph-021.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-021.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：GPIOTE/PPI/DPPIC 中断路由（nRF52840-D](./r02-nrf52-periph-019.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：TIMER CC 与 GPIOTE 输出事件（nRF52832](./r02-nrf52-periph-021.md)

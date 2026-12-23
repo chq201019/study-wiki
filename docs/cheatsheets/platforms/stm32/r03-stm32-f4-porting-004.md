@@ -1,18 +1,16 @@
 ---
-title: "STM32F4 移植/验证速查表：从 STM32MP1 迁到 STM32F4——I2C 多从机/总线拓扑迁移（STM32MP1 → STM32F4 · R03-004）"
-description: "STM32F4 移植/验证速查表：I2C 多从机/总线拓扑迁移；适用 STM32MP1 → STM32F4 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F4 移植/验证速查表：从 STM32MP1 迁到 STM32F4——I2C 多从机/总线拓扑迁移（STM32MP1 → STM32F4）"
+description: "STM32F4 移植/验证速查表：I2C 多从机/总线拓扑迁移；适用 STM32MP1 → STM32F4 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/移植/验证"
   - "series/stm32-f4"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "移植/验证"
 series: "stm32-f4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 / STM32MP1 → STM32F4 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F4 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F4 移植/验证速查表：从 STM32MP1 迁到 STM32F4——I2C 多从机/总线拓扑迁移（STM32MP1 → STM32F4 · R03-004）
+# STM32F4 移植/验证速查表：从 STM32MP1 迁到 STM32F4——I2C 多从机/总线拓扑迁移（STM32MP1 → STM32F4）
 
-> **适用型号/版本**：STM32F4（代表：STM32MP1 → STM32F4）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32F4（代表：STM32MP1 → STM32F4）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **从 STM32MP1 平台迁到 STM32F4 平台｜核心差异总览**：源 I2C 控制器：I2C1–I2C6（M4 侧与 Linux 侧按核/DT 分配）；目标：I2C1/I2C2/I2C3。先标记不能直接映射的引脚、寄存器、API 与中断/DMA 资源。
 3. **从 STM32MP1 平台迁到 STM32F4 平台｜引脚/电平/终端复核**：源侧 PB6/PB7（I2C1/TIM4）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））；目标侧 PB6/PB7（I2C1，TIM4_CH1/CH2）（3.3 V（FT 引脚耐 5 V，以相应 DS 表为准））。建立引脚对照表，复核启动/调试/复用/驱动能力与上拉/终端/电平转换需求。
 4. **从 STM32MP1 平台迁到 STM32F4 平台｜控制器实例与寄存器改写**：源侧 I2C_ISR；目标侧 I2C_SR2；I2C 为开漏总线，需外部 4.7k 上拉（400 kHz/长线按总线电容计算）。初始化顺序按目标手册重排，时钟/复位/引脚复用先于外设设置。
-5. **从 STM32MP1 平台迁到 STM32F4 平台｜API/驱动调用对照**：源侧 HAL_I2C_Master_Transmit()；目标侧 HAL_I2C_Master_Transmit()；先使能 RCC 外设时钟，再设定 GPIO 复用 AF 与 I2C 时序/CCR+TRISE。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
+5. **从 STM32MP1 平台迁到 STM32F4 平台｜API/驱动调用对照**：源侧 HAL_I2C_Master_Transmit；目标侧 HAL_I2C_Master_Transmit；先使能 RCC 外设时钟，再设定 GPIO 复用 AF 与 I2C 时序/CCR+TRISE。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32MP1 平台迁到 STM32F4 平台｜时钟/波特率/位定时与采样点**：源侧 I2C_ICR 的参数按源时钟计算；目标侧按 I2C_DR 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32MP1 平台迁到 STM32F4 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；目标侧 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
 8. **从 STM32MP1 平台迁到 STM32F4 平台｜工具链/构建/烧录迁移**：源侧 cmake --build build --target firmware；目标侧 cmake --build build --target firmware；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
@@ -56,16 +54,16 @@ sources:
 
 | 迁移维度 | 源平台做法/寄存器/API | 目标平台做法/寄存器/API | 迁移动作 |
 | --- | --- | --- | --- |
-| 引脚/电平/上拉终端 | STM32MP1：PB6/PB7（I2C1/TIM4） | STM32F4：PB6/PB7（I2C1，TIM4_CH1/CH2） | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；R03-004 |
-| 控制器实例/寄存器 | STM32MP1：I2C_ISR | STM32F4：I2C_SR2 | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；R03-004 |
-| API/驱动调用 | STM32MP1：HAL_I2C_Master_Transmit() | STM32F4：HAL_I2C_Master_Transmit() | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；R03-004 |
-| 中断/DMA/错误处理 | STM32MP1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | STM32F4：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；R03-004 |
-| 工具链/测试/验证 | STM32MP1：cmake --build build --target firmware | STM32F4：cmake --build build --target firmware | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；R03-004 |
+| 引脚/电平/上拉终端 | STM32MP1：PB6/PB7（I2C1/TIM4） | STM32F4：PB6/PB7（I2C1，TIM4_CH1/CH2） | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；|
+| 控制器实例/寄存器 | STM32MP1：I2C_ISR | STM32F4：I2C_SR2 | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；|
+| API/驱动调用 | STM32MP1：HAL_I2C_Master_Transmit | STM32F4：HAL_I2C_Master_Transmit | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；|
+| 中断/DMA/错误处理 | STM32MP1：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | STM32F4：HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32MP1：cmake --build build --target firmware | STM32F4：cmake --build build --target firmware | 按「I2C 多从机/总线拓扑迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · R03-004
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · 
  * 主题: I2C 多从机/总线拓扑迁移 | 适用: STM32MP1 → STM32F4 | 按 DS/RM 配置 AF 与 4.7k 上拉 */
 #include "stm32f4xx_hal.h"
 I2C_HandleTypeDef hi2c1;
@@ -81,7 +79,7 @@ void r03_i2c_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 STM32MP1 → STM32F4 的「I2C 多从机/总线拓扑迁移」查验清单查验 I2C_CR2 与 I2C_SR2，防止把其他系列或旧版本的设定套用到本篇对象。 宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 STM32MP1 → STM32F4 的「I2C 多从机/总线拓扑迁移」查验清单查验 I2C_CR2 与 I2C_SR2，防止把其他系列或旧版本的设定套用到本篇对象。宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,58 +93,58 @@ void r03_i2c_read(void) {
 
 - 步骤 1（引脚与电气）：复核 STM32MP1 与 STM32F4 的 I2C 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 I2C_CR2 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 I2C_ISR 改写为目标侧 I2C_SR2，重排时钟/复位与引脚复用初始化并回读核实。
-- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Master_Transmit() 改写为目标侧 HAL_I2C_Master_Transmit()，按目标平台重写中断/DMA/过滤器与 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 的错误恢复。
+- 步骤 3（API/中断/DMA/错误）：把源侧 HAL_I2C_Master_Transmit 改写为目标侧 HAL_I2C_Master_Transmit，按目标平台重写中断/DMA/过滤器与 HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） 的错误恢复。
 - 步骤 4（工具链与实测）：按 cmake --build build --target firmware 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪复验波形与协议。
-- 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册 版本、实测数据与遗留差异。
+- 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual / STM32F4 系列数据手册版本、实测数据与遗留差异。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（STM32MP1 → STM32F4）：围绕「I2C 多从机/总线拓扑迁移」在 I2C_CR2 上搭建最小测试，记录 `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` 的输出，并复核 `I2C_SR2` 的读回值。
-- 任务 B：以 I2C_SR2 作交叉排查，对照 `I2C_DR` 与 `I2C OLED（PB6/PB7）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 I2C_SR2 作交叉排查，对照 `I2C_DR` 与 `I2C OLED（PB6/PB7）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32MP1 → STM32F4｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 STM32MP1 → STM32F4｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32F4 | STM32MP1 → STM32F4
+#  复核命令单 | STM32F4 | STM32MP1 → STM32F4
 # 主题: I2C 多从机/总线拓扑迁移 | 总线: I2C | 焦点: I2C_CR2
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（PB6/PB7）；PB10 SCL / PB11 SDA（I2C2） | I2C_CR2 / I2C_SR2 复用与电平核对 | R03-004-P906 |
-| 寄存器与标志 | I2C_SR2 / I2C_CCR | 示例地址 0x3A；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | R03-004-R154 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T866 |
-| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 43 ms；清标志后重试并记录波形 | R03-004-E267 |
-| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32MP1 → STM32F4；保留日志/抓包/寄存器读回 | R03-004-C172 |
+| 本页引脚组合 | I2C OLED（PB6/PB7）；PB10 SCL / PB11 SDA（I2C2） | I2C_CR2 / I2C_SR2 复用与电平核对 | |
+| 寄存器与标志 | I2C_SR2 / I2C_CCR | 示例地址 0x3A；按 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 375 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 43 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32MP1 → STM32F4；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：I2C OLED（PB6/PB7） → I2C_SR2 → HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） → `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-004-stm32-f4-i2c-4149；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x5F 0xF8 0x10 0xB6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V038 |
-| V2 | `[S] 0x2E 0x47 0x9A 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V216 |
-| V3 | `[S] 0x1B 0x5B 0xC3 0xA6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V846 |
-| V4 | `[S] 0x28 0x22 0xC0 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V009 |
-| V5 | `[S] 0x48 0x0C 0xF3 0x42 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V305 |
-| V6 | `[S] 0x65 0x35 0x03 0x56 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V185 |
-| V7 | `[S] 0x6A 0xF6 0x8B 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V053 |
-| V8 | `[S] 0x6B 0xFF 0x5E 0x8A [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V946 |
+| V1 | `[S] 0x5F 0xF8 0x10 0xB6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x2E 0x47 0x9A 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x1B 0x5B 0xC3 0xA6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x28 0x22 0xC0 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x48 0x0C 0xF3 0x42 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x65 0x35 0x03 0x56 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x6A 0xF6 0x8B 0x63 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x6B 0xFF 0x5E 0x8A [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3A; SPEED=400000; BITRATE=375k; SAMPLE=83; TIMEOUT_MS=43
-echo 'R03-004 i2c stm32-f4 225066'
+echo ' i2c stm32-f4 225066'
 ```
 
 ## 来源与口径
@@ -165,5 +163,9 @@ echo 'R03-004 i2c stm32-f4 225066'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-stm32-f4-porting-005.md)
-- [上一轮同类速查表 R02](./r02-stm32-f4-porting-004.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f4-porting-005.md)
+- [上一轮同类速查表](./r02-stm32-f4-porting-004.md)
+
+---
+
+**上一篇**：[STM32F4 移植/验证速查表：从 STM32MP1 迁到 STM32F4——I2C 驱动分层](./r03-stm32-f4-porting-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F4 移植/验证速查表：从 STM32L0 迁到 STM32F4——SPI 主机/模式](./r03-stm32-f4-porting-005.md)

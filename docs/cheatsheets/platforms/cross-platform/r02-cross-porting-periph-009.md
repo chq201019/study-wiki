@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照（ESP32 classic ↔ nRF52 · R02-009）"
-description: "ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照；适用 ESP32 classic ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照（ESP32 classic ↔ nRF52）"
+description: "ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照；适用 ESP32 classic ↔ nRF52 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-porting"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ nRF52 / ESP32 classic ↔ nRF52 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照（ESP32 classic ↔ nRF52 · R02-009）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ nRF52 外设/寄存器速查表：RTC/低功耗定时器对照（ESP32 classic ↔ nRF52）
 
-> **适用型号/版本**：ESP32 classic ↔ nRF52（代表：ESP32 classic ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ESP32 classic ↔ nRF52（代表：ESP32 classic ↔ nRF52）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发 · RTC/低功耗定时器对照**：RTC0_IRQn 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误（RTC/低功耗定时器对照）**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ nRF52；NRF_ERROR_NOT_SUPPORTED（型号不支持该外设） 是「RTC/低功耗定时器对照」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **RTC/低功耗定时器对照｜调试观测与读回**：运用 west flash --runner nrfjprog、nrfjprog --ids 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 P0.05–P0.08（GPIOTE/普通 IO） 的实测波形/电平判断是设定故障还是电气故障。
-11. **RTC/低功耗定时器对照 / 迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 nRF52 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：GPIO_OUT_W1TC_REG 等目标寄存器逐项复验。
+11. **RTC/低功耗定时器对照 / 迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 nRF52 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：GPIO_OUT_W1TC_REG 等目标寄存器逐项复验。
 12. **来源与边界说明 · RTC/低功耗定时器对照**：核验日期 2026-12-16；基于 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ nRF52 · R02-009
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ nRF52 · 
 // 主题: RTC/低功耗定时器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### nRF52 侧片段
 
 ```c
-/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · ESP32 classic ↔ nRF52 · R02-009
+/* Zephyr / nRF Connect SDK v3.0.x · nRF52 · ESP32 classic ↔ nRF52 · 
  * 主题: RTC/低功耗定时器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX */
 #include <zephyr/drivers/gpio.h>
 void r02_gpio_init(const struct device *port) {
@@ -99,7 +97,7 @@ void r02_gpio_init(const struct device *port) {
 
 ## 使用与核验建议
 
-处理 ESP32 classic ↔ nRF52（ESP32 classic ↔ nRF52）的「RTC/低功耗定时器对照」时，把 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作为入口、RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作为交叉复核项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 ESP32 classic 与 nRF52 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32 classic ↔ nRF52（ESP32 classic ↔ nRF52）的「RTC/低功耗定时器对照」时，把 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 作为入口、RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作为交叉复核项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32 classic 与 nRF52 两侧；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,21 +111,21 @@ void r02_gpio_init(const struct device *port) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 nRF52 两侧；迁移前先复核本篇「RTC/低功耗定时器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ nRF52）：围绕「RTC/低功耗定时器对照」在 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 上搭建最小复验，记录 `idf.py set-target esp32` 的输出，并查验 `8051 P0–P3 / PxM0/PxM1（STC）` 的读回值。
-- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `PPI 无独立中断（事件经任务联动）` 查验周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 作交叉查验，对照 `TIMG_T1CONFIG_REG` 与 `PPI 无独立中断（事件经任务联动）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) gpio: GPIO 34-39 无输出能力」边界场景，按本篇定位步骤排查并用 `idf.py -p /dev/ttyUSB0 flash monitor` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ nRF52｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ESP32 classic ↔ nRF52 | ESP32 classic ↔ nRF52
+#  复核命令单 | ESP32 classic ↔ nRF52 | ESP32 classic ↔ nRF52
 # 主题: RTC/低功耗定时器对照 | 焦点: ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX
 esptool.py --chip esp32 read_mac
 openocd -f board/esp32-wrover-kit-3.3v.cfg
 xtensa-esp32-elf-gdb build/app.elf
 idf.py size-components
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -146,4 +144,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-porting-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-periph-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ RP2350 外设/寄存器速查表：AD](./r02-cross-porting-periph-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ RP2040 引脚映射速查表：GPIO 输入输出](./r02-cross-porting-pinout-001.md)

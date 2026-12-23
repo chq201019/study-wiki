@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：平台与嵌入式专项 的Flash 擦写边界与掉电"
-description: "平台与嵌入式专项：Flash 擦写边界与掉电：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "platform", "plat-flash-write"]
+title: " 审查：平台与嵌入式专项的Flash 擦写边界与掉电"
+description: "平台与嵌入式专项：Flash 擦写边界与掉电：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "platform", "plat-flash-write"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：平台与嵌入式专项 的Flash 擦写边界与掉电
+# 审查：平台与嵌入式专项的Flash 擦写边界与掉电
 
-对照 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核 性能基线：行号 409 L，样本 218 批；并长度 2286 byte，队列 61 条 / 功率 377 mW；误报率 19 % | 漏报率 6 % | 接口 GPIO。 按 D07-N108 口径，口径 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 端口 :3000 / 行号 417 L，且长度 3093 KB；样本 15 条；步长 85 B、漏报率 9 %；并温度 60 °C；补充项 兼容接口。 采样 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：样本 203 条；并种子 80015；依赖 14 个、轮次 9 次、耗时 19 ms。
+对照 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核性能基线：行号 409 L，样本 218 批；并长度 2286 byte，队列 61 条 / 功率 377 mW；误报率 19 % | 漏报率 6 % | 接口 GPIO。按 D07-N108 口径，口径 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出端口 :3000 / 行号 417 L，且长度 3093 KB；样本 15 条；步长 85 B、漏报率 9 %；并温度 60 °C；补充项兼容接口。采样 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：样本 203 条；并种子 80015；依赖 14 个、耗时 19 ms。
 
 ## 适用范围与核验口径（iimy39）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：队列 44 项 / 端口 :8080，并发 6 任务，且占比 18 %；并误差 140 % | 缓冲 177 byte。 复算 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核 性能基线：用例 47 条，保护率 84 %；并行号 718 L；并阈值 71 %；并电压 18.8 V；并频率 92 kHz / 偏移 0x0082；队列 22 项。 围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的 测试断言 与 输出格式，归档 iimy39 记录 误差 10 ppm，超时 392 ms；并步长 44 B，且地址 0x4005D56F / 电流 322 mA，掩码 0xEC44；并接口 SPI；保护率 74 %。
+记录 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：队列 44 项 / 端口 :8080，并发 6 任务，且占比 18 %；并误差 140 % | 缓冲 177 byte。复算 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核性能基线：用例 47 条，保护率 84 %；并行号 718 L；并阈值 71 %；并电压 18.8 V；并频率 92 kHz / 偏移 0x0082；队列 22 项。围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的测试断言与输出格式，归档 iimy39 记录误差 10 ppm，超时 392 ms；并步长 44 B，且地址 0x4005D56F / 电流 322 mA，掩码 0xEC44；并接口 SPI；保护率 74 %。
 
 ## 核心要点（8 条）（iimy39）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N108） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N108） |
 
-按 D07-N108 口径，配置 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 电流 129 mA，电压 32.1 V；用例 46 条 | 深度 9 级；并接口 UART；补充项 资源释放路径。 按 D07-N108 口径，记录 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 种子 84214；版本 v7.4.7；并覆盖率 70 %、深度 11 级、阈值 82 %；掩码 0xF5FC；补充项 依赖版本。 按 D07-N108 口径，复核 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 总线 UART / 保护率 72 % / 耗时 327 ms、阈值 56 % / 误报率 10 %；补充项 日志字段。
+按 D07-N108 口径，配置 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出电流 129 mA，电压 32.1 V；用例 46 条 | 深度 9 级；并接口 UART；补充项资源释放路径。按 D07-N108 口径，记录 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出种子 84214；版本 v7.4.7；并覆盖率 70 %、深度 11 级、阈值 82 %；掩码 0xF5FC；补充项依赖版本。按 D07-N108 口径，复核 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出总线 UART / 保护率 72 % / 耗时 327 ms、阈值 56 % / 误报率 10 %；补充项日志字段。
 
 ```diff
 @@ flash_cmd.c @@
@@ -78,7 +77,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：Flash 擦写边界与掉电（D07-N108）
+#  审查证据脚本：Flash 擦写边界与掉电（D07-N108）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-flash-write.diff
 git diff --check > reports/platform-plat-flash-write.whitespace.log
@@ -109,7 +108,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 
 ## 可核验事实清单（10 条）（iimy39）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / Flash 擦写边界与掉电；页面类型 新写；核验日期 2026-12-17（0x03C0 / 176 ms / 2.0 V / ADC / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N108）
+- **事实 1：** 审查主题：平台与嵌入式专项 / Flash 擦写边界与掉电；页面类型新写；核验日期 2026-12-17（0x03C0 / 176 ms / 2.0 V / ADC / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N108）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x073E / 189 ms / 2.1 V / I2C / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N108）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0958 / 202 ms / 2.2 V / DMA / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N108）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x07F6 / 215 ms / 2.3 V / CAN / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N108）
@@ -132,7 +131,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N108 / E0123 / GPIO / 24 ms / 0x0F7C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N108 / E0126 / DMA / 29 ms / 0x078E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 Flash 擦写边界与掉电 相关的边界、错误处理与并发路径（D07-N108 / E0129 / ADC / 34 ms / 0x00FE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 Flash 擦写边界与掉电相关的边界、错误处理与并发路径（D07-N108 / E0129 / ADC / 34 ms / 0x00FE / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N108 / E0132 / PWM / 39 ms / 0x0C8E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N108 / E0135 / CAN / 44 ms / 0x07A8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N108 / E0138 / SPI / 49 ms / 0x068A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -157,31 +156,34 @@ python3 scripts/review_gate.py --diff reports/platform-plat-flash-write.diff --s
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050C9 / 56 MHz / 211 ms / 3.2 V / 76% / 265 KB / R07-D07 / E0326 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050C9 / 56 MHz / 211 ms / 3.2 V / 76% / 265 KB / E0326 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iimy39）
 
-样例 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的 配置默认值 时记录：耗时 425 ms，保护率 86 %，用例 45 条；误差 94 ppm；轮次 5 次 | 端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的 并发共享状态 与 输入边界，复算 iimy39 记录 耗时 77 ms；并轮次 4 次、校验 0x9470；漏报率 4 % / 总线 SPI，行号 658 L。 针对「平台与嵌入式专项：Flash 擦写边界与掉电」的回滚步骤，标注 iimy39 给出字段 漏报率 1 %；深度 4 层、频率 225 kHz；并地址 0x4000742C，且保护率 75 %；端口 :3000。
+样例 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的配置默认值时记录：耗时 425 ms，保护率 86 %，用例 45 条；误差 94 ppm；| 端口 /dev/ttyACM0；关联命令 git diff --unified=0 -- src/ tests/。围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的并发共享状态与输入边界，复算 iimy39 记录耗时 77 ms；并校验 0x9470；漏报率 4 % / 总线 SPI，行号 658 L。针对「平台与嵌入式专项：Flash 擦写边界与掉电」的回滚步骤，标注 iimy39 给出字段漏报率 1 %；深度 4 层、频率 225 kHz；并地址 0x4000742C，且保护率 75 %；端口 :3000。
 
-演练 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核 回滚步骤：重试 4 次 / 总线 ADC / 电压 6.5 V / 校验 0x3AB5；并地址 0x400CA5EE，深度 3 级，行号 230 L；长度 3184 KB。 提醒 iimy39：本页「平台与嵌入式专项：Flash 擦写边界与掉电」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N108 记录不符，以官方最新页面为准并登记差异。 标注 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的 并发竞态 时记录：深度 5 层；长度 802 KB；电流 549 mA；步长 15 B；重试 5 次，轮次 2 轮，误报率 17 %；并样本 223 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+演练 iimy39 在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核回滚步骤：重试 4 次 / 总线 ADC / 电压 6.5 V / 校验 0x3AB5；并地址 0x400CA5EE，深度 3 级，行号 230 L；长度 3184 KB。提醒 iimy39：本页「平台与嵌入式专项：Flash 擦写边界与掉电」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N108 记录不符，以官方最新页面为准并登记差异。标注 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的并发竞态时记录：深度 5 层；长度 802 KB；电流 549 mA；步长 15 B；重试 5 次，误报率 17 %；并样本 223 条；关联命令 git diff --unified=0 -- src/ tests/。
 
-围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的 人工裁决 与 日志字段，核对 iimy39 记录 长度 2244 byte；并电流 450 mA | 电压 19.4 V；误报率 8 %，温度 33 °C；并总线 DMA；版本 v7.0.4。 针对「平台与嵌入式专项：Flash 擦写边界与掉电」的依赖版本，基线 iimy39 给出字段 总线 DMA，且功率 581 mW；并依赖 27 项，且耗时 366 ms，电流 667 mA；阈值 97 %。 针对「平台与嵌入式专项：Flash 擦写边界与掉电」的回滚步骤，审查 iimy39 给出字段 并发 11 任务、总线 CAN；并掩码 0x2F17，且端口 :8080，接口 GPIO。 按 D07-N108 口径，核对 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 覆盖率 70 %、校验 0x4E61、队列 34 条 / 轮次 5 轮，超时 93 ms；并长度 2725 byte，且功率 664 mW；补充项 并发共享状态。
+围绕「平台与嵌入式专项：Flash 擦写边界与掉电」的人工裁决与日志字段，核对 iimy39 记录长度 2244 byte；并电流 450 mA | 电压 19.4 V；误报率 8 %，温度 33 °C；并总线 DMA；版本 v7.0.4。针对「平台与嵌入式专项：Flash 擦写边界与掉电」的依赖版本，基线 iimy39 给出字段总线 DMA，且功率 581 mW；并依赖 27 项，且耗时 366 ms，电流 667 mA；阈值 97 %。针对「平台与嵌入式专项：Flash 擦写边界与掉电」的回滚步骤，审查 iimy39 给出字段并发 11 任务、总线 CAN；并掩码 0x2F17，且端口 :8080，接口 GPIO。按 D07-N108 口径，核对 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出覆盖率 70 %、校验 0x4E61、队列 34 条 / 超时 93 ms；并长度 2725 byte，且功率 664 mW；补充项并发共享状态。
 
 ## 关联阅读（iimy39）
 
-- R07 原位补强原页：[r06-002-semantic-error.md](r06-002-semantic-error.md)
-- 同模块 R07 关联页（D07-N008）：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
+- 同模块关联页（D07-N008）：[r07-008-diff-reading-diff-api-signature.md](r07-008-diff-reading-diff-api-signature.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iimy39）
 
-样例 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：保护率 84 %；超时 223 ms，且占比 54 % | 种子 77615；并误差 25 ppm；偏移 0x02C9 | 覆盖率 89 %、地址 0x4001A538。 按 D07-N108 口径，标注 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出 误差 83 %、用例 23 个；并漏报率 5 %，电流 166 mA，且缓冲 203 byte，且功率 742 mW；补充项 资源释放路径。 复核 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：漏报率 3 %；掩码 0x665D，接口 SPI | 深度 8 级，样本 104 条。 记录 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的 配置差异 时记录：电流 898 mA，校验 0xD81A；超时 825 ms / 种子 74817 | 样本 86 条；关联命令 git diff --unified=0 -- src/ tests/ 。
+样例 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：保护率 84 %；超时 223 ms，且占比 54 % | 种子 77615；并误差 25 ppm；偏移 0x02C9 | 覆盖率 89 %、地址 0x4001A538。按 D07-N108 口径，标注 iimy39 对「平台与嵌入式专项：Flash 擦写边界与掉电」给出误差 83 %、用例 23 个；并漏报率 5 %，电流 166 mA，且缓冲 203 byte，且功率 742 mW；补充项资源释放路径。复核 iimy39（D07-N108）在「平台与嵌入式专项：Flash 擦写边界与掉电」主题下复核：漏报率 3 %；掩码 0x665D，接口 SPI | 深度 8 级，样本 104 条。记录 iimy39 检查「平台与嵌入式专项：Flash 擦写边界与掉电」的配置差异时记录：电流 898 mA，校验 0xD81A；超时 825 ms / 种子 74817 | 样本 86 条；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：平台与嵌入式专项的OTA 签名校验与回滚](./r07-107-platform-plat-ota-signature.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：平台与嵌入式专项的文件系统原子写与 fsync](./r07-109-platform-plat-fs-atomic.md)

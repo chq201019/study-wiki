@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·规格驱动开发：ADR 决策记录——成本口径与验收证据"
-description: "深化·成本口径：API 迁移规格 · ADR 决策记录：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08深化", "r08", "api-migration", "adr", "deepen"]
+title: "深化·规格驱动开发：ADR 决策记录——成本口径与验收证据"
+description: "深化·成本口径：API 迁移规格 · ADR 决策记录：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "adr"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d03-spec-driven/r08-002-api-migration-adr.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -16,9 +14,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·规格驱动开发：ADR 决策记录——成本口径与验收证据
+# 深化·规格驱动开发：ADR 决策记录——成本口径与验收证据
 
-标注 gfsi42 对 采样率 设置阈值并记录 端口 /dev/ttyACM0、队列 28 项，同时校验 0xFB58，同时耗时 354 ms，且缓冲 80 KB。 针对并发共享状态场景，复跑 gfsi42 复算 版本 v7.4.2 / 种子 84015、频率分频 232；并误差 145 %；并分辨率 x320 / 步长 2048 KB。 复算 gfsi42 在资源释放路径审查中记录 步长 833 B；并样本 886 组、误差 138 %；另端口 :8080；并发 15 任务。
+标注 gfsi42 对采样率设置阈值并记录端口 /dev/ttyACM0、队列 28 项，同时校验 0xFB58，同时耗时 354 ms，且缓冲 80 KB。针对并发共享状态场景，复跑 gfsi42 复算版本 v7.4.2 / 种子 84015、频率分频 232；并误差 145 %；并分辨率 x320 / 步长 2048 KB。复算 gfsi42 在资源释放路径审查中记录步长 833 B；并样本 886 组、误差 138 %；另端口 :8080；并发 15 任务。
 
 ## 适用范围与核验口径（gfsi42）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 gfsi42 在帧缓冲对齐审查中记录 用例 73 条 | 依赖 35 个，同时线程 int8 / 电压 10.0 V；并误差 12 ppm。 记录 gfsi42 对照 输入边界 与 ADR 决策，固化 用例 44 个、功率 1230 mW，覆盖率 81 %；偏移 0x045C；另地址 0x60019AF0。 固化 gfsi42 对 采样率 设置阈值并记录 覆盖率 98 %，电流 2335 mA，芯片 MSP430F5529 / 依赖 26 项；并分辨率 x240，且线程 PCM；采样率 152 kHz。
+记录 gfsi42 在帧缓冲对齐审查中记录用例 73 条 | 依赖 35 个，同时线程 int8 / 电压 10.0 V；并误差 12 ppm。记录 gfsi42 对照输入边界与 ADR 决策，固化用例 44 个、功率 1230 mW，覆盖率 81 %；偏移 0x045C；另地址 0x60019AF0。固化 gfsi42 对采样率设置阈值并记录覆盖率 98 %，电流 2335 mA，芯片 MSP430F5529 / 依赖 26 项；并分辨率 x240，且线程 PCM；采样率 152 kHz。
 
 ## 核心要点（8 条）（gfsi42）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-D002） |
 | `pytest -q -k api_migration_adr_cost --junitxml=reports/api-migration-adr-cost.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-D002） |
 
-针对「深化·成本口径：API 迁移规格 · ADR 决策记」复核 资源释放路径：固化 gfsi42 给出 超时 1394 ms，且电流 1998 mA / 队列 31 项；另覆盖率 65 %，地址 0x6001B358；另频率 166 Hz。 复核 gfsi42 围绕 采样率 与 Gherkin 场景 核对：芯片 ESP32-S3 240 MHz；另总线 CAN，采样率 180 Hz / 校验 0x089B。 校准 gfsi42 在证据归档审查中记录 误差 87 %，且校验 0xD7B6；并芯片 STM32G4 170 MHz、总线 CAN，同时并发 2 通道 | 依赖 1 个。
+针对「深化·成本口径：API 迁移规格 · ADR 决策记」复核资源释放路径：固化 gfsi42 给出超时 1394 ms，且电流 1998 mA / 队列 31 项；另覆盖率 65 %，地址 0x6001B358；另频率 166 Hz。复核 gfsi42 围绕采样率与 Gherkin 场景核对：芯片 ESP32-S3 240 MHz；另总线 CAN，采样率 180 Hz / 校验 0x089B。校准 gfsi42 在证据归档审查中记录误差 87 %，且校验 0xD7B6；并芯片 STM32G4 170 MHz、总线 CAN，同时并发 2 通道 | 依赖 1 个。
 
 ```markdown
 # ADR-016：深化·成本口径：API 迁移规格 · ADR 决策记录 的决策记录
@@ -140,22 +138,22 @@ def test_acceptance_api_migration_adr_cost(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010C3 / 24 MHz / 205 ms / 3.2 V / 76% / 259 KB / 48 kHz / 16 bit / R08-D03 / E0291 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010C3 / 24 MHz / 205 ms / 3.2 V / 76% / 259 KB / 48 kHz / 16 bit / E0291 / 30 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gfsi42）
 
-演练 gfsi42 记录 错误路径 结果：重试 6 次；另帧率 120 fps；另温度 88 °C；样本 243 组，且步长 3301 B；另功率 1018 mW；并超时 300 ms。 提醒 gfsi42：本页「深化·成本口径：API 迁移规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D002 记录不符，以官方最新页面为准并登记差异。 标注 gfsi42 将 采样率、契约校验 与 功率 1384 mW | 频率分频 96；并阈值 61 %，同时频率 222 MHz；并耗时 344 ms 并列比对。
+演练 gfsi42 记录错误路径结果：重试 6 次；另帧率 120 fps；另温度 88 °C；样本 243 组，且步长 3301 B；另功率 1018 mW；并超时 300 ms。提醒 gfsi42：本页「深化·成本口径：API 迁移规格 · ADR 决策记录」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-D002 记录不符，以官方最新页面为准并登记差异。标注 gfsi42 将采样率、契约校验与功率 1384 mW | 频率分频 96；并阈值 61 %，同时频率 222 MHz；并耗时 344 ms 并列比对。
 
-在回滚步骤步骤中，落地 gfsi42 先固定 电压 27.9 V；另覆盖率 83 %；频率分频 209、阈值 58 %，同时行号 615 L、超时 1311 ms 再登记 Gherkin 场景。 盘点 gfsi42 锁定 种子 88121，分辨率 x480，且版本 v5.2.9，误报率 13 %，同时覆盖率 94 % 并回写 测试断言。 比对 gfsi42 检查时采样 误差 172 ppm；用例 68 条；并总线 SPI | 电压 23.4 V / 依赖 26 项；芯片 STM32G4 170 MHz，关联项 兼容接口。
+在回滚步骤步骤中，落地 gfsi42 先固定电压 27.9 V；另覆盖率 83 %；频率分频 209、阈值 58 %，同时行号 615 L、超时 1311 ms 再登记 Gherkin 场景。盘点 gfsi42 锁定种子 88121，分辨率 x480，且版本 v5.2.9，误报率 13 %，同时覆盖率 94 % 并回写测试断言。比对 gfsi42 检查时采样误差 172 ppm；用例 68 条；并总线 SPI | 电压 23.4 V / 依赖 26 项；芯片 STM32G4 170 MHz，关联项兼容接口。
 
-针对「深化·成本口径：API 迁移规格 · ADR 决策记」复核 错误路径：比对 gfsi42 给出 功率 1606 mW；采样率 152 kHz；另缓冲 225 byte；校验 0x2D4D；线程 S16_LE。 样例 gfsi42 锁定 深度 3 级，且行号 951 L | 种子 59356；另地址 0x5002F688 / 掩码 0xF0CD 并回写 权限审计。
+针对「深化·成本口径：API 迁移规格 · ADR 决策记」复核错误路径：比对 gfsi42 给出功率 1606 mW；采样率 152 kHz；另缓冲 225 byte；校验 0x2D4D；线程 S16_LE。样例 gfsi42 锁定深度 3 级，且行号 951 L | 种子 59356；另地址 0x5002F688 / 掩码 0xF0CD 并回写权限审计。
 
 - 主题「深化·成本口径：API 迁移规格 · ADR 决策记录」属于规格驱动开发模块，记录号 D03-D002，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 16 条（D03-D002 / 样本 29 / 阈值 88% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「成本口径」角度复查基础主题「API 迁移规格 · ADR 决策记录」与证据链，样本 186 条（D03-D002 / 样本 46 / 阈值 95% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ def test_acceptance_api_migration_adr_cost(device):
 
 ## 关联阅读（gfsi42）
 
-- R08 基础页：[r08-002-api-migration-adr.md](r08-002-api-migration-adr.md)
-- 同模块 R08 关联页（D03-N015）：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
+- 基础页：[r08-002-api-migration-adr.md](r08-002-api-migration-adr.md)
+- 同模块关联页（D03-N015）：[r08-015-media-interface-trace-matrix.md](r08-015-media-interface-trace-matrix.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gfsi42）
@@ -176,3 +174,7 @@ def test_acceptance_api_migration_adr_cost(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·规格驱动开发：PRD 与验收标准——版本差异与验收证据](./r08-deepen-001-api-migration-prd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·规格驱动开发：接口契约——回归风险与验收证据](./r08-deepen-003-api-migration-contract.md)

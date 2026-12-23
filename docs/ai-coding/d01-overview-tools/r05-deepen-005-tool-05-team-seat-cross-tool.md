@@ -1,12 +1,10 @@
 ---
-title: "深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照"
-description: "跨工具同任务对照：围绕 GitHub Copilot 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LoRa/LoRaWAN 入网与距离排错 调试（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "深化", "r05-独立深化", "工具事实卡", "lorawan", "topic/lorawan"]
+title: "深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照"
+description: "跨工具同任务对照：围绕 GitHub Copilot 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LoRa/LoRaWAN 入网与距离排错调试（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
-deepened_in: 第2层R05
 base_page: "d01-overview-tools/r05-005-tool-05-team-seat.md"
 fact_card: true
 sources:
@@ -16,16 +14,16 @@ sources:
   - "LoRaWAN 规范 1.0.3 · https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/ · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照
+# GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照
 
-「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「GitHub Copilot（LoRa/LoRaWAN 入网与距离排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-005）。 本页按 跨工具同任务对照 组织：验收命令为 `VS Code 中 Ctrl+Alt+I 打开 Chat`，通过标准为「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。
+「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照」不假设读者已记住手册细节，因此把对象「GitHub Copilot（LoRa/LoRaWAN 入网与距离排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-deepen-005）。本页按跨工具同任务对照组织：验收命令为 `VS Code 中 Ctrl+Alt+I 打开 Chat`，通过标准为「核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。
 
 ## 本页信息卡：深化：GitHub Copilot 在…（D01-deepen-005）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | GitHub Copilot（LoRa/LoRaWAN 入网与距离排错 场景） · 记录 D01-deepen-005 |
-| 主题焦点 | 跨工具同任务对照：围绕 GitHub Copilot 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LoRa/LoRaWAN 入网与距离排错 调试 · 记录 D01-deepen-005 |
+| 页面对象 | GitHub Copilot（LoRa/LoRaWAN 入网与距离排错场景） · 记录 D01-deepen-005 |
+| 主题焦点 | 跨工具同任务对照：围绕 GitHub Copilot 补齐失败案例、跨工具同任务对比、权限/数据边界核对与团队落地清单，服务 LoRa/LoRaWAN 入网与距离排错调试 · 记录 D01-deepen-005 |
 | 关键参数/锚点 | EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… · 记录 D01-deepen-005 |
 | 寄存器/环境/约束 | SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）… · 记录 D01-deepen-005 |
 | 主验证命令 | `VS Code 中 Ctrl+Alt+I 打开 Chat` · 记录 D01-deepen-005 |
@@ -57,39 +55,39 @@ sources:
 - **事实 6：** 平台与模型：VS Code、Visual Studio、JetBrains、Neovim、Xcode、GitHub Web；模型含 OpenAI、Anthropic、Google 等可选系列…（D01-deepen-005）
 - **事实 7：** 命令示例：`VS Code 中 Ctrl+Alt+I 打开 Chat；Ctrl+I 内联 Chat；Copilot CLI 使用 gh copilot suggest/explain；配置存于…`（D01-deepen-005）
 - **事实 8：** 权限与沙箱：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat 的终端命令需用户确认。（D01-deepen-005）
-- **事实 9：** 补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度 跨工具同任务对照，场景 LoRa/LoRaWAN 入网与距离排错（D01-deepen-005）
+- **事实 9：** 补充能力与网络调试映射：GitHub Copilot Business/Enterprise 支持策略管理、审计日志、内容排除与知识库；Copilot Chat 的 custom instructions 存于…；本页角度跨工具同任务对照，场景 LoRa/LoRaWAN 入网与距离排错（D01-deepen-005）
 - **事实 10：** 官方来源：GitHub Copilot 文档 https://docs.github.com/en/copilot；核验日期 2026-12-16（D01-deepen-005）
 
 ## 场景拆解与适用边界：深化：GitHub Copilot 在…（D01-deepen-005）
 
-本页 D01-deepen-005 处理「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位…」，对象锁定为 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错 场景），方法以 跨工具同任务对照 为主线，先固定 种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。（记录 S1507-5698/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S1507-5698/2）
+本页 D01-deepen-005 处理「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位…」，对象锁定为 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错场景），方法以跨工具同任务对照为主线，先固定种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。（记录 S1507-5698/1） 复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测。（记录 S1507-5698/2）
 
-现场核对项（D01-deepen-005）：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)，同时保留 S1507-5698 的原始输出。 复核清单第 D01-deepen-005 项：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（编号 S1507-5698）。 工作底稿里应保留这一条：把工具默认权限当最小授权，未审查外发与记录（D01-deepen-005 / S1507-5698）（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照」）。
+现场核对项（D01-deepen-005）：日志样例：E (9000) sx1276: SPI read RegOpMode=0x00 (expected 0x80)，同时保留 S1507-5698 的原始输出。复核清单第 D01-deepen-005 项：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（编号 S1507-5698）。工作底稿里应保留这一条：把工具默认权限当最小授权，未审查外发与记录（D01-deepen-005 / S1507-5698）（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照」）。
 
-把上述事实落到 LoRa/LoRaWAN 入网与距离排错 场景：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16），最终以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出复核（D01-deepen-005 / S1507-5698）。 针对 跨工具同任务对照 的落地：只读/写操作权限分级并测试拒绝越界；把 D01-deepen-005 的判定结果写入 S1507-5698。 记录 D01-deepen-005/S1507-5698 的示例参数：75 B 帧、0x5CF3 校验、-62 dBm、4 s 退避、427/187 token（USD 0.000352）。
+把上述事实落到 LoRa/LoRaWAN 入网与距离排错场景：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16），最终以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出复核（D01-deepen-005 / S1507-5698）。针对跨工具同任务对照的落地：只读/写操作权限分级并测试拒绝越界；把 D01-deepen-005 的判定结果写入 S1507-5698。记录 D01-deepen-005/S1507-5698 的示例参数：75 B 帧、0x5CF3 校验、-62 dBm、4 s 退避、427/187 token（USD 0.000352）。
 
-复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照」）。（记录 S1507-5698/3） 记录 D01-deepen-005 的下一步：按 `VS Code 中 Ctrl+Alt+I 打开 Chat` 复跑并保存输出；若仍失败，把 企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat… 写成最小反例。（记录 S1507-5698/4）
+复现环境写明芯片/SDK/工具版本与连接方式；涉及主机模型实验时明确标注 host-model，不冒充上板实测（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照」）。（记录 S1507-5698/3） 记录 D01-deepen-005 的下一步：按 `VS Code 中 Ctrl+Alt+I 打开 Chat` 复跑并保存输出；若仍失败，把企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat… 写成最小反例。（记录 S1507-5698/4）
 
-本页证据要求写明：核对官方文档、版本与价格/许可字段，并据此记录 S1507-5698。 面向 LoRa/LoRaWAN 入网与距离排错 的交叉验证：用网络调试任务验证命令与输出，与 S1507-5698 对应的日志/抓包时间窗一并归档（D01-deepen-005）。 现场记录要点：计费事实：Free 档有限补全与聊天额度；Pro 约 10 美元/月、Pro+ 约 39 美元/月；Business 约 19 美元/用户/月、Enterprise 约 39 美元/用户/月…（D01-deepen-005）；填写时附上 D01-deepen-005 与编号 S1507-5698。 本页 S1507-5698 复算样例：0x5CF3（CRC16）、75 B 载荷、-62 dBm、4 s、427/187 token、USD 0.000352，记录于 D01-deepen-005。
+本页证据要求写明：核对官方文档、版本与价格/许可字段，并据此记录 S1507-5698。面向 LoRa/LoRaWAN 入网与距离排错的交叉验证：用网络调试任务验证命令与输出，与 S1507-5698 对应的日志/抓包时间窗一并归档（D01-deepen-005）。现场记录要点：计费事实：Free 档有限补全与聊天额度；Pro 约 10 美元/月、Pro+ 约 39 美元/月；Business 约 19 美元/用户/月、Enterprise 约 39 美元/用户/月…（D01-deepen-005）；填写时附上 D01-deepen-005 与编号 S1507-5698。本页 S1507-5698 复算样例：0x5CF3（CRC16）、75 B 载荷、-62 dBm、4 s、427/187 token、USD 0.000352，记录于 D01-deepen-005。
 
-对「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位…」而言（D01-deepen-005），最省时间的顺序是先核对 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按 跨工具同任务对照 执行并保留 `VS Code 中 Ctrl+Alt+I 打开 Chat` 的原始输出。（记录 S1507-5698/5） 对 D01-deepen-005 的预算口径（S1507-5698）：输入 427 token、输出 187 token、折算 USD 0.000352；伴随 0x5CF3/75 B/-62 dBm/4 s 的复算参数。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照」）。（记录 S1507-5698/6）
+对「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位…」而言（D01-deepen-005），最省时间的顺序是先核对 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…，再按跨工具同任务对照执行并保留 `VS Code 中 Ctrl+Alt+I 打开 Chat` 的原始输出。（记录 S1507-5698/5） 对 D01-deepen-005 的预算口径（S1507-5698）：输入 427 token、输出 187 token、折算 USD 0.000352；伴随 0x5CF3/75 B/-62 dBm/4 s 的复算参数。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照」）。（记录 S1507-5698/6）
 
-对 D01-deepen-005 的验收而言，数据条款：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise 默认不保留提示用于训练并提供审计与策略控制，个人档需核对设置。（D01-deepen-005）；核对通过后登记 S1507-5698。 把上述事实落到 LoRa/LoRaWAN 入网与距离排错 场景：平台与模型：VS Code、Visual Studio、JetBrains、Neovim、Xcode、GitHub Web；模型含 OpenAI、Anthropic、Google 等可选系列…（D01-deepen-005），最终以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出复核（D01-deepen-005 / S1507-5698）。 围绕 D01-deepen-005，权限与沙箱：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat 的终端命令需用户确认。（D01-deepen-005）；该条对应记录编号 S1507-5698。
+对 D01-deepen-005 的验收而言，数据条款：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise 默认不保留提示用于训练并提供审计与策略控制，个人档需核对设置。（D01-deepen-005）；核对通过后登记 S1507-5698。把上述事实落到 LoRa/LoRaWAN 入网与距离排错场景：平台与模型：VS Code、Visual Studio、JetBrains、Neovim、Xcode、GitHub Web；模型含 OpenAI、Anthropic、Google 等可选系列…（D01-deepen-005），最终以 `VS Code 中 Ctrl+Alt+I 打开 Chat` 输出复核（D01-deepen-005 / S1507-5698）。围绕 D01-deepen-005，权限与沙箱：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat 的终端命令需用户确认。（D01-deepen-005）；该条对应记录编号 S1507-5698。
 
 ## 核心操作要点（8 条）（D01-deepen-005）
 
-1. **范围与完成定义。** 「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位…」的第一约束是边界：对象 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错 场景），方法 跨工具同任务对照，禁止把示例值当实测，任何范围外优化另立任务。 记录 D01-deepen-005：对象 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错 场景），方法 跨工具同任务对照，验收命令 `VS Code 中 Ctrl+Alt+I 打开 Chat`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 GitHub Copilot 文档，噪声日志先裁剪并保留行号。 本页输入标识 tool-05-team-seat-cross-tool，来源锚点 GitHub Copilot 文档，算例/预算 种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。
-3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。 核验口径 D01-deepen-005：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `VS Code 中 Ctrl+Alt+I 打开 Chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D01-deepen-005：先执行 `VS Code 中 Ctrl+Alt+I 打开 Chat` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D01-deepen-005）：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。 反例记录（D01-deepen-005）：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…；次级风险 代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D01-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-deepen-005）：下次重跑 `VS Code 中 Ctrl+Alt+I 打开 Chat`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位…」的第一约束是边界：对象 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错场景），方法跨工具同任务对照，禁止把示例值当实测，任何范围外优化另立任务。记录 D01-deepen-005：对象 GitHub Copilot（LoRa/LoRaWAN 入网与距离排错场景），方法跨工具同任务对照，验收命令 `VS Code 中 Ctrl+Alt+I 打开 Chat`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 GitHub Copilot 文档，噪声日志先裁剪并保留行号。本页输入标识 tool-05-team-seat-cross-tool，来源锚点 GitHub Copilot 文档，算例/预算种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352）。
+3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。核验口径 D01-deepen-005：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `VS Code 中 Ctrl+Alt+I 打开 Chat` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D01-deepen-005：先执行 `VS Code 中 Ctrl+Alt+I 打开 Chat` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D01-deepen-005）：核验 GitHub Copilot 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D01-deepen-005）：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…；次级风险代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D01-deepen-005）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-deepen-005）：下次重跑 `VS Code 中 Ctrl+Alt+I 打开 Chat`，更新来源日期与遗留项清单。
 
 ## 复现脚本与模块模板（D01-deepen-005）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 跨工具同任务对照 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-005）（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的 团队席位、成本与退出迁移要点——跨工具同任务对照」）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与跨工具同任务对照的路径改写后执行，输出与版本需保存到证据目录（记录 D01-deepen-005）（补充：见「深化：GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁移要点——跨工具同任务对照」）。
 
 ```bash
 VS Code 中 Ctrl+Alt+I 打开 Chat
@@ -139,11 +137,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D01-deepen-005）
 
-- **误区 1：** 把「企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-005）。 纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D01-deepen-005）。
-- **误区 2：** 未核对版本与来源就引用参数：GitHub Copilot 文档 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D01-deepen-005）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D01-deepen-005）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 代码片段与提示按 GitHub Copilot 信任中心条款处理…，必须保留失败输出与 diff（D01-deepen-005）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-005）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352） 仅作口径说明，上板需仪器与环境记录（D01-deepen-005）。 纠正：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…（记录 D01-deepen-005）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-005）。 纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D01-deepen-005）。
+- **误区 1：** 把「企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-deepen-005）。纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D01-deepen-005）。
+- **误区 2：** 未核对版本与来源就引用参数：GitHub Copilot 文档的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D01-deepen-005）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D01-deepen-005）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖代码片段与提示按 GitHub Copilot 信任中心条款处理…，必须保留失败输出与 diff（D01-deepen-005）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-deepen-005）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1507 示例：帧长 75 B、CRC16=0x5CF3、RSSI -62 dBm、退避 4 s、输入约 427 token/输出约 187 token（示例单价折算 USD 0.000352） 仅作口径说明，上板需仪器与环境记录（D01-deepen-005）。纠正：企业可关闭公开代码匹配建议、限制模型与 MCP 服务器、开启内容排除；本地补全不直接执行命令，Chat…（记录 D01-deepen-005）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-deepen-005）。纠正：代码片段与提示按 GitHub Copilot 信任中心条款处理；Business/Enterprise…（记录 D01-deepen-005）。
 
 ## 交付前自查（D01-deepen-005）
 
@@ -154,13 +152,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-deepen-005）
 - [ ] 团队席位/预算/退出迁移有记录（D01-deepen-005）
 - [ ] 已保存 `VS Code 中 Ctrl+Alt+I 打开 Chat` 的原始输出、退出码与版本/日期（2026-12-16）（D01-deepen-005）
-- [ ] 已核对 GitHub Copilot 文档 的适用版本/章节并标注来源（D01-deepen-005）
+- [ ] 已核对 GitHub Copilot 文档的适用版本/章节并标注来源（D01-deepen-005）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-deepen-005）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-deepen-005）
 
 ## 延伸阅读（D01-deepen-005）
 
-- R05 基础页：[r05-005-tool-05-team-seat.md](r05-005-tool-05-team-seat.md)
+- 基础页：[r05-005-tool-05-team-seat.md](r05-005-tool-05-team-seat.md)
 - 同模块关联：[r05-deepen-004-tool-04-routing-context-upgrade-regression.md](r05-deepen-004-tool-04-routing-context-upgrade-regression.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,9 +167,13 @@ git diff --stat && git diff --check
 
 ## 来源与访问日期（D01-deepen-005）
 
-以下来源用于「深化：GitHub Copilot 在 Wi-Fi/BLE…」R05 口径核对（记录 D01-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「深化：GitHub Copilot 在 Wi-Fi/BLE…」 口径核对（记录 D01-deepen-005），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - GitHub Copilot 文档：[https://docs.github.com/en/copilot](https://docs.github.com/en/copilot)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-005）
 - Copilot 定价：[https://github.com/features/copilot/plans](https://github.com/features/copilot/plans)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-005）
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-005）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-deepen-005）
+
+---
+
+**上一篇**：[Gemini CLI 选型速查：模型路由、上下文窗口与长日志与协议调试工作流——版本升级回](./r05-deepen-004-tool-04-routing-context-upgrade-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制](./r05-deepen-006-tool-06-audit-license-failure-postmortem.md)

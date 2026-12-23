@@ -1,7 +1,6 @@
 ---
 category: quickstart
-description: Linux 以太网静态 IP 与路由的接线与电平检查：面向 QS-06 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-QS-06-073）。
-round: R05
+description: Linux 以太网静态 IP 与路由的接线与电平检查：面向 QS-06 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
 - IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
 - Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - quickstart
 - qs-06
 - 无线网络协议
@@ -30,20 +27,20 @@ verified_at: '2026-12-16'
 
 # Linux 以太网静态 IP 与路由：接线与电平检查（认证）
 
-> 适用边界：R05-QS-06-073 讨论 Linux 以太网静态 IP 与路由 的 接线与电平检查，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
+> 适用边界：讨论 Linux 以太网静态 IP 与路由的接线与电平检查，信道/带宽/负载/温度等条件随页给出，量产前须按具体型号数据手册与协议规范复核。
 
 ## 知识点 1：Linux 以太网静态 IP 与路由：认证场景下的接线与电平检查结论
 
-在 R05-QS-06-073 中，Linux 以太网静态 IP 与路由 的 接线与电平检查 被量化成可测指标：1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W，并按 calculated 口径分开记录。记录号 R05-QS-06-073 把 Linux 以太网静态 IP 与路由 的 接线与电平检查 与 QS-06 主题绑定，要求每个结论都能追溯到型号、固件版本与外部网络环境。
+在中，Linux 以太网静态 IP 与路由的接线与电平检查被量化成可测指标：1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W，并按 calculated 口径分开记录。记录号把 Linux 以太网静态 IP 与路由的接线与电平检查与 QS-06 主题绑定，要求每个结论都能追溯到型号、固件版本与外部网络环境。
 
-R05-QS-06-073 将主题 以太网 与 认证 模式绑定，所有结论都带 1000 Mbps 全双工、PHY@0、线缆 10 m 的适用条件。
+ 将主题以太网与认证模式绑定，所有结论都带 1000 Mbps 全双工、PHY@0、线缆 10 m 的适用条件。
 
-- 记录号：R05-QS-06-073；对象：Linux 以太网静态 IP 与路由（QS-06 / 以太网）。
+- 记录号：；对象：Linux 以太网静态 IP 与路由（QS-06 / 以太网）。
 - 关键约束：ip addr add 192.168.1.10/24 dev eth0，ip link set eth0 up，ip route add default via 192.168.1.1，echo nameserver 8.8.8.8 > /etc/resolv.conf。
 - 目标模式：认证；主参考：Linux 开发板（树莓派/RK3568/全志）。
-- 核心判据：MDIO/PHY addr 0 电平/波形、stmmac_ops 读回与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立（R05-QS-06-073）。
+- 核心判据：MDIO/PHY addr 0 电平/波形、stmmac_ops 读回与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 同时成立。
 
-下表把 R05-QS-06-073 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,22 +50,22 @@ R05-QS-06-073 将主题 以太网 与 认证 模式绑定，所有结论都带 1
 | F4 引脚/通道 | MDIO/PHY addr 0；中断/事件 phy_irq |
 | F5 异常与边界 | eth0: Link is Down；-ENODEV eth0 |
 | F6 公式/判据 | 线速帧率≈1000M/[(1518+20)×8]≈81274 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W |
-| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3；记录号 R05-QS-06-073 |
+| F7 工具链/平台 | Linux 开发板（树莓派/RK3568/全志）；Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3；记录号 |
 | F8 资料与版本 | Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：公式与事实：Linux 以太网静态 IP 与路由的接线与电平检查
 
-从误差与余量预算看，R05-QS-06-073 将 Linux 以太网静态 IP 与路由 的 接线与电平检查 分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。协议与硬件共享同一时间基准时，R05-QS-06-073 要求计算时序预算：约 81274 fps、BDP 625.0 B。
+从误差与余量预算看，将 Linux 以太网静态 IP 与路由的接线与电平检查分为固件/SDK 误差、射频/链路误差、协议重传与测量仪表误差，并分别给容差。协议与硬件共享同一时间基准时，要求计算时序预算：约 81274 fps、BDP 625.0 B。
 
-- 平台事实（R05-QS-06-073）：RK3568 内置双千兆以太网 MAC（GMAC0/GMAC1），通过 RGMII 外接 RTL8211F PHY，支持 10/100/1000 Mbps。
-- 对象与接口（R05-QS-06-073）：Linux 以太网静态 IP 与路由 必须同时核对 MDIO/PHY addr 0、stmmac_ops 与 PHY_BCR 的实测/读回条件。
-- 公式展开（R05-QS-06-073）：线速帧率≈1000M/[(1518+20)×8]≈81274 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
+- 平台事实：RK3568 内置双千兆以太网 MAC（GMAC0/GMAC1），通过 RGMII 外接 RTL8211F PHY，支持 10/100/1000 Mbps。
+- 对象与接口：Linux 以太网静态 IP 与路由必须同时核对 MDIO/PHY addr 0、stmmac_ops 与 PHY_BCR 的实测/读回条件。
+- 公式展开：线速帧率≈1000M/[(1518+20)×8]≈81274 fps；BDP=1 Mbps×5 ms=625.0 B；PoE 802.3af 上限 15.4 W。
 
-R05-QS-06-073 的公式口径按 1000 Mbps 全双工、PHY@0、线缆 10 m 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 1000 Mbps 全双工、PHY@0、线缆 10 m 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-QS-06-073 的核对基线（Linux 开发板（树莓派/RK3568/全志），2026-12-16 资料口径）：
+ 的核对基线（Linux 开发板（树莓派/RK3568/全志），2026-12-16 资料口径）：
 
-| 基线项（R05-QS-06-073） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 250 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 120 MHz 主时钟，频偏 ±10 ppm，32.768 kHz RTC |
@@ -79,11 +76,11 @@ R05-QS-06-073 的核对基线（Linux 开发板（树莓派/RK3568/全志），2
 
 ## 知识点 3：Linux 以太网静态 IP 与路由的认证台架与判据
 
-对 Linux 以太网静态 IP 与路由 的吞吐/延迟测试，R05-QS-06-073 以 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 为基线，用 iperf3/ping/抓包复算，目标容差与失败阈值明确。复核 Linux 以太网静态 IP 与路由 的 接线与电平检查 时，R05-QS-06-073 对照 Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 核对版本与测试条件，确认示例中的数值仍适用于 2026-12-16 资料口径。
+对 Linux 以太网静态 IP 与路由的吞吐/延迟测试，以 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 为基线，用 iperf3/ping/抓包复算，目标容差与失败阈值明确。复核 Linux 以太网静态 IP 与路由的接线与电平检查时，对照 Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档核对版本与测试条件，确认示例中的数值仍适用于 2026-12-16 资料口径。
 
-R05-QS-06-073 的测量/复核表（以太网，环境 25±2°C）：
+ 的测量/复核表（以太网，环境 25±2°C）：
 
-| 测量项（R05-QS-06-073） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 链路/协商 | 1000 Mbps | PHY@0 全双工 | 自协商 1–2 s 内 | ethtool / MDIO 读 BMSR |
 | 帧率/吞吐 | MTU 1500 | ≈81274 fps | iperf 1 Mbps 无错 | iperf3 -P 4 + ethtool -S |
@@ -91,40 +88,40 @@ R05-QS-06-073 的测量/复核表（以太网，环境 25±2°C）：
 | PoE/供电 | 802.3af | 预算 15.4 W | PD 分级正确 | 电子负载 + 协议分析仪 |
 | 线缆/EMC | 线缆 10 m | RJ45 屏蔽与 ESD | 浪涌/ESD 后自恢复 | 线缆测试仪 + ESD 枪 |
 
-R05-QS-06-073 的数值口径为 calculated，在 1000 Mbps 全双工、PHY@0、线缆 10 m 条件下用 Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 复核；超差时按故障树核对 MDIO/PHY addr 0 与 PHY_BCR。
+ 的数值口径为 calculated，在 1000 Mbps 全双工、PHY@0、线缆 10 m 条件下用 Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 复核；超差时按故障树核对 MDIO/PHY addr 0 与 PHY_BCR。
 
 ## 知识点 4：Linux 以太网静态 IP 与路由故障树与接线与电平检查错误码
 
-如果 Linux 以太网静态 IP 与路由 只在 认证 场景失败（R05-QS-06-073），优先核对 MDIO/PHY addr 0 的电平与 stmmac_ops 的配置回读，确认 ip link set eth0 up 返回值未吞错。R05-QS-06-073 提醒：Linux 以太网静态 IP 与路由 的 -ENODEV eth0 可能是上游问题的下游表现，例如供电跌落触发复位、时间跳变导致证书校验失败。
+如果 Linux 以太网静态 IP 与路由只在认证场景失败，优先核对 MDIO/PHY addr 0 的电平与 stmmac_ops 的配置回读，确认 ip link set eth0 up 返回值未吞错。提醒：Linux 以太网静态 IP 与路由的 -ENODEV eth0 可能是上游问题的下游表现，例如供电跌落触发复位、时间跳变导致证书校验失败。
 
-R05-QS-06-073 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-QS-06-073） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | MDIO/PHY addr 0 复用、时钟/供电、stmmac_ops 未使能 | 读回 stmmac_ops 与 PHY_BCR，量供电 3.3 V | 按初始化顺序修复并回归 |
 | eth0: Link is Down | 配置错误/天线匹配/远端不可达/证书问题 | 查 phy_irq 计数、MDIO/PHY addr 0 波形与抓包 | 修正配置、匹配或证书后重试 |
 | -ENODEV eth0 | 信号弱/信道干扰/时序或超时不匹配 | 记录 1000 Mbps 全双工、PHY@0、线缆 10 m 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-QS-06-073 的边界测试覆盖 1000 Mbps 全双工、PHY@0、线缆 10 m 与 eth0: Link is Down / -ENODEV eth0，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 1000 Mbps 全双工、PHY@0、线缆 10 m 与 eth0: Link is Down / -ENODEV eth0，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-QS-06-073）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 eth0: Link is Down 与 -ENODEV eth0；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 eth0: Link is Down 与 -ENODEV eth0；修复前后写回复盘表。
 
 ## 知识点 5：可复现步骤：Linux 以太网静态 IP 与路由的接线与电平检查
 
-为了复现 Linux 以太网静态 IP 与路由 的 接线与电平检查，R05-QS-06-073 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 PHY_BCR 状态变化。R05-QS-06-073 的代码骨架只依赖本平台的 ip link set eth0 up 与 ethtool eth0，不混入其他芯片寄存器；移植时替换板级适配即可。
+为了复现 Linux 以太网静态 IP 与路由的接线与电平检查，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 PHY_BCR 状态变化。的代码骨架只依赖本平台的 ip link set eth0 up 与 ethtool eth0，不混入其他芯片寄存器；移植时替换板级适配即可。
 
-可复现步骤（R05-QS-06-073）：
-1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）版本与目标型号，记录 R05-QS-06-073 的 QS-06 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 Linux 开发板（树莓派/RK3568/全志） 工具链（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）版本与目标型号，记录的 QS-06 基线与 2026-12-16 资料版本。
 2. 核对 MDIO/PHY addr 0 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 stmmac_ops、PHY_BCR，调用 ip link set eth0 up 并立即读回。
-4. 以 1000 Mbps 全双工、PHY@0、线缆 10 m 条件触发测试，保存 MDIO/PHY addr 0 波形或抓包与 ethtool eth0 输出，按 R05-QS-06-073 记录延迟/吞吐/误差。
-5. 注入 eth0: Link is Down 对应异常，确认 phy_irq 计数、重连/保护动作与恢复时间符合本页故障树（R05-QS-06-073）。
+4. 以 1000 Mbps 全双工、PHY@0、线缆 10 m 条件触发测试，保存 MDIO/PHY addr 0 波形或抓包与 ethtool eth0 输出，按记录延迟/吞吐/误差。
+5. 注入 eth0: Link is Down 对应异常，确认 phy_irq 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-QS-06-073，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
-# R05-QS-06-073 | Linux 以太网静态 IP 与路由 | 1000 Mbps | PHY@0 | PoE 802.3af
+#  | Linux 以太网静态 IP 与路由 | 1000 Mbps | PHY@0 | PoE 802.3af
 ip link set eth0 up
 ethtool eth0 | grep -E 'Speed|Duplex|Link detected'
 ethtool -S eth0 | grep -E 'rx_errors|tx_errors|rx_dropped'
@@ -132,56 +129,60 @@ ethtool -S eth0 | grep -E 'rx_errors|tx_errors|rx_dropped'
 ping -c 100 -i 0.01 192.168.98.88 || true  # eth0: Link is Down
 ```
 
-配套台架/网络检查命令（R05-QS-06-073，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-QS-06-073 台架/网络检查：Linux 以太网静态 IP 与路由 / 接线与电平检查
+#  台架/网络检查：Linux 以太网静态 IP 与路由 / 接线与电平检查
 # 期望：1000 Mbps 全双工、PHY@0、线缆 10 m；stmmac_ops 读回与写入一致，MDIO/PHY addr 0 电平/波形正常
 # 若失败：先查 PHY_BCR 状态位、eth0: Link is Down 与 -ENODEV eth0，再记录 1000 Mbps 全双工、PHY 地址 0、RMII 50 MHz、MTU 1500、线缆 10 m、PoE 802.3af/15.4 W
-echo "case=R05-QS-06-073 batch=QS-06 topic=ethernet pin=MDIO/PHY addr 0 tool=Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3"
+echo "case= batch=QS-06 topic=ethernet pin=MDIO/PHY addr 0 tool=Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3"
 ```
 
 
-复盘记录 R05-QS-06-073：Linux 以太网静态 IP 与路由 的 接线与电平检查 在 1000 Mbps 全双工、PHY@0、线缆 10 m 下偶发失败，错误为 eth0: Link is Down；通过抓包与日志时间对齐定位到 PHY_BCR 状态位未清，清理后重试退避 1 s，恢复时间与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 均回到容差内。
+复盘记录：Linux 以太网静态 IP 与路由的接线与电平检查在 1000 Mbps 全双工、PHY@0、线缆 10 m 下偶发失败，错误为 eth0: Link is Down；通过抓包与日志时间对齐定位到 PHY_BCR 状态位未清，清理后重试退避 1 s，恢复时间与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W 均回到容差内。
 
 ## 知识点 6：交付前检查：Linux 以太网静态 IP 与路由的接线与电平检查
 
-对 Linux 以太网静态 IP 与路由 的 接线与电平检查 做交付评审（R05-QS-06-073），需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。R05-QS-06-073 的放行条件是 Linux 以太网静态 IP 与路由 在 1000 Mbps 全双工、PHY@0、线缆 10 m 下功能、稳定与安全三项均通过，且失败日志可解释。
+对 Linux 以太网静态 IP 与路由的接线与电平检查做交付评审，需要两样东西：可重复的测量脚本与可追溯的固件/配置版本。的放行条件是 Linux 以太网静态 IP 与路由在 1000 Mbps 全双工、PHY@0、线缆 10 m 下功能、稳定与安全三项均通过，且失败日志可解释。
 
-R05-QS-06-073 交付前逐项勾选：
-- [ ] 确认 Linux 以太网静态 IP 与路由 型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）与记录号 R05-QS-06-073 已归档。
-- [ ] 核对 R05-QS-06-073 的 MDIO/PHY addr 0 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 Linux 以太网静态 IP 与路由型号/修订版、Linux 开发板（树莓派/RK3568/全志） 工具链版本（Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3）与记录号已归档。
+- [ ] 核对的 MDIO/PHY addr 0 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 stmmac_ops 与 PHY_BCR，确认 ip link set eth0 up 调用成功且无 eth0: Link is Down。
-- [ ] 用频谱仪/示波器/抓包实测 R05-QS-06-073 的 1000 Mbps 全双工、PHY@0、线缆 10 m 与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
-- [ ] 完成 认证 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 -ENODEV eth0 注入。
-- [ ] 保存 R05-QS-06-073 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 1000 Mbps 全双工、PHY@0、线缆 10 m 与 1000 Mbps、丢包 ＜0.1%、ping RTT 5 ms、PoE 15.4 W。
+- [ ] 完成认证边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 -ENODEV eth0 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-QS-06-073 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-QS-06-073）：Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 Linux 以太网静态 IP 与路由 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 Linux 以太网静态 IP 与路由的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 7：对照与取舍：Linux 以太网静态 IP 与路由的接线与电平检查
 
-在 R05-QS-06-073 的 认证 取舍中，优先保证天线/供电与链路预算的物理裕量，再考虑用更高带宽/更高吞吐换取功耗与成本。从生命周期看（R05-QS-06-073），Linux 以太网静态 IP 与路由 的 接线与电平检查 需要评估 SDK 维护、模组供货与认证复用，避免量产阶段被迫改板。
+在的认证取舍中，优先保证天线/供电与链路预算的物理裕量，再考虑用更高带宽/更高吞吐换取功耗与成本。从生命周期看，Linux 以太网静态 IP 与路由的接线与电平检查需要评估 SDK 维护、模组供货与认证复用，避免量产阶段被迫改板。
 
-R05-QS-06-073 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-QS-06-073） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 开发板（树莓派/RK3568/全志） + ip link set eth0 up + MDIO/PHY addr 0 | Linux 6.x + wpa_supplicant/BlueZ/iw/ip/tcpdump/iperf3 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | stmmac_ops、phy_irq 与 ethtool eth0 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-QS-06-073 所引 Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 1000 Mbps 全双工、PHY@0、线缆 10 m 回归 ip link set eth0 up 与 eth0: Link is Down。
+ 所引 Linux Kernel Documentation；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 1000 Mbps 全双工、PHY@0、线缆 10 m 回归 ip link set eth0 up 与 eth0: Link is Down。
 
-- 兼容提醒（R05-QS-06-073）：核对 MDIO/PHY addr 0 复用、stmmac_ops/PHY_BCR 位域与 phy_irq 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 MDIO/PHY addr 0 复用、stmmac_ops/PHY_BCR 位域与 phy_irq 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R05-QS-06-073）
+## 交叉链接
 
-以下链接用于把 R05-QS-06-073 中的 Linux 以太网静态 IP 与路由 与 接线与电平检查 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 Linux 以太网静态 IP 与路由与接线与电平检查放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [STC8H8K64U + ESP-AT/CH395：安全单元与密钥存储（进阶）](/docs/chips/r05-ch05-avr-8051-msp-network/011-ethernet-03-14-sec-key-storage)（芯片专栏 · CH-05）
-- [深化：Wi-Fi/BLE 共存互相干扰案例：ESD/浪涌与保护器件（实战）](/docs/hardware/r05-hw-10-deepen/r05-deepen-hw-10-002)（硬件开发 · HW-10）
+- [Wi-Fi/BLE 共存互相干扰案例：ESD/浪涌与保护器件（实战）](/docs/hardware/r05-hw-10-deepen/r05-deepen-hw-10-002)（硬件开发 · HW-10）
 - [MQTT 5.0 新特性与属性：测试台架与验收清单（多节点）](/docs/software/r05-sw04-app-protocols/075-mqtt-04-20-test-acceptance)（软件编程 · SW-04）
+
+---
+
+**上一篇**：[Linux BLE 扫描与连接首例：以太网链路首例（复盘）](./061-ble-02-08-ethernet-first-run.md) ｜ **返回目录**：[目录](./index.md)

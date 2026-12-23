@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API（nRF52 ↔ nRF54 · R03-001）"
-description: "nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API（nRF52 ↔ nRF54）"
+description: "nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API；适用 nRF52 ↔ nRF54 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/API 对照"
   - "series/nrf-cross"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "API 对照"
 series: "nrf-cross"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 ↔ nRF54 / nRF52 ↔ nRF54 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定"
 ---
 
-# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API（nRF52 ↔ nRF54 · R03-001）
+# nRF52/53/54 跨系列｜nRF52 ↔ nRF54 API 对照速查表：I2C DMA 传输与超时 API（nRF52 ↔ nRF54）
 
-> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：nRF52 ↔ nRF54（代表：nRF52 ↔ nRF54）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,16 +39,16 @@ sources:
 
 1. **总线定位与适用范围｜I2C DMA 传输与超时 API**：nRF52 ↔ nRF54（适用 nRF52 ↔ nRF54）以 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x 为工具链，本篇聚焦「I2C DMA 传输与超时 API」（I2C）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C DMA 传输与超时 API｜API 体系与版本**：nRF52 ↔ nRF54（nRF52 ↔ nRF54）运用 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（含 nRF54L/H 支持）/ nrfx 3.10.x；nRF52840 Product Specification v1.11。本表聚焦「I2C DMA 传输与超时 API」，对比初始化、传输、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
-3. **I2C DMA 传输与超时 API｜初始化与引脚设置 API**：nRF54：nrfx_twim_disable()、nRF54：i2c_transfer()（Zephyr）；配合 nRF54：TWIM_FREQUENCY 理解底层；先时钟/复位，再引脚复用与上下拉/开漏/终端，再外设模式与速率。
-4. **I2C DMA 传输与超时 API｜传输/读写 API**：nRF52：nrfx_twim_init()、nRF52：nrfx_twim_enable()；记录与复现时保留 nRF52：nrfx_twim_init() 的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
+3. **I2C DMA 传输与超时 API｜初始化与引脚设置 API**：nRF54：nrfx_twim_disable、nRF54：i2c_transfer（Zephyr）；配合 nRF54：TWIM_FREQUENCY 理解底层；先时钟/复位，再引脚复用与上下拉/开漏/终端，再外设模式与速率。
+4. **I2C DMA 传输与超时 API｜传输/读写 API**：nRF52：nrfx_twim_init、nRF52：nrfx_twim_enable；记录与复现时保留 nRF52：nrfx_twim_init 的设备地址/寄存器/帧格式；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
 5. **I2C DMA 传输与超时 API｜寄存器与 API 对照**：nRF54：TWIM_FREQUENCY、nRF54：TWIM_ERRORSRC、nRF52：TWIM_TASKS_STARTTX 分别相应控制/状态/数据路径；nRF52：TWIM/SPIM/UARTE 运用 EasyDMA，TX/RX 缓冲需在 RAM 且传输完成前不可修改。
-6. **I2C DMA 传输与超时 API｜回调/中断/错误处理 API**：nRF52：nrfx_twim_tx()、nRF52：nrfx_twim_rx()；nRF52：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
+6. **I2C DMA 传输与超时 API｜回调/中断/错误处理 API**：nRF52：nrfx_twim_tx、nRF52：nrfx_twim_rx；nRF52：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）；查验每个 API 返回值/错误码，错误回调中只清标志/记录，重试与恢复放任务上下文。
 7. **I2C DMA 传输与超时 API｜超时、重试与总线恢复 API**：nRF52：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）；超时/重试次数要有上限并记录日志；总线挂死时先复位外设/发恢复时钟，再重新初始化，勿无限循环等待。
-8. **I2C DMA 传输与超时 API｜四类总线 API 交叉对照**：同页还需对照 SPI：nRF52：nrfx_spim_init()；UART：nRF54：uart_poll_in()（Zephyr）；CAN：nRF52：mcp2515_reset()（外置驱动）；同平台多总线共用引脚/DMA/中断时统一分配资源。
+8. **I2C DMA 传输与超时 API｜四类总线 API 交叉对照**：同页还需对照 SPI：nRF52：nrfx_spim_init；UART：nRF54：uart_poll_in（Zephyr）；CAN：nRF52：mcp2515_reset（外置驱动）；同平台多总线共用引脚/DMA/中断时统一分配资源。
 9. **I2C DMA 传输与超时 API｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享总线访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
 10. **I2C DMA 传输与超时 API｜调试与复验 API 用法**：west build -b nrf54h20dk/nrf54h20/cpuapp -p；west --version；对 I2C/SPI/UART/CAN 分别用地址扫描、回环、回显/抓包与错误注入复验。
 11. **I2C DMA 传输与超时 API｜迁移与 API 替换**：本篇为跨平台对照，涉及 nRF52 与 nRF54；替换 SDK/平台时列出本篇 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
-12. **I2C DMA 传输与超时 API｜来源与核验**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档 与 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
+12. **I2C DMA 传输与超时 API｜来源与核验**：核验日期 2026-12-16；根据 nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档与 nRF Connect SDK v3.0.x / nrfx 3.10 nRF54 系列驱动与 Devicetree 绑定；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
@@ -67,7 +65,7 @@ sources:
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · 
  * 主题: I2C DMA 传输与超时 API | 适用: nRF52 ↔ nRF54 | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -86,7 +84,7 @@ void r03_twim_read(void) {
 ### nRF54 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · R03-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF54 · 
  * 主题: I2C DMA 传输与超时 API | 适用: nRF52 ↔ nRF54 | TWIM + EasyDMA */
 #include "nrfx_twim.h"
 static nrfx_twim_t twim0 = NRFX_TWIM_INSTANCE(0);
@@ -104,68 +102,68 @@ void r03_twim_read(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 nRF52 ↔ nRF54 的「I2C DMA 传输与超时 API」排查清单查验 nRF52：nrfx_twim_init() 与 nRF52：nrfx_twim_tx()，防止把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 nRF52 与 nRF54；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 nRF52 ↔ nRF54 的「I2C DMA 传输与超时 API」排查清单查验 nRF52：nrfx_twim_init 与 nRF52：nrfx_twim_tx，防止把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 nRF52 与 nRF54；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - nRF52：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错）。
 - nRF52：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）。
 - nRF52：NRF_ERROR_BUSY（TWIM 传输执行中）。
-- 设置边界：nRF52：nrfx_twim_init() 与 nRF52：nrfx_twim_tx() 不可直接照搬其他型号的复用/时钟/中断设置，需按 nRF52840 Product Specification v1.11 对照复位值与保留位。
+- 设置边界：nRF52：nrfx_twim_init 与 nRF52：nrfx_twim_tx 不可直接照搬其他型号的复用/时钟/中断设置，需按 nRF52840 Product Specification v1.11 对照复位值与保留位。
 - 版本边界：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本篇为跨平台对照，涉及 nRF52 与 nRF54；迁移前先复核本表「I2C DMA 传输与超时 API」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
-- 任务 A（nRF52 ↔ nRF54）：围绕「I2C DMA 传输与超时 API」在 nRF52：nrfx_twim_init() 上搭建最小测试，记录 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 的输出，并复核 `nRF52：TWIM_PSEL.SDA` 的读回值。
-- 任务 B：以 nRF52：nrfx_twim_tx() 作交叉排查，对照 `nRF52：TWIM_PSEL.SCL` 与 `nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 A（nRF52 ↔ nRF54）：围绕「I2C DMA 传输与超时 API」在 nRF52：nrfx_twim_init 上搭建最小测试，记录 `west build -b nrf54l15dk/nrf54l15/cpuapp -p` 的输出，并复核 `nRF52：TWIM_PSEL.SDA` 的读回值。
+- 任务 B：以 nRF52：nrfx_twim_tx 作交叉排查，对照 `nRF52：TWIM_PSEL.SCL` 与 `nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「nRF54：NRF_ERROR_INVALID_STATE（TWIM 未初始化/未使能）」边界场景，按本篇定位步骤排查并用 `west build -b nrf54h20dk/nrf54h20/cpuapp -p` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 nRF52 ↔ nRF54｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
+#  复核命令单 | nRF52 ↔ nRF54 | nRF52 ↔ nRF54
 # 主题: I2C DMA 传输与超时 API | 总线: I2C | 焦点: nRF52：nrfx_twim_init()
 west build -b nrf52840dk/nrf52840 -p
 west flash --runner nrfjprog
 nrfjprog --ids
 nrfjprog --eraseall
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | nRF54：I2C OLED（TWIM，按 DK 引脚）；nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用） | nRF52：nrfx_twim_init() / nRF52：nrfx_twim_tx() 复用与电平核对 | R03-001-P061 |
-| 寄存器与标志 | nRF52：TWIM_TASKS_STARTRX / nRF52：TWIM_EVENTS_RXSTARTED | 示例地址 0x4C；按 nRF52840 Product Specification v1.11 读回 | R03-001-R373 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T200 |
-| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 39 ms；清标志后重试并记录波形 | R03-001-E045 |
-| 复核命令与证据 | `nrfjprog --eraseall` | nRF52 ↔ nRF54；保留日志/抓包/寄存器读回 | R03-001-C926 |
+| 本页引脚组合 | nRF54：I2C OLED（TWIM，按 DK 引脚）；nRF52：P0.22–P0.27（SPI/I2C/TWIM 常用） | nRF52：nrfx_twim_init / nRF52：nrfx_twim_tx 复用与电平核对 | |
+| 寄存器与标志 | nRF52：TWIM_TASKS_STARTRX / nRF52：TWIM_EVENTS_RXSTARTED | 示例地址 0x4C；按 nRF52840 Product Specification v1.11 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 375 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） | 轮询超时 39 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `nrfjprog --eraseall` | nRF52 ↔ nRF54；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：nRF54：I2C OLED（TWIM，按 DK 引脚） → nRF52：TWIM_TASKS_STARTRX → nRF54：NRF_ERROR_INVALID_PARAM（SDA/SCL 引脚或地址参数错） → `nrfjprog --eraseall`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-nrf-cross-i2c-1068；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x65 0x80 0x4C 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V482 |
-| V2 | `[S] 0x27 0x7B 0x01 0x86 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V874 |
-| V3 | `[S] 0x1E 0x55 0x22 0x24 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V199 |
-| V4 | `[S] 0x65 0x3F 0x99 0x05 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V131 |
-| V5 | `[S] 0x69 0xEB 0x3C 0x98 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V935 |
-| V6 | `[S] 0x6E 0x81 0x3D 0xC6 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V484 |
-| V7 | `[S] 0x38 0xB3 0x53 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V260 |
-| V8 | `[S] 0x2D 0x0D 0x49 0x8E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V360 |
+| V1 | `[S] 0x65 0x80 0x4C 0xE3 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x27 0x7B 0x01 0x86 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x1E 0x55 0x22 0x24 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x65 0x3F 0x99 0x05 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x69 0xEB 0x3C 0x98 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x6E 0x81 0x3D 0xC6 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x38 0xB3 0x53 0x48 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x2D 0x0D 0x49 0x8E [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x4C; SPEED=200000; BITRATE=375k; SAMPLE=81; TIMEOUT_MS=39
-echo 'R03-001 i2c nrf-cross 670311'
+echo ' i2c nrf-cross 670311'
 ```
 
 ## 来源与口径
@@ -184,5 +182,9 @@ echo 'R03-001 i2c nrf-cross 670311'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-nrf-cross-api-002.md)
-- [上一轮同类速查表 R02](./r02-nrf-cross-api-001.md)
+- [相关速查表：（同系列同表型）](./r03-nrf-cross-api-002.md)
+- [上一轮同类速查表](./r02-nrf-cross-api-001.md)
+
+---
+
+**上一篇**：[nRF54 模块接线速查表：SPI 移位寄存器/数码管扩展接线（nRF54L10](./r03-nrf54-wiring-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF5340 ↔ nRF54 API 对照速查表：I2C 从机](./r03-nrf-cross-api-002.md)

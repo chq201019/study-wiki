@@ -1,12 +1,10 @@
 ---
-title: "深化：规格驱动：属性与变异测试 的测试计划与追踪——R06 失败案例、复现验证与清单"
-description: "属性与变异测试 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "深化", "r06", "property", "test-plan", "deepen"]
+title: "深化：规格驱动：属性与变异测试的测试计划与追踪—— 失败案例、复现验证与清单"
+description: "属性与变异测试 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "property", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d03-spec-driven/r06-015-property-test-plan.md"
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://adr.github.io/"
@@ -17,9 +15,9 @@ sources:
   - "pytest 文档 · https://docs.pytest.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：规格驱动：属性与变异测试 的测试计划与追踪——R06 失败案例、复现验证与清单
+# 规格驱动：属性与变异测试的测试计划与追踪—— 失败案例、复现验证与清单
 
-归档 yxor61：掩码 0xF867；样本 105 条；重试 6 次；偏移 0xCF91。 对照 yxor61：阈值 64 %，重试 7 次，功率 768 mW，样本 24 组，温度 71 °C，校验 0x11D9；主题 属性与变异测试 · 测试计划与追踪。 记录 yxor61：温度 30 °C；校验 0x08B8；接口 DMA；步长 39 B。
+归档 yxor61：掩码 0xF867；样本 105 条；重试 6 次；偏移 0xCF91。对照 yxor61：阈值 64 %，重试 7 次，功率 768 mW，样本 24 组，温度 71 °C，校验 0x11D9；主题属性与变异测试 · 测试计划与追踪。记录 yxor61：温度 30 °C；校验 0x08B8；接口 DMA；步长 39 B。
 
 ## 适用范围与核验口径（shxoou）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 yxor61：频率 791 kHz、重试 7 次、接口 DMA、校验 0x930F、样本 40 组。 复核 yxor61：样本 99 组、超时 545 ms、接口 SPI、频率 521 kHz、重试 5 次、温度 39 °C。 跟踪 yxor61：掩码 0xF867、接口 GPIO、重试 3 轮、温度 42 °C、偏移 0x111F、功率 58 mW。
+归档 yxor61：频率 791 kHz、重试 7 次、接口 DMA、校验 0x930F、样本 40 组。复核 yxor61：样本 99 组、超时 545 ms、接口 SPI、频率 521 kHz、重试 5 次、温度 39 °C。跟踪 yxor61：掩码 0xF867、接口 GPIO、重试 3 轮、温度 42 °C、偏移 0x111F、功率 58 mW。
 
 ## 核心要点（8 条）（shxoou）
 
@@ -56,7 +54,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-deepen-015） |
 | `pytest -q -k property_test_plan --junitxml=reports/property-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-deepen-015） |
 
-验收 yxor61：掩码 0xF867；电压 1.8 V；超时 555 ms；时钟 224 MHz；频率 374 kHz；偏移 0x15AE。 口径 yxor61：频率 129 kHz；阈值 93 %；时钟 178 MHz；电压 2.8 V；超时 114 ms；掩码 0x2AE0。 基线 yxor61：掩码 0xF867；超时 518 ms；重试 7 轮；样本 101 份。
+验收 yxor61：掩码 0xF867；电压 1.8 V；超时 555 ms；时钟 224 MHz；频率 374 kHz；偏移 0x15AE。口径 yxor61：频率 129 kHz；阈值 93 %；时钟 178 MHz；电压 2.8 V；超时 114 ms；掩码 0x2AE0。基线 yxor61：掩码 0xF867；超时 518 ms；重试 7 轮；样本 101 份。
 
 ```markdown
 # 测试计划：属性与变异测试 · 测试计划与追踪（D03-deepen-015）
@@ -141,27 +139,31 @@ def test_acceptance_property_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40002086 / 32 MHz / 144 ms / 3.3 V / 65% / 198 KB / R06-D03 / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40002086 / 32 MHz / 144 ms / 3.3 V / 65% / 198 KB / E0525 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（shxoou）
 
-示例 yxor61：样本 95 条；步长 31 B；掩码 0xD410；温度 15 °C；总线 I2C。 复核 yxor61：校验 0xB0CF，掩码 0xBC10，接口 GPIO，总线 CAN，电流 472 mA。 复核 yxor61：掩码 0xF867，重试 8 次，超时 382 ms，总线 CAN；命令 pytest --collect-only -q。
+示例 yxor61：样本 95 条；步长 31 B；掩码 0xD410；温度 15 °C；总线 I2C。复核 yxor61：校验 0xB0CF，掩码 0xBC10，接口 GPIO，总线 CAN，电流 472 mA。复核 yxor61：掩码 0xF867，重试 8 次，超时 382 ms，总线 CAN；命令 pytest --collect-only -q。
 
-验收 yxor61：偏移 0x1B7A、电流 527 mA、阈值 61 %、校验 0x930F、电压 1.9 V。 示例 yxor61：总线 ADC，超时 104 ms，电流 579 mA，频率 338 kHz，时钟 226 MHz。 验收 yxor61：偏移 0x1B7A，掩码 0xBC10，样本 37 组，重试 6 轮，接口 PWM，校验 0x11D9。
+验收 yxor61：偏移 0x1B7A、电流 527 mA、阈值 61 %、校验 0x930F、电压 1.9 V。示例 yxor61：总线 ADC，超时 104 ms，电流 579 mA，频率 338 kHz，时钟 226 MHz。验收 yxor61：偏移 0x1B7A，掩码 0xBC10，样本 37 组，重试 6 轮，接口 PWM，校验 0x11D9。
 
-复核 yxor61：温度 67 °C、超时 95 ms、样本 32 组、阈值 60 %、电流 415 mA、功率 319 mW。 记录 yxor61：接口 UART；样本 98 条；功率 256 mW；阈值 63 %；总线 SPI。 基线 yxor61：样本 48 份，总线 I2C，功率 714 mW，掩码 0x14EC。 跟踪 yxor61：校验 0xB0CF，样本 81 组，阈值 93 %，重试 1 轮。 复核 yxor61：接口 CAN、频率 83 kHz、时钟 227 MHz、电流 446 mA。
+复核 yxor61：温度 67 °C、超时 95 ms、样本 32 组、阈值 60 %、电流 415 mA、功率 319 mW。记录 yxor61：接口 UART；样本 98 条；功率 256 mW；阈值 63 %；总线 SPI。基线 yxor61：样本 48 份，总线 I2C，功率 714 mW，掩码 0x14EC。跟踪 yxor61：校验 0xB0CF，样本 81 组，阈值 93 %，重试 1 轮。复核 yxor61：接口 CAN、频率 83 kHz、时钟 227 MHz、电流 446 mA。
 
 ## 关联阅读（shxoou）
 
-- R06 基础页：[r06-015-property-test-plan.md](r06-015-property-test-plan.md)
-- 同模块 R06 关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
+- 基础页：[r06-015-property-test-plan.md](r06-015-property-test-plan.md)
+- 同模块关联页（D03-new-020）：[r06-020-hil-test-plan.md](r06-020-hil-test-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（shxoou）
 
-记录 yxor61：电流 70 mA，偏移 0x92EB，总线 PWM，频率 779 kHz，时钟 31 MHz，超时 258 ms。 跟踪 yxor61：掩码 0xF867、步长 55 B、校验 0x7B79、阈值 89 %、样本 41 份。 复核 yxor61：重试 7 轮；总线 GPIO；偏移 0xC45F；电流 582 mA；频率 187 kHz；超时 408 ms。 核对 yxor61：接口 I2C；样本 79 份；功率 494 mW；超时 331 ms；电流 284 mA；总线 UART。 提醒 yxor61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 yxor61：记录 D03-deepen-015 的主题为「属性与变异测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+记录 yxor61：电流 70 mA，偏移 0x92EB，总线 PWM，频率 779 kHz，时钟 31 MHz，超时 258 ms。跟踪 yxor61：掩码 0xF867、步长 55 B、校验 0x7B79、阈值 89 %、样本 41 份。复核 yxor61：重试 7 轮；总线 GPIO；偏移 0xC45F；电流 582 mA；频率 187 kHz；超时 408 ms。核对 yxor61：接口 I2C；样本 79 份；功率 494 mW；超时 331 ms；电流 284 mA；总线 UART。提醒 yxor61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性与变异测试 · 测试计划与追踪」记录不符以官方最新页面为准。核对 yxor61：记录 D03-deepen-015 的主题为「属性与变异测试 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的Given-When-Then 验收—— 失败案例、复现](./r06-deepen-014-property-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的PRD 与验收标准—— 失败案例、复现验证与清单](./r06-deepen-016-hil-prd.md)

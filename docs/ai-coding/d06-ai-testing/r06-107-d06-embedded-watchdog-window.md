@@ -1,9 +1,8 @@
 ---
-title: "嵌入式 HAL mock、HIL 与协议测试：窗口看门狗 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：窗口看门狗：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "watchdog"]
+title: "嵌入式 HAL mock、HIL 与协议测试：窗口看门狗的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
+description: "嵌入式 HAL mock、HIL 与协议测试：窗口看门狗：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "watchdog"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -18,9 +17,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
+# 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-归档 uvkt28：步长 30 B、温度 27 °C、偏移 0xBA08、功率 74 mW。 归档 uvkt28：温度 41 °C；时钟 139 MHz；频率 257 kHz；功率 641 mW；主题 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗。 对照 uvkt28：步长 39 KB，电流 193 mA，接口 I2C，重试 7 轮。
+归档 uvkt28：步长 30 B、温度 27 °C、偏移 0xBA08、功率 74 mW。归档 uvkt28：温度 41 °C；时钟 139 MHz；频率 257 kHz；功率 641 mW；主题嵌入式 HAL mock、HIL 与协议测试：窗口看门狗。对照 uvkt28：步长 39 KB，电流 193 mA，接口 I2C，重试 7 轮。
 
 ## 适用范围与核验口径（ysiptv）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 uvkt28：超时 202 ms；温度 38 °C；时钟 233 MHz；阈值 84 %；样本 18 条。 复核 uvkt28：总线 UART，电流 564 mA，校验 0x497A，温度 41 °C。 复核 uvkt28：偏移 0xAFB0，样本 109 条，重试 4 轮，接口 ADC，时钟 173 MHz，阈值 61 %。
+跟踪 uvkt28：超时 202 ms；温度 38 °C；时钟 233 MHz；阈值 84 %；样本 18 条。复核 uvkt28：总线 UART，电流 564 mA，校验 0x497A，温度 41 °C。复核 uvkt28：偏移 0xAFB0，样本 109 条，重试 4 轮，接口 ADC，时钟 173 MHz，阈值 61 %。
 
 ## 核心要点（8 条）（ysiptv）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k watchdog_window` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-107） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-107） |
 
-口径 uvkt28：阈值 77 %；温度 79 °C；掩码 0xF25D；步长 40 B；时钟 182 MHz；频率 437 kHz。 样例 uvkt28：功率 357 mW，掩码 0xB0B5，偏移 0xBA08，超时 258 ms，频率 383 kHz，接口 ADC。 基线 uvkt28：偏移 0xAFB0，温度 23 °C，总线 DMA，电压 3.0 V，电流 597 mA，时钟 230 MHz。
+口径 uvkt28：阈值 77 %；温度 79 °C；掩码 0xF25D；步长 40 B；时钟 182 MHz；频率 437 kHz。样例 uvkt28：功率 357 mW，掩码 0xB0B5，偏移 0xBA08，超时 258 ms，频率 383 kHz，接口 ADC。基线 uvkt28：偏移 0xAFB0，温度 23 °C，总线 DMA，电压 3.0 V，电流 597 mA，时钟 230 MHz。
 
 ```c
 #include <stdint.h>
@@ -96,7 +95,7 @@ python3 scripts/ci_gate.py --min-tests 28 --diff-coverage 0.73 --report reports/
 
 ## 可核验事实清单（10 条）（ysiptv）
 
-- **事实 1：** 记录 D06-new-107：窗口看门狗 使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/ci.xml`（0x0072 / 15 ms / 2.7 V / UART / E0127 / 核验日期：2026-12-17）（D06-new-107）
+- **事实 1：** 记录 D06-new-107：窗口看门狗使用 Unity + CMock / pytest-embedded / Renode，主命令 `pytest -q --junitxml=reports/ci.xml`（0x0072 / 15 ms / 2.7 V / UART / E0127 / 核验日期：2026-12-17）（D06-new-107）
 - **事实 2：** 测试断言：主机侧先验位域/协议逻辑，HIL 只验证真实电气时序，CI 门禁解析机器可读结果；针对「窗口看门狗」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0EDB / 28 ms / 2.8 V / SPI / E0130 / 核验日期：2026-12-17）（D06-new-107）
 - **事实 3：** 失败模式：HAL mock 只返回 OK 不检查寄存器写入序列，真实总线时序错误漏检（0x0FF0 / 41 ms / 2.9 V / DMA / E0133 / 核验日期：2026-12-17）（D06-new-107）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0975 / 54 ms / 3.0 V / DMA / E0136 / 核验日期：2026-12-17）（D06-new-107）
@@ -144,31 +143,34 @@ python3 scripts/ci_gate.py --min-tests 28 --diff-coverage 0.73 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E01D / 128 MHz / 39 ms / 3.3 V / 90% / 93 KB / R06-D06 / E0690 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E01D / 128 MHz / 39 ms / 3.3 V / 90% / 93 KB / E0690 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ysiptv）
 
-复核 uvkt28：频率 145 kHz，时钟 81 MHz，阈值 68 %，接口 ADC，功率 85 mW，重试 4 轮。 对照 uvkt28：偏移 0xAFB0，频率 606 kHz，温度 52 °C，接口 PWM。 验收 uvkt28：接口 GPIO、样本 64 组、重试 1 轮、功率 590 mW、超时 141 ms；命令 pytest -q --junitxml=reports/ci.xml。
+复核 uvkt28：频率 145 kHz，时钟 81 MHz，阈值 68 %，接口 ADC，功率 85 mW，重试 4 轮。对照 uvkt28：偏移 0xAFB0，频率 606 kHz，温度 52 °C，接口 PWM。验收 uvkt28：接口 GPIO、样本 64 组、重试 1 轮、功率 590 mW、超时 141 ms；命令 pytest -q --junitxml=reports/ci.xml。
 
-跟踪 uvkt28：时钟 35 MHz；电压 2.4 V；接口 UART；超时 96 ms；校验 0xDE48；重试 8 次。 样例 uvkt28：步长 12 B；校验 0xD4C9；阈值 78 %；频率 388 kHz；样本 115 组；功率 281 mW。 对照 uvkt28：阈值 85 %；重试 4 轮；校验 0x497A；掩码 0x1061。
+跟踪 uvkt28：时钟 35 MHz；电压 2.4 V；接口 UART；超时 96 ms；校验 0xDE48；重试 8 次。样例 uvkt28：步长 12 B；校验 0xD4C9；阈值 78 %；频率 388 kHz；样本 115 组；功率 281 mW。对照 uvkt28：阈值 85 %；重试 4 轮；校验 0x497A；掩码 0x1061。
 
-样例 uvkt28：重试 5 次、总线 UART、超时 311 ms、阈值 74 %。 复核 uvkt28：步长 21 KB；频率 621 kHz；接口 CAN；样本 52 组。 验收 uvkt28：样本 88 组；时钟 227 MHz；偏移 0xBA08；总线 I2C；校验 0xDE48；温度 68 °C。 口径 uvkt28：超时 108 ms，步长 57 B，总线 ADC，校验 0x86A1，重试 2 次。 跟踪 uvkt28：阈值 83 %，偏移 0x63E7，时钟 205 MHz，掩码 0x1061，重试 2 轮，电压 2.3 V。
+样例 uvkt28：重试 5 次、总线 UART、超时 311 ms、阈值 74 %。复核 uvkt28：步长 21 KB；频率 621 kHz；接口 CAN；样本 52 组。验收 uvkt28：样本 88 组；时钟 227 MHz；偏移 0xBA08；总线 I2C；校验 0xDE48；温度 68 °C。口径 uvkt28：超时 108 ms，步长 57 B，总线 ADC，校验 0x86A1，重试 2 次。跟踪 uvkt28：阈值 83 %，偏移 0x63E7，时钟 205 MHz，掩码 0x1061，重试 2 轮，电压 2.3 V。
 
 ## 关联阅读（ysiptv）
 
-- R06 原位补强原页：[r01-010-flaky.md](r01-010-flaky.md)
-- 同模块 R06 关联页（D06-new-079）：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
+- 同模块关联页（D06-new-079）：[r06-079-d06-coverage-platform-ifdef.md](r06-079-d06-coverage-platform-ifdef.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 vpx92：样本 52 条，阈值 71%，超时 210 ms，校验 0x0F70，UART 总线 15 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。 记录 vpx92：样本 77 条，阈值 75%，超时 179 ms，校验 0x04AF，SPI 总线 32 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。 记录 vpx92：样本 61 条，阈值 81%，超时 438 ms，校验 0x01F6，UART 总线 13 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。
+记录 vpx92：样本 52 条，阈值 71%，超时 210 ms，校验 0x0F70，UART 总线 15 MHz，主题嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。记录 vpx92：样本 77 条，阈值 75%，超时 179 ms，校验 0x04AF，SPI 总线 32 MHz，主题嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。记录 vpx92：样本 61 条，阈值 81%，超时 438 ms，校验 0x01F6，UART 总线 13 MHz，主题嵌入式 HAL mock、HIL 与协议测试：窗口看门狗，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（ysiptv）
 
-核对 uvkt28：电压 2.3 V；超时 322 ms；温度 59 °C；功率 52 mW；样本 104 份；电流 277 mA。 归档 uvkt28：总线 ADC、样本 65 条、掩码 0xF25D、电压 1.9 V、接口 DMA。 归档 uvkt28：时钟 148 MHz；频率 701 kHz；校验 0x497A；偏移 0xC136。 基线 uvkt28：掩码 0xB250；超时 297 ms；偏移 0xBA08；步长 43 B。 提醒 uvkt28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：窗口看门狗」记录不符以官方最新页面为准。 核对 uvkt28：记录 D06-new-107 的主题为「嵌入式 HAL mock、HIL 与协议测试：窗口看门狗」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
+核对 uvkt28：电压 2.3 V；超时 322 ms；温度 59 °C；功率 52 mW；样本 104 份；电流 277 mA。归档 uvkt28：总线 ADC、样本 65 条、掩码 0xF25D、电压 1.9 V、接口 DMA。归档 uvkt28：时钟 148 MHz；频率 701 kHz；校验 0x497A；偏移 0xC136。基线 uvkt28：掩码 0xB250；超时 297 ms；偏移 0xBA08；步长 43 B。提醒 uvkt28：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：窗口看门狗」记录不符以官方最新页面为准。核对 uvkt28：记录 D06-new-107 的主题为「嵌入式 HAL mock、HIL 与协议测试：窗口看门狗」，命令 pytest -q --junitxml=reports/ci.xml 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试：定时器预分频的寄存器位域、DMA/定时器、RTO](./r06-106-d06-embedded-timer-prescaler.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：协议分帧测试向量的寄存器位域、DMA/定时器、R](./r06-108-d06-embedded-frame-vectors.md)

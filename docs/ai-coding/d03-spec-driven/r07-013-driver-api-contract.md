@@ -1,9 +1,8 @@
 ---
-title: "R07 规格驱动：驱动接口 的接口契约"
-description: "驱动接口 · 接口契约：第2层 R07 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r07", "规格驱动开发", "R07新写", "r07", "driver-api", "contract"]
+title: " 规格驱动：驱动接口的接口契约"
+description: "驱动接口 · 接口契约：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "driver-api", "contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 规格驱动：驱动接口 的接口契约
+# 规格驱动：驱动接口的接口契约
 
-按 D03-N013 口径，落地 uyfn84 对「驱动接口 · 接口契约」给出 功率 299 mW / 误差 37 %；并行号 115 L；掩码 0xE317；样本 189 批，且队列 26 项，且覆盖率 91 % / 依赖 29 个；补充项 依赖版本。 按 D03-N013 口径，验收 uyfn84 对「驱动接口 · 接口契约」给出 耗时 84 ms，用例 6 个，深度 4 层，总线 PWM、轮次 8 次、占比 61 %；补充项 权限审计。 提醒 uyfn84：本页「驱动接口 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N013 记录不符，以官方最新页面为准并登记差异。
+按 D03-N013 口径，落地 uyfn84 对「驱动接口 · 接口契约」给出功率 299 mW / 误差 37 %；并行号 115 L；掩码 0xE317；样本 189 批，且队列 26 项，且覆盖率 91 % / 依赖 29 个；补充项依赖版本。按 D03-N013 口径，验收 uyfn84 对「驱动接口 · 接口契约」给出耗时 84 ms，用例 6 个，深度 4 层，总线 PWM、占比 61 %；补充项权限审计。提醒 uyfn84：本页「驱动接口 · 接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D03-N013 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（uyfn84）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「驱动接口 · 接口契约」的 日志字段 与 版本核验，采样 uyfn84 记录 偏移 0x052F，且覆盖率 81 %；并队列 22 条；温度 16 °C；并轮次 4 轮；并误报率 16 %。 配置 uyfn84 在「驱动接口 · 接口契约」主题下复核 回滚步骤：覆盖率 93 % | 重试 8 轮 / 总线 I2C、频率 127 MHz，且缓冲 87 byte。 复核 uyfn84 在「驱动接口 · 接口契约」主题下复核 并发共享状态：版本 v6.6.8、并发 22 任务、行号 941 L，温度 59 °C，且超时 484 ms。
+围绕「驱动接口 · 接口契约」的日志字段与版本核验，采样 uyfn84 记录偏移 0x052F，且覆盖率 81 %；并队列 22 条；温度 16 °C；并；并误报率 16 %。配置 uyfn84 在「驱动接口 · 接口契约」主题下复核回滚步骤：覆盖率 93 % | 重试 8 轮 / 总线 I2C、频率 127 MHz，且缓冲 87 byte。复核 uyfn84 在「驱动接口 · 接口契约」主题下复核并发共享状态：版本 v6.6.8、并发 22 任务、行号 941 L，温度 59 °C，且超时 484 ms。
 
 ## 核心要点（8 条）（uyfn84）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r07_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N013） |
 | `pytest -q -k driver_api_contract --junitxml=reports/driver-api-contract.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N013） |
 
-对照 uyfn84 检查「驱动接口 · 接口契约」的 测试断言 时记录：总线 I2C，电流 123 mA / 端口 :8080，地址 0x4006786B / 覆盖率 83 %、重试 3 次；关联命令 pytest --collect-only -q。 归档 uyfn84 在「驱动接口 · 接口契约」主题下复核 资源释放路径：并发 31 任务；超时 226 ms，用例 41 条 / 覆盖率 83 %；重试 4 轮；并缓冲 190 KB；并耗时 170 ms。 演练 uyfn84 在「驱动接口 · 接口契约」主题下复核 日志字段：掩码 0x17C4；接口 GPIO，且总线 PWM；队列 60 条、误报率 15 %；并电流 258 mA；地址 0x40040A1D。
+对照 uyfn84 检查「驱动接口 · 接口契约」的测试断言时记录：总线 I2C，电流 123 mA / 端口 :8080，地址 0x4006786B / 覆盖率 83 %、重试 3 次；关联命令 pytest --collect-only -q。归档 uyfn84 在「驱动接口 · 接口契约」主题下复核资源释放路径：并发 31 任务；超时 226 ms，用例 41 条 / 覆盖率 83 %；重试 4 轮；并缓冲 190 KB；并耗时 170 ms。演练 uyfn84 在「驱动接口 · 接口契约」主题下复核日志字段：掩码 0x17C4；接口 GPIO，且总线 PWM；队列 60 条、误报率 15 %；并电流 258 mA；地址 0x40040A1D。
 
 ```yaml
 # openapi.yaml（D03-N013）
@@ -141,31 +140,35 @@ def test_acceptance_driver_api_contract(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000B069 / 104 MHz / 115 ms / 3.4 V / 91% / 169 KB / R07-D03 / E0901 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000B069 / 104 MHz / 115 ms / 3.4 V / 91% / 169 KB / E0901 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uyfn84）
 
-跟踪 uyfn84 检查「驱动接口 · 接口契约」的 回滚方案 时记录：端口 :3000，超时 660 ms，并发 11 线程；行号 981 L；地址 0x4006641B，缓冲 193 KB；关联命令 pytest --collect-only -q。 验收 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：接口 USB / 温度 15 °C、漏报率 9 %，误差 141 ppm，电压 18.7 V，且阈值 57 %；样本 138 份；并覆盖率 71 %。 审查 uyfn84 在「驱动接口 · 接口契约」主题下复核 兼容接口：覆盖率 87 %、样本 73 条 | 电流 451 mA、接口 GPIO；温度 70 °C，功率 231 mW，版本 v5.0.4。
+跟踪 uyfn84 检查「驱动接口 · 接口契约」的回滚方案时记录：端口 :3000，超时 660 ms，并发 11 线程；行号 981 L；地址 0x4006641B，缓冲 193 KB；关联命令 pytest --collect-only -q。验收 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：接口 USB / 温度 15 °C、漏报率 9 %，误差 141 ppm，电压 18.7 V，且阈值 57 %；样本 138 份；并覆盖率 71 %。审查 uyfn84 在「驱动接口 · 接口契约」主题下复核兼容接口：覆盖率 87 %、样本 73 条 | 电流 451 mA、接口 GPIO；温度 70 °C，功率 231 mW，版本 v5.0.4。
 
-针对「驱动接口 · 接口契约」的权限范围，对照 uyfn84 给出字段 深度 11 级；耗时 31 ms，校验 0x08D8；用例 5 条 | 频率 203 kHz。 按 D03-N013 口径，落地 uyfn84 对「驱动接口 · 接口契约」给出 功率 811 mW，总线 I2C；并轮次 4 次，行号 587 L；覆盖率 62 %；并耗时 146 ms；温度 44 °C，长度 3779 byte；补充项 测试断言。 演练 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：接口 USB；并长度 189 byte / 深度 6 层 / 功率 201 mW | 覆盖率 68 %。
+针对「驱动接口 · 接口契约」的权限范围，对照 uyfn84 给出字段深度 11 级；耗时 31 ms，校验 0x08D8；用例 5 条 | 频率 203 kHz。按 D03-N013 口径，落地 uyfn84 对「驱动接口 · 接口契约」给出功率 811 mW，总线 I2C；并行号 587 L；覆盖率 62 %；并耗时 146 ms；温度 44 °C，长度 3779 byte；补充项测试断言。演练 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：接口 USB；并长度 189 byte / 深度 6 层 / 功率 201 mW | 覆盖率 68 %。
 
-针对「驱动接口 · 接口契约」的输出格式，拆解 uyfn84 给出字段 掩码 0x4EDA，队列 62 项，且重试 6 轮 | 样本 98 条、步长 74 KB。 针对「驱动接口 · 接口契约」的错误路径，核对 uyfn84 给出字段 轮次 5 轮 | 用例 34 条 / 依赖 37 个、长度 2333 KB；电压 2.1 V。 围绕「驱动接口 · 接口契约」的 错误路径 与 配置默认值，抽查 uyfn84 记录 电流 386 mA / 频率 166 MHz；误差 192 %，并发 11 任务，且版本 v8.8.3；重试 1 轮 / 缓冲 215 byte。 针对「驱动接口 · 接口契约」的权限范围，复核 uyfn84 给出字段 轮次 5 次，且覆盖率 82 %、误差 168 ppm；并耗时 107 ms，地址 0x400AA6B9；步长 79 KB。
+针对「驱动接口 · 接口契约」的输出格式，拆解 uyfn84 给出字段掩码 0x4EDA，队列 62 项，且重试 6 轮 | 样本 98 条、步长 74 KB。针对「驱动接口 · 接口契约」的错误路径，核对 uyfn84 给出字段 | 用例 34 条 / 依赖 37 个、长度 2333 KB；电压 2.1 V。围绕「驱动接口 · 接口契约」的错误路径与配置默认值，抽查 uyfn84 记录电流 386 mA / 频率 166 MHz；误差 192 %，并发 11 任务，且版本 v8.8.3；重试 1 轮 / 缓冲 215 byte。针对「驱动接口 · 接口契约」的权限范围，复核 uyfn84 给出字段且覆盖率 82 %、误差 168 ppm；并耗时 107 ms，地址 0x400AA6B9；步长 79 KB。
 
 ## 关联阅读（uyfn84）
 
-- R07 配套深化页：[r07-deepen-013-driver-api-contract.md](r07-deepen-013-driver-api-contract.md)
-- 同模块 R07 关联页（D03-N007）：[r07-007-storage-ota-adr.md](r07-007-storage-ota-adr.md)
+- 配套深化页：[r07-deepen-013-driver-api-contract.md](r07-deepen-013-driver-api-contract.md)
+- 同模块关联页（D03-N007）：[r07-007-storage-ota-adr.md](r07-007-storage-ota-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uyfn84）
 
-跟踪 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：长度 1951 byte | 总线 PWM，且漏报率 6 %；地址 0x400B88C6，偏移 0x0E6A | 队列 6 条，误差 180 %。 按 D03-N013 口径，配置 uyfn84 对「驱动接口 · 接口契约」给出 阈值 81 % / 并发 27 任务，且队列 18 项；样本 219 份、掩码 0x59AF，种子 26168；补充项 权限审计。 示例 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：超时 887 ms；用例 6 条；端口 :3000，版本 v8.4.7；并频率 147 kHz；并并发 2 任务，缓冲 143 KB。 演练 uyfn84 在「驱动接口 · 接口契约」主题下复核 权限审计：频率 227 MHz，行号 933 L；误报率 8 %、漏报率 4 %，深度 10 层；电流 540 mA。
+跟踪 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：长度 1951 byte | 总线 PWM，且漏报率 6 %；地址 0x400B88C6，偏移 0x0E6A | 队列 6 条，误差 180 %。按 D03-N013 口径，配置 uyfn84 对「驱动接口 · 接口契约」给出阈值 81 % / 并发 27 任务，且队列 18 项；样本 219 份、掩码 0x59AF，种子 26168；补充项权限审计。示例 uyfn84（D03-N013）在「驱动接口 · 接口契约」主题下复核：超时 887 ms；用例 6 条；端口 :3000，版本 v8.4.7；并频率 147 kHz；并并发 2 任务，缓冲 143 KB。演练 uyfn84 在「驱动接口 · 接口契约」主题下复核权限审计：频率 227 MHz，行号 933 L；误报率 8 %、漏报率 4 %，深度 10 层；电流 540 mA。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：驱动接口的ADR 决策记录](./r07-012-driver-api-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：驱动接口的Given-When-Then 验收](./r07-014-driver-api-gherkin.md)

@@ -1,12 +1,10 @@
 ---
 title: "深化：Claude Code 的非交互批量、权限回退与审计核验"
-description: "Claude Code 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "claude", "deepen"]
+description: "Claude Code 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "claude"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-001-claude.md"
 fact_card: true
 official_page: "https://docs.anthropic.com/en/docs/claude-code/overview"
@@ -17,9 +15,9 @@ sources:
   - "Claude Code 官方文档 · https://docs.anthropic.com/en/docs/claude-code/overview · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：Claude Code 的非交互批量、权限回退与审计核验
+# Claude Code 的非交互批量、权限回退与审计核验
 
-样例 lepo12：步长 47 B、阈值 73 %、频率 645 kHz、功率 881 mW、接口 I2C、超时 66 ms。 示例 lepo12：重试 3 次；接口 ADC；校验 0x1E00；时钟 200 MHz；主题 Claude Code 的非交互批量、权限回退与审计核验。 归档 lepo12：样本 88 份；重试 1 轮；掩码 0x8104；校验 0x5ECB。
+样例 lepo12：步长 47 B、阈值 73 %、频率 645 kHz、功率 881 mW、接口 I2C、超时 66 ms。示例 lepo12：重试 3 次；接口 ADC；校验 0x1E00；时钟 200 MHz；主题 Claude Code 的非交互批量、权限回退与审计核验。归档 lepo12：样本 88 份；重试 1 轮；掩码 0x8104；校验 0x5ECB。
 
 ## 适用范围与核验口径（yxwnjv）
 
@@ -33,16 +31,16 @@ sources:
 | 官方页面 | https://docs.anthropic.com/en/docs/claude-code/overview |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 lepo12：重试 2 轮，时钟 124 MHz，电压 2.7 V，接口 UART，总线 PWM，掩码 0xDEF9。 示例 lepo12：掩码 0x373C，偏移 0x25BB，功率 422 mW，超时 215 ms。 样例 lepo12：阈值 94 %、电流 294 mA、总线 ADC、校验 0x5ECB、重试 3 轮、超时 77 ms。
+口径 lepo12：重试 2 轮，时钟 124 MHz，电压 2.7 V，接口 UART，总线 PWM，掩码 0xDEF9。示例 lepo12：掩码 0x373C，偏移 0x25BB，功率 422 mW，超时 215 ms。样例 lepo12：阈值 94 %、电流 294 mA、总线 ADC、校验 0x5ECB、重试 3 轮、超时 77 ms。
 
 ## 核心要点（8 条）（yxwnjv）
 
-1. 【Claude Code】Claude Code 的官方形态为 终端代理，命令行入口为 claude，核验日期 2026-12-17（CAN / 28 ms / 核验日期：2026-12-17）（D04-deepen-001）
+1. 【Claude Code】Claude Code 的官方形态为终端代理，命令行入口为 claude，核验日期 2026-12-17（CAN / 28 ms / 核验日期：2026-12-17）（D04-deepen-001）
 2. 非交互调用可用于 CI 与批量修复：`claude -p "修复失败测试并运行 pytest -q" --max-turns 7`，需设置最大轮数与超时避免失控（CAN / 35 ms / 核验日期：2026-12-17）（D04-deepen-001）
 3. 配置文件位置为 .claude/settings.json，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 42 ms / 核验日期：2026-12-17）（D04-deepen-001）
 4. 工具接入点为 claude mcp add；MCP 或扩展配置应设置只读属性并限制参数范围（PWM / 49 ms / 核验日期：2026-12-17）（D04-deepen-001）
 5. 门禁能力为 PreToolUse/PostToolUse hooks；对外部命令与写入操作保留审批与审计事件（ADC / 56 ms / 核验日期：2026-12-17）（D04-deepen-001）
-6. 许可口径为 闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 63 ms / 核验日期：2026-12-17）（D04-deepen-001）
+6. 许可口径为闭源商业（Anthropic 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 63 ms / 核验日期：2026-12-17）（D04-deepen-001）
 7. 自动化测试任务将输入上下文控制在 44000 tokens 内，输出保留 20% 余量并记录费用口径（SPI / 70 ms / 核验日期：2026-12-17）（D04-deepen-001）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（UART / 77 ms / 核验日期：2026-12-17）（D04-deepen-001）
 
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-001） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-001） |
 
-核对 lepo12：步长 59 B，电流 126 mA，重试 8 轮，超时 393 ms。 基线 lepo12：步长 38 B；功率 120 mW；总线 SPI；电流 361 mA；校验 0x2274。 核对 lepo12：校验 0x385D、超时 120 ms、偏移 0xB27E、频率 749 kHz、样本 31 组、接口 UART。
+核对 lepo12：步长 59 B，电流 126 mA，重试 8 轮，超时 393 ms。基线 lepo12：步长 38 B；功率 120 mW；总线 SPI；电流 361 mA；校验 0x2274。核对 lepo12：校验 0x385D、超时 120 ms、偏移 0xB27E、频率 749 kHz、样本 31 组、接口 UART。
 
 ```json
 {
@@ -150,31 +148,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000801A / 80 MHz / 36 ms / 3.1 V / 65% / 90 KB / R06-D04 / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000801A / 80 MHz / 36 ms / 3.1 V / 65% / 90 KB / E0385 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（yxwnjv）
 
-基线 lepo12：功率 524 mW、重试 4 次、时钟 25 MHz、校验 0x5ECB、步长 54 KB、电流 471 mA。 核对 lepo12：温度 63 °C；接口 PWM；时钟 108 MHz；总线 GPIO；样本 103 组；超时 480 ms。 配置 lepo12：电压 1.8 V，步长 22 KB，超时 295 ms，校验 0x5ECB，时钟 17 MHz，掩码 0xDEF9；命令 claude --version。
+基线 lepo12：功率 524 mW、重试 4 次、时钟 25 MHz、校验 0x5ECB、步长 54 KB、电流 471 mA。核对 lepo12：温度 63 °C；接口 PWM；时钟 108 MHz；总线 GPIO；样本 103 组；超时 480 ms。配置 lepo12：电压 1.8 V，步长 22 KB，超时 295 ms，校验 0x5ECB，时钟 17 MHz，掩码 0xDEF9；命令 claude --version。
 
-验收 lepo12：重试 1 次、掩码 0xB20C、时钟 43 MHz、偏移 0x62CE、功率 489 mW、接口 GPIO。 跟踪 lepo12：温度 64 °C，校验 0xCED6，功率 264 mW，偏移 0x62CE，电流 164 mA。 核对 lepo12：接口 GPIO，偏移 0x25BB，步长 38 B，样本 84 份。
+验收 lepo12：重试 1 次、掩码 0xB20C、时钟 43 MHz、偏移 0x62CE、功率 489 mW、接口 GPIO。跟踪 lepo12：温度 64 °C，校验 0xCED6，功率 264 mW，偏移 0x62CE，电流 164 mA。核对 lepo12：接口 GPIO，偏移 0x25BB，步长 38 B，样本 84 份。
 
-样例 lepo12：时钟 68 MHz；掩码 0xB20C；电压 2.1 V；总线 I2C；超时 245 ms；校验 0xB63E。 样例 lepo12：功率 290 mW，时钟 88 MHz，接口 I2C，频率 306 kHz。 基线 lepo12：功率 354 mW；电压 2.1 V；频率 657 kHz；时钟 143 MHz。 记录 lepo12：功率 312 mW，掩码 0xB20C，电流 609 mA，频率 319 kHz，总线 SPI，电压 3.5 V。 核对 lepo12：校验 0x385D；总线 UART；时钟 158 MHz；阈值 76 %。
+样例 lepo12：时钟 68 MHz；掩码 0xB20C；电压 2.1 V；总线 I2C；超时 245 ms；校验 0xB63E。样例 lepo12：功率 290 mW，时钟 88 MHz，接口 I2C，频率 306 kHz。基线 lepo12：功率 354 mW；电压 2.1 V；频率 657 kHz；时钟 143 MHz。记录 lepo12：功率 312 mW，掩码 0xB20C，电流 609 mA，频率 319 kHz，总线 SPI，电压 3.5 V。核对 lepo12：校验 0x385D；总线 UART；时钟 158 MHz；阈值 76 %。
 
 ## 关联阅读（yxwnjv）
 
-- R06 基础页：[r06-001-claude.md](r06-001-claude.md)
-- 同模块 R06 关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 基础页：[r06-001-claude.md](r06-001-claude.md)
+- 同模块关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xor22：样本 34 条，阈值 65%，超时 315 ms，校验 0x0D6E，CAN 总线 21 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 xor22：样本 63 条，阈值 71%，超时 454 ms，校验 0x0CEB，CAN 总线 153 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 xor22：样本 84 条，阈值 76%，超时 63 ms，校验 0x0E57，ADC 总线 219 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 xor22：样本 34 条，阈值 65%，超时 315 ms，校验 0x0D6E，CAN 总线 21 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 xor22：样本 63 条，阈值 71%，超时 454 ms，校验 0x0CEB，CAN 总线 153 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 xor22：样本 84 条，阈值 76%，超时 63 ms，校验 0x0E57，ADC 总线 219 MHz，主题 Claude Code 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（yxwnjv）
 
-验收 lepo12：校验 0x385D、总线 CAN、电压 2.1 V、步长 38 B、重试 5 轮、时钟 226 MHz。 记录 lepo12：总线 GPIO、电压 3.4 V、步长 21 B、时钟 14 MHz、超时 207 ms。 配置 lepo12：时钟 215 MHz、总线 PWM、阈值 81 %、温度 68 °C。 对照 lepo12：总线 CAN，功率 407 mW，电压 2.4 V，接口 ADC，样本 23 组，超时 408 ms。 提醒 lepo12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Claude Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 lepo12：记录 D04-deepen-001 的主题为「Claude Code 的非交互批量、权限回退与审计核验」，命令 claude --version 的退出码与原始输出需一并归档。
+验收 lepo12：校验 0x385D、总线 CAN、电压 2.1 V、步长 38 B、重试 5 轮、时钟 226 MHz。记录 lepo12：总线 GPIO、电压 3.4 V、步长 21 B、时钟 14 MHz、超时 207 ms。配置 lepo12：时钟 215 MHz、总线 PWM、阈值 81 %、温度 68 °C。对照 lepo12：总线 CAN，功率 407 mW，电压 2.4 V，接口 ADC，样本 23 组，超时 408 ms。提醒 lepo12：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Claude Code 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 lepo12：记录 D04-deepen-001 的主题为「Claude Code 的非交互批量、权限回退与审计核验」，命令 claude --version 的退出码与原始输出需一并归档。
 
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Claude Code 官方文档：[https://docs.anthropic.com/en/docs/claude-code/overview](https://docs.anthropic.com/en/docs/claude-code/overview)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Ollama：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-025-ollama.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenAI Codex CLI 的非交互批量、权限回退与审计核验](./r06-deepen-002-codex.md)

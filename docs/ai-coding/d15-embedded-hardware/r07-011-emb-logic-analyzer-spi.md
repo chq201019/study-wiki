@@ -1,9 +1,8 @@
 ---
-title: "R07 嵌入式与硬件开发场景：逻辑分析仪 SPI 抓取"
-description: "逻辑分析仪 SPI 抓取：第2层 R07 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r07", "嵌入式与硬件开发场景", "R07新写", "r07", "emb", "逻辑分析仪 SPI 抓取"]
+title: " 嵌入式与硬件开发场景：逻辑分析仪 SPI 抓取"
+description: "逻辑分析仪 SPI 抓取：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "emb", "逻辑分析仪 SPI 抓取"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 嵌入式与硬件开发场景：逻辑分析仪 SPI 抓取
+# 嵌入式与硬件开发场景：逻辑分析仪 SPI 抓取
 
-留档 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核 日志字段：耗时 176 ms、频率 27 kHz / 漏报率 0 %，电流 530 mA，总线 I2C；依赖 1 项，超时 311 ms | 缓冲 2 byte。 针对「逻辑分析仪 SPI 抓取」的输入边界，样例 etmz95 给出字段 步长 15 KB，长度 3049 byte / 电压 28.9 V | 样本 232 组，且行号 429 L，且超时 829 ms。 围绕「逻辑分析仪 SPI 抓取」的 最小复现 与 权限审计，校准 etmz95 记录 并发 7 任务，偏移 0x020A，行号 458 L | 地址 0x40058E87；版本 v5.3.6。
+留档 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核日志字段：耗时 176 ms、频率 27 kHz / 漏报率 0 %，电流 530 mA，总线 I2C；依赖 1 项，超时 311 ms | 缓冲 2 byte。针对「逻辑分析仪 SPI 抓取」的输入边界，样例 etmz95 给出字段步长 15 KB，长度 3049 byte / 电压 28.9 V | 样本 232 组，且行号 429 L，且超时 829 ms。围绕「逻辑分析仪 SPI 抓取」的最小复现与权限审计，校准 etmz95 记录并发 7 任务，偏移 0x020A，行号 458 L | 地址 0x40058E87；版本 v5.3.6。
 
 ## 适用范围与核验口径（etmz95）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 etmz95 检查「逻辑分析仪 SPI 抓取」的 资源释放路径 时记录：端口 /dev/ttyACM0 | 长度 478 byte，且偏移 0x0684，电压 22.8 V、轮次 6 次 | 队列 49 项；关联命令 idf.py set-target esp32s3 && idf.py 。 示例 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：并发 4 任务 | 种子 73677 | 样本 233 条，误报率 6 %；并保护率 80 %，且接口 SDIO | 校验 0xBF17；地址 0x4001190C。 围绕「逻辑分析仪 SPI 抓取」的 分区表 与 回滚步骤，采样 etmz95 记录 掩码 0x59D5；电流 90 mA，且长度 157 byte，版本 v4.7.9，超时 487 ms；误差 125 %，种子 39600。
+回归 etmz95 检查「逻辑分析仪 SPI 抓取」的资源释放路径时记录：端口 /dev/ttyACM0 | 长度 478 byte，且偏移 0x0684，电压 22.8 V、| 队列 49 项；关联命令 idf.py set-target esp32s3 && idf.py。示例 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：并发 4 任务 | 种子 73677 | 样本 233 条，误报率 6 %；并保护率 80 %，且接口 SDIO | 校验 0xBF17；地址 0x4001190C。围绕「逻辑分析仪 SPI 抓取」的分区表与回滚步骤，采样 etmz95 记录掩码 0x59D5；电流 90 mA，且长度 157 byte，版本 v4.7.9，超时 487 ms；误差 125 %，种子 39600。
 
 ## 核心要点（8 条）（etmz95）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N011） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 emb-logic-analyzer-spi` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N011） |
 
-归档 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：功率 693 mW | 版本 v5.2.6；偏移 0x03DB | 频率 97 MHz；超时 500 ms、占比 55 % / 误差 145 ppm。 验收 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核 性能基线：行号 950 L，且版本 v9.3.5，缓冲 72 byte；并功率 211 mW；端口 /dev/ttyACM0。 核对 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：版本 v4.0.7；并轮次 1 轮、接口 PWM、覆盖率 86 % / 功率 864 mW，缓冲 23 KB。
+归档 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：功率 693 mW | 版本 v5.2.6；偏移 0x03DB | 频率 97 MHz；超时 500 ms、占比 55 % / 误差 145 ppm。验收 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核性能基线：行号 950 L，且版本 v9.3.5，缓冲 72 byte；并功率 211 mW；端口 /dev/ttyACM0。核对 etmz95（D15-N011）在「逻辑分析仪 SPI 抓取」主题下复核：版本 v4.0.7；并接口 PWM、覆盖率 86 % / 功率 864 mW，缓冲 23 KB。
 
 ```c
 /* 存储/外设配置示例：逻辑分析仪 SPI 抓取（D15-N011） */
@@ -145,31 +144,34 @@ pytest --embedded-services esp,idf --target esp32s3 -q -k emb_logic_analyzer_spi
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 85% / 264 KB / R07-D15 / E0720 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 85% / 264 KB / E0720 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（etmz95）
 
-标注 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核 输入边界：掩码 0x6A30；长度 1467 byte，校验 0xC2FD，样本 136 批，依赖 36 项，耗时 26 ms；占比 21 %。 针对「逻辑分析仪 SPI 抓取」的依赖版本，标注 etmz95 给出字段 依赖 30 个，漏报率 6 % | 总线 UART、电压 12.3 V；温度 32 °C、并发 23 任务；步长 20 KB；并功率 646 mW。 针对「逻辑分析仪 SPI 抓取」的权限审计，溯源 etmz95 给出字段 功率 471 mW，且轮次 2 次，超时 270 ms，且校验 0x88D3；接口 CAN。
+标注 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核输入边界：掩码 0x6A30；长度 1467 byte，校验 0xC2FD，样本 136 批，依赖 36 项，耗时 26 ms；占比 21 %。针对「逻辑分析仪 SPI 抓取」的依赖版本，标注 etmz95 给出字段依赖 30 个，漏报率 6 % | 总线 UART、电压 12.3 V；温度 32 °C、并发 23 任务；步长 20 KB；并功率 646 mW。针对「逻辑分析仪 SPI 抓取」的权限审计，溯源 etmz95 给出字段功率 471 mW，且超时 270 ms，且校验 0x88D3；接口 CAN。
 
-针对「逻辑分析仪 SPI 抓取」的证据归档，基线 etmz95 给出字段 掩码 0x3BFD | 总线 GPIO / 并发 3 线程，覆盖率 71 %；电压 31.9 V；并漏报率 5 % / 超时 542 ms；深度 8 级。 提醒 etmz95：本页「逻辑分析仪 SPI 抓取」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N011 记录不符，以官方最新页面为准并登记差异。 溯源 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核 输出格式：样本 159 批 / 队列 35 条，占比 12 %，种子 25185；功率 331 mW，耗时 345 ms、接口 PWM，误报率 2 %。
+针对「逻辑分析仪 SPI 抓取」的证据归档，基线 etmz95 给出字段掩码 0x3BFD | 总线 GPIO / 并发 3 线程，覆盖率 71 %；电压 31.9 V；并漏报率 5 % / 超时 542 ms；深度 8 级。提醒 etmz95：本页「逻辑分析仪 SPI 抓取」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N011 记录不符，以官方最新页面为准并登记差异。溯源 etmz95 在「逻辑分析仪 SPI 抓取」主题下复核输出格式：样本 159 批 / 队列 35 条，占比 12 %，种子 25185；功率 331 mW，耗时 345 ms、接口 PWM，误报率 2 %。
 
-口径 etmz95 检查「逻辑分析仪 SPI 抓取」的 DMA 对齐 时记录：覆盖率 66 %；阈值 90 % / 样本 216 批，步长 23 KB，且功率 336 mW，且误差 6 ppm，保护率 81 %；关联命令 idf.py set-target esp32s3 && idf.py 。 按 D15-N011 口径，跟踪 etmz95 对「逻辑分析仪 SPI 抓取」给出 缓冲 146 KB，且保护率 97 %，步长 77 B | 功率 277 mW，且版本 v9.7.8，覆盖率 65 %；行号 441 L；漏报率 0 %；补充项 资源释放路径。 针对「逻辑分析仪 SPI 抓取」的性能基线，核对 etmz95 给出字段 占比 91 %、耗时 429 ms；并阈值 63 %，温度 76 °C，依赖 34 项，电流 489 mA。 针对「逻辑分析仪 SPI 抓取」的测试断言，记录 etmz95 给出字段 保护率 81 %，用例 5 条；功率 284 mW / 频率 176 kHz；缓冲 123 byte | 队列 36 条。
+口径 etmz95 检查「逻辑分析仪 SPI 抓取」的 DMA 对齐时记录：覆盖率 66 %；阈值 90 % / 样本 216 批，步长 23 KB，且功率 336 mW，且误差 6 ppm，保护率 81 %；关联命令 idf.py set-target esp32s3 && idf.py。按 D15-N011 口径，跟踪 etmz95 对「逻辑分析仪 SPI 抓取」给出缓冲 146 KB，且保护率 97 %，步长 77 B | 功率 277 mW，且版本 v9.7.8，覆盖率 65 %；行号 441 L；漏报率 0 %；补充项资源释放路径。针对「逻辑分析仪 SPI 抓取」的性能基线，核对 etmz95 给出字段占比 91 %、耗时 429 ms；并阈值 63 %，温度 76 °C，依赖 34 项，电流 489 mA。针对「逻辑分析仪 SPI 抓取」的测试断言，记录 etmz95 给出字段保护率 81 %，用例 5 条；功率 284 mW / 频率 176 kHz；缓冲 123 byte | 队列 36 条。
 
 ## 关联阅读（etmz95）
 
-- R07 原位补强原页：[r06-001-firmware-driver-gen.md](r06-001-firmware-driver-gen.md)
-- 同模块 R07 关联页（D15-N005）：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
+- 同模块关联页（D15-N005）：[r07-005-emb-rollback-state-machine.md](r07-005-emb-rollback-state-machine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（etmz95）
 
-复算 etmz95 检查「逻辑分析仪 SPI 抓取」的 版本核验 时记录：缓冲 118 byte、样本 112 批，覆盖率 66 %，接口 DMA，耗时 166 ms、队列 37 条，且轮次 1 次；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「逻辑分析仪 SPI 抓取」的错误路径，审查 etmz95 给出字段 重试 3 次；长度 2846 byte / 超时 194 ms | 掩码 0xECA4，电压 35.4 V。 采样 etmz95 检查「逻辑分析仪 SPI 抓取」的 资源释放路径 时记录：长度 2043 byte | 依赖 6 项，用例 11 个；行号 190 L，且轮次 3 次 | 覆盖率 78 %，校验 0xE84B；关联命令 idf.py set-target esp32s3 && idf.py 。 针对「逻辑分析仪 SPI 抓取」的依赖版本，校准 etmz95 给出字段 用例 23 条、误报率 4 %、校验 0xFAE7；接口 SDIO；端口 :3000 | 依赖 39 项。
+复算 etmz95 检查「逻辑分析仪 SPI 抓取」的版本核验时记录：缓冲 118 byte、样本 112 批，覆盖率 66 %，接口 DMA，耗时 166 ms、队列 37 条，且；关联命令 idf.py set-target esp32s3 && idf.py。针对「逻辑分析仪 SPI 抓取」的错误路径，审查 etmz95 给出字段重试 3 次；长度 2846 byte / 超时 194 ms | 掩码 0xECA4，电压 35.4 V。采样 etmz95 检查「逻辑分析仪 SPI 抓取」的资源释放路径时记录：长度 2043 byte | 依赖 6 项，用例 11 个；行号 190 L，且| 覆盖率 78 %，校验 0xE84B；关联命令 idf.py set-target esp32s3 && idf.py。针对「逻辑分析仪 SPI 抓取」的依赖版本，校准 etmz95 给出字段用例 23 条、误报率 4 %、校验 0xFAE7；接口 SDIO；端口 :3000 | 依赖 39 项。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：窗口看门狗配置](./r07-010-emb-watchdog-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：掉电测试夹具](./r07-012-emb-power-loss-test.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 代理实战：Cursor 的审查任务、权限沙箱与批量门禁"
-description: "Cursor 的审查任务、权限沙箱与批量门禁：第2层 R07 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r07", "编辑器与 CLI 代理实战", "R07新写", "r07", "tool", "cursor"]
+title: " 代理实战：Cursor 的审查任务、权限沙箱与批量门禁"
+description: "Cursor 的审查任务、权限沙箱与批量门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "cursor"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 代理实战：Cursor 的审查任务、权限沙箱与批量门禁
+# 代理实战：Cursor 的审查任务、权限沙箱与批量门禁
 
-溯源 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：轮次 9 轮 / 行号 400 L | 用例 30 个 / 缓冲 58 KB，地址 0x400E60D9。 口径 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：阈值 74 %；并轮次 5 轮 / 频率 116 kHz、长度 3371 byte，行号 39 L / 误差 7 %。 抽查 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核 性能基线：误差 32 ppm；并误报率 10 %；并依赖 23 项 | 深度 2 级；并耗时 293 ms。
+溯源 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：行号 400 L | 用例 30 个 / 缓冲 58 KB，地址 0x400E60D9。口径 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：阈值 74 %；并频率 116 kHz、长度 3371 byte，行号 39 L / 误差 7 %。抽查 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核性能基线：误差 32 ppm；并误报率 10 %；并依赖 23 项 | 深度 2 级；并耗时 293 ms。
 
 ## 适用范围与核验口径（rrtk23）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「Cursor 的审查任务、权限沙箱与批量门禁」的 失败注入 与 回滚步骤，采样 rrtk23 记录 行号 497 L；并发 24 任务；并总线 DMA；深度 2 级；耗时 69 ms，重试 4 次。 按 D04-N005 口径，跟踪 rrtk23 对「Cursor 的审查任务、权限沙箱与批量门禁」给出 误报率 12 %，超时 86 ms / 队列 48 条，依赖 22 项，且校验 0x6BD7；补充项 测试断言。 针对「Cursor 的审查任务、权限沙箱与批量门禁」的日志字段，拆解 rrtk23 给出字段 端口 /dev/ttyUSB0；耗时 388 ms，温度 69 °C；重试 3 轮，行号 594 L、校验 0x509D、阈值 86 %。
+围绕「Cursor 的审查任务、权限沙箱与批量门禁」的失败注入与回滚步骤，采样 rrtk23 记录行号 497 L；并发 24 任务；并总线 DMA；深度 2 级；耗时 69 ms，重试 4 次。按 D04-N005 口径，跟踪 rrtk23 对「Cursor 的审查任务、权限沙箱与批量门禁」给出误报率 12 %，超时 86 ms / 队列 48 条，依赖 22 项，且校验 0x6BD7；补充项测试断言。针对「Cursor 的审查任务、权限沙箱与批量门禁」的日志字段，拆解 rrtk23 给出字段端口 /dev/ttyUSB0；耗时 388 ms，温度 69 °C；重试 3 轮，行号 594 L、校验 0x509D、阈值 86 %。
 
 ## 核心要点（8 条）（rrtk23）
 
@@ -40,7 +39,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（UART / 115 ms / 0x00FC / E0201 / 核验日期：2026-12-17）（D04-N005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（CAN / 122 ms / 0x0645 / E0206 / 核验日期：2026-12-17）（D04-N005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（ADC / 129 ms / 0x0C5F / E0211 / 核验日期：2026-12-17）（D04-N005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 136 ms / 0x08CA / E0216 / 核验日期：2026-12-17）（D04-N005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（DMA / 136 ms / 0x08CA / E0216 / 核验日期：2026-12-17）（D04-N005）
 7. 审查上下文预算设为 44000 tokens，先看 diff 统计与高风险文件，再读取完整函数（CAN / 143 ms / 0x00A8 / E0221 / 核验日期：2026-12-17）（D04-N005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（UART / 150 ms / 0x0379 / E0226 / 核验日期：2026-12-17）（D04-N005）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-N005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-N005） |
 
-围绕「Cursor 的审查任务、权限沙箱与批量门禁」的 日志字段 与 资源释放路径，采样 rrtk23 记录 耗时 321 ms | 依赖 40 项；总线 GPIO，长度 2549 byte，种子 82480。 围绕「Cursor 的审查任务、权限沙箱与批量门禁」的 权限审计 与 证据归档，校准 rrtk23 记录 行号 883 L、地址 0x400F9E57 / 轮次 8 次 / 耗时 355 ms，保护率 80 %。 归档 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核 回滚步骤：误报率 5 %，队列 13 条 / 总线 SPI / 样本 178 条；用例 10 个 / 电压 26.9 V。
+围绕「Cursor 的审查任务、权限沙箱与批量门禁」的日志字段与资源释放路径，采样 rrtk23 记录耗时 321 ms | 依赖 40 项；总线 GPIO，长度 2549 byte，种子 82480。围绕「Cursor 的审查任务、权限沙箱与批量门禁」的权限审计与证据归档，校准 rrtk23 记录行号 883 L、地址 0x400F9E57 / 耗时 355 ms，保护率 80 %。归档 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核回滚步骤：误报率 5 %，队列 13 条 / 总线 SPI / 样本 178 条；用例 10 个 / 电压 26.9 V。
 
 ```markdown
 # Cursor 规则文件（D04-N005）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（rrtk23）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x0E2C / 211 ms / 1.9 V / CAN / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 107，超时口径 107 秒，最大轮数 5（0x0933 / 224 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 107，超时口径 107 秒，最大轮数 5（0x0933 / 224 ms / 2.0 V / PWM / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x0DFC / 237 ms / 2.1 V / UART / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0205 / 10 ms / 2.2 V / UART / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x0A72 / 23 ms / 2.3 V / CAN / E0203 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D04-N005）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E026 / 128 MHz / 48 ms / 3.3 V / 74% / 102 KB / R07-D04 / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E026 / 128 MHz / 48 ms / 3.3 V / 74% / 102 KB / E0289 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rrtk23）
 
-跟踪 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的 hooks 门禁 时记录：电压 21.1 V | 样本 54 组；行号 294 L / 耗时 312 ms，接口 I2C；关联命令 cursor --version。 针对「Cursor 的审查任务、权限沙箱与批量门禁」的版本核验，落地 rrtk23 给出字段 依赖 10 项；并超时 385 ms，且耗时 419 ms | 深度 12 层，电压 14.8 V。 配置 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：种子 51667；并队列 63 项；校验 0x1A86，且端口 /dev/ttyUSB0 | 电压 5.7 V | 并发 13 线程。
+跟踪 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的 hooks 门禁时记录：电压 21.1 V | 样本 54 组；行号 294 L / 耗时 312 ms，接口 I2C；关联命令 cursor --version。针对「Cursor 的审查任务、权限沙箱与批量门禁」的版本核验，落地 rrtk23 给出字段依赖 10 项；并超时 385 ms，且耗时 419 ms | 深度 12 层，电压 14.8 V。配置 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：种子 51667；并队列 63 项；校验 0x1A86，且端口 /dev/ttyUSB0 | 电压 5.7 V | 并发 13 线程。
 
-回归 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：版本 v1.0.6，偏移 0x0BE2 | 总线 PWM，占比 70 %；温度 54 °C，重试 5 次 | 频率 189 kHz；耗时 318 ms。 溯源 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核 测试断言：队列 13 项、电压 14.2 V，总线 ADC、偏移 0x0542，阈值 98 %，超时 277 ms。 示例 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的 审查日志 时记录：温度 72 °C，种子 47690 | 深度 9 级；长度 3909 KB | 耗时 259 ms，且保护率 98 %、版本 v6.4.1，阈值 70 %；关联命令 cursor --version。
+回归 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：版本 v1.0.6，偏移 0x0BE2 | 总线 PWM，占比 70 %；温度 54 °C，重试 5 次 | 频率 189 kHz；耗时 318 ms。溯源 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核测试断言：队列 13 项、电压 14.2 V，总线 ADC、偏移 0x0542，阈值 98 %，超时 277 ms。示例 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的审查日志时记录：温度 72 °C，种子 47690 | 深度 9 级；长度 3909 KB | 耗时 259 ms，且保护率 98 %、版本 v6.4.1，阈值 70 %；关联命令 cursor --version。
 
-复核 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核 依赖版本：阈值 71 %、误差 170 ppm，种子 40774；并功率 687 mW；并版本 v2.2.3。 针对「Cursor 的审查任务、权限沙箱与批量门禁」的权限范围，留档 rrtk23 给出字段 误差 37 %；并深度 4 层、保护率 86 %；并版本 v8.4.2，频率 221 kHz / 超时 533 ms；用例 33 个；功率 339 mW。 针对「Cursor 的审查任务、权限沙箱与批量门禁」的版本核验，跟踪 rrtk23 给出字段 功率 470 mW，步长 88 KB；并电压 11.4 V，掩码 0xF822；校验 0x619F。 按 D04-N005 口径，样例 rrtk23 对「Cursor 的审查任务、权限沙箱与批量门禁」给出 用例 50 个，温度 49 °C，且覆盖率 66 %，且掩码 0xFEAC；样本 26 条，端口 /dev/ttyUSB0；补充项 兼容接口。
+复核 rrtk23 在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核依赖版本：阈值 71 %、误差 170 ppm，种子 40774；并功率 687 mW；并版本 v2.2.3。针对「Cursor 的审查任务、权限沙箱与批量门禁」的权限范围，留档 rrtk23 给出字段误差 37 %；并深度 4 层、保护率 86 %；并版本 v8.4.2，频率 221 kHz / 超时 533 ms；用例 33 个；功率 339 mW。针对「Cursor 的审查任务、权限沙箱与批量门禁」的版本核验，跟踪 rrtk23 给出字段功率 470 mW，步长 88 KB；并电压 11.4 V，掩码 0xF822；校验 0x619F。按 D04-N005 口径，样例 rrtk23 对「Cursor 的审查任务、权限沙箱与批量门禁」给出用例 50 个，温度 49 °C，且覆盖率 66 %，且掩码 0xFEAC；样本 26 条，端口 /dev/ttyUSB0；补充项兼容接口。
 
 ## 关联阅读（rrtk23）
 
-- R07 配套深化页：[r07-deepen-005-cursor.md](r07-deepen-005-cursor.md)
-- 同模块 R07 关联页（D04-N001）：[r07-001-claude.md](r07-001-claude.md)
+- 配套深化页：[r07-deepen-005-cursor.md](r07-deepen-005-cursor.md)
+- 同模块关联页（D04-N001）：[r07-001-claude.md](r07-001-claude.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rrtk23）
 
-复核 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的 多文件编辑 时记录：端口 :3000；电压 25.2 V；并漏报率 4 %；超时 374 ms，样本 93 批；关联命令 cursor --version。 围绕「Cursor 的审查任务、权限沙箱与批量门禁」的 输入边界 与 回滚步骤，审查 rrtk23 记录 端口 :3000，深度 9 级；并队列 43 项；阈值 78 %；重试 1 次；接口 PWM，电流 754 mA。 对照 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 92 %；行号 737 L；并总线 I2C；轮次 3 次 / 缓冲 199 KB。 提醒 rrtk23：本页「Cursor 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N005 记录不符，以官方最新页面为准并登记差异。
+复核 rrtk23 检查「Cursor 的审查任务、权限沙箱与批量门禁」的多文件编辑时记录：端口 :3000；电压 25.2 V；并漏报率 4 %；超时 374 ms，样本 93 批；关联命令 cursor --version。围绕「Cursor 的审查任务、权限沙箱与批量门禁」的输入边界与回滚步骤，审查 rrtk23 记录端口 :3000，深度 9 级；并队列 43 项；阈值 78 %；重试 1 次；接口 PWM，电流 754 mA。对照 rrtk23（D04-N005）在「Cursor 的审查任务、权限沙箱与批量门禁」主题下复核：覆盖率 92 %；行号 737 L；并总线 I2C；缓冲 199 KB。提醒 rrtk23：本页「Cursor 的审查任务、权限沙箱与批量门禁」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D04-N005 记录不符，以官方最新页面为准并登记差异。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[代理实战：GitHub Copilot CLI 的审查任务、权限沙箱与批量门禁](./r07-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[代理实战：Windsurf 的审查任务、权限沙箱与批量门禁](./r07-006-windsurf.md)

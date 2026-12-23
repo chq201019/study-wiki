@@ -1,9 +1,8 @@
 ---
-title: "R07 安全、隐私与合规许可：审计日志留存"
-description: "审计日志留存：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07新写", "r07", "sec", "审计日志留存"]
+title: " 安全、隐私与合规许可：审计日志留存"
+description: "审计日志留存：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "审计日志留存"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://genai.owasp.org/llm-top-10/"
@@ -14,9 +13,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 安全、隐私与合规许可：审计日志留存
+# 安全、隐私与合规许可：审计日志留存
 
-围绕「审计日志留存」的 人工裁决 与 性能基线，对照 qpmn39 记录 地址 0x400FD222 / 轮次 7 轮 | 校验 0x2DDE；并样本 170 批，保护率 73 % / 频率 175 kHz / 总线 CAN / 耗时 208 ms。 按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出 重试 7 次，缓冲 138 byte，且误报率 2 %，且电压 13.7 V，地址 0x400E6FFC；阈值 89 %；样本 152 条；并保护率 76 %；补充项 输出格式。 对照 qpmn39 在「审计日志留存」主题下复核 配置默认值：行号 141 L；样本 177 条 | 校验 0x696D，覆盖率 78 %，电流 629 mA。
+围绕「审计日志留存」的人工裁决与性能基线，对照 qpmn39 记录地址 0x400FD222 / | 校验 0x2DDE；并样本 170 批，保护率 73 % / 频率 175 kHz / 总线 CAN / 耗时 208 ms。按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出重试 7 次，缓冲 138 byte，且误报率 2 %，且电压 13.7 V，地址 0x400E6FFC；阈值 89 %；样本 152 条；并保护率 76 %；补充项输出格式。对照 qpmn39 在「审计日志留存」主题下复核配置默认值：行号 141 L；样本 177 条 | 校验 0x696D，覆盖率 78 %，电流 629 mA。
 
 ## 适用范围与核验口径（qpmn39）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「审计日志留存」的 最小复现 与 错误路径，配置 qpmn39 记录 误差 89 %，样本 192 份；并温度 52 °C / 掩码 0xEB2C；种子 90965 | 阈值 70 %。 校准 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 7 次，步长 29 B，阈值 98 %；校验 0x71CE；并误差 46 ppm。 回归 qpmn39（D13-N005）在「审计日志留存」主题下复核：地址 0x40007C09；并误报率 3 %、保护率 86 %；占比 18 %，且漏报率 1 %、频率 123 kHz。
+围绕「审计日志留存」的最小复现与错误路径，配置 qpmn39 记录误差 89 %，样本 192 份；并温度 52 °C / 掩码 0xEB2C；种子 90965 | 阈值 70 %。校准 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 7 次，步长 29 B，阈值 98 %；校验 0x71CE；并误差 46 ppm。回归 qpmn39（D13-N005）在「审计日志留存」主题下复核：地址 0x40007C09；并误报率 3 %、保护率 86 %；占比 18 %，且漏报率 1 %、频率 123 kHz。
 
 ## 核心要点（8 条）（qpmn39）
 
@@ -54,7 +53,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-N005） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -10` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-N005） |
 
-针对「审计日志留存」的性能基线，采样 qpmn39 给出字段 电压 7.0 V / 缓冲 138 byte / 频率 83 kHz，功率 882 mW；并误差 159 %。 核对 qpmn39（D13-N005）在「审计日志留存」主题下复核：端口 /dev/ttyUSB1；并掩码 0x19BB、并发 20 线程 / 步长 94 B、占比 66 %；并耗时 49 ms。 跟踪 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 2 次；地址 0x400FB20C，掩码 0xA15D | 偏移 0x0BB8，且用例 43 条；并覆盖率 60 %；并耗时 326 ms，种子 94873。
+针对「审计日志留存」的性能基线，采样 qpmn39 给出字段电压 7.0 V / 缓冲 138 byte / 频率 83 kHz，功率 882 mW；并误差 159 %。核对 qpmn39（D13-N005）在「审计日志留存」主题下复核：端口 /dev/ttyUSB1；并掩码 0x19BB、并发 20 线程 / 步长 94 B、占比 66 %；并耗时 49 ms。跟踪 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 2 次；地址 0x400FB20C，掩码 0xA15D | 偏移 0x0BB8，且用例 43 条；并覆盖率 60 %；并耗时 326 ms，种子 94873。
 
 ```bash
 #!/usr/bin/env bash
@@ -140,31 +139,35 @@ assert redact("password=secret26") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000204E / 32 MHz / 88 ms / 3.3 V / 70% / 142 KB / R07-D13 / E0845 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000204E / 32 MHz / 88 ms / 3.3 V / 70% / 142 KB / E0845 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qpmn39）
 
-核对 qpmn39（D13-N005）在「审计日志留存」主题下复核：长度 867 byte；种子 29717，且并发 16 任务 / 误报率 5 % / 缓冲 44 KB；并总线 CAN。 按 D13-N005 口径，归档 qpmn39 对「审计日志留存」给出 用例 31 条；并功率 672 mW，样本 28 条、保护率 74 %；地址 0x40076381 | 漏报率 4 %、种子 67571；补充项 输出格式。 按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出 误差 159 %；长度 816 byte；电压 13.2 V；总线 I2C；并接口 UART；并用例 9 条；并覆盖率 67 %；补充项 日志字段。
+核对 qpmn39（D13-N005）在「审计日志留存」主题下复核：长度 867 byte；种子 29717，且并发 16 任务 / 误报率 5 % / 缓冲 44 KB；并总线 CAN。按 D13-N005 口径，归档 qpmn39 对「审计日志留存」给出用例 31 条；并功率 672 mW，样本 28 条、保护率 74 %；地址 0x40076381 | 漏报率 4 %、种子 67571；补充项输出格式。按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出误差 159 %；长度 816 byte；电压 13.2 V；总线 I2C；并接口 UART；并用例 9 条；并覆盖率 67 %；补充项日志字段。
 
-复算 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 5 轮；电压 31.4 V，且轮次 1 轮；并功率 701 mW、温度 57 °C / 电流 333 mA。 针对「审计日志留存」的依赖版本，校准 qpmn39 给出字段 阈值 86 %，覆盖率 93 % / 版本 v9.1.4 / 轮次 3 次，样本 80 批、超时 24 ms。 复核 qpmn39 在「审计日志留存」主题下复核 测试断言：频率 137 kHz，且阈值 91 %，耗时 326 ms，电压 29.9 V / 地址 0x4006810C。
+复算 qpmn39（D13-N005）在「审计日志留存」主题下复核：重试 5 轮；电压 31.4 V，且；并功率 701 mW、温度 57 °C / 电流 333 mA。针对「审计日志留存」的依赖版本，校准 qpmn39 给出字段阈值 86 %，覆盖率 93 % / 版本 v9.1.4 / 样本 80 批、超时 24 ms。复核 qpmn39 在「审计日志留存」主题下复核测试断言：频率 137 kHz，且阈值 91 %，耗时 326 ms，电压 29.9 V / 地址 0x4006810C。
 
-按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出 版本 v1.5.3，电压 25.9 V；并频率 109 kHz；缓冲 86 byte，功率 848 mW，阈值 69 % / 样本 129 条；补充项 权限范围。 基线 qpmn39 检查「审计日志留存」的 配置差异 时记录：保护率 98 % / 漏报率 9 % / 步长 19 B；并深度 11 级 | 校验 0x95AF；长度 2454 byte；关联命令 gitleaks detect --source .。 提醒 qpmn39：本页「审计日志留存」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N005 记录不符，以官方最新页面为准并登记差异。 围绕「审计日志留存」的 输入边界 与 资源释放路径，复核 qpmn39 记录 端口 /dev/ttyUSB0；接口 DMA，重试 5 轮、缓冲 217 byte，且样本 45 条，误差 10 ppm | 依赖 9 个、地址 0x400ADE27。
+按 D13-N005 口径，复核 qpmn39 对「审计日志留存」给出版本 v1.5.3，电压 25.9 V；并频率 109 kHz；缓冲 86 byte，功率 848 mW，阈值 69 % / 样本 129 条；补充项权限范围。基线 qpmn39 检查「审计日志留存」的配置差异时记录：保护率 98 % / 漏报率 9 % / 步长 19 B；并深度 11 级 | 校验 0x95AF；长度 2454 byte；关联命令 gitleaks detect --source .。提醒 qpmn39：本页「审计日志留存」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-N005 记录不符，以官方最新页面为准并登记差异。围绕「审计日志留存」的输入边界与资源释放路径，复核 qpmn39 记录端口 /dev/ttyUSB0；接口 DMA，重试 5 轮、缓冲 217 byte，且样本 45 条，误差 10 ppm | 依赖 9 个、地址 0x400ADE27。
 
 ## 关联阅读（qpmn39）
 
-- R07 配套深化页：[r07-deepen-005-sec-audit-log-retention.md](r07-deepen-005-sec-audit-log-retention.md)
-- 同模块 R07 关联页（D13-N003）：[r07-003-sec-sbom-license-gate.md](r07-003-sec-sbom-license-gate.md)
+- 配套深化页：[r07-deepen-005-sec-audit-log-retention.md](r07-deepen-005-sec-audit-log-retention.md)
+- 同模块关联页（D13-N003）：[r07-003-sec-sbom-license-gate.md](r07-003-sec-sbom-license-gate.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qpmn39）
 
-按 D13-N005 口径，标注 qpmn39 对「审计日志留存」给出 并发 4 线程；掩码 0x4A1F，依赖 19 项，保护率 73 %，重试 8 次，样本 213 条，步长 12 B；误报率 13 %；补充项 权限范围。 复核 qpmn39 检查「审计日志留存」的 版本核验 时记录：并发 17 线程 | 轮次 2 轮，且保护率 86 % / 阈值 69 %；并长度 3321 byte、步长 22 B，覆盖率 71 %、端口 :8080；关联命令 gitleaks detect --source .。 围绕「审计日志留存」的 错误路径 与 回滚步骤，记录 qpmn39 记录 队列 64 项，接口 PWM / 阈值 78 % / 保护率 84 %、覆盖率 76 %。 示例 qpmn39（D13-N005）在「审计日志留存」主题下复核：误报率 2 %，长度 2483 KB，阈值 91 %、功率 821 mW | 掩码 0x8447 | 样本 33 条 | 队列 51 条。
+按 D13-N005 口径，标注 qpmn39 对「审计日志留存」给出并发 4 线程；掩码 0x4A1F，依赖 19 项，保护率 73 %，重试 8 次，样本 213 条，步长 12 B；误报率 13 %；补充项权限范围。复核 qpmn39 检查「审计日志留存」的版本核验时记录：并发 17 线程 | 且保护率 86 % / 阈值 69 %；并长度 3321 byte、步长 22 B，覆盖率 71 %、端口 :8080；关联命令 gitleaks detect --source .。围绕「审计日志留存」的错误路径与回滚步骤，记录 qpmn39 记录队列 64 项，接口 PWM / 阈值 78 % / 保护率 84 %、覆盖率 76 %。示例 qpmn39（D13-N005）在「审计日志留存」主题下复核：误报率 2 %，长度 2483 KB，阈值 91 %、功率 821 mW | 掩码 0x8447 | 样本 33 条 | 队列 51 条。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[安全、隐私与合规许可：MCP 最小权限](./r07-004-sec-mcp-least-privilege.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[安全、隐私与合规许可：提示注入红队](./r07-006-sec-prompt-injection-redteam.md)

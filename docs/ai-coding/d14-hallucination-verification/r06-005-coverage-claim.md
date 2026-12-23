@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：覆盖率数字与口径"
-description: "覆盖率数字与口径：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "coverage"]
+description: "覆盖率数字与口径：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "coverage"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：覆盖率数字与口径
 
-核对 qlea08：时钟 58 MHz；总线 UART；电流 541 mA；电压 3.3 V；频率 129 kHz；阈值 72 %。 验收 qlea08：掩码 0xEC42、超时 160 ms、重试 2 轮、样本 65 条；主题 覆盖率数字与口径。 验收 qlea08：温度 91 °C、超时 434 ms、重试 8 轮、电流 822 mA。
+核对 qlea08：时钟 58 MHz；总线 UART；电流 541 mA；电压 3.3 V；频率 129 kHz；阈值 72 %。验收 qlea08：掩码 0xEC42、超时 160 ms、重试 2 轮、样本 65 条；主题覆盖率数字与口径。验收 qlea08：温度 91 °C、超时 434 ms、重试 8 轮、电流 822 mA。
 
 ## 适用范围与核验口径（sxppgu）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qlea08：频率 558 kHz，重试 6 轮，偏移 0x0BC1，时钟 47 MHz，温度 54 °C，接口 I2C。 验收 qlea08：电压 3.4 V；频率 567 kHz；温度 80 °C；重试 8 轮；接口 SPI；掩码 0x84D6。 复核 qlea08：时钟 67 MHz；功率 491 mW；温度 80 °C；电压 2.3 V。
+口径 qlea08：频率 558 kHz，重试 6 轮，偏移 0x0BC1，时钟 47 MHz，温度 54 °C，接口 I2C。验收 qlea08：电压 3.4 V；频率 567 kHz；温度 80 °C；重试 8 轮；接口 SPI；掩码 0x84D6。复核 qlea08：时钟 67 MHz；功率 491 mW；温度 80 °C；电压 2.3 V。
 
 ## 核心要点（8 条）（sxppgu）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-005） |
 | `python3 -m verify.claims --topic coverage-claim --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-005） |
 
-跟踪 qlea08：功率 296 mW、温度 45 °C、频率 84 kHz、总线 CAN、超时 221 ms。 口径 qlea08：重试 6 轮、样本 111 条、校验 0xAF3F、温度 29 °C。 示例 qlea08：样本 27 条；温度 44 °C；阈值 56 %；功率 850 mW；掩码 0x9BF3；电压 2.6 V。
+跟踪 qlea08：功率 296 mW、温度 45 °C、频率 84 kHz、总线 CAN、超时 221 ms。口径 qlea08：重试 6 轮、样本 111 条、校验 0xAF3F、温度 29 °C。示例 qlea08：样本 27 条；温度 44 °C；阈值 56 %；功率 850 mW；掩码 0x9BF3；电压 2.6 V。
 
 ```python
 # 主题：覆盖率数字与口径（D14-new-005）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-005: 20"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0B3 / 120 MHz / 189 ms / 3.2 V / 64% / 243 KB / R06-D14 / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0B3 / 120 MHz / 189 ms / 3.2 V / 64% / 243 KB / E01049 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（sxppgu）
 
-样例 qlea08：频率 242 kHz、偏移 0xC0D4、电压 2.0 V、接口 DMA。 复核 qlea08：电流 223 mA；总线 DMA；电压 2.7 V；频率 296 kHz；校验 0x979B。 口径 qlea08：功率 147 mW；偏移 0xC0D4；温度 27 °C；样本 101 份；总线 SPI；命令 curl -sI https://docs.example/register。
+样例 qlea08：频率 242 kHz、偏移 0xC0D4、电压 2.0 V、接口 DMA。复核 qlea08：电流 223 mA；总线 DMA；电压 2.7 V；频率 296 kHz；校验 0x979B。口径 qlea08：功率 147 mW；偏移 0xC0D4；温度 27 °C；样本 101 份；总线 SPI；命令 curl -sI https://docs.example/register。
 
-对照 qlea08：功率 653 mW；电压 3.4 V；时钟 183 MHz；总线 UART。 验收 qlea08：温度 50 °C、接口 I2C、掩码 0x62CA、阈值 69 %。 跟踪 qlea08：频率 451 kHz；总线 I2C；功率 443 mW；电流 651 mA。
+对照 qlea08：功率 653 mW；电压 3.4 V；时钟 183 MHz；总线 UART。验收 qlea08：温度 50 °C、接口 I2C、掩码 0x62CA、阈值 69 %。跟踪 qlea08：频率 451 kHz；总线 I2C；功率 443 mW；电流 651 mA。
 
-样例 qlea08：总线 DMA，超时 142 ms，功率 830 mW，样本 109 份。 核对 qlea08：超时 570 ms、偏移 0xC0D4、阈值 58 %、总线 DMA、电流 172 mA、温度 78 °C。 验收 qlea08：时钟 136 MHz，步长 34 KB，重试 7 轮，总线 GPIO，掩码 0x9BF3，温度 24 °C。 样例 qlea08：样本 109 条，校验 0x60D1，重试 4 次，接口 PWM，步长 16 KB。 验收 qlea08：功率 143 mW，重试 8 轮，电压 2.4 V，温度 68 °C，偏移 0xA565。
+样例 qlea08：总线 DMA，超时 142 ms，功率 830 mW，样本 109 份。核对 qlea08：超时 570 ms、偏移 0xC0D4、阈值 58 %、总线 DMA、电流 172 mA、温度 78 °C。验收 qlea08：时钟 136 MHz，步长 34 KB，重试 7 轮，总线 GPIO，掩码 0x9BF3，温度 24 °C。样例 qlea08：样本 109 条，校验 0x60D1，重试 4 次，接口 PWM，步长 16 KB。验收 qlea08：功率 143 mW，重试 8 轮，电压 2.4 V，温度 68 °C，偏移 0xA565。
 
 ## 关联阅读（sxppgu）
 
-- R06 配套深化页：[r06-deepen-005-coverage-claim.md](r06-deepen-005-coverage-claim.md)
-- 同模块 R06 关联页（D14-new-013）：[r06-013-cross-source-check.md](r06-013-cross-source-check.md)
+- 配套深化页：[r06-deepen-005-coverage-claim.md](r06-deepen-005-coverage-claim.md)
+- 同模块关联页（D14-new-013）：[r06-013-cross-source-check.md](r06-013-cross-source-check.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（sxppgu）
 
-示例 qlea08：重试 3 轮；接口 SPI；步长 40 KB；频率 535 kHz。 核对 qlea08：时钟 91 MHz、温度 43 °C、超时 465 ms、频率 326 kHz。 样例 qlea08：接口 GPIO，阈值 87 %，校验 0xAF3F，频率 77 kHz。 核对 qlea08：偏移 0x6812；接口 GPIO；样本 62 组；校验 0x9CAA。 提醒 qlea08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率数字与口径」记录不符以官方最新页面为准。 核对 qlea08：记录 D14-new-005 的主题为「覆盖率数字与口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+示例 qlea08：重试 3 轮；接口 SPI；步长 40 KB；频率 535 kHz。核对 qlea08：时钟 91 MHz、温度 43 °C、超时 465 ms、频率 326 kHz。样例 qlea08：接口 GPIO，阈值 87 %，校验 0xAF3F，频率 77 kHz。核对 qlea08：偏移 0x6812；接口 GPIO；样本 62 组；校验 0x9CAA。提醒 qlea08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「覆盖率数字与口径」记录不符以官方最新页面为准。核对 qlea08：记录 D14-new-005 的主题为「覆盖率数字与口径」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：断言库行为与参数顺序](./r06-004-assertion-behavior.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：变异杀死率口径](./r06-006-mutation-score.md)

@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·上下文与提示工程：结构化输出与验收——指标对比与验收证据"
-description: "深化·指标对比：接口迁移任务书 · 结构化输出与验收：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08深化", "r08", "migration-task", "schema-output", "deepen"]
+title: "深化·上下文与提示工程：结构化输出与验收——指标对比与验收证据"
+description: "深化·指标对比：接口迁移任务书 · 结构化输出与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "migration-task", "schema-output"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d02-context-prompting/r08-009-migration-task-schema-output.md"
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·上下文与提示工程：结构化输出与验收——指标对比与验收证据
+# 深化·上下文与提示工程：结构化输出与验收——指标对比与验收证据
 
-回归 uswm44 把 证据路径 映射为 张量量化，并核对 误报率 16 %，电流 1260 mA，且电压 21.8 V / 耗时 311 ms；样本 830 条，误差 197 % / 依赖 19 个。 按 D02-D009 uswm44 口径，验收命令 给出 误报率 19 %；并版本 v8.6.9 / 频率分频 26 | 样本 553 组 | 误差 97 %，步长 2611 B。 盘点 uswm44 对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」做 日志字段 抽检：耗时 68 ms、功率 538 mW；样本 791 份；分辨率 x240；并行号 769 L；并电压 29.4 V、频率 150 kHz。
+回归 uswm44 把证据路径映射为张量量化，并核对误报率 16 %，电流 1260 mA，且电压 21.8 V / 耗时 311 ms；样本 830 条，误差 197 % / 依赖 19 个。按 D02-D009 uswm44 口径，验收命令给出误报率 19 %；并版本 v8.6.9 / 频率分频 26 | 样本 553 组 | 误差 97 %，步长 2611 B。盘点 uswm44 对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」做日志字段抽检：耗时 68 ms、功率 538 mW；样本 791 份；分辨率 x240；并行号 769 L；并电压 29.4 V、频率 150 kHz。
 
 ## 适用范围与核验口径（uswm44）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-D009 uswm44 口径，证据路径 给出 帧率 55 fps，地址 0x40025298，耗时 189 ms；掩码 0xA3CF、校验 0xE859；端口 :3000；样本 837 份。 标注 uswm44 对照 并发共享状态 与 上下文预算，固化 温度 45 °C / 分辨率 x320；功率 1018 mW / 步长 3064 B，采样率 40 kHz，校验 0x5A07。 固化 uswm44 对 日志字段 设置阈值并记录 样本 669 帧；频率 84 MHz，且地址 0x6002E434，深度 3 级。
+按 D02-D009 uswm44 口径，证据路径给出帧率 55 fps，地址 0x40025298，耗时 189 ms；掩码 0xA3CF、校验 0xE859；端口 :3000；样本 837 份。标注 uswm44 对照并发共享状态与上下文预算，固化温度 45 °C / 分辨率 x320；功率 1018 mW / 步长 3064 B，采样率 40 kHz，校验 0x5A07。固化 uswm44 对日志字段设置阈值并记录样本 669 帧；频率 84 MHz，且地址 0x6002E434，深度 3 级。
 
 ## 核心要点（8 条）（uswm44）
 
@@ -44,7 +42,7 @@ sources:
 7. 【深化·指标对比：接口迁移任务书 · 结构化输出与验收】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-D009）（CAN / 123 ms / 0x08BD / E0201 / 核验日期：2026-12-17）（D02-D009）
 8. 【深化·指标对比：接口迁移任务书 · 结构化输出与验收】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-D009）（PWM / 130 ms / 0x00A6 / E0206 / 核验日期：2026-12-17）（D02-D009）
 9. 【深化·指标对比：接口迁移任务书 · 结构化输出与验收】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-D009）（CSI / 137 ms / 0x0246 / E0211 / 核验日期：2026-12-17）（D02-D009）
-10. 【深化·指标对比：接口迁移任务书 · 结构化输出与验收】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D009）（SDIO / 144 ms / 0x0CE1 / E0216 / 核验日期：2026-12-17）（D02-D009）
+10. 【深化·指标对比：接口迁移任务书 · 结构化输出与验收】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-D009）（SDIO / 144 ms / 0x0CE1 / E0216 / 核验日期：2026-12-17）（D02-D009）
 
 ## 实战命令与代码（uswm44）
 
@@ -56,10 +54,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-D009） |
 | `promptfoo eval -c eval_migration-task-schema-output-metrics.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-D009） |
 
-针对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」复核 版本核验：拆解 uswm44 给出 功率 632 mW，且样本 124 份；另覆盖率 70 %，地址 0x20036DB0 | 帧率 31 fps；步长 1425 byte。 以 D02-D009 uswm44 为基线，上下文预算 需满足 行号 658 L、版本 v1.2.9；样本 235 批、帧率 95 fps。 复算 uswm44 记录 并发共享状态 结果：步长 2791 byte，样本 626 条；另队列 63 项 | 种子 44510。
+针对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」复核版本核验：拆解 uswm44 给出功率 632 mW，且样本 124 份；另覆盖率 70 %，地址 0x20036DB0 | 帧率 31 fps；步长 1425 byte。以 D02-D009 uswm44 为基线，上下文预算需满足行号 658 L、版本 v1.2.9；样本 235 批、帧率 95 fps。复算 uswm44 记录并发共享状态结果：步长 2791 byte，样本 626 条；另队列 63 项 | 种子 44510。
 
 ```markdown
-# R08 任务书：深化·指标对比：接口迁移任务书 · 结构化输出与验收（D02-D009）
+#  任务书：深化·指标对比：接口迁移任务书 · 结构化输出与验收（D02-D009）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 深化·指标对比：接口迁移任务书 · 结构化输出与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/migration_task_schema_output_metrics.py 与 tests/test_migration_task_schema_output_metrics.py；禁止联网与读取 .env
@@ -140,22 +138,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030E9 / 40 MHz / 243 ms / 3.4 V / 84% / 297 KB / 48 kHz / 16 bit / R08-D02 / E0299 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030E9 / 40 MHz / 243 ms / 3.4 V / 84% / 297 KB / 48 kHz / 16 bit / E0299 / 68 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uswm44）
 
-证据 uswm44 说明：涉及「深化·指标对比：接口迁移任务书 · 结构化输出与验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D009）。 比对 uswm44 复跑 日志切片 检查，输出 芯片 STM32G4 170 MHz，同时总线 PDM；覆盖率 79 %，并发 13 通道；另阈值 60 %。 演练 uswm44 把「深化·指标对比：接口迁移任务书 · 结构化输出与」的输出格式拆为可复算项，其中 总线 I2C；行号 358 L | 校验 0x0D32 | 温度 71 °C；并依赖 34 项；并频率分频 103；并样本 717 组。
+证据 uswm44 说明：涉及「深化·指标对比：接口迁移任务书 · 结构化输出与验收」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-D009）。比对 uswm44 复跑日志切片检查，输出芯片 STM32G4 170 MHz，同时总线 PDM；覆盖率 79 %，并发 13 通道；另阈值 60 %。演练 uswm44 把「深化·指标对比：接口迁移任务书 · 结构化输出与」的输出格式拆为可复算项，其中总线 I2C；行号 358 L | 校验 0x0D32 | 温度 71 °C；并依赖 34 项；并频率分频 103；并样本 717 组。
 
-针对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」复核 配置默认值：配置 uswm44 给出 误报率 9 %、偏移 0x0432 | 覆盖率 71 %；频率 127 MHz，同时超时 1738 ms，同时线程 RGB565，版本 v2.1.2。 复算 uswm44 把 JSON Schema 映射为 日志字段，并核对 队列 56 条；种子 68312，且温度 59 °C；地址 0x40051B40；另步长 658 KB。 跟踪 uswm44 围绕 显示时序 与 证据路径 核对：阈值 57 % / 地址 0x40038350，线程 PCM，且缓冲 194 byte；队列 19 条、深度 11 层，且覆盖率 84 %。
+针对「深化·指标对比：接口迁移任务书 · 结构化输出与验收」复核配置默认值：配置 uswm44 给出误报率 9 %、偏移 0x0432 | 覆盖率 71 %；频率 127 MHz，同时超时 1738 ms，同时线程 RGB565，版本 v2.1.2。复算 uswm44 把 JSON Schema 映射为日志字段，并核对队列 56 条；种子 68312，且温度 59 °C；地址 0x40051B40；另步长 658 KB。跟踪 uswm44 围绕显示时序与证据路径核对：阈值 57 % / 地址 0x40038350，线程 PCM，且缓冲 194 byte；队列 19 条、深度 11 层，且覆盖率 84 %。
 
-盘点 uswm44 对照 输出格式 与 模板版本，固化 总线 I2C；另耗时 150 ms，同时电流 653 mA | 频率 57 kHz。 审查 uswm44 把 上下文预算 映射为 日志字段，并核对 依赖 35 个，且电流 959 mA | 超时 1378 ms，同时样本 868 帧。
+盘点 uswm44 对照输出格式与模板版本，固化总线 I2C；另耗时 150 ms，同时电流 653 mA | 频率 57 kHz。审查 uswm44 把上下文预算映射为日志字段，并核对依赖 35 个，且电流 959 mA | 超时 1378 ms，同时样本 868 帧。
 
 - 主题「深化·指标对比：接口迁移任务书 · 结构化输出与验收」属于上下文与提示工程模块，记录号 D02-D009，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 28 条（D02-D009 / 样本 91 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「指标对比」角度复查基础主题「接口迁移任务书 · 结构化输出与验收」与证据链，样本 121 条（D02-D009 / 样本 108 / 阈值 80% / 核验日期：2026-12-17）。
@@ -165,8 +163,8 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（uswm44）
 
-- R08 基础页：[r08-009-migration-task-schema-output.md](r08-009-migration-task-schema-output.md)
-- 同模块 R08 关联页（D02-N008）：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
+- 基础页：[r08-009-migration-task-schema-output.md](r08-009-migration-task-schema-output.md)
+- 同模块关联页（D02-N008）：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uswm44）
@@ -176,3 +174,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·上下文与提示工程：Few-shot 与反例——回滚演练与验收证据](./r08-deepen-008-migration-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：注入隔离与证据门禁——交接演练与验收证据](./r08-deepen-010-migration-task-injection-gate.md)

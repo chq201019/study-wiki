@@ -1,18 +1,16 @@
 ---
-title: "ESP32-S2 引脚映射速查表：板载 LED 与按键引脚（ESP32-S2-MINI-1 · R02-009）"
-description: "ESP32-S2 引脚映射速查表：板载 LED 与按键引脚；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "ESP32-S2 引脚映射速查表：板载 LED 与按键引脚（ESP32-S2-MINI-1）"
+description: "ESP32-S2 引脚映射速查表：板载 LED 与按键引脚；适用 ESP32-S2-MINI-1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-s2"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-s2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S2 / ESP32-S2-MINI-1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-S2 Errata List（2026-12 核验）"
 ---
 
-# ESP32-S2 引脚映射速查表：板载 LED 与按键引脚（ESP32-S2-MINI-1 · R02-009）
+# ESP32-S2 引脚映射速查表：板载 LED 与按键引脚（ESP32-S2-MINI-1）
 
-> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-009
+> **适用型号/版本**：ESP32-S2（代表：ESP32-S2-MINI-1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x（S2 仅支持 Arduino 核心有限版本，以官方 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -45,10 +43,10 @@ sources:
 5. **GPIO 电气与驱动能力（板载 LED 与按键引脚）**：设置前查验 GPIO19/GPIO20（USB D-/D+） 的输入阈值/输出电流/上下拉设置；模组内部 Flash/PSRAM 占用引脚须查模组规格书；S2 无蓝牙，GPIO 矩阵与经典 ESP32 类似但引脚编号延伸到 GPIO45；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
 6. **板载 LED 与按键引脚｜调试、烧录与启动复用**：调试/烧录接口条件见 xtensa-esp32s2-elf-gdb build/app.elf；GPIO45（strapping，VDD_SPI 电压选择） 等调试/启动复用引脚在下载或调试期间勿外接强拉；烧录前校验 ESP-IDF v5.5.x 的目标设置。
 7. **板载 LED 与按键引脚 / 焦点引脚/资源细查**：GPIO19/GPIO20（USB D-/D+） —— 对照本页版本手册比对其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO33–GPIO37（模组 Flash/PSRAM 占用需比对） 组合运用时，比对是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
-8. **典型模块引脚选择 · 板载 LED 与按键引脚**：PWM 调光 LED（GPIO16，LEDC 低速通道）、舵机 SG90（GPIO17，LEDC 50 Hz）、无源蜂鸣器（GPIO18，LEDC/RMT） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压 设计电平与限流。
+8. **典型模块引脚选择 · 板载 LED 与按键引脚**：PWM 调光 LED（GPIO16，LEDC 低速通道）、舵机 SG90（GPIO17，LEDC 50 Hz）、无源蜂鸣器（GPIO18，LEDC/RMT） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3 V；GPIO 非 5 V 耐压设计电平与限流。
 9. **低功耗与定时引脚约束（板载 LED 与按键引脚）**：S2 支持 USB OTG 唤醒设置；低功耗唤醒引脚需来自 RTC_CNTL_POWER_CNTL_REG 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **板载 LED 与按键引脚｜封装/板卡/版本差异**：同系列不同封装或板卡（ESP32-S2-WROVER、ESP32-S2-Saola-1）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **板载 LED 与按键引脚 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **板载 LED 与按键引脚 / 迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源 · 板载 LED 与按键引脚**：核验日期 2026-12-16；依据 Espressif ESP32-S2 Series Datasheet v1.5 Pin Definitions 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板测试依据。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2-MINI-1 · R02-009
+// ESP-IDF v5.5.x GPTimer · ESP32-S2 · ESP32-S2-MINI-1 · 
 // 主题: 板载 LED 与按键引脚 | 焦点: GPIO19/GPIO20（USB D-/D+）
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -83,7 +81,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-S2（ESP32-S2-MINI-1）的「板载 LED 与按键引脚」时，把 GPIO19/GPIO20（USB D-/D+） 作为入口、GPIO33–GPIO37（模组 Flash/PSRAM 占用需比对） 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-009 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-S2（ESP32-S2-MINI-1）的「板载 LED 与按键引脚」时，把 GPIO19/GPIO20（USB D-/D+） 作为入口、GPIO33–GPIO37（模组 Flash/PSRAM 占用需比对） 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -97,21 +95,21 @@ void r02_timer_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「板载 LED 与按键引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-009）
+## 实作任务单
 
 - 任务 A（ESP32-S2-MINI-1）：围绕「板载 LED 与按键引脚」在 GPIO19/GPIO20（USB D-/D+） 上搭建最小复验，记录 `xtensa-esp32s2-elf-gdb build/app.elf` 的输出，并比对 `GPIO_IN_REG` 的读回值。
-- 任务 B：以 GPIO33–GPIO37（模组 Flash/PSRAM 占用需复核） 作交叉复核，对照 `TIMG_T0ALARMHI_REG` 与 `GPIO_INTR_NEGEDGE` 复核周期、触发沿与标志清除，记录 R02-009 实测波形。
+- 任务 B：以 GPIO33–GPIO37（模组 Flash/PSRAM 占用需复核） 作交叉复核，对照 `TIMG_T0ALARMHI_REG` 与 `GPIO_INTR_NEGEDGE` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) rmt: no free RMT TX channel」边界场景，按本页定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-009｜核验人/日期：______。
+- 验收记录：型号 ESP32-S2-MINI-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S2 Technical Reference Manual v1.5｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-009 复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
+#  复核命令单 | ESP32-S2 | ESP32-S2-MINI-1
 # 主题: 板载 LED 与按键引脚 | 焦点: GPIO19/GPIO20（USB D-/D+）
 idf.py build
 idf.py -p /dev/ttyUSB0 flash monitor
 esptool.py --chip esp32s2 chip_id
 esptool.py --chip esp32s2 read_mac
-echo 'verify R02-009 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -130,4 +128,8 @@ echo 'verify R02-009 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-esp32-s2-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-esp32-s2-pinout-001.md)
+
+---
+
+**上一篇**：[ESP32-S2 引脚映射速查表：I2C/SPI/UART 复用引脚（ESP32-S2-DevK](./r02-esp32-s2-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S2 移植/验证速查表：从 ESP32-C3 迁到 ESP32-S2——引脚复用与启](./r02-esp32-s2-porting-001.md)

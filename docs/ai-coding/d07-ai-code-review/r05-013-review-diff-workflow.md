@@ -1,9 +1,8 @@
 ---
 title: "大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收"
-description: "把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII)…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r05", "AI 辅助代码审查", "新写", "eth-phy", "topic/ethernet"]
+description: "把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII)…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "eth-phy", "topic/ethernet"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,14 +15,14 @@ sources:
 
 # 大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收
 
-「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-013）。 本页按 大 diff 拆分与审查清单流程 组织：验收命令为 `git diff --stat && git diff --check`，通过标准为「diff 有摘要/风险/验证记录」，核验日期 2026-12-16；算例口径 种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。
+「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」不假设读者已记住手册细节，因此把对象「以太网 PHY/RJ45 链路与 RMII」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D07-new-013）。本页按大 diff 拆分与审查清单流程组织：验收命令为 `git diff --stat && git diff --check`，通过标准为「diff 有摘要/风险/验证记录」，核验日期 2026-12-16；算例口径种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。
 
 ## 对象、参数与验收锚点：大 diff 拆分与审查清单流程——面向…（D07-new-013）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 以太网 PHY/RJ45 链路与 RMII · 记录 D07-new-013 |
-| 主题焦点 | 把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决；结合 以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D07-new-013 |
+| 主题焦点 | 把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决；结合以太网 PHY/RJ45 链路与 RMII（STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) /… · 记录 D07-new-013 |
 | 关键参数/锚点 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN… · 记录 D07-new-013 |
 | 寄存器/环境/约束 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… · 记录 D07-new-013 |
 | 主验证命令 | `git diff --stat && git diff --check` · 记录 D07-new-013 |
@@ -34,7 +33,7 @@ sources:
 
 | 项目 | 本页读数/约定 | 记录与边界 |
 | --- | --- | --- |
-| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象 以太网 PHY（D07-new-013） |
+| 协议/芯片对象 | STM32G4+LAN8720A (RMII) / STM32G4+W5500 (SPI) / ESP32-S3+LAN8720 (RMII) / RTL8211F (RGMII 千兆) | 页面对象以太网 PHY（D07-new-013） |
 | 关键参数与范围 | 10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B） | 按官方手册与测试条件核对，示例值不冒充实测 |
 | 寄存器/字段/事件 | BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN complete；PHYID1 0x02、PHYID2 0x03… | 位域与读写属性以手册章节为准 |
 | 时序与窗口 | RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms | 记录测量条件、时钟与误差 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 100BASE-TX 使用两对双绞线：RJ45 引脚 1(TX+)、2(TX−)、3(RX+)、6(RX−)；1000BASE-T 使用全部 4 对 8 芯。（D07-new-013）
 - **事实 7：** PHY 标准寄存器 BMCR 0x00 bit15 软复位（自清除）、bit12 自动协商使能、bit9 重启协商；BMSR 0x01 bit2 链路状态、bit5 协商完成。（D07-new-013）
 - **事实 8：** 以太网帧最小 64 字节（含 4 字节 FCS），最大 1518 字节（不含 802.1Q 标签），带 VLAN 标签为 1522 字节。（D07-new-013）
-- **事实 9：** 把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-013）
+- **事实 9：** 把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-013）
 - **事实 10：** 种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）（D07-new-013）
 
 ## 对象拆解与边界：大 diff 拆分与审查清单流程——面向…（D07-new-013）
 
-「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」是 D07-new-013 的核心记录：对象 以太网 PHY/RJ45 链路与 RMII，方法 大 diff 拆分与审查清单流程，所有数值均标注来源/测试条件，种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。（记录 S8324-3778/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Ethernet 文档 的版本与访问日期。（记录 S8324-3778/2）
+「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」是 D07-new-013 的核心记录：对象以太网 PHY/RJ45 链路与 RMII，方法大 diff 拆分与审查清单流程，所有数值均标注来源/测试条件，种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。（记录 S8324-3778/1） 证据链要求同时保留命令退出码、日志时间戳与抓包/读数摘要，并注明 ESP-IDF Ethernet 文档的版本与访问日期。（记录 S8324-3778/2）
 
-本页证据要求写明：把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决：本页采用 以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-013），并据此记录 S8324-3778。 本页证据要求写明：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B），并据此记录 S8324-3778。 复核 D07-new-013 时逐字确认：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms（S8324-3778）。
+本页证据要求写明：把网络相关大改动拆成可审小步，使用清单与 AI 辅助预审再人工裁决：本页采用以太网 PHY/RJ45 链路与 RMII 作为落地对象，示例值均标注条件（D07-new-013），并据此记录 S8324-3778。本页证据要求写明：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522 B），并据此记录 S8324-3778。复核 D07-new-013 时逐字确认：RMII REF_CLK 50 MHz±50 ppm；MDC ≤2.5 MHz（IEEE 802.3）；自协商 1–3 s；链路 up 后 1–2 s 稳定；复位保持 ≥10 ms（S8324-3778）。
 
-面向 以太网 PHY/RJ45 链路与 RMII，STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3；若偏差超阈值，按 D07-new-013 的步骤回退（S8324-3778）。 从 以太网 PHY/RJ45 链路与 RMII 的观测点出发，典型故障现象：link up 但 ping 不通；D07-new-013 的复跑结果记入 S8324-3778。 记录 D07-new-013/S8324-3778 的示例参数：52 B 帧、0xDF44 校验、-59 dBm、16 s 退避、1644/284 token（USD 0.000834）。
+面向以太网 PHY/RJ45 链路与 RMII，STM32/ESP32 开发板 + LAN8720 模块 + 网线 + 交换机 + 示波器（50 MHz 时钟/眼图）+ 网络测试仪/iperf3；若偏差超阈值，按 D07-new-013 的步骤回退（S8324-3778）。从以太网 PHY/RJ45 链路与 RMII 的观测点出发，典型故障现象：link up 但 ping 不通；D07-new-013 的复跑结果记入 S8324-3778。记录 D07-new-013/S8324-3778 的示例参数：52 B 帧、0xDF44 校验、-59 dBm、16 s 退避、1644/284 token（USD 0.000834）。
 
 执行顺序采用单变量：先记录基线 `git diff --stat && git diff --check`，再改一个配置/字段，再复跑并对比差异；失败假设逐条记录（补充：见「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」）。（记录 S8324-3778/3） 本页 D07-new-013 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S8324-3778/4）
 
-现场记录要点：日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full；填写时附上 D07-new-013 与编号 S8324-3778。 面向 以太网 PHY/RJ45 链路与 RMII，日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；若偏差超阈值，按 D07-new-013 的步骤回退（S8324-3778）。 对 D07-new-013 的验收而言，大 diff 难以逐行核对；核对通过后登记 S8324-3778。 编号 S8324-3778（D07-new-013）的算例条件：CRC16=0xDF44，帧长 52 B，信号 -59 dBm，重试退避 16 s，预算 1644+284 token（USD 0.000834）。
+现场记录要点：日志样例：I (1200) esp_eth: link up, speed 100 Mbps, duplex full；填写时附上 D07-new-013 与编号 S8324-3778。面向以太网 PHY/RJ45 链路与 RMII，日志样例：W (5200) lan8720: BMCR=0x3100 BMSR=0x782d；若偏差超阈值，按 D07-new-013 的步骤回退（S8324-3778）。对 D07-new-013 的验收而言，大 diff 难以逐行核对；核对通过后登记 S8324-3778。编号 S8324-3778（D07-new-013）的算例条件：CRC16=0xDF44，帧长 52 B，信号 -59 dBm，重试退避 16 s，预算 1644+284 token（USD 0.000834）。
 
-D07-new-013 记录的对象为 以太网 PHY/RJ45 链路与 RMII，主验证命令 `git diff --stat && git diff --check`；本文用 大 diff 拆分与审查清单流程 组织事实、操作与反例，种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。（记录 S8324-3778/5） 编号 S8324-3778（D07-new-013）的算例条件：CRC16=0xDF44，帧长 52 B，信号 -59 dBm，重试退避 16 s，预算 1644+284 token（USD 0.000834）。 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 以太网 PHY/RJ45 链路与 RMII 故障先读本页清单避免重复踩坑（补充：见「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」）。（记录 S8324-3778/6）
+D07-new-013 记录的对象为以太网 PHY/RJ45 链路与 RMII，主验证命令 `git diff --stat && git diff --check`；本文用大 diff 拆分与审查清单流程组织事实、操作与反例，种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。（记录 S8324-3778/5） 编号 S8324-3778（D07-new-013）的算例条件：CRC16=0xDF44，帧长 52 B，信号 -59 dBm，重试退避 16 s，预算 1644+284 token（USD 0.000834）。归档时保留成功路径、失败尝试与最终 diff；下次遇到同类以太网 PHY/RJ45 链路与 RMII 故障先读本页清单避免重复踩坑（补充：见「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」）。（记录 S8324-3778/6）
 
-对 D07-new-013 的验收而言，diff 有摘要/风险/验证记录；核对通过后登记 S8324-3778。 结合 以太网 PHY/RJ45 链路与 RMII 的现场条件，先让代理输出改动摘要与风险点（带路径行号）；在 D07-new-013 中以 `git diff --stat && git diff --check` 复验并登记 S8324-3778。 对 D07-new-013 的验收而言，运行 CI 单测/静态检查/协议回放；核对通过后登记 S8324-3778。
+对 D07-new-013 的验收而言，diff 有摘要/风险/验证记录；核对通过后登记 S8324-3778。结合以太网 PHY/RJ45 链路与 RMII 的现场条件，先让代理输出改动摘要与风险点（带路径行号）；在 D07-new-013 中以 `git diff --stat && git diff --check` 复验并登记 S8324-3778。对 D07-new-013 的验收而言，运行 CI 单测/静态检查/协议回放；核对通过后登记 S8324-3778。
 
 ## 操作要点（8 条）（D07-new-013）
 
-1. **范围与完成定义。** 处理「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」时先固定完成定义：以 `git diff --stat && git diff --check` 复跑并满足「diff 有摘要/风险/验证记录」，改动范围限定在 以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。 记录 D07-new-013：对象 以太网 PHY/RJ45 链路与 RMII，方法 大 diff 拆分与审查清单流程，验收命令 `git diff --stat && git diff --check`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。 本页输入标识 review-diff-workflow，来源锚点 ESP-IDF Ethernet 文档，算例/预算 种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。
-3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D07-new-013：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `git diff --stat && git diff --check` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D07-new-013：先执行 `git diff --stat && git diff --check` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D07-new-013）：diff 有摘要/风险/验证记录；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：AI 预审漏掉跨文件副作用；次级风险：大 diff 难以逐行核对。两者都应写成反例/失败注入并加入回归集。 反例记录（D07-new-013）：AI 预审漏掉跨文件副作用；次级风险 大 diff 难以逐行核对。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D07-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D07-new-013）：下次重跑 `git diff --stat && git diff --check`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「大 diff 拆分与审查清单流程——面向以太网 PHY的操作与验收」时先固定完成定义：以 `git diff --stat && git diff --check` 复跑并满足「diff 有摘要/风险/验证记录」，改动范围限定在以太网 PHY/RJ45 链路与 RMII，不顺手修改无关模块。记录 D07-new-013：对象以太网 PHY/RJ45 链路与 RMII，方法大 diff 拆分与审查清单流程，验收命令 `git diff --stat && git diff --check`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 ESP-IDF Ethernet 文档，噪声日志先裁剪并保留行号。本页输入标识 review-diff-workflow，来源锚点 ESP-IDF Ethernet 文档，算例/预算种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834）。
+3. **事实参数与口径。** 引用官方来源 ESP-IDF Ethernet 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D07-new-013：10/100BASE-TX 两对差分；1000BASE-T 四对；RMII 50 MHz 参考时钟；PHY 地址 0–31；自动协商 10/100/1000M 全/半双工；以太网帧 64–1518 B（VLAN 1522…；寄存器/字段 BMCR 0x00：bit15 reset、bit12 AN enable、bit9 restart AN、bit13 speed 100、bit8 duplex；BMSR 0x01：bit2 Link Status（latch low）、bit5 AN…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `git diff --stat && git diff --check` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D07-new-013：先执行 `git diff --stat && git diff --check` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D07-new-013）：diff 有摘要/风险/验证记录；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：AI 预审漏掉跨文件副作用；次级风险：大 diff 难以逐行核对。两者都应写成反例/失败注入并加入回归集。反例记录（D07-new-013）：AI 预审漏掉跨文件副作用；次级风险大 diff 难以逐行核对。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D07-new-013）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D07-new-013）：下次重跑 `git diff --stat && git diff --check`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D07-new-013）
 
-以下命令按 以太网 PHY/RJ45 链路与 RMII 与 大 diff 拆分与审查清单流程 的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-013）。
+以下命令按以太网 PHY/RJ45 链路与 RMII 与大 diff 拆分与审查清单流程的路径改写后执行，输出与版本需保存到证据目录（记录 D07-new-013）。
 
 ```bash
 git diff --stat && git diff --check
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D07-new-013）
 
-- **误区 1：** 把「AI 预审漏掉跨文件副作用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-013）。 纠正：大 diff 难以逐行核对（记录 D07-new-013）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档 的适用版本/章节需与 以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-013）。 纠正：只检查风格不检查协议错误（记录 D07-new-013）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 大 diff 难以逐行核对，必须保留失败输出与 diff（D07-new-013）。 纠正：审查意见无行号无法定位（记录 D07-new-013）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834） 仅作口径说明，上板需仪器与环境记录（D07-new-013）。 纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-013）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-013）。 纠正：PHY 地址 strap 冲突（记录 D07-new-013）。
+- **误区 1：** 把「AI 预审漏掉跨文件副作用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D07-new-013）。纠正：大 diff 难以逐行核对（记录 D07-new-013）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-IDF Ethernet 文档的适用版本/章节需与以太网 PHY/RJ45 链路与 RMII 匹配（D07-new-013）。纠正：只检查风格不检查协议错误（记录 D07-new-013）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖大 diff 难以逐行核对，必须保留失败输出与 diff（D07-new-013）。纠正：审查意见无行号无法定位（记录 D07-new-013）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8324 示例：帧长 52 B、CRC16=0xDF44、RSSI -59 dBm、退避 16 s、输入约 1644 token/输出约 284 token（示例单价折算 USD 0.000834） 仅作口径说明，上板需仪器与环境记录（D07-new-013）。纠正：RMII 50 MHz 时钟未由 PHY/外部提供或频率偏差大（记录 D07-new-013）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D07-new-013）。纠正：PHY 地址 strap 冲突（记录 D07-new-013）。
 
 ## 交付前自查（D07-new-013）
 
@@ -157,7 +156,7 @@ git diff --stat && git diff --check
 - [ ] 上电 3 s 内 link up 且速率/双工符合预期（D07-new-013）
 - [ ] 1000 包 ping 0 丢包、RTT 稳定（D07-new-013）
 - [ ] 已保存 `git diff --stat && git diff --check` 的原始输出、退出码与版本/日期（2026-12-16）（D07-new-013）
-- [ ] 已核对 ESP-IDF Ethernet 文档 的适用版本/章节并标注来源（D07-new-013）
+- [ ] 已核对 ESP-IDF Ethernet 文档的适用版本/章节并标注来源（D07-new-013）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D07-new-013）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D07-new-013）
 
@@ -171,10 +170,14 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D07-new-013）
 
-以下来源用于「大 diff 拆分与审查清单流程——面向以太网…」R05 口径核对（记录 D07-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「大 diff 拆分与审查清单流程——面向以太网…」 口径核对（记录 D07-new-013），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-IDF Ethernet 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_eth.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-013）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-013）
 - RFC 894 IP over Ethernet：[https://www.rfc-editor.org/rfc/rfc894.html](https://www.rfc-editor.org/rfc/rfc894.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-013）
 - RFC 1071 Internet 校验和：[https://www.rfc-editor.org/rfc/rfc1071.html](https://www.rfc-editor.org/rfc/rfc1071.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-013）
 - Linux 内核网络文档：[https://docs.kernel.org/networking/index.html](https://docs.kernel.org/networking/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D07-new-013）
+
+---
+
+**上一篇**：[LoRa/LoRaWAN 入网与距离排错场景下的网络边界测试覆盖审查](./r05-012-review-test-coverage.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MQTT QoS/遗嘱/重连代码审查：以太网 PHY 实战——跨工具同任务对照](./r05-deepen-001-review-mqtt-qos-cross-tool.md)

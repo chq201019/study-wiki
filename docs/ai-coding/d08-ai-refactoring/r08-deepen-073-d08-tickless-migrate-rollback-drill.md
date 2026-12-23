@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：低功耗节拍与唤醒源迁移——回滚演练与证据复核"
-description: "深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS 与任务模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rtos-migrate", "tickless-migrate", "deepen"]
+title: "深化重构：低功耗节拍与唤醒源迁移——回滚演练与证据复核"
+description: "深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS 与任务模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "tickless-migrate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-073-rtos-migrate-tickless-migrate.md"
 refactor_group: "RTOS 与任务模型迁移"
 refactor_kind: "RTOS 与任务模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：低功耗节拍与唤醒源迁移——回滚演练与证据复核
+# 深化重构：低功耗节拍与唤醒源迁移——回滚演练与证据复核
 
-归档 dblw66 把 兼容层 映射为 权限范围，并核对 分辨率 x320 / 缓冲 280 byte | 并发 30 任务 | 步长 2106 KB，依赖 7 项。 针对「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS」复核 回滚步骤：留档 dblw66 给出 电压 5.3 V；种子 38863；并频率 168 Hz | 频率分频 190；并总线 CAN，且用例 40 个。 校准 dblw66 锁定 超时 1734 ms，同时总线 PWM；频率分频 119；依赖 14 个，同时偏移 0x0631；并地址 0x400380B4，分辨率 x640 并回写 帧缓冲对齐。
+归档 dblw66 把兼容层映射为权限范围，并核对分辨率 x320 / 缓冲 280 byte | 并发 30 任务 | 步长 2106 KB，依赖 7 项。针对「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS」复核回滚步骤：留档 dblw66 给出电压 5.3 V；种子 38863；并频率 168 Hz | 频率分频 190；并总线 CAN，且用例 40 个。校准 dblw66 锁定超时 1734 ms，同时总线 PWM；频率分频 119；依赖 14 个，同时偏移 0x0631；并地址 0x400380B4，分辨率 x640 并回写帧缓冲对齐。
 
 ## 适用范围与核验口径（dblw66）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS」复核 输入边界：复跑 dblw66 给出 版本 v7.4.2；超时 19 ms，同时样本 868 条；用例 27 个，误报率 11 %；并覆盖率 65 %。 口径 dblw66 提示：「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS 与任务模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D073）。 回归 dblw66 记录 并发共享状态 结果：频率 221 Hz / 端口 :3000；并地址 0x0800D2E4，并发 24 任务，且总线 DMA，版本 v1.1.9；另重试 7 轮。
+针对「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS」复核输入边界：复跑 dblw66 给出版本 v7.4.2；超时 19 ms，同时样本 868 条；用例 27 个，误报率 11 %；并覆盖率 65 %。口径 dblw66 提示：「深化重构·回滚演练：低功耗节拍与唤醒源迁移（RTOS 与任务模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D073）。回归 dblw66 记录并发共享状态结果：频率 221 Hz / 端口 :3000；并地址 0x0800D2E4，并发 24 任务，且总线 DMA，版本 v1.1.9；另重试 7 轮。
 
 ## 核心要点（8 条）（dblw66）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D073） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D073） |
 
-复跑 dblw66 记录 资源释放路径 结果：种子 77458，覆盖率 68 %，分辨率 x320，同时行号 858 L。 示例 dblw66 复跑 特性开关 检查，输出 版本 v9.8.6；重试 3 次，缓冲 175 KB；漏报率 8 %，用例 7 个。 对照 dblw66 记录 资源释放路径 结果：频率 233 MHz / 队列 17 条 | 阈值 76 %；并重试 1 次；分辨率 x640。
+复跑 dblw66 记录资源释放路径结果：种子 77458，覆盖率 68 %，分辨率 x320，同时行号 858 L。示例 dblw66 复跑特性开关检查，输出版本 v9.8.6；重试 3 次，缓冲 175 KB；漏报率 8 %，用例 7 个。对照 dblw66 记录资源释放路径结果：频率 233 MHz / 队列 17 条 | 阈值 76 %；并重试 1 次；分辨率 x640。
 
 ```diff
 @@ isr_task.c @@
@@ -73,12 +71,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-D073 | 主题 低功耗节拍与唤醒源迁移 | 批次 RTOS 与任务模型迁移 | 样本 40 | 阈值 80% | 复核角度：回滚演练
+#  重构迁移：D08-D073 | 主题 低功耗节拍与唤醒源迁移 | 批次 RTOS 与任务模型迁移 | 样本 40 | 阈值 80% | 复核角度：回滚演练
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：低功耗节拍与唤醒源迁移（D08-D073）
+#  测试保护网与双轨验证：低功耗节拍与唤醒源迁移（D08-D073）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-tickless-migrate-rollback-drill_baseline.txt
 pytest -q -k tickless_migrate_40 --junitxml=reports/rtos-migrate-tickless-migrate-rollback-drill_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D073"
 ```
 
 ```yaml
-# R08 回滚方案：低功耗节拍与唤醒源迁移（D08-D073）
+#  回滚方案：低功耗节拍与唤醒源迁移（D08-D073）
 rollback:
   flag: "feature_flag_tickless_migrate"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（dblw66）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 低功耗节拍与唤醒源迁移；页面类型 独立深化；核验日期 2026-12-17（0x0D5F / 0x40004278 / 53 ms / 3.1 V / DMA / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 96 MHz / 23 mA / 308 mW / 18 ppm / 13 °C / 16 bit / 296 byte / 59 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D073）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 低功耗节拍与唤醒源迁移；页面类型独立深化；核验日期 2026-12-17（0x0D5F / 0x40004278 / 53 ms / 3.1 V / DMA / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 96 MHz / 23 mA / 308 mW / 18 ppm / 13 °C / 16 bit / 296 byte / 59 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D073）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 40 条，记录 reports/rtos-migrate-tickless-migrate-rollback-drill_before.xml（0x0B44 / 0x40003E40 / 66 ms / 3.2 V / DMA / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 97 MHz / 26 mA / 315 mW / 19 ppm / 18 °C / 17 bit / 297 byte / 60 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D073）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x00CA / 0x400137C4 / 79 ms / 3.3 V / PDM / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 98 MHz / 29 mA / 322 mW / 20 ppm / 23 °C / 18 bit / 298 byte / 61 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D073）
 - **事实 4：** 双轨验证：比对 64 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x02CB / 0x4001CEEC / 92 ms / 3.4 V / I2S / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 20 KB / 99 MHz / 32 mA / 329 mW / 21 ppm / 28 °C / 19 bit / 299 byte / 62 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D073）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090F6 / 88 MHz / 256 ms / 3.2 V / 76% / 310 KB / 48 kHz / 16 bit / R08-D08 / E0571 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090F6 / 88 MHz / 256 ms / 3.2 V / 76% / 310 KB / 48 kHz / 16 bit / E0571 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dblw66）
 
-登记 dblw66 围绕 版本核验 与 特性开关 核对：偏移 0x033D；并校验 0x9715，同时帧率 115 fps、地址 0x0803CB40；掩码 0x8791，同时种子 17060 | 电流 1328 mA。 演练 dblw66 把 测试保护网 映射为 输出格式，并核对 种子 97576 | 功率 370 mW；电流 2032 mA，掩码 0x531E，同时分辨率 x320。 核对 D08-D073 dblw66 的 版本核验 结论：偏移 0x0260；掩码 0x690D、种子 98151，且误报率 6 %。
+登记 dblw66 围绕版本核验与特性开关核对：偏移 0x033D；并校验 0x9715，同时帧率 115 fps、地址 0x0803CB40；掩码 0x8791，同时种子 17060 | 电流 1328 mA。演练 dblw66 把测试保护网映射为输出格式，并核对种子 97576 | 功率 370 mW；电流 2032 mA，掩码 0x531E，同时分辨率 x320。核对 D08-D073 dblw66 的版本核验结论：偏移 0x0260；掩码 0x690D、种子 98151，且误报率 6 %。
 
-核对 D08-D073 dblw66 的 测试断言 结论：帧率 47 fps / 频率分频 202；线程 MJPEG，且频率 33 kHz，且电流 1861 mA；种子 31768。 以 D08-D073 dblw66 为基线，分步提交 需满足 电流 589 mA，地址 0x4003B3F8；电压 26.7 V，用例 64 个，分辨率 x800，校验 0xAEB4、并发 30 任务。 围绕 证据归档 与 回滚演练，留档 dblw66 留档 队列 15 项；并端口 :8080 | 掩码 0xF9E0 | 误差 65 %。
+核对 D08-D073 dblw66 的测试断言结论：帧率 47 fps / 频率分频 202；线程 MJPEG，且频率 33 kHz，且电流 1861 mA；种子 31768。以 D08-D073 dblw66 为基线，分步提交需满足电流 589 mA，地址 0x4003B3F8；电压 26.7 V，用例 64 个，分辨率 x800，校验 0xAEB4、并发 30 任务。围绕证据归档与回滚演练，留档 dblw66 留档队列 15 项；并端口 :8080 | 掩码 0xF9E0 | 误差 65 %。
 
-抽查 dblw66 把 兼容层 映射为 日志字段，并核对 频率分频 20，帧率 13 fps，且掩码 0x92D5；并队列 34 项 / 电压 24.2 V；行号 662 L，且样本 805 组。 固化 dblw66 把 调用图 映射为 张量量化，并核对 超时 1395 ms，依赖 29 项；并采样率 117 Hz，且端口 spidev0.0，且并发 4 线程；并步长 2469 KB / 校验 0xD1A1。
+抽查 dblw66 把兼容层映射为日志字段，并核对频率分频 20，帧率 13 fps，且掩码 0x92D5；并队列 34 项 / 电压 24.2 V；行号 662 L，且样本 805 组。固化 dblw66 把调用图映射为张量量化，并核对超时 1395 ms，依赖 29 项；并采样率 117 Hz，且端口 spidev0.0，且并发 4 线程；并步长 2469 KB / 校验 0xD1A1。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「低功耗节拍与唤醒源迁移 / RTOS 与任务模型迁移」，记录号 D08-D073，样本 40 条（D08-D073 / 样本 33 / 阈值 79% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「回滚演练」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-073-rtos-migrate-tickless-migrate.md（D08-D073 / 样本 50 / 阈值 86% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（dblw66）
 
-- R08 基础页：[r08-073-rtos-migrate-tickless-migrate.md](r08-073-rtos-migrate-tickless-migrate.md)
-- 同模块 R08 关联页（D08-N006）：[r08-006-behavior-keep-rename-symbol.md](r08-006-behavior-keep-rename-symbol.md)
+- 基础页：[r08-073-rtos-migrate-tickless-migrate.md](r08-073-rtos-migrate-tickless-migrate.md)
+- 同模块关联页（D08-N006）：[r08-006-behavior-keep-rename-symbol.md](r08-006-behavior-keep-rename-symbol.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dblw66）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：互斥锁到消息队列重构——证据链归档与证据复核](./r08-deepen-072-d08-mutex-to-queue-evidence-archive.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：任务优先级重新映射——保护网补强与证据复核](./r08-deepen-074-d08-priority-map-test-net-boost.md)

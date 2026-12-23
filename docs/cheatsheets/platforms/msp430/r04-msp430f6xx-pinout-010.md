@@ -1,6 +1,6 @@
 ---
-title: "MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）（MSP430F6xx 评估板 · R04-010）"
-description: "MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）；适用 MSP430F6xx 评估板 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）（MSP430F6xx 评估板）"
+description: "MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）；适用 MSP430F6xx 评估板与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
@@ -8,12 +8,10 @@ tags:
   - "series/msp430f6xx"
   - "topic/pwm"
   - "pwm"
-  - "round/r04"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430f6xx"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6xx 评估板 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -24,9 +22,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）（MSP430F6xx 评估板 · R04-010）
+# MSP430F6xx 引脚映射速查表：PWM 刹车与急停保护（引脚与电气）（MSP430F6xx 评估板）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6xx 评估板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-010 ｜ **本页**：R04-010-msp430f6xx-pinout-pwm
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6xx 评估板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,12 +35,12 @@ sources:
 - 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 PWM/定时输出：Timer_A0/Timer_A1/Timer_B0（按型号，支持多 CCR PWM、捕获/比较，Timer_B 可分组/死区按型号）
 - 表型/平台组：引脚映射（msp430 / msp430f6xx）
 - 核验日期：2026-12-16
-- 本表编号：R04-010-msp430f6xx-pinout-pwm
+- 本表
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜PWM 刹车与急停保护（引脚与电气）**：MSP430F6xx（适用 MSP430F6xx 评估板）以 TI MSP430 GCC 14.2 为工具链，本篇聚焦「PWM 刹车与急停保护（引脚与电气）」（PWM/定时输出）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-010-msp430f6xx-pinout-pwm。
-2. **PWM/定时输出 实例与引脚总览**：Timer_A0/Timer_A1/Timer_B0（按型号，支持多 CCR PWM、捕获/比较，Timer_B 可分组/死区按型号）；焦点资源 P3.0–P3.7（TB0/TA 通道，按封装），备用/交叉资源 VCC/GND（3.3V 与共地）。先按 MSP430F673x/F672x Datasheet SLAS731 校验封装与引脚复用编号，再改原理图或板级连线。
+1. **主题定位与适用范围｜PWM 刹车与急停保护（引脚与电气）**：MSP430F6xx（适用 MSP430F6xx 评估板）以 TI MSP430 GCC 14.2 为工具链，本篇聚焦「PWM 刹车与急停保护（引脚与电气）」（PWM/定时输出）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
+2. **PWM/定时输出实例与引脚总览**：Timer_A0/Timer_A1/Timer_B0（按型号，支持多 CCR PWM、捕获/比较，Timer_B 可分组/死区按型号）；焦点资源 P3.0–P3.7（TB0/TA 通道，按封装），备用/交叉资源 VCC/GND（3.3V 与共地）。先按 MSP430F673x/F672x Datasheet SLAS731 校验封装与引脚复用编号，再改原理图或板级连线。
 3. **PWM 刹车与急停保护（引脚与电气）｜信号分组与方向**：P1.0–P1.7（GPIO/ADC/PWM 复用，按 DS）；VCC/GND（3.3V 与共地）。比对每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **PWM 刹车与急停保护（引脚与电气）｜电平、量程与去耦**：低功耗下定时器时钟源可选 ACLK；1.8–3.6 V。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **PWM 刹车与急停保护（引脚与电气）｜时钟与引脚复用约束**：调试时优先校验 P3.0–P3.7（TB0/TA 通道，按封装） 的外设时钟源与复用选择；TA0CCTL0 与 TA0CCR0 决定分频/模式；Timer_A0/Timer_A1/Timer_B0（按型号，支持多 CCR PWM、捕获/比较，Timer_B 可分组/死区按型号）。
@@ -58,16 +56,16 @@ sources:
 
 | 功能/场景 | 引脚/信号（本表焦点） | 复用/电平与约束 | 核对/易错提示 |
 | --- | --- | --- | --- |
-| 主信号/输入脚（PWM 刹车与急停保护（引脚与电气）） | P1.0–P1.7（GPIO/ADC/PWM 复用，按 DS） | 输入/输出方向与复用；MSP430F6xx 的 Timer_A0/Timer_A1/Timer_B0（按型号）可输出多路 PWM，Timer_B0 通道数多并支持分组/死区（按型号） | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板 核对；TA0CCTL0 |
-| 参考/电源/时钟脚（PWM 刹车与急停保护（引脚与电气）） | VCC/GND（3.3V 与共地） | 参考/去耦/量程；频率 = SMCLK/ACLK / (分频 × (CCR0+1)) | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板 核对；TA0CCR0 |
-| 复用/备用引脚（PWM 刹车与急停保护（引脚与电气）） | P1.2/TA0.1（PWM 输出） | 串联电阻/电平转换；PxSEL/PxSEL2 引脚复用与 OUTMOD 按 SLAU208/DS 表 | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板 核对；TA0CCR1 |
-| 电平/保护与量程约束（PWM 刹车与急停保护（引脚与电气）） | P1.6/TA0.1/TA1（按型号/板级） | 启动/调试避让；LCD 段码引脚与 PWM/ADC 引脚复用需按封装规划 | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板 核对；TA1CTL |
-| 调试与测试点（PWM 刹车与急停保护（引脚与电气）） | P2.1/TA1.1（PWM 输出，按 AF 表） | 共地与测量点；舵机/电机 PWM 按 SMCLK 重算 CCR0/CCRx | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板 核对；TA1CCR0 |
+| 主信号/输入脚（PWM 刹车与急停保护（引脚与电气）） | P1.0–P1.7（GPIO/ADC/PWM 复用，按 DS） | 输入/输出方向与复用；MSP430F6xx 的 Timer_A0/Timer_A1/Timer_B0（按型号）可输出多路 PWM，Timer_B0 通道数多并支持分组/死区（按型号） | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板核对；TA0CCTL0 |
+| 参考/电源/时钟脚（PWM 刹车与急停保护（引脚与电气）） | VCC/GND（3.3V 与共地） | 参考/去耦/量程；频率 = SMCLK/ACLK / (分频 × (CCR0+1)) | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板核对；TA0CCR0 |
+| 复用/备用引脚（PWM 刹车与急停保护（引脚与电气）） | P1.2/TA0.1（PWM 输出） | 串联电阻/电平转换；PxSEL/PxSEL2 引脚复用与 OUTMOD 按 SLAU208/DS 表 | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板核对；TA0CCR1 |
+| 电平/保护与量程约束（PWM 刹车与急停保护（引脚与电气）） | P1.6/TA0.1/TA1（按型号/板级） | 启动/调试避让；LCD 段码引脚与 PWM/ADC 引脚复用需按封装规划 | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板核对；TA1CTL |
+| 调试与测试点（PWM 刹车与急停保护（引脚与电气）） | P2.1/TA1.1（PWM 输出，按 AF 表） | 共地与测量点；舵机/电机 PWM 按 SMCLK 重算 CCR0/CCRx | 按 MSP430F673x/F672x Datasheet SLAS731 与 MSP430F6xx 评估板核对；TA1CCR0 |
 
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · R04-010
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · 
  * 主题: PWM 刹车与急停保护（引脚与电气） | 适用: MSP430F6xx 评估板 | Timer_A PWM 输出 */
 #include <msp430.h>
 void r04_pwm_init(void) {
@@ -81,80 +79,80 @@ void r04_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 MSP430F6xx 评估板 的「PWM 刹车与急停保护（引脚与电气）」排查清单复核 P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地），防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-010-msp430f6xx-pinout-pwm）。
+阅读本页后可直接按 MSP430F6xx 评估板的「PWM 刹车与急停保护（引脚与电气）」排查清单复核 P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地），防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- Timer_A 与 Timer_B 通道/引脚映射混淆（本篇 R04-010-msp430f6xx-pinout-pwm 观察项）。
-- 低功耗下定时器时钟停止导致 PWM 消失（本篇 R04-010-msp430f6xx-pinout-pwm 观察项）。
-- PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动）（本页 R04-010-msp430f6xx-pinout-pwm 观察项）。
-- 设定边界：P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地） 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位。（本页 R04-010-msp430f6xx-pinout-pwm）
-- 版本边界：R04-010-msp430f6xx-pinout-pwm 以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- Timer_A 与 Timer_B 通道/引脚映射混淆（本篇观察项）。
+- 低功耗下定时器时钟停止导致 PWM 消失（本篇观察项）。
+- PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动）（本页观察项）。
+- 设定边界：P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地） 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 MSP430F673x/F672x Datasheet SLAS731 对照复位值与保留位。（本页）
+- 版本边界：以 TI MSP430 GCC 14.2 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-010-msp430f6xx-pinout-pwm 迁移前先比对「PWM 刹车与急停保护（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「PWM 刹车与急停保护（引脚与电气）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 P3.0–P3.7（TB0/TA 通道，按封装） 与 VCC/GND（3.3V 与共地）），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-010）
+## 模拟/功率实作任务单
 
 - 任务 A（MSP430F6xx 评估板）：围绕「PWM 刹车与急停保护（引脚与电气）」在 P3.0–P3.7（TB0/TA 通道，按封装） 上搭建最小复验，记录 `mspdebug tilib 'prog firmware.elf'` 的输出，并复核 `TB0CCTL1` 的读回值。
-- 任务 B：以 VCC/GND（3.3V 与共地） 作交叉查验，对照 `TA0CTL` 与 `P3.0–P3.7（TB0/TA 通道，按封装）` 查验波形、电平与状态标志，记录 R04-010 实测数据。
+- 任务 B：以 VCC/GND（3.3V 与共地） 作交叉查验，对照 `TA0CTL` 与 `P3.0–P3.7（TB0/TA 通道，按封装）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「Timer_A 与 Timer_B 通道/引脚映射混淆」边界场景，按本页定位步骤排查并用 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 MSP430F6xx 评估板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜R04-010｜本篇 R04-010-msp430f6xx-pinout-pwm｜核验人/日期：______。
+- 验收记录：型号 MSP430F6xx 评估板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-010 复核命令单 | MSP430F6xx | MSP430F6xx 评估板
+#  复核命令单 | MSP430F6xx | MSP430F6xx 评估板
 # 主题: PWM 刹车与急停保护（引脚与电气） | 域: PWM/定时输出 | 焦点: P3.0–P3.7（TB0/TA 通道，按封装）
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
-echo 'verify R04-010 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | P3.0–P3.7（TB0/TA 通道，按封装）；VCC/GND（3.3V 与共地） | P3.0–P3.7（TB0/TA 通道，按封装） / VCC/GND（3.3V 与共地） 复用与电平/量程核对 | R04-010-P259 |
-| 寄存器与标志 | TA1CTL / TB0CTL | 示例配置值 0x5D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | R04-010-R492 |
-| 时序/功率参数（示例） | PWM 示例 350 Hz；占空比 35%；采样周期 21 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-010-T976 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 3061 mV；低功耗下定时器时钟停止导致 PWM 消失 | 断电检查接线与极性后重试并记录波形 | R04-010-E899 |
-| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430F6xx 评估板；保留日志/波形/寄存器读回 | R04-010-C089 |
+| 本页引脚组合 | P3.0–P3.7（TB0/TA 通道，按封装）；VCC/GND（3.3V 与共地） | P3.0–P3.7（TB0/TA 通道，按封装） / VCC/GND（3.3V 与共地） 复用与电平/量程核对 | |
+| 寄存器与标志 | TA1CTL / TB0CTL | 示例配置值 0x5D；按 MSP430F673x/F672x Datasheet SLAS731 读回 | |
+| 时序/功率参数（示例） | PWM 示例 350 Hz；占空比 35%；采样周期 21 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 3061 mV；低功耗下定时器时钟停止导致 PWM 消失 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | MSP430F6xx 评估板；保留日志/波形/寄存器读回 | |
 
 - 本篇查验顺序：P3.0–P3.7（TB0/TA 通道，按封装） → TA1CTL → 低功耗下定时器时钟停止导致 PWM 消失 → `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-010-msp430f6xx-pwm-6103；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明（R04-010-msp430f6xx-pinout-pwm）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 P3.0–P3.7（TB0/TA 通道，按封装）。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 P3.0–P3.7（TB0/TA 通道，按封装）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（PWM/定时输出） | VCC/GND（3.3V 与共地） | TB0CCR0 | 定时器中断与捕获配置 | 低功耗下定时器时钟停止导致 PWM 消失 | R04-010-msp430f6xx-pinout-pwm-S1-7249 |
-| 快照 2（PWM/定时输出） | P1.2/TA0.1（PWM 输出） | TB0CCTL1 | 多通道同步 PWM/死区（按型号） | PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动） | R04-010-msp430f6xx-pinout-pwm-S2-3617 |
-| 快照 3（PWM/定时输出） | P1.6/TA0.1/TA1（按型号/板级） | TA0CTL | 停止/启动定时器与更新 CCR | PWM 频率不对（时钟源/分频/CCR0 计算错） | R04-010-msp430f6xx-pinout-pwm-S3-0945 |
-| 快照 4（PWM/定时输出） | P2.1/TA1.1（PWM 输出，按 AF 表） | TA0CCTL0 | Timer_A/B 计数模式与时钟源配置 | 舵机抖动（50Hz 周期误差/供电不足） | R04-010-msp430f6xx-pinout-pwm-S4-0031 |
-| 快照 5（PWM/定时输出） | P3.0–P3.7（TB0/TA 通道，按封装） | TA0CCR0 | CCR0 周期与 CCRx 占空比设置 | 占空比 0%/100% 边界配置错误 | R04-010-msp430f6xx-pinout-pwm-S5-1570 |
-| 快照 6（PWM/定时输出） | P1.0–P1.7（GPIO/ADC/PWM 复用，按 DS） | TA0CCR1 | OUTMOD 输出模式与引脚复用 | Timer_A 与 Timer_B 通道/引脚映射混淆 | R04-010-msp430f6xx-pinout-pwm-S6-4800 |
-| 快照 7（PWM/定时输出） | VCC/GND（3.3V 与共地） | TA1CTL | 定时器中断与捕获配置 | 低功耗下定时器时钟停止导致 PWM 消失 | R04-010-msp430f6xx-pinout-pwm-S7-8909 |
-| 快照 8（PWM/定时输出） | P1.2/TA0.1（PWM 输出） | TA1CCR0 | 多通道同步 PWM/死区（按型号） | PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动） | R04-010-msp430f6xx-pinout-pwm-S8-7002 |
-| 快照 9（PWM/定时输出） | P1.6/TA0.1/TA1（按型号/板级） | TB0CTL | 停止/启动定时器与更新 CCR | PWM 频率不对（时钟源/分频/CCR0 计算错） | R04-010-msp430f6xx-pinout-pwm-S9-6555 |
-| 快照 10（PWM/定时输出） | P2.1/TA1.1（PWM 输出，按 AF 表） | TB0CCR0 | Timer_A/B 计数模式与时钟源配置 | 舵机抖动（50Hz 周期误差/供电不足） | R04-010-msp430f6xx-pinout-pwm-S10-5764 |
+| 快照 1（PWM/定时输出） | VCC/GND（3.3V 与共地） | TB0CCR0 | 定时器中断与捕获配置 | 低功耗下定时器时钟停止导致 PWM 消失 | |
+| 快照 2（PWM/定时输出） | P1.2/TA0.1（PWM 输出） | TB0CCTL1 | 多通道同步 PWM/死区（按型号） | PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动） | |
+| 快照 3（PWM/定时输出） | P1.6/TA0.1/TA1（按型号/板级） | TA0CTL | 停止/启动定时器与更新 CCR | PWM 频率不对（时钟源/分频/CCR0 计算错） | |
+| 快照 4（PWM/定时输出） | P2.1/TA1.1（PWM 输出，按 AF 表） | TA0CCTL0 | Timer_A/B 计数模式与时钟源配置 | 舵机抖动（50Hz 周期误差/供电不足） | |
+| 快照 5（PWM/定时输出） | P3.0–P3.7（TB0/TA 通道，按封装） | TA0CCR0 | CCR0 周期与 CCRx 占空比设置 | 占空比 0%/100% 边界配置错误 | |
+| 快照 6（PWM/定时输出） | P1.0–P1.7（GPIO/ADC/PWM 复用，按 DS） | TA0CCR1 | OUTMOD 输出模式与引脚复用 | Timer_A 与 Timer_B 通道/引脚映射混淆 | |
+| 快照 7（PWM/定时输出） | VCC/GND（3.3V 与共地） | TA1CTL | 定时器中断与捕获配置 | 低功耗下定时器时钟停止导致 PWM 消失 | |
+| 快照 8（PWM/定时输出） | P1.2/TA0.1（PWM 输出） | TA1CCR0 | 多通道同步 PWM/死区（按型号） | PWM 无输出（OUTMOD 未设/引脚 SEL 复用未配/定时器未启动） | |
+| 快照 9（PWM/定时输出） | P1.6/TA0.1/TA1（按型号/板级） | TB0CTL | 停止/启动定时器与更新 CCR | PWM 频率不对（时钟源/分频/CCR0 计算错） | |
+| 快照 10（PWM/定时输出） | P2.1/TA1.1（PWM 输出，按 AF 表） | TB0CCR0 | Timer_A/B 计数模式与时钟源配置 | 舵机抖动（50Hz 周期误差/供电不足） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `TIM/CH 3 PSC=47 ARR=1565 CCR=1545 0xCA` | PWM 频率/占空比计算模板 | R04-010-V558 |
-| V2 | `TIM/CH 3 PSC=23 ARR=494 CCR=542 0x16` | PWM 频率/占空比计算模板 | R04-010-V334 |
-| V3 | `TIM/CH 3 PSC=40 ARR=691 CCR=169 0x34` | PWM 频率/占空比计算模板 | R04-010-V982 |
-| V4 | `TIM/CH 4 PSC=45 ARR=1218 CCR=1548 0xA4` | PWM 频率/占空比计算模板 | R04-010-V050 |
-| V5 | `TIM/CH 1 PSC=60 ARR=3497 CCR=289 0x4E` | PWM 频率/占空比计算模板 | R04-010-V606 |
-| V6 | `TIM/CH 4 PSC=35 ARR=4938 CCR=244 0x5A` | PWM 频率/占空比计算模板 | R04-010-V645 |
-| V7 | `TIM/CH 3 PSC=4 ARR=1893 CCR=1053 0x91` | PWM 频率/占空比计算模板 | R04-010-V134 |
-| V8 | `TIM/CH 4 PSC=31 ARR=2702 CCR=1376 0x4A` | PWM 频率/占空比计算模板 | R04-010-V175 |
-| V9 | `TIM/CH 3 PSC=8 ARR=625 CCR=777 0xF1` | PWM 频率/占空比计算模板 | R04-010-V348 |
-| V10 | `TIM/CH 4 PSC=43 ARR=626 CCR=1437 0xE3` | PWM 频率/占空比计算模板 | R04-010-V481 |
+| V1 | `TIM/CH 3 PSC=47 ARR=1565 CCR=1545 0xCA` | PWM 频率/占空比计算模板 | |
+| V2 | `TIM/CH 3 PSC=23 ARR=494 CCR=542 0x16` | PWM 频率/占空比计算模板 | |
+| V3 | `TIM/CH 3 PSC=40 ARR=691 CCR=169 0x34` | PWM 频率/占空比计算模板 | |
+| V4 | `TIM/CH 4 PSC=45 ARR=1218 CCR=1548 0xA4` | PWM 频率/占空比计算模板 | |
+| V5 | `TIM/CH 1 PSC=60 ARR=3497 CCR=289 0x4E` | PWM 频率/占空比计算模板 | |
+| V6 | `TIM/CH 4 PSC=35 ARR=4938 CCR=244 0x5A` | PWM 频率/占空比计算模板 | |
+| V7 | `TIM/CH 3 PSC=4 ARR=1893 CCR=1053 0x91` | PWM 频率/占空比计算模板 | |
+| V8 | `TIM/CH 4 PSC=31 ARR=2702 CCR=1376 0x4A` | PWM 频率/占空比计算模板 | |
+| V9 | `TIM/CH 3 PSC=8 ARR=625 CCR=777 0xF1` | PWM 频率/占空比计算模板 | |
+| V10 | `TIM/CH 4 PSC=43 ARR=626 CCR=1437 0xE3` | PWM 频率/占空比计算模板 | |
 
 ## 来源与口径
 
@@ -163,7 +161,7 @@ echo 'verify R04-010 done'
 - TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib
 - MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）
 
-- 口径说明（R04-010-msp430f6xx-pinout-pwm）：适用 MSP430F6xx 评估板，主题「PWM 刹车与急停保护（引脚与电气）」，域 PWM/定时输出 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 MSP430F6xx 评估板，主题「PWM 刹车与急停保护（引脚与电气）」，域 PWM/定时输出与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -172,5 +170,9 @@ echo 'verify R04-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-011（同系列同表型）](./r04-msp430f6xx-pinout-011.md)
-- [上一轮同类速查表 R03](./r03-msp430f6xx-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r04-msp430f6xx-pinout-011.md)
+- [上一轮同类速查表](./r03-msp430f6xx-pinout-010.md)
+
+---
+
+**上一篇**：[MSP430F6xx 引脚映射速查表：PWM 输入捕获与编码器（引脚与电气）（MSP430F67](./r04-msp430f6xx-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 引脚映射速查表：PWM 高频驱动与走线（引脚与电气）（MSP430F673](./r04-msp430f6xx-pinout-011.md)

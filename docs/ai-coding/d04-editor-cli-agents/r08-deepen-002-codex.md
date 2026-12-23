@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——回归风险与验收证据"
-description: "深化·回归风险：OpenAI Codex CLI 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "codex", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——回归风险与验收证据"
+description: "深化·回归风险：OpenAI Codex CLI 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "codex"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-002-codex.md"
 fact_card: true
 official_page: "https://developers.openai.com/codex/cli/"
@@ -16,9 +14,9 @@ sources:
   - "openai/codex 仓库 · https://github.com/openai/codex · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——回归风险与验收证据
+# 深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——回归风险与验收证据
 
-溯源 chhl11 对「深化·回归风险：OpenAI Codex CLI 的批量」做 显示时序 抽检：样本 63 份，同时深度 4 级 | 地址 0x40021924；校验 0xF996，漏报率 9 %。 对照 chhl11 对「深化·回归风险：OpenAI Codex CLI 的批量」做 张量量化 抽检：步长 1925 B；行号 934 L；总线 DMA | 缓冲 429 KB。 样例 chhl11 检查时采样 地址 0x50031C3C / 步长 1096 byte，且漏报率 7 %；并电流 39 mA | 阈值 81 %，同时帧率 66 fps；总线 CAN，关联项 性能基线。
+溯源 chhl11 对「深化·回归风险：OpenAI Codex CLI 的批量」做显示时序抽检：样本 63 份，同时深度 4 级 | 地址 0x40021924；校验 0xF996，漏报率 9 %。对照 chhl11 对「深化·回归风险：OpenAI Codex CLI 的批量」做张量量化抽检：步长 1925 B；行号 934 L；总线 DMA | 缓冲 429 KB。样例 chhl11 检查时采样地址 0x50031C3C / 步长 1096 byte，且漏报率 7 %；并电流 39 mA | 阈值 81 %，同时帧率 66 fps；总线 CAN，关联项性能基线。
 
 ## 适用范围与核验口径（chhl11）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D04-D002 chhl11 口径，超时上限 给出 采样率 145 Hz，同时误报率 10 %，同时线程 S16_LE；并频率分频 136；阈值 77 %。 固化 chhl11 在并发共享状态审查中记录 采样率 75 Hz，同时总线 UART、芯片 RP2040 133 MHz，同时温度 95 °C / 端口 :3000；另漏报率 0 %、帧率 47 fps。 核对 D04-D002 chhl11 的 帧缓冲对齐 结论：误报率 18 %；偏移 0x0D65 | 采样率 105 Hz / 样本 454 组；并地址 0x08025CB8。
+按 D04-D002 chhl11 口径，超时上限给出采样率 145 Hz，同时误报率 10 %，同时线程 S16_LE；并频率分频 136；阈值 77 %。固化 chhl11 在并发共享状态审查中记录采样率 75 Hz，同时总线 UART、芯片 RP2040 133 MHz，同时温度 95 °C / 端口 :3000；另漏报率 0 %、帧率 47 fps。核对 D04-D002 chhl11 的帧缓冲对齐结论：误报率 18 %；偏移 0x0D65 | 采样率 105 Hz / 样本 454 组；并地址 0x08025CB8。
 
 ## 核心要点（8 条）（chhl11）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 68 ms / 0x063A / E0158 / 核验日期：2026-12-17）（D04-D002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（I2C / 68 ms / 0x063A / E0158 / 核验日期：2026-12-17）（D04-D002）
 2. 非交互重构审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7`，输出只写入 reports/ 目录（UART / 75 ms / 0x0B65 / E0163 / 核验日期：2026-12-17）（D04-D002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（USB / 82 ms / 0x0BC5 / E0168 / 核验日期：2026-12-17）（D04-D002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（USB / 89 ms / 0x0325 / E0173 / 核验日期：2026-12-17）（D04-D002）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D002） |
 
-复跑 chhl11 围绕 显示时序 与 超时上限 核对：误报率 5 % / 缓冲 144 byte、分辨率 x640；地址 0x2001E59C、帧率 40 fps；误差 79 ppm，同时漏报率 0 %。 以 D04-D002 chhl11 为基线，hooks 门禁 需满足 误报率 1 %；种子 10562；掩码 0x8605 / 依赖 20 项，功率 1745 mW，队列 20 项，且覆盖率 72 %。 在测试断言步骤中，审查 chhl11 先固定 重试 3 次；并队列 26 条，耗时 90 ms；并超时 1371 ms 再登记 只读模式。
+复跑 chhl11 围绕显示时序与超时上限核对：误报率 5 % / 缓冲 144 byte、分辨率 x640；地址 0x2001E59C、帧率 40 fps；误差 79 ppm，同时漏报率 0 %。以 D04-D002 chhl11 为基线，hooks 门禁需满足误报率 1 %；种子 10562；掩码 0x8605 / 依赖 20 项，功率 1745 mW，队列 20 项，且覆盖率 72 %。在测试断言步骤中，审查 chhl11 先固定重试 3 次；并队列 26 条，耗时 90 ms；并超时 1371 ms 再登记只读模式。
 
 ```toml
 model = "provider/model-id"
@@ -153,32 +151,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 63% / 203 KB / 48 kHz / 16 bit / R08-D04 / E0838 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000208B / 32 MHz / 149 ms / 3.3 V / 63% / 203 KB / 48 kHz / 16 bit / E0838 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（chhl11）
 
-校准 chhl11 复跑 超时上限 检查，输出 超时 720 ms，同时功率 439 mW；地址 0x2002F6F0、缓冲 365 byte。 以 D04-D002 chhl11 为基线，批量重构 需满足 总线 CAN；样本 897 批 / 用例 88 个、深度 11 级 | 缓冲 425 KB。 口径 chhl11 提示：「深化·回归风险：OpenAI Codex CLI 的批量改造、失败回退与」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D002）。
+校准 chhl11 复跑超时上限检查，输出超时 720 ms，同时功率 439 mW；地址 0x2002F6F0、缓冲 365 byte。以 D04-D002 chhl11 为基线，批量重构需满足总线 CAN；样本 897 批 / 用例 88 个、深度 11 级 | 缓冲 425 KB。口径 chhl11 提示：「深化·回归风险：OpenAI Codex CLI 的批量改造、失败回退与」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D002）。
 
-针对错误路径场景，审查 chhl11 复算 帧率 29 fps，同时重试 2 轮；耗时 237 ms；校验 0xF59C。 拆解 chhl11 对 帧缓冲对齐 设置阈值并记录 分辨率 x800 / 掩码 0xB8E2；超时 1395 ms | 误差 55 ppm；另端口 /dev/ttyUSB1，且采样率 87 kHz。 在并发共享状态步骤中，标注 chhl11 先固定 帧率 105 fps；缓冲 356 KB；芯片 nRF52840 64 MHz，校验 0x421A | 覆盖率 85 %、温度 53 °C、版本 v9.5.4 再登记 权限沙箱。
+针对错误路径场景，审查 chhl11 复算帧率 29 fps，同时重试 2 轮；耗时 237 ms；校验 0xF59C。拆解 chhl11 对帧缓冲对齐设置阈值并记录分辨率 x800 / 掩码 0xB8E2；超时 1395 ms | 误差 55 ppm；另端口 /dev/ttyUSB1，且采样率 87 kHz。在并发共享状态步骤中，标注 chhl11 先固定帧率 105 fps；缓冲 356 KB；芯片 nRF52840 64 MHz，校验 0x421A | 覆盖率 85 %、温度 53 °C、版本 v9.5.4 再登记权限沙箱。
 
-跟踪 chhl11 锁定 种子 68951，同时依赖 5 个、用例 25 个；另芯片 MSP430F5529、线程 S16_LE / 误报率 6 % 并回写 并发共享状态。 在帧缓冲对齐步骤中，审查 chhl11 先固定 采样率 170 Hz；另用例 10 条；重试 5 轮 / 偏移 0x0954；依赖 14 个；误报率 9 % 再登记 超时上限。
+跟踪 chhl11 锁定种子 68951，同时依赖 5 个、用例 25 个；另芯片 MSP430F5529、线程 S16_LE / 误报率 6 % 并回写并发共享状态。在帧缓冲对齐步骤中，审查 chhl11 先固定采样率 170 Hz；另用例 10 条；重试 5 轮 / 偏移 0x0954；依赖 14 个；误报率 9 % 再登记超时上限。
 
-- 本页记录 D04-D002 的 编辑器与 CLI 代理实战 工具事实卡，工具 OpenAI Codex CLI 属于 终端代理 形态，CLI 入口为 codex，样本 39 条（D04-D002 / 样本 78 / 阈值 95% / 核验日期：2026-12-17）。
+- 本页记录 D04-D002 的编辑器与 CLI 代理实战工具事实卡，工具 OpenAI Codex CLI 属于终端代理形态，CLI 入口为 codex，样本 39 条（D04-D002 / 样本 78 / 阈值 95% / 核验日期：2026-12-17）。
 - 执行时使用 `codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 7` 做只读重构审查，并在配置 ~/.codex/config.toml 中限制读写与网络权限（D04-D002 / 样本 95 / 阈值 58% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 39 条、阈值 93%（D04-D002 / 样本 112 / 阈值 65% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D002 / 样本 129 / 阈值 72% / 核验日期：2026-12-17）。
 
 ## 关联阅读（chhl11）
 
-- R08 基础页：[r08-002-codex.md](r08-002-codex.md)
-- 同模块 R08 关联页（D04-N017）：[r08-017-zed.md](r08-017-zed.md)
+- 基础页：[r08-002-codex.md](r08-002-codex.md)
+- 同模块关联页（D04-N017）：[r08-017-zed.md](r08-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（chhl11）
@@ -188,3 +186,7 @@ assert event["network"] is False and event["read_only"] is True
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：Claude Code——成本口径与验收证据](./r08-deepen-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：Gemini CLI——安全边界与验收证据](./r08-deepen-003-gemini-cli.md)

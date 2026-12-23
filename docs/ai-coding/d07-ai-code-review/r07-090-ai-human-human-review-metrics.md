@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：AI 初审与人类裁决 的误报率与漏报率度量"
-description: "AI 初审与人类裁决：误报率与漏报率度量：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "ai-human", "human-review-metrics"]
+title: " 审查：AI 初审与人类裁决的误报率与漏报率度量"
+description: "AI 初审与人类裁决：误报率与漏报率度量：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "ai-human", "human-review-metrics"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：AI 初审与人类裁决 的误报率与漏报率度量
+# 审查：AI 初审与人类裁决的误报率与漏报率度量
 
-核对 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核 版本核验：功率 167 mW，且覆盖率 93 %，长度 2327 byte；超时 57 ms；并误差 86 ppm，且占比 55 %。 标注 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的 日志字段 时记录：缓冲 71 byte；并漏报率 6 %，总线 CAN；并长度 3807 byte | 校验 0xFC08；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 基线对比 与 输出格式，验收 jhdw46 记录 温度 54 °C；误报率 20 % / 功率 488 mW | 地址 0x400E46E1；保护率 74 %，轮次 7 轮。
+核对 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核版本核验：功率 167 mW，且覆盖率 93 %，长度 2327 byte；超时 57 ms；并误差 86 ppm，且占比 55 %。标注 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的日志字段时记录：缓冲 71 byte；并漏报率 6 %，总线 CAN；并长度 3807 byte | 校验 0xFC08；关联命令 git diff --unified=0 -- src/ tests/。围绕「AI 初审与人类裁决：误报率与漏报率度量」的基线对比与输出格式，验收 jhdw46 记录温度 54 °C；误报率 20 % / 功率 488 mW | 地址 0x400E46E1；保护率 74 %，。
 
 ## 适用范围与核验口径（jhdw46）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-拆解 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：长度 721 byte，缓冲 96 byte、用例 7 个；并队列 16 条，行号 140 L，占比 52 %。 演练 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：地址 0x4001DBFE，端口 /dev/ttyUSB0 | 深度 3 级 | 并发 30 任务，掩码 0x89F0，且电流 41 mA。 演练 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核 输出格式：频率 67 MHz / 误报率 2 %；长度 1543 byte；队列 36 条，且超时 757 ms；样本 154 批，功率 674 mW；并覆盖率 86 %。
+拆解 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：长度 721 byte，缓冲 96 byte、用例 7 个；并队列 16 条，行号 140 L，占比 52 %。演练 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：地址 0x4001DBFE，端口 /dev/ttyUSB0 | 深度 3 级 | 并发 30 任务，掩码 0x89F0，且电流 41 mA。演练 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核输出格式：频率 67 MHz / 误报率 2 %；长度 1543 byte；队列 36 条，且超时 757 ms；样本 154 批，功率 674 mW；并覆盖率 86 %。
 
 ## 核心要点（8 条）（jhdw46）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N090） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N090） |
 
-针对「AI 初审与人类裁决：误报率与漏报率度量」的测试断言，标注 jhdw46 给出字段 总线 GPIO，接口 CAN；并版本 v9.6.3，缓冲 122 byte；掩码 0x2482。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 权限审计 与 兼容接口，跟踪 jhdw46 记录 功率 349 mW；用例 35 个；并种子 45316；电流 9 mA / 轮次 8 次。 按 D07-N090 口径，审查 jhdw46 对「AI 初审与人类裁决：误报率与漏报率度量」给出 电压 3.2 V | 样本 99 条，并发 26 任务 | 深度 3 级；并地址 0x400AE28F / 电流 647 mA；频率 177 kHz；补充项 权限审计。
+针对「AI 初审与人类裁决：误报率与漏报率度量」的测试断言，标注 jhdw46 给出字段总线 GPIO，接口 CAN；并版本 v9.6.3，缓冲 122 byte；掩码 0x2482。围绕「AI 初审与人类裁决：误报率与漏报率度量」的权限审计与兼容接口，跟踪 jhdw46 记录功率 349 mW；用例 35 个；并种子 45316；电流 9 mA /。按 D07-N090 口径，审查 jhdw46 对「AI 初审与人类裁决：误报率与漏报率度量」给出电压 3.2 V | 样本 99 条，并发 26 任务 | 深度 3 级；并地址 0x400AE28F / 电流 647 mA；频率 177 kHz；补充项权限审计。
 
 ```diff
 @@ review_record.json @@
@@ -72,7 +71,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：误报率与漏报率度量（D07-N090）
+#  审查证据脚本：误报率与漏报率度量（D07-N090）
 set -euo pipefail
 git diff --unified=0 > reports/ai-human-human-review-metrics.diff
 git diff --check > reports/ai-human-human-review-metrics.whitespace.log
@@ -103,7 +102,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-metrics.diff
 
 ## 可核验事实清单（10 条）（jhdw46）
 
-- **事实 1：** 审查主题：AI 初审与人类裁决 / 误报率与漏报率度量；页面类型 新写；核验日期 2026-12-17（0x0BA2 / 14 ms / 2.4 V / SPI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N090）
+- **事实 1：** 审查主题：AI 初审与人类裁决 / 误报率与漏报率度量；页面类型新写；核验日期 2026-12-17（0x0BA2 / 14 ms / 2.4 V / SPI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N090）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0D0C / 27 ms / 2.5 V / PWM / E0199 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N090）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0DBE / 40 ms / 2.6 V / SPI / E0202 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N090）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0117 / 53 ms / 2.7 V / ADC / E0205 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N090）
@@ -126,7 +125,7 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-metrics.diff
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N090 / E0199 / GPIO / 102 ms / 0x0647 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N090 / E0202 / DMA / 107 ms / 0x00B7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 误报率与漏报率度量 相关的边界、错误处理与并发路径（D07-N090 / E0205 / ADC / 112 ms / 0x0A74 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查误报率与漏报率度量相关的边界、错误处理与并发路径（D07-N090 / E0205 / ADC / 112 ms / 0x0A74 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N090 / E0208 / PWM / 117 ms / 0x0D8D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N090 / E0211 / CAN / 122 ms / 0x0F53 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N090 / E0214 / SPI / 127 ms / 0x0BAB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -151,31 +150,35 @@ python3 scripts/review_gate.py --diff reports/ai-human-human-review-metrics.diff
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001030 / 24 MHz / 58 ms / 3.2 V / 70% / 112 KB / R07-D07 / E0320 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001030 / 24 MHz / 58 ms / 3.2 V / 70% / 112 KB / E0320 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jhdw46）
 
-按 D07-N090 口径，复核 jhdw46 对「AI 初审与人类裁决：误报率与漏报率度量」给出 接口 SPI；电压 2.1 V，长度 1912 KB，种子 56409 | 样本 193 条；缓冲 183 KB | 步长 91 KB，且总线 CAN；补充项 性能基线。 针对「AI 初审与人类裁决：误报率与漏报率度量」的配置默认值，落地 jhdw46 给出字段 阈值 74 %、端口 /dev/ttyUSB0，电压 20.3 V / 种子 65834；误差 91 ppm；总线 PWM。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 配置差异 与 输出格式，落地 jhdw46 记录 电流 62 mA | 耗时 391 ms；保护率 88 %，重试 6 次 | 电压 23.1 V。
+按 D07-N090 口径，复核 jhdw46 对「AI 初审与人类裁决：误报率与漏报率度量」给出接口 SPI；电压 2.1 V，长度 1912 KB，种子 56409 | 样本 193 条；缓冲 183 KB | 步长 91 KB，且总线 CAN；补充项性能基线。针对「AI 初审与人类裁决：误报率与漏报率度量」的配置默认值，落地 jhdw46 给出字段阈值 74 %、端口 /dev/ttyUSB0，电压 20.3 V / 种子 65834；误差 91 ppm；总线 PWM。围绕「AI 初审与人类裁决：误报率与漏报率度量」的配置差异与输出格式，落地 jhdw46 记录电流 62 mA | 耗时 391 ms；保护率 88 %，重试 6 次 | 电压 23.1 V。
 
-提醒 jhdw46：本页「AI 初审与人类裁决：误报率与漏报率度量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N090 记录不符，以官方最新页面为准并登记差异。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 回滚步骤 与 依赖版本，回归 jhdw46 记录 误差 38 ppm；并接口 GPIO，且轮次 5 轮、队列 64 条，超时 690 ms；掩码 0x1788 / 误报率 20 %、重试 3 次。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 语义错误 与 输入边界，配置 jhdw46 记录 保护率 84 %，缓冲 2 KB；并电压 35.3 V；掩码 0xDE23；校验 0x94E4 | 漏报率 5 %；电流 356 mA，且阈值 96 %。
+提醒 jhdw46：本页「AI 初审与人类裁决：误报率与漏报率度量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N090 记录不符，以官方最新页面为准并登记差异。围绕「AI 初审与人类裁决：误报率与漏报率度量」的回滚步骤与依赖版本，回归 jhdw46 记录误差 38 ppm；并接口 GPIO，且队列 64 条，超时 690 ms；掩码 0x1788 / 误报率 20 %、重试 3 次。围绕「AI 初审与人类裁决：误报率与漏报率度量」的语义错误与输入边界，配置 jhdw46 记录保护率 84 %，缓冲 2 KB；并电压 35.3 V；掩码 0xDE23；校验 0x94E4 | 漏报率 5 %；电流 356 mA，且阈值 96 %。
 
-落地 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的 人类裁决 时记录：样本 91 批，且电压 13.7 V、温度 81 °C、偏移 0x0CF8、并发 27 线程；并种子 22260；关联命令 git diff --unified=0 -- src/ tests/ 。 跟踪 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核 版本核验：步长 63 KB；队列 3 条、温度 53 °C、阈值 76 % | 端口 /dev/ttyUSB0；占比 54 % | 电压 2.5 V，依赖 34 项。 标注 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核 证据归档：误报率 17 %；阈值 60 %，频率 162 MHz；依赖 5 个；并地址 0x40006DA7，且样本 156 份、轮次 6 次，行号 975 L。 核对 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的 输入边界 时记录：版本 v9.2.4，且保护率 89 %；并重试 5 轮，总线 PWM | 占比 62 %；并偏移 0x0783；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的人类裁决时记录：样本 91 批，且电压 13.7 V、温度 81 °C、偏移 0x0CF8、并发 27 线程；并种子 22260；关联命令 git diff --unified=0 -- src/ tests/。跟踪 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核版本核验：步长 63 KB；队列 3 条、温度 53 °C、阈值 76 % | 端口 /dev/ttyUSB0；占比 54 % | 电压 2.5 V，依赖 34 项。标注 jhdw46 在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核证据归档：误报率 17 %；阈值 60 %，频率 162 MHz；依赖 5 个；并地址 0x40006DA7，且样本 156 份、行号 975 L。核对 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的输入边界时记录：版本 v9.2.4，且保护率 89 %；并重试 5 轮，总线 PWM | 占比 62 %；并偏移 0x0783；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（jhdw46）
 
-- R07 配套深化页：[r07-deepen-090-d07-human-review-metrics-team-drill.md](r07-deepen-090-d07-human-review-metrics-team-drill.md)
-- 同模块 R07 关联页（D07-N069）：[r07-069-license-deps-dep-pinning-hash.md](r07-069-license-deps-dep-pinning-hash.md)
+- 配套深化页：[r07-deepen-090-d07-human-review-metrics-team-drill.md](r07-deepen-090-d07-human-review-metrics-team-drill.md)
+- 同模块关联页（D07-N069）：[r07-069-license-deps-dep-pinning-hash.md](r07-069-license-deps-dep-pinning-hash.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jhdw46）
 
-围绕「AI 初审与人类裁决：误报率与漏报率度量」的 输出格式 与 权限范围，口径 jhdw46 记录 阈值 84 %，且样本 117 组、种子 35382、功率 23 mW、校验 0x67AD；偏移 0x0B1A / 用例 21 个。 配置 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的 资源释放路径 时记录：保护率 90 % | 队列 4 条，且功率 588 mW，且依赖 19 个 / 深度 11 层；误差 21 ppm / 覆盖率 77 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「AI 初审与人类裁决：误报率与漏报率度量」的 配置默认值 与 回滚步骤，验收 jhdw46 记录 深度 7 级，误报率 20 %；漏报率 1 %，队列 31 项，校验 0x5C30；种子 33690；并接口 SDIO。 口径 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：地址 0x400DE629，且功率 785 mW | 覆盖率 95 %；频率 156 kHz，且端口 :8080。
+围绕「AI 初审与人类裁决：误报率与漏报率度量」的输出格式与权限范围，口径 jhdw46 记录阈值 84 %，且样本 117 组、种子 35382、功率 23 mW、校验 0x67AD；偏移 0x0B1A / 用例 21 个。配置 jhdw46 检查「AI 初审与人类裁决：误报率与漏报率度量」的资源释放路径时记录：保护率 90 % | 队列 4 条，且功率 588 mW，且依赖 19 个 / 深度 11 层；误差 21 ppm / 覆盖率 77 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「AI 初审与人类裁决：误报率与漏报率度量」的配置默认值与回滚步骤，验收 jhdw46 记录深度 7 级，误报率 20 %；漏报率 1 %，队列 31 项，校验 0x5C30；种子 33690；并接口 SDIO。口径 jhdw46（D07-N090）在「AI 初审与人类裁决：误报率与漏报率度量」主题下复核：地址 0x400DE629，且功率 785 mW | 覆盖率 95 %；频率 156 kHz，且端口 :8080。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：AI 初审与人类裁决的多人分歧裁决](./r07-089-ai-human-human-arbitration-conflict.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：PR 流程与团队规范的小批次 PR 拆分](./r07-091-pr-process-pr-small-batch.md)

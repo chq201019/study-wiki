@@ -1,18 +1,16 @@
 ---
-title: "STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（STM32F746G-DISCO · R03-004）"
-description: "STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本；适用 STM32F746G-DISCO 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（STM32F746G-DISCO）"
+description: "STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本；适用 STM32F746G-DISCO 与 STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/工具链命令"
   - "series/stm32-f7"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "工具链命令"
 series: "stm32-f7"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F7 / STM32F746G-DISCO / STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F7 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（STM32F746G-DISCO · R03-004）
+# STM32F7 工具链命令速查表：I2C 总线恢复 9 时钟命令与脚本（STM32F746G-DISCO）
 
-> **适用型号/版本**：STM32F7（代表：STM32F746G-DISCO）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-004
+> **适用型号/版本**：STM32F7（代表：STM32F746G-DISCO）｜ **SDK/工具链**：STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 总线恢复 9 时钟命令与脚本） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF7 v1.17.x | R03-004 焦点: I2C OLED（PB6/PB7，4.7k 上拉）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 总线恢复 9 时钟命令与脚本） | `openocd -f interface/stlink.cfg -f target/stm32f7x.cfg` | STM32CubeF7 v1.17.x | R03-004 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 总线恢复 9 时钟命令与脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32CubeF7 v1.17.x | R03-004 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 总线恢复 9 时钟命令与脚本） | `arm-none-eabi-size build/firmware.elf` | STM32CubeF7 v1.17.x | R03-004 焦点: PB6/PB7（I2C1/TIM4）；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 总线恢复 9 时钟命令与脚本） | `STM32CubeMX -q project.ioc` | STM32CubeF7 v1.17.x | R03-004 焦点: I2C OLED（PB6/PB7，4.7k 上拉）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 总线恢复 9 时钟命令与脚本） | `STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst` | STM32CubeF7 v1.17.x | 焦点: I2C OLED（PB6/PB7，4.7k 上拉）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 总线恢复 9 时钟命令与脚本） | `openocd -f interface/stlink.cfg -f target/stm32f7x.cfg` | STM32CubeF7 v1.17.x | 焦点: PB6 SCL / PB7 SDA（I2C1）；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 总线恢复 9 时钟命令与脚本） | `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` | STM32CubeF7 v1.17.x | 焦点: PB10 SCL / PB11 SDA（I2C2）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 总线恢复 9 时钟命令与脚本） | `arm-none-eabi-size build/firmware.elf` | STM32CubeF7 v1.17.x | 焦点: PB6/PB7（I2C1/TIM4）；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 总线恢复 9 时钟命令与脚本） | `STM32CubeMX -q project.ioc` | STM32CubeF7 v1.17.x | 焦点: I2C OLED（PB6/PB7，4.7k 上拉）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-004 · STM32F7 · I2C 工具链 | 核验日期 2026-12-16
+#  · STM32F7 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: STM32CubeF7 v1.17.x / HAL v1.17.x / LL v1.17.x
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f7x.cfg
@@ -73,73 +71,73 @@ arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
 arm-none-eabi-gcc --version
-echo 'verify R03-004 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-围绕 STM32F7 的「I2C 总线恢复 9 时钟命令与脚本」，先在实板或仿真中复验 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，再对照 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 与下方表格完成设置复核。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 STM32F7 的「I2C 总线恢复 9 时钟命令与脚本」，先在实板或仿真中复验 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst，再对照 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - HAL_I2C_ERROR_AF（从机 NACK/ACK Failure）。
 - HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）。
 - HAL_I2C_ERROR_ARLO（多主仲裁丢失）。
-- 复现边界：R03-004 的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 STM32CubeF7 v1.17.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：STM32CubeF7 v1.17.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 总线恢复 9 时钟命令与脚本」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-004）
+## 总线实作任务单
 
 - 任务 A（STM32F746G-DISCO）：围绕「I2C 总线恢复 9 时钟命令与脚本」在 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst 上搭建最小复验，记录 `openocd -f interface/stlink.cfg -f target/stm32f7x.cfg` 的输出，并比对 `I2C_CR2` 的读回值。
-- 任务 B：以 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 作交叉排查，对照 `I2C_TIMINGR` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录 R03-004 实测数据。
+- 任务 B：以 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 作交叉排查，对照 `I2C_TIMINGR` 与 `PB6 SCL / PB7 SDA（I2C1）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_I2C_ERROR_BERR（总线错误/START-STOP 异常）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-size build/firmware.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F746G-DISCO｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-004｜核验人/日期：______。
+- 验收记录：型号 STM32F746G-DISCO｜SDK STM32CubeF7 v1.17.x｜文档 ST RM0410 STM32F76xxx/77xxx Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-004 复核命令单 | STM32F7 | STM32F746G-DISCO
+#  复核命令单 | STM32F7 | STM32F746G-DISCO
 # 主题: I2C 总线恢复 9 时钟命令与脚本 | 总线: I2C | 焦点: STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 arm-none-eabi-gcc --version
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
-echo 'verify R03-004 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1/TIM4） | STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst / arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 复用与电平核对 | R03-004-P387 |
-| 寄存器与标志 | I2C_CR2 / I2C_ISR | 示例地址 0x69；按 ST RM0410 STM32F76xxx/77xxx Reference Manual 读回 | R03-004-R351 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-004-T867 |
-| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 18 ms；清标志后重试并记录波形 | R03-004-E408 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F746G-DISCO；保留日志/抓包/寄存器读回 | R03-004-C243 |
+| 本页引脚组合 | PB6 SCL / PB7 SDA（I2C1）；PB6/PB7（I2C1/TIM4） | STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst / arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler 复用与电平核对 | |
+| 寄存器与标志 | I2C_CR2 / I2C_ISR | 示例地址 0x69；按 ST RM0410 STM32F76xxx/77xxx Reference Manual 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 250 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） | 轮询超时 18 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32F746G-DISCO；保留日志/抓包/寄存器读回 | |
 
 - 本表查验顺序：PB6 SCL / PB7 SDA（I2C1） → I2C_CR2 → HAL_I2C_ERROR_AF（从机 NACK/ACK Failure） → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-004-stm32-f7-i2c-1400；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x6A 0xB7 0xB1 0x25 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V185 |
-| V2 | `[S] 0x43 0x18 0x63 0xD7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V230 |
-| V3 | `[S] 0x20 0x44 0x4D 0x84 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V658 |
-| V4 | `[S] 0x5C 0xEA 0x64 0xF9 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V741 |
-| V5 | `[S] 0x5C 0xB2 0x46 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V544 |
-| V6 | `[S] 0x48 0xBE 0x10 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V125 |
-| V7 | `[S] 0x14 0xFA 0xBE 0x55 [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V394 |
-| V8 | `[S] 0x69 0x50 0x67 0x2B [P]` | I2C 地址/寄存器读写抓包比对 | R03-004-V174 |
+| V1 | `[S] 0x6A 0xB7 0xB1 0x25 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x43 0x18 0x63 0xD7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x20 0x44 0x4D 0x84 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x5C 0xEA 0x64 0xF9 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x5C 0xB2 0x46 0x5C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x48 0xBE 0x10 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x14 0xFA 0xBE 0x55 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x69 0x50 0x67 0x2B [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-004 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x69; SPEED=200000; BITRATE=250k; SAMPLE=84; TIMEOUT_MS=18
-echo 'R03-004 i2c stm32-f7 076578'
+echo ' i2c stm32-f7 076578'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-004 i2c stm32-f7 076578'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-005（同系列同表型）](./r03-stm32-f7-toolchain-005.md)
-- [上一轮同类速查表 R02](./r02-stm32-f7-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f7-toolchain-005.md)
+- [上一轮同类速查表](./r02-stm32-f7-toolchain-004.md)
+
+---
+
+**上一篇**：[STM32F7 工具链命令速查表：I2C 时钟/上拉测量与波形捕获（STM32F722RET6](./r03-stm32-f7-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F7 工具链命令速查表：I2C 逻辑分析仪解码与导出（Nucleo-F767ZI](./r03-stm32-f7-toolchain-005.md)

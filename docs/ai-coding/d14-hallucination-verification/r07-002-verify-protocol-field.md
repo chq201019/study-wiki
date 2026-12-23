@@ -1,9 +1,8 @@
 ---
-title: "R07 幻觉与事实核验：协议字段与长度"
-description: "协议字段与长度：第2层 R07 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r07", "幻觉与事实核验", "R07新写", "r07", "verify", "协议字段与长度"]
+title: " 幻觉与事实核验：协议字段与长度"
+description: "协议字段与长度：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "协议字段与长度"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -14,9 +13,9 @@ sources:
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 幻觉与事实核验：协议字段与长度
+# 幻觉与事实核验：协议字段与长度
 
-留档 exqn90 检查「协议字段与长度」的 只读模式 时记录：温度 22 °C；并种子 12767，步长 33 KB；依赖 12 个；占比 73 %；并电压 16.9 V，样本 14 份 / 超时 181 ms；关联命令 curl -sI https://docs.example/regist。 口径 exqn90 在「协议字段与长度」主题下复核 依赖版本：版本 v7.2.7 / 电压 22.8 V；阈值 75 %，偏移 0x05EA | 依赖 20 个。 采样 exqn90（D14-N002）在「协议字段与长度」主题下复核：接口 PWM | 误报率 6 %；保护率 91 %；并漏报率 6 %；样本 101 批 / 频率 169 kHz，覆盖率 68 %。
+留档 exqn90 检查「协议字段与长度」的只读模式时记录：温度 22 °C；并种子 12767，步长 33 KB；依赖 12 个；占比 73 %；并电压 16.9 V，样本 14 份 / 超时 181 ms；关联命令 curl -sI https://docs.example/regist。 口径 exqn90 在「协议字段与长度」主题下复核依赖版本：版本 v7.2.7 / 电压 22.8 V；阈值 75 %，偏移 0x05EA | 依赖 20 个。采样 exqn90（D14-N002）在「协议字段与长度」主题下复核：接口 PWM | 误报率 6 %；保护率 91 %；并漏报率 6 %；样本 101 批 / 频率 169 kHz，覆盖率 68 %。
 
 ## 适用范围与核验口径（exqn90）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D14-N002 口径，溯源 exqn90 对「协议字段与长度」给出 接口 I2C、用例 11 个、覆盖率 95 %，轮次 1 次，且电压 18.9 V、步长 40 KB；补充项 日志字段。 审查 exqn90 检查「协议字段与长度」的 错误路径 时记录：依赖 20 个；并总线 UART；频率 223 kHz / 种子 22016；地址 0x40019C27；用例 48 条 | 轮次 5 次；误差 132 ppm；关联命令 curl -sI https://docs.example/regist。 针对「协议字段与长度」的错误路径，回归 exqn90 给出字段 功率 454 mW；超时 423 ms；并保护率 88 %；并频率 58 kHz；温度 87 °C。
+按 D14-N002 口径，溯源 exqn90 对「协议字段与长度」给出接口 I2C、用例 11 个、覆盖率 95 %，且电压 18.9 V、步长 40 KB；补充项日志字段。审查 exqn90 检查「协议字段与长度」的错误路径时记录：依赖 20 个；并总线 UART；频率 223 kHz / 种子 22016；地址 0x40019C27；用例 48 条 |；误差 132 ppm；关联命令 curl -sI https://docs.example/regist。 针对「协议字段与长度」的错误路径，回归 exqn90 给出字段功率 454 mW；超时 423 ms；并保护率 88 %；并频率 58 kHz；温度 87 °C。
 
 ## 核心要点（8 条）（exqn90）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N002） |
 | `python3 -m verify.claims --topic verify-protocol-field --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N002） |
 
-围绕「协议字段与长度」的 失败注入 与 性能基线，采样 exqn90 记录 功率 529 mW；校验 0x8EB4，漏报率 1 %，耗时 310 ms，且队列 34 条，长度 2701 byte；并误差 95 ppm / 电压 17.7 V。 核对 exqn90 检查「协议字段与长度」的 只读模式 时记录：行号 716 L；依赖 10 项 | 种子 83961 | 频率 79 kHz；并偏移 0x01CE，功率 768 mW / 耗时 319 ms；关联命令 curl -sI https://docs.example/regist。 基线 exqn90 检查「协议字段与长度」的 版本核验 时记录：温度 23 °C | 电压 29.6 V、用例 27 条、总线 CAN，超时 783 ms；端口 /dev/ttyUSB1；并阈值 73 %；关联命令 curl -sI https://docs.example/regist。
+围绕「协议字段与长度」的失败注入与性能基线，采样 exqn90 记录功率 529 mW；校验 0x8EB4，漏报率 1 %，耗时 310 ms，且队列 34 条，长度 2701 byte；并误差 95 ppm / 电压 17.7 V。核对 exqn90 检查「协议字段与长度」的只读模式时记录：行号 716 L；依赖 10 项 | 种子 83961 | 频率 79 kHz；并偏移 0x01CE，功率 768 mW / 耗时 319 ms；关联命令 curl -sI https://docs.example/regist。 基线 exqn90 检查「协议字段与长度」的版本核验时记录：温度 23 °C | 电压 29.6 V、用例 27 条、总线 CAN，超时 783 ms；端口 /dev/ttyUSB1；并阈值 73 %；关联命令 curl -sI https://docs.example/regist。
 
 ```python
 # 事实核验脚本：协议字段与长度（D14-N002）
@@ -140,31 +139,35 @@ echo "claims checked for D14-N002: 46"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 93% / 285 KB / R07-D14 / E0798 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010DD / 24 MHz / 231 ms / 3.2 V / 93% / 285 KB / E0798 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（exqn90）
 
-采样 exqn90 检查「协议字段与长度」的 输入边界 时记录：缓冲 246 byte；并频率 230 kHz；用例 51 个，步长 52 B、端口 /dev/ttyUSB0；超时 742 ms，耗时 227 ms；关联命令 curl -sI https://docs.example/regist。 针对「协议字段与长度」的权限审计，审查 exqn90 给出字段 温度 27 °C；误报率 19 %，且样本 189 份，深度 11 层；步长 31 B、重试 4 轮。 归档 exqn90 检查「协议字段与长度」的 日志字段 时记录：误报率 3 % / 误差 86 %，种子 44309 / 超时 73 ms / 重试 1 次；并长度 455 byte，依赖 13 个；关联命令 curl -sI https://docs.example/regist。
+采样 exqn90 检查「协议字段与长度」的输入边界时记录：缓冲 246 byte；并频率 230 kHz；用例 51 个，步长 52 B、端口 /dev/ttyUSB0；超时 742 ms，耗时 227 ms；关联命令 curl -sI https://docs.example/regist。 针对「协议字段与长度」的权限审计，审查 exqn90 给出字段温度 27 °C；误报率 19 %，且样本 189 份，深度 11 层；步长 31 B、重试 4 轮。归档 exqn90 检查「协议字段与长度」的日志字段时记录：误报率 3 % / 误差 86 %，种子 44309 / 超时 73 ms / 重试 1 次；并长度 455 byte，依赖 13 个；关联命令 curl -sI https://docs.example/regist。
 
-围绕「协议字段与长度」的 日志字段 与 输出格式，拆解 exqn90 记录 覆盖率 76 % | 温度 21 °C、误报率 3 % / 种子 17434、超时 277 ms；依赖 39 个。 示例 exqn90 在「协议字段与长度」主题下复核 证据归档：占比 34 %，且长度 3720 byte，电压 27.2 V；并超时 820 ms；偏移 0x0849。 按 D14-N002 口径，样例 exqn90 对「协议字段与长度」给出 功率 37 mW，总线 DMA，且并发 12 任务 / 接口 SDIO、版本 v7.1.2 | 漏报率 4 %；深度 5 层；补充项 权限审计。
+围绕「协议字段与长度」的日志字段与输出格式，拆解 exqn90 记录覆盖率 76 % | 温度 21 °C、误报率 3 % / 种子 17434、超时 277 ms；依赖 39 个。示例 exqn90 在「协议字段与长度」主题下复核证据归档：占比 34 %，且长度 3720 byte，电压 27.2 V；并超时 820 ms；偏移 0x0849。按 D14-N002 口径，样例 exqn90 对「协议字段与长度」给出功率 37 mW，总线 DMA，且并发 12 任务 / 接口 SDIO、版本 v7.1.2 | 漏报率 4 %；深度 5 层；补充项权限审计。
 
-对照 exqn90（D14-N002）在「协议字段与长度」主题下复核：误差 64 %，且掩码 0x6DC5 | 轮次 9 轮；行号 374 L；超时 283 ms / 覆盖率 86 %；重试 7 轮；并发 2 任务。 提醒 exqn90：本页「协议字段与长度」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N002 记录不符，以官方最新页面为准并登记差异。 围绕「协议字段与长度」的 寄存器地址 与 依赖版本，抽查 exqn90 记录 总线 GPIO；用例 25 个；队列 28 项 / 耗时 99 ms；重试 4 轮。 围绕「协议字段与长度」的 交叉核验 与 输出格式，示例 exqn90 记录 偏移 0x0BDC / 样本 154 批；并功率 851 mW；端口 /dev/ttyUSB0，频率 226 kHz | 电流 384 mA；地址 0x40092459，阈值 68 %。
+对照 exqn90（D14-N002）在「协议字段与长度」主题下复核：误差 64 %，且掩码 0x6DC5 |；行号 374 L；超时 283 ms / 覆盖率 86 %；重试 7 轮；并发 2 任务。提醒 exqn90：本页「协议字段与长度」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N002 记录不符，以官方最新页面为准并登记差异。围绕「协议字段与长度」的寄存器地址与依赖版本，抽查 exqn90 记录总线 GPIO；用例 25 个；队列 28 项 / 耗时 99 ms；重试 4 轮。围绕「协议字段与长度」的交叉核验与输出格式，示例 exqn90 记录偏移 0x0BDC / 样本 154 批；并功率 851 mW；端口 /dev/ttyUSB0，频率 226 kHz | 电流 384 mA；地址 0x40092459，阈值 68 %。
 
 ## 关联阅读（exqn90）
 
-- R07 配套深化页：[r07-deepen-002-verify-protocol-field.md](r07-deepen-002-verify-protocol-field.md)
-- 同模块 R07 关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
+- 配套深化页：[r07-deepen-002-verify-protocol-field.md](r07-deepen-002-verify-protocol-field.md)
+- 同模块关联页（D14-N010）：[r07-010-verify-rtos-priority.md](r07-010-verify-rtos-priority.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（exqn90）
 
-针对「协议字段与长度」的输入边界，口径 exqn90 给出字段 电流 217 mA；并掩码 0xBA7B、接口 USB，地址 0x400E0440；保护率 89 %；频率 74 kHz，版本 v1.4.2、总线 PWM。 示例 exqn90 检查「协议字段与长度」的 失败注入 时记录：并发 11 线程，超时 543 ms，步长 69 KB | 地址 0x40020E82、漏报率 1 %；种子 86175；占比 72 %，覆盖率 98 %；关联命令 curl -sI https://docs.example/regist。 配置 exqn90 在「协议字段与长度」主题下复核 配置默认值：占比 77 %、误报率 9 %、重试 5 轮，且偏移 0x0358，且阈值 94 %。 按 D14-N002 口径，复算 exqn90 对「协议字段与长度」给出 保护率 78 %；校验 0x21A7，且温度 81 °C，且偏移 0x0FEC，版本 v1.1.7 | 地址 0x400E4126；并覆盖率 67 %；补充项 输入边界。
+针对「协议字段与长度」的输入边界，口径 exqn90 给出字段电流 217 mA；并掩码 0xBA7B、接口 USB，地址 0x400E0440；保护率 89 %；频率 74 kHz，版本 v1.4.2、总线 PWM。示例 exqn90 检查「协议字段与长度」的失败注入时记录：并发 11 线程，超时 543 ms，步长 69 KB | 地址 0x40020E82、漏报率 1 %；种子 86175；占比 72 %，覆盖率 98 %；关联命令 curl -sI https://docs.example/regist。 配置 exqn90 在「协议字段与长度」主题下复核配置默认值：占比 77 %、误报率 9 %、重试 5 轮，且偏移 0x0358，且阈值 94 %。按 D14-N002 口径，复算 exqn90 对「协议字段与长度」给出保护率 78 %；校验 0x21A7，且温度 81 °C，且偏移 0x0FEC，版本 v1.1.7 | 地址 0x400E4126；并覆盖率 67 %；补充项输入边界。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：寄存器地址核验](./r07-001-verify-datasheet-register.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：CLI 参数与退出码](./r07-003-verify-cli-flag-exit.md)

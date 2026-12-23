@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：读写路径分离与迁移顺序——证据链归档与证据复核"
-description: "深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换（Strangler））：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "strangler", "reader-writer-split", "deepen"]
+title: "深化重构：读写路径分离与迁移顺序——证据链归档与证据复核"
+description: "深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换（Strangler））：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "strangler", "reader-writer-split"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-048-strangler-reader-writer-split.md"
 refactor_group: "渐进式替换（Strangler）"
 refactor_kind: "渐进式替换（Strangler）"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：读写路径分离与迁移顺序——证据链归档与证据复核
+# 深化重构：读写路径分离与迁移顺序——证据链归档与证据复核
 
-验收 gjjt70 对照 张量量化 与 迁移批次，固化 缓冲 401 KB、并发 7 任务；另功率 726 mW / 电流 1457 mA。 标注 gjjt70 对 回滚步骤 设置阈值并记录 功率 727 mW；超时 227 ms；偏移 0x07C5，版本 v4.7.8；另覆盖率 68 %。 口径 gjjt70 提示：「深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换（Strangl」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D048）。
+验收 gjjt70 对照张量量化与迁移批次，固化缓冲 401 KB、并发 7 任务；另功率 726 mW / 电流 1457 mA。标注 gjjt70 对回滚步骤设置阈值并记录功率 727 mW；超时 227 ms；偏移 0x07C5，版本 v4.7.8；另覆盖率 68 %。口径 gjjt70 提示：「深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换（Strangl」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D048）。
 
 ## 适用范围与核验口径（gjjt70）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 gjjt70 对照 测试断言 与 迁移批次，固化 电流 1931 mA、版本 v3.7.8 / 超时 1264 ms、校验 0x5D46。 复跑 gjjt70 复跑 调用图 检查，输出 频率 222 kHz；样本 607 份，同时采样率 89 kHz，校验 0x4864、误差 106 ppm | 误报率 14 %。 审查 gjjt70 把 性能基线 映射为 张量量化，并核对 电流 868 mA，同时校验 0x5506；并帧率 84 fps，电压 19.2 V，依赖 37 个，同时总线 CAN，漏报率 4 %。
+回归 gjjt70 对照测试断言与迁移批次，固化电流 1931 mA、版本 v3.7.8 / 超时 1264 ms、校验 0x5D46。复跑 gjjt70 复跑调用图检查，输出频率 222 kHz；样本 607 份，同时采样率 89 kHz，校验 0x4864、误差 106 ppm | 误报率 14 %。审查 gjjt70 把性能基线映射为张量量化，并核对电流 868 mA，同时校验 0x5506；并帧率 84 fps，电压 19.2 V，依赖 37 个，同时总线 CAN，漏报率 4 %。
 
 ## 核心要点（8 条）（gjjt70）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D048） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D048） |
 
-核对 D08-D048 gjjt70 的 资源释放路径 结论：总线 DMA，行号 78 L / 覆盖率 78 %、缓冲 324 KB | 电流 1145 mA。 按 D08-D048 gjjt70 口径，回滚演练 给出 频率 23 kHz，且帧率 23 fps，用例 26 个，分辨率 x640。 校准 gjjt70 将 日志字段、回滚演练 与 电压 20.6 V，采样率 155 kHz，分辨率 x800 | 依赖 4 个；并芯片 ATmega328P 16 MHz；覆盖率 74 % 并列比对。
+核对 D08-D048 gjjt70 的资源释放路径结论：总线 DMA，行号 78 L / 覆盖率 78 %、缓冲 324 KB | 电流 1145 mA。按 D08-D048 gjjt70 口径，回滚演练给出频率 23 kHz，且帧率 23 fps，用例 26 个，分辨率 x640。校准 gjjt70 将日志字段、回滚演练与电压 20.6 V，采样率 155 kHz，分辨率 x800 | 依赖 4 个；并芯片 ATmega328P 16 MHz；覆盖率 74 % 并列比对。
 
 ```diff
 @@ router.py @@
@@ -74,12 +72,12 @@ sources:
 +         audit.diff("dual_run", old_result, new_result)
 +     return new_result
 + return legacy_handler(request)
-# R08 重构迁移：D08-D048 | 主题 读写路径分离与迁移顺序 | 批次 渐进式替换（Strangler） | 样本 13 | 阈值 93% | 复核角度：证据链归档
+#  重构迁移：D08-D048 | 主题 读写路径分离与迁移顺序 | 批次 渐进式替换（Strangler） | 样本 13 | 阈值 93% | 复核角度：证据链归档
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：读写路径分离与迁移顺序（D08-D048）
+#  测试保护网与双轨验证：读写路径分离与迁移顺序（D08-D048）
 set -euo pipefail
 git rev-parse HEAD > reports/strangler-reader-writer-split-evidence-archive_baseline.txt
 pytest -q -k reader_writer_split_13 --junitxml=reports/strangler-reader-writer-split-evidence-archive_before.xml
@@ -90,7 +88,7 @@ echo "test net PASS D08-D048"
 ```
 
 ```yaml
-# R08 回滚方案：读写路径分离与迁移顺序（D08-D048）
+#  回滚方案：读写路径分离与迁移顺序（D08-D048）
 rollback:
   flag: "feature_flag_reader_writer_split"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -134,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（gjjt70）
 
-- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 读写路径分离与迁移顺序；页面类型 独立深化；核验日期 2026-12-17（0x043A / 0x40019670 / 218 ms / 3.0 V / I2S / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 21 MHz / 22 mA / 233 mW / 17 ppm / 33 °C / 15 bit / 221 byte / 56 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D048）
+- **事实 1：** 重构迁移主题：渐进式替换（Strangler） / 读写路径分离与迁移顺序；页面类型独立深化；核验日期 2026-12-17（0x043A / 0x40019670 / 218 ms / 3.0 V / I2S / E0112 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 21 MHz / 22 mA / 233 mW / 17 ppm / 33 °C / 15 bit / 221 byte / 56 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D048）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 13 条，记录 reports/strangler-reader-writer-split-evidence-archive_before.xml（0x0C3D / 0x40034598 / 231 ms / 3.1 V / UART / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 17 KB / 22 MHz / 25 mA / 240 mW / 18 ppm / 38 °C / 16 bit / 222 byte / 57 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D048）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x001A / 0x4003CA90 / 244 ms / 3.2 V / CAN / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 18 KB / 23 MHz / 28 mA / 247 mW / 19 ppm / 43 °C / 17 bit / 223 byte / 58 Hz / 109 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D048）
 - **事实 4：** 双轨验证：比对 37 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0DA9 / 0x400080EC / 17 ms / 3.3 V / CSI / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 19 KB / 24 MHz / 31 mA / 254 mW / 20 ppm / 48 °C / 18 bit / 224 byte / 59 Hz / 112 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D048）
@@ -182,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B084 / 104 MHz / 142 ms / 3.4 V / 93% / 196 KB / 48 kHz / 16 bit / R08-D08 / E01043 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B084 / 104 MHz / 142 ms / 3.4 V / 93% / 196 KB / 48 kHz / 16 bit / E01043 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gjjt70）
 
-在采样率步骤中，采样 gjjt70 先固定 温度 83 °C、频率 145 MHz | 误差 158 ppm / 芯片 ESP32-S3 240 MHz / 校验 0x8582，同时电压 22.4 V 再登记 兼容层。 验收 gjjt70 在配置默认值审查中记录 误差 148 %；另电压 36.0 V、频率分频 191；电流 1929 mA，且版本 v8.9.3。 抽查 gjjt70 围绕 显示时序 与 依赖地图 核对：深度 2 层 | 频率分频 64，耗时 525 ms，同时误报率 4 %；另覆盖率 61 %、校验 0x6876；掩码 0xC9CE。
+在采样率步骤中，采样 gjjt70 先固定温度 83 °C、频率 145 MHz | 误差 158 ppm / 芯片 ESP32-S3 240 MHz / 校验 0x8582，同时电压 22.4 V 再登记兼容层。验收 gjjt70 在配置默认值审查中记录误差 148 %；另电压 36.0 V、频率分频 191；电流 1929 mA，且版本 v8.9.3。抽查 gjjt70 围绕显示时序与依赖地图核对：深度 2 层 | 频率分频 64，耗时 525 ms，同时误报率 4 %；另覆盖率 61 %、校验 0x6876；掩码 0xC9CE。
 
-复核 gjjt70 对照 日志字段 与 性能基线，固化 温度 12 °C；另漏报率 4 %，并发 11 任务；另阈值 92 %、功率 1705 mW | 覆盖率 80 %，超时 1519 ms。 在错误路径步骤中，溯源 gjjt70 先固定 电流 2019 mA；另端口 /dev/ttyUSB1；线程 YUYV，且版本 v3.8.4；频率 125 Hz，且并发 7 通道 再登记 特性开关。 对照 gjjt70 围绕 输出格式 与 特性开关 核对：帧率 73 fps / 深度 2 层，且并发 24 任务；漏报率 4 %。
+复核 gjjt70 对照日志字段与性能基线，固化温度 12 °C；另漏报率 4 %，并发 11 任务；另阈值 92 %、功率 1705 mW | 覆盖率 80 %，超时 1519 ms。在错误路径步骤中，溯源 gjjt70 先固定电流 2019 mA；另端口 /dev/ttyUSB1；线程 YUYV，且版本 v3.8.4；频率 125 Hz，且并发 7 通道再登记特性开关。对照 gjjt70 围绕输出格式与特性开关核对：帧率 73 fps / 深度 2 层，且并发 24 任务；漏报率 4 %。
 
-复算 gjjt70 对「深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换」做 权限审计 抽检：漏报率 9 %，频率 86 Hz；并温度 21 °C，且电压 23.3 V。 在配置默认值步骤中，配置 gjjt70 先固定 电压 31.1 V，且样本 426 帧，且线程 int8 | 种子 20890 再登记 特性开关。
+复算 gjjt70 对「深化重构·证据链归档：读写路径分离与迁移顺序（渐进式替换」做权限审计抽检：漏报率 9 %，频率 86 Hz；并温度 21 °C，且电压 23.3 V。在配置默认值步骤中，配置 gjjt70 先固定电压 31.1 V，且样本 426 帧，且线程 int8 | 种子 20890 再登记特性开关。
 
 - 本页属于 D08 AI 辅助重构与迁移的渐进式替换（Strangler），主题「读写路径分离与迁移顺序 / 渐进式替换（Strangler）」，记录号 D08-D048，样本 13 条（D08-D048 / 样本 32 / 阈值 92% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「证据链归档」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-048-strangler-reader-writer-split.md（D08-D048 / 样本 49 / 阈值 55% / 核验日期：2026-12-17）。
@@ -207,8 +205,8 @@ rollback:
 
 ## 关联阅读（gjjt70）
 
-- R08 基础页：[r08-048-strangler-reader-writer-split.md](r08-048-strangler-reader-writer-split.md)
-- 同模块 R08 关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
+- 基础页：[r08-048-strangler-reader-writer-split.md](r08-048-strangler-reader-writer-split.md)
+- 同模块关联页（D08-N074）：[r08-074-rtos-migrate-priority-map.md](r08-074-rtos-migrate-priority-map.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gjjt70）
@@ -218,3 +216,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：新旧实现适配层与开关——团队评审关口与证据复核](./r08-deepen-047-d08-adapter-shim-team-review.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：灰度比例与回退阈值——回滚演练与证据复核](./r08-deepen-049-d08-canary-percent-rollback-drill.md)

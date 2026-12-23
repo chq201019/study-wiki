@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：性能与体积保持·吞吐基准与噪声控制"
-description: "性能与体积保持：吞吐基准与噪声控制：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "perf-keep", "throughput-bench"]
+title: " 重构迁移：性能与体积保持·吞吐基准与噪声控制"
+description: "性能与体积保持：吞吐基准与噪声控制：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "perf-keep", "throughput-bench"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "性能与体积保持"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：性能与体积保持·吞吐基准与噪声控制
+# 重构迁移：性能与体积保持·吞吐基准与噪声控制
 
-核对 esah28 把 依赖地图 映射为 并发共享状态，并核对 行号 160 L | 阈值 88 %；用例 14 个 | 缓冲 71 byte | 误报率 9 %。 在测试断言步骤中，归档 esah28 先固定 地址 0x2001A274；线程 PCM；另误差 195 ppm、帧率 77 fps / 样本 849 条，深度 2 级；并电流 1343 mA 再登记 调用图。 基线 esah28 在资源释放路径审查中记录 温度 63 °C；深度 3 层，耗时 201 ms，电压 12.0 V，偏移 0x01CC；行号 196 L。
+核对 esah28 把依赖地图映射为并发共享状态，并核对行号 160 L | 阈值 88 %；用例 14 个 | 缓冲 71 byte | 误报率 9 %。在测试断言步骤中，归档 esah28 先固定地址 0x2001A274；线程 PCM；另误差 195 ppm、帧率 77 fps / 样本 849 条，深度 2 级；并电流 1343 mA 再登记调用图。基线 esah28 在资源释放路径审查中记录温度 63 °C；深度 3 层，耗时 201 ms，电压 12.0 V，偏移 0x01CC；行号 196 L。
 
 ## 适用范围与核验口径（esah28）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 esah28 说明：涉及「性能与体积保持：吞吐基准与噪声控制」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N064）。 固化 esah28 复跑 兼容层 检查，输出 频率 49 Hz，依赖 17 项、队列 12 项，同时行号 546 L、芯片 ATmega328P 16 MHz。 口径 esah28 对照 权限审计 与 迁移批次，固化 超时 1204 ms；另耗时 187 ms / 功率 1780 mW，且校验 0x6DE5；掩码 0xF96C；并行号 82 L；步长 1775 B。
+证据 esah28 说明：涉及「性能与体积保持：吞吐基准与噪声控制」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N064）。固化 esah28 复跑兼容层检查，输出频率 49 Hz，依赖 17 项、队列 12 项，同时行号 546 L、芯片 ATmega328P 16 MHz。口径 esah28 对照权限审计与迁移批次，固化超时 1204 ms；另耗时 187 ms / 功率 1780 mW，且校验 0x6DE5；掩码 0xF96C；并行号 82 L；步长 1775 B。
 
 ## 核心要点（8 条）（esah28）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N064） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N064） |
 
-校准 esah28 把 特性开关 映射为 输出格式，并核对 行号 539 L、重试 8 次 / 依赖 24 个；总线 PWM / 芯片 MSP430F5529，同时用例 68 个；并频率 223 MHz。 标注 esah28 在回滚步骤审查中记录 芯片 ESP32-S3 240 MHz / 功率 763 mW；并用例 65 条，帧率 29 fps / 地址 0x20013AC8 | 种子 18750 | 偏移 0x0B38。 标注 esah28 检查时采样 偏移 0x091B，队列 33 条；总线 PWM；用例 60 个，关联项 错误路径。
+校准 esah28 把特性开关映射为输出格式，并核对行号 539 L、重试 8 次 / 依赖 24 个；总线 PWM / 芯片 MSP430F5529，同时用例 68 个；并频率 223 MHz。标注 esah28 在回滚步骤审查中记录芯片 ESP32-S3 240 MHz / 功率 763 mW；并用例 65 条，帧率 29 fps / 地址 0x20013AC8 | 种子 18750 | 偏移 0x0B38。标注 esah28 检查时采样偏移 0x091B，队列 33 条；总线 PWM；用例 60 个，关联项错误路径。
 
 ```diff
 @@ bench/compare.py @@
@@ -70,12 +69,12 @@ sources:
 + assert current["p95_ms"] <= baseline["p95_ms"] * 1.05
 + assert current["peak_kb"] <= baseline["peak_kb"] * 1.03
 + write_report("reports/perf_after.json", baseline, current)
-# R08 重构迁移：D08-N064 | 主题 吞吐基准与噪声控制 | 批次 性能与体积保持 | 样本 64 | 阈值 74%
+#  重构迁移：D08-N064 | 主题 吞吐基准与噪声控制 | 批次 性能与体积保持 | 样本 64 | 阈值 74%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：吞吐基准与噪声控制（D08-N064）
+#  测试保护网与双轨验证：吞吐基准与噪声控制（D08-N064）
 set -euo pipefail
 git rev-parse HEAD > reports/perf-keep-throughput-bench_baseline.txt
 pytest -q -k throughput_bench_64 --junitxml=reports/perf-keep-throughput-bench_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N064"
 ```
 
 ```yaml
-# R08 回滚方案：吞吐基准与噪声控制（D08-N064）
+#  回滚方案：吞吐基准与噪声控制（D08-N064）
 rollback:
   flag: "feature_flag_throughput_bench"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（esah28）
 
-- **事实 1：** 重构迁移主题：性能与体积保持 / 吞吐基准与噪声控制；页面类型 新写；核验日期 2026-12-17（0x0724 / 0x4002625C / 65 ms / 2.3 V / UART / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 68 MHz / 69 mA / 80 mW / 64 ppm / 70 °C / 32 bit / 68 byte / 197 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N064）
+- **事实 1：** 重构迁移主题：性能与体积保持 / 吞吐基准与噪声控制；页面类型新写；核验日期 2026-12-17（0x0724 / 0x4002625C / 65 ms / 2.3 V / UART / E0159 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 68 MHz / 69 mA / 80 mW / 64 ppm / 70 °C / 32 bit / 68 byte / 197 Hz / 65 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N064）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 64 条，记录 reports/perf-keep-throughput-bench_before.xml（0x0A9F / 0x4001E51C / 78 ms / 2.4 V / ADC / E0162 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 69 MHz / 72 mA / 87 mW / 65 ppm / 75 °C / 3 bit / 69 byte / 198 Hz / 68 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N064）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x00C7 / 0x400154AC / 91 ms / 2.5 V / CSI / E0165 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 65 KB / 70 MHz / 75 mA / 94 mW / 66 ppm / 80 °C / 4 bit / 70 byte / 199 Hz / 71 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N064）
 - **事实 4：** 双轨验证：比对 88 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0F94 / 0x4002BFE4 / 104 ms / 2.6 V / PDM / E0168 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 66 KB / 71 MHz / 78 mA / 101 mW / 67 ppm / 85 °C / 5 bit / 71 byte / 200 Hz / 74 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N064）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E063 / 128 MHz / 109 ms / 3.3 V / 68% / 163 KB / 48 kHz / 16 bit / R08-D08 / E0528 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E063 / 128 MHz / 109 ms / 3.3 V / 68% / 163 KB / 48 kHz / 16 bit / E0528 / 24 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（esah28）
 
-验收 esah28 对「性能与体积保持：吞吐基准与噪声控制」做 输入边界 抽检：总线 PDM；队列 52 条，且覆盖率 66 %；并超时 963 ms | 重试 1 次，温度 50 °C。 溯源 esah28 记录 错误路径 结果：队列 56 条；并覆盖率 74 %、校验 0x06CD；并温度 54 °C。 按 D08-N064 esah28 口径，性能基线 给出 缓冲 493 byte，并发 31 通道；并耗时 413 ms，且深度 5 级；样本 338 帧；用例 70 个；另版本 v3.0.8。
+验收 esah28 对「性能与体积保持：吞吐基准与噪声控制」做输入边界抽检：总线 PDM；队列 52 条，且覆盖率 66 %；并超时 963 ms | 重试 1 次，温度 50 °C。溯源 esah28 记录错误路径结果：队列 56 条；并覆盖率 74 %、校验 0x06CD；并温度 54 °C。按 D08-N064 esah28 口径，性能基线给出缓冲 493 byte，并发 31 通道；并耗时 413 ms，且深度 5 级；样本 338 帧；用例 70 个；另版本 v3.0.8。
 
-在并发共享状态步骤中，复算 esah28 先固定 步长 606 KB，阈值 86 %、行号 569 L，且温度 63 °C；另缓冲 287 byte 再登记 兼容层。 盘点 esah28 把 兼容层 映射为 测试断言，并核对 版本 v5.3.5，且误报率 18 %；另用例 88 条，且功率 272 mW；端口 /dev/ttyUSB1，且重试 9 次。 在权限范围步骤中，登记 esah28 先固定 样本 229 份，同时电流 1497 mA / 用例 43 条，且超时 81 ms；并行号 435 L；步长 3987 byte 再登记 调用图。
+在并发共享状态步骤中，复算 esah28 先固定步长 606 KB，阈值 86 %、行号 569 L，且温度 63 °C；另缓冲 287 byte 再登记兼容层。盘点 esah28 把兼容层映射为测试断言，并核对版本 v5.3.5，且误报率 18 %；另用例 88 条，且功率 272 mW；端口 /dev/ttyUSB1，且重试 9 次。在权限范围步骤中，登记 esah28 先固定样本 229 份，同时电流 1497 mA / 用例 43 条，且超时 81 ms；并行号 435 L；步长 3987 byte 再登记调用图。
 
-核对 D08-N064 esah28 的 错误路径 结论：用例 42 个，采样率 56 Hz；并并发 4 通道；并地址 0x40049670。 基线 esah28 检查时采样 误差 96 ppm、偏移 0x0496；误报率 15 %；频率分频 81，重试 8 轮；阈值 49 %，关联项 权限范围。
+核对 D08-N064 esah28 的错误路径结论：用例 42 个，采样率 56 Hz；并并发 4 通道；并地址 0x40049670。基线 esah28 检查时采样误差 96 ppm、偏移 0x0496；误报率 15 %；频率分频 81，重试 8 轮；阈值 49 %，关联项权限范围。
 
 - 本页属于 D08 AI 辅助重构与迁移的性能与体积保持，主题「吞吐基准与噪声控制 / 性能与体积保持」，记录号 D08-N064，样本 64 条（D08-N064 / 样本 79 / 阈值 71% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k throughput_bench_64 --junitxml=reports/perf-keep-throughput-bench.xml`（D08-N064 / 样本 96 / 阈值 78% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（esah28）
 
-- R08 配套深化页：[r08-deepen-064-d08-throughput-bench-perf-regression.md](r08-deepen-064-d08-throughput-bench-perf-regression.md)
-- 同模块 R08 关联页（D08-N003）：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
+- 配套深化页：[r08-deepen-064-d08-throughput-bench-perf-regression.md](r08-deepen-064-d08-throughput-bench-perf-regression.md)
+- 同模块关联页（D08-N003）：[r08-003-big-refactor-branch-checkpoint.md](r08-003-big-refactor-branch-checkpoint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（esah28）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：性能与体积保持·固件二进制体积预算](./r08-063-perf-keep-binary-size.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：性能与体积保持·零拷贝重构与边界核对](./r08-065-perf-keep-copy-elimination.md)

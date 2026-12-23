@@ -1,18 +1,16 @@
 ---
-title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉（nRF52 ↔ nRF5340 · R02-001）"
-description: "nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉；适用 nRF52 ↔ nRF5340 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉（nRF52 ↔ nRF5340）"
+description: "nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉；适用 nRF52 ↔ nRF5340 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/引脚映射"
   - "series/nrf-cross"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "引脚映射"
 series: "nrf-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 ↔ nRF5340 / nRF52 ↔ nRF5340 / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIOTE/DPPIC/TIMER/RTC API 文档"
 ---
 
-# nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉（nRF52 ↔ nRF5340 · R02-001）
+# nRF52/53/54 跨系列｜nRF52 ↔ nRF5340 引脚映射速查表：GPIO 输入输出与上下拉（nRF52 ↔ nRF5340）
 
-> **适用型号/版本**：nRF52 ↔ nRF5340（代表：nRF52 ↔ nRF5340）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：nRF52 ↔ nRF5340（代表：nRF52 ↔ nRF5340）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择 · GPIO 输入输出与上下拉**：超声波 HC-SR04（GPIO + 分压）、SAADC 光敏（DK AIN 引脚）、低功耗唤醒按键（SENSE + System OFF） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 nRF52：1.7–3.6 V（nRF52840 支持 1.7–5.5 V 经高压稳压器；GPIO 电平为 VDD）；nRF5340：1.7–5.5 V 供电（按型号与稳压器模式）；GPIO 电平为 VDD（高发 3.0/3.3 V） 设计电平与限流。
 9. **低功耗与定时引脚约束（GPIO 输入输出与上下拉）**：nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设置；低频时钟可切 LFXO/LFRC 或合成时钟；nRF5340：应用核 System ON/Idle/System OFF；网络核独立 RUN/IDLE/SLEEP/SYSTEM OFF 状态；借助 DPPIC/唤醒控制器协同；System OFF 唤醒源含 GPIO SENSE、NFC、网络核事件；低功耗唤醒引脚需来自 POWER_RESET 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **GPIO 输入输出与上下拉｜封装/板卡/版本差异**：同系列不同封装或板卡（nRF52832 ↔ nRF5340、nRF52840 ↔ nRF54L15）可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉复核，丝印编号不等于芯片物理引脚号。
-11. **GPIO 输入输出与上下拉 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 nRF52 与 nRF5340 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **GPIO 输入输出与上下拉 / 迁移与原理图复用排查**：本篇为跨平台对照，涉及 nRF52 与 nRF5340 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **核验与来源 · GPIO 输入输出与上下拉**：核验日期 2026-12-16；依据 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK） 与 Nordic nRF5340 Product Specification v1.8（GPIO/GPIOTE/DPPIC/TIMER/RTC/POWER/CLOCK）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52 ↔ nRF5340 · R02-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52 ↔ nRF5340 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: SWDIO/SWCLK（调试，固定引脚） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -81,7 +79,7 @@ void r02_gpio_init(void) {
 ### nRF5340 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF52 ↔ nRF5340 · R02-001
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF5340 · nRF52 ↔ nRF5340 · 
  * 主题: GPIO 输入输出与上下拉 | 焦点: SWDIO/SWCLK（调试，固定引脚） */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -95,7 +93,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 nRF52 ↔ nRF5340（nRF52 ↔ nRF5340）的「GPIO 输入输出与上下拉」时，把 SWDIO/SWCLK（调试，固定引脚） 作为入口、DEC1–DEC6 去耦电容引脚（按参考设计） 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 nRF52 与 nRF5340 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 nRF52 ↔ nRF5340（nRF52 ↔ nRF5340）的「GPIO 输入输出与上下拉」时，把 SWDIO/SWCLK（调试，固定引脚） 作为入口、DEC1–DEC6 去耦电容引脚（按参考设计） 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 nRF52 与 nRF5340 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -109,21 +107,21 @@ void r02_gpio_init(void) {
 
 - 本篇为跨平台对照，涉及 nRF52 与 nRF5340 两侧；迁移前先比对本篇「GPIO 输入输出与上下拉」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（nRF52 ↔ nRF5340）：围绕「GPIO 输入输出与上下拉」在 SWDIO/SWCLK（调试，固定引脚） 上搭建最小复验，记录 `west build -b nrf5340dk/nrf5340/cpunet -p` 的输出，并复核 `GPIO_OUT/OUTSET/OUTCLR/IN` 的读回值。
-- 任务 B：以 DEC1–DEC6 去耦电容引脚（按参考设计） 作交叉排查，对照 `TIMER_PRESCALER` 与 `TIMER1_IRQn` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 DEC1–DEC6 去耦电容引脚（按参考设计） 作交叉排查，对照 `TIMER_PRESCALER` 与 `TIMER1_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN）」边界场景，按本页定位步骤排查并用 `nrfjprog --ids` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52 ↔ nRF5340｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 nRF52 ↔ nRF5340｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | nRF52 ↔ nRF5340 | nRF52 ↔ nRF5340
+#  复核命令单 | nRF52 ↔ nRF5340 | nRF52 ↔ nRF5340
 # 主题: GPIO 输入输出与上下拉 | 焦点: SWDIO/SWCLK（调试，固定引脚）
 nrfutil device list
 west build -t menuconfig
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
 west --version
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -142,4 +140,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-nrf-cross-pinout-002.md)
+- [相关速查表：（同系列同表型）](./r02-nrf-cross-pinout-002.md)
+
+---
+
+**上一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF54 外设/寄存器速查表：GPIO_PIN](./r02-nrf-cross-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52/53/54 跨系列｜nRF52 ↔ nRF54 引脚映射速查表：中断引脚与边沿触发映](./r02-nrf-cross-pinout-002.md)

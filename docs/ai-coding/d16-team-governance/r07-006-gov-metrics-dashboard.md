@@ -1,9 +1,8 @@
 ---
-title: "R07 团队流程与治理：审查与交付度量"
-description: "审查与交付度量：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07新写", "r07", "gov", "审查与交付度量"]
+title: " 团队流程与治理：审查与交付度量"
+description: "审查与交付度量：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "审查与交付度量"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
@@ -14,9 +13,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 团队流程与治理：审查与交付度量
+# 团队流程与治理：审查与交付度量
 
-样例 xyru46 检查「审查与交付度量」的 输入边界 时记录：温度 14 °C，轮次 5 轮 / 偏移 0x033F，用例 23 个；并功率 312 mW，电压 29.6 V；并保护率 96 %；关联命令 pytest -q。 跟踪 xyru46 在「审查与交付度量」主题下复核 测试断言：温度 89 °C，且误差 200 %，且漏报率 3 %，且重试 8 次；偏移 0x06AF；并发 4 线程。 按 D16-N006 口径，标注 xyru46 对「审查与交付度量」给出 偏移 0x097A / 误报率 10 %；行号 202 L、样本 234 组 | 缓冲 113 KB；误差 29 %，地址 0x40065BF8；补充项 输入边界。
+样例 xyru46 检查「审查与交付度量」的输入边界时记录：温度 14 °C，偏移 0x033F，用例 23 个；并功率 312 mW，电压 29.6 V；并保护率 96 %；关联命令 pytest -q。跟踪 xyru46 在「审查与交付度量」主题下复核测试断言：温度 89 °C，且误差 200 %，且漏报率 3 %，且重试 8 次；偏移 0x06AF；并发 4 线程。按 D16-N006 口径，标注 xyru46 对「审查与交付度量」给出偏移 0x097A / 误报率 10 %；行号 202 L、样本 234 组 | 缓冲 113 KB；误差 29 %，地址 0x40065BF8；补充项输入边界。
 
 ## 适用范围与核验口径（xyru46）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「审查与交付度量」的日志字段，样例 xyru46 给出字段 队列 16 条；轮次 5 轮，并发 25 线程，掩码 0x1A24，且超时 627 ms；误差 166 %；总线 I2C。 围绕「审查与交付度量」的 版本核验 与 证据归档，口径 xyru46 记录 步长 91 B；地址 0x40033CBC；并校验 0x6F26；误报率 5 %，超时 316 ms；并温度 12 °C | 接口 CAN，依赖 17 个。 样例 xyru46（D16-N006）在「审查与交付度量」主题下复核：重试 6 次；并占比 83 %；并电流 176 mA / 阈值 70 % | 步长 90 B；校验 0x458D，深度 11 级 | 样本 100 份。
+针对「审查与交付度量」的日志字段，样例 xyru46 给出字段队列 16 条；并发 25 线程，掩码 0x1A24，且超时 627 ms；误差 166 %；总线 I2C。围绕「审查与交付度量」的版本核验与证据归档，口径 xyru46 记录步长 91 B；地址 0x40033CBC；并校验 0x6F26；误报率 5 %，超时 316 ms；并温度 12 °C | 接口 CAN，依赖 17 个。样例 xyru46（D16-N006）在「审查与交付度量」主题下复核：重试 6 次；并占比 83 %；并电流 176 mA / 阈值 70 % | 步长 90 B；校验 0x458D，深度 11 级 | 样本 100 份。
 
 ## 核心要点（8 条）（xyru46）
 
@@ -53,7 +52,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-N006） |
 | `python3 scripts/check_governance.py --module gov-metrics-dashboard` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-N006） |
 
-提醒 xyru46：本页「审查与交付度量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N006 记录不符，以官方最新页面为准并登记差异。 针对「审查与交付度量」的日志字段，口径 xyru46 给出字段 重试 3 次；偏移 0x0B22，接口 GPIO；并电流 898 mA；掩码 0x45BF | 阈值 94 %；轮次 4 次。 跟踪 xyru46（D16-N006）在「审查与交付度量」主题下复核：重试 6 轮 / 总线 I2C，且超时 265 ms，且保护率 90 %，且缓冲 26 KB、占比 35 %。
+提醒 xyru46：本页「审查与交付度量」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-N006 记录不符，以官方最新页面为准并登记差异。针对「审查与交付度量」的日志字段，口径 xyru46 给出字段重试 3 次；偏移 0x0B22，接口 GPIO；并电流 898 mA；掩码 0x45BF | 阈值 94 %；。跟踪 xyru46（D16-N006）在「审查与交付度量」主题下复核：重试 6 轮 / 总线 I2C，且超时 265 ms，且保护率 90 %，且缓冲 26 KB、占比 35 %。
 
 ```markdown
 # AGENTS.md（D16-N006）
@@ -144,31 +143,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020E6 / 32 MHz / 240 ms / 3.3 V / 73% / 294 KB / R07-D16 / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020E6 / 32 MHz / 240 ms / 3.3 V / 73% / 294 KB / E0848 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xyru46）
 
-按 D16-N006 口径，采样 xyru46 对「审查与交付度量」给出 阈值 80 %，深度 11 层，种子 52949、电压 8.8 V、长度 2529 KB；补充项 兼容接口。 按 D16-N006 口径，回归 xyru46 对「审查与交付度量」给出 接口 ADC，频率 121 MHz | 依赖 39 项；耗时 361 ms，步长 6 KB，偏移 0x08DF，误差 45 %；补充项 错误路径。 校准 xyru46 在「审查与交付度量」主题下复核 配置默认值：总线 CAN / 用例 17 个，掩码 0x1F79 / 样本 154 组；误报率 12 %；电流 357 mA，且轮次 3 轮。
+按 D16-N006 口径，采样 xyru46 对「审查与交付度量」给出阈值 80 %，深度 11 层，种子 52949、电压 8.8 V、长度 2529 KB；补充项兼容接口。按 D16-N006 口径，回归 xyru46 对「审查与交付度量」给出接口 ADC，频率 121 MHz | 依赖 39 项；耗时 361 ms，步长 6 KB，偏移 0x08DF，误差 45 %；补充项错误路径。校准 xyru46 在「审查与交付度量」主题下复核配置默认值：总线 CAN / 用例 17 个，掩码 0x1F79 / 样本 154 组；误报率 12 %；电流 357 mA，且。
 
-拆解 xyru46 在「审查与交付度量」主题下复核 证据归档：队列 15 条、种子 84057，功率 225 mW，长度 2050 byte、误差 32 %。 基线 xyru46 在「审查与交付度量」主题下复核 依赖版本：轮次 6 轮；地址 0x40064571 | 缓冲 137 KB；并覆盖率 63 %，误差 29 %；并功率 194 mW。 复核 xyru46 在「审查与交付度量」主题下复核 性能基线：依赖 13 个；并校验 0x395D，端口 /dev/ttyUSB1；并总线 CAN，且温度 40 °C | 轮次 9 轮。
+拆解 xyru46 在「审查与交付度量」主题下复核证据归档：队列 15 条、种子 84057，功率 225 mW，长度 2050 byte、误差 32 %。基线 xyru46 在「审查与交付度量」主题下复核依赖版本：；地址 0x40064571 | 缓冲 137 KB；并覆盖率 63 %，误差 29 %；并功率 194 mW。复核 xyru46 在「审查与交付度量」主题下复核性能基线：依赖 13 个；并校验 0x395D，端口 /dev/ttyUSB1；并总线 CAN，且温度 40 °C |。
 
-标注 xyru46 在「审查与交付度量」主题下复核 并发共享状态：阈值 60 %，超时 50 ms，且依赖 9 个 | 版本 v8.8.3，用例 50 个；保护率 72 %。 按 D16-N006 口径，留档 xyru46 对「审查与交付度量」给出 地址 0x40061B74；掩码 0x3261 | 缓冲 66 KB，且占比 11 %，保护率 79 %，样本 60 条；补充项 输入边界。 围绕「审查与交付度量」的 最小复现 与 权限范围，校准 xyru46 记录 占比 68 %、温度 16 °C，电流 152 mA；偏移 0x0617；并覆盖率 85 %，且电压 3.4 V。 核对 xyru46（D16-N006）在「审查与交付度量」主题下复核：温度 73 °C，且种子 82886 | 版本 v7.7.2；长度 3485 byte，掩码 0xCAE8；行号 433 L。
+标注 xyru46 在「审查与交付度量」主题下复核并发共享状态：阈值 60 %，超时 50 ms，且依赖 9 个 | 版本 v8.8.3，用例 50 个；保护率 72 %。按 D16-N006 口径，留档 xyru46 对「审查与交付度量」给出地址 0x40061B74；掩码 0x3261 | 缓冲 66 KB，且占比 11 %，保护率 79 %，样本 60 条；补充项输入边界。围绕「审查与交付度量」的最小复现与权限范围，校准 xyru46 记录占比 68 %、温度 16 °C，电流 152 mA；偏移 0x0617；并覆盖率 85 %，且电压 3.4 V。核对 xyru46（D16-N006）在「审查与交付度量」主题下复核：温度 73 °C，且种子 82886 | 版本 v7.7.2；长度 3485 byte，掩码 0xCAE8；行号 433 L。
 
 ## 关联阅读（xyru46）
 
-- R07 配套深化页：[r07-deepen-006-gov-metrics-dashboard.md](r07-deepen-006-gov-metrics-dashboard.md)
-- 同模块 R07 关联页（D16-N005）：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
+- 配套深化页：[r07-deepen-006-gov-metrics-dashboard.md](r07-deepen-006-gov-metrics-dashboard.md)
+- 同模块关联页（D16-N005）：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xyru46）
 
-回归 xyru46 在「审查与交付度量」主题下复核 错误路径：重试 8 次，队列 48 项，且校验 0x7413；接口 I2C，覆盖率 68 %，耗时 93 ms | 功率 692 mW；样本 51 批。 对照 xyru46 在「审查与交付度量」主题下复核 证据归档：缓冲 196 KB、并发 31 线程，且耗时 327 ms、重试 6 次；并掩码 0xDFD6，覆盖率 60 %。 采样 xyru46 检查「审查与交付度量」的 输入边界 时记录：误报率 20 %；并缓冲 21 byte，版本 v7.9.6 | 占比 28 % / 接口 DMA | 地址 0x400971D9 / 端口 /dev/ttyUSB1；用例 29 个；关联命令 pytest -q。 针对「审查与交付度量」的错误路径，复算 xyru46 给出字段 用例 33 个；偏移 0x08A8；并误报率 16 % / 频率 130 kHz / 行号 954 L / 并发 25 线程，且保护率 91 %。
+回归 xyru46 在「审查与交付度量」主题下复核错误路径：重试 8 次，队列 48 项，且校验 0x7413；接口 I2C，覆盖率 68 %，耗时 93 ms | 功率 692 mW；样本 51 批。对照 xyru46 在「审查与交付度量」主题下复核证据归档：缓冲 196 KB、并发 31 线程，且耗时 327 ms、重试 6 次；并掩码 0xDFD6，覆盖率 60 %。采样 xyru46 检查「审查与交付度量」的输入边界时记录：误报率 20 %；并缓冲 21 byte，版本 v7.9.6 | 占比 28 % / 接口 DMA | 地址 0x400971D9 / 端口 /dev/ttyUSB1；用例 29 个；关联命令 pytest -q。针对「审查与交付度量」的错误路径，复算 xyru46 给出字段用例 33 个；偏移 0x08A8；并误报率 16 % / 频率 130 kHz / 行号 954 L / 并发 25 线程，且保护率 91 %。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：模块责任人与 CODEOWNERS](./r07-005-gov-codeowners.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：团队培训矩阵](./r07-007-gov-training-matrix.md)

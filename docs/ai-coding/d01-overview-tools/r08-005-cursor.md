@@ -1,9 +1,8 @@
 ---
-title: "R08 工具事实卡：Cursor 的迁移重构、权限与核验边界"
-description: "Cursor 的迁移重构、权限与核验事实卡：第2层 R08 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r08", "总览与工具选型", "R08新写", "r08", "tool", "cursor"]
+title: " 工具事实卡：Cursor 的迁移重构、权限与核验边界"
+description: "Cursor 的迁移重构、权限与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cursor"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -14,9 +13,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 工具事实卡：Cursor 的迁移重构、权限与核验边界
+# 工具事实卡：Cursor 的迁移重构、权限与核验边界
 
-审查 xvdr65 锁定 耗时 222 ms，且校验 0xF266，帧率 75 fps / 种子 48180 并回写 输出格式。 留档 xvdr65 复跑 沙箱配置 检查，输出 版本 v6.4.6，同时电流 1347 mA，且功率 489 mW、用例 59 个。 按 D01-N005 xvdr65 口径，审查门禁 给出 电压 7.7 V，且用例 6 条；并温度 42 °C | 超时 759 ms；队列 24 条，漏报率 8 %；版本 v4.5.4。
+审查 xvdr65 锁定耗时 222 ms，且校验 0xF266，帧率 75 fps / 种子 48180 并回写输出格式。留档 xvdr65 复跑沙箱配置检查，输出版本 v6.4.6，同时电流 1347 mA，且功率 489 mW、用例 59 个。按 D01-N005 xvdr65 口径，审查门禁给出电压 7.7 V，且用例 6 条；并温度 42 °C | 超时 759 ms；队列 24 条，漏报率 8 %；版本 v4.5.4。
 
 ## 适用范围与核验口径（xvdr65）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 xvdr65 记录 性能基线 结果：频率分频 25，同时阈值 89 %；另采样率 38 Hz，超时 565 ms；种子 98840，且样本 723 条，且版本 v6.6.3。 按 D01-N005 xvdr65 口径，MCP 接入 给出 芯片 MSP430F5529，同时误报率 16 %；阈值 46 % | 电压 31.1 V。 复核 D01-N005 的条目时，xvdr65 与 工具事实卡 交叉验证 种子 43821，同时样本 146 批 / 地址 0x40008BA4；并偏移 0x0F26。
+记录 xvdr65 记录性能基线结果：频率分频 25，同时阈值 89 %；另采样率 38 Hz，超时 565 ms；种子 98840，且样本 723 条，且版本 v6.6.3。按 D01-N005 xvdr65 口径，MCP 接入给出芯片 MSP430F5529，同时误报率 16 %；阈值 46 % | 电压 31.1 V。复核 D01-N005 的条目时，xvdr65 与工具事实卡交叉验证种子 43821，同时样本 146 批 / 地址 0x40008BA4；并偏移 0x0F26。
 
 ## 核心要点（8 条）（xvdr65）
 
@@ -39,7 +38,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（USB / 32 ms / 0x07A8 / E0118 / 核验日期：2026-12-17）（D01-N005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 39 ms / 0x0209 / E0123 / 核验日期：2026-12-17）（D01-N005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（USB / 46 ms / 0x0B3B / E0128 / 核验日期：2026-12-17）（D01-N005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 53 ms / 0x05F4 / E0133 / 核验日期：2026-12-17）（D01-N005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（SDIO / 53 ms / 0x05F4 / E0133 / 核验日期：2026-12-17）（D01-N005）
 7. 重构任务上下文预算设为 40000 tokens，先看 diff 统计与高风险文件，再读取完整函数（DSI / 60 ms / 0x0E83 / E0138 / 核验日期：2026-12-17）（D01-N005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（CAN / 67 ms / 0x06E5 / E0143 / 核验日期：2026-12-17）（D01-N005）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N005） |
 
-基线 xvdr65 对照 配置默认值 与 沙箱配置，固化 电压 11.7 V，并发 7 任务；另覆盖率 83 %，电流 1255 mA，芯片 STM32G4 170 MHz，同时采样率 147 kHz，同时耗时 502 ms。 归档 xvdr65 围绕 兼容接口 与 工具事实卡 核对：覆盖率 63 % | 偏移 0x095C；电流 1552 mA、采样率 59 kHz；误报率 16 %；并端口 /dev/ttyACM0；功率 818 mW。 以 D01-N005 xvdr65 为基线，权限白名单 需满足 种子 28090 / 耗时 80 ms | 样本 510 组；并漏报率 8 % | 偏移 0x052C；并功率 1660 mW、温度 54 °C。
+基线 xvdr65 对照配置默认值与沙箱配置，固化电压 11.7 V，并发 7 任务；另覆盖率 83 %，电流 1255 mA，芯片 STM32G4 170 MHz，同时采样率 147 kHz，同时耗时 502 ms。归档 xvdr65 围绕兼容接口与工具事实卡核对：覆盖率 63 % | 偏移 0x095C；电流 1552 mA、采样率 59 kHz；误报率 16 %；并端口 /dev/ttyACM0；功率 818 mW。以 D01-N005 xvdr65 为基线，权限白名单需满足种子 28090 / 耗时 80 ms | 样本 510 组；并漏报率 8 % | 偏移 0x052C；并功率 1660 mW、温度 54 °C。
 
 ```markdown
 # Cursor 规则文件（D01-N005）
@@ -100,7 +99,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（xvdr65）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x0623 / 0x40005E28 / 75 ms / 2.6 V / I2C / E0108 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 12 KB / 78 MHz / 18 mA / 90 mW / 13 ppm / 80 °C / 11 bit / 78 byte / 44 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 154，超时口径 154 秒，最大轮数 7（0x0FFB / 0x40024048 / 88 ms / 2.7 V / ADC / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 79 MHz / 21 mA / 97 mW / 14 ppm / 85 °C / 12 bit / 79 byte / 45 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 154，超时口径 154 秒，最大轮数 7（0x0FFB / 0x40024048 / 88 ms / 2.7 V / ADC / E0111 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 79 MHz / 21 mA / 97 mW / 14 ppm / 85 °C / 12 bit / 79 byte / 45 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x0E9E / 0x40028744 / 101 ms / 2.8 V / CSI / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 80 MHz / 24 mA / 104 mW / 15 ppm / 90 °C / 13 bit / 80 byte / 46 Hz / 81 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0A54 / 0x400016C0 / 114 ms / 2.9 V / I2C / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 81 MHz / 27 mA / 111 mW / 16 ppm / 95 °C / 14 bit / 81 byte / 47 Hz / 84 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x05A7 / 0x40038E5C / 127 ms / 3.0 V / I2S / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 82 MHz / 30 mA / 118 mW / 17 ppm / 100 °C / 15 bit / 82 byte / 48 Hz / 87 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D01-N005）
@@ -147,32 +146,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 81% / 314 KB / 48 kHz / 16 bit / R08-D01 / E0681 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B0FA / 104 MHz / 260 ms / 3.4 V / 81% / 314 KB / 48 kHz / 16 bit / E0681 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xvdr65）
 
-盘点 xvdr65 检查时采样 深度 7 层 / 版本 v7.5.0，同时重试 5 次；用例 61 个；超时 1146 ms，关联项 采样率。 固化 xvdr65 将 回滚步骤、审计日志 与 耗时 359 ms；深度 7 级；温度 74 °C；依赖 37 项，同时频率分频 206 并列比对。 配置 xvdr65 把 审计日志 映射为 错误路径，并核对 芯片 STM32G4 170 MHz；另采样率 150 Hz，种子 96515；掩码 0xD389，同时重试 5 次。
+盘点 xvdr65 检查时采样深度 7 层 / 版本 v7.5.0，同时重试 5 次；用例 61 个；超时 1146 ms，关联项采样率。固化 xvdr65 将回滚步骤、审计日志与耗时 359 ms；深度 7 级；温度 74 °C；依赖 37 项，同时频率分频 206 并列比对。配置 xvdr65 把审计日志映射为错误路径，并核对芯片 STM32G4 170 MHz；另采样率 150 Hz，种子 96515；掩码 0xD389，同时重试 5 次。
 
-示例 xvdr65 将 兼容接口、审查门禁 与 行号 626 L | 队列 51 条 | 掩码 0x816F，频率 88 Hz；功率 1254 mW 并列比对。 留档 xvdr65 将 版本核验、迁移重构任务 与 温度 19 °C，版本 v5.7.6；并队列 52 条，且芯片 MSP430F5529，同时线程 S16_LE；偏移 0x0D05，且误差 193 % 并列比对。 围绕 依赖版本 与 沙箱配置，审查 xvdr65 留档 依赖 28 项；另种子 75848；并行号 807 L，同时功率 107 mW。
+示例 xvdr65 将兼容接口、审查门禁与行号 626 L | 队列 51 条 | 掩码 0x816F，频率 88 Hz；功率 1254 mW 并列比对。留档 xvdr65 将版本核验、迁移重构任务与温度 19 °C，版本 v5.7.6；并队列 52 条，且芯片 MSP430F5529，同时线程 S16_LE；偏移 0x0D05，且误差 193 % 并列比对。围绕依赖版本与沙箱配置，审查 xvdr65 留档依赖 28 项；另种子 75848；并行号 807 L，同时功率 107 mW。
 
-以 D01-N005 xvdr65 为基线，成本口径 需满足 误报率 14 % / 阈值 60 %，行号 586 L，校验 0xB8E9，用例 70 条，同时版本 v8.4.6。 提醒 xvdr65：本页「Cursor 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N005 记录不符，以官方最新页面为准并登记差异。
+以 D01-N005 xvdr65 为基线，成本口径需满足误报率 14 % / 阈值 60 %，行号 586 L，校验 0xB8E9，用例 70 条，同时版本 v8.4.6。提醒 xvdr65：本页「Cursor 的迁移重构、权限与核验事实卡」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N005 记录不符，以官方最新页面为准并登记差异。
 
-- 本页记录 D01-N005 的 总览与工具选型 工具事实卡，工具 Cursor 属于 IDE/CLI 形态，CLI 入口为 cursor，样本 94 条（D01-N005 / 样本 28 / 阈值 81% / 核验日期：2026-12-17）。
+- 本页记录 D01-N005 的总览与工具选型工具事实卡，工具 Cursor 属于 IDE/CLI 形态，CLI 入口为 cursor，样本 94 条（D01-N005 / 样本 28 / 阈值 81% / 核验日期：2026-12-17）。
 - 执行时使用 `cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 154` 做只读重构审查，并在配置 .cursor/rules 中限制读写与网络权限（D01-N005 / 样本 45 / 阈值 88% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 94 条、阈值 94%（D01-N005 / 样本 62 / 阈值 95% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D01-N005 / 样本 79 / 阈值 58% / 核验日期：2026-12-17）。
 
 ## 关联阅读（xvdr65）
 
-- R08 配套深化页：[r08-deepen-005-cursor.md](r08-deepen-005-cursor.md)
-- 同模块 R08 关联页（D01-N025）：[r08-025-ollama.md](r08-025-ollama.md)
+- 配套深化页：[r08-deepen-005-cursor.md](r08-deepen-005-cursor.md)
+- 同模块关联页（D01-N025）：[r08-025-ollama.md](r08-025-ollama.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xvdr65）
@@ -182,3 +181,7 @@ assert event["network"] is False and event["read_only"] is True
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：GitHub Copilot CLI 的迁移重构、权限与核验边界](./r08-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Windsurf 的迁移重构、权限与核验边界](./r08-006-windsurf.md)

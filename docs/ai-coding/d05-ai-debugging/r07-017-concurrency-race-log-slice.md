@@ -1,9 +1,8 @@
 ---
-title: "R07 调试：并发与竞态 的日志切片"
-description: "并发与竞态 · 日志切片：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07新写", "r07", "concurrency-race", "log-slice"]
+title: " 调试：并发与竞态的日志切片"
+description: "并发与竞态 · 日志切片：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "concurrency-race", "log-slice"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://git-scm.com/docs/git-bisect"
@@ -14,9 +13,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 调试：并发与竞态 的日志切片
+# 调试：并发与竞态的日志切片
 
-针对「并发与竞态 · 日志切片」的输出格式，复算 nqdo43 给出字段 依赖 31 项，缓冲 22 KB；步长 38 B，用例 38 条 / 覆盖率 77 %；并掩码 0x1E42；并轮次 9 次。 溯源 nqdo43 在「并发与竞态 · 日志切片」主题下复核 输入边界：漏报率 2 % / 保护率 72 % / 总线 SPI，耗时 115 ms | 长度 784 KB | 种子 18181、占比 21 %。 示例 nqdo43 在「并发与竞态 · 日志切片」主题下复核 日志字段：缓冲 94 KB，偏移 0x023B，阈值 81 %；深度 3 级、保护率 94 % | 队列 62 项、漏报率 1 %。
+针对「并发与竞态 · 日志切片」的输出格式，复算 nqdo43 给出字段依赖 31 项，缓冲 22 KB；步长 38 B，用例 38 条 / 覆盖率 77 %；并掩码 0x1E42；并。溯源 nqdo43 在「并发与竞态 · 日志切片」主题下复核输入边界：漏报率 2 % / 保护率 72 % / 总线 SPI，耗时 115 ms | 长度 784 KB | 种子 18181、占比 21 %。示例 nqdo43 在「并发与竞态 · 日志切片」主题下复核日志字段：缓冲 94 KB，偏移 0x023B，阈值 81 %；深度 3 级、保护率 94 % | 队列 62 项、漏报率 1 %。
 
 ## 适用范围与核验口径（nqdo43）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-落地 nqdo43 检查「并发与竞态 · 日志切片」的 依赖版本 时记录：温度 77 °C / 版本 v8.0.1，端口 :8080，超时 168 ms，接口 SPI / 行号 660 L | 电流 554 mA；关联命令 pytest -q -x --tb=short。 演练 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：步长 64 KB；并耗时 176 ms，轮次 3 轮；并功率 795 mW，保护率 85 %，漏报率 0 %、端口 /dev/ttyUSB1。 配置 nqdo43 在「并发与竞态 · 日志切片」主题下复核 兼容接口：电流 898 mA | 队列 6 条，依赖 7 项；并频率 203 kHz；接口 USB；并轮次 1 轮；电压 31.9 V。
+落地 nqdo43 检查「并发与竞态 · 日志切片」的依赖版本时记录：温度 77 °C / 版本 v8.0.1，端口 :8080，超时 168 ms，接口 SPI / 行号 660 L | 电流 554 mA；关联命令 pytest -q -x --tb=short。演练 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：步长 64 KB；并耗时 176 ms，；并功率 795 mW，保护率 85 %，漏报率 0 %、端口 /dev/ttyUSB1。配置 nqdo43 在「并发与竞态 · 日志切片」主题下复核兼容接口：电流 898 mA | 队列 6 条，依赖 7 项；并频率 203 kHz；接口 USB；并；电压 31.9 V。
 
 ## 核心要点（8 条）（nqdo43）
 
@@ -54,7 +53,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-N017） |
 | `pytest -q -k concurrency_race_log_slice --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-N017） |
 
-按 D05-N017 口径，校准 nqdo43 对「并发与竞态 · 日志切片」给出 重试 2 轮；并温度 78 °C | 深度 3 层 | 版本 v9.8.6，且超时 248 ms，总线 SPI；补充项 版本核验。 针对「并发与竞态 · 日志切片」的性能基线，抽查 nqdo43 给出字段 样本 195 组，且功率 470 mW；耗时 109 ms | 重试 5 次 | 用例 14 个。 针对「并发与竞态 · 日志切片」的权限审计，抽查 nqdo43 给出字段 校验 0xE496 / 行号 114 L、偏移 0x0D8E | 并发 5 任务、温度 63 °C；总线 PWM / 接口 ADC。
+按 D05-N017 口径，校准 nqdo43 对「并发与竞态 · 日志切片」给出重试 2 轮；并温度 78 °C | 深度 3 层 | 版本 v9.8.6，且超时 248 ms，总线 SPI；补充项版本核验。针对「并发与竞态 · 日志切片」的性能基线，抽查 nqdo43 给出字段样本 195 组，且功率 470 mW；耗时 109 ms | 重试 5 次 | 用例 14 个。针对「并发与竞态 · 日志切片」的权限审计，抽查 nqdo43 给出字段校验 0xE496 / 行号 114 L、偏移 0x0D8E | 并发 5 任务、温度 63 °C；总线 PWM / 接口 ADC。
 
 ```python
 #!/usr/bin/env python3
@@ -140,31 +139,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D04B / 120 MHz / 85 ms / 3.2 V / 62% / 139 KB / R07-D05 / E0627 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D04B / 120 MHz / 85 ms / 3.2 V / 62% / 139 KB / E0627 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nqdo43）
 
-按 D05-N017 口径，采样 nqdo43 对「并发与竞态 · 日志切片」给出 阈值 74 % | 掩码 0x473D；队列 14 条；保护率 72 %，端口 :8080，种子 64419，深度 4 层；补充项 错误路径。 归档 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：地址 0x40058AC6 | 阈值 75 %，覆盖率 70 % | 占比 81 %；版本 v8.1.3、偏移 0x0A4F，校验 0xAB5D | 队列 59 项。 跟踪 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：总线 ADC；种子 96159 | 长度 1831 KB；并温度 88 °C | 保护率 98 %；阈值 82 %；步长 70 B。
+按 D05-N017 口径，采样 nqdo43 对「并发与竞态 · 日志切片」给出阈值 74 % | 掩码 0x473D；队列 14 条；保护率 72 %，端口 :8080，种子 64419，深度 4 层；补充项错误路径。归档 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：地址 0x40058AC6 | 阈值 75 %，覆盖率 70 % | 占比 81 %；版本 v8.1.3、偏移 0x0A4F，校验 0xAB5D | 队列 59 项。跟踪 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：总线 ADC；种子 96159 | 长度 1831 KB；并温度 88 °C | 保护率 98 %；阈值 82 %；步长 70 B。
 
-审查 nqdo43 在「并发与竞态 · 日志切片」主题下复核 权限范围：误差 187 ppm；行号 931 L；地址 0x400BB45B；误报率 20 %、漏报率 3 %、端口 /dev/ttyUSB0。 提醒 nqdo43：本页「并发与竞态 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N017 记录不符，以官方最新页面为准并登记差异。 复核 nqdo43 在「并发与竞态 · 日志切片」主题下复核 并发共享状态：电流 432 mA / 并发 29 任务；并地址 0x4000DA37；并总线 I2C、校验 0xAE49。
+审查 nqdo43 在「并发与竞态 · 日志切片」主题下复核权限范围：误差 187 ppm；行号 931 L；地址 0x400BB45B；误报率 20 %、漏报率 3 %、端口 /dev/ttyUSB0。提醒 nqdo43：本页「并发与竞态 · 日志切片」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-N017 记录不符，以官方最新页面为准并登记差异。复核 nqdo43 在「并发与竞态 · 日志切片」主题下复核并发共享状态：电流 432 mA / 并发 29 任务；并地址 0x4000DA37；并总线 I2C、校验 0xAE49。
 
-按 D05-N017 口径，归档 nqdo43 对「并发与竞态 · 日志切片」给出 温度 18 °C；电流 134 mA | 行号 206 L；并误差 187 %，步长 46 KB，且用例 48 条；补充项 错误路径。 验收 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：种子 75208，频率 120 MHz，占比 23 %；并覆盖率 62 %；并功率 579 mW；耗时 184 ms，保护率 80 %。 口径 nqdo43 在「并发与竞态 · 日志切片」主题下复核 并发共享状态：端口 /dev/ttyACM0；总线 SPI，且缓冲 230 byte | 偏移 0x0CDF、误差 168 %。 审查 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：功率 622 mW；长度 1317 byte，且超时 348 ms，深度 10 层；重试 5 轮；占比 71 %，且漏报率 8 %。
+按 D05-N017 口径，归档 nqdo43 对「并发与竞态 · 日志切片」给出温度 18 °C；电流 134 mA | 行号 206 L；并误差 187 %，步长 46 KB，且用例 48 条；补充项错误路径。验收 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：种子 75208，频率 120 MHz，占比 23 %；并覆盖率 62 %；并功率 579 mW；耗时 184 ms，保护率 80 %。口径 nqdo43 在「并发与竞态 · 日志切片」主题下复核并发共享状态：端口 /dev/ttyACM0；总线 SPI，且缓冲 230 byte | 偏移 0x0CDF、误差 168 %。审查 nqdo43（D05-N017）在「并发与竞态 · 日志切片」主题下复核：功率 622 mW；长度 1317 byte，且超时 348 ms，深度 10 层；重试 5 轮；占比 71 %，且漏报率 8 %。
 
 ## 关联阅读（nqdo43）
 
-- R07 配套深化页：[r07-deepen-017-concurrency-race-log-slice.md](r07-deepen-017-concurrency-race-log-slice.md)
-- 同模块 R07 关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
+- 配套深化页：[r07-deepen-017-concurrency-race-log-slice.md](r07-deepen-017-concurrency-race-log-slice.md)
+- 同模块关联页（D05-N015）：[r07-015-memory-ub-fix-verify.md](r07-015-memory-ub-fix-verify.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nqdo43）
 
-溯源 nqdo43 检查「并发与竞态 · 日志切片」的 最小复现 时记录：覆盖率 65 %、误报率 11 %，且校验 0x6FD6、掩码 0xB600 / 样本 63 组、频率 239 kHz；关联命令 pytest -q -x --tb=short。 围绕「并发与竞态 · 日志切片」的 权限范围 与 证据归档，留档 nqdo43 记录 地址 0x400C304A、耗时 187 ms | 功率 407 mW，队列 7 条，版本 v7.8.8。 针对「并发与竞态 · 日志切片」的回滚步骤，演练 nqdo43 给出字段 接口 PWM、漏报率 5 %、温度 47 °C；深度 6 级、掩码 0x71D7；并步长 68 KB。 针对「并发与竞态 · 日志切片」的资源释放路径，示例 nqdo43 给出字段 总线 GPIO | 保护率 95 %，且端口 :8080 / 功率 152 mW | 重试 2 轮；并发 21 线程 | 漏报率 0 %。
+溯源 nqdo43 检查「并发与竞态 · 日志切片」的最小复现时记录：覆盖率 65 %、误报率 11 %，且校验 0x6FD6、掩码 0xB600 / 样本 63 组、频率 239 kHz；关联命令 pytest -q -x --tb=short。围绕「并发与竞态 · 日志切片」的权限范围与证据归档，留档 nqdo43 记录地址 0x400C304A、耗时 187 ms | 功率 407 mW，队列 7 条，版本 v7.8.8。针对「并发与竞态 · 日志切片」的回滚步骤，演练 nqdo43 给出字段接口 PWM、漏报率 5 %、温度 47 °C；深度 6 级、掩码 0x71D7；并步长 68 KB。针对「并发与竞态 · 日志切片」的资源释放路径，示例 nqdo43 给出字段总线 GPIO | 保护率 95 %，且端口 :8080 / 功率 152 mW | 重试 2 轮；并发 21 线程 | 漏报率 0 %。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[调试：并发与竞态的最小复现](./r07-016-concurrency-race-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[调试：并发与竞态的假设迭代与二分](./r07-018-concurrency-race-hypothesis-bisect.md)

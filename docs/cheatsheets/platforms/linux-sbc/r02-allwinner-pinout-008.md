@@ -1,18 +1,16 @@
 ---
-title: "全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚（Allwinner A64（Pine64/Orange Pi Win） · R02-008）"
-description: "全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚（Allwinner A64（Pine64/Orange Pi Win））"
+description: "全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 Allwinner A64（Pine64/Orange Pi Win） 与 Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/allwinner"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "allwinner"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "全志 H3/H6/A64/D1 / Allwinner A64（Pine64/Orange Pi Win） / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "xfel / sunxi-fel 工具与 Linux 6.6 文档"
 ---
 
-# 全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚（Allwinner A64（Pine64/Orange Pi Win） · R02-008）
+# 全志 H3/H6/A64/D1 引脚映射速查表：I2C/SPI/UART 复用引脚（Allwinner A64（Pine64/Orange Pi Win））
 
-> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：全志 H3/H6/A64/D1（代表：Allwinner A64（Pine64/Orange Pi Win））｜ **SDK/工具链**：Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,8 +46,8 @@ sources:
 8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：1-Wire 温度（DT w1-gpio + GPIO4 等）、红外接收/发射（PWM/GPIO + lirc/DT）、低功耗唤醒按键（gpio-keys wakeup-source） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
 9. **I2C/SPI/UART 复用引脚｜低功耗与定时引脚约束**：深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 校验；低功耗唤醒引脚需来自 systemctl poweroff 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **I2C/SPI/UART 复用引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（Allwinner D1（MangoPi MQ-Pro / Lichee RV Dock）、Allwinner H616（Orange Pi Zero 2/3））可用 GPIO 与排针引出不同；本篇文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用复核 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；基于 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定 与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
+11. **迁移与原理图复用复核 · I2C/SPI/UART 复用引脚**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；基于 Allwinner Linux mainline pinctrl-sunxi / pwm-sunxi 文档与内核绑定与 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
 
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · Allwinner A64（Pine64/Orange Pi Win） · R02-008 | 主题: I2C/SPI/UART 复用引脚
+# 全志 H3/H6/A64/D1 · Allwinner A64（Pine64/Orange Pi Win） ·  | 主题: I2C/SPI/UART 复用引脚
 # 焦点: PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） | 工具版本: libgpiod 2.x / Linux 6.6+
 cat /sys/class/thermal/thermal_zone0/temp
 dmesg | grep -i sunxi
@@ -74,7 +72,7 @@ dmesg | tail -n 20
 
 ## 使用与核验建议
 
-本篇面向 全志 H3/H6/A64/D1（Allwinner A64（Pine64/Orange Pi Win））的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 与 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向全志 H3/H6/A64/D1（Allwinner A64（Pine64/Orange Pi Win））的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 与 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -88,21 +86,21 @@ dmesg | tail -n 20
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（Allwinner A64（Pine64/Orange Pi Win））：围绕「I2C/SPI/UART 复用引脚」在 PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用） 上搭建最小复验，记录 `cat /sys/kernel/debug/pinctrl/*/pinmux-pins` 的输出，并比对 `Pn_PULL0–1（上下拉）` 的读回值。
-- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉比对，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 比对周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 PF0–PF31（H3/H6/A64，I2C/SPI/UART 复用） 作交叉比对，对照 `clock_gettime(CLOCK_MONOTONIC)` 与 `PIO 端口中断（PA/PC/PD/PE/PF/PG/PL）` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「dtc 编译 overlays 报错（phandle/属性名错误）」边界场景，按本篇定位步骤排查并用 `echo 0 > /sys/class/pwm/pwmchip0/export` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 Allwinner A64（Pine64/Orange Pi Win）｜SDK Linux 6.1/6.6 mainline（pinctrl-sunxi｜文档 Allwinner H3/H6/A64/D1 Datasheet 与 User Manual（2026-12 核验）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
+#  复核命令单 | 全志 H3/H6/A64/D1 | Allwinner A64（Pine64/Orange Pi Win）
 # 主题: I2C/SPI/UART 复用引脚 | 焦点: PD0–PD31（H3/H6/A64，LCD/TV/以太网等复用）
 dmesg | grep -i sunxi
 xfel version（D1 HID/FEL 工具）
 gpiodetect
 gpioinfo
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -121,4 +119,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-009（同系列同表型）](./r02-allwinner-pinout-009.md)
+- [相关速查表：（同系列同表型）](./r02-allwinner-pinout-009.md)
+
+---
+
+**上一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：ADC/模拟输入与参考电压（Allwinner](./r02-allwinner-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[全志 H3/H6/A64/D1 引脚映射速查表：板载 LED 与按键引脚（Allwinner D](./r02-allwinner-pinout-009.md)

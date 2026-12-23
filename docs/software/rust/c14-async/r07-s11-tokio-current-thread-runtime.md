@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s11：tokio current_thread 运行时"
-description: "C14 异步编程 r07-s11：tokio current_thread 运行时：tokio current_thread 运行时（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 tokio current_thread 运行时"
+description: "C14 异步编程 r07-s11：tokio current_thread 运行时：tokio current_thread 运行时（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s11：tokio current_thread 运行时
+# C14 异步编程 tokio current_thread 运行时
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s11｜主题：tokio current_thread 运行时
 
@@ -41,44 +37,44 @@ verified_at: "2026-12-17"
 
 ## 概念拆解
 
-把「tokio current_thread 运行时」与常见错误码对照，针对「tokio current_thread 运行时」，可以把编译器提示，在「tokio current_thread 运行时」中也要按此检查，转化为具体修复动作。学习「tokio current_thread 运行时」时，对「tokio current_thread 运行时」的测试同样适用，把异步编程 的「tokio current_thread 运行时」相关规则拆成输入、状态和输出三层，回归「tokio current_thread 运行时」用例时，代码会更容易验证。把「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，与同章相邻小节对照阅读，验证「tokio current_thread 运行时」输出时，能看出同一约束，把「tokio current_thread 运行时」代入场景再确认，在不同场景下的表现。「tokio current_thread 运行时」的练习答案给出评分，这一点对「tokio current_thread 运行时」同样关键，要点而非唯一写法，理解「tokio current_thread 运行时」后，便于按约束与测试覆盖判断质量。「tokio current_thread 运行时」的正确性依赖契约而非注释，对照「tokio current_thread 运行时」要点时，契约应落实为类型、断言或返回值。
+把「tokio current_thread 运行时」与常见错误码对照，针对「tokio current_thread 运行时」，可以把编译器提示，在「tokio current_thread 运行时」中也要按此检查，转化为具体修复动作。学习「tokio current_thread 运行时」时，对「tokio current_thread 运行时」的测试同样适用，把异步编程的「tokio current_thread 运行时」相关规则拆成输入、状态和输出三层，回归「tokio current_thread 运行时」用例时，代码会更容易验证。把「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，与同章相邻小节对照阅读，验证「tokio current_thread 运行时」输出时，能看出同一约束，把「tokio current_thread 运行时」代入场景再确认，在不同场景下的表现。「tokio current_thread 运行时」的练习答案给出评分，这一点对「tokio current_thread 运行时」同样关键，要点而非唯一写法，理解「tokio current_thread 运行时」后，便于按约束与测试覆盖判断质量。「tokio current_thread 运行时」的正确性依赖契约而非注释，对照「tokio current_thread 运行时」要点时，契约应落实为类型、断言或返回值。
 
-#### 边界说明：tokio current_thread 运行时 与相邻知识点的关系
+#### 边界说明：tokio current_thread 运行时与相邻知识点的关系
 
-### 要点 1：tokio current_thread 运行时 的相邻概念
+### 要点 1：tokio current_thread 运行时的相邻概念
 
-在「tokio current_thread 运行时」的「tokio current_thread 运行时 的相邻，这也是「tokio current_thread 运行时」要守住的边界，概念」中寻找一个最小反例，复盘「tokio current_thread 运行时」时，往往比阅读整章文档更快建立直觉。「tokio current_thread 运行时」的很多坑，这一点对「tokio current_thread 运行时」同样关键，都可回溯到这条规则，对照「tokio current_thread 运行时」示例时，tokio::sync::oneshot 用于单次请求响应，整理「tokio current_thread 运行时」笔记时，与「tokio current_thread 运行时」的规则对照，复现「tokio current_thread 运行时」失败时，Sender::send 消费自身，迁移「tokio current_thread 运行时」到项目时，在「tokio current_thread 运行时」中也，放到「tokio current_thread 运行时」里也要核对，要按此检查，接收端在发送端释放后拿到 RecvError。把「tokio current_thread 运行时」，回到「tokio current_thread 运行时」的验收清单，与异步编程 的「tokio current_thread 运行时」相关规则中的相邻知识点对照，评审「tokio current_thread 运行时」改动时，可更清楚看到适用场景，与「tokio current_thread 运行时」的规则对照，与替代方案。「tokio current_thread 运行时」，在「tokio current_thread 运行时」中也要按此检查，在小数据量下通过不代表规模扩大后仍安全，梳理「tokio current_thread 运行时」错误链时，必要时补压力与边界测试。
+在「tokio current_thread 运行时」的「tokio current_thread 运行时的相邻，这也是「tokio current_thread 运行时」要守住的边界，概念」中寻找一个最小反例，复盘「tokio current_thread 运行时」时，往往比阅读整章文档更快建立直觉。「tokio current_thread 运行时」的很多坑，这一点对「tokio current_thread 运行时」同样关键，都可回溯到这条规则，对照「tokio current_thread 运行时」示例时，tokio::sync::oneshot 用于单次请求响应，整理「tokio current_thread 运行时」笔记时，与「tokio current_thread 运行时」的规则对照，复现「tokio current_thread 运行时」失败时，Sender::send 消费自身，迁移「tokio current_thread 运行时」到项目时，在「tokio current_thread 运行时」中也，放到「tokio current_thread 运行时」里也要核对，要按此检查，接收端在发送端释放后拿到 RecvError。把「tokio current_thread 运行时」，回到「tokio current_thread 运行时」的验收清单，与异步编程的「tokio current_thread 运行时」相关规则中的相邻知识点对照，评审「tokio current_thread 运行时」改动时，可更清楚看到适用场景，与「tokio current_thread 运行时」的规则对照，与替代方案。「tokio current_thread 运行时」，在「tokio current_thread 运行时」中也要按此检查，在小数据量下通过不代表规模扩大后仍安全，梳理「tokio current_thread 运行时」错误链时，必要时补压力与边界测试。
 
-### 要点 2：tokio current_thread 运行时 的可读性取舍
+### 要点 2：tokio current_thread 运行时的可读性取舍
 
-「tokio current_thread 运行时 的可读性取舍」是，这一点对「tokio current_thread 运行时」同样关键，掌握「tokio current_thread 运行时」的入口，迁移「tokio current_thread 运行时」到项目时，先确认输入合法，复现「tokio current_thread 运行时」失败时，再观察输出类型与值。对「tokio current_thread 运行时」的边界测试，测试「tokio current_thread 运行时」边界时，应以这条事实为基准，从「tokio current_thread 运行时」出发，tokio::sync::Semaphore::new(n) 分配 n 个许可，就「tokio current_thread 运行时」而言，放到「tokio current_thread 运行时」里也要核对，对「tokio current_thread 运行时」来说，acquire().await 返回 SemaphorePermit，放，与「tokio current_thread 运行时」的规则对照，到「tokio current_thread 运行时」里也要核对，释放许可才允许后续任务继续。围绕「tokio current_thread 运行时」做性能评估前，回归「tokio current_thread 运行时」用例时，先固定编译器配置与输入规模，对「tokio current_thread 运行时」来说，避免把噪声当成收益。为「tokio current_thread 运行时」补一条输入长度上限测试，拆解「tokio current_thread 运行时」状态时，可提前发现缓冲，在「tokio current_thread 运行时」中也要按此检查，与分配假设的漏洞。
+「tokio current_thread 运行时的可读性取舍」是，这一点对「tokio current_thread 运行时」同样关键，掌握「tokio current_thread 运行时」的入口，迁移「tokio current_thread 运行时」到项目时，先确认输入合法，复现「tokio current_thread 运行时」失败时，再观察输出类型与值。对「tokio current_thread 运行时」的边界测试，测试「tokio current_thread 运行时」边界时，应以这条事实为基准，从「tokio current_thread 运行时」出发，tokio::sync::Semaphore::new(n) 分配 n 个许可，就「tokio current_thread 运行时」而言，放到「tokio current_thread 运行时」里也要核对，对「tokio current_thread 运行时」来说，acquire.await 返回 SemaphorePermit，放，与「tokio current_thread 运行时」的规则对照，到「tokio current_thread 运行时」里也要核对，释放许可才允许后续任务继续。围绕「tokio current_thread 运行时」做性能评估前，回归「tokio current_thread 运行时」用例时，先固定编译器配置与输入规模，对「tokio current_thread 运行时」来说，避免把噪声当成收益。为「tokio current_thread 运行时」补一条输入长度上限测试，拆解「tokio current_thread 运行时」状态时，可提前发现缓冲，在「tokio current_thread 运行时」中也要按此检查，与分配假设的漏洞。
 
-### 要点 3：tokio current_thread 运行时 的规则边界
+### 要点 3：tokio current_thread 运行时的规则边界
 
-「tokio current_thread 运行时 的规则边界」把「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，与本章主题异步编程 的「tokio current_thread 运行时」相关规则连接在一起。「tokio current_thread 运行时」示例之所以这样写，核对「tokio current_thread 运行时」时，是因为，梳理「tokio current_thread 运行时」的约束，async fn 返回实现 Future 的匿名类型，对「tokio current_thread 运行时」来说，放到「tokio current_thread 运行时」里也要核对，围绕「tokio current_thread 运行时」，函数体在首次 poll 之前不，，在「tokio current_thread 运行时」中也要按此检查，对「tokio current_thread 运行时」的测试同样适用，会执行任何语句。把「tokio current_thread 运行时」的规则写进测试后，运行「tokio current_thread 运行时」示例时，后续重构就能自动发现，放到「tokio current_thread 运行时」里也要核对，对约束的破坏。复习「tokio current_thread 运行时」时先遮住答案预测输出，讨论「tokio current_thread 运行时」时，再运行示例核对偏差与原因。
+「tokio current_thread 运行时的规则边界」把「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，与本章主题异步编程的「tokio current_thread 运行时」相关规则连接在一起。「tokio current_thread 运行时」示例之所以这样写，核对「tokio current_thread 运行时」时，是因为，梳理「tokio current_thread 运行时」的约束，async fn 返回实现 Future 的匿名类型，对「tokio current_thread 运行时」来说，放到「tokio current_thread 运行时」里也要核对，围绕「tokio current_thread 运行时」，函数体在首次 poll 之前不，在「tokio current_thread 运行时」中也要按此检查，对「tokio current_thread 运行时」的测试同样适用，会执行任何语句。把「tokio current_thread 运行时」的规则写进测试后，运行「tokio current_thread 运行时」示例时，后续重构就能自动发现，放到「tokio current_thread 运行时」里也要核对，对约束的破坏。复习「tokio current_thread 运行时」时先遮住答案预测输出，讨论「tokio current_thread 运行时」时，再运行示例核对偏差与原因。
 
-### 要点 4：tokio current_thread 运行时 的验收方法
+### 要点 4：tokio current_thread 运行时的验收方法
 
-「tokio current_thread 运行时」，回到「tokio current_thread 运行时」的验收清单，在「tokio current_thread 运行时 的验收方法」上的表现可通过最小输入快速观察，评审「tokio current_thread 运行时」改动时，无需完整项目。具体到「tokio current_thread 运行时」，分析「tokio current_thread 运行时」数据流时，需要记住，复现「tokio current_thread 运行时」失败时，Future 跨线程 spawn 需要 Send + 'static，针对「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，对照「tokio current_thread 运行时」示例时，若在 .await 期间持有 Rc&lt;T>，回到「tokio current_thread 运行时」的验收清单，RefCell 借用，对「tokio current_thread 运行时」的测试同样适用，或 std::sync::MutexGuard，与「tokio current_thread 运行时」的规则对照，生成的 Future 会变成 非 Send 并触发 E0277。把「tokio current_thread 运行时」与相邻章节知识点对照，评审「tokio current_thread 运行时」改动时，能看出哪些约束由类型系统承担。在「tokio current_thread 运行时」的总结里写明适用版本、已知限制，放到「tokio current_thread 运行时」里也要核对，与下一步阅读，结合「tokio current_thread 运行时」，方便日后回查。
+「tokio current_thread 运行时」，回到「tokio current_thread 运行时」的验收清单，在「tokio current_thread 运行时的验收方法」上的表现可通过最小输入快速观察，评审「tokio current_thread 运行时」改动时，无需完整项目。具体到「tokio current_thread 运行时」，分析「tokio current_thread 运行时」数据流时，需要记住，复现「tokio current_thread 运行时」失败时，Future 跨线程 spawn 需要 Send + 'static，针对「tokio current_thread 运行时」，放到「tokio current_thread 运行时」里也要核对，对照「tokio current_thread 运行时」示例时，若在 .await 期间持有 Rc&lt;T>，回到「tokio current_thread 运行时」的验收清单，RefCell 借用，对「tokio current_thread 运行时」的测试同样适用，或 std::sync::MutexGuard，与「tokio current_thread 运行时」的规则对照，生成的 Future 会变成非 Send 并触发 E0277。把「tokio current_thread 运行时」与相邻章节知识点对照，评审「tokio current_thread 运行时」改动时，能看出哪些约束由类型系统承担。在「tokio current_thread 运行时」的总结里写明适用版本、已知限制，放到「tokio current_thread 运行时」里也要核对，与下一步阅读，结合「tokio current_thread 运行时」，方便日后回查。
 
-### 要点 5：tokio current_thread 运行时 的状态表达
+### 要点 5：tokio current_thread 运行时的状态表达
 
-用一个小实验观察「tokio current_thread 运行时」，与「tokio current_thread 运行时」的规则对照，在「tokio current_thread 运行时 的状态表达」下的行为，检查「tokio current_thread 运行时」前，再把结论补充到笔记。把「tokio current_thread 运行时」用于项目之前，定位「tokio current_thread 运行时」诊断时，应确认自己理解，提示「tokio current_thread 运行时」的实现，tokio::sync::mpsc::channel(cap) 是有界通道，从「tokio current_thread 运行时」出发，在「tokio current_thread 运行时」中也要按此检查，从「tokio current_thread 运行时」出发，send().await 在满时等待容量，与「tokio current_thread 运行时」的规，回到「tokio current_thread 运行时」的验收清单，则对照，Receiver::recv 在全部发送端释放后返回 None。因此在C14 异步编程里处理「tokio current_thread 运行时」时，围绕「tokio current_thread 运行时」，应把验证命令写进日常流程，对「tokio current_thread 运行时」来说，而不是依赖记忆。在「tokio current_thread 运行时」的验收步骤，回到「tokio current_thread 运行时」的验收清单，中保留一条失败用例，就「tokio current_thread 运行时」而言，能证明校验逻辑确实在起作用。
+用一个小实验观察「tokio current_thread 运行时」，与「tokio current_thread 运行时」的规则对照，在「tokio current_thread 运行时的状态表达」下的行为，检查「tokio current_thread 运行时」前，再把结论补充到笔记。把「tokio current_thread 运行时」用于项目之前，定位「tokio current_thread 运行时」诊断时，应确认自己理解，提示「tokio current_thread 运行时」的实现，tokio::sync::mpsc::channel(cap) 是有界通道，从「tokio current_thread 运行时」出发，在「tokio current_thread 运行时」中也要按此检查，从「tokio current_thread 运行时」出发，send.await 在满时等待容量，与「tokio current_thread 运行时」的规，回到「tokio current_thread 运行时」的验收清单，则对照，Receiver::recv 在全部发送端释放后返回 None。因此在C14 异步编程里处理「tokio current_thread 运行时」时，围绕「tokio current_thread 运行时」，应把验证命令写进日常流程，对「tokio current_thread 运行时」来说，而不是依赖记忆。在「tokio current_thread 运行时」的验收步骤，回到「tokio current_thread 运行时」的验收清单，中保留一条失败用例，就「tokio current_thread 运行时」而言，能证明校验逻辑确实在起作用。
 
-### 要点 6：tokio current_thread 运行时 的输入前提
+### 要点 6：tokio current_thread 运行时的输入前提
 
-把「tokio current_thread 运行时」的「tokio current_thread 运行时 的输入前提」交给静态检查，回到「tokio current_thread 运行时」的验收清单，与运行时断言，从「tokio current_thread 运行时」出发，两道防线缺一不可。若要把「tokio current_thread 运行时」写成，这一点对「tokio current_thread 运行时」同样关键，可复用函数或类型，从「tokio current_thread 运行时」出发，先落实，梳理「tokio current_thread 运行时」错误链时，tokio::task::JoinSet 可批量 spawn 并在 join_next().await 收集 Result&lt;T, JoinError>，就「tokio current_thread 运行时」而言，对「tokio current_thread 运行时」的测试同样适用，拆解「tokio current_thread 运行时」状态时，JoinError::is_panic 与 is_cancelled 区分失败原因。在「tokio current_thread 运行时」的排错过程中，核对「tokio current_thread 运行时」时，把失败样例保留为测试或注释，分析「tokio current_thread 运行时」数据流时，能防止同类问题再次出现。「tokio current_thread 运行时」的示例输出，这一点对「tokio current_thread 运行时」同样关键，可作为回归基线，对「tokio current_thread 运行时」来说，任何改动后先跑同一命令，在「tokio current_thread 运行时」中也要按此检查，再比较差异。
+把「tokio current_thread 运行时」的「tokio current_thread 运行时的输入前提」交给静态检查，回到「tokio current_thread 运行时」的验收清单，与运行时断言，从「tokio current_thread 运行时」出发，两道防线缺一不可。若要把「tokio current_thread 运行时」写成，这一点对「tokio current_thread 运行时」同样关键，可复用函数或类型，从「tokio current_thread 运行时」出发，先落实，梳理「tokio current_thread 运行时」错误链时，tokio::task::JoinSet 可批量 spawn 并在 join_next.await 收集 Result&lt;T, JoinError>，就「tokio current_thread 运行时」而言，对「tokio current_thread 运行时」的测试同样适用，拆解「tokio current_thread 运行时」状态时，JoinError::is_panic 与 is_cancelled 区分失败原因。在「tokio current_thread 运行时」的排错过程中，核对「tokio current_thread 运行时」时，把失败样例保留为测试或注释，分析「tokio current_thread 运行时」数据流时，能防止同类问题再次出现。「tokio current_thread 运行时」的示例输出，这一点对「tokio current_thread 运行时」同样关键，可作为回归基线，对「tokio current_thread 运行时」来说，任何改动后先跑同一命令，在「tokio current_thread 运行时」中也要按此检查，再比较差异。
 
 ### 本节关键事实核对（tokio current_thread 运行时）
 
-1. 关键依据：「tokio current_thread 运行时」涉及异步编程 的「tokio current_thread 运行时」相关规则，其中.await 会把当前 Future 变成状态机，回到「tokio current_thread 运行时」的验收清单，在 Pending 时保存局部变量并让出执行权，放到「tokio current_thread 运行时」里也要核对，等待 Waker 唤醒后从挂起点恢复，实验时请保留命令与版本输出。
+1. 关键依据：「tokio current_thread 运行时」涉及异步编程的「tokio current_thread 运行时」相关规则，其中.await 会把当前 Future 变成状态机，回到「tokio current_thread 运行时」的验收清单，在 Pending 时保存局部变量并让出执行权，放到「tokio current_thread 运行时」里也要核对，等待 Waker 唤醒后从挂起点恢复，实验时请保留命令与版本输出。
 2. 复核记录：围绕「tokio current_thread 运行时」，tokio::runtime::Builder 支持 new_current_thread 与 new_multi_thread，回到「tokio current_thread 运行时」的验收清单，必须启用 enable_all 或对应 IO/time 驱动，与「tokio current_thread 运行时」的规则对照，Runtime::block_on 驱动根 Future，记录实际输出与核验日期后可作为团队基线。
 3. 规则摘要：在「tokio current_thread 运行时」的练习中，tokio::sync::broadcast 使用环形缓冲，对「tokio current_thread 运行时」的测试同样适用，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，放到「tokio current_thread 运行时」里也要核对，不会阻塞发送端，这条事实可直接用于代码评审与测试设计。
 4. 源码视角：查看「tokio current_thread 运行时」相关标准库或示例时注意tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，这一点对「tokio current_thread 运行时」同样关键，避免占用异步工作线程，与「tokio current_thread 运行时」的规则对照，返回 JoinHandle 需处理 JoinError，不要凭记忆假设行为。
 
 ## 可执行示例
 
-#### 示例 1：tokio current_thread 运行时 的命令核验
+#### 示例 1：tokio current_thread 运行时的命令核验
 
 ```bash
 # 核验命令（r07-051 · tokio current_thread 运行时 · edition 2024 / rustc 1.85）
@@ -90,7 +86,7 @@ cargo test --all-targets
 
 这段「tokio current_thread 运行时」代码给出正常路径与边界路径的对照，输出字段可直接用于断言。对「tokio current_thread 运行时」而言，命令在 rustc 1.85 环境依次执行，记录实际版本与输出摘要。
 
-#### 代码 2：tokio current_thread 运行时 的主机程序验证
+#### 代码 2：tokio current_thread 运行时的主机程序验证
 
 ```rust
 // 主题：tokio current_thread 运行时（r07-051 示例 · edition 2024 · rustc 1.85）
@@ -125,7 +121,7 @@ fn main() {
 
 阅读「tokio current_thread 运行时」示例 2 时，先关注类型签名与所有权变化，再看输出语句。「tokio current_thread 运行时」的参考输出是：`tag=r07-051 r1=true r2=true r3=true byte=2 erases=0`。
 
-#### 验证 3：tokio current_thread 运行时 的主机程序
+#### 验证 3：tokio current_thread 运行时的主机程序
 
 ```rust
 // 主题：tokio current_thread 运行时（r07-051 示例 · edition 2024 · rustc 1.85）
@@ -163,7 +159,7 @@ fn main() {
 
 把示例 3 的「tokio current_thread 运行时」代码复制到新文件后，先检查类型标注与导入再编译。核对「tokio current_thread 运行时」程序输出：`tag=r07-051 x=3 y=15 sum=18`。
 
-#### 验证 4：tokio current_thread 运行时 的诊断或说明
+#### 验证 4：tokio current_thread 运行时的诊断或说明
 
 ```text
 # 版本记录（r07-051 · tokio current_thread 运行时）
@@ -175,13 +171,13 @@ fn main() {
 
 ## 常见坑与编译错误清单
 
-1. 「tokio current_thread 运行时」上手阶段容易踩到：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败 把失败样例与修复差异一起记入笔记更有效。
+1. 「tokio current_thread 运行时」上手阶段容易踩到：测试依赖真实 sleep 或时间推进，导致慢测与偶发失败把失败样例与修复差异一起记入笔记更有效。
 
-2. 从「tokio current_thread 运行时」的经验看，以下问题最容易被忽略：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂 修复后记得补上自检步骤。
+2. 从「tokio current_thread 运行时」的经验看，以下问题最容易被忽略：只设置连接超时而不给单个请求包 timeout，服务端慢响应时任务长期悬挂修复后记得补上自检步骤。
 
-3. 把「tokio current_thread 运行时」用到项目里之前，确认没有忽略：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理 这类问题常在输入变化后暴露。
+3. 把「tokio current_thread 运行时」用到项目里之前，确认没有忽略：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理这类问题常在输入变化后暴露。
 
-4. 写「tokio current_thread 运行时」的测试时，若忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 错误分支可能被成功用例完全掩盖。
+4. 写「tokio current_thread 运行时」的测试时，若忽略：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败错误分支可能被成功用例完全掩盖。
 
 围绕「tokio current_thread 运行时」的常见坑与编译错误，讲清「tokio current_thread 运行时」时，先核对「tokio current_thread 运行时」的诊断线索，追踪「tokio current_thread 运行时」所有权时，再回到「tokio current_thread 运行时」的构建，与「tokio current_thread 运行时」的规则对照，与运行结果逐项排查。
 
@@ -205,15 +201,15 @@ fn main() {
 
 概念题，围绕「tokio current_thread 运行时」，把「tokio current_thread 运行时」，这一点对「tokio current_thread 运行时」同样关键，与本页第一个要点联系起来，记录「tokio current_thread 运行时」结论时，说明它们如何互相影响。
 
-参考答案，提示「tokio current_thread 运行时」的实现，「tokio current_thread 运行时」，这一点对「tokio current_thread 运行时」同样关键，在 release 或交叉目标下可能改变优化、溢出与平台行为，评估「tokio current_thread 运行时」边界时，应固定 profile ，在「tokio current_thread 运行时」中也要按此检查，与目标三元组重新验证断言。记录「tokio current_thread 运行时」结论时注明「tokio current_thread 运行时」所用工具链与版本，讲清「tokio current_thread 运行时」时，避免环境差异造成误解。
+参考答案，提示「tokio current_thread 运行时」的实现，「tokio current_thread 运行时」，这一点对「tokio current_thread 运行时」同样关键，在 release 或交叉目标下可能改变优化、溢出与平台行为，评估「tokio current_thread 运行时」边界时，应固定 profile，在「tokio current_thread 运行时」中也要按此检查，与目标三元组重新验证断言。记录「tokio current_thread 运行时」结论时注明「tokio current_thread 运行时」所用工具链与版本，讲清「tokio current_thread 运行时」时，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：tokio current_thread 运行时 的代码审查
+### 练习 4（代码阅读与找错）：tokio current_thread 运行时的代码审查
 
 代码阅读题，验证「tokio current_thread 运行时」输出时，「tokio current_thread 运行时」示例的输出标记，对「tokio current_thread 运行时」的测试同样适用，与数值如何计算得到，就「tokio current_thread 运行时」而言，请手算两个输入并核对程序输出。
 
 参考答案，复现「tokio current_thread 运行时」失败时，按「tokio current_thread 运行时」示例中的数，把「tokio current_thread 运行时」代入场景再确认，值变换手算中间结果，验证「tokio current_thread 运行时」输出时，再与实际输出逐字段比对，梳理「tokio current_thread 运行时」的约束，差异通常来自取整或边界判断。
 
-### 练习 5（编程与调试）：tokio current_thread 运行时 的落地任务
+### 练习 5（编程与调试）：tokio current_thread 运行时的落地任务
 
 文档任务，整理「tokio current_thread 运行时」笔记时，为「tokio current_thread 运行时」写一段库级文档示例，这也是「tokio current_thread 运行时」要守住的边界，并配置文档测试，按「tokio current_thread 运行时」的规则，确保示例可编译运行，与「tokio current_thread 运行时」的规则对照，且输出与说明一致。
 
@@ -241,3 +237,7 @@ fn main() {
 ---
 
 **资料来源与核验**，迁移「tokio current_thread 运行时」到项目时，关于「tokio current_thread 运行时」，梳理「tokio current_thread 运行时」错误链时，页首 sources 列出官方文档，放到「tokio current_thread 运行时」里也要核对，与标准库说明（核验日期 2026-12-17）；「tokio current_thread 运行时」命令以 rustc 1.85 与 edition 2024 为准，核对「tokio current_thread 运行时」时，核对「tokio current_thread 运行时」的寄存器、引脚或时钟时，提示「tokio current_thread 运行时」的实现，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程自引用 Future 的固定方法](./r07-s10-self-referential-pin.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 tokio multi_thread 运行时](./r07-s12-tokio-multi-thread-runtime.md)

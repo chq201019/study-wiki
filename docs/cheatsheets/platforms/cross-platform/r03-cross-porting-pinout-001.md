@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射（ESP32-S3 ↔ STM32F1 · R03-001）"
-description: "ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射；适用 ESP32-S3 ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射（ESP32-S3 ↔ STM32F1）"
+description: "ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射；适用 ESP32-S3 ↔ STM32F1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-porting"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-porting"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ STM32F1 / ESP32-S3 ↔ STM32F1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新）"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射（ESP32-S3 ↔ STM32F1 · R03-001）
+# 跨平台移植指南+验证清单｜ESP32-S3 ↔ STM32F1 引脚映射速查表：UART 多实例复用与引脚重映射（ESP32-S3 ↔ STM32F1）
 
-> **适用型号/版本**：ESP32-S3 ↔ STM32F1（代表：ESP32-S3 ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ESP32-S3 ↔ STM32F1（代表：ESP32-S3 ↔ STM32F1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **UART 多实例复用与引脚重映射｜启动、调试与下载避让**：STM32F1：PC14/PC15（OSC32 晶振）、STM32F1：PD0/PD1（HSE 晶振，部分封装） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 STM32CubeMX -q project.ioc。
 7. **UART 多实例复用与引脚重映射｜四类总线交叉比对**：同页还需比对 I2C：STM32F1：I2C1/I2C2；SPI：QSPI 按型号）；CAN：STM32F1：bxCAN（CAN1，F103 等型号）；以免同一引脚被多总线/多外设占用。
 8. **UART 多实例复用与引脚重映射｜典型模块引脚选择**：STM32F1：舵机 SG90（TIM2_CH2 PA1 50 Hz）、STM32F1：无源蜂鸣器（TIM3_CH1 PA6） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **UART 多实例复用与引脚重映射｜中断/DMA 引脚限制**：ESP32-S3：uart_write_bytes() 与 ESP32-S3：UART_INT_RAW_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **UART 多实例复用与引脚重映射｜中断/DMA 引脚限制**：ESP32-S3：uart_write_bytes 与 ESP32-S3：UART_INT_RAW_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **UART 多实例复用与引脚重映射｜封装/板卡差异**：同系列不同封装或板卡（ESP32 → STM32 / RP2040 等）排针引出不同；以板级原理图和 ESP32-S3 Technical Reference Manual v1.7 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **UART 多实例复用与引脚重映射｜迁移与原理图复核**：本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **UART 多实例复用与引脚重映射｜来源与核验边界**：核验日期 2026-12-16；根据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试根据。
@@ -67,7 +65,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-S3 · R03-001
+// ESP-IDF v5.5.x · ESP32-S3 · 
 // 主题: UART 多实例复用与引脚重映射 | 适用: ESP32-S3 ↔ STM32F1 | TX=GPIO43 RX=GPIO44
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -87,7 +85,7 @@ void r03_uart_init(void) {
 ### STM32F1 侧片段
 
 ```c
-/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · R03-001
+/* STM32Cube STM32F1 HAL · STM32CubeF1 v1.8.x / HAL v1.1.x / LL v1.1.x（StdPeriph 已停止更新） · 
  * 主题: UART 多实例复用与引脚重映射 | 适用: ESP32-S3 ↔ STM32F1 | TX/RX 交叉共地 */
 #include "stm32f1xx_hal.h"
 UART_HandleTypeDef huart1;
@@ -108,68 +106,68 @@ void r03_uart_tx(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-S3 ↔ STM32F1 的「UART 多实例复用与引脚重映射」，先在实板或仿真中复验 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用），再对照 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 与下方表格完成设定复核。 本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-S3 ↔ STM32F1 的「UART 多实例复用与引脚重映射」，先在实板或仿真中复验 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用），再对照 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 与下方表格完成设定复核。本篇为跨平台对照，涉及 ESP32-S3 与 STM32F1；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - STM32F1：HAL_UART_ERROR_NE（噪声错误）。
 - STM32F1：HAL_UART_ERROR_PE（校验错误）。
 - STM32F1：HAL_UART_ERROR_ORE 未清导致 HAL_UART_ErrorCallback 反复触发。
-- 复现边界：R03-001 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 ESP32-S3 与 STM32F1；迁移前先查验本表「UART 多实例复用与引脚重映射」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ESP32-S3 ↔ STM32F1）：围绕「UART 多实例复用与引脚重映射」在 ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） 上搭建最小测试，记录 `arm-none-eabi-gcc --version` 的输出，并查验 `STM32F1：USART_CR2` 的读回值。
-- 任务 B：以 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 作交叉查验，对照 `STM32F1：USART_CR3` 与 `STM32F1：PA1/PA2/PA3（TIM2_CH2/3/4，USART2）` 查验波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 作交叉查验，对照 `STM32F1：USART_CR3` 与 `STM32F1：PA1/PA2/PA3（TIM2_CH2/3/4，USART2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-S3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰）」边界场景，按本页定位步骤排查并用 `cmake --build build --target firmware` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-S3 ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ STM32F1｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ESP32-S3 ↔ STM32F1 | ESP32-S3 ↔ STM32F1
+#  复核命令单 | ESP32-S3 ↔ STM32F1 | ESP32-S3 ↔ STM32F1
 # 主题: UART 多实例复用与引脚重映射 | 总线: UART | 焦点: ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用）
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler
 arm-none-eabi-size build/firmware.elf
 STM32CubeMX -q project.ioc
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STM32F1：PA9/PA10（USART1 TX/RX）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） / ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 复用与电平核对 | R03-001-P129 |
-| 寄存器与标志 | ESP32-S3：UART_CONF0_REG / ESP32-S3：UART_CLKDIV_REG | 示例地址 0x6C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | R03-001-R547 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T937 |
-| 错误注入与恢复 | ESP32-S3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 轮询超时 36 ms；清标志后重试并记录波形 | R03-001-E631 |
-| 复核命令与证据 | `cmake --build build --target firmware` | ESP32-S3 ↔ STM32F1；保留日志/抓包/寄存器读回 | R03-001-C821 |
+| 本页引脚组合 | STM32F1：PA9/PA10（USART1 TX/RX）；ESP32-S3：GPIO43 TX / GPIO44 RX（UART0） | ESP32-S3：GPIO38/GPIO39/GPIO40/GPIO41（RMT/UART/JTAG 复用） / ESP32-S3：WS2812 灯带（GPIO21，RMT TX） 复用与电平核对 | |
+| 寄存器与标志 | ESP32-S3：UART_CONF0_REG / ESP32-S3：UART_CLKDIV_REG | 示例地址 0x6C；按 ESP32-S3 Technical Reference Manual v1.7 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP32-S3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 轮询超时 36 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `cmake --build build --target firmware` | ESP32-S3 ↔ STM32F1；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：STM32F1：PA9/PA10（USART1 TX/RX） → ESP32-S3：UART_CONF0_REG → ESP32-S3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） → `cmake --build build --target firmware`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-cross-porting-uart-3495；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x75 0xCB 0x9A 0x5E 41` | UART 回显/帧解析比对 | R03-001-V989 |
-| V2 | `3F 0D 0A 0x4D 0x75 0xEB 0xA9 41` | UART 回显/帧解析比对 | R03-001-V135 |
-| V3 | `3F 0D 0A 0x39 0xF6 0x61 0xC5 41` | UART 回显/帧解析比对 | R03-001-V837 |
-| V4 | `3F 0D 0A 0xE1 0xB7 0x29 0x16 41` | UART 回显/帧解析比对 | R03-001-V574 |
-| V5 | `3F 0D 0A 0x68 0xCA 0x98 0x17 41` | UART 回显/帧解析比对 | R03-001-V134 |
-| V6 | `3F 0D 0A 0xD7 0x81 0xBE 0x00 41` | UART 回显/帧解析比对 | R03-001-V202 |
-| V7 | `3F 0D 0A 0x6B 0xB3 0x69 0x22 41` | UART 回显/帧解析比对 | R03-001-V883 |
-| V8 | `3F 0D 0A 0x16 0x5E 0xB2 0x70 41` | UART 回显/帧解析比对 | R03-001-V045 |
+| V1 | `3F 0D 0A 0x75 0xCB 0x9A 0x5E 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x4D 0x75 0xEB 0xA9 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x39 0xF6 0x61 0xC5 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0xE1 0xB7 0x29 0x16 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x68 0xCA 0x98 0x17 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0xD7 0x81 0xBE 0x00 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x6B 0xB3 0x69 0x22 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x16 0x5E 0xB2 0x70 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x6C; SPEED=400000; BITRATE=500k; SAMPLE=80; TIMEOUT_MS=36
-echo 'R03-001 uart cross-porting 361793'
+echo ' uart cross-porting 361793'
 ```
 
 ## 来源与口径
@@ -188,5 +186,9 @@ echo 'R03-001 uart cross-porting 361793'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-cross-porting-pinout-002.md)
-- [上一轮同类速查表 R02](./r02-cross-porting-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r03-cross-porting-pinout-002.md)
+- [上一轮同类速查表](./r02-cross-porting-pinout-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ STM32L4/L4+ 外设/寄存器速](./r03-cross-porting-periph-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ STM32G4 引脚映射速查表：UART 隔离/](./r03-cross-porting-pinout-002.md)

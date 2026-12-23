@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R03-024）"
-description: "RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用（RK3588S（Orange Pi 5 / Radxa Rock 5A））"
+description: "RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 RK3588S（Orange Pi 5 / Radxa Rock 5A） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/引脚映射"
   - "series/rockchip"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "引脚映射"
 series: "rockchip"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3588S（Orange Pi 5 / Radxa Rock 5A） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用（RK3588S（Orange Pi 5 / Radxa Rock 5A） · R03-024）
+# RK3568/RK3566/RK3588 引脚映射速查表：CAN 过滤器与接收引脚复用（RK3588S（Orange Pi 5 / Radxa Rock 5A））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-024
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3588S（Orange Pi 5 / Radxa Rock 5A））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,10 +45,10 @@ sources:
 6. **CAN 过滤器与接收引脚复用｜启动、调试与下载避让**：调试串口 UART2（通常 1500000 8N1）、GPIO0_A0–GPIO0_D7（bank0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 gpioget -c gpiochip0 42。
 7. **CAN 过滤器与接收引脚复用｜四类总线交叉比对**：同页还需比对 I2C：I2C0–I2C5（RK3568）/ I2C0–I2C9（RK3588），按 SoC TRM 与板级 DT 启用；SPI：SPI0–SPI3（RK3568/RK3588，按型号与板级 pinmux）；UART：UART0–UART9（RK3568/RK3588，按封装与板级 DT；防止同一引脚被多总线/多外设占用。
 8. **CAN 过滤器与接收引脚复用｜典型模块引脚选择**：RTC 定时唤醒（/dev/rtc0 wakealarm）、看门狗守护（/dev/watchdog + systemd watchdog） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：socket(PF_CAN, SOCK_RAW, CAN_RAW) 与 DT can 节点 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：socket(PF_CAN, SOCK_RAW, CAN_RAW) 与 DT can 节点关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 过滤器与接收引脚复用｜封装/板卡差异**：同系列不同封装或板卡（RK3566（Orange Pi 3B / Zero 3） 等）排针引出不同；以板级原理图和 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的 Pin Definitions 交叉复核，丝印号不等于芯片引脚号。
 11. **CAN 过滤器与接收引脚复用｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
-12. **CAN 过滤器与接收引脚复用｜来源与核验边界**：核验日期 2026-12-16；依据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图 与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
+12. **CAN 过滤器与接收引脚复用｜来源与核验边界**：核验日期 2026-12-16；依据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-024 · RK3568/RK3566/RK3588 · CAN · RK3588S（Orange Pi 5 / Radxa Rock 5A）
+#  · RK3568/RK3566/RK3588 · CAN · RK3588S（Orange Pi 5 / Radxa Rock 5A）
 # 主题: CAN 过滤器与接收引脚复用
 ip link show can0
 sudo ip link set can0 up type can bitrate 500000
@@ -74,12 +72,12 @@ cansend can0 123#DEADBEEF
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-024'
+echo 'verify '
 ```
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3588S（Orange Pi 5 / Radxa Rock 5A） 的「CAN 过滤器与接收引脚复用」比对清单比对 CAN1（按 RK3568/RK3588 型号与板级引出） 与 SPI TFT（spidev + GPIO DC/RST），以免把其他系列或旧版本的设定套用到本篇对象。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-024 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RK3588S（Orange Pi 5 / Radxa Rock 5A） 的「CAN 过滤器与接收引脚复用」比对清单比对 CAN1（按 RK3568/RK3588 型号与板级引出） 与 SPI TFT（spidev + GPIO DC/RST），以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ echo 'verify R03-024'
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「CAN 过滤器与接收引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-024）
+## 总线实作任务单
 
 - 任务 A（RK3588S（Orange Pi 5 / Radxa Rock 5A））：围绕「CAN 过滤器与接收引脚复用」在 CAN1（按 RK3568/RK3588 型号与板级引出） 上搭建最小复验，记录 `gpioset -c gpiochip0 42=1` 的输出，并查验 `DT can 节点` 的读回值。
-- 任务 B：以 SPI TFT（spidev + GPIO DC/RST） 作交叉排查，对照 `MCP2515 spi-can 驱动` 与 `SPI TFT（spidev + GPIO DC/RST）` 排查波形、电平与状态标志，记录 R03-024 实测数据。
+- 任务 B：以 SPI TFT（spidev + GPIO DC/RST） 作交叉排查，对照 `MCP2515 spi-can 驱动` 与 `SPI TFT（spidev + GPIO DC/RST）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「can0 不存在（DT can 节点未启用或驱动缺失）」边界场景，按本篇定位步骤排查并用 `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-024｜核验人/日期：______。
+- 验收记录：型号 RK3588S（Orange Pi 5 / Radxa Rock 5A）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-024 复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3588S（Orange Pi 5 / Radxa Rock 5A）
 # 主题: CAN 过滤器与接收引脚复用 | 总线: CAN | 焦点: CAN1（按 RK3568/RK3588 型号与板级引出）
 ls /sys/class/pwm/
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 42
-echo 'verify R03-024 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；CAN1（按 RK3568/RK3588 型号与板级引出） | CAN1（按 RK3568/RK3588 型号与板级引出） / SPI TFT（spidev + GPIO DC/RST） 复用与电平核对 | R03-024-P276 |
-| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x61；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | R03-024-R092 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-024-T612 |
-| 错误注入与恢复 | candump 无数据（TX/RX 接反或未接共地/终端） | 轮询超时 22 ms；清标志后重试并记录波形 | R03-024-E628 |
-| 复核命令与证据 | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | RK3588S（Orange Pi 5 / Radxa Rock 5A）；保留日志/抓包/寄存器读回 | R03-024-C293 |
+| 本页引脚组合 | SPI TFT（spidev + GPIO DC/RST）；CAN1（按 RK3568/RK3588 型号与板级引出） | CAN1（按 RK3568/RK3588 型号与板级引出） / SPI TFT（spidev + GPIO DC/RST） 复用与电平核对 | |
+| 寄存器与标志 | can_bcm / MCP2515 spi-can 驱动 | 示例地址 0x61；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 125 kbit/s；采样点 83% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | candump 无数据（TX/RX 接反或未接共地/终端） | 轮询超时 22 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts` | RK3588S（Orange Pi 5 / Radxa Rock 5A）；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：SPI TFT（spidev + GPIO DC/RST） → can_bcm → candump 无数据（TX/RX 接反或未接共地/终端） → `dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-024-rockchip-can-1475；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x775 DLC=7 0A 31 7F 90 D8` | CAN/CAN FD 收发抓包比对 | R03-024-V267 |
-| V2 | `ID 0x3FE DLC=7 42 69 47 F5 71` | CAN/CAN FD 收发抓包比对 | R03-024-V033 |
-| V3 | `ID 0x488 DLC=8 2B C3 D7 AD C9` | CAN/CAN FD 收发抓包比对 | R03-024-V030 |
-| V4 | `ID 0x106 DLC=3 55 8D 28 2B 8B` | CAN/CAN FD 收发抓包比对 | R03-024-V838 |
-| V5 | `ID 0x730 DLC=8 36 26 0F EF 85` | CAN/CAN FD 收发抓包比对 | R03-024-V411 |
-| V6 | `ID 0x7A5 DLC=4 0E 9D EA 37 56` | CAN/CAN FD 收发抓包比对 | R03-024-V740 |
-| V7 | `ID 0x78D DLC=4 DA A4 E4 40 86` | CAN/CAN FD 收发抓包比对 | R03-024-V950 |
-| V8 | `ID 0x5A3 DLC=6 5C 08 04 86 29` | CAN/CAN FD 收发抓包比对 | R03-024-V578 |
+| V1 | `ID 0x775 DLC=7 0A 31 7F 90 D8` | CAN/CAN FD 收发抓包比对 | |
+| V2 | `ID 0x3FE DLC=7 42 69 47 F5 71` | CAN/CAN FD 收发抓包比对 | |
+| V3 | `ID 0x488 DLC=8 2B C3 D7 AD C9` | CAN/CAN FD 收发抓包比对 | |
+| V4 | `ID 0x106 DLC=3 55 8D 28 2B 8B` | CAN/CAN FD 收发抓包比对 | |
+| V5 | `ID 0x730 DLC=8 36 26 0F EF 85` | CAN/CAN FD 收发抓包比对 | |
+| V6 | `ID 0x7A5 DLC=4 0E 9D EA 37 56` | CAN/CAN FD 收发抓包比对 | |
+| V7 | `ID 0x78D DLC=4 DA A4 E4 40 86` | CAN/CAN FD 收发抓包比对 | |
+| V8 | `ID 0x5A3 DLC=6 5C 08 04 86 29` | CAN/CAN FD 收发抓包比对 | |
 
 ```bash
-# R03-024 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x61; SPEED=200000; BITRATE=125k; SAMPLE=83; TIMEOUT_MS=22
-echo 'R03-024 can rockchip 576760'
+echo ' can rockchip 576760'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-024 can rockchip 576760'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-001（同系列同表型）](./r03-rockchip-pinout-001.md)
-- [上一轮同类速查表 R02](./r02-rockchip-pinout-024.md)
+- [相关速查表：（同系列同表型）](./r03-rockchip-pinout-001.md)
+- [上一轮同类速查表](./r02-rockchip-pinout-024.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 引脚映射速查表：CAN 位定时与采样点时钟源引脚（RK](./r03-rockchip-pinout-023.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 移植/验证速查表：从 STM32F4 迁到 RK356](./r03-rockchip-porting-001.md)

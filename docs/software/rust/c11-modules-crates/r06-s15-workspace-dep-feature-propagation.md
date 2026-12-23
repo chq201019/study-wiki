@@ -1,17 +1,13 @@
 ---
-title: "C11 模块与 Crate r06-s15：workspace 依赖统一与 feature 传播排查"
-description: "C11 模块与 Crate r06-s15：workspace 依赖统一与 feature 传播排查：workspace 依赖统一与 feature 传播排查（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate workspace 依赖统一与 feature 传播排查"
+description: "C11 模块与 Crate r06-s15：workspace 依赖统一与 feature 传播排查：workspace 依赖统一与 feature 传播排查（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -28,7 +24,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s15：workspace 依赖统一与 feature 传播排查
+# C11 模块与 Crate workspace 依赖统一与 feature 传播排查
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s15｜主题：workspace 依赖统一与 feature 传播排查
 
@@ -46,31 +42,31 @@ verified_at: "2026-12-17"
 
 把「workspace 依赖统一与 feature 传播排查」当作一次小型实验，梳理「workspace 依赖统一与 feature 传播排查」的约束，先预测、再编译、再比对输出，检查「workspace 依赖统一与 feature 传播排查」前，最后复盘差异。「workspace 依赖统一与 feature 传播排查」把模块与 Crate 的「workspace 依赖统一与 feature 传播排查」相关规则中的多个概念编织在一起，围绕「workspace 依赖统一与 feature 传播排查」，适合作为阶段复习的抓手。如果要把「workspace 依赖统一与 feature 传播排查」讲给同伴听，理解「workspace 依赖统一与 feature 传播排查」后，准备一个正常样例、一个失败变体和一个修复版本就足够。本页「workspace 依赖统一与 feature 传播排查」涉及的平台相关行为会单独标注，复盘「workspace 依赖统一与 feature 传播排查」时，主机侧示例不冒充目标板实测结果。学习「workspace 依赖统一与 feature 传播排查」遇到分歧时以 rustc 1.85 与官方文档为准，结合「workspace 依赖统一与 feature 传播排查」，并保留可复跑的最小证据。
 
-#### 规则定位：workspace 依赖统一与 feature 传播排查 在 C11 模块与 Crate 中的位置
+#### 规则定位：workspace 依赖统一与 feature 传播排查在 C11 模块与 Crate 中的位置
 
-### 要点 1：workspace 依赖统一与 feature 传播排查 的所有权视角
+### 要点 1：workspace 依赖统一与 feature 传播排查的所有权视角
 
-把「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查 的所有权视角」写成三条检查项，评估「workspace 依赖统一与 feature 传播排查」边界时，能在代码评审时快速定位风险。核对「workspace 依赖统一与 feature 传播排查」时请记住，提示「workspace 依赖统一与 feature 传播排查」的实现，pub(crate) 仅当前 crate 可见，针对「workspace 依赖统一与 feature 传播排查」，这一点对「workspace 依赖统一与 feature 传播排查」同样关键，pub(super) 仅父模块可见，在「workspace 依赖统一与 feature 传播排查」中也要按此检查，访问私有项会触发 E0603。在「workspace 依赖统一与 feature 传播排查」的排错过程中，测试「workspace 依赖统一与 feature 传播排查」边界时，把失败样例保留为测试或注释，运行「workspace 依赖统一与 feature 传播排查」示例时，能防止同类问题再次出现。「workspace 依赖统一与 feature 传播排查」的示例常量应标注为演示数据，提示「workspace 依赖统一与 feature 传播排查」的实现，真实部署前按硬件或协议规范重新取值。
+把「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查的所有权视角」写成三条检查项，评估「workspace 依赖统一与 feature 传播排查」边界时，能在代码评审时快速定位风险。核对「workspace 依赖统一与 feature 传播排查」时请记住，提示「workspace 依赖统一与 feature 传播排查」的实现，pub(crate) 仅当前 crate 可见，针对「workspace 依赖统一与 feature 传播排查」，这一点对「workspace 依赖统一与 feature 传播排查」同样关键，pub(super) 仅父模块可见，在「workspace 依赖统一与 feature 传播排查」中也要按此检查，访问私有项会触发 E0603。在「workspace 依赖统一与 feature 传播排查」的排错过程中，测试「workspace 依赖统一与 feature 传播排查」边界时，把失败样例保留为测试或注释，运行「workspace 依赖统一与 feature 传播排查」示例时，能防止同类问题再次出现。「workspace 依赖统一与 feature 传播排查」的示例常量应标注为演示数据，提示「workspace 依赖统一与 feature 传播排查」的实现，真实部署前按硬件或协议规范重新取值。
 
-### 要点 2：workspace 依赖统一与 feature 传播排查 的控制流
+### 要点 2：workspace 依赖统一与 feature 传播排查的控制流
 
-审视「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查 的控制流」时，结合「workspace 依赖统一与 feature 传播排查」，同时记录成功输出与失败诊断，梳理「workspace 依赖统一与 feature 传播排查」的约束，便于对比规则差异。调试「workspace 依赖统一与 feature 传播排查」时可用这条事实判断输出是否合理，分析「workspace 依赖统一与 feature 传播排查」数据流时，no_std 依赖树中若某个 crate 默认启用 std，讲清「workspace 依赖统一与 feature 传播排查」时，这也是「workspace 依赖统一与 feature 传播排查」要守住的边界，需要 default-features = false 并选用 no_std 兼容特性才能通过交叉构建。把「workspace 依赖统一与 feature 传播排查」写成示例后，分析「workspace 依赖统一与 feature 传播排查」数据流时，再补一条反例并解释失败原因，提示「workspace 依赖统一与 feature 传播排查」的实现，理解会更牢固。「workspace 依赖统一与 feature 传播排查」的测试名应描述行为与边界，提示「workspace 依赖统一与 feature 传播排查」的实现，失败时无需打开实现就能判断预期。
+审视「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查的控制流」时，结合「workspace 依赖统一与 feature 传播排查」，同时记录成功输出与失败诊断，梳理「workspace 依赖统一与 feature 传播排查」的约束，便于对比规则差异。调试「workspace 依赖统一与 feature 传播排查」时可用这条事实判断输出是否合理，分析「workspace 依赖统一与 feature 传播排查」数据流时，no_std 依赖树中若某个 crate 默认启用 std，讲清「workspace 依赖统一与 feature 传播排查」时，这也是「workspace 依赖统一与 feature 传播排查」要守住的边界，需要 default-features = false 并选用 no_std 兼容特性才能通过交叉构建。把「workspace 依赖统一与 feature 传播排查」写成示例后，分析「workspace 依赖统一与 feature 传播排查」数据流时，再补一条反例并解释失败原因，提示「workspace 依赖统一与 feature 传播排查」的实现，理解会更牢固。「workspace 依赖统一与 feature 传播排查」的测试名应描述行为与边界，提示「workspace 依赖统一与 feature 传播排查」的实现，失败时无需打开实现就能判断预期。
 
-### 要点 3：workspace 依赖统一与 feature 传播排查 的最小示例
+### 要点 3：workspace 依赖统一与 feature 传播排查的最小示例
 
-讨论「workspace 依赖统一与 feature 传播排查」时把「workspace 依赖统一与 feature 传播排查 的最小示例」单独做实验，结合「workspace 依赖统一与 feature 传播排查」，比通读整段代码更容易发现理解偏差。「workspace 依赖统一与 feature 传播排查」依赖的核心规则可概括为，测试「workspace 依赖统一与 feature 传播排查」边界时，pub use 可以把深层模块路径重导出成稳定门面，就「workspace 依赖统一与 feature 传播排查」而言，这也是「workspace 依赖统一与 feature 传播排查」要守住的边界，重构内部文件结构时不破坏外部调用。在「workspace 依赖统一与 feature 传播排查」的示例中改变一个输入，分析「workspace 依赖统一与 feature 传播排查」数据流时，观察输出与诊断的变化，提示「workspace 依赖统一与 feature 传播排查」的实现，是巩固理解的有效方法。若把「workspace 依赖统一与 feature 传播排查」交给同伴复核，在「workspace 依赖统一与 feature 传播排查」场景里，附上最小复现与预期输出比只贴结论更有帮助。
+讨论「workspace 依赖统一与 feature 传播排查」时把「workspace 依赖统一与 feature 传播排查的最小示例」单独做实验，结合「workspace 依赖统一与 feature 传播排查」，比通读整段代码更容易发现理解偏差。「workspace 依赖统一与 feature 传播排查」依赖的核心规则可概括为，测试「workspace 依赖统一与 feature 传播排查」边界时，pub use 可以把深层模块路径重导出成稳定门面，就「workspace 依赖统一与 feature 传播排查」而言，这也是「workspace 依赖统一与 feature 传播排查」要守住的边界，重构内部文件结构时不破坏外部调用。在「workspace 依赖统一与 feature 传播排查」的示例中改变一个输入，分析「workspace 依赖统一与 feature 传播排查」数据流时，观察输出与诊断的变化，提示「workspace 依赖统一与 feature 传播排查」的实现，是巩固理解的有效方法。若把「workspace 依赖统一与 feature 传播排查」交给同伴复核，在「workspace 依赖统一与 feature 传播排查」场景里，附上最小复现与预期输出比只贴结论更有帮助。
 
-### 要点 4：workspace 依赖统一与 feature 传播排查 的借用区间
+### 要点 4：workspace 依赖统一与 feature 传播排查的借用区间
 
-讲清「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查 的借用区间」，在「workspace 依赖统一与 feature 传播排查」场景里，通常需要同时给出一个正确例子和一个反例。从实现角度看「workspace 依赖统一与 feature 传播排查」，结合「workspace 依赖统一与 feature 传播排查」，可以抓住这样一条事实，分析「workspace 依赖统一与 feature 传播排查」数据流时，文档注释中的代码块会作为文档测试编译运行，在「workspace 依赖统一与 feature 传播排查」中也要按此检查，适合保持总线用法示例与 API 同步。「workspace 依赖统一与 feature 传播排查」的验证应在固定工具链下进行，针对「workspace 依赖统一与 feature 传播排查」，并把版本号写进实验报告。记录「workspace 依赖统一与 feature 传播排查」的结论时区分语言规则、库行为与业务选择三类原因，回到「workspace 依赖统一与 feature 传播排查」，复盘更清晰。
+讲清「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查的借用区间」，在「workspace 依赖统一与 feature 传播排查」场景里，通常需要同时给出一个正确例子和一个反例。从实现角度看「workspace 依赖统一与 feature 传播排查」，结合「workspace 依赖统一与 feature 传播排查」，可以抓住这样一条事实，分析「workspace 依赖统一与 feature 传播排查」数据流时，文档注释中的代码块会作为文档测试编译运行，在「workspace 依赖统一与 feature 传播排查」中也要按此检查，适合保持总线用法示例与 API 同步。「workspace 依赖统一与 feature 传播排查」的验证应在固定工具链下进行，针对「workspace 依赖统一与 feature 传播排查」，并把版本号写进实验报告。记录「workspace 依赖统一与 feature 传播排查」的结论时区分语言规则、库行为与业务选择三类原因，回到「workspace 依赖统一与 feature 传播排查」，复盘更清晰。
 
-### 要点 5：workspace 依赖统一与 feature 传播排查 的边界输入
+### 要点 5：workspace 依赖统一与 feature 传播排查的边界输入
 
-围绕「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查 的边界输入」，按「workspace 依赖统一与 feature 传播排查」的规则，先把问题写成可判定规则，观察「workspace 依赖统一与 feature 传播排查」的行为，再用代码验证。「workspace 依赖统一与 feature 传播排查」不是孤立技巧，结合「workspace 依赖统一与 feature 传播排查」，它遵循这样的规则，按「workspace 依赖统一与 feature 传播排查」的规则，pub use 重导出可把内部模块路径稳定成公开 API，这一点对「workspace 依赖统一与 feature 传播排查」同样关键，重构文件位置时外层调用者无需修改。对于「workspace 依赖统一与 feature 传播排查」，评估「workspace 依赖统一与 feature 传播排查」边界时，建议同时记录编译输出与运行结果，核对「workspace 依赖统一与 feature 传播排查」时，方便对照规则变化带来的差异。在「workspace 依赖统一与 feature 传播排查」的提交说明里写清修改动机、边界影响与验证命令，按「workspace 依赖统一与 feature 传播排查」的规则，评审会更快。
+围绕「workspace 依赖统一与 feature 传播排查」的「workspace 依赖统一与 feature 传播排查的边界输入」，按「workspace 依赖统一与 feature 传播排查」的规则，先把问题写成可判定规则，观察「workspace 依赖统一与 feature 传播排查」的行为，再用代码验证。「workspace 依赖统一与 feature 传播排查」不是孤立技巧，结合「workspace 依赖统一与 feature 传播排查」，它遵循这样的规则，按「workspace 依赖统一与 feature 传播排查」的规则，pub use 重导出可把内部模块路径稳定成公开 API，这一点对「workspace 依赖统一与 feature 传播排查」同样关键，重构文件位置时外层调用者无需修改。对于「workspace 依赖统一与 feature 传播排查」，评估「workspace 依赖统一与 feature 传播排查」边界时，建议同时记录编译输出与运行结果，核对「workspace 依赖统一与 feature 传播排查」时，方便对照规则变化带来的差异。在「workspace 依赖统一与 feature 传播排查」的提交说明里写清修改动机、边界影响与验证命令，按「workspace 依赖统一与 feature 传播排查」的规则，评审会更快。
 
-### 要点 6：workspace 依赖统一与 feature 传播排查 的回归策略
+### 要点 6：workspace 依赖统一与 feature 传播排查的回归策略
 
-「workspace 依赖统一与 feature 传播排查 的回归策略」是「workspace 依赖统一与 feature 传播排查」与本章主题之间的桥梁，测试「workspace 依赖统一与 feature 传播排查」边界时，适合用来串联前后知识点。理解「workspace 依赖统一与 feature 传播排查」时不能忽略，对「workspace 依赖统一与 feature 传播排查」来说，Cargo 的 resolver = "2" 让 dev-dependencies、build-dependencies 与普通依赖按目标分别解析特性。把「workspace 依赖统一与 feature 传播排查」的实现拆成输入校验、核心逻辑与输出三层，理解「workspace 依赖统一与 feature 传播排查」后，测试会更容易写。对「workspace 依赖统一与 feature 传播排查」做代码走查时，定位「workspace 依赖统一与 feature 传播排查」诊断时，检查是否存在未处理的 None、Err 或截断分支。
+「workspace 依赖统一与 feature 传播排查的回归策略」是「workspace 依赖统一与 feature 传播排查」与本章主题之间的桥梁，测试「workspace 依赖统一与 feature 传播排查」边界时，适合用来串联前后知识点。理解「workspace 依赖统一与 feature 传播排查」时不能忽略，对「workspace 依赖统一与 feature 传播排查」来说，Cargo 的 resolver = "2" 让 dev-dependencies、build-dependencies 与普通依赖按目标分别解析特性。把「workspace 依赖统一与 feature 传播排查」的实现拆成输入校验、核心逻辑与输出三层，理解「workspace 依赖统一与 feature 传播排查」后，测试会更容易写。对「workspace 依赖统一与 feature 传播排查」做代码走查时，定位「workspace 依赖统一与 feature 传播排查」诊断时，检查是否存在未处理的 None、Err 或截断分支。
 
 ### 本节关键事实核对（workspace 依赖统一与 feature 传播排查）
 
@@ -81,7 +77,7 @@ verified_at: "2026-12-17"
 
 ## 可复现示例
 
-#### 实作 1：workspace 依赖统一与 feature 传播排查 的主机程序记录
+#### 实作 1：workspace 依赖统一与 feature 传播排查的主机程序记录
 
 ```rust
 // 主题：workspace 依赖统一与 feature 传播排查（r06-015 示例 · edition 2024 · rustc 1.85）
@@ -102,7 +98,7 @@ fn main() {
 
 围绕「workspace 依赖统一与 feature 传播排查」的可复现实验在示例 1 中给出，先只看注释与类型，再执行。「workspace 依赖统一与 feature 传播排查」运行后输出文本为：`tag=r06-015 frame=r06-015:5 version=r06-015-v1`。
 
-#### 验证 2：workspace 依赖统一与 feature 传播排查 的主机程序
+#### 验证 2：workspace 依赖统一与 feature 传播排查的主机程序
 
 ```rust
 // 主题：workspace 依赖统一与 feature 传播排查（r06-015 示例 · edition 2024 · rustc 1.85）
@@ -122,7 +118,7 @@ fn main() {
 
 这段示例覆盖「workspace 依赖统一与 feature 传播排查」的核心规则，代码短但每个函数都对应一个可验证行为。用「workspace 依赖统一与 feature 传播排查」示例自检时，输出需等于：`tag=r06-015 count=36 strong=3`。
 
-#### 代码 3：workspace 依赖统一与 feature 传播排查 的命令核验验证
+#### 代码 3：workspace 依赖统一与 feature 传播排查的命令核验验证
 
 ```bash
 # 核验命令（r06-015 · workspace 依赖统一与 feature 传播排查 · edition 2024 / rustc 1.85）
@@ -137,13 +133,13 @@ cargo check --all-features
 
 ## 常见错误与排查
 
-1. 与「workspace 依赖统一与 feature 传播排查」相关的易错点是：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译 修复后补一条测试，避免相近写法再次触发。
+1. 与「workspace 依赖统一与 feature 传播排查」相关的易错点是：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译修复后补一条测试，避免相近写法再次触发。
 
-2. 「workspace 依赖统一与 feature 传播排查」的调试经验表明：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致 先缩小复现范围，再判断是规则误用还是逻辑错误。
+2. 「workspace 依赖统一与 feature 传播排查」的调试经验表明：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-3. 运行「workspace 依赖统一与 feature 传播排查」相关命令前，先确认没有：发布 crate 时 include 与 exclude 配置不当，把测试密钥、大体积夹具或本地路径依赖带入包中导致发布失败或泄露 否则本机输出无法代表目标结论。
+3. 运行「workspace 依赖统一与 feature 传播排查」相关命令前，先确认没有：发布 crate 时 include 与 exclude 配置不当，把测试密钥、大体积夹具或本地路径依赖带入包中导致发布失败或泄露否则本机输出无法代表目标结论。
 
-4. 「workspace 依赖统一与 feature 传播排查」的边界风险包括：feature 开启了某个外设实现却没有同步启用其依赖项，导致条件编译后的代码缺少 trait 实现 在示例中刻意复现它有助于理解编译器反馈。
+4. 「workspace 依赖统一与 feature 传播排查」的边界风险包括：feature 开启了某个外设实现却没有同步启用其依赖项，导致条件编译后的代码缺少 trait 实现在示例中刻意复现它有助于理解编译器反馈。
 
 围绕「workspace 依赖统一与 feature 传播排查」的常见坑与编译错误，在「workspace 依赖统一与 feature 传播排查」场景里，先核对「workspace 依赖统一与 feature 传播排查」的诊断线索，在「workspace 依赖统一与 feature 传播排查」场景里，再回到「workspace 依赖统一与 feature 传播排查」的构建与运行结果逐项排查。
 
@@ -169,13 +165,13 @@ cargo check --all-features
 
 参考答案，提示「workspace 依赖统一与 feature 传播排查」的实现，为「workspace 依赖统一与 feature 传播排查」设计 API 时应使用明确输入类型、最小权限借用与可区分的错误枚举，分析「workspace 依赖统一与 feature 传播排查」数据流时，并写明失败语义。记录「workspace 依赖统一与 feature 传播排查」结论时注明「workspace 依赖统一与 feature 传播排查」所用工具链与版本，测试「workspace 依赖统一与 feature 传播排查」边界时，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：workspace 依赖统一与 feature 传播排查 的代码审查
+### 练习 4（代码阅读与找错）：workspace 依赖统一与 feature 传播排查的代码审查
 
 找错题，验证「workspace 依赖统一与 feature 传播排查」输出时，「workspace 依赖统一与 feature 传播排查」示例若在循环中重复创建大对象，记录「workspace 依赖统一与 feature 传播排查」结论时，如何用复用缓冲或借用改写并验证结果一致。
 
 参考答案，核对「workspace 依赖统一与 feature 传播排查」时，围绕「workspace 依赖统一与 feature 传播排查」做复盘时，在「workspace 依赖统一与 feature 传播排查」场景里，把失败输入、实际诊断、修复差异与回归测试合并成一条可追溯记录。
 
-### 练习 5（编程与调试）：workspace 依赖统一与 feature 传播排查 的落地任务
+### 练习 5（编程与调试）：workspace 依赖统一与 feature 传播排查的落地任务
 
 编程与调试任务，复现「workspace 依赖统一与 feature 传播排查」失败时，围绕「workspace 依赖统一与 feature 传播排查」写一个最小可运行程序，验证「workspace 依赖统一与 feature 传播排查」输出时，包含两个函数或两个模块，复盘「workspace 依赖统一与 feature 传播排查」时，对正常、边界与错误输入分别给出可观察输出，并用断言固定至少三条行为。
 
@@ -189,7 +185,7 @@ cargo check --all-features
 
 复盘「workspace 依赖统一与 feature 传播排查」时，回到「workspace 依赖统一与 feature 传播排查」，先把「workspace 依赖统一与 feature 传播排查」要点与代码逐条对应，围绕「workspace 依赖统一与 feature 传播排查」，再检查「workspace 依赖统一与 feature 传播排查」是否遗漏错误路径与边界输入。把「workspace 依赖统一与 feature 传播排查」的检查结论写进评审模板，对「workspace 依赖统一与 feature 传播排查」来说，后续改动可直接复用。
 
-#### 迁移提示：workspace 依赖统一与 feature 传播排查 用到项目前
+#### 迁移提示：workspace 依赖统一与 feature 传播排查用到项目前
 
 - 在「workspace 依赖统一与 feature 传播排查」的提交记录里写清修改原因、验证命令与剩余风险，方便后续维护者复查。
 - 若「workspace 依赖统一与 feature 传播排查」涉及外部依赖或设备，请注明未验证部分与所需仪器、网络环境或版本条件。
@@ -209,3 +205,7 @@ cargo check --all-features
 ---
 
 **资料来源与核验**，按「workspace 依赖统一与 feature 传播排查」的规则，关于「workspace 依赖统一与 feature 传播排查」，迁移「workspace 依赖统一与 feature 传播排查」到项目时，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「workspace 依赖统一与 feature 传播排查」命令以 rustc 1.85 与 edition 2024 为准，复现「workspace 依赖统一与 feature 传播排查」失败时，核对「workspace 依赖统一与 feature 传播排查」的寄存器、引脚或时钟时，就「workspace 依赖统一与 feature 传播排查」而言，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s14-workspace-package-field-inherit](./r06-s14-workspace-package-field-inherit.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s16-path-version-dependency-publish](./r06-s16-path-version-dependency-publish.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·配置校验 的 AI 生成测试审查与失败修复——快照滥用"
-description: "TDD 红绿重构工作流·配置校验 的测试审查与失败修复（快照滥用）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·配置校验的 AI 生成测试审查与失败修复——快照滥用"
+description: "TDD 红绿重构工作流·配置校验的测试审查与失败修复（快照滥用）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-048-d06-tdd-config-validator.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "pytest -q"
@@ -20,9 +18,9 @@ sources:
   - "Stryker 文档 · https://stryker-mutator.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·配置校验 的 AI 生成测试审查与失败修复——快照滥用
+# TDD 红绿重构工作流·配置校验的 AI 生成测试审查与失败修复——快照滥用
 
-配置 iuyg45：重试 1 轮、功率 393 mW、步长 25 B、电压 2.6 V、电流 869 mA、温度 85 °C。 跟踪 iuyg45：偏移 0x20BE；重试 3 轮；掩码 0xFFF7；频率 154 kHz；电流 547 mA；主题 TDD 红绿重构工作流·配置校验 的测试审查与失败修复快照滥用。 口径 iuyg45：重试 4 轮、频率 176 kHz、阈值 67 %、温度 29 °C、超时 414 ms、功率 333 mW。
+配置 iuyg45：重试 1 轮、功率 393 mW、步长 25 B、电压 2.6 V、电流 869 mA、温度 85 °C。跟踪 iuyg45：偏移 0x20BE；重试 3 轮；掩码 0xFFF7；频率 154 kHz；电流 547 mA；主题 TDD 红绿重构工作流·配置校验的测试审查与失败修复快照滥用。口径 iuyg45：重试 4 轮、频率 176 kHz、阈值 67 %、温度 29 °C、超时 414 ms、功率 333 mW。
 
 ## 适用范围与核验口径（pelfkq）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 iuyg45：频率 567 kHz、温度 16 °C、时钟 18 MHz、超时 541 ms、功率 265 mW。 归档 iuyg45：频率 177 kHz、功率 637 mW、超时 121 ms、总线 GPIO。 验收 iuyg45：样本 114 份；超时 90 ms；偏移 0xFA36；步长 3 B；阈值 92 %。
+示例 iuyg45：频率 567 kHz、温度 16 °C、时钟 18 MHz、超时 541 ms、功率 265 mW。归档 iuyg45：频率 177 kHz、功率 637 mW、超时 121 ms、总线 GPIO。验收 iuyg45：样本 114 份；超时 90 ms；偏移 0xFA36；步长 3 B；阈值 92 %。
 
 ## 核心要点（8 条）（pelfkq）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-048） |
 | `pytest -q -k config_validator --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-048） |
 
-归档 iuyg45：重试 8 次、温度 17 °C、步长 21 KB、电压 2.9 V。 复核 iuyg45：重试 2 轮、总线 ADC、步长 45 KB、校验 0x7857、阈值 95 %、样本 31 份。 基线 iuyg45：阈值 58 %，功率 182 mW，步长 28 B，样本 65 组。
+归档 iuyg45：重试 8 次、温度 17 °C、步长 21 KB、电压 2.9 V。复核 iuyg45：重试 2 轮、总线 ADC、步长 45 KB、校验 0x7857、阈值 95 %、样本 31 份。基线 iuyg45：阈值 58 %，功率 182 mW，步长 28 B，样本 65 组。
 
 ```python
 # AI 生成测试审查与修复（配置校验，问题：快照滥用）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=70%, record=D06-deepen-048"
 
 ## 可核验事实清单（10 条）（pelfkq）
 
-- **事实 1：** 记录 D06-deepen-048：配置校验 使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x0007 / 152 ms / 2.9 V / UART / E0129 / 核验日期：2026-12-17）（D06-deepen-048）
+- **事实 1：** 记录 D06-deepen-048：配置校验使用 pytest / cargo test / JUnit 5，主命令 `pytest -q`（0x0007 / 152 ms / 2.9 V / UART / E0129 / 核验日期：2026-12-17）（D06-deepen-048）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「配置校验」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0410 / 165 ms / 3.0 V / UART / E0132 / 核验日期：2026-12-17）（D06-deepen-048）
 - **事实 3：** 失败模式：AI 生成测试出现「快照滥用」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0335 / 178 ms / 3.1 V / DMA / E0135 / 核验日期：2026-12-17）（D06-deepen-048）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x0B63 / 191 ms / 3.2 V / I2C / E0138 / 核验日期：2026-12-17）（D06-deepen-048）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=70%, record=D06-deepen-048"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006025 / 64 MHz / 47 ms / 3.3 V / 90% / 101 KB / R06-D06 / E0550 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006025 / 64 MHz / 47 ms / 3.3 V / 90% / 101 KB / E0550 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pelfkq）
 
-复核 iuyg45：电流 390 mA；校验 0xE2CE；总线 PWM；步长 51 KB；阈值 61 %；偏移 0xB7A1。 归档 iuyg45：接口 GPIO，超时 517 ms，步长 23 B，总线 DMA。 基线 iuyg45：偏移 0x20BE；电压 2.8 V；掩码 0xFFF7；电流 653 mA；命令 pytest -q。
+复核 iuyg45：电流 390 mA；校验 0xE2CE；总线 PWM；步长 51 KB；阈值 61 %；偏移 0xB7A1。归档 iuyg45：接口 GPIO，超时 517 ms，步长 23 B，总线 DMA。基线 iuyg45：偏移 0x20BE；电压 2.8 V；掩码 0xFFF7；电流 653 mA；命令 pytest -q。
 
-示例 iuyg45：超时 352 ms，掩码 0x6EA6，频率 323 kHz，阈值 79 %。 核对 iuyg45：超时 278 ms、电流 571 mA、电压 2.0 V、校验 0x7857、掩码 0x7506。 口径 iuyg45：样本 115 条，超时 234 ms，重试 5 轮，功率 482 mW，校验 0x6F71。
+示例 iuyg45：超时 352 ms，掩码 0x6EA6，频率 323 kHz，阈值 79 %。核对 iuyg45：超时 278 ms、电流 571 mA、电压 2.0 V、校验 0x7857、掩码 0x7506。口径 iuyg45：样本 115 条，超时 234 ms，重试 5 轮，功率 482 mW，校验 0x6F71。
 
-验收 iuyg45：功率 499 mW，重试 8 次，步长 59 B，总线 DMA。 对照 iuyg45：接口 I2C、总线 ADC、阈值 68 %、掩码 0xAA39、校验 0x6F71、重试 2 次。 复核 iuyg45：偏移 0x20BE，电流 838 mA，功率 708 mW，校验 0x7857，阈值 84 %。 对照 iuyg45：电流 61 mA，校验 0xE2CE，温度 31 °C，掩码 0xAA39。 示例 iuyg45：频率 657 kHz；掩码 0x6EA6；样本 50 条；总线 I2C；步长 60 B；接口 PWM。
+验收 iuyg45：功率 499 mW，重试 8 次，步长 59 B，总线 DMA。对照 iuyg45：接口 I2C、总线 ADC、阈值 68 %、掩码 0xAA39、校验 0x6F71、重试 2 次。复核 iuyg45：偏移 0x20BE，电流 838 mA，功率 708 mW，校验 0x7857，阈值 84 %。对照 iuyg45：电流 61 mA，校验 0xE2CE，温度 31 °C，掩码 0xAA39。示例 iuyg45：频率 657 kHz；掩码 0x6EA6；样本 50 条；总线 I2C；步长 60 B；接口 PWM。
 
 ## 关联阅读（pelfkq）
 
-- R06 基础页：[r06-048-d06-tdd-config-validator.md](r06-048-d06-tdd-config-validator.md)
-- 同模块 R06 关联页（D06-new-063）：[r06-063-d06-mutation-return-value.md](r06-063-d06-mutation-return-value.md)
+- 基础页：[r06-048-d06-tdd-config-validator.md](r06-048-d06-tdd-config-validator.md)
+- 同模块关联页（D06-new-063）：[r06-063-d06-mutation-return-value.md](r06-063-d06-mutation-return-value.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pelfkq）
 
-记录 iuyg45：超时 548 ms，掩码 0x6EA6，重试 8 轮，偏移 0xDBCB。 示例 iuyg45：频率 317 kHz、阈值 69 %、超时 257 ms、掩码 0xAA39、重试 4 次、总线 CAN。 基线 iuyg45：功率 463 mW；阈值 71 %；重试 3 轮；电流 119 mA。 归档 iuyg45：重试 4 轮、样本 85 份、电压 2.3 V、功率 657 mW、接口 UART。 提醒 iuyg45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·配置校验 的测试审查与失败修复快照滥用」记录不符以官方最新页面为准。 核对 iuyg45：记录 D06-deepen-048 的主题为「TDD 红绿重构工作流·配置校验 的测试审查与失败修复快照滥用」，命令 pytest -q 的退出码与原始输出需一并归档。
+记录 iuyg45：超时 548 ms，掩码 0x6EA6，重试 8 轮，偏移 0xDBCB。示例 iuyg45：频率 317 kHz、阈值 69 %、超时 257 ms、掩码 0xAA39、重试 4 次、总线 CAN。基线 iuyg45：功率 463 mW；阈值 71 %；重试 3 轮；电流 119 mA。归档 iuyg45：重试 4 轮、样本 85 份、电压 2.3 V、功率 657 mW、接口 UART。提醒 iuyg45：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·配置校验的测试审查与失败修复快照滥用」记录不符以官方最新页面为准。核对 iuyg45：记录 D06-deepen-048 的主题为「TDD 红绿重构工作流·配置校验的测试审查与失败修复快照滥用」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Stryker 文档：[https://stryker-mutator.io/docs/](https://stryker-mutator.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·重试定时器的 AI 生成测试审查与失败修复——重复测试](./r06-deepen-047-d06-tdd-retry-timer.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·日志格式化的 AI 生成测试审查与失败修复——跳过测试](./r06-deepen-049-d06-tdd-log-formatter.md)

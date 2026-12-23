@@ -1,18 +1,16 @@
 ---
-title: "ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用（Arduino Leonardo · R03-006）"
-description: "ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用（Arduino Leonardo）"
+description: "ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用；适用 Arduino Leonardo 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega32u4"
   - "topic/can"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega32u4"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega32U4 / Arduino Leonardo / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega32U4 Errata（2026-12 核验）"
 ---
 
-# ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用（Arduino Leonardo · R03-006）
+# ATmega32U4 引脚映射速查表：CAN 过滤器与接收引脚复用（Arduino Leonardo）
 
-> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATmega32U4（代表：Arduino Leonardo）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x / LUFA ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **CAN 过滤器与接收引脚复用｜启动、调试与下载避让**：D10（PB6/OC1B/PWM）、D11（PB7/OC0A/OC1C/PWM） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c。
 7. **CAN 过滤器与接收引脚复用｜四类总线交叉查验**：同页还需查验 I2C：TWI0（兼容 I2C，最高 400 kHz）；SPI：SPI0（主机/从机，最高 F_CPU/2）；UART：USART1（D2/D3）+ USB CDC（Serial）；以免同一引脚被多总线/多外设占用。
 8. **CAN 过滤器与接收引脚复用｜典型模块引脚选择**：按键（D2/PD1 或 D4/PD4 + 中断）、旋转编码器 EC11（D2/D3 + PCINT） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：SPI.begin() 与 CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **CAN 过滤器与接收引脚复用｜中断/DMA 引脚限制**：SPI.begin 与 CNF3 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **CAN 过滤器与接收引脚复用｜封装/板卡差异**：同系列不同封装或板卡（ATmega32U4-MU（QFN-44） 等）排针引出不同；以板级原理图和 Microchip ATmega32U4 Datasheet DS40002166 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **CAN 过滤器与接收引脚复用｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **CAN 过滤器与接收引脚复用｜来源与核验边界**：核验日期 2026-12-16；依据 Microchip ATmega32U4 Datasheet DS40002166（I/O Ports / External Interrupts / Timer0,1,3,4 / USB / WDT） 与 Arduino Leonardo / Micro Schematic 与 Pin Mapping（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega32U4 · 
  * 主题: CAN 过滤器与接收引脚复用 | 适用: Arduino Leonardo | 无内置 CAN：SPI 外接 MCP2515 + 收发器 */
 #include <avr/io.h>
 void r03_mcp2515_spi(void) {
@@ -79,7 +77,7 @@ void r03_mcp2515_spi(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATmega32U4（Arduino Leonardo）的「CAN 过滤器与接收引脚复用」场景，先锁定焦点资源 SPI 移位寄存器（D15/D16/D14） 与 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATmega32U4（Arduino Leonardo）的「CAN 过滤器与接收引脚复用」场景，先锁定焦点资源 SPI 移位寄存器（D15/D16/D14） 与 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_mcp2515_spi(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；迁移前先复核本篇「CAN 过滤器与接收引脚复用」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Arduino Leonardo）：围绕「CAN 过滤器与接收引脚复用」在 SPI 移位寄存器（D15/D16/D14） 上搭建最小复验，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并复核 `CNF1` 的读回值。
-- 任务 B：以 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 作交叉查验，对照 `CNF2` 与 `SPI 移位寄存器（D15/D16/D14）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 作交叉查验，对照 `CNF2` 与 `SPI 移位寄存器（D15/D16/D14）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「INT 引脚未接或未开外部中断导致丢帧」边界场景，按本篇定位步骤排查并用 `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Leonardo｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega32U4 Datasheet DS40002166｜总线：CAN（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATmega32U4 | Arduino Leonardo
+#  复核命令单 | ATmega32U4 | Arduino Leonardo
 # 主题: CAN 过滤器与接收引脚复用 | 总线: CAN | 焦点: SPI 移位寄存器（D15/D16/D14）
 avrdude -c usbasp -p m32u4 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 arduino-cli compile --fqbn arduino:avr:leonardo
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega32u4 -Os -DF_CPU=16000000UL -std=gnu11 -o firmware.elf main.c
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 移位寄存器（D15/D16/D14）；D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） | SPI 移位寄存器（D15/D16/D14） / D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 复用与电平核对 | R03-006-P717 |
-| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x43；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | R03-006-R435 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T301 |
-| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 10 ms；清标志后重试并记录波形 | R03-006-E978 |
-| 复核命令与证据 | `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` | Arduino Leonardo；保留日志/抓包/寄存器读回 | R03-006-C836 |
+| 本页引脚组合 | SPI 移位寄存器（D15/D16/D14）；D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） | SPI 移位寄存器（D15/D16/D14） / D14–D16（PB3/PB2/PB1，MISO/MOSI/SCK） 复用与电平核对 | |
+| 寄存器与标志 | CNF1 / CNF3 | 示例地址 0x43；按 Microchip ATmega32U4 Datasheet DS40002166 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 | 轮询超时 10 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i` | Arduino Leonardo；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：SPI 移位寄存器（D15/D16/D14） → CNF1 → SPI 片选未拉低或 CPOL/CPHA 错导致寄存器读写失败 → `avrdude -c avr109 -P /dev/ttyACM0 -p m32u4 -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-atmega32u4-can-5954；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `ID 0x580 DLC=6 DA 4F 9A 6E EC` | CAN 2.0B 收发抓包比对 | R03-006-V966 |
-| V2 | `ID 0x3D2 DLC=1 D2 79 0E C9 20` | CAN 2.0B 收发抓包比对 | R03-006-V068 |
-| V3 | `ID 0x74B DLC=2 2E 41 56 F4 2A` | CAN 2.0B 收发抓包比对 | R03-006-V846 |
-| V4 | `ID 0x11C DLC=5 37 F4 21 C1 C8` | CAN 2.0B 收发抓包比对 | R03-006-V803 |
-| V5 | `ID 0x761 DLC=3 93 4D 33 FA 16` | CAN 2.0B 收发抓包比对 | R03-006-V056 |
-| V6 | `ID 0x50D DLC=4 9E AD 40 83 E9` | CAN 2.0B 收发抓包比对 | R03-006-V194 |
-| V7 | `ID 0x607 DLC=7 CE 91 9D B6 74` | CAN 2.0B 收发抓包比对 | R03-006-V498 |
-| V8 | `ID 0x6D3 DLC=6 A2 E7 26 12 61` | CAN 2.0B 收发抓包比对 | R03-006-V445 |
+| V1 | `ID 0x580 DLC=6 DA 4F 9A 6E EC` | CAN 2.0B 收发抓包比对 | |
+| V2 | `ID 0x3D2 DLC=1 D2 79 0E C9 20` | CAN 2.0B 收发抓包比对 | |
+| V3 | `ID 0x74B DLC=2 2E 41 56 F4 2A` | CAN 2.0B 收发抓包比对 | |
+| V4 | `ID 0x11C DLC=5 37 F4 21 C1 C8` | CAN 2.0B 收发抓包比对 | |
+| V5 | `ID 0x761 DLC=3 93 4D 33 FA 16` | CAN 2.0B 收发抓包比对 | |
+| V6 | `ID 0x50D DLC=4 9E AD 40 83 E9` | CAN 2.0B 收发抓包比对 | |
+| V7 | `ID 0x607 DLC=7 CE 91 9D B6 74` | CAN 2.0B 收发抓包比对 | |
+| V8 | `ID 0x6D3 DLC=6 A2 E7 26 12 61` | CAN 2.0B 收发抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x43; SPEED=100000; BITRATE=375k; SAMPLE=78; TIMEOUT_MS=10
-echo 'R03-006 can atmega32u4 321037'
+echo ' can atmega32u4 321037'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-006 can atmega32u4 321037'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-atmega32u4-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-atmega32u4-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-atmega32u4-pinout-007.md)
+- [上一轮同类速查表](./r02-atmega32u4-pinout-006.md)
+
+---
+
+**上一篇**：[ATmega32U4 引脚映射速查表：CAN 位定时与采样点时钟源引脚（ATmega32U4-M](./r03-atmega32u4-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega32U4 引脚映射速查表：CAN 低功耗唤醒与待机控制引脚（Arduino Micr](./r03-atmega32u4-pinout-007.md)

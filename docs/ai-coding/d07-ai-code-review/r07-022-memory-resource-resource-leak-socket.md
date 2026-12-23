@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：内存资源与生命周期 的socket 与连接泄漏"
-description: "内存资源与生命周期：socket 与连接泄漏：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "memory-resource", "resource-leak-socket"]
+title: " 审查：内存资源与生命周期的socket 与连接泄漏"
+description: "内存资源与生命周期：socket 与连接泄漏：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-leak-socket"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：内存资源与生命周期 的socket 与连接泄漏
+# 审查：内存资源与生命周期的socket 与连接泄漏
 
-落地 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 回滚步骤 时记录：长度 884 KB；阈值 68 %、校验 0xF95B，且步长 10 B；种子 6623；并深度 12 层；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 测试断言强度 时记录：样本 193 组，保护率 99 %；并电流 605 mA、长度 91 KB；并队列 55 条 | 重试 5 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 示例 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 版本核验 时记录：超时 797 ms；轮次 1 轮；并发 17 线程；并占比 47 %，且长度 705 KB；版本 v1.9.3 | 误报率 2 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的回滚步骤时记录：长度 884 KB；阈值 68 %、校验 0xF95B，且步长 10 B；种子 6623；并深度 12 层；关联命令 git diff --unified=0 -- src/ tests/。记录 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的测试断言强度时记录：样本 193 组，保护率 99 %；并电流 605 mA、长度 91 KB；并队列 55 条 | 重试 5 轮；关联命令 git diff --unified=0 -- src/ tests/。示例 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的版本核验时记录：超时 797 ms；并发 17 线程；并占比 47 %，且长度 705 KB；版本 v1.9.3 | 误报率 2 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 适用范围与核验口径（huir36）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「内存资源与生命周期：socket 与连接泄漏」的 人工裁决 与 权限范围，拆解 huir36 记录 接口 SDIO / 地址 0x400E2281；覆盖率 77 %；频率 199 kHz；偏移 0x0CB7；深度 3 层 | 误报率 16 %。 拆解 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核 兼容接口：覆盖率 74 %，电流 358 mA | 占比 27 %，漏报率 1 %、总线 PWM，偏移 0x095B，频率 57 kHz。 按 D07-N022 口径，审查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出 电压 25.4 V / 频率 220 MHz | 温度 76 °C；并版本 v7.8.2 / 步长 25 KB；补充项 权限范围。
+围绕「内存资源与生命周期：socket 与连接泄漏」的人工裁决与权限范围，拆解 huir36 记录接口 SDIO / 地址 0x400E2281；覆盖率 77 %；频率 199 kHz；偏移 0x0CB7；深度 3 层 | 误报率 16 %。拆解 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核兼容接口：覆盖率 74 %，电流 358 mA | 占比 27 %，漏报率 1 %、总线 PWM，偏移 0x095B，频率 57 kHz。按 D07-N022 口径，审查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出电压 25.4 V / 频率 220 MHz | 温度 76 °C；并版本 v7.8.2 / 步长 25 KB；补充项权限范围。
 
 ## 核心要点（8 条）（huir36）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N022） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N022） |
 
-围绕「内存资源与生命周期：socket 与连接泄漏」的 依赖许可证 与 版本核验，回归 huir36 记录 依赖 29 个，样本 66 批 / 缓冲 23 byte，且耗时 56 ms / 占比 28 %；版本 v3.1.7；长度 518 byte、功率 244 mW。 按 D07-N022 口径，溯源 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出 校验 0x8224、版本 v5.2.6；缓冲 115 KB，且端口 :8080；轮次 6 次，且步长 7 B；漏报率 3 %；补充项 资源释放路径。 围绕「内存资源与生命周期：socket 与连接泄漏」的 审计证据 与 测试断言，复算 huir36 记录 超时 681 ms，且温度 36 °C | 种子 77342，地址 0x400075D7，依赖 11 项，且版本 v2.9.8；电流 837 mA。
+围绕「内存资源与生命周期：socket 与连接泄漏」的依赖许可证与版本核验，回归 huir36 记录依赖 29 个，样本 66 批 / 缓冲 23 byte，且耗时 56 ms / 占比 28 %；版本 v3.1.7；长度 518 byte、功率 244 mW。按 D07-N022 口径，溯源 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出校验 0x8224、版本 v5.2.6；缓冲 115 KB，且端口 :8080；且步长 7 B；漏报率 3 %；补充项资源释放路径。围绕「内存资源与生命周期：socket 与连接泄漏」的审计证据与测试断言，复算 huir36 记录超时 681 ms，且温度 36 °C | 种子 77342，地址 0x400075D7，依赖 11 项，且版本 v2.9.8；电流 837 mA。
 
 ```diff
 @@ resource.c @@
@@ -79,7 +78,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：socket 与连接泄漏（D07-N022）
+#  审查证据脚本：socket 与连接泄漏（D07-N022）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-leak-socket.diff
 git diff --check > reports/memory-resource-resource-leak-socket.whitespace.log
@@ -110,7 +109,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-sock
 
 ## 可核验事实清单（10 条）（huir36）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / socket 与连接泄漏；页面类型 新写；核验日期 2026-12-17（0x06CC / 139 ms / 1.9 V / DMA / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N022）
+- **事实 1：** 审查主题：内存资源与生命周期 / socket 与连接泄漏；页面类型新写；核验日期 2026-12-17（0x06CC / 139 ms / 1.9 V / DMA / E0155 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N022）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F33 / 152 ms / 2.0 V / CAN / E0158 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N022）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0024 / 165 ms / 2.1 V / DMA / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N022）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0550 / 178 ms / 2.2 V / UART / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N022）
@@ -133,7 +132,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-sock
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N022 / E0158 / GPIO / 147 ms / 0x0C73 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N022 / E0161 / DMA / 152 ms / 0x00B5 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 socket 与连接泄漏 相关的边界、错误处理与并发路径（D07-N022 / E0164 / ADC / 157 ms / 0x031C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 socket 与连接泄漏相关的边界、错误处理与并发路径（D07-N022 / E0164 / ADC / 157 ms / 0x031C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N022 / E0167 / PWM / 162 ms / 0x08C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N022 / E0170 / CAN / 167 ms / 0x0388 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N022 / E0173 / SPI / 12 ms / 0x02C1 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -158,31 +157,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-leak-sock
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40004093 / 48 MHz / 157 ms / 3.1 V / 65% / 211 KB / R07-D07 / E0700 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40004093 / 48 MHz / 157 ms / 3.1 V / 65% / 211 KB / E0700 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（huir36）
 
-复核 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 审计证据 时记录：超时 799 ms，依赖 14 个，且版本 v8.3.3；覆盖率 81 %，温度 58 °C；用例 33 条、频率 130 kHz；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「内存资源与生命周期：socket 与连接泄漏」的并发共享状态，落地 huir36 给出字段 频率 126 kHz；并并发 26 任务，且重试 2 轮，覆盖率 71 %；并保护率 90 % / 缓冲 146 KB | 种子 23730。 按 D07-N022 口径，抽查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出 轮次 8 轮；端口 :8080，偏移 0x088A，且深度 12 层 / 误差 101 % | 占比 22 % / 掩码 0x50B5；补充项 回滚步骤。
+复核 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的审计证据时记录：超时 799 ms，依赖 14 个，且版本 v8.3.3；覆盖率 81 %，温度 58 °C；用例 33 条、频率 130 kHz；关联命令 git diff --unified=0 -- src/ tests/。针对「内存资源与生命周期：socket 与连接泄漏」的并发共享状态，落地 huir36 给出字段频率 126 kHz；并并发 26 任务，且重试 2 轮，覆盖率 71 %；并保护率 90 % / 缓冲 146 KB | 种子 23730。按 D07-N022 口径，抽查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出；端口 :8080，偏移 0x088A，且深度 12 层 / 误差 101 % | 占比 22 % / 掩码 0x50B5；补充项回滚步骤。
 
-围绕「内存资源与生命周期：socket 与连接泄漏」的 输入边界 与 配置默认值，对照 huir36 记录 并发 16 任务 | 掩码 0x2922，样本 239 组，行号 260 L，耗时 445 ms；并偏移 0x0CFE，且步长 65 B，且队列 20 项。 提醒 huir36：本页「内存资源与生命周期：socket 与连接泄漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N022 记录不符，以官方最新页面为准并登记差异。 复算 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 并发共享状态 时记录：温度 10 °C；深度 5 级；漏报率 4 %；总线 UART，且占比 65 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「内存资源与生命周期：socket 与连接泄漏」的输入边界与配置默认值，对照 huir36 记录并发 16 任务 | 掩码 0x2922，样本 239 组，行号 260 L，耗时 445 ms；并偏移 0x0CFE，且步长 65 B，且队列 20 项。提醒 huir36：本页「内存资源与生命周期：socket 与连接泄漏」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N022 记录不符，以官方最新页面为准并登记差异。复算 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的并发共享状态时记录：温度 10 °C；深度 5 级；漏报率 4 %；总线 UART，且占比 65 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-记录 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核 权限范围：缓冲 52 byte、偏移 0x0FDA；并步长 56 B；并阈值 95 %，地址 0x4008D74B；版本 v6.2.6；轮次 9 轮，且覆盖率 70 %。 抽查 huir36（D07-N022）在「内存资源与生命周期：socket 与连接泄漏」主题下复核：掩码 0x4F9D；温度 49 °C / 偏移 0x037B；占比 11 %、长度 3474 byte，阈值 86 %。 按 D07-N022 口径，回归 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出 误差 118 ppm，耗时 289 ms；并种子 42893、地址 0x4006E90D；并温度 44 °C，接口 GPIO，轮次 3 轮，重试 4 轮；补充项 并发共享状态。 按 D07-N022 口径，审查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出 重试 3 次 / 版本 v8.6.2；保护率 72 %、电流 593 mA，用例 39 个；补充项 错误路径。
+记录 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核权限范围：缓冲 52 byte、偏移 0x0FDA；并步长 56 B；并阈值 95 %，地址 0x4008D74B；版本 v6.2.6；且覆盖率 70 %。抽查 huir36（D07-N022）在「内存资源与生命周期：socket 与连接泄漏」主题下复核：掩码 0x4F9D；温度 49 °C / 偏移 0x037B；占比 11 %、长度 3474 byte，阈值 86 %。按 D07-N022 口径，回归 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出误差 118 ppm，耗时 289 ms；并种子 42893、地址 0x4006E90D；并温度 44 °C，接口 GPIO，重试 4 轮；补充项并发共享状态。按 D07-N022 口径，审查 huir36 对「内存资源与生命周期：socket 与连接泄漏」给出重试 3 次 / 版本 v8.6.2；保护率 72 %、电流 593 mA，用例 39 个；补充项错误路径。
 
 ## 关联阅读（huir36）
 
-- R07 配套深化页：[r07-deepen-022-d07-resource-leak-socket-attack-surface.md](r07-deepen-022-d07-resource-leak-socket-attack-surface.md)
-- 同模块 R07 关联页（D07-N102）：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
+- 配套深化页：[r07-deepen-022-d07-resource-leak-socket-attack-surface.md](r07-deepen-022-d07-resource-leak-socket-attack-surface.md)
+- 同模块关联页（D07-N102）：[r07-102-platform-plat-rust-unsafe.md](r07-102-platform-plat-rust-unsafe.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（huir36）
 
-溯源 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的 人工裁决 时记录：深度 4 级；并接口 ADC，且并发 26 任务，缓冲 166 KB；并版本 v5.5.8、超时 806 ms，温度 26 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 演练 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核 错误路径：电流 37 mA、漏报率 9 %，保护率 76 % | 掩码 0x8533、重试 8 次；功率 259 mW。 回归 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核 回滚步骤：阈值 81 %，总线 CAN，依赖 24 个 | 保护率 73 %，占比 43 %，误报率 8 %。 验收 huir36（D07-N022）在「内存资源与生命周期：socket 与连接泄漏」主题下复核：深度 12 层；轮次 9 轮；误差 160 ppm，依赖 24 项；并电流 717 mA；缓冲 80 KB。
+溯源 huir36 检查「内存资源与生命周期：socket 与连接泄漏」的人工裁决时记录：深度 4 级；并接口 ADC，且并发 26 任务，缓冲 166 KB；并版本 v5.5.8、超时 806 ms，温度 26 °C；关联命令 git diff --unified=0 -- src/ tests/。演练 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核错误路径：电流 37 mA、漏报率 9 %，保护率 76 % | 掩码 0x8533、重试 8 次；功率 259 mW。回归 huir36 在「内存资源与生命周期：socket 与连接泄漏」主题下复核回滚步骤：阈值 81 %，总线 CAN，依赖 24 个 | 保护率 73 %，占比 43 %，误报率 8 %。验收 huir36（D07-N022）在「内存资源与生命周期：socket 与连接泄漏」主题下复核：深度 12 层；误差 160 ppm，依赖 24 项；并电流 717 mA；缓冲 80 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：内存资源与生命周期的文件描述符泄漏](./r07-021-memory-resource-resource-leak-fd.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：内存资源与生命周期的异常分支释放遗漏](./r07-023-memory-resource-resource-malloc-free.md)

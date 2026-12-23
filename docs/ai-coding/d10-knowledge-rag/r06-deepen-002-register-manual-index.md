@@ -1,12 +1,10 @@
 ---
-title: "深化：知识库与 RAG：寄存器手册索引——R06 失败案例、复现验证与清单"
-description: "寄存器手册索引：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "深化", "r06", "register", "deepen"]
+title: "深化：知识库与 RAG：寄存器手册索引—— 失败案例、复现验证与清单"
+description: "寄存器手册索引：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d10-knowledge-rag/r06-002-register-manual-index.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON Schema 文档 · https://json-schema.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：知识库与 RAG：寄存器手册索引——R06 失败案例、复现验证与清单
+# 知识库与 RAG：寄存器手册索引—— 失败案例、复现验证与清单
 
-记录 gxpx76：时钟 76 MHz，温度 51 °C，超时 526 ms，频率 737 kHz。 复核 gxpx76：频率 315 kHz，重试 1 轮，超时 406 ms，总线 CAN，接口 CAN；主题 寄存器手册索引。 基线 gxpx76：掩码 0x66E6，步长 21 KB，总线 ADC，频率 781 kHz，超时 211 ms。
+记录 gxpx76：时钟 76 MHz，温度 51 °C，超时 526 ms，频率 737 kHz。复核 gxpx76：频率 315 kHz，重试 1 轮，超时 406 ms，总线 CAN，接口 CAN；主题寄存器手册索引。基线 gxpx76：掩码 0x66E6，步长 21 KB，总线 ADC，频率 781 kHz，超时 211 ms。
 
 ## 适用范围与核验口径（bljdid）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 gxpx76：时钟 201 MHz；功率 605 mW；总线 I2C；重试 8 次；步长 32 KB。 基线 gxpx76：电流 628 mA、掩码 0x3C7E、样本 87 份、功率 202 mW、频率 158 kHz、温度 87 °C。 复核 gxpx76：重试 1 次；频率 612 kHz；电压 3.6 V；总线 UART；功率 294 mW。
+口径 gxpx76：时钟 201 MHz；功率 605 mW；总线 I2C；重试 8 次；步长 32 KB。基线 gxpx76：电流 628 mA、掩码 0x3C7E、样本 87 份、功率 202 mW、频率 158 kHz、温度 87 °C。复核 gxpx76：重试 1 次；频率 612 kHz；电压 3.6 V；总线 UART；功率 294 mW。
 
 ## 核心要点（8 条）（bljdid）
 
@@ -55,7 +53,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-deepen-002） |
 | `python3 -m rag.query --question '寄存器手册索引' --top-k 6` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-deepen-002） |
 
-样例 gxpx76：功率 354 mW；校验 0x036D；重试 7 轮；样本 116 条。 复核 gxpx76：电流 557 mA，偏移 0xB40C，时钟 21 MHz，校验 0xD8DD，超时 194 ms。 记录 gxpx76：样本 25 条，校验 0x036D，频率 84 kHz，电流 802 mA，重试 5 轮，时钟 22 MHz。
+样例 gxpx76：功率 354 mW；校验 0x036D；重试 7 轮；样本 116 条。复核 gxpx76：电流 557 mA，偏移 0xB40C，时钟 21 MHz，校验 0xD8DD，超时 194 ms。记录 gxpx76：样本 25 条，校验 0x036D，频率 84 kHz，电流 802 mA，重试 5 轮，时钟 22 MHz。
 
 ```python
 # 主题：寄存器手册索引（D10-deepen-002）
@@ -143,27 +141,31 @@ retrieval: {bm25_k: 15, vector_k: 12, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001086 / 24 MHz / 144 ms / 3.2 V / 90% / 198 KB / R06-D10 / E01075 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001086 / 24 MHz / 144 ms / 3.2 V / 90% / 198 KB / E01075 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bljdid）
 
-归档 gxpx76：总线 UART；电流 533 mA；样本 38 条；接口 CAN。 归档 gxpx76：频率 632 kHz；偏移 0xB40C；电压 3.1 V；超时 526 ms；步长 9 B；电流 570 mA。 记录 gxpx76：电流 507 mA、温度 65 °C、总线 CAN、重试 6 轮；命令 python3 -m rag.index --incremental。
+归档 gxpx76：总线 UART；电流 533 mA；样本 38 条；接口 CAN。归档 gxpx76：频率 632 kHz；偏移 0xB40C；电压 3.1 V；超时 526 ms；步长 9 B；电流 570 mA。记录 gxpx76：电流 507 mA、温度 65 °C、总线 CAN、重试 6 轮；命令 python3 -m rag.index --incremental。
 
-配置 gxpx76：步长 60 KB；样本 18 条；电压 2.7 V；校验 0xD8DD；时钟 34 MHz。 跟踪 gxpx76：校验 0x567A、阈值 55 %、总线 GPIO、步长 33 KB。 复核 gxpx76：样本 55 份，温度 31 °C，重试 1 次，阈值 70 %，时钟 57 MHz。
+配置 gxpx76：步长 60 KB；样本 18 条；电压 2.7 V；校验 0xD8DD；时钟 34 MHz。跟踪 gxpx76：校验 0x567A、阈值 55 %、总线 GPIO、步长 33 KB。复核 gxpx76：样本 55 份，温度 31 °C，重试 1 次，阈值 70 %，时钟 57 MHz。
 
-归档 gxpx76：偏移 0x6541；频率 27 kHz；样本 107 份；温度 68 °C。 基线 gxpx76：校验 0x567A，时钟 117 MHz，步长 17 KB，掩码 0x7AD1。 归档 gxpx76：温度 82 °C，校验 0x036D，接口 GPIO，掩码 0x7AD1。 对照 gxpx76：电压 2.1 V、步长 33 KB、重试 1 轮、电流 674 mA。 验收 gxpx76：校验 0x567A；阈值 94 %；温度 86 °C；电流 405 mA。
+归档 gxpx76：偏移 0x6541；频率 27 kHz；样本 107 份；温度 68 °C。基线 gxpx76：校验 0x567A，时钟 117 MHz，步长 17 KB，掩码 0x7AD1。归档 gxpx76：温度 82 °C，校验 0x036D，接口 GPIO，掩码 0x7AD1。对照 gxpx76：电压 2.1 V、步长 33 KB、重试 1 轮、电流 674 mA。验收 gxpx76：校验 0x567A；阈值 94 %；温度 86 °C；电流 405 mA。
 
 ## 关联阅读（bljdid）
 
-- R06 基础页：[r06-002-register-manual-index.md](r06-002-register-manual-index.md)
-- 同模块 R06 关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
+- 基础页：[r06-002-register-manual-index.md](r06-002-register-manual-index.md)
+- 同模块关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bljdid）
 
-跟踪 gxpx76：校验 0x567A；超时 104 ms；偏移 0x8F3D；温度 38 °C。 对照 gxpx76：重试 2 轮，频率 402 kHz，接口 DMA，校验 0xD8DD。 跟踪 gxpx76：功率 557 mW，偏移 0xB40C，步长 34 KB，校验 0xD8DD，总线 UART。 基线 gxpx76：阈值 72 %、步长 2 B、样本 96 组、电流 673 mA。 提醒 gxpx76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器手册索引」记录不符以官方最新页面为准。 核对 gxpx76：记录 D10-deepen-002 的主题为「寄存器手册索引」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+跟踪 gxpx76：校验 0x567A；超时 104 ms；偏移 0x8F3D；温度 38 °C。对照 gxpx76：重试 2 轮，频率 402 kHz，接口 DMA，校验 0xD8DD。跟踪 gxpx76：功率 557 mW，偏移 0xB40C，步长 34 KB，校验 0xD8DD，总线 UART。基线 gxpx76：阈值 72 %、步长 2 B、样本 96 组、电流 673 mA。提醒 gxpx76：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器手册索引」记录不符以官方最新页面为准。核对 gxpx76：记录 D10-deepen-002 的主题为「寄存器手册索引」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：规范文档切分—— 失败案例、复现验证与清单](./r06-deepen-001-spec-chunking.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：日志与抓包检索—— 失败案例、复现验证与清单](./r06-deepen-003-log-retrieval.md)

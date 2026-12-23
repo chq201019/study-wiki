@@ -1,18 +1,16 @@
 ---
-title: "跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ ESP32-C3 · R02-006）"
-description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ ESP32-C3）"
+description: "ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照；适用 ESP32 classic ↔ ESP32-C3 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/外设/寄存器"
   - "series/cross-error"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "外设/寄存器"
 series: "cross-error"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ESP32-C3 / ESP32 classic ↔ ESP32-C3 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）"
 ---
 
-# 跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ ESP32-C3 · R02-006）
+# 跨平台错误码对照｜ESP32 classic ↔ ESP32-C3 外设/寄存器速查表：跨平台引脚复用寄存器对照（ESP32 classic ↔ ESP32-C3）
 
-> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：ESP32 classic ↔ ESP32-C3（代表：ESP32 classic ↔ ESP32-C3）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,8 +45,8 @@ sources:
 7. **跨平台引脚复用寄存器对照｜寄存器设定顺序（焦点 AVR DDRx/PORTx/PINx）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 AVR DDRx/PORTx/PINx 与 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 查明写入生效。
 8. **跨平台引脚复用寄存器对照 / 中断优先级与并发**：GPIO_INTR_ANYEDGE 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · 跨平台引脚复用寄存器对照**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ ESP32-C3；E (xxx) usb_serial_jtag: driver not installed 是「跨平台引脚复用寄存器对照」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（跨平台引脚复用寄存器对照）**：运用 openocd -f board/esp32c3-builtin.cfg、riscv32-esp-elf-gdb build/app.elf 或调试器读回 AVR DDRx/PORTx/PINx 与外设状态寄存器；结合 GPIO2/8/9 strapping 采样点 的实测波形/电平判断是设定异常还是电气异常。
-11. **跨平台引脚复用寄存器对照｜迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 等目标寄存器逐项复验。
+10. **调试观测与读回（跨平台引脚复用寄存器对照）**：运用 openocd -f board/esp32c3-builtin.cfg、riscv32-esp-elf-gdb build/app.elf 或调试器读回 AVR DDRx/PORTx/PINx 与外设状态寄存器；结合 GPIO2/8/9 strapping 采样点的实测波形/电平判断是设定异常还是电气异常。
+11. **跨平台引脚复用寄存器对照｜迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 等目标寄存器逐项复验。
 12. **跨平台引脚复用寄存器对照 / 来源与边界说明**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -56,7 +54,7 @@ sources:
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
 | RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO | GPIO 模式/数据（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前校验时钟已使能；RTC WDT 标志需按手册清除 |
-| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 中断/复用设置（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前校验时钟已使能；RTC_CNTL 唤醒中断 标志需按手册清除 |
+| nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC | 中断/复用设置（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前校验时钟已使能；RTC_CNTL 唤醒中断标志需按手册清除 |
 | AVR DDRx/PORTx/PINx | 定时器/PWM（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前查明时钟已使能；GPIO_INTR_ANYEDGE 标志需按手册清除 |
 | TIMG_T0ALARMHI_REG | 低功耗/唤醒（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前校验时钟已使能；GPIO_INTR_POSEDGE 标志需按手册清除 |
 | TIMG_T1CONFIG_REG | 外设时钟/状态（跨平台引脚复用寄存器对照） | AVR DDRx/PORTx/PINx | 写前校验时钟已使能；GPIO_INTR_NEGEDGE 标志需按手册清除 |
@@ -67,7 +65,7 @@ sources:
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ ESP32-C3 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32 classic · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 跨平台引脚复用寄存器对照 | 焦点: AVR DDRx/PORTx/PINx
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -87,7 +85,7 @@ void r02_timer_init(void) {
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · R02-006
+// ESP-IDF v5.5.x GPTimer · ESP32-C3 · ESP32 classic ↔ ESP32-C3 · 
 // 主题: 跨平台引脚复用寄存器对照 | 焦点: AVR DDRx/PORTx/PINx
 #include "driver/gptimer.h"
 void r02_timer_init(void) {
@@ -106,7 +104,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32 classic ↔ ESP32-C3 的「跨平台引脚复用寄存器对照」查验清单查验 AVR DDRx/PORTx/PINx 与 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL，防止把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32 classic ↔ ESP32-C3 的「跨平台引脚复用寄存器对照」查验清单查验 AVR DDRx/PORTx/PINx 与 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL，防止把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -120,21 +118,21 @@ void r02_timer_init(void) {
 
 - 本页为跨平台对照，涉及 ESP32 classic 与 ESP32-C3 两侧；迁移前先查验本篇「跨平台引脚复用寄存器对照」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（ESP32 classic ↔ ESP32-C3）：围绕「跨平台引脚复用寄存器对照」在 AVR DDRx/PORTx/PINx 上搭建最小复验，记录 `esptool.py --chip esp32 read_mac` 的输出，并复核 `ESP32-C3：GPIO_PINn_REG（INT_ENA/WAKEUP）` 的读回值。
-- 任务 B：以 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 作交叉排查，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 作交叉排查，对照 `TIMG_T1CONFIG_REG` 与 `GPIO_INTR_LOW_LEVEL` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「E (xxx) task_wdt: Task watchdog got triggered」边界场景，按本页定位步骤排查并用 `xtensa-esp32-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ESP32-C3｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
+#  复核命令单 | ESP32 classic ↔ ESP32-C3 | ESP32 classic ↔ ESP32-C3
 # 主题: 跨平台引脚复用寄存器对照 | 焦点: AVR DDRx/PORTx/PINx
 idf.py --version
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -153,4 +151,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-007（同系列同表型）](./r02-cross-error-periph-007.md)
+- [相关速查表：（同系列同表型）](./r02-cross-error-periph-007.md)
+
+---
+
+**上一篇**：[跨平台错误码对照｜ESP32-S3 ↔ 全志 H3/H6/A64/D1 外设/寄存器速查表：外设](./r02-cross-error-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台错误码对照｜ESP32 classic ↔ STM32F4 外设/寄存器速查表：跨平台输入](./r02-cross-error-periph-007.md)

@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位——R06 失败案例、复现验证与清单"
-description: "内存与 UB Sanitizer · 假设迭代与二分定位：第2层 R06 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r06", "AI 辅助调试", "深化", "r06", "sanitizer-memory", "hypothesis-bisect", "deepen"]
+title: "深化：AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位—— 失败案例、复现验证与清单"
+description: "内存与 UB Sanitizer · 假设迭代与二分定位：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "sanitizer-memory", "hypothesis-bisect"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d05-ai-debugging/r06-020-sanitizer-memory-hypothesis-bisect.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位——R06 失败案例、复现验证与清单
+# AI 辅助调试：内存与 UB Sanitizer 的假设迭代与二分定位—— 失败案例、复现验证与清单
 
-口径 fgud15：电压 3.3 V；阈值 72 %；超时 487 ms；样本 33 条。 对照 fgud15：样本 82 份、校验 0xCEE5、超时 552 ms、时钟 194 MHz；主题 内存与 UB Sanitizer · 假设迭代与二分定位。 示例 fgud15：重试 8 次；电流 862 mA；超时 67 ms；总线 ADC。
+口径 fgud15：电压 3.3 V；阈值 72 %；超时 487 ms；样本 33 条。对照 fgud15：样本 82 份、校验 0xCEE5、超时 552 ms、时钟 194 MHz；主题内存与 UB Sanitizer · 假设迭代与二分定位。示例 fgud15：重试 8 次；电流 862 mA；超时 67 ms；总线 ADC。
 
 ## 适用范围与核验口径（uuczga）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 fgud15：功率 347 mW；总线 I2C；频率 600 kHz；掩码 0x0DD5；阈值 70 %；重试 2 次。 样例 fgud15：温度 84 °C，时钟 109 MHz，样本 82 份，掩码 0x0DD5。 示例 fgud15：阈值 72 %，超时 214 ms，温度 50 °C，偏移 0x6E87，总线 PWM，校验 0xE007。
+复核 fgud15：功率 347 mW；总线 I2C；频率 600 kHz；掩码 0x0DD5；阈值 70 %；重试 2 次。样例 fgud15：温度 84 °C，时钟 109 MHz，样本 82 份，掩码 0x0DD5。示例 fgud15：阈值 72 %，超时 214 ms，温度 50 °C，偏移 0x6E87，总线 PWM，校验 0xE007。
 
 ## 核心要点（8 条）（uuczga）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-deepen-020） |
 | `pytest -q -k sanitizer_memory_hypothesis_bisect --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-deepen-020） |
 
-记录 fgud15：超时 496 ms、温度 48 °C、阈值 89 %、掩码 0x0DD5、总线 PWM。 核对 fgud15：频率 731 kHz；接口 DMA；偏移 0x4D1D；样本 12 组；功率 699 mW。 对照 fgud15：样本 13 份，电压 2.2 V，超时 302 ms，温度 36 °C，偏移 0x8D6A，频率 318 kHz。
+记录 fgud15：超时 496 ms、温度 48 °C、阈值 89 %、掩码 0x0DD5、总线 PWM。核对 fgud15：频率 731 kHz；接口 DMA；偏移 0x4D1D；样本 12 组；功率 699 mW。对照 fgud15：样本 13 份，电压 2.2 V，超时 302 ms，温度 36 °C，偏移 0x8D6A，频率 318 kHz。
 
 ```python
 # 主题：内存与 UB Sanitizer · 假设迭代与二分定位（D05-deepen-020）
@@ -87,7 +85,7 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 
 | 维度 | 本页口径 | 判定与证据 |
 | --- | --- | --- |
-| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer ·） | 失败次数/总次数可量化 |
+| 最小复现 | 输入与失败断言可稳定复跑（内存与 UB Sanitizer） | 失败次数/总次数可量化 |
 | 证据完整性 | 命令原文+退出码+版本 | 缺一项不进入修复 |
 | 假设验证 | 单变量修改并记录前后 | 禁止一次改多处；样本 16 |
 | 修复回归 | 目标用例转绿且回归无退化 | 保留修复前后输出 |
@@ -144,27 +142,31 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400070B6 / 72 MHz / 192 ms / 3.4 V / 75% / 246 KB / R06-D05 / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400070B6 / 72 MHz / 192 ms / 3.4 V / 75% / 246 KB / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uuczga）
 
-对照 fgud15：接口 GPIO；样本 110 条；功率 512 mW；超时 428 ms；校验 0x209A；偏移 0xA82E。 验收 fgud15：总线 CAN；样本 14 份；偏移 0x4D1D；超时 426 ms。 口径 fgud15：电压 3.2 V；总线 CAN；掩码 0x2001；样本 79 组；阈值 63 %；命令 pytest -q -x --tb=short。
+对照 fgud15：接口 GPIO；样本 110 条；功率 512 mW；超时 428 ms；校验 0x209A；偏移 0xA82E。验收 fgud15：总线 CAN；样本 14 份；偏移 0x4D1D；超时 426 ms。口径 fgud15：电压 3.2 V；总线 CAN；掩码 0x2001；样本 79 组；阈值 63 %；命令 pytest -q -x --tb=short。
 
-核对 fgud15：样本 84 组，偏移 0x7188，温度 54 °C，功率 819 mW，时钟 227 MHz。 示例 fgud15：重试 1 次；功率 297 mW；总线 ADC；超时 426 ms；电流 409 mA。 配置 fgud15：电压 3.2 V；频率 728 kHz；总线 DMA；阈值 93 %；电流 50 mA。
+核对 fgud15：样本 84 组，偏移 0x7188，温度 54 °C，功率 819 mW，时钟 227 MHz。示例 fgud15：重试 1 次；功率 297 mW；总线 ADC；超时 426 ms；电流 409 mA。配置 fgud15：电压 3.2 V；频率 728 kHz；总线 DMA；阈值 93 %；电流 50 mA。
 
-记录 fgud15：频率 304 kHz；温度 56 °C；电流 329 mA；阈值 63 %；电压 3.1 V。 配置 fgud15：电流 175 mA，校验 0xCEE5，偏移 0x4D1D，总线 DMA。 样例 fgud15：电流 849 mA，电压 3.4 V，功率 127 mW，时钟 151 MHz，步长 7 B，频率 711 kHz。 归档 fgud15：电压 2.6 V、步长 63 KB、时钟 74 MHz、电流 665 mA。 配置 fgud15：功率 665 mW、频率 611 kHz、总线 I2C、重试 3 轮、时钟 84 MHz。
+记录 fgud15：频率 304 kHz；温度 56 °C；电流 329 mA；阈值 63 %；电压 3.1 V。配置 fgud15：电流 175 mA，校验 0xCEE5，偏移 0x4D1D，总线 DMA。样例 fgud15：电流 849 mA，电压 3.4 V，功率 127 mW，时钟 151 MHz，步长 7 B，频率 711 kHz。归档 fgud15：电压 2.6 V、步长 63 KB、时钟 74 MHz、电流 665 mA。配置 fgud15：功率 665 mW、频率 611 kHz、总线 I2C、重试 3 轮、时钟 84 MHz。
 
 ## 关联阅读（uuczga）
 
-- R06 基础页：[r06-020-sanitizer-memory-hypothesis-bisect.md](r06-020-sanitizer-memory-hypothesis-bisect.md)
-- 同模块 R06 关联页（D05-new-023）：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
+- 基础页：[r06-020-sanitizer-memory-hypothesis-bisect.md](r06-020-sanitizer-memory-hypothesis-bisect.md)
+- 同模块关联页（D05-new-023）：[r06-023-concurrency-race-hypothesis-bisect.md](r06-023-concurrency-race-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uuczga）
 
-示例 fgud15：超时 311 ms，总线 GPIO，阈值 65 %，时钟 131 MHz，电压 2.1 V，电流 652 mA。 配置 fgud15：接口 SPI；样本 17 组；重试 3 次；超时 62 ms。 验收 fgud15：步长 44 KB、重试 5 轮、时钟 57 MHz、偏移 0x6E87。 示例 fgud15：温度 42 °C；超时 111 ms；阈值 65 %；接口 UART；电压 3.3 V。 提醒 fgud15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 假设迭代与二分定位」记录不符以官方最新页面为准。 核对 fgud15：记录 D05-deepen-020 的主题为「内存与 UB Sanitizer · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
+示例 fgud15：超时 311 ms，总线 GPIO，阈值 65 %，时钟 131 MHz，电压 2.1 V，电流 652 mA。配置 fgud15：接口 SPI；样本 17 组；重试 3 次；超时 62 ms。验收 fgud15：步长 44 KB、重试 5 轮、时钟 57 MHz、偏移 0x6E87。示例 fgud15：温度 42 °C；超时 111 ms；阈值 65 %；接口 UART；电压 3.3 V。提醒 fgud15：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「内存与 UB Sanitizer · 假设迭代与二分定位」记录不符以官方最新页面为准。核对 fgud15：记录 D05-deepen-020 的主题为「内存与 UB Sanitizer · 假设迭代与二分定位」，命令 pytest -q -x --tb=short 的退出码与原始输出需一并归档。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助调试：内存与 UB Sanitizer 的最小复现已观测证据—— 失败案例](./r06-deepen-019-sanitizer-memory-min-repro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助调试：内存与 UB Sanitizer 的调试上下文打包与修复验证—— 失](./r06-deepen-021-sanitizer-memory-context-pack.md)

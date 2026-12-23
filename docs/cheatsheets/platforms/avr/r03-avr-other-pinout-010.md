@@ -1,18 +1,16 @@
 ---
-title: "其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚（AT90USB1286 · R03-010）"
-description: "其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚；适用 AT90USB1286 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚（AT90USB1286）"
+description: "其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚；适用 AT90USB1286 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/avr-other"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "avr-other"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / AT90USB1286 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip 8-bit AVR Errata 汇总（2026-12 核验）"
 ---
 
-# 其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚（AT90USB1286 · R03-010）
+# 其他 AVR 引脚映射速查表：I2C 地址扫描与冲突排查引脚（AT90USB1286）
 
-> **适用型号/版本**：其他 AVR（代表：AT90USB1286）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-010
+> **适用型号/版本**：其他 AVR（代表：AT90USB1286）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino Core-avr / megaAVR Core（ATmega4809） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 地址扫描与冲突排查引脚｜启动、调试与下载避让**：AT90USB1286 PA–PF（USB 复用引脚按 DS）、ATmega168PA D0–D13（兼容 Uno 布局） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c。
 7. **I2C 地址扫描与冲突排查引脚｜四类总线交叉比对**：同页还需比对 SPI：SPI0（ATmega1284P/ATmega4809）或 USI（tinyAVR）；UART：USART0（ATmega1284P 另有 USART1；CAN：其余 AVR 型号需 SPI 外接 MCP2515 + CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **I2C 地址扫描与冲突排查引脚｜典型模块引脚选择**：大容量数据记录（ATmega1284P/ATmega4809）、低功耗唤醒按键（PCINT/Power-down） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 地址扫描与冲突排查引脚｜中断/DMA 引脚限制**：Wire.requestFrom() 与 TWAMR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 地址扫描与冲突排查引脚｜中断/DMA 引脚限制**：Wire.requestFrom 与 TWAMR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 地址扫描与冲突排查引脚｜封装/板卡差异**：同系列不同封装或板卡（ATmega128A 等）排针引出不同；以板级原理图和 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **I2C 地址扫描与冲突排查引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 地址扫描与冲突排查引脚｜来源与核验边界**：核验日期 2026-12-16；根据 Microchip ATmega1284P Datasheet DS40002065 与 ATmega4809 Datasheet DS40002183 与 avr-libc 2.2.0 与 megaAVR Core（ATmega4809）文档；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验根据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · R03-010
+/* avr-gcc 14.2 / avr-libc 2.2.0 · 其他 AVR · 
  * 主题: I2C 地址扫描与冲突排查引脚 | 适用: AT90USB1286 | megaAVR TWI0 示例（ATmega4809 等） */
 #include <avr/io.h>
 void r03_twi0_start(void) {
@@ -79,7 +77,7 @@ void r03_twi0_start(void) {
 
 ## 使用与核验建议
 
-处理 其他 AVR（AT90USB1286）的「I2C 地址扫描与冲突排查引脚」时，把 ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） 作为入口、ATmega4809 PC0–PC3（I2C/GPIO） 作为交叉复核项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理其他 AVR（AT90USB1286）的「I2C 地址扫描与冲突排查引脚」时，把 ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） 作为入口、ATmega4809 PC0–PC3（I2C/GPIO） 作为交叉复核项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,54 +91,54 @@ void r03_twi0_start(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移前先比对本篇「I2C 地址扫描与冲突排查引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-010）
+## 总线实作任务单
 
 - 任务 A（AT90USB1286）：围绕「I2C 地址扫描与冲突排查引脚」在 ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） 上搭建最小测试，记录 `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` 的输出，并查验 `TWCR` 的读回值。
-- 任务 B：以 ATmega4809 PC0–PC3（I2C/GPIO） 作交叉比对，对照 `TWAMR` 与 `ATmega4809 PC0–PC3（I2C/GPIO）` 比对波形、电平与状态标志，记录 R03-010 实测数据。
+- 任务 B：以 ATmega4809 PC0–PC3（I2C/GPIO） 作交叉比对，对照 `TWAMR` 与 `ATmega4809 PC0–PC3（I2C/GPIO）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWINT 未清/未轮询导致总线挂起」边界场景，按本页定位步骤排查并用 `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 AT90USB1286｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-010｜核验人/日期：______。
+- 验收记录：型号 AT90USB1286｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-010 复核命令单 | 其他 AVR | AT90USB1286
+#  复核命令单 | 其他 AVR | AT90USB1286
 # 主题: I2C 地址扫描与冲突排查引脚 | 总线: I2C | 焦点: ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0）
 avrdude -c usbasp -p m168p -U flash:w:firmware.hex:i
 avr-objdump -d firmware.elf | grep -A15 __vector_1
 avr-gcc -mmcu=atmega1284p -Os -DF_CPU=16000000UL -o firmware.elf main.c
 avr-gcc -mmcu=atmega4809 -Os -DF_CPU=16000000UL -o firmware.elf main.c
-echo 'verify R03-010 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATmega4809 PC0–PC3（I2C/GPIO）；ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） | ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） / ATmega4809 PC0–PC3（I2C/GPIO） 复用与电平核对 | R03-010-P338 |
-| 寄存器与标志 | TWBR / TWAR | 示例地址 0x47；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | R03-010-R002 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-010-T025 |
-| 错误注入与恢复 | TWSR 状态 0x38：多主仲裁丢失 | 轮询超时 13 ms；清标志后重试并记录波形 | R03-010-E713 |
-| 复核命令与证据 | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | AT90USB1286；保留日志/抓包/寄存器读回 | R03-010-C599 |
+| 本页引脚组合 | ATmega4809 PC0–PC3（I2C/GPIO）；ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） | ATmega1284P PC0 SCL / PC1 SDA（TWI）；ATmega4809 PA2 SDA / PA3 SCL（TWI0） / ATmega4809 PC0–PC3（I2C/GPIO） 复用与电平核对 | |
+| 寄存器与标志 | TWBR / TWAR | 示例地址 0x47；按 Microchip ATmega48/88/168/328 Datasheet DS40002061、ATmega1284P DS40002065、ATmega4809 DS40002183 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWSR 状态 0x38：多主仲裁丢失 | 轮询超时 13 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i` | AT90USB1286；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：ATmega4809 PC0–PC3（I2C/GPIO） → TWBR → TWSR 状态 0x38：多主仲裁丢失 → `avrdude -c usbasp -p m1284p -U flash:w:firmware.hex:i`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-010-avr-other-i2c-6996；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x4A 0xD4 0x25 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V782 |
-| V2 | `[S] 0x18 0x44 0xA8 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V835 |
-| V3 | `[S] 0x40 0x79 0xD2 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V287 |
-| V4 | `[S] 0x31 0x00 0x76 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V798 |
-| V5 | `[S] 0x48 0x3D 0x3F 0x86 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V340 |
-| V6 | `[S] 0x64 0x1E 0x1E 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V181 |
-| V7 | `[S] 0x2F 0x91 0x84 0x25 [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V946 |
-| V8 | `[S] 0x65 0xDF 0x0F 0x4C [P]` | I2C 地址/寄存器读写抓包比对 | R03-010-V397 |
+| V1 | `[S] 0x4A 0xD4 0x25 0xD0 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x18 0x44 0xA8 0xDD [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x40 0x79 0xD2 0x69 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x31 0x00 0x76 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x48 0x3D 0x3F 0x86 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x64 0x1E 0x1E 0x03 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x2F 0x91 0x84 0x25 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x65 0xDF 0x0F 0x4C [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-010 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x47; SPEED=400000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=13
-echo 'R03-010 i2c avr-other 079790'
+echo ' i2c avr-other 079790'
 ```
 
 ## 来源与口径
@@ -159,5 +157,9 @@ echo 'R03-010 i2c avr-other 079790'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-011（同系列同表型）](./r03-avr-other-pinout-011.md)
-- [上一轮同类速查表 R02](./r02-avr-other-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r03-avr-other-pinout-011.md)
+- [上一轮同类速查表](./r02-avr-other-pinout-010.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（ATmega4809（megaAV](./r03-avr-other-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ATmega128A · R0](./r03-avr-other-pinout-011.md)

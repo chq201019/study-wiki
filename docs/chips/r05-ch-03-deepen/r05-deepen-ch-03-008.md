@@ -1,10 +1,6 @@
 ---
 category: chips
-deepened_batch: CH-03
-deepened_from: chips/ch-03-deepen/010-shenhua-obj12-asp13.md
-deepened_in: 第2层R05
-description: RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储：面向 CH-03 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-CH-03-008）。
-round: R05
+description: RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储：面向 CH-03 的无线/网络/协议专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x（cyw43_arch/lwIP）文档与 CYW43439 数据手册
 - IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
@@ -12,8 +8,6 @@ sources:
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
 - OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - chips
 - ch-03
 - 无线网络协议
@@ -29,22 +23,22 @@ values_source: calculated
 verified_at: '2026-12-16'
 ---
 
-# 深化：RP2040 蓝牙/Thread 扩展方案：安全单元与密钥存储（验收）
+# RP2040 蓝牙/Thread 扩展方案：安全单元与密钥存储（验收）
 
-> 主题记录 R05-CH-03-008：CH-03 的 RP2040 蓝牙/Thread 扩展方案 在 安全单元与密钥存储 上涉及 低功耗蓝牙 BLE，本文把公式、代码、测量卡与错误码放在同一页。
+> 主题记录：CH-03 的 RP2040 蓝牙/Thread 扩展方案在安全单元与密钥存储上涉及低功耗蓝牙 BLE，本文把公式、代码、测量卡与错误码放在同一页。
 
 ## 知识点 1：RP2040 蓝牙/Thread 扩展方案的验收结论与安全单元与密钥存储前提
 
-若只能保留一项验收证据，R05-CH-03-008 选择 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。在 验收 阶段处理 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储，R05-CH-03-008 建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。
+若只能保留一项验收证据，选择 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。在验收阶段处理 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储，建议先做最小系统验证，再逐项接入射频前端、网络负载与安全策略。
 
-R05-CH-03-008 将主题 低功耗蓝牙 BLE 与 验收 模式绑定，所有结论都带 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 的适用条件。
+ 将主题低功耗蓝牙 BLE 与验收模式绑定，所有结论都带 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 的适用条件。
 
-- 记录号：R05-CH-03-008；对象：RP2040 蓝牙/Thread 扩展方案（CH-03 / 低功耗蓝牙 BLE）。
+- 记录号：；对象：RP2040 蓝牙/Thread 扩展方案（CH-03 / 低功耗蓝牙 BLE）。
 - 关键约束：RP2040 本身无 BLE/802.15.4，Pico W 靠 CYW43439 BLE 5.0，Thread 需外接 nRF52840/ESP32-H2 协处理器。
 - 目标模式：验收；主参考：RP2040/RP2350 Pico SDK 2.1.x。
-- 核心判据：GP24/BT_DI 电平/波形、CYW43_BT_CHIP 读回与 广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 同时成立（R05-CH-03-008）。
+- 核心判据：GP24/BT_DI 电平/波形、CYW43_BT_CHIP 读回与广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 同时成立。
 
-下表把 R05-CH-03-008 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,22 +48,22 @@ R05-CH-03-008 将主题 低功耗蓝牙 BLE 与 验收 模式绑定，所有结�
 | F4 引脚/通道 | GP24/BT_DI；中断/事件 TIMER_IRQ_0 |
 | F5 异常与边界 | BTSTACK_ERR_INIT；HCI_CMD_DISALLOWED |
 | F6 公式/判据 | 监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=517−3=514 B；灵敏度基准 -96 dBm |
-| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 R05-CH-03-008 |
+| F7 工具链/平台 | RP2040/RP2350 Pico SDK 2.1.x；Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP；记录号 |
 | F8 资料与版本 | Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；核验日期 2026-12-16，数值口径 calculated |
 
 ## 知识点 2：安全单元与密钥存储背后的射频/协议与CYW43_BT_CHIP
 
-对 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储，R05-CH-03-008 把信号链拆成前端/链路、CYW43_BT_CHIP 收发控制与 sm_init 数据处理三段，任何一段饱和或超时都会让后级失败。Pico W 的 CYW43439 支持 BLE 5.0（经 btstack 通过 SPI/HCI 驱动），可与 Wi-Fi 分时共存；因此在 R05-CH-03-008 中检查 RP2040 蓝牙/Thread 扩展方案 时，GP24/BT_DI 的外部条件与 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 必须一起核对。
+对 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储，把信号链拆成前端/链路、CYW43_BT_CHIP 收发控制与 sm_init 数据处理三段，任何一段饱和或超时都会让后级失败。Pico W 的 CYW43439 支持 BLE 5.0（经 btstack 通过 SPI/HCI 驱动），可与 Wi-Fi 分时共存；因此在中检查 RP2040 蓝牙/Thread 扩展方案时，GP24/BT_DI 的外部条件与 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 必须一起核对。
 
-- 平台事实（R05-CH-03-008）：Pico W 的 CYW43439 支持 BLE 5.0（经 btstack 通过 SPI/HCI 驱动），可与 Wi-Fi 分时共存。
-- 对象与接口（R05-CH-03-008）：RP2040 蓝牙/Thread 扩展方案 必须同时核对 GP24/BT_DI、CYW43_BT_CHIP 与 HCI_CMD 的实测/读回条件。
-- 公式展开（R05-CH-03-008）：监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=517−3=514 B；灵敏度基准 -96 dBm。
+- 平台事实：Pico W 的 CYW43439 支持 BLE 5.0（经 btstack 通过 SPI/HCI 驱动），可与 Wi-Fi 分时共存。
+- 对象与接口：RP2040 蓝牙/Thread 扩展方案必须同时核对 GP24/BT_DI、CYW43_BT_CHIP 与 HCI_CMD 的实测/读回条件。
+- 公式展开：监督超时下界=(1+4)×2×250=2500 ms，取 3750 ms；每包 ATT 载荷=517−3=514 B；灵敏度基准 -96 dBm。
 
-R05-CH-03-008 的公式口径按 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 记录（数值口径 calculated），条件变化须重新代入计算。
+ 的公式口径按 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 记录（数值口径 calculated），条件变化须重新代入计算。
 
-R05-CH-03-008 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
+ 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料口径）：
 
-| 基线项（R05-CH-03-008） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 1.8 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 16 MHz 主时钟，频偏 ±20 ppm，32.768 kHz RTC |
@@ -80,19 +74,19 @@ R05-CH-03-008 的核对基线（RP2040/RP2350 Pico SDK 2.1.x，2026-12-16 资料
 
 ## 知识点 3：一步一验：RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储
 
-下面代码块给出 RP2040 蓝牙/Thread 扩展方案 在 RP2040/RP2350 Pico SDK 2.1.x 上的最小实现骨架，R05-CH-03-008 中所有寄存器名与 API 均按该平台命名，不混用其他芯片。代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 gap_advertisements_enable 组织：初始化只用最小配置，主循环再逐项增加扫描、连接、收发与保护逻辑（R05-CH-03-008）。
+下面代码块给出 RP2040 蓝牙/Thread 扩展方案在 RP2040/RP2350 Pico SDK 2.1.x 上的最小实现骨架，中所有寄存器名与 API 均按该平台命名，不混用其他芯片。代码层面按 RP2040/RP2350 Pico SDK 2.1.x 的 gap_advertisements_enable 组织：初始化只用最小配置，主循环再逐项增加扫描、连接、收发与保护逻辑。
 
-可复现步骤（R05-CH-03-008）：
-1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录 R05-CH-03-008 的 CH-03 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 RP2040/RP2350 Pico SDK 2.1.x 工具链（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）版本与目标型号，记录的 CH-03 基线与 2026-12-16 资料版本。
 2. 核对 GP24/BT_DI 的复用、外围匹配/上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 CYW43_BT_CHIP、HCI_CMD，调用 gap_advertisements_enable 并立即读回。
-4. 以 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件触发测试，保存 GP24/BT_DI 波形或抓包与 sm_init 输出，按 R05-CH-03-008 记录延迟/吞吐/误差。
-5. 注入 BTSTACK_ERR_INIT 对应异常，确认 TIMER_IRQ_0 计数、重连/保护动作与恢复时间符合本页故障树（R05-CH-03-008）。
+4. 以 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件触发测试，保存 GP24/BT_DI 波形或抓包与 sm_init 输出，按记录延迟/吞吐/误差。
+5. 注入 BTSTACK_ERR_INIT 对应异常，确认 TIMER_IRQ_0 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-CH-03-008，语言/平台与围栏标注一致，参数为 calculated 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-// R05-CH-03-008 | RP2040 蓝牙/Thread 扩展方案 | LE Coded S=8 | adv 500 ms | CI 250 ms | MTU 517
+//  | RP2040 蓝牙/Thread 扩展方案 | LE Coded S=8 | adv 500 ms | CI 250 ms | MTU 517
 /* 目标：广播 + GATT 通知，监督超时 3750 ms（下界 2500 ms），ATT 514 B */
 int r05_ble_start(void) {
     /* 1) gap_advertisements_enable：设置设备名与广播数据（31 B 上限） */
@@ -101,79 +95,79 @@ int r05_ble_start(void) {
     /* 4) 读回 CYW43_BT_CHIP/HCI_CMD 检查 BTSTACK_ERR_INIT 与 GP24/BT_DI 状态 */
     return 0;
 }
-/* platform=rp cid=R05-CH-03-008 obj=RP2040 蓝牙/Thread 扩展方案 api=gap_advertisements_enable reg=CYW43_BT_CHIP pin=GP24/BT_DI */
+/* platform=rp cid= obj=RP2040 蓝牙/Thread 扩展方案 api=gap_advertisements_enable reg=CYW43_BT_CHIP pin=GP24/BT_DI */
 ```
 
-配套台架/网络检查命令（R05-CH-03-008，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-CH-03-008 台架/网络检查：RP2040 蓝牙/Thread 扩展方案 / 安全单元与密钥存储
+#  台架/网络检查：RP2040 蓝牙/Thread 扩展方案 / 安全单元与密钥存储
 # 期望：CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm；CYW43_BT_CHIP 读回与写入一致，GP24/BT_DI 电平/波形正常
 # 若失败：先查 HCI_CMD 状态位、BTSTACK_ERR_INIT 与 HCI_CMD_DISALLOWED，再记录 广播 500 ms、连接间隔 250 ms、从机延迟 4、监督超时 3750 ms、MTU 517（ATT 514 B）、LE Coded S=8、8 dBm
-echo "case=R05-CH-03-008 batch=CH-03 topic=ble pin=GP24/BT_DI tool=Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP"
+echo "case= batch=CH-03 topic=ble pin=GP24/BT_DI tool=Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP"
 ```
 
 
-排障记录 R05-CH-03-008：RP2040 蓝牙/Thread 扩展方案 在 安全单元与密钥存储 测试里出现 BTSTACK_ERR_INIT，复现条件为 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm；工程师保存 HCI_CMD 状态与 GP24/BT_DI 波形后，用最小系统排除外围，确认 gap_advertisements_enable 返回被忽略；补上错误检查与重试后通过。
+排障记录：RP2040 蓝牙/Thread 扩展方案在安全单元与密钥存储测试里出现 BTSTACK_ERR_INIT，复现条件为 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm；工程师保存 HCI_CMD 状态与 GP24/BT_DI 波形后，用最小系统排除外围，确认 gap_advertisements_enable 返回被忽略；补上错误检查与重试后通过。
 
 ## 知识点 4：安全单元与密钥存储选型：RP2040 蓝牙/Thread 扩展方案的替代与边界
 
-若替代 RP2040 蓝牙/Thread 扩展方案，R05-CH-03-008 要求用相同 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 用例回归，并比较 BTSTACK_ERR_INIT 的处理差异与日志可观测性。从生命周期看（R05-CH-03-008），RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储 需要评估 SDK 维护、模组供货与认证复用，避免量产阶段被迫改板。
+若替代 RP2040 蓝牙/Thread 扩展方案，要求用相同 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 用例回归，并比较 BTSTACK_ERR_INIT 的处理差异与日志可观测性。从生命周期看，RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储需要评估 SDK 维护、模组供货与认证复用，避免量产阶段被迫改板。
 
-R05-CH-03-008 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-CH-03-008） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | RP2040/RP2350 Pico SDK 2.1.x + gap_advertisements_enable + GP24/BT_DI | Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | CYW43_BT_CHIP、TIMER_IRQ_0 与 sm_init 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-CH-03-008 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档 以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 回归 gap_advertisements_enable 与 BTSTACK_ERR_INIT。
+ 所引 Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档以 2026-12-16 核验；升级 SDK 或更换修订版后用 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 回归 gap_advertisements_enable 与 BTSTACK_ERR_INIT。
 
-- 兼容提醒（R05-CH-03-008）：核对 GP24/BT_DI 复用、CYW43_BT_CHIP/HCI_CMD 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 GP24/BT_DI 复用、CYW43_BT_CHIP/HCI_CMD 位域与 TIMER_IRQ_0 语义，升级后按同一组用例重跑。
 
 ## 知识点 5：RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储边界与恢复
 
-R05-CH-03-008 的排错原则是先复现后修复：固定 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm，记录 BTSTACK_ERR_INIT/HCI_CMD_DISALLOWED 的首次出现时间与前后日志。在 R05-CH-03-008 中，RP2040 蓝牙/Thread 扩展方案 的 BTSTACK_ERR_INIT 通常不是独立根因，需回溯时钟门控、复位原因、固件配置与天线/线缆连接。
+ 的排错原则是先复现后修复：固定 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm，记录 BTSTACK_ERR_INIT/HCI_CMD_DISALLOWED 的首次出现时间与前后日志。在中，RP2040 蓝牙/Thread 扩展方案的 BTSTACK_ERR_INIT 通常不是独立根因，需回溯时钟门控、复位原因、固件配置与天线/线缆连接。
 
-R05-CH-03-008 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-CH-03-008） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | GP24/BT_DI 复用、时钟/供电、CYW43_BT_CHIP 未使能 | 读回 CYW43_BT_CHIP 与 HCI_CMD，量供电 1.8 V | 按初始化顺序修复并回归 |
 | BTSTACK_ERR_INIT | 配置错误/天线匹配/远端不可达/证书问题 | 查 TIMER_IRQ_0 计数、GP24/BT_DI 波形与抓包 | 修正配置、匹配或证书后重试 |
 | HCI_CMD_DISALLOWED | 信号弱/信道干扰/时序或超时不匹配 | 记录 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
-| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
+| 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-CH-03-008 的边界测试覆盖 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 与 BTSTACK_ERR_INIT / HCI_CMD_DISALLOWED，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 与 BTSTACK_ERR_INIT / HCI_CMD_DISALLOWED，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-CH-03-008）：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 BTSTACK_ERR_INIT 与 HCI_CMD_DISALLOWED；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 BTSTACK_ERR_INIT 与 HCI_CMD_DISALLOWED；修复前后写回复盘表。
 
 ## 知识点 6：RP2040 蓝牙/Thread 扩展方案的验收证据链与复盘
 
-维护建议（R05-CH-03-008）：为 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储 建立月度回归，覆盖 BTSTACK_ERR_INIT、HCI_CMD_DISALLOWED 与 广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 三类回归项。归档 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储（R05-CH-03-008）时，把 GP24/BT_DI 波形、CYW43_BT_CHIP 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。
+维护建议：为 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储建立月度回归，覆盖 BTSTACK_ERR_INIT、HCI_CMD_DISALLOWED 与广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1% 三类回归项。归档 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储时，把 GP24/BT_DI 波形、CYW43_BT_CHIP 转储、抓包文件、仪器序列号与 2026-12-16 资料版本一并保存。
 
-R05-CH-03-008 交付前逐项勾选：
-- [ ] 确认 RP2040 蓝牙/Thread 扩展方案 型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号 R05-CH-03-008 已归档。
-- [ ] 核对 R05-CH-03-008 的 GP24/BT_DI 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 RP2040 蓝牙/Thread 扩展方案型号/修订版、RP2040/RP2350 Pico SDK 2.1.x 工具链版本（Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP）与记录号已归档。
+- [ ] 核对的 GP24/BT_DI 复用、外围匹配/上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 CYW43_BT_CHIP 与 HCI_CMD，确认 gap_advertisements_enable 调用成功且无 BTSTACK_ERR_INIT。
-- [ ] 用频谱仪/示波器/抓包实测 R05-CH-03-008 的 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 与 广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1%。
-- [ ] 完成 验收 边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HCI_CMD_DISALLOWED 注入。
-- [ ] 保存 R05-CH-03-008 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用频谱仪/示波器/抓包实测的 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 与广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1%。
+- [ ] 完成验收边界测试：1.8 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HCI_CMD_DISALLOWED 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-CH-03-008 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 calculated，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-CH-03-008）：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 RP2040 蓝牙/Thread 扩展方案 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x；IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档；寄存器、引脚、射频/协议参数均为面向 RP2040 蓝牙/Thread 扩展方案的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 7：RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储数据表与误差
 
-针对 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储，R05-CH-03-008 建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。复核 RP2040 蓝牙/Thread 扩展方案 的 安全单元与密钥存储（R05-CH-03-008）需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及 广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1%。
+针对 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储，建议同时保存“失败现场”的抓包与日志，因为成功路径往往掩盖边界条件。复核 RP2040 蓝牙/Thread 扩展方案的安全单元与密钥存储需同时看电磁与协议两面：VSWR 1.2 / S11 20.8 dB，以及广播 500 ms、连接间隔 250 ms、MTU 517、LE Coded S=8、PER 目标 ＜1%。
 
-R05-CH-03-008 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
+ 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 
-| 测量项（R05-CH-03-008） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 广播/连接 | adv 500 ms | CI 250 ms / 延迟 4 | 监督超时 3750 ms | BLE sniffer 看空口包 |
 | PHY/功率 | LE Coded S=8 | TX 8 dBm | 灵敏度 -96 dBm | 频谱仪传导 + PER 测试 |
@@ -181,13 +175,17 @@ R05-CH-03-008 的测量/复核表（低功耗蓝牙 BLE，环境 25±2°C）：
 | 功耗/延迟 | CI 250 ms | 延迟 4 | 电流与延迟平衡 | 电流探头 + 手机/主机计时 |
 | 异常/稳定性 | BTSTACK_ERR_INIT | HCI_CMD_DISALLOWED | 断开可自动重连 | 30 min 老化 + 抓包 |
 
-R05-CH-03-008 的数值口径为 calculated，在 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP24/BT_DI 与 HCI_CMD。
+ 的数值口径为 calculated，在 CI 250 ms/延迟 4、MTU 517（514 B）、LE Coded S=8、8 dBm 条件下用 Pico SDK + CMake/Ninja + picotool + CYW43439/lwIP 复核；超差时按故障树核对 GP24/BT_DI 与 HCI_CMD。
 
-## 交叉链接（R05-CH-03-008）
+## 交叉链接
 
-以下链接用于把 R05-CH-03-008 中的 RP2040 蓝牙/Thread 扩展方案 与 安全单元与密钥存储 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 RP2040 蓝牙/Thread 扩展方案与安全单元与密钥存储放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
-- [深化：Arduino ESP32 BLE 串口首例：串口日志与抓包验证（实战）](/docs/quickstart/r05-qs-02-deepen/r05-deepen-qs-02-008)（快速上手 · QS-02）
+- [Arduino ESP32 BLE 串口首例：串口日志与抓包验证（实战）](/docs/quickstart/r05-qs-02-deepen/r05-deepen-qs-02-008)（快速上手 · QS-02）
 - [全志 H616/D1 开发板无线与网络接口：EMC 预测试与认证项（抓包）](/docs/hardware/r05-hw01-interface-layout/049-wifi-13-15-emc-pre-cert)（硬件开发 · HW-01）
 - [BLE/Thread 低功耗调度：并发任务与事件循环（多节点）](/docs/software/r05-sw06-embedded-net-concurrency/047-ble-11-09-event-loop-concurrency)（软件编程 · SW-06）
-- 原页互链：[深化：Pico 2 W：定时器与PWM输出（验收）](/docs/chips/ch-03-deepen/010-shenhua-obj12-asp13)（同栏目基础页，R05 独立深化对应原页）
+- 原页互链：[Pico 2 W：定时器与PWM输出（验收）](/docs/chips/ch-03-deepen/010-shenhua-obj12-asp13)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[RP2040 MicroPython 联网：跨系列移植对照（多节点）](./r05-deepen-ch-03-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040 SPI 外接 W5500 以太网：协议栈支持矩阵（弱网）](./r05-deepen-ch-03-009.md)

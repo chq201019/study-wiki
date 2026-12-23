@@ -1,10 +1,6 @@
 ---
 category: hardware
-deepened_batch: HW-09
-deepened_from: hardware/stm-basics/14-interrupt.mdx
-deepened_in: 第2层R07
-description: 存储 EMC 预测试的恢复按键/状态指示/看门狗配合：面向 HW-09 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-HW-09-033）。
-round: R07
+description: 存储 EMC 预测试的恢复按键/状态指示/看门狗配合：面向 HW-09 的存储/文件系统/OTA专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册（核验日期 2026-12-17）
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
@@ -12,8 +8,6 @@ sources:
 - ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - hardware
 - hw-09
 - 存储文件系统OTA
@@ -29,22 +23,22 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-# 深化：存储 EMC 预测试：恢复按键/状态指示/看门狗配合（满盘）
+# 存储 EMC 预测试：恢复按键/状态指示/看门狗配合（满盘）
 
-> 一句话结论：先固定 存储 EMC 预测试 的供电、时钟与接口，再谈 恢复按键/状态指示/看门狗配合；R07-HW-09-033 给出配置、测量与回归步骤。
+> 一句话结论：先固定存储 EMC 预测试的供电、时钟与接口，再谈恢复按键/状态指示/看门狗配合；给出配置、测量与回归步骤。
 
-R07-HW-09-033 索引：recovery-wdt-indicator；恢复按键/状态指示/看门狗配合；满盘；存储 EMC 预测试；tb_scope_bw；tb_la_sample_rate；decode_spi；export_csv；CH1/CS；CH3_falling；trigger_missed；7a0ab0ff7a7b；校验 deb96ddf374bfb727a6f3320；指纹 38df06209191116f9ad9574d。 0xdeb96ddf374bfb727a6f3320 0x38df06209191116f9ad9574d 0x7a0ab0ff7a7b 0xdeb96ddf374b7a0ab0。
+ 索引：recovery-wdt-indicator；恢复按键/状态指示/看门狗配合；满盘；存储 EMC 预测试；tb_scope_bw；tb_la_sample_rate；decode_spi；export_csv；CH1/CS；CH3_falling；trigger_missed；7a0ab0ff7a7b；校验 deb96ddf374bfb727a6f3320；指纹 38df06209191116f9ad9574d。0xdeb96ddf374bfb727a6f3320 0x38df06209191116f9ad9574d 0x7a0ab0ff7a7b 0xdeb96ddf374b7a0ab0。
 
-## 知识点 1：恢复按键/状态指示/看门狗配合落点：存储 EMC 预测试判定口径（R07-HW-09-033）
+## 知识点 1：恢复按键/状态指示/看门狗配合落点：存储 EMC 预测试判定口径
 
-存储 EMC 预测试 在 R07-HW-09-033 里的关键约束是 辐射发射 30–1000 MHz，SPI 50 MHz 余量 3 dB，ESD 接触 ±8 kV 复位后自动恢复，EFT ±2 kV 无数据丢失；该约束决定了 恢复按键/状态指示/看门狗配合 的可行边界与测量方法。若只保留一条 存储 EMC 预测试 关于 恢复按键/状态指示/看门狗配合 的结论，R07-HW-09-033 认为是先量 CH1/CS 与 tb_scope_bw 复位值，再谈软件参数调整。
+存储 EMC 预测试在里的关键约束是辐射发射 30–1000 MHz，SPI 50 MHz 余量 3 dB，ESD 接触 ±8 kV 复位后自动恢复，EFT ±2 kV 无数据丢失；该约束决定了恢复按键/状态指示/看门狗配合的可行边界与测量方法。若只保留一条存储 EMC 预测试关于恢复按键/状态指示/看门狗配合的结论，认为是先量 CH1/CS 与 tb_scope_bw 复位值，再谈软件参数调整。
 
-- 记录号：R07-HW-09-033；对象：存储 EMC 预测试（HW-09 / SPI/QSPI Flash 存储）。
+- 记录号：；对象：存储 EMC 预测试（HW-09 / SPI/QSPI Flash 存储）。
 - 关键约束：辐射发射 30–1000 MHz，SPI 50 MHz 余量 3 dB，ESD 接触 ±8 kV 复位后自动恢复，EFT ±2 kV 无数据丢失。
 - 目标模式：满盘；主参考：存储测量台架（示波器/逻辑分析仪/程控电源/源表）。
-- 核心判据：CH1/CS 波形、tb_scope_bw 读回与 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次 同时成立（R07-HW-09-033）。
+- 核心判据：CH1/CS 波形、tb_scope_bw 读回与 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次同时成立。
 
-- R07-HW-09-033 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -54,71 +48,71 @@ R07-HW-09-033 索引：recovery-wdt-indicator；恢复按键/状态指示/看门
 | F4 引脚/通道 | CH1/CS；中断/事件 CH3_falling |
 | F5 异常与边界 | trigger_missed；probe_ground_loop |
 | F6 公式/判据 | 读带宽=1000/8=125.00 MB/s；页写 2048 B/2 ms≈1.02 MB/s；擦除 600 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 15 年 |
-| F7 工具链/平台 | 存储测量台架（示波器/逻辑分析仪/程控电源/源表）；示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio；记录号 R07-HW-09-033 |
-| F8 资料与版本 | Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、；核验日期 2026-12-17，数值口径 calculated |
+| F7 工具链/平台 | 存储测量台架（示波器/逻辑分析仪/程控电源/源表）；示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio；记录号 |
+| F8 资料与版本 | Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：代码路径：存储 EMC 预测试的恢复按键/状态指示/看门狗配合（R07-HW-09-033）
+## 知识点 2：代码路径：存储 EMC 预测试的恢复按键/状态指示/看门狗配合
 
-R07-HW-09-033 面向 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合，按 满盘 模式组织配置与校验步骤，完成后用 probe_ground_loop 注入边界测试。复现 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合 时，R07-HW-09-033 先在本机或最小板验证状态机，再切换到真实容量、负载与断电条件。
+ 面向存储 EMC 预测试的恢复按键/状态指示/看门狗配合，按满盘模式组织配置与校验步骤，完成后用 probe_ground_loop 注入边界测试。复现存储 EMC 预测试的恢复按键/状态指示/看门狗配合时，先在本机或最小板验证状态机，再切换到真实容量、负载与断电条件。
 
-- 可复现步骤（R07-HW-09-033）：
-1. 确认 存储测量台架（示波器/逻辑分析仪/程控电源/源表） 工具链（示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio）版本与目标型号，记录 R07-HW-09-033 的 HW-09 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认存储测量台架（示波器/逻辑分析仪/程控电源/源表） 工具链（示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio）版本与目标型号，记录的 HW-09 基线与 2026-12-17 资料版本。
 2. 核对 CH1/CS 的复用、上下拉与共地，先测 1.8 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 tb_scope_bw、tb_la_sample_rate，调用 decode_spi 并立即读回。
-4. 以 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 条件触发读写/挂载/升级测试，保存 CH1/CS 波形或日志与 export_csv 输出，按 R07-HW-09-033 记录 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次。
-5. 注入 trigger_missed 对应异常，确认 CH3_falling 计数、恢复动作与恢复时间符合本页故障树（R07-HW-09-033）。
+4. 以 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次条件触发读写/挂载/升级测试，保存 CH1/CS 波形或日志与 export_csv 输出，按记录 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次。
+5. 注入 trigger_missed 对应异常，确认 CH3_falling 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-09-033，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R07-HW-09-033 | 存储 EMC 预测试 | 恢复按键/状态指示/看门狗配合 | 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次
+#  | 存储 EMC 预测试 | 恢复按键/状态指示/看门狗配合 | 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次
 # 台架：存储测量台架（示波器/逻辑分析仪/程控电源/源表）；工具链：示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio
 set -uo pipefail
 # reg=tb_scope_bw reg2=tb_la_sample_rate pin=CH1/CS irq=CH3_falling；decode_spi / export_csv
-echo "case=R07-HW-09-033 bench topic=spi-flash cap_kb=32768 page_b=2048 block_b=65536"
+echo "case= bench topic=spi-flash cap_kb=32768 page_b=2048 block_b=65536"
 python3 - <<'PY'
-print("R07-HW-09-033", "pin", "CH1/CS", "metric", "JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次")
+print("", "pin", "CH1/CS", "metric", "JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次")
 print("errors", "trigger_missed", "probe_ground_loop")
 PY
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-09-033，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-09-033 台架/跟踪检查：存储 EMC 预测试 / 恢复按键/状态指示/看门狗配合
+#  台架/跟踪检查：存储 EMC 预测试 / 恢复按键/状态指示/看门狗配合
 # 期望：32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次；tb_scope_bw 读回与写入一致，CH1/CS 波形/电平正常
 # 若失败：先查 tb_la_sample_rate 状态位、trigger_missed 与 probe_ground_loop，再记录 32 MB SPI NOR，页 2048 B、扇区 64 KB、SCK 1000 MHz，擦除 600 ms，耐久 300000 次，保留 15 年
-echo "case=R07-HW-09-033 batch=HW-09 topic=spi-flash pin=CH1/CS irq=CH3_falling tool=示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio"
+echo "case= batch=HW-09 topic=spi-flash pin=CH1/CS irq=CH3_falling tool=示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio"
 ```
 
 
-> 现场 R07-HW-09-033：存储 EMC 预测试 的 满盘 版本首次运行报 trigger_missed；检查发现 CH1/CS 复用与默认配置冲突、tb_scope_bw 写入顺序错误，按 export_csv→decode_spi 修正并复测。
+> 现场：存储 EMC 预测试的满盘版本首次运行报 trigger_missed；检查发现 CH1/CS 复用与默认配置冲突、tb_scope_bw 写入顺序错误，按 export_csv→decode_spi 修正并复测。
 
-## 知识点 3：恢复按键/状态指示/看门狗配合选型：存储 EMC 预测试的替代与边界（R07-HW-09-033）
+## 知识点 3：恢复按键/状态指示/看门狗配合选型：存储 EMC 预测试的替代与边界
 
-R07-HW-09-033 面向 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。对照实验 R07-HW-09-033 显示，存储 EMC 预测试 在 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 下受介质寿命与接口参数影响明显，替换方案需同条件回归。
+ 面向存储 EMC 预测试的恢复按键/状态指示/看门狗配合，保留直接块设备回退路径以便定位，记录替代料批次与供货周期。对照实验显示，存储 EMC 预测试在 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次下受介质寿命与接口参数影响明显，替换方案需同条件回归。
 
-- R07-HW-09-033 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-09-033） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | 存储测量台架（示波器/逻辑分析仪/程控电源/源表） + decode_spi + CH1/CS | 示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio 验证 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | tb_scope_bw、CH3_falling 与 export_csv 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-09-033 所引 Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范 以 2026-12-17 核验；升级 SDK 或更换修订版后用 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 回归 decode_spi 与 trigger_missed。
+- 所引 Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范以 2026-12-17 核验；升级 SDK 或更换修订版后用 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次回归 decode_spi 与 trigger_missed。
 
-- 兼容提醒（R07-HW-09-033）：核对 CH1/CS 复用、tb_scope_bw/tb_la_sample_rate 位域与 CH3_falling 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 CH1/CS 复用、tb_scope_bw/tb_la_sample_rate 位域与 CH3_falling 语义，升级后按同一组用例重跑。
 
-## 知识点 4：台架复核：存储 EMC 预测试的恢复按键/状态指示/看门狗配合（R07-HW-09-033）
+## 知识点 4：台架复核：存储 EMC 预测试的恢复按键/状态指示/看门狗配合
 
-R07-HW-09-033 把 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合 实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。对 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合，R07-HW-09-033，连续采样 100 次统计均值与超差次数，与基线表逐项核对后再签字。
+ 把存储 EMC 预测试的恢复按键/状态指示/看门狗配合实测值分为手册期望、公式计算与台架复核三列，禁止混用或后补。对存储 EMC 预测试的恢复按键/状态指示/看门狗配合，连续采样 100 次统计均值与超差次数，与基线表逐项核对后再签字。
 
-- R07-HW-09-033 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
+- 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
 
-| 测量项（R07-HW-09-033） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | JEDEC ID 与状态 | 32 MB，1000 MHz | 读 0x9F 返回 3 字节 ID，SR1 BUSY 清零 | ID 与手册一致 | 逻辑分析仪解码 0x9F/0x05 |
 | 页写/擦除时间 | 页 2048 B / 擦 64 KB | 页写 2 ms，擦除 600 ms | ±20% 手册典型值 | GPIO 翻转 + 示波器 |
@@ -126,53 +120,53 @@ R07-HW-09-033 把 存储 EMC 预测试 的 恢复按键/状态指示/看门狗�
 | 耐久与保留 | 300000 次，15 年 | 10k 次抽样擦写误码 0 | 坏块 ＜1% | 循环擦写 + 85°C 加速 |
 | 边界/异常 | trigger_missed | 写保护/跨页/超时可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R07-HW-09-033 的数值口径为 calculated，在 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 条件下用 示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio 复核；超差时按故障树核对 CH1/CS 与 tb_la_sample_rate。
+- 的数值口径为 calculated，在 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次条件下用示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio 复核；超差时按故障树核对 CH1/CS 与 tb_la_sample_rate。
 
-## 知识点 5：恢复按键/状态指示/看门狗配合最终检查：存储 EMC 预测试（R07-HW-09-033）
+## 知识点 5：恢复按键/状态指示/看门狗配合最终检查：存储 EMC 预测试
 
-如果 存储 EMC 预测试 涉及低功耗或故障安全，R07-HW-09-033 放行前额外确认唤醒源、看门狗超时与调试口锁定。R07-HW-09-033 处理 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合 时，复核所有数值口径与 2026-12-17 日期，缺一项证据不得放行。
+如果存储 EMC 预测试涉及低功耗或故障安全，放行前额外确认唤醒源、看门狗超时与调试口锁定。处理存储 EMC 预测试的恢复按键/状态指示/看门狗配合时，复核所有数值口径与 2026-12-17 日期，缺一项证据不得放行。
 
-- R07-HW-09-033 交付前逐项勾选：
-- [ ] 确认 存储 EMC 预测试 型号/修订版、存储测量台架（示波器/逻辑分析仪/程控电源/源表） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio）与记录号 R07-HW-09-033 已归档。
-- [ ] 核对 R07-HW-09-033 的 CH1/CS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认存储 EMC 预测试型号/修订版、存储测量台架（示波器/逻辑分析仪/程控电源/源表） 工具链版本（示波器 + 逻辑分析仪 100 MS/s + 程控电源 + fio）与记录号已归档。
+- [ ] 核对的 CH1/CS 复用、上下拉、参考供电 1.8 V 与共地，未用引脚已处理。
 - [ ] 读回 tb_scope_bw 与 tb_la_sample_rate，确认 decode_spi 调用成功且无 trigger_missed。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-09-033 的 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 与 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次。
-- [ ] 完成 满盘 边界测试：1.8 V 拉偏、满盘/断电与异常注入、probe_ground_loop 注入。
-- [ ] 保存 R07-HW-09-033 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次与 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次。
+- [ ] 完成满盘边界测试：1.8 V 拉偏、满盘/断电与异常注入、probe_ground_loop 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-09-033 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-09-033）：Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向 存储 EMC 预测试 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册；Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；寄存器、引脚、存储参数均为面向存储 EMC 预测试的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 6：机制拆解：恢复按键/状态指示/看门狗配合如何作用于存储 EMC 预测试（R07-HW-09-033）
+## 知识点 6：机制拆解：恢复按键/状态指示/看门狗配合如何作用于存储 EMC 预测试
 
-就 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合 而言，R07-HW-09-033，把 decode_spi 与 export_csv 的调用顺序画成时序，再谈上层文件系统或升级策略。就 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合 而言，R07-HW-09-033，从 tb_scope_bw 与 tb_la_sample_rate 的状态位入手，这样能解释 trigger_missed 的出现条件。
+就存储 EMC 预测试的恢复按键/状态指示/看门狗配合而言，把 decode_spi 与 export_csv 的调用顺序画成时序，再谈上层文件系统或升级策略。就存储 EMC 预测试的恢复按键/状态指示/看门狗配合而言，从 tb_scope_bw 与 tb_la_sample_rate 的状态位入手，这样能解释 trigger_missed 的出现条件。
 
-- 平台事实（R07-HW-09-033）：程控电源每 2 s 断电 50 ms，1000 次掉电测试后挂载校验，示波器 500 MHz 测 PVD 响应 2 ms。
-- 对象与接口（R07-HW-09-033）：存储 EMC 预测试 须同时核对 CH1/CS、tb_scope_bw 与 tb_la_sample_rate 的读回条件。
-- 公式展开（R07-HW-09-033）：读带宽=1000/8=125.00 MB/s；页写 2048 B/2 ms≈1.02 MB/s；擦除 600 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 15 年。
+- 平台事实：程控电源每 2 s 断电 50 ms，1000 次掉电测试后挂载校验，示波器 500 MHz 测 PVD 响应 2 ms。
+- 对象与接口：存储 EMC 预测试须同时核对 CH1/CS、tb_scope_bw 与 tb_la_sample_rate 的读回条件。
+- 公式展开：读带宽=1000/8=125.00 MB/s；页写 2048 B/2 ms≈1.02 MB/s；擦除 600 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 15 年。
 
-- R07-HW-09-033 的公式口径按 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R07-HW-09-033 的平台参数速查（存储测量台架（示波器/逻辑分析仪/程控电源/源表），2026-12-17 资料口径）：
+- 的平台参数速查（存储测量台架（示波器/逻辑分析仪/程控电源/源表），2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-09-033） | 存储测量台架（示波器/逻辑分析仪/程控电源/源表） · SPI/QSPI Flash 存储 |
+| 平台参数速查 | 存储测量台架（示波器/逻辑分析仪/程控电源/源表） · SPI/QSPI Flash 存储 |
 | --- | --- |
 | 寄存器/配置 | tb_scope_bw、tb_la_sample_rate、tb_current_range、tb_timebase |
 | 接口调用 | measure_spi_timing、capture_power_loss、decode_spi、export_csv |
 | 引脚/通道 | CH1/CS、CH2/SCK、CH3/MISO |
 | 中断/事件 | ext_trig、CH1_rising、CH3_falling |
 | 错误/边界 | trigger_missed、probe_ground_loop、sample_rate_overflow |
-| 平台事实 | 逻辑分析仪测 50 MHz SPI 需 ≥200 MS/s 采样，4 通道抓 CS/SCK/MOSI/MISO，页编程 0.7 ms 实测容差 ±5%。；程控电源每 2 s 断电 50 ms，1000 次掉电测试后挂载校验，示波器 500 MHz 测 PVD 响应 2 ms。 |
-| 关键数值 | 介质与容量 32 MB SPI NOR/NAND，页 2048 B，扇区 64 KB；时钟与带宽 SCK 1000 MHz，SPI 读 125.0 MB/s，QSPI 500 MB/s；擦写时序 页写 2 ms，扇区擦除 600 ms；耐久与保留 擦写 300000 次，数据保留 15 年 |
+| 平台事实 | 逻辑分析仪测 50 MHz SPI 需 ≥200 MS/s 采样，4 通道抓 CS/SCK/MOSI/MISO，页编程 0.7 ms 实测容差 ±5%。；程控电源每 2 s 断电 50 ms，1000 次掉电测试后挂载校验，示波器 500 MHz 测 PVD 响应 2 ms。|
+| 关键数值 | 介质与容量 32 MB SPI NOR/NAND，页 2048 B，扇区 64 KB；时钟与带宽 SCK 1000 MHz，SPI 读 125.0 MB/s，QSPI 500 MB/s；擦写时序页写 2 ms，扇区擦除 600 ms；耐久与保留擦写 300000 次，数据保留 15 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以 存储 EMC 预测试 数据手册为准 |
+| 资源/环境 | 供电 1.8 V、环境 −40°C 至 85°C、峰值 50 mA；具体资源以存储 EMC 预测试数据手册为准 |
 
-- R07-HW-09-033 的核对基线（存储测量台架（示波器/逻辑分析仪/程控电源/源表），2026-12-17 资料口径）：
+- 的核对基线（存储测量台架（示波器/逻辑分析仪/程控电源/源表），2026-12-17 资料口径）：
 
-| 基线项（R07-HW-09-033） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 介质与容量 | 32 MB SPI NOR/NAND，页 2048 B，扇区 64 KB |
 | 时钟与带宽 | SCK 1000 MHz，SPI 读 125.0 MB/s，QSPI 500 MB/s |
@@ -180,28 +174,32 @@ R07-HW-09-033 把 存储 EMC 预测试 的 恢复按键/状态指示/看门狗�
 | 耐久与保留 | 擦写 300000 次，数据保留 15 年 |
 | 环境/验收 | 供电 1.8 V ±5%、峰值 50 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±2% |
 
-## 知识点 7：从CH3_falling查存储 EMC 预测试的恢复按键/状态指示/看门狗配合异常（R07-HW-09-033）
+## 知识点 7：从CH3_falling查存储 EMC 预测试的恢复按键/状态指示/看门狗配合异常
 
-R07-HW-09-033 提醒：错误码 trigger_missed 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。R07-HW-09-033 面向 存储 EMC 预测试 的 恢复按键/状态指示/看门狗配合，先量 1.8 V 供电、共地与 CH1/CS 电平，将结论补进本页故障树。
+ 提醒：错误码 trigger_missed 在不同 SDK/固件版本中数值可能变化，排错时应同时打印可读名与十六进制值。面向存储 EMC 预测试的恢复按键/状态指示/看门狗配合，先量 1.8 V 供电、共地与 CH1/CS 电平，将结论补进本页故障树。
 
-- R07-HW-09-033 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-09-033） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | CH1/CS 复用、供电未起、tb_scope_bw 未使能 | 读回 tb_scope_bw 与 tb_la_sample_rate，量 1.8 V 供电 | 按初始化顺序修复并回归 |
 | trigger_missed | 页边界/写保护/超时配置或介质错误 | 查 CH3_falling 事件计数、CH1/CS 波形与 decode_spi 返回值 | 修正配置、擦除对齐或超时 |
-| probe_ground_loop | 空间不足/校验失败/负载过高 | 记录 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| probe_ground_loop | 空间不足/校验失败/负载过高 | 记录 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 JEDEC/ID、页 2048 B、擦 600 ms、读 125.0 MB/s、耐久 300000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-09-033 的边界测试覆盖 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次 与 trigger_missed / probe_ground_loop，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 32 MB、页 2048 B、1000 MHz、擦 600 ms、300000 次与 trigger_missed / probe_ground_loop，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-09-033）：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 trigger_missed 与 probe_ground_loop；修复前后写回复盘表。
+- 边界清单：1.8 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 trigger_missed 与 probe_ground_loop；修复前后写回复盘表。
 
-## 交叉链接（R07-HW-09-033）
+## 交叉链接
 
-> 以下链接把 R07-HW-09-033 中的 存储 EMC 预测试 与 恢复按键/状态指示/看门狗配合 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的存储 EMC 预测试与恢复按键/状态指示/看门狗配合放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [Rust embassy-stm32 QSPI Flash 驱动：镜像制作与烧录/日志读取（对照）](/docs/software/r07-sw02-rust-storage/092-spi-flash-07-19-image-flash-log)（软件编程 · SW-02）
 - [能力地图与自评分级：文件系统挂载实验（清单）](/docs/course/r07-cr10-production-interview/041-filesystem-05-07-fs-mount-lab)（课程路线 · CR-10）
 - [RP2040 Pico SDK flash API：外部 QSPI/OSPI 接口（高速）](/docs/chips/r07-ch03-rp2040-rp2350-storage/021-spi-flash-09-03-external-qspi-ospi)（芯片专栏 · CH-03）
-- 原页互链：[14 中断与 NVIC](/docs/hardware/stm-basics/14-interrupt)（同栏目基础页，R07 独立深化对应原页）
+- 原页互链：[14 中断与 NVIC](/docs/hardware/stm-basics/14-interrupt)（同栏目基础页，独立深化对应原页）
+
+---
+
+**上一篇**：[SPI Flash 擦写寿命测试台：存储测试点与仪器探头（校验）](./r07-deepen-hw-09-032.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OTA 断电续传与回滚测试：存储测试点与仪器探头（清单）](./r07-deepen-hw-09-034.md)

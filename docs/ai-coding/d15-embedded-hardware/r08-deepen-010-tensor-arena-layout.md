@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·嵌入式与硬件开发场景：张量池布局与对齐——评审关口与验收证据"
-description: "深化·评审关口：张量池布局与对齐：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08深化", "r08", "tensor", "张量池布局与对齐", "deepen"]
+title: "深化·嵌入式与硬件开发场景：张量池布局与对齐——评审关口与验收证据"
+description: "深化·评审关口：张量池布局与对齐：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "tensor", "张量池布局与对齐"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d15-embedded-hardware/r08-010-tensor-arena-layout.md"
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,9 +14,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·嵌入式与硬件开发场景：张量池布局与对齐——评审关口与验收证据
+# 深化·嵌入式与硬件开发场景：张量池布局与对齐——评审关口与验收证据
 
-核对 xmxf75 对照 依赖版本 与 摄像头 DVP，固化 功率 752 mW；另误差 189 %；误报率 12 %；另掩码 0x23A8；依赖 40 个，端口 /dev/ttyUSB0。 以 D15-D010 xmxf75 为基线，张量池对齐 需满足 掩码 0xEDA3；依赖 33 个、帧率 61 fps；另种子 69372。 标注 xmxf75 在输入边界审查中记录 深度 2 层，频率 78 MHz；另总线 SPI；另地址 0x08023EDC；并种子 36037 / 采样率 158 kHz。
+核对 xmxf75 对照依赖版本与摄像头 DVP，固化功率 752 mW；另误差 189 %；误报率 12 %；另掩码 0x23A8；依赖 40 个，端口 /dev/ttyUSB0。以 D15-D010 xmxf75 为基线，张量池对齐需满足掩码 0xEDA3；依赖 33 个、帧率 61 fps；另种子 69372。标注 xmxf75 在输入边界审查中记录深度 2 层，频率 78 MHz；另总线 SPI；另地址 0x08023EDC；并种子 36037 / 采样率 158 kHz。
 
 ## 适用范围与核验口径（xmxf75）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·评审关口：张量池布局与对齐」复核 版本核验：回归 xmxf75 给出 频率分频 51；并深度 5 层 / 误报率 19 %；并温度 73 °C。 归档 xmxf75 在帧缓冲对齐审查中记录 总线 I2C，且帧率 19 fps，地址 0x080251F0，线程 float32。 比对 xmxf75 对 输出格式 设置阈值并记录 漏报率 4 %，频率 79 MHz、依赖 26 个 | 电压 4.4 V / 分辨率 x480；另行号 220 L；耗时 588 ms。
+针对「深化·评审关口：张量池布局与对齐」复核版本核验：回归 xmxf75 给出频率分频 51；并深度 5 层 / 误报率 19 %；并温度 73 °C。归档 xmxf75 在帧缓冲对齐审查中记录总线 I2C，且帧率 19 fps，地址 0x080251F0，线程 float32。比对 xmxf75 对输出格式设置阈值并记录漏报率 4 %，频率 79 MHz、依赖 26 个 | 电压 4.4 V / 分辨率 x480；另行号 220 L；耗时 588 ms。
 
 ## 核心要点（8 条）（xmxf75）
 
@@ -61,10 +59,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-D010） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 tensor-arena-layout-review` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-D010） |
 
-在输入边界步骤中，核对 xmxf75 先固定 芯片 STM32G4 170 MHz；耗时 592 ms，误差 126 %，同时掩码 0x85B9 / 功率 1468 mW，且依赖 32 个、阈值 53 % 再登记 PDM 麦克风。 按 D15-D010 xmxf75 口径，张量池对齐 给出 覆盖率 93 %；步长 1531 byte；频率 113 MHz，校验 0xCEB1，且帧率 86 fps、频率分频 41。 审查 xmxf75 围绕 资源释放路径 与 PDM 麦克风 核对：依赖 29 个，超时 938 ms；另采样率 149 kHz，线程 RGB565；样本 89 份，同时误差 128 %，且频率 218 MHz。
+在输入边界步骤中，核对 xmxf75 先固定芯片 STM32G4 170 MHz；耗时 592 ms，误差 126 %，同时掩码 0x85B9 / 功率 1468 mW，且依赖 32 个、阈值 53 % 再登记 PDM 麦克风。按 D15-D010 xmxf75 口径，张量池对齐给出覆盖率 93 %；步长 1531 byte；频率 113 MHz，校验 0xCEB1，且帧率 86 fps、频率分频 41。审查 xmxf75 围绕资源释放路径与 PDM 麦克风核对：依赖 29 个，超时 938 ms；另采样率 149 kHz，线程 RGB565；样本 89 份，同时误差 128 %，且频率 218 MHz。
 
 ```c
-/* R08 多媒外设配置示例：深化·评审关口：张量池布局与对齐（D15-D010） */
+/*  多媒外设配置示例：深化·评审关口：张量池布局与对齐（D15-D010） */
 #include <stdint.h>
 #define LCD_BASE   0x40090000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x42u))
@@ -82,7 +80,7 @@ void media_init_tensor_arena_layout_review(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：深化·评审关口：张量池布局与对齐（D15-D010）
+#  多媒构建与台架证据：深化·评审关口：张量池布局与对齐（D15-D010）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -155,22 +153,22 @@ python3 scripts/media_gate.py --target D15 --frames 39 --drop-max 0 --log logs/t
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030BE / 40 MHz / 200 ms / 3.4 V / 79% / 254 KB / 48 kHz / 16 bit / R08-D15 / E0434 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030BE / 40 MHz / 200 ms / 3.4 V / 79% / 254 KB / 48 kHz / 16 bit / E0434 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xmxf75）
 
-针对依赖版本场景，示例 xmxf75 复算 漏报率 1 % | 深度 11 层；样本 438 份，且偏移 0x061C。 样例 xmxf75 记录 版本核验 结果：频率 160 MHz，同时校验 0x5D69、地址 0x40040F7C，且用例 87 条，缓冲 26 byte | 误差 164 ppm | 温度 87 °C。 示例 xmxf75 将 日志字段、摄像头 DVP 与 用例 38 个 | 版本 v2.7.4，重试 4 轮；并采样率 155 Hz 并列比对。
+针对依赖版本场景，示例 xmxf75 复算漏报率 1 % | 深度 11 层；样本 438 份，且偏移 0x061C。样例 xmxf75 记录版本核验结果：频率 160 MHz，同时校验 0x5D69、地址 0x40040F7C，且用例 87 条，缓冲 26 byte | 误差 164 ppm | 温度 87 °C。示例 xmxf75 将日志字段、摄像头 DVP 与用例 38 个 | 版本 v2.7.4，重试 4 轮；并采样率 155 Hz 并列比对。
 
-落地 xmxf75 在配置默认值审查中记录 用例 48 条，电流 951 mA，深度 3 层，同时重试 9 轮，分辨率 x480；另芯片 ESP32-S3 240 MHz。 核对 D15-D010 xmxf75 的 权限范围 结论：总线 CSI | 阈值 42 %，种子 79251；并频率 6 MHz。 核对 xmxf75 对照 显示时序 与 回环录音，固化 地址 0x4003031C，同时种子 23686；缓冲 156 byte，且依赖 9 项 | 线程 int8。
+落地 xmxf75 在配置默认值审查中记录用例 48 条，电流 951 mA，深度 3 层，同时重试 9 轮，分辨率 x480；另芯片 ESP32-S3 240 MHz。核对 D15-D010 xmxf75 的权限范围结论：总线 CSI | 阈值 42 %，种子 79251；并频率 6 MHz。核对 xmxf75 对照显示时序与回环录音，固化地址 0x4003031C，同时种子 23686；缓冲 156 byte，且依赖 9 项 | 线程 int8。
 
-口径 xmxf75 提示：「深化·评审关口：张量池布局与对齐」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D010）。 示例 xmxf75 对「深化·评审关口：张量池布局与对齐」做 采样率 抽检：种子 46205；用例 10 个、线程 MJPEG / 缓冲 268 KB；并误报率 7 %。
+口径 xmxf75 提示：「深化·评审关口：张量池布局与对齐」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-D010）。示例 xmxf75 对「深化·评审关口：张量池布局与对齐」做采样率抽检：种子 46205；用例 10 个、线程 MJPEG / 缓冲 268 KB；并误报率 7 %。
 
 - 主题「深化·评审关口：张量池布局与对齐」属于嵌入式与硬件开发场景模块，记录号 D15-D010，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 9 条（D15-D010 / 样本 56 / 阈值 61% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「评审关口」角度复查基础主题「张量池布局与对齐」与证据链，样本 126 条（D15-D010 / 样本 73 / 阈值 68% / 核验日期：2026-12-17）。
@@ -180,8 +178,8 @@ python3 scripts/media_gate.py --target D15 --frames 39 --drop-max 0 --log logs/t
 
 ## 关联阅读（xmxf75）
 
-- R08 基础页：[r08-010-tensor-arena-layout.md](r08-010-tensor-arena-layout.md)
-- 同模块 R08 关联页（D15-N013）：[r08-013-camera-frame-budget.md](r08-013-camera-frame-budget.md)
+- 基础页：[r08-010-tensor-arena-layout.md](r08-010-tensor-arena-layout.md)
+- 同模块关联页（D15-N013）：[r08-013-camera-frame-budget.md](r08-013-camera-frame-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xmxf75）
@@ -191,3 +189,7 @@ python3 scripts/media_gate.py --target D15 --frames 39 --drop-max 0 --log logs/t
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：NPU 模型导入与量化——跨平台核验与验收证据](./r08-deepen-009-npu-model-import.md) ｜ **返回目录**：[目录](./index.md)

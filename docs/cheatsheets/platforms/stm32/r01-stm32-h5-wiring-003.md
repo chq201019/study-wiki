@@ -1,15 +1,13 @@
 ---
-title: "STM32H5 模块接线速查表：HX711 称重（STM32H573IIK3 · R01-003）"
-description: "STM32H5 模块接线速查表：HX711 称重；适用 STM32H573IIK3 与 STM32CubeH5 v1.3.0 / HAL v1.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32H5 模块接线速查表：HX711 称重（STM32H573IIK3）"
+description: "STM32H5 模块接线速查表：HX711 称重；适用 STM32H573IIK3 与 STM32CubeH5 v1.3.0 / HAL v1.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/模块接线"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "模块接线"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H573IIK3 / STM32CubeH5 v1.3.0 / HAL v1.3.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32H5 硬件设计指南与模块数据手册（2026-12 核验）"
 ---
 
-# STM32H5 模块接线速查表：HX711 称重（STM32H573IIK3 · R01-003）
+# STM32H5 模块接线速查表：HX711 称重（STM32H573IIK3）
 
-> **适用型号/版本**：STM32H5（代表型号：STM32H573IIK3）｜ **SDK/工具链**：STM32CubeH5 v1.3.0 / HAL v1.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32H5（代表型号：STM32H573IIK3）｜ **SDK/工具链**：STM32CubeH5 v1.3.0 / HAL v1.3.x ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -41,7 +39,7 @@ sources:
 4. **ILI9341 SPI TFT**：推荐接线 VCC→3V3，GND→GND，SCK→PA5（SPI1_SCK），MOSI→PA7（SPI1_MOSI），CS→PA4（SPI1_NSS），DC/RST→GPIO；电气要求：3.3V；部分模块 5V 兼容但逻辑可能 5V；施工提示：FSMC 并口可提速（大容量 STM32）；SPI 模式注意片选时序。
 5. **DHT22/DHT11** 接线：VCC→3V3/5V，GND→GND，DATA→GPIO + 4.7kΩ 上拉；电平/上拉/供电约束：5V 供电输出 5V 需分压到 3.3V；3.3V 供电更安全；注意：读间隔 ≥2s（DHT22）/1s（DHT11）；微秒级时序需关中断或定时器；上电前用万用表核对 VCC-GND 不短路。
 6. **W25Q64 SPI Flash** — VCC→3V3，GND→GND，CS→PA4（SPI1_NSS），CLK→PA5（SPI1_SCK），DI→PA7（SPI1_MOSI），DO→PA6（SPI1_MISO），WP/HOLD→3V3；边界条件：3.3V 逻辑；CS 上拉 10k；去耦 100nF；易错点：WP/HOLD 悬空易误写；QSPI 模式需正确配置；DMA 读取注意 Cache；首次接线先只接电源与地，确认无发热再接入信号线。
-7. **L298N / TB6612 电机驱动**：推荐接线 逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
+7. **L298N / TB6612 电机驱动**：推荐接线逻辑 VCC→3.3/5V，GND→GND，IN1/IN2→GPIO，PWM→定时器 GPIO，电机电源独立；电气要求：共地；TB6612 可用 3.3V 逻辑；电机大电流与噪声；施工提示：PWM 频率建议 1–20kHz；加减速斜坡；反电动势保护。
 8. **MAX485 RS485** 接线：VCC→5V/3.3V（按型号），GND→GND，DI→TX，RO→RX，DE/RE→GPIO；电平/上拉/供电约束：MAX485 5V 逻辑，STM32 3.3V 需电平转换或 MAX3485；差分 A/B 双绞线；注意：DE/RE 切换时序；120Ω 终端；总线偏置/共地；上电前用万用表核对 VCC-GND 不短路。
 9. **继电器模块** — VCC→5V，GND→GND，IN→GPIO（低/高触发确认）；边界条件：线圈经三极管/光耦；STM32 GPIO 3.3V 可能无法直接驱动 5V 继电器模块；易错点：强电隔离/安规；感性负载加吸收；不要用 5V 容忍引脚直接灌电流；首次接线先只接电源与地，确认无发热再接入信号线。
 10. **旋转编码器/按键**：推荐接线 A/B/按键→GPIO + 上拉，公共端→GND；电气要求：机械抖动需硬件 RC 或软件消抖；3.3V 上拉；施工提示：EXTI 边沿+消抖；编码器正交解码可用 TIM encoder 模式。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32H5 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32H5 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：模块接线 / r01-stm32-h5-wiring-001](./r01-stm32-h5-wiring-001.md)
+
+---
+
+**上一篇**：[STM32H5 模块接线速查表：INA219 / ADS1115（STM32H563ZIT6](./r01-stm32-h5-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 模块接线速查表：NRF24L01+（Nucleo-H563ZI](./r01-stm32-h5-wiring-004.md)

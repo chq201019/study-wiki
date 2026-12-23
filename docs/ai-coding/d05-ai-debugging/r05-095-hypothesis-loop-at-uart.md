@@ -1,9 +1,8 @@
 ---
-title: "串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归"
-description: "串口 AT 模组与 UART 日志排错 场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "at-uart", "topic/uart"]
+title: "串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归"
+description: "串口 AT 模组与 UART 日志排错场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "at-uart", "topic/uart"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -14,20 +13,20 @@ sources:
   - "ESP-IDF ESP32-S3 Wi-Fi 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# 串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归
+# 串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归
 
-「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-095）。 本页按 假设清单与单变量实验 组织：验收命令为 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。」，核验日期 2026-12-16；算例口径 种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802）。
+「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」不假设读者已记住手册细节，因此把对象「串口 AT 模组与 UART 日志排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-095）。本页按假设清单与单变量实验组织：验收命令为 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`，通过标准为「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。」，核验日期 2026-12-16；算例口径种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802）。
 
 ## 场景锚点与输入事实：串口 AT 模组与 UART 日志排错…（D05-new-095）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | 串口 AT 模组与 UART 日志排错 · 记录 D05-new-095 |
-| 主题焦点 | 串口 AT 模组与 UART 日志排错 场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-095 |
+| 主题焦点 | 串口 AT 模组与 UART 日志排错场景下的假设清单与单变量实验：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-095 |
 | 关键参数/锚点 | UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… · 记录 D05-new-095 |
 | 寄存器/环境/约束 | AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len；AT+MQTTUSERCFG=0,1,"cid","user","pass"… · 记录 D05-new-095 |
 | 主验证命令 | `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` · 记录 D05-new-095 |
-| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 · 记录 D05-new-095 |
+| 验收指标 | 列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。· 记录 D05-new-095 |
 | 适用版本/核验日期 | ESP-AT（ESP32-S3/C3）/ 外置 Wi-Fi/BLE/LoRa AT 模组 + STM32G4 UART / Linux ttyUSB0…；核验日期：2026-12-16 · 记录 D05-new-095 |
 
 ## 关键字段与命令速查表：串口 AT 模组与 UART 日志排错…（D05-new-095）
@@ -60,34 +59,34 @@ sources:
 
 ## 适用场景与风险边界：串口 AT 模组与 UART 日志排错…（D05-new-095）
 
-阅读「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」（D05-new-095）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按 假设清单与单变量实验 收集证据并运行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/1） 每条结论都对应 ESP-AT 文档 的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D05-new-095）。（记录 S4287-2965/2）
+阅读「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」（D05-new-095）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按假设清单与单变量实验收集证据并运行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/1） 每条结论都对应 ESP-AT 文档的章节/版本与本地命令输出，核验日期 2026-12-16（记录 D05-new-095）。（记录 S4287-2965/2）
 
-检查 D05-new-095 时不要漏掉：TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D05-new-095）；把它对应到编号 S4287-2965 的命令输出。 在 D05-new-095 的核查（编号 S4287-2965）中，每次只验证一个可证伪假设，假设写成「如果 X 则观察 Y 应变化为 Z」的形式。（D05-new-095）。 本页证据要求写明：优先级按可能性×验证成本排序，先做 5 分钟内可完成的二分实验。（D05-new-095），并据此记录 S4287-2965。
+检查 D05-new-095 时不要漏掉：TCP 透传/多连接流程：AT+CIPSTART="TCP","host",port → AT+CIPSEND=<len> → 等 '>' 后发送 len 字节 → 等 SEND OK。（D05-new-095）；把它对应到编号 S4287-2965 的命令输出。在 D05-new-095 的核查（编号 S4287-2965）中，每次只验证一个可证伪假设，假设写成「如果 X 则观察 Y 应变化为 Z」的形式。（D05-new-095）。本页证据要求写明：优先级按可能性×验证成本排序，先做 5 分钟内可完成的二分实验。（D05-new-095），并据此记录 S4287-2965。
 
-从风险控制角度，连续两次实验不收敛就回到最小复现或补充观测，而不是继续猜。（D05-new-095）；在 D05-new-095 中把它写成失败注入或回归用例（S4287-2965）。 把上述事实落到 串口 AT 模组与 UART 日志排错 场景：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节，最终以 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` 输出复核（D05-new-095 / S4287-2965）（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。 对 D05-new-095 的预算口径（S4287-2965）：输入 407 token、输出 567 token、折算 USD 0.000802；伴随 0xDB0F/95 B/-92 dBm/4 s 的复算参数。
+从风险控制角度，连续两次实验不收敛就回到最小复现或补充观测，而不是继续猜。（D05-new-095）；在 D05-new-095 中把它写成失败注入或回归用例（S4287-2965）。把上述事实落到串口 AT 模组与 UART 日志排错场景：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED；AT+CIPSEND=<len> 后等待 > 提示符再发 len 字节，最终以 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` 输出复核（D05-new-095 / S4287-2965）（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。对 D05-new-095 的预算口径（S4287-2965）：输入 407 token、输出 567 token、折算 USD 0.000802；伴随 0xDB0F/95 B/-92 dBm/4 s 的复算参数。
 
-把正常与异常现象都转为可判定条目，并保存到 串口 AT 模组与 UART 日志排错 的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/3） 本页 D05-new-095 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S4287-2965/4）
+把正常与异常现象都转为可判定条目，并保存到串口 AT 模组与 UART 日志排错的证据目录；参数 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/3） 本页 D05-new-095 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S4287-2965/4）
 
-现场核对项（D05-new-095）：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入，同时保留 S4287-2965 的原始输出。 面向 串口 AT 模组与 UART 日志排错 的交叉验证：典型故障现象：AT 无响应/乱码，与 S4287-2965 对应的日志/抓包时间窗一并归档（D05-new-095）。 复核 D05-new-095 时逐字确认：典型故障现象：AT+CIPSEND 后无 SEND OK（S4287-2965）。 示例值核对行（D05-new-095 / S4287-2965）：95 B、CRC16=0xDB0F、-92 dBm、退避 4 s、token 407/567、费用 USD 0.000802。
+现场核对项（D05-new-095）：UART 115200 8N1 每字节约 86.8 µs；AT 命令响应 100 ms–5 s（Wi-Fi 连接 3–10 s）；AT+CIPSEND 等 '>' 超时 1–2 s；URC 随时插入，同时保留 S4287-2965 的原始输出。面向串口 AT 模组与 UART 日志排错的交叉验证：典型故障现象：AT 无响应/乱码，与 S4287-2965 对应的日志/抓包时间窗一并归档（D05-new-095）。复核 D05-new-095 时逐字确认：典型故障现象：AT+CIPSEND 后无 SEND OK（S4287-2965）。示例值核对行（D05-new-095 / S4287-2965）：95 B、CRC16=0xDB0F、-92 dBm、退避 4 s、token 407/567、费用 USD 0.000802。
 
-阅读「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」（D05-new-095）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按 假设清单与单变量实验 收集证据并运行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/5） 编号 S4287-2965（D05-new-095）的算例条件：CRC16=0xDB0F，帧长 95 B，信号 -92 dBm，重试退避 4 s，预算 407+567 token（USD 0.000802）。 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/6）
+阅读「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」（D05-new-095）前先确认 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…，再按假设清单与单变量实验收集证据并运行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/5） 编号 S4287-2965（D05-new-095）的算例条件：CRC16=0xDB0F，帧长 95 B，信号 -92 dBm，重试退避 4 s，预算 407+567 token（USD 0.000802）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。（记录 S4287-2965/6）
 
-复核 D05-new-095 时逐字确认：日志样例：AT+CWJAP="lab-ap","pass1234" WIFI CONNECTED WIFI GOT IP OK（S4287-2965）。 在执行记录中补充：波特率不匹配或 TX/RX 未交叉/未共地，并由 D05-new-095 的验收清单核对（S4287-2965）。 记录 D05-new-095 的关键前提：SSID/密码中的引号、逗号、反斜杠未转义；对应 S4287-2965 的证据文件。
+复核 D05-new-095 时逐字确认：日志样例：AT+CWJAP="lab-ap","pass1234" WIFI CONNECTED WIFI GOT IP OK（S4287-2965）。在执行记录中补充：波特率不匹配或 TX/RX 未交叉/未共地，并由 D05-new-095 的验收清单核对（S4287-2965）。记录 D05-new-095 的关键前提：SSID/密码中的引号、逗号、反斜杠未转义；对应 S4287-2965 的证据文件。
 
 ## 核心操作要点（8 条）（D05-new-095）
 
-1. **范围与完成定义。** 「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」的第一约束是边界：对象 串口 AT 模组与 UART 日志排错，方法 假设清单与单变量实验，禁止把示例值当实测，任何范围外优化另立任务。 记录 D05-new-095：对象 串口 AT 模组与 UART 日志排错，方法 假设清单与单变量实验，验收命令 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 hypothesis-loop-at-uart，来源锚点 ESP-AT 文档，算例/预算 种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802）。
-3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-095：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
-4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。 步骤记录 D05-new-095：先执行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D05-new-095）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：波特率不匹配或 TX/RX 未交叉/未共地；次级风险：AT 命令未以 CRLF 结尾或发送过快未等响应。两者都应写成反例/失败注入并加入回归集。 反例记录（D05-new-095）：波特率不匹配或 TX/RX 未交叉/未共地；次级风险 AT 命令未以 CRLF 结尾或发送过快未等响应。
-7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。 边界记录（D05-new-095）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D05-new-095）：下次重跑 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」的第一约束是边界：对象串口 AT 模组与 UART 日志排错，方法假设清单与单变量实验，禁止把示例值当实测，任何范围外优化另立任务。记录 D05-new-095：对象串口 AT 模组与 UART 日志排错，方法假设清单与单变量实验，验收命令 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 hypothesis-loop-at-uart，来源锚点 ESP-AT 文档，算例/预算种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802）。
+3. **事实参数与口径。** 参数与寄存器以 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len… 为准，写清单位、位宽与条件（如 UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-095：UART 115200 8N1 默认（可 AT+UART_DEF 修改）；AT 命令以 CRLF 结束；响应 OK/ERROR；URC +IPD/+CWJAP/+MQTTDISCONNECTED…；寄存器/字段 AT+CWMODE=1 STA / 2 softAP / 3 softAP+STA；AT+CWJAP="ssid","pwd"；AT+CIFSR 查 IP；AT+CIPSTART="TCP","host",port；AT+CIPSEND=len…。
+4. **执行步骤与复现。** 执行按单变量推进：保存基线 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` → 应用最小改动 → 复跑并对比 → 记录耗时与差异。步骤记录 D05-new-095：先执行 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D05-new-095）：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：波特率不匹配或 TX/RX 未交叉/未共地；次级风险：AT 命令未以 CRLF 结尾或发送过快未等响应。两者都应写成反例/失败注入并加入回归集。反例记录（D05-new-095）：波特率不匹配或 TX/RX 未交叉/未共地；次级风险 AT 命令未以 CRLF 结尾或发送过快未等响应。
+7. **权限数据与成本边界。** 权限按最小授权：仅开放完成任务所需的目录、工具与网络端点；抓包/烧录/外发操作保留审批与审计。边界记录（D05-new-095）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D05-new-095）：下次重跑 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF`，更新来源日期与遗留项清单。
 
 ## 可执行示例与模板（D05-new-095）
 
-以下命令按 串口 AT 模组与 UART 日志排错 与 假设清单与单变量实验 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-095）（补充：见「串口 AT 模组与 UART 日志排错 假设清单与单变量实验：证据、命令与回归」）。
+以下命令按串口 AT 模组与 UART 日志排错与假设清单与单变量实验的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-095）（补充：见「串口 AT 模组与 UART 日志排错假设清单与单变量实验：证据、命令与回归」）。
 
 ```bash
 python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF
@@ -121,8 +120,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「串口 AT 模组与 UART 日志排错…」核对：AT 无响应/乱码 | 波特率/线序/电平/共地错误 | 逻辑分析仪看 TX 波形与位宽 | TX 115200 8N1 波形正确且回显 OK |
 | 检查维度 2 | 「串口 AT 模组与 UART 日志排错…」核对：CWJAP 返回 ERROR | SSID/密码含特殊字符未转义或 AP 不可达 | 串口日志 + AP 连接日志 | 转义后连接成功并获得 IP |
 | 检查维度 3 | 「串口 AT 模组与 UART 日志排错…」核对：CIPSEND 无 SEND OK | 未等待 > 直接发送或 len 与实际字节数不符 | 串口原始字节记录 | 等待 > 后发送精确 len 字节并收到 SEND OK |
-| 检查维度 4 | 「串口 AT 模组与 UART 日志排错…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。 | 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `python3 -m serial.tools.miniterm /dev… | 通过 / 需复核（D05-new-095） |
-| 检查维度 5 | 「串口 AT 模组与 UART 日志排错…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。 | 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `python3 -m serial.tools.miniterm /dev… | 通过 / 需复核（D05-new-095） |
+| 检查维度 4 | 「串口 AT 模组与 UART 日志排错…」核对：列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。| 是否满足「列出至少 5 个独立假设（无线干扰、路由、认证、内存、时序）。」 | 命令 `python3 -m serial.tools.miniterm /dev… | 通过 / 需复核（D05-new-095） |
+| 检查维度 5 | 「串口 AT 模组与 UART 日志排错…」核对：为每个假设设计单变量实验与观测指标（日志/抓包/电流）。| 是否满足「为每个假设设计单变量实验与观测指标（日志/抓包/电流）。」 | 命令 `python3 -m serial.tools.miniterm /dev… | 通过 / 需复核（D05-new-095） |
 
 ## 预算、重试与时间口径（D05-new-095）
 
@@ -136,11 +135,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D05-new-095）
 
-- **误区 1：** 把「波特率不匹配或 TX/RX 未交叉/未共地」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-095）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D05-new-095）。
-- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档 的适用版本/章节需与 串口 AT 模组与 UART 日志排错 匹配（D05-new-095）。 纠正：SSID/密码中的引号、逗号、反斜杠未转义（记录 D05-new-095）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 AT 命令未以 CRLF 结尾或发送过快未等响应，必须保留失败输出与 diff（D05-new-095）。 纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-new-095）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802） 仅作口径说明，上板需仪器与环境记录（D05-new-095）。 纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D05-new-095）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-095）。 纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D05-new-095）。
+- **误区 1：** 把「波特率不匹配或 TX/RX 未交叉/未共地」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-095）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D05-new-095）。
+- **误区 2：** 未核对版本与来源就引用参数：ESP-AT 文档的适用版本/章节需与串口 AT 模组与 UART 日志排错匹配（D05-new-095）。纠正：SSID/密码中的引号、逗号、反斜杠未转义（记录 D05-new-095）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 AT 命令未以 CRLF 结尾或发送过快未等响应，必须保留失败输出与 diff（D05-new-095）。纠正：同时改多个变量导致无法归因；凭直觉直接改代码不记录假设（记录 D05-new-095）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4287 示例：帧长 95 B、CRC16=0xDB0F、RSSI -92 dBm、退避 4 s、输入约 407 token/输出约 567 token（示例单价折算 USD 0.000802） 仅作口径说明，上板需仪器与环境记录（D05-new-095）。纠正：波特率不匹配或 TX/RX 未交叉/未共地（记录 D05-new-095）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-095）。纠正：AT 命令未以 CRLF 结尾或发送过快未等响应（记录 D05-new-095）。
 
 ## 核对清单（D05-new-095）
 
@@ -151,13 +150,13 @@ git diff --stat && git diff --check
 - [ ] 上电 2 s 内 AT 返回 OK（D05-new-095）
 - [ ] AT+GMR 返回版本信息（D05-new-095）
 - [ ] 已保存 `python3 -m serial.tools.miniterm /dev/ttyUSB0 115200 --eol CRLF` 的原始输出、退出码与版本/日期（2026-12-16…（D05-new-095）
-- [ ] 已核对 ESP-AT 文档 的适用版本/章节并标注来源（D05-new-095）
+- [ ] 已核对 ESP-AT 文档的适用版本/章节并标注来源（D05-new-095）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D05-new-095）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D05-new-095）
 
 ## 关联阅读（D05-new-095）
 
-- R05 配套深化页：[r05-deepen-095-hypothesis-loop-at-uart-egress-offline.md](r05-deepen-095-hypothesis-loop-at-uart-egress-offline.md)
+- 配套深化页：[r05-deepen-095-hypothesis-loop-at-uart-egress-offline.md](r05-deepen-095-hypothesis-loop-at-uart-egress-offline.md)
 - 同模块关联：[r05-027-instrument-capture-mqtt-tls.md](r05-027-instrument-capture-mqtt-tls.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -166,10 +165,14 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D05-new-095）
 
-以下来源用于「串口 AT 模组与 UART 日志排错 假设清单与单变量实验…」R05 口径核对（记录 D05-new-095），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「串口 AT 模组与 UART 日志排错假设清单与单变量实验…」 口径核对（记录 D05-new-095），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - ESP-AT 文档：[https://docs.espressif.com/projects/esp-at/en/latest/esp32/](https://docs.espressif.com/projects/esp-at/en/latest/esp32/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-095）
 - ESP-IDF UART 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/uart.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-095）
 - ESP-IDF GPIO 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/gpio.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-095）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-095）
 - ESP-IDF ESP32-S3 Wi-Fi 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_wifi.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-095）
+
+---
+
+**上一篇**：[AI 辅助调试——串口 AT 模组与 UART 日志排错×Git Bisect 二分定位](./r05-094-git-bisect-at-uart.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[面向AT/UART的调试上下文打包与脱敏全流程](./r05-096-context-pack-at-uart.md)

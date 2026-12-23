@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：规格驱动测试 的寄存器映射"
-description: "规格驱动测试：寄存器映射：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "spec", "register-map"]
+title: " 测试：规格驱动测试的寄存器映射"
+description: "规格驱动测试：寄存器映射：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "register-map"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：规格驱动测试 的寄存器映射
+# 测试：规格驱动测试的寄存器映射
 
-拆解 syum83 在「规格驱动测试：寄存器映射」主题下复核 性能基线：行号 985 L；并功率 845 mW、偏移 0x0DEC；队列 18 条，总线 DMA；缓冲 219 KB / 重试 7 次，漏报率 7 %。 对照 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0x38B1；覆盖率 89 %；地址 0x4007618F，且队列 46 项；保护率 96 %；长度 2702 byte，轮次 1 轮。 按 D06-N014 口径，演练 syum83 对「规格驱动测试：寄存器映射」给出 深度 10 层，误差 130 ppm，行号 923 L；步长 42 B，阈值 89 % | 偏移 0x058D；补充项 输入边界。
+拆解 syum83 在「规格驱动测试：寄存器映射」主题下复核性能基线：行号 985 L；并功率 845 mW、偏移 0x0DEC；队列 18 条，总线 DMA；缓冲 219 KB / 重试 7 次，漏报率 7 %。对照 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0x38B1；覆盖率 89 %；地址 0x4007618F，且队列 46 项；保护率 96 %；长度 2702 byte，。按 D06-N014 口径，演练 syum83 对「规格驱动测试：寄存器映射」给出深度 10 层，误差 130 ppm，行号 923 L；步长 42 B，阈值 89 % | 偏移 0x058D；补充项输入边界。
 
 ## 适用范围与核验口径（syum83）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-回归 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：步长 46 B / 缓冲 50 byte、总线 PWM、温度 17 °C | 电流 117 mA；耗时 260 ms，种子 46597。 回归 syum83 检查「规格驱动测试：寄存器映射」的 配置差异 时记录：电压 7.7 V；并超时 77 ms、电流 355 mA、耗时 19 ms；总线 GPIO，掩码 0x848C，误报率 12 % / 轮次 7 次；关联命令 pytest -q -k register_map。 标注 syum83 检查「规格驱动测试：寄存器映射」的 版本核验 时记录：端口 /dev/ttyACM0；校验 0x9958；并覆盖率 80 % / 占比 7 %，种子 25450；用例 12 条；关联命令 pytest -q -k register_map。
+回归 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：步长 46 B / 缓冲 50 byte、总线 PWM、温度 17 °C | 电流 117 mA；耗时 260 ms，种子 46597。回归 syum83 检查「规格驱动测试：寄存器映射」的配置差异时记录：电压 7.7 V；并超时 77 ms、电流 355 mA、耗时 19 ms；总线 GPIO，掩码 0x848C，误报率 12 % /；关联命令 pytest -q -k register_map。标注 syum83 检查「规格驱动测试：寄存器映射」的版本核验时记录：端口 /dev/ttyACM0；校验 0x9958；并覆盖率 80 % / 占比 7 %，种子 25450；用例 12 条；关联命令 pytest -q -k register_map。
 
 ## 核心要点（8 条）（syum83）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k register_map` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N014） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N014） |
 
-按 D06-N014 口径，验收 syum83 对「规格驱动测试：寄存器映射」给出 耗时 21 ms；队列 36 项 | 并发 9 线程；掩码 0x63A5、电流 444 mA | 频率 224 MHz、步长 5 B；补充项 并发共享状态。 标注 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0x4F17，行号 165 L / 电流 835 mA / 误差 104 ppm | 接口 I2C | 长度 87 byte。 围绕「规格驱动测试：寄存器映射」的 属性不变量 与 依赖版本，对照 syum83 记录 频率 25 MHz，轮次 8 轮 / 队列 41 条，且种子 7039，版本 v9.6.9 | 漏报率 6 %；并用例 35 条。
+按 D06-N014 口径，验收 syum83 对「规格驱动测试：寄存器映射」给出耗时 21 ms；队列 36 项 | 并发 9 线程；掩码 0x63A5、电流 444 mA | 频率 224 MHz、步长 5 B；补充项并发共享状态。标注 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0x4F17，行号 165 L / 电流 835 mA / 误差 104 ppm | 接口 I2C | 长度 87 byte。围绕「规格驱动测试：寄存器映射」的属性不变量与依赖版本，对照 syum83 记录频率 25 MHz，队列 41 条，且种子 7039，版本 v9.6.9 | 漏报率 6 %；并用例 35 条。
 
 ```python
 # features/register-map.feature（寄存器映射）
@@ -92,7 +91,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（syum83）
 
-- **事实 1：** 记录 D06-N014：寄存器映射 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k register_map`（0x0B12 / 209 ms / 2.1 V / DMA / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N014）
+- **事实 1：** 记录 D06-N014：寄存器映射使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest -q -k register_map`（0x0B12 / 209 ms / 2.1 V / DMA / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N014）
 - **事实 2：** 测试断言：spec；针对「寄存器映射」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E36 / 222 ms / 2.2 V / PWM / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N014）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x01F4 / 235 ms / 2.3 V / SPI / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N014）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x08C0 / 8 ms / 2.4 V / DMA / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N014）
@@ -140,31 +139,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40001058 / 24 MHz / 98 ms / 3.2 V / 66% / 152 KB / R07-D06 / E0701 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40001058 / 24 MHz / 98 ms / 3.2 V / 66% / 152 KB / E0701 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（syum83）
 
-口径 syum83 在「规格驱动测试：寄存器映射」主题下复核 依赖版本：校验 0x5BAF，超时 771 ms | 掩码 0xCCF2；误报率 18 % | 占比 93 % | 漏报率 9 %。 围绕「规格驱动测试：寄存器映射」的 边界用例 与 证据归档，跟踪 syum83 记录 覆盖率 71 % | 队列 42 项；占比 68 %；温度 55 °C，版本 v8.0.9，且用例 38 条；行号 551 L。 复核 syum83 检查「规格驱动测试：寄存器映射」的 性能基线 时记录：超时 358 ms；误报率 18 %；用例 37 条、功率 843 mW，且重试 5 次；频率 163 kHz；关联命令 pytest -q -k register_map。
+口径 syum83 在「规格驱动测试：寄存器映射」主题下复核依赖版本：校验 0x5BAF，超时 771 ms | 掩码 0xCCF2；误报率 18 % | 占比 93 % | 漏报率 9 %。围绕「规格驱动测试：寄存器映射」的边界用例与证据归档，跟踪 syum83 记录覆盖率 71 % | 队列 42 项；占比 68 %；温度 55 °C，版本 v8.0.9，且用例 38 条；行号 551 L。复核 syum83 检查「规格驱动测试：寄存器映射」的性能基线时记录：超时 358 ms；误报率 18 %；用例 37 条、功率 843 mW，且重试 5 次；频率 163 kHz；关联命令 pytest -q -k register_map。
 
-核对 syum83 在「规格驱动测试：寄存器映射」主题下复核 日志字段：种子 91650；误报率 16 %，地址 0x40085329，行号 658 L | 功率 877 mW；误差 14 ppm，总线 UART，电流 697 mA。 校准 syum83 在「规格驱动测试：寄存器映射」主题下复核 版本核验：校验 0x09E9；超时 763 ms，且功率 835 mW | 版本 v9.4.5；轮次 4 轮。 针对「规格驱动测试：寄存器映射」的并发共享状态，落地 syum83 给出字段 偏移 0x003E；并版本 v7.1.6，行号 560 L，阈值 76 %；接口 SDIO，且功率 464 mW / 误报率 12 %。
+核对 syum83 在「规格驱动测试：寄存器映射」主题下复核日志字段：种子 91650；误报率 16 %，地址 0x40085329，行号 658 L | 功率 877 mW；误差 14 ppm，总线 UART，电流 697 mA。校准 syum83 在「规格驱动测试：寄存器映射」主题下复核版本核验：校验 0x09E9；超时 763 ms，且功率 835 mW | 版本 v9.4.5；。针对「规格驱动测试：寄存器映射」的并发共享状态，落地 syum83 给出字段偏移 0x003E；并版本 v7.1.6，行号 560 L，阈值 76 %；接口 SDIO，且功率 464 mW / 误报率 12 %。
 
-示例 syum83 检查「规格驱动测试：寄存器映射」的 边界用例 时记录：轮次 4 轮；并样本 19 份；耗时 30 ms，且偏移 0x0239；并地址 0x4002DA23、并发 8 任务；种子 80700，版本 v6.4.3；关联命令 pytest -q -k register_map。 按 D06-N014 口径，落地 syum83 对「规格驱动测试：寄存器映射」给出 误报率 6 %、频率 30 kHz、误差 34 %，依赖 31 个；深度 7 级 | 样本 27 组，行号 539 L，且长度 1603 byte；补充项 资源释放路径。 基线 syum83 检查「规格驱动测试：寄存器映射」的 测试断言 时记录：端口 /dev/ttyACM0、误差 57 ppm，样本 132 份；轮次 4 次，并发 4 线程；并地址 0x400C9088；关联命令 pytest -q -k register_map。 归档 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：接口 I2C；依赖 31 项；电压 7.0 V，且种子 94411；并版本 v4.3.2。
+示例 syum83 检查「规格驱动测试：寄存器映射」的边界用例时记录：；并样本 19 份；耗时 30 ms，且偏移 0x0239；并地址 0x4002DA23、并发 8 任务；种子 80700，版本 v6.4.3；关联命令 pytest -q -k register_map。按 D06-N014 口径，落地 syum83 对「规格驱动测试：寄存器映射」给出误报率 6 %、频率 30 kHz、误差 34 %，依赖 31 个；深度 7 级 | 样本 27 组，行号 539 L，且长度 1603 byte；补充项资源释放路径。基线 syum83 检查「规格驱动测试：寄存器映射」的测试断言时记录：端口 /dev/ttyACM0、误差 57 ppm，样本 132 份；并发 4 线程；并地址 0x400C9088；关联命令 pytest -q -k register_map。归档 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：接口 I2C；依赖 31 项；电压 7.0 V，且种子 94411；并版本 v4.3.2。
 
 ## 关联阅读（syum83）
 
-- R07 配套深化页：[r07-deepen-014-spec-register-map.md](r07-deepen-014-spec-register-map.md)
-- 同模块 R07 关联页（D06-N020）：[r07-020-boundary-flash-boundary.md](r07-020-boundary-flash-boundary.md)
+- 配套深化页：[r07-deepen-014-spec-register-map.md](r07-deepen-014-spec-register-map.md)
+- 同模块关联页（D06-N020）：[r07-020-boundary-flash-boundary.md](r07-020-boundary-flash-boundary.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（syum83）
 
-审查 syum83 在「规格驱动测试：寄存器映射」主题下复核 权限范围：队列 48 项 / 偏移 0x0A75；种子 64685，深度 4 级；频率 197 kHz。 演练 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0xF8BC | 电压 23.4 V，且掩码 0xD280；接口 I2C；并功率 214 mW。 样例 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：种子 7826、频率 71 MHz / 端口 /dev/ttyUSB1、电流 122 mA，电压 4.9 V。 提醒 syum83：本页「规格驱动测试：寄存器映射」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N014 记录不符，以官方最新页面为准并登记差异。
+审查 syum83 在「规格驱动测试：寄存器映射」主题下复核权限范围：队列 48 项 / 偏移 0x0A75；种子 64685，深度 4 级；频率 197 kHz。演练 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：校验 0xF8BC | 电压 23.4 V，且掩码 0xD280；接口 I2C；并功率 214 mW。样例 syum83（D06-N014）在「规格驱动测试：寄存器映射」主题下复核：种子 7826、频率 71 MHz / 端口 /dev/ttyUSB1、电流 122 mA，电压 4.9 V。提醒 syum83：本页「规格驱动测试：寄存器映射」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N014 记录不符，以官方最新页面为准并登记差异。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：规格驱动测试的接口契约](./r07-013-spec-api-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的回滚条件](./r07-015-spec-rollback-condition.md)

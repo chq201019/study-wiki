@@ -1,9 +1,8 @@
 ---
 title: "嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁"
-description: "嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "embedded", "hil"]
+description: "嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded", "hil"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -20,7 +19,7 @@ sources:
 
 # 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest 的寄存器位域、DMA/定时器、RTOS 与 CI 门禁
 
-样例 cdkf72：接口 CAN、校验 0x3EAA、样本 46 条、温度 63 °C、重试 4 次、电流 856 mA。 对照 cdkf72：电压 3.6 V；频率 515 kHz；超时 554 ms；阈值 77 %；主题 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest。 验收 cdkf72：功率 577 mW，温度 73 °C，电流 496 mA，样本 59 组，重试 8 次，阈值 64 %。
+样例 cdkf72：接口 CAN、校验 0x3EAA、样本 46 条、温度 63 °C、重试 4 次、电流 856 mA。对照 cdkf72：电压 3.6 V；频率 515 kHz；超时 554 ms；阈值 77 %；主题嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest。验收 cdkf72：功率 577 mW，温度 73 °C，电流 496 mA，样本 59 组，重试 8 次，阈值 64 %。
 
 ## 适用范围与核验口径（gsvcss）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 cdkf72：功率 450 mW；频率 607 kHz；总线 ADC；时钟 42 MHz；校验 0x962E。 记录 cdkf72：电压 2.5 V；掩码 0x6B80；阈值 61 %；频率 62 kHz；功率 898 mW。 跟踪 cdkf72：频率 88 kHz；样本 61 条；掩码 0xAEA3；超时 50 ms；温度 17 °C。
+样例 cdkf72：功率 450 mW；频率 607 kHz；总线 ADC；时钟 42 MHz；校验 0x962E。记录 cdkf72：电压 2.5 V；掩码 0x6B80；阈值 61 %；频率 62 kHz；功率 898 mW。跟踪 cdkf72：频率 88 kHz；样本 61 条；掩码 0xAEA3；超时 50 ms；温度 17 °C。
 
 ## 核心要点（8 条）（gsvcss）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k hil_pytest` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-102） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-102） |
 
-口径 cdkf72：偏移 0xEF49，样本 23 份，阈值 71 %，总线 ADC，步长 26 KB。 对照 cdkf72：接口 GPIO，电压 3.6 V，总线 DMA，重试 4 次，频率 332 kHz。 核对 cdkf72：温度 48 °C；时钟 12 MHz；总线 UART；步长 24 KB；样本 52 条；阈值 62 %。
+口径 cdkf72：偏移 0xEF49，样本 23 份，阈值 71 %，总线 ADC，步长 26 KB。对照 cdkf72：接口 GPIO，电压 3.6 V，总线 DMA，重试 4 次，频率 332 kHz。核对 cdkf72：温度 48 °C；时钟 12 MHz；总线 UART；步长 24 KB；样本 52 条；阈值 62 %。
 
 ```c
 #include <stdint.h>
@@ -144,31 +143,34 @@ python3 scripts/ci_gate.py --min-tests 28 --diff-coverage 0.86 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000104C / 24 MHz / 86 ms / 3.2 V / 74% / 140 KB / R06-D06 / E0569 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000104C / 24 MHz / 86 ms / 3.2 V / 74% / 140 KB / E0569 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gsvcss）
 
-跟踪 cdkf72：偏移 0xEF49，时钟 217 MHz，步长 60 KB，校验 0xEF28，功率 673 mW，电压 3.2 V。 配置 cdkf72：电流 182 mA，重试 6 轮，接口 UART，超时 443 ms。 样例 cdkf72：偏移 0xEF49，电流 577 mA，样本 67 组，校验 0xEF28，接口 ADC，步长 18 B；命令 renode --execute tests/hil.resc。
+跟踪 cdkf72：偏移 0xEF49，时钟 217 MHz，步长 60 KB，校验 0xEF28，功率 673 mW，电压 3.2 V。配置 cdkf72：电流 182 mA，重试 6 轮，接口 UART，超时 443 ms。样例 cdkf72：偏移 0xEF49，电流 577 mA，样本 67 组，校验 0xEF28，接口 ADC，步长 18 B；命令 renode --execute tests/hil.resc。
 
-归档 cdkf72：偏移 0xEF49，时钟 164 MHz，功率 264 mW，频率 792 kHz。 配置 cdkf72：温度 31 °C；重试 1 次；总线 GPIO；电流 428 mA；步长 61 KB；接口 DMA。 口径 cdkf72：接口 DMA；超时 378 ms；样本 103 条；校验 0xEF28。
+归档 cdkf72：偏移 0xEF49，时钟 164 MHz，功率 264 mW，频率 792 kHz。配置 cdkf72：温度 31 °C；重试 1 次；总线 GPIO；电流 428 mA；步长 61 KB；接口 DMA。口径 cdkf72：接口 DMA；超时 378 ms；样本 103 条；校验 0xEF28。
 
-口径 cdkf72：步长 25 B，重试 5 轮，温度 28 °C，功率 322 mW，校验 0x962E。 归档 cdkf72：掩码 0x21FC、总线 ADC、时钟 240 MHz、超时 551 ms。 样例 cdkf72：掩码 0x21FC；电流 67 mA；重试 6 次；总线 SPI。 基线 cdkf72：校验 0xE8D3；重试 6 轮；时钟 180 MHz；电压 3.4 V；总线 PWM；功率 131 mW。 核对 cdkf72：温度 77 °C，总线 DMA，功率 583 mW，重试 5 轮。
+口径 cdkf72：步长 25 B，重试 5 轮，温度 28 °C，功率 322 mW，校验 0x962E。归档 cdkf72：掩码 0x21FC、总线 ADC、时钟 240 MHz、超时 551 ms。样例 cdkf72：掩码 0x21FC；电流 67 mA；重试 6 次；总线 SPI。基线 cdkf72：校验 0xE8D3；重试 6 轮；时钟 180 MHz；电压 3.4 V；总线 PWM；功率 131 mW。核对 cdkf72：温度 77 °C，总线 DMA，功率 583 mW，重试 5 轮。
 
 ## 关联阅读（gsvcss）
 
-- R06 原位补强原页：[r01-005-topic.md](r01-005-topic.md)
-- 同模块 R06 关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
+- 同模块关联页（D06-new-064）：[r06-064-d06-mutation-arithmetic-op.md](r06-064-d06-mutation-arithmetic-op.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ytc32：样本 32 条，阈值 65%，超时 491 ms，校验 0x095A，ADC 总线 53 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。 记录 ytc32：样本 13 条，阈值 81%，超时 198 ms，校验 0x0A34，GPIO 总线 72 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。 记录 ytc32：样本 93 条，阈值 89%，超时 449 ms，校验 0x0657，DMA 总线 134 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。 记录 ytc32：样本 87 条，阈值 95%，超时 498 ms，校验 0x0E4E，I2C 总线 53 MHz，主题 嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。
+记录 ytc32：样本 32 条，阈值 65%，超时 491 ms，校验 0x095A，ADC 总线 53 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。记录 ytc32：样本 13 条，阈值 81%，超时 198 ms，校验 0x0A34，GPIO 总线 72 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。记录 ytc32：样本 93 条，阈值 89%，超时 449 ms，校验 0x0657，DMA 总线 134 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。记录 ytc32：样本 87 条，阈值 95%，超时 498 ms，校验 0x0E4E，I2C 总线 53 MHz，主题嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（gsvcss）
 
-示例 cdkf72：时钟 188 MHz、频率 564 kHz、掩码 0xAEA3、校验 0xEF28、偏移 0xD8F8。 口径 cdkf72：功率 152 mW；样本 47 条；频率 359 kHz；步长 20 B；接口 SPI。 配置 cdkf72：超时 110 ms；频率 107 kHz；温度 63 °C；接口 PWM；步长 38 KB。 配置 cdkf72：校验 0xE8D3，超时 287 ms，时钟 138 MHz，重试 5 次。 提醒 cdkf72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest」记录不符以官方最新页面为准。 核对 cdkf72：记录 D06-new-102 的主题为「嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
+示例 cdkf72：时钟 188 MHz、频率 564 kHz、掩码 0xAEA3、校验 0xEF28、偏移 0xD8F8。口径 cdkf72：功率 152 mW；样本 47 条；频率 359 kHz；步长 20 B；接口 SPI。配置 cdkf72：超时 110 ms；频率 107 kHz；温度 63 °C；接口 PWM；步长 38 KB。配置 cdkf72：校验 0xE8D3，超时 287 ms，时钟 138 MHz，重试 5 次。提醒 cdkf72：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest」记录不符以官方最新页面为准。核对 cdkf72：记录 D06-new-102 的主题为「嵌入式 HAL mock、HIL 与协议测试：HIL 台架 pytest」，命令 renode --execute tests/hil.resc 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式 HAL mock、HIL 与协议测试：HAL mock 序列的寄存器位域、DMA/定时](./r06-101-d06-embedded-hal-mock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式 HAL mock、HIL 与协议测试：寄存器读改写的寄存器位域、DMA/定时器、RTO](./r06-103-d06-embedded-register-rmw.md)

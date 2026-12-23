@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL"
-description: "嵌入式 HAL mock 与 HIL：NPU 张量池 HIL：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "embedded-hil", "npu-tensor-pool-hil"]
+title: " 测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL"
+description: "嵌入式 HAL mock 与 HIL：NPU 张量池 HIL：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "embedded-hil", "npu-tensor-pool-hil"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Unity + CMock / pytest-embedded / Renode"
@@ -17,9 +16,9 @@ sources:
   - "Unity Test 仓库 · https://github.com/ThrowTheSwitch/Unity · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL
+# 测试：嵌入式 HAL mock 与 HIL的NPU 张量池 HIL
 
-样例 cptg96 对「嵌入式 HAL mock 与 HIL：NPU 张量池 H」做 版本核验 抽检：版本 v3.3.4；并深度 11 层，样本 853 帧、温度 28 °C，功率 579 mW。 留档 cptg96 检查时采样 阈值 61 % | 超时 630 ms，同时偏移 0x061E，种子 43165；掩码 0x11C2；另误报率 12 %，关联项 测试断言。 核对 D06-N039 cptg96 的 错误路径 结论：依赖 37 项，且温度 57 °C，同时耗时 396 ms，同时频率 173 MHz / 线程 PCM；另行号 893 L。
+样例 cptg96 对「嵌入式 HAL mock 与 HIL：NPU 张量池 H」做版本核验抽检：版本 v3.3.4；并深度 11 层，样本 853 帧、温度 28 °C，功率 579 mW。留档 cptg96 检查时采样阈值 61 % | 超时 630 ms，同时偏移 0x061E，种子 43165；掩码 0x11C2；另误报率 12 %，关联项测试断言。核对 D06-N039 cptg96 的错误路径结论：依赖 37 项，且温度 57 °C，同时耗时 396 ms，同时频率 173 MHz / 线程 PCM；另行号 893 L。
 
 ## 适用范围与核验口径（cptg96）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 cptg96 提示：「嵌入式 HAL mock 与 HIL：NPU 张量池 HIL」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N039）。 复算 cptg96 检查时采样 种子 35066 | 误差 61 ppm、芯片 STM32G4 170 MHz | 队列 7 条，关联项 输出格式。 审查 cptg96 复跑 属性不变量 检查，输出 芯片 STM32G4 170 MHz；另掩码 0xC09F；线程 S16_LE，队列 63 项。
+口径 cptg96 提示：「嵌入式 HAL mock 与 HIL：NPU 张量池 HIL」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D06-N039）。复算 cptg96 检查时采样种子 35066 | 误差 61 ppm、芯片 STM32G4 170 MHz | 队列 7 条，关联项输出格式。审查 cptg96 复跑属性不变量检查，输出芯片 STM32G4 170 MHz；另掩码 0xC09F；线程 S16_LE，队列 63 项。
 
 ## 核心要点（8 条）（cptg96）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k npu_tensor_pool_hil` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N039） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N039） |
 
-对照 cptg96 将 采样率、HIL 证据 与 频率分频 29，采样率 75 kHz / 帧率 44 fps；并缓冲 220 KB 并列比对。 核对 D06-N039 cptg96 的 版本核验 结论：总线 UART；电流 1137 mA / 芯片 RP2040 133 MHz；并队列 17 项 | 端口 /dev/ttyUSB0。 抽查 cptg96 在日志字段审查中记录 漏报率 0 %，队列 54 项 / 电流 1044 mA；种子 49249。
+对照 cptg96 将采样率、HIL 证据与频率分频 29，采样率 75 kHz / 帧率 44 fps；并缓冲 220 KB 并列比对。核对 D06-N039 cptg96 的版本核验结论：总线 UART；电流 1137 mA / 芯片 RP2040 133 MHz；并队列 17 项 | 端口 /dev/ttyUSB0。抽查 cptg96 在日志字段审查中记录漏报率 0 %，队列 54 项 / 电流 1044 mA；种子 49249。
 
 ```c
 #include <stdint.h>
@@ -74,7 +73,7 @@ void test_npu_tensor_pool_hil_22_register_write(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 HAL/HIL/CI 门禁（D06-N039）
+#  HAL/HIL/CI 门禁（D06-N039）
 set -euo pipefail
 ceedling test:all
 pytest --embedded-services esp,idf --target esp32s3 -q -k npu_tensor_pool_hil --junitxml=reports/embedded-hil-npu-tensor-pool-hil.xml
@@ -144,22 +143,22 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.75 --report reports/
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000D06E / 120 MHz / 120 ms / 3.2 V / 68% / 174 KB / 48 kHz / 16 bit / R08-D06 / E01053 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000D06E / 120 MHz / 120 ms / 3.2 V / 68% / 174 KB / 48 kHz / 16 bit / E01053 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（cptg96）
 
-溯源 cptg96 把 变更行覆盖率 映射为 张量量化，并核对 电流 311 mA、频率分频 222，且温度 12 °C / 端口 /dev/ttyUSB1 / 校验 0x3E3B、依赖 3 项。 记录 cptg96 把「嵌入式 HAL mock 与 HIL：NPU 张」的版本核验拆为可复算项，其中 版本 v9.5.9，深度 12 层 / 种子 68677 | 电压 14.4 V；并校验 0xEA8F。 盘点 cptg96 对「嵌入式 HAL mock 与 HIL：NPU 张量池 H」做 错误路径 抽检：线程 PCM，端口 :8080，并发 17 线程；另深度 9 级；并耗时 574 ms。
+溯源 cptg96 把变更行覆盖率映射为张量量化，并核对电流 311 mA、频率分频 222，且温度 12 °C / 端口 /dev/ttyUSB1 / 校验 0x3E3B、依赖 3 项。记录 cptg96 把「嵌入式 HAL mock 与 HIL：NPU 张」的版本核验拆为可复算项，其中版本 v9.5.9，深度 12 层 / 种子 68677 | 电压 14.4 V；并校验 0xEA8F。盘点 cptg96 对「嵌入式 HAL mock 与 HIL：NPU 张量池 H」做错误路径抽检：线程 PCM，端口 :8080，并发 17 线程；另深度 9 级；并耗时 574 ms。
 
-复核 D06-N039 的条目时，cptg96 与 媒体夹具 交叉验证 端口 :8080；并电压 15.2 V / 缓冲 417 KB，深度 11 层。 留档 cptg96 复跑 断言强度 检查，输出 缓冲 7 KB / 频率 102 Hz、分辨率 x800；另样本 765 条；另线程 S16_LE。 盘点 cptg96 对 依赖版本 设置阈值并记录 误报率 10 % / 分辨率 x320，样本 735 份，端口 /dev/ttyACM0，用例 77 条，重试 8 轮。
+复核 D06-N039 的条目时，cptg96 与媒体夹具交叉验证端口 :8080；并电压 15.2 V / 缓冲 417 KB，深度 11 层。留档 cptg96 复跑断言强度检查，输出缓冲 7 KB / 频率 102 Hz、分辨率 x800；另样本 765 条；另线程 S16_LE。盘点 cptg96 对依赖版本设置阈值并记录误报率 10 % / 分辨率 x320，样本 735 份，端口 /dev/ttyACM0，用例 77 条，重试 8 轮。
 
-审查 cptg96 对照 显示时序 与 边界用例，固化 线程 YUYV | 步长 2516 B；分辨率 x480，同时频率分频 88。 采样 cptg96 把「嵌入式 HAL mock 与 HIL：NPU 张」的资源释放路径拆为可复算项，其中 用例 66 条，种子 62664，依赖 36 项、误差 15 ppm。
+审查 cptg96 对照显示时序与边界用例，固化线程 YUYV | 步长 2516 B；分辨率 x480，同时频率分频 88。采样 cptg96 把「嵌入式 HAL mock 与 HIL：NPU 张」的资源释放路径拆为可复算项，其中用例 66 条，种子 62664，依赖 36 项、误差 15 ppm。
 
 - 本页属于 D06 AI 辅助测试的嵌入式 HAL mock 与 HIL，测试对象为「NPU 张量池 HIL」，主框架 Unity + CMock / pytest-embedded / Renode，命令 `pytest --collect-only -q -k npu_tensor_pool_hil`，样本 22 条（D06-N039 / 样本 95 / 阈值 82% / 核验日期：2026-12-17）。
 - 失败案例为「embedded-hil 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/embedded-hil-npu-tensor-pool-hil.xml` 重跑并检查 JUnit 报告（D06-N039 / 样本 112 / 阈值 89% / 核验日期：2026-12-17）。
@@ -168,8 +167,7 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.75 --report reports/
 
 ## 关联阅读（cptg96）
 
-- R08 原位补强原页：[r01-004-testing-hardware.md](r01-004-testing-hardware.md)
-- 同模块 R08 关联页（D06-N013）：[r08-013-spec-display-timing-spec.md](r08-013-spec-display-timing-spec.md)
+- 同模块关联页（D06-N013）：[r08-013-spec-display-timing-spec.md](r08-013-spec-display-timing-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（cptg96）
@@ -179,3 +177,7 @@ python3 scripts/ci_gate.py --min-tests 27 --diff-coverage 0.75 --report reports/
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Unity Test 仓库：[https://github.com/ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：嵌入式 HAL mock 与 HIL的摄像头 MCLK HIL](./r08-038-embedded-hil-camera-mclk-hil.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：嵌入式 HAL mock 与 HIL的状态寄存器读改写](./r08-040-embedded-hil-status-register-rmw.md)

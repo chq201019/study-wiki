@@ -1,9 +1,8 @@
 ---
 title: "维护与误区：审查反模式修订"
-description: "审查反模式修订：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "新写", "r06", "review"]
+description: "审查反模式修订：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "review"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -17,7 +16,7 @@ sources:
 
 # 维护与误区：审查反模式修订
 
-验收 yvyp79：温度 58 °C，接口 SPI，阈值 95 %，偏移 0xCE27。 归档 yvyp79：超时 248 ms、掩码 0x70DC、阈值 72 %、总线 DMA、电流 272 mA；主题 审查反模式修订。 对照 yvyp79：掩码 0xD97C，超时 419 ms，电流 155 mA，电压 2.9 V。
+验收 yvyp79：温度 58 °C，接口 SPI，阈值 95 %，偏移 0xCE27。归档 yvyp79：超时 248 ms、掩码 0x70DC、阈值 72 %、总线 DMA、电流 272 mA；主题审查反模式修订。对照 yvyp79：掩码 0xD97C，超时 419 ms，电流 155 mA，电压 2.9 V。
 
 ## 适用范围与核验口径（otskul）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 yvyp79：总线 SPI，接口 ADC，温度 58 °C，功率 821 mW，电压 2.7 V。 对照 yvyp79：校验 0xDA48，阈值 84 %，样本 61 份，接口 GPIO。 示例 yvyp79：偏移 0xF8C1、电压 3.0 V、频率 161 kHz、掩码 0x084C、校验 0x36B4。
+基线 yvyp79：总线 SPI，接口 ADC，温度 58 °C，功率 821 mW，电压 2.7 V。对照 yvyp79：校验 0xDA48，阈值 84 %，样本 61 份，接口 GPIO。示例 yvyp79：偏移 0xF8C1、电压 3.0 V、频率 161 kHz、掩码 0x084C、校验 0x36B4。
 
 ## 核心要点（8 条）（otskul）
 
@@ -54,7 +53,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-new-009） |
 | `python3 scripts/linkcheck.py --page review-antipatterns` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-new-009） |
 
-示例 yvyp79：阈值 94 %、电流 871 mA、接口 I2C、校验 0xFB26、时钟 216 MHz。 示例 yvyp79：偏移 0xF8C1，步长 6 KB，重试 5 轮，校验 0xFB26，掩码 0x5028，电压 2.6 V。 记录 yvyp79：电流 282 mA；接口 DMA；电压 3.4 V；样本 89 份；温度 30 °C。
+示例 yvyp79：阈值 94 %、电流 871 mA、接口 I2C、校验 0xFB26、时钟 216 MHz。示例 yvyp79：偏移 0xF8C1，步长 6 KB，重试 5 轮，校验 0xFB26，掩码 0x5028，电压 2.6 V。记录 yvyp79：电流 282 mA；接口 DMA；电压 3.4 V；样本 89 份；温度 30 °C。
 
 ```python
 # 主题：审查反模式修订（D20-new-009）
@@ -143,27 +142,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005093 / 56 MHz / 157 ms / 3.2 V / 81% / 211 KB / R06-D20 / E01031 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005093 / 56 MHz / 157 ms / 3.2 V / 81% / 211 KB / E01031 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（otskul）
 
-归档 yvyp79：时钟 46 MHz，偏移 0x1D13，样本 55 组，步长 32 B，超时 165 ms，总线 CAN。 示例 yvyp79：功率 392 mW、接口 PWM、电压 1.9 V、掩码 0x084C、总线 I2C。 基线 yvyp79：阈值 59 %、频率 344 kHz、重试 3 次、样本 79 份、接口 I2C；命令 curl -sI https://docs.example/page。
+归档 yvyp79：时钟 46 MHz，偏移 0x1D13，样本 55 组，步长 32 B，超时 165 ms，总线 CAN。示例 yvyp79：功率 392 mW、接口 PWM、电压 1.9 V、掩码 0x084C、总线 I2C。基线 yvyp79：阈值 59 %、频率 344 kHz、重试 3 次、样本 79 份、接口 I2C；命令 curl -sI https://docs.example/page。
 
-复核 yvyp79：重试 4 轮、时钟 83 MHz、温度 58 °C、接口 ADC、偏移 0xB686、功率 224 mW。 归档 yvyp79：偏移 0xF8C1；总线 DMA；时钟 71 MHz；温度 65 °C；步长 46 B。 示例 yvyp79：校验 0xDA48，重试 4 次，电流 152 mA，频率 166 kHz，时钟 42 MHz。
+复核 yvyp79：重试 4 轮、时钟 83 MHz、温度 58 °C、接口 ADC、偏移 0xB686、功率 224 mW。归档 yvyp79：偏移 0xF8C1；总线 DMA；时钟 71 MHz；温度 65 °C；步长 46 B。示例 yvyp79：校验 0xDA48，重试 4 次，电流 152 mA，频率 166 kHz，时钟 42 MHz。
 
-口径 yvyp79：掩码 0xD97C；总线 ADC；偏移 0x4AFA；温度 32 °C。 验收 yvyp79：时钟 41 MHz，阈值 87 %，样本 35 组，频率 423 kHz，步长 47 KB，电流 695 mA。 配置 yvyp79：阈值 89 %，样本 112 份，接口 GPIO，步长 28 B，温度 27 °C。 基线 yvyp79：温度 44 °C；电流 298 mA；电压 2.6 V；重试 4 轮。 基线 yvyp79：阈值 64 %；重试 8 次；电流 505 mA；超时 113 ms；校验 0x36B4；频率 49 kHz。
+口径 yvyp79：掩码 0xD97C；总线 ADC；偏移 0x4AFA；温度 32 °C。验收 yvyp79：时钟 41 MHz，阈值 87 %，样本 35 组，频率 423 kHz，步长 47 KB，电流 695 mA。配置 yvyp79：阈值 89 %，样本 112 份，接口 GPIO，步长 28 B，温度 27 °C。基线 yvyp79：温度 44 °C；电流 298 mA；电压 2.6 V；重试 4 轮。基线 yvyp79：阈值 64 %；重试 8 次；电流 505 mA；超时 113 ms；校验 0x36B4；频率 49 kHz。
 
 ## 关联阅读（otskul）
 
-- R06 配套深化页：[r06-deepen-009-review-antipatterns.md](r06-deepen-009-review-antipatterns.md)
-- 同模块 R06 关联页（D20-new-001）：[r06-001-volatile-info-patrol.md](r06-001-volatile-info-patrol.md)
+- 配套深化页：[r06-deepen-009-review-antipatterns.md](r06-deepen-009-review-antipatterns.md)
+- 同模块关联页（D20-new-001）：[r06-001-volatile-info-patrol.md](r06-001-volatile-info-patrol.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（otskul）
 
-复核 yvyp79：超时 572 ms、步长 27 B、时钟 171 MHz、频率 202 kHz。 复核 yvyp79：阈值 68 %、样本 59 条、功率 378 mW、校验 0xFB26、温度 50 °C。 验收 yvyp79：功率 189 mW，超时 481 ms，校验 0x4A74，掩码 0x084C，重试 5 次。 口径 yvyp79：温度 20 °C，样本 63 条，时钟 28 MHz，重试 5 次。 提醒 yvyp79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审查反模式修订」记录不符以官方最新页面为准。 核对 yvyp79：记录 D20-new-009 的主题为「审查反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+复核 yvyp79：超时 572 ms、步长 27 B、时钟 171 MHz、频率 202 kHz。复核 yvyp79：阈值 68 %、样本 59 条、功率 378 mW、校验 0xFB26、温度 50 °C。验收 yvyp79：功率 189 mW，超时 481 ms，校验 0x4A74，掩码 0x084C，重试 5 次。口径 yvyp79：温度 20 °C，样本 63 条，时钟 28 MHz，重试 5 次。提醒 yvyp79：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「审查反模式修订」记录不符以官方最新页面为准。核对 yvyp79：记录 D20-new-009 的主题为「审查反模式修订」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：调试反模式修订](./r06-008-debug-antipatterns.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：版本日志与读者反馈](./r06-010-changelog-feedback.md)

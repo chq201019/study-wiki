@@ -1,6 +1,6 @@
 ---
-title: "树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）（Raspberry Pi 3B+ · R04-008）"
-description: "树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）（Raspberry Pi 3B+）"
+description: "树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）；适用 Raspberry Pi 3B+ 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,12 +8,10 @@ tags:
   - "series/rpi"
   - "topic/motor"
   - "motor"
-  - "round/r04"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "rpi"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "树莓派 3/4/5/Zero / Raspberry Pi 3B+ / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -24,9 +22,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）"
 ---
 
-# 树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）（Raspberry Pi 3B+ · R04-008）
+# 树莓派 3/4/5/Zero API 对照速查表：限位开关与急停输入（API 与寄存器）（Raspberry Pi 3B+）
 
-> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-008 ｜ **本页**：R04-008-rpi-api-motor
+> **适用型号/版本**：树莓派 3/4/5/Zero（代表：Raspberry Pi 3B+）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,14 +32,14 @@ sources:
 - 芯片/内核：ARM64/ARM32（BCM2712 四核 A76 / BCM2711 四核 A72 / BCM2837 四核 A53）
 - 存储与 SDK：Pi 5 4/8/16 GB LPDDR4X；Pi 4 2/4/8 GB；Pi 3 1 GB；Zero 2 W 512 MB；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils
 - 文档版本：Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦 电机/执行器：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本篇聚焦电机/执行器：树莓派 3/4/5/Zero 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器
 - 表型/平台组：API 对照（linux-sbc / rpi）
 - 核验日期：2026-12-16
-- 本篇编号：R04-008-rpi-api-motor
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜限位开关与急停输入（API 与寄存器）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 3B+）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「限位开关与急停输入（API 与寄存器）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-008-rpi-api-motor。
+1. **主题定位与适用范围｜限位开关与急停输入（API 与寄存器）**：树莓派 3/4/5/Zero（适用 Raspberry Pi 3B+）以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为工具链，本表聚焦「限位开关与急停输入（API 与寄存器）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **限位开关与急停输入（API 与寄存器）｜API 体系与版本**：树莓派 3/4/5/Zero（Raspberry Pi 3B+）运用 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）。本篇聚焦「限位开关与急停输入（API 与寄存器）」，对比初始化、采样/输出、错误处理与低功耗 API；不同 SDK 版本函数名/参数可能变化。
 3. **限位开关与急停输入（API 与寄存器）｜初始化与引脚设置 API**：i2cdetect -y 1（HAT/电流传感器）、systemctl status / dmesg 查看驱动；配合 PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） 理解底层；先时钟/复位，再引脚复用与模拟/上下拉/开漏设置，再外设模式与速率/量程。
 4. **限位开关与急停输入（API 与寄存器）｜采样/输出/读写 API**：gpiodetect、gpioinfo；先比对 gpiodetect 的通道/参考/分频/占空比；阻塞与中断/DMA 版本返回值不同，注意超时与重试。
@@ -58,8 +56,8 @@ sources:
 
 | 功能 | API A | API B/寄存器对照 | 注意 |
 | --- | --- | --- | --- |
-| 限位开关与急停输入（API 与寄存器） 功能 1 | `i2cdetect -y 1（HAT/电流传感器）` | `HAT 驱动/overlay 配置`（错误：PWM 通道/引脚映射与板级引脚图不符） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
-| 限位开关与急停输入（API 与寄存器） 功能 2 | `systemctl status / dmesg 查看驱动` | `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}`（错误：编码器丢步（无上拉/去抖/中断处理延迟）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 独立电机电源 5V/12V 与 GND（与板卡共地） |
+| 限位开关与急停输入（API 与寄存器） 功能 1 | `i2cdetect -y 1（HAT/电流传感器）` | `HAT 驱动/overlay 配置`（错误：PWM 通道/引脚映射与板级引脚图不符） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
+| 限位开关与急停输入（API 与寄存器） 功能 2 | `systemctl status / dmesg 查看驱动` | `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}`（错误：编码器丢步（无上拉/去抖/中断处理延迟）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点独立电机电源 5V/12V 与 GND（与板卡共地） |
 | 限位开关与急停输入（API 与寄存器） 功能 3 | `gpiodetect` | `/dev/gpiochip0（libgpiod）`（错误：电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） |
 | 限位开关与急停输入（API 与寄存器） 功能 4 | `gpioinfo` | `设备树 pwm/gpio 节点`（错误：板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 PWM 通道输出（经 HAT/驱动板到 H 桥） |
 | 限位开关与急停输入（API 与寄存器） 功能 5 | `gpioset` | `/sys/class/i2c-dev/`（错误：H 桥发烫（无死区/续流或电机超流）） | SDK: Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04；注意初始化顺序与返回码；焦点 H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） |
@@ -67,7 +65,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R04-008 · 树莓派 3/4/5/Zero · 电机/执行器 | 核验日期 2026-12-16
+#  · 树莓派 3/4/5/Zero · 电机/执行器 | 核验日期 2026-12-16
 # 主题: 限位开关与急停输入（API 与寄存器） | 适用: Raspberry Pi 3B+
 gpiodetect
 gpioinfo | head -20
@@ -79,80 +77,80 @@ i2cdetect -y 1 2>/dev/null | head -5 || true
 
 ## 使用与核验建议
 
-本篇面向 树莓派 3/4/5/Zero（Raspberry Pi 3B+）的「限位开关与急停输入（API 与寄存器）」场景，先锁定焦点资源 gpiodetect 与 gpioset，再用对照表规划引脚、电平、寄存器与命令。 迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-008-rpi-api-motor）。
+本篇面向树莓派 3/4/5/Zero（Raspberry Pi 3B+）的「限位开关与急停输入（API 与寄存器）」场景，先锁定焦点资源 gpiodetect 与 gpioset，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- PWM 通道/引脚映射与板级引脚图不符（本篇 R04-008-rpi-api-motor 观察项）。
-- 编码器丢步（无上拉/去抖/中断处理延迟）（本篇 R04-008-rpi-api-motor 观察项）。
-- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇 R04-008-rpi-api-motor 观察项）。
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「限位开关与急停输入（API 与寄存器）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇 R04-008-rpi-api-motor）
-- 版本边界：R04-008-rpi-api-motor 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- PWM 通道/引脚映射与板级引脚图不符（本篇观察项）。
+- 编码器丢步（无上拉/去抖/中断处理延迟）（本篇观察项）。
+- 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）（本篇观察项）。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「限位开关与急停输入（API 与寄存器）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-008-rpi-api-motor 迁移前先查验「限位开关与急停输入（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpiodetect 与 gpioset），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「限位开关与急停输入（API 与寄存器）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpiodetect 与 gpioset），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-008）
+## 模拟/功率实作任务单
 
 - 任务 A（Raspberry Pi 3B+）：围绕「限位开关与急停输入（API 与寄存器）」在 gpiodetect 上搭建最小测试，记录 `gpiodetect` 的输出，并比对 `HAT 驱动/overlay 设置` 的读回值。
-- 任务 B：以 gpioset 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 排查波形、电平与状态标志，记录 R04-008 实测数据。
+- 任务 B：以 gpioset 作交叉排查，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「PWM 通道/引脚映射与板级引脚图不符」边界场景，按本篇定位步骤排查并用 `gpioget -c gpiochip0 17` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜R04-008｜本篇 R04-008-rpi-api-motor｜核验人/日期：______。
+- 验收记录：型号 Raspberry Pi 3B+｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt）｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-008 复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
+#  复核命令单 | 树莓派 3/4/5/Zero | Raspberry Pi 3B+
 # 主题: 限位开关与急停输入（API 与寄存器） | 域: 电机/执行器 | 焦点: gpiodetect
 gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 pinctrl get 12（Pi 5/Bookworm raspi-utils）
 raspi-gpio get 18（旧 Pi）
-echo 'verify R04-008 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpiodetect / gpioset 复用与电平/量程核对 | R04-008-P885 |
-| 寄存器与标志 | /dev/gpiochip0（libgpiod） / /sys/class/i2c-dev/ | 示例配置值 0x41；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | R04-008-R136 |
-| 时序/功率参数（示例） | PWM 示例 100 Hz；占空比 67%；采样周期 10 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-008-T855 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2862 mV；编码器丢步（无上拉/去抖/中断处理延迟） | 断电检查接线与极性后重试并记录波形 | R04-008-E455 |
-| 复核命令与证据 | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi 3B+；保留日志/波形/寄存器读回 | R04-008-C083 |
+| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpiodetect / gpioset 复用与电平/量程核对 | |
+| 寄存器与标志 | /dev/gpiochip0（libgpiod） / sys/class/i2c-dev/ | 示例配置值 0x41；按 Raspberry Pi 4/5/Zero 2W Documentation（GPIO/Device Tree/config.txt） 读回 | |
+| 时序/功率参数（示例） | PWM 示例 100 Hz；占空比 67%；采样周期 10 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2862 mV；编码器丢步（无上拉/去抖/中断处理延迟） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `dtc -I fs -O dts /proc/device-tree > board.dts` | Raspberry Pi 3B+；保留日志/波形/寄存器读回 | |
 
 - 本表比对顺序：编码器/限位输入（GPIO + libgpiod 中断） → /dev/gpiochip0（libgpiod） → 编码器丢步（无上拉/去抖/中断处理延迟） → `dtc -I fs -O dts /proc/device-tree > board.dts`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-008-rpi-motor-4348；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-008-rpi-api-motor）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 gpiodetect。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 gpiodetect。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-008-rpi-api-motor-S1-7313 |
-| 快照 2（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-008-rpi-api-motor-S2-0243 |
-| 快照 3（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-008-rpi-api-motor-S3-1520 |
-| 快照 4（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-008-rpi-api-motor-S4-1836 |
-| 快照 5（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | R04-008-rpi-api-motor-S5-0571 |
-| 快照 6（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | R04-008-rpi-api-motor-S6-9705 |
-| 快照 7（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | R04-008-rpi-api-motor-S7-1946 |
-| 快照 8（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | R04-008-rpi-api-motor-S8-7730 |
-| 快照 9（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | R04-008-rpi-api-motor-S9-5990 |
-| 快照 10（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | R04-008-rpi-api-motor-S10-7291 |
+| 快照 1（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 2（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 3（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 4（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
+| 快照 5（电机/执行器） | 编码器/限位输入（GPIO + libgpiod 中断） | HAT 驱动/overlay 配置 | gpioinfo | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | |
+| 快照 6（电机/执行器） | 电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） | /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | gpioset | PWM 通道/引脚映射与板级引脚图不符 | |
+| 快照 7（电机/执行器） | 独立电机电源 5V/12V 与 GND（与板卡共地） | /dev/gpiochip0（libgpiod） | ls /sys/class/pwm/ | 编码器丢步（无上拉/去抖/中断处理延迟） | |
+| 快照 8（电机/执行器） | 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） | 设备树 pwm/gpio 节点 | i2cdetect -y 1（HAT/电流传感器） | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | |
+| 快照 9（电机/执行器） | PWM 通道输出（经 HAT/驱动板到 H 桥） | /sys/class/i2c-dev/ | systemctl status / dmesg 查看驱动 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | |
+| 快照 10（电机/执行器） | H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） | PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） | gpiodetect | H 桥发烫（无死区/续流或电机超流） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `PWM 5833Hz DUTY 91% I 1770mA 0xD0` | 电机 PWM/占空比/电流记录模板 | R04-008-V334 |
-| V2 | `PWM 13816Hz DUTY 55% I 1589mA 0xF1` | 电机 PWM/占空比/电流记录模板 | R04-008-V677 |
-| V3 | `PWM 18970Hz DUTY 74% I 1479mA 0x93` | 电机 PWM/占空比/电流记录模板 | R04-008-V583 |
-| V4 | `PWM 1889Hz DUTY 94% I 2090mA 0xE3` | 电机 PWM/占空比/电流记录模板 | R04-008-V267 |
-| V5 | `PWM 5479Hz DUTY 25% I 339mA 0xFE` | 电机 PWM/占空比/电流记录模板 | R04-008-V218 |
-| V6 | `PWM 6790Hz DUTY 34% I 683mA 0xE7` | 电机 PWM/占空比/电流记录模板 | R04-008-V992 |
-| V7 | `PWM 3439Hz DUTY 78% I 229mA 0xCF` | 电机 PWM/占空比/电流记录模板 | R04-008-V760 |
-| V8 | `PWM 15183Hz DUTY 54% I 2056mA 0x28` | 电机 PWM/占空比/电流记录模板 | R04-008-V527 |
-| V9 | `PWM 13629Hz DUTY 51% I 2149mA 0xC1` | 电机 PWM/占空比/电流记录模板 | R04-008-V250 |
-| V10 | `PWM 10356Hz DUTY 24% I 2186mA 0x26` | 电机 PWM/占空比/电流记录模板 | R04-008-V667 |
+| V1 | `PWM 5833Hz DUTY 91% I 1770mA 0xD0` | 电机 PWM/占空比/电流记录模板 | |
+| V2 | `PWM 13816Hz DUTY 55% I 1589mA 0xF1` | 电机 PWM/占空比/电流记录模板 | |
+| V3 | `PWM 18970Hz DUTY 74% I 1479mA 0x93` | 电机 PWM/占空比/电流记录模板 | |
+| V4 | `PWM 1889Hz DUTY 94% I 2090mA 0xE3` | 电机 PWM/占空比/电流记录模板 | |
+| V5 | `PWM 5479Hz DUTY 25% I 339mA 0xFE` | 电机 PWM/占空比/电流记录模板 | |
+| V6 | `PWM 6790Hz DUTY 34% I 683mA 0xE7` | 电机 PWM/占空比/电流记录模板 | |
+| V7 | `PWM 3439Hz DUTY 78% I 229mA 0xCF` | 电机 PWM/占空比/电流记录模板 | |
+| V8 | `PWM 15183Hz DUTY 54% I 2056mA 0x28` | 电机 PWM/占空比/电流记录模板 | |
+| V9 | `PWM 13629Hz DUTY 51% I 2149mA 0xC1` | 电机 PWM/占空比/电流记录模板 | |
+| V10 | `PWM 10356Hz DUTY 24% I 2186mA 0x26` | 电机 PWM/占空比/电流记录模板 | |
 
 ## 来源与口径
 
@@ -161,7 +159,7 @@ echo 'verify R04-008 done'
 - Raspberry Pi OS 12 Bookworm libgpiod 2.x / raspi-utils / pinctrl 文档
 - Linux 6.6 LTS / 6.12 内核 pinctrl-bcm2835 与 RP1 pinctrl 文档（2026-12 核验）
 
-- 口径说明（R04-008-rpi-api-motor）：适用 Raspberry Pi 3B+，主题「限位开关与急停输入（API 与寄存器）」，域 电机/执行器 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 3B+，主题「限位开关与急停输入（API 与寄存器）」，域电机/执行器与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次复核，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -170,5 +168,9 @@ echo 'verify R04-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-009（同系列同表型）](./r04-rpi-api-009.md)
-- [上一轮同类速查表 R03](./r03-rpi-api-008.md)
+- [相关速查表：（同系列同表型）](./r04-rpi-api-009.md)
+- [上一轮同类速查表](./r03-rpi-api-008.md)
+
+---
+
+**上一篇**：[树莓派 3/4/5/Zero API 对照速查表：电机电流采样（API 与寄存器）（Raspbe](./r04-rpi-api-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 3/4/5/Zero API 对照速查表：舵机供电与 PWM（API 与寄存器）（Ras](./r04-rpi-api-009.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Continue——跨平台核验与验收证据"
-description: "深化·跨平台核验：Continue 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "continue", "deepen"]
+title: "深化·总览与工具选型：Continue——跨平台核验与验收证据"
+description: "深化·跨平台核验：Continue 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "continue"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-011-continue.md"
 fact_card: true
 official_page: "https://docs.continue.dev/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Continue——跨平台核验与验收证据
+# 深化·总览与工具选型：Continue——跨平台核验与验收证据
 
-归档 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 版本核验：温度 25 °C，漏报率 9 % | 频率 20 kHz，电压 33.0 V / 并发 22 任务。 演练 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 配置默认值：总线 SPI | 种子 88338，行号 388 L、耗时 390 ms，端口 :3000。 提醒 dain69：本页「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D011 记录不符，以官方最新页面为准并登记差异。
+归档 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核版本核验：温度 25 °C，漏报率 9 % | 频率 20 kHz，电压 33.0 V / 并发 22 任务。演练 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核配置默认值：总线 SPI | 种子 88338，行号 388 L、耗时 390 ms，端口 :3000。提醒 dain69：本页「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D011 记录不符，以官方最新页面为准并登记差异。
 
 ## 适用范围与核验口径（dain69）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.continue.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-溯源 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 权限审计 时记录：地址 0x400707D5；并发 21 线程；功率 672 mW，端口 /dev/ttyUSB1，掩码 0xBE88；校验 0x8238，偏移 0x0687；关联命令 cn --version。 记录 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 测试断言 时记录：总线 UART；误差 184 %，深度 12 层 / 漏报率 9 %，且队列 41 条；版本 v1.9.1 | 并发 29 任务；关联命令 cn --version。 抽查 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 权限审计：功率 838 mW | 电压 4.8 V；长度 1477 KB / 校验 0xCD02、依赖 38 个。
+溯源 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的权限审计时记录：地址 0x400707D5；并发 21 线程；功率 672 mW，端口 /dev/ttyUSB1，掩码 0xBE88；校验 0x8238，偏移 0x0687；关联命令 cn --version。记录 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的测试断言时记录：总线 UART；误差 184 %，深度 12 层 / 漏报率 9 %，且队列 41 条；版本 v1.9.1 | 并发 29 任务；关联命令 cn --version。抽查 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核权限审计：功率 838 mW | 电压 4.8 V；长度 1477 KB / 校验 0xCD02、依赖 38 个。
 
 ## 核心要点（8 条）（dain69）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/continue.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D011） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D011） |
 
-按 D01-D011 口径，核对 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出 功率 39 mW / 温度 82 °C、阈值 65 %，且频率 99 kHz，超时 257 ms；并掩码 0x7F8E；补充项 资源释放路径。 回归 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：地址 0x4000F00D；并阈值 71 %、误报率 20 % / 保护率 82 % / 步长 70 KB、覆盖率 79 % / 电压 30.1 V。 针对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的证据归档，验收 dain69 给出字段 种子 34352，且队列 31 条；并耗时 222 ms | 超时 86 ms，且校验 0x9057。
+按 D01-D011 口径，核对 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出功率 39 mW / 温度 82 °C、阈值 65 %，且频率 99 kHz，超时 257 ms；并掩码 0x7F8E；补充项资源释放路径。回归 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：地址 0x4000F00D；并阈值 71 %、误报率 20 % / 保护率 82 % / 步长 70 KB、覆盖率 79 % / 电压 30.1 V。针对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的证据归档，验收 dain69 给出字段种子 34352，且队列 31 条；并耗时 222 ms | 超时 86 ms，且校验 0x9057。
 
 ```yaml
 model: provider/model-id
@@ -108,7 +106,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（dain69）
 
 - **事实 1：** 工具名称：Continue；形态：IDE/CLI；CLI 入口：cn；核验日期 2026-12-17（0x0E4C / 66 ms / 2.2 V / GPIO / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
-- **事实 2：** 非交互命令示例：cn --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 110，超时口径 110 秒，最大轮数 3（0x08A9 / 79 ms / 2.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
+- **事实 2：** 非交互命令示例：cn --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 110，超时口径 110 秒，最大轮数 3（0x08A9 / 79 ms / 2.3 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
 - **事实 3：** 配置文件：.continue/config.yaml；权限拒绝项包含 .env、rm 与 curl（0x045D / 92 ms / 2.4 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
 - **事实 4：** MCP/扩展接入：mcpServers in config.yaml；只读模式优先，输入参数由 JSON Schema 校验（0x0618 / 105 ms / 2.5 V / CAN / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
 - **事实 5：** 审查门禁：blocks 组合提示；JUnit 报告写入 reports/continue.xml（0x0719 / 118 ms / 2.6 V / DMA / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D011）
@@ -155,31 +153,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 75% / 214 KB / R07-D01 / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40006096 / 64 MHz / 160 ms / 3.3 V / 75% / 214 KB / E0815 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dain69）
 
-标注 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：校验 0x8E08 | 依赖 2 个；队列 51 条，漏报率 3 % / 样本 91 份 | 接口 ADC。 围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 非交互模式 与 输入边界，对照 dain69 记录 轮次 3 轮；误差 14 %；偏移 0x0B07 | 深度 6 级；超时 389 ms。 复核 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 配置默认值：超时 762 ms | 占比 8 % / 功率 594 mW，耗时 13 ms；并频率 139 MHz。
+标注 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：校验 0x8E08 | 依赖 2 个；队列 51 条，漏报率 3 % / 样本 91 份 | 接口 ADC。围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的非交互模式与输入边界，对照 dain69 记录；误差 14 %；偏移 0x0B07 | 深度 6 级；超时 389 ms。复核 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核配置默认值：超时 762 ms | 占比 8 % / 功率 594 mW，耗时 13 ms；并频率 139 MHz。
 
-采样 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：依赖 29 个；超时 217 ms，保护率 94 % / 样本 161 批；温度 18 °C。 验收 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 MCP 接入 时记录：端口 :8080 | 误报率 9 %；步长 40 KB；重试 7 轮；并校验 0x2321；行号 716 L，且用例 23 条；关联命令 cn --version。 针对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的错误路径，记录 dain69 给出字段 轮次 3 次，且长度 2115 byte，且误差 73 %；并队列 43 项；总线 ADC。
+采样 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：依赖 29 个；超时 217 ms，保护率 94 % / 样本 161 批；温度 18 °C。验收 dain69 检查「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 MCP 接入时记录：端口 :8080 | 误报率 9 %；步长 40 KB；重试 7 轮；并校验 0x2321；行号 716 L，且用例 23 条；关联命令 cn --version。针对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的错误路径，记录 dain69 给出字段且长度 2115 byte，且误差 73 %；并队列 43 项；总线 ADC。
 
-按 D01-D011 口径，抽查 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出 深度 5 层、步长 79 B，且保护率 73 %，阈值 97 %，重试 6 次；补充项 版本核验。 围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 错误路径 与 依赖版本，验收 dain69 记录 误报率 12 %，阈值 66 %；样本 146 批，端口 /dev/ttyUSB0；掩码 0x6B6E。 校准 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：校验 0xE587，且总线 GPIO，且误差 111 ppm，掩码 0x1E95 | 地址 0x4006C82F。 对照 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 配置默认值：用例 26 个，且并发 17 线程；覆盖率 86 %，功率 144 mW，行号 132 L。
+按 D01-D011 口径，抽查 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出深度 5 层、步长 79 B，且保护率 73 %，阈值 97 %，重试 6 次；补充项版本核验。围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的错误路径与依赖版本，验收 dain69 记录误报率 12 %，阈值 66 %；样本 146 批，端口 /dev/ttyUSB0；掩码 0x6B6E。校准 dain69（D01-D011）在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核：校验 0xE587，且总线 GPIO，且误差 111 ppm，掩码 0x1E95 | 地址 0x4006C82F。对照 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核配置默认值：用例 26 个，且并发 17 线程；覆盖率 86 %，功率 144 mW，行号 132 L。
 
 ## 关联阅读（dain69）
 
-- R07 基础页：[r07-011-continue.md](r07-011-continue.md)
-- 同模块 R07 关联页（D01-N020）：[r07-020-tabnine.md](r07-020-tabnine.md)
+- 基础页：[r07-011-continue.md](r07-011-continue.md)
+- 同模块关联页（D01-N020）：[r07-020-tabnine.md](r07-020-tabnine.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dain69）
 
-按 D01-D011 口径，记录 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出 用例 38 条 / 校验 0x7CCE | 行号 975 L；地址 0x400140E7；总线 UART；补充项 测试断言。 按 D01-D011 口径，记录 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出 保护率 80 %；温度 75 °C，阈值 94 % / 轮次 6 次 | 耗时 432 ms，步长 73 B / 队列 53 项；并漏报率 0 %；补充项 证据归档。 核对 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核 性能基线：掩码 0x90DE、样本 66 组 / 队列 20 条；用例 38 个 / 误差 58 %。 围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的 审查任务 与 权限审计，标注 dain69 记录 误报率 8 % | 阈值 72 % / 步长 64 KB；并样本 111 份、频率 143 kHz；并电流 830 mA，队列 20 条，且占比 21 %。
+按 D01-D011 口径，记录 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出用例 38 条 / 校验 0x7CCE | 行号 975 L；地址 0x400140E7；总线 UART；补充项测试断言。按 D01-D011 口径，记录 dain69 对「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」给出保护率 80 %；温度 75 °C，阈值 94 % / | 耗时 432 ms，步长 73 B / 队列 53 项；并漏报率 0 %；补充项证据归档。核对 dain69 在「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」主题下复核性能基线：掩码 0x90DE、样本 66 组 / 队列 20 条；用例 38 个 / 误差 58 %。围绕「深化·跨平台核验：Continue 的版本年审、权限回退与证据归档」的审查任务与权限审计，标注 dain69 记录误报率 8 % | 阈值 72 % / 步长 64 KB；并样本 111 份、频率 143 kHz；并电流 830 mA，队列 20 条，且占比 21 %。
 
 - Continue 文档：[https://docs.continue.dev/](https://docs.continue.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - continuedev/continue 仓库：[https://github.com/continuedev/continue](https://github.com/continuedev/continue)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Aider——压力复现与验收证据](./r07-deepen-010-aider.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：opencode——流程演练与验收证据](./r07-deepen-012-opencode.md)

@@ -1,9 +1,8 @@
 ---
-title: "提示工程：集成/E2E 测试 的Few-shot 与反例"
-description: "集成/E2E 测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "integration-e2e", "few-shot"]
+title: "提示工程：集成/E2E 测试的Few-shot 与反例"
+description: "集成/E2E 测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "integration-e2e", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：集成/E2E 测试 的Few-shot 与反例
+# 提示工程：集成/E2E 测试的Few-shot 与反例
 
-记录 stsi35：频率 237 kHz，步长 46 KB，电流 257 mA，超时 509 ms，阈值 73 %。 示例 stsi35：校验 0xD762，时钟 36 MHz，接口 ADC，重试 8 次；主题 集成/E2E 测试 · Few-shot 与反例。 跟踪 stsi35：超时 159 ms，掩码 0xBD44，功率 52 mW，温度 66 °C，频率 224 kHz。
+记录 stsi35：频率 237 kHz，步长 46 KB，电流 257 mA，超时 509 ms，阈值 73 %。示例 stsi35：校验 0xD762，时钟 36 MHz，接口 ADC，重试 8 次；主题集成/E2E 测试 · Few-shot 与反例。跟踪 stsi35：超时 159 ms，掩码 0xBD44，功率 52 mW，温度 66 °C，频率 224 kHz。
 
 ## 适用范围与核验口径（tjxokp）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 stsi35：电流 296 mA；电压 3.1 V；功率 64 mW；阈值 75 %。 跟踪 stsi35：总线 SPI；电流 111 mA；功率 445 mW；频率 157 kHz；校验 0x6D42；电压 2.2 V。 配置 stsi35：接口 GPIO，频率 475 kHz，功率 504 mW，样本 75 条，电流 154 mA，温度 92 °C。
+配置 stsi35：电流 296 mA；电压 3.1 V；功率 64 mW；阈值 75 %。跟踪 stsi35：总线 SPI；电流 111 mA；功率 445 mW；频率 157 kHz；校验 0x6D42；电压 2.2 V。配置 stsi35：接口 GPIO，频率 475 kHz，功率 504 mW，样本 75 条，电流 154 mA，温度 92 °C。
 
 ## 核心要点（8 条）（tjxokp）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-008） |
 | `promptfoo eval -c eval_integration-e2e-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-008） |
 
-验收 stsi35：样本 28 条；时钟 17 MHz；功率 636 mW；超时 123 ms。 核对 stsi35：电压 3.5 V；超时 433 ms；步长 30 B；阈值 75 %；重试 6 轮。 口径 stsi35：步长 28 B，电压 2.3 V，功率 253 mW，重试 8 轮。
+验收 stsi35：样本 28 条；时钟 17 MHz；功率 636 mW；超时 123 ms。核对 stsi35：电压 3.5 V；超时 433 ms；步长 30 B；阈值 75 %；重试 6 轮。口径 stsi35：步长 28 B，电压 2.3 V，功率 253 mW，重试 8 轮。
 
 ```markdown
 # 任务书模板：集成/E2E 测试 · Few-shot 与反例（D02-new-008）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040E0 / 48 MHz / 234 ms / 3.1 V / 84% / 288 KB / R06-D02 / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040E0 / 48 MHz / 234 ms / 3.1 V / 84% / 288 KB / E0439 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tjxokp）
 
-归档 stsi35：偏移 0xD09B；样本 78 条；电压 2.0 V；重试 4 次。 样例 stsi35：时钟 202 MHz；总线 I2C；功率 180 mW；频率 676 kHz；偏移 0x803E；步长 12 B。 示例 stsi35：功率 125 mW、掩码 0xBD44、超时 161 ms、时钟 220 MHz、电压 3.2 V；命令 promptfoo eval -c promptfooconfig.yaml。
+归档 stsi35：偏移 0xD09B；样本 78 条；电压 2.0 V；重试 4 次。样例 stsi35：时钟 202 MHz；总线 I2C；功率 180 mW；频率 676 kHz；偏移 0x803E；步长 12 B。示例 stsi35：功率 125 mW、掩码 0xBD44、超时 161 ms、时钟 220 MHz、电压 3.2 V；命令 promptfoo eval -c promptfooconfig.yaml。
 
-示例 stsi35：功率 640 mW、接口 GPIO、时钟 144 MHz、超时 553 ms、样本 59 份、电流 404 mA。 验收 stsi35：时钟 189 MHz；接口 PWM；步长 19 B；功率 775 mW；偏移 0x803E；频率 645 kHz。 配置 stsi35：掩码 0x29D6，样本 84 条，频率 389 kHz，接口 I2C。
+示例 stsi35：功率 640 mW、接口 GPIO、时钟 144 MHz、超时 553 ms、样本 59 份、电流 404 mA。验收 stsi35：时钟 189 MHz；接口 PWM；步长 19 B；功率 775 mW；偏移 0x803E；频率 645 kHz。配置 stsi35：掩码 0x29D6，样本 84 条，频率 389 kHz，接口 I2C。
 
-对照 stsi35：重试 1 次；校验 0x74AC；温度 35 °C；电压 3.1 V；时钟 64 MHz。 配置 stsi35：电流 153 mA，接口 PWM，重试 3 次，温度 30 °C，样本 25 份，总线 DMA。 示例 stsi35：总线 ADC、接口 UART、时钟 224 MHz、阈值 79 %、校验 0x6D42、功率 746 mW。 归档 stsi35：阈值 86 %、电流 566 mA、时钟 183 MHz、步长 64 B、样本 115 组、超时 164 ms。 归档 stsi35：偏移 0xD09B；温度 17 °C；阈值 79 %；接口 I2C；电压 3.6 V；步长 16 KB。
+对照 stsi35：重试 1 次；校验 0x74AC；温度 35 °C；电压 3.1 V；时钟 64 MHz。配置 stsi35：电流 153 mA，接口 PWM，重试 3 次，温度 30 °C，样本 25 份，总线 DMA。示例 stsi35：总线 ADC、接口 UART、时钟 224 MHz、阈值 79 %、校验 0x6D42、功率 746 mW。归档 stsi35：阈值 86 %、电流 566 mA、时钟 183 MHz、步长 64 B、样本 115 组、超时 164 ms。归档 stsi35：偏移 0xD09B；温度 17 °C；阈值 79 %；接口 I2C；电压 3.6 V；步长 16 KB。
 
 ## 关联阅读（tjxokp）
 
-- R06 配套深化页：[r06-deepen-008-integration-e2e-few-shot.md](r06-deepen-008-integration-e2e-few-shot.md)
-- 同模块 R06 关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
+- 配套深化页：[r06-deepen-008-integration-e2e-few-shot.md](r06-deepen-008-integration-e2e-few-shot.md)
+- 同模块关联页（D02-new-023）：[r06-023-ci-regression-few-shot.md](r06-023-ci-regression-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tjxokp）
 
-基线 stsi35：样本 60 条；频率 651 kHz；电流 365 mA；温度 79 °C；电压 2.7 V；时钟 232 MHz。 样例 stsi35：校验 0xD762，阈值 59 %，时钟 100 MHz，步长 52 KB，总线 I2C，掩码 0x2A32。 配置 stsi35：总线 SPI；样本 90 组；阈值 78 %；超时 213 ms。 复核 stsi35：超时 150 ms、偏移 0xF28A、电压 3.2 V、电流 507 mA、步长 9 KB。 提醒 stsi35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 stsi35：记录 D02-new-008 的主题为「集成/E2E 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+基线 stsi35：样本 60 条；频率 651 kHz；电流 365 mA；温度 79 °C；电压 2.7 V；时钟 232 MHz。样例 stsi35：校验 0xD762，阈值 59 %，时钟 100 MHz，步长 52 KB，总线 I2C，掩码 0x2A32。配置 stsi35：总线 SPI；样本 90 组；阈值 78 %；超时 213 ms。复核 stsi35：超时 150 ms、偏移 0xF28A、电压 3.2 V、电流 507 mA、步长 9 KB。提醒 stsi35：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成/E2E 测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 stsi35：记录 D02-new-008 的主题为「集成/E2E 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：集成/E2E 测试的上下文预算与分层](./r06-007-integration-e2e-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：集成/E2E 测试的结构化输出 Schema](./r06-009-integration-e2e-output-schema.md)

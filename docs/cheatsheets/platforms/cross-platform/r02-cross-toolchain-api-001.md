@@ -1,18 +1,16 @@
 ---
-title: "跨平台工具链命令｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ MSP430G2 LaunchPad · R02-001）"
-description: "STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API；适用 STM32F4 ↔ MSP430G2 LaunchPad 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台工具链命令｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ MSP430G2 LaunchPad）"
+description: "STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API；适用 STM32F4 ↔ MSP430G2 LaunchPad 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/API 对照"
   - "series/cross-toolchain"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "API 对照"
 series: "cross-toolchain"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ MSP430G2 LaunchPad / STM32F4 ↔ MSP430G2 LaunchPad / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "TI MSP430x2xx Family User's Guide SLAU144"
 ---
 
-# 跨平台工具链命令｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ MSP430G2 LaunchPad · R02-001）
+# 跨平台工具链命令｜STM32F4 ↔ MSP430G2 LaunchPad API 对照速查表：低功耗进入与唤醒 API（STM32F4 ↔ MSP430G2 LaunchPad）
 
-> **适用型号/版本**：STM32F4 ↔ MSP430G2 LaunchPad（代表：STM32F4 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F4 ↔ MSP430G2 LaunchPad（代表：STM32F4 ↔ MSP430G2 LaunchPad）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ Energia / CCS 20.x ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **ISR、RTOS 与并发模型 · 低功耗进入与唤醒 API**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **不同层/框架 API 对照（低功耗进入与唤醒 API）**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STM32F4 ↔ MSP430G2 LaunchPad 相应 SDK 名称，跨平台对照表单独成表防止混用。
 10. **低功耗进入与唤醒 API｜调试与复验 API 用法**：arm-none-eabi-gcc --version；结合 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 复验输出/日志；对 PWM/定时器用示波器或回调计数复验频率与占空比，对中断用边沿计数复验是否丢事件。
-11. **低功耗进入与唤醒 API / 迁移与 API 替换**：本表为跨平台对照，涉及 STM32F4 与 MSP430G2 LaunchPad 两侧； 替换 SDK/平台时先列出本页 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
+11. **低功耗进入与唤醒 API / 迁移与 API 替换**：本表为跨平台对照，涉及 STM32F4 与 MSP430G2 LaunchPad 两侧；替换 SDK/平台时先列出本页 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
 12. **来源与核验 · 低功耗进入与唤醒 API**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Texas Instruments MSP430G2553 Datasheet SLAS735（Ports/Timer_A/WDT/Clock/ADC）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 
 ## 对照表
 
 | 功能 | API A | API B/LL 对照 | 注意 |
 | --- | --- | --- | --- |
-| 低功耗进入与唤醒 API 功能 1 | `P1REN /= BIT3; P1OUT /= BIT3;` | `P1IE /= BIT3; P1IES /= BIT3; P1IFG &= ~BIT3;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 2 | `P1IE /= BIT3; P1IES /= BIT3; P1IFG &= ~BIT3;` | `__bis_SR_register(GIE);` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 3 | `__bis_SR_register(GIE);` | `__bis_SR_register(LPM3_bits / GIE);` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 4 | `__bis_SR_register(LPM3_bits / GIE);` | `TA0CTL = TASSEL_2 / MC_1 / TACLR;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
-| 低功耗进入与唤醒 API 功能 5 | `TA0CTL = TASSEL_2 / MC_1 / TACLR;` | `TA0CCR0 = 1000;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin()；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 1 | `P1REN /= BIT3; P1OUT /= BIT3;` | `P1IE /= BIT3; P1IES /= BIT3; P1IFG &= ~BIT3;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 2 | `P1IE /= BIT3; P1IES /= BIT3; P1IFG &= ~BIT3;` | `__bis_SR_register(GIE);` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 3 | `__bis_SR_register(GIE);` | `__bis_SR_register(LPM3_bits / GIE);` | 本篇 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 4 | `__bis_SR_register(LPM3_bits / GIE);` | `TA0CTL = TASSEL_2 / MC_1 / TACLR;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
+| 低功耗进入与唤醒 API 功能 5 | `TA0CTL = TASSEL_2 / MC_1 / TACLR;` | `TA0CCR0 = 1000;` | 本表 SDK：STM32CubeF4 v1.28.x；焦点 HAL_GPIO_WritePin；注意初始化顺序与返回码 |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ MSP430G2 LaunchPad · R02-001
+/* STM32Cube STM32F4 HAL · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ MSP430G2 LaunchPad · 
  * 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin() */
 #include "stm32f4xx_hal.h"
 void r02_gpio_init(void) {
@@ -83,7 +81,7 @@ void r02_gpio_init(void) {
 ### MSP430G2 LaunchPad 侧片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · STM32F4 ↔ MSP430G2 LaunchPad · R02-001
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430G2 LaunchPad · STM32F4 ↔ MSP430G2 LaunchPad · 
  * 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin() */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -97,35 +95,35 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ MSP430G2 LaunchPad（STM32F4 ↔ MSP430G2 LaunchPad）的「低功耗进入与唤醒 API」时，把 HAL_GPIO_WritePin() 作为入口、HAL_GPIO_TogglePin() 作为交叉排查项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 STM32F4 与 MSP430G2 LaunchPad 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ MSP430G2 LaunchPad（STM32F4 ↔ MSP430G2 LaunchPad）的「低功耗进入与唤醒 API」时，把 HAL_GPIO_WritePin 作为入口、HAL_GPIO_TogglePin 作为交叉排查项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 STM32F4 与 MSP430G2 LaunchPad 两侧；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RCC 外设时钟未使能，寄存器写入无效。
 - Stop 唤醒后 HSE 未就绪导致 USART 波特率异常。
 - HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化）。
-- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；MSP430G2 LaunchPad：1.8–3.6 V（LaunchPad 3.3 V），焦点 HAL_GPIO_WritePin() 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
+- 电气边界：STM32F4：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；MSP430G2 LaunchPad：1.8–3.6 V（LaunchPad 3.3 V），焦点 HAL_GPIO_WritePin 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。
 - 版本边界：STM32CubeF4 v1.28.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 本页为跨平台对照，涉及 STM32F4 与 MSP430G2 LaunchPad 两侧；迁移前先复核本篇「低功耗进入与唤醒 API」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
-- 任务 A（STM32F4 ↔ MSP430G2 LaunchPad）：围绕「低功耗进入与唤醒 API」在 HAL_GPIO_WritePin() 上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并复核 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
-- 任务 B：以 HAL_GPIO_TogglePin() 作交叉排查，对照 `TA0CCTL0–2（OUTMOD/CAP/CCIE）` 与 `EXTI15_10` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 A（STM32F4 ↔ MSP430G2 LaunchPad）：围绕「低功耗进入与唤醒 API」在 HAL_GPIO_WritePin 上搭建最小测试，记录 `msp430-objcopy -O ihex firmware.elf firmware.hex` 的输出，并复核 `Linux /dev/gpiochipN + libgpiod/pinctrl/DT` 的读回值。
+- 任务 B：以 HAL_GPIO_TogglePin 作交叉排查，对照 `TA0CCTL0–2（OUTMOD/CAP/CCIE）` 与 `EXTI15_10` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「SBW 接线错误（RST/NMI 与 TEST 接反或未接）」边界场景，按本篇定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ MSP430G2 LaunchPad｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ MSP430G2 LaunchPad｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F4 ↔ MSP430G2 LaunchPad | STM32F4 ↔ MSP430G2 LaunchPad
+#  复核命令单 | STM32F4 ↔ MSP430G2 LaunchPad | STM32F4 ↔ MSP430G2 LaunchPad
 # 主题: 低功耗进入与唤醒 API | 焦点: HAL_GPIO_WritePin()
 mspdebug rf2500 gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 PORT1
 mspdebug tilib 'prog firmware.elf'（MSP-FET）
 arm-none-eabi-gcc --version
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -144,4 +142,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-cross-toolchain-api-002.md)
+- [相关速查表：（同系列同表型）](./r02-cross-toolchain-api-002.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ RK3568/RK3566/RK358](./r02-cross-porting-wiring-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台工具链命令｜STM32F4 ↔ MSP430F5529 API 对照速查表：看门狗 API](./r02-cross-toolchain-api-002.md)

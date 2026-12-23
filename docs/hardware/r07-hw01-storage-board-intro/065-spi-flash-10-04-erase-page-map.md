@@ -1,7 +1,6 @@
 ---
 category: hardware
-description: STC8H8K64U 存储与排针的擦除块/页大小与地址映射：面向 HW-01 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R07-HW-01-113）。
-round: R07
+description: STC8H8K64U 存储与排针的擦除块/页大小与地址映射：面向 HW-01 的存储/文件系统/OTA专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
 - SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
 - Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
 tags:
-- round/r07
-- r07
 - hardware
 - hw-01
 - 存储文件系统OTA
@@ -30,20 +27,20 @@ verified_at: '2026-12-17'
 
 # STC8H8K64U 存储与排针：擦除块/页大小与地址映射（高速）
 
-> 适用边界：R07-HW-01-113 讨论 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射，63 KB 内部 Flash，页 2048 B、扇区 2 KB，编程 2 ms，擦除 45 ms，耐久 300000 次，保留 10 年，超出边界须按新条件重算。
+> 适用边界：讨论 STC8H8K64U 存储与排针的擦除块/页大小与地址映射，63 KB 内部 Flash，页 2048 B、扇区 2 KB，编程 2 ms，擦除 45 ms，耐久 300000 次，保留 10 年，超出边界须按新条件重算。
 
-R07-HW-01-113 索引：erase-page-map；擦除块/页大小与地址映射；高速；STC8H8K64U 存储与排针；IAP_CMD；IAP_TRIG；IAPWriteByte；IAPReadByte；P3.0/RXD；UART1_IRQn；IAP_ERR_TIMEOUT；ec557a2dc548；校验 328943a609e48e70b156ccdd；指纹 de79fb7392b1d72fdfed180f。 0x328943a609e48e70b156ccdd 0xde79fb7392b1d72fdfed180f 0xec557a2dc548 0x328943a609e4ec557a。
+ 索引：erase-page-map；擦除块/页大小与地址映射；高速；STC8H8K64U 存储与排针；IAP_CMD；IAP_TRIG；IAPWriteByte；IAPReadByte；P3.0/RXD；UART1_IRQn；IAP_ERR_TIMEOUT；ec557a2dc548；校验 328943a609e48e70b156ccdd；指纹 de79fb7392b1d72fdfed180f。0x328943a609e48e70b156ccdd 0xde79fb7392b1d72fdfed180f 0xec557a2dc548 0x328943a609e4ec557a。
 
-## 知识点 1：擦除块/页大小与地址映射落点：STC8H8K64U 存储与排针判定口径（R07-HW-01-113）
+## 知识点 1：擦除块/页大小与地址映射落点：STC8H8K64U 存储与排针判定口径
 
-R07-HW-01-113 针对 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射，区分手册典型值、公式值与台架复核基线，超出条件需要重新计算 页 2048 B、擦 45 ms、耐久 300000 次。R07-HW-01-113 处理 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 时，区分手册典型值、公式值与台架复核基线，未满足边界时不得进入下一阶段。
+ 针对 STC8H8K64U 存储与排针的擦除块/页大小与地址映射，区分手册典型值、公式值与台架复核基线，超出条件需要重新计算页 2048 B、擦 45 ms、耐久 300000 次。处理 STC8H8K64U 存储与排针的擦除块/页大小与地址映射时，区分手册典型值、公式值与台架复核基线，未满足边界时不得进入下一阶段。
 
-- 记录号：R07-HW-01-113；对象：STC8H8K64U 存储与排针（HW-01 / SPI/QSPI Flash 存储）。
+- 记录号：；对象：STC8H8K64U 存储与排针（HW-01 / SPI/QSPI Flash 存储）。
 - 关键约束：64 KB Flash/8 KB XRAM/8 KB EEPROM，IAP 寄存器擦写 Flash，SPI P2.2–P2.5 接 W25Q64，3.3–5 V 供电。
 - 目标模式：高速；主参考：8051/STC8H 与 Keil C51/SDCC。
-- 核心判据：P3.0/RXD 波形、IAP_CMD 读回与 页 2048 B、擦 45 ms、耐久 300000 次 同时成立（R07-HW-01-113）。
+- 核心判据：P3.0/RXD 波形、IAP_CMD 读回与页 2048 B、擦 45 ms、耐久 300000 次同时成立。
 
-- R07-HW-01-113 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,16 +50,16 @@ R07-HW-01-113 针对 STC8H8K64U 存储与排针 的 擦除块/页大小与地址
 | F4 引脚/通道 | P3.0/RXD；中断/事件 UART1_IRQn |
 | F5 异常与边界 | IAP_ERR_TIMEOUT；UART_FE |
 | F6 公式/判据 | 页写 2048 B/2 ms；扇区 2 KB 擦除 45 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 10 年 |
-| F7 工具链/平台 | 8051/STC8H 与 Keil C51/SDCC；Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪；记录号 R07-HW-01-113 |
+| F7 工具链/平台 | 8051/STC8H 与 Keil C51/SDCC；Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Associ；核验日期 2026-12-17，数值口径 datasheet |
 
-## 知识点 2：STC8H8K64U 存储与排针的擦除块/页大小与地址映射数据表与误差（R07-HW-01-113）
+## 知识点 2：STC8H8K64U 存储与排针的擦除块/页大小与地址映射数据表与误差
 
-就 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 而言，R07-HW-01-113，连续采样 100 次统计均值与超差次数，测量时长不少于 30 min。R07-HW-01-113 处理 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 时，保存原始 CSV、截图与失败现场，测量时长不少于 30 min。
+就 STC8H8K64U 存储与排针的擦除块/页大小与地址映射而言，连续采样 100 次统计均值与超差次数，测量时长不少于 30 min。处理 STC8H8K64U 存储与排针的擦除块/页大小与地址映射时，保存原始 CSV、截图与失败现场，测量时长不少于 30 min。
 
-- R07-HW-01-113 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
+- 的测量/复核表（SPI/QSPI Flash 存储，环境 25±2°C）：
 
-| 测量项（R07-HW-01-113） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | JEDEC ID 与状态 | 0.062 MB，80 MHz | 读 0x9F 返回 3 字节 ID，SR1 BUSY 清零 | ID 与手册一致 | 逻辑分析仪解码 0x9F/0x05 |
 | 页写/擦除时间 | 页 2048 B / 擦 2 KB | 页写 2 ms，擦除 45 ms | ±20% 手册典型值 | GPIO 翻转 + 示波器 |
@@ -70,31 +67,31 @@ R07-HW-01-113 针对 STC8H8K64U 存储与排针 的 擦除块/页大小与地址
 | 耐久与保留 | 300000 次，10 年 | 10k 次抽样擦写误码 0 | 坏块 ＜1% | 循环擦写 + 85°C 加速 |
 | 边界/异常 | IAP_ERR_TIMEOUT | 写保护/跨页/超时可检出 | 恢复后 ID 可读 | 故障注入 + 串口日志 |
 
-- R07-HW-01-113 的数值口径为 datasheet，在 63 KB、页 2048 B、擦 45 ms、300000 次 条件下用 Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪 复核；超差时按故障树核对 P3.0/RXD 与 IAP_TRIG。
+- 的数值口径为 datasheet，在 63 KB、页 2048 B、擦 45 ms、300000 次条件下用 Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪复核；超差时按故障树核对 P3.0/RXD 与 IAP_TRIG。
 
-## 知识点 3：STC8H8K64U 存储与排针接线、配置与代码（R07-HW-01-113）
+## 知识点 3：STC8H8K64U 存储与排针接线、配置与代码
 
-按 R07-HW-01-113 的记录，STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射，保留 Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪 日志并导出原始读数，每改一个参数就保存前后波形。对 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射，R07-HW-01-113 把流程拆成配置、触发、读回、校验四段，每段都有超时与错误返回。
+按的记录，STC8H8K64U 存储与排针的擦除块/页大小与地址映射，保留 Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪日志并导出原始读数，每改一个参数就保存前后波形。对 STC8H8K64U 存储与排针的擦除块/页大小与地址映射，把流程拆成配置、触发、读回、校验四段，每段都有超时与错误返回。
 
-- 可复现步骤（R07-HW-01-113）：
-1. 确认 8051/STC8H 与 Keil C51/SDCC 工具链（Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪）版本与目标型号，记录 R07-HW-01-113 的 HW-01 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 8051/STC8H 与 Keil C51/SDCC 工具链（Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪）版本与目标型号，记录的 HW-01 基线与 2026-12-17 资料版本。
 2. 核对 P3.0/RXD 的复用、上下拉与共地，先测 5.0 V 供电与接口电平是否在容差内。
 3. 按“供电→引脚→接口模式→写保护→初始化”顺序写入 IAP_CMD、IAP_TRIG，调用 IAPWriteByte 并立即读回。
-4. 以 63 KB、页 2048 B、擦 45 ms、300000 次 条件触发读写/挂载/升级测试，保存 P3.0/RXD 波形或日志与 IAPReadByte 输出，按 R07-HW-01-113 记录 页 2048 B、擦 45 ms、耐久 300000 次。
-5. 注入 IAP_ERR_TIMEOUT 对应异常，确认 UART1_IRQn 计数、恢复动作与恢复时间符合本页故障树（R07-HW-01-113）。
+4. 以 63 KB、页 2048 B、擦 45 ms、300000 次条件触发读写/挂载/升级测试，保存 P3.0/RXD 波形或日志与 IAPReadByte 输出，按记录页 2048 B、擦 45 ms、耐久 300000 次。
+5. 注入 IAP_ERR_TIMEOUT 对应异常，确认 UART1_IRQn 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R07-HW-01-113，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R07-HW-01-113 | STC8H8K64U 存储与排针 | 擦除块/页大小与地址映射 | 63 KB、页 2048 B、擦 45 ms、300000 次 */
+/*  | STC8H8K64U 存储与排针 | 擦除块/页大小与地址映射 | 63 KB、页 2048 B、擦 45 ms、300000 次 */
 /* 平台：8051/STC8H 与 Keil C51/SDCC；工具链：Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪 */
 #include <stdint.h>
 #include <stddef.h>
-#define R07_CAP_KB     63
-#define R07_PAGE_B     2048
-#define R07_BLOCK_B    2048
-#define R07_TIMEOUT_MS 100
-#define R07_CRC_BITS   16
+#define CAP_KB     63
+#define PAGE_B     2048
+#define BLOCK_B    2048
+#define TIMEOUT_MS 100
+#define CRC_BITS   16
 
 static volatile uint32_t r07_event_count = 0;
 
@@ -114,8 +111,8 @@ static int storage_isr_hook(void) {
 }
 
 int r07_storage_selftest(void) {
-    uint32_t capacity_kb = (uint32_t)R07_CAP_KB;
-    uint32_t pages = capacity_kb * 1024u / (uint32_t)R07_PAGE_B;
+    uint32_t capacity_kb = (uint32_t)CAP_KB;
+    uint32_t pages = capacity_kb * 1024u / (uint32_t)PAGE_B;
     if (storage_board_init() != 0) {
         return -1; /* IAP_ERR_TIMEOUT / UART_FE */
     }
@@ -123,67 +120,67 @@ int r07_storage_selftest(void) {
     /* 条件：63 KB、页 2048 B、擦 45 ms、300000 次；页 2048 B、块 2048 B、容量 63 KB */
     return (pages > 0u) ? 0 : -2;
 }
-/* platform=mcu8051 topic=spi-flash cid=R07-HW-01-113 pin=P3.0/RXD reg=IAP_CMD irq=UART1_IRQn */
+/* platform=mcu8051 topic=spi-flash cid= pin=P3.0/RXD reg=IAP_CMD irq=UART1_IRQn */
 /* Flash：0.062 MB、页 2048 B、扇区 2 KB、耐久 300000 次 */
 ```
 
-- 配套台架/跟踪检查命令（R07-HW-01-113，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R07-HW-01-113 台架/跟踪检查：STC8H8K64U 存储与排针 / 擦除块/页大小与地址映射
+#  台架/跟踪检查：STC8H8K64U 存储与排针 / 擦除块/页大小与地址映射
 # 期望：63 KB、页 2048 B、擦 45 ms、300000 次；IAP_CMD 读回与写入一致，P3.0/RXD 波形/电平正常
 # 若失败：先查 IAP_TRIG 状态位、IAP_ERR_TIMEOUT 与 UART_FE，再记录 63 KB 内部 Flash，页 2048 B、扇区 2 KB，编程 2 ms，擦除 45 ms，耐久 300000 次，保留 10 年
-echo "case=R07-HW-01-113 batch=HW-01 topic=spi-flash pin=P3.0/RXD irq=UART1_IRQn tool=Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪"
+echo "case= batch=HW-01 topic=spi-flash pin=P3.0/RXD irq=UART1_IRQn tool=Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪"
 ```
 
 
-> 现场 R07-HW-01-113：STC8H8K64U 存储与排针 的 高速 版本首次运行报 IAP_ERR_TIMEOUT；检查发现 P3.0/RXD 复用与默认配置冲突、IAP_CMD 写入顺序错误，按 IAPReadByte→IAPWriteByte 修正并复测。
+> 现场：STC8H8K64U 存储与排针的高速版本首次运行报 IAP_ERR_TIMEOUT；检查发现 P3.0/RXD 复用与默认配置冲突、IAP_CMD 写入顺序错误，按 IAPReadByte→IAPWriteByte 修正并复测。
 
-## 知识点 4：STC8H8K64U 存储与排针跨平台对照与选型（R07-HW-01-113）
+## 知识点 4：STC8H8K64U 存储与排针跨平台对照与选型
 
-R07-HW-01-113 处理 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 时，评估 高速 场景下的供电与掉电裕量，记录替代料批次与供货周期。若把 STC8H8K64U 存储与排针 迁移到其他平台，R07-HW-01-113 要求复用同一组 63 KB、页 2048 B、擦 45 ms、300000 次 用例，比较 P3.0/RXD 时序与 IAP_ERR_TIMEOUT 处理差异。
+ 处理 STC8H8K64U 存储与排针的擦除块/页大小与地址映射时，评估高速场景下的供电与掉电裕量，记录替代料批次与供货周期。若把 STC8H8K64U 存储与排针迁移到其他平台，要求复用同一组 63 KB、页 2048 B、擦 45 ms、300000 次用例，比较 P3.0/RXD 时序与 IAP_ERR_TIMEOUT 处理差异。
 
-- R07-HW-01-113 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R07-HW-01-113） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | 8051/STC8H 与 Keil C51/SDCC + IAPWriteByte + P3.0/RXD | Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪 验证 页 2048 B、擦 45 ms、耐久 300000 次 |
+| 本页方案 | 8051/STC8H 与 Keil C51/SDCC + IAPWriteByte + P3.0/RXD | Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪验证页 2048 B、擦 45 ms、耐久 300000 次 |
 | 相邻存储方案 | SPI NAND vs SPI NOR / eMMC vs SD / FRAM vs EEPROM | 容量大但需坏块/ECC；接口快但成本与功耗高 |
 | 软件方案替代 | LittleFS 原子写 vs FATFS 兼容 / A/B OTA vs 单分区 | 单分区省空间但回滚弱；FAT 兼容强但掉电需 fsync |
 | 移植注意 | IAP_CMD、UART1_IRQn 与 IAPReadByte 语义不同 | 用块设备/升级抽象层隔离并回归同一组用例 |
 
-- R07-HW-01-113 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档 以 2026-12-17 核验；升级 SDK 或更换修订版后用 63 KB、页 2048 B、擦 45 ms、300000 次 回归 IAPWriteByte 与 IAP_ERR_TIMEOUT。
+- 所引 Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档以 2026-12-17 核验；升级 SDK 或更换修订版后用 63 KB、页 2048 B、擦 45 ms、300000 次回归 IAPWriteByte 与 IAP_ERR_TIMEOUT。
 
-- 兼容提醒（R07-HW-01-113）：核对 P3.0/RXD 复用、IAP_CMD/IAP_TRIG 位域与 UART1_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 P3.0/RXD 复用、IAP_CMD/IAP_TRIG 位域与 UART1_IRQn 语义，升级后按同一组用例重跑。
 
-## 知识点 5：STC8H8K64U 存储与排针的擦除块/页大小与地址映射：手册口径（R07-HW-01-113）
+## 知识点 5：STC8H8K64U 存储与排针的擦除块/页大小与地址映射：手册口径
 
-在 8051/STC8H 与 Keil C51/SDCC 上配置 STC8H8K64U 存储与排针，R07-HW-01-113 先经 IAPWriteByte 初始化，再读回 IAP_CMD 确认供电、时钟与接口模式已生效。R07-HW-01-113 处理 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 时，把 IAPWriteByte 与 IAPReadByte 的调用顺序画成时序，并保留 5.0 V 与 25±2°C 条件。
+在 8051/STC8H 与 Keil C51/SDCC 上配置 STC8H8K64U 存储与排针，先经 IAPWriteByte 初始化，再读回 IAP_CMD 确认供电、时钟与接口模式已生效。处理 STC8H8K64U 存储与排针的擦除块/页大小与地址映射时，把 IAPWriteByte 与 IAPReadByte 的调用顺序画成时序，并保留 5.0 V 与 25±2°C 条件。
 
-- 平台事实（R07-HW-01-113）：STC8H 内置 8 KB EEPROM 与 8 KB XRAM，SPI P2.2–P2.5 外接 W25Q64，UART ISP 115200 下载 64 KB 约 3 s。
-- 对象与接口（R07-HW-01-113）：STC8H8K64U 存储与排针 须同时核对 P3.0/RXD、IAP_CMD 与 IAP_TRIG 的读回条件。
-- 公式展开（R07-HW-01-113）：页写 2048 B/2 ms；扇区 2 KB 擦除 45 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 10 年。
+- 平台事实：STC8H 内置 8 KB EEPROM 与 8 KB XRAM，SPI P2.2–P2.5 外接 W25Q64，UART ISP 115200 下载 64 KB 约 3 s。
+- 对象与接口：STC8H8K64U 存储与排针须同时核对 P3.0/RXD、IAP_CMD 与 IAP_TRIG 的读回条件。
+- 公式展开：页写 2048 B/2 ms；扇区 2 KB 擦除 45 ms；寿命 300000 次@每天 10 次≈82.2 年；保留 10 年。
 
-- R07-HW-01-113 的公式口径按 63 KB、页 2048 B、擦 45 ms、300000 次 记录（数值口径 datasheet），条件变化须重新代入计算。
+- 的公式口径按 63 KB、页 2048 B、擦 45 ms、300000 次记录（数值口径 datasheet），条件变化须重新代入计算。
 
-- R07-HW-01-113 的平台参数速查（8051/STC8H 与 Keil C51/SDCC，2026-12-17 资料口径）：
+- 的平台参数速查（8051/STC8H 与 Keil C51/SDCC，2026-12-17 资料口径）：
 
-| 平台参数速查（R07-HW-01-113） | 8051/STC8H 与 Keil C51/SDCC · SPI/QSPI Flash 存储 |
+| 平台参数速查 | 8051/STC8H 与 Keil C51/SDCC · SPI/QSPI Flash 存储 |
 | --- | --- |
 | 寄存器/配置 | IAP_CMD、IAP_CONTR、IAP_TRIG、WDT_CONTR |
 | 接口调用 | IAPReadByte、IAPWriteByte、IAPSectorErase、UartSendStr |
 | 引脚/通道 | P2.2/CS、P2.3/MOSI、P3.0/RXD |
 | 中断/事件 | UART1_IRQn、Timer0_IRQn、WDT_IRQn |
 | 错误/边界 | IAP_ERR_TIMEOUT、UART_FE、WDT_RESET |
-| 平台事实 | STC8H8K64U 64 KB Flash 扇区 512 B，IAP_CMD 0x02 写/0x03 读/0x05 擦，IAP_TRIG 0x5A/0xA5，写约 6 ms。；STC8H 内置 8 KB EEPROM 与 8 KB XRAM，SPI P2.2–P2.5 外接 W25Q64，UART ISP 115200 下载 64 KB 约 3 s。 |
-| 关键数值 | 介质与容量 0.062 MB SPI NOR/NAND，页 2048 B，扇区 2 KB；时钟与带宽 SCK 80 MHz，SPI 读 10.0 MB/s，QSPI 40 MB/s；擦写时序 页写 2 ms，扇区擦除 45 ms；耐久与保留 擦写 300000 次，数据保留 10 年 |
+| 平台事实 | STC8H8K64U 64 KB Flash 扇区 512 B，IAP_CMD 0x02 写/0x03 读/0x05 擦，IAP_TRIG 0x5A/0xA5，写约 6 ms。；STC8H 内置 8 KB EEPROM 与 8 KB XRAM，SPI P2.2–P2.5 外接 W25Q64，UART ISP 115200 下载 64 KB 约 3 s。|
+| 关键数值 | 介质与容量 0.062 MB SPI NOR/NAND，页 2048 B，扇区 2 KB；时钟与带宽 SCK 80 MHz，SPI 读 10.0 MB/s，QSPI 40 MB/s；擦写时序页写 2 ms，扇区擦除 45 ms；耐久与保留擦写 300000 次，数据保留 10 年 |
 | 术语缩写 | NOR、NAND、SPI、QSPI、OSPI、XIP、SDIO、eMMC、EEPROM、FRAM、NVS、CRC、ECC、LFS、FATFS、OTA、A/B、DFU、UF2、MCUboot、WP、RDP、JEDEC ID |
 | 标准/规范 | JEDEC JESD216 SFDP、JESD84-B51 eMMC 5.1、SD Physical Layer 9.x、ONFI 4.2、POSIX.1-2017、LittleFS 2.9、FatFs R0.15、SPIFFS 1.5、MCUboot 1.7、U-Boot 2024.04 |
-| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 STC8H8K64U 存储与排针 数据手册为准 |
+| 资源/环境 | 供电 5.0 V、环境 −40°C 至 85°C、峰值 100 mA；具体资源以 STC8H8K64U 存储与排针数据手册为准 |
 
-- R07-HW-01-113 的核对基线（8051/STC8H 与 Keil C51/SDCC，2026-12-17 资料口径）：
+- 的核对基线（8051/STC8H 与 Keil C51/SDCC，2026-12-17 资料口径）：
 
-| 基线项（R07-HW-01-113） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 介质与容量 | 0.062 MB SPI NOR/NAND，页 2048 B，扇区 2 KB |
 | 时钟与带宽 | SCK 80 MHz，SPI 读 10.0 MB/s，QSPI 40 MB/s |
@@ -191,44 +188,48 @@ R07-HW-01-113 处理 STC8H8K64U 存储与排针 的 擦除块/页大小与地址
 | 耐久与保留 | 擦写 300000 次，数据保留 10 年 |
 | 环境/验收 | 供电 5.0 V ±5%、峰值 100 mA，25±2°C 连续采样 1000 次，老化 24 h，容差 ±0.5% |
 
-## 知识点 6：验收与来源：STC8H8K64U 存储与排针的擦除块/页大小与地址映射（R07-HW-01-113）
+## 知识点 6：验收与来源：STC8H8K64U 存储与排针的擦除块/页大小与地址映射
 
-STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射 在 R07-HW-01-113 里，核对 P3.0/RXD 波形、IAP_CMD 读回与 UART1_IRQn 计数，量产前追加 72 h 压力测试。维护窗口内复核 STC8H8K64U 存储与排针 的 擦除块/页大小与地址映射，R07-HW-01-113 建议核对上游文件系统/协议/SDK 发布说明是否影响本页参数。
+STC8H8K64U 存储与排针的擦除块/页大小与地址映射在里，核对 P3.0/RXD 波形、IAP_CMD 读回与 UART1_IRQn 计数，量产前追加 72 h 压力测试。维护窗口内复核 STC8H8K64U 存储与排针的擦除块/页大小与地址映射，建议核对上游文件系统/协议/SDK 发布说明是否影响本页参数。
 
-- R07-HW-01-113 交付前逐项勾选：
-- [ ] 确认 STC8H8K64U 存储与排针 型号/修订版、8051/STC8H 与 Keil C51/SDCC 工具链版本（Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪）与记录号 R07-HW-01-113 已归档。
-- [ ] 核对 R07-HW-01-113 的 P3.0/RXD 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 STC8H8K64U 存储与排针型号/修订版、8051/STC8H 与 Keil C51/SDCC 工具链版本（Keil C51 或 SDCC + STC-ISP 下载 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 P3.0/RXD 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 IAP_CMD 与 IAP_TRIG，确认 IAPWriteByte 调用成功且无 IAP_ERR_TIMEOUT。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R07-HW-01-113 的 63 KB、页 2048 B、擦 45 ms、300000 次 与 页 2048 B、擦 45 ms、耐久 300000 次。
-- [ ] 完成 高速 边界测试：5.0 V 拉偏、满盘/断电与异常注入、UART_FE 注入。
-- [ ] 保存 R07-HW-01-113 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 63 KB、页 2048 B、擦 45 ms、300000 次与页 2048 B、擦 45 ms、耐久 300000 次。
+- [ ] 完成高速边界测试：5.0 V 拉偏、满盘/断电与异常注入、UART_FE 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R07-HW-01-113 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
+- 的数值口径为 datasheet，实物设计与量产前按具体型号数据手册、文件系统与协议文档及勘误表复核。
 
-- 资料与版本口径（R07-HW-01-113）：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 STC8H8K64U 存储与排针 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范；SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档；寄存器、引脚、存储参数均为面向 STC8H8K64U 存储与排针的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 7：STC8H8K64U 存储与排针：故障定位与保护动作（R07-HW-01-113）
+## 知识点 7：STC8H8K64U 存储与排针：故障定位与保护动作
 
-当 STC8H8K64U 存储与排针 读数跳动或挂载失败，R07-HW-01-113 优先检查去耦与地回流，再核对 63 KB、页 2048 B、擦 45 ms、300000 次 是否越界。对 STC8H8K64U 存储与排针 做边界注入，R07-HW-01-113 覆盖断线、满载、错配置、掉电与 UART1_IRQn 抢占，记录检测时间与恢复动作。
+当 STC8H8K64U 存储与排针读数跳动或挂载失败，优先检查去耦与地回流，再核对 63 KB、页 2048 B、擦 45 ms、300000 次是否越界。对 STC8H8K64U 存储与排针做边界注入，覆盖断线、满载、错配置、掉电与 UART1_IRQn 抢占，记录检测时间与恢复动作。
 
-- R07-HW-01-113 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R07-HW-01-113） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/ID 读 0xFF | P3.0/RXD 复用、供电未起、IAP_CMD 未使能 | 读回 IAP_CMD 与 IAP_TRIG，量 5.0 V 供电 | 按初始化顺序修复并回归 |
 | IAP_ERR_TIMEOUT | 页边界/写保护/超时配置或介质错误 | 查 UART1_IRQn 事件计数、P3.0/RXD 波形与 IAPWriteByte 返回值 | 修正配置、擦除对齐或超时 |
-| UART_FE | 空间不足/校验失败/负载过高 | 记录 63 KB、页 2048 B、擦 45 ms、300000 次 与日志时间戳 | 清空间、重新签名或降载 |
-| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录 页 2048 B、擦 45 ms、耐久 300000 次 与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
+| UART_FE | 空间不足/校验失败/负载过高 | 记录 63 KB、页 2048 B、擦 45 ms、300000 次与日志时间戳 | 清空间、重新签名或降载 |
+| 偶发损坏/复位 | 掉电保持不足/写保护/坏块/ECC | 记录页 2048 B、擦 45 ms、耐久 300000 次与 30 min 稳定性 | 加去耦、双副本、坏块跳过与重试 |
 
-- R07-HW-01-113 的边界测试覆盖 63 KB、页 2048 B、擦 45 ms、300000 次 与 IAP_ERR_TIMEOUT / UART_FE，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 63 KB、页 2048 B、擦 45 ms、300000 次与 IAP_ERR_TIMEOUT / UART_FE，每次只改一个变量并保留前后证据。
 
-- 边界清单（R07-HW-01-113）：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 IAP_ERR_TIMEOUT 与 UART_FE；修复前后写回复盘表。
+- 边界清单：5.0 V ±10%、25°C 至高温、满盘/满队列与断电注入、异常 IAP_ERR_TIMEOUT 与 UART_FE；修复前后写回复盘表。
 
-## 交叉链接（R07-HW-01-113）
+## 交叉链接
 
-> 以下链接把 R07-HW-01-113 中的 STC8H8K64U 存储与排针 与 擦除块/页大小与地址映射 放回 存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 STC8H8K64U 存储与排针与擦除块/页大小与地址映射放回存储/文件系统/OTA 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [深化：数组与字符串：控制流与状态机（验收）](/docs/software/sw-03-deepen/028-shenhua-obj02-asp05)（软件编程 · SW-03）
+- [数组与字符串：控制流与状态机（验收）](/docs/software/sw-03-deepen/028-shenhua-obj02-asp05)（软件编程 · SW-03）
 - [AI 采集数据落盘：常见卡点与突破（对照）](/docs/course/r07-cr08-edge-ai-storage-roadmap/065-filesystem-07-16-storage-stuck-points)（课程路线 · CR-08）
 - [nRF54L15 MCUboot 与 OTA：分区表与双 Bank 启动（满盘）](/docs/chips/r07-ch04-nrf-storage/014-ota-09-06-partition-dualbank-map)（芯片专栏 · CH-04）
+
+---
+
+**上一篇**：[nRF52840 DK QSPI 与外部存储：擦除块/页大小与地址映射（高速）](./064-spi-flash-07-04-erase-page-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Arduino Uno R3 ATmega328P 存储入门：卡检测/写保护/热插拔 ESD（回](./066-eeprom-09-08-cd-wp-esd.md)

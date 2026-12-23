@@ -1,15 +1,13 @@
 ---
-title: "STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL · R01-004）"
-description: "STC8 API 对照速查表：Keil 中断嵌套/优先级；适用 STC8H4K64TL 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL）"
+description: "STC8 API 对照速查表：Keil 中断嵌套/优先级；适用 STC8H4K64TL 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/API 对照"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "API 对照"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H4K64TL / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 官方 SDK API 参考与例程（2026-12 核验）"
 ---
 
-# STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL · R01-004）
+# STC8 API 对照速查表：Keil 中断嵌套/优先级（STC8H4K64TL）
 
-> **适用型号/版本**：STC8（代表型号：STC8H4K64TL）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H4K64TL）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -52,17 +50,17 @@ sources:
 
 | 功能 | API A（Keil C51） | API B（SDCC） | 差异/注意 |
 | --- | --- | --- | --- |
-| Keil 中断嵌套/优先级 | Keil: IP/IE；'using 1' 切换寄存器组；void isr() interrupt 1 using 1 | SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC） | 8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用 |
+| Keil 中断嵌套/优先级 | Keil: IP/IE；'using 1' 切换寄存器组；void isr interrupt 1 using 1 | SDCC: __interrupt(1) __using(1)；优先级设置 IP/IPH（STC） | 8051 默认两级优先级；STC15/8 有 IPH/IP1H 等 4 级；寄存器组切换节省压栈但注意函数调用 |
 | 定时器/计数器外部计数 | Keil: TMOD 设置 C/T 位；T0/T1 引脚 P3.4/P3.5 输入计数 | SDCC: 相同；STC 扩展定时器/T 引脚映射按型号 | 外部脉冲频率上限/最小脉宽；GATE 门控；计数溢出中断；施密特/电平兼容 |
 | 8051 与 STC 扩展外设对照 | 经典 8051: 仅 Timer0/1、UART、4 端口；STC15/8: 额外 ADC/PWM/SPI/I2C/UART2–4/LVD/WDT | 对应库/头文件按型号（STC15.H/STC8H.H） | 从 STC89 迁到 STC15/8 时寄存器名/时钟模式/中断号变化；需逐项改初始化与波特率公式 |
-| 看门狗 | Keil (STC): WDT_CONTR = 0x34; // EN_WDT + 预分频；WDT_CONTR \|= 0x10; // 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
+| 看门狗 | Keil (STC): WDT_CONTR = 0x34; / EN_WDT + 预分频；WDT_CONTR \|= 0x10; / 喂狗 | SDCC: 相同；经典 8051 无内置 WDT | STC WDT 位定义/分频/喂狗序列按手册；下载选项也可能启用 WDT；低功耗下行为 |
 | GPIO 输入/上下拉 | Keil: P1 = 0xFF; if (P1_0 == 0) ... / sbit 定义 | SDCC: P1 = 0xFF; if (!(P1 & 0x01)) ...；STC: PnM0/PnM1 配置模式 | 经典 8051 准双向口（弱上拉），输入前写 1；P0 开漏；STC15/8 可配推挽/高阻/上下拉 |
-| 编译器差异（Keil vs SDCC） | Keil: 'sfr'/'sbit'/'interrupt n'/'using n'/'_nop_()'/'bit'；'<reg51.h>' | SDCC: '__sfr __at'/'__sbit __at'/'__interrupt(n)'/'__using(n)'/'__asm nop __endasm'；'<8051.h>' | 代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对 |
+| 编译器差异（Keil vs SDCC） | Keil: 'sfr'/'sbit'/'interrupt n'/'using n'/'_nop_'/'bit'；'<reg51.h>' | SDCC: '__sfr __at'/'__sbit __at'/'__interrupt(n)'/'__using(n)'/'__asm nop __endasm'；'<8051.h>' | 代码移植需替换关键字/中断语法/延时/内联汇编；两编译器优化/寄存器分配不同；中断号核对 |
 
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -94,7 +92,7 @@ void timer0_isr(void) interrupt 1 {
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「Keil 中断嵌套/优先级」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「Keil 中断嵌套/优先级」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「Keil 中断嵌套/优先级」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：API 对照 / r01-stc8-api-007](./r01-stc8-api-007.md)
+
+---
+
+**上一篇**：[STC8 API 对照速查表：端口定义/输出（STC8A8K64S4A12）](./r01-stc8-api-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 API 对照速查表：低功耗/空闲模式（STC8H8K64U）](./r01-stc8-api-005.md)

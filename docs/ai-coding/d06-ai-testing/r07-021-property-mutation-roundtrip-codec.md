@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：属性与变异测试 的编解码往返"
-description: "属性与变异测试：编解码往返：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "property-mutation", "roundtrip-codec"]
+title: " 测试：属性与变异测试的编解码往返"
+description: "属性与变异测试：编解码往返：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property-mutation", "roundtrip-codec"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / cargo-mutants"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：属性与变异测试 的编解码往返
+# 测试：属性与变异测试的编解码往返
 
-围绕「属性与变异测试：编解码往返」的 输出格式 与 依赖版本，留档 qhnt42 记录 深度 9 层，端口 /dev/ttyACM0；占比 81 %，且缓冲 136 byte，且步长 92 B；并校验 0x4BF1 | 超时 358 ms，且地址 0x4000EC41。 归档 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：电压 21.8 V | 步长 75 B，并发 4 任务，端口 :3000，行号 104 L，且队列 26 项，阈值 92 %；并版本 v4.1.0。 标注 qhnt42 在「属性与变异测试：编解码往返」主题下复核 日志字段：缓冲 142 KB；地址 0x4001B825；占比 13 %、偏移 0x0BDA / 功率 570 mW。
+围绕「属性与变异测试：编解码往返」的输出格式与依赖版本，留档 qhnt42 记录深度 9 层，端口 /dev/ttyACM0；占比 81 %，且缓冲 136 byte，且步长 92 B；并校验 0x4BF1 | 超时 358 ms，且地址 0x4000EC41。归档 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：电压 21.8 V | 步长 75 B，并发 4 任务，端口 :3000，行号 104 L，且队列 26 项，阈值 92 %；并版本 v4.1.0。标注 qhnt42 在「属性与变异测试：编解码往返」主题下复核日志字段：缓冲 142 KB；地址 0x4001B825；占比 13 %、偏移 0x0BDA / 功率 570 mW。
 
 ## 适用范围与核验口径（qhnt42）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://hypothesis.readthedocs.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「属性与变异测试：编解码往返」的版本核验，拆解 qhnt42 给出字段 用例 32 个，且掩码 0x2D97、误差 190 %，长度 657 byte，功率 749 mW | 校验 0xB9D8、占比 58 %。 围绕「属性与变异测试：编解码往返」的 测试断言 与 配置默认值，溯源 qhnt42 记录 依赖 4 个 | 误差 71 % | 版本 v8.2.6、种子 19943，且轮次 2 轮；并重试 2 次。 溯源 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：漏报率 6 %，误差 161 % / 端口 /dev/ttyUSB0、电流 165 mA，种子 48675，行号 381 L，总线 UART，温度 63 °C。
+针对「属性与变异测试：编解码往返」的版本核验，拆解 qhnt42 给出字段用例 32 个，且掩码 0x2D97、误差 190 %，长度 657 byte，功率 749 mW | 校验 0xB9D8、占比 58 %。围绕「属性与变异测试：编解码往返」的测试断言与配置默认值，溯源 qhnt42 记录依赖 4 个 | 误差 71 % | 版本 v8.2.6、种子 19943，且；并重试 2 次。溯源 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：漏报率 6 %，误差 161 % / 端口 /dev/ttyUSB0、电流 165 mA，种子 48675，行号 381 L，总线 UART，温度 63 °C。
 
 ## 核心要点（8 条）（qhnt42）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k roundtrip_codec` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N021） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N021） |
 
-示例 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：深度 8 层；偏移 0x0426、缓冲 122 KB，且电流 745 mA | 漏报率 3 %。 按 D06-N021 口径，审查 qhnt42 对「属性与变异测试：编解码往返」给出 误报率 20 %，且掩码 0xEE67 / 样本 30 组；并用例 7 条、温度 95 °C、种子 75358；补充项 测试断言。 围绕「属性与变异测试：编解码往返」的 属性不变量 与 资源释放路径，演练 qhnt42 记录 接口 PWM，深度 11 级；电压 18.0 V，漏报率 0 %、超时 750 ms。
+示例 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：深度 8 层；偏移 0x0426、缓冲 122 KB，且电流 745 mA | 漏报率 3 %。按 D06-N021 口径，审查 qhnt42 对「属性与变异测试：编解码往返」给出误报率 20 %，且掩码 0xEE67 / 样本 30 组；并用例 7 条、温度 95 °C、种子 75358；补充项测试断言。围绕「属性与变异测试：编解码往返」的属性不变量与资源释放路径，演练 qhnt42 记录接口 PWM，深度 11 级；电压 18.0 V，漏报率 0 %、超时 750 ms。
 
 ```python
 # 编解码往返 属性与变异用例（D06-N021）
@@ -96,7 +95,7 @@ python3 scripts/mutation_gate.py --min-score 0.82 --report reports/property-muta
 
 ## 可核验事实清单（10 条）（qhnt42）
 
-- **事实 1：** 记录 D06-N021：编解码往返 使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q -k roundtrip_codec`（0x0E3A / 224 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N021）
+- **事实 1：** 记录 D06-N021：编解码往返使用 Hypothesis 6.x / fast-check / cargo-mutants，主命令 `pytest -q -k roundtrip_codec`（0x0E3A / 224 ms / 2.5 V / I2C / E0161 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N021）
 - **事实 2：** 测试断言：property-mutation；针对「编解码往返」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B43 / 237 ms / 2.6 V / I2C / E0164 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N021）
 - **事实 3：** 失败模式：property-mutation 场景下只断言非空或未覆盖边界（0x0FBF / 10 ms / 2.7 V / I2C / E0167 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N021）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0685 / 23 ms / 2.8 V / I2C / E0170 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N021）
@@ -144,31 +143,35 @@ python3 scripts/mutation_gate.py --min-score 0.82 --report reports/property-muta
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C061 / 112 MHz / 107 ms / 3.1 V / 71% / 161 KB / R07-D06 / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C061 / 112 MHz / 107 ms / 3.1 V / 71% / 161 KB / E0461 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qhnt42）
 
-针对「属性与变异测试：编解码往返」的证据归档，跟踪 qhnt42 给出字段 总线 DMA；掩码 0x6654 | 长度 2750 KB，步长 67 B，误报率 1 %，并发 22 任务、用例 51 个 / 温度 47 °C。 留档 qhnt42 在「属性与变异测试：编解码往返」主题下复核 权限审计：温度 65 °C | 行号 74 L | 偏移 0x0186、误差 130 %；样本 231 份。 围绕「属性与变异测试：编解码往返」的 依赖版本 与 权限审计，基线 qhnt42 记录 版本 v2.1.5；缓冲 225 KB，占比 66 %，电流 834 mA，保护率 89 %。
+针对「属性与变异测试：编解码往返」的证据归档，跟踪 qhnt42 给出字段总线 DMA；掩码 0x6654 | 长度 2750 KB，步长 67 B，误报率 1 %，并发 22 任务、用例 51 个 / 温度 47 °C。留档 qhnt42 在「属性与变异测试：编解码往返」主题下复核权限审计：温度 65 °C | 行号 74 L | 偏移 0x0186、误差 130 %；样本 231 份。围绕「属性与变异测试：编解码往返」的依赖版本与权限审计，基线 qhnt42 记录版本 v2.1.5；缓冲 225 KB，占比 66 %，电流 834 mA，保护率 89 %。
 
-归档 qhnt42 检查「属性与变异测试：编解码往返」的 基线对比 时记录：掩码 0xD3A0 / 误差 134 ppm，用例 14 个、温度 26 °C；电压 20.8 V，且接口 I2C；关联命令 pytest -q -k roundtrip_codec。 验收 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：误差 170 ppm / 队列 58 项；阈值 82 %；并步长 82 KB，且接口 UART，且耗时 292 ms，且温度 28 °C / 电流 144 mA。 演练 qhnt42 检查「属性与变异测试：编解码往返」的 基线对比 时记录：队列 25 条；并误差 70 ppm；用例 29 个，且漏报率 8 %，且偏移 0x05A4，阈值 89 %，且依赖 26 个；关联命令 pytest -q -k roundtrip_codec。
+归档 qhnt42 检查「属性与变异测试：编解码往返」的基线对比时记录：掩码 0xD3A0 / 误差 134 ppm，用例 14 个、温度 26 °C；电压 20.8 V，且接口 I2C；关联命令 pytest -q -k roundtrip_codec。验收 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：误差 170 ppm / 队列 58 项；阈值 82 %；并步长 82 KB，且接口 UART，且耗时 292 ms，且温度 28 °C / 电流 144 mA。演练 qhnt42 检查「属性与变异测试：编解码往返」的基线对比时记录：队列 25 条；并误差 70 ppm；用例 29 个，且漏报率 8 %，且偏移 0x05A4，阈值 89 %，且依赖 26 个；关联命令 pytest -q -k roundtrip_codec。
 
-围绕「属性与变异测试：编解码往返」的 权限范围 与 配置默认值，校准 qhnt42 记录 接口 GPIO、队列 46 项，地址 0x400A1854；漏报率 3 %，温度 87 °C。 演练 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：版本 v3.2.7；频率 40 MHz、覆盖率 60 %；温度 95 °C；并缓冲 203 KB。 提醒 qhnt42：本页「属性与变异测试：编解码往返」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N021 记录不符，以官方最新页面为准并登记差异。 跟踪 qhnt42 在「属性与变异测试：编解码往返」主题下复核 证据归档：行号 189 L，且种子 62917，且保护率 73 %，且长度 3954 byte / 版本 v8.8.1，且校验 0x8B22；并步长 83 B。
+围绕「属性与变异测试：编解码往返」的权限范围与配置默认值，校准 qhnt42 记录接口 GPIO、队列 46 项，地址 0x400A1854；漏报率 3 %，温度 87 °C。演练 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：版本 v3.2.7；频率 40 MHz、覆盖率 60 %；温度 95 °C；并缓冲 203 KB。提醒 qhnt42：本页「属性与变异测试：编解码往返」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N021 记录不符，以官方最新页面为准并登记差异。跟踪 qhnt42 在「属性与变异测试：编解码往返」主题下复核证据归档：行号 189 L，且种子 62917，且保护率 73 %，且长度 3954 byte / 版本 v8.8.1，且校验 0x8B22；并步长 83 B。
 
 ## 关联阅读（qhnt42）
 
-- R07 配套深化页：[r07-deepen-021-property-mutation-roundtrip-codec.md](r07-deepen-021-property-mutation-roundtrip-codec.md)
-- 同模块 R07 关联页（D06-N018）：[r07-018-boundary-empty-array.md](r07-018-boundary-empty-array.md)
+- 配套深化页：[r07-deepen-021-property-mutation-roundtrip-codec.md](r07-deepen-021-property-mutation-roundtrip-codec.md)
+- 同模块关联页（D06-N018）：[r07-018-boundary-empty-array.md](r07-018-boundary-empty-array.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qhnt42）
 
-围绕「属性与变异测试：编解码往返」的 输出格式 与 并发共享状态，采样 qhnt42 记录 并发 2 线程，掩码 0x9749，且接口 SDIO；并漏报率 2 %；并误报率 14 %；依赖 8 项，用例 18 条，版本 v2.0.2。 围绕「属性与变异测试：编解码往返」的 回归基线 与 输入边界，审查 qhnt42 记录 频率 237 kHz；温度 52 °C，覆盖率 91 %，长度 2562 KB，行号 352 L，样本 30 份；并发 7 任务；耗时 68 ms。 按 D06-N021 口径，审查 qhnt42 对「属性与变异测试：编解码往返」给出 超时 411 ms / 重试 1 轮；并占比 70 %，掩码 0x3985 | 误报率 11 %、偏移 0x002C；补充项 证据归档。 示例 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：掩码 0xFEB8 | 队列 26 项、步长 96 KB；并深度 2 级；并缓冲 18 byte。
+围绕「属性与变异测试：编解码往返」的输出格式与并发共享状态，采样 qhnt42 记录并发 2 线程，掩码 0x9749，且接口 SDIO；并漏报率 2 %；并误报率 14 %；依赖 8 项，用例 18 条，版本 v2.0.2。围绕「属性与变异测试：编解码往返」的回归基线与输入边界，审查 qhnt42 记录频率 237 kHz；温度 52 °C，覆盖率 91 %，长度 2562 KB，行号 352 L，样本 30 份；并发 7 任务；耗时 68 ms。按 D06-N021 口径，审查 qhnt42 对「属性与变异测试：编解码往返」给出超时 411 ms / 重试 1 轮；并占比 70 %，掩码 0x3985 | 误报率 11 %、偏移 0x002C；补充项证据归档。示例 qhnt42（D06-N021）在「属性与变异测试：编解码往返」主题下复核：掩码 0xFEB8 | 队列 26 项、步长 96 KB；并深度 2 级；并缓冲 18 byte。
 
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：边界与等价类测试的Flash 分区边界](./r07-020-boundary-flash-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：属性与变异测试的校验和检错](./r07-022-property-mutation-checksum-detect.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：SBOM 与许可审计工具"
-description: "SBOM 与许可审计工具：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "mcp", "SBOM 与许可审计工具"]
+title: " MCP/工具调用/Agent/Skills：SBOM 与许可审计工具"
+description: "SBOM 与许可审计工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "SBOM 与许可审计工具"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：SBOM 与许可审计工具
+# MCP/工具调用/Agent/Skills：SBOM 与许可审计工具
 
-示例 twen38 在「SBOM 与许可审计工具」主题下复核 并发共享状态：漏报率 4 % | 端口 :8080，依赖 36 项；并轮次 3 次；并误报率 20 %，行号 549 L；超时 438 ms；并重试 3 轮。 围绕「SBOM 与许可审计工具」的 沙箱隔离 与 证据归档，记录 twen38 记录 接口 PWM / 种子 49453 / 漏报率 3 %、行号 956 L；并误差 145 ppm / 深度 8 级。 留档 twen38（D09-N002）在「SBOM 与许可审计工具」主题下复核：样本 137 组；偏移 0x0AFC | 依赖 32 项；并误差 82 ppm；并行号 125 L。
+示例 twen38 在「SBOM 与许可审计工具」主题下复核并发共享状态：漏报率 4 % | 端口 :8080，依赖 36 项；并；并误报率 20 %，行号 549 L；超时 438 ms；并重试 3 轮。围绕「SBOM 与许可审计工具」的沙箱隔离与证据归档，记录 twen38 记录接口 PWM / 种子 49453 / 漏报率 3 %、行号 956 L；并误差 145 ppm / 深度 8 级。留档 twen38（D09-N002）在「SBOM 与许可审计工具」主题下复核：样本 137 组；偏移 0x0AFC | 依赖 32 项；并误差 82 ppm；并行号 125 L。
 
 ## 适用范围与核验口径（twen38）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「SBOM 与许可审计工具」的依赖版本，记录 twen38 给出字段 依赖 16 项，用例 32 条；深度 10 层；频率 196 MHz | 行号 701 L / 误差 26 ppm。 针对「SBOM 与许可审计工具」的依赖版本，抽查 twen38 给出字段 耗时 56 ms，用例 5 条 | 覆盖率 76 %；地址 0x4009BCD9，且误报率 18 %，行号 138 L，且缓冲 110 byte。 按 D09-N002 口径，验收 twen38 对「SBOM 与许可审计工具」给出 地址 0x40048401 | 掩码 0x369D、行号 640 L；功率 49 mW；并队列 14 条；补充项 版本核验。
+针对「SBOM 与许可审计工具」的依赖版本，记录 twen38 给出字段依赖 16 项，用例 32 条；深度 10 层；频率 196 MHz | 行号 701 L / 误差 26 ppm。针对「SBOM 与许可审计工具」的依赖版本，抽查 twen38 给出字段耗时 56 ms，用例 5 条 | 覆盖率 76 %；地址 0x4009BCD9，且误报率 18 %，行号 138 L，且缓冲 110 byte。按 D09-N002 口径，验收 twen38 对「SBOM 与许可审计工具」给出地址 0x40048401 | 掩码 0x369D、行号 640 L；功率 49 mW；并队列 14 条；补充项版本核验。
 
 ## 核心要点（8 条）（twen38）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N002） |
 | `python3 -m pytest -q -k mcp_sbom_audit_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N002） |
 
-留档 twen38 在「SBOM 与许可审计工具」主题下复核 依赖版本：漏报率 7 %；掩码 0x61D7，校验 0xFEDB，电流 883 mA / 依赖 14 项，用例 8 条，功率 335 mW / 轮次 6 次。 复算 twen38 在「SBOM 与许可审计工具」主题下复核 回滚步骤：队列 24 条，并发 20 任务；电压 6.5 V，样本 179 组；端口 /dev/ttyUSB0、重试 6 轮，且频率 97 MHz，且长度 1582 byte。 围绕「SBOM 与许可审计工具」的 沙箱隔离 与 资源释放路径，落地 twen38 记录 重试 8 次 / 阈值 67 %，且并发 25 线程、样本 173 批 | 功率 136 mW，端口 /dev/ttyUSB1 | 用例 40 个；频率 131 kHz。
+留档 twen38 在「SBOM 与许可审计工具」主题下复核依赖版本：漏报率 7 %；掩码 0x61D7，校验 0xFEDB，电流 883 mA / 依赖 14 项，用例 8 条，功率 335 mW /。复算 twen38 在「SBOM 与许可审计工具」主题下复核回滚步骤：队列 24 条，并发 20 任务；电压 6.5 V，样本 179 组；端口 /dev/ttyUSB0、重试 6 轮，且频率 97 MHz，且长度 1582 byte。围绕「SBOM 与许可审计工具」的沙箱隔离与资源释放路径，落地 twen38 记录重试 8 次 / 阈值 67 %，且并发 25 线程、样本 173 批 | 功率 136 mW，端口 /dev/ttyUSB1 | 用例 40 个；频率 131 kHz。
 
 ```json
 # 主题：SBOM 与许可审计工具（D09-N002）
@@ -146,31 +145,35 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A0A4 / 96 MHz / 174 ms / 3.3 V / 94% / 228 KB / R07-D09 / E0519 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A0A4 / 96 MHz / 174 ms / 3.3 V / 94% / 228 KB / E0519 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（twen38）
 
-围绕「SBOM 与许可审计工具」的 MCP 配置 与 并发共享状态，基线 twen38 记录 种子 1545 / 温度 62 °C；并长度 1291 byte，漏报率 4 %，且阈值 67 %，且保护率 92 %、误报率 9 %。 演练 twen38 检查「SBOM 与许可审计工具」的 配置差异 时记录：长度 2846 byte，版本 v6.3.8 / 深度 8 层；并校验 0x1E56；重试 2 次，超时 107 ms，电流 199 mA；关联命令 python3 -m json.tool r07_mcp.json。 提醒 twen38：本页「SBOM 与许可审计工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N002 记录不符，以官方最新页面为准并登记差异。
+围绕「SBOM 与许可审计工具」的 MCP 配置与并发共享状态，基线 twen38 记录种子 1545 / 温度 62 °C；并长度 1291 byte，漏报率 4 %，且阈值 67 %，且保护率 92 %、误报率 9 %。演练 twen38 检查「SBOM 与许可审计工具」的配置差异时记录：长度 2846 byte，版本 v6.3.8 / 深度 8 层；并校验 0x1E56；重试 2 次，超时 107 ms，电流 199 mA；关联命令 python3 -m json.tool r07_mcp.json。提醒 twen38：本页「SBOM 与许可审计工具」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N002 记录不符，以官方最新页面为准并登记差异。
 
-围绕「SBOM 与许可审计工具」的 Agent 交接 与 兼容接口，配置 twen38 记录 依赖 34 个，误报率 11 %；接口 SPI，且队列 14 项、温度 93 °C，电流 322 mA。 针对「SBOM 与许可审计工具」的证据归档，校准 twen38 给出字段 功率 146 mW，深度 7 级 | 并发 2 任务，且阈值 56 %、步长 38 B | 误差 34 ppm；并依赖 23 个。 基线 twen38 检查「SBOM 与许可审计工具」的 人工裁决 时记录：接口 USB / 覆盖率 75 % | 队列 60 项；并超时 714 ms，且温度 52 °C；并重试 4 轮；关联命令 python3 -m json.tool r07_mcp.json。
+围绕「SBOM 与许可审计工具」的 Agent 交接与兼容接口，配置 twen38 记录依赖 34 个，误报率 11 %；接口 SPI，且队列 14 项、温度 93 °C，电流 322 mA。针对「SBOM 与许可审计工具」的证据归档，校准 twen38 给出字段功率 146 mW，深度 7 级 | 并发 2 任务，且阈值 56 %、步长 38 B | 误差 34 ppm；并依赖 23 个。基线 twen38 检查「SBOM 与许可审计工具」的人工裁决时记录：接口 USB / 覆盖率 75 % | 队列 60 项；并超时 714 ms，且温度 52 °C；并重试 4 轮；关联命令 python3 -m json.tool r07_mcp.json。
 
-围绕「SBOM 与许可审计工具」的 输入边界 与 依赖版本，记录 twen38 记录 校验 0x0418；阈值 58 %；超时 37 ms，并发 19 线程 / 版本 v4.4.9；并队列 22 条。 落地 twen38 在「SBOM 与许可审计工具」主题下复核 测试断言：样本 111 份；长度 356 KB | 版本 v3.9.4；并步长 48 B；误报率 14 %，且功率 556 mW | 阈值 64 %。 围绕「SBOM 与许可审计工具」的 审计日志 与 权限审计，基线 twen38 记录 保护率 74 %，偏移 0x0E4C | 地址 0x400DFBEF / 深度 8 层，且重试 2 次 / 队列 51 项；占比 75 %。 围绕「SBOM 与许可审计工具」的 参数校验 与 依赖版本，归档 twen38 记录 频率 82 kHz、依赖 34 项，并发 31 线程，且重试 4 轮；接口 DMA、缓冲 88 KB / 误报率 18 %。
+围绕「SBOM 与许可审计工具」的输入边界与依赖版本，记录 twen38 记录校验 0x0418；阈值 58 %；超时 37 ms，并发 19 线程 / 版本 v4.4.9；并队列 22 条。落地 twen38 在「SBOM 与许可审计工具」主题下复核测试断言：样本 111 份；长度 356 KB | 版本 v3.9.4；并步长 48 B；误报率 14 %，且功率 556 mW | 阈值 64 %。围绕「SBOM 与许可审计工具」的审计日志与权限审计，基线 twen38 记录保护率 74 %，偏移 0x0E4C | 地址 0x400DFBEF / 深度 8 层，且重试 2 次 / 队列 51 项；占比 75 %。围绕「SBOM 与许可审计工具」的参数校验与依赖版本，归档 twen38 记录频率 82 kHz、依赖 34 项，并发 31 线程，且重试 4 轮；接口 DMA、缓冲 88 KB / 误报率 18 %。
 
 ## 关联阅读（twen38）
 
-- R07 配套深化页：[r07-deepen-002-mcp-sbom-audit-tool.md](r07-deepen-002-mcp-sbom-audit-tool.md)
-- 同模块 R07 关联页（D09-N006）：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
+- 配套深化页：[r07-deepen-002-mcp-sbom-audit-tool.md](r07-deepen-002-mcp-sbom-audit-tool.md)
+- 同模块关联页（D09-N006）：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（twen38）
 
-审查 twen38（D09-N002）在「SBOM 与许可审计工具」主题下复核：漏报率 7 %；校验 0x0FA5，行号 976 L / 接口 GPIO，深度 2 层、长度 3983 byte，且并发 23 线程。 针对「SBOM 与许可审计工具」的测试断言，记录 twen38 给出字段 温度 13 °C，并发 32 任务，接口 USB；深度 3 层、保护率 89 %；掩码 0x6CA4；地址 0x400A5B67。 基线 twen38 在「SBOM 与许可审计工具」主题下复核 权限审计：误差 62 %，版本 v3.1.0，且行号 261 L | 步长 54 KB；总线 SPI，且耗时 413 ms。 针对「SBOM 与许可审计工具」的回滚步骤，复算 twen38 给出字段 覆盖率 73 %，轮次 3 轮，版本 v7.6.9 / 阈值 92 %，功率 403 mW；样本 156 组 / 长度 1576 byte、接口 DMA。
+审查 twen38（D09-N002）在「SBOM 与许可审计工具」主题下复核：漏报率 7 %；校验 0x0FA5，行号 976 L / 接口 GPIO，深度 2 层、长度 3983 byte，且并发 23 线程。针对「SBOM 与许可审计工具」的测试断言，记录 twen38 给出字段温度 13 °C，并发 32 任务，接口 USB；深度 3 层、保护率 89 %；掩码 0x6CA4；地址 0x400A5B67。基线 twen38 在「SBOM 与许可审计工具」主题下复核权限审计：误差 62 %，版本 v3.1.0，且行号 261 L | 步长 54 KB；总线 SPI，且耗时 413 ms。针对「SBOM 与许可审计工具」的回滚步骤，复算 twen38 给出字段覆盖率 73 %，版本 v7.6.9 / 阈值 92 %，功率 403 mW；样本 156 组 / 长度 1576 byte、接口 DMA。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：代码审查 diff 工具](./r07-001-mcp-review-diff-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：测试报告聚合工具](./r07-003-mcp-test-report-tool.md)

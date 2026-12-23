@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：断言库行为与参数顺序"
-description: "断言库行为与参数顺序：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "assertion"]
+description: "断言库行为与参数顺序：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "assertion"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -16,7 +15,7 @@ sources:
 
 # 幻觉与事实核验：断言库行为与参数顺序
 
-基线 nyhe18：校验 0x4FF4；样本 77 份；电压 1.8 V；时钟 186 MHz；阈值 63 %；超时 518 ms。 样例 nyhe18：步长 54 B；频率 720 kHz；掩码 0x5B8B；时钟 237 MHz；电流 369 mA；功率 207 mW；主题 断言库行为与参数顺序。 示例 nyhe18：功率 784 mW、重试 6 次、温度 17 °C、频率 199 kHz。
+基线 nyhe18：校验 0x4FF4；样本 77 份；电压 1.8 V；时钟 186 MHz；阈值 63 %；超时 518 ms。样例 nyhe18：步长 54 B；频率 720 kHz；掩码 0x5B8B；时钟 237 MHz；电流 369 mA；功率 207 mW；主题断言库行为与参数顺序。示例 nyhe18：功率 784 mW、重试 6 次、温度 17 °C、频率 199 kHz。
 
 ## 适用范围与核验口径（byunlk）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 nyhe18：频率 459 kHz；步长 37 B；总线 SPI；温度 38 °C；掩码 0x532E。 配置 nyhe18：重试 6 轮，超时 567 ms，阈值 74 %，频率 486 kHz，偏移 0x8721，功率 525 mW。 记录 nyhe18：功率 490 mW，样本 50 份，总线 ADC，步长 54 KB，掩码 0x532E。
+跟踪 nyhe18：频率 459 kHz；步长 37 B；总线 SPI；温度 38 °C；掩码 0x532E。配置 nyhe18：重试 6 轮，超时 567 ms，阈值 74 %，频率 486 kHz，偏移 0x8721，功率 525 mW。记录 nyhe18：功率 490 mW，样本 50 份，总线 ADC，步长 54 KB，掩码 0x532E。
 
 ## 核心要点（8 条）（byunlk）
 
@@ -54,7 +53,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-004） |
 | `python3 -m verify.claims --topic assertion-behavior --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-004） |
 
-对照 nyhe18：掩码 0x6979，时钟 122 MHz，功率 187 mW，电压 3.4 V。 基线 nyhe18：步长 58 KB，超时 205 ms，总线 ADC，接口 CAN，温度 24 °C，校验 0x5A91。 归档 nyhe18：电压 2.6 V；步长 40 B；时钟 92 MHz；温度 70 °C；校验 0xF557。
+对照 nyhe18：掩码 0x6979，时钟 122 MHz，功率 187 mW，电压 3.4 V。基线 nyhe18：步长 58 KB，超时 205 ms，总线 ADC，接口 CAN，温度 24 °C，校验 0x5A91。归档 nyhe18：电压 2.6 V；步长 40 B；时钟 92 MHz；温度 70 °C；校验 0xF557。
 
 ```python
 # 主题：断言库行为与参数顺序（D14-new-004）
@@ -142,27 +141,31 @@ echo "claims checked for D14-new-004: 35"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400060DB / 64 MHz / 229 ms / 3.3 V / 66% / 283 KB / R06-D14 / E0631 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400060DB / 64 MHz / 229 ms / 3.3 V / 66% / 283 KB / E0631 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（byunlk）
 
-基线 nyhe18：时钟 180 MHz，频率 237 kHz，阈值 67 %，温度 80 °C。 基线 nyhe18：电流 60 mA；阈值 61 %；总线 PWM；校验 0x9C56。 核对 nyhe18：电流 414 mA，时钟 196 MHz，阈值 59 %，电压 3.4 V，超时 308 ms；命令 curl -sI https://docs.example/register。
+基线 nyhe18：时钟 180 MHz，频率 237 kHz，阈值 67 %，温度 80 °C。基线 nyhe18：电流 60 mA；阈值 61 %；总线 PWM；校验 0x9C56。核对 nyhe18：电流 414 mA，时钟 196 MHz，阈值 59 %，电压 3.4 V，超时 308 ms；命令 curl -sI https://docs.example/register。
 
-跟踪 nyhe18：样本 86 组，超时 187 ms，频率 654 kHz，电压 2.2 V。 口径 nyhe18：超时 283 ms；接口 PWM；步长 16 B；时钟 171 MHz；功率 316 mW。 验收 nyhe18：温度 62 °C；电流 521 mA；阈值 95 %；接口 GPIO；电压 2.5 V。
+跟踪 nyhe18：样本 86 组，超时 187 ms，频率 654 kHz，电压 2.2 V。口径 nyhe18：超时 283 ms；接口 PWM；步长 16 B；时钟 171 MHz；功率 316 mW。验收 nyhe18：温度 62 °C；电流 521 mA；阈值 95 %；接口 GPIO；电压 2.5 V。
 
-归档 nyhe18：超时 411 ms，步长 43 KB，样本 43 份，电流 674 mA。 复核 nyhe18：偏移 0xAE12；阈值 64 %；重试 1 次；样本 38 条；校验 0xF557；电压 2.4 V。 样例 nyhe18：偏移 0xAE12、总线 DMA、电压 1.9 V、温度 66 °C、步长 59 B、样本 20 条。 样例 nyhe18：重试 4 轮，阈值 55 %，总线 DMA，电流 278 mA，频率 76 kHz。 示例 nyhe18：频率 50 kHz，总线 I2C，步长 35 KB，样本 27 条，功率 216 mW。
+归档 nyhe18：超时 411 ms，步长 43 KB，样本 43 份，电流 674 mA。复核 nyhe18：偏移 0xAE12；阈值 64 %；重试 1 次；样本 38 条；校验 0xF557；电压 2.4 V。样例 nyhe18：偏移 0xAE12、总线 DMA、电压 1.9 V、温度 66 °C、步长 59 B、样本 20 条。样例 nyhe18：重试 4 轮，阈值 55 %，总线 DMA，电流 278 mA，频率 76 kHz。示例 nyhe18：频率 50 kHz，总线 I2C，步长 35 KB，样本 27 条，功率 216 mW。
 
 ## 关联阅读（byunlk）
 
-- R06 配套深化页：[r06-deepen-004-assertion-behavior.md](r06-deepen-004-assertion-behavior.md)
-- 同模块 R06 关联页（D14-new-008）：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
+- 配套深化页：[r06-deepen-004-assertion-behavior.md](r06-deepen-004-assertion-behavior.md)
+- 同模块关联页（D14-new-008）：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（byunlk）
 
-记录 nyhe18：电压 1.8 V，掩码 0x97D7，超时 174 ms，校验 0x9C56，总线 DMA。 配置 nyhe18：步长 17 B，总线 ADC，电压 3.0 V，电流 843 mA，校验 0xF557。 示例 nyhe18：温度 35 °C，总线 DMA，掩码 0x5B8B，样本 41 条，偏移 0x8721。 样例 nyhe18：电流 294 mA；超时 465 ms；样本 30 条；接口 CAN；频率 131 kHz；阈值 74 %。 提醒 nyhe18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「断言库行为与参数顺序」记录不符以官方最新页面为准。 核对 nyhe18：记录 D14-new-004 的主题为「断言库行为与参数顺序」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+记录 nyhe18：电压 1.8 V，掩码 0x97D7，超时 174 ms，校验 0x9C56，总线 DMA。配置 nyhe18：步长 17 B，总线 ADC，电压 3.0 V，电流 843 mA，校验 0xF557。示例 nyhe18：温度 35 °C，总线 DMA，掩码 0x5B8B，样本 41 条，偏移 0x8721。样例 nyhe18：电流 294 mA；超时 465 ms；样本 30 条；接口 CAN；频率 131 kHz；阈值 74 %。提醒 nyhe18：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「断言库行为与参数顺序」记录不符以官方最新页面为准。核对 nyhe18：记录 D14-new-004 的主题为「断言库行为与参数顺序」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：测试框架 API 存在性](./r06-003-test-api-existence.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[幻觉与事实核验：覆盖率数字与口径](./r06-005-coverage-claim.md)

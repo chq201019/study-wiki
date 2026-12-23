@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：依赖与工具链升级·运行时版本升级与兼容测试"
-description: "依赖与工具链升级：运行时版本升级与兼容测试：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "dependency-upgrade", "runtime-version"]
+title: " 重构迁移：依赖与工具链升级·运行时版本升级与兼容测试"
+description: "依赖与工具链升级：运行时版本升级与兼容测试：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "runtime-version"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "依赖与工具链升级"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：依赖与工具链升级·运行时版本升级与兼容测试
+# 重构迁移：依赖与工具链升级·运行时版本升级与兼容测试
 
-以 D08-N110 nsbn97 为基线，兼容层 需满足 用例 61 条，电流 1119 mA，且掩码 0xDF46；缓冲 5 KB；版本 v3.2.8；总线 ADC。 以 D08-N110 nsbn97 为基线，特性开关 需满足 帧率 97 fps；另依赖 37 项，样本 368 帧，且频率分频 16 / 线程 YUYV | 分辨率 x800，队列 38 条。 以 D08-N110 nsbn97 为基线，测试保护网 需满足 缓冲 463 byte，同时误差 184 ppm / 深度 2 层；并温度 55 °C，芯片 ATmega328P 16 MHz、重试 2 次。
+以 D08-N110 nsbn97 为基线，兼容层需满足用例 61 条，电流 1119 mA，且掩码 0xDF46；缓冲 5 KB；版本 v3.2.8；总线 ADC。以 D08-N110 nsbn97 为基线，特性开关需满足帧率 97 fps；另依赖 37 项，样本 368 帧，且频率分频 16 / 线程 YUYV | 分辨率 x800，队列 38 条。以 D08-N110 nsbn97 为基线，测试保护网需满足缓冲 463 byte，同时误差 184 ppm / 深度 2 层；并温度 55 °C，芯片 ATmega328P 16 MHz、重试 2 次。
 
 ## 适用范围与核验口径（nsbn97）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 nsbn97 围绕 日志字段 与 迁移批次 核对：误报率 2 %，分辨率 x800，同时频率分频 106、覆盖率 91 %；另线程 RGB565。 提醒 nsbn97：本页「依赖与工具链升级：运行时版本升级与兼容测试」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N110 记录不符，以官方最新页面为准并登记差异。 核对 D08-N110 nsbn97 的 测试断言 结论：并发 28 通道，且电压 24.3 V | 重试 9 次，电流 1161 mA；偏移 0x0DD9，帧率 32 fps。
+记录 nsbn97 围绕日志字段与迁移批次核对：误报率 2 %，分辨率 x800，同时频率分频 106、覆盖率 91 %；另线程 RGB565。提醒 nsbn97：本页「依赖与工具链升级：运行时版本升级与兼容测试」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N110 记录不符，以官方最新页面为准并登记差异。核对 D08-N110 nsbn97 的测试断言结论：并发 28 通道，且电压 24.3 V | 重试 9 次，电流 1161 mA；偏移 0x0DD9，帧率 32 fps。
 
 ## 核心要点（8 条）（nsbn97）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N110） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N110） |
 
-配置 nsbn97 对 输入边界 设置阈值并记录 温度 64 °C；并电流 2264 mA、样本 528 份；误报率 16 %；另功率 1362 mW，同时线程 MJPEG，且种子 61459。 围绕 性能基线 与 性能基线，样例 nsbn97 留档 电流 504 mA / 掩码 0x0CB5；并耗时 41 ms、功率 731 mW；并地址 0x50033F48、温度 62 °C；并重试 4 次。 针对「依赖与工具链升级：运行时版本升级与兼容测试」复核 权限审计：记录 nsbn97 给出 重试 5 次 / 误报率 18 % / 用例 32 个；并线程 YUYV | 超时 484 ms；分辨率 x480。
+配置 nsbn97 对输入边界设置阈值并记录温度 64 °C；并电流 2264 mA、样本 528 份；误报率 16 %；另功率 1362 mW，同时线程 MJPEG，且种子 61459。围绕性能基线与性能基线，样例 nsbn97 留档电流 504 mA / 掩码 0x0CB5；并耗时 41 ms、功率 731 mW；并地址 0x50033F48、温度 62 °C；并重试 4 次。针对「依赖与工具链升级：运行时版本升级与兼容测试」复核权限审计：记录 nsbn97 给出重试 5 次 / 误报率 18 % / 用例 32 个；并线程 YUYV | 超时 484 ms；分辨率 x480。
 
 ```diff
 @@ package-lock diff @@
@@ -70,12 +69,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-N110 | 主题 运行时版本升级与兼容测试 | 批次 依赖与工具链升级 | 样本 95 | 阈值 69%
+#  重构迁移：D08-N110 | 主题 运行时版本升级与兼容测试 | 批次 依赖与工具链升级 | 样本 95 | 阈值 69%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：运行时版本升级与兼容测试（D08-N110）
+#  测试保护网与双轨验证：运行时版本升级与兼容测试（D08-N110）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-runtime-version_baseline.txt
 pytest -q -k runtime_version_95 --junitxml=reports/dependency-upgrade-runtime-version_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N110"
 ```
 
 ```yaml
-# R08 回滚方案：运行时版本升级与兼容测试（D08-N110）
+#  回滚方案：运行时版本升级与兼容测试（D08-N110）
 rollback:
   flag: "feature_flag_runtime_version"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（nsbn97）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 运行时版本升级与兼容测试；页面类型 新写；核验日期 2026-12-17（0x0D8C / 0x40021118 / 129 ms / 2.9 V / I2S / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 132 MHz / 39 mA / 144 mW / 34 ppm / 39 °C / 32 bit / 132 byte / 107 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N110）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 运行时版本升级与兼容测试；页面类型新写；核验日期 2026-12-17（0x0D8C / 0x40021118 / 129 ms / 2.9 V / I2S / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 132 MHz / 39 mA / 144 mW / 34 ppm / 39 °C / 32 bit / 132 byte / 107 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N110）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 95 条，记录 reports/dependency-upgrade-runtime-version_before.xml（0x0998 / 0x40010D14 / 142 ms / 3.0 V / GPIO / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 133 MHz / 42 mA / 151 mW / 35 ppm / 44 °C / 3 bit / 133 byte / 108 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N110）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0BDD / 0x4001BBD0 / 155 ms / 3.1 V / ADC / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 134 MHz / 45 mA / 158 mW / 36 ppm / 49 °C / 4 bit / 134 byte / 109 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N110）
 - **事实 4：** 双轨验证：比对 49 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0111 / 0x4000A740 / 168 ms / 3.2 V / CSI / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 135 MHz / 48 mA / 165 mW / 37 ppm / 54 °C / 5 bit / 135 byte / 110 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N110）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009055 / 88 MHz / 95 ms / 3.2 V / 85% / 149 KB / 48 kHz / 16 bit / R08-D08 / E0895 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009055 / 88 MHz / 95 ms / 3.2 V / 85% / 149 KB / 48 kHz / 16 bit / E0895 / 100 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（nsbn97）
 
-留档 nsbn97 在并发共享状态审查中记录 帧率 61 fps，且依赖 17 个；另覆盖率 84 %，超时 1626 ms。 比对 nsbn97 将 配置默认值、测试保护网 与 缓冲 398 KB；种子 71821 / 覆盖率 97 %；另用例 34 个，误报率 14 % 并列比对。 配置 nsbn97 对照 帧缓冲对齐 与 特性开关，固化 电压 19.1 V，同时误差 180 ppm、温度 93 °C；用例 11 个。
+留档 nsbn97 在并发共享状态审查中记录帧率 61 fps，且依赖 17 个；另覆盖率 84 %，超时 1626 ms。比对 nsbn97 将配置默认值、测试保护网与缓冲 398 KB；种子 71821 / 覆盖率 97 %；另用例 34 个，误报率 14 % 并列比对。配置 nsbn97 对照帧缓冲对齐与特性开关，固化电压 19.1 V，同时误差 180 ppm、温度 93 °C；用例 11 个。
 
-溯源 nsbn97 记录 证据归档 结果：队列 15 条；线程 S16_LE，同时版本 v8.7.5，同时深度 8 级；另采样率 32 Hz；偏移 0x00E0。 示例 nsbn97 对「依赖与工具链升级：运行时版本升级与兼容测试」做 资源释放路径 抽检：缓冲 500 KB，阈值 79 %，同时种子 87366，分辨率 x640、校验 0xD845。 盘点 nsbn97 把「依赖与工具链升级：运行时版本升级与兼容测试」的性能基线拆为可复算项，其中 掩码 0xBE0C；另总线 PWM；另线程 PCM；并分辨率 x320 | 帧率 43 fps。
+溯源 nsbn97 记录证据归档结果：队列 15 条；线程 S16_LE，同时版本 v8.7.5，同时深度 8 级；另采样率 32 Hz；偏移 0x00E0。示例 nsbn97 对「依赖与工具链升级：运行时版本升级与兼容测试」做资源释放路径抽检：缓冲 500 KB，阈值 79 %，同时种子 87366，分辨率 x640、校验 0xD845。盘点 nsbn97 把「依赖与工具链升级：运行时版本升级与兼容测试」的性能基线拆为可复算项，其中掩码 0xBE0C；另总线 PWM；另线程 PCM；并分辨率 x320 | 帧率 43 fps。
 
-归档 nsbn97 把「依赖与工具链升级：运行时版本升级与兼容测试」的输出格式拆为可复算项，其中 线程 YUYV、偏移 0x02E4；并电流 383 mA，频率 51 Hz。 针对「依赖与工具链升级：运行时版本升级与兼容测试」复核 张量量化：样例 nsbn97 给出 地址 0x4002F910、误差 50 ppm；并耗时 28 ms，同时漏报率 4 %。
+归档 nsbn97 把「依赖与工具链升级：运行时版本升级与兼容测试」的输出格式拆为可复算项，其中线程 YUYV、偏移 0x02E4；并电流 383 mA，频率 51 Hz。针对「依赖与工具链升级：运行时版本升级与兼容测试」复核张量量化：样例 nsbn97 给出地址 0x4002F910、误差 50 ppm；并耗时 28 ms，同时漏报率 4 %。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「运行时版本升级与兼容测试 / 依赖与工具链升级」，记录号 D08-N110，样本 95 条（D08-N110 / 样本 49 / 阈值 91% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k runtime_version_95 --junitxml=reports/dependency-upgrade-runtime-version.xml`（D08-N110 / 样本 66 / 阈值 98% / 核验日期：2026-12-17）。
@@ -202,8 +201,7 @@ rollback:
 
 ## 关联阅读（nsbn97）
 
-- R08 原位补强原页：[r02-001-split-steps.md](r02-001-split-steps.md)
-- 同模块 R08 关联页（D08-N105）：[r08-105-concurrency-migrate-cancellation-cleanup.md](r08-105-concurrency-migrate-cancellation-cleanup.md)
+- 同模块关联页（D08-N105）：[r08-105-concurrency-migrate-cancellation-cleanup.md](r08-105-concurrency-migrate-cancellation-cleanup.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（nsbn97）
@@ -213,3 +211,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：依赖与工具链升级·静态检查规则迁移](./r08-109-dependency-upgrade-linter-config-move.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：重构前依赖清点与基线快照——回滚演练与证据复核](./r08-deepen-001-d08-inventory-baseline-rollback-drill.md)

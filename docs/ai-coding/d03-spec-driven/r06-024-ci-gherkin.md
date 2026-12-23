@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：CI 回归门禁 的Given-When-Then 验收"
-description: "CI 回归门禁 · Given-When-Then 验收：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "ci", "gherkin"]
+title: "规格驱动：CI 回归门禁的Given-When-Then 验收"
+description: "CI 回归门禁 · Given-When-Then 验收：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "ci", "gherkin"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：CI 回归门禁 的Given-When-Then 验收
+# 规格驱动：CI 回归门禁的Given-When-Then 验收
 
-归档 byta37：接口 I2C；温度 65 °C；掩码 0xFAAC；电压 2.3 V；超时 417 ms；偏移 0x93F9。 样例 byta37：样本 37 份，时钟 60 MHz，电流 640 mA，掩码 0xA61F；主题 CI 回归门禁 · Given-When-Then 验收。 样例 byta37：温度 59 °C，频率 242 kHz，功率 823 mW，校验 0x2E41，步长 35 KB，样本 73 份。
+归档 byta37：接口 I2C；温度 65 °C；掩码 0xFAAC；电压 2.3 V；超时 417 ms；偏移 0x93F9。样例 byta37：样本 37 份，时钟 60 MHz，电流 640 mA，掩码 0xA61F；主题 CI 回归门禁 · Given-When-Then 验收。样例 byta37：温度 59 °C，频率 242 kHz，功率 823 mW，校验 0x2E41，步长 35 KB，样本 73 份。
 
 ## 适用范围与核验口径（avfnyz）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 byta37：温度 93 °C，接口 PWM，电流 560 mA，时钟 208 MHz。 归档 byta37：步长 45 B，总线 SPI，时钟 66 MHz，电流 226 mA，频率 527 kHz，接口 PWM。 验收 byta37：重试 2 轮；时钟 186 MHz；频率 278 kHz；步长 20 B。
+配置 byta37：温度 93 °C，接口 PWM，电流 560 mA，时钟 208 MHz。归档 byta37：步长 45 B，总线 SPI，时钟 66 MHz，电流 226 mA，频率 527 kHz，接口 PWM。验收 byta37：重试 2 轮；时钟 186 MHz；频率 278 kHz；步长 20 B。
 
 ## 核心要点（8 条）（avfnyz）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-024） |
 | `pytest -q -k ci_gherkin --junitxml=reports/ci-gherkin.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-024） |
 
-基线 byta37：电压 2.6 V，偏移 0xFD8F，总线 I2C，重试 5 轮，温度 75 °C。 核对 byta37：温度 57 °C；阈值 55 %；接口 I2C；电流 166 mA。 示例 byta37：频率 337 kHz；阈值 81 %；步长 13 KB；温度 44 °C；总线 PWM；校验 0x0AA0。
+基线 byta37：电压 2.6 V，偏移 0xFD8F，总线 I2C，重试 5 轮，温度 75 °C。核对 byta37：温度 57 °C；阈值 55 %；接口 I2C；电流 166 mA。示例 byta37：频率 337 kHz；阈值 81 %；步长 13 KB；温度 44 °C；总线 PWM；校验 0x0AA0。
 
 ```markdown
 # features/ci-gherkin.feature
@@ -140,27 +139,30 @@ def test_acceptance_ci_gherkin(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F047 / 136 MHz / 81 ms / 3.4 V / 93% / 135 KB / R06-D03 / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F047 / 136 MHz / 81 ms / 3.4 V / 93% / 135 KB / E0973 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avfnyz）
 
-样例 byta37：步长 57 B，温度 44 °C，电流 192 mA，时钟 121 MHz，总线 GPIO，校验 0x0AA0。 对照 byta37：步长 59 B，掩码 0xAAEE，超时 536 ms，总线 I2C。 核对 byta37：电流 631 mA，温度 63 °C，总线 SPI，功率 165 mW，超时 368 ms，步长 22 B；命令 pytest --collect-only -q。
+样例 byta37：步长 57 B，温度 44 °C，电流 192 mA，时钟 121 MHz，总线 GPIO，校验 0x0AA0。对照 byta37：步长 59 B，掩码 0xAAEE，超时 536 ms，总线 I2C。核对 byta37：电流 631 mA，温度 63 °C，总线 SPI，功率 165 mW，超时 368 ms，步长 22 B；命令 pytest --collect-only -q。
 
-验收 byta37：重试 3 轮、温度 44 °C、掩码 0xFAAC、总线 GPIO。 跟踪 byta37：频率 372 kHz、阈值 58 %、偏移 0x0A9E、电流 633 mA。 跟踪 byta37：超时 85 ms；样本 73 份；频率 296 kHz；掩码 0xA61F；阈值 90 %；时钟 90 MHz。
+验收 byta37：重试 3 轮、温度 44 °C、掩码 0xFAAC、总线 GPIO。跟踪 byta37：频率 372 kHz、阈值 58 %、偏移 0x0A9E、电流 633 mA。跟踪 byta37：超时 85 ms；样本 73 份；频率 296 kHz；掩码 0xA61F；阈值 90 %；时钟 90 MHz。
 
-跟踪 byta37：温度 68 °C；时钟 145 MHz；频率 65 kHz；掩码 0xA61F；电流 336 mA。 跟踪 byta37：电压 1.8 V，总线 GPIO，重试 5 次，偏移 0x55CC，超时 573 ms。 配置 byta37：电流 521 mA；阈值 77 %；校验 0x538F；时钟 177 MHz；频率 543 kHz；步长 2 B。 对照 byta37：频率 739 kHz；电压 3.2 V；掩码 0xFAAC；接口 SPI；时钟 237 MHz。 配置 byta37：步长 12 KB，重试 3 次，样本 39 条，校验 0x2E41。
+跟踪 byta37：温度 68 °C；时钟 145 MHz；频率 65 kHz；掩码 0xA61F；电流 336 mA。跟踪 byta37：电压 1.8 V，总线 GPIO，重试 5 次，偏移 0x55CC，超时 573 ms。配置 byta37：电流 521 mA；阈值 77 %；校验 0x538F；时钟 177 MHz；频率 543 kHz；步长 2 B。对照 byta37：频率 739 kHz；电压 3.2 V；掩码 0xFAAC；接口 SPI；时钟 237 MHz。配置 byta37：步长 12 KB，重试 3 次，样本 39 条，校验 0x2E41。
 
 ## 关联阅读（avfnyz）
 
-- R06 原位补强原页：[r01-006-given-when-then.md](r01-006-given-when-then.md)
-- 同模块 R06 关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
+- 同模块关联页（D03-new-022）：[r06-022-ci-adr.md](r06-022-ci-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avfnyz）
 
-对照 byta37：阈值 68 %，电压 2.2 V，校验 0x538F，时钟 48 MHz，总线 DMA，功率 712 mW。 对照 byta37：功率 514 mW，接口 PWM，校验 0x538F，时钟 28 MHz，电压 3.3 V。 配置 byta37：功率 594 mW，样本 38 组，超时 316 ms，重试 3 轮，阈值 66 %，温度 84 °C。 基线 byta37：温度 85 °C；电压 3.3 V；步长 51 B；时钟 204 MHz。 提醒 byta37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · Given-When-Then 验收」记录不符以官方最新页面为准。 核对 byta37：记录 D03-new-024 的主题为「CI 回归门禁 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+对照 byta37：阈值 68 %，电压 2.2 V，校验 0x538F，时钟 48 MHz，总线 DMA，功率 712 mW。对照 byta37：功率 514 mW，接口 PWM，校验 0x538F，时钟 28 MHz，电压 3.3 V。配置 byta37：功率 594 mW，样本 38 组，超时 316 ms，重试 3 轮，阈值 66 %，温度 84 °C。基线 byta37：温度 85 °C；电压 3.3 V；步长 51 B；时钟 204 MHz。提醒 byta37：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「CI 回归门禁 · Given-When-Then 验收」记录不符以官方最新页面为准。核对 byta37：记录 D03-new-024 的主题为「CI 回归门禁 · Given-When-Then 验收」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：CI 回归门禁的接口契约](./r06-023-ci-contract.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：CI 回归门禁的测试计划与追踪](./r06-025-ci-test-plan.md)

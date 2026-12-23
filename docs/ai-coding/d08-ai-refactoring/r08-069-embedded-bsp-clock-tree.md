@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：嵌入式 HAL/BSP/SDK 迁移·时钟树配置迁移与复算"
-description: "嵌入式 HAL/BSP/SDK 迁移：时钟树配置迁移与复算：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "embedded-bsp", "clock-tree"]
+title: " 重构迁移：嵌入式 HAL/BSP/SDK 迁移·时钟树配置迁移与复算"
+description: "嵌入式 HAL/BSP/SDK 迁移：时钟树配置迁移与复算：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "embedded-bsp", "clock-tree"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "嵌入式 HAL/BSP/SDK 迁移"
@@ -20,9 +19,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：嵌入式 HAL/BSP/SDK 迁移·时钟树配置迁移与复算
+# 重构迁移：嵌入式 HAL/BSP/SDK 迁移·时钟树配置迁移与复算
 
-针对权限审计场景，固化 etjq20 复算 频率 182 kHz，误报率 15 % | 样本 704 帧、队列 27 项，且采样率 68 kHz；种子 72406。 回归 etjq20 复跑 回滚演练 检查，输出 漏报率 4 % / 步长 778 B，同时并发 23 任务 / 用例 64 条。 围绕 证据归档 与 调用图，比对 etjq20 留档 帧率 112 fps，温度 74 °C；并功率 1488 mW，且频率分频 234，耗时 635 ms，样本 599 份，且芯片 MSP430F5529。
+针对权限审计场景，固化 etjq20 复算频率 182 kHz，误报率 15 % | 样本 704 帧、队列 27 项，且采样率 68 kHz；种子 72406。回归 etjq20 复跑回滚演练检查，输出漏报率 4 % / 步长 778 B，同时并发 23 任务 / 用例 64 条。围绕证据归档与调用图，比对 etjq20 留档帧率 112 fps，温度 74 °C；并功率 1488 mW，且频率分频 234，耗时 635 ms，样本 599 份，且芯片 MSP430F5529。
 
 ## 适用范围与核验口径（etjq20）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 etjq20 复跑 测试保护网 检查，输出 依赖 9 项 | 温度 13 °C / 漏报率 0 %，且队列 6 项，且样本 84 帧；帧率 101 fps；超时 94 ms。 示例 etjq20 对 输入边界 设置阈值并记录 总线 CSI，深度 9 层，缓冲 507 byte；另地址 0x4004B1F8，耗时 675 ms | 频率 157 kHz；误差 8 %。 复核 D08-N069 的条目时，etjq20 与 双轨验证 交叉验证 步长 3425 byte，并发 8 任务；并分辨率 x320，地址 0x4002570C，样本 56 组；另芯片 nRF52840 64 MHz。
+归档 etjq20 复跑测试保护网检查，输出依赖 9 项 | 温度 13 °C / 漏报率 0 %，且队列 6 项，且样本 84 帧；帧率 101 fps；超时 94 ms。示例 etjq20 对输入边界设置阈值并记录总线 CSI，深度 9 层，缓冲 507 byte；另地址 0x4004B1F8，耗时 675 ms | 频率 157 kHz；误差 8 %。复核 D08-N069 的条目时，etjq20 与双轨验证交叉验证步长 3425 byte，并发 8 任务；并分辨率 x320，地址 0x4002570C，样本 56 组；另芯片 nRF52840 64 MHz。
 
 ## 核心要点（8 条）（etjq20）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N069） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N069） |
 
-盘点 etjq20 将 资源释放路径、双轨验证 与 并发 7 通道、种子 27000；另缓冲 376 byte；温度 56 °C；误报率 1 % 并列比对。 提醒 etjq20：本页「嵌入式 HAL/BSP/SDK 迁移：时钟树配置迁移与复算」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N069 记录不符，以官方最新页面为准并登记差异。 校准 etjq20 将 帧缓冲对齐、兼容层 与 线程 int8，超时 1341 ms | 队列 31 项、地址 0x08004B34；另种子 29818；并重试 8 次 并列比对。
+盘点 etjq20 将资源释放路径、双轨验证与并发 7 通道、种子 27000；另缓冲 376 byte；温度 56 °C；误报率 1 % 并列比对。提醒 etjq20：本页「嵌入式 HAL/BSP/SDK 迁移：时钟树配置迁移与复算」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-N069 记录不符，以官方最新页面为准并登记差异。校准 etjq20 将帧缓冲对齐、兼容层与线程 int8，超时 1341 ms | 队列 31 项、地址 0x08004B34；另种子 29818；并重试 8 次并列比对。
 
 ```diff
 @@ bsp/board_v2.c @@
@@ -73,12 +72,12 @@ sources:
 +   {LCD_DC_PIN, PINMUX_GPIO}, {I2S_BCLK_PIN, PINMUX_I2S0},
   };
 + /* 时钟树复核：PLL 160 MHz -> I2S 48 kHz 分频 = 24 */
-# R08 重构迁移：D08-N069 | 主题 时钟树配置迁移与复算 | 批次 嵌入式 HAL/BSP/SDK 迁移 | 样本 77 | 阈值 80%
+#  重构迁移：D08-N069 | 主题 时钟树配置迁移与复算 | 批次 嵌入式 HAL/BSP/SDK 迁移 | 样本 77 | 阈值 80%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：时钟树配置迁移与复算（D08-N069）
+#  测试保护网与双轨验证：时钟树配置迁移与复算（D08-N069）
 set -euo pipefail
 git rev-parse HEAD > reports/embedded-bsp-clock-tree_baseline.txt
 pytest -q -k clock_tree_77 --junitxml=reports/embedded-bsp-clock-tree_before.xml
@@ -89,7 +88,7 @@ echo "test net PASS D08-N069"
 ```
 
 ```yaml
-# R08 回滚方案：时钟树配置迁移与复算（D08-N069）
+#  回滚方案：时钟树配置迁移与复算（D08-N069）
 rollback:
   flag: "feature_flag_clock_tree"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +132,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（etjq20）
 
-- **事实 1：** 重构迁移主题：嵌入式 HAL/BSP/SDK 迁移 / 时钟树配置迁移与复算；页面类型 新写；核验日期 2026-12-17（0x0654 / 0x4002DBA8 / 159 ms / 3.3 V / UART / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 162 MHz / 97 mA / 174 mW / 92 ppm / 69 °C / 30 bit / 162 byte / 281 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N069）
+- **事实 1：** 重构迁移主题：嵌入式 HAL/BSP/SDK 迁移 / 时钟树配置迁移与复算；页面类型新写；核验日期 2026-12-17（0x0654 / 0x4002DBA8 / 159 ms / 3.3 V / UART / E0187 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 162 MHz / 97 mA / 174 mW / 92 ppm / 69 °C / 30 bit / 162 byte / 281 Hz / 44 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N069）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 77 条，记录 reports/embedded-bsp-clock-tree_before.xml（0x0FB7 / 0x400231CC / 172 ms / 3.4 V / USB / E0190 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 163 MHz / 100 mA / 181 mW / 93 ppm / 74 °C / 31 bit / 163 byte / 282 Hz / 47 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N069）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0BE7 / 0x40034E50 / 185 ms / 3.5 V / CAN / E0193 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 164 MHz / 103 mA / 188 mW / 94 ppm / 79 °C / 32 bit / 164 byte / 283 Hz / 50 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N069）
 - **事实 4：** 双轨验证：比对 31 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x06AA / 0x40012988 / 198 ms / 1.8 V / DSI / E0196 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 165 MHz / 106 mA / 195 mW / 95 ppm / 84 °C / 3 bit / 165 byte / 284 Hz / 53 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N069）
@@ -181,22 +180,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000804F / 80 MHz / 89 ms / 3.1 V / 90% / 143 KB / 48 kHz / 16 bit / R08-D08 / E0550 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000804F / 80 MHz / 89 ms / 3.1 V / 90% / 143 KB / 48 kHz / 16 bit / E0550 / 94 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（etjq20）
 
-以 D08-N069 etjq20 为基线，兼容层 需满足 依赖 30 项，误报率 17 %，同时用例 56 条、校验 0x3588。 落地 etjq20 锁定 线程 int8，且端口 spidev0.0；并功率 505 mW | 耗时 226 ms 并回写 兼容接口。 样例 etjq20 在采样率审查中记录 版本 v3.7.6；端口 /dev/ttyACM0、队列 38 条；另缓冲 431 byte；另样本 22 份，地址 0x0801A708 / 芯片 ATmega328P 16 MHz。
+以 D08-N069 etjq20 为基线，兼容层需满足依赖 30 项，误报率 17 %，同时用例 56 条、校验 0x3588。落地 etjq20 锁定线程 int8，且端口 spidev0.0；并功率 505 mW | 耗时 226 ms 并回写兼容接口。样例 etjq20 在采样率审查中记录版本 v3.7.6；端口 /dev/ttyACM0、队列 38 条；另缓冲 431 byte；另样本 22 份，地址 0x0801A708 / 芯片 ATmega328P 16 MHz。
 
-基线 etjq20 复跑 依赖地图 检查，输出 频率 123 MHz；超时 1498 ms；依赖 17 项；并漏报率 6 %；并种子 22364。 以 D08-N069 etjq20 为基线，分步提交 需满足 阈值 73 %，且超时 576 ms；版本 v3.9.9，行号 938 L；并校验 0x39EA；另偏移 0x024D。 演练 etjq20 对 张量量化 设置阈值并记录 芯片 MSP430F5529，端口 /dev/ttyUSB0、阈值 71 %，同时帧率 62 fps；功率 619 mW。
+基线 etjq20 复跑依赖地图检查，输出频率 123 MHz；超时 1498 ms；依赖 17 项；并漏报率 6 %；并种子 22364。以 D08-N069 etjq20 为基线，分步提交需满足阈值 73 %，且超时 576 ms；版本 v3.9.9，行号 938 L；并校验 0x39EA；另偏移 0x024D。演练 etjq20 对张量量化设置阈值并记录芯片 MSP430F5529，端口 /dev/ttyUSB0、阈值 71 %，同时帧率 62 fps；功率 619 mW。
 
-核对 D08-N069 etjq20 的 权限审计 结论：深度 5 级 | 漏报率 0 %；分辨率 x320；重试 7 次，同时地址 0x0801A888，温度 78 °C，同时耗时 112 ms。 基线 etjq20 复跑 特性开关 检查，输出 电流 741 mA；另线程 MJPEG；温度 64 °C，且频率分频 168；行号 561 L。
+核对 D08-N069 etjq20 的权限审计结论：深度 5 级 | 漏报率 0 %；分辨率 x320；重试 7 次，同时地址 0x0801A888，温度 78 °C，同时耗时 112 ms。基线 etjq20 复跑特性开关检查，输出电流 741 mA；另线程 MJPEG；温度 64 °C，且频率分频 168；行号 561 L。
 
 - 本页属于 D08 AI 辅助重构与迁移的嵌入式 HAL/BSP/SDK 迁移，主题「时钟树配置迁移与复算 / 嵌入式 HAL/BSP/SDK 迁移」，记录号 D08-N069，样本 77 条（D08-N069 / 样本 107 / 阈值 77% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k clock_tree_77 --junitxml=reports/embedded-bsp-clock-tree.xml`（D08-N069 / 样本 124 / 阈值 84% / 核验日期：2026-12-17）。
@@ -205,8 +204,8 @@ rollback:
 
 ## 关联阅读（etjq20）
 
-- R08 配套深化页：[r08-deepen-069-d08-clock-tree-data-consistency.md](r08-deepen-069-d08-clock-tree-data-consistency.md)
-- 同模块 R08 关联页（D08-N005）：[r08-005-big-refactor-mega-pr-split.md](r08-005-big-refactor-mega-pr-split.md)
+- 配套深化页：[r08-deepen-069-d08-clock-tree-data-consistency.md](r08-deepen-069-d08-clock-tree-data-consistency.md)
+- 同模块关联页（D08-N005）：[r08-005-big-refactor-mega-pr-split.md](r08-005-big-refactor-mega-pr-split.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（etjq20）
@@ -216,3 +215,7 @@ rollback:
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：嵌入式 HAL/BSP/SDK 迁移·引脚复用表迁移与冲突检查](./r08-068-embedded-bsp-pinmux-table.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：嵌入式 HAL/BSP/SDK 迁移·SDK 版本升级与弃用 API 清理](./r08-070-embedded-bsp-sdk-version.md)

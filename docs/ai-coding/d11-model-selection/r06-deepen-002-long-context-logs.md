@@ -1,12 +1,10 @@
 ---
-title: "深化：模型选型：长上下文日志分析——R06 失败案例、复现验证与清单"
-description: "长上下文日志分析：第2层 R06 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r06", "本地与云端模型选型", "深化", "r06", "long", "deepen"]
+title: "深化：模型选型：长上下文日志分析—— 失败案例、复现验证与清单"
+description: "长上下文日志分析：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "long"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d11-model-selection/r06-002-long-context-logs.md"
 official_page: "https://docs.ollama.com/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：模型选型：长上下文日志分析——R06 失败案例、复现验证与清单
+# 模型选型：长上下文日志分析—— 失败案例、复现验证与清单
 
-复核 gmod20：功率 556 mW，阈值 78 %，频率 376 kHz，校验 0xE74A，总线 DMA，温度 74 °C。 核对 gmod20：频率 612 kHz；超时 201 ms；总线 GPIO；温度 17 °C；功率 456 mW；样本 83 条；主题 长上下文日志分析。 记录 gmod20：阈值 72 %；接口 CAN；步长 5 KB；掩码 0x0E74；总线 DMA；频率 65 kHz。
+复核 gmod20：功率 556 mW，阈值 78 %，频率 376 kHz，校验 0xE74A，总线 DMA，温度 74 °C。核对 gmod20：频率 612 kHz；超时 201 ms；总线 GPIO；温度 17 °C；功率 456 mW；样本 83 条；主题长上下文日志分析。记录 gmod20：阈值 72 %；接口 CAN；步长 5 KB；掩码 0x0E74；总线 DMA；频率 65 kHz。
 
 ## 适用范围与核验口径（glxgke）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 gmod20：总线 GPIO；频率 48 kHz；掩码 0x454C；重试 7 次；功率 325 mW；时钟 201 MHz。 口径 gmod20：接口 GPIO；功率 886 mW；样本 38 条；电压 1.8 V；校验 0xF664；步长 3 B。 口径 gmod20：时钟 109 MHz，功率 711 mW，重试 4 次，接口 UART。
+口径 gmod20：总线 GPIO；频率 48 kHz；掩码 0x454C；重试 7 次；功率 325 mW；时钟 201 MHz。口径 gmod20：接口 GPIO；功率 886 mW；样本 38 条；电压 1.8 V；校验 0xF664；步长 3 B。口径 gmod20：时钟 109 MHz，功率 711 mW，重试 4 次，接口 UART。
 
 ## 核心要点（8 条）（glxgke）
 
@@ -55,7 +53,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-deepen-002） |
 | `curl -s http://127.0.0.1:11434/api/generate -d '｛"model":"local"｝' \| head -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-deepen-002） |
 
-口径 gmod20：温度 23 °C，步长 38 B，电压 2.2 V，总线 DMA，功率 705 mW。 对照 gmod20：频率 244 kHz，电压 2.5 V，接口 CAN，样本 113 条，超时 127 ms。 验收 gmod20：电压 2.2 V；重试 4 次；校验 0xF7DA；掩码 0x0E74；偏移 0x0921。
+口径 gmod20：温度 23 °C，步长 38 B，电压 2.2 V，总线 DMA，功率 705 mW。对照 gmod20：频率 244 kHz，电压 2.5 V，接口 CAN，样本 113 条，超时 127 ms。验收 gmod20：电压 2.2 V；重试 4 次；校验 0xF7DA；掩码 0x0E74；偏移 0x0921。
 
 ```bash
 # 主题：长上下文日志分析（D11-deepen-002）
@@ -138,27 +136,31 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F070 / 136 MHz / 122 ms / 3.4 V / 77% / 176 KB / R06-D11 / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F070 / 136 MHz / 122 ms / 3.4 V / 77% / 176 KB / E0712 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（glxgke）
 
-归档 gmod20：偏移 0xC51A，温度 90 °C，步长 64 KB，掩码 0x0E74，功率 603 mW。 验收 gmod20：总线 DMA，偏移 0x3B27，电压 3.2 V，功率 226 mW。 基线 gmod20：温度 49 °C，掩码 0x00E2，阈值 61 %，频率 738 kHz，超时 307 ms；命令 ollama run qwen2.5:7b。
+归档 gmod20：偏移 0xC51A，温度 90 °C，步长 64 KB，掩码 0x0E74，功率 603 mW。验收 gmod20：总线 DMA，偏移 0x3B27，电压 3.2 V，功率 226 mW。基线 gmod20：温度 49 °C，掩码 0x00E2，阈值 61 %，频率 738 kHz，超时 307 ms；命令 ollama run qwen2.5:7b。
 
-样例 gmod20：温度 93 °C；阈值 90 %；超时 79 ms；掩码 0x0E74；重试 2 轮；时钟 162 MHz。 核对 gmod20：偏移 0xC51A、校验 0x9B1A、样本 74 条、超时 350 ms、时钟 225 MHz。 验收 gmod20：样本 32 组；电流 292 mA；时钟 215 MHz；阈值 78 %；温度 64 °C。
+样例 gmod20：温度 93 °C；阈值 90 %；超时 79 ms；掩码 0x0E74；重试 2 轮；时钟 162 MHz。核对 gmod20：偏移 0xC51A、校验 0x9B1A、样本 74 条、超时 350 ms、时钟 225 MHz。验收 gmod20：样本 32 组；电流 292 mA；时钟 215 MHz；阈值 78 %；温度 64 °C。
 
-示例 gmod20：重试 1 轮；接口 GPIO；电流 803 mA；温度 50 °C；偏移 0x0921；电压 2.2 V。 记录 gmod20：偏移 0xC51A，总线 UART，样本 16 组，校验 0xE74A。 示例 gmod20：频率 675 kHz；掩码 0x00E2；偏移 0xF1EC；步长 60 KB。 记录 gmod20：掩码 0x0468，功率 663 mW，偏移 0xF1EC，接口 CAN，超时 332 ms。 核对 gmod20：接口 DMA、重试 6 次、电流 549 mA、超时 160 ms。
+示例 gmod20：重试 1 轮；接口 GPIO；电流 803 mA；温度 50 °C；偏移 0x0921；电压 2.2 V。记录 gmod20：偏移 0xC51A，总线 UART，样本 16 组，校验 0xE74A。示例 gmod20：频率 675 kHz；掩码 0x00E2；偏移 0xF1EC；步长 60 KB。记录 gmod20：掩码 0x0468，功率 663 mW，偏移 0xF1EC，接口 CAN，超时 332 ms。核对 gmod20：接口 DMA、重试 6 次、电流 549 mA、超时 160 ms。
 
 ## 关联阅读（glxgke）
 
-- R06 基础页：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
-- 同模块 R06 关联页（D11-new-006）：[r06-006-chinese-terminology.md](r06-006-chinese-terminology.md)
+- 基础页：[r06-002-long-context-logs.md](r06-002-long-context-logs.md)
+- 同模块关联页（D11-new-006）：[r06-006-chinese-terminology.md](r06-006-chinese-terminology.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（glxgke）
 
-样例 gmod20：超时 368 ms，温度 32 °C，电流 109 mA，时钟 96 MHz，样本 117 条，电压 3.3 V。 对照 gmod20：频率 13 kHz；校验 0x9B1A；功率 528 mW；温度 64 °C。 示例 gmod20：时钟 67 MHz，步长 41 B，偏移 0xF1EC，阈值 83 %，电流 711 mA，电压 3.4 V。 核对 gmod20：校验 0xE356，温度 61 °C，超时 512 ms，功率 642 mW。 提醒 gmod20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「长上下文日志分析」记录不符以官方最新页面为准。 核对 gmod20：记录 D11-deepen-002 的主题为「长上下文日志分析」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
+样例 gmod20：超时 368 ms，温度 32 °C，电流 109 mA，时钟 96 MHz，样本 117 条，电压 3.3 V。对照 gmod20：频率 13 kHz；校验 0x9B1A；功率 528 mW；温度 64 °C。示例 gmod20：时钟 67 MHz，步长 41 B，偏移 0xF1EC，阈值 83 %，电流 711 mA，电压 3.4 V。核对 gmod20：校验 0xE356，温度 61 °C，超时 512 ms，功率 642 mW。提醒 gmod20：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「长上下文日志分析」记录不符以官方最新页面为准。核对 gmod20：记录 D11-deepen-002 的主题为「长上下文日志分析」，命令 ollama run qwen2.5:7b 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[模型选型：本地与云端测试生成取舍—— 失败案例、复现验证与清单](./r06-deepen-001-local-vs-cloud-test.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[模型选型：GGUF 量化与质量—— 失败案例、复现验证与清单](./r06-deepen-003-quantization-quality.md)

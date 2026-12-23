@@ -1,6 +1,6 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）（RP2040 ↔ RP2350 · R04-006）"
-description: "RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
@@ -8,12 +8,10 @@ tags:
   - "series/rp2040-rp2350-cross"
   - "topic/battery"
   - "battery"
-  - "round/r04"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
 series: "rp2040-rp2350-cross"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -24,9 +22,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）（RP2040 ↔ RP2350 · R04-006）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：充电芯片使能与状态（寄存器与配置）（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-006 ｜ **本页**：R04-006-rp2040-rp2350-cross-peripheral-battery
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,19 +32,19 @@ sources:
 - 芯片/内核：双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换）
 - 存储与 SDK：264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）；pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x
 - 文档版本：RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual / RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电池/充电管理：RP2040 ↔ RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V 输入），ADC0–ADC3 分压测压；USB 5V 与电池路径需管理；RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电池/充电管理：RP2040 ↔ RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V 输入），ADC0–ADC3 分压测压；USB 5V 与电池路径需管理；RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理
 - 表型/平台组：外设/寄存器（rp2040-rp2350 / rp2040-rp2350-cross）
 - 核验日期：2026-12-16
-- 本篇编号：R04-006-rp2040-rp2350-cross-peripheral-battery
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜充电芯片使能与状态（寄存器与设定）**：RP2040 ↔ RP2350（适用 RP2040 ↔ RP2350）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「充电芯片使能与状态（寄存器与设定）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号 R04-006-rp2040-rp2350-cross-peripheral-battery。
-2. **电池/充电管理 控制器与寄存器总览**：RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理；本篇聚焦「充电芯片使能与状态（寄存器与设定）」，寄存器/位域名称以 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
+1. **主题定位与适用范围｜充电芯片使能与状态（寄存器与设定）**：RP2040 ↔ RP2350（适用 RP2040 ↔ RP2350）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「充电芯片使能与状态（寄存器与设定）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
+2. **电池/充电管理控制器与寄存器总览**：RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理；本篇聚焦「充电芯片使能与状态（寄存器与设定）」，寄存器/位域名称以 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 与 SDK 头文件为准，重点比对复位值、访问宽度与保留位。
 3. **充电芯片使能与状态（寄存器与设置）｜控制与命令寄存器**：RP2040：ADC_CS、RP2040：ADC_RESULT；先查验 RP2040：ADC_FCS 的启停位、模式位与时钟使能；Pico 2 的 VSYS 输入 1.8–5.5V，电池经保护板/充电模块接 VSYS。
 4. **充电芯片使能与状态（寄存器与设置）｜状态与错误标志**：RP2040：ADC_FCS、RP2040：CLOCKS_SLEEP_EN0；RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，防止中断风暴或丢事件。
 5. **充电芯片使能与状态（寄存器与设定）｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气/模拟模式；电池分压到 0–3.3V（100k/100k + 100nF）接 ADC0/ADC1；RP2040：GPIO26–GPIO29（ADC0–ADC3 模拟输入） 与 RP2040：BOOTSEL 按键（唯一进入 UF2 引导） 的复用编号要在初始化前锁定。
-6. **充电芯片使能与状态（寄存器与设置）｜中断/DMA/触发器设置**：RP2350：ADC_CS、RP2350：ADC_RESULT 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；RP2040：adc_init() 与 RP2040：adc_gpio_init() 配合运用时注意缓冲生命周期与错误回调。
+6. **充电芯片使能与状态（寄存器与设置）｜中断/DMA/触发器设置**：RP2350：ADC_CS、RP2350：ADC_RESULT 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；RP2040：adc_init 与 RP2040：adc_gpio_init 配合运用时注意缓冲生命周期与错误回调。
 7. **充电芯片使能与状态（寄存器与设定）｜五类主题寄存器交叉查验**：同页还需查验 ADC/模拟采样：RP2040：ADC_CS；PWM/定时输出：RP2040：PWM_CH0_DIV；电源/低功耗：RP2040：CLOCKS_SLEEP_EN1；电机/执行器：RP2040：PWM_EN；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **充电芯片使能与状态（寄存器与设置）｜推荐设置顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 RP2040：ADC_FCS 与 RP2350：ADC_CS 查明写入生效。
 9. **充电芯片使能与状态（寄存器与设置）｜寄存器读回与排错**：用调试器或 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 读回关键寄存器；RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） 是「充电芯片使能与状态（寄存器与设置）」高发异常；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
@@ -69,7 +67,7 @@ sources:
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2040 · R04-006
+// pico-sdk 2.1.x · RP2040 · 
 // 主题: 充电芯片使能与状态（寄存器与配置） | 适用: RP2040 ↔ RP2350 | PICO_BOARD=pico
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
@@ -86,7 +84,7 @@ void r04_battery_read(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x · RP2350 · R04-006
+// pico-sdk 2.1.x · RP2350 · 
 // 主题: 充电芯片使能与状态（寄存器与配置） | 适用: RP2040 ↔ RP2350 | PICO_BOARD=pico2
 #include "pico/stdlib.h"
 #include "hardware/adc.h"
@@ -102,80 +100,80 @@ void r04_battery_read(void) {
 
 ## 使用与核验建议
 
-本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「充电芯片使能与状态（寄存器与设置）」场景，先锁定焦点资源 RP2040：ADC_FCS 与 RP2350：ADC_CS，再用对照表规划引脚、电平、寄存器与命令。 本表为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R04-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R04-006-rp2040-rp2350-cross-peripheral-battery）。
+本篇面向 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「充电芯片使能与状态（寄存器与设置）」场景，先锁定焦点资源 RP2040：ADC_FCS 与 RP2350：ADC_CS，再用对照表规划引脚、电平、寄存器与命令。本表为跨平台对照，涉及 RP2040 与 RP2350；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）（本篇 R04-006-rp2040-rp2350-cross-peripheral-battery 观察项）。
-- RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗）（本篇 R04-006-rp2040-rp2350-cross-peripheral-battery 观察项）。
-- RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发）（本篇 R04-006-rp2040-rp2350-cross-peripheral-battery 观察项）。
-- 电气边界：RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「充电芯片使能与状态（寄存器与设置）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇 R04-006-rp2040-rp2350-cross-peripheral-battery）
-- 版本边界：R04-006-rp2040-rp2350-cross-peripheral-battery 以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）（本篇观察项）。
+- RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗）（本篇观察项）。
+- RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发）（本篇观察项）。
+- 电气边界：RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误；未用引脚/时钟、调试器连接、探头接地与供电电流都会影响「充电芯片使能与状态（寄存器与设置）」结果，超出本篇手册范围的操作不得作为量产依据。（本篇）
+- 版本边界：以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 RP2040 与 RP2350；本表 R04-006-rp2040-rp2350-cross-peripheral-battery 迁移前先查验「充电芯片使能与状态（寄存器与设置）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 RP2040：ADC_FCS 与 RP2350：ADC_CS），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 RP2040 与 RP2350；本表迁移前先查验「充电芯片使能与状态（寄存器与设置）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 RP2040：ADC_FCS 与 RP2350：ADC_CS），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-006）
+## 模拟/功率实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「充电芯片使能与状态（寄存器与设定）」在 RP2040：ADC_FCS 上搭建最小复验，记录 `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` 的输出，并查验 `RP2350：POWMAN_*（电源管理，按 TRM）` 的读回值。
-- 任务 B：以 RP2350：ADC_CS 作交叉查验，对照 `RP2040：ADC_CS` 与 `RP2350：GPIO27/ADC1（NTC/电流采样 A1）` 查验波形、电平与状态标志，记录 R04-006 实测数据。
+- 任务 B：以 RP2350：ADC_CS 作交叉查验，对照 `RP2040：ADC_CS` 与 `RP2350：GPIO27/ADC1（NTC/电流采样 A1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）」边界场景，按本篇定位步骤排查并用 `picotool info -a build/firmware.uf2` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜R04-006｜本篇 R04-006-rp2040-rp2350-cross-peripheral-battery｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R04-006 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: 充电芯片使能与状态（寄存器与配置） | 域: 电池/充电管理 | 焦点: RP2040：ADC_FCS
 cmake -B build -DPICO_BOARD=pico2
 picotool info -a build/firmware.uf2
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 cmake -B build -DPICO_BOARD=pico
-echo 'verify R04-006 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO27/ADC1（NTC/电流采样 A1）；RP2040：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_FCS / RP2350：ADC_CS 复用与电平/量程核对 | R04-006-P680 |
-| 寄存器与标志 | RP2350：ADC_RESULT / RP2350：POWMAN_*（电源管理，按 TRM） | 示例配置值 0x69；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | R04-006-R216 |
-| 时序/功率参数（示例） | PWM 示例 1750 Hz；占空比 22%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-006-T155 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2681 mV；RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | 断电检查接线与极性后重试并记录波形 | R04-006-E840 |
-| 复核命令与证据 | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | RP2040 ↔ RP2350；保留日志/波形/寄存器读回 | R04-006-C275 |
+| 本页引脚组合 | RP2040：GPIO27/ADC1（NTC/电流采样 A1）；RP2040：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_FCS / RP2350：ADC_CS 复用与电平/量程核对 | |
+| 寄存器与标志 | RP2350：ADC_RESULT / RP2350：POWMAN_*（电源管理，按 TRM） | 示例配置值 0x69；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1750 Hz；占空比 22%；采样周期 40 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2681 mV；RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH` | RP2040 ↔ RP2350；保留日志/波形/寄存器读回 | |
 
 - 本篇比对顺序：RP2040：GPIO27/ADC1（NTC/电流采样 A1） → RP2350：ADC_RESULT → RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） → `cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-006-rp2040-rp2350-cross-battery-3719；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明（R04-006-rp2040-rp2350-cross-peripheral-battery）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 RP2040：ADC_FCS。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 RP2040：ADC_FCS。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电池/充电管理） | RP2350：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_RESULT | RP2040：adc_read() | RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | R04-006-rp2040-rp2350-cross-peripheral-battery-S1-6039 |
-| 快照 2（电池/充电管理） | RP2040：GPIO26/ADC0（电池分压采样 A0） | RP2040：ADC_FCS | RP2350：adc_init() | RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发） | R04-006-rp2040-rp2350-cross-peripheral-battery-S2-6398 |
-| 快照 3（电池/充电管理） | RP2040：GPIO27/ADC1（NTC/电流采样 A1） | RP2040：CLOCKS_SLEEP_EN0 | RP2350：adc_gpio_init() | RP2350：Pico 2 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | R04-006-rp2040-rp2350-cross-peripheral-battery-S3-6184 |
-| 快照 4（电池/充电管理） | RP2040：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V） | RP2350：ADC_CS | RP2350：adc_select_input() | RP2040：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | R04-006-rp2040-rp2350-cross-peripheral-battery-S4-6080 |
-| 快照 5（电池/充电管理） | RP2040：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2350：ADC_RESULT | RP2350：adc_read() | RP2040：充电模块发热/不充电（5V 不足、电池过放或保护板触发） | R04-006-rp2040-rp2350-cross-peripheral-battery-S5-8247 |
-| 快照 6（电池/充电管理） | RP2350：GPIO26/ADC0（电池分压采样 A0） | RP2350：ADC_FCS | RP2040：adc_init() | RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | R04-006-rp2040-rp2350-cross-peripheral-battery-S6-7313 |
-| 快照 7（电池/充电管理） | RP2350：GPIO27/ADC1（NTC/电流采样 A1） | RP2350：POWMAN_*（电源管理，按 TRM） | RP2040：adc_gpio_init() | RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | R04-006-rp2040-rp2350-cross-peripheral-battery-S7-4883 |
-| 快照 8（电池/充电管理） | RP2350：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V） | RP2040：ADC_CS | RP2040：adc_select_input() | RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发） | R04-006-rp2040-rp2350-cross-peripheral-battery-S8-1354 |
-| 快照 9（电池/充电管理） | RP2350：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_RESULT | RP2040：adc_read() | RP2350：Pico 2 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | R04-006-rp2040-rp2350-cross-peripheral-battery-S9-8400 |
-| 快照 10（电池/充电管理） | RP2040：GPIO26/ADC0（电池分压采样 A0） | RP2040：ADC_FCS | RP2350：adc_init() | RP2040：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | R04-006-rp2040-rp2350-cross-peripheral-battery-S10-5606 |
+| 快照 1（电池/充电管理） | RP2350：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_RESULT | RP2040：adc_read | RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | |
+| 快照 2（电池/充电管理） | RP2040：GPIO26/ADC0（电池分压采样 A0） | RP2040：ADC_FCS | RP2350：adc_init | RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发） | |
+| 快照 3（电池/充电管理） | RP2040：GPIO27/ADC1（NTC/电流采样 A1） | RP2040：CLOCKS_SLEEP_EN0 | RP2350：adc_gpio_init | RP2350：Pico 2 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | |
+| 快照 4（电池/充电管理） | RP2040：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V） | RP2350：ADC_CS | RP2350：adc_select_input | RP2040：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | |
+| 快照 5（电池/充电管理） | RP2040：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2350：ADC_RESULT | RP2350：adc_read | RP2040：充电模块发热/不充电（5V 不足、电池过放或保护板触发） | |
+| 快照 6（电池/充电管理） | RP2350：GPIO26/ADC0（电池分压采样 A0） | RP2350：ADC_FCS | RP2040：adc_init | RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | |
+| 快照 7（电池/充电管理） | RP2350：GPIO27/ADC1（NTC/电流采样 A1） | RP2350：POWMAN_*（电源管理，按 TRM） | RP2040：adc_gpio_init | RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | |
+| 快照 8（电池/充电管理） | RP2350：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V） | RP2040：ADC_CS | RP2040：adc_select_input | RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发） | |
+| 快照 9（电池/充电管理） | RP2350：VBUS（USB 5V 输入，经二极管到 VSYS） | RP2040：ADC_RESULT | RP2040：adc_read | RP2350：Pico 2 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | |
+| 快照 10（电池/充电管理） | RP2040：GPIO26/ADC0（电池分压采样 A0） | RP2040：ADC_FCS | RP2350：adc_init | RP2040：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `BAT 3458mV 495mA NTC 56C 0x79 0x52` | 电池电压/电流/NTC 记录模板 | R04-006-V386 |
-| V2 | `BAT 3995mV 1736mA NTC 42C 0xB8 0x21` | 电池电压/电流/NTC 记录模板 | R04-006-V002 |
-| V3 | `BAT 3936mV 1222mA NTC 49C 0x29 0x9C` | 电池电压/电流/NTC 记录模板 | R04-006-V154 |
-| V4 | `BAT 3322mV 129mA NTC 26C 0x5A 0x6C` | 电池电压/电流/NTC 记录模板 | R04-006-V786 |
-| V5 | `BAT 4029mV 926mA NTC 39C 0x14 0x0D` | 电池电压/电流/NTC 记录模板 | R04-006-V092 |
-| V6 | `BAT 3526mV 659mA NTC 58C 0xD7 0x8F` | 电池电压/电流/NTC 记录模板 | R04-006-V511 |
-| V7 | `BAT 3559mV 478mA NTC 56C 0xBF 0x54` | 电池电压/电流/NTC 记录模板 | R04-006-V199 |
-| V8 | `BAT 4078mV 496mA NTC 34C 0xBE 0x67` | 电池电压/电流/NTC 记录模板 | R04-006-V910 |
-| V9 | `BAT 4196mV 794mA NTC 21C 0x7A 0xE1` | 电池电压/电流/NTC 记录模板 | R04-006-V475 |
-| V10 | `BAT 3794mV 1021mA NTC 41C 0xD6 0x8A` | 电池电压/电流/NTC 记录模板 | R04-006-V945 |
+| V1 | `BAT 3458mV 495mA NTC 56C 0x79 0x52` | 电池电压/电流/NTC 记录模板 | |
+| V2 | `BAT 3995mV 1736mA NTC 42C 0xB8 0x21` | 电池电压/电流/NTC 记录模板 | |
+| V3 | `BAT 3936mV 1222mA NTC 49C 0x29 0x9C` | 电池电压/电流/NTC 记录模板 | |
+| V4 | `BAT 3322mV 129mA NTC 26C 0x5A 0x6C` | 电池电压/电流/NTC 记录模板 | |
+| V5 | `BAT 4029mV 926mA NTC 39C 0x14 0x0D` | 电池电压/电流/NTC 记录模板 | |
+| V6 | `BAT 3526mV 659mA NTC 58C 0xD7 0x8F` | 电池电压/电流/NTC 记录模板 | |
+| V7 | `BAT 3559mV 478mA NTC 56C 0xBF 0x54` | 电池电压/电流/NTC 记录模板 | |
+| V8 | `BAT 4078mV 496mA NTC 34C 0xBE 0x67` | 电池电压/电流/NTC 记录模板 | |
+| V9 | `BAT 4196mV 794mA NTC 21C 0x7A 0xE1` | 电池电压/电流/NTC 记录模板 | |
+| V10 | `BAT 3794mV 1021mA NTC 41C 0xD6 0x8A` | 电池电压/电流/NTC 记录模板 | |
 
 ## 来源与口径
 
@@ -184,7 +182,7 @@ echo 'verify R04-006 done'
 - pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）
 - pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）
 
-- 口径说明（R04-006-rp2040-rp2350-cross-peripheral-battery）：适用 RP2040 ↔ RP2350，主题「充电芯片使能与状态（寄存器与设置）」，域 电池/充电管理 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 RP2040 ↔ RP2350，主题「充电芯片使能与状态（寄存器与设置）」，域电池/充电管理与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次比对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -193,5 +191,9 @@ echo 'verify R04-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-007（同系列同表型）](./r04-rp2040-rp2350-cross-periph-007.md)
-- [上一轮同类速查表 R03](./r03-rp2040-rp2350-cross-periph-006.md)
+- [相关速查表：（同系列同表型）](./r04-rp2040-rp2350-cross-periph-007.md)
+- [上一轮同类速查表](./r03-rp2040-rp2350-cross-periph-006.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：电池电压采](./r04-rp2040-rp2350-cross-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：电量计 I](./r04-rp2040-rp2350-cross-periph-007.md)

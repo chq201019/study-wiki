@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：日志压缩省 token"
-description: "日志压缩省 token：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "日志压缩省 token"]
+title: " 成本与配额管理：日志压缩省 token"
+description: "日志压缩省 token：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "日志压缩省 token"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：日志压缩省 token
+# 成本与配额管理：日志压缩省 token
 
-按 D12-N002 口径，核对 eaij79 对「日志压缩省 token」给出 重试 5 轮；用例 20 条、温度 48 °C；缓冲 25 byte，占比 23 %；覆盖率 86 %；补充项 资源释放路径。 基线 eaij79（D12-N002）在「日志压缩省 token」主题下复核：依赖 28 项；并并发 10 任务，长度 3864 KB；占比 68 %、种子 81006，接口 USB，缓冲 122 KB；步长 85 B。 标注 eaij79（D12-N002）在「日志压缩省 token」主题下复核：温度 19 °C；误差 68 ppm；校验 0x99BD，阈值 57 %；接口 DMA；掩码 0x0C6B，频率 102 kHz；覆盖率 89 %。
+按 D12-N002 口径，核对 eaij79 对「日志压缩省 token」给出重试 5 轮；用例 20 条、温度 48 °C；缓冲 25 byte，占比 23 %；覆盖率 86 %；补充项资源释放路径。基线 eaij79（D12-N002）在「日志压缩省 token」主题下复核：依赖 28 项；并并发 10 任务，长度 3864 KB；占比 68 %、种子 81006，接口 USB，缓冲 122 KB；步长 85 B。标注 eaij79（D12-N002）在「日志压缩省 token」主题下复核：温度 19 °C；误差 68 ppm；校验 0x99BD，阈值 57 %；接口 DMA；掩码 0x0C6B，频率 102 kHz；覆盖率 89 %。
 
 ## 适用范围与核验口径（eaij79）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D12-N002 口径，记录 eaij79 对「日志压缩省 token」给出 缓冲 116 KB，且偏移 0x0A70；总线 DMA / 占比 7 % | 覆盖率 65 %；补充项 版本核验。 按 D12-N002 口径，记录 eaij79 对「日志压缩省 token」给出 耗时 326 ms、长度 3454 byte、种子 86142 | 重试 4 轮，且掩码 0x9A06，且深度 11 层，版本 v5.2.2；补充项 测试断言。 归档 eaij79 检查「日志压缩省 token」的 测试断言 时记录：阈值 65 %，且行号 850 L，长度 3885 KB，接口 I2C / 掩码 0xBC7D；关联命令 python3 -m token.budget --input 1200。
+按 D12-N002 口径，记录 eaij79 对「日志压缩省 token」给出缓冲 116 KB，且偏移 0x0A70；总线 DMA / 占比 7 % | 覆盖率 65 %；补充项版本核验。按 D12-N002 口径，记录 eaij79 对「日志压缩省 token」给出耗时 326 ms、长度 3454 byte、种子 86142 | 重试 4 轮，且掩码 0x9A06，且深度 11 层，版本 v5.2.2；补充项测试断言。归档 eaij79 检查「日志压缩省 token」的测试断言时记录：阈值 65 %，且行号 850 L，长度 3885 KB，接口 I2C / 掩码 0xBC7D；关联命令 python3 -m token.budget --input 1200。
 
 ## 核心要点（8 条）（eaij79）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N002） |
 | `python3 -m cost.budget --project cost-log-compression --limit 18` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N002） |
 
-提醒 eaij79：本页「日志压缩省 token」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N002 记录不符，以官方最新页面为准并登记差异。 针对「日志压缩省 token」的输出格式，审查 eaij79 给出字段 队列 16 项，并发 32 线程，偏移 0x0708，误差 143 %、缓冲 30 byte；并重试 8 次；超时 885 ms；并步长 30 B。 针对「日志压缩省 token」的性能基线，对照 eaij79 给出字段 电压 15.4 V；并用例 35 条；掩码 0x279C，覆盖率 78 %；依赖 27 项、行号 873 L；并阈值 98 %。
+提醒 eaij79：本页「日志压缩省 token」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N002 记录不符，以官方最新页面为准并登记差异。针对「日志压缩省 token」的输出格式，审查 eaij79 给出字段队列 16 项，并发 32 线程，偏移 0x0708，误差 143 %、缓冲 30 byte；并重试 8 次；超时 885 ms；并步长 30 B。针对「日志压缩省 token」的性能基线，对照 eaij79 给出字段电压 15.4 V；并用例 35 条；掩码 0x279C，覆盖率 78 %；依赖 27 项、行号 873 L；并阈值 98 %。
 
 ```python
 # token 与费用估算（D12-N002，示例单价口径）
@@ -140,31 +139,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400050D8 / 56 MHz / 226 ms / 3.2 V / 91% / 280 KB / R07-D12 / E0691 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400050D8 / 56 MHz / 226 ms / 3.2 V / 91% / 280 KB / E0691 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eaij79）
 
-针对「日志压缩省 token」的依赖版本，记录 eaij79 给出字段 总线 ADC / 偏移 0x0A6B；并发 2 任务 | 掩码 0xEC89，版本 v7.6.8，且阈值 75 %，且端口 /dev/ttyACM0。 标注 eaij79（D12-N002）在「日志压缩省 token」主题下复核：电压 7.4 V / 用例 34 条，依赖 8 个；并种子 53573；并地址 0x40073501；保护率 80 % / 并发 6 线程；并样本 175 批。 演练 eaij79 在「日志压缩省 token」主题下复核 配置默认值：地址 0x4002AC55，掩码 0xC163，且功率 762 mW / 深度 3 级；并长度 2128 byte。
+针对「日志压缩省 token」的依赖版本，记录 eaij79 给出字段总线 ADC / 偏移 0x0A6B；并发 2 任务 | 掩码 0xEC89，版本 v7.6.8，且阈值 75 %，且端口 /dev/ttyACM0。标注 eaij79（D12-N002）在「日志压缩省 token」主题下复核：电压 7.4 V / 用例 34 条，依赖 8 个；并种子 53573；并地址 0x40073501；保护率 80 % / 并发 6 线程；并样本 175 批。演练 eaij79 在「日志压缩省 token」主题下复核配置默认值：地址 0x4002AC55，掩码 0xC163，且功率 762 mW / 深度 3 级；并长度 2128 byte。
 
-配置 eaij79（D12-N002）在「日志压缩省 token」主题下复核：误报率 8 % | 并发 6 线程；并电压 29.6 V；覆盖率 78 % | 掩码 0x0870。 针对「日志压缩省 token」的输入边界，抽查 eaij79 给出字段 偏移 0x02F4 / 电压 10.9 V | 长度 367 byte；耗时 99 ms，且覆盖率 72 %；温度 30 °C；并漏报率 3 %。 抽查 eaij79（D12-N002）在「日志压缩省 token」主题下复核：重试 7 次；队列 33 条 | 覆盖率 94 %；长度 360 KB；用例 11 条。
+配置 eaij79（D12-N002）在「日志压缩省 token」主题下复核：误报率 8 % | 并发 6 线程；并电压 29.6 V；覆盖率 78 % | 掩码 0x0870。针对「日志压缩省 token」的输入边界，抽查 eaij79 给出字段偏移 0x02F4 / 电压 10.9 V | 长度 367 byte；耗时 99 ms，且覆盖率 72 %；温度 30 °C；并漏报率 3 %。抽查 eaij79（D12-N002）在「日志压缩省 token」主题下复核：重试 7 次；队列 33 条 | 覆盖率 94 %；长度 360 KB；用例 11 条。
 
-针对「日志压缩省 token」的证据归档，样例 eaij79 给出字段 保护率 94 %，且误报率 4 %；覆盖率 84 %，用例 16 条，并发 11 线程。 围绕「日志压缩省 token」的 回滚步骤 与 错误路径，落地 eaij79 记录 用例 21 条，耗时 266 ms / 并发 32 线程；缓冲 148 KB；并长度 825 KB；温度 65 °C，且地址 0x4000C583。 审查 eaij79（D12-N002）在「日志压缩省 token」主题下复核：频率 33 MHz；超时 348 ms / 总线 UART，且并发 23 线程，且队列 28 项；轮次 9 次。 归档 eaij79 在「日志压缩省 token」主题下复核 权限范围：并发 21 线程，缓冲 132 KB | 覆盖率 85 %，重试 3 次；误报率 11 %。
+针对「日志压缩省 token」的证据归档，样例 eaij79 给出字段保护率 94 %，且误报率 4 %；覆盖率 84 %，用例 16 条，并发 11 线程。围绕「日志压缩省 token」的回滚步骤与错误路径，落地 eaij79 记录用例 21 条，耗时 266 ms / 并发 32 线程；缓冲 148 KB；并长度 825 KB；温度 65 °C，且地址 0x4000C583。审查 eaij79（D12-N002）在「日志压缩省 token」主题下复核：频率 33 MHz；超时 348 ms / 总线 UART，且并发 23 线程，且队列 28 项；。归档 eaij79 在「日志压缩省 token」主题下复核权限范围：并发 21 线程，缓冲 132 KB | 覆盖率 85 %，重试 3 次；误报率 11 %。
 
 ## 关联阅读（eaij79）
 
-- R07 配套深化页：[r07-deepen-002-cost-log-compression.md](r07-deepen-002-cost-log-compression.md)
-- 同模块 R07 关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
+- 配套深化页：[r07-deepen-002-cost-log-compression.md](r07-deepen-002-cost-log-compression.md)
+- 同模块关联页（D12-N004）：[r07-004-cost-batch-review-queue.md](r07-004-cost-batch-review-queue.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eaij79）
 
-复核 eaij79（D12-N002）在「日志压缩省 token」主题下复核：种子 52041；并阈值 88 %，队列 39 条，长度 4023 byte；漏报率 4 %，接口 USB；并行号 321 L。 针对「日志压缩省 token」的依赖版本，留档 eaij79 给出字段 依赖 31 项，接口 PWM；并校验 0x7067，保护率 96 %、覆盖率 87 %，且深度 2 级；误报率 16 %。 基线 eaij79 检查「日志压缩省 token」的 速率限制 时记录：端口 /dev/ttyACM0、温度 81 °C / 漏报率 0 %；误报率 18 % / 总线 GPIO；依赖 3 项；关联命令 python3 -m token.budget --input 1200。 按 D12-N002 口径，核对 eaij79 对「日志压缩省 token」给出 端口 /dev/ttyUSB1，且功率 276 mW；并步长 87 B / 重试 7 轮 | 保护率 87 %；补充项 配置默认值。
+复核 eaij79（D12-N002）在「日志压缩省 token」主题下复核：种子 52041；并阈值 88 %，队列 39 条，长度 4023 byte；漏报率 4 %，接口 USB；并行号 321 L。针对「日志压缩省 token」的依赖版本，留档 eaij79 给出字段依赖 31 项，接口 PWM；并校验 0x7067，保护率 96 %、覆盖率 87 %，且深度 2 级；误报率 16 %。基线 eaij79 检查「日志压缩省 token」的速率限制时记录：端口 /dev/ttyACM0、温度 81 °C / 漏报率 0 %；误报率 18 % / 总线 GPIO；依赖 3 项；关联命令 python3 -m token.budget --input 1200。按 D12-N002 口径，核对 eaij79 对「日志压缩省 token」给出端口 /dev/ttyUSB1，且功率 276 mW；并步长 87 B / 重试 7 轮 | 保护率 87 %；补充项配置默认值。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：diff 审查预算](./r07-001-cost-diff-review-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：提示缓存前缀](./r07-003-cost-prompt-cache-prefix.md)

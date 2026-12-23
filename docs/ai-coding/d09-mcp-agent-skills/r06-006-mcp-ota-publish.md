@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：MCP OTA 发布与回滚工具"
-description: "MCP OTA 发布与回滚工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "mcp"]
+description: "MCP OTA 发布与回滚工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：MCP OTA 发布与回滚工具
 
-复核 fwds84：掩码 0x7465；样本 100 份；校验 0x6374；频率 769 kHz；步长 53 KB。 复核 fwds84：电流 721 mA，阈值 92 %，校验 0x6374，频率 510 kHz；主题 MCP OTA 发布与回滚工具。 示例 fwds84：阈值 90 %，掩码 0x9D3A，温度 92 °C，重试 2 轮。
+复核 fwds84：掩码 0x7465；样本 100 份；校验 0x6374；频率 769 kHz；步长 53 KB。复核 fwds84：电流 721 mA，阈值 92 %，校验 0x6374，频率 510 kHz；主题 MCP OTA 发布与回滚工具。示例 fwds84：阈值 90 %，掩码 0x9D3A，温度 92 °C，重试 2 轮。
 
 ## 适用范围与核验口径（ymtgfq）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 fwds84：掩码 0x7465，电压 2.7 V，总线 PWM，温度 43 °C。 记录 fwds84：阈值 86 %；电流 128 mA；校验 0x6374；温度 18 °C。 示例 fwds84：电流 292 mA；总线 ADC；阈值 92 %；功率 157 mW。
+跟踪 fwds84：掩码 0x7465，电压 2.7 V，总线 PWM，温度 43 °C。记录 fwds84：阈值 86 %；电流 128 mA；校验 0x6374；温度 18 °C。示例 fwds84：电流 292 mA；总线 ADC；阈值 92 %；功率 157 mW。
 
 ## 核心要点（8 条）（ymtgfq）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-006） |
 | `python3 -m pytest -q -k mcp_ota_publish` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-006） |
 
-样例 fwds84：接口 ADC，步长 18 B，偏移 0x5E66，阈值 75 %。 配置 fwds84：总线 ADC、掩码 0x9D3A、重试 4 轮、偏移 0xE017。 核对 fwds84：电流 282 mA；掩码 0x9D3A；时钟 33 MHz；电压 3.2 V。
+样例 fwds84：接口 ADC，步长 18 B，偏移 0x5E66，阈值 75 %。配置 fwds84：总线 ADC、掩码 0x9D3A、重试 4 轮、偏移 0xE017。核对 fwds84：电流 282 mA；掩码 0x9D3A；时钟 33 MHz；电压 3.2 V。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0ED / 120 MHz / 247 ms / 3.2 V / 78% / 301 KB / R06-D09 / E0223 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0ED / 120 MHz / 247 ms / 3.2 V / 78% / 301 KB / E0223 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ymtgfq）
 
-跟踪 fwds84：步长 24 B、校验 0x7BB8、重试 4 次、样本 90 份、掩码 0xB5A1、接口 I2C。 基线 fwds84：电压 2.4 V；校验 0x7BB8；功率 118 mW；掩码 0x40C3；偏移 0x2F00；接口 I2C。 样例 fwds84：阈值 58 %，功率 696 mW，时钟 55 MHz，重试 7 轮，电压 3.6 V，温度 26 °C；命令 python3 -m json.tool mcp.json。
+跟踪 fwds84：步长 24 B、校验 0x7BB8、重试 4 次、样本 90 份、掩码 0xB5A1、接口 I2C。基线 fwds84：电压 2.4 V；校验 0x7BB8；功率 118 mW；掩码 0x40C3；偏移 0x2F00；接口 I2C。样例 fwds84：阈值 58 %，功率 696 mW，时钟 55 MHz，重试 7 轮，电压 3.6 V，温度 26 °C；命令 python3 -m json.tool mcp.json。
 
-跟踪 fwds84：掩码 0x7465、阈值 85 %、温度 54 °C、电流 716 mA。 示例 fwds84：接口 ADC，步长 44 KB，频率 572 kHz，温度 91 °C，偏移 0x2F00。 示例 fwds84：电压 2.2 V；重试 8 轮；超时 270 ms；总线 I2C；偏移 0x2F00；时钟 58 MHz。
+跟踪 fwds84：掩码 0x7465、阈值 85 %、温度 54 °C、电流 716 mA。示例 fwds84：接口 ADC，步长 44 KB，频率 572 kHz，温度 91 °C，偏移 0x2F00。示例 fwds84：电压 2.2 V；重试 8 轮；超时 270 ms；总线 I2C；偏移 0x2F00；时钟 58 MHz。
 
-对照 fwds84：电压 3.6 V、功率 335 mW、偏移 0x5E66、步长 53 KB、频率 233 kHz。 口径 fwds84：样本 103 份、电压 1.8 V、超时 439 ms、电流 128 mA、总线 ADC、频率 456 kHz。 核对 fwds84：接口 ADC，阈值 84 %，功率 799 mW，电压 2.8 V。 口径 fwds84：阈值 76 %；温度 46 °C；校验 0x6374；电流 309 mA。 验收 fwds84：功率 454 mW、电压 3.0 V、时钟 75 MHz、重试 1 次。
+对照 fwds84：电压 3.6 V、功率 335 mW、偏移 0x5E66、步长 53 KB、频率 233 kHz。口径 fwds84：样本 103 份、电压 1.8 V、超时 439 ms、电流 128 mA、总线 ADC、频率 456 kHz。核对 fwds84：接口 ADC，阈值 84 %，功率 799 mW，电压 2.8 V。口径 fwds84：阈值 76 %；温度 46 °C；校验 0x6374；电流 309 mA。验收 fwds84：功率 454 mW、电压 3.0 V、时钟 75 MHz、重试 1 次。
 
 ## 关联阅读（ymtgfq）
 
-- R06 配套深化页：[r06-deepen-006-mcp-ota-publish.md](r06-deepen-006-mcp-ota-publish.md)
-- 同模块 R06 关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
+- 配套深化页：[r06-deepen-006-mcp-ota-publish.md](r06-deepen-006-mcp-ota-publish.md)
+- 同模块关联页（D09-new-010）：[r06-010-tool-sandbox.md](r06-010-tool-sandbox.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ymtgfq）
 
-记录 fwds84：频率 49 kHz，电流 209 mA，阈值 81 %，温度 55 °C，步长 16 B。 样例 fwds84：掩码 0x7465；偏移 0x9949；重试 8 次；频率 439 kHz；电流 98 mA；超时 132 ms。 对照 fwds84：超时 254 ms，电流 251 mA，接口 ADC，样本 120 条。 样例 fwds84：重试 5 轮；样本 120 条；温度 28 °C；电压 3.2 V。 提醒 fwds84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP OTA 发布与回滚工具」记录不符以官方最新页面为准。 核对 fwds84：记录 D09-new-006 的主题为「MCP OTA 发布与回滚工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+记录 fwds84：频率 49 kHz，电流 209 mA，阈值 81 %，温度 55 °C，步长 16 B。样例 fwds84：掩码 0x7465；偏移 0x9949；重试 8 次；频率 439 kHz；电流 98 mA；超时 132 ms。对照 fwds84：超时 254 ms，电流 251 mA，接口 ADC，样本 120 条。样例 fwds84：重试 5 轮；样本 120 条；温度 28 °C；电压 3.2 V。提醒 fwds84：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP OTA 发布与回滚工具」记录不符以官方最新页面为准。核对 fwds84：记录 D09-new-006 的主题为「MCP OTA 发布与回滚工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 寄存器映射查询](./r06-005-mcp-register-map.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP CI 日志分析工具](./r06-007-mcp-ci-logs.md)

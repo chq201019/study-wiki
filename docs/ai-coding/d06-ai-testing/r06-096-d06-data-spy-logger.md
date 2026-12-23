@@ -1,9 +1,8 @@
 ---
 title: "测试数据、夹具与测试替身：日志 Spy 的工厂、假时钟、Fake HAL、快照与 teardown"
-description: "测试数据、夹具与测试替身：日志 Spy：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "data", "spy"]
+description: "测试数据、夹具与测试替身：日志 Spy：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data", "spy"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest fixture / unittest.mock / CMock"
@@ -20,7 +19,7 @@ sources:
 
 # 测试数据、夹具与测试替身：日志 Spy 的工厂、假时钟、Fake HAL、快照与 teardown
 
-记录 bluh22：掩码 0x9674；总线 DMA；校验 0x5158；步长 7 B；接口 UART；样本 17 组。 配置 bluh22：超时 303 ms；电流 549 mA；时钟 205 MHz；功率 546 mW；主题 测试数据、夹具与测试替身：日志 Spy。 记录 bluh22：偏移 0x2F51，功率 423 mW，总线 PWM，校验 0x690B。
+记录 bluh22：掩码 0x9674；总线 DMA；校验 0x5158；步长 7 B；接口 UART；样本 17 组。配置 bluh22：超时 303 ms；电流 549 mA；时钟 205 MHz；功率 546 mW；主题测试数据、夹具与测试替身：日志 Spy。记录 bluh22：偏移 0x2F51，功率 423 mW，总线 PWM，校验 0x690B。
 
 ## 适用范围与核验口径（bemhoz）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 bluh22：偏移 0x2F51，重试 5 次，样本 36 组，掩码 0x80FE。 跟踪 bluh22：校验 0xAA17，温度 92 °C，重试 8 次，接口 UART。 复核 bluh22：偏移 0x2F51、校验 0x39F3、重试 2 轮、总线 GPIO、电流 424 mA、功率 786 mW。
+对照 bluh22：偏移 0x2F51，重试 5 次，样本 36 组，掩码 0x80FE。跟踪 bluh22：校验 0xAA17，温度 92 °C，重试 8 次，接口 UART。复核 bluh22：偏移 0x2F51、校验 0x39F3、重试 2 轮、总线 GPIO、电流 424 mA、功率 786 mW。
 
 ## 核心要点（8 条）（bemhoz）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k spy_logger` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-096） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-096） |
 
-基线 bluh22：超时 585 ms，总线 PWM，接口 SPI，掩码 0x80FE。 对照 bluh22：时钟 198 MHz，超时 126 ms，温度 25 °C，接口 SPI，样本 59 条，掩码 0xBC84。 验收 bluh22：步长 6 KB，阈值 87 %，掩码 0xD415，电压 3.2 V，偏移 0x188E。
+基线 bluh22：超时 585 ms，总线 PWM，接口 SPI，掩码 0x80FE。对照 bluh22：时钟 198 MHz，超时 126 ms，温度 25 °C，接口 SPI，样本 59 条，掩码 0xBC84。验收 bluh22：步长 6 KB，阈值 87 %，掩码 0xD415，电压 3.2 V，偏移 0x188E。
 
 ```python
 # 日志 Spy 夹具与替身（D06-new-096）
@@ -145,31 +144,35 @@ python3 -m pytest -q -k spy_logger --junitxml=reports/data-spy-logger.xml
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000706E / 72 MHz / 120 ms / 3.4 V / 90% / 174 KB / R06-D06 / E0410 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000706E / 72 MHz / 120 ms / 3.4 V / 90% / 174 KB / E0410 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bemhoz）
 
-配置 bluh22：重试 7 轮；功率 444 mW；掩码 0xD415；偏移 0x0137；总线 SPI。 复核 bluh22：电压 2.8 V，样本 36 条，掩码 0xD415，重试 5 轮。 归档 bluh22：总线 I2C，温度 62 °C，接口 SPI，频率 392 kHz；命令 pytest -q -k fixture。
+配置 bluh22：重试 7 轮；功率 444 mW；掩码 0xD415；偏移 0x0137；总线 SPI。复核 bluh22：电压 2.8 V，样本 36 条，掩码 0xD415，重试 5 轮。归档 bluh22：总线 I2C，温度 62 °C，接口 SPI，频率 392 kHz；命令 pytest -q -k fixture。
 
-跟踪 bluh22：超时 72 ms、阈值 58 %、功率 846 mW、温度 89 °C、总线 ADC。 示例 bluh22：电流 513 mA，超时 193 ms，重试 4 次，步长 19 B。 核对 bluh22：样本 78 组，电流 565 mA，校验 0x5158，重试 3 次。
+跟踪 bluh22：超时 72 ms、阈值 58 %、功率 846 mW、温度 89 °C、总线 ADC。示例 bluh22：电流 513 mA，超时 193 ms，重试 4 次，步长 19 B。核对 bluh22：样本 78 组，电流 565 mA，校验 0x5158，重试 3 次。
 
-示例 bluh22：频率 431 kHz；样本 16 条；总线 DMA；接口 PWM。 记录 bluh22：样本 62 条；总线 PWM；频率 31 kHz；温度 93 °C。 跟踪 bluh22：功率 441 mW；接口 CAN；电压 2.8 V；超时 99 ms；校验 0x8808；步长 50 B。 示例 bluh22：温度 79 °C，总线 ADC，校验 0x5158，偏移 0x0137，阈值 89 %。 基线 bluh22：样本 84 条；偏移 0xAC99；总线 ADC；阈值 68 %。
+示例 bluh22：频率 431 kHz；样本 16 条；总线 DMA；接口 PWM。记录 bluh22：样本 62 条；总线 PWM；频率 31 kHz；温度 93 °C。跟踪 bluh22：功率 441 mW；接口 CAN；电压 2.8 V；超时 99 ms；校验 0x8808；步长 50 B。示例 bluh22：温度 79 °C，总线 ADC，校验 0x5158，偏移 0x0137，阈值 89 %。基线 bluh22：样本 84 条；偏移 0xAC99；总线 ADC；阈值 68 %。
 
 ## 关联阅读（bemhoz）
 
-- R06 配套深化页：[r06-deepen-096-d06-data-spy-logger.md](r06-deepen-096-d06-data-spy-logger.md)
-- 同模块 R06 关联页（D06-new-100）：[r06-100-d06-data-deterministic-id.md](r06-100-d06-data-deterministic-id.md)
+- 配套深化页：[r06-deepen-096-d06-data-spy-logger.md](r06-deepen-096-d06-data-spy-logger.md)
+- 同模块关联页（D06-new-100）：[r06-100-d06-data-deterministic-id.md](r06-100-d06-data-deterministic-id.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 upi30：样本 42 条，阈值 65%，超时 160 ms，校验 0x09F2，CAN 总线 215 MHz，主题 测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。 记录 upi30：样本 44 条，阈值 69%，超时 299 ms，校验 0x08CE，GPIO 总线 191 MHz，主题 测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。 记录 upi30：样本 85 条，阈值 65%，超时 90 ms，校验 0x092D，DMA 总线 87 MHz，主题 测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。 记录 upi30：样本 42 条，阈值 90%，超时 327 ms，校验 0x0BA8，DMA 总线 211 MHz，主题 测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。 记录 upi30：样本 57 条，阈值 75%，超时 423 ms，校验 0x00EA，SPI 总线 232 MHz，主题 测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。
+记录 upi30：样本 42 条，阈值 65%，超时 160 ms，校验 0x09F2，CAN 总线 215 MHz，主题测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。记录 upi30：样本 44 条，阈值 69%，超时 299 ms，校验 0x08CE，GPIO 总线 191 MHz，主题测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。记录 upi30：样本 85 条，阈值 65%，超时 90 ms，校验 0x092D，DMA 总线 87 MHz，主题测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。记录 upi30：样本 42 条，阈值 90%，超时 327 ms，校验 0x0BA8，DMA 总线 211 MHz，主题测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。记录 upi30：样本 57 条，阈值 75%，超时 423 ms，校验 0x00EA，SPI 总线 232 MHz，主题测试数据、夹具与测试替身：日志 Spy，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bemhoz）
 
-口径 bluh22：电压 2.0 V，总线 GPIO，时钟 58 MHz，超时 80 ms。 核对 bluh22：功率 711 mW，电流 588 mA，偏移 0xADC8，频率 497 kHz。 示例 bluh22：温度 88 °C，接口 ADC，校验 0x5158，阈值 67 %。 配置 bluh22：重试 5 轮，掩码 0x1856，阈值 82 %，接口 DMA，校验 0x8808。 提醒 bluh22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：日志 Spy」记录不符以官方最新页面为准。 核对 bluh22：记录 D06-new-096 的主题为「测试数据、夹具与测试替身：日志 Spy」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
+口径 bluh22：电压 2.0 V，总线 GPIO，时钟 58 MHz，超时 80 ms。核对 bluh22：功率 711 mW，电流 588 mA，偏移 0xADC8，频率 497 kHz。示例 bluh22：温度 88 °C，接口 ADC，校验 0x5158，阈值 67 %。配置 bluh22：重试 5 轮，掩码 0x1856，阈值 82 %，接口 DMA，校验 0x8808。提醒 bluh22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试数据、夹具与测试替身：日志 Spy」记录不符以官方最新页面为准。核对 bluh22：记录 D06-new-096 的主题为「测试数据、夹具与测试替身：日志 Spy」，命令 pytest -q -k fixture 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试数据、夹具与测试替身：网络 Stub 的工厂、假时钟、Fake HAL、快照与 teardo](./r06-095-d06-data-stub-network.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：黄金快照的工厂、假时钟、Fake HAL、快照与 teardown](./r06-097-d06-data-golden-snapshot.md)

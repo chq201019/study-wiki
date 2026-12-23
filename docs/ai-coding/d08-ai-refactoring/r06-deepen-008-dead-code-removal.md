@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助重构与迁移：死代码与重复逻辑清理——R06 失败案例、复现验证与清单"
-description: "死代码与重复逻辑清理：第2层 R06 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r06", "AI 辅助重构与迁移", "深化", "r06", "dead", "deepen"]
+title: "深化：AI 辅助重构与迁移：死代码与重复逻辑清理—— 失败案例、复现验证与清单"
+description: "死代码与重复逻辑清理：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "dead"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d08-ai-refactoring/r06-008-dead-code-removal.md"
 official_page: "https://adr.github.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SLSA 规范 · https://slsa.dev/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助重构与迁移：死代码与重复逻辑清理——R06 失败案例、复现验证与清单
+# AI 辅助重构与迁移：死代码与重复逻辑清理—— 失败案例、复现验证与清单
 
-验收 beox74：电流 232 mA、电压 2.4 V、阈值 84 %、接口 I2C、校验 0x1E7D、偏移 0x4D41。 基线 beox74：样本 49 组；重试 5 轮；时钟 121 MHz；偏移 0x61A2；总线 UART；功率 846 mW；主题 死代码与重复逻辑清理。 复核 beox74：频率 238 kHz、偏移 0x8992、时钟 187 MHz、电压 2.7 V、重试 6 轮。
+验收 beox74：电流 232 mA、电压 2.4 V、阈值 84 %、接口 I2C、校验 0x1E7D、偏移 0x4D41。基线 beox74：样本 49 组；重试 5 轮；时钟 121 MHz；偏移 0x61A2；总线 UART；功率 846 mW；主题死代码与重复逻辑清理。复核 beox74：频率 238 kHz、偏移 0x8992、时钟 187 MHz、电压 2.7 V、重试 6 轮。
 
 ## 适用范围与核验口径（vuyuxi）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 beox74：样本 12 条；频率 681 kHz；功率 256 mW；步长 35 B；偏移 0xA1C6。 核对 beox74：样本 101 份，电压 3.0 V，重试 8 次，温度 47 °C，电流 495 mA，偏移 0x4D41。 对照 beox74：偏移 0x6FB2，样本 27 条，功率 785 mW，重试 2 次。
+归档 beox74：样本 12 条；频率 681 kHz；功率 256 mW；步长 35 B；偏移 0xA1C6。核对 beox74：样本 101 份，电压 3.0 V，重试 8 次，温度 47 °C，电流 495 mA，偏移 0x4D41。对照 beox74：偏移 0x6FB2，样本 27 条，功率 785 mW，重试 2 次。
 
 ## 核心要点（8 条）（vuyuxi）
 
@@ -56,7 +54,7 @@ sources:
 | `cargo test --quiet` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-deepen-008） |
 | `pytest -q tests/test_dead_code_removal.py` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-deepen-008） |
 
-记录 beox74：电流 551 mA，重试 3 轮，偏移 0x9ECB，样本 84 组，校验 0x1E7D。 验收 beox74：功率 120 mW、样本 31 条、电压 3.4 V、超时 544 ms、频率 545 kHz。 复核 beox74：时钟 84 MHz、电流 129 mA、总线 PWM、重试 1 次。
+记录 beox74：电流 551 mA，重试 3 轮，偏移 0x9ECB，样本 84 组，校验 0x1E7D。验收 beox74：功率 120 mW、样本 31 条、电压 3.4 V、超时 544 ms、频率 545 kHz。复核 beox74：时钟 84 MHz、电流 129 mA、总线 PWM、重试 1 次。
 
 ```bash
 # 主题：死代码与重复逻辑清理（D08-deepen-008）
@@ -144,27 +142,31 @@ def test_rollback_flag(flag):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040A0 / 48 MHz / 170 ms / 3.1 V / 69% / 224 KB / R06-D08 / E0809 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040A0 / 48 MHz / 170 ms / 3.1 V / 69% / 224 KB / E0809 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vuyuxi）
 
-样例 beox74：频率 713 kHz、时钟 58 MHz、温度 95 °C、步长 47 B、掩码 0x5947。 跟踪 beox74：温度 55 °C、重试 5 次、电流 33 mA、时钟 223 MHz、阈值 89 %、超时 143 ms。 对照 beox74：阈值 83 %，掩码 0xA67A，校验 0xA104，超时 406 ms，步长 15 KB，样本 34 份；命令 pytest -q。
+样例 beox74：频率 713 kHz、时钟 58 MHz、温度 95 °C、步长 47 B、掩码 0x5947。跟踪 beox74：温度 55 °C、重试 5 次、电流 33 mA、时钟 223 MHz、阈值 89 %、超时 143 ms。对照 beox74：阈值 83 %，掩码 0xA67A，校验 0xA104，超时 406 ms，步长 15 KB，样本 34 份；命令 pytest -q。
 
-对照 beox74：电流 785 mA，重试 5 轮，频率 183 kHz，电压 2.4 V，功率 681 mW，偏移 0x4D41。 配置 beox74：偏移 0x6FB2，阈值 72 %，时钟 71 MHz，重试 3 轮，温度 62 °C，掩码 0xD644。 跟踪 beox74：总线 SPI，偏移 0x8992，校验 0xA104，时钟 33 MHz，样本 49 份。
+对照 beox74：电流 785 mA，重试 5 轮，频率 183 kHz，电压 2.4 V，功率 681 mW，偏移 0x4D41。配置 beox74：偏移 0x6FB2，阈值 72 %，时钟 71 MHz，重试 3 轮，温度 62 °C，掩码 0xD644。跟踪 beox74：总线 SPI，偏移 0x8992，校验 0xA104，时钟 33 MHz，样本 49 份。
 
-复核 beox74：总线 I2C、超时 520 ms、步长 44 KB、功率 236 mW、样本 17 组。 口径 beox74：频率 624 kHz；电压 3.1 V；重试 5 轮；样本 82 条；功率 619 mW；步长 9 KB。 跟踪 beox74：温度 76 °C，功率 171 mW，超时 264 ms，掩码 0xF659，时钟 118 MHz，样本 32 条。 跟踪 beox74：校验 0xC37E；电流 613 mA；电压 2.5 V；接口 SPI；功率 471 mW。 核对 beox74：步长 43 KB；阈值 65 %；时钟 46 MHz；掩码 0xF659；电压 2.2 V。
+复核 beox74：总线 I2C、超时 520 ms、步长 44 KB、功率 236 mW、样本 17 组。口径 beox74：频率 624 kHz；电压 3.1 V；重试 5 轮；样本 82 条；功率 619 mW；步长 9 KB。跟踪 beox74：温度 76 °C，功率 171 mW，超时 264 ms，掩码 0xF659，时钟 118 MHz，样本 32 条。跟踪 beox74：校验 0xC37E；电流 613 mA；电压 2.5 V；接口 SPI；功率 471 mW。核对 beox74：步长 43 KB；阈值 65 %；时钟 46 MHz；掩码 0xF659；电压 2.2 V。
 
 ## 关联阅读（vuyuxi）
 
-- R06 基础页：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
-- 同模块 R06 关联页（D08-new-006）：[r06-006-test-protection-net.md](r06-006-test-protection-net.md)
+- 基础页：[r06-008-dead-code-removal.md](r06-008-dead-code-removal.md)
+- 同模块关联页（D08-new-006）：[r06-006-test-protection-net.md](r06-006-test-protection-net.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vuyuxi）
 
-对照 beox74：电压 3.4 V，掩码 0xA67A，温度 72 °C，偏移 0x61A2。 基线 beox74：电流 132 mA；电压 2.1 V；掩码 0x79BB；阈值 81 %；温度 78 °C；时钟 14 MHz。 跟踪 beox74：步长 41 KB，阈值 93 %，电压 2.5 V，接口 PWM，功率 734 mW，总线 UART。 示例 beox74：功率 467 mW，电流 90 mA，偏移 0x9ECB，超时 505 ms，总线 SPI。 提醒 beox74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死代码与重复逻辑清理」记录不符以官方最新页面为准。 核对 beox74：记录 D08-deepen-008 的主题为「死代码与重复逻辑清理」，命令 pytest -q 的退出码与原始输出需一并归档。
+对照 beox74：电压 3.4 V，掩码 0xA67A，温度 72 °C，偏移 0x61A2。基线 beox74：电流 132 mA；电压 2.1 V；掩码 0x79BB；阈值 81 %；温度 78 °C；时钟 14 MHz。跟踪 beox74：步长 41 KB，阈值 93 %，电压 2.5 V，接口 PWM，功率 734 mW，总线 UART。示例 beox74：功率 467 mW，电流 90 mA，偏移 0x9ECB，超时 505 ms，总线 SPI。提醒 beox74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死代码与重复逻辑清理」记录不符以官方最新页面为准。核对 beox74：记录 D08-deepen-008 的主题为「死代码与重复逻辑清理」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SLSA 规范：[https://slsa.dev/](https://slsa.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助重构与迁移：回滚与特性开关—— 失败案例、复现验证与清单](./r06-deepen-007-rollback-feature-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助重构与迁移：配置与数据迁移—— 失败案例、复现验证与清单](./r06-deepen-009-config-migration.md)

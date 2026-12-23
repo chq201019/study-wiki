@@ -1,15 +1,13 @@
 ---
-title: "STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射（STC89C52RC · R01-001）"
-description: "STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射（STC89C52RC）"
+description: "STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射；适用 STC89C52RC 与 Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/移植/验证"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "移植/验证"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC89 / STC89C52RC / Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "源/目标平台官方 Migration Guide、Datasheet、Reference Manual 与 SDK 文档（2026-12 核验）"
 ---
 
-# STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射（STC89C52RC · R01-001）
+# STC89 移植/验证速查表：从 STC89 迁到 STC8：GPIO 与引脚映射（STC89C52RC）
 
-> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC89（代表型号：STC89C52RC）｜ **SDK/工具链**：Keil C51 v9.61 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：移植/验证 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,7 +33,7 @@ sources:
 
 ## 12 个核心要点
 
-1. **引脚/排针映射**：源（STC89）源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；目标（STC8）目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 复核。
+1. **引脚/排针映射**：源（STC89）源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；目标（STC8）目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器复核。
 2. **错误码与诊断** — STC89 侧：STC89 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；STC8 侧：STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动；从 STC89 迁到 STC8 时执行并验收：建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用。
 3. **引脚复用表与原理图核对**：源（STC89）STC89 引脚示例：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；目标（STC8）STC8 引脚示例：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7；迁移动作/验收：在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接。
 4. **GPIO 与外设 API** — STC89 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；STC8 侧：Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0;；从 STC89 迁到 STC8 时执行并验收：先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Keil C51 实现；保留统一超时/错误码。
@@ -52,7 +50,7 @@ sources:
 
 | 迁移项 | 源平台：STC89 | 目标平台：STC8 | 迁移动作/验收 |
 | --- | --- | --- | --- |
-| 引脚/排针映射 | 源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | 目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器 复核 |
+| 引脚/排针映射 | 源 STC89 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | 目标 STC8 代表引脚：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | 建立逐脚映射表：电源/地/复位/BOOT/调试脚先锁定，再映射通用 IO；目标复用选择按数据手册 Pin Definitions 与 STC8H Series Datasheet（STC 官方）, 12-bit ADC / 15-bit PWM / 硬件 USB / 定时器复核 |
 | 错误码与诊断 | STC89 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | STC8 示例：STC-ISP 下载失败：请检查串口/型号/波特率/冷启动 | 建立错误码/现象对照表与诊断命令；先查供电/时钟/复位/引脚复用，再查协议与上层应用 |
 | 引脚复用表与原理图核对 | STC89 引脚示例：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | STC8 引脚示例：P0.0–P0.7、P1.0–P1.7、P2.0–P2.7 | 在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接 |
 | GPIO 与外设 API | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | Keil C51：Keil: sfr P1 = 0x90; sbit LED = P1^0; LED = 0; | 先把 GPIO/UART/I2C/SPI 抽成板级接口，再逐项替换为 Keil C51 实现；保留统一超时/错误码 |
@@ -109,3 +107,7 @@ STC-ISP v6.92：选型号/串口/波特率 → 打开 hex → 下载 → 目标�
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：移植/验证 / r01-stc89-porting-004](./r01-stc89-porting-004.md)
+
+---
+
+**上一篇**：[STC89 引脚映射速查表：ALE / PSEN（STC89LE52RC (3.3V) · R0](./r01-stc89-pinout-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC89 移植/验证速查表：从 STC8 迁到 STM32F1：时钟与延时（STC89C58R](./r01-stc89-porting-002.md)

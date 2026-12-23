@@ -1,18 +1,14 @@
 ---
-title: "C11 模块与 Crate r06-s37：章末项目「本地发布库 crate」文档测试与 README"
-description: "C11 模块与 Crate r06-s37：章末项目「本地发布库 crate」文档测试与 README：章末项目「本地发布库 crate」文档测试与 README（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate 章末项目「本地发布库 crate」文档测试与 README"
+description: "C11 模块与 Crate r06-s37：章末项目「本地发布库 crate」文档测试与 README：章末项目「本地发布库 crate」文档测试与 README（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
   - "topic/testing"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s37：章末项目「本地发布库 crate」文档测试与 README
+# C11 模块与 Crate 章末项目「本地发布库 crate」文档测试与 README
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s37｜主题：章末项目「本地发布库 crate」文档测试与 README
 
@@ -144,13 +140,13 @@ cargo test --doc
 
 #### 排查顺序：章末项目「本地发布库 crate」文档测试与 README 的三条线索
 
-1. 「章末项目「本地发布库 crate」文档测试与 README」上手阶段容易踩到：只给二进制开启 feature，却没有在库 crate 中声明对应 feature 与依赖，导致条件编译后缺少实现 把失败样例与修复差异一起记入笔记更有效。
+1. 「章末项目「本地发布库 crate」文档测试与 README」上手阶段容易踩到：只给二进制开启 feature，却没有在库 crate 中声明对应 feature 与依赖，导致条件编译后缺少实现把失败样例与修复差异一起记入笔记更有效。
 
-2. 从「章末项目「本地发布库 crate」文档测试与 README」的经验看，以下问题最容易被忽略：no_std 依赖树里某个 crate 默认开启 std，却只在主机测试时发现不了交叉编译错误 修复后记得补上自检步骤。
+2. 从「章末项目「本地发布库 crate」文档测试与 README」的经验看，以下问题最容易被忽略：no_std 依赖树里某个 crate 默认开启 std，却只在主机测试时发现不了交叉编译错误修复后记得补上自检步骤。
 
-3. 把「章末项目「本地发布库 crate」文档测试与 README」用到项目里之前，确认没有忽略：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏 这类问题常在输入变化后暴露。
+3. 把「章末项目「本地发布库 crate」文档测试与 README」用到项目里之前，确认没有忽略：模块重构时直接移动 pub 项而不用 pub use 保留门面路径，下游代码出现 E0432 与路径破坏这类问题常在输入变化后暴露。
 
-4. 写「章末项目「本地发布库 crate」文档测试与 README」的测试时，若忽略：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面 错误分支可能被成功用例完全掩盖。
+4. 写「章末项目「本地发布库 crate」文档测试与 README」的测试时，若忽略：为方便下游访问把内部模块全部改成 pub，导致公共 API 面失控且难以演进，应通过 pub use 暴露最小门面错误分支可能被成功用例完全掩盖。
 
 围绕「章末项目「本地发布库 crate」文档测试与 README」的常见坑与编译错误，梳理「章末项目「本地发布库 crate」文档测试与 README」的约束，先核对「章末项目「本地发布库 crate」文档测试与 README」的诊断线索，记录「章末项目「本地发布库 crate」文档测试与 README」结论时，再回到「章末项目「本地发布库 crate」文档测试与 README」的构建与运行结果逐项排查。
 
@@ -212,3 +208,7 @@ cargo test --doc
 ---
 
 **资料来源与核验**，对照「章末项目「本地发布库 crate」文档测试与 README」要点时，关于「章末项目「本地发布库 crate」文档测试与 README」，从「章末项目「本地发布库 crate」文档测试与 README」出发，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「章末项目「本地发布库 crate」文档测试与 README」命令以 rustc 1.85 与 edition 2024 为准，围绕「章末项目「本地发布库 crate」文档测试与 README」，核对「章末项目「本地发布库 crate」文档测试与 README」的寄存器、引脚或时钟时，检查「章末项目「本地发布库 crate」文档测试与 README」前，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s36-project-local-crate-feature-matrix](./r06-s36-project-local-crate-feature-matrix.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s38-project-local-crate-package-semver](./r06-s38-project-local-crate-package-semver.md)

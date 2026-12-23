@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚（ESP32-C3-DevKitC-02 · R03-010）"
-description: "ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚；适用 ESP32-C3-DevKitC-02 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚（ESP32-C3-DevKitC-02）"
+description: "ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚；适用 ESP32-C3-DevKitC-02 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-c3"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-c3"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 / ESP32-C3-DevKitC-02 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C3 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚（ESP32-C3-DevKitC-02 · R03-010）
+# ESP32-C3 引脚映射速查表：SPI 串联电阻与电平转换引脚（ESP32-C3-DevKitC-02）
 
-> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitC-02）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-010
+> **适用型号/版本**：ESP32-C3（代表：ESP32-C3-DevKitC-02）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,10 +42,10 @@ sources:
 3. **SPI 串联电阻与电平转换引脚｜信号分组与方向**：GPIO6 SCK / GPIO7 MOSI / GPIO2 MISO / GPIO5 CS（SPI2）；GPIO11–GPIO17（SPI Flash 占用）。复核每个引脚的输入/输出/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **SPI 串联电阻与电平转换引脚｜电平、上拉与终端**：GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚；3.3 V；GPIO 非 5 V 耐压。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
 5. **SPI 串联电阻与电平转换引脚｜时钟与引脚复用约束**：写代码前先锁定 GPIO11–GPIO17（SPI Flash 占用） 的外设时钟源与复用选择；SPI_MOSI_DLEN_REG 与 SPI_MISO_DLEN_REG 决定分频/模式；QSPI 按型号）。
-6. **SPI 串联电阻与电平转换引脚｜启动、调试与下载避让**：VDD3P3/3V3/GND（电源）、GPIO2/8/9 strapping 采样点 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 esptool.py --chip esp32c3 chip_id。
+6. **SPI 串联电阻与电平转换引脚｜启动、调试与下载避让**：VDD3P3/3V3/GND（电源）、GPIO2/8/9 strapping 采样点等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 esptool.py --chip esp32c3 chip_id。
 7. **SPI 串联电阻与电平转换引脚｜四类总线交叉比对**：同页还需比对 I2C：I2C0/I2C1（GPIO 矩阵可重映射，按型号与封装）；UART：UART0 常作下载/日志）；CAN：CAN（按型号/ESP-IDF target 支持表比对；以免同一引脚被多总线/多外设占用。
 8. **SPI 串联电阻与电平转换引脚｜典型模块引脚选择**：无源蜂鸣器（GPIO6，LEDC）、I2C OLED（GPIO8 SDA / GPIO9 SCL，避让 BOOT） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **SPI 串联电阻与电平转换引脚｜中断/DMA 引脚限制**：spi_device_get_trans_result() 与 SPI_CMD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **SPI 串联电阻与电平转换引脚｜中断/DMA 引脚限制**：spi_device_get_trans_result 与 SPI_CMD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **SPI 串联电阻与电平转换引脚｜封装/板卡差异**：同系列不同封装或板卡（ESP32-C3-WROOM-02 等）排针引出不同；以板级原理图和 ESP32-C3 Technical Reference Manual v1.3 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **SPI 串联电阻与电平转换引脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **SPI 串联电阻与电平转换引脚｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C3 · R03-010
+// ESP-IDF v5.5.x · ESP32-C3 · 
 // 主题: SPI 串联电阻与电平转换引脚 | 适用: ESP32-C3-DevKitC-02 | SCK=GPIO6 MOSI=GPIO7 MISO=GPIO2 CS=GPIO5
 #include "driver/spi_master.h"
 void r03_spi_xfer(void) {
@@ -88,7 +86,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C3（ESP32-C3-DevKitC-02）的「SPI 串联电阻与电平转换引脚」场景，先锁定焦点资源 GPIO11–GPIO17（SPI Flash 占用） 与 GPIO11–GPIO17（SPI Flash 占用），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-C3（ESP32-C3-DevKitC-02）的「SPI 串联电阻与电平转换引脚」场景，先锁定焦点资源 GPIO11–GPIO17（SPI Flash 占用） 与 GPIO11–GPIO17（SPI Flash 占用），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -102,54 +100,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「SPI 串联电阻与电平转换引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-010）
+## 总线实作任务单
 
 - 任务 A（ESP32-C3-DevKitC-02）：围绕「SPI 串联电阻与电平转换引脚」在 GPIO11–GPIO17（SPI Flash 占用） 上搭建最小复验，记录 `esptool.py --chip esp32c3 read_mac` 的输出，并复核 `SPI_MISO_DLEN_REG` 的读回值。
-- 任务 B：以 GPIO11–GPIO17（SPI Flash 占用） 作交叉比对，对照 `SPI_CMD_REG` 与 `GPIO11–GPIO17（SPI Flash 占用）` 比对波形、电平与状态标志，记录 R03-010 实测数据。
+- 任务 B：以 GPIO11–GPIO17（SPI Flash 占用） 作交叉比对，对照 `SPI_CMD_REG` 与 `GPIO11–GPIO17（SPI Flash 占用）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）」边界场景，按本篇定位步骤排查并用 `riscv32-esp-elf-gdb build/app.elf` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C3-DevKitC-02｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-010｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3-DevKitC-02｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-010 复核命令单 | ESP32-C3 | ESP32-C3-DevKitC-02
+#  复核命令单 | ESP32-C3 | ESP32-C3-DevKitC-02
 # 主题: SPI 串联电阻与电平转换引脚 | 总线: SPI | 焦点: GPIO11–GPIO17（SPI Flash 占用）
 idf.py set-target esp32c3
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c3 chip_id
-echo 'verify R03-010 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO11–GPIO17（SPI Flash 占用）；GPIO11–GPIO17（SPI Flash 占用） | GPIO11–GPIO17（SPI Flash 占用） / GPIO11–GPIO17（SPI Flash 占用） 复用与电平核对 | R03-010-P193 |
-| 寄存器与标志 | SPI_CLKDIV_REG / SPI_W0_REG | 示例地址 0x3F；按 ESP32-C3 Technical Reference Manual v1.3 读回 | R03-010-R549 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-010-T711 |
-| 错误注入与恢复 | SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 5 ms；清标志后重试并记录波形 | R03-010-E259 |
-| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C3-DevKitC-02；保留日志/抓包/寄存器读回 | R03-010-C245 |
+| 本页引脚组合 | GPIO11–GPIO17（SPI Flash 占用）；GPIO11–GPIO17（SPI Flash 占用） | GPIO11–GPIO17（SPI Flash 占用） / GPIO11–GPIO17（SPI Flash 占用） 复用与电平核对 | |
+| 寄存器与标志 | SPI_CLKDIV_REG / SPI_W0_REG | 示例地址 0x3F；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | SPI_TRANS_FAIL_NO_START（总线未正确初始化） | 轮询超时 5 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `riscv32-esp-elf-gdb build/app.elf` | ESP32-C3-DevKitC-02；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：GPIO11–GPIO17（SPI Flash 占用） → SPI_CLKDIV_REG → SPI_TRANS_FAIL_NO_START（总线未正确初始化） → `riscv32-esp-elf-gdb build/app.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-010-esp32-c3-spi-6026；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0xAF 0x47 0x05 0x99` | SPI 命令/回读字节比对 | R03-010-V044 |
-| V2 | `0x9F 0x31 0xA3 0x7E 0x78` | SPI 命令/回读字节比对 | R03-010-V257 |
-| V3 | `0x9F 0xD7 0x27 0x71 0xA0` | SPI 命令/回读字节比对 | R03-010-V344 |
-| V4 | `0x9F 0x26 0xBB 0xCC 0xB1` | SPI 命令/回读字节比对 | R03-010-V013 |
-| V5 | `0x9F 0xF2 0xDA 0x51 0x4F` | SPI 命令/回读字节比对 | R03-010-V549 |
-| V6 | `0x9F 0xFD 0x44 0xFC 0x82` | SPI 命令/回读字节比对 | R03-010-V982 |
-| V7 | `0x9F 0x75 0xE2 0x41 0x10` | SPI 命令/回读字节比对 | R03-010-V606 |
-| V8 | `0x9F 0x7B 0xD2 0x42 0xF2` | SPI 命令/回读字节比对 | R03-010-V071 |
+| V1 | `0x9F 0xAF 0x47 0x05 0x99` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0x31 0xA3 0x7E 0x78` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0xD7 0x27 0x71 0xA0` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x26 0xBB 0xCC 0xB1` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0xF2 0xDA 0x51 0x4F` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0xFD 0x44 0xFC 0x82` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0x75 0xE2 0x41 0x10` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0x7B 0xD2 0x42 0xF2` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-010 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x3F; SPEED=300000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=5
-echo 'R03-010 spi esp32-c3 047663'
+echo ' spi esp32-c3 047663'
 ```
 
 ## 来源与口径
@@ -168,5 +166,9 @@ echo 'R03-010 spi esp32-c3 047663'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-011（同系列同表型）](./r03-esp32-c3-pinout-011.md)
-- [上一轮同类速查表 R02](./r02-esp32-c3-pinout-010.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c3-pinout-011.md)
+- [上一轮同类速查表](./r02-esp32-c3-pinout-010.md)
+
+---
+
+**上一篇**：[ESP32-C3 引脚映射速查表：SPI Flash/存储启动占用引脚避让（ESP32-C3-M](./r03-esp32-c3-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C3 引脚映射速查表：SPI 菊花链与移位寄存器接线引脚（ESP32-C3-WROO](./r03-esp32-c3-pinout-011.md)

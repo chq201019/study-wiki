@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：端口冲突 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：端口冲突：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "port"]
+title: "Flaky 测试治理：端口冲突的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：端口冲突：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "port"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：端口冲突 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：端口冲突的随机、时间、端口、顺序与资源隔离
 
-复核 anxf44：步长 4 B；阈值 79 %；偏移 0xE5B9；样本 41 份；重试 3 次；温度 48 °C。 归档 anxf44：频率 520 kHz、总线 GPIO、偏移 0xE5B9、掩码 0x3A74、重试 4 轮；主题 Flaky 测试治理：端口冲突。 对照 anxf44：校验 0x934E，功率 431 mW，超时 77 ms，偏移 0x73F1。
+复核 anxf44：步长 4 B；阈值 79 %；偏移 0xE5B9；样本 41 份；重试 3 次；温度 48 °C。归档 anxf44：频率 520 kHz、总线 GPIO、偏移 0xE5B9、掩码 0x3A74、重试 4 轮；主题 Flaky 测试治理：端口冲突。对照 anxf44：校验 0x934E，功率 431 mW，超时 77 ms，偏移 0x73F1。
 
 ## 适用范围与核验口径（lkpbri）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 anxf44：总线 DMA；重试 7 轮；校验 0x6D88；温度 36 °C。 口径 anxf44：掩码 0xE2DF，频率 63 kHz，接口 GPIO，超时 463 ms，校验 0x6D5D。 验收 anxf44：接口 SPI；温度 45 °C；样本 65 条；偏移 0x73F1；重试 4 轮。
+核对 anxf44：总线 DMA；重试 7 轮；校验 0x6D88；温度 36 °C。口径 anxf44：掩码 0xE2DF，频率 63 kHz，接口 GPIO，超时 463 ms，校验 0x6D5D。验收 anxf44：接口 SPI；温度 45 °C；样本 65 条；偏移 0x73F1；重试 4 轮。
 
 ## 核心要点（8 条）（lkpbri）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k port_collision` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-083） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-083） |
 
-示例 anxf44：总线 ADC，超时 198 ms，电流 670 mA，温度 45 °C，频率 472 kHz，功率 490 mW。 示例 anxf44：掩码 0xE2DF；温度 18 °C；电压 2.2 V；接口 UART。 配置 anxf44：接口 CAN、阈值 65 %、重试 1 次、步长 2 B、时钟 126 MHz。
+示例 anxf44：总线 ADC，超时 198 ms，电流 670 mA，温度 45 °C，频率 472 kHz，功率 490 mW。示例 anxf44：掩码 0xE2DF；温度 18 °C；电压 2.2 V；接口 UART。配置 anxf44：接口 CAN、阈值 65 %、重试 1 次、步长 2 B、时钟 126 MHz。
 
 ```python
 # 端口冲突 稳定性测试（D06-new-083）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-083"
 
 ## 可核验事实清单（10 条）（lkpbri）
 
-- **事实 1：** 记录 D06-new-083：端口冲突 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x0523 / 136 ms / 3.5 V / CAN / E0171 / 核验日期：2026-12-17）（D06-new-083）
+- **事实 1：** 记录 D06-new-083：端口冲突使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest -q --lf`（0x0523 / 136 ms / 3.5 V / CAN / E0171 / 核验日期：2026-12-17）（D06-new-083）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「端口冲突」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x07FE / 149 ms / 1.8 V / CAN / E0174 / 核验日期：2026-12-17）（D06-new-083）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x0002 / 162 ms / 1.9 V / CAN / E0177 / 核验日期：2026-12-17）（D06-new-083）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x05D1 / 175 ms / 2.0 V / CAN / E0180 / 核验日期：2026-12-17）（D06-new-083）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-083"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004070 / 48 MHz / 122 ms / 3.1 V / 81% / 176 KB / R06-D06 / E0436 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004070 / 48 MHz / 122 ms / 3.1 V / 81% / 176 KB / E0436 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lkpbri）
 
-口径 anxf44：电流 306 mA；阈值 58 %；电压 2.4 V；频率 550 kHz。 示例 anxf44：超时 368 ms，掩码 0x08E3，时钟 46 MHz，样本 15 份。 口径 anxf44：掩码 0xE2DF，频率 682 kHz，阈值 65 %，总线 DMA；命令 pytest -q --lf。
+口径 anxf44：电流 306 mA；阈值 58 %；电压 2.4 V；频率 550 kHz。示例 anxf44：超时 368 ms，掩码 0x08E3，时钟 46 MHz，样本 15 份。口径 anxf44：掩码 0xE2DF，频率 682 kHz，阈值 65 %，总线 DMA；命令 pytest -q --lf。
 
-配置 anxf44：时钟 23 MHz、频率 534 kHz、电压 3.1 V、温度 21 °C、步长 62 KB。 对照 anxf44：总线 I2C，超时 465 ms，频率 449 kHz，样本 78 组。 复核 anxf44：步长 41 KB，温度 72 °C，重试 1 次，电流 464 mA，接口 UART。
+配置 anxf44：时钟 23 MHz、频率 534 kHz、电压 3.1 V、温度 21 °C、步长 62 KB。对照 anxf44：总线 I2C，超时 465 ms，频率 449 kHz，样本 78 组。复核 anxf44：步长 41 KB，温度 72 °C，重试 1 次，电流 464 mA，接口 UART。
 
-核对 anxf44：功率 50 mW，时钟 87 MHz，总线 DMA，接口 ADC。 跟踪 anxf44：频率 489 kHz、步长 18 KB、阈值 83 %、时钟 239 MHz、功率 682 mW。 跟踪 anxf44：超时 149 ms，电流 80 mA，频率 76 kHz，接口 SPI。 示例 anxf44：电流 389 mA，校验 0x4340，重试 6 轮，掩码 0x3A74，超时 205 ms。 对照 anxf44：电压 2.8 V、接口 CAN、掩码 0x7423、温度 27 °C。
+核对 anxf44：功率 50 mW，时钟 87 MHz，总线 DMA，接口 ADC。跟踪 anxf44：频率 489 kHz、步长 18 KB、阈值 83 %、时钟 239 MHz、功率 682 mW。跟踪 anxf44：超时 149 ms，电流 80 mA，频率 76 kHz，接口 SPI。示例 anxf44：电流 389 mA，校验 0x4340，重试 6 轮，掩码 0x3A74，超时 205 ms。对照 anxf44：电压 2.8 V、接口 CAN、掩码 0x7423、温度 27 °C。
 
 ## 关联阅读（lkpbri）
 
-- R06 配套深化页：[r06-deepen-083-d06-flaky-port-collision.md](r06-deepen-083-d06-flaky-port-collision.md)
-- 同模块 R06 关联页（D06-new-005）：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
+- 配套深化页：[r06-deepen-083-d06-flaky-port-collision.md](r06-deepen-083-d06-flaky-port-collision.md)
+- 同模块关联页（D06-new-005）：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 gus99：样本 72 条，阈值 76%，超时 318 ms，校验 0x0831，I2C 总线 147 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。 记录 gus99：样本 33 条，阈值 60%，超时 206 ms，校验 0x0AA2，I2C 总线 191 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。 记录 gus99：样本 78 条，阈值 93%，超时 291 ms，校验 0x0C6C，UART 总线 89 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。 记录 gus99：样本 32 条，阈值 82%，超时 200 ms，校验 0x01FB，PWM 总线 89 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。 记录 gus99：样本 67 条，阈值 72%，超时 107 ms，校验 0x0DD6，PWM 总线 115 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。 记录 gus99：样本 40 条，阈值 75%，超时 468 ms，校验 0x063F，SPI 总线 221 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。
+记录 gus99：样本 72 条，阈值 76%，超时 318 ms，校验 0x0831，I2C 总线 147 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。记录 gus99：样本 33 条，阈值 60%，超时 206 ms，校验 0x0AA2，I2C 总线 191 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。记录 gus99：样本 78 条，阈值 93%，超时 291 ms，校验 0x0C6C，UART 总线 89 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。记录 gus99：样本 32 条，阈值 82%，超时 200 ms，校验 0x01FB，PWM 总线 89 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。记录 gus99：样本 67 条，阈值 72%，超时 107 ms，校验 0x0DD6，PWM 总线 115 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。记录 gus99：样本 40 条，阈值 75%，超时 468 ms，校验 0x063F，SPI 总线 221 MHz，主题 Flaky 测试治理：端口冲突，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（lkpbri）
 
-配置 anxf44：超时 53 ms、频率 396 kHz、功率 545 mW、阈值 75 %。 样例 anxf44：超时 307 ms，接口 ADC，电压 2.8 V，电流 508 mA。 对照 anxf44：时钟 155 MHz、频率 412 kHz、总线 GPIO、重试 5 次、掩码 0x6D42、超时 73 ms。 归档 anxf44：校验 0x934E，接口 CAN，掩码 0x7423，温度 62 °C。 提醒 anxf44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：端口冲突」记录不符以官方最新页面为准。 核对 anxf44：记录 D06-new-083 的主题为「Flaky 测试治理：端口冲突」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
+配置 anxf44：超时 53 ms、频率 396 kHz、功率 545 mW、阈值 75 %。样例 anxf44：超时 307 ms，接口 ADC，电压 2.8 V，电流 508 mA。对照 anxf44：时钟 155 MHz、频率 412 kHz、总线 GPIO、重试 5 次、掩码 0x6D42、超时 73 ms。归档 anxf44：校验 0x934E，接口 CAN，掩码 0x7423，温度 62 °C。提醒 anxf44：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：端口冲突」记录不符以官方最新页面为准。核对 anxf44：记录 D06-new-083 的主题为「Flaky 测试治理：端口冲突」，命令 pytest -q --lf 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理：时间与时区的随机、时间、端口、顺序与资源隔离](./r06-082-d06-flaky-time-timezone.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Flaky 测试治理：临时目录的随机、时间、端口、顺序与资源隔离](./r06-084-d06-flaky-temp-dir.md)

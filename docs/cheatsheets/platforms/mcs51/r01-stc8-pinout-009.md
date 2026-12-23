@@ -1,15 +1,13 @@
 ---
-title: "STC8 引脚映射速查表：USB D-/D+（STC8H8K64U · R01-009）"
-description: "STC8 引脚映射速查表：USB D-/D+；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STC8 引脚映射速查表：USB D-/D+（STC8H8K64U）"
+description: "STC8 引脚映射速查表：USB D-/D+；适用 STC8H8K64U 与 Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STC8 / STC8H8K64U / Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0"
@@ -20,9 +18,9 @@ sources:
   - "STC8 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STC8 引脚映射速查表：USB D-/D+（STC8H8K64U · R01-009）
+# STC8 引脚映射速查表：USB D-/D+（STC8H8K64U）
 
-> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STC8（代表型号：STC8H8K64U）｜ **SDK/工具链**：Keil C51 v9.61 / STC8 头文件 / STC-ISP v6.92 / SDCC 4.4.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -38,10 +36,10 @@ sources:
 1. **USB D-/D+**：复用/功能为 STC8H8K64U 硬件 USB（部分型号）；电气与使用约束：USB 下载/CDC 需 3.3V 稳定供电与正确 D+/D- 走线；并非所有 STC8 都有 USB。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **看门狗 / 低功耗**（WDT_CONTR / PCON / PCON2）：WDT 溢出复位；空闲/掉电模式唤醒源配置，注意下载时 WDT 影响；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 3. **P1.0–P1.7 模拟/数字复用** 支持 P1 口 / ADC0–ADC7 / 硬件 I2C / SPI / PWM（按型号）；边界条件：模拟输入需配置高阻/ADC 通道；P1.4/P1.5 可作 I2C；外接 5V 设备电平匹配；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-4. **P4.0–P4.7**：复用/功能为 扩展 IO / UART2–UART4 / PWM（按型号）；电气与使用约束：STC8H 有多路串口与 PWM 通道，映射到不同端口。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+4. **P4.0–P4.7**：复用/功能为扩展 IO / UART2–UART4 / PWM（按型号）；电气与使用约束：STC8H 有多路串口与 PWM 通道，映射到不同端口。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **P0.0–P0.7**（P0 端口 / 推挽、准双向、开漏、高阻可配）：通过 PnM1/PnM0 配置模式；5V/3.3V 按供电；复位默认准双向；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **电气与驱动能力（STC8）** 支持 GPIO 电平/驱动电流/上下拉/开漏/耐压；边界条件：GPIO 不可直接驱动电机/继电器/大电流 LED；用 MOSFET/三极管/驱动芯片，感性负载并续流二极管；5V 与 3.3V 模块间做电平转换并共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-7. **ADC/模拟输入（STC8）**：复用/功能为 按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+7. **ADC/模拟输入（STC8）**：复用/功能为按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **P5.0–P5.5 扩展/复位复用**（GPIO / RESET / 比较器 / 晶振复用（按型号））：P5.4 复位复用需选项配置；作 GPIO 后下载/复位电路需注意；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **ADC (12-bit)** 支持 ADC_CONTR / ADC_RES / ADC_RESL / ADCCFG；边界条件：12-bit ADC 15 通道（按型号）；输入 0–VCC；配置速度与参考；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 10. **串口/总线默认引脚（STC8）**：复用/功能为 UART TX=P3.1 (TXD)、RX=P3.0 (RXD)；I2C SDA=P1.4 (I2C_SDA)、SCL=P1.5 (I2C_SCL)；SPI MOSI=P1.5 (SPI_MOSI)、SCK=P1.7 (SPI_SCLK)；电气与使用约束：默认引脚仅作起点；实际复用/重映射需按数据手册/设备树核对；3.3V TTL 电平、I2C 4.7kΩ 上拉、SPI 片选上拉与共地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，R01） */
+/* STC8 8051 C 片段（Keil C51 v9.61 风格，SDCC 需替换关键字，） */
 #include <reg51.h>
 sbit LED = P1^0;
 void timer0_init(void) {
@@ -94,7 +92,7 @@ void timer0_isr(void) interrupt 1 {
 
 ## 迁移提示
 
-- 从 经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「USB D-/D+」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从经典 8051 迁到 STC89 时：先核对目标平台 Pin Definitions/设备树中与「USB D-/D+」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「USB D-/D+」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -114,3 +112,7 @@ void timer0_isr(void) interrupt 1 {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stc8-pinout-010](./r01-stc8-pinout-010.md)
+
+---
+
+**上一篇**：[STC8 引脚映射速查表：P3.4 / P3.5（STC8H4K64TL）](./r01-stc8-pinout-008.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STC8 引脚映射速查表：晶振/IRC 引脚（STC8G1K08A）](./r01-stc8-pinout-010.md)

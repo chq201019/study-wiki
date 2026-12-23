@@ -1,7 +1,6 @@
 ---
 category: software
-description: 读者-写者与读写锁的时间片与同优先级轮转：面向 SW-04 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R06-SW-04-171）。
-round: R06
+description: 读者-写者与读写锁的时间片与同优先级轮转：面向 SW-04 的RTOS/并发/调度专题，含 calculated 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
 - Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
@@ -9,8 +8,6 @@ sources:
 - ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
 - FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
 tags:
-- round/r06
-- r06
 - software
 - sw-04
 - RTOS并发调度
@@ -32,18 +29,18 @@ verified_at: '2026-12-17'
 
 # 读者-写者与读写锁：时间片与同优先级轮转（优先级）
 
-> 结论（R06-SW-04-171）：读者-写者与读写锁 的 时间片与同优先级轮转 先把 k_sem 复位值与 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 对齐，若不一致先修硬件/配置再调任务。
+> 结论：读者-写者与读写锁的时间片与同优先级轮转先把 k_sem 复位值与队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 对齐，若不一致先修硬件/配置再调任务。
 
-## 知识点 1：读者-写者与读写锁 · 时间片与同优先级轮转：优先级结论与边界（R06-SW-04-171）
+## 知识点 1：读者-写者与读写锁 · 时间片与同优先级轮转：优先级结论与边界
 
-记录号 R06-SW-04-171 把 读者-写者与读写锁 的 时间片与同优先级轮转 与 SW-04 绑定，要求每个结论可追溯到型号、固件版本与 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs。把 读者-写者与读写锁 用于 优先级 场景前，R06-SW-04-171 先界定边界：队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs，且 读锁 4 任务并发，写锁排他，公平锁避免写者饥饿。
+记录号把读者-写者与读写锁的时间片与同优先级轮转与 SW-04 绑定，要求每个结论可追溯到型号、固件版本与队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs。把读者-写者与读写锁用于优先级场景前，先界定边界：队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs，且读锁 4 任务并发，写锁排他，公平锁避免写者饥饿。
 
-- 记录号：R06-SW-04-171；对象：读者-写者与读写锁（SW-04 / 并发同步与通信）。
+- 记录号：；对象：读者-写者与读写锁（SW-04 / 并发同步与通信）。
 - 关键约束：读锁 4 任务并发，写锁排他，公平锁避免写者饥饿。
 - 目标模式：优先级；主参考：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核。
-- 核心判据：MUTEX_TP 波形、k_sem 读回与 队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs 同时成立（R06-SW-04-171）。
+- 核心判据：MUTEX_TP 波形、k_sem 读回与队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs 同时成立。
 
-- R06-SW-04-171 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -53,16 +50,16 @@ verified_at: '2026-12-17'
 | F4 引脚/通道 | MUTEX_TP；中断/事件 UART_IRQHandler |
 | F5 异常与边界 | pdFALSE；-ETIMEDOUT |
 | F6 公式/判据 | 队列容量=8×16=128 B；互斥等待上界=2.5 ms（继承后 3.9 ms）；关中断 5.0 µs 决定抖动下限；栈余 384 B |
-| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 R06-SW-04-171 |
+| F7 工具链/平台 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；FreeRTOS/Zephyr + RTT/SystemView + 示波器；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：台架复核：读者-写者与读写锁的时间片与同优先级轮转
 
-在 R06-SW-04-171 的台架记录中，读者-写者与读写锁 的 时间片与同优先级轮转 用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。在 R06-SW-04-171 中，读者-写者与读写锁 的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。
+在的台架记录中，读者-写者与读写锁的时间片与同优先级轮转用示波器/逻辑分析仪与日志交叉验证，避免探头地环路造成假象。在中，读者-写者与读写锁的测量条件固定为环境 25±2°C、RH 45±5%，仪器预热 10 min 后读数。
 
-- R06-SW-04-171 的测量/复核表（并发同步与通信，环境 25±2°C）：
+- 的测量/复核表（并发同步与通信，环境 25±2°C）：
 
-| 测量项（R06-SW-04-171） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 队列容量 | 8×16 B | 128 B；满/空返回 -ETIMEDOUT | 背压超时 100 ms | 生产者消费者计数 |
 | 互斥等待 | 持有 2.5 ms | 继承后等待 3.9 ms | 反转窗口 ＜25 ms | 优先级反转实验 |
@@ -70,30 +67,30 @@ verified_at: '2026-12-17'
 | 并发任务 | 4 任务 / 栈 512 B | 栈余 384 B | 无死锁/泄漏 | Trace 阻塞统计 |
 | 边界/异常 | pdFALSE | 锁超时/死锁可检出 | 超时后恢复 | 故障注入 + 看门狗 |
 
-- R06-SW-04-171 的数值口径为 calculated，在 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器 复核；超差时按故障树核对 MUTEX_TP 与 k_mutex。
+- 的数值口径为 calculated，在队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 条件下用 FreeRTOS/Zephyr + RTT/SystemView + 示波器复核；超差时按故障树核对 MUTEX_TP 与 k_mutex。
 
 ## 知识点 3：时间片与同优先级轮转实操：读者-写者与读写锁接线与初始化
 
-代码按 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 的 k_sem_take 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑（R06-SW-04-171）。对 读者-写者与读写锁 的 时间片与同优先级轮转，R06-SW-04-171 把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
+代码按 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核的 k_sem_take 组织：初始化只写最小配置，主循环再逐项加入任务、队列与保护逻辑。对读者-写者与读写锁的时间片与同优先级轮转，把流程拆成配置、触发、读回、保护四段，每段都有超时与错误返回。
 
-- 可复现步骤（R06-SW-04-171）：
-1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录 R06-SW-04-171 的 SW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链（FreeRTOS/Zephyr + RTT/SystemView + 示波器）版本与目标型号，记录的 SW-04 基线与 2026-12-17 资料版本。
 2. 核对 MUTEX_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 k_sem、k_mutex，调用 k_sem_take 并立即读回。
-4. 以 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 条件触发测试，保存 MUTEX_TP 波形或日志与 xQueueCreate 输出，按 R06-SW-04-171 记录 队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs。
-5. 注入 pdFALSE 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-04-171）。
+4. 以队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 条件触发测试，保存 MUTEX_TP 波形或日志与 xQueueCreate 输出，按记录队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs。
+5. 注入 pdFALSE 对应异常，确认 UART_IRQHandler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-04-171，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-04-171 | 读者-写者与读写锁 | 时间片与同优先级轮转 | 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs */
+/*  | 读者-写者与读写锁 | 时间片与同优先级轮转 | 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs */
 /* 平台：FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核；工具链：FreeRTOS/Zephyr + RTT/SystemView + 示波器 */
 #include <stdint.h>
-#define R06_TICK_HZ      100
-#define R06_STACK_WORDS  128
-#define R06_PRIO_USER    2
-#define R06_PERIOD_MS    5
-#define R06_WDT_MS       1000
+#define TICK_HZ      100
+#define STACK_WORDS  128
+#define PRIO_USER    2
+#define PERIOD_MS    5
+#define WDT_MS       1000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -111,8 +108,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=100 Hz (10000 us), prio=2/15, stack=128 words (512 B) */
     /* 条件：队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs；队列 8 x 16 B，临界区 5.0 us */
@@ -121,49 +118,49 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=rtos cid=R06-SW-04-171 reg=k_sem pin=MUTEX_TP irq=UART_IRQHandler */
+/* platform=rtos cid= reg=k_sem pin=MUTEX_TP irq=UART_IRQHandler */
 /* 同步：队列 8x16 B，互斥量持有 2.5 ms */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-04-171，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-04-171 台架/跟踪检查：读者-写者与读写锁 / 时间片与同优先级轮转
+#  台架/跟踪检查：读者-写者与读写锁 / 时间片与同优先级轮转
 # 期望：队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs；k_sem 读回与写入一致，MUTEX_TP 波形/电平正常
 # 若失败：先查 k_mutex 状态位、pdFALSE 与 -ETIMEDOUT，再记录 4 任务并发，互斥量持有 2.5 ms、优先级继承等待 3.9 ms、队列 8×16 B（128 B）、临界区 5.0 µs、栈 128×4 B
-echo "case=R06-SW-04-171 batch=SW-04 topic=concurrency pin=MUTEX_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
+echo "case= batch=SW-04 topic=concurrency pin=MUTEX_TP irq=UART_IRQHandler tool=FreeRTOS/Zephyr + RTT/SystemView + 示波器"
 ```
 
 
-> 调试 R06-SW-04-171：读者-写者与读写锁 在 优先级 模式出现 -ETIMEDOUT；核对时钟、优先级与 MUTEX_TP 电平，读回 k_sem/k_mutex 发现 k_sem_take 配置与预期不符，改为 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 后通过。
+> 调试：读者-写者与读写锁在优先级模式出现 -ETIMEDOUT；核对时钟、优先级与 MUTEX_TP 电平，读回 k_sem/k_mutex 发现 k_sem_take 配置与预期不符，改为队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 后通过。
 
 ## 知识点 4：时间片与同优先级轮转背后的时钟/调度与k_sem
 
-从机制看，FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API；这解释了 R06-SW-04-171 中 读者-写者与读写锁 的 时间片与同优先级轮转 为何要同时核对 k_sem 与 k_mutex。R06-SW-04-171 强调 读者-写者与读写锁 的 时间片与同优先级轮转 存在共享资源竞争：MUTEX_TP、k_sem 与任务栈都需在初始化阶段一次性规划。
+从机制看，FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API；这解释了中读者-写者与读写锁的时间片与同优先级轮转为何要同时核对 k_sem 与 k_mutex。强调读者-写者与读写锁的时间片与同优先级轮转存在共享资源竞争：MUTEX_TP、k_sem 与任务栈都需在初始化阶段一次性规划。
 
-- 平台事实（R06-SW-04-171）：FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。
-- 对象与接口（R06-SW-04-171）：读者-写者与读写锁 须同时核对 MUTEX_TP、k_sem 与 k_mutex 的读回条件。
-- 公式展开（R06-SW-04-171）：队列容量=8×16=128 B；互斥等待上界=2.5 ms（继承后 3.9 ms）；关中断 5.0 µs 决定抖动下限；栈余 384 B。
+- 平台事实：FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。
+- 对象与接口：读者-写者与读写锁须同时核对 MUTEX_TP、k_sem 与 k_mutex 的读回条件。
+- 公式展开：队列容量=8×16=128 B；互斥等待上界=2.5 ms（继承后 3.9 ms）；关中断 5.0 µs 决定抖动下限；栈余 384 B。
 
-- R06-SW-04-171 的公式口径按 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-04-171 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的平台参数速查（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-04-171） | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
+| 平台参数速查 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 · 并发同步与通信 |
 | --- | --- |
 | 寄存器/配置 | Queue_t、k_sem、k_mutex、EventGroup_t |
 | 接口调用 | xQueueCreate、xSemaphoreTake、k_sem_take、k_mutex_lock |
 | 引脚/通道 | MUTEX_TP、QUEUE_TP、SPIN_TP |
 | 中断/事件 | PendSV_Handler、DMA_IRQHandler、UART_IRQHandler |
 | 错误/边界 | errQUEUE_FULL、pdFALSE、-ETIMEDOUT |
-| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。 |
+| 平台事实 | FreeRTOS 队列/信号量/互斥量全部基于队列机制，互斥量带优先级继承，ISR 使用 FromISR API。；Zephyr k_sem 计数上限 0–UINT_MAX，k_mutex 支持优先级继承与递归锁定，k_msgq 定长消息队列。|
 | 关键数值 | 3.3 V、400 MHz、tick 100 Hz（10000 µs）、优先级 2/15、栈 128 words（512 B）、堆 16 KB、tick 周期 10 ms、周期 5 ms、WCET 420 µs、抖动 12.5 µs、ISR 3.2 µs、切换 3.5 µs、互斥 2.5 ms、临界区 5.0 µs、队列 8×16 B、负载 63 %、看门狗 1000 ms、休眠 3.0 µA、唤醒 40 µs、续航天数 3056 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 512 KB、RAM 256 KB、主频 400 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 24 h、晶振 ±20 ppm、容差 ±5% |
 
-- R06-SW-04-171 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
+- 的核对基线（FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核，2026-12-17 资料口径）：
 
-| 基线项（R06-SW-04-171） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 400 MHz 主频，tick 100 Hz（10000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 4 任务，优先级 2/15，栈 128 words，水位 32 words |
@@ -174,59 +171,63 @@ echo "case=R06-SW-04-171 batch=SW-04 topic=concurrency pin=MUTEX_TP irq=UART_IRQ
 
 ## 知识点 5：读者-写者与读写锁的时间片与同优先级轮转归档与下一步
 
-对 读者-写者与读写锁 的 时间片与同优先级轮转 做复盘，R06-SW-04-171 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。在 R06-SW-04-171 的交付清单中，读者-写者与读写锁 的 时间片与同优先级轮转 需注明测试温度、供电电压与固件/SDK 精确版本号。
+对读者-写者与读写锁的时间片与同优先级轮转做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。在的交付清单中，读者-写者与读写锁的时间片与同优先级轮转需注明测试温度、供电电压与固件/SDK 精确版本号。
 
-- R06-SW-04-171 交付前逐项勾选：
-- [ ] 确认 读者-写者与读写锁 型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号 R06-SW-04-171 已归档。
-- [ ] 核对 R06-SW-04-171 的 MUTEX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认读者-写者与读写锁型号/修订版、FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核工具链版本（FreeRTOS/Zephyr + RTT/SystemView + 示波器）与记录号已归档。
+- [ ] 核对的 MUTEX_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 k_sem 与 k_mutex，确认 k_sem_take 调用成功且无 pdFALSE。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-04-171 的 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与 队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs。
-- [ ] 完成 优先级 边界测试：3.3 V 拉偏、负载 63% 与异常注入、-ETIMEDOUT 注入。
-- [ ] 保存 R06-SW-04-171 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs。
+- [ ] 完成优先级边界测试：3.3 V 拉偏、负载 63% 与异常注入、-ETIMEDOUT 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-04-171 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-04-171）：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 读者-写者与读写锁 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向读者-写者与读写锁的工程示例/复核基线，核验日期 2026-12-17。
 
 ## 知识点 6：从UART_IRQHandler查读者-写者与读写锁的时间片与同优先级轮转异常
 
-当 读者-写者与读写锁 读数跳动或任务异常，R06-SW-04-171 优先检查去耦与地回流，再核对 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 是否越界。在 R06-SW-04-171 的故障树中，读者-写者与读写锁 的 时间片与同优先级轮转 失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。
+当读者-写者与读写锁读数跳动或任务异常，优先检查去耦与地回流，再核对队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 是否越界。在的故障树中，读者-写者与读写锁的时间片与同优先级轮转失败分为无响应、超时、抖动超限、栈溢出与保护误触发五类。
 
-- R06-SW-04-171 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-04-171） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | MUTEX_TP 复用、时钟未起、k_sem 未使能 | 读回 k_sem 与 k_mutex，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | pdFALSE | 优先级/栈/超时配置或远端错误 | 查 UART_IRQHandler 计数、MUTEX_TP 波形与 k_sem_take 返回值 | 修正配置、栈大小或超时 |
-| -ETIMEDOUT | 负载过高/互斥竞争/时序抖动 | 记录 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
-| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
+| -ETIMEDOUT | 负载过高/互斥竞争/时序抖动 | 记录队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与日志时间戳 | 调优先级、队列深度与临界区 |
+| 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-04-171 的边界测试覆盖 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与 pdFALSE / -ETIMEDOUT，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 与 pdFALSE / -ETIMEDOUT，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-04-171）：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 pdFALSE 与 -ETIMEDOUT；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 63% 与脉冲过载、异常 pdFALSE 与 -ETIMEDOUT；修复前后写回复盘表。
 
 ## 知识点 7：时间片与同优先级轮转选型：读者-写者与读写锁的替代与边界
 
-在 R06-SW-04-171 的 API 对照中，读者-写者与读写锁 的 k_sem_take 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。从维护角度，R06-SW-04-171 建议把 读者-写者与读写锁 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+在的 API 对照中，读者-写者与读写锁的 k_sem_take 与相邻平台功能等价但超时单位不同，需换算 tick 与 ms。从维护角度，建议把读者-写者与读写锁的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
-- R06-SW-04-171 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-04-171） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + k_sem_take + MUTEX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器 验证 队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs |
+| 本页方案 | FreeRTOS V11.1 / Zephyr 4.0 通用 RTOS 内核 + k_sem_take + MUTEX_TP | FreeRTOS/Zephyr + RTT/SystemView + 示波器验证队列 8×16 B、互斥 2.5 ms、临界区 5.0 µs、抖动 ±12.5 µs |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | k_sem、UART_IRQHandler 与 xQueueCreate 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-04-171 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 回归 k_sem_take 与 pdFALSE。
+- 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用队列 8×16 B、锁持有 2.5 ms、临界区 5.0 µs 回归 k_sem_take 与 pdFALSE。
 
-- 兼容提醒（R06-SW-04-171）：核对 MUTEX_TP 复用、k_sem/k_mutex 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 MUTEX_TP 复用、k_sem/k_mutex 位域与 UART_IRQHandler 语义，升级后按同一组用例重跑。
 
-## 交叉链接（R06-SW-04-171）
+## 交叉链接
 
-> 以下链接把 R06-SW-04-171 中的 读者-写者与读写锁 与 时间片与同优先级轮转 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的读者-写者与读写锁与时间片与同优先级轮转放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [AVR Timer1 输入捕获：硬件故障与复位根因定位（负载）](/docs/hardware/r06-hw07-realtime-pin-irq/132-isr-priority-07-20-fault-reset-rootcause)（硬件开发 · HW-07）
 - [看门狗复位排障路线：内核概念与术语表（栈分析）](/docs/course/r06-cr09-rtos-troubleshoot-route/051-rtos-03-02-rtos-concepts-terms)（课程路线 · CR-09）
 - [8051 Keil RTX51/可重入栈：时钟树与 tick 源（清单）](/docs/chips/r06-ch05-avr-51-msp-rtos/024-rtos-kernel-03-05-clock-tree-tick)（芯片专栏 · CH-05）
+
+---
+
+**上一篇**：[流缓冲与消息缓冲：竞态检测与临界区（对照）](./123-concurrency-07-15-race-critical-section.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[无锁 SPSC 环形队列：上下文切换与 CPU 负载（对照）](./125-concurrency-15-16-ctxswitch-cpuload.md)

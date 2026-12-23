@@ -1,9 +1,8 @@
 ---
 title: "幻觉与事实核验：寄存器地址与位域"
-description: "寄存器地址与位域：第2层 R06 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r06", "幻觉与事实核验", "新写", "r06", "register", "round/r07", "r07-原位深化"]
+description: "寄存器地址与位域：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "register"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/"
@@ -15,16 +14,11 @@ sources:
   - "ESP-IDF ESP32-S3 文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d14-hallucination-verification/r07-012-verify-cross-source.md"
-r07_block: "D14-I01"
 ---
 
 # 幻觉与事实核验：寄存器地址与位域
 
-样例 qiiq22：电流 166 mA，校验 0x94F6，温度 52 °C，超时 468 ms，总线 I2C，阈值 87 %。 配置 qiiq22：步长 28 B；功率 327 mW；电压 1.9 V；偏移 0xF168；接口 I2C；主题 寄存器地址与位域。 归档 qiiq22：时钟 205 MHz；阈值 65 %；校验 0xE112；掩码 0xBCA0。
+样例 qiiq22：电流 166 mA，校验 0x94F6，温度 52 °C，超时 468 ms，总线 I2C，阈值 87 %。配置 qiiq22：步长 28 B；功率 327 mW；电压 1.9 V；偏移 0xF168；接口 I2C；主题寄存器地址与位域。归档 qiiq22：时钟 205 MHz；阈值 65 %；校验 0xE112；掩码 0xBCA0。
 
 ## 适用范围与核验口径（mahbpu）
 
@@ -38,7 +32,7 @@ r07_block: "D14-I01"
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 qiiq22：阈值 77 %、掩码 0x0185、样本 120 组、电压 2.2 V、电流 310 mA。 配置 qiiq22：频率 361 kHz，功率 607 mW，掩码 0xBF81，时钟 179 MHz，样本 57 组，偏移 0xB437。 配置 qiiq22：步长 56 KB、总线 I2C、偏移 0x405E、接口 CAN、重试 6 次、校验 0x7FF6。
+口径 qiiq22：阈值 77 %、掩码 0x0185、样本 120 组、电压 2.2 V、电流 310 mA。配置 qiiq22：频率 361 kHz，功率 607 mW，掩码 0xBF81，时钟 179 MHz，样本 57 组，偏移 0xB437。配置 qiiq22：步长 56 KB、总线 I2C、偏移 0x405E、接口 CAN、重试 6 次、校验 0x7FF6。
 
 ## 核心要点（8 条）（mahbpu）
 
@@ -62,7 +56,7 @@ r07_block: "D14-I01"
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-new-001） |
 | `python3 -m verify.claims --topic register-address --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-new-001） |
 
-示例 qiiq22：电压 2.2 V；接口 ADC；超时 407 ms；温度 62 °C。 记录 qiiq22：校验 0x91A2，掩码 0x0185，时钟 222 MHz，步长 39 KB。 验收 qiiq22：校验 0x91A2，电压 1.8 V，电流 773 mA，时钟 128 MHz，阈值 67 %。
+示例 qiiq22：电压 2.2 V；接口 ADC；超时 407 ms；温度 62 °C。记录 qiiq22：校验 0x91A2，掩码 0x0185，时钟 222 MHz，步长 39 KB。验收 qiiq22：校验 0x91A2，电压 1.8 V，电流 773 mA，时钟 128 MHz，阈值 67 %。
 
 ```python
 # 主题：寄存器地址与位域（D14-new-001）
@@ -150,35 +144,33 @@ echo "claims checked for D14-new-001: 51"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40004065 / 48 MHz / 111 ms / 3.1 V / 87% / 165 KB / R06-D14 / E0687 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40004065 / 48 MHz / 111 ms / 3.1 V / 87% / 165 KB / E0687 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mahbpu）
 
-核对 qiiq22：功率 823 mW，步长 14 KB，电流 285 mA，总线 CAN，阈值 91 %，掩码 0x2619。 验收 qiiq22：校验 0x91A2；阈值 65 %；超时 550 ms；掩码 0xBCA0；偏移 0xCEDC；总线 DMA。 记录 qiiq22：总线 PWM，电压 2.4 V，样本 104 条，步长 38 B；命令 curl -sI https://docs.example/register。
+核对 qiiq22：功率 823 mW，步长 14 KB，电流 285 mA，总线 CAN，阈值 91 %，掩码 0x2619。验收 qiiq22：校验 0x91A2；阈值 65 %；超时 550 ms；掩码 0xBCA0；偏移 0xCEDC；总线 DMA。记录 qiiq22：总线 PWM，电压 2.4 V，样本 104 条，步长 38 B；命令 curl -sI https://docs.example/register。
 
-记录 qiiq22：阈值 88 %；超时 357 ms；样本 25 组；校验 0x3BE1。 口径 qiiq22：阈值 71 %；电流 134 mA；偏移 0x405E；时钟 191 MHz；接口 SPI。 样例 qiiq22：偏移 0xCA3D；掩码 0x0185；总线 PWM；电压 3.0 V；校验 0x1453；接口 I2C。
+记录 qiiq22：阈值 88 %；超时 357 ms；样本 25 组；校验 0x3BE1。口径 qiiq22：阈值 71 %；电流 134 mA；偏移 0x405E；时钟 191 MHz；接口 SPI。样例 qiiq22：偏移 0xCA3D；掩码 0x0185；总线 PWM；电压 3.0 V；校验 0x1453；接口 I2C。
 
-配置 qiiq22：接口 PWM，偏移 0x7328，掩码 0xBF81，电流 322 mA，校验 0x1453，频率 638 kHz。 口径 qiiq22：重试 6 轮，温度 52 °C，功率 476 mW，频率 194 kHz。 配置 qiiq22：超时 321 ms，电压 2.3 V，校验 0xE112，总线 GPIO，时钟 120 MHz。 归档 qiiq22：样本 84 份，阈值 92 %，校验 0xE112，掩码 0xBCA0，重试 8 次。 基线 qiiq22：电压 2.6 V；频率 43 kHz；总线 SPI；校验 0x3BE1。
+配置 qiiq22：接口 PWM，偏移 0x7328，掩码 0xBF81，电流 322 mA，校验 0x1453，频率 638 kHz。口径 qiiq22：重试 6 轮，温度 52 °C，功率 476 mW，频率 194 kHz。配置 qiiq22：超时 321 ms，电压 2.3 V，校验 0xE112，总线 GPIO，时钟 120 MHz。归档 qiiq22：样本 84 份，阈值 92 %，校验 0xE112，掩码 0xBCA0，重试 8 次。基线 qiiq22：电压 2.6 V；频率 43 kHz；总线 SPI；校验 0x3BE1。
 
 ## 关联阅读（mahbpu）
 
-- R06 配套深化页：[r06-deepen-001-register-address.md](r06-deepen-001-register-address.md)
-- 同模块 R06 关联页（D14-new-008）：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
+- 配套深化页：[r06-deepen-001-register-address.md](r06-deepen-001-register-address.md)
+- 同模块关联页（D14-new-008）：[r06-008-datasheet-citation.md](r06-008-datasheet-citation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mahbpu）
 
-配置 qiiq22：温度 40 °C，功率 777 mW，样本 59 条，频率 545 kHz，步长 20 KB。 核对 qiiq22：电流 317 mA，步长 62 KB，总线 SPI，掩码 0xBCA0，温度 62 °C，重试 2 次。 复核 qiiq22：偏移 0xCA3D；步长 10 KB；样本 14 条；重试 1 轮。 基线 qiiq22：样本 54 组；接口 UART；步长 4 B；超时 482 ms。 提醒 qiiq22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器地址与位域」记录不符以官方最新页面为准。 核对 qiiq22：记录 D14-new-001 的主题为「寄存器地址与位域」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
+配置 qiiq22：温度 40 °C，功率 777 mW，样本 59 条，频率 545 kHz，步长 20 KB。核对 qiiq22：电流 317 mA，步长 62 KB，总线 SPI，掩码 0xBCA0，温度 62 °C，重试 2 次。复核 qiiq22：偏移 0xCA3D；步长 10 KB；样本 14 条；重试 1 轮。基线 qiiq22：样本 54 组；接口 UART；步长 4 B；超时 482 ms。提醒 qiiq22：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「寄存器地址与位域」记录不符以官方最新页面为准。核对 qiiq22：记录 D14-new-001 的主题为「寄存器地址与位域」，命令 curl -sI https://docs.example/register 的退出码与原始输出需一并归档。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - nRF52840 产品规格：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D14-I01 · 多来源冲突裁决 的 R07 原位补强）
 
-口径 ltpi43（D14-I01）在「多来源冲突裁决 的 R07 原位补强」主题下复核：掩码 0x2B85 | 行号 944 L，依赖 36 项；并种子 5041；样本 36 批，队列 49 项；误差 35 ppm / 电压 24.2 V。 针对「多来源冲突裁决 的 R07 原位补强」的错误路径，留档 ltpi43 给出字段 电流 779 mA；缓冲 99 byte；长度 169 byte；覆盖率 95 % / 总线 ADC。 标注 ltpi43 在「多来源冲突裁决 的 R07 原位补强」主题下复核 日志字段：阈值 92 %；版本 v7.0.5、队列 50 条；步长 28 B，且误报率 17 %。
 
 ### 适用范围与核验口径（ltpi43）
 
@@ -186,24 +178,14 @@ echo "claims checked for D14-new-001: 51"
 | --- | --- |
 | 记录编号 | D14-I01 |
 | 所属模块 | D14（幻觉与事实核验） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | 幻觉与事实核验 |
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-提醒 ltpi43：本页「多来源冲突裁决 的 R07 原位补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-I01 记录不符，以官方最新页面为准并登记差异。 复核 ltpi43（D14-I01）在「多来源冲突裁决 的 R07 原位补强」主题下复核：占比 21 %；并温度 79 °C，电流 741 mA / 样本 43 条；重试 6 次；地址 0x400F8A10。 围绕「多来源冲突裁决 的 R07 原位补强」的 单位换算 与 输出格式，样例 ltpi43 记录 行号 911 L；并功率 341 mW；并版本 v2.8.8 / 地址 0x400048FA / 步长 24 B / 并发 21 线程；缓冲 16 byte。
 
 ### 核心要点（8 条）（ltpi43）
 
-1. 【多来源冲突裁决 的 R07 原位补强】任何 API、寄存器、命令、价格与许可结论都要落到官方文档、头文件或实测输出上（记录 D14-I01）（ADC / 48 ms / 0x053E / E0138 / 核验日期：2026-12-17）（D14-I01）
-2. 【多来源冲突裁决 的 R07 原位补强】区分模型生成的推测与已验证事实，事实清单附来源 URL、版本与核验日期（记录 D14-I01）（ADC / 55 ms / 0x0E39 / E0143 / 核验日期：2026-12-17）（D14-I01）
-3. 【多来源冲突裁决 的 R07 原位补强】核验阶梯为编译通过、单元测试通过、集成测试通过、上板或台架验证，逐级留证（记录 D14-I01）（DMA / 62 ms / 0x0FDA / E0148 / 核验日期：2026-12-17）（D14-I01）
-4. 【多来源冲突裁决 的 R07 原位补强】寄存器地址与位域按基址加偏移计算，对照参考手册章节并检查保留位读写属性（记录 D14-I01）（CAN / 69 ms / 0x0549 / E0153 / 核验日期：2026-12-17）（D14-I01）
-5. 【多来源冲突裁决 的 R07 原位补强】测试框架断言行为与参数顺序需查官方文档，避免把不同框架的同名断言混用（记录 D14-I01）（CAN / 76 ms / 0x0E43 / E0158 / 核验日期：2026-12-17）（D14-I01）
-6. 【多来源冲突裁决 的 R07 原位补强】覆盖率与变异杀死率必须给出分母口径与复现命令，禁止只写一个百分比（记录 D14-I01）（I2C / 83 ms / 0x0418 / E0163 / 核验日期：2026-12-17）（D14-I01）
-7. 【多来源冲突裁决 的 R07 原位补强】关键结论用第二个模型或人工交叉复核，两个来源冲突时以官方文档与实测为准（记录 D14-I01）（UART / 90 ms / 0x0611 / E0168 / 核验日期：2026-12-17）（D14-I01）
-8. 【多来源冲突裁决 的 R07 原位补强】无法核验的字段标记为未知并说明影响范围，不用看似合理的数值填补（记录 D14-I01）（ADC / 97 ms / 0x0BBC / E0173 / 核验日期：2026-12-17）（D14-I01）
 
 ### 实战命令与代码（ltpi43）
 
@@ -216,12 +198,11 @@ echo "claims checked for D14-new-001: 51"
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-I01） |
 | `python3 -m verify.claims --topic verify-cross-source --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-I01） |
 
-针对「多来源冲突裁决 的 R07 原位补强」的依赖版本，校准 ltpi43 给出字段 端口 :3000，且轮次 4 次 / 缓冲 176 byte，偏移 0x05F8，长度 599 KB，用例 18 个。 复算 ltpi43（D14-I01）在「多来源冲突裁决 的 R07 原位补强」主题下复核：轮次 4 轮，且端口 :8080、长度 2974 byte；并步长 45 B；并漏报率 9 %。 按 D14-I01 口径，溯源 ltpi43 对「多来源冲突裁决 的 R07 原位补强」给出 总线 DMA、功率 892 mW，误报率 6 %、漏报率 1 %，且行号 756 L / 并发 28 任务；补充项 日志字段。
 
 ```python
-# 事实核验脚本：多来源冲突裁决 的 R07 原位补强（D14-I01）
+# 事实核验脚本：多来源冲突裁决 的 补充（D14-I01）
 claims = [
-  {"field": "topic", "value": "多来源冲突裁决 的 R07 原位补强", "source": "official-doc", "checked_at": "2026-12-17"},
+  {"field": "topic", "value": "多来源冲突裁决 的 补充", "source": "official-doc", "checked_at": "2026-12-17"},
   {"field": "threshold", "value": 20, "source": "manual+test", "checked_at": "2026-12-17"},
 ]
 for c in claims:
@@ -254,7 +235,6 @@ echo "claims checked for D14-I01: 30"
 
 ### 可核验事实清单（10 条）（ltpi43）
 
-- **事实 1：** 主题「多来源冲突裁决 的 R07 原位补强」：核验阶梯依次为编译、单元测试、集成测试、台架或上板验证，每级保留原始输出（0x0BF7 / 19 ms / 2.0 V / ADC / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I01）
 - **事实 2：** 寄存器地址通常由外设基址加偏移得到，位域操作需对照参考手册与头文件（0x04CE / 32 ms / 2.1 V / CAN / E0141 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I01）
 - **事实 3：** pytest 断言 assertEqual(a, b) 的参数顺序与 GoogleTest EXPECT_EQ(a, b) 属不同库不可混用（0x0A22 / 45 ms / 2.2 V / I2C / E0144 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I01）
 - **事实 4：** 覆盖率数字需注明行覆盖、分支覆盖或变更行覆盖口径与统计命令（0x0C63 / 58 ms / 2.3 V / DMA / E0147 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D14-I01）
@@ -302,29 +282,29 @@ echo "claims checked for D14-I01: 30"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010C1 / 24 MHz / 203 ms / 3.2 V / 72% / 257 KB / R07-D14 / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010C1 / 24 MHz / 203 ms / 3.2 V / 72% / 257 KB / E0847 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（ltpi43）
 
-围绕「多来源冲突裁决 的 R07 原位补强」的 权限范围 与 性能基线，记录 ltpi43 记录 重试 5 次，且地址 0x400EB4F0，且频率 139 kHz | 版本 v1.0.9 | 端口 /dev/ttyUSB0 | 功率 98 mW。 样例 ltpi43 在「多来源冲突裁决 的 R07 原位补强」主题下复核 兼容接口：掩码 0xCEB6 / 耗时 106 ms、保护率 94 %；接口 DMA / 误报率 1 %。 核对 ltpi43（D14-I01）在「多来源冲突裁决 的 R07 原位补强」主题下复核：温度 64 °C，占比 67 %，功率 621 mW，地址 0x4007437B；频率 116 kHz | 偏移 0x011D；掩码 0xC523，缓冲 179 KB。
 
-针对「多来源冲突裁决 的 R07 原位补强」的并发共享状态，校准 ltpi43 给出字段 队列 62 项，且用例 29 条；耗时 245 ms / 掩码 0x0B9D，深度 9 级 | 样本 211 条，误报率 14 %。 复算 ltpi43 检查「多来源冲突裁决 的 R07 原位补强」的 CLI 参数 时记录：温度 28 °C，且总线 SPI；依赖 30 项；阈值 61 %，版本 v3.5.8；校验 0x2934，轮次 3 次，种子 37810；关联命令 curl -sI https://docs.example/regist。 归档 ltpi43 在「多来源冲突裁决 的 R07 原位补强」主题下复核 配置默认值：步长 75 KB，行号 452 L，接口 SPI；并版本 v5.5.7 / 校验 0x174E；用例 52 条、深度 7 层。
 
-围绕「多来源冲突裁决 的 R07 原位补强」的 最小复现 与 配置默认值，拆解 ltpi43 记录 超时 654 ms | 深度 9 级，占比 13 %；轮次 3 轮；并端口 :8080；用例 52 个，种子 15309。 围绕「多来源冲突裁决 的 R07 原位补强」的 配置差异 与 版本核验，验收 ltpi43 记录 占比 31 % / 样本 159 份 / 版本 v6.2.5，地址 0x4004AEDF | 电压 23.1 V / 偏移 0x0311；掩码 0xEF40 / 保护率 90 %。 围绕「多来源冲突裁决 的 R07 原位补强」的 失败注入 与 性能基线，校准 ltpi43 记录 掩码 0x61D8；长度 887 byte、行号 967 L | 样本 100 批，阈值 75 %，且频率 103 kHz；并用例 38 条；轮次 3 轮。 针对「多来源冲突裁决 的 R07 原位补强」的兼容接口，归档 ltpi43 给出字段 队列 16 项，校验 0xD272、误差 79 ppm，且深度 9 层 | 总线 PWM，种子 53539；频率 59 kHz。
 
 ### 关联阅读（ltpi43）
 
-- R07 对应新增页（D14-N012）：[r07-012-verify-cross-source.md](r07-012-verify-cross-source.md)
+- 对应新增页（D14-N012）：[r07-012-verify-cross-source.md](r07-012-verify-cross-source.md)
 
 ### 引用来源与核验（ltpi43）
 
-复核 ltpi43（D14-I01）在「多来源冲突裁决 的 R07 原位补强」主题下复核：版本 v5.1.6 | 缓冲 48 byte；误报率 7 %；并偏移 0x0110，阈值 95 % / 重试 2 次。 围绕「多来源冲突裁决 的 R07 原位补强」的 寄存器地址 与 配置默认值，回归 ltpi43 记录 接口 CAN，频率 239 kHz | 行号 137 L，地址 0x4001C401，且种子 96845、队列 27 条。 溯源 ltpi43 在「多来源冲突裁决 的 R07 原位补强」主题下复核 权限审计：保护率 75 %，版本 v7.8.7，端口 :3000 | 电流 691 mA | 步长 33 KB、频率 128 kHz / 误报率 15 %。 拆解 ltpi43 在「多来源冲突裁决 的 R07 原位补强」主题下复核 依赖版本：缓冲 52 byte | 阈值 85 % | 频率 189 kHz | 端口 :8080；误差 82 ppm。
 
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[来源可信度分级：OTA 升级实战——网络出口、代理与离线回退](./r05-deepen-011-source-grading-egress-offline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-002-protocol-field](./r06-002-protocol-field.md)

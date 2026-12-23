@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：过期价格与许可清理——R06 失败案例、复现验证与清单"
-description: "过期价格与许可清理：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "stale", "deepen"]
+title: "深化：维护与误区：过期价格与许可清理—— 失败案例、复现验证与清单"
+description: "过期价格与许可清理：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "stale"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-006-stale-price-license.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "SPDX License List · https://spdx.org/licenses/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：过期价格与许可清理——R06 失败案例、复现验证与清单
+# 维护与误区：过期价格与许可清理—— 失败案例、复现验证与清单
 
-对照 zums63：重试 5 轮，步长 36 B，电压 1.9 V，总线 PWM。 记录 zums63：时钟 199 MHz；电流 323 mA；温度 49 °C；功率 375 mW；校验 0xC705；电压 2.9 V；主题 过期价格与许可清理。 归档 zums63：超时 385 ms、温度 34 °C、总线 PWM、步长 32 KB、功率 889 mW、接口 PWM。
+对照 zums63：重试 5 轮，步长 36 B，电压 1.9 V，总线 PWM。记录 zums63：时钟 199 MHz；电流 323 mA；温度 49 °C；功率 375 mW；校验 0xC705；电压 2.9 V；主题过期价格与许可清理。归档 zums63：超时 385 ms、温度 34 °C、总线 PWM、步长 32 KB、功率 889 mW、接口 PWM。
 
 ## 适用范围与核验口径（mbwejl）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 zums63：接口 ADC；电压 2.3 V；阈值 78 %；总线 I2C；时钟 237 MHz；步长 7 KB。 配置 zums63：掩码 0x52DE、电流 185 mA、阈值 84 %、超时 166 ms、偏移 0x4178。 样例 zums63：偏移 0xCFC5、时钟 71 MHz、步长 20 KB、功率 751 mW、校验 0xC705、重试 7 轮。
+配置 zums63：接口 ADC；电压 2.3 V；阈值 78 %；总线 I2C；时钟 237 MHz；步长 7 KB。配置 zums63：掩码 0x52DE、电流 185 mA、阈值 84 %、超时 166 ms、偏移 0x4178。样例 zums63：偏移 0xCFC5、时钟 71 MHz、步长 20 KB、功率 751 mW、校验 0xC705、重试 7 轮。
 
 ## 核心要点（8 条）（mbwejl）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-006） |
 | `python3 scripts/linkcheck.py --page stale-price-license` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-006） |
 
-验收 zums63：功率 416 mW、总线 UART、接口 SPI、电压 2.0 V、偏移 0x4178。 跟踪 zums63：阈值 76 %、偏移 0x45B5、电流 704 mA、校验 0xC454。 口径 zums63：超时 366 ms，时钟 170 MHz，重试 5 轮，样本 104 份，功率 425 mW，总线 DMA。
+验收 zums63：功率 416 mW、总线 UART、接口 SPI、电压 2.0 V、偏移 0x4178。跟踪 zums63：阈值 76 %、偏移 0x45B5、电流 704 mA、校验 0xC454。口径 zums63：超时 366 ms，时钟 170 MHz，重试 5 轮，样本 104 份，功率 425 mW，总线 DMA。
 
 ```python
 # 主题：过期价格与许可清理（D20-deepen-006）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050F5 / 56 MHz / 255 ms / 3.2 V / 78% / 309 KB / R06-D20 / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050F5 / 56 MHz / 255 ms / 3.2 V / 78% / 309 KB / E0643 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mbwejl）
 
-配置 zums63：重试 1 轮；频率 575 kHz；校验 0xBF82；超时 213 ms。 验收 zums63：重试 2 轮，电压 3.0 V，接口 UART，电流 150 mA，步长 63 KB，时钟 31 MHz。 跟踪 zums63：电流 649 mA；时钟 211 MHz；温度 28 °C；总线 DMA；命令 curl -sI https://docs.example/page。
+配置 zums63：重试 1 轮；频率 575 kHz；校验 0xBF82；超时 213 ms。验收 zums63：重试 2 轮，电压 3.0 V，接口 UART，电流 150 mA，步长 63 KB，时钟 31 MHz。跟踪 zums63：电流 649 mA；时钟 211 MHz；温度 28 °C；总线 DMA；命令 curl -sI https://docs.example/page。
 
-记录 zums63：接口 SPI，重试 7 次，功率 505 mW，电压 2.6 V，温度 71 °C，步长 8 KB。 样例 zums63：电流 766 mA；总线 I2C；样本 20 组；阈值 57 %。 记录 zums63：样本 18 组，电压 3.1 V，时钟 25 MHz，偏移 0xA3DA。
+记录 zums63：接口 SPI，重试 7 次，功率 505 mW，电压 2.6 V，温度 71 °C，步长 8 KB。样例 zums63：电流 766 mA；总线 I2C；样本 20 组；阈值 57 %。记录 zums63：样本 18 组，电压 3.1 V，时钟 25 MHz，偏移 0xA3DA。
 
-归档 zums63：接口 DMA，频率 616 kHz，重试 1 次，总线 DMA，电压 2.7 V。 验收 zums63：阈值 77 %，接口 PWM，温度 69 °C，掩码 0x3C01。 复核 zums63：温度 74 °C，时钟 142 MHz，阈值 62 %，接口 SPI。 样例 zums63：重试 2 次、阈值 93 %、掩码 0x2256、频率 589 kHz。 跟踪 zums63：频率 618 kHz；重试 4 轮；校验 0xBF82；接口 SPI；掩码 0xCC36。
+归档 zums63：接口 DMA，频率 616 kHz，重试 1 次，总线 DMA，电压 2.7 V。验收 zums63：阈值 77 %，接口 PWM，温度 69 °C，掩码 0x3C01。复核 zums63：温度 74 °C，时钟 142 MHz，阈值 62 %，接口 SPI。样例 zums63：重试 2 次、阈值 93 %、掩码 0x2256、频率 589 kHz。跟踪 zums63：频率 618 kHz；重试 4 轮；校验 0xBF82；接口 SPI；掩码 0xCC36。
 
 ## 关联阅读（mbwejl）
 
-- R06 基础页：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
-- 同模块 R06 关联页（D20-new-002）：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
+- 基础页：[r06-006-stale-price-license.md](r06-006-stale-price-license.md)
+- 同模块关联页（D20-new-002）：[r06-002-tool-version-change.md](r06-002-tool-version-change.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mbwejl）
 
-复核 zums63：步长 4 KB、超时 224 ms、阈值 72 %、电压 2.9 V、掩码 0xCC36。 示例 zums63：频率 197 kHz，样本 106 条，偏移 0xC045，接口 PWM，温度 61 °C，电流 312 mA。 示例 zums63：重试 7 次，阈值 63 %，时钟 139 MHz，偏移 0xA3DA，温度 19 °C，功率 56 mW。 记录 zums63：超时 295 ms，接口 I2C，温度 77 °C，功率 681 mW。 提醒 zums63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「过期价格与许可清理」记录不符以官方最新页面为准。 核对 zums63：记录 D20-deepen-006 的主题为「过期价格与许可清理」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+复核 zums63：步长 4 KB、超时 224 ms、阈值 72 %、电压 2.9 V、掩码 0xCC36。示例 zums63：频率 197 kHz，样本 106 条，偏移 0xC045，接口 PWM，温度 61 °C，电流 312 mA。示例 zums63：重试 7 次，阈值 63 %，时钟 139 MHz，偏移 0xA3DA，温度 19 °C，功率 56 mW。记录 zums63：超时 295 ms，接口 I2C，温度 77 °C，功率 681 mW。提醒 zums63：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「过期价格与许可清理」记录不符以官方最新页面为准。核对 zums63：记录 D20-deepen-006 的主题为「过期价格与许可清理」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hugging Face 模型许可文档：[https://huggingface.co/docs/hub/repositories-licenses](https://huggingface.co/docs/hub/repositories-licenses)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：死链巡检—— 失败案例、复现验证与清单](./r06-deepen-005-dead-link-audit.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：测试反模式修订—— 失败案例、复现验证与清单](./r06-deepen-007-test-antipatterns.md)

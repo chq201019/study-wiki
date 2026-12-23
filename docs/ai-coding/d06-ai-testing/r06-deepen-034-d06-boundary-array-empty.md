@@ -1,12 +1,10 @@
 ---
-title: "深化：边界值与等价类测试·空数组 的 AI 生成测试审查与失败修复——超长一字节"
-description: "边界值与等价类测试·空数组 的测试审查与失败修复（超长一字节）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "boundary", "review", "failure-fix"]
+title: "深化：边界值与等价类测试·空数组的 AI 生成测试审查与失败修复——超长一字节"
+description: "边界值与等价类测试·空数组的测试审查与失败修复（超长一字节）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "boundary", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-034-d06-boundary-array-empty.md"
 test_framework: "pytest.mark.parametrize / GoogleTest / Ceedling"
 test_command: "ctest -R boundary --output-on-failure"
@@ -20,9 +18,9 @@ sources:
   - "ThreadSanitizer 文档 · https://clang.llvm.org/docs/ThreadSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：边界值与等价类测试·空数组 的 AI 生成测试审查与失败修复——超长一字节
+# 边界值与等价类测试·空数组的 AI 生成测试审查与失败修复——超长一字节
 
-示例 zyjb58：频率 534 kHz；重试 7 轮；阈值 73 %；偏移 0xE3AA。 样例 zyjb58：电压 2.7 V，功率 823 mW，温度 43 °C，重试 3 次，接口 ADC；主题 边界值与等价类测试·空数组 的测试审查与失败修复超长一字节。 示例 zyjb58：校验 0x6880；时钟 86 MHz；总线 UART；功率 698 mW。
+示例 zyjb58：频率 534 kHz；重试 7 轮；阈值 73 %；偏移 0xE3AA。样例 zyjb58：电压 2.7 V，功率 823 mW，温度 43 °C，重试 3 次，接口 ADC；主题边界值与等价类测试·空数组的测试审查与失败修复超长一字节。示例 zyjb58：校验 0x6880；时钟 86 MHz；总线 UART；功率 698 mW。
 
 ## 适用范围与核验口径（pattjx）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 zyjb58：电压 2.6 V；阈值 88 %；时钟 110 MHz；电流 68 mA。 记录 zyjb58：总线 DMA，接口 CAN，重试 2 次，掩码 0x108A，样本 54 份。 样例 zyjb58：电流 301 mA、电压 2.5 V、功率 618 mW、偏移 0xE3AA。
+对照 zyjb58：电压 2.6 V；阈值 88 %；时钟 110 MHz；电流 68 mA。记录 zyjb58：总线 DMA，接口 CAN，重试 2 次，掩码 0x108A，样本 54 份。样例 zyjb58：电流 301 mA、电压 2.5 V、功率 618 mW、偏移 0xE3AA。
 
 ## 核心要点（8 条）（pattjx）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-034） |
 | `pytest -q -k array_empty --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-034） |
 
-复核 zyjb58：校验 0x6880，时钟 129 MHz，阈值 59 %，样本 119 条，超时 546 ms。 核对 zyjb58：阈值 90 %，步长 59 KB，时钟 40 MHz，电压 3.4 V。 配置 zyjb58：掩码 0x0089，偏移 0x080E，总线 SPI，样本 66 条，超时 472 ms，时钟 236 MHz。
+复核 zyjb58：校验 0x6880，时钟 129 MHz，阈值 59 %，样本 119 条，超时 546 ms。核对 zyjb58：阈值 90 %，步长 59 KB，时钟 40 MHz，电压 3.4 V。配置 zyjb58：掩码 0x0089，偏移 0x080E，总线 SPI，样本 66 条，超时 472 ms，时钟 236 MHz。
 
 ```python
 # AI 生成测试审查与修复（空数组，问题：超长一字节）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-034"
 
 ## 可核验事实清单（10 条）（pattjx）
 
-- **事实 1：** 记录 D06-deepen-034：空数组 使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0B03 / 97 ms / 2.0 V / UART / E0138 / 核验日期：2026-12-17）（D06-deepen-034）
+- **事实 1：** 记录 D06-deepen-034：空数组使用 pytest.mark.parametrize / GoogleTest / Ceedling，主命令 `ctest -R boundary --output-on-failure`（0x0B03 / 97 ms / 2.0 V / UART / E0138 / 核验日期：2026-12-17）（D06-deepen-034）
 - **事实 2：** 测试断言：每个有效/无效等价类取代表值，闭区间同时测 lo、lo+1、hi-1、hi；针对「空数组」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0462 / 110 ms / 2.1 V / I2C / E0141 / 核验日期：2026-12-17）（D06-deepen-034）
 - **事实 3：** 失败模式：AI 生成测试出现「超长一字节」：只测区间中点，遗漏 lo/hi 端点与超长一字节输入（0x0B1F / 123 ms / 2.2 V / ADC / E0144 / 核验日期：2026-12-17）（D06-deepen-034）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0315 / 136 ms / 2.3 V / PWM / E0147 / 核验日期：2026-12-17）（D06-deepen-034）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-034"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000601A / 64 MHz / 36 ms / 3.3 V / 86% / 90 KB / R06-D06 / E0791 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000601A / 64 MHz / 36 ms / 3.3 V / 86% / 90 KB / E0791 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（pattjx）
 
-核对 zyjb58：步长 52 KB；时钟 230 MHz；接口 UART；偏移 0xE3AA；温度 62 °C；频率 144 kHz。 配置 zyjb58：掩码 0x0089、阈值 58 %、接口 DMA、步长 28 B、电流 184 mA、超时 217 ms。 跟踪 zyjb58：阈值 56 %；电压 3.5 V；校验 0x79F8；功率 389 mW；命令 ctest -R boundary --output-on-failure。
+核对 zyjb58：步长 52 KB；时钟 230 MHz；接口 UART；偏移 0xE3AA；温度 62 °C；频率 144 kHz。配置 zyjb58：掩码 0x0089、阈值 58 %、接口 DMA、步长 28 B、电流 184 mA、超时 217 ms。跟踪 zyjb58：阈值 56 %；电压 3.5 V；校验 0x79F8；功率 389 mW；命令 ctest -R boundary --output-on-failure。
 
-对照 zyjb58：超时 386 ms，掩码 0x6DD2，时钟 61 MHz，温度 86 °C，步长 9 B。 示例 zyjb58：功率 67 mW；超时 439 ms；电流 846 mA；电压 3.6 V；接口 PWM。 配置 zyjb58：接口 GPIO；偏移 0x080E；超时 499 ms；阈值 65 %。
+对照 zyjb58：超时 386 ms，掩码 0x6DD2，时钟 61 MHz，温度 86 °C，步长 9 B。示例 zyjb58：功率 67 mW；超时 439 ms；电流 846 mA；电压 3.6 V；接口 PWM。配置 zyjb58：接口 GPIO；偏移 0x080E；超时 499 ms；阈值 65 %。
 
-跟踪 zyjb58：校验 0x6880，偏移 0x080E，电压 2.3 V，总线 PWM，阈值 64 %。 样例 zyjb58：电流 595 mA，偏移 0x080E，总线 SPI，接口 SPI，电压 3.3 V，频率 84 kHz。 复核 zyjb58：温度 86 °C；接口 GPIO；步长 35 B；掩码 0x108A。 样例 zyjb58：温度 54 °C；重试 7 轮；接口 UART；超时 464 ms。 记录 zyjb58：电压 2.5 V；时钟 33 MHz；偏移 0xE0E1；温度 84 °C；重试 7 轮；总线 GPIO。
+跟踪 zyjb58：校验 0x6880，偏移 0x080E，电压 2.3 V，总线 PWM，阈值 64 %。样例 zyjb58：电流 595 mA，偏移 0x080E，总线 SPI，接口 SPI，电压 3.3 V，频率 84 kHz。复核 zyjb58：温度 86 °C；接口 GPIO；步长 35 B；掩码 0x108A。样例 zyjb58：温度 54 °C；重试 7 轮；接口 UART；超时 464 ms。记录 zyjb58：电压 2.5 V；时钟 33 MHz；偏移 0xE0E1；温度 84 °C；重试 7 轮；总线 GPIO。
 
 ## 关联阅读（pattjx）
 
-- R06 基础页：[r06-034-d06-boundary-array-empty.md](r06-034-d06-boundary-array-empty.md)
-- 同模块 R06 关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
+- 基础页：[r06-034-d06-boundary-array-empty.md](r06-034-d06-boundary-array-empty.md)
+- 同模块关联页（D06-new-003）：[r06-003-d06-unit-varint.md](r06-003-d06-unit-varint.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（pattjx）
 
-对照 zyjb58：接口 DMA，电流 214 mA，温度 56 °C，步长 3 KB，总线 CAN，功率 98 mW。 基线 zyjb58：频率 256 kHz，校验 0x3F4D，温度 47 °C，样本 58 组。 记录 zyjb58：电流 830 mA；超时 41 ms；偏移 0xE0E1；校验 0x5563；步长 53 B。 配置 zyjb58：重试 3 轮；时钟 218 MHz；温度 35 °C；校验 0x5563；阈值 93 %。 提醒 zyjb58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·空数组 的测试审查与失败修复超长一字节」记录不符以官方最新页面为准。 核对 zyjb58：记录 D06-deepen-034 的主题为「边界值与等价类测试·空数组 的测试审查与失败修复超长一字节」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
+对照 zyjb58：接口 DMA，电流 214 mA，温度 56 °C，步长 3 KB，总线 CAN，功率 98 mW。基线 zyjb58：频率 256 kHz，校验 0x3F4D，温度 47 °C，样本 58 组。记录 zyjb58：电流 830 mA；超时 41 ms；偏移 0xE0E1；校验 0x5563；步长 53 B。配置 zyjb58：重试 3 轮；时钟 218 MHz；温度 35 °C；校验 0x5563；阈值 93 %。提醒 zyjb58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「边界值与等价类测试·空数组的测试审查与失败修复超长一字节」记录不符以官方最新页面为准。核对 zyjb58：记录 D06-deepen-034 的主题为「边界值与等价类测试·空数组的测试审查与失败修复超长一字节」，命令 ctest -R boundary --output-on-failure 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ThreadSanitizer 文档：[https://clang.llvm.org/docs/ThreadSanitizer.html](https://clang.llvm.org/docs/ThreadSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[边界值与等价类测试·字符串长度的 AI 生成测试审查与失败修复——空集合](./r06-deepen-033-d06-boundary-string-length.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[边界值与等价类测试·MTU 尺寸的 AI 生成测试审查与失败修复——浮点精度](./r06-deepen-035-d06-boundary-mtu-size.md)

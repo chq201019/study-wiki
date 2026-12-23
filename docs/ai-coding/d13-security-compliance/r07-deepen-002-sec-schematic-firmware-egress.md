@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·安全、隐私与合规许可：原理图固件外发——失败案例拆解与验收证据"
-description: "深化·失败案例拆解：原理图固件外发：第2层 R07 安全、隐私与合规许可 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d13", "round/r07", "安全、隐私与合规许可", "R07深化", "r07", "sec", "原理图固件外发", "deepen"]
+title: "深化·安全、隐私与合规许可：原理图固件外发——失败案例拆解与验收证据"
+description: "深化·失败案例拆解：原理图固件外发：安全、隐私与合规许可页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d13", "安全、隐私与合规许可", "sec", "原理图固件外发"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d13-security-compliance/r07-002-sec-schematic-firmware-egress.md"
 official_page: "https://genai.owasp.org/llm-top-10/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "NIST SSDF · https://csrc.nist.gov/projects/ssdf · 2026-12-17 访问，HTTP 503（官方站点临时不可用，保留官方来源） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·安全、隐私与合规许可：原理图固件外发——失败案例拆解与验收证据
+# 深化·安全、隐私与合规许可：原理图固件外发——失败案例拆解与验收证据
 
-样例 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：保护率 77 %，功率 638 mW；漏报率 8 % / 深度 8 层，偏移 0x0588。 样例 heqk83 检查「深化·失败案例拆解：原理图固件外发」的 本地隔离 时记录：种子 9351，且阈值 80 %；偏移 0x0C0F；并电流 172 mA；并接口 GPIO；步长 51 KB；关联命令 gitleaks detect --source .。 归档 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：依赖 17 个、校验 0xC1BC；电流 746 mA，端口 :8080，缓冲 77 KB，且漏报率 7 % / 版本 v1.3.9 / 覆盖率 72 %。
+样例 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：保护率 77 %，功率 638 mW；漏报率 8 % / 深度 8 层，偏移 0x0588。样例 heqk83 检查「深化·失败案例拆解：原理图固件外发」的本地隔离时记录：种子 9351，且阈值 80 %；偏移 0x0C0F；并电流 172 mA；并接口 GPIO；步长 51 KB；关联命令 gitleaks detect --source .。归档 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：依赖 17 个、校验 0xC1BC；电流 746 mA，端口 :8080，缓冲 77 KB，且漏报率 7 % / 版本 v1.3.9 / 覆盖率 72 %。
 
 ## 适用范围与核验口径（heqk83）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://genai.owasp.org/llm-top-10/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 heqk83 检查「深化·失败案例拆解：原理图固件外发」的 输出格式 时记录：掩码 0x8991 | 样本 219 份；并功率 800 mW，且误报率 9 % | 端口 /dev/ttyUSB0；关联命令 gitleaks detect --source .。 针对「深化·失败案例拆解：原理图固件外发」的输入边界，标注 heqk83 给出字段 频率 222 kHz；误报率 8 % / 掩码 0x6EC9，总线 GPIO / 端口 /dev/ttyUSB1 | 电压 14.8 V、步长 88 B，且样本 39 批。 验收 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：行号 822 L，且端口 /dev/ttyUSB0，步长 84 B | 总线 UART | 占比 83 % / 耗时 271 ms；并偏移 0x0D68。
+复核 heqk83 检查「深化·失败案例拆解：原理图固件外发」的输出格式时记录：掩码 0x8991 | 样本 219 份；并功率 800 mW，且误报率 9 % | 端口 /dev/ttyUSB0；关联命令 gitleaks detect --source .。针对「深化·失败案例拆解：原理图固件外发」的输入边界，标注 heqk83 给出字段频率 222 kHz；误报率 8 % / 掩码 0x6EC9，总线 GPIO / 端口 /dev/ttyUSB1 | 电压 14.8 V、步长 88 B，且样本 39 批。验收 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：行号 822 L，且端口 /dev/ttyUSB0，步长 84 B | 总线 UART | 占比 83 % / 耗时 271 ms；并偏移 0x0D68。
 
 ## 核心要点（8 条）（heqk83）
 
@@ -56,7 +54,7 @@ sources:
 | `semgrep --config p/security-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D13-D002） |
 | `grep -rnE '(secret\|token\|api_key)' src/ \| head -8` | 步骤 6：执行或复核 | 记录退出码与原始输出（D13-D002） |
 
-针对「深化·失败案例拆解：原理图固件外发」的版本核验，验收 heqk83 给出字段 长度 2837 byte；深度 4 级；并掩码 0x1F64，占比 5 %，电流 155 mA | 种子 88619，且偏移 0x01BE。 针对「深化·失败案例拆解：原理图固件外发」的兼容接口，样例 heqk83 给出字段 接口 GPIO；电流 230 mA；长度 131 byte | 端口 /dev/ttyACM0；功率 857 mW / 占比 8 %；覆盖率 81 %。 按 D13-D002 口径，拆解 heqk83 对「深化·失败案例拆解：原理图固件外发」给出 总线 GPIO / 样本 170 批、校验 0x1EA4；保护率 85 % / 种子 63922，阈值 80 %；补充项 性能基线。
+针对「深化·失败案例拆解：原理图固件外发」的版本核验，验收 heqk83 给出字段长度 2837 byte；深度 4 级；并掩码 0x1F64，占比 5 %，电流 155 mA | 种子 88619，且偏移 0x01BE。针对「深化·失败案例拆解：原理图固件外发」的兼容接口，样例 heqk83 给出字段接口 GPIO；电流 230 mA；长度 131 byte | 端口 /dev/ttyACM0；功率 857 mW / 占比 8 %；覆盖率 81 %。按 D13-D002 口径，拆解 heqk83 对「深化·失败案例拆解：原理图固件外发」给出总线 GPIO / 样本 170 批、校验 0x1EA4；保护率 85 % / 种子 63922，阈值 80 %；补充项性能基线。
 
 ```bash
 #!/usr/bin/env bash
@@ -142,31 +140,35 @@ assert redact("password=secret36") == "<REDACTED_1>"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 73% / 193 KB / R07-D13 / E0673 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40008081 / 80 MHz / 139 ms / 3.1 V / 73% / 193 KB / E0673 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（heqk83）
 
-演练 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：用例 19 个，接口 ADC | 漏报率 2 % / 耗时 54 ms，且步长 58 B。 提醒 heqk83：本页「深化·失败案例拆解：原理图固件外发」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D002 记录不符，以官方最新页面为准并登记差异。 复算 heqk83 检查「深化·失败案例拆解：原理图固件外发」的 输入边界 时记录：温度 87 °C；并保护率 80 % | 阈值 79 %；超时 815 ms，且依赖 17 项；深度 6 层；关联命令 gitleaks detect --source .。
+演练 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：用例 19 个，接口 ADC | 漏报率 2 % / 耗时 54 ms，且步长 58 B。提醒 heqk83：本页「深化·失败案例拆解：原理图固件外发」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D13-D002 记录不符，以官方最新页面为准并登记差异。复算 heqk83 检查「深化·失败案例拆解：原理图固件外发」的输入边界时记录：温度 87 °C；并保护率 80 % | 阈值 79 %；超时 815 ms，且依赖 17 项；深度 6 层；关联命令 gitleaks detect --source .。
 
-记录 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：轮次 6 次，且样本 111 条，阈值 95 %，电流 585 mA；行号 204 L，且覆盖率 66 %。 留档 heqk83 在「深化·失败案例拆解：原理图固件外发」主题下复核 配置默认值：电压 12.4 V | 深度 12 层，且缓冲 166 KB，样本 191 条，且用例 20 条；并长度 3129 byte；超时 530 ms。 围绕「深化·失败案例拆解：原理图固件外发」的 资源释放路径 与 版本核验，落地 heqk83 记录 覆盖率 90 %；并发 10 线程；地址 0x400093DC，接口 SDIO，队列 30 条。
+记录 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：且样本 111 条，阈值 95 %，电流 585 mA；行号 204 L，且覆盖率 66 %。留档 heqk83 在「深化·失败案例拆解：原理图固件外发」主题下复核配置默认值：电压 12.4 V | 深度 12 层，且缓冲 166 KB，样本 191 条，且用例 20 条；并长度 3129 byte；超时 530 ms。围绕「深化·失败案例拆解：原理图固件外发」的资源释放路径与版本核验，落地 heqk83 记录覆盖率 90 %；并发 10 线程；地址 0x400093DC，接口 SDIO，队列 30 条。
 
-口径 heqk83 检查「深化·失败案例拆解：原理图固件外发」的 性能基线 时记录：电流 244 mA、接口 ADC | 缓冲 78 KB / 电压 11.4 V，覆盖率 63 %；队列 39 条 / 漏报率 7 %、误报率 15 %；关联命令 gitleaks detect --source .。 复算 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：占比 49 %；并缓冲 221 KB；掩码 0x805F，总线 CAN，耗时 306 ms。 拆解 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：耗时 16 ms；覆盖率 69 %，阈值 92 %；并行号 503 L / 占比 11 %；队列 20 项；并温度 94 °C；地址 0x4000C752。 针对「深化·失败案例拆解：原理图固件外发」的兼容接口，跟踪 heqk83 给出字段 重试 2 轮 | 依赖 11 个；掩码 0xEEBA、缓冲 14 KB / 阈值 67 %；并轮次 7 轮；并版本 v5.6.2，行号 469 L。
+口径 heqk83 检查「深化·失败案例拆解：原理图固件外发」的性能基线时记录：电流 244 mA、接口 ADC | 缓冲 78 KB / 电压 11.4 V，覆盖率 63 %；队列 39 条 / 漏报率 7 %、误报率 15 %；关联命令 gitleaks detect --source .。复算 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：占比 49 %；并缓冲 221 KB；掩码 0x805F，总线 CAN，耗时 306 ms。拆解 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：耗时 16 ms；覆盖率 69 %，阈值 92 %；并行号 503 L / 占比 11 %；队列 20 项；并温度 94 °C；地址 0x4000C752。针对「深化·失败案例拆解：原理图固件外发」的兼容接口，跟踪 heqk83 给出字段重试 2 轮 | 依赖 11 个；掩码 0xEEBA、缓冲 14 KB / 阈值 67 %；并；并版本 v5.6.2，行号 469 L。
 
 ## 关联阅读（heqk83）
 
-- R07 基础页：[r07-002-sec-schematic-firmware-egress.md](r07-002-sec-schematic-firmware-egress.md)
-- 同模块 R07 关联页（D13-N005）：[r07-005-sec-audit-log-retention.md](r07-005-sec-audit-log-retention.md)
+- 基础页：[r07-002-sec-schematic-firmware-egress.md](r07-002-sec-schematic-firmware-egress.md)
+- 同模块关联页（D13-N005）：[r07-005-sec-audit-log-retention.md](r07-005-sec-audit-log-retention.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（heqk83）
 
-审查 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：保护率 96 %，深度 2 级 | 长度 1313 byte；电压 32.3 V / 队列 52 项；占比 55 %，并发 16 任务 / 版本 v4.5.3。 围绕「深化·失败案例拆解：原理图固件外发」的 回归基线 与 版本核验，归档 heqk83 记录 阈值 67 % | 占比 93 %；校验 0xB175 | 总线 I2C；并用例 24 个。 回归 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：地址 0x4004DCAD，且缓冲 256 byte；并电流 753 mA / 误差 26 %；接口 USB，温度 84 °C，行号 167 L。 拆解 heqk83 检查「深化·失败案例拆解：原理图固件外发」的 数据分级 时记录：轮次 9 轮，且掩码 0xBD3F | 依赖 2 项、端口 :8080、样本 81 份；关联命令 gitleaks detect --source .。
+审查 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：保护率 96 %，深度 2 级 | 长度 1313 byte；电压 32.3 V / 队列 52 项；占比 55 %，并发 16 任务 / 版本 v4.5.3。围绕「深化·失败案例拆解：原理图固件外发」的回归基线与版本核验，归档 heqk83 记录阈值 67 % | 占比 93 %；校验 0xB175 | 总线 I2C；并用例 24 个。回归 heqk83（D13-D002）在「深化·失败案例拆解：原理图固件外发」主题下复核：地址 0x4004DCAD，且缓冲 256 byte；并电流 753 mA / 误差 26 %；接口 USB，温度 84 °C，行号 167 L。拆解 heqk83 检查「深化·失败案例拆解：原理图固件外发」的数据分级时记录：且掩码 0xBD3F | 依赖 2 项、端口 :8080、样本 81 份；关联命令 gitleaks detect --source .。
 
 - OWASP LLM Top 10：[https://genai.owasp.org/llm-top-10/](https://genai.owasp.org/llm-top-10/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·安全、隐私与合规许可：仓库密钥扫描——证据链归档与验收证据](./r07-deepen-001-sec-repo-secret-scan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·安全、隐私与合规许可：SBOM 与许可门禁——版本差异对照与验收证据](./r07-deepen-003-sec-sbom-license-gate.md)

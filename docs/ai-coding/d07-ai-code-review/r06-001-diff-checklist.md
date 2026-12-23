@@ -1,9 +1,8 @@
 ---
 title: "AI 辅助代码审查：diff 阅读顺序与审查清单"
-description: "diff 阅读顺序与审查清单：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "新写", "r06", "diff", "round/r07", "r07-原位深化"]
+description: "diff 阅读顺序与审查清单：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "diff"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -15,11 +14,6 @@ sources:
   - "OWASP Code Review Guide · https://owasp.org/www-project-code-review-guide/ · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "CWE 弱点列表 · https://cwe.mitre.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
-deepened_in_r07: "第2层R07"
-r07_inplace: true
-r07_round: "R07"
-r07_target: "d07-ai-code-review/r07-107-platform-plat-ota-signature.md"
-r07_block: "D07-I03"
 review_group: "平台与嵌入式专项"
 review_severity_scale: "blocking/high/medium/low"
 diff_review_required: true
@@ -28,7 +22,7 @@ review_focus: "OTA 签名校验与回滚"
 
 # AI 辅助代码审查：diff 阅读顺序与审查清单
 
-跟踪 hsek58：重试 2 次；接口 GPIO；频率 180 kHz；电压 2.4 V；偏移 0xC2C5。 示例 hsek58：阈值 60 %，步长 30 KB，校验 0x3B82，重试 7 次，频率 693 kHz，电流 653 mA；主题 diff 阅读顺序与审查清单。 跟踪 hsek58：接口 CAN；样本 78 组；超时 471 ms；电压 1.9 V。
+跟踪 hsek58：重试 2 次；接口 GPIO；频率 180 kHz；电压 2.4 V；偏移 0xC2C5。示例 hsek58：阈值 60 %，步长 30 KB，校验 0x3B82，重试 7 次，频率 693 kHz，电流 653 mA；主题 diff 阅读顺序与审查清单。跟踪 hsek58：接口 CAN；样本 78 组；超时 471 ms；电压 1.9 V。
 
 ## 适用范围与核验口径（ktquru）
 
@@ -42,7 +36,7 @@ review_focus: "OTA 签名校验与回滚"
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 hsek58：时钟 140 MHz、重试 1 轮、校验 0x3B82、掩码 0x3F4E。 复核 hsek58：重试 6 轮，步长 8 B，校验 0x3B82，偏移 0x940D。 示例 hsek58：步长 13 B、功率 230 mW、重试 4 次、偏移 0x940D、校验 0x0793。
+归档 hsek58：时钟 140 MHz、重试 1 轮、校验 0x3B82、掩码 0x3F4E。复核 hsek58：重试 6 轮，步长 8 B，校验 0x3B82，偏移 0x940D。示例 hsek58：步长 13 B、功率 230 mW、重试 4 次、偏移 0x940D、校验 0x0793。
 
 ## 核心要点（8 条）（ktquru）
 
@@ -66,7 +60,7 @@ review_focus: "OTA 签名校验与回滚"
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-new-001） |
 | `git diff --unified=0 -- src/ \| head -92` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-new-001） |
 
-示例 hsek58：电压 3.2 V，电流 236 mA，掩码 0x3020，温度 36 °C，时钟 216 MHz。 示例 hsek58：总线 GPIO，温度 42 °C，频率 782 kHz，电流 796 mA，校验 0x0793，阈值 74 %。 配置 hsek58：温度 90 °C、电流 426 mA、功率 410 mW、电压 2.4 V、样本 78 条、总线 GPIO。
+示例 hsek58：电压 3.2 V，电流 236 mA，掩码 0x3020，温度 36 °C，时钟 216 MHz。示例 hsek58：总线 GPIO，温度 42 °C，频率 782 kHz，电流 796 mA，校验 0x0793，阈值 74 %。配置 hsek58：温度 90 °C、电流 426 mA、功率 410 mW、电压 2.4 V、样本 78 条、总线 GPIO。
 
 ```python
 # 主题：diff 阅读顺序与审查清单（D07-new-001）
@@ -151,35 +145,34 @@ def test_review_diff_checklist(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400040EF / 48 MHz / 249 ms / 3.1 V / 84% / 303 KB / R06-D07 / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400040EF / 48 MHz / 249 ms / 3.1 V / 84% / 303 KB / E0579 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ktquru）
 
-跟踪 hsek58：阈值 93 %，接口 I2C，步长 11 KB，超时 464 ms。 复核 hsek58：超时 313 ms；重试 1 轮；掩码 0x3020；偏移 0x940D。 样例 hsek58：温度 55 °C、校验 0x08C4、总线 ADC、时钟 81 MHz、电压 2.2 V；命令 git diff --unified=0。
+跟踪 hsek58：阈值 93 %，接口 I2C，步长 11 KB，超时 464 ms。复核 hsek58：超时 313 ms；重试 1 轮；掩码 0x3020；偏移 0x940D。样例 hsek58：温度 55 °C、校验 0x08C4、总线 ADC、时钟 81 MHz、电压 2.2 V；命令 git diff --unified=0。
 
-记录 hsek58：步长 48 KB、功率 343 mW、电压 3.2 V、频率 797 kHz、样本 120 份。 核对 hsek58：电压 3.4 V，温度 95 °C，步长 22 B，总线 UART。 基线 hsek58：重试 8 次；时钟 63 MHz；超时 433 ms；偏移 0x940D。
+记录 hsek58：步长 48 KB、功率 343 mW、电压 3.2 V、频率 797 kHz、样本 120 份。核对 hsek58：电压 3.4 V，温度 95 °C，步长 22 B，总线 UART。基线 hsek58：重试 8 次；时钟 63 MHz；超时 433 ms；偏移 0x940D。
 
-对照 hsek58：总线 GPIO，接口 CAN，步长 23 KB，重试 8 轮。 归档 hsek58：校验 0x5862、电压 3.0 V、超时 335 ms、掩码 0x3F4E、总线 CAN。 样例 hsek58：总线 GPIO、接口 DMA、重试 3 轮、功率 731 mW。 示例 hsek58：频率 306 kHz，时钟 90 MHz，超时 158 ms，重试 4 次。 记录 hsek58：校验 0x5862，偏移 0x08E3，功率 798 mW，样本 95 份，时钟 24 MHz，步长 54 B。
+对照 hsek58：总线 GPIO，接口 CAN，步长 23 KB，重试 8 轮。归档 hsek58：校验 0x5862、电压 3.0 V、超时 335 ms、掩码 0x3F4E、总线 CAN。样例 hsek58：总线 GPIO、接口 DMA、重试 3 轮、功率 731 mW。示例 hsek58：频率 306 kHz，时钟 90 MHz，超时 158 ms，重试 4 次。记录 hsek58：校验 0x5862，偏移 0x08E3，功率 798 mW，样本 95 份，时钟 24 MHz，步长 54 B。
 
 ## 关联阅读（ktquru）
 
-- R06 配套深化页：[r06-deepen-001-diff-checklist.md](r06-deepen-001-diff-checklist.md)
-- 同模块 R06 关联页（D07-new-009）：[r06-009-ai-generated-test-review.md](r06-009-ai-generated-test-review.md)
+- 配套深化页：[r06-deepen-001-diff-checklist.md](r06-deepen-001-diff-checklist.md)
+- 同模块关联页（D07-new-009）：[r06-009-ai-generated-test-review.md](r06-009-ai-generated-test-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ktquru）
 
-口径 hsek58：偏移 0xE124，电流 90 mA，温度 86 °C，校验 0x1101。 样例 hsek58：校验 0x5862，超时 334 ms，重试 3 轮，接口 I2C。 示例 hsek58：时钟 137 MHz，接口 SPI，总线 I2C，重试 8 轮。 示例 hsek58：电流 545 mA，时钟 191 MHz，频率 76 kHz，功率 74 mW，掩码 0x3AF7，总线 DMA。 提醒 hsek58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「diff 阅读顺序与审查清单」记录不符以官方最新页面为准。 核对 hsek58：记录 D07-new-001 的主题为「diff 阅读顺序与审查清单」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+口径 hsek58：偏移 0xE124，电流 90 mA，温度 86 °C，校验 0x1101。样例 hsek58：校验 0x5862，超时 334 ms，重试 3 轮，接口 I2C。示例 hsek58：时钟 137 MHz，接口 SPI，总线 I2C，重试 8 轮。示例 hsek58：电流 545 mA，时钟 191 MHz，频率 76 kHz，功率 74 mW，掩码 0x3AF7，总线 DMA。提醒 hsek58：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「diff 阅读顺序与审查清单」记录不符以官方最新页面为准。核对 hsek58：记录 D07-new-001 的主题为「diff 阅读顺序与审查清单」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 
 
-## 第 2 层 R07 深化说明（D07-I03 · OTA 签名校验与回滚 的 R07 原位审查补强）
 
-围绕「OTA 签名校验与回滚 的 R07 原位审查补强」的 依赖版本 与 依赖版本，配置 wnea95 记录 深度 5 层 | 电压 32.1 V / 版本 v2.0.1；漏报率 5 %，耗时 140 ms。 标注 wnea95 在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核 权限审计：队列 6 项，且偏移 0x06B5 | 重试 6 次、地址 0x4009946E / 缓冲 155 byte，且功率 459 mW。 针对「OTA 签名校验与回滚 的 R07 原位审查补强」的兼容接口，归档 wnea95 给出字段 耗时 360 ms、长度 2743 byte；超时 872 ms；种子 35926；重试 4 次，依赖 40 项。
+围绕「OTA 签名校验与回滚的原位审查补强」的依赖版本与依赖版本，配置 wnea95 记录深度 5 层 | 电压 32.1 V / 版本 v2.0.1；漏报率 5 %，耗时 140 ms。标注 wnea95 在「OTA 签名校验与回滚的原位审查补强」主题下复核权限审计：队列 6 项，且偏移 0x06B5 | 重试 6 次、地址 0x4009946E / 缓冲 155 byte，且功率 459 mW。针对「OTA 签名校验与回滚的原位审查补强」的兼容接口，归档 wnea95 给出字段耗时 360 ms、长度 2743 byte；超时 872 ms；种子 35926；重试 4 次，依赖 40 项。
 
 ### 适用范围与核验口径（wnea95）
 
@@ -187,13 +180,12 @@ def test_review_diff_checklist(value):
 | --- | --- |
 | 记录编号 | D07-I03 |
 | 所属模块 | D07（AI 辅助代码审查） |
-| 页面类型 | 原位补强 |
 | 核验日期 | 2026-12-17 |
 | 适用版本/工具/框架 | AI 辅助代码审查 |
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 wnea95 检查「OTA 签名校验与回滚 的 R07 原位审查补强」的 测试断言强度 时记录：阈值 68 % | 并发 27 线程，误差 91 %；校验 0x1D8D，电流 746 mA | 频率 177 MHz | 步长 70 B；关联命令 git diff --unified=0 -- src/ tests/ 。 记录 wnea95 在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核 输出格式：占比 75 %，阈值 85 %；覆盖率 92 % / 依赖 34 个 / 校验 0x9D05。 演练 wnea95 检查「OTA 签名校验与回滚 的 R07 原位审查补强」的 语义错误 时记录：掩码 0xD88A，且误差 151 % / 校验 0x64C0，耗时 21 ms，电压 25.8 V；关联命令 git diff --unified=0 -- src/ tests/ 。
+验收 wnea95 检查「OTA 签名校验与回滚的原位审查补强」的测试断言强度时记录：阈值 68 % | 并发 27 线程，误差 91 %；校验 0x1D8D，电流 746 mA | 频率 177 MHz | 步长 70 B；关联命令 git diff --unified=0 -- src/ tests/。记录 wnea95 在「OTA 签名校验与回滚的原位审查补强」主题下复核输出格式：占比 75 %，阈值 85 %；覆盖率 92 % / 依赖 34 个 / 校验 0x9D05。演练 wnea95 检查「OTA 签名校验与回滚的原位审查补强」的语义错误时记录：掩码 0xD88A，且误差 151 % / 校验 0x64C0，耗时 21 ms，电压 25.8 V；关联命令 git diff --unified=0 -- src/ tests/。
 
 ### 核心要点（8 条）（wnea95）
 
@@ -217,7 +209,7 @@ def test_review_diff_checklist(value):
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-I03） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-I03） |
 
-对照 wnea95 检查「OTA 签名校验与回滚 的 R07 原位审查补强」的 最小复现 时记录：掩码 0xFCCB，并发 20 任务，耗时 205 ms / 轮次 6 次 | 总线 DMA；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-I03 口径，验收 wnea95 对「OTA 签名校验与回滚 的 R07 原位审查补强」给出 用例 35 个；阈值 63 % / 漏报率 8 %，端口 /dev/ttyUSB0，且步长 7 B；并缓冲 96 byte；掩码 0x411D；补充项 回滚步骤。 针对「OTA 签名校验与回滚 的 R07 原位审查补强」的权限范围，审查 wnea95 给出字段 误差 200 ppm；并步长 40 B、超时 694 ms / 重试 6 次 / 偏移 0x0C2D，且缓冲 43 KB；并总线 GPIO，轮次 3 轮。
+对照 wnea95 检查「OTA 签名校验与回滚的原位审查补强」的最小复现时记录：掩码 0xFCCB，并发 20 任务，耗时 205 ms / | 总线 DMA；关联命令 git diff --unified=0 -- src/ tests/。按 D07-I03 口径，验收 wnea95 对「OTA 签名校验与回滚的原位审查补强」给出用例 35 个；阈值 63 % / 漏报率 8 %，端口 /dev/ttyUSB0，且步长 7 B；并缓冲 96 byte；掩码 0x411D；补充项回滚步骤。针对「OTA 签名校验与回滚的原位审查补强」的权限范围，审查 wnea95 给出字段误差 200 ppm；并步长 40 B、超时 694 ms / 重试 6 次 / 偏移 0x0C2D，且缓冲 43 KB；并总线 GPIO，。
 
 ```diff
 @@ flash_cmd.c @@
@@ -237,7 +229,7 @@ def test_review_diff_checklist(value):
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：OTA 签名校验与回滚（D07-I03）
+#  审查证据脚本：OTA 签名校验与回滚（D07-I03）
 set -euo pipefail
 git diff --unified=0 > reports/platform-plat-ota-signature.diff
 git diff --check > reports/platform-plat-ota-signature.whitespace.log
@@ -268,7 +260,6 @@ python3 scripts/review_gate.py --diff reports/platform-plat-ota-signature.diff -
 
 ### 可核验事实清单（10 条）（wnea95）
 
-- **事实 1：** 审查主题：平台与嵌入式专项 / OTA 签名校验与回滚；页面类型 原位补强；核验日期 2026-12-17（0x0B0B / 223 ms / 2.7 V / I2C / E0127 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I03）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x08F9 / 236 ms / 2.8 V / SPI / E0130 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I03）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0671 / 9 ms / 2.9 V / UART / E0133 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I03）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0799 / 22 ms / 3.0 V / CAN / E0136 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-I03）
@@ -291,7 +282,7 @@ python3 scripts/review_gate.py --diff reports/platform-plat-ota-signature.diff -
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-I03 / E0130 / GPIO / 71 ms / 0x0EA9 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-I03 / E0133 / DMA / 76 ms / 0x067D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 OTA 签名校验与回滚 相关的边界、错误处理与并发路径（D07-I03 / E0136 / ADC / 81 ms / 0x066A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查 OTA 签名校验与回滚相关的边界、错误处理与并发路径（D07-I03 / E0136 / ADC / 81 ms / 0x066A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-I03 / E0139 / PWM / 86 ms / 0x0005 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-I03 / E0142 / CAN / 91 ms / 0x0B7E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-I03 / E0145 / SPI / 96 ms / 0x0B70 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -316,29 +307,33 @@ python3 scripts/review_gate.py --diff reports/platform-plat-ota-signature.diff -
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 81% / 299 KB / R07-D07 / E0611 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F0EB / 136 MHz / 245 ms / 3.4 V / 81% / 299 KB / E0611 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ### 工程落地与复查说明（wnea95）
 
-按 D07-I03 口径，采样 wnea95 对「OTA 签名校验与回滚 的 R07 原位审查补强」给出 漏报率 4 %，行号 218 L、步长 6 KB；总线 I2C | 电流 612 mA，温度 38 °C、轮次 9 轮；补充项 权限范围。 按 D07-I03 口径，溯源 wnea95 对「OTA 签名校验与回滚 的 R07 原位审查补强」给出 步长 7 B，漏报率 7 %；用例 46 条，频率 11 kHz，电压 30.4 V；补充项 资源释放路径。 溯源 wnea95 在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核 测试断言：温度 85 °C、保护率 81 %，偏移 0x01F8 / 总线 UART，用例 8 条。
+按 D07-I03 口径，采样 wnea95 对「OTA 签名校验与回滚的原位审查补强」给出漏报率 4 %，行号 218 L、步长 6 KB；总线 I2C | 电流 612 mA，温度 38 °C；补充项权限范围。按 D07-I03 口径，溯源 wnea95 对「OTA 签名校验与回滚的原位审查补强」给出步长 7 B，漏报率 7 %；用例 46 条，频率 11 kHz，电压 30.4 V；补充项资源释放路径。溯源 wnea95 在「OTA 签名校验与回滚的原位审查补强」主题下复核测试断言：温度 85 °C、保护率 81 %，偏移 0x01F8 / 总线 UART，用例 8 条。
 
-抽查 wnea95 在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核 证据归档：超时 777 ms | 掩码 0xC2A9，并发 19 任务，且端口 :8080，缓冲 158 byte；电压 11.2 V / 总线 CAN。 针对「OTA 签名校验与回滚 的 R07 原位审查补强」的依赖版本，拆解 wnea95 给出字段 队列 22 项；并超时 366 ms / 功率 791 mW，并发 22 线程，且占比 61 %。 提醒 wnea95：本页「OTA 签名校验与回滚 的 R07 原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I03 记录不符，以官方最新页面为准并登记差异。
+抽查 wnea95 在「OTA 签名校验与回滚的原位审查补强」主题下复核证据归档：超时 777 ms | 掩码 0xC2A9，并发 19 任务，且端口 :8080，缓冲 158 byte；电压 11.2 V / 总线 CAN。针对「OTA 签名校验与回滚的原位审查补强」的依赖版本，拆解 wnea95 给出字段队列 22 项；并超时 366 ms / 功率 791 mW，并发 22 线程，且占比 61 %。提醒 wnea95：本页「OTA 签名校验与回滚的原位审查补强」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-I03 记录不符，以官方最新页面为准并登记差异。
 
-演练 wnea95 在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核 输出格式：接口 PWM；偏移 0x0B84；超时 259 ms | 用例 43 条 / 长度 3895 byte，阈值 72 %，行号 814 L，耗时 31 ms。 按 D07-I03 口径，拆解 wnea95 对「OTA 签名校验与回滚 的 R07 原位审查补强」给出 偏移 0x0222 | 功率 846 mW，且总线 GPIO；阈值 70 %、版本 v9.5.2；补充项 日志字段。 围绕「OTA 签名校验与回滚 的 R07 原位审查补强」的 diff 阅读顺序 与 测试断言，拆解 wnea95 记录 并发 6 线程；队列 20 条，端口 /dev/ttyUSB0 | 电流 826 mA，且占比 70 %；深度 5 级、用例 20 个，且样本 143 条。 按 D07-I03 口径，配置 wnea95 对「OTA 签名校验与回滚 的 R07 原位审查补强」给出 频率 233 MHz，误报率 1 %；误差 76 %，且温度 47 °C，电压 27.9 V；补充项 性能基线。
+演练 wnea95 在「OTA 签名校验与回滚的原位审查补强」主题下复核输出格式：接口 PWM；偏移 0x0B84；超时 259 ms | 用例 43 条 / 长度 3895 byte，阈值 72 %，行号 814 L，耗时 31 ms。按 D07-I03 口径，拆解 wnea95 对「OTA 签名校验与回滚的原位审查补强」给出偏移 0x0222 | 功率 846 mW，且总线 GPIO；阈值 70 %、版本 v9.5.2；补充项日志字段。围绕「OTA 签名校验与回滚的原位审查补强」的 diff 阅读顺序与测试断言，拆解 wnea95 记录并发 6 线程；队列 20 条，端口 /dev/ttyUSB0 | 电流 826 mA，且占比 70 %；深度 5 级、用例 20 个，且样本 143 条。按 D07-I03 口径，配置 wnea95 对「OTA 签名校验与回滚的原位审查补强」给出频率 233 MHz，误报率 1 %；误差 76 %，且温度 47 °C，电压 27.9 V；补充项性能基线。
 
 ### 关联阅读（wnea95）
 
-- R07 对应新增页（D07-N107）：[r07-107-platform-plat-ota-signature.md](r07-107-platform-plat-ota-signature.md)
+- 对应新增页（D07-N107）：[r07-107-platform-plat-ota-signature.md](r07-107-platform-plat-ota-signature.md)
 
 ### 引用来源与核验（wnea95）
 
-围绕「OTA 签名校验与回滚 的 R07 原位审查补强」的 版本核验 与 权限审计，落地 wnea95 记录 长度 3834 KB，地址 0x400921D5，且电流 194 mA、并发 5 任务；阈值 83 %。 基线 wnea95（D07-I03）在「OTA 签名校验与回滚 的 R07 原位审查补强」主题下复核：校验 0xF8A0；深度 5 层；并队列 18 项，且电压 23.2 V，且频率 63 MHz、轮次 6 次，且误报率 9 %。 围绕「OTA 签名校验与回滚 的 R07 原位审查补强」的 回归基线 与 日志字段，样例 wnea95 记录 漏报率 6 %，电流 772 mA；端口 /dev/ttyUSB0；队列 53 条；并温度 18 °C | 行号 711 L。 针对「OTA 签名校验与回滚 的 R07 原位审查补强」的兼容接口，落地 wnea95 给出字段 深度 7 层、掩码 0x0583；电流 614 mA，种子 13329 / 并发 14 线程，电压 14.8 V；并总线 PWM。
+围绕「OTA 签名校验与回滚的原位审查补强」的版本核验与权限审计，落地 wnea95 记录长度 3834 KB，地址 0x400921D5，且电流 194 mA、并发 5 任务；阈值 83 %。基线 wnea95（D07-I03）在「OTA 签名校验与回滚的原位审查补强」主题下复核：校验 0xF8A0；深度 5 层；并队列 18 项，且电压 23.2 V，且频率 63 MHz、且误报率 9 %。围绕「OTA 签名校验与回滚的原位审查补强」的回归基线与日志字段，样例 wnea95 记录漏报率 6 %，电流 772 mA；端口 /dev/ttyUSB0；队列 53 条；并温度 18 °C | 行号 711 L。针对「OTA 签名校验与回滚的原位审查补强」的兼容接口，落地 wnea95 给出字段深度 7 层、掩码 0x0583；电流 614 mA，种子 13329 / 并发 14 线程，电压 14.8 V；并总线 PWM。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[RTOS 网络崩溃项目联网状态机收敛与超时审查指南——团队席位、成本与退出迁移](./r05-deepen-010-review-state-machine-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-002-semantic-error](./r06-002-semantic-error.md)

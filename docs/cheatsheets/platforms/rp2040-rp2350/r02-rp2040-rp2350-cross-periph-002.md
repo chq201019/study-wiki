@@ -1,18 +1,16 @@
 ---
-title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界（RP2040 ↔ RP2350 · R02-002）"
-description: "RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界（RP2040 ↔ RP2350）"
+description: "RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界；适用 RP2040 ↔ RP2350 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/rp2040-rp2350"
   - "sheet-type/外设/寄存器"
   - "series/rp2040-rp2350-cross"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "rp2040-rp2350"
 sheet_type: "外设/寄存器"
 series: "rp2040-rp2350-cross"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RP2040 ↔ RP2350 / RP2040 ↔ RP2350 / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x"
@@ -23,9 +21,9 @@ sources:
   - "pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）"
 ---
 
-# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界（RP2040 ↔ RP2350 · R02-002）
+# RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PWM 同步与故障保护边界（RP2040 ↔ RP2350）
 
-> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：RP2040 ↔ RP2350（代表：RP2040 ↔ RP2350）｜ **SDK/工具链**：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **PWM 同步与故障保护边界 / 中断优先级与并发**：PWM_IRQ_WRAP_1 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **高发寄存器误配与勘误 · PWM 同步与故障保护边界**：禁止把其他系列寄存器/位域套用到 RP2040 ↔ RP2350；OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） 是「PWM 同步与故障保护边界」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（PWM 同步与故障保护边界）**：使用 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'、arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 或调试器读回 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与外设状态寄存器；结合 GPIO23（PWM5B） 的实测波形/电平判断是设定故障还是电气故障。
-11. **PWM 同步与故障保护边界｜迁移与兼容性复核**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 IO_BANK0_GPIOx_CTRL（两代共用，RP2350 FUNCSEL 扩展） 等目标寄存器逐项测试。
+11. **PWM 同步与故障保护边界｜迁移与兼容性复核**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 IO_BANK0_GPIOx_CTRL（两代共用，RP2350 FUNCSEL 扩展） 等目标寄存器逐项测试。
 12. **PWM 同步与故障保护边界 / 来源与边界说明**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -67,7 +65,7 @@ sources:
 ### RP2040 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2040 · RP2040 ↔ RP2350 · R02-002
+// pico-sdk 2.1.x IRQ · RP2040 · RP2040 ↔ RP2350 · 
 // 主题: PWM 同步与故障保护边界 | 焦点: SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -87,7 +85,7 @@ int main(void) {
 ### RP2350 侧片段
 
 ```c
-// pico-sdk 2.1.x IRQ · RP2350 · RP2040 ↔ RP2350 · R02-002
+// pico-sdk 2.1.x IRQ · RP2350 · RP2040 ↔ RP2350 · 
 // 主题: PWM 同步与故障保护边界 | 焦点: SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致）
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -106,7 +104,7 @@ int main(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RP2040 ↔ RP2350 的「PWM 同步与故障保护边界」查验清单比对 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与 RP2040：IO_BANK0_GPIOx_CTRL（FUNCSEL/OUTOVER/INOVER），以免把其他系列或旧版本的设置套用到本篇对象。 本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RP2040 ↔ RP2350 的「PWM 同步与故障保护边界」查验清单比对 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与 RP2040：IO_BANK0_GPIOx_CTRL（FUNCSEL/OUTOVER/INOVER），以免把其他系列或旧版本的设置套用到本篇对象。本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -120,21 +118,21 @@ int main(void) {
 
 - 本页为跨平台对照，涉及 RP2040 与 RP2350 两侧；迁移前先比对本篇「PWM 同步与故障保护边界」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「PWM 同步与故障保护边界」在 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 上搭建最小测试，记录 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 的输出，并查验 `PADS_BANK0_GPIOx（RP2350 增加 ISO 等位）` 的读回值。
-- 任务 B：以 RP2040：IO_BANK0_GPIOx_CTRL（FUNCSEL/OUTOVER/INOVER） 作交叉查验，对照 `TIMER_INTF` 与 `PIO1_IRQ_0` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 RP2040：IO_BANK0_GPIOx_CTRL（FUNCSEL/OUTOVER/INOVER） 作交叉查验，对照 `TIMER_INTF` 与 `PIO1_IRQ_0` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避）」边界场景，按本页定位步骤排查并用 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
+#  复核命令单 | RP2040 ↔ RP2350 | RP2040 ↔ RP2350
 # 主题: PWM 同步与故障保护边界 | 焦点: SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致）
 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -153,4 +151,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-rp2040-rp2350-cross-periph-003.md)
+- [相关速查表：（同系列同表型）](./r02-rp2040-rp2350-cross-periph-003.md)
+
+---
+
+**上一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：PWM s](./r02-rp2040-rp2350-cross-periph-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RP2040/RP2350 跨代｜RP2040 ↔ RP2350 外设/寄存器速查表：低功耗模式](./r02-rp2040-rp2350-cross-periph-003.md)

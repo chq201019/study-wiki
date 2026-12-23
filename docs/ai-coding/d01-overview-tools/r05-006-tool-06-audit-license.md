@@ -1,9 +1,8 @@
 ---
 title: "GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制"
-description: "核验 GitHub Copilot CLI 在审计证据、合规与许可上的事实与边界，并映射到 LwIP/TCP 协议栈与 Socket 排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r05", "总览与工具选型", "新写", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
+description: "核验 GitHub Copilot CLI 在审计证据、合规与许可上的事实与边界，并映射到 LwIP/TCP 协议栈与 Socket 排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "工具事实卡", "lwip-tcp", "topic/tcp", "topic/network"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 fact_card: true
@@ -16,14 +15,14 @@ sources:
 
 # GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制
 
-「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」不假设读者已记住手册细节，因此把对象「GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错 场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-006）。 本页按 审计证据、合规与许可 组织：验收命令为 `copilot --version`，通过标准为「核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径 种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478）。
+「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」不假设读者已记住手册细节，因此把对象「GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错场景）」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D01-new-006）。本页按审计证据、合规与许可组织：验收命令为 `copilot --version`，通过标准为「核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）」，核验日期 2026-12-16；算例口径种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478）。
 
 ## 本页信息卡：GitHub Copilot CLI…（D01-new-006）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
-| 页面对象 | GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错 场景） · 记录 D01-new-006 |
-| 主题焦点 | 核验 GitHub Copilot CLI 在审计证据、合规与许可上的事实与边界，并映射到 LwIP/TCP 协议栈与 Socket 排错 调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源… · 记录 D01-new-006 |
+| 页面对象 | GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错场景） · 记录 D01-new-006 |
+| 主题焦点 | 核验 GitHub Copilot CLI 在审计证据、合规与许可上的事实与边界，并映射到 LwIP/TCP 协议栈与 Socket 排错调试任务：价格、许可、数据条款、上下文限制、命令、权限沙箱与官方来源… · 记录 D01-new-006 |
 | 关键参数/锚点 | IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… · 记录 D01-new-006 |
 | 寄存器/环境/约束 | LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8、ERR_ISCONN=-10、ERR_CONN=-11、ERR_ABRT=-13… · 记录 D01-new-006 |
 | 主验证命令 | `copilot --version` · 记录 D01-new-006 |
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；需要 GitHub 账户或令牌认证，可接入 MCP 工具。（D01-new-006）
 - **事实 7：** 命令示例：`copilot --version；copilot -p "修复 lint"；/model 切换模型；/allow-tool 授权工具；/login 登录。`（D01-new-006）
 - **事实 8：** 权限与沙箱：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用；目录与工具级权限通过 /allow-tool、--deny-tool 控制。（D01-new-006）
-- **事实 9：** 补充能力与网络调试映射：支持 AGENTS.md/自定义指令、MCP 服务器与 --allow-tool 'shell(git:*)' 细粒度授权；CLI 与 IDE Copilot 共享账户策略。；本页角度 审计证据、合规与许可，场景 LwIP/TCP 协议栈与 Socket 排错（D01-new-006）
+- **事实 9：** 补充能力与网络调试映射：支持 AGENTS.md/自定义指令、MCP 服务器与 --allow-tool 'shell(git:*)' 细粒度授权；CLI 与 IDE Copilot 共享账户策略。；本页角度审计证据、合规与许可，场景 LwIP/TCP 协议栈与 Socket 排错（D01-new-006）
 - **事实 10：** 官方来源：Copilot CLI 文档 https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli；核验日期 2026-12-16（D01-new-006）
 
 ## 场景拆解与工程边界：GitHub Copilot CLI…（D01-new-006）
 
-阅读「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」（D01-new-006）前先确认 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，再按 审计证据、合规与许可 收集证据并运行 `copilot --version`（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/1） 关键参数包括 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，寄存器/协议字段涉及 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S1591-5583/2）
+阅读「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」（D01-new-006）前先确认 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，再按审计证据、合规与许可收集证据并运行 `copilot --version`（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/1） 关键参数包括 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，寄存器/协议字段涉及 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S1591-5583/2）
 
-围绕 D01-new-006，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B；该条对应记录编号 S1591-5583。 在 D01-new-006 的核查（编号 S1591-5583）中，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms。 把以下内容写入 D01-new-006 的复现记录：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED（S1591-5583）。
+围绕 D01-new-006，IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时；示例窗口 8192 B、示例 rcvbuf 4096 B；该条对应记录编号 S1591-5583。在 D01-new-006 的核查（编号 S1591-5583）中，握手 RTT 1–50 ms；SYN 重传 1/2/4/8 s；Linux TIME_WAIT 2MSL=60 s；keepalive idle 7200 s 默认（Linux tcp_keepalive_time）可调；recv 超时示例 1000 ms。把以下内容写入 D01-new-006 的复现记录：典型故障现象：connect 返回 -1 errno=11/ECONNREFUSED（S1591-5583）。
 
-结合 LwIP/TCP 协议栈与 Socket 排错 的现场条件，典型故障现象：recv 长期返回 0 或 EAGAIN；在 D01-new-006 中以 `copilot --version` 复验并登记 S1591-5583。 另一条可核验信息：日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；它决定 LwIP/TCP 协议栈与 Socket 排错 的排错顺序与回退点（D01-new-006 / S1591-5583）。 示例值核对行（D01-new-006 / S1591-5583）：39 B、CRC16=0x4B07、-91 dBm、退避 2 s、token 511/271、费用 USD 0.000478。
+结合 LwIP/TCP 协议栈与 Socket 排错的现场条件，典型故障现象：recv 长期返回 0 或 EAGAIN；在 D01-new-006 中以 `copilot --version` 复验并登记 S1591-5583。另一条可核验信息：日志样例：E (14200) tcp: esp_transport_read: sock=54 select timeout=1000；它决定 LwIP/TCP 协议栈与 Socket 排错的排错顺序与回退点（D01-new-006 / S1591-5583）。示例值核对行（D01-new-006 / S1591-5583）：39 B、CRC16=0x4B07、-91 dBm、退避 2 s、token 511/271、费用 USD 0.000478。
 
 关键参数包括 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，寄存器/协议字段涉及 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…；任何示例值都写成可复算条件而非“实测”口吻（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/3） 本页算例/预算口径：种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478）；这些数字仅用于说明计算与预算方式，实测需附仪器与条件。（记录 S1591-5583/4）
 
-工作底稿里应保留这一条：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（D01-new-006 / S1591-5583）（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。 从风险控制角度，遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关；在 D01-new-006 中把它写成失败注入或回归用例（S1591-5583）。 本页证据要求写明：把工具默认权限当最小授权，未审查外发与记录，并据此记录 S1591-5583。 本页 S1591-5583 复算样例：0x4B07（CRC16）、39 B 载荷、-91 dBm、2 s、511/271 token、USD 0.000478，记录于 D01-new-006。
+工作底稿里应保留这一条：日志样例：E (16200) lwip: mem_malloc: could not allocate pbuf（D01-new-006 / S1591-5583）（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。从风险控制角度，遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关；在 D01-new-006 中把它写成失败注入或回归用例（S1591-5583）。本页证据要求写明：把工具默认权限当最小授权，未审查外发与记录，并据此记录 S1591-5583。本页 S1591-5583 复算样例：0x4B07（CRC16）、39 B 载荷、-91 dBm、2 s、511/271 token、USD 0.000478，记录于 D01-new-006。
 
-阅读「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」（D01-new-006）前先确认 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，再按 审计证据、合规与许可 收集证据并运行 `copilot --version`（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/5） 记录 D01-new-006/S1591-5583 的示例参数：39 B 帧、0x4B07 校验、-91 dBm、2 s 退避、511/271 token（USD 0.000478）。 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/6）
+阅读「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」（D01-new-006）前先确认 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…，再按审计证据、合规与许可收集证据并运行 `copilot --version`（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/5） 记录 D01-new-006/S1591-5583 的示例参数：39 B 帧、0x4B07 校验、-91 dBm、2 s 退避、511/271 token（USD 0.000478）。本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。（记录 S1591-5583/6）
 
-在 D01-new-006 的证据表中补一行：规则文件/配置与当前版本字段一致（编号 S1591-5583）。 从风险控制角度，抓包/日志输出脱敏且不含 token 或密码；在 D01-new-006 中把它写成失败注入或回归用例（S1591-5583）。 检查 D01-new-006 时不要漏掉：按最小权限配置规则/沙箱并测试越界；把它对应到编号 S1591-5583 的命令输出。
+在 D01-new-006 的证据表中补一行：规则文件/配置与当前版本字段一致（编号 S1591-5583）。从风险控制角度，抓包/日志输出脱敏且不含 token 或密码；在 D01-new-006 中把它写成失败注入或回归用例（S1591-5583）。检查 D01-new-006 时不要漏掉：按最小权限配置规则/沙箱并测试越界；把它对应到编号 S1591-5583 的命令输出。
 
 ## 落地步骤要点（8 条）（D01-new-006）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `copilot --version` 的退出码/摘要，再决定是否修改配置或代码。 记录 D01-new-006：对象 GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错 场景），方法 审计证据、合规与许可，验收命令 `copilot --version`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 tool-06-audit-license，来源锚点 Copilot CLI 文档，算例/预算 种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478）。
-3. **事实参数与口径。** 引用官方来源 Copilot CLI 文档 时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。 核验口径 D01-new-006：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D01-new-006：先执行 `copilot --version` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 验收证据必须覆盖 核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `copilot --version` 输出、关键日志/抓包字段与截图/文件哈希。 通过标准（D01-new-006）：核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D01-new-006）：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险 遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478） 记录。 边界记录（D01-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D01-new-006）：下次重跑 `copilot --version`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `copilot --version` 的退出码/摘要，再决定是否修改配置或代码。记录 D01-new-006：对象 GitHub Copilot CLI（LwIP/TCP 协议栈与 Socket 排错场景），方法审计证据、合规与许可，验收命令 `copilot --version`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 tool-06-audit-license，来源锚点 Copilot CLI 文档，算例/预算种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478）。
+3. **事实参数与口径。** 引用官方来源 Copilot CLI 文档时保留章节/URL 与访问日期；无法核验的项标注待复核，不写成确定结论。核验口径 D01-new-006：IPv4 MTU 1500，TCP MSS 1460（IPv6 1440）；TCP 状态机；窗口/重传/超时；SO_RCVTIMEO、TCP_NODELAY、SO_KEEPALIVE；select/poll 超时…；寄存器/字段 LwIP error：ERR_MEM=-1、ERR_BUF=-2、ERR_TIMEOUT=-3、ERR_RTE=-4、ERR_INPROGRESS=-5、ERR_VAL=-6、ERR_WOULDBLOCK=-7、ERR_USE=-8…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D01-new-006：先执行 `copilot --version` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 验收证据必须覆盖核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16） 与异常路径；保留 `copilot --version` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D01-new-006）：核验 GitHub Copilot CLI 官方价格/版本/许可/数据条款（2026-12-16）；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D01-new-006）：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…；次级风险遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478） 记录。边界记录（D01-new-006）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D01-new-006）：下次重跑 `copilot --version`，更新来源日期与遗留项清单。
 
 ## 命令片段与模板实操（D01-new-006）
 
-以下命令按 LwIP/TCP 协议栈与 Socket 排错 与 审计证据、合规与许可 的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-006）（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。
+以下命令按 LwIP/TCP 协议栈与 Socket 排错与审计证据、合规与许可的路径改写后执行，输出与版本需保存到证据目录（记录 D01-new-006）（补充：见「GitHub Copilot CLI 事实卡：审计证据、合规与许可的价格、许可、权限与限制」）。
 
 ```bash
 copilot --version
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D01-new-006）
 
-- **误区 1：** 把「默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险）…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-006）。 纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D01-new-006）。
-- **误区 2：** 未核对版本与来源就引用参数：Copilot CLI 文档 的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错 匹配（D01-new-006）。 纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D01-new-006）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI…，必须保留失败输出与 diff（D01-new-006）。 纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-006）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478） 仅作口径说明，上板需仪器与环境记录（D01-new-006）。 纠正：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…（记录 D01-new-006）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-006）。 纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D01-new-006）。
+- **误区 1：** 把「默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险）…」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D01-new-006）。纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D01-new-006）。
+- **误区 2：** 未核对版本与来源就引用参数：Copilot CLI 文档的适用版本/章节需与 LwIP/TCP 协议栈与 Socket 排错匹配（D01-new-006）。纠正：未设置 recv/send 超时导致任务永久阻塞（记录 D01-new-006）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI…，必须保留失败输出与 diff（D01-new-006）。纠正：把工具默认权限当最小授权，未审查外发与记录（记录 D01-new-006）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 1591 示例：帧长 39 B、CRC16=0x4B07、RSSI -91 dBm、退避 2 s、输入约 511 token/输出约 271 token（示例单价折算 USD 0.000478） 仅作口径说明，上板需仪器与环境记录（D01-new-006）。纠正：默认对写文件与执行命令请求确认；--allow-all-tools 可放开全部工具（高风险），企业策略可禁用…（记录 D01-new-006）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D01-new-006）。纠正：遵循 GitHub Copilot 数据处理条款；企业策略可限制 CLI 使用与模型，敏感仓库需核对组织启用开关。（记录 D01-new-006）。
 
 ## 签字前检查（D01-new-006）
 
@@ -152,13 +151,13 @@ git diff --stat && git diff --check
 - [ ] 命令可复制复跑并记录退出码（D01-new-006）
 - [ ] 团队席位/预算/退出迁移有记录（D01-new-006）
 - [ ] 已保存 `copilot --version` 的原始输出、退出码与版本/日期（2026-12-16）（D01-new-006）
-- [ ] 已核对 Copilot CLI 文档 的适用版本/章节并标注来源（D01-new-006）
+- [ ] 已核对 Copilot CLI 文档的适用版本/章节并标注来源（D01-new-006）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D01-new-006）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D01-new-006）
 
 ## 参考与互链（D01-new-006）
 
-- R05 配套深化页：[r05-deepen-006-tool-06-audit-license-failure-postmortem.md](r05-deepen-006-tool-06-audit-license-failure-postmortem.md)
+- 配套深化页：[r05-deepen-006-tool-06-audit-license-failure-postmortem.md](r05-deepen-006-tool-06-audit-license-failure-postmortem.md)
 - 同模块关联：[r05-018-tool-18-audit-license.md](r05-018-tool-18-audit-license.md)
 - 跨模块阅读 D04：[r05-001-tool-01-config-rule.md](../d04-editor-cli-agents/r05-001-tool-01-config-rule.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,9 +166,13 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D01-new-006）
 
-以下来源用于「GitHub Copilot CLI 事实卡：审计证据…」R05 口径核对（记录 D01-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「GitHub Copilot CLI 事实卡：审计证据…」 口径核对（记录 D01-new-006），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Copilot CLI 文档：[https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-006）
 - Copilot 定价：[https://github.com/features/copilot/plans](https://github.com/features/copilot/plans)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-006）
 - lwIP 2.1.x 官方文档：[https://www.nongnu.org/lwip/2_1_x/index.html](https://www.nongnu.org/lwip/2_1_x/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-006）
 - ESP-IDF LwIP 网络文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/index.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D01-new-006）
+
+---
+
+**上一篇**：[GitHub Copilot 在 Wi-Fi/BLE/MQTT 项目中的团队席位、成本与退出迁](./r05-005-tool-05-team-seat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Cursor 版本升级回归核对表：版本、命令与数据边界](./r05-007-tool-07-upgrade-regression.md)

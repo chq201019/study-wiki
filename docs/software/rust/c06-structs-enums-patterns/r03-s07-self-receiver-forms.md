@@ -1,17 +1,13 @@
 ---
-title: "C06 结构体、枚举与模式匹配 r03-s07：self、&self 与 &mut self 的接收者选择"
-description: "C06 结构体、枚举与模式匹配 r03-s07：self、&self 与 &mut self 的接收者选择：self、&self 与 &mut self 的接收者选择（R03 第 2 层，通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C06 结构体、枚举与模式匹配 self、&self 与 &mut self 的接收者选择"
+description: "C06 结构体、枚举与模式匹配 r03-s07：self、&self 与 &mut self 的接收者选择：self、&self 与 &mut self 的接收者选择（通信总线与工程化主线），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r03"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r03"
   - "chapter/c06"
   - "main-section"
   - "topic/struct-enum"
 category: "Rust 教程"
-round: "R03"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -23,7 +19,7 @@ sources:
   - "Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C06 结构体、枚举与模式匹配 r03-s07：self、&self 与 &mut self 的接收者选择
+# C06 结构体、枚举与模式匹配 self、&self 与 &mut self 的接收者选择
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C06 结构体、枚举与模式匹配｜类型：主章节｜节号：r03-s07
 
@@ -42,29 +38,29 @@ verified_at: "2026-12-16"
 
 ### 阅读本节前的前置检查：self、&self 与 &mut self 的接收者选择
 
-### 要点 1：self、&self 与 &mut self 的接收者选择 的常见误区
+### 要点 1：self、&self 与 &mut self 的接收者选择的常见误区
 
-「self、&self 与 &mut self 的接收者选择 的常见误区」的核心问题可以压缩成一句话：在「self、&self 与 &mut self 的接收者选择」中谁拥有数据、谁只能观察、谁负责清理。在「self、&self 与 &mut self 的接收者选择」的实验记录里，应把这条依据写清楚：结构体更新语法用剩余字段填充新实例，但部分移动或实现 Drop 的类型不能使用整结构体更新。在「self、&self 与 &mut self 的接收者选择」的排错过程中，把失败样例保留为测试或注释，能防止同类问题再次出现。「self、&self 与 &mut self 的接收者选择」的示例经过整理后可以直接放进实验报告，但请同时记录工具链版本。
+「self、&self 与 &mut self 的接收者选择的常见误区」的核心问题可以压缩成一句话：在「self、&self 与 &mut self 的接收者选择」中谁拥有数据、谁只能观察、谁负责清理。在「self、&self 与 &mut self 的接收者选择」的实验记录里，应把这条依据写清楚：结构体更新语法用剩余字段填充新实例，但部分移动或实现 Drop 的类型不能使用整结构体更新。在「self、&self 与 &mut self 的接收者选择」的排错过程中，把失败样例保留为测试或注释，能防止同类问题再次出现。「self、&self 与 &mut self 的接收者选择」的示例经过整理后可以直接放进实验报告，但请同时记录工具链版本。
 
-### 要点 2：self、&self 与 &mut self 的接收者选择 的抽象层次
+### 要点 2：self、&self 与 &mut self 的接收者选择的抽象层次
 
-要验证「self、&self 与 &mut self 的接收者选择」的「self、&self 与 &mut self 的接收者选择 的抽象层次」，最直接的办法是构造最小反例并记录编译器或运行时的反馈。「self、&self 与 &mut self 的接收者选择」不是孤立技巧，它遵循这样的规则：if let 与 while let 只处理单一模式，链式 if let 适合顺序校验多个可选值，遇到不匹配时会直接跳过分支。完成「self、&self 与 &mut self 的接收者选择」的示例后，尝试删掉一处关键语句再编译，观察诊断如何变化。在「self、&self 与 &mut self 的接收者选择」的验收步骤中保留一条失败用例，能证明校验逻辑确实在起作用。
+要验证「self、&self 与 &mut self 的接收者选择」的「self、&self 与 &mut self 的接收者选择的抽象层次」，最直接的办法是构造最小反例并记录编译器或运行时的反馈。「self、&self 与 &mut self 的接收者选择」不是孤立技巧，它遵循这样的规则：if let 与 while let 只处理单一模式，链式 if let 适合顺序校验多个可选值，遇到不匹配时会直接跳过分支。完成「self、&self 与 &mut self 的接收者选择」的示例后，尝试删掉一处关键语句再编译，观察诊断如何变化。在「self、&self 与 &mut self 的接收者选择」的验收步骤中保留一条失败用例，能证明校验逻辑确实在起作用。
 
-### 要点 3：self、&self 与 &mut self 的接收者选择 的错误建模
+### 要点 3：self、&self 与 &mut self 的接收者选择的错误建模
 
-「self、&self 与 &mut self 的接收者选择 的错误建模」与本章后续内容相连，掌握「self、&self 与 &mut self 的接收者选择」的这一面能为更复杂的工程问题铺路。对「self、&self 与 &mut self 的接收者选择」的边界测试，应以这条事实为基准：方法接收者写成 self 会消耗值，写成 &self 共享借用，写成 &mut self 独占借用，调用后原值是否可用由接收者决定。把「self、&self 与 &mut self 的接收者选择」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「self、&self 与 &mut self 的接收者选择」相关的编译输出与运行日志应成对保存，方便对比规则与行为的差异。
+「self、&self 与 &mut self 的接收者选择的错误建模」与本章后续内容相连，掌握「self、&self 与 &mut self 的接收者选择」的这一面能为更复杂的工程问题铺路。对「self、&self 与 &mut self 的接收者选择」的边界测试，应以这条事实为基准：方法接收者写成 self 会消耗值，写成 &self 共享借用，写成 &mut self 独占借用，调用后原值是否可用由接收者决定。把「self、&self 与 &mut self 的接收者选择」的实现拆成输入校验、核心逻辑与输出三层，测试会更容易写。「self、&self 与 &mut self 的接收者选择」相关的编译输出与运行日志应成对保存，方便对比规则与行为的差异。
 
-### 要点 4：self、&self 与 &mut self 的接收者选择 的规则边界
+### 要点 4：self、&self 与 &mut self 的接收者选择的规则边界
 
-理解「self、&self 与 &mut self 的接收者选择」的「self、&self 与 &mut self 的接收者选择 的规则边界」，先要明确它约束的对象、发生的时机以及违反后的表现。把「self、&self 与 &mut self 的接收者选择」教给别人时，先解释这条事实最省力：模式匹配支持解构结构体、元组、枚举与切片，@ 绑定同时保留整体与子模式，守卫为分支追加布尔条件。在「self、&self 与 &mut self 的接收者选择」的验收里，除了看输出值，还要检查错误分支是否返回了可识别的错误信息。复习「self、&self 与 &mut self 的接收者选择」时尝试不看示例重写核心函数，再运行测试确认行为一致。
+理解「self、&self 与 &mut self 的接收者选择」的「self、&self 与 &mut self 的接收者选择的规则边界」，先要明确它约束的对象、发生的时机以及违反后的表现。把「self、&self 与 &mut self 的接收者选择」教给别人时，先解释这条事实最省力：模式匹配支持解构结构体、元组、枚举与切片，@ 绑定同时保留整体与子模式，守卫为分支追加布尔条件。在「self、&self 与 &mut self 的接收者选择」的验收里，除了看输出值，还要检查错误分支是否返回了可识别的错误信息。复习「self、&self 与 &mut self 的接收者选择」时尝试不看示例重写核心函数，再运行测试确认行为一致。
 
-### 要点 5：self、&self 与 &mut self 的接收者选择 的测试切口
+### 要点 5：self、&self 与 &mut self 的接收者选择的测试切口
 
-从「self、&self 与 &mut self 的接收者选择 的测试切口」切入「self、&self 与 &mut self 的接收者选择」，可以把语言规则、编译器反馈与工程实践串成同一条推理链。具体到「self、&self 与 &mut self 的接收者选择」，需要记住：元组结构体与单元结构体在零运行时开销下区分单位与状态，newtype 可防止引脚号、通道号与毫秒数互相混用。「self、&self 与 &mut self 的接收者选择」的结论应能在另一台安装相同工具链的机器上复现，命令与版本都要写进笔记。把「self、&self 与 &mut self 的接收者选择」与本章下一节的概念连接起来，可以帮助形成完整的知识路径。
+从「self、&self 与 &mut self 的接收者选择的测试切口」切入「self、&self 与 &mut self 的接收者选择」，可以把语言规则、编译器反馈与工程实践串成同一条推理链。具体到「self、&self 与 &mut self 的接收者选择」，需要记住：元组结构体与单元结构体在零运行时开销下区分单位与状态，newtype 可防止引脚号、通道号与毫秒数互相混用。「self、&self 与 &mut self 的接收者选择」的结论应能在另一台安装相同工具链的机器上复现，命令与版本都要写进笔记。把「self、&self 与 &mut self 的接收者选择」与本章下一节的概念连接起来，可以帮助形成完整的知识路径。
 
-### 要点 6：self、&self 与 &mut self 的接收者选择 的边界输入
+### 要点 6：self、&self 与 &mut self 的接收者选择的边界输入
 
-讨论「self、&self 与 &mut self 的接收者选择」时把「self、&self 与 &mut self 的接收者选择 的边界输入」单独拿出来做实验，比通读整段代码更容易发现理解偏差。把「self、&self 与 &mut self 的接收者选择」落到类型与规则层面，关键是理解：枚举判别值可通过 std::mem::discriminant 比较，matches感叹号 宏适合把模式判断压缩成布尔表达式。如果「self、&self 与 &mut self 的接收者选择」用于嵌入式或并发场景，请另外标注目标平台与内存序假设。「self、&self 与 &mut self 的接收者选择」在小数据量下通过不代表规模扩大后仍安全，必要时补充压力与边界测试。
+讨论「self、&self 与 &mut self 的接收者选择」时把「self、&self 与 &mut self 的接收者选择的边界输入」单独拿出来做实验，比通读整段代码更容易发现理解偏差。把「self、&self 与 &mut self 的接收者选择」落到类型与规则层面，关键是理解：枚举判别值可通过 std::mem::discriminant 比较，matches感叹号宏适合把模式判断压缩成布尔表达式。如果「self、&self 与 &mut self 的接收者选择」用于嵌入式或并发场景，请另外标注目标平台与内存序假设。「self、&self 与 &mut self 的接收者选择」在小数据量下通过不代表规模扩大后仍安全，必要时补充压力与边界测试。
 
 ## 二、可复现示例
 
@@ -131,21 +127,21 @@ cargo test --all-targets
 
 ## 三、常见坑与编译错误
 
-#### 诊断路径：从 self、&self 与 &mut self 的接收者选择 的报错出发
+#### 诊断路径：从 self、&self 与 &mut self 的接收者选择的报错出发
 
-1. 「self、&self 与 &mut self 的接收者选择」的调试经验表明：match 用下划线通配符吞掉所有未列出的变体，后续新增状态时行为静默错误而编译器不提醒 先缩小复现范围，再判断是规则误用还是逻辑错误。
+1. 「self、&self 与 &mut self 的接收者选择」的调试经验表明：match 用下划线通配符吞掉所有未列出的变体，后续新增状态时行为静默错误而编译器不提醒先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-2. 在处理「self、&self 与 &mut self 的接收者选择」时，请特别警惕：结构体已部分移动后仍尝试整体使用或使用字段更新语法，触发借用检查错误 修改后重跑同一组命令确认现象消失。
+2. 在处理「self、&self 与 &mut self 的接收者选择」时，请特别警惕：结构体已部分移动后仍尝试整体使用或使用字段更新语法，触发借用检查错误修改后重跑同一组命令确认现象消失。
 
-3. 「self、&self 与 &mut self 的接收者选择」上手阶段容易踩到：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义 把失败样例与修复差异一起记入笔记更有效。
+3. 「self、&self 与 &mut self 的接收者选择」上手阶段容易踩到：给含 String 或 Vec 字段的类型派生 Copy，或只凭 derive 默认相等与哈希语义而不检查业务定义把失败样例与修复差异一起记入笔记更有效。
 
-4. 对「self、&self 与 &mut self 的接收者选择」做回归检查时，关注这一条：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性 避免在重构中重新引入。
+4. 对「self、&self 与 &mut self 的接收者选择」做回归检查时，关注这一条：在 let else 分支写普通表达式而不发散，导致编译错误，或过度使用嵌套 if let 破坏可读性避免在重构中重新引入。
 
 > 调试提示：遇到与「self、&self 与 &mut self 的接收者选择」相关的报错时，先保留完整错误编号与触发行号，执行 `cargo check` 或对应工具命令验证最小复现，再修改代码并补一条回归测试。
 
 ## 四、练习与验收
 
-### 评分提示：self、&self 与 &mut self 的接收者选择 的验收关注点
+### 评分提示：self、&self 与 &mut self 的接收者选择的验收关注点
 
 批改「self、&self 与 &mut self 的接收者选择」相关练习时，重点查看结论是否有规则依据、示例是否可以复跑、错误分支是否有测试覆盖。「self、&self 与 &mut self 的接收者选择」的作答应能区分编译期约束与运行期行为，避免只给出口头结论。
 
@@ -167,7 +163,7 @@ cargo test --all-targets
 
 参考答案：检查「self、&self 与 &mut self 的接收者选择」的改动时至少确认三点：边界输入被覆盖、错误分支显式处理、没有用盲目克隆或未说明的 unsafe 掩盖问题。记录「self、&self 与 &mut self 的接收者选择」的结论时注明所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（编程与调试）：self、&self 与 &mut self 的接收者选择 的落地任务
+### 练习 4（编程与调试）：self、&self 与 &mut self 的接收者选择的落地任务
 
 编程与调试任务：围绕「self、&self 与 &mut self 的接收者选择」写一个最小可运行程序，包含两个函数或两个模块，对正常、边界与错误输入分别给出可观察输出，并用断言固定至少三条行为。
 
@@ -181,7 +177,7 @@ cargo test --all-targets
 
 复盘「self、&self 与 &mut self 的接收者选择」时，先把本节要点与实际代码逐条对应，再检查是否遗漏了错误路径与边界输入。把「self、&self 与 &mut self 的接收者选择」的检查结论写进评审模板，可让后续改动直接复用本节经验。
 
-### 实践建议：把 self、&self 与 &mut self 的接收者选择 落到项目
+### 实践建议：把 self、&self 与 &mut self 的接收者选择落到项目
 
 - 把「self、&self 与 &mut self 的接收者选择」写进团队知识库时，附上最小复现、诊断原文、修复前后差异与所用 edition。
 - 检查「self、&self 与 &mut self 的接收者选择」的工程改动时，可让同伴只读测试和示例来判断意图，无法复现预期输出说明约束尚未被测试固定。
@@ -190,7 +186,7 @@ cargo test --all-targets
 
 ## 六、小结与下一节
 
-### 继续深入：self、&self 与 &mut self 的接收者选择 的延伸问题
+### 继续深入：self、&self 与 &mut self 的接收者选择的延伸问题
 
 想把「self、&self 与 &mut self 的接收者选择」学得更扎实，可以继续追问它在更大项目中的边界、性能与错误处理方式。把「self、&self 与 &mut self 的接收者选择」的结论与下一节主题联系起来，能够形成更完整的知识网络。
 
@@ -201,3 +197,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**：本节「self、&self 与 &mut self 的接收者选择」参考 The Rust Programming Language（doc.rust-lang.org/book）：Using Structs to Structure Related Data（ch05-00-structs.html（核验日期 2026-12-16））、The Rust Programming Language（doc.rust-lang.org/book）：Enums and Pattern Matching（ch06-00-enums.html（核验日期 2026-12-16））、Rust Reference（doc.rust-lang.org/reference）：Patterns（patterns.html（核验日期 2026-12-16））。「self、&self 与 &mut self 的接收者选择」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C06 结构体、枚举与模式匹配方法与关联函数的职责划分](./r03-s06-methods-associated-fn.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C06 结构体、枚举与模式匹配构造器与字段校验失败返回 Result](./r03-s08-constructor-validation.md)

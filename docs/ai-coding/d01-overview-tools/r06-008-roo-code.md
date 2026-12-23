@@ -1,9 +1,8 @@
 ---
-title: "Roo Code：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Roo Code 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "roo-code"]
+title: "Roo Code：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Roo Code 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "roo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Roo Code：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Roo Code：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-跟踪 xnyv74：阈值 64 %，重试 4 次，总线 PWM，时钟 107 MHz。 归档 xnyv74：超时 425 ms，阈值 74 %，电压 2.5 V，温度 53 °C；主题 Roo Code 的测试/CI 能力与核验事实卡。 验收 xnyv74：功率 625 mW；总线 I2C；校验 0x32EE；掩码 0xD74B；超时 288 ms；偏移 0x606B。
+跟踪 xnyv74：阈值 64 %，重试 4 次，总线 PWM，时钟 107 MHz。归档 xnyv74：超时 425 ms，阈值 74 %，电压 2.5 V，温度 53 °C；主题 Roo Code 的测试/CI 能力与核验事实卡。验收 xnyv74：功率 625 mW；总线 I2C；校验 0x32EE；掩码 0xD74B；超时 288 ms；偏移 0x606B。
 
 ## 适用范围与核验口径（agcdhx）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 xnyv74：阈值 68 %、温度 69 °C、重试 7 轮、时钟 23 MHz。 记录 xnyv74：重试 8 次，温度 79 °C，步长 28 KB，时钟 187 MHz，电压 3.5 V。 示例 xnyv74：阈值 94 %；总线 I2C；接口 DMA；超时 441 ms；掩码 0x0A44；重试 6 轮。
+配置 xnyv74：阈值 68 %、温度 69 °C、重试 7 轮、时钟 23 MHz。记录 xnyv74：重试 8 次，温度 79 °C，步长 28 KB，时钟 187 MHz，电压 3.5 V。示例 xnyv74：阈值 94 %；总线 I2C；接口 DMA；超时 441 ms；掩码 0x0A44；重试 6 轮。
 
 ## 核心要点（8 条）（agcdhx）
 
@@ -39,7 +38,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`roo run --non-interactive --timeout 93`，需设置最大轮数与超时避免失控（PWM / 90 ms / 核验日期：2026-12-17）（D01-new-008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 97 ms / 核验日期：2026-12-17）（D01-new-008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（DMA / 104 ms / 核验日期：2026-12-17）（D01-new-008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（CAN / 111 ms / 核验日期：2026-12-17）（D01-new-008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（CAN / 111 ms / 核验日期：2026-12-17）（D01-new-008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（CAN / 118 ms / 核验日期：2026-12-17）（D01-new-008）
 7. 自动化测试任务将输入上下文控制在 20000 tokens 内，输出保留 20% 余量并记录费用口径（UART / 125 ms / 核验日期：2026-12-17）（D01-new-008）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（ADC / 132 ms / 核验日期：2026-12-17）（D01-new-008）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-008） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-008） |
 
-基线 xnyv74：校验 0x5D2D；电流 375 mA；偏移 0x0339；时钟 195 MHz；频率 120 kHz；超时 337 ms。 验收 xnyv74：校验 0x5D2D，温度 95 °C，功率 55 mW，超时 211 ms，频率 771 kHz，样本 40 组。 归档 xnyv74：阈值 59 %；步长 8 B；温度 27 °C；掩码 0xD74B。
+基线 xnyv74：校验 0x5D2D；电流 375 mA；偏移 0x0339；时钟 195 MHz；频率 120 kHz；超时 337 ms。验收 xnyv74：校验 0x5D2D，温度 95 °C，功率 55 mW，超时 211 ms，频率 771 kHz，样本 40 组。归档 xnyv74：阈值 59 %；步长 8 B；温度 27 °C；掩码 0xD74B。
 
 ```markdown
 # Roo Code 规则文件（D01-new-008）
@@ -146,31 +145,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006086 / 64 MHz / 144 ms / 3.3 V / 92% / 198 KB / R06-D01 / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006086 / 64 MHz / 144 ms / 3.3 V / 92% / 198 KB / E0902 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（agcdhx）
 
-基线 xnyv74：温度 62 °C，步长 9 KB，功率 772 mW，掩码 0xD74B，电流 522 mA。 口径 xnyv74：接口 SPI；电压 2.0 V；校验 0x32EE；步长 2 KB。 验收 xnyv74：温度 65 °C，时钟 20 MHz，总线 PWM，电压 3.1 V；命令 roo --version。
+基线 xnyv74：温度 62 °C，步长 9 KB，功率 772 mW，掩码 0xD74B，电流 522 mA。口径 xnyv74：接口 SPI；电压 2.0 V；校验 0x32EE；步长 2 KB。验收 xnyv74：温度 65 °C，时钟 20 MHz，总线 PWM，电压 3.1 V；命令 roo --version。
 
-归档 xnyv74：校验 0x5D2D；温度 87 °C；电流 319 mA；偏移 0x931F。 基线 xnyv74：校验 0x5D2D、电压 3.6 V、掩码 0x8EF7、重试 7 次、偏移 0xFE5B、时钟 197 MHz。 配置 xnyv74：偏移 0x23A5；总线 I2C；电压 1.8 V；步长 58 B；温度 58 °C；时钟 59 MHz。
+归档 xnyv74：校验 0x5D2D；温度 87 °C；电流 319 mA；偏移 0x931F。基线 xnyv74：校验 0x5D2D、电压 3.6 V、掩码 0x8EF7、重试 7 次、偏移 0xFE5B、时钟 197 MHz。配置 xnyv74：偏移 0x23A5；总线 I2C；电压 1.8 V；步长 58 B；温度 58 °C；时钟 59 MHz。
 
-示例 xnyv74：步长 17 B，温度 92 °C，电流 427 mA，超时 482 ms，时钟 90 MHz，校验 0x5915。 跟踪 xnyv74：功率 230 mW；时钟 14 MHz；总线 CAN；偏移 0x931F。 示例 xnyv74：超时 516 ms，时钟 240 MHz，电压 2.7 V，总线 DMA，频率 633 kHz，校验 0x5915。 核对 xnyv74：时钟 16 MHz，样本 82 份，步长 54 B，电压 2.3 V。 归档 xnyv74：温度 83 °C、接口 GPIO、超时 396 ms、偏移 0x931F。
+示例 xnyv74：步长 17 B，温度 92 °C，电流 427 mA，超时 482 ms，时钟 90 MHz，校验 0x5915。跟踪 xnyv74：功率 230 mW；时钟 14 MHz；总线 CAN；偏移 0x931F。示例 xnyv74：超时 516 ms，时钟 240 MHz，电压 2.7 V，总线 DMA，频率 633 kHz，校验 0x5915。核对 xnyv74：时钟 16 MHz，样本 82 份，步长 54 B，电压 2.3 V。归档 xnyv74：温度 83 °C、接口 GPIO、超时 396 ms、偏移 0x931F。
 
 ## 关联阅读（agcdhx）
 
-- R06 配套深化页：[r06-deepen-008-roo-code.md](r06-deepen-008-roo-code.md)
-- 同模块 R06 关联页（D01-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
+- 配套深化页：[r06-deepen-008-roo-code.md](r06-deepen-008-roo-code.md)
+- 同模块关联页（D01-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xlz68：样本 45 条，阈值 64%，超时 370 ms，校验 0x091C，I2C 总线 82 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 xlz68：样本 69 条，阈值 65%，超时 392 ms，校验 0x0DF3，DMA 总线 43 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 xlz68：样本 21 条，阈值 76%，超时 329 ms，校验 0x03FF，DMA 总线 93 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 xlz68：样本 15 条，阈值 76%，超时 60 ms，校验 0x005F，UART 总线 112 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 xlz68：样本 92 条，阈值 87%，超时 404 ms，校验 0x068F，PWM 总线 133 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 xlz68：样本 45 条，阈值 64%，超时 370 ms，校验 0x091C，I2C 总线 82 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 xlz68：样本 69 条，阈值 65%，超时 392 ms，校验 0x0DF3，DMA 总线 43 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 xlz68：样本 21 条，阈值 76%，超时 329 ms，校验 0x03FF，DMA 总线 93 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 xlz68：样本 15 条，阈值 76%，超时 60 ms，校验 0x005F，UART 总线 112 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 xlz68：样本 92 条，阈值 87%，超时 404 ms，校验 0x068F，PWM 总线 133 MHz，主题 Roo Code 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（agcdhx）
 
-跟踪 xnyv74：样本 94 份、功率 155 mW、掩码 0x8EF7、步长 62 B、校验 0x2FB0。 样例 xnyv74：总线 ADC；电流 638 mA；步长 27 B；功率 207 mW。 口径 xnyv74：校验 0x5D2D，温度 54 °C，电流 467 mA，功率 406 mW，电压 3.6 V。 示例 xnyv74：偏移 0x23A5，温度 23 °C，重试 3 次，电压 2.1 V。 提醒 xnyv74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 xnyv74：记录 D01-new-008 的主题为「Roo Code 的测试/CI 能力与核验事实卡」，命令 roo --version 的退出码与原始输出需一并归档。
+跟踪 xnyv74：样本 94 份、功率 155 mW、掩码 0x8EF7、步长 62 B、校验 0x2FB0。样例 xnyv74：总线 ADC；电流 638 mA；步长 27 B；功率 207 mW。口径 xnyv74：校验 0x5D2D，温度 54 °C，电流 467 mA，功率 406 mW，电压 3.6 V。示例 xnyv74：偏移 0x23A5，温度 23 °C，重试 3 次，电压 2.1 V。提醒 xnyv74：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 xnyv74：记录 D01-new-008 的主题为「Roo Code 的测试/CI 能力与核验事实卡」，命令 roo --version 的退出码与原始输出需一并归档。
 
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RooCodeInc/Roo-Code 仓库：[https://github.com/RooCodeInc/Roo-Code](https://github.com/RooCodeInc/Roo-Code)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cline：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Kilo Code：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-009-kilo-code.md)

@@ -1,18 +1,16 @@
 ---
-title: "nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF52833-DK · R02-004）"
-description: "nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF52833-DK）"
+description: "nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器；适用 nRF52833-DK 与 nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/nrf"
   - "sheet-type/外设/寄存器"
   - "series/nrf52"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "nrf"
 sheet_type: "外设/寄存器"
 series: "nrf52"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "nRF52 / nRF52833-DK / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "Nordic nRF52 系列 Errata 与 PCN（2026-12 核验）"
 ---
 
-# nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF52833-DK · R02-004）
+# nRF52 外设/寄存器速查表：WDT RREN/CRV/CONFIG 寄存器（nRF52833-DK）
 
-> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-004
+> **适用型号/版本**：nRF52（代表：nRF52833-DK）｜ **SDK/工具链**：nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **中断优先级与并发（WDT RREN/CRV/CONFIG 寄存器）**：RTC1_IRQn 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **WDT RREN/CRV/CONFIG 寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 nRF52；NRF_ERROR_INVALID_PARAM（pin/通道号越界） 是「WDT RREN/CRV/CONFIG 寄存器」高发故障；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **WDT RREN/CRV/CONFIG 寄存器 / 调试观测与读回**：运用 west build -b nrf52840dk/nrf52840 -p、west flash --runner nrfjprog 或调试器读回 GPIO_OUT 与外设状态寄存器；结合 P0.22–P0.27（SPI/I2C/TWIM 常用） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性查验 · WDT RREN/CRV/CONFIG 寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE_INTENSET/EVENTS_IN[n] 等目标寄存器逐项测试。
+11. **迁移与兼容性查验 · WDT RREN/CRV/CONFIG 寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOTE_INTENSET/EVENTS_IN[n] 等目标寄存器逐项测试。
 12. **来源与边界说明（WDT RREN/CRV/CONFIG 寄存器）**：核验日期 2026-12-16；基于 Nordic nRF52 系列 Errata 与 PCN（2026-12 核验） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52833-DK · R02-004
+/* nRF Connect SDK v3.0.x / nrfx 3.10 · nRF52 · nRF52833-DK · 
  * 主题: WDT RREN/CRV/CONFIG 寄存器 | 焦点: GPIO_OUT */
 #include "nrf_gpio.h"
 #include "nrfx_gpiote.h"
@@ -79,7 +77,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 nRF52（nRF52833-DK）的「WDT RREN/CRV/CONFIG 寄存器」场景，先锁定焦点资源 GPIO_OUT 与 GPIO_OUTCLR，再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-004 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 nRF52（nRF52833-DK）的「WDT RREN/CRV/CONFIG 寄存器」场景，先锁定焦点资源 GPIO_OUT 与 GPIO_OUTCLR，再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,21 +91,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「WDT RREN/CRV/CONFIG 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-004）
+## 实作任务单
 
 - 任务 A（nRF52833-DK）：围绕「WDT RREN/CRV/CONFIG 寄存器」在 GPIO_OUT 上搭建最小测试，记录 `west --version` 的输出，并查验 `GPIOTE_CONFIG[n]（MODE/PSEL/POLARITY/OUTINIT）` 的读回值。
-- 任务 B：以 GPIO_OUTCLR 作交叉复核，对照 `TIMER_BITMODE` 与 `SWI0_EGU0_IRQn` 复核周期、触发沿与标志清除，记录 R02-004 实测波形。
+- 任务 B：以 GPIO_OUTCLR 作交叉复核，对照 `TIMER_BITMODE` 与 `SWI0_EGU0_IRQn` 复核周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「HardFault_Handler（栈溢出/未初始化时钟访问）」边界场景，按本篇定位步骤排查并用 `west flash --runner nrfjprog` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-004｜核验人/日期：______。
+- 验收记录：型号 nRF52833-DK｜SDK nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x｜文档 nRF52840 Product Specification v1.11｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-004 复核命令单 | nRF52 | nRF52833-DK
+#  复核命令单 | nRF52 | nRF52833-DK
 # 主题: WDT RREN/CRV/CONFIG 寄存器 | 焦点: GPIO_OUT
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331'
-echo 'verify R02-004 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -126,4 +124,8 @@ echo 'verify R02-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-005（同系列同表型）](./r02-nrf52-periph-005.md)
+- [相关速查表：（同系列同表型）](./r02-nrf52-periph-005.md)
+
+---
+
+**上一篇**：[nRF52 外设/寄存器速查表：低功耗模式与唤醒寄存器（nRF52832-DK](./r02-nrf52-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[nRF52 外设/寄存器速查表：外设时钟使能与复位（Seeed XIAO nRF52840](./r02-nrf52-periph-005.md)

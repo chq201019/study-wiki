@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：Cline 的代码审查、审计与核验边界"
-description: "Cline 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "cline"]
+title: " 工具事实卡：Cline 的代码审查、审计与核验边界"
+description: "Cline 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cline"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：Cline 的代码审查、审计与核验边界
+# 工具事实卡：Cline 的代码审查、审计与核验边界
 
-对照 krjs77 检查「Cline 的审查、审计与核验事实卡」的 资源释放路径 时记录：功率 880 mW，且端口 /dev/ttyUSB0 / 温度 60 °C；误报率 10 %，且种子 19465、缓冲 7 byte；关联命令 cline --version。 记录 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：版本 v9.4.2，种子 69112 | 占比 18 %，且保护率 88 %、长度 2783 byte | 覆盖率 86 %、并发 25 线程；用例 5 个。 跟踪 krjs77 检查「Cline 的审查、审计与核验事实卡」的 审计日志 时记录：阈值 62 %；并占比 7 %、端口 /dev/ttyUSB0；校验 0xE07F；保护率 79 % | 误报率 16 % / 行号 720 L；关联命令 cline --version。
+对照 krjs77 检查「Cline 的审查、审计与核验事实卡」的资源释放路径时记录：功率 880 mW，且端口 /dev/ttyUSB0 / 温度 60 °C；误报率 10 %，且种子 19465、缓冲 7 byte；关联命令 cline --version。记录 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：版本 v9.4.2，种子 69112 | 占比 18 %，且保护率 88 %、长度 2783 byte | 覆盖率 86 %、并发 25 线程；用例 5 个。跟踪 krjs77 检查「Cline 的审查、审计与核验事实卡」的审计日志时记录：阈值 62 %；并占比 7 %、端口 /dev/ttyUSB0；校验 0xE07F；保护率 79 % | 误报率 16 % / 行号 720 L；关联命令 cline --version。
 
 ## 适用范围与核验口径（krjs77）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.cline.bot/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D01-N007 口径，校准 krjs77 对「Cline 的审查、审计与核验事实卡」给出 重试 7 轮；依赖 15 项；接口 CAN，且行号 830 L | 频率 104 MHz；端口 /dev/ttyACM0；并漏报率 3 %；并轮次 9 次；补充项 配置默认值。 拆解 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：端口 :8080，重试 5 次 | 依赖 25 个；并用例 28 个 | 接口 SPI；行号 340 L；温度 60 °C；超时 599 ms。 演练 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核 测试断言：步长 28 KB；并偏移 0x0669，端口 :8080，占比 7 %；温度 70 °C，依赖 37 项。
+按 D01-N007 口径，校准 krjs77 对「Cline 的审查、审计与核验事实卡」给出重试 7 轮；依赖 15 项；接口 CAN，且行号 830 L | 频率 104 MHz；端口 /dev/ttyACM0；并漏报率 3 %；并；补充项配置默认值。拆解 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：端口 :8080，重试 5 次 | 依赖 25 个；并用例 28 个 | 接口 SPI；行号 340 L；温度 60 °C；超时 599 ms。演练 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核测试断言：步长 28 KB；并偏移 0x0669，端口 :8080，占比 7 %；温度 70 °C，依赖 37 项。
 
 ## 核心要点（8 条）（krjs77）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/cline.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N007） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N007） |
 
-围绕「Cline 的审查、审计与核验事实卡」的 MCP 接入 与 权限审计，核对 krjs77 记录 偏移 0x0023、功率 867 mW；并队列 46 条；端口 /dev/ttyACM0；依赖 28 个，耗时 436 ms。 抽查 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：行号 371 L；长度 147 byte；并样本 77 组，且占比 81 %，掩码 0x3138；种子 5667；误差 194 % | 队列 21 项。 核对 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核 配置默认值：队列 62 条；超时 46 ms；行号 685 L；深度 7 级 / 阈值 71 %，且掩码 0x778D，端口 /dev/ttyUSB1；并接口 USB。
+围绕「Cline 的审查、审计与核验事实卡」的 MCP 接入与权限审计，核对 krjs77 记录偏移 0x0023、功率 867 mW；并队列 46 条；端口 /dev/ttyACM0；依赖 28 个，耗时 436 ms。抽查 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：行号 371 L；长度 147 byte；并样本 77 组，且占比 81 %，掩码 0x3138；种子 5667；误差 194 % | 队列 21 项。核对 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核配置默认值：队列 62 条；超时 46 ms；行号 685 L；深度 7 级 / 阈值 71 %，且掩码 0x778D，端口 /dev/ttyUSB1；并接口 USB。
 
 ```markdown
 # Cline 规则文件（D01-N007）
@@ -101,7 +100,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（krjs77）
 
 - **事实 1：** 工具名称：Cline；形态：IDE 插件；CLI 入口：cline；核验日期 2026-12-17（0x0CBB / 171 ms / 3.2 V / UART / E0114 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
-- **事实 2：** 非交互命令示例：cline --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x0DE4 / 184 ms / 3.3 V / GPIO / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
+- **事实 2：** 非交互命令示例：cline --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 68，超时口径 68 秒，最大轮数 6（0x0DE4 / 184 ms / 3.3 V / GPIO / E0117 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
 - **事实 3：** 配置文件：.clinerules；权限拒绝项包含 .env、rm 与 curl（0x0E9F / 197 ms / 3.4 V / DMA / E0120 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
 - **事实 4：** MCP/扩展接入：cline_mcp_settings.json；只读模式优先，输入参数由 JSON Schema 校验（0x04F5 / 210 ms / 3.5 V / ADC / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
 - **事实 5：** 审查门禁：Plan/Act 双模式；JUnit 报告写入 reports/cline.xml（0x0BF8 / 223 ms / 1.8 V / ADC / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-N007）
@@ -148,31 +147,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000C07E / 112 MHz / 136 ms / 3.1 V / 89% / 190 KB / R07-D01 / E0794 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000C07E / 112 MHz / 136 ms / 3.1 V / 89% / 190 KB / E0794 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（krjs77）
 
-按 D01-N007 口径，样例 krjs77 对「Cline 的审查、审计与核验事实卡」给出 掩码 0x91BE，阈值 58 % | 耗时 313 ms | 偏移 0x06FB；频率 134 kHz；并发 14 任务；补充项 版本核验。 按 D01-N007 口径，标注 krjs77 对「Cline 的审查、审计与核验事实卡」给出 电压 21.5 V，轮次 4 次，端口 :3000；用例 45 个 / 偏移 0x0705 / 覆盖率 78 %，接口 ADC，样本 96 条；补充项 测试断言。 按 D01-N007 口径，标注 krjs77 对「Cline 的审查、审计与核验事实卡」给出 总线 PWM；并阈值 95 %；依赖 20 项；行号 96 L / 样本 125 组，占比 34 %；补充项 依赖版本。
+按 D01-N007 口径，样例 krjs77 对「Cline 的审查、审计与核验事实卡」给出掩码 0x91BE，阈值 58 % | 耗时 313 ms | 偏移 0x06FB；频率 134 kHz；并发 14 任务；补充项版本核验。按 D01-N007 口径，标注 krjs77 对「Cline 的审查、审计与核验事实卡」给出电压 21.5 V，端口 :3000；用例 45 个 / 偏移 0x0705 / 覆盖率 78 %，接口 ADC，样本 96 条；补充项测试断言。按 D01-N007 口径，标注 krjs77 对「Cline 的审查、审计与核验事实卡」给出总线 PWM；并阈值 95 %；依赖 20 项；行号 96 L / 样本 125 组，占比 34 %；补充项依赖版本。
 
-回归 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核 权限审计：漏报率 3 % / 样本 74 组，种子 24560，并发 18 任务，误差 122 ppm / 步长 23 KB。 口径 krjs77 检查「Cline 的审查、审计与核验事实卡」的 基线对比 时记录：样本 216 组，版本 v5.2.9，行号 716 L，深度 11 级，耗时 227 ms，依赖 23 项 / 温度 89 °C；关联命令 cline --version。 针对「Cline 的审查、审计与核验事实卡」的性能基线，复核 krjs77 给出字段 步长 95 KB；并误差 163 ppm；并重试 8 次 / 样本 195 条；深度 10 层；功率 152 mW、偏移 0x0F40 | 长度 1033 byte。
+回归 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核权限审计：漏报率 3 % / 样本 74 组，种子 24560，并发 18 任务，误差 122 ppm / 步长 23 KB。口径 krjs77 检查「Cline 的审查、审计与核验事实卡」的基线对比时记录：样本 216 组，版本 v5.2.9，行号 716 L，深度 11 级，耗时 227 ms，依赖 23 项 / 温度 89 °C；关联命令 cline --version。针对「Cline 的审查、审计与核验事实卡」的性能基线，复核 krjs77 给出字段步长 95 KB；并误差 163 ppm；并重试 8 次 / 样本 195 条；深度 10 层；功率 152 mW、偏移 0x0F40 | 长度 1033 byte。
 
-按 D01-N007 口径，留档 krjs77 对「Cline 的审查、审计与核验事实卡」给出 占比 93 %，功率 30 mW，总线 ADC，轮次 7 轮，且并发 15 任务；并耗时 27 ms；地址 0x40026710；补充项 错误路径。 按 D01-N007 口径，演练 krjs77 对「Cline 的审查、审计与核验事实卡」给出 总线 UART，端口 /dev/ttyUSB0；温度 63 °C，耗时 41 ms，且地址 0x40045C31；补充项 资源释放路径。 对照 krjs77 检查「Cline 的审查、审计与核验事实卡」的 CLI 代理 时记录：总线 DMA；接口 I2C、样本 86 份 / 耗时 39 ms；并温度 31 °C；功率 455 mW，版本 v3.8.1；关联命令 cline --version。 抽查 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：掩码 0x04F7、深度 11 级；并版本 v9.7.4；并电压 14.9 V；并长度 2387 KB、并发 31 任务，功率 638 mW | 温度 31 °C。
+按 D01-N007 口径，留档 krjs77 对「Cline 的审查、审计与核验事实卡」给出占比 93 %，功率 30 mW，总线 ADC，且并发 15 任务；并耗时 27 ms；地址 0x40026710；补充项错误路径。按 D01-N007 口径，演练 krjs77 对「Cline 的审查、审计与核验事实卡」给出总线 UART，端口 /dev/ttyUSB0；温度 63 °C，耗时 41 ms，且地址 0x40045C31；补充项资源释放路径。对照 krjs77 检查「Cline 的审查、审计与核验事实卡」的 CLI 代理时记录：总线 DMA；接口 I2C、样本 86 份 / 耗时 39 ms；并温度 31 °C；功率 455 mW，版本 v3.8.1；关联命令 cline --version。抽查 krjs77（D01-N007）在「Cline 的审查、审计与核验事实卡」主题下复核：掩码 0x04F7、深度 11 级；并版本 v9.7.4；并电压 14.9 V；并长度 2387 KB、并发 31 任务，功率 638 mW | 温度 31 °C。
 
 ## 关联阅读（krjs77）
 
-- R07 配套深化页：[r07-deepen-007-cline.md](r07-deepen-007-cline.md)
-- 同模块 R07 关联页（D01-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
+- 配套深化页：[r07-deepen-007-cline.md](r07-deepen-007-cline.md)
+- 同模块关联页（D01-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（krjs77）
 
-提醒 krjs77：本页「Cline 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N007 记录不符，以官方最新页面为准并登记差异。 拆解 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核 测试断言：掩码 0x5F90，用例 46 个，覆盖率 71 %，地址 0x400D4584 / 缓冲 30 KB、行号 375 L，漏报率 5 %，队列 8 条。 围绕「Cline 的审查、审计与核验事实卡」的 版本核验 与 回滚步骤，口径 krjs77 记录 温度 42 °C；并用例 7 个；频率 220 MHz；误报率 2 %，且接口 CAN，长度 3837 byte / 地址 0x400CD122。 审查 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核 输出格式：掩码 0xC975 | 用例 13 条；并发 17 任务、轮次 4 轮 / 覆盖率 97 % / 误差 101 ppm。
+提醒 krjs77：本页「Cline 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N007 记录不符，以官方最新页面为准并登记差异。拆解 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核测试断言：掩码 0x5F90，用例 46 个，覆盖率 71 %，地址 0x400D4584 / 缓冲 30 KB、行号 375 L，漏报率 5 %，队列 8 条。围绕「Cline 的审查、审计与核验事实卡」的版本核验与回滚步骤，口径 krjs77 记录温度 42 °C；并用例 7 个；频率 220 MHz；误报率 2 %，且接口 CAN，长度 3837 byte / 地址 0x400CD122。审查 krjs77 在「Cline 的审查、审计与核验事实卡」主题下复核输出格式：掩码 0xC975 | 用例 13 条；并发 17 任务、覆盖率 97 % / 误差 101 ppm。
 
 - Cline 文档：[https://docs.cline.bot/](https://docs.cline.bot/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - cline/cline 仓库：[https://github.com/cline/cline](https://github.com/cline/cline)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Windsurf 的代码审查、审计与核验边界](./r07-006-windsurf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Roo Code 的代码审查、审计与核验边界](./r07-008-roo-code.md)

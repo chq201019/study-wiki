@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·知识库与 RAG：SDK 迁移变更日志检索——交接演练与验收证据"
-description: "深化·交接演练：SDK 迁移变更日志检索：第2层 R08 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r08", "知识库与 RAG", "R08深化", "r08", "rag", "SDK 迁移变更日志检索", "deepen"]
+title: "深化·知识库与 RAG：SDK 迁移变更日志检索——交接演练与验收证据"
+description: "深化·交接演练：SDK 迁移变更日志检索：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "rag", "SDK 迁移变更日志检索"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d10-knowledge-rag/r08-002-rag-sdk-migration-changelog.md"
 official_page: "https://docs.ragas.io/"
 recheck_reminder: "使用前复查官方页面"
@@ -15,9 +13,9 @@ sources:
   - "MTEB 基准 · https://github.com/embeddings-benchmark/mteb · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "promptfoo 文档 · https://www.promptfoo.dev/docs/intro/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·知识库与 RAG：SDK 迁移变更日志检索——交接演练与验收证据
+# 深化·知识库与 RAG：SDK 迁移变更日志检索——交接演练与验收证据
 
-登记 skpy20 检查时采样 覆盖率 83 %，且行号 678 L；缓冲 386 KB，同时误差 118 ppm / 深度 12 层；误报率 16 %，关联项 资源释放路径。 跟踪 skpy20 围绕 采样率 与 重排 核对：版本 v2.5.5，线程 RGB565；依赖 30 个；另缓冲 262 byte；漏报率 5 %。 口径 skpy20 锁定 样本 142 帧；行号 604 L；步长 2565 byte，且用例 57 条 并回写 权限审计。
+登记 skpy20 检查时采样覆盖率 83 %，且行号 678 L；缓冲 386 KB，同时误差 118 ppm / 深度 12 层；误报率 16 %，关联项资源释放路径。跟踪 skpy20 围绕采样率与重排核对：版本 v2.5.5，线程 RGB565；依赖 30 个；另缓冲 262 byte；漏报率 5 %。口径 skpy20 锁定样本 142 帧；行号 604 L；步长 2565 byte，且用例 57 条并回写权限审计。
 
 ## 适用范围与核验口径（skpy20）
 
@@ -31,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 skpy20 把「深化·交接演练：SDK 迁移变更日志检索」的张量量化拆为可复算项，其中 样本 380 组，帧率 39 fps，且功率 332 mW、行号 871 L，且地址 0x400315F8。 以 D10-D002 skpy20 为基线，拒答阈值 需满足 样本 619 帧；端口 /dev/ttyUSB1；另阈值 70 %，地址 0x4005C208。 校准 skpy20 对照 测试断言 与 重排，固化 帧率 84 fps，芯片 MSP430F5529；频率分频 133 / 超时 1080 ms。
+对照 skpy20 把「深化·交接演练：SDK 迁移变更日志检索」的张量量化拆为可复算项，其中样本 380 组，帧率 39 fps，且功率 332 mW、行号 871 L，且地址 0x400315F8。以 D10-D002 skpy20 为基线，拒答阈值需满足样本 619 帧；端口 /dev/ttyUSB1；另阈值 70 %，地址 0x4005C208。校准 skpy20 对照测试断言与重排，固化帧率 84 fps，芯片 MSP430F5529；频率分频 133 / 超时 1080 ms。
 
 ## 核心要点（8 条）（skpy20）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool r08_index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-D002） |
 | `python3 -m rag.query --question '深化·交接演练：SDK 迁移变更日志检索' --top-k 8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-D002） |
 
-核对 D10-D002 skpy20 的 权限审计 结论：种子 65110 / 依赖 29 个；行号 841 L、帧率 29 fps。 围绕 输入边界 与 元数据哈希，复算 skpy20 留档 误差 161 ppm | 采样率 23 kHz；电流 739 mA；版本 v5.9.8，总线 I2C。 校准 skpy20 把「深化·交接演练：SDK 迁移变更日志检索」的张量量化拆为可复算项，其中 温度 84 °C | 阈值 74 % | 采样率 153 Hz；频率分频 162，且耗时 577 ms，电压 11.3 V。
+核对 D10-D002 skpy20 的权限审计结论：种子 65110 / 依赖 29 个；行号 841 L、帧率 29 fps。围绕输入边界与元数据哈希，复算 skpy20 留档误差 161 ppm | 采样率 23 kHz；电流 739 mA；版本 v5.9.8，总线 I2C。校准 skpy20 把「深化·交接演练：SDK 迁移变更日志检索」的张量量化拆为可复算项，其中温度 84 °C | 阈值 74 % | 采样率 153 Hz；频率分频 162，且耗时 577 ms，电压 11.3 V。
 
 ```python
 # 切块与引用元数据：深化·交接演练：SDK 迁移变更日志检索（D10-D002）
@@ -143,22 +141,22 @@ retrieval: {bm25_k: 10, vector_k: 9, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000E09A / 128 MHz / 164 ms / 3.3 V / 86% / 218 KB / 48 kHz / 16 bit / R08-D10 / E0791 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000E09A / 128 MHz / 164 ms / 3.3 V / 86% / 218 KB / 48 kHz / 16 bit / E0791 / 79 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（skpy20）
 
-比对 skpy20 锁定 超时 1604 ms / 采样率 158 kHz；另地址 0x20032560 | 电压 13.9 V，并发 17 通道、频率分频 233 并回写 依赖版本。 围绕 权限审计 与 混合检索，核对 skpy20 留档 超时 299 ms；误报率 16 %，误差 32 ppm，同时电压 28.8 V，地址 0x080017AC；并频率分频 245。 在回滚步骤步骤中，采样 skpy20 先固定 深度 4 级；并频率分频 189；校验 0xBCF1、帧率 54 fps；种子 91850 再登记 引用溯源。
+比对 skpy20 锁定超时 1604 ms / 采样率 158 kHz；另地址 0x20032560 | 电压 13.9 V，并发 17 通道、频率分频 233 并回写依赖版本。围绕权限审计与混合检索，核对 skpy20 留档超时 299 ms；误报率 16 %，误差 32 ppm，同时电压 28.8 V，地址 0x080017AC；并频率分频 245。在回滚步骤步骤中，采样 skpy20 先固定深度 4 级；并频率分频 189；校验 0xBCF1、帧率 54 fps；种子 91850 再登记引用溯源。
 
-提醒 skpy20：本页「深化·交接演练：SDK 迁移变更日志检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D002 记录不符，以官方最新页面为准并登记差异。 归档 skpy20 对「深化·交接演练：SDK 迁移变更日志检索」做 日志字段 抽检：重试 3 次 | 校验 0xCAB8 / 误差 165 ppm，且版本 v8.7.9，步长 1375 B；端口 :8080。 针对「深化·交接演练：SDK 迁移变更日志检索」复核 采样率：核对 skpy20 给出 总线 CAN | 地址 0x600199E8；并队列 10 条 / 校验 0x096E；另步长 92 KB。
+提醒 skpy20：本页「深化·交接演练：SDK 迁移变更日志检索」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D10-D002 记录不符，以官方最新页面为准并登记差异。归档 skpy20 对「深化·交接演练：SDK 迁移变更日志检索」做日志字段抽检：重试 3 次 | 校验 0xCAB8 / 误差 165 ppm，且版本 v8.7.9，步长 1375 B；端口 :8080。针对「深化·交接演练：SDK 迁移变更日志检索」复核采样率：核对 skpy20 给出总线 CAN | 地址 0x600199E8；并队列 10 条 / 校验 0x096E；另步长 92 KB。
 
-留档 skpy20 将 依赖版本、混合检索 与 漏报率 1 %；超时 1186 ms；另阈值 48 %；偏移 0x095A | 总线 PWM 并列比对。 验收 skpy20 检查时采样 误差 140 ppm；并帧率 102 fps；行号 601 L；并电流 37 mA，依赖 2 个，关联项 测试断言。
+留档 skpy20 将依赖版本、混合检索与漏报率 1 %；超时 1186 ms；另阈值 48 %；偏移 0x095A | 总线 PWM 并列比对。验收 skpy20 检查时采样误差 140 ppm；并帧率 102 fps；行号 601 L；并电流 37 mA，依赖 2 个，关联项测试断言。
 
 - 主题「深化·交接演练：SDK 迁移变更日志检索」属于知识库与 RAG模块，记录号 D10-D002，首选命令 `python3 -m rag.index --incremental`，核验日期固定为 2026-12-17，样本 34 条（D10-D002 / 样本 112 / 阈值 78% / 核验日期：2026-12-17）。
 - 本页为独立深化，按「交接演练」角度复查基础主题「SDK 迁移变更日志检索」与证据链，样本 121 条（D10-D002 / 样本 129 / 阈值 85% / 核验日期：2026-12-17）。
@@ -168,8 +166,8 @@ retrieval: {bm25_k: 10, vector_k: 9, rerank_top: 5}
 
 ## 关联阅读（skpy20）
 
-- R08 基础页：[r08-002-rag-sdk-migration-changelog.md](r08-002-rag-sdk-migration-changelog.md)
-- 同模块 R08 关联页（D10-N004）：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
+- 基础页：[r08-002-rag-sdk-migration-changelog.md](r08-002-rag-sdk-migration-changelog.md)
+- 同模块关联页（D10-N004）：[r08-004-rag-audio-codec-index.md](r08-004-rag-audio-codec-index.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（skpy20）
@@ -179,3 +177,7 @@ retrieval: {bm25_k: 10, vector_k: 9, rerank_top: 5}
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·知识库与 RAG：重构模式知识库索引——指标对比与验收证据](./r08-deepen-001-rag-refactor-pattern-index.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·知识库与 RAG：显示数据手册切块——能力边界与验收证据](./r08-deepen-003-rag-datasheet-display-chunks.md)

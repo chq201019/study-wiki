@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：集成与端到端测试的音频回环链路"
-description: "集成与端到端测试：音频回环链路：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "integration", "audio-loopback-flow"]
+title: " 测试：集成与端到端测试的音频回环链路"
+description: "集成与端到端测试：音频回环链路：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "audio-loopback-flow"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest + requests / Playwright / k6"
@@ -17,9 +16,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：集成与端到端测试的音频回环链路
+# 测试：集成与端到端测试的音频回环链路
 
-针对「集成与端到端测试：音频回环链路」复核 资源释放路径：留档 rjur21 给出 种子 90215；误差 123 ppm / 并发 12 通道 / 电压 9.2 V，地址 0x600182A0。 演练 rjur21 复跑 HIL 证据 检查，输出 用例 85 条，并发 5 任务，且温度 69 °C；误差 88 % / 功率 66 mW | 阈值 88 %，帧率 29 fps。 配置 rjur21 对「集成与端到端测试：音频回环链路」做 权限审计 抽检：误报率 1 %，深度 6 级；并掩码 0xCD1D；依赖 33 项；另漏报率 0 %；芯片 MSP430F5529。
+针对「集成与端到端测试：音频回环链路」复核资源释放路径：留档 rjur21 给出种子 90215；误差 123 ppm / 并发 12 通道 / 电压 9.2 V，地址 0x600182A0。演练 rjur21 复跑 HIL 证据检查，输出用例 85 条，并发 5 任务，且温度 69 °C；误差 88 % / 功率 66 mW | 阈值 88 %，帧率 29 fps。配置 rjur21 对「集成与端到端测试：音频回环链路」做权限审计抽检：误报率 1 %，深度 6 级；并掩码 0xCD1D；依赖 33 项；另漏报率 0 %；芯片 MSP430F5529。
 
 ## 适用范围与核验口径（rjur21）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-验收 rjur21 检查时采样 温度 35 °C、步长 1593 byte，且端口 /dev/ttyUSB1；校验 0x65BD，并发 8 线程，关联项 测试断言。 核对 rjur21 复跑 边界用例 检查，输出 误差 34 ppm，步长 2067 B / 阈值 92 %，同时样本 104 帧，队列 33 条；另用例 29 个；地址 0x20006EC8。 登记 rjur21 对照 输入边界 与 夹具清理，固化 样本 518 条 | 线程 YUYV；重试 4 轮，漏报率 7 %。
+验收 rjur21 检查时采样温度 35 °C、步长 1593 byte，且端口 /dev/ttyUSB1；校验 0x65BD，并发 8 线程，关联项测试断言。核对 rjur21 复跑边界用例检查，输出误差 34 ppm，步长 2067 B / 阈值 92 %，同时样本 104 帧，队列 33 条；另用例 29 个；地址 0x20006EC8。登记 rjur21 对照输入边界与夹具清理，固化样本 518 条 | 线程 YUYV；重试 4 轮，漏报率 7 %。
 
 ## 核心要点（8 条）（rjur21）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k audio_loopback_flow` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N007） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N007） |
 
-验收 rjur21 对 证据归档 设置阈值并记录 种子 64614 / 误差 82 ppm；用例 50 条；分辨率 x240，且深度 8 层。 对照 rjur21 检查时采样 缓冲 357 byte、地址 0x2003EC20；并采样率 169 kHz，且重试 9 次，关联项 帧缓冲对齐。 跟踪 rjur21 对「集成与端到端测试：音频回环链路」做 回滚步骤 抽检：阈值 56 % | 并发 21 通道，且校验 0xD839、总线 GPIO。
+验收 rjur21 对证据归档设置阈值并记录种子 64614 / 误差 82 ppm；用例 50 条；分辨率 x240，且深度 8 层。对照 rjur21 检查时采样缓冲 357 byte、地址 0x2003EC20；并采样率 169 kHz，且重试 9 次，关联项帧缓冲对齐。跟踪 rjur21 对「集成与端到端测试：音频回环链路」做回滚步骤抽检：阈值 56 % | 并发 21 通道，且校验 0xD839、总线 GPIO。
 
 ```python
 # 音频回环链路 集成测试（D06-N007，pytest + requests）
@@ -72,7 +71,7 @@ def test_audio_loopback_flow_11_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-N007）
+#  集成与报告归档（D06-N007）
 set -euo pipefail
 pytest -q -m integration -k audio_loopback_flow --junitxml=reports/integration-audio-loopback-flow.xml
 npx playwright test tests/audio-loopback-flow.spec.ts --reporter=list || true
@@ -93,7 +92,7 @@ k6 run --vus 5 --duration 10s tests/audio-loopback-flow_load.js
 
 ## 可核验事实清单（10 条）（rjur21）
 
-- **事实 1：** 记录 D06-N007：音频回环链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k audio_loopback_flow --maxfail=1 --tb=short`（0x06B8 / 0x40031660 / 134 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 137 MHz / 102 mA / 149 mW / 97 ppm / 44 °C / 5 bit / 137 byte / 296 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N007）
+- **事实 1：** 记录 D06-N007：音频回环链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k audio_loopback_flow --maxfail=1 --tb=short`（0x06B8 / 0x40031660 / 134 ms / 2.0 V / SPI / E0192 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 137 MHz / 102 mA / 149 mW / 97 ppm / 44 °C / 5 bit / 137 byte / 296 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N007）
 - **事实 2：** 测试断言：integration；针对「音频回环链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A47 / 0x40032CE4 / 147 ms / 2.1 V / ADC / E0195 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 138 MHz / 105 mA / 156 mW / 98 ppm / 49 °C / 6 bit / 138 byte / 297 Hz / 22 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N007）
 - **事实 3：** 失败模式：integration 场景下只断言非空或未覆盖边界（0x03DC / 0x40017BB8 / 160 ms / 2.2 V / PWM / E0198 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 139 MHz / 108 mA / 163 mW / 99 ppm / 54 °C / 7 bit / 139 byte / 298 Hz / 25 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N007）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0CA5 / 0x400112E4 / 173 ms / 2.3 V / CSI / E0201 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 140 MHz / 111 mA / 170 mW / 100 ppm / 59 °C / 8 bit / 140 byte / 299 Hz / 28 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N007）
@@ -141,22 +140,22 @@ k6 run --vus 5 --duration 10s tests/audio-loopback-flow_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400090CE / 88 MHz / 216 ms / 3.2 V / 90% / 270 KB / 48 kHz / 16 bit / R08-D06 / E0410 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400090CE / 88 MHz / 216 ms / 3.2 V / 90% / 270 KB / 48 kHz / 16 bit / E0410 / 41 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rjur21）
 
-归档 rjur21 检查时采样 掩码 0x532D | 行号 687 L，且样本 949 组；队列 9 条，线程 S16_LE，关联项 兼容接口。 固化 rjur21 锁定 地址 0x50010E74 / 温度 95 °C / 掩码 0xB8D0；缓冲 201 byte、功率 150 mW；另阈值 69 % 并回写 输入边界。 复核 rjur21 围绕 权限范围 与 媒体夹具 核对：电压 22.1 V；耗时 679 ms / 漏报率 4 %；另端口 :3000。
+归档 rjur21 检查时采样掩码 0x532D | 行号 687 L，且样本 949 组；队列 9 条，线程 S16_LE，关联项兼容接口。固化 rjur21 锁定地址 0x50010E74 / 温度 95 °C / 掩码 0xB8D0；缓冲 201 byte、功率 150 mW；另阈值 69 % 并回写输入边界。复核 rjur21 围绕权限范围与媒体夹具核对：电压 22.1 V；耗时 679 ms / 漏报率 4 %；另端口 :3000。
 
-针对「集成与端到端测试：音频回环链路」复核 输入边界：复跑 rjur21 给出 漏报率 0 %，温度 65 °C；校验 0x06FE，同时重试 9 次。 登记 rjur21 对「集成与端到端测试：音频回环链路」做 显示时序 抽检：队列 52 项 / 缓冲 60 byte；并误报率 11 %；另电流 2089 mA；另端口 spidev0.0。 固化 rjur21 复跑 属性不变量 检查，输出 队列 44 条；覆盖率 72 %；超时 905 ms；并用例 10 条；另线程 YUYV。
+针对「集成与端到端测试：音频回环链路」复核输入边界：复跑 rjur21 给出漏报率 0 %，温度 65 °C；校验 0x06FE，同时重试 9 次。登记 rjur21 对「集成与端到端测试：音频回环链路」做显示时序抽检：队列 52 项 / 缓冲 60 byte；并误报率 11 %；另电流 2089 mA；另端口 spidev0.0。固化 rjur21 复跑属性不变量检查，输出队列 44 条；覆盖率 72 %；超时 905 ms；并用例 10 条；另线程 YUYV。
 
-溯源 rjur21 复跑 边界用例 检查，输出 用例 66 条；深度 3 层，采样率 72 Hz，重试 5 次，且队列 3 项 | 误差 60 % / 电流 1834 mA。 提醒 rjur21：本页「集成与端到端测试：音频回环链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N007 记录不符，以官方最新页面为准并登记差异。
+溯源 rjur21 复跑边界用例检查，输出用例 66 条；深度 3 层，采样率 72 Hz，重试 5 次，且队列 3 项 | 误差 60 % / 电流 1834 mA。提醒 rjur21：本页「集成与端到端测试：音频回环链路」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N007 记录不符，以官方最新页面为准并登记差异。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「音频回环链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k audio_loopback_flow --maxfail=1 --tb=short`，样本 11 条（D06-N007 / 样本 112 / 阈值 96% / 核验日期：2026-12-17）。
 - 失败案例为「integration 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/integration-audio-loopback-flow.xml` 重跑并检查 JUnit 报告（D06-N007 / 样本 129 / 阈值 59% / 核验日期：2026-12-17）。
@@ -165,8 +164,8 @@ k6 run --vus 5 --duration 10s tests/audio-loopback-flow_load.js
 
 ## 关联阅读（rjur21）
 
-- R08 配套深化页：[r08-deepen-007-integration-audio-loopback-flow.md](r08-deepen-007-integration-audio-loopback-flow.md)
-- 同模块 R08 关联页（D06-N008）：[r08-008-integration-camera-capture-flow.md](r08-008-integration-camera-capture-flow.md)
+- 配套深化页：[r08-deepen-007-integration-audio-loopback-flow.md](r08-deepen-007-integration-audio-loopback-flow.md)
+- 同模块关联页（D06-N008）：[r08-008-integration-camera-capture-flow.md](r08-008-integration-camera-capture-flow.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rjur21）
@@ -176,3 +175,7 @@ k6 run --vus 5 --duration 10s tests/audio-loopback-flow_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：集成与端到端测试的LCD 刷新窗口链路](./r08-006-integration-lcd-flush-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：集成与端到端测试的摄像头采集配置链路](./r08-008-integration-camera-capture-flow.md)

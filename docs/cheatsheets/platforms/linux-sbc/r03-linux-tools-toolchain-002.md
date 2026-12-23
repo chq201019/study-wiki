@@ -1,18 +1,16 @@
 ---
-title: "Linux pinmux/设备树/工具 工具链命令速查表：I2C 从机地址扫描批量脚本（Linux 6.6 LTS（sysfs GPIO 弃用） · R03-002）"
-description: "Linux pinmux/设备树/工具 工具链命令速查表：I2C 从机地址扫描批量脚本；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "Linux pinmux/设备树/工具工具链命令速查表：I2C 从机地址扫描批量脚本（Linux 6.6 LTS（sysfs GPIO 弃用））"
+description: "Linux pinmux/设备树/工具工具链命令速查表：I2C 从机地址扫描批量脚本；适用 Linux 6.6 LTS（sysfs GPIO 弃用） 与 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/工具链命令"
   - "series/linux-tools"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "工具链命令"
 series: "linux-tools"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "Linux pinmux/设备树/工具 / Linux 6.6 LTS（sysfs GPIO 弃用） / Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）"
@@ -23,9 +21,9 @@ sources:
   - "Linux 6.6 LTS / 6.12 mainline 文档（2026-12 核验）"
 ---
 
-# Linux pinmux/设备树/工具 工具链命令速查表：I2C 从机地址扫描批量脚本（Linux 6.6 LTS（sysfs GPIO 弃用） · R03-002）
+# Linux pinmux/设备树/工具工具链命令速查表：I2C 从机地址扫描批量脚本（Linux 6.6 LTS（sysfs GPIO 弃用））
 
-> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-002
+> **适用型号/版本**：Linux pinmux/设备树/工具（代表：Linux 6.6 LTS（sysfs GPIO 弃用））｜ **SDK/工具链**：Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -40,9 +38,9 @@ sources:
 ## 12 个核心要点
 
 1. **总线定位与适用范围｜I2C 从机地址扫描批量脚本**：Linux pinmux/设备树/工具（适用 Linux 6.6 LTS（sysfs GPIO 弃用））以 Linux 6.6 LTS 为工具链，本篇聚焦「I2C 从机地址扫描批量脚本」（I2C）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
-2. **I2C 从机地址扫描批量脚本｜工具链与版本基线**：Linux pinmux/设备树/工具 使用 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）；ARM/ARM64/RISC-V Linux 开发板通用，主机/开发板 Linux 内存（不涉及 MCU 存储）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
+2. **I2C 从机地址扫描批量脚本｜工具链与版本基线**：Linux pinmux/设备树/工具使用 Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）；ARM/ARM64/RISC-V Linux 开发板通用，主机/开发板 Linux 内存（不涉及 MCU 存储）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **I2C 从机地址扫描批量脚本｜安装与版本查验**：gpioset -c gpiochip0 17=1；gpioset --mode=wait -c gpiochip0 17=1。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **I2C 从机地址扫描批量脚本｜目标/总线设置**：写代码前先锁定 gpioset -c gpiochip0 17=1 相应的 I2C 外设启用、引脚与时钟设置；i2c-tools、DT i2c 节点 在菜单/设备树/初始化代码中核实。
+4. **I2C 从机地址扫描批量脚本｜目标/总线设置**：写代码前先锁定 gpioset -c gpiochip0 17=1 相应的 I2C 外设启用、引脚与时钟设置；i2c-tools、DT i2c 节点在菜单/设备树/初始化代码中核实。
 5. **I2C 从机地址扫描批量脚本｜构建与烧录命令**：gpiomon -c gpiochip0 17；gpionotify -c gpiochip0 17。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **I2C 从机地址扫描批量脚本｜调试与寄存器查看**：gpiodetect --version；用调试器 halt 后读 i2c-tools 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 从机地址扫描批量脚本｜抓包与波形测试**：Linux 用户态用 i2c-tools 扫总线：i2cdetect -y N 前核实 DT 已启用该 i2c 节点且 pinctrl 正确；用示波器/逻辑分析仪/SDK 监视器复核 /dev/i2c-N（i2cdetect -l 查总线号） 与 DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125; 的波形、ACK/NACK、CS 与波特率/位定时。
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（I2C 从机地址扫描批量脚本） | `gpioset -c gpiochip0 17=1` | Linux 6.6 LTS | R03-002 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
-| 目标配置/编译（I2C 从机地址扫描批量脚本） | `gpioset --mode=wait -c gpiochip0 17=1` | Linux 6.6 LTS | R03-002 焦点: DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；版本 2026-12-16 核验 |
-| 烧录/下载（I2C 从机地址扫描批量脚本） | `gpiomon -c gpiochip0 17` | Linux 6.6 LTS | R03-002 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（I2C 从机地址扫描批量脚本） | `gpionotify -c gpiochip0 17` | Linux 6.6 LTS | R03-002 焦点: DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；版本 2026-12-16 核验 |
-| 抓包/日志验证（I2C 从机地址扫描批量脚本） | `gpiodetect --version` | Linux 6.6 LTS | R03-002 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
+| 版本/环境检查（I2C 从机地址扫描批量脚本） | `gpioset -c gpiochip0 17=1` | Linux 6.6 LTS | 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
+| 目标配置/编译（I2C 从机地址扫描批量脚本） | `gpioset --mode=wait -c gpiochip0 17=1` | Linux 6.6 LTS | 焦点: DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；版本 2026-12-16 核验 |
+| 烧录/下载（I2C 从机地址扫描批量脚本） | `gpiomon -c gpiochip0 17` | Linux 6.6 LTS | 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（I2C 从机地址扫描批量脚本） | `gpionotify -c gpiochip0 17` | Linux 6.6 LTS | 焦点: DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；版本 2026-12-16 核验 |
+| 抓包/日志验证（I2C 从机地址扫描批量脚本） | `gpiodetect --version` | Linux 6.6 LTS | 焦点: /dev/i2c-N（i2cdetect -l 查总线号）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-002 · Linux pinmux/设备树/工具 · I2C 工具链 | 核验日期 2026-12-16
+#  · Linux pinmux/设备树/工具 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: Linux 6.6 LTS / 6.12（libgpiod 2.1.x、dtc 1.7.x、raspi-utils、pinctrl、watchdog）
 gpioset -c gpiochip0 17=1
 gpioset --mode=wait -c gpiochip0 17=1
@@ -73,12 +71,12 @@ gpiomon -c gpiochip0 17
 gpionotify -c gpiochip0 17
 ls /dev/gpiochip*
 ls /sys/class/pwm/
-echo 'verify R03-002 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-本页面向 Linux pinmux/设备树/工具（Linux 6.6 LTS（sysfs GPIO 弃用））的「I2C 从机地址扫描批量脚本」场景，先锁定焦点资源 gpioset -c gpiochip0 17=1 与 gpiomon -c gpiochip0 17，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 Linux pinmux/设备树/工具（Linux 6.6 LTS（sysfs GPIO 弃用））的「I2C 从机地址扫描批量脚本」场景，先锁定焦点资源 gpioset -c gpiochip0 17=1 与 gpiomon -c gpiochip0 17，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本页总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-002 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「I2C 从机地址扫描批量脚本」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-002）
+## 总线实作任务单
 
 - 任务 A（Linux 6.6 LTS（sysfs GPIO 弃用））：围绕「I2C 从机地址扫描批量脚本」在 gpioset -c gpiochip0 17=1 上搭建最小复验，记录 `gpioset --mode=wait -c gpiochip0 17=1` 的输出，并复核 `pinctrl i2c 复用` 的读回值。
-- 任务 B：以 gpiomon -c gpiochip0 17 作交叉排查，对照 `i2c-dev` 与 `DT：&i2cX { status = "okay"; clock-frequency = <100000>; }` 排查波形、电平与状态标志，记录 R03-002 实测数据。
+- 任务 B：以 gpiomon -c gpiochip0 17 作交叉排查，对照 `i2c-dev` 与 `DT：&i2cX { status = "okay"; clock-frequency = <100000>; }` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「总线无节点（DT 未启用或 pinmux 被占用）」边界场景，按本篇定位步骤排查并用 `gpionotify -c gpiochip0 17` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-002｜核验人/日期：______。
+- 验收记录：型号 Linux 6.6 LTS（sysfs GPIO 弃用）｜SDK Linux 6.6 LTS｜文档 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-002 复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
+#  复核命令单 | Linux pinmux/设备树/工具 | Linux 6.6 LTS（sysfs GPIO 弃用）
 # 主题: I2C 从机地址扫描批量脚本 | 总线: I2C | 焦点: gpioset -c gpiochip0 17=1
 gpiodetect
 gpioinfo
 gpioget -c gpiochip0 17
 gpioset -c gpiochip0 17=1
-echo 'verify R03-002 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125; | gpioset -c gpiochip0 17=1 / gpiomon -c gpiochip0 17 复用与电平核对 | R03-002-P742 |
-| 寄存器与标志 | DT i2c 节点 / i2c-dev | 示例地址 0x25；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | R03-002-R966 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-002-T836 |
-| 错误注入与恢复 | Remote I/O error / EREMOTEIO（NACK/地址错/上拉缺失） | 轮询超时 31 ms；清标志后重试并记录波形 | R03-002-E076 |
-| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Linux 6.6 LTS（sysfs GPIO 弃用）；保留日志/抓包/寄存器读回 | R03-002-C689 |
+| 本页引脚组合 | DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125;；DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125; | gpioset -c gpiochip0 17=1 / gpiomon -c gpiochip0 17 复用与电平核对 | |
+| 寄存器与标志 | DT i2c 节点 / i2c-dev | 示例地址 0x25；按 Linux Kernel Documentation（GPIO/PWM/pinctrl/Device Tree）/ libgpiod 2.1.x man pages 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | Remote I/O error / EREMOTEIO（NACK/地址错/上拉缺失） | 轮询超时 31 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `gpionotify -c gpiochip0 17` | Linux 6.6 LTS（sysfs GPIO 弃用）；保留日志/抓包/寄存器读回 | |
 
 - 本篇比对顺序：DT：&i2cX &#123; status = "okay"; clock-frequency = &lt;100000>; &#125; → DT i2c 节点 → Remote I/O error / EREMOTEIO（NACK/地址错/上拉缺失） → `gpionotify -c gpiochip0 17`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-002-linux-tools-i2c-0748；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x4B 0x8A 0xCF 0x0C [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V680 |
-| V2 | `[S] 0x4C 0x83 0x5D 0x82 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V445 |
-| V3 | `[S] 0x41 0x0C 0x39 0x16 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V850 |
-| V4 | `[S] 0x62 0xE7 0x69 0x0D [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V105 |
-| V5 | `[S] 0x1D 0xF6 0x66 0xDA [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V231 |
-| V6 | `[S] 0x57 0xD0 0x09 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V407 |
-| V7 | `[S] 0x6D 0xF2 0x72 0x65 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V631 |
-| V8 | `[S] 0x63 0x63 0xFF 0x61 [P]` | I2C 地址/寄存器读写抓包比对 | R03-002-V665 |
+| V1 | `[S] 0x4B 0x8A 0xCF 0x0C [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4C 0x83 0x5D 0x82 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x41 0x0C 0x39 0x16 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x62 0xE7 0x69 0x0D [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x1D 0xF6 0x66 0xDA [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x57 0xD0 0x09 0x2E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x6D 0xF2 0x72 0x65 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x63 0x63 0xFF 0x61 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-002 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x25; SPEED=100000; BITRATE=250k; SAMPLE=80; TIMEOUT_MS=31
-echo 'R03-002 i2c linux-tools 819956'
+echo ' i2c linux-tools 819956'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-002 i2c linux-tools 819956'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-003（同系列同表型）](./r03-linux-tools-toolchain-003.md)
-- [上一轮同类速查表 R02](./r02-linux-tools-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r03-linux-tools-toolchain-003.md)
+- [上一轮同类速查表](./r02-linux-tools-toolchain-002.md)
+
+---
+
+**上一篇**：[Linux pinmux/设备树/工具工具链命令速查表：I2C 驱动编译与日志过滤命令（lib](./r03-linux-tools-toolchain-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Linux pinmux/设备树/工具工具链命令速查表：I2C 超时/错误码回归测试命令（Ra](./r03-linux-tools-toolchain-003.md)

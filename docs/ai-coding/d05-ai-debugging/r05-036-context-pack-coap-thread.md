@@ -1,9 +1,8 @@
 ---
 title: "面向CoAP/Thread的调试上下文打包与脱敏全流程"
-description: "CoAP 与 Thread/Matter 入网 场景下的调试上下文打包与脱敏：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r05", "AI 辅助调试", "新写", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
+description: "CoAP 与 Thread/Matter 入网场景下的调试上下文打包与脱敏：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16）（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "AI辅助调试", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,18 +16,18 @@ sources:
 
 # 面向CoAP/Thread的调试上下文打包与脱敏全流程
 
-「面向CoAP/Thread的调试上下文打包与脱敏全流程」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-036）。 本页按 调试上下文打包与脱敏 组织：验收命令为 `ot-ctl state`，通过标准为「按模板整理问题、证据、版本与约束四块内容（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。」，核验日期 2026-12-16；算例口径 种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。
+「面向CoAP/Thread的调试上下文打包与脱敏全流程」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D05-new-036）。本页按调试上下文打包与脱敏组织：验收命令为 `ot-ctl state`，通过标准为「按模板整理问题、证据、版本与约束四块内容（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。」，核验日期 2026-12-16；算例口径种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。
 
 ## 工程锚点表：面向CoAP/Thread的调试上下文打…（D05-new-036）
 
 | 字段 | 本页具体内容 |
 | --- | --- |
 | 页面对象 | CoAP 与 Thread/Matter 入网 · 记录 D05-new-036 |
-| 主题焦点 | CoAP 与 Thread/Matter 入网 场景下的调试上下文打包与脱敏：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-036 |
+| 主题焦点 | CoAP 与 Thread/Matter 入网场景下的调试上下文打包与脱敏：复现步骤、观测命令、日志/抓包证据、假设表、修复验证与回归清单（核验日期 2026-12-16） · 记录 D05-new-036 |
 | 关键参数/锚点 | CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… · 记录 D05-new-036 |
 | 寄存器/环境/约束 | CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11… · 记录 D05-new-036 |
 | 主验证命令 | `ot-ctl state` · 记录 D05-new-036 |
-| 验收指标 | 按模板整理问题、证据、版本与约束四块内容。 · 记录 D05-new-036 |
+| 验收指标 | 按模板整理问题、证据、版本与约束四块内容。· 记录 D05-new-036 |
 | 适用版本/核验日期 | ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…；核验日期：2026-12-16 · 记录 D05-new-036 |
 
 ## 寄存器与命令速查：面向CoAP/Thread的调试上下文打包与…（D05-new-036）
@@ -61,34 +60,34 @@ sources:
 
 ## 适用场景与风险边界：面向CoAP/Thread的调试上下文打…（D05-new-036）
 
-把「面向CoAP/Thread的调试上下文打包与脱敏全流程」当作一次可复跑的小工程（D05-new-036）：对象 CoAP 与 Thread/Matter 入网，关键约束 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，并用 调试上下文打包与脱敏 固定变量。（记录 S8537-8466/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网 的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8537-8466/2）
+把「面向CoAP/Thread的调试上下文打包与脱敏全流程」当作一次可复跑的小工程（D05-new-036）：对象 CoAP 与 Thread/Matter 入网，关键约束 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，并用调试上下文打包与脱敏固定变量。（记录 S8537-8466/1） 团队复用时把本页的检查清单和模板放入 CoAP 与 Thread/Matter 入网的证据包，并在合并前核对权限、脱敏与成本口径。（记录 S8537-8466/2）
 
-现场记录要点：脱敏脚本扫描 token/password/private key/MAC/IP 并替换为替换标记；填写时附上 D05-new-036 与编号 S8537-8466。 检查 D05-new-036 时不要漏掉：归档原始证据与脱敏上下文包的映射关系（哈希）；把它对应到编号 S8537-8466 的命令输出。 复核清单第 D05-new-036 项：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D05-new-036）（编号 S8537-8466）。
+现场记录要点：脱敏脚本扫描 token/password/private key/MAC/IP 并替换为替换标记；填写时附上 D05-new-036 与编号 S8537-8466。检查 D05-new-036 时不要漏掉：归档原始证据与脱敏上下文包的映射关系（哈希）；把它对应到编号 S8537-8466 的命令输出。复核清单第 D05-new-036 项：CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D05-new-036）（编号 S8537-8466）。
 
-在 CoAP 与 Thread/Matter 入网 任务里，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D05-new-036），随后用 D05-new-036/S8537-8466 的记录对照预期。 执行 调试上下文打包与脱敏 时注意：CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-new-036）；最终由 D05-new-036 的清单核验（S8537-8466）。 编号 S8537-8466（D05-new-036）的算例条件：CRC16=0x1F89，帧长 25 B，信号 -52 dBm，重试退避 4 s，预算 457+497 token（USD 0.000734）。
+在 CoAP 与 Thread/Matter 入网任务里，CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D05-new-036），随后用 D05-new-036/S8537-8466 的记录对照预期。执行调试上下文打包与脱敏时注意：CoAP 默认 ACK_TIMEOUT=2 s、ACK_RANDOM_FACTOR=1.5、MAX_RETRANSMIT=4，推导 EXCHANGE_LIFETIME=247 s。（D05-new-036）；最终由 D05-new-036 的清单核验（S8537-8466）。编号 S8537-8466（D05-new-036）的算例条件：CRC16=0x1F89，帧长 25 B，信号 -52 dBm，重试退避 4 s，预算 457+497 token（USD 0.000734）。
 
 风险前置检查：Thread 数据集（信道/PAN ID/网络密钥）不一致；同时避免 CoAP 选项 delta 编码错误导致解析失败（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。两项都要写成失败注入或回归用例（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。（记录 S8537-8466/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S8537-8466/4）
 
-记录 D05-new-036 的关键前提：日志先按时间窗与关键字裁剪，单次提交给模型的证据建议 ≤4–8 k token 并标注文件名/行号。（D05-new-036）；对应 S8537-8466 的证据文件。 在执行记录中补充：抓包只提供关键帧摘要（握手、断连、重传、错误码），完整 pcap 仅本地留存（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。（D05-new-036），并由 D05-new-036 的验收清单核对（S8537-8466）。 复核 D05-new-036 时逐字确认：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留（S8537-8466）。 记录 D05-new-036/S8537-8466 的示例参数：25 B 帧、0x1F89 校验、-52 dBm、4 s 退避、457/497 token（USD 0.000734）。
+记录 D05-new-036 的关键前提：日志先按时间窗与关键字裁剪，单次提交给模型的证据建议 ≤4–8 k token 并标注文件名/行号。（D05-new-036）；对应 S8537-8466 的证据文件。在执行记录中补充：抓包只提供关键帧摘要（握手、断连、重传、错误码），完整 pcap 仅本地留存（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。（D05-new-036），并由 D05-new-036 的验收清单核对（S8537-8466）。复核 D05-new-036 时逐字确认：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留（S8537-8466）。记录 D05-new-036/S8537-8466 的示例参数：25 B 帧、0x1F89 校验、-52 dBm、4 s 退避、457/497 token（USD 0.000734）。
 
-页面 D05-new-036 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网 的 调试上下文打包与脱敏，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。（记录 S8537-8466/5） 本页 D05-new-036 的种子算例（S8537-8466）：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（USD 0.000734）。 最终交付包含：证据包、命令记录、种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 的预算说明、风险清单与验收签字。（记录 S8537-8466/6）
+页面 D05-new-036 面向需要交付结果的读者：核心是 CoAP 与 Thread/Matter 入网的调试上下文打包与脱敏，参数按 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 核对，种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。（记录 S8537-8466/5） 本页 D05-new-036 的种子算例（S8537-8466）：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（USD 0.000734）。最终交付包含：证据包、命令记录、种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 的预算说明、风险清单与验收签字。（记录 S8537-8466/6）
 
-记录 D05-new-036 的关键前提：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；对应 S8537-8466 的证据文件。 面向 CoAP 与 Thread/Matter 入网，典型故障现象：ot-ctl state 一直是 detached；若偏差超阈值，按 D05-new-036 的步骤回退（S8537-8466）。 工作底稿里应保留这一条：典型故障现象：节点加入后 1 min 内掉线（D05-new-036 / S8537-8466）（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。
+记录 D05-new-036 的关键前提：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz；对应 S8537-8466 的证据文件。面向 CoAP 与 Thread/Matter 入网，典型故障现象：ot-ctl state 一直是 detached；若偏差超阈值，按 D05-new-036 的步骤回退（S8537-8466）。工作底稿里应保留这一条：典型故障现象：节点加入后 1 min 内掉线（D05-new-036 / S8537-8466）（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。
 
 ## 实践要点速览（8 条）（D05-new-036）
 
-1. **范围与完成定义。** 「面向CoAP/Thread的调试上下文打包与脱敏全流程」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法 调试上下文打包与脱敏，禁止把示例值当实测，任何范围外优化另立任务。 记录 D05-new-036：对象 CoAP 与 Thread/Matter 入网，方法 调试上下文打包与脱敏，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 context-pack-coap-thread，来源锚点 RFC 7252 CoAP，算例/预算 种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D05-new-036：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D05-new-036：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D05-new-036）：按模板整理问题、证据、版本与约束四块内容。；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D05-new-036）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 记录。 边界记录（D05-new-036）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `ot-ctl state` 与关键边界样例，确认指标未退化再切换并保留回滚路径。 复查安排（D05-new-036）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「面向CoAP/Thread的调试上下文打包与脱敏全流程」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法调试上下文打包与脱敏，禁止把示例值当实测，任何范围外优化另立任务。记录 D05-new-036：对象 CoAP 与 Thread/Matter 入网，方法调试上下文打包与脱敏，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 context-pack-coap-thread，来源锚点 RFC 7252 CoAP，算例/预算种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D05-new-036：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D05-new-036：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D05-new-036）：按模板整理问题、证据、版本与约束四块内容。；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D05-new-036）：Thread 数据集（信道/PAN ID/网络密钥）不一致；次级风险 CoAP 选项 delta 编码错误导致解析失败。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 记录。边界记录（D05-new-036）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 跨芯片/SDK/模型迁移前先重跑 `ot-ctl state` 与关键边界样例，确认指标未退化再切换并保留回滚路径。复查安排（D05-new-036）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D05-new-036）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 调试上下文打包与脱敏 的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-036）（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。
+以下命令按 CoAP 与 Thread/Matter 入网与调试上下文打包与脱敏的路径改写后执行，输出与版本需保存到证据目录（记录 D05-new-036）（补充：见「面向CoAP/Thread的调试上下文打包与脱敏全流程」）。
 
 ```bash
 ot-ctl state
@@ -122,7 +121,7 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
 | 检查维度 2 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
 | 检查维度 3 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：按模板整理问题、证据、版本与约束四块内容。 | 是否满足「按模板整理问题、证据、版本与约束四块内容。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-new-036） |
+| 检查维度 4 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：按模板整理问题、证据、版本与约束四块内容。| 是否满足「按模板整理问题、证据、版本与约束四块内容。」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-new-036） |
 | 检查维度 5 | 「面向CoAP/Thread的调试上下文打包与脱敏全流…」核对：脱敏脚本扫描 token/password/private key… | 是否满足「脱敏脚本扫描 token/password/private key/MAC/IP…」 | 命令 `ot-ctl state` 输出/日志 | 通过 / 需复核（D05-new-036） |
 
 ## 时间窗口与预算（D05-new-036）
@@ -137,11 +136,11 @@ git diff --stat && git diff --check
 
 ## 反模式提醒（D05-new-036）
 
-- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-036）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-new-036）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D05-new-036）。 纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-new-036）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-new-036）。 纠正：把含密钥的完整日志/固件直接贴给云端模型；上下文过长淹没关键错误（记录 D05-new-036）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 仅作口径说明，上板需仪器与环境记录（D05-new-036）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-new-036）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-036）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-new-036）。
+- **误区 1：** 把「Thread 数据集（信道/PAN ID/网络密钥）不一致」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D05-new-036）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-new-036）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D05-new-036）。纠正：UDP 5683 被防火墙或 NAT 阻断（记录 D05-new-036）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 CoAP 选项 delta 编码错误导致解析失败，必须保留失败输出与 diff（D05-new-036）。纠正：把含密钥的完整日志/固件直接贴给云端模型；上下文过长淹没关键错误（记录 D05-new-036）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 8537 示例：帧长 25 B、CRC16=0x1F89、RSSI -52 dBm、退避 4 s、输入约 457 token/输出约 497 token（示例单价折算 USD 0.000734） 仅作口径说明，上板需仪器与环境记录（D05-new-036）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D05-new-036）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D05-new-036）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D05-new-036）。
 
 ## 交付前自查（D05-new-036）
 
@@ -158,7 +157,7 @@ git diff --stat && git diff --check
 
 ## 关联阅读（D05-new-036）
 
-- R05 配套深化页：[r05-deepen-036-context-pack-coap-thread-capture-perm.md](r05-deepen-036-context-pack-coap-thread-capture-perm.md)
+- 配套深化页：[r05-deepen-036-context-pack-coap-thread-capture-perm.md](r05-deepen-036-context-pack-coap-thread-capture-perm.md)
 - 同模块关联：[r05-069-register-diff-packet-capture.md](r05-069-register-diff-packet-capture.md)
 - 跨模块阅读 D08：[r05-001-migrate-at-to-sdk.md](../d08-ai-refactoring/r05-001-migrate-at-to-sdk.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -167,7 +166,7 @@ git diff --stat && git diff --check
 
 ## 引用来源与核验（D05-new-036）
 
-以下来源用于「面向CoAP/Thread的调试上下文打包与脱敏全流程」R05 口径核对（记录 D05-new-036），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「面向CoAP/Thread的调试上下文打包与脱敏全流程」 口径核对（记录 D05-new-036），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-036）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-036）
@@ -175,3 +174,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-036）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-036）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D05-new-036）
+
+---
+
+**上一篇**：[CoAP 与 Thread/Matter 入网假设清单与单变量实验：证据、命令与回归](./r05-035-hypothesis-loop-coap-thread.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[CoAP 与 Thread/Matter 入网的抓包与仪器协作取证：AI 辅助调试实战](./r05-037-instrument-capture-coap-thread.md)

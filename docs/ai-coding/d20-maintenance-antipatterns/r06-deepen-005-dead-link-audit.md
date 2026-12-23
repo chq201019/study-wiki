@@ -1,12 +1,10 @@
 ---
-title: "深化：维护与误区：死链巡检——R06 失败案例、复现验证与清单"
-description: "死链巡检：第2层 R06 维护与误区 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d20", "round/r06", "维护与误区", "深化", "r06", "dead", "deepen"]
+title: "深化：维护与误区：死链巡检—— 失败案例、复现验证与清单"
+description: "死链巡检：维护与误区页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d20", "维护与误区", "dead"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d20-maintenance-antipatterns/r06-005-dead-link-audit.md"
 fact_card: true
 official_page: "https://keepachangelog.com/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：维护与误区：死链巡检——R06 失败案例、复现验证与清单
+# 维护与误区：死链巡检—— 失败案例、复现验证与清单
 
-配置 vjzj54：掩码 0xAC14，重试 6 次，温度 21 °C，功率 486 mW，超时 597 ms，步长 34 KB。 核对 vjzj54：偏移 0x637D、时钟 200 MHz、频率 162 kHz、总线 UART、电流 428 mA、阈值 55 %；主题 死链巡检。 示例 vjzj54：重试 6 轮，步长 26 B，温度 58 °C，时钟 208 MHz，偏移 0xDD71，校验 0x9B34。
+配置 vjzj54：掩码 0xAC14，重试 6 次，温度 21 °C，功率 486 mW，超时 597 ms，步长 34 KB。核对 vjzj54：偏移 0x637D、时钟 200 MHz、频率 162 kHz、总线 UART、电流 428 mA、阈值 55 %；主题死链巡检。示例 vjzj54：重试 6 轮，步长 26 B，温度 58 °C，时钟 208 MHz，偏移 0xDD71，校验 0x9B34。
 
 ## 适用范围与核验口径（znutqe）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://keepachangelog.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 vjzj54：阈值 90 %、校验 0xDC69、步长 41 B、重试 5 轮、功率 677 mW。 基线 vjzj54：接口 ADC，重试 6 轮，电流 738 mA，步长 59 B，样本 89 条。 核对 vjzj54：总线 PWM，温度 21 °C，阈值 95 %，重试 1 次。
+配置 vjzj54：阈值 90 %、校验 0xDC69、步长 41 B、重试 5 轮、功率 677 mW。基线 vjzj54：接口 ADC，重试 6 轮，电流 738 mA，步长 59 B，样本 89 条。核对 vjzj54：总线 PWM，温度 21 °C，阈值 95 %，重试 1 次。
 
 ## 核心要点（8 条）（znutqe）
 
@@ -56,7 +54,7 @@ sources:
 | `python3 -m json.tool links.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D20-deepen-005） |
 | `python3 scripts/linkcheck.py --page dead-link-audit` | 步骤 5：执行或复核 | 记录退出码与原始输出（D20-deepen-005） |
 
-口径 vjzj54：步长 55 KB；偏移 0xBC75；频率 580 kHz；总线 SPI；样本 42 组。 归档 vjzj54：样本 82 份，校验 0xDC69，超时 328 ms，电压 2.3 V，重试 7 轮，掩码 0x4DC7。 归档 vjzj54：电流 714 mA，步长 49 KB，偏移 0x54A6，样本 45 份。
+口径 vjzj54：步长 55 KB；偏移 0xBC75；频率 580 kHz；总线 SPI；样本 42 组。归档 vjzj54：样本 82 份，校验 0xDC69，超时 328 ms，电压 2.3 V，重试 7 轮，掩码 0x4DC7。归档 vjzj54：电流 714 mA，步长 49 KB，偏移 0x54A6，样本 45 份。
 
 ```python
 # 主题：死链巡检（D20-deepen-005）
@@ -145,27 +143,31 @@ assert checks[0]["last_ok"] == "2026-12-17"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 90% / 280 KB / R06-D20 / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400080D8 / 80 MHz / 226 ms / 3.1 V / 90% / 280 KB / E01040 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（znutqe）
 
-复核 vjzj54：总线 SPI，温度 63 °C，接口 DMA，电流 571 mA，功率 133 mW。 归档 vjzj54：时钟 133 MHz；频率 790 kHz；校验 0xF40F；总线 UART。 样例 vjzj54：时钟 240 MHz；阈值 92 %；掩码 0xD869；偏移 0xD868；温度 66 °C；功率 501 mW；命令 curl -sI https://docs.example/page。
+复核 vjzj54：总线 SPI，温度 63 °C，接口 DMA，电流 571 mA，功率 133 mW。归档 vjzj54：时钟 133 MHz；频率 790 kHz；校验 0xF40F；总线 UART。样例 vjzj54：时钟 240 MHz；阈值 92 %；掩码 0xD869；偏移 0xD868；温度 66 °C；功率 501 mW；命令 curl -sI https://docs.example/page。
 
-核对 vjzj54：偏移 0x637D；样本 51 份；接口 ADC；步长 33 B。 验收 vjzj54：阈值 80 %、超时 56 ms、掩码 0xD869、步长 19 KB。 复核 vjzj54：超时 474 ms，掩码 0xF346，样本 75 份，偏移 0xD868。
+核对 vjzj54：偏移 0x637D；样本 51 份；接口 ADC；步长 33 B。验收 vjzj54：阈值 80 %、超时 56 ms、掩码 0xD869、步长 19 KB。复核 vjzj54：超时 474 ms，掩码 0xF346，样本 75 份，偏移 0xD868。
 
-记录 vjzj54：样本 41 份、重试 8 轮、电压 2.1 V、超时 373 ms。 配置 vjzj54：功率 227 mW；超时 247 ms；总线 CAN；步长 27 KB；时钟 11 MHz；样本 68 条。 配置 vjzj54：偏移 0x637D；步长 15 KB；功率 668 mW；重试 3 轮；温度 16 °C。 示例 vjzj54：温度 31 °C，超时 287 ms，接口 I2C，总线 UART。 记录 vjzj54：功率 154 mW；电流 363 mA；温度 79 °C；掩码 0xBFB6；时钟 164 MHz。
+记录 vjzj54：样本 41 份、重试 8 轮、电压 2.1 V、超时 373 ms。配置 vjzj54：功率 227 mW；超时 247 ms；总线 CAN；步长 27 KB；时钟 11 MHz；样本 68 条。配置 vjzj54：偏移 0x637D；步长 15 KB；功率 668 mW；重试 3 轮；温度 16 °C。示例 vjzj54：温度 31 °C，超时 287 ms，接口 I2C，总线 UART。记录 vjzj54：功率 154 mW；电流 363 mA；温度 79 °C；掩码 0xBFB6；时钟 164 MHz。
 
 ## 关联阅读（znutqe）
 
-- R06 基础页：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
-- 同模块 R06 关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
+- 基础页：[r06-005-dead-link-audit.md](r06-005-dead-link-audit.md)
+- 同模块关联页（D20-new-003）：[r06-003-model-deprecation.md](r06-003-model-deprecation.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（znutqe）
 
-样例 vjzj54：时钟 114 MHz；功率 115 mW；偏移 0x54A6；电流 172 mA；样本 82 条；频率 731 kHz。 验收 vjzj54：掩码 0xAC14；校验 0xDC69；电压 3.5 V；超时 396 ms；时钟 223 MHz；阈值 64 %。 验收 vjzj54：频率 405 kHz；样本 50 组；重试 4 次；电流 554 mA。 对照 vjzj54：时钟 14 MHz；样本 43 组；阈值 85 %；掩码 0xBFB6。 提醒 vjzj54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死链巡检」记录不符以官方最新页面为准。 核对 vjzj54：记录 D20-deepen-005 的主题为「死链巡检」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
+样例 vjzj54：时钟 114 MHz；功率 115 mW；偏移 0x54A6；电流 172 mA；样本 82 条；频率 731 kHz。验收 vjzj54：掩码 0xAC14；校验 0xDC69；电压 3.5 V；超时 396 ms；时钟 223 MHz；阈值 64 %。验收 vjzj54：频率 405 kHz；样本 50 组；重试 4 次；电流 554 mA。对照 vjzj54：时钟 14 MHz；样本 43 组；阈值 85 %；掩码 0xBFB6。提醒 vjzj54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「死链巡检」记录不符以官方最新页面为准。核对 vjzj54：记录 D20-deepen-005 的主题为「死链巡检」，命令 curl -sI https://docs.example/page 的退出码与原始输出需一并归档。
 
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[维护与误区：API 弃用—— 失败案例、复现验证与清单](./r06-deepen-004-api-deprecation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[维护与误区：过期价格与许可清理—— 失败案例、复现验证与清单](./r06-deepen-006-stale-price-license.md)

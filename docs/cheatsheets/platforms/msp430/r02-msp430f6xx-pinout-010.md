@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 引脚映射速查表：电源、地与去耦引脚（MSP430F6xx 评估板 · R02-010）"
-description: "MSP430F6xx 引脚映射速查表：电源、地与去耦引脚；适用 MSP430F6xx 评估板 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 引脚映射速查表：电源、地与去耦引脚（MSP430F6xx 评估板）"
+description: "MSP430F6xx 引脚映射速查表：电源、地与去耦引脚；适用 MSP430F6xx 评估板与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/引脚映射"
   - "series/msp430f6xx"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "引脚映射"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6xx 评估板 / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 引脚映射速查表：电源、地与去耦引脚（MSP430F6xx 评估板 · R02-010）
+# MSP430F6xx 引脚映射速查表：电源、地与去耦引脚（MSP430F6xx 评估板）
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6xx 评估板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-010
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6xx 评估板）｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **电源、地与去耦引脚 / 典型模块引脚选择**：旋转编码器 EC11（P1.2/P1.3 中断或 Timer_A 捕获）、PWM 调光 LED（Timer_A CCR）、舵机 SG90（Timer_A 50 Hz） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 1.8–3.6 V 设计电平与限流。
 9. **低功耗与定时引脚约束 · 电源、地与去耦引脚**：LPM3 下 ACLK 驱动 RTC/LCD，LCD 可在 LPM3 保持显示；低功耗唤醒引脚需来自 UCSCTL0–12 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **封装/板卡/版本差异（电源、地与去耦引脚）**：同系列不同封装或板卡（MSP430F67641、MSP430F6779）可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉查验，丝印编号不等于芯片物理引脚号。
-11. **电源、地与去耦引脚｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
+11. **电源、地与去耦引脚｜迁移与原理图复用查验**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **电源、地与去耦引脚 / 核验与来源**：核验日期 2026-12-16；基于 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208 与 TI MSP430F6xx LCD/SD24_B/PMM 章节与 MSP430Ware DriverLib；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验基于。
 
 ## 对照表
@@ -64,7 +62,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6xx 评估板 · R02-010
+/* TI MSP430 GCC 14.2 / MSP430Ware · MSP430F6xx · MSP430F6xx 评估板 · 
  * 主题: 电源、地与去耦引脚 | 焦点: P1.0–P1.7（PORT1 中断/GPIO） */
 #include <msp430.h>
 void r02_pwm_init(void) {
@@ -78,7 +76,7 @@ void r02_pwm_init(void) {
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 MSP430F6xx 评估板 的「电源、地与去耦引脚」复核清单排查 P1.0–P1.7（PORT1 中断/GPIO） 与 P3.0–P3.7（USCI/GPIO，按封装），防止把其他系列或旧版本的设置套用到本篇对象。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-010 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 MSP430F6xx 评估板的「电源、地与去耦引脚」复核清单排查 P1.0–P1.7（PORT1 中断/GPIO） 与 P3.0–P3.7（USCI/GPIO，按封装），防止把其他系列或旧版本的设置套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,21 +90,21 @@ void r02_pwm_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表寄存器与引脚差异；迁移前先查验本表「电源、地与去耦引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项测试中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-010）
+## 实作任务单
 
 - 任务 A（MSP430F6xx 评估板）：围绕「电源、地与去耦引脚」在 P1.0–P1.7（PORT1 中断/GPIO） 上搭建最小复验，记录 `msp430-size firmware.elf` 的输出，并复核 `P1DIR/P1OUT/P1IN/P1REN/P1SEL` 的读回值。
-- 任务 B：以 P3.0–P3.7（USCI/GPIO，按封装） 作交叉比对，对照 `TB0CTL/TB0CCRx（按型号）` 与 `ADC12_VECTOR` 比对周期、触发沿与标志清除，记录 R02-010 实测波形。
+- 任务 B：以 P3.0–P3.7（USCI/GPIO，按封装） 作交叉比对，对照 `TB0CTL/TB0CCRx（按型号）` 与 `ADC12_VECTOR` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「大容量型号（F6779）Flash 分页/链接脚本设置错误」边界场景，按本篇定位步骤排查并用 `mspdebug tilib 'erase'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6xx 评估板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-010｜核验人/日期：______。
+- 验收记录：型号 MSP430F6xx 评估板｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-010 复核命令单 | MSP430F6xx | MSP430F6xx 评估板
+#  复核命令单 | MSP430F6xx | MSP430F6xx 评估板
 # 主题: 电源、地与去耦引脚 | 焦点: P1.0–P1.7（PORT1 中断/GPIO）
 msp430-objdump -d firmware.elf | grep -A12 SD24
 mspdebug rf2500 'prog firmware.elf'
 msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c
 msp430-objcopy -O ihex firmware.elf firmware.hex
-echo 'verify R02-010 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -125,4 +123,8 @@ echo 'verify R02-010 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-011（同系列同表型）](./r02-msp430f6xx-pinout-011.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-pinout-011.md)
+
+---
+
+**上一篇**：[MSP430F6xx 引脚映射速查表：板载 LED 与按键引脚（MSP430F6779 · R0](./r02-msp430f6xx-pinout-009.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 引脚映射速查表：晶振与时钟引脚（MSP430F6736（100-pin）](./r02-msp430f6xx-pinout-011.md)

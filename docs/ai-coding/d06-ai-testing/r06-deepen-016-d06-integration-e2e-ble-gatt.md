@@ -1,12 +1,10 @@
 ---
-title: "深化：集成与端到端测试生成·BLE GATT 特征读写 的 AI 生成测试审查与失败修复——测试数据污染"
-description: "集成与端到端测试生成·BLE GATT 特征读写 的测试审查与失败修复（测试数据污染）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "integration-e2e", "review", "failure-fix"]
+title: "深化：集成与端到端测试生成·BLE GATT 特征读写的 AI 生成测试审查与失败修复——测试数据污染"
+description: "集成与端到端测试生成·BLE GATT 特征读写的测试审查与失败修复（测试数据污染）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration-e2e", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-016-d06-integration-e2e-ble-gatt.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q -m integration"
@@ -20,9 +18,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：集成与端到端测试生成·BLE GATT 特征读写 的 AI 生成测试审查与失败修复——测试数据污染
+# 集成与端到端测试生成·BLE GATT 特征读写的 AI 生成测试审查与失败修复——测试数据污染
 
-复核 ahhi54：功率 53 mW、偏移 0xCB2D、电流 186 mA、温度 80 °C、电压 3.4 V。 记录 ahhi54：重试 7 次、时钟 239 MHz、电压 2.7 V、接口 I2C、功率 762 mW；主题 集成与端到端测试生成·BLE GATT 特征读写 的测试审查与失败修复测试数据污染。 对照 ahhi54：重试 3 次；温度 16 °C；校验 0xEB2B；时钟 45 MHz；步长 54 B。
+复核 ahhi54：功率 53 mW、偏移 0xCB2D、电流 186 mA、温度 80 °C、电压 3.4 V。记录 ahhi54：重试 7 次、时钟 239 MHz、电压 2.7 V、接口 I2C、功率 762 mW；主题集成与端到端测试生成·BLE GATT 特征读写的测试审查与失败修复测试数据污染。对照 ahhi54：重试 3 次；温度 16 °C；校验 0xEB2B；时钟 45 MHz；步长 54 B。
 
 ## 适用范围与核验口径（szbaci）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 ahhi54：校验 0x6C91；掩码 0x8B20；重试 2 次；超时 453 ms。 记录 ahhi54：总线 CAN，偏移 0xCB2D，功率 771 mW，校验 0x97F0，超时 321 ms。 配置 ahhi54：功率 698 mW；阈值 74 %；接口 UART；掩码 0x58C4；频率 575 kHz；校验 0x09CD。
+样例 ahhi54：校验 0x6C91；掩码 0x8B20；重试 2 次；超时 453 ms。记录 ahhi54：总线 CAN，偏移 0xCB2D，功率 771 mW，校验 0x97F0，超时 321 ms。配置 ahhi54：功率 698 mW；阈值 74 %；接口 UART；掩码 0x58C4；频率 575 kHz；校验 0x09CD。
 
 ## 核心要点（8 条）（szbaci）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-016） |
 | `pytest -q -k ble_gatt --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-016） |
 
-复核 ahhi54：掩码 0x1610；重试 4 次；电压 2.9 V；校验 0x97F0；功率 782 mW。 记录 ahhi54：频率 495 kHz；温度 47 °C；步长 63 B；样本 41 组；超时 554 ms；时钟 24 MHz。 基线 ahhi54：偏移 0x6767；频率 466 kHz；重试 4 轮；掩码 0x58C4。
+复核 ahhi54：掩码 0x1610；重试 4 次；电压 2.9 V；校验 0x97F0；功率 782 mW。记录 ahhi54：频率 495 kHz；温度 47 °C；步长 63 B；样本 41 组；超时 554 ms；时钟 24 MHz。基线 ahhi54：偏移 0x6767；频率 466 kHz；重试 4 轮；掩码 0x58C4。
 
 ```python
 # AI 生成测试审查与修复（BLE GATT 特征读写，问题：测试数据污染）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-016"
 
 ## 可核验事实清单（10 条）（szbaci）
 
-- **事实 1：** 记录 D06-deepen-016：BLE GATT 特征读写 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0154 / 183 ms / 2.0 V / DMA / E0156 / 核验日期：2026-12-17）（D06-deepen-016）
+- **事实 1：** 记录 D06-deepen-016：BLE GATT 特征读写使用 pytest + requests / Playwright / k6，主命令 `pytest -q -m integration`（0x0154 / 183 ms / 2.0 V / DMA / E0156 / 核验日期：2026-12-17）（D06-deepen-016）
 - **事实 2：** 测试断言：同时断言协议状态码、业务字段与可观察副作用；针对「BLE GATT 特征读写」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0376 / 196 ms / 2.1 V / DMA / E0159 / 核验日期：2026-12-17）（D06-deepen-016）
 - **事实 3：** 失败模式：AI 生成测试出现「测试数据污染」：只验证 200 状态码而不校验响应字段与服务端落库结果（0x051A / 209 ms / 2.2 V / CAN / E0162 / 核验日期：2026-12-17）（D06-deepen-016）
 - **事实 4：** 用例数量至少 7 条，覆盖正常、边界与非法输入三类（0x0D01 / 222 ms / 2.3 V / ADC / E0165 / 核验日期：2026-12-17）（D06-deepen-016）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=81%, record=D06-deepen-016"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400030EE / 40 MHz / 248 ms / 3.4 V / 91% / 302 KB / R06-D06 / E0236 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400030EE / 40 MHz / 248 ms / 3.4 V / 91% / 302 KB / E0236 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（szbaci）
 
-示例 ahhi54：功率 704 mW，样本 95 份，电压 2.7 V，校验 0x97F0，接口 DMA。 跟踪 ahhi54：电流 597 mA，频率 426 kHz，接口 DMA，掩码 0x58C4，温度 43 °C，校验 0x09CD。 配置 ahhi54：掩码 0x1610、阈值 67 %、偏移 0x5C4F、功率 97 mW、电流 683 mA；命令 pytest -q -m integration。
+示例 ahhi54：功率 704 mW，样本 95 份，电压 2.7 V，校验 0x97F0，接口 DMA。跟踪 ahhi54：电流 597 mA，频率 426 kHz，接口 DMA，掩码 0x58C4，温度 43 °C，校验 0x09CD。配置 ahhi54：掩码 0x1610、阈值 67 %、偏移 0x5C4F、功率 97 mW、电流 683 mA；命令 pytest -q -m integration。
 
-示例 ahhi54：时钟 181 MHz；校验 0xFE11；功率 676 mW；电压 3.2 V。 口径 ahhi54：温度 50 °C；总线 I2C；重试 4 次；校验 0x97F0；超时 196 ms。 跟踪 ahhi54：阈值 83 %；接口 I2C；功率 655 mW；偏移 0xDECE。
+示例 ahhi54：时钟 181 MHz；校验 0xFE11；功率 676 mW；电压 3.2 V。口径 ahhi54：温度 50 °C；总线 I2C；重试 4 次；校验 0x97F0；超时 196 ms。跟踪 ahhi54：阈值 83 %；接口 I2C；功率 655 mW；偏移 0xDECE。
 
-口径 ahhi54：重试 8 轮、温度 63 °C、时钟 159 MHz、功率 483 mW、电压 2.5 V、电流 413 mA。 归档 ahhi54：频率 587 kHz、阈值 55 %、接口 SPI、温度 28 °C、电压 3.4 V。 归档 ahhi54：偏移 0x6767；重试 2 轮；接口 I2C；校验 0x97F0；掩码 0x91EF。 配置 ahhi54：时钟 67 MHz，电压 2.5 V，样本 18 组，步长 9 KB，温度 23 °C。 跟踪 ahhi54：接口 SPI；偏移 0xCB2D；超时 166 ms；阈值 88 %。
+口径 ahhi54：重试 8 轮、温度 63 °C、时钟 159 MHz、功率 483 mW、电压 2.5 V、电流 413 mA。归档 ahhi54：频率 587 kHz、阈值 55 %、接口 SPI、温度 28 °C、电压 3.4 V。归档 ahhi54：偏移 0x6767；重试 2 轮；接口 I2C；校验 0x97F0；掩码 0x91EF。配置 ahhi54：时钟 67 MHz，电压 2.5 V，样本 18 组，步长 9 KB，温度 23 °C。跟踪 ahhi54：接口 SPI；偏移 0xCB2D；超时 166 ms；阈值 88 %。
 
 ## 关联阅读（szbaci）
 
-- R06 基础页：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
-- 同模块 R06 关联页（D06-new-050）：[r06-050-d06-tdd-gpio-driver.md](r06-050-d06-tdd-gpio-driver.md)
+- 基础页：[r06-016-d06-integration-e2e-ble-gatt.md](r06-016-d06-integration-e2e-ble-gatt.md)
+- 同模块关联页（D06-new-050）：[r06-050-d06-tdd-gpio-driver.md](r06-050-d06-tdd-gpio-driver.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（szbaci）
 
-示例 ahhi54：总线 SPI；功率 569 mW；频率 570 kHz；掩码 0x58C4；阈值 55 %。 口径 ahhi54：超时 458 ms、电压 2.0 V、阈值 82 %、时钟 18 MHz。 归档 ahhi54：步长 57 B、电压 3.5 V、接口 ADC、阈值 92 %、时钟 32 MHz、总线 DMA。 样例 ahhi54：电压 3.6 V；步长 18 B；样本 33 组；温度 88 °C；重试 2 轮；功率 681 mW。 提醒 ahhi54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·BLE GATT 特征读写 的测试审查与失败修复测试数据污」记录不符以官方最新页面为准。 核对 ahhi54：记录 D06-deepen-016 的主题为「集成与端到端测试生成·BLE GATT 特征读写 的测试审查与失败修复测试数据污」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
+示例 ahhi54：总线 SPI；功率 569 mW；频率 570 kHz；掩码 0x58C4；阈值 55 %。口径 ahhi54：超时 458 ms、电压 2.0 V、阈值 82 %、时钟 18 MHz。归档 ahhi54：步长 57 B、电压 3.5 V、接口 ADC、阈值 92 %、时钟 32 MHz、总线 DMA。样例 ahhi54：电压 3.6 V；步长 18 B；样本 33 组；温度 88 °C；重试 2 轮；功率 681 mW。提醒 ahhi54：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「集成与端到端测试生成·BLE GATT 特征读写的测试审查与失败修复测试数据污」记录不符以官方最新页面为准。核对 ahhi54：记录 D06-deepen-016 的主题为「集成与端到端测试生成·BLE GATT 特征读写的测试审查与失败修复测试数据污」，命令 pytest -q -m integration 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[集成与端到端测试生成·I2C 传感器读取的 AI 生成测试审查与失败修复——契约漂移](./r06-deepen-015-d06-integration-e2e-i2c-sensor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[集成与端到端测试生成·OTA 升级与回滚的 AI 生成测试审查与失败修复——端口占用](./r06-deepen-017-d06-integration-e2e-ota-update.md)

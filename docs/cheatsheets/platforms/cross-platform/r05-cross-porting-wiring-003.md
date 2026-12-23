@@ -1,6 +1,6 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线（ESP32 classic ↔ ATtiny · R05-003）"
-description: "ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 Wi-Fi/BLE/以太网/Thread/LoRaWAN/MQTT/TLS/TCP-UDP 八类主题，含 12 个编号要点、引脚/接口/错误/API 对照表、可复制代码或命令、易错边界、来源与 R04/R05 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线（ESP32 classic ↔ ATtiny）"
+description: "ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线；适用 ESP32 classic ↔ ATtiny 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 Wi-Fi/BLE/以太网/Thread/LoRaWAN/MQTT/TLS/TCP-UDP 八类主题，含 12 个编号要点、引脚/接口/错误/API 对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,12 +8,10 @@ tags:
   - "series/cross-porting"
   - "topic/ethernet"
   - "ethernet"
-  - "round/r05"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "模块接线"
 series: "cross-porting"
-round: "R05"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32 classic ↔ ATtiny / ESP32 classic ↔ ATtiny / ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -24,9 +22,9 @@ sources:
   - "Microchip ATtiny1616/3216 Datasheet DS40001999（Ports/Interrupts/TCA/TCB/UPDI）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线（ESP32 classic ↔ ATtiny · R05-003）
+# 跨平台移植指南+验证清单｜ESP32 classic ↔ ATtiny 模块接线速查表：SPI 以太网 W5500 接线（ESP32 classic ↔ ATtiny）
 
-> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R05-003 ｜ **本页**：R05-003-cross-porting-wiring-ethernet
+> **适用型号/版本**：ESP32 classic ↔ ATtiny（代表：ESP32 classic ↔ ATtiny）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：模块接线 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,44 +32,44 @@ sources:
 - 芯片/内核：Xtensa LX6 双核 240 MHz / 8-bit AVR（经典 tinyAVR 与 tinyAVR 0/1/2 系列）
 - 存储与 SDK：520 KB SRAM；典型 4 MB SPI Flash（WROVER 含 PSRAM） / ATtiny85：8 KB Flash/512 B SRAM/512 B EEPROM；ATtiny1616：16 KB Flash/2 KB SRAM/256 B EEPROM；ATtiny3216：32 KB Flash/2 KB SRAM；ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）
 - 文档版本：ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999
-- 主题范围：Wi-Fi / BLE / 以太网 / Thread / LoRaWAN / MQTT / TLS / TCP-UDP；本表聚焦 以太网/LwIP：SPI 以太网 W5500 接线
-- 能力口径A：ESP32 classic 的 以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。
-- 能力口径B：ATtiny 的 以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。
+- 主题范围：Wi-Fi / BLE / 以太网 / Thread / LoRaWAN / MQTT / TLS / TCP-UDP；本表聚焦以太网/LwIP：SPI 以太网 W5500 接线
+- 能力口径A：ESP32 classic 的以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。
+- 能力口径B：ATtiny 的以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。
 - 表型/平台组：模块接线（cross-platform / cross-porting）
 - 核验日期：2026-12-16
-- 本页编号：R05-003-cross-porting-wiring-ethernet
+- 本页
 
 ## 12 个核心要点
 
-1. **跨平台对照范围｜跨平台移植指南+测试清单：ESP32 classic ↔ ATtiny**：本篇比较 ESP32 classic 与 ATtiny 在「SPI 以太网 W5500 接线」（以太网/LwIP）上的真实差异，核验日期 2026-12-16，本篇编号 R05-003-cross-porting-wiring-ethernet；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） 与 ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999。同页覆盖 Wi-Fi、BLE、以太网、Thread、LoRaWAN、MQTT、TLS 与 TCP/UDP 八类主题，所有对照均以两侧手册/协议栈能力口径为准，不把 A 侧能力套到 B 侧或反之。
-2. **控制器实例与能力口径对照**：ESP32 classic：通过 SPI 外接 W5500 以太网控制器接入有线网络，由 ESP-IDF v5.5.x esp_eth + LwIP 提供 netif/TCP/UDP/DHCP；片内射频与以太网可并工作但需规划 SPI 引脚与供电。（ESP32 classic 的 以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。）；ATtiny：无内置以太网 MAC，本篇经 SPI 外接 W5500 以太网控制器，主控运用 avr-gcc 14.2 + avr-libc 2.2.0 avr-libc 的 SPCR/SPSR/SPDR 寄存器驱动，通过 GPIO 控制 CS/INT/RST 并访问 W5500 Socket 寄存器；AVR 与 W5500 之间务必做 5V↔3.3V 电平转换。（ATtiny 的 以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。）。先判断两侧是片内原生、外接模组还是 OS 子系统，再决定是否须电平转换/AT 网关/W5500/证书与协议栈移植；焦点 RTC_CNTL_STATE0_REG 与 _delay_us() 分别来自两侧，不能混用外设实例名。
+1. **跨平台对照范围｜跨平台移植指南+测试清单：ESP32 classic ↔ ATtiny**：本篇比较 ESP32 classic 与 ATtiny 在「SPI 以太网 W5500 接线」（以太网/LwIP）上的真实差异，核验日期 2026-12-16，本篇编号；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） 与 ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999。同页覆盖 Wi-Fi、BLE、以太网、Thread、LoRaWAN、MQTT、TLS 与 TCP/UDP 八类主题，所有对照均以两侧手册/协议栈能力口径为准，不把 A 侧能力套到 B 侧或反之。
+2. **控制器实例与能力口径对照**：ESP32 classic：通过 SPI 外接 W5500 以太网控制器接入有线网络，由 ESP-IDF v5.5.x esp_eth + LwIP 提供 netif/TCP/UDP/DHCP；片内射频与以太网可并工作但需规划 SPI 引脚与供电。（ESP32 classic 的以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。）；ATtiny：无内置以太网 MAC，本篇经 SPI 外接 W5500 以太网控制器，主控运用 avr-gcc 14.2 + avr-libc 2.2.0 avr-libc 的 SPCR/SPSR/SPDR 寄存器驱动，通过 GPIO 控制 CS/INT/RST 并访问 W5500 Socket 寄存器；AVR 与 W5500 之间务必做 5V↔3.3V 电平转换。（ATtiny 的以太网/LwIP 按外接模组/网关（UART/SPI/SDIO 或 AT 命令）口径，主控不把这些能力写成片内射频或原生协议栈。）。先判断两侧是片内原生、外接模组还是 OS 子系统，再决定是否须电平转换/AT 网关/W5500/证书与协议栈移植；焦点 RTC_CNTL_STATE0_REG 与 _delay_us 分别来自两侧，不能混用外设实例名。
 3. **引脚/天线/电平与射频约束对照**：ESP32 classic：GPIO34（仅输入 ADC1_CH6）；GPIO35（仅输入 ADC1_CH7）。ATtiny：ATtiny85 PB4（XTAL2/普通 IO）；UART TXD/RXD（5V TTL；接 3.3V 模组务必分压/电平转换，TX/RX 交叉共地）。ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表查明）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；对照两侧 5V/3.3V 电平、天线 50 Ω 匹配与净空、上下拉和共地要求，迁移时建立逐引脚对照表并标出仅输入/启动/调试/程序存储占用引脚。
 4. **控制器/寄存器/接口与设定顺序对照**：ESP32 classic：GPIO_FUNCx_OUT_SEL_CFG_REG；RTC_CNTL_STATE0_REG；W5500 Sn_MR/Sn_CR/Sn_IR/Sn_SR。ATtiny：USICR；USISR；USIDR。初始化按「时钟/复位 → 复用/模式 → 缓冲/地址/波特率 → 中断/DMA/标志 → 使能」重排，逐项以 ESP32 Technical Reference Manual v5.3 / ESP32 Series Datasheet v4.6 / Microchip ATtiny25/45/85 Datasheet DS40001770 / ATtiny1616/3216 Datasheet DS40001999 与两侧 SDK 头文件复核复位值和保留位。
-5. **API/命令与协议栈调用对照**：ESP32 classic：esp_eth_driver_install()；esp_eth_start()；命令 `idf.py -p /dev/ttyUSB0 flash monitor`。ATtiny：GIMSK |= (1 &lt;&lt; PCIE)；PCMSK |= (1 &lt;&lt; PCINT0)；命令 `arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616`。阻塞/异步/回调语义、返回值与 AT OK/ERROR 解析要分别实现；协议栈缓冲、连接数与超时阈值按两侧资源重算，命令版本以相应 SDK/固件帮助为准。
-6. **主对照表、双平台代码与复验方法**：主表 5 行按「SPI 以太网 W5500 接线」维度并且列出 ESP32 classic 与 ATtiny 的引脚/控制器/API/错误/命令事实，代码片段含 ESP32 classic 侧与 ATtiny 侧两份最小示例，复核卡/快照/示例向量均带 R05-003-cross-porting-wiring-ethernet 定位码；联调前复核 RTC_CNTL_STATE0_REG 与 _delay_us() 的供电、时钟、天线、缓冲与版本差异，按两侧分别跑最小连接/收发用例，记录 RSSI/吞吐/连接时延/重试次数/日志时间戳，勿把一侧的示例数值当成另一侧的默认值。
-7. **八类主题跨平台交叉对照**：除本域 以太网/LwIP 外，同页还需比对 Wi-Fi/802.11（Wi-Fi）：ESP32 classic 内置 2.4 GHz 802.11 Wi-Fi（STA/AP/SoftAP+STA/监听按 SDK 支持），以 ESP-IDF v5.5.x esp_wifi 组件管理 MAC/基带/射频与 NVS 校准；ESP32 classic 具体频段与天线按 DS；ATtiny ATtiny 系列按具体子型号区分：经典 tinyAVR（如 ATtiny25/45/85）通常无独立硬件 UART/SPI，需软件串行/USI 扩展；tinyAVR 0/1/2 子型号带硬件 USART/SPI/TWI，按相应 DS 与寄存器命名运用；BLE/蓝牙低功耗（BLE）：ESP32 classic 内置 2.4 GHz BLE 控制器（ESP32 classic；GAP/GATT、广播/扫描、连接与配对），通过 ESP-IDF v5.5.x Bluedroid/NimBLE 协议栈与 HCI 管理；按页首型号支持集设定广播/连接参数；ATtiny 无片内 BLE，本篇经 UART 外接 BLE 串口 AT 模组（广播/连接/GATT 由模组完成），avr-gcc 14.2 + avr-libc 2.2.0 侧只实现串口行解析、状态机与重试；若运用 tinyAVR 无硬件 UART 的子型号，需软件串行并降低波特率/校验时序；Thread/Zigbee/802.15.4（Thread）：ESP32 classic 无内置 IEEE 802.15.4，本篇按外接 802.15.4/Thread 模组经 UART/SPI 扩展；不得直接调用片内 802.15.4 驱动；ATtiny 无内置 802.15.4，本篇经 UART 外接 802.15.4/Thread 模组（或串口 AT 协调器），主控以 avr-gcc 14.2 + avr-libc 2.2.0 寄存器 UART 驱动实现命令/事件解析；Thread 入网参数由边界路由器约定，不声称片内 IEEE 802.15.4 能力；LoRaWAN/Sub-GHz（LoRaWAN）：ESP32 classic 通过 SPI 外接 SX1262/SX1276 LoRa 模组并运行 LoRaWAN 协议栈或 AT 固件；主控负责 SPI 事务、DIO1 中断、RESET/BUSY 时序与低功耗调度，射频发射由模组完成；ATtiny 无内置 Sub-GHz，本篇经 SPI 外接 SX1262 LoRa 模组或 UART 外接 LoRaWAN AT 模组，主控以 avr-gcc 14.2 + avr-libc 2.2.0 寄存器驱动实现 SPI/GPIO 时序与重试；射频与 LoRaWAN 协议栈由模组完成，OTAA/占空比/接收窗口由主控状态机或模组固件管理；MQTT/HTTP/应用协议（MQTT）：ESP32 classic 运行 ESP-IDF v5.5.x esp-mqtt（或 esp_http_client/CoAP 组件），通过 Wi-Fi/Thread/外接 W5500 的 netif 访问 broker；MQTT 会话由 esp_mqtt_client 管理重连、QoS、Keep Alive 与事件回调；ATtiny 无片内 TCP/IP 与 MQTT 协议栈，本篇经 UART 外接 ESP-AT 网关以 AT+MQTTUSERCFG/MQTTCONN/MQTTPUB/SUB 承载 MQTT/HTTP，主控用 avr-gcc 14.2 + avr-libc 2.2.0 小缓冲行状态机解析 OK/ERROR/+MQTTSUBRECV；不运行 lwIP 或 mbedTLS；TLS/DTLS/安全连接（TLS）：ESP32 classic 运用 ESP-IDF v5.5.x esp-tls + mbedTLS 提供 TLS 1.2/1.3 客户端（也可通过 esp_http_client/esp_mqtt 设定），硬件 AES/SHA/RSA/HMAC/RNG 加速按具体型号 DS 与 SDK 设定启用；证书与时间源由应用提供；ATtiny 不在 8-bit AVR 上原生运行 mbedTLS/TLS 栈（RAM/Flash 预算不适合多证书链握手），本篇由外接 ESP-AT 模组终止 TLS/SSL（AT+CIPSTART="SSL" 或 MQTT SSL），主控只负责时间同步、证书槽位设定、主机名校验参数与握手失败重试；TCP/UDP/IP/网络调试（TCP/UDP）：ESP32 classic 运用 ESP-IDF v5.5.x LwIP 套接字与 esp_netif 管理 TCP/UDP/IP/DHCP/DNS，网络接口可为内置 Wi-Fi、外接 W5500 以太网；可配合 esp_netif_get_ip_info 与抓包/日志排查；ATtiny 无片内 LwIP/IP 协议栈，本篇经 UART 外接 ESP-AT 网关承载 TCP/UDP/HTTP（AT+CIPMUX/CIPSTART/CIPSEND），主控用 avr-gcc 14.2 + avr-libc 2.2.0 寄存器 UART 中断 + 环形缓冲解析 +IPD 与连接状态；也可在 SPI W5500 上实现 Modbus TCP/小 Socket 服务，但需评估 RAM。两侧的供电、天线净空、时钟、DMA/缓冲、代码存储/PSRAM/内存预算与协议栈（原生或外接模组）不同，改一个接口或协议设定时要同步复核其余七类主题并保留两平台回归记录。
+5. **API/命令与协议栈调用对照**：ESP32 classic：esp_eth_driver_install；esp_eth_start；命令 `idf.py -p /dev/ttyUSB0 flash monitor`。ATtiny：GIMSK |= (1 &lt;&lt; PCIE)；PCMSK |= (1 &lt;&lt; PCINT0)；命令 `arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616`。阻塞/异步/回调语义、返回值与 AT OK/ERROR 解析要分别实现；协议栈缓冲、连接数与超时阈值按两侧资源重算，命令版本以相应 SDK/固件帮助为准。
+6. **主对照表、双平台代码与复验方法**：主表 5 行按「SPI 以太网 W5500 接线」维度并且列出 ESP32 classic 与 ATtiny 的引脚/控制器/API/错误/命令事实，代码片段含 ESP32 classic 侧与 ATtiny 侧两份最小示例，复核卡/快照/示例向量均带定位码；联调前复核 RTC_CNTL_STATE0_REG 与 _delay_us 的供电、时钟、天线、缓冲与版本差异，按两侧分别跑最小连接/收发用例，记录 RSSI/吞吐/连接时延/重试次数/日志时间戳，勿把一侧的示例数值当成另一侧的默认值。
+7. **八类主题跨平台交叉对照**：除本域以太网/LwIP 外，同页还需比对 Wi-Fi/802.11（Wi-Fi）：ESP32 classic 内置 2.4 GHz 802.11 Wi-Fi（STA/AP/SoftAP+STA/监听按 SDK 支持），以 ESP-IDF v5.5.x esp_wifi 组件管理 MAC/基带/射频与 NVS 校准；ESP32 classic 具体频段与天线按 DS；ATtiny ATtiny 系列按具体子型号区分：经典 tinyAVR（如 ATtiny25/45/85）通常无独立硬件 UART/SPI，需软件串行/USI 扩展；tinyAVR 0/1/2 子型号带硬件 USART/SPI/TWI，按相应 DS 与寄存器命名运用；BLE/蓝牙低功耗（BLE）：ESP32 classic 内置 2.4 GHz BLE 控制器（ESP32 classic；GAP/GATT、广播/扫描、连接与配对），通过 ESP-IDF v5.5.x Bluedroid/NimBLE 协议栈与 HCI 管理；按页首型号支持集设定广播/连接参数；ATtiny 无片内 BLE，本篇经 UART 外接 BLE 串口 AT 模组（广播/连接/GATT 由模组完成），avr-gcc 14.2 + avr-libc 2.2.0 侧只实现串口行解析、状态机与重试；若运用 tinyAVR 无硬件 UART 的子型号，需软件串行并降低波特率/校验时序；Thread/Zigbee/802.15.4（Thread）：ESP32 classic 无内置 IEEE 802.15.4，本篇按外接 802.15.4/Thread 模组经 UART/SPI 扩展；不得直接调用片内 802.15.4 驱动；ATtiny 无内置 802.15.4，本篇经 UART 外接 802.15.4/Thread 模组（或串口 AT 协调器），主控以 avr-gcc 14.2 + avr-libc 2.2.0 寄存器 UART 驱动实现命令/事件解析；Thread 入网参数由边界路由器约定，不声称片内 IEEE 802.15.4 能力；LoRaWAN/Sub-GHz（LoRaWAN）：ESP32 classic 通过 SPI 外接 SX1262/SX1276 LoRa 模组并运行 LoRaWAN 协议栈或 AT 固件；主控负责 SPI 事务、DIO1 中断、RESET/BUSY 时序与低功耗调度，射频发射由模组完成；ATtiny 无内置 Sub-GHz，本篇经 SPI 外接 SX1262 LoRa 模组或 UART 外接 LoRaWAN AT 模组，主控以 avr-gcc 14.2 + avr-libc 2.2.0 寄存器驱动实现 SPI/GPIO 时序与重试；射频与 LoRaWAN 协议栈由模组完成，OTAA/占空比/接收窗口由主控状态机或模组固件管理；MQTT/HTTP/应用协议（MQTT）：ESP32 classic 运行 ESP-IDF v5.5.x esp-mqtt（或 esp_http_client/CoAP 组件），通过 Wi-Fi/Thread/外接 W5500 的 netif 访问 broker；MQTT 会话由 esp_mqtt_client 管理重连、QoS、Keep Alive 与事件回调；ATtiny 无片内 TCP/IP 与 MQTT 协议栈，本篇经 UART 外接 ESP-AT 网关以 AT+MQTTUSERCFG/MQTTCONN/MQTTPUB/SUB 承载 MQTT/HTTP，主控用 avr-gcc 14.2 + avr-libc 2.2.0 小缓冲行状态机解析 OK/ERROR/+MQTTSUBRECV；不运行 lwIP 或 mbedTLS；TLS/DTLS/安全连接（TLS）：ESP32 classic 运用 ESP-IDF v5.5.x esp-tls + mbedTLS 提供 TLS 1.2/1.3 客户端（也可通过 esp_http_client/esp_mqtt 设定），硬件 AES/SHA/RSA/HMAC/RNG 加速按具体型号 DS 与 SDK 设定启用；证书与时间源由应用提供；ATtiny 不在 8-bit AVR 上原生运行 mbedTLS/TLS 栈（RAM/Flash 预算不适合多证书链握手），本篇由外接 ESP-AT 模组终止 TLS/SSL（AT+CIPSTART="SSL" 或 MQTT SSL），主控只负责时间同步、证书槽位设定、主机名校验参数与握手失败重试；TCP/UDP/IP/网络调试（TCP/UDP）：ESP32 classic 运用 ESP-IDF v5.5.x LwIP 套接字与 esp_netif 管理 TCP/UDP/IP/DHCP/DNS，网络接口可为内置 Wi-Fi、外接 W5500 以太网；可配合 esp_netif_get_ip_info 与抓包/日志排查；ATtiny 无片内 LwIP/IP 协议栈，本篇经 UART 外接 ESP-AT 网关承载 TCP/UDP/HTTP（AT+CIPMUX/CIPSTART/CIPSEND），主控用 avr-gcc 14.2 + avr-libc 2.2.0 寄存器 UART 中断 + 环形缓冲解析 +IPD 与连接状态；也可在 SPI W5500 上实现 Modbus TCP/小 Socket 服务，但需评估 RAM。两侧的供电、天线净空、时钟、DMA/缓冲、代码存储/PSRAM/内存预算与协议栈（原生或外接模组）不同，改一个接口或协议设定时要同步复核其余七类主题并保留两平台回归记录。
 8. **模块接线、供电与保护对照**：ESP32 classic：I2C OLED 状态屏（SDA/SCL，3.3V）；ESP32 模组板载天线/IPEX 座（2.4 GHz 50 Ω）。ATtiny：5V/3.3V LDO 与电平转换板（独立供电共地）；ESP-AT Wi-Fi 模组（UART TX/RX，5V→3.3V 电平转换）。按两侧电平决定电平转换/分压（5V↔3.3V）、TX/RX 交叉、CS/INT/RST 独立 GPIO、共地与去耦；射频模组留 500 mA 级峰值余量与 100nF+10uF，天线净空远离金属与电池；比较两侧模块接线差异，优先选两侧都易复用的总线与已复验模块。
 9. **错误码/现象与定位方法对照**：ESP32 classic：W5500 中断未清导致反复进 ISR（Sn_IR 未写清）；射频与 SPI 并工作欠压复位（电源去耦不足）；ESP_ERR_INVALID_ARG（SPI 引脚/时钟或 W5500 CS 设置错）。ATtiny：W5500 版本寄存器读回 0x00/0xFF（MISO/CS/SCK/电平/供电错）；SPI 模式/时钟相位错导致读写数据错位；W5500 复位未完成或 PHY Link Down（网线/变压器）。把两侧错误归类为供电/电平/天线、引脚复用/时钟、协议栈缓冲/证书、对端/路由/防火墙；用 ESP32 classic 的 `esptool.py --chip esp32 chip_id` 与 ATtiny 的 `avr-objdump -d firmware.elf | grep -A12 __vector_1` 留证，再按现象逐项排除。
 10. **边界条件、安全与低功耗对照**：ESP32 classic：ESP32 家族本页统一按外接 W5500 SPI 以太网方案，以免把未在相应型号手册核实的片内 EMAC 当作通用能力；W5500 SPI 时钟先以 10–20 MHz 复验再逐步提高，CS/INT/RST 独立 GPIO 并加 100nF 去耦，RJ45 侧按模块变压器参考设计走 100 Ω 差分。ATtiny：INT 接 INT0/INT1/PCINT 并清 Sn_IR，调试先查 SPI 回读与链路状态；AVR 接 W5500 时 SPI 模式 0、先低时钟读版本寄存器校验通信，CS 独立 GPIO 并在事务全程拉低。低功耗需比较睡眠模式/唤醒源/射频是否允许睡眠、调试器与未用外设漏电；安全需在两侧启用证书校验、配对绑定、安全启动/密钥保护并禁用调试透传，量产前以两侧 SDK 版本复核边界条件与勘误。
 11. **从 ESP32 classic 迁到 ATtiny 的 5 步方法与测试**：步骤 1 对照引脚/天线/电平/供电并建立映射表；步骤 2 重写控制器实例、寄存器/接口与设置顺序；步骤 3 迁移 API/AT 命令/协议栈（含连接、重试、超时、TLS 证书）；步骤 4 对照错误码与日志/抓包定位；步骤 5 在 ATtiny 上逐项测试关联/收发/吞吐/断线重连/安全并记录版本与实测。任一步未通过都不算完成迁移，需回到对照表修订后再回归。
-12. **来源、核验日期与口径边界**：核验日期 2026-12-16，本篇编号 R05-003-cross-porting-wiring-ethernet；ESP32 classic 依据 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32 Series Datasheet v4.6 Pin Definitions，ATtiny 依据 Microchip ATtiny25/45/85 Datasheet DS40001770（Ports/Interrupts/Timer0,1/WDT/Sleep） 与 Microchip ATtiny1616/3216 Datasheet DS40001999（Ports/Interrupts/TCA/TCB/UPDI）。未在两侧官方手册/协议规范/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、天线/线缆、供电、固件/SDK 版本与仪器。
+12. **来源、核验日期与口径边界**：核验日期 2026-12-16，本篇编号；ESP32 classic 依据 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Espressif ESP32 Series Datasheet v4.6 Pin Definitions，ATtiny 依据 Microchip ATtiny25/45/85 Datasheet DS40001770（Ports/Interrupts/Timer0,1/WDT/Sleep） 与 Microchip ATtiny1616/3216 Datasheet DS40001999（Ports/Interrupts/TCA/TCB/UPDI）。未在两侧官方手册/协议规范/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、天线/线缆、供电、固件/SDK 版本与仪器。
 
 ## 对照表
 
 | 对照维度 | ESP32 classic 做法/事实 | ATtiny 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| 模块与天线 | ESP32 classic：GPIO34（仅输入 ADC1_CH6） | ATtiny：ATtiny85 PB4（XTAL2/普通 IO） | ESP32 classic 与 ATtiny 的差异：ESP32 家族本表统一按外接 W5500 SPI 以太网方案，避免把未在对应型号手册核实的片内 EMAC 当作通用能力；INT 接 INT0/INT1/PCINT 并清 Sn_IR，调试先查 SPI 回读与链路状态；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。 |
-| 总线接线 | ESP32 classic：GPIO35（仅输入 ADC1_CH7） | ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ESP32 classic 与 ATtiny 的差异：W5500 SPI 时钟先以 10–20 MHz 验证再逐步提高，CS/INT/RST 独立 GPIO 并加 100nF 去耦，RJ45 侧按模块变压器参考设计走 100 Ω 差分；AVR 接 W5500 时 SPI 模式 0、先低时钟读版本寄存器确认通信，CS 独立 GPIO 并在事务全程拉低；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。 |
-| 供电/电平/共地 | ESP32 classic：GPIO39（仅输入 ADC1_CH3/VN） | ATtiny：SPI SCK/MISO/MOSI/CS（接 W5500/SX1262，独立片选，5V→3.3V 电平转换） | ESP32 classic 与 ATtiny 的差异：LwIP netif 由 esp_eth 创建，MAC 地址用 efuse 或模块出厂 MAC，DHCP 与静态 IP 二选一，吞吐测试需同时观察 SPI 错误与丢包；5V AVR 的 SCK/MOSI/CS 必须经电平转换到 3.3V，MISO 由 W5500 输出可直接经分压/电平转换读取；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。 |
-| 保护/隔离/匹配 | ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） | ATtiny：I2C SDA/SCL（4.7k 上拉，外接状态屏/传感器，按目标板电平） | ESP32 classic 与 ATtiny 的差异：ESP32 家族本表统一按外接 W5500 SPI 以太网方案，避免把未在对应型号手册核实的片内 EMAC 当作通用能力；W5500 RST 复位后等 PHY Link，网络参数写 SIPR/子网/网关与 Socket 端口/模式；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。 |
-| 测量/抓包/验证点 | ESP32 classic：SPI2/SPI3 SCK/MOSI/MISO（W5500，按板级分配，避免 Flash/PSRAM 引脚） | ATtiny：模块 EN/RST/STATE（GPIO 输出与 INT0/INT1/PCINT 外部中断输入） | ESP32 classic 与 ATtiny 的差异：W5500 SPI 时钟先以 10–20 MHz 验证再逐步提高，CS/INT/RST 独立 GPIO 并加 100nF 去耦，RJ45 侧按模块变压器参考设计走 100 Ω 差分；AVR RAM 紧张，收包按小缓冲分块处理并关闭未用 Socket；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。 |
+| 模块与天线 | ESP32 classic：GPIO34（仅输入 ADC1_CH6） | ATtiny：ATtiny85 PB4（XTAL2/普通 IO） | ESP32 classic 与 ATtiny 的差异：ESP32 家族本表统一按外接 W5500 SPI 以太网方案，避免把未在对应型号手册核实的片内 EMAC 当作通用能力；INT 接 INT0/INT1/PCINT 并清 Sn_IR，调试先查 SPI 回读与链路状态；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。|
+| 总线接线 | ESP32 classic：GPIO35（仅输入 ADC1_CH7） | ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ESP32 classic 与 ATtiny 的差异：W5500 SPI 时钟先以 10–20 MHz 验证再逐步提高，CS/INT/RST 独立 GPIO 并加 100nF 去耦，RJ45 侧按模块变压器参考设计走 100 Ω 差分；AVR 接 W5500 时 SPI 模式 0、先低时钟读版本寄存器确认通信，CS 独立 GPIO 并在事务全程拉低；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。|
+| 供电/电平/共地 | ESP32 classic：GPIO39（仅输入 ADC1_CH3/VN） | ATtiny：SPI SCK/MISO/MOSI/CS（接 W5500/SX1262，独立片选，5V→3.3V 电平转换） | ESP32 classic 与 ATtiny 的差异：LwIP netif 由 esp_eth 创建，MAC 地址用 efuse 或模块出厂 MAC，DHCP 与静态 IP 二选一，吞吐测试需同时观察 SPI 错误与丢包；5V AVR 的 SCK/MOSI/CS 必须经电平转换到 3.3V，MISO 由 W5500 输出可直接经分压/电平转换读取；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。|
+| 保护/隔离/匹配 | ESP32 classic：GPIO6–GPIO11（SPI Flash 占用） | ATtiny：I2C SDA/SCL（4.7k 上拉，外接状态屏/传感器，按目标板电平） | ESP32 classic 与 ATtiny 的差异：ESP32 家族本表统一按外接 W5500 SPI 以太网方案，避免把未在对应型号手册核实的片内 EMAC 当作通用能力；W5500 RST 复位后等 PHY Link，网络参数写 SIPR/子网/网关与 Socket 端口/模式；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。|
+| 测量/抓包/验证点 | ESP32 classic：SPI2/SPI3 SCK/MOSI/MISO（W5500，按板级分配，避免 Flash/PSRAM 引脚） | ATtiny：模块 EN/RST/STATE（GPIO 输出与 INT0/INT1/PCINT 外部中断输入） | ESP32 classic 与 ATtiny 的差异：W5500 SPI 时钟先以 10–20 MHz 验证再逐步提高，CS/INT/RST 独立 GPIO 并加 100nF 去耦，RJ45 侧按模块变压器参考设计走 100 Ω 差分；AVR RAM 紧张，收包按小缓冲分块处理并关闭未用 Socket；对照两侧寄存器/接口/命令后再在 ATtiny 侧跑最小验证（SPI 以太网 W5500 接线）。|
 
 ## 命令 / 代码片段
 
 ### ESP32 classic 侧片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic · R05-003
+// ESP-IDF v5.5.x · ESP32 classic · ESP32 classic · 
 // 主题: SPI 以太网 W5500 接线
 // 外接 W5500 SPI 以太网：SPI 模式 0，先读版本寄存器再配置网络参数/Socket
 #include "driver/spi_master.h"
@@ -91,7 +89,7 @@ void r05_w5500_probe(void) {
 ### ATtiny 侧片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ATtiny · R05-003
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATtiny · ATtiny · 
  * 主题: SPI 以太网 W5500 接线 | SDK: avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） */
 #include <avr/io.h>
 #include <util/delay.h>
@@ -112,80 +110,80 @@ void r05_w5500_probe(void) {
 
 ## 使用与核验建议
 
-联调 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「SPI 以太网 W5500 接线」前，先读清 ESP32 classic：GPIO35（仅输入 ADC1_CH7） 与 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） 的复用/时钟/供电约束，再执行代码片段与测试清单。 本页为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先比较两侧的无线/网络能力口径（片内/外接/OS）、引脚/电平/天线与协议栈版本，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/协议规范，随后运行命令/代码片段做最小测试；R05-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号 R05-003-cross-porting-wiring-ethernet）。
+联调 ESP32 classic ↔ ATtiny（ESP32 classic ↔ ATtiny）的「SPI 以太网 W5500 接线」前，先读清 ESP32 classic：GPIO35（仅输入 ADC1_CH7） 与 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） 的复用/时钟/供电约束，再执行代码片段与测试清单。本页为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先比较两侧的无线/网络能力口径（片内/外接/OS）、引脚/电平/天线与协议栈版本，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/协议规范，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本表编号）。
 
 ## 易错点与边界条件
 
-- ESP32 classic：ESP_ERR_INVALID_ARG（SPI 引脚/时钟或 W5500 CS 设置错）（本表 R05-003-cross-porting-wiring-ethernet 观察项）。
-- ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足）（本表 R05-003-cross-porting-wiring-ethernet 观察项）。
-- ESP32 classic：W5500 读版本寄存器为 0x00/0xFF（MISO/CS/SCK 或供电错误）（本表 R05-003-cross-porting-wiring-ethernet 观察项）。
-- 电气与射频边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；未用引脚/时钟、调试器连接、天线净空与供电去耦都会影响「SPI 以太网 W5500 接线」结果，超出本篇手册范围的操作不得作为量产根据。（本篇 R05-003-cross-porting-wiring-ethernet）
-- 版本边界：R05-003-cross-porting-wiring-ethernet 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- ESP32 classic：ESP_ERR_INVALID_ARG（SPI 引脚/时钟或 W5500 CS 设置错）（本表观察项）。
+- ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足）（本表观察项）。
+- ESP32 classic：W5500 读版本寄存器为 0x00/0xFF（MISO/CS/SCK 或供电错误）（本表观察项）。
+- 电气与射频边界：ESP32 classic：3.3 V；GPIO 非 5 V 耐压（除少数专用引脚按 DS 表核实）；ATtiny：1.8–5.5 V（按频率降额；ATtiny85 20 MHz 需 4.5–5.5 V）；未用引脚/时钟、调试器连接、天线净空与供电去耦都会影响「SPI 以太网 W5500 接线」结果，超出本篇手册范围的操作不得作为量产根据。（本篇）
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先比较两侧的无线/网络能力口径（片内/外接/OS）、引脚/电平/天线与协议栈版本，再按 5 步验证；本页 R05-003-cross-porting-wiring-ethernet 迁移前先核对「SPI 以太网 W5500 接线」涉及的 以太网/LwIP 引脚/对外接口、控制器/寄存器/接口、API/命令、协议栈能力口径与错误码差异（焦点 ESP32 classic：GPIO35（仅输入 ADC1_CH7） 与 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用）），先跑最小关联/收发与日志验证，再逐项验证吞吐、断线重连、TLS/安全与低功耗；差异对照见相关跨平台速查表。
+- 本表为跨平台对照，涉及 ESP32 classic 与 ATtiny；迁移前先比较两侧的无线/网络能力口径（片内/外接/OS）、引脚/电平/天线与协议栈版本，再按 5 步验证；本页迁移前先核对「SPI 以太网 W5500 接线」涉及的以太网/LwIP 引脚/对外接口、控制器/寄存器/接口、API/命令、协议栈能力口径与错误码差异（焦点 ESP32 classic：GPIO35（仅输入 ADC1_CH7） 与 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用）），先跑最小关联/收发与日志验证，再逐项验证吞吐、断线重连、TLS/安全与低功耗；差异对照见相关跨平台速查表。
 
-## R05 无线/网络实作任务单（R05-003）
+## 无线/网络实作任务单
 
 - 任务 A（ESP32 classic ↔ ATtiny）：围绕「SPI 以太网 W5500 接线」在 ESP32 classic：GPIO35（仅输入 ADC1_CH7） 上搭建最小测试，记录 `idf.py --version` 的输出，并复核 `ESP32 classic：SPI_USER_REG` 的读回值。
-- 任务 B：以 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） 作交叉查验，对照 `ESP32 classic：SPI_CLK_REG` 与 `ATtiny：ATtiny85 PB3（XTAL1/普通 IO）` 查验电平、天线/射频与协议状态标志，记录 R05-003 实测数据与日志。
+- 任务 B：以 ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） 作交叉查验，对照 `ESP32 classic：SPI_CLK_REG` 与 `ATtiny：ATtiny85 PB3（XTAL1/普通 IO）` 查验电平、天线/射频与协议状态标志，记录实测数据与日志。
 - 任务 C：构造「ATtiny：W5500 复位未完成或 PHY Link Down（网线/变压器）」边界场景，按本篇定位步骤排查并用 `picocom -b 115200 /dev/ttyUSB0` 复验，保留修改前后寄存器/日志/抓包/波形截图。
-- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：以太网/LwIP（交叉八类）｜R05-003｜本表 R05-003-cross-porting-wiring-ethernet｜核验人/日期：______。
+- 验收记录：型号 ESP32 classic ↔ ATtiny｜SDK ESP-IDF v5.5.x｜文档 ESP32 Technical Reference Manual v5.3｜主题：以太网/LwIP（交叉八类）｜本表 ｜核验人/日期：______。
 
 ```bash
-# R05-003 复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
+#  复核命令单 | ESP32 classic ↔ ATtiny | ESP32 classic ↔ ATtiny
 # 主题: SPI 以太网 W5500 接线 | 域: 以太网/LwIP | 焦点: ESP32 classic：GPIO35（仅输入 ADC1_CH7）
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i
 idf.py menuconfig  # Wi-Fi/BLE/802.15.4/以太网组件配置
-echo 'verify R05-003 done'
+echo 'verify  done'
 ```
 
-## R05 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚/接口组合 | ATtiny：ATtiny85 PB3（XTAL1/普通 IO）；ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ESP32 classic：DMA_IN_CONF_REG / ESP32 classic：GPIO34（仅输入 ADC1_CH6） 的复用、电平与天线净空核对 | R05-003-P272 |
-| 寄存器/接口与配置值（示例） | ATtiny：USICR / ATtiny：USIDR | 示例位域/配置值 0x3F；按 ESP32 Technical Reference Manual v5.3 读回 | R05-003-R520 |
-| 时序/参数示例（非默认值） | 广播/轮询间隔示例 83 ms；超时示例 1238 ms；速率档位示例 450 | 示例值仅用于记录模板，实板按目标时钟/协议栈重算 | R05-003-T476 |
-| 保护/恢复与错误项 | 错误示例：ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足）；超时重连/重试上限示例 3 次 | 先断电量电平/天线，再回读接口与日志后重试 | R05-003-E679 |
-| 复核命令与证据 | `idf.py -p /dev/ttyACM0 monitor` | ESP32 classic ↔ ATtiny；保留日志/抓包/波形/寄存器读回与版本 | R05-003-C806 |
+| 本页引脚/接口组合 | ATtiny：ATtiny85 PB3（XTAL1/普通 IO）；ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ESP32 classic：DMA_IN_CONF_REG / ESP32 classic：GPIO34（仅输入 ADC1_CH6） 的复用、电平与天线净空核对 | |
+| 寄存器/接口与配置值（示例） | ATtiny：USICR / ATtiny：USIDR | 示例位域/配置值 0x3F；按 ESP32 Technical Reference Manual v5.3 读回 | |
+| 时序/参数示例（非默认值） | 广播/轮询间隔示例 83 ms；超时示例 1238 ms；速率档位示例 450 | 示例值仅用于记录模板，实板按目标时钟/协议栈重算 | |
+| 保护/恢复与错误项 | 错误示例：ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足）；超时重连/重试上限示例 3 次 | 先断电量电平/天线，再回读接口与日志后重试 | |
+| 复核命令与证据 | `idf.py -p /dev/ttyACM0 monitor` | ESP32 classic ↔ ATtiny；保留日志/抓包/波形/寄存器读回与版本 | |
 
 - 本页核对顺序：ATtiny：ATtiny85 PB3（XTAL1/普通 IO） → ATtiny：USICR → ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足） → `idf.py -p /dev/ttyACM0 monitor`；每步记录 2026-12-16 版本号、板卡/天线/供电与实测条件。
-- 本页唯一编号：R05-003-cross-porting-wiring-ethernet-2105；与同细分同表型其他页的核对卡参数不同，便于抽检定位。
+- 本页唯一与同细分同表型其他页的核对卡参数不同，便于抽检定位。
 - 参数说明：表中的间隔/超时/速率/地址/端口等为记录模板示例，不是芯片或协议默认值；实际值须按官方手册、协议规范与实板测量回填，本页焦点 ESP32 classic：GPIO34（仅输入 ADC1_CH6）。
 
 ### 本页引脚/接口/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 复核命令 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快照 1（以太网/LwIP） | ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ATtiny：USIDR | ATtiny：USICR 配置 USI 时钟/模式 | ATtiny：SPI 模式/时钟相位错导致读写数据错位 | `idf.py --version` | R05-003-cross-porting-wiring-ethernet-S1-5279 |
-| 快照 2（以太网/LwIP） | ESP32 classic：GPIO0（strapping/BOOT，上拉） | ATtiny：DDRB | ESP32 classic：spi_bus_initialize() | ATtiny：W5500 复位未完成或 PHY Link Down（网线/变压器） | `idf.py set-target esp32` | R05-003-cross-porting-wiring-ethernet-S2-4412 |
-| 快照 3（以太网/LwIP） | ESP32 classic：GPIO2（strapping，下载模式需注意） | ATtiny：PORTB | ESP32 classic：spi_bus_add_device() | ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） | `picocom -b 115200 /dev/ttyUSB0` | R05-003-cross-porting-wiring-ethernet-S3-7199 |
-| 快照 4（以太网/LwIP） | ESP32 classic：GPIO12（strapping，Flash 电压选择，上电勿拉高） | ESP32 classic：SPI_CMD_REG | ESP32 classic：esp_netif_init() | ESP32 classic：ESP_ERR_INVALID_ARG（SPI 引脚/时钟或 W5500 CS 配置错） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | R05-003-cross-porting-wiring-ethernet-S4-6127 |
-| 快照 5（以太网/LwIP） | ESP32 classic：GPIO15（strapping，Strapping 打印使能） | ESP32 classic：SPI_USER_REG | ESP32 classic：esp_netif_create_default_eth() | ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | R05-003-cross-porting-wiring-ethernet-S5-5409 |
-| 快照 6（以太网/LwIP） | ESP32 classic：GPIO34（仅输入 ADC1_CH6） | ESP32 classic：SPI_CLK_REG | ESP32 classic：esp_eth_mac_new_w5500() | ESP32 classic：W5500 读版本寄存器为 0x00/0xFF（MISO/CS/SCK 或供电错误） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | R05-003-cross-porting-wiring-ethernet-S6-8050 |
-| 快照 7（以太网/LwIP） | ESP32 classic：GPIO35（仅输入 ADC1_CH7） | ESP32 classic：SPI_CONF_REG | ATtiny：DDRB /= (1 &lt;&lt; PB2) | ESP32 classic：PHY Link Down（网线/变压器/自协商） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | R05-003-cross-porting-wiring-ethernet-S7-7561 |
-| 快照 8（以太网/LwIP） | ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） | ESP32 classic：DMA_IN_CONF_REG | ATtiny：PORTB &= ~(1 &lt;&lt; PB2) | ATtiny：W5500 版本寄存器读回 0x00/0xFF（MISO/CS/SCK/电平/供电错） | `idf.py menuconfig  # Wi-Fi/BLE/802.15.4/以太网组件配置` | R05-003-cross-porting-wiring-ethernet-S8-2266 |
-| 快照 9（以太网/LwIP） | ATtiny：ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny：USICR | ATtiny：PORTB /= (1 &lt;&lt; PB2) | ATtiny：SPI 模式/时钟相位错导致读写数据错位 | `idf.py -p /dev/ttyACM0 monitor` | R05-003-cross-porting-wiring-ethernet-S9-3331 |
-| 快照 10（以太网/LwIP） | ATtiny：ATtiny85 PB2（SCK/SCL/INT0） | ATtiny：USISR | ATtiny：_delay_us() | ATtiny：W5500 复位未完成或 PHY Link Down（网线/变压器） | `idf.py size-components` | R05-003-cross-porting-wiring-ethernet-S10-4285 |
+| 快照 1（以太网/LwIP） | ATtiny：UART TXD/RXD（5V TTL；接 3.3V 模组必须分压/电平转换，TX/RX 交叉共地） | ATtiny：USIDR | ATtiny：USICR 配置 USI 时钟/模式 | ATtiny：SPI 模式/时钟相位错导致读写数据错位 | `idf.py --version` | |
+| 快照 2（以太网/LwIP） | ESP32 classic：GPIO0（strapping/BOOT，上拉） | ATtiny：DDRB | ESP32 classic：spi_bus_initialize | ATtiny：W5500 复位未完成或 PHY Link Down（网线/变压器） | `idf.py set-target esp32` | |
+| 快照 3（以太网/LwIP） | ESP32 classic：GPIO2（strapping，下载模式需注意） | ATtiny：PORTB | ESP32 classic：spi_bus_add_device | ATtiny：Socket 打开失败（Sn_CR 未清/端口被占用） | `picocom -b 115200 /dev/ttyUSB0` | |
+| 快照 4（以太网/LwIP） | ESP32 classic：GPIO12（strapping，Flash 电压选择，上电勿拉高） | ESP32 classic：SPI_CMD_REG | ESP32 classic：esp_netif_init | ESP32 classic：ESP_ERR_INVALID_ARG（SPI 引脚/时钟或 W5500 CS 配置错） | `avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c` | |
+| 快照 5（以太网/LwIP） | ESP32 classic：GPIO15（strapping，Strapping 打印使能） | ESP32 classic：SPI_USER_REG | ESP32 classic：esp_netif_create_default_eth | ESP32 classic：esp_eth_driver_install 失败（SPI 设备未注册或内存不足） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | |
+| 快照 6（以太网/LwIP） | ESP32 classic：GPIO34（仅输入 ADC1_CH6） | ESP32 classic：SPI_CLK_REG | ESP32 classic：esp_eth_mac_new_w5500 | ESP32 classic：W5500 读版本寄存器为 0x00/0xFF（MISO/CS/SCK 或供电错误） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | |
+| 快照 7（以太网/LwIP） | ESP32 classic：GPIO35（仅输入 ADC1_CH7） | ESP32 classic：SPI_CONF_REG | ATtiny：DDRB /= (1 &lt;&lt; PB2) | ESP32 classic：PHY Link Down（网线/变压器/自协商） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | |
+| 快照 8（以太网/LwIP） | ATtiny：ATtiny85 PB0（MOSI/SDA/OC0A/ADC0） | ESP32 classic：DMA_IN_CONF_REG | ATtiny：PORTB &= ~(1 &lt;&lt; PB2) | ATtiny：W5500 版本寄存器读回 0x00/0xFF（MISO/CS/SCK/电平/供电错） | `idf.py menuconfig  # Wi-Fi/BLE/802.15.4/以太网组件配置` | |
+| 快照 9（以太网/LwIP） | ATtiny：ATtiny85 PB1（MISO/OC0B/OC1A/ADC1） | ATtiny：USICR | ATtiny：PORTB /= (1 &lt;&lt; PB2) | ATtiny：SPI 模式/时钟相位错导致读写数据错位 | `idf.py -p /dev/ttyACM0 monitor` | |
+| 快照 10（以太网/LwIP） | ATtiny：ATtiny85 PB2（SCK/SCL/INT0） | ATtiny：USISR | ATtiny：_delay_us | ATtiny：W5500 复位未完成或 PHY Link Down（网线/变压器） | `idf.py size-components` | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `MAC=02:00:00:00:E3:26 IP=192.168.10.51 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V513 |
-| V2 | `MAC=02:00:00:00:4D:09 IP=192.168.10.156 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V776 |
-| V3 | `MAC=02:00:00:00:AC:52 IP=192.168.10.82 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V266 |
-| V4 | `MAC=02:00:00:00:17:DC IP=192.168.10.73 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V171 |
-| V5 | `MAC=02:00:00:00:62:54 IP=192.168.10.42 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V437 |
-| V6 | `MAC=02:00:00:00:C7:E0 IP=192.168.10.28 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V268 |
-| V7 | `MAC=02:00:00:00:EC:31 IP=192.168.10.50 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V881 |
-| V8 | `MAC=02:00:00:00:8C:DA IP=192.168.10.161 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V542 |
-| V9 | `MAC=02:00:00:00:DD:A8 IP=192.168.10.144 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V210 |
-| V10 | `MAC=02:00:00:00:1B:07 IP=192.168.10.143 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | R05-003-V005 |
+| V1 | `MAC=02:00:00:00:E3:26 IP=192.168.10.51 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V2 | `MAC=02:00:00:00:4D:09 IP=192.168.10.156 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V3 | `MAC=02:00:00:00:AC:52 IP=192.168.10.82 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V4 | `MAC=02:00:00:00:17:DC IP=192.168.10.73 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V5 | `MAC=02:00:00:00:62:54 IP=192.168.10.42 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V6 | `MAC=02:00:00:00:C7:E0 IP=192.168.10.28 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V7 | `MAC=02:00:00:00:EC:31 IP=192.168.10.50 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V8 | `MAC=02:00:00:00:8C:DA IP=192.168.10.161 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V9 | `MAC=02:00:00:00:DD:A8 IP=192.168.10.144 LINK=1000Mbps` | 以太网 MAC/IP/链路记录模板 | |
+| V10 | `MAC=02:00:00:00:1B:07 IP=192.168.10.143 LINK=100Mbps` | 以太网 MAC/IP/链路记录模板 | |
 
 ## 来源与口径
 
@@ -194,7 +192,7 @@ echo 'verify R05-003 done'
 - Espressif ESP32 Series Datasheet v4.6 Pin Definitions
 - Microchip ATtiny1616/3216 Datasheet DS40001999（Ports/Interrupts/TCA/TCB/UPDI）
 
-- 口径说明（R05-003-cross-porting-wiring-ethernet）：适用 ESP32 classic ↔ ATtiny，主题「SPI 以太网 W5500 接线」，域 以太网/LwIP 与交叉八类主题；所有寄存器/引脚/命令/API/协议参数须按 2026-12-16 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32 classic ↔ ATtiny，主题「SPI 以太网 W5500 接线」，域以太网/LwIP 与交叉八类主题；所有寄存器/引脚/命令/API/协议参数须按 2026-12-16 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -203,5 +201,9 @@ echo 'verify R05-003 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R05-004（同系列同表型）](./r05-cross-porting-wiring-004.md)
-- [上一轮同类速查表 R04](./r04-cross-porting-wiring-003.md)
+- [相关速查表：（同系列同表型）](./r05-cross-porting-wiring-004.md)
+- [上一轮同类速查表](./r04-cross-porting-wiring-003.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ ATmega328P 模块接线速查表](./r05-cross-porting-wiring-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜ESP32 classic ↔ 经典 8051 模块接线速查表：802](./r05-cross-porting-wiring-004.md)

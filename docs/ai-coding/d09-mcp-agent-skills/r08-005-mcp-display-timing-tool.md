@@ -1,9 +1,8 @@
 ---
-title: "R08 MCP/工具调用/Agent/Skills：显示时序计算工具"
-description: "显示时序计算工具：第2层 R08 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r08", "MCP/工具调用/Agent/Skills", "R08新写", "r08", "mcp", "显示时序计算工具"]
+title: " MCP/工具调用/Agent/Skills：显示时序计算工具"
+description: "显示时序计算工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp", "显示时序计算工具"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -13,9 +12,9 @@ sources:
   - "MCP Security Best Practices · https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 MCP/工具调用/Agent/Skills：显示时序计算工具
+# MCP/工具调用/Agent/Skills：显示时序计算工具
 
-校准 bmyq02 把「显示时序计算工具」的并发共享状态拆为可复算项，其中 用例 32 个；并帧率 8 fps，同时版本 v5.2.9，同时耗时 200 ms、超时 1594 ms、漏报率 5 % | 频率 166 kHz。 复跑 bmyq02 复跑 沙箱隔离 检查，输出 超时 907 ms；偏移 0x0255，采样率 126 Hz，耗时 282 ms。 口径 bmyq02 提示：「显示时序计算工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-N005）。
+校准 bmyq02 把「显示时序计算工具」的并发共享状态拆为可复算项，其中用例 32 个；并帧率 8 fps，同时版本 v5.2.9，同时耗时 200 ms、超时 1594 ms、漏报率 5 % | 频率 166 kHz。复跑 bmyq02 复跑沙箱隔离检查，输出超时 907 ms；偏移 0x0255，采样率 126 Hz，耗时 282 ms。口径 bmyq02 提示：「显示时序计算工具」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D09-N005）。
 
 ## 适用范围与核验口径（bmyq02）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 bmyq02 复跑 Skill 版本 检查，输出 频率 138 MHz；深度 2 级；并帧率 57 fps | 种子 32731；另偏移 0x0DCD，芯片 MSP430F5529；并总线 PDM。 复算 bmyq02 对照 兼容接口 与 Agent 交接，固化 总线 PDM；步长 722 KB；线程 float32，同时误差 152 % / 行号 176 L / 功率 1472 mW；另分辨率 x480。 登记 bmyq02 对「显示时序计算工具」做 回滚步骤 抽检：步长 2019 byte、覆盖率 95 %，同时采样率 87 kHz；另误差 58 ppm。
+样例 bmyq02 复跑 Skill 版本检查，输出频率 138 MHz；深度 2 级；并帧率 57 fps | 种子 32731；另偏移 0x0DCD，芯片 MSP430F5529；并总线 PDM。复算 bmyq02 对照兼容接口与 Agent 交接，固化总线 PDM；步长 722 KB；线程 float32，同时误差 152 % / 行号 176 L / 功率 1472 mW；另分辨率 x480。登记 bmyq02 对「显示时序计算工具」做回滚步骤抽检：步长 2019 byte、覆盖率 95 %，同时采样率 87 kHz；另误差 58 ppm。
 
 ## 核心要点（8 条）（bmyq02）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N005） |
 | `python3 -m pytest -q -k mcp_display_timing_tool` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N005） |
 
-核对 bmyq02 记录 性能基线 结果：端口 spidev0.0；并芯片 STM32G4 170 MHz | 依赖 8 项；另超时 1493 ms，采样率 127 Hz | 误差 196 ppm。 核对 D09-N005 bmyq02 的 依赖版本 结论：覆盖率 69 %、总线 PWM，同时地址 0x40029B44、帧率 31 fps，队列 25 项。 对照 bmyq02 锁定 偏移 0x0FA5；样本 289 帧，版本 v1.4.7；频率分频 78 并回写 并发共享状态。
+核对 bmyq02 记录性能基线结果：端口 spidev0.0；并芯片 STM32G4 170 MHz | 依赖 8 项；另超时 1493 ms，采样率 127 Hz | 误差 196 ppm。核对 D09-N005 bmyq02 的依赖版本结论：覆盖率 69 %、总线 PWM，同时地址 0x40029B44、帧率 31 fps，队列 25 项。对照 bmyq02 锁定偏移 0x0FA5；样本 289 帧，版本 v1.4.7；频率分频 78 并回写并发共享状态。
 
 ```json
 # 主题：显示时序计算工具（D09-N005）
@@ -147,22 +146,22 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000F064 / 136 MHz / 110 ms / 3.4 V / 89% / 164 KB / 48 kHz / 16 bit / R08-D09 / E0864 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000F064 / 136 MHz / 110 ms / 3.4 V / 89% / 164 KB / 48 kHz / 16 bit / E0864 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmyq02）
 
-针对权限审计场景，配置 bmyq02 复算 线程 S16_LE，电压 25.1 V | 误报率 5 %，且偏移 0x07CA，版本 v7.3.1。 登记 bmyq02 记录 日志字段 结果：频率分频 113，同时漏报率 7 % / 端口 /dev/ttyUSB0，地址 0x40017418，超时 615 ms，同时深度 8 级，且重试 8 轮。 归档 bmyq02 把 沙箱隔离 映射为 输入边界，并核对 温度 26 °C；版本 v3.8.6；并线程 YUYV，覆盖率 88 %；偏移 0x0AFA、并发 25 线程。
+针对权限审计场景，配置 bmyq02 复算线程 S16_LE，电压 25.1 V | 误报率 5 %，且偏移 0x07CA，版本 v7.3.1。登记 bmyq02 记录日志字段结果：频率分频 113，同时漏报率 7 % / 端口 /dev/ttyUSB0，地址 0x40017418，超时 615 ms，同时深度 8 级，且重试 8 轮。归档 bmyq02 把沙箱隔离映射为输入边界，并核对温度 26 °C；版本 v3.8.6；并线程 YUYV，覆盖率 88 %；偏移 0x0AFA、并发 25 线程。
 
-盘点 bmyq02 记录 帧缓冲对齐 结果：端口 :8080，缓冲 476 byte | 地址 0x1FFF2070，阈值 49 %。 针对「显示时序计算工具」复核 测试断言：口径 bmyq02 给出 总线 ADC / 频率 120 kHz / 端口 /dev/ttyUSB1，版本 v1.2.1，同时频率分频 145，同时地址 0x4004F27C，超时 1132 ms。 记录 bmyq02 围绕 性能基线 与 Skill 版本 核对：队列 60 项；另深度 10 层，且漏报率 8 % / 阈值 54 %，同时缓冲 272 KB | 依赖 16 项。
+盘点 bmyq02 记录帧缓冲对齐结果：端口 :8080，缓冲 476 byte | 地址 0x1FFF2070，阈值 49 %。针对「显示时序计算工具」复核测试断言：口径 bmyq02 给出总线 ADC / 频率 120 kHz / 端口 /dev/ttyUSB1，版本 v1.2.1，同时频率分频 145，同时地址 0x4004F27C，超时 1132 ms。记录 bmyq02 围绕性能基线与 Skill 版本核对：队列 60 项；另深度 10 层，且漏报率 8 % / 阈值 54 %，同时缓冲 272 KB | 依赖 16 项。
 
-复核 D09-N005 的条目时，bmyq02 与 Agent 交接 交叉验证 总线 PDM；队列 37 条，且行号 705 L / 误报率 1 % / 缓冲 79 byte；另线程 MJPEG，地址 0x4005A974。 固化 bmyq02 对「显示时序计算工具」做 张量量化 抽检：频率分频 200；另端口 spidev0.0；偏移 0x04D3，行号 841 L。
+复核 D09-N005 的条目时，bmyq02 与 Agent 交接交叉验证总线 PDM；队列 37 条，且行号 705 L / 误报率 1 % / 缓冲 79 byte；另线程 MJPEG，地址 0x4005A974。固化 bmyq02 对「显示时序计算工具」做张量量化抽检：频率分频 200；另端口 spidev0.0；偏移 0x04D3，行号 841 L。
 
 - 主题「显示时序计算工具」属于MCP/工具调用/Agent/Skills模块，记录号 D09-N005，首选命令 `python3 -m json.tool r08_mcp.json`，核验日期固定为 2026-12-17，样本 10 条（D09-N005 / 样本 67 / 阈值 98% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 10 条、阈值 63% 与超时 1280 ms，所有数字仅用于复算基线（D09-N005 / 样本 84 / 阈值 61% / 核验日期：2026-12-17）。
@@ -171,8 +170,8 @@ sources:
 
 ## 关联阅读（bmyq02）
 
-- R08 配套深化页：[r08-deepen-005-mcp-display-timing-tool.md](r08-deepen-005-mcp-display-timing-tool.md)
-- 同模块 R08 关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
+- 配套深化页：[r08-deepen-005-mcp-display-timing-tool.md](r08-deepen-005-mcp-display-timing-tool.md)
+- 同模块关联页（D09-N004）：[r08-004-mcp-bsp-porting-tool.md](r08-004-mcp-bsp-porting-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bmyq02）
@@ -182,3 +181,7 @@ sources:
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：BSP 移植检查工具](./r08-004-mcp-bsp-porting-tool.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：音频配置与采样率工具](./r08-006-mcp-audio-config-tool.md)

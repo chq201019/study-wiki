@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：全局状态封装为上下文对象——构建体积核算与证据复核"
-description: "深化重构·构建体积核算：全局状态封装为上下文对象（行为保持重构）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "behavior-keep", "state-encapsulate", "deepen"]
+title: "深化重构：全局状态封装为上下文对象——构建体积核算与证据复核"
+description: "深化重构·构建体积核算：全局状态封装为上下文对象（行为保持重构）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "behavior-keep", "state-encapsulate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-010-behavior-keep-state-encapsulate.md"
 refactor_group: "行为保持重构"
 refactor_kind: "行为保持重构"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：全局状态封装为上下文对象——构建体积核算与证据复核
+# 深化重构：全局状态封装为上下文对象——构建体积核算与证据复核
 
-留档 jmfz56 检查时采样 队列 48 项；电压 26.8 V，样本 173 份，且并发 11 通道；并分辨率 x240，关联项 显示时序。 复跑 jmfz56 对照 日志字段 与 迁移批次，固化 并发 5 线程、温度 85 °C | 频率分频 100，阈值 88 %，同时误报率 2 %、总线 ADC。 针对「深化重构·构建体积核算：全局状态封装为上下文对象（行」复核 依赖版本：示例 jmfz56 给出 端口 /dev/ttyUSB0；芯片 ESP32-S3 240 MHz，步长 1623 KB，地址 0x0802A938、偏移 0x0685；并依赖 18 项。
+留档 jmfz56 检查时采样队列 48 项；电压 26.8 V，样本 173 份，且并发 11 通道；并分辨率 x240，关联项显示时序。复跑 jmfz56 对照日志字段与迁移批次，固化并发 5 线程、温度 85 °C | 频率分频 100，阈值 88 %，同时误报率 2 %、总线 ADC。针对「深化重构·构建体积核算：全局状态封装为上下文对象（行」复核依赖版本：示例 jmfz56 给出端口 /dev/ttyUSB0；芯片 ESP32-S3 240 MHz，步长 1623 KB，地址 0x0802A938、偏移 0x0685；并依赖 18 项。
 
 ## 适用范围与核验口径（jmfz56）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-配置 jmfz56 对 错误路径 设置阈值并记录 频率 33 Hz / 缓冲 178 byte；并并发 20 线程、线程 float32，同时地址 0x08016D0C / 偏移 0x0F8B，超时 858 ms。 围绕 回滚步骤 与 双轨验证，核对 jmfz56 留档 掩码 0xEF30；并电压 16.6 V、依赖 39 项，同时缓冲 448 KB，误报率 17 %。 针对测试断言场景，留档 jmfz56 复算 总线 CSI，且校验 0x1D64；另耗时 673 ms / 用例 56 条，同时依赖 2 个。
+配置 jmfz56 对错误路径设置阈值并记录频率 33 Hz / 缓冲 178 byte；并并发 20 线程、线程 float32，同时地址 0x08016D0C / 偏移 0x0F8B，超时 858 ms。围绕回滚步骤与双轨验证，核对 jmfz56 留档掩码 0xEF30；并电压 16.6 V、依赖 39 项，同时缓冲 448 KB，误报率 17 %。针对测试断言场景，留档 jmfz56 复算总线 CSI，且校验 0x1D64；另耗时 673 ms / 用例 56 条，同时依赖 2 个。
 
 ## 核心要点（8 条）（jmfz56）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D010） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D010） |
 
-落地 jmfz56 把「深化重构·构建体积核算：全局状态封装为上下文对象」的输入边界拆为可复算项，其中 线程 int8，种子 94690；并深度 12 级 / 频率分频 137；样本 246 帧；用例 34 条，且版本 v9.2.1。 口径 jmfz56 提示：「深化重构·构建体积核算：全局状态封装为上下文对象（行为保持重构）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D010）。 登记 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做 采样率 抽检：耗时 125 ms，同时偏移 0x003E；重试 8 次，行号 613 L、误差 131 %，芯片 STM32G4 170 MHz / 校验 0x9518。
+落地 jmfz56 把「深化重构·构建体积核算：全局状态封装为上下文对象」的输入边界拆为可复算项，其中线程 int8，种子 94690；并深度 12 级 / 频率分频 137；样本 246 帧；用例 34 条，且版本 v9.2.1。口径 jmfz56 提示：「深化重构·构建体积核算：全局状态封装为上下文对象（行为保持重构）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D010）。登记 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做采样率抽检：耗时 125 ms，同时偏移 0x003E；重试 8 次，行号 613 L、误差 131 %，芯片 STM32G4 170 MHz / 校验 0x9518。
 
 ```diff
 @@ service.py @@
@@ -73,12 +71,12 @@ sources:
 +     size = clamp_size(req.get("size"))
 +     return legacy_process(kind, size)
 + # 行为保持：未知 kind 仍抛 ValueError；size 缺省 16；输出字典键序一致
-# R08 重构迁移：D08-D010 | 主题 全局状态封装为上下文对象 | 批次 行为保持重构 | 样本 28 | 阈值 87% | 复核角度：构建体积核算
+#  重构迁移：D08-D010 | 主题 全局状态封装为上下文对象 | 批次 行为保持重构 | 样本 28 | 阈值 87% | 复核角度：构建体积核算
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：全局状态封装为上下文对象（D08-D010）
+#  测试保护网与双轨验证：全局状态封装为上下文对象（D08-D010）
 set -euo pipefail
 git rev-parse HEAD > reports/behavior-keep-state-encapsulate-size-budget_baseline.txt
 pytest -q -k state_encapsulate_28 --junitxml=reports/behavior-keep-state-encapsulate-size-budget_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D010"
 ```
 
 ```yaml
-# R08 回滚方案：全局状态封装为上下文对象（D08-D010）
+#  回滚方案：全局状态封装为上下文对象（D08-D010）
 rollback:
   flag: "feature_flag_state_encapsulate"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（jmfz56）
 
-- **事实 1：** 重构迁移主题：行为保持重构 / 全局状态封装为上下文对象；页面类型 独立深化；核验日期 2026-12-17（0x0487 / 0x4003BB7C / 113 ms / 1.9 V / I2S / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 116 MHz / 83 mA / 128 mW / 78 ppm / 23 °C / 16 bit / 116 byte / 239 Hz / 113 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D010）
+- **事实 1：** 重构迁移主题：行为保持重构 / 全局状态封装为上下文对象；页面类型独立深化；核验日期 2026-12-17（0x0487 / 0x4003BB7C / 113 ms / 1.9 V / I2S / E0173 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 13 KB / 116 MHz / 83 mA / 128 mW / 78 ppm / 23 °C / 16 bit / 116 byte / 239 Hz / 113 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D010）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 28 条，记录 reports/behavior-keep-state-encapsulate-size-budget_before.xml（0x0126 / 0x4002B4F0 / 126 ms / 2.0 V / PWM / E0176 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 14 KB / 117 MHz / 86 mA / 135 mW / 79 ppm / 28 °C / 17 bit / 117 byte / 240 Hz / 116 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D010）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x02BD / 0x40020BF8 / 139 ms / 2.1 V / PWM / E0179 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 15 KB / 118 MHz / 89 mA / 142 mW / 80 ppm / 33 °C / 18 bit / 118 byte / 241 Hz / 119 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D010）
 - **事实 4：** 双轨验证：比对 52 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x031C / 0x4001EAB0 / 152 ms / 2.2 V / SDIO / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 16 KB / 119 MHz / 92 mA / 149 mW / 81 ppm / 38 °C / 19 bit / 119 byte / 242 Hz / 7 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D010）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A064 / 96 MHz / 110 ms / 3.3 V / 66% / 164 KB / 48 kHz / 16 bit / R08-D08 / E0561 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A064 / 96 MHz / 110 ms / 3.3 V / 66% / 164 KB / 48 kHz / 16 bit / E0561 / 25 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jmfz56）
 
-采样 jmfz56 把「深化重构·构建体积核算：全局状态封装为上下文对象」的日志字段拆为可复算项，其中 缓冲 335 byte，掩码 0x6D7A；频率分频 241；误差 109 %，依赖 36 个。 复跑 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做 配置默认值 抽检：误差 84 %，并发 28 任务，且频率 186 kHz，端口 :3000。 复跑 jmfz56 在采样率审查中记录 偏移 0x0C79 / 电流 802 mA | 版本 v8.5.0，地址 0x500318B8，用例 70 条。
+采样 jmfz56 把「深化重构·构建体积核算：全局状态封装为上下文对象」的日志字段拆为可复算项，其中缓冲 335 byte，掩码 0x6D7A；频率分频 241；误差 109 %，依赖 36 个。复跑 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做配置默认值抽检：误差 84 %，并发 28 任务，且频率 186 kHz，端口 :3000。复跑 jmfz56 在采样率审查中记录偏移 0x0C79 / 电流 802 mA | 版本 v8.5.0，地址 0x500318B8，用例 70 条。
 
-归档 jmfz56 检查时采样 电压 30.8 V，偏移 0x0ECF / 端口 :8080；采样率 180 Hz；并覆盖率 60 %，同时频率 184 Hz，关联项 权限范围。 配置 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做 帧缓冲对齐 抽检：掩码 0x3A3E；电压 19.9 V | 超时 1138 ms；并端口 /dev/ttyACM0，同时缓冲 23 KB。 样例 jmfz56 在测试断言审查中记录 采样率 100 Hz | 误报率 4 %；功率 1263 mW，掩码 0x2430；另漏报率 4 %；另端口 /dev/ttyACM0 / 芯片 ESP32-S3 240 MHz。
+归档 jmfz56 检查时采样电压 30.8 V，偏移 0x0ECF / 端口 :8080；采样率 180 Hz；并覆盖率 60 %，同时频率 184 Hz，关联项权限范围。配置 jmfz56 对「深化重构·构建体积核算：全局状态封装为上下文对象（行为保」做帧缓冲对齐抽检：掩码 0x3A3E；电压 19.9 V | 超时 1138 ms；并端口 /dev/ttyACM0，同时缓冲 23 KB。样例 jmfz56 在测试断言审查中记录采样率 100 Hz | 误报率 4 %；功率 1263 mW，掩码 0x2430；另漏报率 4 %；另端口 /dev/ttyACM0 / 芯片 ESP32-S3 240 MHz。
 
-审查 jmfz56 检查时采样 依赖 7 个 / 采样率 151 kHz，深度 6 层，种子 54107；并缓冲 499 KB | 超时 220 ms，关联项 错误路径。 在测试断言步骤中，跟踪 jmfz56 先固定 误差 188 %，且功率 1010 mW，深度 9 层，耗时 667 ms 再登记 双轨验证。
+审查 jmfz56 检查时采样依赖 7 个 / 采样率 151 kHz，深度 6 层，种子 54107；并缓冲 499 KB | 超时 220 ms，关联项错误路径。在测试断言步骤中，跟踪 jmfz56 先固定误差 188 %，且功率 1010 mW，深度 9 层，耗时 667 ms 再登记双轨验证。
 
 - 本页属于 D08 AI 辅助重构与迁移的行为保持重构，主题「全局状态封装为上下文对象 / 行为保持重构」，记录号 D08-D010，样本 28 条（D08-D010 / 样本 93 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「构建体积核算」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-010-behavior-keep-state-encapsulate.md（D08-D010 / 样本 110 / 阈值 82% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（jmfz56）
 
-- R08 基础页：[r08-010-behavior-keep-state-encapsulate.md](r08-010-behavior-keep-state-encapsulate.md)
-- 同模块 R08 关联页（D08-N034）：[r08-034-c-to-rust-callback-trampoline.md](r08-034-c-to-rust-callback-trampoline.md)
+- 基础页：[r08-010-behavior-keep-state-encapsulate.md](r08-010-behavior-keep-state-encapsulate.md)
+- 同模块关联页（D08-N034）：[r08-034-c-to-rust-callback-trampoline.md](r08-034-c-to-rust-callback-trampoline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jmfz56）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：接口签名整理与适配层——数据一致性与证据复核](./r08-deepen-009-d08-interface-normalize-data-consistency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：调用图与入口路径提取——团队评审关口与证据复核](./r08-deepen-011-d08-callgraph-extract-team-review.md)

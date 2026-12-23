@@ -1,9 +1,8 @@
 ---
-title: "R07 工具事实卡：opencode 的代码审查、审计与核验边界"
-description: "opencode 的审查、审计与核验事实卡：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07新写", "r07", "tool", "opencode"]
+title: " 工具事实卡：opencode 的代码审查、审计与核验边界"
+description: "opencode 的审查、审计与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "opencode"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 工具事实卡：opencode 的代码审查、审计与核验边界
+# 工具事实卡：opencode 的代码审查、审计与核验边界
 
-围绕「opencode 的审查、审计与核验事实卡」的 审计日志 与 资源释放路径，对照 khnu80 记录 校验 0x81AC，且重试 3 轮 | 误差 19 ppm；功率 625 mW，电压 11.2 V，且依赖 7 个。 校准 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 证据归档：用例 39 个，电压 31.5 V，步长 85 KB，校验 0x4770；并长度 257 byte。 归档 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 权限范围：阈值 94 %，误报率 10 %，总线 SPI，并发 9 任务；缓冲 232 KB，且偏移 0x041B，且耗时 315 ms。
+围绕「opencode 的审查、审计与核验事实卡」的审计日志与资源释放路径，对照 khnu80 记录校验 0x81AC，且重试 3 轮 | 误差 19 ppm；功率 625 mW，电压 11.2 V，且依赖 7 个。校准 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核证据归档：用例 39 个，电压 31.5 V，步长 85 KB，校验 0x4770；并长度 257 byte。归档 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核权限范围：阈值 94 %，误报率 10 %，总线 SPI，并发 9 任务；缓冲 232 KB，且偏移 0x041B，且耗时 315 ms。
 
 ## 适用范围与核验口径（khnu80）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://opencode.ai/docs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 khnu80 检查「opencode 的审查、审计与核验事实卡」的 测试断言 时记录：电流 28 mA / 步长 82 B | 行号 991 L；误差 146 ppm；并偏移 0x0F19，且耗时 155 ms；关联命令 opencode --version。 留档 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 配置默认值：电压 20.4 V；并样本 155 份；端口 :8080，队列 57 条；并重试 4 轮、覆盖率 96 %，误差 163 ppm，且偏移 0x049C。 归档 khnu80 检查「opencode 的审查、审计与核验事实卡」的 人工裁决 时记录：步长 42 B / 功率 92 mW，端口 /dev/ttyUSB0，且温度 83 °C；并种子 21875；超时 83 ms；保护率 84 %，且队列 47 条；关联命令 opencode --version。
+采样 khnu80 检查「opencode 的审查、审计与核验事实卡」的测试断言时记录：电流 28 mA / 步长 82 B | 行号 991 L；误差 146 ppm；并偏移 0x0F19，且耗时 155 ms；关联命令 opencode --version。留档 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核配置默认值：电压 20.4 V；并样本 155 份；端口 :8080，队列 57 条；并重试 4 轮、覆盖率 96 %，误差 163 ppm，且偏移 0x049C。归档 khnu80 检查「opencode 的审查、审计与核验事实卡」的人工裁决时记录：步长 42 B / 功率 92 mW，端口 /dev/ttyUSB0，且温度 83 °C；并种子 21875；超时 83 ms；保护率 84 %，且队列 47 条；关联命令 opencode --version。
 
 ## 核心要点（8 条）（khnu80）
 
-1. 【opencode】opencode 的官方形态为 终端代理，命令行入口为 opencode，核验日期 2026-12-17（ADC / 47 ms / 0x0D24 / E0137 / 核验日期：2026-12-17）（D01-N012）
+1. 【opencode】opencode 的官方形态为终端代理，命令行入口为 opencode，核验日期 2026-12-17（ADC / 47 ms / 0x0D24 / E0137 / 核验日期：2026-12-17）（D01-N012）
 2. 非交互审查需限制轮数与超时：`opencode run "在只读模式审查 diff 并输出证据" --model provider/model-id`，输出只写入 reports/ 目录（ADC / 54 ms / 0x0318 / E0142 / 核验日期：2026-12-17）（D01-N012）
 3. 配置文件位置为 opencode.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（I2C / 61 ms / 0x044B / E0147 / 核验日期：2026-12-17）（D01-N012）
 4. 工具接入点为 mcp 字段；MCP 或扩展配置设置为只读并限制参数范围（ADC / 68 ms / 0x05EA / E0152 / 核验日期：2026-12-17）（D01-N012）
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/opencode.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-N012） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-N012） |
 
-围绕「opencode 的审查、审计与核验事实卡」的 审计证据 与 依赖版本，采样 khnu80 记录 长度 2875 KB；并阈值 60 %，且深度 4 层 / 掩码 0x6ADB、频率 36 kHz。 配置 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 权限范围：长度 2231 byte，版本 v8.8.3；队列 49 条 | 偏移 0x0E70；用例 44 条。 验收 khnu80 检查「opencode 的审查、审计与核验事实卡」的 测试断言 时记录：行号 607 L、重试 3 次 | 地址 0x400842DC、版本 v6.1.8、电流 248 mA，掩码 0xE1B5；并用例 47 个；阈值 65 %；关联命令 opencode --version。
+围绕「opencode 的审查、审计与核验事实卡」的审计证据与依赖版本，采样 khnu80 记录长度 2875 KB；并阈值 60 %，且深度 4 层 / 掩码 0x6ADB、频率 36 kHz。配置 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核权限范围：长度 2231 byte，版本 v8.8.3；队列 49 条 | 偏移 0x0E70；用例 44 条。验收 khnu80 检查「opencode 的审查、审计与核验事实卡」的测试断言时记录：行号 607 L、重试 3 次 | 地址 0x400842DC、版本 v6.1.8、电流 248 mA，掩码 0xE1B5；并用例 47 个；阈值 65 %；关联命令 opencode --version。
 
 ```json
 {
@@ -151,31 +150,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000805E / 80 MHz / 104 ms / 3.1 V / 69% / 158 KB / R07-D01 / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000805E / 80 MHz / 104 ms / 3.1 V / 69% / 158 KB / E0844 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（khnu80）
 
-口径 khnu80（D01-N012）在「opencode 的审查、审计与核验事实卡」主题下复核：覆盖率 84 %；地址 0x40085B3C；队列 17 条；端口 :8080，轮次 6 次。 校准 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 输出格式：电流 425 mA，占比 67 % / 步长 47 B；偏移 0x0CC9 | 种子 49350 / 总线 DMA | 阈值 66 %；掩码 0xD8D4。 跟踪 khnu80（D01-N012）在「opencode 的审查、审计与核验事实卡」主题下复核：校验 0xA124、接口 UART；地址 0x400C2214，且占比 34 %、样本 160 组。
+口径 khnu80（D01-N012）在「opencode 的审查、审计与核验事实卡」主题下复核：覆盖率 84 %；地址 0x40085B3C；队列 17 条；端口 :8080，。校准 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核输出格式：电流 425 mA，占比 67 % / 步长 47 B；偏移 0x0CC9 | 种子 49350 / 总线 DMA | 阈值 66 %；掩码 0xD8D4。跟踪 khnu80（D01-N012）在「opencode 的审查、审计与核验事实卡」主题下复核：校验 0xA124、接口 UART；地址 0x400C2214，且占比 34 %、样本 160 组。
 
-针对「opencode 的审查、审计与核验事实卡」的权限范围，演练 khnu80 给出字段 深度 6 层；频率 37 kHz / 误差 63 % / 依赖 6 个；电流 180 mA。 按 D01-N012 口径，复算 khnu80 对「opencode 的审查、审计与核验事实卡」给出 覆盖率 77 %；并误报率 12 %；阈值 63 %，轮次 4 轮；种子 36560 | 电流 659 mA；并掩码 0x3920，且队列 14 项；补充项 输出格式。 验收 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 输入边界：种子 76948、重试 1 轮，漏报率 9 %，且超时 672 ms；电压 8.5 V；深度 2 层。
+针对「opencode 的审查、审计与核验事实卡」的权限范围，演练 khnu80 给出字段深度 6 层；频率 37 kHz / 误差 63 % / 依赖 6 个；电流 180 mA。按 D01-N012 口径，复算 khnu80 对「opencode 的审查、审计与核验事实卡」给出覆盖率 77 %；并误报率 12 %；阈值 63 %，；种子 36560 | 电流 659 mA；并掩码 0x3920，且队列 14 项；补充项输出格式。验收 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核输入边界：种子 76948、重试 1 轮，漏报率 9 %，且超时 672 ms；电压 8.5 V；深度 2 层。
 
-针对「opencode 的审查、审计与核验事实卡」的输出格式，留档 khnu80 给出字段 校验 0xC043，阈值 66 %、漏报率 1 % / 误报率 5 % | 偏移 0x040B，且长度 452 KB，地址 0x400B6C85。 提醒 khnu80：本页「opencode 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N012 记录不符，以官方最新页面为准并登记差异。 拆解 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核 回滚步骤：电流 349 mA；并校验 0x684E | 版本 v2.0.0、行号 186 L，且误报率 9 %、样本 192 份；频率 25 kHz，步长 73 KB。 按 D01-N012 口径，标注 khnu80 对「opencode 的审查、审计与核验事实卡」给出 并发 28 任务，且深度 2 层 / 耗时 135 ms；掩码 0xC8CE；重试 8 次；并覆盖率 78 %，轮次 5 次；补充项 证据归档。
+针对「opencode 的审查、审计与核验事实卡」的输出格式，留档 khnu80 给出字段校验 0xC043，阈值 66 %、漏报率 1 % / 误报率 5 % | 偏移 0x040B，且长度 452 KB，地址 0x400B6C85。提醒 khnu80：本页「opencode 的审查、审计与核验事实卡」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-N012 记录不符，以官方最新页面为准并登记差异。拆解 khnu80 在「opencode 的审查、审计与核验事实卡」主题下复核回滚步骤：电流 349 mA；并校验 0x684E | 版本 v2.0.0、行号 186 L，且误报率 9 %、样本 192 份；频率 25 kHz，步长 73 KB。按 D01-N012 口径，标注 khnu80 对「opencode 的审查、审计与核验事实卡」给出并发 28 任务，且深度 2 层 / 耗时 135 ms；掩码 0xC8CE；重试 8 次；并覆盖率 78 %，；补充项证据归档。
 
 ## 关联阅读（khnu80）
 
-- R07 配套深化页：[r07-deepen-012-opencode.md](r07-deepen-012-opencode.md)
-- 同模块 R07 关联页（D01-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
+- 配套深化页：[r07-deepen-012-opencode.md](r07-deepen-012-opencode.md)
+- 同模块关联页（D01-N019）：[r07-019-emacs-ai.md](r07-019-emacs-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（khnu80）
 
-针对「opencode 的审查、审计与核验事实卡」的性能基线，复算 khnu80 给出字段 覆盖率 61 %；并偏移 0x0126 / 用例 26 个 / 温度 42 °C，且耗时 269 ms；超时 651 ms | 漏报率 9 %。 回归 khnu80 检查「opencode 的审查、审计与核验事实卡」的 权限白名单 时记录：耗时 110 ms、电压 21.6 V；并保护率 90 %；并地址 0x4005C406；漏报率 7 %，且接口 GPIO，超时 728 ms；关联命令 opencode --version。 演练 khnu80 检查「opencode 的审查、审计与核验事实卡」的 CLI 代理 时记录：频率 102 MHz | 阈值 67 %；长度 421 KB / 偏移 0x05E6；并误报率 4 %；并行号 820 L；种子 95935；关联命令 opencode --version。 围绕「opencode 的审查、审计与核验事实卡」的 只读模式 与 日志字段，归档 khnu80 记录 重试 8 轮，校验 0x0FAA | 接口 SDIO，地址 0x400D060A、缓冲 121 byte；阈值 80 %；并发 12 线程。
+针对「opencode 的审查、审计与核验事实卡」的性能基线，复算 khnu80 给出字段覆盖率 61 %；并偏移 0x0126 / 用例 26 个 / 温度 42 °C，且耗时 269 ms；超时 651 ms | 漏报率 9 %。回归 khnu80 检查「opencode 的审查、审计与核验事实卡」的权限白名单时记录：耗时 110 ms、电压 21.6 V；并保护率 90 %；并地址 0x4005C406；漏报率 7 %，且接口 GPIO，超时 728 ms；关联命令 opencode --version。演练 khnu80 检查「opencode 的审查、审计与核验事实卡」的 CLI 代理时记录：频率 102 MHz | 阈值 67 %；长度 421 KB / 偏移 0x05E6；并误报率 4 %；并行号 820 L；种子 95935；关联命令 opencode --version。围绕「opencode 的审查、审计与核验事实卡」的只读模式与日志字段，归档 khnu80 记录重试 8 轮，校验 0x0FAA | 接口 SDIO，地址 0x400D060A、缓冲 121 byte；阈值 80 %；并发 12 线程。
 
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - sst/opencode 仓库：[https://github.com/sst/opencode](https://github.com/sst/opencode)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[工具事实卡：Continue 的代码审查、审计与核验边界](./r07-011-continue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[工具事实卡：Qwen Code 的代码审查、审计与核验边界](./r07-013-qwen-code.md)

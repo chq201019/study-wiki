@@ -1,12 +1,10 @@
 ---
-title: "深化：团队流程与治理：测试与交付度量——R06 失败案例、复现验证与清单"
-description: "测试与交付度量：第2层 R06 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r06", "团队流程与治理", "深化", "r06", "metrics", "deepen"]
+title: "深化：团队流程与治理：测试与交付度量—— 失败案例、复现验证与清单"
+description: "测试与交付度量：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "metrics"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d16-team-governance/r06-006-metrics.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Keep a Changelog · https://keepachangelog.com/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：团队流程与治理：测试与交付度量——R06 失败案例、复现验证与清单
+# 团队流程与治理：测试与交付度量—— 失败案例、复现验证与清单
 
-示例 bwyd49：重试 4 次、频率 615 kHz、阈值 58 %、步长 23 B。 复核 bwyd49：时钟 96 MHz，温度 53 °C，阈值 64 %，步长 32 B，总线 DMA，电流 263 mA；主题 测试与交付度量。 跟踪 bwyd49：频率 345 kHz；时钟 93 MHz；功率 331 mW；温度 28 °C。
+示例 bwyd49：重试 4 次、频率 615 kHz、阈值 58 %、步长 23 B。复核 bwyd49：时钟 96 MHz，温度 53 °C，阈值 64 %，步长 32 B，总线 DMA，电流 263 mA；主题测试与交付度量。跟踪 bwyd49：频率 345 kHz；时钟 93 MHz；功率 331 mW；温度 28 °C。
 
 ## 适用范围与核验口径（fjdhna）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 bwyd49：接口 UART，总线 SPI，掩码 0x126F，校验 0x449A。 归档 bwyd49：电压 2.7 V；样本 104 条；功率 355 mW；超时 145 ms；时钟 126 MHz。 示例 bwyd49：步长 30 KB；校验 0x4AA4；重试 8 轮；偏移 0x06FD。
+归档 bwyd49：接口 UART，总线 SPI，掩码 0x126F，校验 0x449A。归档 bwyd49：电压 2.7 V；样本 104 条；功率 355 mW；超时 145 ms；时钟 126 MHz。示例 bwyd49：步长 30 KB；校验 0x4AA4；重试 8 轮；偏移 0x06FD。
 
 ## 核心要点（8 条）（fjdhna）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-deepen-006） |
 | `python3 scripts/check_governance.py --module metrics` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-deepen-006） |
 
-验收 bwyd49：温度 27 °C；偏移 0x2F8E；电流 476 mA；重试 4 次；样本 113 份；功率 511 mW。 验收 bwyd49：样本 92 组，超时 327 ms，校验 0xA5E3，总线 DMA，重试 2 轮。 归档 bwyd49：掩码 0x09A3、总线 DMA、频率 106 kHz、超时 186 ms、阈值 58 %、时钟 179 MHz。
+验收 bwyd49：温度 27 °C；偏移 0x2F8E；电流 476 mA；重试 4 次；样本 113 份；功率 511 mW。验收 bwyd49：样本 92 组，超时 327 ms，校验 0xA5E3，总线 DMA，重试 2 轮。归档 bwyd49：掩码 0x09A3、总线 DMA、频率 106 kHz、超时 186 ms、阈值 58 %、时钟 179 MHz。
 
 ```markdown
 # AGENTS.md（%s）
@@ -146,27 +144,31 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000B044 / 104 MHz / 78 ms / 3.4 V / 71% / 132 KB / R06-D16 / E0636 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000B044 / 104 MHz / 78 ms / 3.4 V / 71% / 132 KB / E0636 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fjdhna）
 
-对照 bwyd49：重试 5 次，偏移 0x2F8E，温度 16 °C，接口 SPI，电压 2.6 V，超时 169 ms。 配置 bwyd49：电压 2.0 V，功率 575 mW，超时 276 ms，偏移 0x06FD，掩码 0x7163。 跟踪 bwyd49：频率 209 kHz、重试 6 次、超时 246 ms、校验 0x449A；命令 pytest -q。
+对照 bwyd49：重试 5 次，偏移 0x2F8E，温度 16 °C，接口 SPI，电压 2.6 V，超时 169 ms。配置 bwyd49：电压 2.0 V，功率 575 mW，超时 276 ms，偏移 0x06FD，掩码 0x7163。跟踪 bwyd49：频率 209 kHz、重试 6 次、超时 246 ms、校验 0x449A；命令 pytest -q。
 
-跟踪 bwyd49：校验 0xB9FE，时钟 18 MHz，阈值 78 %，掩码 0x87F0。 记录 bwyd49：超时 501 ms；温度 57 °C；掩码 0x126F；接口 ADC。 配置 bwyd49：掩码 0x09A3；重试 1 次；偏移 0xA2AA；时钟 207 MHz。
+跟踪 bwyd49：校验 0xB9FE，时钟 18 MHz，阈值 78 %，掩码 0x87F0。记录 bwyd49：超时 501 ms；温度 57 °C；掩码 0x126F；接口 ADC。配置 bwyd49：掩码 0x09A3；重试 1 次；偏移 0xA2AA；时钟 207 MHz。
 
-跟踪 bwyd49：功率 269 mW，步长 54 KB，重试 6 轮，总线 UART。 归档 bwyd49：阈值 71 %；偏移 0x2F8E；掩码 0x126F；校验 0x449A；样本 120 份；时钟 148 MHz。 基线 bwyd49：电压 3.3 V；总线 UART；频率 796 kHz；功率 353 mW。 示例 bwyd49：校验 0xB9FE、接口 PWM、功率 219 mW、步长 2 KB。 口径 bwyd49：接口 ADC，总线 ADC，偏移 0xA2AA，掩码 0x87F0，样本 16 条，步长 26 KB。
+跟踪 bwyd49：功率 269 mW，步长 54 KB，重试 6 轮，总线 UART。归档 bwyd49：阈值 71 %；偏移 0x2F8E；掩码 0x126F；校验 0x449A；样本 120 份；时钟 148 MHz。基线 bwyd49：电压 3.3 V；总线 UART；频率 796 kHz；功率 353 mW。示例 bwyd49：校验 0xB9FE、接口 PWM、功率 219 mW、步长 2 KB。口径 bwyd49：接口 ADC，总线 ADC，偏移 0xA2AA，掩码 0x87F0，样本 16 条，步长 26 KB。
 
 ## 关联阅读（fjdhna）
 
-- R06 基础页：[r06-006-metrics.md](r06-006-metrics.md)
-- 同模块 R06 关联页（D16-new-001）：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
+- 基础页：[r06-006-metrics.md](r06-006-metrics.md)
+- 同模块关联页（D16-new-001）：[r06-001-agents-md-spec.md](r06-001-agents-md-spec.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fjdhna）
 
-示例 bwyd49：样本 87 组；电压 2.0 V；阈值 62 %；偏移 0x06FD；总线 DMA。 记录 bwyd49：样本 58 组，阈值 94 %，偏移 0xA2AA，步长 39 KB，电流 100 mA。 基线 bwyd49：频率 251 kHz、电压 3.4 V、步长 24 B、接口 GPIO、电流 873 mA。 归档 bwyd49：总线 DMA；时钟 97 MHz；超时 152 ms；电压 2.0 V；偏移 0x8047。 提醒 bwyd49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试与交付度量」记录不符以官方最新页面为准。 核对 bwyd49：记录 D16-deepen-006 的主题为「测试与交付度量」，命令 pytest -q 的退出码与原始输出需一并归档。
+示例 bwyd49：样本 87 组；电压 2.0 V；阈值 62 %；偏移 0x06FD；总线 DMA。记录 bwyd49：样本 58 组，阈值 94 %，偏移 0xA2AA，步长 39 KB，电流 100 mA。基线 bwyd49：频率 251 kHz、电压 3.4 V、步长 24 B、接口 GPIO、电流 873 mA。归档 bwyd49：总线 DMA；时钟 97 MHz；超时 152 ms；电压 2.0 V；偏移 0x8047。提醒 bwyd49：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「测试与交付度量」记录不符以官方最新页面为准。核对 bwyd49：记录 D16-deepen-006 的主题为「测试与交付度量」，命令 pytest -q 的退出码与原始输出需一并归档。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Conventional Commits：[https://www.conventionalcommits.org/](https://www.conventionalcommits.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Keep a Changelog：[https://keepachangelog.com/](https://keepachangelog.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[团队流程与治理：代码所有权与评审责任—— 失败案例、复现验证与清单](./r06-deepen-005-code-ownership.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[团队流程与治理：团队培训与能力矩阵—— 失败案例、复现验证与清单](./r06-deepen-007-training.md)

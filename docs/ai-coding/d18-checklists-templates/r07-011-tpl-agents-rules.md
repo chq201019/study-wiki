@@ -1,9 +1,8 @@
 ---
-title: "R07 清单与模板库：规则文件模板"
-description: "规则文件模板：第2层 R07 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r07", "清单与模板库", "R07新写", "r07", "tpl", "规则文件模板"]
+title: " 清单与模板库：规则文件模板"
+description: "规则文件模板：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "规则文件模板"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -14,9 +13,9 @@ sources:
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 清单与模板库：规则文件模板
+# 清单与模板库：规则文件模板
 
-记录 xlwg40（D18-N011）在「规则文件模板」主题下复核：偏移 0x0DDA、保护率 84 %；缓冲 120 KB；漏报率 6 %；温度 83 °C，总线 CAN / 种子 40251。 围绕「规则文件模板」的 只读模式 与 并发共享状态，记录 xlwg40 记录 长度 2905 byte / 种子 41567，队列 42 项，且轮次 5 次 / 深度 11 层。 围绕「规则文件模板」的 输入边界 与 性能基线，抽查 xlwg40 记录 队列 53 项；并保护率 92 %；耗时 354 ms；功率 580 mW；并偏移 0x0997，行号 495 L；并缓冲 225 byte，种子 25293。
+记录 xlwg40（D18-N011）在「规则文件模板」主题下复核：偏移 0x0DDA、保护率 84 %；缓冲 120 KB；漏报率 6 %；温度 83 °C，总线 CAN / 种子 40251。围绕「规则文件模板」的只读模式与并发共享状态，记录 xlwg40 记录长度 2905 byte / 种子 41567，队列 42 项，且深度 11 层。围绕「规则文件模板」的输入边界与性能基线，抽查 xlwg40 记录队列 53 项；并保护率 92 %；耗时 354 ms；功率 580 mW；并偏移 0x0997，行号 495 L；并缓冲 225 byte，种子 25293。
 
 ## 适用范围与核验口径（xlwg40）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「规则文件模板」的依赖版本，审查 xlwg40 给出字段 端口 /dev/ttyACM0，且地址 0x400B9324、行号 957 L，且电压 33.0 V；超时 314 ms。 验收 xlwg40（D18-N011）在「规则文件模板」主题下复核：长度 3956 byte，深度 8 级、校验 0x9622，端口 /dev/ttyACM0，且接口 PWM；并发 9 线程。 针对「规则文件模板」的兼容接口，基线 xlwg40 给出字段 端口 /dev/ttyACM0、用例 12 条，重试 2 轮，电流 729 mA；占比 13 %。
+针对「规则文件模板」的依赖版本，审查 xlwg40 给出字段端口 /dev/ttyACM0，且地址 0x400B9324、行号 957 L，且电压 33.0 V；超时 314 ms。验收 xlwg40（D18-N011）在「规则文件模板」主题下复核：长度 3956 byte，深度 8 级、校验 0x9622，端口 /dev/ttyACM0，且接口 PWM；并发 9 线程。针对「规则文件模板」的兼容接口，基线 xlwg40 给出字段端口 /dev/ttyACM0、用例 12 条，重试 2 轮，电流 729 mA；占比 13 %。
 
 ## 核心要点（8 条）（xlwg40）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N011） |
 | `python3 scripts/check_checklist.py --file tpl-agents-rules.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N011） |
 
-提醒 xlwg40：本页「规则文件模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N011 记录不符，以官方最新页面为准并登记差异。 围绕「规则文件模板」的 审计证据 与 配置默认值，复算 xlwg40 记录 端口 /dev/ttyUSB0；并队列 64 项，掩码 0xA5F2；总线 ADC、种子 97641、行号 52 L。 围绕「规则文件模板」的 故障排查单 与 测试断言，基线 xlwg40 记录 长度 2434 byte，耗时 474 ms，缓冲 19 byte / 并发 17 线程；覆盖率 73 %。
+提醒 xlwg40：本页「规则文件模板」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N011 记录不符，以官方最新页面为准并登记差异。围绕「规则文件模板」的审计证据与配置默认值，复算 xlwg40 记录端口 /dev/ttyUSB0；并队列 64 项，掩码 0xA5F2；总线 ADC、种子 97641、行号 52 L。围绕「规则文件模板」的故障排查单与测试断言，基线 xlwg40 记录长度 2434 byte，耗时 474 ms，缓冲 19 byte / 并发 17 线程；覆盖率 73 %。
 
 ```markdown
 # 清单模板：规则文件模板（D18-N011）
@@ -136,31 +135,35 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D07B / 120 MHz / 133 ms / 3.2 V / 65% / 187 KB / R07-D18 / E0490 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D07B / 120 MHz / 133 ms / 3.2 V / 65% / 187 KB / E0490 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xlwg40）
 
-示例 xlwg40 在「规则文件模板」主题下复核 错误路径：种子 6265；队列 32 条、掩码 0x96F6，地址 0x40029FDC；并温度 20 °C、阈值 62 %。 围绕「规则文件模板」的 输出格式 与 性能基线，落地 xlwg40 记录 版本 v8.7.3，用例 13 个，步长 37 B，总线 I2C、掩码 0x1332、接口 I2C；并超时 180 ms。 按 D18-N011 口径，回归 xlwg40 对「规则文件模板」给出 用例 25 个；校验 0x9E61 | 缓冲 174 byte，保护率 84 % / 功率 429 mW，队列 63 项；补充项 日志字段。
+示例 xlwg40 在「规则文件模板」主题下复核错误路径：种子 6265；队列 32 条、掩码 0x96F6，地址 0x40029FDC；并温度 20 °C、阈值 62 %。围绕「规则文件模板」的输出格式与性能基线，落地 xlwg40 记录版本 v8.7.3，用例 13 个，步长 37 B，总线 I2C、掩码 0x1332、接口 I2C；并超时 180 ms。按 D18-N011 口径，回归 xlwg40 对「规则文件模板」给出用例 25 个；校验 0x9E61 | 缓冲 174 byte，保护率 84 % / 功率 429 mW，队列 63 项；补充项日志字段。
 
-留档 xlwg40 检查「规则文件模板」的 性能基线 时记录：重试 3 次；并漏报率 3 %；并电压 35.7 V；种子 92977；并发 10 任务，校验 0x8821，轮次 4 次；关联命令 cp templates/r07-test-plan.md docs/t。 回归 xlwg40（D18-N011）在「规则文件模板」主题下复核：覆盖率 68 %；接口 PWM；并电流 492 mA | 行号 910 L，且深度 4 级，校验 0x0824；并偏移 0x0CCE。 核对 xlwg40 检查「规则文件模板」的 许可审计模板 时记录：保护率 88 % / 电流 604 mA、偏移 0x071D | 频率 194 kHz；校验 0x28DF，样本 110 组；关联命令 cp templates/r07-test-plan.md docs/t。
+留档 xlwg40 检查「规则文件模板」的性能基线时记录：重试 3 次；并漏报率 3 %；并电压 35.7 V；种子 92977；并发 10 任务，校验 0x8821，；关联命令 cp templates/r07-test-plan.md docs/t。回归 xlwg40（D18-N011）在「规则文件模板」主题下复核：覆盖率 68 %；接口 PWM；并电流 492 mA | 行号 910 L，且深度 4 级，校验 0x0824；并偏移 0x0CCE。核对 xlwg40 检查「规则文件模板」的许可审计模板时记录：保护率 88 % / 电流 604 mA、偏移 0x071D | 频率 194 kHz；校验 0x28DF，样本 110 组；关联命令 cp templates/r07-test-plan.md docs/t。
 
-归档 xlwg40（D18-N011）在「规则文件模板」主题下复核：行号 392 L、种子 52974；并并发 32 任务、轮次 1 轮，且地址 0x400F9DAC，缓冲 207 byte。 落地 xlwg40 在「规则文件模板」主题下复核 测试断言：占比 71 %；端口 /dev/ttyACM0；掩码 0xE5A2 / 覆盖率 89 %，保护率 93 % | 地址 0x4005D14E | 总线 PWM。 按 D18-N011 口径，回归 xlwg40 对「规则文件模板」给出 地址 0x400BF519；缓冲 38 KB、超时 732 ms；校验 0xC57C，重试 3 次 / 轮次 8 次，且深度 7 级 / 端口 /dev/ttyUSB1；补充项 性能基线。 围绕「规则文件模板」的 性能基线 与 并发共享状态，示例 xlwg40 记录 依赖 18 项，长度 541 byte、误差 100 ppm / 总线 CAN，且重试 8 轮。
+归档 xlwg40（D18-N011）在「规则文件模板」主题下复核：行号 392 L、种子 52974；并并发 32 任务、且地址 0x400F9DAC，缓冲 207 byte。落地 xlwg40 在「规则文件模板」主题下复核测试断言：占比 71 %；端口 /dev/ttyACM0；掩码 0xE5A2 / 覆盖率 89 %，保护率 93 % | 地址 0x4005D14E | 总线 PWM。按 D18-N011 口径，回归 xlwg40 对「规则文件模板」给出地址 0x400BF519；缓冲 38 KB、超时 732 ms；校验 0xC57C，重试 3 次 / 且深度 7 级 / 端口 /dev/ttyUSB1；补充项性能基线。围绕「规则文件模板」的性能基线与并发共享状态，示例 xlwg40 记录依赖 18 项，长度 541 byte、误差 100 ppm / 总线 CAN，且重试 8 轮。
 
 ## 关联阅读（xlwg40）
 
-- R07 配套深化页：[r07-deepen-011-tpl-agents-rules.md](r07-deepen-011-tpl-agents-rules.md)
-- 同模块 R07 关联页（D18-N008）：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
+- 配套深化页：[r07-deepen-011-tpl-agents-rules.md](r07-deepen-011-tpl-agents-rules.md)
+- 同模块关联页（D18-N008）：[r07-008-tpl-license-audit.md](r07-008-tpl-license-audit.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xlwg40）
 
-围绕「规则文件模板」的 故障排查单 与 并发共享状态，留档 xlwg40 记录 占比 49 %，并发 16 线程；频率 74 MHz，且耗时 234 ms，漏报率 5 %；并覆盖率 96 %。 验收 xlwg40（D18-N011）在「规则文件模板」主题下复核：误报率 1 %，且电压 31.5 V | 步长 37 B；占比 29 %；频率 98 MHz。 校准 xlwg40（D18-N011）在「规则文件模板」主题下复核：校验 0xA3DA；总线 CAN / 步长 27 B | 用例 14 条，地址 0x400629DA。 验收 xlwg40 在「规则文件模板」主题下复核 输入边界：队列 57 项；耗时 31 ms，功率 58 mW / 深度 12 级、种子 18219 / 保护率 94 % | 校验 0x9C42，且依赖 23 个。
+围绕「规则文件模板」的故障排查单与并发共享状态，留档 xlwg40 记录占比 49 %，并发 16 线程；频率 74 MHz，且耗时 234 ms，漏报率 5 %；并覆盖率 96 %。验收 xlwg40（D18-N011）在「规则文件模板」主题下复核：误报率 1 %，且电压 31.5 V | 步长 37 B；占比 29 %；频率 98 MHz。校准 xlwg40（D18-N011）在「规则文件模板」主题下复核：校验 0xA3DA；总线 CAN / 步长 27 B | 用例 14 条，地址 0x400629DA。验收 xlwg40 在「规则文件模板」主题下复核输入边界：队列 57 项；耗时 31 ms，功率 58 mW / 深度 12 级、种子 18219 / 保护率 94 % | 校验 0x9C42，且依赖 23 个。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：任务书模板](./r07-010-tpl-task-brief.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：验收签字单](./r07-012-tpl-acceptance-signoff.md)

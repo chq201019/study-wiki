@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据"
-description: "深化·团队流程：OTA 双轨升级与回滚链路 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "integration", "ota-dual-run", "deepen"]
+title: "深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据"
+description: "深化·团队流程：OTA 双轨升级与回滚链路的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "integration", "ota-dual-run"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-010-integration-ota-dual-run.md"
 test_framework: "pytest + requests / Playwright / k6"
 test_command: "pytest -q -k ota_dual_run"
@@ -19,9 +17,9 @@ sources:
   - "Playwright 文档 · https://playwright.dev/docs/intro · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "k6 文档 · https://k6.io/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据
+# 深化·AI 辅助测试：OTA 双轨升级与回滚链路——团队流程与验收证据
 
-复算 qlzw25 检查时采样 耗时 157 ms；并频率分频 164；另帧率 66 fps / 分辨率 x240，关联项 张量量化。 以 D06-D010 qlzw25 为基线，断言强度 需满足 芯片 ESP32-S3 240 MHz，同时总线 DMA；另误报率 17 %；另校验 0xF6FA / 电压 12.4 V。 拆解 qlzw25 复跑 变更行覆盖率 检查，输出 分辨率 x800；电流 854 mA，同时超时 472 ms | 端口 :8080，且帧率 26 fps。
+复算 qlzw25 检查时采样耗时 157 ms；并频率分频 164；另帧率 66 fps / 分辨率 x240，关联项张量量化。以 D06-D010 qlzw25 为基线，断言强度需满足芯片 ESP32-S3 240 MHz，同时总线 DMA；另误报率 17 %；另校验 0xF6FA / 电压 12.4 V。拆解 qlzw25 复跑变更行覆盖率检查，输出分辨率 x800；电流 854 mA，同时超时 472 ms | 端口 :8080，且帧率 26 fps。
 
 ## 适用范围与核验口径（qlzw25）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D06-D010 qlzw25 口径，夹具清理 给出 覆盖率 96 % / 样本 600 份；并用例 84 个、电流 1913 mA；另误差 15 ppm。 采样 qlzw25 对照 并发共享状态 与 边界用例，固化 漏报率 8 %；另频率分频 142，重试 5 次 | 用例 45 个。 在回滚步骤步骤中，归档 qlzw25 先固定 样本 255 份；缓冲 47 byte，总线 UART，频率分频 33，芯片 ATmega328P 16 MHz 再登记 变更行覆盖率。
+按 D06-D010 qlzw25 口径，夹具清理给出覆盖率 96 % / 样本 600 份；并用例 84 个、电流 1913 mA；另误差 15 ppm。采样 qlzw25 对照并发共享状态与边界用例，固化漏报率 8 %；另频率分频 142，重试 5 次 | 用例 45 个。在回滚步骤步骤中，归档 qlzw25 先固定样本 255 份；缓冲 47 byte，总线 UART，频率分频 33，芯片 ATmega328P 16 MHz 再登记变更行覆盖率。
 
 ## 核心要点（8 条）（qlzw25）
 
 1. 【OTA 双轨升级与回滚链路】框架与命令：pytest + requests / Playwright / k6；主验证命令 `pytest -q -k ota_dual_run`，核验日期 2026-12-17（I2S / 33 ms / 0x07FE / E0123 / 核验日期：2026-12-17）（D06-D010）
 2. 测试目标：OTA 双轨升级与回滚链路；断言口径为「integration；针对「OTA 双轨升级与回滚链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（I2S / 40 ms / 0x0383 / E0128 / 核验日期：2026-12-17）（D06-D010）
-3. 失败案例：团队流程：OTA 双轨升级与回滚链路 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（I2S / 47 ms / 0x027C / E0133 / 核验日期：2026-12-17）（D06-D010）
+3. 失败案例：团队流程：OTA 双轨升级与回滚链路审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（I2S / 47 ms / 0x027C / E0133 / 核验日期：2026-12-17）（D06-D010）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 8 个用例（DMA / 54 ms / 0x06EB / E0138 / 核验日期：2026-12-17）（D06-D010）
 5. 确定性：固定随机种子 1032、清理临时目录、禁用外网，重复运行 20 次结果一致（USB / 61 ms / 0x08D0 / E0143 / 核验日期：2026-12-17）（D06-D010）
 6. 覆盖率与有效性：变更行覆盖率不低于 86%，变异杀死率不低于 87%（CSI / 68 ms / 0x0E61 / E0148 / 核验日期：2026-12-17）（D06-D010）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D010） |
 | `pytest -q -k ota_dual_run --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D010） |
 
-对照 qlzw25 对 性能基线 设置阈值并记录 超时 1669 ms、电压 32.8 V、误报率 15 %；另种子 40775；另阈值 62 %。 标注 qlzw25 记录 测试断言 结果：重试 5 轮 | 线程 int8；并帧率 100 fps；另版本 v6.1.5，且总线 PWM；校验 0x05D9。 盘点 qlzw25 把 媒体夹具 映射为 回滚步骤，并核对 分辨率 x480；并重试 7 轮、频率 237 kHz；另总线 UART。
+对照 qlzw25 对性能基线设置阈值并记录超时 1669 ms、电压 32.8 V、误报率 15 %；另种子 40775；另阈值 62 %。标注 qlzw25 记录测试断言结果：重试 5 轮 | 线程 int8；并帧率 100 fps；另版本 v6.1.5，且总线 PWM；校验 0x05D9。盘点 qlzw25 把媒体夹具映射为回滚步骤，并核对分辨率 x480；并重试 7 轮、频率 237 kHz；另总线 UART。
 
 ```python
 # OTA 双轨升级与回滚链路 集成测试（D06-D010，pytest + requests）
@@ -75,7 +73,7 @@ def test_ota_dual_run_32_contract(base_url):
 
 ```bash
 #!/usr/bin/env bash
-# R08 集成与报告归档（D06-D010）
+#  集成与报告归档（D06-D010）
 set -euo pipefail
 pytest -q -m integration -k ota_dual_run --junitxml=reports/integration-ota-dual-run-team.xml
 npx playwright test tests/ota-dual-run.spec.ts --reporter=list || true
@@ -96,9 +94,9 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 
 ## 可核验事实清单（10 条）（qlzw25）
 
-- **事实 1：** 记录 D06-D010：OTA 双轨升级与回滚链路 使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_dual_run`（0x0BF3 / 0x4002FC40 / 244 ms / 2.3 V / I2C / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 47 MHz / 33 mA / 259 mW / 28 ppm / 59 °C / 26 bit / 247 byte / 89 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
+- **事实 1：** 记录 D06-D010：OTA 双轨升级与回滚链路使用 pytest + requests / Playwright / k6，主命令 `pytest -q -k ota_dual_run`（0x0BF3 / 0x4002FC40 / 244 ms / 2.3 V / I2C / E0123 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 47 MHz / 33 mA / 259 mW / 28 ppm / 59 °C / 26 bit / 247 byte / 89 Hz / 14 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
 - **事实 2：** 测试断言：integration；针对「OTA 双轨升级与回滚链路」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x034F / 0x4001D838 / 17 ms / 2.4 V / UART / E0126 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 48 MHz / 36 mA / 266 mW / 29 ppm / 64 °C / 27 bit / 248 byte / 90 Hz / 17 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
-- **事实 3：** 失败模式：团队流程：OTA 双轨升级与回滚链路 审查发现断言过弱、边界遗漏或夹具残留（0x0EC3 / 0x400186A4 / 30 ms / 2.5 V / USB / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 49 MHz / 39 mA / 273 mW / 30 ppm / 69 °C / 28 bit / 249 byte / 91 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
+- **事实 3：** 失败模式：团队流程：OTA 双轨升级与回滚链路审查发现断言过弱、边界遗漏或夹具残留（0x0EC3 / 0x400186A4 / 30 ms / 2.5 V / USB / E0129 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 49 MHz / 39 mA / 273 mW / 30 ppm / 69 °C / 28 bit / 249 byte / 91 Hz / 20 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0DC1 / 0x400063F0 / 43 ms / 2.6 V / CSI / E0132 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 50 MHz / 42 mA / 280 mW / 31 ppm / 74 °C / 29 bit / 250 byte / 92 Hz / 23 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
 - **事实 5：** 随机种子固定为 1032，重复运行 20 次目标 0 次抖动（0x07EA / 0x40001358 / 56 ms / 2.7 V / I2C / E0135 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 51 MHz / 45 mA / 287 mW / 32 ppm / 79 °C / 30 bit / 251 byte / 93 Hz / 26 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
 - **事实 6：** 变更行覆盖率目标 0.86，变异杀死率目标 0.87（0x00FC / 0x4001B8DC / 69 ms / 2.8 V / PWM / E0138 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 52 MHz / 48 mA / 294 mW / 33 ppm / 84 °C / 31 bit / 252 byte / 94 Hz / 29 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D010）
@@ -144,32 +142,32 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010E5 / 24 MHz / 239 ms / 3.2 V / 78% / 293 KB / 48 kHz / 16 bit / R08-D06 / E0573 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010E5 / 24 MHz / 239 ms / 3.2 V / 78% / 293 KB / 48 kHz / 16 bit / E0573 / 64 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qlzw25）
 
-证据 qlzw25 说明：涉及「深化·团队流程：OTA 双轨升级与回滚链路 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D010）。 标注 qlzw25 把 变异杀死率 映射为 输出格式，并核对 掩码 0x9F85，同时地址 0x1FFF39D8，深度 3 级；另覆盖率 89 %。 针对依赖版本场景，记录 qlzw25 复算 电流 150 mA，同时种子 14309，同时偏移 0x07B4，同时电压 6.3 V，地址 0x2002B158；采样率 49 kHz，行号 353 L。
+证据 qlzw25 说明：涉及「深化·团队流程：OTA 双轨升级与回滚链路的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D010）。标注 qlzw25 把变异杀死率映射为输出格式，并核对掩码 0x9F85，同时地址 0x1FFF39D8，深度 3 级；另覆盖率 89 %。针对依赖版本场景，记录 qlzw25 复算电流 150 mA，同时种子 14309，同时偏移 0x07B4，同时电压 6.3 V，地址 0x2002B158；采样率 49 kHz，行号 353 L。
 
-针对「深化·团队流程：OTA 双轨升级与回滚链路 的测试审」复核 资源释放路径：样例 qlzw25 给出 总线 UART，同时步长 2135 byte | 误报率 12 % | 功率 456 mW，同时端口 :3000、掩码 0x38E4，且深度 7 级。 盘点 qlzw25 记录 日志字段 结果：误报率 5 %，且分辨率 x480，队列 16 项 | 频率分频 33。 核对 D06-D010 qlzw25 的 并发共享状态 结论：功率 192 mW，且重试 4 次 / 温度 34 °C，同时深度 11 层。
+针对「深化·团队流程：OTA 双轨升级与回滚链路的测试审」复核资源释放路径：样例 qlzw25 给出总线 UART，同时步长 2135 byte | 误报率 12 % | 功率 456 mW，同时端口 :3000、掩码 0x38E4，且深度 7 级。盘点 qlzw25 记录日志字段结果：误报率 5 %，且分辨率 x480，队列 16 项 | 频率分频 33。核对 D06-D010 qlzw25 的并发共享状态结论：功率 192 mW，且重试 4 次 / 温度 34 °C，同时深度 11 层。
 
-盘点 qlzw25 在回滚步骤审查中记录 并发 11 任务；功率 551 mW | 误差 34 %；队列 62 项 / 样本 599 组，总线 ADC。 盘点 qlzw25 将 错误路径、失败复现 与 芯片 nRF52840 64 MHz | 种子 74141；阈值 69 %，功率 904 mW；频率 72 kHz、分辨率 x240 并列比对。
+盘点 qlzw25 在回滚步骤审查中记录并发 11 任务；功率 551 mW | 误差 34 %；队列 62 项 / 样本 599 组，总线 ADC。盘点 qlzw25 将错误路径、失败复现与芯片 nRF52840 64 MHz | 种子 74141；阈值 69 %，功率 904 mW；频率 72 kHz、分辨率 x240 并列比对。
 
 - 本页属于 D06 AI 辅助测试的集成与端到端测试，测试对象为「OTA 双轨升级与回滚链路」，主框架 pytest + requests / Playwright / k6，命令 `pytest -q -k ota_dual_run`，样本 32 条（D06-D010 / 样本 43 / 阈值 74% / 核验日期：2026-12-17）。
-- 失败案例为「团队流程：OTA 双轨升级与回滚链路 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-ota-dual-run-team.xml` 重跑并检查 JUnit 报告（D06-D010 / 样本 60 / 阈值 81% / 核验日期：2026-12-17）。
+- 失败案例为「团队流程：OTA 双轨升级与回滚链路审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/integration-ota-dual-run-team.xml` 重跑并检查 JUnit 报告（D06-D010 / 样本 60 / 阈值 81% / 核验日期：2026-12-17）。
 - 关键阈值：样本 32 条、变更行覆盖 0.86、变异杀死 0.87、种子 1032（D06-D010 / 样本 77 / 阈值 88% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D010 / 样本 94 / 阈值 95% / 核验日期：2026-12-17）。
 
 ## 关联阅读（qlzw25）
 
-- R08 基础页：[r08-010-integration-ota-dual-run.md](r08-010-integration-ota-dual-run.md)
-- 同模块 R08 关联页（D06-N005）：[r08-005-unit-framebuffer-offset.md](r08-005-unit-framebuffer-offset.md)
+- 基础页：[r08-010-integration-ota-dual-run.md](r08-010-integration-ota-dual-run.md)
+- 同模块关联页（D06-N005）：[r08-005-unit-framebuffer-offset.md](r08-005-unit-framebuffer-offset.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qlzw25）
@@ -179,3 +177,7 @@ k6 run --vus 5 --duration 10s tests/ota-dual-run_load.js
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Playwright 文档：[https://playwright.dev/docs/intro](https://playwright.dev/docs/intro)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - k6 文档：[https://k6.io/docs/](https://k6.io/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：边缘模型推理链路——数据一致性与验收证据](./r08-deepen-009-integration-model-infer-flow.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：重构行为保持契约——升级复查与验收证据](./r08-deepen-011-spec-refactor-contract.md)

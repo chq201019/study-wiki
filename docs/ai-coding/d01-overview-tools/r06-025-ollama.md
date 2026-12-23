@@ -1,9 +1,8 @@
 ---
-title: "Ollama：工具事实卡 的测试/CI 能力、权限与核验事实卡"
-description: "Ollama 的测试/CI 能力与核验事实卡：第2层 R06 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r06", "总览与工具选型", "新写", "r06", "tool", "ollama"]
+title: "Ollama：工具事实卡的测试/CI 能力、权限与核验事实卡"
+description: "Ollama 的测试/CI 能力与核验事实卡：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "ollama"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Ollama：工具事实卡 的测试/CI 能力、权限与核验事实卡
+# Ollama：工具事实卡的测试/CI 能力、权限与核验事实卡
 
-配置 zbhm11：电流 398 mA、总线 PWM、样本 83 条、频率 227 kHz、偏移 0xE18B。 示例 zbhm11：总线 UART，重试 4 次，样本 51 组，功率 396 mW，温度 55 °C，阈值 81 %；主题 Ollama 的测试/CI 能力与核验事实卡。 样例 zbhm11：掩码 0x26E3，电流 70 mA，时钟 156 MHz，重试 3 轮，功率 656 mW。
+配置 zbhm11：电流 398 mA、总线 PWM、样本 83 条、频率 227 kHz、偏移 0xE18B。示例 zbhm11：总线 UART，重试 4 次，样本 51 组，功率 396 mW，温度 55 °C，阈值 81 %；主题 Ollama 的测试/CI 能力与核验事实卡。样例 zbhm11：掩码 0x26E3，电流 70 mA，时钟 156 MHz，重试 3 轮，功率 656 mW。
 
 ## 适用范围与核验口径（fovcux）
 
@@ -31,14 +30,14 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 zbhm11：掩码 0x26E3；总线 I2C；电压 3.6 V；阈值 89 %。 跟踪 zbhm11：电流 197 mA；样本 12 组；超时 383 ms；掩码 0x8E30；校验 0x7B6B；重试 3 次。 跟踪 zbhm11：频率 551 kHz，时钟 16 MHz，样本 78 条，电流 85 mA，掩码 0xC385。
+复核 zbhm11：掩码 0x26E3；总线 I2C；电压 3.6 V；阈值 89 %。跟踪 zbhm11：电流 197 mA；样本 12 组；超时 383 ms；掩码 0x8E30；校验 0x7B6B；重试 3 次。跟踪 zbhm11：频率 551 kHz，时钟 16 MHz，样本 78 条，电流 85 mA，掩码 0xC385。
 
 ## 核心要点（8 条）（fovcux）
 
-1. 【Ollama】Ollama 的官方形态为 本地推理，命令行入口为 ollama，核验日期 2026-12-17（DMA / 79 ms / 核验日期：2026-12-17）（D01-new-025）
+1. 【Ollama】Ollama 的官方形态为本地推理，命令行入口为 ollama，核验日期 2026-12-17（DMA / 79 ms / 核验日期：2026-12-17）（D01-new-025）
 2. 非交互调用可用于 CI 与批量修复：`ollama run --non-interactive --timeout 94`，需设置最大轮数与超时避免失控（ADC / 86 ms / 核验日期：2026-12-17）（D01-new-025）
 3. 配置文件位置为 Modelfile，权限白名单只放开 pytest、git diff 与必要读取路径（PWM / 93 ms / 核验日期：2026-12-17）（D01-new-025）
-4. 工具接入点为 可配合代理的本地端点；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 100 ms / 核验日期：2026-12-17）（D01-new-025）
+4. 工具接入点为可配合代理的本地端点；MCP 或扩展配置应设置只读属性并限制参数范围（GPIO / 100 ms / 核验日期：2026-12-17）（D01-new-025）
 5. 门禁能力为 ollama serve 本地 API；对外部命令与写入操作保留审批与审计事件（CAN / 107 ms / 核验日期：2026-12-17）（D01-new-025）
 6. 许可口径为 MIT（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（SPI / 114 ms / 核验日期：2026-12-17）（D01-new-025）
 7. 自动化测试任务将输入上下文控制在 24000 tokens 内，输出保留 20% 余量并记录费用口径（CAN / 121 ms / 核验日期：2026-12-17）（D01-new-025）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat` | 步骤 4：执行或复核 | 记录退出码与原始输出（D01-new-025） |
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-new-025） |
 
-样例 zbhm11：接口 SPI；超时 355 ms；电压 2.9 V；样本 56 组；温度 50 °C。 核对 zbhm11：样本 64 条，阈值 65 %，偏移 0x0951，接口 GPIO，频率 765 kHz，步长 54 KB。 口径 zbhm11：功率 892 mW，超时 535 ms，电压 3.1 V，重试 4 次，阈值 92 %，总线 I2C。
+样例 zbhm11：接口 SPI；超时 355 ms；电压 2.9 V；样本 56 组；温度 50 °C。核对 zbhm11：样本 64 条，阈值 65 %，偏移 0x0951，接口 GPIO，频率 765 kHz，步长 54 KB。口径 zbhm11：功率 892 mW，超时 535 ms，电压 3.1 V，重试 4 次，阈值 92 %，总线 I2C。
 
 ```markdown
 # Ollama 规则文件（D01-new-025）
@@ -146,31 +145,34 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C094 / 112 MHz / 158 ms / 3.1 V / 85% / 212 KB / R06-D01 / E0265 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C094 / 112 MHz / 158 ms / 3.1 V / 85% / 212 KB / E0265 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fovcux）
 
-复核 zbhm11：时钟 116 MHz，接口 ADC，总线 SPI，频率 261 kHz，温度 89 °C。 配置 zbhm11：阈值 66 %，校验 0x7806，总线 DMA，时钟 151 MHz。 跟踪 zbhm11：样本 69 份，电流 461 mA，时钟 207 MHz，电压 2.2 V，超时 71 ms，步长 52 B；命令 ollama --version。
+复核 zbhm11：时钟 116 MHz，接口 ADC，总线 SPI，频率 261 kHz，温度 89 °C。配置 zbhm11：阈值 66 %，校验 0x7806，总线 DMA，时钟 151 MHz。跟踪 zbhm11：样本 69 份，电流 461 mA，时钟 207 MHz，电压 2.2 V，超时 71 ms，步长 52 B；命令 ollama --version。
 
-配置 zbhm11：电压 2.8 V；功率 578 mW；重试 4 次；步长 3 KB；接口 UART；频率 573 kHz。 复核 zbhm11：电流 614 mA、频率 204 kHz、偏移 0x0951、校验 0x93F1。 核对 zbhm11：偏移 0xF5FF；功率 199 mW；重试 6 次；总线 GPIO；阈值 79 %；频率 649 kHz。
+配置 zbhm11：电压 2.8 V；功率 578 mW；重试 4 次；步长 3 KB；接口 UART；频率 573 kHz。复核 zbhm11：电流 614 mA、频率 204 kHz、偏移 0x0951、校验 0x93F1。核对 zbhm11：偏移 0xF5FF；功率 199 mW；重试 6 次；总线 GPIO；阈值 79 %；频率 649 kHz。
 
-基线 zbhm11：步长 50 B，频率 714 kHz，温度 24 °C，电流 319 mA，接口 ADC。 口径 zbhm11：电压 2.8 V、功率 318 mW、时钟 84 MHz、温度 90 °C、超时 403 ms、重试 4 次。 跟踪 zbhm11：功率 100 mW；频率 579 kHz；总线 SPI；超时 155 ms；重试 6 次。 记录 zbhm11：偏移 0xF5FF；频率 692 kHz；总线 SPI；样本 29 份。 跟踪 zbhm11：频率 14 kHz，电流 31 mA，重试 8 次，接口 GPIO，掩码 0xC385。
+基线 zbhm11：步长 50 B，频率 714 kHz，温度 24 °C，电流 319 mA，接口 ADC。口径 zbhm11：电压 2.8 V、功率 318 mW、时钟 84 MHz、温度 90 °C、超时 403 ms、重试 4 次。跟踪 zbhm11：功率 100 mW；频率 579 kHz；总线 SPI；超时 155 ms；重试 6 次。记录 zbhm11：偏移 0xF5FF；频率 692 kHz；总线 SPI；样本 29 份。跟踪 zbhm11：频率 14 kHz，电流 31 mA，重试 8 次，接口 GPIO，掩码 0xC385。
 
 ## 关联阅读（fovcux）
 
-- R06 原位补强原页：[r01-010-cost-verification-subscription.md](r01-010-cost-verification-subscription.md)
-- 同模块 R06 关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
+- 同模块关联页（D01-new-017）：[r06-017-zed.md](r06-017-zed.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 njs63：样本 13 条，阈值 64%，超时 301 ms，校验 0x0AD5，I2C 总线 211 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 njs63：样本 36 条，阈值 68%，超时 290 ms，校验 0x013B，I2C 总线 209 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 njs63：样本 29 条，阈值 68%，超时 43 ms，校验 0x0238，CAN 总线 52 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。 记录 njs63：样本 81 条，阈值 73%，超时 136 ms，校验 0x0391，CAN 总线 24 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
+记录 njs63：样本 13 条，阈值 64%，超时 301 ms，校验 0x0AD5，I2C 总线 211 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 njs63：样本 36 条，阈值 68%，超时 290 ms，校验 0x013B，I2C 总线 209 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 njs63：样本 29 条，阈值 68%，超时 43 ms，校验 0x0238，CAN 总线 52 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。记录 njs63：样本 81 条，阈值 73%，超时 136 ms，校验 0x0391，CAN 总线 24 MHz，主题 Ollama 的测试/CI 能力与核验事实卡，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（fovcux）
 
-口径 zbhm11：电流 584 mA、温度 68 °C、偏移 0x0951、超时 104 ms。 示例 zbhm11：样本 118 条；重试 6 次；校验 0x25DD；超时 437 ms；温度 73 °C；接口 I2C。 对照 zbhm11：阈值 73 %，功率 296 mW，电压 1.9 V，样本 92 条，超时 549 ms。 记录 zbhm11：电压 2.4 V，偏移 0xA154，重试 7 次，总线 SPI，频率 46 kHz。 提醒 zbhm11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Ollama 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。 核对 zbhm11：记录 D01-new-025 的主题为「Ollama 的测试/CI 能力与核验事实卡」，命令 ollama --version 的退出码与原始输出需一并归档。
+口径 zbhm11：电流 584 mA、温度 68 °C、偏移 0x0951、超时 104 ms。示例 zbhm11：样本 118 条；重试 6 次；校验 0x25DD；超时 437 ms；温度 73 °C；接口 I2C。对照 zbhm11：阈值 73 %，功率 296 mW，电压 1.9 V，样本 92 条，超时 549 ms。记录 zbhm11：电压 2.4 V，偏移 0xA154，重试 7 次，总线 SPI，频率 46 kHz。提醒 zbhm11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Ollama 的测试/CI 能力与核验事实卡」记录不符以官方最新页面为准。核对 zbhm11：记录 D01-new-025 的主题为「Ollama 的测试/CI 能力与核验事实卡」，命令 ollama --version 的退出码与原始输出需一并归档。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Kiro：工具事实卡的测试/CI 能力、权限与核验事实卡](./r06-024-kiro.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Claude Code 的测试门禁、失败回退与许可核验](./r06-deepen-001-claude.md)

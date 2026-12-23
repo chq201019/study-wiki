@@ -1,138 +1,116 @@
 ---
-title: "X-03 API 深挖（R08 专题索引）"
-description: "X-03 API 深挖 R08 专题索引：共 100 节新建内容，与 R01–R07 累计 520 节。"
-tags:
-  - "round/r08"
-  - "branch/b"
-  - "rust"
-  - "rust-tutorial"
-  - "topic/x-api"
-category: "Rust 教程"
-round: "R08"
-updated: "2026-12-17"
-edition: "2024"
-toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
-verified_at: "2026-12-17"
+title: "X-03 API 深挖"
+description: "X-03 API 深挖：100 篇专题文章"
+sidebar_label: "专题索引"
 ---
-# X-03 API 深挖（R08 专题索引）
 
-> 本专题 R08 新建 **100** 节，与 R01 的 **30** 节、R02 的 **40** 节、R03 的 **50** 节、R04 的 **60** 节、R05 的 **70** 节、R06 的 **80** 节、R07 的 **90** 节累计 **520** 节（本索引页不计入正文计数）。适用 Rust edition 2024、rustc 1.85+ stable（核验日期 2026-12-17）。
+# X-03 API 深挖
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [R01 同专题索引](../r01-api/index.mdx) ｜ [R02 同专题索引](../r02-api/index.mdx) ｜ [R03 同专题索引](../r03-api/index.mdx) ｜ [R04 同专题索引](../r04-api/index.mdx) ｜ [R05 同专题索引](../r05-api/index.mdx) ｜ [R06 同专题索引](../r06-api/index.mdx) ｜ [R07 同专题索引](../r07-api/index.mdx) ｜ 配套 [嵌入式 Rust](../../rust-embedded/index.mdx) ｜ [软件栏目首页](../../../software/index.mdx)
+> 共 **100 篇**。返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
 
-## 专题目录（R08，100 节）
+## 专题目录（100 篇）
 
-1. [X-03 API 深挖 r08-api-01：macro_rules 匹配器 expr ident ty pat tt item](./r08-api-01.md) — `r08-api-01`
-2. [X-03 API 深挖 r08-api-02：macro_rules 重复语法与分隔符](./r08-api-02.md) — `r08-api-02`
-3. [X-03 API 深挖 r08-api-03：macro_rules 递归与累加器](./r08-api-03.md) — `r08-api-03`
-4. [X-03 API 深挖 r08-api-04：macro_rules 卫生性与 Span](./r08-api-04.md) — `r08-api-04`
-5. [X-03 API 深挖 r08-api-05：macro_export 与 $crate 路径](./r08-api-05.md) — `r08-api-05`
-6. [X-03 API 深挖 r08-api-06：proc_macro TokenStream 接口](./r08-api-06.md) — `r08-api-06`
-7. [X-03 API 深挖 r08-api-07：proc_macro Span 接口](./r08-api-07.md) — `r08-api-07`
-8. [X-03 API 深挖 r08-api-08：proc_macro Literal 接口](./r08-api-08.md) — `r08-api-08`
-9. [X-03 API 深挖 r08-api-09：proc_macro2 兼容层接口](./r08-api-09.md) — `r08-api-09`
-10. [X-03 API 深挖 r08-api-10：syn DeriveInput 结构](./r08-api-10.md) — `r08-api-10`
-11. [X-03 API 深挖 r08-api-11：syn DataStruct DataEnum 结构](./r08-api-11.md) — `r08-api-11`
-12. [X-03 API 深挖 r08-api-12：syn Fields 字段遍历](./r08-api-12.md) — `r08-api-12`
-13. [X-03 API 深挖 r08-api-13：syn Attribute Meta 接口](./r08-api-13.md) — `r08-api-13`
-14. [X-03 API 深挖 r08-api-14：syn parse_macro_input 接口](./r08-api-14.md) — `r08-api-14`
-15. [X-03 API 深挖 r08-api-15：syn Error to_compile_error 接口](./r08-api-15.md) — `r08-api-15`
-16. [X-03 API 深挖 r08-api-16：quote 插值规则](./r08-api-16.md) — `r08-api-16`
-17. [X-03 API 深挖 r08-api-17：quote_spanned 接口](./r08-api-17.md) — `r08-api-17`
-18. [X-03 API 深挖 r08-api-18：proc_macro_attribute 属性宏签名](./r08-api-18.md) — `r08-api-18`
-19. [X-03 API 深挖 r08-api-19：proc_macro_derive 属性解析](./r08-api-19.md) — `r08-api-19`
-20. [X-03 API 深挖 r08-api-20：build.rs cargo 指令接口](./r08-api-20.md) — `r08-api-20`
-21. [X-03 API 深挖 r08-api-21：env 编译期宏接口](./r08-api-21.md) — `r08-api-21`
-22. [X-03 API 深挖 r08-api-22：option_env 宏接口](./r08-api-22.md) — `r08-api-22`
-23. [X-03 API 深挖 r08-api-23：concat stringify 宏接口](./r08-api-23.md) — `r08-api-23`
-24. [X-03 API 深挖 r08-api-24：include include_str include_bytes 接口](./r08-api-24.md) — `r08-api-24`
-25. [X-03 API 深挖 r08-api-25：cfg cfg_attr 条件编译接口](./r08-api-25.md) — `r08-api-25`
-26. [X-03 API 深挖 r08-api-26：compile_error 宏接口](./r08-api-26.md) — `r08-api-26`
-27. [X-03 API 深挖 r08-api-27：assert matches 宏接口](./r08-api-27.md) — `r08-api-27`
-28. [X-03 API 深挖 r08-api-28：trybuild 测试接口](./r08-api-28.md) — `r08-api-28`
-29. [X-03 API 深挖 r08-api-29：cargo expand 命令接口](./r08-api-29.md) — `r08-api-29`
-30. [X-03 API 深挖 r08-api-30：rustc unpretty expanded 接口](./r08-api-30.md) — `r08-api-30`
-31. [X-03 API 深挖 r08-api-31：std::ptr read write 接口](./r08-api-31.md) — `r08-api-31`
-32. [X-03 API 深挖 r08-api-32：std::ptr copy copy_nonoverlapping 接口](./r08-api-32.md) — `r08-api-32`
-33. [X-03 API 深挖 r08-api-33：std::ptr add sub offset 接口](./r08-api-33.md) — `r08-api-33`
-34. [X-03 API 深挖 r08-api-34：std::ptr addr_of addr_of_mut 接口](./r08-api-34.md) — `r08-api-34`
-35. [X-03 API 深挖 r08-api-35：std::ptr null null_mut 接口](./r08-api-35.md) — `r08-api-35`
-36. [X-03 API 深挖 r08-api-36：std::ptr slice_from_raw_parts 接口](./r08-api-36.md) — `r08-api-36`
-37. [X-03 API 深挖 r08-api-37：std::mem size_of align_of 接口](./r08-api-37.md) — `r08-api-37`
-38. [X-03 API 深挖 r08-api-38：std::mem offset_of 接口](./r08-api-38.md) — `r08-api-38`
-39. [X-03 API 深挖 r08-api-39：std::mem MaybeUninit 接口](./r08-api-39.md) — `r08-api-39`
-40. [X-03 API 深挖 r08-api-40：std::mem assume_init 接口](./r08-api-40.md) — `r08-api-40`
-41. [X-03 API 深挖 r08-api-41：std::mem ManuallyDrop 接口](./r08-api-41.md) — `r08-api-41`
-42. [X-03 API 深挖 r08-api-42：std::mem transmute 接口](./r08-api-42.md) — `r08-api-42`
-43. [X-03 API 深挖 r08-api-43：std::mem zeroed 接口](./r08-api-43.md) — `r08-api-43`
-44. [X-03 API 深挖 r08-api-44：std::mem swap replace take 接口](./r08-api-44.md) — `r08-api-44`
-45. [X-03 API 深挖 r08-api-45：std::ptr NonNull 接口](./r08-api-45.md) — `r08-api-45`
-46. [X-03 API 深挖 r08-api-46：std::cell UnsafeCell 接口](./r08-api-46.md) — `r08-api-46`
-47. [X-03 API 深挖 r08-api-47：std::cell Cell RefCell 对照接口](./r08-api-47.md) — `r08-api-47`
-48. [X-03 API 深挖 r08-api-48：std::marker Send Sync 接口](./r08-api-48.md) — `r08-api-48`
-49. [X-03 API 深挖 r08-api-49：std::slice from_raw_parts 接口](./r08-api-49.md) — `r08-api-49`
-50. [X-03 API 深挖 r08-api-50：std::str from_utf8_unchecked 接口](./r08-api-50.md) — `r08-api-50`
-51. [X-03 API 深挖 r08-api-51：std::pin Pin 接口](./r08-api-51.md) — `r08-api-51`
-52. [X-03 API 深挖 r08-api-52：std::hint unreachable_unchecked 接口](./r08-api-52.md) — `r08-api-52`
-53. [X-03 API 深挖 r08-api-53：std::intrinsics 不稳定性说明](./r08-api-53.md) — `r08-api-53`
-54. [X-03 API 深挖 r08-api-54：Miri 标志与检测接口](./r08-api-54.md) — `r08-api-54`
-55. [X-03 API 深挖 r08-api-55：sanitizer 工具链接口](./r08-api-55.md) — `r08-api-55`
-56. [X-03 API 深挖 r08-api-56：extern C 语法与 unsafe extern](./r08-api-56.md) — `r08-api-56`
-57. [X-03 API 深挖 r08-api-57：unsafe no_mangle 属性接口](./r08-api-57.md) — `r08-api-57`
-58. [X-03 API 深挖 r08-api-58：export_name 属性接口](./r08-api-58.md) — `r08-api-58`
-59. [X-03 API 深挖 r08-api-59：repr C 与 repr transparent](./r08-api-59.md) — `r08-api-59`
-60. [X-03 API 深挖 r08-api-60：std::ffi CStr 接口](./r08-api-60.md) — `r08-api-60`
-61. [X-03 API 深挖 r08-api-61：std::ffi CString 接口](./r08-api-61.md) — `r08-api-61`
-62. [X-03 API 深挖 r08-api-62：std::ffi c_char c_int c_void](./r08-api-62.md) — `r08-api-62`
-63. [X-03 API 深挖 r08-api-63：CStr from_ptr 接口](./r08-api-63.md) — `r08-api-63`
-64. [X-03 API 深挖 r08-api-64：CStr to_str to_bytes 接口](./r08-api-64.md) — `r08-api-64`
-65. [X-03 API 深挖 r08-api-65：CString new from_vec 接口](./r08-api-65.md) — `r08-api-65`
-66. [X-03 API 深挖 r08-api-66：CString into_raw from_raw 接口](./r08-api-66.md) — `r08-api-66`
-67. [X-03 API 深挖 r08-api-67：回调 extern C fn 指针接口](./r08-api-67.md) — `r08-api-67`
-68. [X-03 API 深挖 r08-api-68：Option extern fn 空指针优化](./r08-api-68.md) — `r08-api-68`
-69. [X-03 API 深挖 r08-api-69：std::panic catch_unwind 接口](./r08-api-69.md) — `r08-api-69`
-70. [X-03 API 深挖 r08-api-70：std::process abort 接口](./r08-api-70.md) — `r08-api-70`
-71. [X-03 API 深挖 r08-api-71：errno 错误码约定接口](./r08-api-71.md) — `r08-api-71`
-72. [X-03 API 深挖 r08-api-72：bindgen Builder 配置接口](./r08-api-72.md) — `r08-api-72`
-73. [X-03 API 深挖 r08-api-73：bindgen allowlist 接口](./r08-api-73.md) — `r08-api-73`
-74. [X-03 API 深挖 r08-api-74：cbindgen Config 接口](./r08-api-74.md) — `r08-api-74`
-75. [X-03 API 深挖 r08-api-75：cc Build 接口](./r08-api-75.md) — `r08-api-75`
-76. [X-03 API 深挖 r08-api-76：Box into_raw from_raw 接口](./r08-api-76.md) — `r08-api-76`
-77. [X-03 API 深挖 r08-api-77：std::alloc Layout 接口](./r08-api-77.md) — `r08-api-77`
-78. [X-03 API 深挖 r08-api-78：#[link] 属性接口](./r08-api-78.md) — `r08-api-78`
-79. [X-03 API 深挖 r08-api-79：#[link_name] 接口](./r08-api-79.md) — `r08-api-79`
-80. [X-03 API 深挖 r08-api-80：ABI 整数宽度 bash 对照](./r08-api-80.md) — `r08-api-80`
-81. [X-03 API 深挖 r08-api-81：embedded-hal OutputPin 接口](./r08-api-81.md) — `r08-api-81`
-82. [X-03 API 深挖 r08-api-82：embedded-hal InputPin 接口](./r08-api-82.md) — `r08-api-82`
-83. [X-03 API 深挖 r08-api-83：embedded-hal DelayNs 接口](./r08-api-83.md) — `r08-api-83`
-84. [X-03 API 深挖 r08-api-84：embedded-hal I2c 接口](./r08-api-84.md) — `r08-api-84`
-85. [X-03 API 深挖 r08-api-85：embedded-hal SpiBus 接口](./r08-api-85.md) — `r08-api-85`
-86. [X-03 API 深挖 r08-api-86：embedded-hal SpiDevice 接口](./r08-api-86.md) — `r08-api-86`
-87. [X-03 API 深挖 r08-api-87：embedded-hal digital ErrorKind 接口](./r08-api-87.md) — `r08-api-87`
-88. [X-03 API 深挖 r08-api-88：embedded-graphics DrawTarget 接口](./r08-api-88.md) — `r08-api-88`
-89. [X-03 API 深挖 r08-api-89：embedded-graphics Drawable 接口](./r08-api-89.md) — `r08-api-89`
-90. [X-03 API 深挖 r08-api-90：embedded-graphics PixelColor Rgb565 接口](./r08-api-90.md) — `r08-api-90`
-91. [X-03 API 深挖 r08-api-91：embedded-graphics MonoFont Text 接口](./r08-api-91.md) — `r08-api-91`
-92. [X-03 API 深挖 r08-api-92：embedded-graphics Rectangle Primitive 接口](./r08-api-92.md) — `r08-api-92`
-93. [X-03 API 深挖 r08-api-93：embedded-hal-bus ExclusiveDevice 接口](./r08-api-93.md) — `r08-api-93`
-94. [X-03 API 深挖 r08-api-94：embedded-hal-bus RefCellDevice 接口](./r08-api-94.md) — `r08-api-94`
-95. [X-03 API 深挖 r08-api-95：embedded-hal-async I2c 接口](./r08-api-95.md) — `r08-api-95`
-96. [X-03 API 深挖 r08-api-96：embedded-hal-async SpiBus 接口](./r08-api-96.md) — `r08-api-96`
-97. [X-03 API 深挖 r08-api-97：embedded-io Read Write 接口](./r08-api-97.md) — `r08-api-97`
-98. [X-03 API 深挖 r08-api-98：embedded-storage NorFlash 接口](./r08-api-98.md) — `r08-api-98`
-99. [X-03 API 深挖 r08-api-99：embedded-storage ReadStorage WriteStorage 接口](./r08-api-99.md) — `r08-api-99`
-100. [X-03 API 深挖 r08-api-100：embassy-sync Channel Signal 接口](./r08-api-100.md) — `r08-api-100`
+1. [01 · X-03 API 深挖 macro_rules 匹配器 expr ident ty pat tt item](./r08-api-01.md)
+2. [02 · X-03 API 深挖 macro_rules 重复语法与分隔符](./r08-api-02.md)
+3. [03 · X-03 API 深挖 macro_rules 递归与累加器](./r08-api-03.md)
+4. [04 · X-03 API 深挖 macro_rules 卫生性与 Span](./r08-api-04.md)
+5. [05 · X-03 API 深挖 macro_export 与 $crate 路径](./r08-api-05.md)
+6. [06 · X-03 API 深挖 proc_macro TokenStream 接口](./r08-api-06.md)
+7. [07 · X-03 API 深挖 proc_macro Span 接口](./r08-api-07.md)
+8. [08 · X-03 API 深挖 proc_macro Literal 接口](./r08-api-08.md)
+9. [09 · X-03 API 深挖 proc_macro2 兼容层接口](./r08-api-09.md)
+10. [10 · X-03 API 深挖 syn DeriveInput 结构](./r08-api-10.md)
+11. [11 · X-03 API 深挖 syn DataStruct DataEnum 结构](./r08-api-11.md)
+12. [12 · X-03 API 深挖 syn Fields 字段遍历](./r08-api-12.md)
+13. [13 · X-03 API 深挖 syn Attribute Meta 接口](./r08-api-13.md)
+14. [14 · X-03 API 深挖 syn parse_macro_input 接口](./r08-api-14.md)
+15. [15 · X-03 API 深挖 syn Error to_compile_error 接口](./r08-api-15.md)
+16. [16 · X-03 API 深挖 quote 插值规则](./r08-api-16.md)
+17. [17 · X-03 API 深挖 quote_spanned 接口](./r08-api-17.md)
+18. [18 · X-03 API 深挖 proc_macro_attribute 属性宏签名](./r08-api-18.md)
+19. [19 · X-03 API 深挖 proc_macro_derive 属性解析](./r08-api-19.md)
+20. [20 · X-03 API 深挖 build.rs cargo 指令接口](./r08-api-20.md)
+21. [21 · X-03 API 深挖 env 编译期宏接口](./r08-api-21.md)
+22. [22 · X-03 API 深挖 option_env 宏接口](./r08-api-22.md)
+23. [23 · X-03 API 深挖 concat stringify 宏接口](./r08-api-23.md)
+24. [24 · X-03 API 深挖 include include_str include_bytes 接口](./r08-api-24.md)
+25. [25 · X-03 API 深挖 cfg cfg_attr 条件编译接口](./r08-api-25.md)
+26. [26 · X-03 API 深挖 compile_error 宏接口](./r08-api-26.md)
+27. [27 · X-03 API 深挖 assert matches 宏接口](./r08-api-27.md)
+28. [28 · X-03 API 深挖 trybuild 测试接口](./r08-api-28.md)
+29. [29 · X-03 API 深挖 cargo expand 命令接口](./r08-api-29.md)
+30. [30 · X-03 API 深挖 rustc unpretty expanded 接口](./r08-api-30.md)
+31. [31 · X-03 API 深挖 std::ptr read write 接口](./r08-api-31.md)
+32. [32 · X-03 API 深挖 std::ptr copy copy_nonoverlapping 接口](./r08-api-32.md)
+33. [33 · X-03 API 深挖 std::ptr add sub offset 接口](./r08-api-33.md)
+34. [34 · X-03 API 深挖 std::ptr addr_of addr_of_mut 接口](./r08-api-34.md)
+35. [35 · X-03 API 深挖 std::ptr null null_mut 接口](./r08-api-35.md)
+36. [36 · X-03 API 深挖 std::ptr slice_from_raw_parts 接口](./r08-api-36.md)
+37. [37 · X-03 API 深挖 std::mem size_of align_of 接口](./r08-api-37.md)
+38. [38 · X-03 API 深挖 std::mem offset_of 接口](./r08-api-38.md)
+39. [39 · X-03 API 深挖 std::mem MaybeUninit 接口](./r08-api-39.md)
+40. [40 · X-03 API 深挖 std::mem assume_init 接口](./r08-api-40.md)
+41. [41 · X-03 API 深挖 std::mem ManuallyDrop 接口](./r08-api-41.md)
+42. [42 · X-03 API 深挖 std::mem transmute 接口](./r08-api-42.md)
+43. [43 · X-03 API 深挖 std::mem zeroed 接口](./r08-api-43.md)
+44. [44 · X-03 API 深挖 std::mem swap replace take 接口](./r08-api-44.md)
+45. [45 · X-03 API 深挖 std::ptr NonNull 接口](./r08-api-45.md)
+46. [46 · X-03 API 深挖 std::cell UnsafeCell 接口](./r08-api-46.md)
+47. [47 · X-03 API 深挖 std::cell Cell RefCell 对照接口](./r08-api-47.md)
+48. [48 · X-03 API 深挖 std::marker Send Sync 接口](./r08-api-48.md)
+49. [49 · X-03 API 深挖 std::slice from_raw_parts 接口](./r08-api-49.md)
+50. [50 · X-03 API 深挖 std::str from_utf8_unchecked 接口](./r08-api-50.md)
+51. [51 · X-03 API 深挖 std::pin Pin 接口](./r08-api-51.md)
+52. [52 · X-03 API 深挖 std::hint unreachable_unchecked 接口](./r08-api-52.md)
+53. [53 · X-03 API 深挖 std::intrinsics 不稳定性说明](./r08-api-53.md)
+54. [54 · X-03 API 深挖 Miri 标志与检测接口](./r08-api-54.md)
+55. [55 · X-03 API 深挖 sanitizer 工具链接口](./r08-api-55.md)
+56. [56 · X-03 API 深挖 extern C 语法与 unsafe extern](./r08-api-56.md)
+57. [57 · X-03 API 深挖 unsafe no_mangle 属性接口](./r08-api-57.md)
+58. [58 · X-03 API 深挖 export_name 属性接口](./r08-api-58.md)
+59. [59 · X-03 API 深挖 repr C 与 repr transparent](./r08-api-59.md)
+60. [60 · X-03 API 深挖 std::ffi CStr 接口](./r08-api-60.md)
+61. [61 · X-03 API 深挖 std::ffi CString 接口](./r08-api-61.md)
+62. [62 · X-03 API 深挖 std::ffi c_char c_int c_void](./r08-api-62.md)
+63. [63 · X-03 API 深挖 CStr from_ptr 接口](./r08-api-63.md)
+64. [64 · X-03 API 深挖 CStr to_str to_bytes 接口](./r08-api-64.md)
+65. [65 · X-03 API 深挖 CString new from_vec 接口](./r08-api-65.md)
+66. [66 · X-03 API 深挖 CString into_raw from_raw 接口](./r08-api-66.md)
+67. [67 · X-03 API 深挖回调 extern C fn 指针接口](./r08-api-67.md)
+68. [68 · X-03 API 深挖 Option extern fn 空指针优化](./r08-api-68.md)
+69. [69 · X-03 API 深挖 std::panic catch_unwind 接口](./r08-api-69.md)
+70. [70 · X-03 API 深挖 std::process abort 接口](./r08-api-70.md)
+71. [71 · X-03 API 深挖 errno 错误码约定接口](./r08-api-71.md)
+72. [72 · X-03 API 深挖 bindgen Builder 配置接口](./r08-api-72.md)
+73. [73 · X-03 API 深挖 bindgen allowlist 接口](./r08-api-73.md)
+74. [74 · X-03 API 深挖 cbindgen Config 接口](./r08-api-74.md)
+75. [75 · X-03 API 深挖 cc Build 接口](./r08-api-75.md)
+76. [76 · X-03 API 深挖 Box into_raw from_raw 接口](./r08-api-76.md)
+77. [77 · X-03 API 深挖 std::alloc Layout 接口](./r08-api-77.md)
+78. [78 · X-03 API 深挖 #[link] 属性接口](./r08-api-78.md)
+79. [79 · X-03 API 深挖 #[link_name] 接口](./r08-api-79.md)
+80. [80 · X-03 API 深挖 ABI 整数宽度 bash 对照](./r08-api-80.md)
+81. [81 · X-03 API 深挖 embedded-hal OutputPin 接口](./r08-api-81.md)
+82. [82 · X-03 API 深挖 embedded-hal InputPin 接口](./r08-api-82.md)
+83. [83 · X-03 API 深挖 embedded-hal DelayNs 接口](./r08-api-83.md)
+84. [84 · X-03 API 深挖 embedded-hal I2c 接口](./r08-api-84.md)
+85. [85 · X-03 API 深挖 embedded-hal SpiBus 接口](./r08-api-85.md)
+86. [86 · X-03 API 深挖 embedded-hal SpiDevice 接口](./r08-api-86.md)
+87. [87 · X-03 API 深挖 embedded-hal digital ErrorKind 接口](./r08-api-87.md)
+88. [88 · X-03 API 深挖 embedded-graphics DrawTarget 接口](./r08-api-88.md)
+89. [89 · X-03 API 深挖 embedded-graphics Drawable 接口](./r08-api-89.md)
+90. [90 · X-03 API 深挖 embedded-graphics PixelColor Rgb565 接口](./r08-api-90.md)
+91. [91 · X-03 API 深挖 embedded-graphics MonoFont Text 接口](./r08-api-91.md)
+92. [92 · X-03 API 深挖 embedded-graphics Rectangle Primitive 接口](./r08-api-92.md)
+93. [93 · X-03 API 深挖 embedded-hal-bus ExclusiveDevice 接口](./r08-api-93.md)
+94. [94 · X-03 API 深挖 embedded-hal-bus RefCellDevice 接口](./r08-api-94.md)
+95. [95 · X-03 API 深挖 embedded-hal-async I2c 接口](./r08-api-95.md)
+96. [96 · X-03 API 深挖 embedded-hal-async SpiBus 接口](./r08-api-96.md)
+97. [97 · X-03 API 深挖 embedded-io Read Write 接口](./r08-api-97.md)
+98. [98 · X-03 API 深挖 embedded-storage NorFlash 接口](./r08-api-98.md)
+99. [99 · X-03 API 深挖 embedded-storage ReadStorage WriteStorage 接口](./r08-api-99.md)
+100. [100 · X-03 API 深挖 embassy-sync Channel Signal 接口](./r08-api-100.md)
 
-## 累计节数统计
+---
 
-| 批次 | 节数 | 目录 |
-| --- | ---: | --- |
-| R01 | 30 | `r01-api` |
-| R02 | 40 | `r02-api` |
-| R03 | 50 | `r03-api` |
-| R04 | 60 | `r04-api` |
-| R05 | 70 | `r05-api` |
-| R06 | 80 | `r06-api` |
-| R07 | 90 | `r07-api` |
-| R08 | 100 | `r08-api` |
-| 合计 | 520 | 不含索引页 |
+**返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一专题**：[X-02 错误图鉴](../r08-errors/index.mdx)

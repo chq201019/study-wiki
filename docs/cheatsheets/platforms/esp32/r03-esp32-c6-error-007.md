@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C6-WROOM-1 · R03-007）"
-description: "ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C6-WROOM-1）"
+description: "ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误；适用 ESP32-C6-WROOM-1 与 ESP-IDF v5.5.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/错误码"
   - "series/esp32-c6"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "错误码"
 series: "esp32-c6"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C6 / ESP32-C6-WROOM-1 / ESP-IDF v5.5.x"
@@ -23,9 +21,9 @@ sources:
   - "Espressif ESP32-C6 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C6-WROOM-1 · R03-007）
+# ESP32-C6 错误码速查表：UART RS485 方向切换丢包错误（ESP32-C6-WROOM-1）
 
-> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-007
+> **适用型号/版本**：ESP32-C6（代表：ESP32-C6-WROOM-1）｜ **SDK/工具链**：ESP-IDF v5.5.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,9 +42,9 @@ sources:
 3. **UART RS485 方向切换丢包错误｜典型错误与触发条件**：E (xxx) uart: uart_driver_install: ... already installed；ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）。记录完整报错/状态寄存器/波形与复现步骤，以免只凭最后一行日志猜测。
 4. **UART RS485 方向切换丢包错误｜状态与寄存器定位**：实板复验重点 ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） 与 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 的状态/错误标志；UART_INT_RAW_REG、UART_CONF0_REG 需回读；ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）。
 5. **UART RS485 方向切换丢包错误｜电气与接线排查**：3.3 V；GPIO 非 5 V 耐压；UART0 默认用于下载与日志，外设通信优先 UART1/UART2。先断电查短路/断路/上拉/终端/共地，再上电量 SDA/SCL/SCK/CS/TX/RX/CANH/CANL 电平与波形。
-6. **UART RS485 方向切换丢包错误｜时钟/波特率/位定时比对**：UART_CONF1_REG 与 uart_flush_input() 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 常由时钟误差、预分频或晶振负载电容引起。
+6. **UART RS485 方向切换丢包错误｜时钟/波特率/位定时比对**：UART_CONF1_REG 与 uart_flush_input 相应的时钟源/分频/采样点按数据手册重算；ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART RS485 方向切换丢包错误｜中断/DMA/标志清除边界**：UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
-8. **UART RS485 方向切换丢包错误｜四类总线错误交叉区分**：同页还需区分 I2C：E (xxx) i2c: i2c_master_bus_reset() 后 SDA 仍被拉低；SPI：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；CAN：ESP_ERR_INVALID_STATE（TWAI 未 install/start）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
+8. **UART RS485 方向切换丢包错误｜四类总线错误交叉区分**：同页还需区分 I2C：E (xxx) i2c: i2c_master_bus_reset 后 SDA 仍被拉低；SPI：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；CAN：ESP_ERR_INVALID_STATE（TWAI 未 install/start）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART RS485 方向切换丢包错误｜定位命令与日志**：idf.py -p /dev/ttyACM0 flash monitor；esptool.py --chip esp32c6 chip_id；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART RS485 方向切换丢包错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **UART RS485 方向切换丢包错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 E (xxx) uart: uart_driver_install: ... already installed 是否仍存在、openocd -f board/esp32c6-builtin.cfg 参数是否变化，并对比修改前后寄存器/波形。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C6 · R03-007
+// ESP-IDF v5.5.x · ESP32-C6 · 
 // 主题: UART RS485 方向切换丢包错误 | 适用: ESP32-C6-WROOM-1 | TX=GPIO16 RX=GPIO17
 #include "driver/uart.h"
 void r03_uart_init(void) {
@@ -84,68 +82,68 @@ void r03_uart_init(void) {
 
 ## 使用与核验建议
 
-围绕 ESP32-C6 的「UART RS485 方向切换丢包错误」，先在实板或仿真中测试 ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法），再对照 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 与下方表格完成设定复核。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-007 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 ESP32-C6 的「UART RS485 方向切换丢包错误」，先在实板或仿真中测试 ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法），再对照 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 与下方表格完成设定复核。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - E (xxx) uart: uart_driver_install: ... already installed。
 - ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）。
 - ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败）。
-- 复现边界：R03-007 的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
+- 复现边界：的结论以 ESP-IDF v5.5.x 与相应版本手册为基线，升级 SDK/换封装后需重测并记录差异。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「UART RS485 方向切换丢包错误」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-007）
+## 总线实作任务单
 
 - 任务 A（ESP32-C6-WROOM-1）：围绕「UART RS485 方向切换丢包错误」在 ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） 上搭建最小复验，记录 `esptool.py --chip esp32c6 chip_id` 的输出，并复核 `UART_CONF0_REG` 的读回值。
-- 任务 B：以 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 作交叉比对，对照 `UART_CONF1_REG` 与 `GPIO16 TX / GPIO17 RX（UART0，按板级原理图）` 比对波形、电平与状态标志，记录 R03-007 实测数据。
+- 任务 B：以 UART_FIFO_OVF / UART_BUFFER_FULL（未及时读出导致溢出） 作交叉比对，对照 `UART_CONF1_REG` 与 `GPIO16 TX / GPIO17 RX（UART0，按板级原理图）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）」边界场景，按本页定位步骤排查并用 `openocd -f board/esp32c6-builtin.cfg` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-007｜核验人/日期：______。
+- 验收记录：型号 ESP32-C6-WROOM-1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C6 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-007 复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
+#  复核命令单 | ESP32-C6 | ESP32-C6-WROOM-1
 # 主题: UART RS485 方向切换丢包错误 | 总线: UART | 焦点: ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）
 idf.py --version
 idf.py set-target esp32c6
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
-echo 'verify R03-007 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO16 TX / GPIO17 RX（UART0，按板级原理图）；WS2812 灯带（GPIO8，RMT TX） | ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） / UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） 复用与电平核对 | R03-007-P878 |
-| 寄存器与标志 | UART_CLKDIV_REG / UART_FIFO_REG | 示例地址 0x53；按 ESP32-C6 Technical Reference Manual v1.3 读回 | R03-007-R497 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-007-T450 |
-| 错误注入与恢复 | E (xxx) uart: uart_driver_install: ... already installed | 轮询超时 48 ms；清标志后重试并记录波形 | R03-007-E916 |
-| 复核命令与证据 | `openocd -f board/esp32c6-builtin.cfg` | ESP32-C6-WROOM-1；保留日志/抓包/寄存器读回 | R03-007-C115 |
+| 本页引脚组合 | GPIO16 TX / GPIO17 RX（UART0，按板级原理图）；WS2812 灯带（GPIO8，RMT TX） | ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） / UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） 复用与电平核对 | |
+| 寄存器与标志 | UART_CLKDIV_REG / UART_FIFO_REG | 示例地址 0x53；按 ESP32-C6 Technical Reference Manual v1.3 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | E (xxx) uart: uart_driver_install: ... already installed | 轮询超时 48 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `openocd -f board/esp32c6-builtin.cfg` | ESP32-C6-WROOM-1；保留日志/抓包/寄存器读回 | |
 
 - 本表比对顺序：GPIO16 TX / GPIO17 RX（UART0，按板级原理图） → UART_CLKDIV_REG → E (xxx) uart: uart_driver_install: ... already installed → `openocd -f board/esp32c6-builtin.cfg`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-007-esp32-c6-uart-1947；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x5F 0xEE 0xED 0x51 41` | UART 回显/帧解析比对 | R03-007-V997 |
-| V2 | `3F 0D 0A 0xB4 0x99 0x57 0x51 41` | UART 回显/帧解析比对 | R03-007-V648 |
-| V3 | `3F 0D 0A 0x39 0xC1 0xE8 0xC6 41` | UART 回显/帧解析比对 | R03-007-V462 |
-| V4 | `3F 0D 0A 0x89 0x43 0x04 0x06 41` | UART 回显/帧解析比对 | R03-007-V049 |
-| V5 | `3F 0D 0A 0xD4 0x5B 0xD1 0xA6 41` | UART 回显/帧解析比对 | R03-007-V511 |
-| V6 | `3F 0D 0A 0x96 0x68 0xF7 0xCA 41` | UART 回显/帧解析比对 | R03-007-V051 |
-| V7 | `3F 0D 0A 0x2A 0xF4 0xE3 0x30 41` | UART 回显/帧解析比对 | R03-007-V001 |
-| V8 | `3F 0D 0A 0x11 0xFA 0x6D 0x11 41` | UART 回显/帧解析比对 | R03-007-V206 |
+| V1 | `3F 0D 0A 0x5F 0xEE 0xED 0x51 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0xB4 0x99 0x57 0x51 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0x39 0xC1 0xE8 0xC6 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x89 0x43 0x04 0x06 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0xD4 0x5B 0xD1 0xA6 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x96 0x68 0xF7 0xCA 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x2A 0xF4 0xE3 0x30 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x11 0xFA 0x6D 0x11 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-007 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x53; SPEED=300000; BITRATE=500k; SAMPLE=81; TIMEOUT_MS=48
-echo 'R03-007 uart esp32-c6 210475'
+echo ' uart esp32-c6 210475'
 ```
 
 ## 来源与口径
@@ -164,5 +162,9 @@ echo 'R03-007 uart esp32-c6 210475'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-008（同系列同表型）](./r03-esp32-c6-error-008.md)
-- [上一轮同类速查表 R02](./r02-esp32-c6-error-007.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-c6-error-008.md)
+- [上一轮同类速查表](./r02-esp32-c6-error-007.md)
+
+---
+
+**上一篇**：[ESP32-C6 错误码速查表：UART DMA+IDLE 丢帧/分包错误（ESP32-C6-D](./r03-esp32-c6-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C6 错误码速查表：CAN 无 ACK/错误帧与总线关闭（ESP32-C6-DevK](./r03-esp32-c6-error-008.md)

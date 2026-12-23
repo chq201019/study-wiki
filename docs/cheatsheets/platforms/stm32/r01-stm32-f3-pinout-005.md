@@ -1,15 +1,13 @@
 ---
-title: "STM32F3 引脚映射速查表：PC13（STM32F303CCT6 · R01-005）"
-description: "STM32F3 引脚映射速查表：PC13；适用 STM32F303CCT6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F3 引脚映射速查表：PC13（STM32F303CCT6）"
+description: "STM32F3 引脚映射速查表：PC13；适用 STM32F303CCT6 与 STM32CubeF3 v1.11.5 / HAL v1.11.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F3 / STM32F303CCT6 / STM32CubeF3 v1.11.5 / HAL v1.11.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F3 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32F3 引脚映射速查表：PC13（STM32F303CCT6 · R01-005）
+# STM32F3 引脚映射速查表：PC13（STM32F303CCT6）
 
-> **适用型号/版本**：STM32F3（代表型号：STM32F303CCT6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F3（代表型号：STM32F303CCT6）｜ **SDK/工具链**：STM32CubeF3 v1.11.5 / HAL v1.11.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -35,16 +33,16 @@ sources:
 
 ## 12 个核心要点
 
-1. **PC13**：复用/功能为 板载 LED（BluePill/最小系统板）/ RTC_TAMP / GPIO；电气与使用约束：BluePill LED 低电平点亮；PC13 驱动能力有限（约 3mA）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+1. **PC13**：复用/功能为板载 LED（BluePill/最小系统板）/ RTC_TAMP / GPIO；电气与使用约束：BluePill LED 低电平点亮；PC13 驱动能力有限（约 3mA）。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **PB12–PB15**（SPI2_NSS/SCK/MISO/MOSI / GPIO）：SPI2 常用；片选默认高电平，上电配置为上拉输出；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **ADC/模拟输入（STM32F3）** 支持 按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **ADC/模拟输入（STM32F3）** 支持按数据手册；边界条件：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **PA2**：复用/功能为 GPIOA_2 / USART2_TX / ADC1_IN2 / TIM2_CH3；电气与使用约束：默认串口 TX 常用；连接 USB-TTL 交叉到 RX。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **PA1**（GPIOA_1 / ADC1_IN1 / TIM2_CH2 / USART2_RTS）：模拟/定时器复用；外接 5V 前查数据手册 FT 列；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PA9** 支持 GPIOA_9 / USART1_TX / TIM1_CH2 / USB_VBUS（部分）；边界条件：常用调试串口 TX；5V 容忍查 FT；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 7. **Flash/PSRAM/存储占用（STM32F3）**：复用/功能为 32–512 KB Flash，8–80 KB SRAM；电气与使用约束：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **PA12**（GPIOA_12 / USB_DP / CAN_TX（部分）/ TIM1_ETR）：USB D+ 或 CAN；USB 枚举失败查 D+/D- 与 3.3V；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **PA6** 支持 GPIOA_6 / SPI1_MISO / TIM3_CH1 / ADC1_IN6；边界条件：SPI MISO；复用功能号按系列 AFRL 表选择；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-10. **BOOT0 / NRST**：复用/功能为 启动选择 / 复位（低有效）；电气与使用约束：BOOT0 通过 10k 下拉到 GND 从主 Flash 启动；NRST 10k 上拉 + 100nF 到地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+10. **BOOT0 / NRST**：复用/功能为启动选择 / 复位（低有效）；电气与使用约束：BOOT0 通过 10k 下拉到 GND 从主 Flash 启动；NRST 10k 上拉 + 100nF 到地。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **PB6**（GPIOB_6 / I2C1_SCL / USART1_TX（重映射））：I2C SCL 常用；外接 4.7kΩ 上拉到 3.3V；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **电源与去耦（STM32F3）** 支持 VDD/GND/VDDA/IO 电压域与去耦；边界条件：2.0–3.6V；GPIO 多数 5V 容忍（FT）；每路电源就近 100nF + 1uF/10uF；模拟/射频电源滤波；大电流外设独立供电并与主控共地；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F3 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-f3-pinout-003](./r01-stm32-f3-pinout-003.md)
+
+---
+
+**上一篇**：[STM32F3 引脚映射速查表：PB7（Nucleo-F303RE）](./r01-stm32-f3-pinout-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F3 引脚映射速查表：低功耗/唤醒（STM32F3）（STM32F302R8T6](./r01-stm32-f3-pinout-006.md)

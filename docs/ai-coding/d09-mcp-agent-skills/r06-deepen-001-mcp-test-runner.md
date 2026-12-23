@@ -1,12 +1,10 @@
 ---
-title: "深化：MCP/Agent/Skills：MCP 测试运行器工具——R06 失败案例、复现验证与清单"
-description: "MCP 测试运行器工具：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "深化", "r06", "mcp", "deepen"]
+title: "深化：MCP/Agent/Skills：MCP 测试运行器工具—— 失败案例、复现验证与清单"
+description: "MCP 测试运行器工具：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d09-mcp-agent-skills/r06-001-mcp-test-runner.md"
 official_page: "https://modelcontextprotocol.io/specification"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：MCP/Agent/Skills：MCP 测试运行器工具——R06 失败案例、复现验证与清单
+# MCP/Agent/Skills：MCP 测试运行器工具—— 失败案例、复现验证与清单
 
-配置 dxwk08：校验 0x7494；步长 35 KB；超时 120 ms；阈值 66 %；功率 376 mW；偏移 0x3853。 记录 dxwk08：频率 589 kHz，电压 2.5 V，重试 1 轮，校验 0x6943，步长 45 B；主题 MCP 测试运行器工具。 复核 dxwk08：超时 296 ms；功率 592 mW；校验 0x9364；偏移 0x8AB6。
+配置 dxwk08：校验 0x7494；步长 35 KB；超时 120 ms；阈值 66 %；功率 376 mW；偏移 0x3853。记录 dxwk08：频率 589 kHz，电压 2.5 V，重试 1 轮，校验 0x6943，步长 45 B；主题 MCP 测试运行器工具。复核 dxwk08：超时 296 ms；功率 592 mW；校验 0x9364；偏移 0x8AB6。
 
 ## 适用范围与核验口径（amnupt）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 dxwk08：功率 473 mW；阈值 57 %；电流 47 mA；重试 8 次；步长 28 B。 配置 dxwk08：阈值 61 %，电流 862 mA，步长 24 KB，总线 SPI，频率 511 kHz。 归档 dxwk08：步长 9 B，校验 0x56FC，总线 I2C，接口 GPIO。
+口径 dxwk08：功率 473 mW；阈值 57 %；电流 47 mA；重试 8 次；步长 28 B。配置 dxwk08：阈值 61 %，电流 862 mA，步长 24 KB，总线 SPI，频率 511 kHz。归档 dxwk08：步长 9 B，校验 0x56FC，总线 I2C，接口 GPIO。
 
 ## 核心要点（8 条）（amnupt）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-deepen-001） |
 | `python3 -m pytest -q -k mcp_test_runner` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-deepen-001） |
 
-对照 dxwk08：样本 23 条；偏移 0x8F83；频率 382 kHz；总线 CAN；电流 263 mA。 验收 dxwk08：超时 461 ms；校验 0x56FC；阈值 64 %；功率 504 mW。 口径 dxwk08：校验 0x7494；温度 53 °C；电流 737 mA；时钟 9 MHz；重试 2 轮。
+对照 dxwk08：样本 23 条；偏移 0x8F83；频率 382 kHz；总线 CAN；电流 263 mA。验收 dxwk08：超时 461 ms；校验 0x56FC；阈值 64 %；功率 504 mW。口径 dxwk08：校验 0x7494；温度 53 °C；电流 737 mA；时钟 9 MHz；重试 2 轮。
 
 ```json
 {
@@ -146,27 +144,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020A3 / 32 MHz / 173 ms / 3.3 V / 90% / 227 KB / R06-D09 / E0795 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020A3 / 32 MHz / 173 ms / 3.3 V / 90% / 227 KB / E0795 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（amnupt）
 
-核对 dxwk08：超时 79 ms，样本 86 份，电压 2.8 V，重试 6 轮，频率 478 kHz。 核对 dxwk08：样本 103 组；超时 525 ms；阈值 82 %；频率 459 kHz；电压 2.9 V；功率 283 mW。 验收 dxwk08：超时 492 ms；功率 779 mW；电压 1.8 V；校验 0x6943；命令 python3 -m json.tool mcp.json。
+核对 dxwk08：超时 79 ms，样本 86 份，电压 2.8 V，重试 6 轮，频率 478 kHz。核对 dxwk08：样本 103 组；超时 525 ms；阈值 82 %；频率 459 kHz；电压 2.9 V；功率 283 mW。验收 dxwk08：超时 492 ms；功率 779 mW；电压 1.8 V；校验 0x6943；命令 python3 -m json.tool mcp.json。
 
-基线 dxwk08：重试 7 轮；电流 782 mA；步长 3 KB；频率 87 kHz。 样例 dxwk08：偏移 0x73A8、重试 4 轮、样本 116 条、时钟 185 MHz。 对照 dxwk08：功率 844 mW；接口 DMA；温度 24 °C；频率 67 kHz。
+基线 dxwk08：重试 7 轮；电流 782 mA；步长 3 KB；频率 87 kHz。样例 dxwk08：偏移 0x73A8、重试 4 轮、样本 116 条、时钟 185 MHz。对照 dxwk08：功率 844 mW；接口 DMA；温度 24 °C；频率 67 kHz。
 
-核对 dxwk08：重试 6 次；校验 0x56FC；时钟 35 MHz；样本 107 份。 复核 dxwk08：样本 79 组，掩码 0xA2E6，频率 659 kHz，步长 48 KB，超时 537 ms，校验 0x88B8。 记录 dxwk08：总线 SPI，电压 3.4 V，校验 0x9364，阈值 67 %，时钟 22 MHz，功率 707 mW。 归档 dxwk08：功率 891 mW，阈值 65 %，总线 DMA，掩码 0x300A。 配置 dxwk08：电流 557 mA；电压 3.3 V；功率 667 mW；校验 0x6943。
+核对 dxwk08：重试 6 次；校验 0x56FC；时钟 35 MHz；样本 107 份。复核 dxwk08：样本 79 组，掩码 0xA2E6，频率 659 kHz，步长 48 KB，超时 537 ms，校验 0x88B8。记录 dxwk08：总线 SPI，电压 3.4 V，校验 0x9364，阈值 67 %，时钟 22 MHz，功率 707 mW。归档 dxwk08：功率 891 mW，阈值 65 %，总线 DMA，掩码 0x300A。配置 dxwk08：电流 557 mA；电压 3.3 V；功率 667 mW；校验 0x6943。
 
 ## 关联阅读（amnupt）
 
-- R06 基础页：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
-- 同模块 R06 关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
+- 基础页：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
+- 同模块关联页（D09-new-011）：[r06-011-multi-agent-review.md](r06-011-multi-agent-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（amnupt）
 
-复核 dxwk08：校验 0x7494；阈值 57 %；电压 2.2 V；步长 2 KB；重试 6 轮。 对照 dxwk08：掩码 0xEB76，超时 408 ms，重试 2 轮，温度 68 °C，样本 112 份。 样例 dxwk08：总线 I2C，电流 283 mA，电压 2.5 V，步长 11 B。 验收 dxwk08：电流 121 mA，超时 127 ms，校验 0x9364，重试 2 次，步长 9 B。 提醒 dxwk08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 测试运行器工具」记录不符以官方最新页面为准。 核对 dxwk08：记录 D09-deepen-001 的主题为「MCP 测试运行器工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+复核 dxwk08：校验 0x7494；阈值 57 %；电压 2.2 V；步长 2 KB；重试 6 轮。对照 dxwk08：掩码 0xEB76，超时 408 ms，重试 2 轮，温度 68 °C，样本 112 份。样例 dxwk08：总线 I2C，电流 283 mA，电压 2.5 V，步长 11 B。验收 dxwk08：电流 121 mA，超时 127 ms，校验 0x9364，重试 2 次，步长 9 B。提醒 dxwk08：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 测试运行器工具」记录不符以官方最新页面为准。核对 dxwk08：记录 D09-deepen-001 的主题为「MCP 测试运行器工具」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：多 Skill 冲突裁决](./r06-013-skill-conflict-arbitration.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP 覆盖率与报告工具—— 失败案例、复现验证与](./r06-deepen-002-mcp-coverage-tool.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 规格驱动：API 迁移规格的需求追踪矩阵"
-description: "API 迁移规格 · 需求追踪矩阵：第2层 R08 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r08", "规格驱动开发", "R08新写", "r08", "api-migration", "trace-matrix"]
+title: " 规格驱动：API 迁移规格的需求追踪矩阵"
+description: "API 迁移规格 · 需求追踪矩阵：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "api-migration", "trace-matrix"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "Cucumber Gherkin 参考 · https://cucumber.io/docs/gherkin/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 规格驱动：API 迁移规格的需求追踪矩阵
+# 规格驱动：API 迁移规格的需求追踪矩阵
 
-证据 rhwk92 说明：涉及「API 迁移规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N005）。 对照 rhwk92 对照 权限审计 与 Gherkin 场景，固化 频率 179 MHz，且覆盖率 91 %、缓冲 453 byte；重试 8 次，频率分频 103。 复核 D03-N005 的条目时，rhwk92 与 ADR 决策 交叉验证 功率 1385 mW，且频率 164 kHz；另步长 3747 byte；另芯片 nRF52840 64 MHz。
+证据 rhwk92 说明：涉及「API 迁移规格 · 需求追踪矩阵」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D03-N005）。对照 rhwk92 对照权限审计与 Gherkin 场景，固化频率 179 MHz，且覆盖率 91 %、缓冲 453 byte；重试 8 次，频率分频 103。复核 D03-N005 的条目时，rhwk92 与 ADR 决策交叉验证功率 1385 mW，且频率 164 kHz；另步长 3747 byte；另芯片 nRF52840 64 MHz。
 
 ## 适用范围与核验口径（rhwk92）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 rhwk92 复跑 ADR 决策 检查，输出 依赖 18 项，同时帧率 10 fps；功率 1657 mW，步长 2635 B，偏移 0x00CE；缓冲 497 KB。 标注 rhwk92 锁定 行号 506 L，依赖 30 项；温度 33 °C；另校验 0x1FE7；并误报率 4 % 并回写 性能基线。 在错误路径步骤中，留档 rhwk92 先固定 超时 770 ms / 覆盖率 66 %；采样率 93 kHz，重试 8 次；另误差 40 % 再登记 契约校验。
+对照 rhwk92 复跑 ADR 决策检查，输出依赖 18 项，同时帧率 10 fps；功率 1657 mW，步长 2635 B，偏移 0x00CE；缓冲 497 KB。标注 rhwk92 锁定行号 506 L，依赖 30 项；温度 33 °C；另校验 0x1FE7；并误报率 4 % 并回写性能基线。在错误路径步骤中，留档 rhwk92 先固定超时 770 ms / 覆盖率 66 %；采样率 93 kHz，重试 8 次；另误差 40 % 再登记契约校验。
 
 ## 核心要点（8 条）（rhwk92）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q -k r08_acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-N005） |
 | `pytest -q -k api_migration_trace_matrix --junitxml=reports/api-migration-trace-matrix.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-N005） |
 
-示例 rhwk92 围绕 资源释放路径 与 接口契约 核对：深度 10 层，且覆盖率 90 % / 种子 60863、帧率 94 fps；端口 :8080，同时重试 8 次。 归档 rhwk92 围绕 权限范围 与 PRD 验收标准 核对：用例 77 条；并电流 550 mA；种子 18738、步长 691 B / 误报率 18 %。 盘点 rhwk92 对 张量量化 设置阈值并记录 种子 45967；另电压 32.6 V；并版本 v5.7.5、功率 1078 mW，且阈值 48 % / 深度 7 级。
+示例 rhwk92 围绕资源释放路径与接口契约核对：深度 10 层，且覆盖率 90 % / 种子 60863、帧率 94 fps；端口 :8080，同时重试 8 次。归档 rhwk92 围绕权限范围与 PRD 验收标准核对：用例 77 条；并电流 550 mA；种子 18738、步长 691 B / 误报率 18 %。盘点 rhwk92 对张量量化设置阈值并记录种子 45967；另电压 32.6 V；并版本 v5.7.5、功率 1078 mW，且阈值 48 % / 深度 7 级。
 
 ```markdown
 # 需求追踪矩阵（D03-N005）
@@ -138,22 +137,22 @@ def test_acceptance_api_migration_trace_matrix(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B03C / 104 MHz / 70 ms / 3.4 V / 79% / 124 KB / 48 kHz / 16 bit / R08-D03 / E0994 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B03C / 104 MHz / 70 ms / 3.4 V / 79% / 124 KB / 48 kHz / 16 bit / E0994 / 75 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rhwk92）
 
-复跑 rhwk92 对「API 迁移规格 · 需求追踪矩阵」做 依赖版本 抽检：采样率 78 kHz | 频率分频 180；并地址 0x40054174；并种子 63640；并校验 0x20EC；掩码 0xEFDF；线程 float32。 登记 rhwk92 将 兼容接口、MUST 条目 与 误差 14 % / 深度 2 级，同时重试 7 次，漏报率 5 % / 掩码 0x5821 并列比对。 在回滚步骤步骤中，配置 rhwk92 先固定 温度 12 °C；并用例 13 条；版本 v7.8.8 | 阈值 66 %，电压 33.6 V；频率分频 107 再登记 MUST 条目。
+复跑 rhwk92 对「API 迁移规格 · 需求追踪矩阵」做依赖版本抽检：采样率 78 kHz | 频率分频 180；并地址 0x40054174；并种子 63640；并校验 0x20EC；掩码 0xEFDF；线程 float32。登记 rhwk92 将兼容接口、MUST 条目与误差 14 % / 深度 2 级，同时重试 7 次，漏报率 5 % / 掩码 0x5821 并列比对。在回滚步骤步骤中，配置 rhwk92 先固定温度 12 °C；并用例 13 条；版本 v7.8.8 | 阈值 66 %，电压 33.6 V；频率分频 107 再登记 MUST 条目。
 
-抽查 rhwk92 复跑 规格漂移 检查，输出 采样率 29 Hz；频率 141 Hz，电压 20.4 V，误差 74 %，超时 131 ms，偏移 0x052D，同时依赖 38 个。 标注 rhwk92 对照 测试断言 与 规格漂移，固化 依赖 28 个，端口 :8080，且掩码 0xE9F5，行号 772 L，同时用例 52 条，电压 16.8 V、漏报率 1 %。 在输入边界步骤中，跟踪 rhwk92 先固定 温度 48 °C，端口 :8080；线程 S16_LE，功率 724 mW | 重试 6 次；采样率 57 Hz；另电压 26.6 V 再登记 回滚方案。
+抽查 rhwk92 复跑规格漂移检查，输出采样率 29 Hz；频率 141 Hz，电压 20.4 V，误差 74 %，超时 131 ms，偏移 0x052D，同时依赖 38 个。标注 rhwk92 对照测试断言与规格漂移，固化依赖 28 个，端口 :8080，且掩码 0xE9F5，行号 772 L，同时用例 52 条，电压 16.8 V、漏报率 1 %。在输入边界步骤中，跟踪 rhwk92 先固定温度 48 °C，端口 :8080；线程 S16_LE，功率 724 mW | 重试 6 次；采样率 57 Hz；另电压 26.6 V 再登记回滚方案。
 
-固化 rhwk92 检查时采样 功率 1738 mW，缓冲 435 byte；另温度 53 °C；并校验 0x058C、并发 20 线程、线程 float32，关联项 证据归档。 复核 D03-N005 的条目时，rhwk92 与 ADR 决策 交叉验证 偏移 0x01BC；并掩码 0xA634，地址 0x2000ADC8，同时功率 1308 mW | 分辨率 x800；版本 v8.7.4；另种子 4536。
+固化 rhwk92 检查时采样功率 1738 mW，缓冲 435 byte；另温度 53 °C；并校验 0x058C、并发 20 线程、线程 float32，关联项证据归档。复核 D03-N005 的条目时，rhwk92 与 ADR 决策交叉验证偏移 0x01BC；并掩码 0xA634，地址 0x2000ADC8，同时功率 1308 mW | 分辨率 x800；版本 v8.7.4；另种子 4536。
 
 - 主题「API 迁移规格 · 需求追踪矩阵」属于规格驱动开发模块，记录号 D03-N005，首选命令 `pytest --collect-only -q`，核验日期固定为 2026-12-17，样本 36 条（D03-N005 / 样本 56 / 阈值 73% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 36 条、阈值 66% 与超时 1310 ms，所有数字仅用于复算基线（D03-N005 / 样本 73 / 阈值 80% / 核验日期：2026-12-17）。
@@ -162,8 +161,8 @@ def test_acceptance_api_migration_trace_matrix(device):
 
 ## 关联阅读（rhwk92）
 
-- R08 配套深化页：[r08-deepen-005-api-migration-trace-matrix.md](r08-deepen-005-api-migration-trace-matrix.md)
-- 同模块 R08 关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
+- 配套深化页：[r08-deepen-005-api-migration-trace-matrix.md](r08-deepen-005-api-migration-trace-matrix.md)
+- 同模块关联页（D03-N014）：[r08-014-media-interface-gherkin.md](r08-014-media-interface-gherkin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rhwk92）
@@ -173,3 +172,7 @@ def test_acceptance_api_migration_trace_matrix(device):
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：API 迁移规格的Given-When-Then 验收](./r08-004-api-migration-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：行为保持重构规格的PRD 与验收标准](./r08-006-behavior-refactor-prd.md)

@@ -1,7 +1,6 @@
 ---
 category: chips
-description: STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符：面向 CH-01 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R05-CH-01-122）。
-round: R05
+description: STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符：面向 CH-01 的无线/网络/协议专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
 - IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
@@ -9,8 +8,6 @@ sources:
 - Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
 - 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
 tags:
-- round/r05
-- r05
 - chips
 - ch-01
 - 无线网络协议
@@ -28,20 +25,20 @@ verified_at: '2026-12-16'
 
 # STM32L0/L1/L4 低功耗无线节点：中断/DMA 与收发描述符（复盘）
 
-> 实测导向（R05-CH-01-122）：STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 在 STM32Cube HAL 与 STM32 系列 上以 LabNet-108 / 192.168.187.143 为示例网络参数，所有读数需按 datasheet 口径复核。
+> 实测导向：STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符在 STM32Cube HAL 与 STM32 系列上以 LabNet-108 / 192.168.187.143 为示例网络参数，所有读数需按 datasheet 口径复核。
 
 ## 知识点 1：STM32L0/L1/L4 低功耗无线节点 · 中断/DMA 与收发描述符：复盘结论与边界
 
-若只能保留一项验收证据，R05-CH-01-122 选择 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。在 R05-CH-01-122 中，STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 被量化成可测指标：20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms，并按 datasheet 口径分开记录。
+若只能保留一项验收证据，选择信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件下的连续 30 分钟抓包与日志，而不是单次 ping 成功。在中，STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符被量化成可测指标：20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms，并按 datasheet 口径分开记录。
 
-R05-CH-01-122 将主题 Wi-Fi 无线局域网 与 复盘 模式绑定，所有结论都带 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 的适用条件。
+ 将主题 Wi-Fi 无线局域网与复盘模式绑定，所有结论都带信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 的适用条件。
 
-- 记录号：R05-CH-01-122；对象：STM32L0/L1/L4 低功耗无线节点（CH-01 / Wi-Fi 无线局域网）。
+- 记录号：；对象：STM32L0/L1/L4 低功耗无线节点（CH-01 / Wi-Fi 无线局域网）。
 - 关键约束：Stop 2 约 1.5 µA（L4），RTC 周期唤醒，USART 唤醒约 20 µs，外接 LoRa/Wi-Fi 模组控制 EN 断电省电。
 - 目标模式：复盘；主参考：STM32Cube HAL 与 STM32 系列。
-- 核心判据：PA9/USART1_TX 电平/波形、USART_BRR 读回与 20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms 同时成立（R05-CH-01-122）。
+- 核心判据：PA9/USART1_TX 电平/波形、USART_BRR 读回与 20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms 同时成立。
 
-下表把 R05-CH-01-122 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -51,33 +48,33 @@ R05-CH-01-122 将主题 Wi-Fi 无线局域网 与 复盘 模式绑定，所有�
 | F4 引脚/通道 | PA9/USART1_TX；中断/事件 USART1_IRQn |
 | F5 异常与边界 | HAL_UART_ERROR_ORE；HAL_UART_ERROR_FE |
 | F6 公式/判据 | FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 14+0−54.2=-40.2 dBm，相对灵敏度 -90 dBm 余量 49.8 dB |
-| F7 工具链/平台 | STM32Cube HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器；记录号 R05-CH-01-122 |
+| F7 工具链/平台 | STM32Cube HAL 与 STM32 系列；STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器；记录号 |
 | F8 资料与版本 | STMicroelectronics STM32 Reference Manual 与 Datasheet；IEEE 802.3-2022；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：对照与取舍：STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符
 
-跨平台移植检查（R05-CH-01-122）：确认两端 TLS 库、MQTT QoS 行为、lwIP/socket 超时语义与时间同步方式一致后再切换业务。在 R05-CH-01-122 中比较 STM32L0/L1/L4 低功耗无线节点 的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
+跨平台移植检查：确认两端 TLS 库、MQTT QoS 行为、lwIP/socket 超时语义与时间同步方式一致后再切换业务。在中比较 STM32L0/L1/L4 低功耗无线节点的两种实现：硬件外设/专用协议栈抖动小但资源固定，软件模拟/AT 透传灵活但受调度延迟与超时影响。
 
-R05-CH-01-122 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R05-CH-01-122） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | STM32Cube HAL 与 STM32 系列 + HAL_GPIO_TogglePin + PA9/USART1_TX | STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器 验证 |
+| 本页方案 | STM32Cube HAL 与 STM32 系列 + HAL_GPIO_TogglePin + PA9/USART1_TX | STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器验证 |
 | 相邻硬件方案 | 外置专用模组/前端（增加 BOM 与面积） | 协议或射频性能更高，需核算成本与认证 |
 | 软件/AT 透传方案 | 串口 AT 指令或软件协议栈（省外设但占 CPU/内存） | 受调度延迟、超时与缓冲区影响 |
 | 移植注意 | USART_BRR、USART1_IRQn 与 HAL_SPI_TransmitReceive 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-R05-CH-01-122 所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；IEEE 802.3-2022 以 2026-12-16 核验；升级 SDK 或更换修订版后用 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 回归 HAL_GPIO_TogglePin 与 HAL_UART_ERROR_ORE。
+ 所引 STMicroelectronics STM32 Reference Manual 与 Datasheet；IEEE 802.3-2022 以 2026-12-16 核验；升级 SDK 或更换修订版后用信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 回归 HAL_GPIO_TogglePin 与 HAL_UART_ERROR_ORE。
 
-- 兼容提醒（R05-CH-01-122）：核对 PA9/USART1_TX 复用、USART_BRR/USART_ISR 位域与 USART1_IRQn 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 PA9/USART1_TX 复用、USART_BRR/USART_ISR 位域与 USART1_IRQn 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符实测与复核
 
-测量 STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 时，R05-CH-01-122 记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。对 STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 做稳定性测试，R05-CH-01-122 连续运行 ≥30 min 记录断连/重连次数、重传率与内存水位，稳定判据明确。
+测量 STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符时，记录频谱仪/示波器带宽、探头倍率、RBW 与触发电平，结果单位与坐标口径一并写入记录。对 STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符做稳定性测试，连续运行 ≥30 min 记录断连/重连次数、重传率与内存水位，稳定判据明确。
 
-R05-CH-01-122 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
+ 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）：
 
-| 测量项（R05-CH-01-122） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 射频/天线 | ch 11 / 20 MHz | VSWR 1.2 (S11 20.8 dB) | 回波损耗 ＜-10 dB | VNA SOLT 校准到天线口 |
 | 发射/接收 | TX 14 dBm + 0 dBi | 5 m 处 -40.2 dBm | 余量 ≥49.8 dB | 频谱仪 + iperf3 拉距 |
@@ -85,21 +82,21 @@ R05-CH-01-122 的测量/复核表（Wi-Fi 无线局域网，环境 25±2°C）�
 | 连接/省电 | DTIM 省电 | 连接保持 ≥30 min | 无异常断开 | 串口日志 + 电流探头 |
 | 边界/合规 | HAL_UART_ERROR_ORE | EIRP 不超法规限值 | 温升与功耗在预算内 | 传导测试 + 热像仪 |
 
-R05-CH-01-122 的数值口径为 datasheet，在 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件下用 STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器 复核；超差时按故障树核对 PA9/USART1_TX 与 USART_ISR。
+ 的数值口径为 datasheet，在信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件下用 STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器复核；超差时按故障树核对 PA9/USART1_TX 与 USART_ISR。
 
 ## 知识点 4：机制拆解：中断/DMA 与收发描述符如何作用于STM32L0/L1/L4 低功耗无线节点
 
-协议状态机视角（R05-CH-01-122）：STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 必须处理连接、认证、数据传输与断开四类事件，HAL_UART_ERROR_ORE 只是其中一种可观测表象。R05-CH-01-122 将 STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 与射频/协议资源绑定：USART_BRR 管收发窗口、USART_ISR 管状态与错误、USART1_IRQn 负责事件通知。
+协议状态机视角：STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符必须处理连接、认证、数据传输与断开四类事件，HAL_UART_ERROR_ORE 只是其中一种可观测表象。将 STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符与射频/协议资源绑定：USART_BRR 管收发窗口、USART_ISR 管状态与错误、USART1_IRQn 负责事件通知。
 
-- 平台事实（R05-CH-01-122）：STM32F407 USART1 挂在 APB2（84 MHz），BRR=84e6/(16×115200)≈45.57，实际波特率误差约 +0.16%。
-- 对象与接口（R05-CH-01-122）：STM32L0/L1/L4 低功耗无线节点 必须同时核对 PA9/USART1_TX、USART_BRR 与 USART_ISR 的实测/读回条件。
-- 公式展开（R05-CH-01-122）：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 14+0−54.2=-40.2 dBm，相对灵敏度 -90 dBm 余量 49.8 dB。
+- 平台事实：STM32F407 USART1 挂在 APB2（84 MHz），BRR=84e6/(16×115200)≈45.57，实际波特率误差约 +0.16%。
+- 对象与接口：STM32L0/L1/L4 低功耗无线节点必须同时核对 PA9/USART1_TX、USART_BRR 与 USART_ISR 的实测/读回条件。
+- 公式展开：FSPL=20log10(0.005 km)+20log10(2437 MHz)+32.44=54.2 dB；接收 14+0−54.2=-40.2 dBm，相对灵敏度 -90 dBm 余量 49.8 dB。
 
-R05-CH-01-122 的公式口径按 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
+ 的公式口径按信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 记录（数值口径 datasheet），条件变化须重新代入计算。
 
-R05-CH-01-122 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资料口径）：
+ 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资料口径）：
 
-| 基线项（R05-CH-01-122） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 供电/接口电平 | 3.3 V ±5%，峰值电流 350 mA，去耦 10 µF + 100 nF |
 | 时钟/频偏 | 32 MHz 主时钟，频偏 ±30 ppm，32.768 kHz RTC |
@@ -110,53 +107,53 @@ R05-CH-01-122 的核对基线（STM32Cube HAL 与 STM32 系列，2026-12-16 资�
 
 ## 知识点 5：从USART1_IRQn查STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符异常
 
-如果 STM32L0/L1/L4 低功耗无线节点 出现 HAL_UART_ERROR_ORE，R05-CH-01-122 建议先保存 USART_ISR 状态与 PA9/USART1_TX 波形/抓包，再用最小配置复现以隔离外围电路。面对 STM32L0/L1/L4 低功耗无线节点 的异常，R05-CH-01-122 按“供电 3.3 V→共地→引脚/天线→USART_BRR 配置→USART1_IRQn 计数→协议状态”六层排查。
+如果 STM32L0/L1/L4 低功耗无线节点出现 HAL_UART_ERROR_ORE，建议先保存 USART_ISR 状态与 PA9/USART1_TX 波形/抓包，再用最小配置复现以隔离外围电路。面对 STM32L0/L1/L4 低功耗无线节点的异常，按“供电 3.3 V→共地→引脚/天线→USART_BRR 配置→USART1_IRQn 计数→协议状态”六层排查。
 
-R05-CH-01-122 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R05-CH-01-122） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/连不上 | PA9/USART1_TX 复用、时钟/供电、USART_BRR 未使能 | 读回 USART_BRR 与 USART_ISR，量供电 3.3 V | 按初始化顺序修复并回归 |
 | HAL_UART_ERROR_ORE | 配置错误/天线匹配/远端不可达/证书问题 | 查 USART1_IRQn 计数、PA9/USART1_TX 波形与抓包 | 修正配置、匹配或证书后重试 |
-| HAL_UART_ERROR_FE | 信号弱/信道干扰/时序或超时不匹配 | 记录 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
+| HAL_UART_ERROR_FE | 信号弱/信道干扰/时序或超时不匹配 | 记录信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与日志时间戳 | 调信道/功率/超时与退避 |
 | 偶发断连/吞吐下降 | 供电跌落/温升/共存干扰/重传 | 记录 20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms 与 30 min 稳定性 | 加去耦、降额、改信道或重连策略 |
 
-R05-CH-01-122 的边界测试覆盖 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与 HAL_UART_ERROR_ORE / HAL_UART_ERROR_FE，每次只改一个变量并保留前后证据。
+ 的边界测试覆盖信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与 HAL_UART_ERROR_ORE / HAL_UART_ERROR_FE，每次只改一个变量并保留前后证据。
 
-- 边界清单（R05-CH-01-122）：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 HAL_UART_ERROR_ORE 与 HAL_UART_ERROR_FE；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、环境 25°C 至高温、弱网丢包 0.0%、异常 HAL_UART_ERROR_ORE 与 HAL_UART_ERROR_FE；修复前后写回复盘表。
 
 ## 知识点 6：STM32L0/L1/L4 低功耗无线节点的复盘证据链与复盘
 
-最后检查 STM32L0/L1/L4 低功耗无线节点 的跨栏目链接与资料来源，R05-CH-01-122 确认寄存器名、引脚号与版本说明均与当前页面一致。归档 STM32L0/L1/L4 低功耗无线节点 的 中断/DMA 与收发描述符 时，R05-CH-01-122 把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。
+最后检查 STM32L0/L1/L4 低功耗无线节点的跨栏目链接与资料来源，确认寄存器名、引脚号与版本说明均与当前页面一致。归档 STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符时，把固件 commit、配置表、仪器序列号与网络拓扑绑定，便于后续批次追溯。
 
-R05-CH-01-122 交付前逐项勾选：
-- [ ] 确认 STM32L0/L1/L4 低功耗无线节点 型号/修订版、STM32Cube HAL 与 STM32 系列 工具链版本（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）与记录号 R05-CH-01-122 已归档。
-- [ ] 核对 R05-CH-01-122 的 PA9/USART1_TX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认 STM32L0/L1/L4 低功耗无线节点型号/修订版、STM32Cube HAL 与 STM32 系列工具链版本（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）与记录号已归档。
+- [ ] 核对的 PA9/USART1_TX 复用、外围匹配/上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 USART_BRR 与 USART_ISR，确认 HAL_GPIO_TogglePin 调用成功且无 HAL_UART_ERROR_ORE。
-- [ ] 用频谱仪/示波器/抓包实测 R05-CH-01-122 的 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与 20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms。
-- [ ] 完成 复盘 边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HAL_UART_ERROR_FE 注入。
-- [ ] 保存 R05-CH-01-122 的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用频谱仪/示波器/抓包实测的信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 与 20 MHz/300 Mbps、RSSI -40.2 dBm、重传上限 5 次、Beacon 100 ms。
+- [ ] 完成复盘边界测试：3.3 V 拉偏、弱网/远距离 0.0% 丢包、错证书/错密钥与 HAL_UART_ERROR_FE 注入。
+- [ ] 保存的原始波形、寄存器转储、抓包/CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-R05-CH-01-122 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
+ 的数值口径为 datasheet，实物设计与认证前按具体型号数据手册与协议规范复核。
 
-- 资料与版本口径（R05-CH-01-122）：STMicroelectronics STM32 Reference Manual 与 Datasheet；IEEE 802.3-2022；寄存器、引脚、射频/协议参数均为面向 STM32L0/L1/L4 低功耗无线节点 的工程示例/复核基线，核验日期 2026-12-16。
+- 资料与版本口径：STMicroelectronics STM32 Reference Manual 与 Datasheet；IEEE 802.3-2022；寄存器、引脚、射频/协议参数均为面向 STM32L0/L1/L4 低功耗无线节点的工程示例/复核基线，核验日期 2026-12-16。
 
 ## 知识点 7：可复现步骤：STM32L0/L1/L4 低功耗无线节点的中断/DMA 与收发描述符
 
-为避免把配置错误误判为硬件故障，R05-CH-01-122 先用 STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器 检查时钟、复位与引脚复用，再观察 PA9/USART1_TX 的电平/波形。R05-CH-01-122 建议用 HAL_SPI_TransmitReceive 做旁路观测，对照 USART_BRR 读回值判断是硬件电平、驱动配置还是会话层问题。
+为避免把配置错误误判为硬件故障，先用 STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器检查时钟、复位与引脚复用，再观察 PA9/USART1_TX 的电平/波形。建议用 HAL_SPI_TransmitReceive 做旁路观测，对照 USART_BRR 读回值判断是硬件电平、驱动配置还是会话层问题。
 
-可复现步骤（R05-CH-01-122）：
-1. 确认 STM32Cube HAL 与 STM32 系列 工具链（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）版本与目标型号，记录 R05-CH-01-122 的 CH-01 基线与 2026-12-16 资料版本。
+可复现步骤：
+1. 确认 STM32Cube HAL 与 STM32 系列工具链（STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器）版本与目标型号，记录的 CH-01 基线与 2026-12-16 资料版本。
 2. 核对 PA9/USART1_TX 的复用、外围匹配/上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚/接口→射频/协议参数→使能收发→超时与重试”顺序写入 USART_BRR、USART_ISR，调用 HAL_GPIO_TogglePin 并立即读回。
-4. 以 信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件触发测试，保存 PA9/USART1_TX 波形或抓包与 HAL_SPI_TransmitReceive 输出，按 R05-CH-01-122 记录延迟/吞吐/误差。
-5. 注入 HAL_UART_ERROR_ORE 对应异常，确认 USART1_IRQn 计数、重连/保护动作与恢复时间符合本页故障树（R05-CH-01-122）。
+4. 以信道 11/20 MHz、14 dBm、RSSI -40.2 dBm 条件触发测试，保存 PA9/USART1_TX 波形或抓包与 HAL_SPI_TransmitReceive 输出，按记录延迟/吞吐/误差。
+5. 注入 HAL_UART_ERROR_ORE 对应异常，确认 USART1_IRQn 计数、重连/保护动作与恢复时间符合本页故障树。
 
-主代码示例（R05-CH-01-122，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-// R05-CH-01-122 | STM32L0/L1/L4 低功耗无线节点 | LabNet-108 | ch 11 (20 MHz) | 14 dBm
+//  | STM32L0/L1/L4 低功耗无线节点 | LabNet-108 | ch 11 (20 MHz) | 14 dBm
 /* 目标：HAL_GPIO_TogglePin 连接热点并读回 USART_BRR / USART_ISR，引脚 PA9/USART1_TX */
 int r05_wifi_join(void) {
     /* 1) 初始化射频与 NVS/配置：HAL_GPIO_TogglePin */
@@ -166,25 +163,29 @@ int r05_wifi_join(void) {
     return (int)1000;
 }
 /* 调试：HAL_SPI_TransmitReceive；天线 PA9/USART1_TX 需 50Ω 匹配与净空 */
-/* platform=stm cid=R05-CH-01-122 obj=STM32L0/L1/L4 低功耗无线节点 api=HAL_GPIO_TogglePin reg=USART_BRR pin=PA9/USART1_TX */
+/* platform=stm cid= obj=STM32L0/L1/L4 低功耗无线节点 api=HAL_GPIO_TogglePin reg=USART_BRR pin=PA9/USART1_TX */
 ```
 
-配套台架/网络检查命令（R05-CH-01-122，仅作教学基线，输出以实际仪器/网络为准）：
+配套台架/网络检查命令（仅作教学基线，输出以实际仪器/网络为准）：
 
 ```bash
-# R05-CH-01-122 台架/网络检查：STM32L0/L1/L4 低功耗无线节点 / 中断/DMA 与收发描述符
+#  台架/网络检查：STM32L0/L1/L4 低功耗无线节点 / 中断/DMA 与收发描述符
 # 期望：信道 11/20 MHz、14 dBm、RSSI -40.2 dBm；USART_BRR 读回与写入一致，PA9/USART1_TX 电平/波形正常
 # 若失败：先查 USART_ISR 状态位、HAL_UART_ERROR_ORE 与 HAL_UART_ERROR_FE，再记录 SSID LabNet-108、信道 11（20 MHz）、发射 14 dBm、天线 0 dBi、5 m 处 RSSI -40.2 dBm
-echo "case=R05-CH-01-122 batch=CH-01 topic=wifi pin=PA9/USART1_TX tool=STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器"
+echo "case= batch=CH-01 topic=wifi pin=PA9/USART1_TX tool=STM32CubeIDE + ST-LINK + 逻辑分析仪/示波器"
 ```
 
 
-调试记录 R05-CH-01-122：STM32L0/L1/L4 低功耗无线节点 连接 broker8.example.net 时出现 HAL_UART_ERROR_FE；先核对系统时间、证书链与 PA9/USART1_TX 电平，再读回 USART_BRR/USART_ISR，发现 HAL_GPIO_TogglePin 配置与对端不匹配；修改后复测通过并留下抓包证据。
+调试记录：STM32L0/L1/L4 低功耗无线节点连接 broker8.example.net 时出现 HAL_UART_ERROR_FE；先核对系统时间、证书链与 PA9/USART1_TX 电平，再读回 USART_BRR/USART_ISR，发现 HAL_GPIO_TogglePin 配置与对端不匹配；修改后复测通过并留下抓包证据。
 
-## 交叉链接（R05-CH-01-122）
+## 交叉链接
 
-以下链接用于把 R05-CH-01-122 中的 STM32L0/L1/L4 低功耗无线节点 与 中断/DMA 与收发描述符 放回 无线/网络/协议 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
+以下链接用于把中的 STM32L0/L1/L4 低功耗无线节点与中断/DMA 与收发描述符放回无线/网络/协议知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件协议”顺序延伸：
 
 - [MQTT/网络抓包排错首例：板卡/模块选型核对（对照）](/docs/quickstart/r05-qs07-wireless-debug/002-mqtt-05-02-board-module-check)（快速上手 · QS-07）
 - [辐射发射 RE 与暗室测量：50Ω 匹配与回波损耗（认证）](/docs/hardware/r05-hw07-emc-cert/071-wifi-05-03-impedance-match)（硬件开发 · HW-07）
 - [Socket API 与 lwIP netconn/raw：多节点并发与队列调度](/docs/software/r05-sw03-tcpip-stack/104-mqtt-15-17-multi-node-schedule)（软件编程 · SW-03）
+
+---
+
+**上一篇**：[STM32F767/H743 千兆以太网：时钟树与射频时钟（实战）](./078-ethernet-04-05-clock-tree-rf.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F407 ETH MAC + LwIP：以太网 MAC/PHY 接口（认证）](./080-ethernet-01-10-eth-mac-phy.md)

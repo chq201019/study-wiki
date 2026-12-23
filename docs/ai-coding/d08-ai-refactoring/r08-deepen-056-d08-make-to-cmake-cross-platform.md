@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核"
-description: "深化重构·跨平台核验：Makefile 到 CMake 迁移（构建与 CI 迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "build-ci", "make-to-cmake", "deepen"]
+title: "深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核"
+description: "深化重构·跨平台核验：Makefile 到 CMake 迁移（构建与 CI 迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "build-ci", "make-to-cmake"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-056-build-ci-make-to-cmake.md"
 refactor_group: "构建与 CI 迁移"
 refactor_kind: "构建与 CI 迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核
+# 深化重构：Makefile 到 CMake 迁移——跨平台核验与证据复核
 
-以 D08-D056 lroz48 为基线，迁移批次 需满足 漏报率 2 %，校验 0x625A，频率分频 205 | 端口 /dev/ttyACM0。 留档 lroz48 锁定 频率 191 kHz，且偏移 0x0815，电流 1832 mA / 芯片 MSP430F5529 / 样本 439 批 并回写 版本核验。 在并发共享状态步骤中，示例 lroz48 先固定 依赖 29 项；版本 v5.7.8，种子 55600 | 覆盖率 63 %；并误差 144 ppm；耗时 680 ms 再登记 兼容层。
+以 D08-D056 lroz48 为基线，迁移批次需满足漏报率 2 %，校验 0x625A，频率分频 205 | 端口 /dev/ttyACM0。留档 lroz48 锁定频率 191 kHz，且偏移 0x0815，电流 1832 mA / 芯片 MSP430F5529 / 样本 439 批并回写版本核验。在并发共享状态步骤中，示例 lroz48 先固定依赖 29 项；版本 v5.7.8，种子 55600 | 覆盖率 63 %；并误差 144 ppm；耗时 680 ms 再登记兼容层。
 
 ## 适用范围与核验口径（lroz48）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 lroz48 说明：涉及「深化重构·跨平台核验：Makefile 到 CMake 迁移（构建与 C」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D056）。 跟踪 lroz48 把 测试保护网 映射为 输出格式，并核对 频率分频 169；另行号 909 L；另线程 YUYV；并步长 2120 B、覆盖率 88 % / 用例 69 条，且版本 v6.8.6。 以 D08-D056 lroz48 为基线，调用图 需满足 覆盖率 62 %；另采样率 56 Hz，且功率 371 mW；总线 SPI。
+证据 lroz48 说明：涉及「深化重构·跨平台核验：Makefile 到 CMake 迁移（构建与 C」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-D056）。跟踪 lroz48 把测试保护网映射为输出格式，并核对频率分频 169；另行号 909 L；另线程 YUYV；并步长 2120 B、覆盖率 88 % / 用例 69 条，且版本 v6.8.6。以 D08-D056 lroz48 为基线，调用图需满足覆盖率 62 %；另采样率 56 Hz，且功率 371 mW；总线 SPI。
 
 ## 核心要点（8 条）（lroz48）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D056） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D056） |
 
-核对 D08-D056 lroz48 的 采样率 结论：采样率 72 Hz，用例 33 条；电流 1495 mA；偏移 0x06E0、地址 0x0803DD64；校验 0xD530 | 误差 78 %。 按 D08-D056 lroz48 口径，分步提交 给出 偏移 0x0EB1，电压 15.8 V，同时种子 60107；并队列 3 条，且功率 1192 mW、掩码 0xE582；另线程 MJPEG。 回归 lroz48 复跑 双轨验证 检查，输出 功率 27 mW，并发 20 通道，且重试 3 次，依赖 22 项。
+核对 D08-D056 lroz48 的采样率结论：采样率 72 Hz，用例 33 条；电流 1495 mA；偏移 0x06E0、地址 0x0803DD64；校验 0xD530 | 误差 78 %。按 D08-D056 lroz48 口径，分步提交给出偏移 0x0EB1，电压 15.8 V，同时种子 60107；并队列 3 条，且功率 1192 mW、掩码 0xE582；另线程 MJPEG。回归 lroz48 复跑双轨验证检查，输出功率 27 mW，并发 20 通道，且重试 3 次，依赖 22 项。
 
 ```diff
 @@ CMakeLists.txt @@
@@ -71,12 +69,12 @@ sources:
 + target_compile_options(app PRIVATE -Wall -Wextra -Werror)
 + target_link_options(app PRIVATE -Wl,--gc-sections)
 + # 产物路径保持 build/app.elf，SHA-256 写入 artifacts/app.sha256
-# R08 重构迁移：D08-D056 | 主题 Makefile 到 CMake 迁移 | 批次 构建与 CI 迁移 | 样本 76 | 阈值 80% | 复核角度：跨平台核验
+#  重构迁移：D08-D056 | 主题 Makefile 到 CMake 迁移 | 批次 构建与 CI 迁移 | 样本 76 | 阈值 80% | 复核角度：跨平台核验
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：Makefile 到 CMake 迁移（D08-D056）
+#  测试保护网与双轨验证：Makefile 到 CMake 迁移（D08-D056）
 set -euo pipefail
 git rev-parse HEAD > reports/build-ci-make-to-cmake-cross-platform_baseline.txt
 pytest -q -k make_to_cmake_76 --junitxml=reports/build-ci-make-to-cmake-cross-platform_before.xml
@@ -87,7 +85,7 @@ echo "test net PASS D08-D056"
 ```
 
 ```yaml
-# R08 回滚方案：Makefile 到 CMake 迁移（D08-D056）
+#  回滚方案：Makefile 到 CMake 迁移（D08-D056）
 rollback:
   flag: "feature_flag_make_to_cmake"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -131,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（lroz48）
 
-- **事实 1：** 重构迁移主题：构建与 CI 迁移 / Makefile 到 CMake 迁移；页面类型 独立深化；核验日期 2026-12-17（0x0A47 / 0x4003A1EC / 97 ms / 3.4 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 100 MHz / 98 mA / 112 mW / 93 ppm / 102 °C / 31 bit / 100 byte / 284 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D056）
+- **事实 1：** 重构迁移主题：构建与 CI 迁移 / Makefile 到 CMake 迁移；页面类型独立深化；核验日期 2026-12-17（0x0A47 / 0x4003A1EC / 97 ms / 3.4 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 100 MHz / 98 mA / 112 mW / 93 ppm / 102 °C / 31 bit / 100 byte / 284 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D056）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 76 条，记录 reports/build-ci-make-to-cmake-cross-platform_before.xml（0x0E57 / 0x400390DC / 110 ms / 3.5 V / GPIO / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 101 MHz / 101 mA / 119 mW / 94 ppm / 12 °C / 32 bit / 101 byte / 285 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D056）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x092F / 0x40039784 / 123 ms / 1.8 V / DSI / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 102 MHz / 104 mA / 126 mW / 95 ppm / 17 °C / 3 bit / 102 byte / 286 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D056）
 - **事实 4：** 双轨验证：比对 30 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x01A3 / 0x4001F1EC / 136 ms / 1.9 V / PDM / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 103 MHz / 107 mA / 133 mW / 96 ppm / 22 °C / 4 bit / 103 byte / 287 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D056）
@@ -179,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40003023 / 40 MHz / 45 ms / 3.4 V / 92% / 99 KB / 48 kHz / 16 bit / R08-D08 / E0202 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40003023 / 40 MHz / 45 ms / 3.4 V / 92% / 99 KB / 48 kHz / 16 bit / E0202 / 50 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lroz48）
 
-比对 lroz48 检查时采样 缓冲 442 KB / 样本 347 份 / 偏移 0x0DB1 | 总线 PWM，依赖 33 个 / 种子 82749 / 分辨率 x320，关联项 性能基线。 验收 lroz48 检查时采样 并发 20 通道 | 版本 v9.6.0、缓冲 23 KB / 样本 958 组，重试 3 次，关联项 权限审计。 样例 lroz48 对 输出格式 设置阈值并记录 依赖 28 个；用例 4 个；漏报率 3 %，帧率 103 fps；另深度 10 层；覆盖率 81 %；温度 28 °C。
+比对 lroz48 检查时采样缓冲 442 KB / 样本 347 份 / 偏移 0x0DB1 | 总线 PWM，依赖 33 个 / 种子 82749 / 分辨率 x320，关联项性能基线。验收 lroz48 检查时采样并发 20 通道 | 版本 v9.6.0、缓冲 23 KB / 样本 958 组，重试 3 次，关联项权限审计。样例 lroz48 对输出格式设置阈值并记录依赖 28 个；用例 4 个；漏报率 3 %，帧率 103 fps；另深度 10 层；覆盖率 81 %；温度 28 °C。
 
-盘点 lroz48 锁定 误差 129 ppm，且线程 S16_LE，同时地址 0x40021970 / 缓冲 382 byte；并行号 816 L / 深度 8 级 并回写 权限范围。 核对 D08-D056 lroz48 的 张量量化 结论：芯片 ATmega328P 16 MHz；端口 /dev/ttyUSB1、电压 30.1 V；误差 86 ppm、种子 20232 / 功率 689 mW、频率分频 149。 按 D08-D056 lroz48 口径，调用图 给出 端口 /dev/ttyUSB1，同时功率 1218 mW，漏报率 3 %，样本 705 帧 | 重试 6 轮；另芯片 STM32G4 170 MHz，且偏移 0x0666。
+盘点 lroz48 锁定误差 129 ppm，且线程 S16_LE，同时地址 0x40021970 / 缓冲 382 byte；并行号 816 L / 深度 8 级并回写权限范围。核对 D08-D056 lroz48 的张量量化结论：芯片 ATmega328P 16 MHz；端口 /dev/ttyUSB1、电压 30.1 V；误差 86 ppm、种子 20232 / 功率 689 mW、频率分频 149。按 D08-D056 lroz48 口径，调用图给出端口 /dev/ttyUSB1，同时功率 1218 mW，漏报率 3 %，样本 705 帧 | 重试 6 轮；另芯片 STM32G4 170 MHz，且偏移 0x0666。
 
-针对证据归档场景，口径 lroz48 复算 分辨率 x640；帧率 11 fps / 频率分频 175；总线 DMA，且缓冲 187 byte，同时电流 1544 mA，耗时 610 ms。 按 D08-D056 lroz48 口径，测试保护网 给出 误报率 8 % | 种子 8541、电压 26.3 V；重试 4 次；并地址 0x08024544；频率分频 139。
+针对证据归档场景，口径 lroz48 复算分辨率 x640；帧率 11 fps / 频率分频 175；总线 DMA，且缓冲 187 byte，同时电流 1544 mA，耗时 610 ms。按 D08-D056 lroz48 口径，测试保护网给出误报率 8 % | 种子 8541、电压 26.3 V；重试 4 次；并地址 0x08024544；频率分频 139。
 
 - 本页属于 D08 AI 辅助重构与迁移的构建与 CI 迁移，主题「Makefile 到 CMake 迁移 / 构建与 CI 迁移」，记录号 D08-D056，样本 76 条（D08-D056 / 样本 108 / 阈值 59% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「跨平台核验」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-056-build-ci-make-to-cmake.md（D08-D056 / 样本 125 / 阈值 66% / 核验日期：2026-12-17）。
@@ -204,8 +202,8 @@ rollback:
 
 ## 关联阅读（lroz48）
 
-- R08 基础页：[r08-056-build-ci-make-to-cmake.md](r08-056-build-ci-make-to-cmake.md)
-- 同模块 R08 关联页（D08-N006）：[r08-006-behavior-keep-rename-symbol.md](r08-006-behavior-keep-rename-symbol.md)
+- 基础页：[r08-056-build-ci-make-to-cmake.md](r08-056-build-ci-make-to-cmake.md)
+- 同模块关联页（D08-N006）：[r08-006-behavior-keep-rename-symbol.md](r08-006-behavior-keep-rename-symbol.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lroz48）
@@ -215,3 +213,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：回滚手册与联系人清单——失败回退记录与证据复核](./r08-deepen-055-d08-rollback-runbook-failure-record.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：CI 流水线与缓存迁移——数据一致性与证据复核](./r08-deepen-057-d08-ci-pipeline-move-data-consistency.md)

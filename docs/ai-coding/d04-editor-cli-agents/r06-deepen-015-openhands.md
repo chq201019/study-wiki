@@ -1,12 +1,10 @@
 ---
 title: "深化：OpenHands 的非交互批量、权限回退与审计核验"
-description: "OpenHands 的非交互批量、权限回退与审计核验：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "深化", "r06", "tool", "openhands", "deepen"]
+description: "OpenHands 的非交互批量、权限回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "openhands"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d04-editor-cli-agents/r06-015-openhands.md"
 fact_card: true
 official_page: "https://docs.all-hands.dev/"
@@ -17,9 +15,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：OpenHands 的非交互批量、权限回退与审计核验
+# OpenHands 的非交互批量、权限回退与审计核验
 
-对照 fuks90：超时 456 ms，掩码 0x87CD，总线 SPI，阈值 94 %。 记录 fuks90：总线 CAN；校验 0x3460；阈值 55 %；电压 3.5 V；主题 OpenHands 的非交互批量、权限回退与审计核验。 归档 fuks90：超时 85 ms；校验 0x3460；电压 3.1 V；接口 UART。
+对照 fuks90：超时 456 ms，掩码 0x87CD，总线 SPI，阈值 94 %。记录 fuks90：总线 CAN；校验 0x3460；阈值 55 %；电压 3.5 V；主题 OpenHands 的非交互批量、权限回退与审计核验。归档 fuks90：超时 85 ms；校验 0x3460；电压 3.1 V；接口 UART。
 
 ## 适用范围与核验口径（wwrgdj）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://docs.all-hands.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-记录 fuks90：偏移 0xF4D7；掩码 0x87CD；阈值 91 %；接口 UART；功率 236 mW；总线 GPIO。 跟踪 fuks90：样本 78 条，校验 0x3460，电压 3.0 V，温度 37 °C。 配置 fuks90：频率 118 kHz；偏移 0xF5ED；超时 480 ms；样本 71 条；电压 2.2 V；阈值 95 %。
+记录 fuks90：偏移 0xF4D7；掩码 0x87CD；阈值 91 %；接口 UART；功率 236 mW；总线 GPIO。跟踪 fuks90：样本 78 条，校验 0x3460，电压 3.0 V，温度 37 °C。配置 fuks90：频率 118 kHz；偏移 0xF5ED；超时 480 ms；样本 71 条；电压 2.2 V；阈值 95 %。
 
 ## 核心要点（8 条）（wwrgdj）
 
-1. 【OpenHands】OpenHands 的官方形态为 云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（DMA / 101 ms / 核验日期：2026-12-17）（D04-deepen-015）
+1. 【OpenHands】OpenHands 的官方形态为云端/容器代理，命令行入口为 openhands，核验日期 2026-12-17（DMA / 101 ms / 核验日期：2026-12-17）（D04-deepen-015）
 2. 非交互调用可用于 CI 与批量修复：`openhands run --non-interactive --timeout 104`，需设置最大轮数与超时避免失控（GPIO / 108 ms / 核验日期：2026-12-17）（D04-deepen-015）
 3. 配置文件位置为 config.toml，权限白名单只放开 pytest、git diff 与必要读取路径（GPIO / 115 ms / 核验日期：2026-12-17）（D04-deepen-015）
 4. 工具接入点为 MCP 工具接入；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 122 ms / 核验日期：2026-12-17）（D04-deepen-015）
@@ -57,7 +55,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-deepen-015） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-deepen-015） |
 
-配置 fuks90：电流 416 mA、总线 SPI、步长 43 B、超时 492 ms。 归档 fuks90：温度 89 °C，总线 DMA，电压 2.2 V，接口 PWM，步长 37 B。 验收 fuks90：功率 253 mW；偏移 0xF5ED；掩码 0xFD31；电流 841 mA；温度 38 °C。
+配置 fuks90：电流 416 mA、总线 SPI、步长 43 B、超时 492 ms。归档 fuks90：温度 89 °C，总线 DMA，电压 2.2 V，接口 PWM，步长 37 B。验收 fuks90：功率 253 mW；偏移 0xF5ED；掩码 0xFD31；电流 841 mA；温度 38 °C。
 
 ```toml
 model = "provider/model-id"
@@ -151,31 +149,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40006083 / 64 MHz / 141 ms / 3.3 V / 73% / 195 KB / R06-D04 / E0953 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40006083 / 64 MHz / 141 ms / 3.3 V / 73% / 195 KB / E0953 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（wwrgdj）
 
-样例 fuks90：校验 0xA20C、偏移 0xF5ED、功率 886 mW、电压 3.2 V。 基线 fuks90：步长 47 B；功率 360 mW；阈值 82 %；超时 313 ms；样本 86 条；总线 PWM。 对照 fuks90：阈值 72 %；电流 543 mA；样本 12 份；步长 41 KB；接口 CAN；偏移 0x2FEB；命令 openhands --version。
+样例 fuks90：校验 0xA20C、偏移 0xF5ED、功率 886 mW、电压 3.2 V。基线 fuks90：步长 47 B；功率 360 mW；阈值 82 %；超时 313 ms；样本 86 条；总线 PWM。对照 fuks90：阈值 72 %；电流 543 mA；样本 12 份；步长 41 KB；接口 CAN；偏移 0x2FEB；命令 openhands --version。
 
-口径 fuks90：电流 549 mA，时钟 18 MHz，样本 28 条，超时 528 ms，重试 4 轮，电压 3.3 V。 基线 fuks90：校验 0xA20C；偏移 0xF5ED；超时 181 ms；样本 68 份。 核对 fuks90：功率 231 mW；超时 498 ms；校验 0x7CD7；接口 DMA；偏移 0x0C49。
+口径 fuks90：电流 549 mA，时钟 18 MHz，样本 28 条，超时 528 ms，重试 4 轮，电压 3.3 V。基线 fuks90：校验 0xA20C；偏移 0xF5ED；超时 181 ms；样本 68 份。核对 fuks90：功率 231 mW；超时 498 ms；校验 0x7CD7；接口 DMA；偏移 0x0C49。
 
-基线 fuks90：阈值 76 %，偏移 0xF5ED，总线 SPI，校验 0x0C01，重试 2 轮，功率 844 mW。 示例 fuks90：样本 31 份，温度 42 °C，步长 31 B，电压 3.2 V，电流 865 mA，校验 0x4620。 口径 fuks90：频率 783 kHz，校验 0x3460，总线 SPI，功率 794 mW，样本 60 组，接口 UART。 跟踪 fuks90：接口 UART、时钟 55 MHz、校验 0x7CD7、阈值 58 %、功率 237 mW。 复核 fuks90：频率 532 kHz；电压 2.0 V；重试 1 轮；温度 93 °C；功率 193 mW。
+基线 fuks90：阈值 76 %，偏移 0xF5ED，总线 SPI，校验 0x0C01，重试 2 轮，功率 844 mW。示例 fuks90：样本 31 份，温度 42 °C，步长 31 B，电压 3.2 V，电流 865 mA，校验 0x4620。口径 fuks90：频率 783 kHz，校验 0x3460，总线 SPI，功率 794 mW，样本 60 组，接口 UART。跟踪 fuks90：接口 UART、时钟 55 MHz、校验 0x7CD7、阈值 58 %、功率 237 mW。复核 fuks90：频率 532 kHz；电压 2.0 V；重试 1 轮；温度 93 °C；功率 193 mW。
 
 ## 关联阅读（wwrgdj）
 
-- R06 基础页：[r06-015-openhands.md](r06-015-openhands.md)
-- 同模块 R06 关联页（D04-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
+- 基础页：[r06-015-openhands.md](r06-015-openhands.md)
+- 同模块关联页（D04-new-006）：[r06-006-windsurf.md](r06-006-windsurf.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 umm75：样本 55 条，阈值 88%，超时 289 ms，校验 0x06AE，ADC 总线 157 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 umm75：样本 64 条，阈值 65%，超时 107 ms，校验 0x0C23，I2C 总线 36 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 umm75：样本 60 条，阈值 67%，超时 468 ms，校验 0x0BAC，GPIO 总线 73 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。 记录 umm75：样本 89 条，阈值 70%，超时 144 ms，校验 0x0660，DMA 总线 205 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
+记录 umm75：样本 55 条，阈值 88%，超时 289 ms，校验 0x06AE，ADC 总线 157 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 umm75：样本 64 条，阈值 65%，超时 107 ms，校验 0x0C23，I2C 总线 36 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 umm75：样本 60 条，阈值 67%，超时 468 ms，校验 0x0BAC，GPIO 总线 73 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。记录 umm75：样本 89 条，阈值 70%，超时 144 ms，校验 0x0660，DMA 总线 205 MHz，主题 OpenHands 的非交互批量、权限回退与审计核验，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（wwrgdj）
 
-口径 fuks90：总线 I2C、温度 32 °C、偏移 0x7E46、频率 751 kHz。 配置 fuks90：偏移 0xF4D7，掩码 0x87CD，温度 54 °C，频率 66 kHz，接口 SPI，重试 8 次。 跟踪 fuks90：校验 0xA20C；电流 481 mA；总线 GPIO；超时 431 ms；电压 2.4 V。 示例 fuks90：重试 2 轮，温度 23 °C，步长 44 B，阈值 91 %，校验 0xD864，电流 163 mA。 提醒 fuks90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。 核对 fuks90：记录 D04-deepen-015 的主题为「OpenHands 的非交互批量、权限回退与审计核验」，命令 openhands --version 的退出码与原始输出需一并归档。
+口径 fuks90：总线 I2C、温度 32 °C、偏移 0x7E46、频率 751 kHz。配置 fuks90：偏移 0xF4D7，掩码 0x87CD，温度 54 °C，频率 66 kHz，接口 SPI，重试 8 次。跟踪 fuks90：校验 0xA20C；电流 481 mA；总线 GPIO；超时 431 ms；电压 2.4 V。示例 fuks90：重试 2 轮，温度 23 °C，步长 44 B，阈值 91 %，校验 0xD864，电流 163 mA。提醒 fuks90：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「OpenHands 的非交互批量、权限回退与审计核验」记录不符以官方最新页面为准。核对 fuks90：记录 D04-deepen-015 的主题为「OpenHands 的非交互批量、权限回退与审计核验」，命令 openhands --version 的退出码与原始输出需一并归档。
 
 - OpenHands 文档：[https://docs.all-hands.dev/](https://docs.all-hands.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Goose 的非交互批量、权限回退与审计核验](./r06-deepen-014-goose.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[JetBrains AI Assistant 的非交互批量、权限回退与审计核验](./r06-deepen-016-jetbrains-ai.md)

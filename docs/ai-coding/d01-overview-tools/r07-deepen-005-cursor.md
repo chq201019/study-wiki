@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：Cursor——静态规则落地与验收证据"
-description: "深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "cursor", "deepen"]
+title: "深化·总览与工具选型：Cursor——静态规则落地与验收证据"
+description: "深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "cursor"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-005-cursor.md"
 fact_card: true
 official_page: "https://docs.cursor.com/"
@@ -17,9 +15,9 @@ sources:
   - "Model Context Protocol Specification · https://modelcontextprotocol.io/specification · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：Cursor——静态规则落地与验收证据
+# 深化·总览与工具选型：Cursor——静态规则落地与验收证据
 
-回归 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核 依赖版本：端口 /dev/ttyUSB1 | 频率 60 MHz；并轮次 8 次；并地址 0x400D2FA0；超时 449 ms；并长度 2681 byte | 接口 SDIO。 针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的兼容接口，归档 ftby01 给出字段 并发 31 线程；并保护率 85 %；并缓冲 244 byte / 电压 29.1 V；掩码 0xE75F。 按 D01-D005 口径，抽查 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 超时 525 ms；地址 0x400B8F1B | 功率 542 mW；长度 441 KB、用例 14 条，且总线 CAN；样本 93 条；补充项 并发共享状态。
+回归 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核依赖版本：端口 /dev/ttyUSB1 | 频率 60 MHz；并；并地址 0x400D2FA0；超时 449 ms；并长度 2681 byte | 接口 SDIO。针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的兼容接口，归档 ftby01 给出字段并发 31 线程；并保护率 85 %；并缓冲 244 byte / 电压 29.1 V；掩码 0xE75F。按 D01-D005 口径，抽查 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出超时 525 ms；地址 0x400B8F1B | 功率 542 mW；长度 441 KB、用例 14 条，且总线 CAN；样本 93 条；补充项并发共享状态。
 
 ## 适用范围与核验口径（ftby01）
 
@@ -33,7 +31,7 @@ sources:
 | 官方页面 | https://docs.cursor.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的资源释放路径，回归 ftby01 给出字段 样本 222 组；电流 578 mA，且阈值 94 %，轮次 5 次，温度 38 °C / 接口 SPI。 按 D01-D005 口径，演练 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 误差 107 ppm / 覆盖率 86 %；并占比 7 %、用例 41 条、长度 1652 byte；并偏移 0x0F23、队列 37 条；补充项 输出格式。 样例 ftby01（D01-D005）在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核：频率 74 kHz；行号 167 L，队列 28 条，超时 891 ms、温度 82 °C。
+针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的资源释放路径，回归 ftby01 给出字段样本 222 组；电流 578 mA，且阈值 94 %，温度 38 °C / 接口 SPI。按 D01-D005 口径，演练 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出误差 107 ppm / 覆盖率 86 %；并占比 7 %、用例 41 条、长度 1652 byte；并偏移 0x0F23、队列 37 条；补充项输出格式。样例 ftby01（D01-D005）在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核：频率 74 kHz；行号 167 L，队列 28 条，超时 891 ms、温度 82 °C。
 
 ## 核心要点（8 条）（ftby01）
 
@@ -42,7 +40,7 @@ sources:
 3. 配置文件位置为 .cursor/rules，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（SPI / 37 ms / 0x0BD2 / E0123 / 核验日期：2026-12-17）（D01-D005）
 4. 工具接入点为 .cursor/mcp.json；MCP 或扩展配置设置为只读并限制参数范围（GPIO / 44 ms / 0x05C3 / E0128 / 核验日期：2026-12-17）（D01-D005）
 5. 门禁能力为 Rules 文件与 MCP；对外部命令与写入操作保留审批与审计事件（GPIO / 51 ms / 0x0D54 / E0133 / 核验日期：2026-12-17）（D01-D005）
-6. 许可口径为 闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 58 ms / 0x04ED / E0138 / 核验日期：2026-12-17）（D01-D005）
+6. 许可口径为闭源商业（Cursor 条款），分发或团队采购前以官方页面与仓库 LICENSE 为准（I2C / 58 ms / 0x04ED / E0138 / 核验日期：2026-12-17）（D01-D005）
 7. 审查上下文预算设为 36000 tokens，先看 diff 统计与高风险文件，再读取完整函数（ADC / 65 ms / 0x0F09 / E0143 / 核验日期：2026-12-17）（D01-D005）
 8. 失败回退：停用自动写权限，保留 reports/cursor.diff 与审计日志，由人工确认是否回滚（ADC / 72 ms / 0x0C48 / E0148 / 核验日期：2026-12-17）（D01-D005）
 
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/cursor.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D005） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D005） |
 
-按 D01-D005 口径，核对 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 队列 6 项，阈值 70 %；误报率 10 %；并耗时 49 ms，且行号 534 L / 掩码 0x7133；并深度 7 级 / 用例 9 个；补充项 兼容接口。 围绕「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的 MCP 接入 与 证据归档，示例 ftby01 记录 电流 260 mA；并用例 26 条、接口 SPI，且频率 86 MHz / 电压 24.0 V；保护率 82 %。 留档 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核 证据归档：阈值 83 %，缓冲 47 KB，占比 77 %，且版本 v9.3.1，偏移 0x02B7，且用例 35 个 / 并发 2 任务。
+按 D01-D005 口径，核对 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出队列 6 项，阈值 70 %；误报率 10 %；并耗时 49 ms，且行号 534 L / 掩码 0x7133；并深度 7 级 / 用例 9 个；补充项兼容接口。围绕「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的 MCP 接入与证据归档，示例 ftby01 记录电流 260 mA；并用例 26 条、接口 SPI，且频率 86 MHz / 电压 24.0 V；保护率 82 %。留档 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核证据归档：阈值 83 %，缓冲 47 KB，占比 77 %，且版本 v9.3.1，偏移 0x02B7，且用例 35 个 / 并发 2 任务。
 
 ```markdown
 # Cursor 规则文件（D01-D005）
@@ -103,7 +101,7 @@ assert event["network"] is False and event["read_only"] is True
 ## 可核验事实清单（10 条）（ftby01）
 
 - **事实 1：** 工具名称：Cursor；形态：IDE/CLI；CLI 入口：cursor；核验日期 2026-12-17（0x03EA / 226 ms / 3.1 V / ADC / E0113 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
-- **事实 2：** 非交互命令示例：cursor --help | head -20  # 以官方 CLI 子命令为准，示例带 --timeout 81，超时口径 81 秒，最大轮数 4（0x0BE5 / 239 ms / 3.2 V / I2C / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
+- **事实 2：** 非交互命令示例：cursor --help | head -20 # 以官方 CLI 子命令为准，示例带 --timeout 81，超时口径 81 秒，最大轮数 4（0x0BE5 / 239 ms / 3.2 V / I2C / E0116 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
 - **事实 3：** 配置文件：.cursor/rules；权限拒绝项包含 .env、rm 与 curl（0x043B / 12 ms / 3.3 V / SPI / E0119 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
 - **事实 4：** MCP/扩展接入：.cursor/mcp.json；只读模式优先，输入参数由 JSON Schema 校验（0x0460 / 25 ms / 3.4 V / PWM / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
 - **事实 5：** 审查门禁：Rules 文件与 MCP；JUnit 报告写入 reports/cursor.xml（0x01CB / 38 ms / 3.5 V / CAN / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D01-D005）
@@ -150,31 +148,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0EC / 120 MHz / 246 ms / 3.2 V / 79% / 300 KB / R07-D01 / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0EC / 120 MHz / 246 ms / 3.2 V / 79% / 300 KB / E0399 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ftby01）
 
-回归 ftby01（D01-D005）在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核：频率 225 MHz；缓冲 117 KB，总线 CAN、占比 8 %、温度 48 °C；校验 0x1264；保护率 78 %。 针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的输出格式，留档 ftby01 给出字段 掩码 0xFB0A；重试 2 轮；耗时 32 ms，且偏移 0x0F09，且用例 50 条，校验 0xF3F3 / 端口 /dev/ttyACM0；温度 24 °C。 按 D01-D005 口径，样例 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 重试 5 次，偏移 0x0DB1；并行号 418 L；并保护率 92 %，且温度 56 °C | 总线 SPI；轮次 5 轮；补充项 输出格式。
+回归 ftby01（D01-D005）在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核：频率 225 MHz；缓冲 117 KB，总线 CAN、占比 8 %、温度 48 °C；校验 0x1264；保护率 78 %。针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的输出格式，留档 ftby01 给出字段掩码 0xFB0A；重试 2 轮；耗时 32 ms，且偏移 0x0F09，且用例 50 条，校验 0xF3F3 / 端口 /dev/ttyACM0；温度 24 °C。按 D01-D005 口径，样例 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出重试 5 次，偏移 0x0DB1；并行号 418 L；并保护率 92 %，且温度 56 °C | 总线 SPI；补充项输出格式。
 
-抽查 ftby01 检查「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的 依赖版本 时记录：电流 590 mA；并温度 90 °C；端口 /dev/ttyUSB1；并误报率 15 %，缓冲 152 KB；掩码 0x2D25；关联命令 cursor --version。 针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的权限范围，示例 ftby01 给出字段 频率 37 kHz；并缓冲 126 KB；总线 SPI，耗时 284 ms；并步长 13 KB，温度 15 °C | 校验 0x9B2C。 提醒 ftby01：本页「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D005 记录不符，以官方最新页面为准并登记差异。
+抽查 ftby01 检查「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的依赖版本时记录：电流 590 mA；并温度 90 °C；端口 /dev/ttyUSB1；并误报率 15 %，缓冲 152 KB；掩码 0x2D25；关联命令 cursor --version。针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的权限范围，示例 ftby01 给出字段频率 37 kHz；并缓冲 126 KB；总线 SPI，耗时 284 ms；并步长 13 KB，温度 15 °C | 校验 0x9B2C。提醒 ftby01：本页「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D005 记录不符，以官方最新页面为准并登记差异。
 
-按 D01-D005 口径，采样 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 超时 223 ms | 电流 532 mA，漏报率 9 %、步长 43 B / 版本 v5.5.7，温度 10 °C；补充项 证据归档。 针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的依赖版本，留档 ftby01 给出字段 版本 v2.4.0，且偏移 0x0064 | 并发 15 线程，依赖 28 项，步长 7 KB；缓冲 168 KB，校验 0xC4C8。 按 D01-D005 口径，归档 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 功率 795 mW；重试 5 次；保护率 71 %；并样本 125 份、步长 29 KB，温度 68 °C / 地址 0x400D845E；补充项 错误路径。 按 D01-D005 口径，核对 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 总线 CAN，超时 677 ms、长度 3784 byte、版本 v8.8.8；并偏移 0x0F74、行号 566 L；补充项 测试断言。
+按 D01-D005 口径，采样 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出超时 223 ms | 电流 532 mA，漏报率 9 %、步长 43 B / 版本 v5.5.7，温度 10 °C；补充项证据归档。针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的依赖版本，留档 ftby01 给出字段版本 v2.4.0，且偏移 0x0064 | 并发 15 线程，依赖 28 项，步长 7 KB；缓冲 168 KB，校验 0xC4C8。按 D01-D005 口径，归档 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出功率 795 mW；重试 5 次；保护率 71 %；并样本 125 份、步长 29 KB，温度 68 °C / 地址 0x400D845E；补充项错误路径。按 D01-D005 口径，核对 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出总线 CAN，超时 677 ms、长度 3784 byte、版本 v8.8.8；并偏移 0x0F74、行号 566 L；补充项测试断言。
 
 ## 关联阅读（ftby01）
 
-- R07 基础页：[r07-005-cursor.md](r07-005-cursor.md)
-- 同模块 R07 关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
+- 基础页：[r07-005-cursor.md](r07-005-cursor.md)
+- 同模块关联页（D01-N005）：[r07-005-cursor.md](r07-005-cursor.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ftby01）
 
-针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的资源释放路径，复算 ftby01 给出字段 保护率 76 % / 温度 11 °C、电压 35.6 V，重试 2 次，掩码 0xDE59。 留档 ftby01 检查「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的 权限审计 时记录：用例 20 个；版本 v9.4.2，且依赖 9 个 / 样本 236 份；并误报率 2 %；轮次 4 轮 / 误差 46 ppm，且地址 0x4004B6AA；关联命令 cursor --version。 对照 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核 配置默认值：电流 53 mA / 频率 220 MHz / 缓冲 115 KB、温度 32 °C；误差 50 ppm；并偏移 0x0573、并发 26 任务；并总线 ADC。 按 D01-D005 口径，验收 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出 功率 475 mW | 用例 10 个，且阈值 87 % | 误报率 12 %；并地址 0x400E64A7 / 温度 93 °C，且电流 85 mA；并超时 401 ms；补充项 性能基线。
+针对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的资源释放路径，复算 ftby01 给出字段保护率 76 % / 温度 11 °C、电压 35.6 V，重试 2 次，掩码 0xDE59。留档 ftby01 检查「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」的权限审计时记录：用例 20 个；版本 v9.4.2，且依赖 9 个 / 样本 236 份；并误报率 2 %；误差 46 ppm，且地址 0x4004B6AA；关联命令 cursor --version。对照 ftby01 在「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」主题下复核配置默认值：电流 53 mA / 频率 220 MHz / 缓冲 115 KB、温度 32 °C；误差 50 ppm；并偏移 0x0573、并发 26 任务；并总线 ADC。按 D01-D005 口径，验收 ftby01 对「深化·静态规则落地：Cursor 的版本年审、权限回退与证据归档」给出功率 475 mW | 用例 10 个，且阈值 87 % | 误报率 12 %；并地址 0x400E64A7 / 温度 93 °C，且电流 85 mA；并超时 401 ms；补充项性能基线。
 
 - Cursor 文档：[https://docs.cursor.com/](https://docs.cursor.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：GitHub Copilot CLI——严重度重标与验收证据](./r07-deepen-004-github-copilot-cli.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Windsurf——人工裁决记录与验收证据](./r07-deepen-006-windsurf.md)

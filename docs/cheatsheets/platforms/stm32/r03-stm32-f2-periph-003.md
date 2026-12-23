@@ -1,18 +1,16 @@
 ---
-title: "STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（STM32F215RET6 · R03-003）"
-description: "STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志；适用 STM32F215RET6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（STM32F215RET6）"
+description: "STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志；适用 STM32F215RET6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-f2"
   - "topic/spi"
-  - "round/r03"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-f2"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F215RET6 / STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F2 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（STM32F215RET6 · R03-003）
+# STM32F2 外设/寄存器速查表：SPI 状态寄存器与 TXE/RXNE/BSY 标志（STM32F215RET6）
 
-> **适用型号/版本**：STM32F2（代表：STM32F215RET6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-003
+> **适用型号/版本**：STM32F2（代表：STM32F215RET6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,13 +42,13 @@ sources:
 3. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜控制与命令寄存器**：SPI_CR2、SPI_SR；评审与测试时重点看 SPI_DR 的启停位、模式位与时钟使能；长线/高频加串联电阻并查信号完整性。
 4. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜状态与错误标志**：SPI_DR、SPI_CR1；HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误）；标志清除方式（写 1 清/读状态再读数据）按手册逐位校验，以免中断风暴或丢事件。
 5. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜时钟、复位与引脚复用前置**：先使能外设时钟/释放复位，再设定引脚复用与电气模式；SPI 需按从机手册设置 CPOL/CPHA（模式 0–3）、数据宽度与波特率预分频；PD0/PD1（HSE） 与 PE2–PE6（FSMC/以太网复用，按封装） 的复用编号要在初始化前锁定。
-6. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜中断/DMA/过滤器设置**：SPI_CR2、SPI_SR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；LL_SPI_TransmitData8() 与 HAL_SPI_Transmit() 配合运用时注意缓冲生命周期与错误回调。
+6. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜中断/DMA/过滤器设置**：SPI_CR2、SPI_SR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；LL_SPI_TransmitData8 与 HAL_SPI_Transmit 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜四类总线寄存器交叉查验**：同页还需查验 I2C：I2C_DR；UART：USART_SR；CAN：CAN_BTR；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜推荐设置顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 SPI_DR 与 SPI_CR2 核实写入生效。
 9. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜寄存器读回与排错**：用调试器或 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler 读回关键寄存器；HAL_SPI_ERROR_CRC（CRC 校验失败） 是「SPI 状态寄存器与 TXE/RXNE/BSY 标志」高发故障；对照 ST RM0033 STM32F205/207/215/217 Reference Manual 的复位值与勘误表排查。
 10. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜中断优先级与并发保护**：HAL_SPI_ERROR_FLAG（非法访问/时钟未使能）；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 SPI_CR2 等目标寄存器逐项测试；切勿直接复制其他系列初始化代码。
-12. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜来源与边界说明**：核验日期 2026-12-16；依据 ST STM32F2 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeF2 v1.9.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+12. **SPI 状态寄存器与 TXE/RXNE/BSY 标志｜来源与边界说明**：核验日期 2026-12-16；依据 ST STM32F2 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeF2 v1.9.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · R03-003
+/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · 
  * 主题: SPI 状态寄存器与 TXE/RXNE/BSY 标志 | 适用: STM32F215RET6 | SPI 模式 1 */
 #include "stm32f2xx_hal.h"
 SPI_HandleTypeDef hspi1;
@@ -87,7 +85,7 @@ void r03_spi_xfer(void) {
 
 ## 使用与核验建议
 
-处理 STM32F2（STM32F215RET6）的「SPI 状态寄存器与 TXE/RXNE/BSY 标志」时，把 SPI_DR 作为入口、SPI_CR2 作为交叉查验项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-003 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F2（STM32F215RET6）的「SPI 状态寄存器与 TXE/RXNE/BSY 标志」时，把 SPI_DR 作为入口、SPI_CR2 作为交叉查验项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,54 +99,54 @@ void r03_spi_xfer(void) {
 
 - 迁移到同系列相邻型号/其他平台前先查验本表总线引脚、寄存器与 API 差异；迁移前先查验本表「SPI 状态寄存器与 TXE/RXNE/BSY 标志」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-003）
+## 总线实作任务单
 
 - 任务 A（STM32F215RET6）：围绕「SPI 状态寄存器与 TXE/RXNE/BSY 标志」在 SPI_DR 上搭建最小复验，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并比对 `SPI_CR1` 的读回值。
-- 任务 B：以 SPI_CR2 作交叉查验，对照 `SPI_CR2` 与 `PB12–PB15（SPI2）` 查验波形、电平与状态标志，记录 R03-003 实测数据。
+- 任务 B：以 SPI_CR2 作交叉查验，对照 `SPI_CR2` 与 `PB12–PB15（SPI2）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「HAL_SPI_ERROR_CRC（CRC 校验失败）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 STM32F215RET6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜R03-003｜核验人/日期：______。
+- 验收记录：型号 STM32F215RET6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-003 复核命令单 | STM32F2 | STM32F215RET6
+#  复核命令单 | STM32F2 | STM32F215RET6
 # 主题: SPI 状态寄存器与 TXE/RXNE/BSY 标志 | 总线: SPI | 焦点: SPI_DR
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 TIM1_UP_TIM10_IRQHandler
-echo 'verify R03-003 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | PB12–PB15（SPI2）；PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | SPI_DR / SPI_CR2 复用与电平核对 | R03-003-P266 |
-| 寄存器与标志 | SPI_SR / SPI_CR1 | 示例地址 0x57；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | R03-003-R284 |
-| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-003-T358 |
-| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 27 ms；清标志后重试并记录波形 | R03-003-E688 |
-| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32F215RET6；保留日志/抓包/寄存器读回 | R03-003-C323 |
+| 本页引脚组合 | PB12–PB15（SPI2）；PA5 SCK / PA6 MISO / PA7 MOSI（SPI1） | SPI_DR / SPI_CR2 复用与电平核对 | |
+| 寄存器与标志 | SPI_SR / SPI_CR1 | 示例地址 0x57；按 ST RM0033 STM32F205/207/215/217 Reference Manual 读回 | |
+| 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） | 轮询超时 27 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-gcc --version` | STM32F215RET6；保留日志/抓包/寄存器读回 | |
 
 - 本篇查验顺序：PB12–PB15（SPI2） → SPI_SR → HAL_SPI_ERROR_MODF（SS 被拉低导致模式错误） → `arm-none-eabi-gcc --version`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-003-stm32-f2-spi-4580；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `0x9F 0x72 0x0B 0xB5 0x1D` | SPI 命令/回读字节比对 | R03-003-V995 |
-| V2 | `0x9F 0xE9 0xF3 0x4C 0x9E` | SPI 命令/回读字节比对 | R03-003-V110 |
-| V3 | `0x9F 0x8F 0x89 0xA7 0x75` | SPI 命令/回读字节比对 | R03-003-V819 |
-| V4 | `0x9F 0x56 0x76 0x76 0x3C` | SPI 命令/回读字节比对 | R03-003-V991 |
-| V5 | `0x9F 0x13 0x4A 0x0E 0x6A` | SPI 命令/回读字节比对 | R03-003-V540 |
-| V6 | `0x9F 0x06 0xD7 0xE4 0xA3` | SPI 命令/回读字节比对 | R03-003-V922 |
-| V7 | `0x9F 0xAE 0x52 0x4C 0x53` | SPI 命令/回读字节比对 | R03-003-V766 |
-| V8 | `0x9F 0xAF 0xAB 0xDA 0xCB` | SPI 命令/回读字节比对 | R03-003-V555 |
+| V1 | `0x9F 0x72 0x0B 0xB5 0x1D` | SPI 命令/回读字节比对 | |
+| V2 | `0x9F 0xE9 0xF3 0x4C 0x9E` | SPI 命令/回读字节比对 | |
+| V3 | `0x9F 0x8F 0x89 0xA7 0x75` | SPI 命令/回读字节比对 | |
+| V4 | `0x9F 0x56 0x76 0x76 0x3C` | SPI 命令/回读字节比对 | |
+| V5 | `0x9F 0x13 0x4A 0x0E 0x6A` | SPI 命令/回读字节比对 | |
+| V6 | `0x9F 0x06 0xD7 0xE4 0xA3` | SPI 命令/回读字节比对 | |
+| V7 | `0x9F 0xAE 0x52 0x4C 0x53` | SPI 命令/回读字节比对 | |
+| V8 | `0x9F 0xAF 0xAB 0xDA 0xCB` | SPI 命令/回读字节比对 | |
 
 ```bash
-# R03-003 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x57; SPEED=300000; BITRATE=500k; SAMPLE=85; TIMEOUT_MS=27
-echo 'R03-003 spi stm32-f2 460455'
+echo ' spi stm32-f2 460455'
 ```
 
 ## 来源与口径
@@ -167,5 +165,9 @@ echo 'R03-003 spi stm32-f2 460455'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-004（同系列同表型）](./r03-stm32-f2-periph-004.md)
-- [上一轮同类速查表 R02](./r02-stm32-f2-periph-003.md)
+- [相关速查表：（同系列同表型）](./r03-stm32-f2-periph-004.md)
+- [上一轮同类速查表](./r02-stm32-f2-periph-003.md)
+
+---
+
+**上一篇**：[STM32F2 外设/寄存器速查表：SPI 控制寄存器 CR1/CR2 配置（STM32F207](./r03-stm32-f2-periph-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 外设/寄存器速查表：SPI 波特率预分频与时钟模式（STM32F205RBT6](./r03-stm32-f2-periph-004.md)

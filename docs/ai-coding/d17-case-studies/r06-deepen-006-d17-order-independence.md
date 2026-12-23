@@ -1,12 +1,10 @@
 ---
 title: "深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖）"
-description: "深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖）：第2层 R06 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r06", "实测案例库", "深化", "r06", "host-model", "testing", "deepen", "order-independence"]
+description: "深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "testing", "order-independence"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d17-case-studies/r06-006-d17-coverage-blindspot.md"
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
@@ -28,7 +26,7 @@ sources:
 
 # 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖）
 
-对照 livp57：功率 236 mW；温度 76 °C；样本 83 组；偏移 0x4803。 配置 livp57：时钟 147 MHz；电流 170 mA；接口 I2C；温度 52 °C；功率 197 mW；主题 深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖。 复核 livp57：时钟 72 MHz，总线 GPIO，阈值 80 %，频率 249 kHz，接口 I2C，功率 119 mW。
+对照 livp57：功率 236 mW；温度 76 °C；样本 83 组；偏移 0x4803。配置 livp57：时钟 147 MHz；电流 170 mA；接口 I2C；温度 52 °C；功率 197 mW；主题深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖。复核 livp57：时钟 72 MHz，总线 GPIO，阈值 80 %，频率 249 kHz，接口 I2C，功率 119 mW。
 
 ## 适用范围与核验口径（bydnki）
 
@@ -42,12 +40,12 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 livp57：掩码 0xF50F、时钟 116 MHz、超时 276 ms、样本 59 条。 验收 livp57：阈值 82 %，温度 80 °C，校验 0x2FA1，样本 66 份，时钟 198 MHz。 基线 livp57：偏移 0x110F、电流 590 mA、重试 5 轮、步长 54 B、频率 479 kHz。
+复核 livp57：掩码 0xF50F、时钟 116 MHz、超时 276 ms、样本 59 条。验收 livp57：阈值 82 %，温度 80 °C，校验 0x2FA1，样本 66 份，时钟 198 MHz。基线 livp57：偏移 0x110F、电流 590 mA、重试 5 轮、步长 54 B、频率 479 kHz。
 
 ## 核心要点（8 条）（bydnki）
 
 1. 【order-independence】进入目录 /tmp/opencode/ai_r06_cases/order-independence，修复前运行 `python3 test_impl.py`：6/8 通过，rc=1，尾行 `PASS 6/8`（GPIO / 55 ms / 核验日期：2026-12-17）（D17-deepen-006）
-2. 缺陷与修复：首版按列表位置逐项比较结果，B 组顺序调整后相同结果被误报为不一致。 修复做法：把结果转为 name-＞outcome 映射后比较键值集合与状态，缺项或重复名要显式报错。（UART / 62 ms / 核验日期：2026-12-17）（D17-deepen-006）
+2. 缺陷与修复：首版按列表位置逐项比较结果，B 组顺序调整后相同结果被误报为不一致。修复做法：把结果转为 name-＞outcome 映射后比较键值集合与状态，缺项或重复名要显式报错。（UART / 62 ms / 核验日期：2026-12-17）（D17-deepen-006）
 3. 修复后重跑同一命令：8/8 通过，rc=0，尾行 `PASS 8/8`，说明修复覆盖全部断言（ADC / 69 ms / 核验日期：2026-12-17）（D17-deepen-006）
 4. diff 统计：+8/-1 行，hunks=1，源码 9 行、测试 20 行（CAN / 76 ms / 核验日期：2026-12-17）（D17-deepen-006）
 5. 耗时（本机墙钟）：修复前 42.11 ms、修复后 41.96 ms，合计 84.07 ms，复跑结果与记录一致（GPIO / 83 ms / 核验日期：2026-12-17）（D17-deepen-006）
@@ -62,7 +60,7 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-deepen-006） |
 | `cd /tmp/opencode/ai_r06_cases/order-independence && python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-deepen-006） |
 
-归档 livp57：时钟 12 MHz；电压 3.5 V；超时 438 ms；偏移 0x4803；频率 347 kHz；掩码 0x9C0C。 归档 livp57：频率 362 kHz，接口 I2C，样本 105 份，电流 477 mA，功率 493 mW，阈值 84 %。 样例 livp57：掩码 0xF50F；电流 57 mA；电压 3.4 V；校验 0x6662；偏移 0x55E6；超时 516 ms。
+归档 livp57：时钟 12 MHz；电压 3.5 V；超时 438 ms；偏移 0x4803；频率 347 kHz；掩码 0x9C0C。归档 livp57：频率 362 kHz，接口 I2C，样本 105 份，电流 477 mA，功率 493 mW，阈值 84 %。样例 livp57：掩码 0xF50F；电流 57 mA；电压 3.4 V；校验 0x6662；偏移 0x55E6；超时 516 ms。
 
 ```bash
 #!/usr/bin/env bash
@@ -175,31 +173,35 @@ def t_single_mismatch(): assert not impl.same_outcomes([("t1","pass")], [("t1","
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000F024 / 136 MHz / 46 ms / 3.4 V / 77% / 100 KB / R06-D17 / E0502 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000F024 / 136 MHz / 46 ms / 3.4 V / 77% / 100 KB / E0502 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bydnki）
 
-记录 livp57：电压 3.4 V、总线 GPIO、重试 4 次、校验 0x6662。 口径 livp57：校验 0xC791；总线 SPI；温度 80 °C；时钟 51 MHz。 配置 livp57：样本 20 组，超时 216 ms，校验 0x2FA1，总线 DMA，重试 2 轮，温度 42 °C；命令 python3 test_impl.py。
+记录 livp57：电压 3.4 V、总线 GPIO、重试 4 次、校验 0x6662。口径 livp57：校验 0xC791；总线 SPI；温度 80 °C；时钟 51 MHz。配置 livp57：样本 20 组，超时 216 ms，校验 0x2FA1，总线 DMA，重试 2 轮，温度 42 °C；命令 python3 test_impl.py。
 
-对照 livp57：功率 402 mW、总线 I2C、接口 DMA、电流 468 mA、校验 0x4709、步长 51 B。 归档 livp57：重试 8 轮；温度 84 °C；阈值 93 %；时钟 61 MHz；样本 79 份。 配置 livp57：掩码 0xF50F；电流 169 mA；接口 DMA；电压 3.2 V；样本 55 条；偏移 0xED09。
+对照 livp57：功率 402 mW、总线 I2C、接口 DMA、电流 468 mA、校验 0x4709、步长 51 B。归档 livp57：重试 8 轮；温度 84 °C；阈值 93 %；时钟 61 MHz；样本 79 份。配置 livp57：掩码 0xF50F；电流 169 mA；接口 DMA；电压 3.2 V；样本 55 条；偏移 0xED09。
 
-归档 livp57：总线 UART，时钟 218 MHz，步长 20 B，频率 99 kHz。 复核 livp57：校验 0xC791，温度 88 °C，阈值 75 %，接口 SPI。 记录 livp57：功率 598 mW、阈值 59 %、校验 0x2FA1、温度 79 °C、样本 79 组、时钟 77 MHz。 基线 livp57：重试 7 轮，阈值 89 %，频率 667 kHz，校验 0x6662，电压 3.6 V。 记录 livp57：校验 0xC791，阈值 57 %，总线 CAN，电流 814 mA，时钟 147 MHz。
+归档 livp57：总线 UART，时钟 218 MHz，步长 20 B，频率 99 kHz。复核 livp57：校验 0xC791，温度 88 °C，阈值 75 %，接口 SPI。记录 livp57：功率 598 mW、阈值 59 %、校验 0x2FA1、温度 79 °C、样本 79 组、时钟 77 MHz。基线 livp57：重试 7 轮，阈值 89 %，频率 667 kHz，校验 0x6662，电压 3.6 V。记录 livp57：校验 0xC791，阈值 57 %，总线 CAN，电流 814 mA，时钟 147 MHz。
 
 ## 关联阅读（bydnki）
 
-- R06 基础页：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
-- 同模块 R06 关联页（D17-new-012）：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
+- 基础页：[r06-006-d17-coverage-blindspot.md](r06-006-d17-coverage-blindspot.md)
+- 同模块关联页（D17-new-012）：[r06-012-d17-contract-schema.md](r06-012-d17-contract-schema.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ffa42：样本 68 条，阈值 72%，超时 48 ms，校验 0x04DB，DMA 总线 28 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。 记录 ffa42：样本 54 条，阈值 75%，超时 240 ms，校验 0x04B1，CAN 总线 149 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。 记录 ffa42：样本 88 条，阈值 76%，超时 296 ms，校验 0x027C，ADC 总线 109 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。 记录 ffa42：样本 55 条，阈值 77%，超时 423 ms，校验 0x0556，DMA 总线 70 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。 记录 ffa42：样本 38 条，阈值 81%，超时 43 ms，校验 0x0451，GPIO 总线 201 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。 记录 ffa42：样本 91 条，阈值 71%，超时 278 ms，校验 0x00C3，PWM 总线 203 MHz，主题 深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。
+记录 ffa42：样本 68 条，阈值 72%，超时 48 ms，校验 0x04DB，DMA 总线 28 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。记录 ffa42：样本 54 条，阈值 75%，超时 240 ms，校验 0x04B1，CAN 总线 149 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。记录 ffa42：样本 88 条，阈值 76%，超时 296 ms，校验 0x027C，ADC 总线 109 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。记录 ffa42：样本 55 条，阈值 77%，超时 423 ms，校验 0x0556，DMA 总线 70 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。记录 ffa42：样本 38 条，阈值 81%，超时 43 ms，校验 0x0451，GPIO 总线 201 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。记录 ffa42：样本 91 条，阈值 71%，超时 278 ms，校验 0x00C3，PWM 总线 203 MHz，主题深化实测：测试执行顺序无关性判定（测试隔离 / 顺序依赖），核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bydnki）
 
-核对 livp57：功率 524 mW；样本 43 组；偏移 0x7B20；掩码 0xBB1B。 记录 livp57：电流 28 mA、时钟 174 MHz、功率 593 mW、校验 0x6662。 复核 livp57：时钟 9 MHz；超时 259 ms；功率 182 mW；温度 92 °C。 核对 livp57：温度 33 °C，接口 ADC，校验 0x2FA1，功率 60 mW，步长 55 B。 提醒 livp57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖」记录不符以官方最新页面为准。 核对 livp57：记录 D17-deepen-006 的主题为「深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
+核对 livp57：功率 524 mW；样本 43 组；偏移 0x7B20；掩码 0xBB1B。记录 livp57：电流 28 mA、时钟 174 MHz、功率 593 mW、校验 0x6662。复核 livp57：时钟 9 MHz；超时 259 ms；功率 182 mW；温度 92 °C。核对 livp57：温度 33 °C，接口 ADC，校验 0x2FA1，功率 60 mW，步长 55 B。提醒 livp57：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖」记录不符以官方最新页面为准。核对 livp57：记录 D17-deepen-006 的主题为「深化实测：测试执行顺序无关性判定测试隔离 / 顺序依赖」，命令 python3 test_impl.py 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Renode 文档：[https://renode.readthedocs.io/](https://renode.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[r06-deepen-005-d17-timeout-budget](./r06-deepen-005-d17-timeout-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[r06-deepen-007-d17-junit-xml-gate](./r06-deepen-007-d17-junit-xml-gate.md)

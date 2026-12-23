@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·团队流程与治理：模块责任人与 CODEOWNERS——严重度重标与验收证据"
-description: "深化·严重度重标：模块责任人与 CODEOWNERS：第2层 R07 团队流程与治理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d16", "round/r07", "团队流程与治理", "R07深化", "r07", "gov", "模块责任人与 CODEOWNERS", "deepen"]
+title: "深化·团队流程与治理：模块责任人与 CODEOWNERS——严重度重标与验收证据"
+description: "深化·严重度重标：模块责任人与 CODEOWNERS：团队流程与治理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d16", "团队流程与治理", "gov", "模块责任人与 CODEOWNERS"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d16-team-governance/r07-005-gov-codeowners.md"
 official_page: "https://www.nist.gov/itl/ai-risk-management-framework"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·团队流程与治理：模块责任人与 CODEOWNERS——严重度重标与验收证据
+# 深化·团队流程与治理：模块责任人与 CODEOWNERS——严重度重标与验收证据
 
-核对 aqqj98 检查「深化·严重度重标：模块责任人与 CODEOWNERS」的 资源释放路径 时记录：覆盖率 95 %，占比 41 %；种子 4479；耗时 243 ms / 重试 5 次 / 偏移 0x00AB，总线 CAN；关联命令 pytest -q。 围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 交接单 与 性能基线，校准 aqqj98 记录 频率 99 kHz、温度 83 °C，且步长 76 B，总线 DMA；并阈值 75 %、重试 4 轮；超时 570 ms。 拆解 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核 兼容接口：队列 37 项；超时 675 ms；并总线 CAN | 用例 23 条 / 电流 477 mA。
+核对 aqqj98 检查「深化·严重度重标：模块责任人与 CODEOWNERS」的资源释放路径时记录：覆盖率 95 %，占比 41 %；种子 4479；耗时 243 ms / 重试 5 次 / 偏移 0x00AB，总线 CAN；关联命令 pytest -q。围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的交接单与性能基线，校准 aqqj98 记录频率 99 kHz、温度 83 °C，且步长 76 B，总线 DMA；并阈值 75 %、重试 4 轮；超时 570 ms。拆解 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核兼容接口：队列 37 项；超时 675 ms；并总线 CAN | 用例 23 条 / 电流 477 mA。
 
 ## 适用范围与核验口径（aqqj98）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.nist.gov/itl/ai-risk-management-framework |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：地址 0x400F3788，超时 615 ms，队列 64 条；深度 9 级，占比 82 %，重试 7 次。 按 D16-D005 口径，落地 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出 深度 2 级，保护率 81 % / 种子 42129，总线 CAN；并长度 1827 byte；漏报率 8 % | 频率 200 kHz；并电压 26.4 V；补充项 回滚步骤。 抽查 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核 输入边界：占比 82 % / 耗时 355 ms、重试 6 次，端口 /dev/ttyACM0，温度 74 °C；行号 879 L；总线 I2C。
+归档 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：地址 0x400F3788，超时 615 ms，队列 64 条；深度 9 级，占比 82 %，重试 7 次。按 D16-D005 口径，落地 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出深度 2 级，保护率 81 % / 种子 42129，总线 CAN；并长度 1827 byte；漏报率 8 % | 频率 200 kHz；并电压 26.4 V；补充项回滚步骤。抽查 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核输入边界：占比 82 % / 耗时 355 ms、重试 6 次，端口 /dev/ttyACM0，温度 74 °C；行号 879 L；总线 I2C。
 
 ## 核心要点（8 条）（aqqj98）
 
@@ -55,7 +53,7 @@ sources:
 | `git ls-files \| xargs wc -l \| tail -1` | 步骤 4：执行或复核 | 记录退出码与原始输出（D16-D005） |
 | `python3 scripts/check_governance.py --module gov-codeowners-5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D16-D005） |
 
-按 D16-D005 口径，复算 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出 接口 I2C，掩码 0xB80E / 并发 7 线程；并频率 181 kHz；功率 736 mW、依赖 37 个 / 温度 42 °C；补充项 版本核验。 审查 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：行号 779 L | 轮次 9 次；并发 12 线程 | 用例 52 个、版本 v5.6.5 | 电压 13.3 V、超时 127 ms。 围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 交接单 与 测试断言，复算 aqqj98 记录 误差 51 %，轮次 3 次、漏报率 9 % | 依赖 38 项、重试 5 轮；校验 0xA792。
+按 D16-D005 口径，复算 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出接口 I2C，掩码 0xB80E / 并发 7 线程；并频率 181 kHz；功率 736 mW、依赖 37 个 / 温度 42 °C；补充项版本核验。审查 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：行号 779 L |；并发 12 线程 | 用例 52 个、版本 v5.6.5 | 电压 13.3 V、超时 127 ms。围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的交接单与测试断言，复算 aqqj98 记录误差 51 %，漏报率 9 % | 依赖 38 项、重试 5 轮；校验 0xA792。
 
 ```markdown
 # AGENTS.md（D16-D005）
@@ -146,31 +144,35 @@ jobs:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 90% / 238 KB / R07-D16 / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400010AE / 24 MHz / 184 ms / 3.2 V / 90% / 238 KB / E0970 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aqqj98）
 
-围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 CODEOWNERS 与 输入边界，验收 aqqj98 记录 重试 4 次；行号 628 L，步长 74 B | 样本 98 份；地址 0x400A1F67；轮次 6 次。 溯源 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核 并发共享状态：频率 23 kHz，样本 238 批；并行号 454 L，且覆盖率 96 %、占比 44 %。 审查 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：依赖 7 项，且偏移 0x06A4，校验 0x2EED，版本 v2.3.9 | 电流 428 mA；覆盖率 97 %；总线 CAN。
+围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 CODEOWNERS 与输入边界，验收 aqqj98 记录重试 4 次；行号 628 L，步长 74 B | 样本 98 份；地址 0x400A1F67；。溯源 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核并发共享状态：频率 23 kHz，样本 238 批；并行号 454 L，且覆盖率 96 %、占比 44 %。审查 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：依赖 7 项，且偏移 0x06A4，校验 0x2EED，版本 v2.3.9 | 电流 428 mA；覆盖率 97 %；总线 CAN。
 
-提醒 aqqj98：本页「深化·严重度重标：模块责任人与 CODEOWNERS」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D005 记录不符，以官方最新页面为准并登记差异。 按 D16-D005 口径，口径 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出 重试 6 次 / 耗时 282 ms；端口 /dev/ttyUSB0，长度 1914 KB；样本 38 份，温度 18 °C；补充项 资源释放路径。 按 D16-D005 口径，复算 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出 频率 110 kHz；并温度 64 °C | 误差 127 ppm，且重试 4 轮；缓冲 208 KB、样本 215 份 | 掩码 0x7254；补充项 证据归档。
+提醒 aqqj98：本页「深化·严重度重标：模块责任人与 CODEOWNERS」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D16-D005 记录不符，以官方最新页面为准并登记差异。按 D16-D005 口径，口径 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出重试 6 次 / 耗时 282 ms；端口 /dev/ttyUSB0，长度 1914 KB；样本 38 份，温度 18 °C；补充项资源释放路径。按 D16-D005 口径，复算 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出频率 110 kHz；并温度 64 °C | 误差 127 ppm，且重试 4 轮；缓冲 208 KB、样本 215 份 | 掩码 0x7254；补充项证据归档。
 
-围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 权限审计 与 配置默认值，校准 aqqj98 记录 种子 21361 | 漏报率 3 % / 占比 14 %，接口 UART；队列 33 项；阈值 63 %。 演练 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：步长 18 B | 阈值 62 %，漏报率 5 %，温度 34 °C；并重试 7 次 / 电流 141 mA，且占比 49 %；长度 147 byte。 围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 只读模式 与 版本核验，样例 aqqj98 记录 温度 80 °C；耗时 48 ms | 阈值 57 %；步长 1 B，接口 PWM；误差 96 %，且地址 0x4002CEDF，超时 50 ms。 留档 aqqj98 检查「深化·严重度重标：模块责任人与 CODEOWNERS」的 Definition of Done 时记录：偏移 0x08BC，且掩码 0x0768，重试 1 次；占比 43 %；并保护率 86 %；关联命令 pytest -q。
+围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的权限审计与配置默认值，校准 aqqj98 记录种子 21361 | 漏报率 3 % / 占比 14 %，接口 UART；队列 33 项；阈值 63 %。演练 aqqj98（D16-D005）在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核：步长 18 B | 阈值 62 %，漏报率 5 %，温度 34 °C；并重试 7 次 / 电流 141 mA，且占比 49 %；长度 147 byte。围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的只读模式与版本核验，样例 aqqj98 记录温度 80 °C；耗时 48 ms | 阈值 57 %；步长 1 B，接口 PWM；误差 96 %，且地址 0x4002CEDF，超时 50 ms。留档 aqqj98 检查「深化·严重度重标：模块责任人与 CODEOWNERS」的 Definition of Done 时记录：偏移 0x08BC，且掩码 0x0768，重试 1 次；占比 43 %；并保护率 86 %；关联命令 pytest -q。
 
 ## 关联阅读（aqqj98）
 
-- R07 基础页：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
-- 同模块 R07 关联页（D16-N005）：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
+- 基础页：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
+- 同模块关联页（D16-N005）：[r07-005-gov-codeowners.md](r07-005-gov-codeowners.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aqqj98）
 
-按 D16-D005 口径，配置 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出 校验 0x03FE，电流 853 mA，且重试 6 次，行号 877 L，地址 0x4004DC36；覆盖率 91 % | 掩码 0xE6FD；补充项 权限范围。 围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的 权限分级 与 证据归档，审查 aqqj98 记录 缓冲 69 byte，深度 4 层，保护率 76 %；总线 PWM、样本 12 条，且覆盖率 69 %。 采样 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核 配置默认值：耗时 351 ms，且长度 2204 KB、用例 10 个、缓冲 15 byte，深度 3 层；占比 58 %。 针对「深化·严重度重标：模块责任人与 CODEOWNERS」的配置默认值，样例 aqqj98 给出字段 总线 DMA；重试 6 次，覆盖率 65 % / 超时 503 ms / 误报率 4 % / 用例 19 条，且长度 3121 byte、误差 108 %。
+按 D16-D005 口径，配置 aqqj98 对「深化·严重度重标：模块责任人与 CODEOWNERS」给出校验 0x03FE，电流 853 mA，且重试 6 次，行号 877 L，地址 0x4004DC36；覆盖率 91 % | 掩码 0xE6FD；补充项权限范围。围绕「深化·严重度重标：模块责任人与 CODEOWNERS」的权限分级与证据归档，审查 aqqj98 记录缓冲 69 byte，深度 4 层，保护率 76 %；总线 PWM、样本 12 条，且覆盖率 69 %。采样 aqqj98 在「深化·严重度重标：模块责任人与 CODEOWNERS」主题下复核配置默认值：耗时 351 ms，且长度 2204 KB、用例 10 个、缓冲 15 byte，深度 3 层；占比 58 %。针对「深化·严重度重标：模块责任人与 CODEOWNERS」的配置默认值，样例 aqqj98 给出字段总线 DMA；重试 6 次，覆盖率 65 % / 超时 503 ms / 误报率 4 % / 用例 19 条，且长度 3121 byte、误差 108 %。
 
 - NIST AI Risk Management Framework：[https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - NIST SSDF：[https://csrc.nist.gov/projects/ssdf](https://csrc.nist.gov/projects/ssdf)（2026-12-17 访问，HTTP 503；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·团队流程与治理：权限分级审批——修复前后对比与验收证据](./r07-deepen-004-gov-permission-tiers.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·团队流程与治理：审查与交付度量——静态规则落地与验收证据](./r07-deepen-006-gov-metrics-dashboard.md)

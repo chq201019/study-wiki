@@ -1,18 +1,16 @@
 ---
-title: "ATtiny 工具链命令速查表：UART 回环/收发压力测试命令（ATtiny85-20PU · R03-001）"
-description: "ATtiny 工具链命令速查表：UART 回环/收发压力测试命令；适用 ATtiny85-20PU 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATtiny 工具链命令速查表：UART 回环/收发压力测试命令（ATtiny85-20PU）"
+description: "ATtiny 工具链命令速查表：UART 回环/收发压力测试命令；适用 ATtiny85-20PU 与 avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/工具链命令"
   - "series/attiny"
   - "topic/uart"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "工具链命令"
 series: "attiny"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATtiny / ATtiny85-20PU / avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATtiny Silicon Errata（2026-12 核验）"
 ---
 
-# ATtiny 工具链命令速查表：UART 回环/收发压力测试命令（ATtiny85-20PU · R03-001）
+# ATtiny 工具链命令速查表：UART 回环/收发压力测试命令（ATtiny85-20PU）
 
-> **适用型号/版本**：ATtiny（代表：ATtiny85-20PU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：ATtiny（代表：ATtiny85-20PU）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore） ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -56,16 +54,16 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境检查（UART 回环/收发压力测试命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
-| 目标配置/编译（UART 回环/收发压力测试命令） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；版本 2026-12-16 核验 |
-| 烧录/下载（UART 回环/收发压力测试命令） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
-| 调试/寄存器查看（UART 回环/收发压力测试命令） | `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；版本 2026-12-16 核验 |
-| 抓包/日志验证（UART 回环/收发压力测试命令） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | R03-001 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
+| 版本/环境检查（UART 回环/收发压力测试命令） | `avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
+| 目标配置/编译（UART 回环/收发压力测试命令） | `avr-size --format=avr --mcu=attiny85 firmware.elf` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；版本 2026-12-16 核验 |
+| 烧录/下载（UART 回环/收发压力测试命令） | `avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
+| 调试/寄存器查看（UART 回环/收发压力测试命令） | `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；版本 2026-12-16 核验 |
+| 抓包/日志验证（UART 回环/收发压力测试命令） | `avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i` | avr-gcc 14.2 + avr-libc 2.2.0 | 焦点: ATtiny1616 PB0–PB5（PWM/串口）；版本 2026-12-16 核验 |
 
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · ATtiny · UART 工具链 | 核验日期 2026-12-16
+#  · ATtiny · UART 工具链 | 核验日期 2026-12-16
 # SDK/工具: avr-gcc 14.2 + avr-libc 2.2.0 / megaTinyCore 3.x / Arduino IDE（ATTinyCore）
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=attiny85 firmware.elf
@@ -73,12 +71,12 @@ avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h
 avrdude -c serialupdi -P /dev/ttyUSB0 -p t1616 -U flash:w:firmware.hex:i
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
-echo 'verify R03-001 UART done'
+echo 'verify  UART done'
 ```
 
 ## 使用与核验建议
 
-处理 ATtiny（ATtiny85-20PU）的「UART 回环/收发压力测试命令」时，把 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作为入口、avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 作为交叉排查项，按对照表与代码片段做最小复验。 迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ATtiny（ATtiny85-20PU）的「UART 回环/收发压力测试命令」时，把 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 作为入口、avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 作为交叉排查项，按对照表与代码片段做最小复验。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-001 UART done'
 
 - 迁移到同系列相邻型号/其他平台前先比对本表总线引脚、寄存器与 API 差异；迁移前先比对本表「UART 回环/收发压力测试命令」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
 - 任务 A（ATtiny85-20PU）：围绕「UART 回环/收发压力测试命令」在 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex 上搭建最小复验，记录 `avr-size --format=avr --mcu=attiny85 firmware.elf` 的输出，并比对 `USART0_BAUD` 的读回值。
-- 任务 B：以 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 作交叉排查，对照 `USART0_TXDATAL` 与 `ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）` 排查波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 B：以 avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 作交叉排查，对照 `USART0_TXDATAL` 与 `ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UDR 写入前未查 UDRE/未清 TXC 导致丢字节/中断重复」边界场景，按本篇定位步骤排查并用 `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ATtiny85-20PU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：UART（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 ATtiny85-20PU｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATtiny25/45/85 Datasheet DS40001770｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | ATtiny | ATtiny85-20PU
+#  复核命令单 | ATtiny | ATtiny85-20PU
 # 主题: UART 回环/收发压力测试命令 | 总线: UART | 焦点: avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 arduino-cli compile --fqbn megaTinyCore:megaavr:atxy6:chip=1616
 avr-objdump -d firmware.elf | grep -A12 __vector_1
 avr-gcc -mmcu=attiny85 -Os -DF_CPU=8000000UL -o firmware.elf main.c
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS） | avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex / avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 复用与电平核对 | R03-001-P928 |
-| 寄存器与标志 | USART0_RXDATAL / USART0_CTRLA | 示例地址 0x58；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | R03-001-R804 |
-| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T405 |
-| 错误注入与恢复 | USART 多机模式（MPCM）地址位配置错导致从机不应答 | 轮询超时 35 ms；清标志后重试并记录波形 | R03-001-E285 |
-| 复核命令与证据 | `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | ATtiny85-20PU；保留日志/抓包/寄存器读回 | R03-001-C929 |
+| 本页引脚组合 | ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS）；ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS） | avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex / avrdude -c usbasp -p t85 -U flash:w:firmware.hex:i 复用与电平核对 | |
+| 寄存器与标志 | USART0_RXDATAL / USART0_CTRLA | 示例地址 0x58；按 Microchip ATtiny25/45/85 Datasheet DS40001770 读回 | |
+| 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | USART 多机模式（MPCM）地址位配置错导致从机不应答 | 轮询超时 35 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` | ATtiny85-20PU；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：ATtiny85 无硬件 UART：PB0/PB1/PB2 软件串口（受限）；ATtiny1616 USART0 TX=PB2 / RX=PB3（按 DS） → USART0_RXDATAL → USART 多机模式（MPCM）地址位设置错导致从机不应答 → `avrdude -c usbasp -p t85 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-001-attiny-uart-9851；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `3F 0D 0A 0x1B 0xE5 0xDF 0x92 41` | UART 回显/帧解析比对 | R03-001-V051 |
-| V2 | `3F 0D 0A 0x7D 0xD0 0x09 0x3F 41` | UART 回显/帧解析比对 | R03-001-V165 |
-| V3 | `3F 0D 0A 0xFD 0x4D 0x0F 0xBD 41` | UART 回显/帧解析比对 | R03-001-V354 |
-| V4 | `3F 0D 0A 0x2A 0x09 0x52 0xB2 41` | UART 回显/帧解析比对 | R03-001-V916 |
-| V5 | `3F 0D 0A 0x03 0xC3 0xC1 0xE6 41` | UART 回显/帧解析比对 | R03-001-V953 |
-| V6 | `3F 0D 0A 0x82 0x7D 0x02 0x14 41` | UART 回显/帧解析比对 | R03-001-V245 |
-| V7 | `3F 0D 0A 0x77 0x00 0x83 0xB7 41` | UART 回显/帧解析比对 | R03-001-V556 |
-| V8 | `3F 0D 0A 0x64 0x33 0x3F 0x31 41` | UART 回显/帧解析比对 | R03-001-V644 |
+| V1 | `3F 0D 0A 0x1B 0xE5 0xDF 0x92 41` | UART 回显/帧解析比对 | |
+| V2 | `3F 0D 0A 0x7D 0xD0 0x09 0x3F 41` | UART 回显/帧解析比对 | |
+| V3 | `3F 0D 0A 0xFD 0x4D 0x0F 0xBD 41` | UART 回显/帧解析比对 | |
+| V4 | `3F 0D 0A 0x2A 0x09 0x52 0xB2 41` | UART 回显/帧解析比对 | |
+| V5 | `3F 0D 0A 0x03 0xC3 0xC1 0xE6 41` | UART 回显/帧解析比对 | |
+| V6 | `3F 0D 0A 0x82 0x7D 0x02 0x14 41` | UART 回显/帧解析比对 | |
+| V7 | `3F 0D 0A 0x77 0x00 0x83 0xB7 41` | UART 回显/帧解析比对 | |
+| V8 | `3F 0D 0A 0x64 0x33 0x3F 0x31 41` | UART 回显/帧解析比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x58; SPEED=200000; BITRATE=500k; SAMPLE=79; TIMEOUT_MS=35
-echo 'R03-001 uart attiny 813685'
+echo ' uart attiny 813685'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 uart attiny 813685'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-attiny-toolchain-002.md)
-- [上一轮同类速查表 R02](./r02-attiny-toolchain-001.md)
+- [相关速查表：（同系列同表型）](./r03-attiny-toolchain-002.md)
+- [上一轮同类速查表](./r02-attiny-toolchain-001.md)
+
+---
+
+**上一篇**：[ATtiny 移植/验证速查表：从其他 AVR 迁到 ATtiny——SPI 错误处理与重试迁](./r03-attiny-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATtiny 工具链命令速查表：UART RS485 方向切换测试命令（ATtiny84A](./r03-attiny-toolchain-002.md)

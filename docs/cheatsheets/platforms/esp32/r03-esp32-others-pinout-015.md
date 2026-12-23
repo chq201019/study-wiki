@@ -1,18 +1,16 @@
 ---
-title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ESP32-P4-Function-EV-Board · R03-015）"
-description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚；适用 ESP32-P4-Function-EV-Board 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ESP32-P4-Function-EV-Board）"
+description: "ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚；适用 ESP32-P4-Function-EV-Board 与 ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/引脚映射"
   - "series/esp32-others"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "引脚映射"
 series: "esp32-others"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C2/C5/C61/H2/P4 / ESP32-P4-Function-EV-Board / ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准）"
@@ -23,9 +21,9 @@ sources:
   - "Espressif 各型号 Errata List（2026-12 核验）"
 ---
 
-# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ESP32-P4-Function-EV-Board · R03-015）
+# ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 主机/从机引脚角色与地址脚（ESP32-P4-Function-EV-Board）
 
-> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-P4-Function-EV-Board）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-015
+> **适用型号/版本**：ESP32-C2/C5/C61/H2/P4（代表：ESP32-P4-Function-EV-Board）｜ **SDK/工具链**：ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 对应 release note 为准） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C 主机/从机引脚角色与地址脚｜启动、调试与下载避让**：BOOT/strapping 引脚（按型号 DS 表）、UART0 TX/RX（默认下载日志） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 idf.py set-target esp32c2。
 7. **I2C 主机/从机引脚角色与地址脚｜四类总线交叉查验**：同页还需查验 SPI：QSPI 按型号）；UART：UART0/UART1/UART2（部分型号精简为 2 路；CAN：无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **I2C 主机/从机引脚角色与地址脚｜典型模块引脚选择**：I2C OLED（SDA/SCL 按板级引脚）、旋转编码器 EC11（GPIO 中断） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C 主机/从机引脚角色与地址脚｜中断/DMA 引脚限制**：i2c_master_bus_reset() 与 I2C_SDA_HIGH_PERIOD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C 主机/从机引脚角色与地址脚｜中断/DMA 引脚限制**：i2c_master_bus_reset 与 I2C_SDA_HIGH_PERIOD_REG 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C 主机/从机引脚角色与地址脚｜封装/板卡差异**：同系列不同封装或板卡（ESP32-C61-DevKitC-1 等）排针引出不同；以板级原理图和 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 的 Pin Definitions 交叉比对，丝印号不等于芯片引脚号。
 11. **I2C 主机/从机引脚角色与地址脚｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C 主机/从机引脚角色与地址脚｜来源与核验边界**：核验日期 2026-12-16；依据 Espressif ESP32-C2 / C5 / C61 / H2 / P4 Series Datasheet Pin Definitions（2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide：GPIO / LEDC / GPTimer / Sleep Modes；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板测试依据。
@@ -58,14 +56,14 @@ sources:
 | --- | --- | --- | --- |
 | 主信号/数据脚（I2C 主机/从机引脚角色与地址脚） | GPIO 矩阵/IO_MUX 可重映射，先查 ESP-IDF target 头文件 | 开漏/推挽；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_FIFO_CONF_REG |
 | 时钟/控制脚（I2C 主机/从机引脚角色与地址脚） | I2C 常用 SDA/SCL（按板级原理图） | 上拉/下拉；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_SCL_LOW_PERIOD_REG |
-| 复用/备用引脚（I2C 主机/从机引脚角色与地址脚） | I2C OLED（SDA/SCL 按板级引脚） | 串联电阻/电平转换；先 i2c_master_probe() 扫地址再传数据 | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_SDA_HIGH_PERIOD_REG |
+| 复用/备用引脚（I2C 主机/从机引脚角色与地址脚） | I2C OLED（SDA/SCL 按板级引脚） | 串联电阻/电平转换；先 i2c_master_probe 扫地址再传数据 | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_SDA_HIGH_PERIOD_REG |
 | 电平/上拉约束（I2C 主机/从机引脚角色与地址脚） | I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） | 启动/调试避让；开漏总线需外部上拉（常用 4.7k，400 kHz 可减小） | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_CTR_REG |
 | 调试与测试点（I2C 主机/从机引脚角色与地址脚） | GPIO 矩阵/IO_MUX 可重映射，先查 ESP-IDF target 头文件 | 总线终端/共地；ESP-IDF v5.5.x 新 i2c_master 驱动需分别创建 bus 与 device | 按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 与 ESP32-P4-Function-EV-Board 核对；I2C_STATUS_REG |
 
 ## 命令 / 代码片段
 
 ```c
-// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · R03-015
+// ESP-IDF v5.5.x · ESP32-C2/C5/C61/H2/P4 · 
 // 主题: I2C 主机/从机引脚角色与地址脚 | 适用: ESP32-P4-Function-EV-Board | SDA=GPIO8 SCL=GPIO9
 #include "driver/i2c_master.h"
 void r03_i2c_probe(void) {
@@ -96,7 +94,7 @@ void r03_i2c_probe(void) {
 
 ## 使用与核验建议
 
-处理 ESP32-C2/C5/C61/H2/P4（ESP32-P4-Function-EV-Board）的「I2C 主机/从机引脚角色与地址脚」时，把 I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） 作为入口、I2C 常用 SDA/SCL（按板级原理图） 作为交叉排查项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R03-015 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 ESP32-C2/C5/C61/H2/P4（ESP32-P4-Function-EV-Board）的「I2C 主机/从机引脚角色与地址脚」时，把 I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） 作为入口、I2C 常用 SDA/SCL（按板级原理图） 作为交叉排查项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -110,54 +108,54 @@ void r03_i2c_probe(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C 主机/从机引脚角色与地址脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-015）
+## 总线实作任务单
 
 - 任务 A（ESP32-P4-Function-EV-Board）：围绕「I2C 主机/从机引脚角色与地址脚」在 I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） 上搭建最小复验，记录 `idf.py set-target esp32c5` 的输出，并查验 `I2C_SCL_LOW_PERIOD_REG` 的读回值。
-- 任务 B：以 I2C 常用 SDA/SCL（按板级原理图） 作交叉排查，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `I2C 常用 SDA/SCL（按板级原理图）` 排查波形、电平与状态标志，记录 R03-015 实测数据。
+- 任务 B：以 I2C 常用 SDA/SCL（按板级原理图） 作交叉排查，对照 `I2C_SDA_HIGH_PERIOD_REG` 与 `I2C 常用 SDA/SCL（按板级原理图）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP_FAIL（从机 NACK 设备地址或寄存器）」边界场景，按本篇定位步骤排查并用 `idf.py set-target esp32p4` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 ESP32-P4-Function-EV-Board｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-015｜核验人/日期：______。
+- 验收记录：型号 ESP32-P4-Function-EV-Board｜SDK ESP-IDF v5.5.x（C5/C61/P4 特性以 v5.5.x 相应 release note 为准）｜文档 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号）｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-015 复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-P4-Function-EV-Board
+#  复核命令单 | ESP32-C2/C5/C61/H2/P4 | ESP32-P4-Function-EV-Board
 # 主题: I2C 主机/从机引脚角色与地址脚 | 总线: I2C | 焦点: I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4）
 idf.py -p /dev/ttyACM0 flash monitor
 esptool.py --chip esp32c5 chip_id
 idf.py --version
 idf.py set-target esp32c2
-echo 'verify R03-015 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C 常用 SDA/SCL（按板级原理图）；I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） | I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） / I2C 常用 SDA/SCL（按板级原理图） 复用与电平核对 | R03-015-P370 |
-| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x35；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | R03-015-R305 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-015-T274 |
-| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 47 ms；清标志后重试并记录波形 | R03-015-E987 |
-| 复核命令与证据 | `idf.py set-target esp32p4` | ESP32-P4-Function-EV-Board；保留日志/抓包/寄存器读回 | R03-015-C592 |
+| 本页引脚组合 | I2C 常用 SDA/SCL（按板级原理图）；I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） | I2C SDA/SCL 按具体型号 IO_MUX 表与板级原理图（C2/C5/C61/H2/P4） / I2C 常用 SDA/SCL（按板级原理图） 复用与电平核对 | |
+| 寄存器与标志 | I2C_CTR_REG / I2C_CMD0_REG | 示例地址 0x35；按 ESP32-C2/C5/C61/H2/P4 各自 Technical Reference Manual 与 Datasheet（2026-12 核验，版本随型号） 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 250 kbit/s；采样点 85% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） | 轮询超时 47 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `idf.py set-target esp32p4` | ESP32-P4-Function-EV-Board；保留日志/抓包/寄存器读回 | |
 
 - 本表复核顺序：I2C 常用 SDA/SCL（按板级原理图） → I2C_CTR_REG → ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） → `idf.py set-target esp32p4`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-015-esp32-others-i2c-7922；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x6B 0x14 0x76 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V605 |
-| V2 | `[S] 0x38 0x81 0xA5 0xD4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V415 |
-| V3 | `[S] 0x30 0x10 0xB6 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V625 |
-| V4 | `[S] 0x5D 0x66 0x56 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V591 |
-| V5 | `[S] 0x14 0xDD 0xC2 0x7B [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V497 |
-| V6 | `[S] 0x60 0xB0 0xB7 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V805 |
-| V7 | `[S] 0x4E 0x14 0x88 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V181 |
-| V8 | `[S] 0x17 0x17 0x77 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | R03-015-V400 |
+| V1 | `[S] 0x6B 0x14 0x76 0x60 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x38 0x81 0xA5 0xD4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x30 0x10 0xB6 0xDB [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x5D 0x66 0x56 0x51 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x14 0xDD 0xC2 0x7B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x60 0xB0 0xB7 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x4E 0x14 0x88 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x17 0x17 0x77 0x53 [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-015 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x35; SPEED=100000; BITRATE=250k; SAMPLE=85; TIMEOUT_MS=47
-echo 'R03-015 i2c esp32-others 327662'
+echo ' i2c esp32-others 327662'
 ```
 
 ## 来源与口径
@@ -176,5 +174,9 @@ echo 'R03-015 i2c esp32-others 327662'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-016（同系列同表型）](./r03-esp32-others-pinout-016.md)
-- [上一轮同类速查表 R02](./r02-esp32-others-pinout-015.md)
+- [相关速查表：（同系列同表型）](./r03-esp32-others-pinout-016.md)
+- [上一轮同类速查表](./r02-esp32-others-pinout-015.md)
+
+---
+
+**上一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 地址扫描与冲突排查引脚（ES](./r03-esp32-others-pinout-014.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-C2/C5/C61/H2/P4 引脚映射速查表：I2C 总线电容与上拉电阻核算（ES](./r03-esp32-others-pinout-016.md)

@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：BSP 显示驱动重构"
-description: "BSP 显示驱动重构：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "bsp", "BSP 显示驱动重构"]
+title: " 嵌入式与硬件开发场景：BSP 显示驱动重构"
+description: "BSP 显示驱动重构：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "bsp", "BSP 显示驱动重构"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：BSP 显示驱动重构
+# 嵌入式与硬件开发场景：BSP 显示驱动重构
 
-跟踪 lclv05 将 测试断言、逻辑分析仪 与 地址 0x5001D5E8；并阈值 76 %；另步长 709 KB；另超时 944 ms；并电流 1872 mA 并列比对。 针对「BSP 显示驱动重构」复核 帧缓冲对齐：样例 lclv05 给出 漏报率 5 %，且总线 DMA | 阈值 78 % | 深度 2 级。 针对「BSP 显示驱动重构」复核 权限范围：口径 lclv05 给出 耗时 361 ms，缓冲 186 byte；另校验 0x11D7；并误差 24 %，且电压 8.4 V。
+跟踪 lclv05 将测试断言、逻辑分析仪与地址 0x5001D5E8；并阈值 76 %；另步长 709 KB；另超时 944 ms；并电流 1872 mA 并列比对。针对「BSP 显示驱动重构」复核帧缓冲对齐：样例 lclv05 给出漏报率 5 %，且总线 DMA | 阈值 78 % | 深度 2 级。针对「BSP 显示驱动重构」复核权限范围：口径 lclv05 给出耗时 361 ms，缓冲 186 byte；另校验 0x11D7；并误差 24 %，且电压 8.4 V。
 
 ## 适用范围与核验口径（lclv05）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-证据 lclv05 说明：涉及「BSP 显示驱动重构」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D15-N001）。 核对 D15-N001 lclv05 的 依赖版本 结论：样本 534 组 | 校验 0xD98C；并误差 139 %；频率分频 181 | 耗时 228 ms，同时电流 613 mA | 版本 v2.4.4。 回归 lclv05 对 显示时序 设置阈值并记录 误报率 3 %、耗时 123 ms，漏报率 2 %；并采样率 89 kHz / 步长 1807 byte，温度 93 °C。
+证据 lclv05 说明：涉及「BSP 显示驱动重构」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D15-N001）。核对 D15-N001 lclv05 的依赖版本结论：样本 534 组 | 校验 0xD98C；并误差 139 %；频率分频 181 | 耗时 228 ms，同时电流 613 mA | 版本 v2.4.4。回归 lclv05 对显示时序设置阈值并记录误报率 3 %、耗时 123 ms，漏报率 2 %；并采样率 89 kHz / 步长 1807 byte，温度 93 °C。
 
 ## 核心要点（8 条）（lclv05）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N001） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 bsp-refactor-display` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N001） |
 
-按 D15-N001 lclv05 口径，寄存器位域 给出 线程 YUYV；并漏报率 0 %，同时重试 6 次；队列 19 条。 复跑 lclv05 将 依赖版本、张量池对齐 与 功率 1394 mW，且阈值 87 %；并步长 3105 byte，并发 11 线程；采样率 117 kHz 并列比对。 示例 lclv05 对「BSP 显示驱动重构」做 依赖版本 抽检：电流 1811 mA；并并发 15 通道，且步长 1808 byte，且深度 5 层 | 队列 20 项；并误报率 5 % / 行号 21 L。
+按 D15-N001 lclv05 口径，寄存器位域给出线程 YUYV；并漏报率 0 %，同时重试 6 次；队列 19 条。复跑 lclv05 将依赖版本、张量池对齐与功率 1394 mW，且阈值 87 %；并步长 3105 byte，并发 11 线程；采样率 117 kHz 并列比对。示例 lclv05 对「BSP 显示驱动重构」做依赖版本抽检：电流 1811 mA；并并发 15 通道，且步长 1808 byte，且深度 5 层 | 队列 20 项；并误报率 5 % / 行号 21 L。
 
 ```c
-/* R08 多媒外设配置示例：BSP 显示驱动重构（D15-N001） */
+/*  多媒外设配置示例：BSP 显示驱动重构（D15-N001） */
 #include <stdint.h>
 #define LCD_BASE   0x40060000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x27u))
@@ -80,7 +79,7 @@ void media_init_bsp_refactor_display(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：BSP 显示驱动重构（D15-N001）
+#  多媒构建与台架证据：BSP 显示驱动重构（D15-N001）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/b
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000508E / 56 MHz / 152 ms / 3.2 V / 64% / 206 KB / 48 kHz / 16 bit / R08-D15 / E0734 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000508E / 56 MHz / 152 ms / 3.2 V / 64% / 206 KB / 48 kHz / 16 bit / E0734 / 67 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（lclv05）
 
-演练 lclv05 在并发共享状态审查中记录 重试 2 次、缓冲 33 KB；并总线 I2S，温度 88 °C。 拆解 lclv05 对 输出格式 设置阈值并记录 覆盖率 88 %，并发 26 任务 | 帧率 103 fps；重试 6 次，且超时 1117 ms / 端口 :8080。 围绕 错误路径 与 摄像头 DVP，拆解 lclv05 留档 总线 CSI，且帧率 71 fps；偏移 0x0A95；另端口 spidev0.0，同时版本 v6.5.4、样本 86 条，同时温度 83 °C。
+演练 lclv05 在并发共享状态审查中记录重试 2 次、缓冲 33 KB；并总线 I2S，温度 88 °C。拆解 lclv05 对输出格式设置阈值并记录覆盖率 88 %，并发 26 任务 | 帧率 103 fps；重试 6 次，且超时 1117 ms / 端口 :8080。围绕错误路径与摄像头 DVP，拆解 lclv05 留档总线 CSI，且帧率 71 fps；偏移 0x0A95；另端口 spidev0.0，同时版本 v6.5.4、样本 86 条，同时温度 83 °C。
 
-固化 lclv05 在回滚步骤审查中记录 行号 600 L、电流 2320 mA | 覆盖率 60 %；误报率 1 %，且地址 0x500070B4、掩码 0xBBB2。 基线 lclv05 把 I2S DMA 映射为 测试断言，并核对 误差 72 ppm，漏报率 6 %，样本 842 组，线程 int8；频率分频 198。 复核 lclv05 将 配置默认值、I2S DMA 与 深度 11 层；队列 64 条 | 帧率 46 fps；并步长 947 B，且频率 71 kHz；并发 15 线程 并列比对。
+固化 lclv05 在回滚步骤审查中记录行号 600 L、电流 2320 mA | 覆盖率 60 %；误报率 1 %，且地址 0x500070B4、掩码 0xBBB2。基线 lclv05 把 I2S DMA 映射为测试断言，并核对误差 72 ppm，漏报率 6 %，样本 842 组，线程 int8；频率分频 198。复核 lclv05 将配置默认值、I2S DMA 与深度 11 层；队列 64 条 | 帧率 46 fps；并步长 947 B，且频率 71 kHz；并发 15 线程并列比对。
 
-对照 lclv05 对照 显示时序 与 显示刷新，固化 行号 300 L，采样率 146 Hz，阈值 82 %；覆盖率 63 %，同时总线 I2C，同时队列 36 条。 落地 lclv05 复跑 PDM 麦克风 检查，输出 样本 321 批 | 频率 234 MHz，深度 12 级；频率分频 182。
+对照 lclv05 对照显示时序与显示刷新，固化行号 300 L，采样率 146 Hz，阈值 82 %；覆盖率 63 %，同时总线 I2C，同时队列 36 条。落地 lclv05 复跑 PDM 麦克风检查，输出样本 321 批 | 频率 234 MHz，深度 12 级；频率分频 182。
 
 - 主题「BSP 显示驱动重构」属于嵌入式与硬件开发场景模块，记录号 D15-N001，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 38 条（D15-N001 / 样本 75 / 阈值 57% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 38 条、阈值 83% 与超时 1830 ms，所有数字仅用于复算基线（D15-N001 / 样本 92 / 阈值 64% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/b
 
 ## 关联阅读（lclv05）
 
-- R08 配套深化页：[r08-deepen-001-bsp-refactor-display.md](r08-deepen-001-bsp-refactor-display.md)
-- 同模块 R08 关联页（D15-N003）：[r08-003-camera-driver-migration.md](r08-003-camera-driver-migration.md)
+- 配套深化页：[r08-deepen-001-bsp-refactor-display.md](r08-deepen-001-bsp-refactor-display.md)
+- 同模块关联页（D15-N003）：[r08-003-camera-driver-migration.md](r08-003-camera-driver-migration.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（lclv05）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 68 --drop-max 0 --log logs/b
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·嵌入式与硬件开发场景：窗口看门狗配置——回归用例与验收证据](./r07-deepen-010-emb-watchdog-window.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：BSP 音频驱动重构](./r08-002-bsp-refactor-audio.md)

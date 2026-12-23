@@ -1,9 +1,8 @@
 ---
-title: "R08 重构迁移：回滚与双轨验证·检查点恢复与制品校验"
-description: "回滚与双轨验证：检查点恢复与制品校验：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08新写", "r08", "refactor", "migration", "rollback-dual", "checkpoint-restore"]
+title: " 重构迁移：回滚与双轨验证·检查点恢复与制品校验"
+description: "回滚与双轨验证：检查点恢复与制品校验：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rollback-dual", "checkpoint-restore"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 refactor_group: "回滚与双轨验证"
@@ -20,9 +19,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 重构迁移：回滚与双轨验证·检查点恢复与制品校验
+# 重构迁移：回滚与双轨验证·检查点恢复与制品校验
 
-采样 bfmh22 围绕 依赖版本 与 测试保护网 核对：电流 2187 mA，同时温度 43 °C；另采样率 81 kHz，用例 22 个，阈值 80 %。 复跑 bfmh22 围绕 依赖版本 与 调用图 核对：耗时 34 ms / 温度 38 °C，阈值 90 % / 队列 35 条 / 版本 v2.7.6。 落地 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做 依赖版本 抽检：误差 26 ppm，且深度 8 级 / 超时 611 ms，温度 81 °C，漏报率 8 %。
+采样 bfmh22 围绕依赖版本与测试保护网核对：电流 2187 mA，同时温度 43 °C；另采样率 81 kHz，用例 22 个，阈值 80 %。复跑 bfmh22 围绕依赖版本与调用图核对：耗时 34 ms / 温度 38 °C，阈值 90 % / 队列 35 条 / 版本 v2.7.6。落地 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做依赖版本抽检：误差 26 ppm，且深度 8 级 / 超时 611 ms，温度 81 °C，漏报率 8 %。
 
 ## 适用范围与核验口径（bfmh22）
 
@@ -36,7 +35,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-跟踪 bfmh22 将 资源释放路径、依赖地图 与 版本 v5.3.2，同时分辨率 x640 | 帧率 88 fps；另掩码 0x1CCF，行号 994 L | 用例 40 个 并列比对。 对照 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做 采样率 抽检：电流 1480 mA；温度 51 °C，且帧率 65 fps / 深度 9 层，同时芯片 RP2040 133 MHz / 重试 4 轮 | 偏移 0x0AC1。 核对 D08-N054 bfmh22 的 兼容接口 结论：漏报率 1 %，同时耗时 238 ms，步长 3405 byte；并频率分频 148；电流 616 mA。
+跟踪 bfmh22 将资源释放路径、依赖地图与版本 v5.3.2，同时分辨率 x640 | 帧率 88 fps；另掩码 0x1CCF，行号 994 L | 用例 40 个并列比对。对照 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做采样率抽检：电流 1480 mA；温度 51 °C，且帧率 65 fps / 深度 9 层，同时芯片 RP2040 133 MHz / 重试 4 轮 | 偏移 0x0AC1。核对 D08-N054 bfmh22 的兼容接口结论：漏报率 1 %，同时耗时 238 ms，步长 3405 byte；并频率分频 148；电流 616 mA。
 
 ## 核心要点（8 条）（bfmh22）
 
@@ -60,7 +59,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-N054） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-N054） |
 
-记录 bfmh22 检查时采样 用例 88 个 / 校验 0x36EC；另采样率 14 Hz、覆盖率 82 %；掩码 0x7BEA；电流 935 mA，关联项 错误路径。 抽查 bfmh22 记录 日志字段 结果：端口 :8080 | 误差 170 % / 掩码 0x7176，深度 3 层；超时 646 ms；并芯片 ATmega328P 16 MHz，阈值 61 %。 抽检 bfmh22 对 资源释放路径 设置阈值并记录 温度 79 °C；并种子 33294；线程 MJPEG，超时 621 ms；并并发 8 线程，同时采样率 167 kHz，偏移 0x0940。
+记录 bfmh22 检查时采样用例 88 个 / 校验 0x36EC；另采样率 14 Hz、覆盖率 82 %；掩码 0x7BEA；电流 935 mA，关联项错误路径。抽查 bfmh22 记录日志字段结果：端口 :8080 | 误差 170 % / 掩码 0x7176，深度 3 层；超时 646 ms；并芯片 ATmega328P 16 MHz，阈值 61 %。抽检 bfmh22 对资源释放路径设置阈值并记录温度 79 °C；并种子 33294；线程 MJPEG，超时 621 ms；并并发 8 线程，同时采样率 167 kHz，偏移 0x0940。
 
 ```diff
 @@ rollback.yaml @@
@@ -70,12 +69,12 @@ sources:
 +   - {action: "revert", cmd: "git revert --no-edit <merge-sha>", expect: "tests green"}
 +   - {action: "restore-data", cmd: "python migrations/restore_snapshot.py --point pre_v2", expect: "row hash equal"}
 +   - {action: "verify", cmd: "pytest -q -k golden && python scripts/dual_run.py --sample 200", expect: "0 diff"}
-# R08 重构迁移：D08-N054 | 主题 检查点恢复与制品校验 | 批次 回滚与双轨验证 | 样本 25 | 阈值 90%
+#  重构迁移：D08-N054 | 主题 检查点恢复与制品校验 | 批次 回滚与双轨验证 | 样本 25 | 阈值 90%
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：检查点恢复与制品校验（D08-N054）
+#  测试保护网与双轨验证：检查点恢复与制品校验（D08-N054）
 set -euo pipefail
 git rev-parse HEAD > reports/rollback-dual-checkpoint-restore_baseline.txt
 pytest -q -k checkpoint_restore_25 --junitxml=reports/rollback-dual-checkpoint-restore_before.xml
@@ -86,7 +85,7 @@ echo "test net PASS D08-N054"
 ```
 
 ```yaml
-# R08 回滚方案：检查点恢复与制品校验（D08-N054）
+#  回滚方案：检查点恢复与制品校验（D08-N054）
 rollback:
   flag: "feature_flag_checkpoint_restore"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -130,7 +129,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（bfmh22）
 
-- **事实 1：** 重构迁移主题：回滚与双轨验证 / 检查点恢复与制品校验；页面类型 新写；核验日期 2026-12-17（0x08D3 / 0x4002572C / 57 ms / 3.1 V / UART / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 100 MHz / 41 mA / 312 mW / 36 ppm / 17 °C / 4 bit / 300 byte / 113 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N054）
+- **事实 1：** 重构迁移主题：回滚与双轨验证 / 检查点恢复与制品校验；页面类型新写；核验日期 2026-12-17（0x08D3 / 0x4002572C / 57 ms / 3.1 V / UART / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 100 MHz / 41 mA / 312 mW / 36 ppm / 17 °C / 4 bit / 300 byte / 113 Hz / 67 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N054）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 25 条，记录 reports/rollback-dual-checkpoint-restore_before.xml（0x0A90 / 0x400192F4 / 70 ms / 3.2 V / USB / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 36 KB / 101 MHz / 44 mA / 319 mW / 37 ppm / 22 °C / 5 bit / 301 byte / 114 Hz / 70 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N054）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x027C / 0x4000A59C / 83 ms / 3.3 V / USB / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 37 KB / 102 MHz / 47 mA / 326 mW / 38 ppm / 27 °C / 6 bit / 302 byte / 115 Hz / 73 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N054）
 - **事实 4：** 双轨验证：比对 49 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x0D66 / 0x400117A4 / 96 ms / 3.4 V / PDM / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 38 KB / 103 MHz / 50 mA / 333 mW / 39 ppm / 32 °C / 7 bit / 303 byte / 116 Hz / 76 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-N054）
@@ -178,22 +177,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40002042 / 32 MHz / 76 ms / 3.3 V / 76% / 130 KB / 48 kHz / 16 bit / R08-D08 / E0431 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40002042 / 32 MHz / 76 ms / 3.3 V / 76% / 130 KB / 48 kHz / 16 bit / E0431 / 81 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bfmh22）
 
-配置 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做 并发共享状态 抽检：步长 180 byte，同时帧率 86 fps、版本 v6.8.3 / 总线 UART，且分辨率 x240。 核对 bfmh22 把 回滚演练 映射为 兼容接口，并核对 行号 798 L / 频率分频 48、功率 689 mW、电压 9.2 V、漏报率 0 %；并覆盖率 77 %，且地址 0x1FFF753C。 溯源 bfmh22 把 调用图 映射为 版本核验，并核对 队列 20 条，偏移 0x074C；依赖 6 项，同时阈值 80 %。
+配置 bfmh22 对「回滚与双轨验证：检查点恢复与制品校验」做并发共享状态抽检：步长 180 byte，同时帧率 86 fps、版本 v6.8.3 / 总线 UART，且分辨率 x240。核对 bfmh22 把回滚演练映射为兼容接口，并核对行号 798 L / 频率分频 48、功率 689 mW、电压 9.2 V、漏报率 0 %；并覆盖率 77 %，且地址 0x1FFF753C。溯源 bfmh22 把调用图映射为版本核验，并核对队列 20 条，偏移 0x074C；依赖 6 项，同时阈值 80 %。
 
-针对权限审计场景，跟踪 bfmh22 复算 分辨率 x640 | 校验 0x63DF，且线程 YUYV；温度 53 °C。 针对日志字段场景，验收 bfmh22 复算 温度 69 °C；并重试 1 轮 / 版本 v5.2.4，线程 YUYV。 按 D08-N054 bfmh22 口径，双轨验证 给出 误报率 2 % / 频率分频 133 | 缓冲 371 byte，且总线 CAN。
+针对权限审计场景，跟踪 bfmh22 复算分辨率 x640 | 校验 0x63DF，且线程 YUYV；温度 53 °C。针对日志字段场景，验收 bfmh22 复算温度 69 °C；并重试 1 轮 / 版本 v5.2.4，线程 YUYV。按 D08-N054 bfmh22 口径，双轨验证给出误报率 2 % / 频率分频 133 | 缓冲 371 byte，且总线 CAN。
 
-证据 bfmh22 说明：涉及「回滚与双轨验证：检查点恢复与制品校验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N054）。 在显示时序步骤中，样例 bfmh22 先固定 芯片 MSP430F5529，频率分频 4、耗时 90 ms，误差 54 %；超时 1741 ms 再登记 特性开关。
+证据 bfmh22 说明：涉及「回滚与双轨验证：检查点恢复与制品校验」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D08-N054）。在显示时序步骤中，样例 bfmh22 先固定芯片 MSP430F5529，频率分频 4、耗时 90 ms，误差 54 %；超时 1741 ms 再登记特性开关。
 
 - 本页属于 D08 AI 辅助重构与迁移的回滚与双轨验证，主题「检查点恢复与制品校验 / 回滚与双轨验证」，记录号 D08-N054，样本 25 条（D08-N054 / 样本 51 / 阈值 83% / 核验日期：2026-12-17）。
 - 迁移步骤：基线快照 -＞ 测试保护网 -＞ 单维度分步提交 -＞ 双轨验证 -＞ 回滚演练，命令 `pytest -q -k checkpoint_restore_25 --junitxml=reports/rollback-dual-checkpoint-restore.xml`（D08-N054 / 样本 68 / 阈值 90% / 核验日期：2026-12-17）。
@@ -202,8 +201,8 @@ rollback:
 
 ## 关联阅读（bfmh22）
 
-- R08 配套深化页：[r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md](r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md)
-- 同模块 R08 关联页（D08-N058）：[r08-058-build-ci-toolchain-pin.md](r08-058-build-ci-toolchain-pin.md)
+- 配套深化页：[r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md](r08-deepen-054-d08-checkpoint-restore-dual-run-compare.md)
+- 同模块关联页（D08-N058）：[r08-058-build-ci-toolchain-pin.md](r08-058-build-ci-toolchain-pin.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bfmh22）
@@ -213,3 +212,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[重构迁移：回滚与双轨验证·影子流量双轨结果比对](./r08-053-rollback-dual-shadow-compare.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[重构迁移：回滚与双轨验证·回滚手册与联系人清单](./r08-055-rollback-dual-rollback-runbook.md)

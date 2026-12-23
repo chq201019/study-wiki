@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·AI 辅助调试：memory-ub-min-repro——版本差异对照与验收证据"
-description: "深化·版本差异对照：内存与未定义行为 · 最小复现：第2层 R07 AI 辅助调试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d05", "round/r07", "AI 辅助调试", "R07深化", "r07", "memory-ub", "min-repro", "deepen"]
+title: "深化·AI 辅助调试：memory-ub-min-repro——版本差异对照与验收证据"
+description: "深化·版本差异对照：内存与未定义行为 · 最小复现：AI 辅助调试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d05", "AI 辅助调试", "memory-ub", "min-repro"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d05-ai-debugging/r07-011-memory-ub-min-repro.md"
 official_page: "https://git-scm.com/docs/git-bisect"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "AddressSanitizer 文档 · https://clang.llvm.org/docs/AddressSanitizer.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·AI 辅助调试：memory-ub-min-repro——版本差异对照与验收证据
+# 深化·AI 辅助调试：memory-ub-min-repro——版本差异对照与验收证据
 
-围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 回滚步骤 与 日志字段，示例 vkds36 记录 阈值 78 %，步长 30 KB，队列 51 条，温度 45 °C | 功率 125 mW；校验 0x8398；深度 4 级，且样本 128 条。 抽查 vkds36 在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核 资源释放路径：频率 216 kHz；种子 29230；超时 850 ms，耗时 138 ms / 缓冲 197 byte。 对照 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 失败注入 时记录：电流 379 mA、用例 46 个 / 轮次 9 次，且深度 7 级，且功率 445 mW；并行号 340 L；关联命令 pytest -q -x --tb=short。
+围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的回滚步骤与日志字段，示例 vkds36 记录阈值 78 %，步长 30 KB，队列 51 条，温度 45 °C | 功率 125 mW；校验 0x8398；深度 4 级，且样本 128 条。抽查 vkds36 在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核资源释放路径：频率 216 kHz；种子 29230；超时 850 ms，耗时 138 ms / 缓冲 197 byte。对照 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的失败注入时记录：电流 379 mA、用例 46 个 / 且深度 7 级，且功率 445 mW；并行号 340 L；关联命令 pytest -q -x --tb=short。
 
 ## 适用范围与核验口径（vkds36）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://git-scm.com/docs/git-bisect |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 审计证据 与 配置默认值，溯源 vkds36 记录 用例 25 条 / 端口 /dev/ttyUSB0 | 占比 39 %；地址 0x40013097，且误差 138 % / 漏报率 3 %；缓冲 208 KB；电流 613 mA。 针对「深化·版本差异对照：内存与未定义行为 · 最小复现」的资源释放路径，基线 vkds36 给出字段 依赖 18 个，地址 0x40061554 | 阈值 58 %；并行号 829 L / 掩码 0xCB23。 采样 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 最小复现 时记录：长度 2926 KB；行号 921 L；并误报率 3 % | 接口 SDIO，校验 0xDB1D；关联命令 pytest -q -x --tb=short。
+围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的审计证据与配置默认值，溯源 vkds36 记录用例 25 条 / 端口 /dev/ttyUSB0 | 占比 39 %；地址 0x40013097，且误差 138 % / 漏报率 3 %；缓冲 208 KB；电流 613 mA。针对「深化·版本差异对照：内存与未定义行为 · 最小复现」的资源释放路径，基线 vkds36 给出字段依赖 18 个，地址 0x40061554 | 阈值 58 %；并行号 829 L / 掩码 0xCB23。采样 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的最小复现时记录：长度 2926 KB；行号 921 L；并误报率 3 % | 接口 SDIO，校验 0xDB1D；关联命令 pytest -q -x --tb=short。
 
 ## 核心要点（8 条）（vkds36）
 
@@ -56,7 +54,7 @@ sources:
 | `tcpdump -i any -w capture.pcap` | 步骤 5：执行或复核 | 记录退出码与原始输出（D05-D011） |
 | `pytest -q -k memory_ub_min_repro_11 --tb=short` | 步骤 6：执行或复核 | 记录退出码与原始输出（D05-D011） |
 
-演练 vkds36 在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核 资源释放路径：误报率 5 %；行号 855 L；校验 0xC863 / 缓冲 30 KB；并发 32 任务；温度 38 °C；并偏移 0x09E4，样本 229 组。 核对 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 最小复现 时记录：漏报率 4 %；并总线 I2C；并掩码 0xAD0F，功率 881 mW，占比 72 %；接口 PWM；校验 0xEDE5，且队列 62 条；关联命令 pytest -q -x --tb=short。 针对「深化·版本差异对照：内存与未定义行为 · 最小复现」的错误路径，回归 vkds36 给出字段 用例 8 条，电压 28.6 V；并温度 39 °C；漏报率 1 %，队列 28 项 / 电流 574 mA。
+演练 vkds36 在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核资源释放路径：误报率 5 %；行号 855 L；校验 0xC863 / 缓冲 30 KB；并发 32 任务；温度 38 °C；并偏移 0x09E4，样本 229 组。核对 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的最小复现时记录：漏报率 4 %；并总线 I2C；并掩码 0xAD0F，功率 881 mW，占比 72 %；接口 PWM；校验 0xEDE5，且队列 62 条；关联命令 pytest -q -x --tb=short。针对「深化·版本差异对照：内存与未定义行为 · 最小复现」的错误路径，回归 vkds36 给出字段用例 8 条，电压 28.6 V；并温度 39 °C；漏报率 1 %，队列 28 项 / 电流 574 mA。
 
 ```python
 #!/usr/bin/env python3
@@ -142,31 +140,35 @@ print({"hypothesis": hypothesis, "baseline": baseline, "observed": observed})
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400030D6 / 40 MHz / 224 ms / 3.4 V / 74% / 278 KB / R07-D05 / E0954 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400030D6 / 40 MHz / 224 ms / 3.4 V / 74% / 278 KB / E0954 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（vkds36）
 
-按 D05-D011 口径，演练 vkds36 对「深化·版本差异对照：内存与未定义行为 · 最小复现」给出 误差 105 %，且端口 /dev/ttyACM0 | 电压 7.6 V | 依赖 6 项；并校验 0xCFC1，掩码 0xB606、频率 9 kHz；补充项 依赖版本。 验收 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 输入边界 时记录：样本 204 条，超时 334 ms，且重试 7 次 | 版本 v3.1.6，总线 CAN；并行号 629 L；并占比 28 %；关联命令 pytest -q -x --tb=short。 提醒 vkds36：本页「深化·版本差异对照：内存与未定义行为 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D011 记录不符，以官方最新页面为准并登记差异。
+按 D05-D011 口径，演练 vkds36 对「深化·版本差异对照：内存与未定义行为 · 最小复现」给出误差 105 %，且端口 /dev/ttyACM0 | 电压 7.6 V | 依赖 6 项；并校验 0xCFC1，掩码 0xB606、频率 9 kHz；补充项依赖版本。验收 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的输入边界时记录：样本 204 条，超时 334 ms，且重试 7 次 | 版本 v3.1.6，总线 CAN；并行号 629 L；并占比 28 %；关联命令 pytest -q -x --tb=short。提醒 vkds36：本页「深化·版本差异对照：内存与未定义行为 · 最小复现」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D05-D011 记录不符，以官方最新页面为准并登记差异。
 
-围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 输出格式 与 兼容接口，溯源 vkds36 记录 种子 20731 | 接口 PWM，掩码 0xD238；超时 133 ms；并温度 40 °C / 误差 166 %；占比 59 % | 电流 145 mA。 按 D05-D011 口径，标注 vkds36 对「深化·版本差异对照：内存与未定义行为 · 最小复现」给出 保护率 79 %，功率 451 mW；长度 2030 byte | 校验 0x1AC0、缓冲 79 KB、电流 563 mA，地址 0x400E13C3 | 轮次 2 次；补充项 测试断言。 围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 性能基线 与 回滚步骤，复核 vkds36 记录 端口 :8080、超时 762 ms / 校验 0x7FCE；样本 15 份；并占比 58 %。
+围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的输出格式与兼容接口，溯源 vkds36 记录种子 20731 | 接口 PWM，掩码 0xD238；超时 133 ms；并温度 40 °C / 误差 166 %；占比 59 % | 电流 145 mA。按 D05-D011 口径，标注 vkds36 对「深化·版本差异对照：内存与未定义行为 · 最小复现」给出保护率 79 %，功率 451 mW；长度 2030 byte | 校验 0x1AC0、缓冲 79 KB、电流 563 mA，地址 0x400E13C3 |；补充项测试断言。围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的性能基线与回滚步骤，复核 vkds36 记录端口 :8080、超时 762 ms / 校验 0x7FCE；样本 15 份；并占比 58 %。
 
-围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 并发共享状态 与 回滚步骤，演练 vkds36 记录 步长 28 KB、掩码 0x488D；总线 GPIO，功率 230 mW | 深度 10 层、保护率 80 %。 复算 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 日志字段 时记录：电流 451 mA，版本 v4.5.4；并偏移 0x0F75、阈值 68 %、校验 0x5D1D / 占比 72 %，且样本 120 组；队列 23 条；关联命令 pytest -q -x --tb=short。 采样 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 权限审计 时记录：步长 88 B；样本 129 批 / 用例 38 条 / 缓冲 9 KB；功率 521 mW，版本 v2.2.6，保护率 76 % | 深度 10 层；关联命令 pytest -q -x --tb=short。 样例 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 Sanitizer 时记录：校验 0xBBB7；漏报率 4 %，且耗时 466 ms；接口 I2C，偏移 0x08B0；重试 7 次，且掩码 0xBBD1；关联命令 pytest -q -x --tb=short。
+围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的并发共享状态与回滚步骤，演练 vkds36 记录步长 28 KB、掩码 0x488D；总线 GPIO，功率 230 mW | 深度 10 层、保护率 80 %。复算 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的日志字段时记录：电流 451 mA，版本 v4.5.4；并偏移 0x0F75、阈值 68 %、校验 0x5D1D / 占比 72 %，且样本 120 组；队列 23 条；关联命令 pytest -q -x --tb=short。采样 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的权限审计时记录：步长 88 B；样本 129 批 / 用例 38 条 / 缓冲 9 KB；功率 521 mW，版本 v2.2.6，保护率 76 % | 深度 10 层；关联命令 pytest -q -x --tb=short。样例 vkds36 检查「深化·版本差异对照：内存与未定义行为 · 最小复现」的 Sanitizer 时记录：校验 0xBBB7；漏报率 4 %，且耗时 466 ms；接口 I2C，偏移 0x08B0；重试 7 次，且掩码 0xBBD1；关联命令 pytest -q -x --tb=short。
 
 ## 关联阅读（vkds36）
 
-- R07 基础页：[r07-011-memory-ub-min-repro.md](r07-011-memory-ub-min-repro.md)
-- 同模块 R07 关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
+- 基础页：[r07-011-memory-ub-min-repro.md](r07-011-memory-ub-min-repro.md)
+- 同模块关联页（D05-N003）：[r07-003-unit-fail-hypothesis-bisect.md](r07-003-unit-fail-hypothesis-bisect.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（vkds36）
 
-围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 串口证据 与 输出格式，记录 vkds36 记录 深度 4 级，且功率 572 mW / 占比 78 %；偏移 0x06D2；种子 16873，校验 0x7466。 围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 回归基线 与 测试断言，示例 vkds36 记录 并发 15 线程；耗时 315 ms | 步长 5 B；电压 32.3 V，超时 366 ms。 围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 Sanitizer 与 并发共享状态，拆解 vkds36 记录 轮次 2 次；误差 107 ppm；接口 ADC，地址 0x40017D2F，且种子 53041。 复算 vkds36（D05-D011）在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核：覆盖率 87 % | 误差 198 ppm，保护率 91 % | 超时 526 ms；并发 15 线程。
+围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的串口证据与输出格式，记录 vkds36 记录深度 4 级，且功率 572 mW / 占比 78 %；偏移 0x06D2；种子 16873，校验 0x7466。围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的回归基线与测试断言，示例 vkds36 记录并发 15 线程；耗时 315 ms | 步长 5 B；电压 32.3 V，超时 366 ms。围绕「深化·版本差异对照：内存与未定义行为 · 最小复现」的 Sanitizer 与并发共享状态，拆解 vkds36 记录；误差 107 ppm；接口 ADC，地址 0x40017D2F，且种子 53041。复算 vkds36（D05-D011）在「深化·版本差异对照：内存与未定义行为 · 最小复现」主题下复核：覆盖率 87 % | 误差 198 ppm，保护率 91 % | 超时 526 ms；并发 15 线程。
 
 - git bisect 文档：[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - AddressSanitizer 文档：[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助调试：contract-fail-fix-verify——失败案例拆解与](./r07-deepen-010-contract-fail-fix-verify.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助调试：memory-ub-log-slice——成本口径复核与验收证据](./r07-deepen-012-memory-ub-log-slice.md)

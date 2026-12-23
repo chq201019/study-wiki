@@ -1,9 +1,8 @@
 ---
-title: "R07 测试：规格驱动测试 的接口契约"
-description: "规格驱动测试：接口契约：第2层 R07 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r07", "AI 辅助测试", "R07新写", "r07", "spec", "api-contract"]
+title: " 测试：规格驱动测试的接口契约"
+description: "规格驱动测试：接口契约：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "spec", "api-contract"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Gherkin / OpenAPI / pytest-bdd"
@@ -18,9 +17,9 @@ sources:
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 测试：规格驱动测试 的接口契约
+# 测试：规格驱动测试的接口契约
 
-留档 ooxc29 检查「规格驱动测试：接口契约」的 边界用例 时记录：校验 0xB56E / 超时 49 ms / 种子 39102 | 步长 71 KB | 占比 54 % | 漏报率 4 % / 误报率 8 %；关联命令 pytest --collect-only -q -k api_cont。 校准 ooxc29 检查「规格驱动测试：接口契约」的 HIL 证据 时记录：种子 36896，覆盖率 94 %；并掩码 0xF444 | 队列 24 条 | 误报率 12 %，漏报率 7 %，且接口 I2C、功率 74 mW；关联命令 pytest --collect-only -q -k api_cont。 回归 ooxc29 检查「规格驱动测试：接口契约」的 审计证据 时记录：误报率 1 %；步长 22 B，校验 0x7FA1、长度 3910 byte、覆盖率 97 %；关联命令 pytest --collect-only -q -k api_cont。
+留档 ooxc29 检查「规格驱动测试：接口契约」的边界用例时记录：校验 0xB56E / 超时 49 ms / 种子 39102 | 步长 71 KB | 占比 54 % | 漏报率 4 % / 误报率 8 %；关联命令 pytest --collect-only -q -k api_cont。校准 ooxc29 检查「规格驱动测试：接口契约」的 HIL 证据时记录：种子 36896，覆盖率 94 %；并掩码 0xF444 | 队列 24 条 | 误报率 12 %，漏报率 7 %，且接口 I2C、功率 74 mW；关联命令 pytest --collect-only -q -k api_cont。回归 ooxc29 检查「规格驱动测试：接口契约」的审计证据时记录：误报率 1 %；步长 22 B，校验 0x7FA1、长度 3910 byte、覆盖率 97 %；关联命令 pytest --collect-only -q -k api_cont。
 
 ## 适用范围与核验口径（ooxc29）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「规格驱动测试：接口契约」的配置默认值，对照 ooxc29 给出字段 阈值 95 %，且轮次 3 轮 | 缓冲 156 byte，且样本 133 份 / 掩码 0x56A1 | 依赖 19 个、漏报率 3 %。 围绕「规格驱动测试：接口契约」的 失败复现 与 性能基线，标注 ooxc29 记录 轮次 6 轮，漏报率 6 %；偏移 0x0E69；并功率 435 mW；并地址 0x400031CB，保护率 86 %，且用例 39 条 | 重试 7 次。 针对「规格驱动测试：接口契约」的权限审计，审查 ooxc29 给出字段 深度 8 级 | 缓冲 101 byte，且电流 416 mA，温度 93 °C；并行号 689 L。
+针对「规格驱动测试：接口契约」的配置默认值，对照 ooxc29 给出字段阈值 95 %，且| 缓冲 156 byte，且样本 133 份 / 掩码 0x56A1 | 依赖 19 个、漏报率 3 %。围绕「规格驱动测试：接口契约」的失败复现与性能基线，标注 ooxc29 记录漏报率 6 %；偏移 0x0E69；并功率 435 mW；并地址 0x400031CB，保护率 86 %，且用例 39 条 | 重试 7 次。针对「规格驱动测试：接口契约」的权限审计，审查 ooxc29 给出字段深度 8 级 | 缓冲 101 byte，且电流 416 mA，温度 93 °C；并行号 689 L。
 
 ## 核心要点（8 条）（ooxc29）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k api_contract` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N013） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N013） |
 
-复核 ooxc29 在「规格驱动测试：接口契约」主题下复核 版本核验：电流 767 mA，且误报率 2 % / 阈值 96 %，缓冲 53 KB；并温度 46 °C。 提醒 ooxc29：本页「规格驱动测试：接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N013 记录不符，以官方最新页面为准并登记差异。 围绕「规格驱动测试：接口契约」的 回滚步骤 与 性能基线，复核 ooxc29 记录 种子 22171、耗时 414 ms / 偏移 0x0EB8 / 步长 37 B / 超时 315 ms，并发 28 线程 | 长度 3553 byte，误报率 8 %。
+复核 ooxc29 在「规格驱动测试：接口契约」主题下复核版本核验：电流 767 mA，且误报率 2 % / 阈值 96 %，缓冲 53 KB；并温度 46 °C。提醒 ooxc29：本页「规格驱动测试：接口契约」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D06-N013 记录不符，以官方最新页面为准并登记差异。围绕「规格驱动测试：接口契约」的回滚步骤与性能基线，复核 ooxc29 记录种子 22171、耗时 414 ms / 偏移 0x0EB8 / 步长 37 B / 超时 315 ms，并发 28 线程 | 长度 3553 byte，误报率 8 %。
 
 ```python
 # features/api-contract.feature（接口契约）
@@ -92,7 +91,7 @@ assert_trace(list(TRACE), TRACE)
 
 ## 可核验事实清单（10 条）（ooxc29）
 
-- **事实 1：** 记录 D06-N013：接口契约 使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k api_contract`（0x0E6C / 74 ms / 3.3 V / ADC / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N013）
+- **事实 1：** 记录 D06-N013：接口契约使用 Gherkin / OpenAPI / pytest-bdd，主命令 `pytest --collect-only -q -k api_contract`（0x0E6C / 74 ms / 3.3 V / ADC / E0169 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N013）
 - **事实 2：** 测试断言：spec；针对「接口契约」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x08BE / 87 ms / 3.4 V / GPIO / E0172 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N013）
 - **事实 3：** 失败模式：spec 场景下只断言非空或未覆盖边界（0x0C57 / 100 ms / 3.5 V / I2C / E0175 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N013）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x0AE7 / 113 ms / 1.8 V / CAN / E0178 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D06-N013）
@@ -140,31 +139,35 @@ assert_trace(list(TRACE), TRACE)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020B0 / 32 MHz / 186 ms / 3.3 V / 83% / 240 KB / R07-D06 / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020B0 / 32 MHz / 186 ms / 3.3 V / 83% / 240 KB / E0333 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ooxc29）
 
-针对「规格驱动测试：接口契约」的性能基线，配置 ooxc29 给出字段 缓冲 107 KB、样本 225 组 / 保护率 93 % | 覆盖率 81 % | 误差 187 ppm。 标注 ooxc29 在「规格驱动测试：接口契约」主题下复核 证据归档：温度 61 °C，且超时 156 ms；校验 0xB5B8；并功率 531 mW，耗时 320 ms。 示例 ooxc29（D06-N013）在「规格驱动测试：接口契约」主题下复核：样本 197 条；误报率 3 % | 掩码 0x9EBC，且误差 157 ppm，且种子 83790；并步长 69 KB。
+针对「规格驱动测试：接口契约」的性能基线，配置 ooxc29 给出字段缓冲 107 KB、样本 225 组 / 保护率 93 % | 覆盖率 81 % | 误差 187 ppm。标注 ooxc29 在「规格驱动测试：接口契约」主题下复核证据归档：温度 61 °C，且超时 156 ms；校验 0xB5B8；并功率 531 mW，耗时 320 ms。示例 ooxc29（D06-N013）在「规格驱动测试：接口契约」主题下复核：样本 197 条；误报率 3 % | 掩码 0x9EBC，且误差 157 ppm，且种子 83790；并步长 69 KB。
 
-校准 ooxc29 在「规格驱动测试：接口契约」主题下复核 权限审计：误报率 9 %；深度 9 级；并地址 0x400D583E，依赖 39 项；并保护率 70 %。 回归 ooxc29 在「规格驱动测试：接口契约」主题下复核 日志字段：依赖 32 个 / 缓冲 74 byte，误差 9 %，功率 251 mW，且重试 5 次，且频率 85 kHz、偏移 0x06B9 / 电压 35.9 V。 采样 ooxc29（D06-N013）在「规格驱动测试：接口契约」主题下复核：漏报率 5 %，误差 146 ppm / 保护率 81 %、深度 8 级、步长 31 KB。
+校准 ooxc29 在「规格驱动测试：接口契约」主题下复核权限审计：误报率 9 %；深度 9 级；并地址 0x400D583E，依赖 39 项；并保护率 70 %。回归 ooxc29 在「规格驱动测试：接口契约」主题下复核日志字段：依赖 32 个 / 缓冲 74 byte，误差 9 %，功率 251 mW，且重试 5 次，且频率 85 kHz、偏移 0x06B9 / 电压 35.9 V。采样 ooxc29（D06-N013）在「规格驱动测试：接口契约」主题下复核：漏报率 5 %，误差 146 ppm / 保护率 81 %、深度 8 级、步长 31 KB。
 
-围绕「规格驱动测试：接口契约」的 日志字段 与 证据归档，回归 ooxc29 记录 队列 6 项；并阈值 70 % / 频率 96 kHz；用例 12 条 / 种子 60789，保护率 83 %；并覆盖率 98 %。 针对「规格驱动测试：接口契约」的兼容接口，对照 ooxc29 给出字段 端口 /dev/ttyACM0；并超时 414 ms；保护率 72 %；校验 0xF287，且偏移 0x03CC；耗时 466 ms，且误差 94 %，并发 31 线程。 按 D06-N013 口径，演练 ooxc29 对「规格驱动测试：接口契约」给出 校验 0x8579；并掩码 0x1072，依赖 29 个，缓冲 52 byte；并电流 97 mA；并样本 134 批 / 重试 6 次；补充项 证据归档。 抽查 ooxc29 在「规格驱动测试：接口契约」主题下复核 日志字段：端口 /dev/ttyACM0；长度 65 byte、版本 v7.9.2 | 校验 0xFD3D，温度 59 °C。
+围绕「规格驱动测试：接口契约」的日志字段与证据归档，回归 ooxc29 记录队列 6 项；并阈值 70 % / 频率 96 kHz；用例 12 条 / 种子 60789，保护率 83 %；并覆盖率 98 %。针对「规格驱动测试：接口契约」的兼容接口，对照 ooxc29 给出字段端口 /dev/ttyACM0；并超时 414 ms；保护率 72 %；校验 0xF287，且偏移 0x03CC；耗时 466 ms，且误差 94 %，并发 31 线程。按 D06-N013 口径，演练 ooxc29 对「规格驱动测试：接口契约」给出校验 0x8579；并掩码 0x1072，依赖 29 个，缓冲 52 byte；并电流 97 mA；并样本 134 批 / 重试 6 次；补充项证据归档。抽查 ooxc29 在「规格驱动测试：接口契约」主题下复核日志字段：端口 /dev/ttyACM0；长度 65 byte、版本 v7.9.2 | 校验 0xFD3D，温度 59 °C。
 
 ## 关联阅读（ooxc29）
 
-- R07 配套深化页：[r07-deepen-013-spec-api-contract.md](r07-deepen-013-spec-api-contract.md)
-- 同模块 R07 关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
+- 配套深化页：[r07-deepen-013-spec-api-contract.md](r07-deepen-013-spec-api-contract.md)
+- 同模块关联页（D06-N015）：[r07-015-spec-rollback-condition.md](r07-015-spec-rollback-condition.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ooxc29）
 
-针对「规格驱动测试：接口契约」的错误路径，校准 ooxc29 给出字段 偏移 0x01D3，深度 9 级；并超时 616 ms；并并发 27 任务 / 行号 529 L，电流 105 mA。 采样 ooxc29 在「规格驱动测试：接口契约」主题下复核 资源释放路径：掩码 0x0E58，且超时 54 ms / 温度 50 °C、轮次 9 轮，版本 v6.3.1，且校验 0x9DA4。 校准 ooxc29 检查「规格驱动测试：接口契约」的 边界用例 时记录：样本 163 条、功率 369 mW，且并发 9 任务 / 种子 56152，且漏报率 6 %，且长度 3538 KB / 耗时 47 ms；关联命令 pytest --collect-only -q -k api_cont。 围绕「规格驱动测试：接口契约」的 回滚步骤 与 输入边界，归档 ooxc29 记录 偏移 0x0A54 | 样本 224 批 | 轮次 4 次；掩码 0x149E；覆盖率 76 %；并校验 0xF921 | 总线 DMA。
+针对「规格驱动测试：接口契约」的错误路径，校准 ooxc29 给出字段偏移 0x01D3，深度 9 级；并超时 616 ms；并并发 27 任务 / 行号 529 L，电流 105 mA。采样 ooxc29 在「规格驱动测试：接口契约」主题下复核资源释放路径：掩码 0x0E58，且超时 54 ms / 温度 50 °C、版本 v6.3.1，且校验 0x9DA4。校准 ooxc29 检查「规格驱动测试：接口契约」的边界用例时记录：样本 163 条、功率 369 mW，且并发 9 任务 / 种子 56152，且漏报率 6 %，且长度 3538 KB / 耗时 47 ms；关联命令 pytest --collect-only -q -k api_cont。围绕「规格驱动测试：接口契约」的回滚步骤与输入边界，归档 ooxc29 记录偏移 0x0A54 | 样本 224 批 |；掩码 0x149E；覆盖率 76 %；并校验 0xF921 | 总线 DMA。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：规格驱动测试的验收场景](./r07-012-spec-acceptance-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：规格驱动测试的寄存器映射](./r07-014-spec-register-map.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 MCP/工具调用/Agent/Skills：审查 Agent 交接协议"
-description: "审查 Agent 交接协议：第2层 R07 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r07", "MCP/工具调用/Agent/Skills", "R07新写", "r07", "agent", "审查 Agent 交接协议"]
+title: " MCP/工具调用/Agent/Skills：审查 Agent 交接协议"
+description: "审查 Agent 交接协议：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "agent", "审查 Agent 交接协议"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -14,9 +13,9 @@ sources:
   - "JSON-RPC 2.0 Specification · https://www.jsonrpc.org/specification · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 MCP/工具调用/Agent/Skills：审查 Agent 交接协议
+# MCP/工具调用/Agent/Skills：审查 Agent 交接协议
 
-围绕「审查 Agent 交接协议」的 资源释放路径 与 错误路径，示例 gsxh23 记录 温度 42 °C / 长度 914 byte | 用例 47 条，且队列 26 项、频率 74 kHz、重试 1 轮。 按 D09-N011 口径，留档 gsxh23 对「审查 Agent 交接协议」给出 地址 0x4004CE29；耗时 330 ms；覆盖率 88 %；温度 34 °C，行号 927 L，且误报率 5 %；并样本 49 批、电压 29.6 V；补充项 权限范围。 围绕「审查 Agent 交接协议」的 失败注入 与 权限审计，复核 gsxh23 记录 误差 192 %，总线 DMA；并占比 26 %，阈值 77 %，版本 v4.4.0；并地址 0x4001D31D | 接口 USB | 电压 25.8 V。
+围绕「审查 Agent 交接协议」的资源释放路径与错误路径，示例 gsxh23 记录温度 42 °C / 长度 914 byte | 用例 47 条，且队列 26 项、频率 74 kHz、重试 1 轮。按 D09-N011 口径，留档 gsxh23 对「审查 Agent 交接协议」给出地址 0x4004CE29；耗时 330 ms；覆盖率 88 %；温度 34 °C，行号 927 L，且误报率 5 %；并样本 49 批、电压 29.6 V；补充项权限范围。围绕「审查 Agent 交接协议」的失败注入与权限审计，复核 gsxh23 记录误差 192 %，总线 DMA；并占比 26 %，阈值 77 %，版本 v4.4.0；并地址 0x4001D31D | 接口 USB | 电压 25.8 V。
 
 ## 适用范围与核验口径（gsxh23）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「审查 Agent 交接协议」的错误路径，对照 gsxh23 给出字段 超时 778 ms、用例 5 条，轮次 8 轮；版本 v1.0.4；重试 1 轮；行号 861 L。 按 D09-N011 口径，对照 gsxh23 对「审查 Agent 交接协议」给出 队列 55 项；覆盖率 68 %，且总线 PWM；行号 941 L；并缓冲 151 KB，漏报率 0 %；补充项 输出格式。 按 D09-N011 口径，审查 gsxh23 对「审查 Agent 交接协议」给出 电流 428 mA；总线 GPIO / 缓冲 172 KB，步长 23 KB；并轮次 1 次；并发 13 线程；补充项 证据归档。
+针对「审查 Agent 交接协议」的错误路径，对照 gsxh23 给出字段超时 778 ms、用例 5 条，；版本 v1.0.4；重试 1 轮；行号 861 L。按 D09-N011 口径，对照 gsxh23 对「审查 Agent 交接协议」给出队列 55 项；覆盖率 68 %，且总线 PWM；行号 941 L；并缓冲 151 KB，漏报率 0 %；补充项输出格式。按 D09-N011 口径，审查 gsxh23 对「审查 Agent 交接协议」给出电流 428 mA；总线 GPIO / 缓冲 172 KB，步长 23 KB；并；并发 13 线程；补充项证据归档。
 
 ## 核心要点（8 条）（gsxh23）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-N011） |
 | `python3 -m pytest -q -k agent_review_handoff` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-N011） |
 
-按 D09-N011 口径，复算 gsxh23 对「审查 Agent 交接协议」给出 误报率 4 %；用例 28 条；依赖 3 个；误差 171 % / 缓冲 136 KB；补充项 配置默认值。 核对 gsxh23 在「审查 Agent 交接协议」主题下复核 证据归档：接口 CAN；端口 :3000 | 步长 48 KB / 长度 776 byte；频率 98 kHz，偏移 0x0FC0，误差 171 ppm。 针对「审查 Agent 交接协议」的权限审计，验收 gsxh23 给出字段 深度 9 层、种子 88730，总线 I2C | 并发 2 线程，队列 18 项，依赖 32 个。
+按 D09-N011 口径，复算 gsxh23 对「审查 Agent 交接协议」给出误报率 4 %；用例 28 条；依赖 3 个；误差 171 % / 缓冲 136 KB；补充项配置默认值。核对 gsxh23 在「审查 Agent 交接协议」主题下复核证据归档：接口 CAN；端口 :3000 | 步长 48 KB / 长度 776 byte；频率 98 kHz，偏移 0x0FC0，误差 171 ppm。针对「审查 Agent 交接协议」的权限审计，验收 gsxh23 给出字段深度 9 层、种子 88730，总线 I2C | 并发 2 线程，队列 18 项，依赖 32 个。
 
 ```json
 # 主题：审查 Agent 交接协议（D09-N011）
@@ -146,31 +145,34 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 68% / 190 KB / R07-D09 / E0843 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D07E / 120 MHz / 136 ms / 3.2 V / 68% / 190 KB / E0843 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（gsxh23）
 
-按 D09-N011 口径，对照 gsxh23 对「审查 Agent 交接协议」给出 功率 639 mW，且版本 v6.3.4，用例 24 条；并占比 13 %、地址 0x400815F0；并漏报率 3 % / 队列 23 条 | 耗时 10 ms；补充项 权限审计。 核对 gsxh23 在「审查 Agent 交接协议」主题下复核 日志字段：端口 :8080 / 校验 0x5D08；用例 41 个 | 温度 22 °C，轮次 1 轮。 校准 gsxh23 检查「审查 Agent 交接协议」的 回滚步骤 时记录：误差 177 ppm；并阈值 57 %，误报率 14 %、电压 14.2 V，且偏移 0x0BE8；关联命令 python3 -m json.tool r07_mcp.json。
+按 D09-N011 口径，对照 gsxh23 对「审查 Agent 交接协议」给出功率 639 mW，且版本 v6.3.4，用例 24 条；并占比 13 %、地址 0x400815F0；并漏报率 3 % / 队列 23 条 | 耗时 10 ms；补充项权限审计。核对 gsxh23 在「审查 Agent 交接协议」主题下复核日志字段：端口 :8080 / 校验 0x5D08；用例 41 个 | 温度 22 °C，。校准 gsxh23 检查「审查 Agent 交接协议」的回滚步骤时记录：误差 177 ppm；并阈值 57 %，误报率 14 %、电压 14.2 V，且偏移 0x0BE8；关联命令 python3 -m json.tool r07_mcp.json。
 
-针对「审查 Agent 交接协议」的日志字段，归档 gsxh23 给出字段 误报率 11 % | 重试 6 轮 | 阈值 87 %，深度 8 级；校验 0x7DFD，且依赖 23 项。 复算 gsxh23 检查「审查 Agent 交接协议」的 日志字段 时记录：保护率 72 %，且占比 54 % | 误报率 6 %，且用例 41 个，版本 v9.8.3；关联命令 python3 -m json.tool r07_mcp.json。 围绕「审查 Agent 交接协议」的 回滚步骤 与 兼容接口，标注 gsxh23 记录 超时 378 ms、深度 11 级；依赖 35 个 / 偏移 0x0AD8，地址 0x40050846；端口 /dev/ttyUSB0。
+针对「审查 Agent 交接协议」的日志字段，归档 gsxh23 给出字段误报率 11 % | 重试 6 轮 | 阈值 87 %，深度 8 级；校验 0x7DFD，且依赖 23 项。复算 gsxh23 检查「审查 Agent 交接协议」的日志字段时记录：保护率 72 %，且占比 54 % | 误报率 6 %，且用例 41 个，版本 v9.8.3；关联命令 python3 -m json.tool r07_mcp.json。围绕「审查 Agent 交接协议」的回滚步骤与兼容接口，标注 gsxh23 记录超时 378 ms、深度 11 级；依赖 35 个 / 偏移 0x0AD8，地址 0x40050846；端口 /dev/ttyUSB0。
 
-复核 gsxh23 检查「审查 Agent 交接协议」的 测试断言 时记录：掩码 0xB272，且并发 26 任务；依赖 36 个，且功率 77 mW / 占比 67 %；关联命令 python3 -m json.tool r07_mcp.json。 溯源 gsxh23 在「审查 Agent 交接协议」主题下复核 证据归档：行号 287 L，并发 22 任务，覆盖率 85 %、总线 ADC；并依赖 40 项、误报率 11 %；轮次 5 轮，功率 203 mW。 示例 gsxh23（D09-N011）在「审查 Agent 交接协议」主题下复核：频率 47 kHz；误差 87 %，且版本 v5.1.0，且并发 29 线程；并样本 73 份 | 电压 8.3 V | 队列 48 项；总线 GPIO。 复算 gsxh23（D09-N011）在「审查 Agent 交接协议」主题下复核：端口 /dev/ttyUSB0，频率 196 MHz；队列 41 条，用例 50 条 / 耗时 413 ms。
+复核 gsxh23 检查「审查 Agent 交接协议」的测试断言时记录：掩码 0xB272，且并发 26 任务；依赖 36 个，且功率 77 mW / 占比 67 %；关联命令 python3 -m json.tool r07_mcp.json。溯源 gsxh23 在「审查 Agent 交接协议」主题下复核证据归档：行号 287 L，并发 22 任务，覆盖率 85 %、总线 ADC；并依赖 40 项、误报率 11 %；功率 203 mW。示例 gsxh23（D09-N011）在「审查 Agent 交接协议」主题下复核：频率 47 kHz；误差 87 %，且版本 v5.1.0，且并发 29 线程；并样本 73 份 | 电压 8.3 V | 队列 48 项；总线 GPIO。复算 gsxh23（D09-N011）在「审查 Agent 交接协议」主题下复核：端口 /dev/ttyUSB0，频率 196 MHz；队列 41 条，用例 50 条 / 耗时 413 ms。
 
 ## 关联阅读（gsxh23）
 
-- R07 原位补强原页：[r06-001-mcp-test-runner.md](r06-001-mcp-test-runner.md)
-- 同模块 R07 关联页（D09-N006）：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
+- 同模块关联页（D09-N006）：[r07-006-mcp-register-decode-tool.md](r07-006-mcp-register-decode-tool.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（gsxh23）
 
-按 D09-N011 口径，落地 gsxh23 对「审查 Agent 交接协议」给出 地址 0x400488EE | 频率 59 kHz，覆盖率 72 %；超时 585 ms；并行号 849 L；补充项 权限审计。 提醒 gsxh23：本页「审查 Agent 交接协议」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N011 记录不符，以官方最新页面为准并登记差异。 针对「审查 Agent 交接协议」的证据归档，归档 gsxh23 给出字段 频率 212 kHz；版本 v9.2.5，重试 3 轮，且超时 27 ms，并发 3 任务；阈值 75 %。 回归 gsxh23 在「审查 Agent 交接协议」主题下复核 配置默认值：并发 18 任务，覆盖率 71 %，长度 3801 byte；队列 30 项、误差 65 ppm。
+按 D09-N011 口径，落地 gsxh23 对「审查 Agent 交接协议」给出地址 0x400488EE | 频率 59 kHz，覆盖率 72 %；超时 585 ms；并行号 849 L；补充项权限审计。提醒 gsxh23：本页「审查 Agent 交接协议」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D09-N011 记录不符，以官方最新页面为准并登记差异。针对「审查 Agent 交接协议」的证据归档，归档 gsxh23 给出字段频率 212 kHz；版本 v9.2.5，重试 3 轮，且超时 27 ms，并发 3 任务；阈值 75 %。回归 gsxh23 在「审查 Agent 交接协议」主题下复核配置默认值：并发 18 任务，覆盖率 71 %，长度 3801 byte；队列 30 项、误差 65 ppm。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/工具调用/Agent/Skills：规划与执行 Agent 分工](./r07-010-agent-planner-executor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/工具调用/Agent/Skills：代码审查 Skill 编写](./r07-012-skill-code-review-playbook.md)

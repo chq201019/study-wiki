@@ -1,9 +1,8 @@
 ---
 title: "MCP/Agent/Skills：MCP 寄存器映射查询"
-description: "MCP 寄存器映射查询：第2层 R06 MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d09", "round/r06", "MCP/工具调用/Agent/Skills", "新写", "r06", "mcp"]
+description: "MCP 寄存器映射查询：MCP/工具调用/Agent/Skills 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d09", "MCP/工具调用/Agent/Skills", "mcp"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://modelcontextprotocol.io/specification"
@@ -16,7 +15,7 @@ sources:
 
 # MCP/Agent/Skills：MCP 寄存器映射查询
 
-对照 odmd21：电压 3.0 V，校验 0xA193，电流 82 mA，掩码 0x95EF。 记录 odmd21：电流 769 mA、频率 677 kHz、校验 0xB766、步长 63 B、功率 436 mW、偏移 0xB04E；主题 MCP 寄存器映射查询。 复核 odmd21：样本 115 组，功率 79 mW，频率 274 kHz，步长 56 KB，掩码 0xBE62。
+对照 odmd21：电压 3.0 V，校验 0xA193，电流 82 mA，掩码 0x95EF。记录 odmd21：电流 769 mA、频率 677 kHz、校验 0xB766、步长 63 B、功率 436 mW、偏移 0xB04E；主题 MCP 寄存器映射查询。复核 odmd21：样本 115 组，功率 79 mW，频率 274 kHz，步长 56 KB，掩码 0xBE62。
 
 ## 适用范围与核验口径（fgwlxh）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://modelcontextprotocol.io/specification |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 odmd21：步长 15 B，偏移 0xF0CD，校验 0xB766，重试 8 轮，时钟 35 MHz，超时 599 ms。 复核 odmd21：温度 73 °C，时钟 83 MHz，重试 8 轮，功率 559 mW，超时 310 ms。 样例 odmd21：样本 35 组；重试 2 轮；校验 0xB766；步长 64 KB。
+口径 odmd21：步长 15 B，偏移 0xF0CD，校验 0xB766，重试 8 轮，时钟 35 MHz，超时 599 ms。复核 odmd21：温度 73 °C，时钟 83 MHz，重试 8 轮，功率 559 mW，超时 310 ms。样例 odmd21：样本 35 组；重试 2 轮；校验 0xB766；步长 64 KB。
 
 ## 核心要点（8 条）（fgwlxh）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k mcp` | 步骤 4：执行或复核 | 记录退出码与原始输出（D09-new-005） |
 | `python3 -m pytest -q -k mcp_register_map` | 步骤 5：执行或复核 | 记录退出码与原始输出（D09-new-005） |
 
-配置 odmd21：功率 687 mW、偏移 0xF0CD、超时 59 ms、时钟 155 MHz、样本 53 条。 归档 odmd21：功率 666 mW；重试 7 次；步长 20 KB；校验 0xCDF5。 样例 odmd21：掩码 0x87F4，步长 56 B，总线 SPI，时钟 111 MHz，重试 2 轮。
+配置 odmd21：功率 687 mW、偏移 0xF0CD、超时 59 ms、时钟 155 MHz、样本 53 条。归档 odmd21：功率 666 mW；重试 7 次；步长 20 KB；校验 0xCDF5。样例 odmd21：掩码 0x87F4，步长 56 B，总线 SPI，时钟 111 MHz，重试 2 轮。
 
 ```json
 {
@@ -144,27 +143,31 @@ sources:
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005091 / 56 MHz / 155 ms / 3.2 V / 88% / 209 KB / R06-D09 / E0933 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005091 / 56 MHz / 155 ms / 3.2 V / 88% / 209 KB / E0933 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（fgwlxh）
 
-口径 odmd21：总线 SPI、电压 3.4 V、温度 22 °C、重试 4 次。 基线 odmd21：阈值 95 %，电压 1.9 V，掩码 0x4F7E，超时 72 ms，频率 759 kHz，步长 10 KB。 样例 odmd21：阈值 68 %，电压 2.4 V，重试 2 次，掩码 0x95EF，时钟 130 MHz，总线 DMA；命令 python3 -m json.tool mcp.json。
+口径 odmd21：总线 SPI、电压 3.4 V、温度 22 °C、重试 4 次。基线 odmd21：阈值 95 %，电压 1.9 V，掩码 0x4F7E，超时 72 ms，频率 759 kHz，步长 10 KB。样例 odmd21：阈值 68 %，电压 2.4 V，重试 2 次，掩码 0x95EF，时钟 130 MHz，总线 DMA；命令 python3 -m json.tool mcp.json。
 
-验收 odmd21：校验 0x1E93；重试 4 次；步长 47 KB；温度 35 °C；掩码 0xBE62。 核对 odmd21：掩码 0x87F4，阈值 91 %，时钟 139 MHz，步长 19 B，样本 55 条，电压 2.9 V。 记录 odmd21：偏移 0x9334，接口 DMA，功率 768 mW，时钟 173 MHz，掩码 0xBE62，校验 0x5B4C。
+验收 odmd21：校验 0x1E93；重试 4 次；步长 47 KB；温度 35 °C；掩码 0xBE62。核对 odmd21：掩码 0x87F4，阈值 91 %，时钟 139 MHz，步长 19 B，样本 55 条，电压 2.9 V。记录 odmd21：偏移 0x9334，接口 DMA，功率 768 mW，时钟 173 MHz，掩码 0xBE62，校验 0x5B4C。
 
-对照 odmd21：总线 PWM；阈值 70 %；电流 760 mA；频率 228 kHz。 跟踪 odmd21：掩码 0x87F4，偏移 0xF0CD，阈值 88 %，总线 I2C，超时 252 ms。 基线 odmd21：偏移 0x9334；步长 45 B；频率 657 kHz；总线 ADC；接口 PWM。 口径 odmd21：样本 104 条，频率 372 kHz，校验 0xB766，重试 5 次，步长 4 KB。 口径 odmd21：温度 46 °C、步长 31 KB、超时 533 ms、电压 2.7 V。
+对照 odmd21：总线 PWM；阈值 70 %；电流 760 mA；频率 228 kHz。跟踪 odmd21：掩码 0x87F4，偏移 0xF0CD，阈值 88 %，总线 I2C，超时 252 ms。基线 odmd21：偏移 0x9334；步长 45 B；频率 657 kHz；总线 ADC；接口 PWM。口径 odmd21：样本 104 条，频率 372 kHz，校验 0xB766，重试 5 次，步长 4 KB。口径 odmd21：温度 46 °C、步长 31 KB、超时 533 ms、电压 2.7 V。
 
 ## 关联阅读（fgwlxh）
 
-- R06 配套深化页：[r06-deepen-005-mcp-register-map.md](r06-deepen-005-mcp-register-map.md)
-- 同模块 R06 关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
+- 配套深化页：[r06-deepen-005-mcp-register-map.md](r06-deepen-005-mcp-register-map.md)
+- 同模块关联页（D09-new-007）：[r06-007-mcp-ci-logs.md](r06-007-mcp-ci-logs.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（fgwlxh）
 
-基线 odmd21：偏移 0x9334；频率 680 kHz；阈值 87 %；功率 616 mW；重试 3 轮；样本 111 组。 归档 odmd21：重试 8 轮；功率 507 mW；频率 580 kHz；电流 513 mA；阈值 85 %；接口 SPI。 验收 odmd21：超时 74 ms；功率 647 mW；频率 673 kHz；偏移 0xE09D。 验收 odmd21：电流 362 mA，功率 791 mW，频率 525 kHz，温度 84 °C，总线 UART。 提醒 odmd21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 寄存器映射查询」记录不符以官方最新页面为准。 核对 odmd21：记录 D09-new-005 的主题为「MCP 寄存器映射查询」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
+基线 odmd21：偏移 0x9334；频率 680 kHz；阈值 87 %；功率 616 mW；重试 3 轮；样本 111 组。归档 odmd21：重试 8 轮；功率 507 mW；频率 580 kHz；电流 513 mA；阈值 85 %；接口 SPI。验收 odmd21：超时 74 ms；功率 647 mW；频率 673 kHz；偏移 0xE09D。验收 odmd21：电流 362 mA，功率 791 mW，频率 525 kHz，温度 84 °C，总线 UART。提醒 odmd21：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「MCP 寄存器映射查询」记录不符以官方最新页面为准。核对 odmd21：记录 D09-new-005 的主题为「MCP 寄存器映射查询」，命令 python3 -m json.tool mcp.json 的退出码与原始输出需一并归档。
 
 - Model Context Protocol Specification：[https://modelcontextprotocol.io/specification](https://modelcontextprotocol.io/specification)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - MCP Security Best Practices：[https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - JSON-RPC 2.0 Specification：[https://www.jsonrpc.org/specification](https://www.jsonrpc.org/specification)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[MCP/Agent/Skills：MCP 数据手册检索工具](./r06-004-mcp-datasheet-search.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MCP/Agent/Skills：MCP OTA 发布与回滚工具](./r06-006-mcp-ota-publish.md)

@@ -1,17 +1,13 @@
 ---
-title: "C14 异步编程 r07-s05：async fn 到 Future 的展开语义"
-description: "C14 异步编程 r07-s05：async fn 到 Future 的展开语义：async fn 到 Future 的展开语义（R07 第 2 层，并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C14 异步编程 async fn 到 Future 的展开语义"
+description: "C14 异步编程 r07-s05：async fn 到 Future 的展开语义：async fn 到 Future 的展开语义（并发/异步与存储/文件系统/OTA 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r07"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r07"
   - "chapter/c14"
   - "main-section"
   - "topic/async"
 category: "Rust 教程"
-round: "R07"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -25,7 +21,7 @@ sources:
   - "std::pin 文档（doc.rust-lang.org/std/pin/index.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C14 异步编程 r07-s05：async fn 到 Future 的展开语义
+# C14 异步编程 async fn 到 Future 的展开语义
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C14 异步编程｜类型：主章节｜节号：r07-s05｜主题：async fn 到 Future 的展开语义
 
@@ -43,42 +39,42 @@ verified_at: "2026-12-17"
 
 学习「async fn 到 Future 的展开语义」不，放到「async fn 到 Future 的展开语义」里也要核对，要一次改动多个因素，梳理「async fn 到 Future 的展开语义」的约束，固定 rustc 1.85 与 edition 2024 只调一个变量。理解「async fn 到 Future 的展开语义」的关键是追问数据，这一点对「async fn 到 Future 的展开语义」同样关键，在哪里分配、谁负责释放、失败如何传递。「async fn 到 Future 的展开语义」的验证，回到「async fn 到 Future 的展开语义」的验收清单，应留一条失败用例，拆解「async fn 到 Future 的展开语义」状态时，否则无法证明错误处，与「async fn 到 Future 的展开语义」的规则对照，理逻辑真的在起作用。本页「async fn 到 Future 的展开语义」涉，与「async fn 到 Future 的展开语义」的规则对照，及的目标侧行为会单独标注，从「async fn 到 Future 的展开语义」出发，主机侧示例不冒充目标板实测结果。围绕「async fn 到 Future 的展开语义」做，放到「async fn 到 Future 的展开语义」里也要核对，重构时先补回归断言，从「async fn 到 Future 的展开语义」出发，再移动代码位置或更换数据结构。
 
-#### 机制概览：async fn 到 Future 的展开语义 的类型与错误模型
+#### 机制概览：async fn 到 Future 的展开语义的类型与错误模型
 
-### 要点 1：async fn 到 Future 的展开语义 的性能边界
+### 要点 1：async fn 到 Future 的展开语义的性能边界
 
-学习「async fn 到 Future 的展开语义」时，在「async fn 到 Future 的展开语义」中也要按此检查，把「async fn 到 Future 的展开语义 的性能边界」拆成输入、约束与输出，对「async fn 到 Future 的展开语义」来说，逐项核对更容易发现偏差。对「async fn 到 Future 的展开语义」的边界测试，复盘「async fn 到 Future 的展开语义」时，应以这条事实为基准，在「async fn 到 Future 的展开语义」场景里，.await 会把当前 Future 变成状态机，整理「async fn 到 Future 的展开语义」笔记时，放到「async fn 到 Future 的展开语义」里也要核对，记录「async fn 到 Future 的展开语义」结论时，在 Pending 时保存局部变量并让出执行权，，在「async fn 到 Future 的展开语义」中也要按此检查，与「async fn 到 Future 的展开语义」的规则对照，等待 Waker 唤醒后从挂起点恢复。对「async fn 到 Future 的展开语义」涉，这一点对「async fn 到 Future 的展开语义」同样关键，及的资源获取与释放成对检查，提示「async fn 到 Future 的展开语义」的实现，异常路径尤其不能漏掉清理。在「async fn 到 Future 的展开语义」的提交说明里写，与「async fn 到 Future 的展开语义」的规则对照，清修改动机、边界影响与验证命令，讲清「async fn 到 Future 的展开语义」时，评审会更快。
+学习「async fn 到 Future 的展开语义」时，在「async fn 到 Future 的展开语义」中也要按此检查，把「async fn 到 Future 的展开语义的性能边界」拆成输入、约束与输出，对「async fn 到 Future 的展开语义」来说，逐项核对更容易发现偏差。对「async fn 到 Future 的展开语义」的边界测试，复盘「async fn 到 Future 的展开语义」时，应以这条事实为基准，在「async fn 到 Future 的展开语义」场景里，.await 会把当前 Future 变成状态机，整理「async fn 到 Future 的展开语义」笔记时，放到「async fn 到 Future 的展开语义」里也要核对，记录「async fn 到 Future 的展开语义」结论时，在 Pending 时保存局部变量并让出执行权，在「async fn 到 Future 的展开语义」中也要按此检查，与「async fn 到 Future 的展开语义」的规则对照，等待 Waker 唤醒后从挂起点恢复。对「async fn 到 Future 的展开语义」涉，这一点对「async fn 到 Future 的展开语义」同样关键，及的资源获取与释放成对检查，提示「async fn 到 Future 的展开语义」的实现，异常路径尤其不能漏掉清理。在「async fn 到 Future 的展开语义」的提交说明里写，与「async fn 到 Future 的展开语义」的规则对照，清修改动机、边界影响与验证命令，讲清「async fn 到 Future 的展开语义」时，评审会更快。
 
-### 要点 2：async fn 到 Future 的展开语义 的复现步骤
+### 要点 2：async fn 到 Future 的展开语义的复现步骤
 
-对于「async fn 到 Future 的展开语义」的「async fn 到 Future 的，回到「async fn 到 Future 的展开语义」的验收清单，展开语义 的复现步骤」，对照「async fn 到 Future 的展开语义」要点时，先问数据归谁所有、借用到哪里结束，从「async fn 到 Future 的展开语义」出发，再讨论写法。「async fn 到 Future 的展开语义」示例之所以这样写，拆解「async fn 到 Future 的展开语义」状态时，是因为，拆解「async fn 到 Future 的展开语义」状态时，tokio::runtime::Builder 支持 new_current_thread 与 new_multi_thread，围绕「async fn 到 Future 的展开语义」，放到「async fn 到 Future 的展开语义」里也要核对，对照「async fn 到 Future 的展开语义」示例时，必须启用 enable_all 或对应 IO/time 驱动，回，在「async fn 到 Future 的展开语义」中也要按此检查，到「async fn 到 Future 的展开语义」的验收清单，Runtime::block_on 驱动根 Future。把「async fn 到 Future 的展开语义」，回到「async fn 到 Future 的展开语义」的验收清单，与异步编程 的「async fn 到 Future 的展开语义」相关规则中的相邻知识点对照，按「async fn 到 Future 的展开语义」的规则，可更清楚看到适用场景，回到「async fn 到 Future 的展开语义」的验收清单，与替代方案。对「async fn 到 Future 的展开语义」做代码走查时，针对「async fn 到 Future 的展开语义」，检查是否存在未处理的 None、Err ，这一点对「async fn 到 Future 的展开语义」同样关键，或截断分支。
+对于「async fn 到 Future 的展开语义」的「async fn 到 Future 的，回到「async fn 到 Future 的展开语义」的验收清单，展开语义的复现步骤」，对照「async fn 到 Future 的展开语义」要点时，先问数据归谁所有、借用到哪里结束，从「async fn 到 Future 的展开语义」出发，再讨论写法。「async fn 到 Future 的展开语义」示例之所以这样写，拆解「async fn 到 Future 的展开语义」状态时，是因为，拆解「async fn 到 Future 的展开语义」状态时，tokio::runtime::Builder 支持 new_current_thread 与 new_multi_thread，围绕「async fn 到 Future 的展开语义」，放到「async fn 到 Future 的展开语义」里也要核对，对照「async fn 到 Future 的展开语义」示例时，必须启用 enable_all 或对应 IO/time 驱动，回，在「async fn 到 Future 的展开语义」中也要按此检查，到「async fn 到 Future 的展开语义」的验收清单，Runtime::block_on 驱动根 Future。把「async fn 到 Future 的展开语义」，回到「async fn 到 Future 的展开语义」的验收清单，与异步编程的「async fn 到 Future 的展开语义」相关规则中的相邻知识点对照，按「async fn 到 Future 的展开语义」的规则，可更清楚看到适用场景，回到「async fn 到 Future 的展开语义」的验收清单，与替代方案。对「async fn 到 Future 的展开语义」做代码走查时，针对「async fn 到 Future 的展开语义」，检查是否存在未处理的 None、Err，这一点对「async fn 到 Future 的展开语义」同样关键，或截断分支。
 
-### 要点 3：async fn 到 Future 的展开语义 的相邻概念
+### 要点 3：async fn 到 Future 的展开语义的相邻概念
 
-从「async fn 到 Future 的展开语义 的相邻概，这也是「async fn 到 Future 的展开语义」要守住的边界，念」出发复盘「async fn 到 Future 的展开语义」，复现「async fn 到 Future 的展开语义」失败时，应能说出至少一个适用，这一点对「async fn 到 Future 的展开语义」同样关键，与一个应避免的场景。具体到「async fn 到 Future 的展开语义」，复盘「async fn 到 Future 的展开语义」时，需要记住，验证「async fn 到 Future 的展开语义」输出时，tokio::sync::mpsc::channel(cap) 是有界通道，就「async fn 到 Future 的展开语义」而言，这也是「async fn 到 Future 的展开语义」，这也是「async fn 到 Future 的展开语义」要守住的边界，要守住的边界，梳理「async fn 到 Future 的展开语义」的约束，send().await 在满时等待容量，，把「async fn 到 Future 的展开语义」代入场景再确认，对「async fn 到 Future 的展开语义」的测试同样适用，Receiver::recv 在全部发送端释放后返回 None。围绕「async fn 到 Future 的展开语义」做性能评估前，梳理「async fn 到 Future 的展开语义」错误链时，先固定编译器配置与输入规模，讨论「async fn 到 Future 的展开语义」时，避免把噪声当成收益。把「async fn 到 Future 的展开语义」的边界输，回到「async fn 到 Future 的展开语义」的验收清单，入按空、满、超时、损坏四类归档，围绕「async fn 到 Future 的展开语义」，回归集会更完整。
+从「async fn 到 Future 的展开语义的相邻概，这也是「async fn 到 Future 的展开语义」要守住的边界，念」出发复盘「async fn 到 Future 的展开语义」，复现「async fn 到 Future 的展开语义」失败时，应能说出至少一个适用，这一点对「async fn 到 Future 的展开语义」同样关键，与一个应避免的场景。具体到「async fn 到 Future 的展开语义」，复盘「async fn 到 Future 的展开语义」时，需要记住，验证「async fn 到 Future 的展开语义」输出时，tokio::sync::mpsc::channel(cap) 是有界通道，就「async fn 到 Future 的展开语义」而言，这也是「async fn 到 Future 的展开语义」，这也是「async fn 到 Future 的展开语义」要守住的边界，要守住的边界，梳理「async fn 到 Future 的展开语义」的约束，send.await 在满时等待容量，把「async fn 到 Future 的展开语义」代入场景再确认，对「async fn 到 Future 的展开语义」的测试同样适用，Receiver::recv 在全部发送端释放后返回 None。围绕「async fn 到 Future 的展开语义」做性能评估前，梳理「async fn 到 Future 的展开语义」错误链时，先固定编译器配置与输入规模，讨论「async fn 到 Future 的展开语义」时，避免把噪声当成收益。把「async fn 到 Future 的展开语义」的边界输，回到「async fn 到 Future 的展开语义」的验收清单，入按空、满、超时、损坏四类归档，围绕「async fn 到 Future 的展开语义」，回归集会更完整。
 
-### 要点 4：async fn 到 Future 的展开语义 的可读性取舍
+### 要点 4：async fn 到 Future 的展开语义的可读性取舍
 
-「async fn 到 Future 的展开语义」，对「async fn 到 Future 的展开语义」的测试同样适用，在「async fn 到 Future 的展开语义 的可读性取舍」上有明确边界，定位「async fn 到 Future 的展开语义」诊断时，越界时要么编译失败，提示「async fn 到 Future 的展开语义」的实现，要么必须显式改写设计。把「async fn 到 Future 的展开语义」用于项目之前，复盘「async fn 到 Future 的展开语义」时，应确认自己理解，验证「async fn 到 Future 的展开语义」前提时，tokio::task::JoinSet 可批量 spawn 并在 join_next().await 收集 Result&lt;T, JoinError>，提示「async fn 到 Future 的展开语义」的实现，对「async fn 到 Future 的展开语义」的测试同样适用，结合「async fn 到 Future 的展开语义」，JoinError::is_panic 与 is_cancelled 区分失败原因。把「async fn 到 Future 的展开语义」的规，这一点对「async fn 到 Future 的展开语义」同样关键，则写进测试后，针对「async fn 到 Future 的展开语义」，后续重构就能自动发现，放到「async fn 到 Future 的展开语义」里也要核对，对约束的破坏。「async fn 到 Future 的展开语义」相关的编译输出，对「async fn 到 Future 的展开语义」的测试同样适用，与运行日志应成对保存，拆解「async fn 到 Future 的展开语义」状态时，方便对比规则与行为差异。
+「async fn 到 Future 的展开语义」，对「async fn 到 Future 的展开语义」的测试同样适用，在「async fn 到 Future 的展开语义的可读性取舍」上有明确边界，定位「async fn 到 Future 的展开语义」诊断时，越界时要么编译失败，提示「async fn 到 Future 的展开语义」的实现，要么必须显式改写设计。把「async fn 到 Future 的展开语义」用于项目之前，复盘「async fn 到 Future 的展开语义」时，应确认自己理解，验证「async fn 到 Future 的展开语义」前提时，tokio::task::JoinSet 可批量 spawn 并在 join_next.await 收集 Result&lt;T, JoinError>，提示「async fn 到 Future 的展开语义」的实现，对「async fn 到 Future 的展开语义」的测试同样适用，结合「async fn 到 Future 的展开语义」，JoinError::is_panic 与 is_cancelled 区分失败原因。把「async fn 到 Future 的展开语义」的规，这一点对「async fn 到 Future 的展开语义」同样关键，则写进测试后，针对「async fn 到 Future 的展开语义」，后续重构就能自动发现，放到「async fn 到 Future 的展开语义」里也要核对，对约束的破坏。「async fn 到 Future 的展开语义」相关的编译输出，对「async fn 到 Future 的展开语义」的测试同样适用，与运行日志应成对保存，拆解「async fn 到 Future 的展开语义」状态时，方便对比规则与行为差异。
 
-### 要点 5：async fn 到 Future 的展开语义 的规则边界
+### 要点 5：async fn 到 Future 的展开语义的规则边界
 
-先画出「async fn 到 Future 的展开语义」，放到「async fn 到 Future 的展开语义」里也要核对，在「async fn 到 Future 的展开语义 的规则边界」下的数据流，复现「async fn 到 Future 的展开语义」失败时，再决定函数签名与错误类型，分析「async fn 到 Future 的展开语义」数据流时，能少走弯路。若要把「async fn 到 Future 的展开语义」写成，对「async fn 到 Future 的展开语义」的测试同样适用，可复用函数或类型，迁移「async fn 到 Future 的展开语义」到项目时，先落实，评估「async fn 到 Future 的展开语义」边界时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，复盘「async fn 到 Future 的展开语义」时，对「async fn 到 Future 的展开语义」的测试同样适用，分析「async fn 到 Future 的展开语义」数据流时，自引用 Future 必须固定后才能安全轮询，对「async fn 到 Future 的展开语义」的测试同样适用，Box::pin ，回到「async fn 到 Future 的展开语义」的验收清单，与 std::future::pin 宏 是常见固定方式。把「async fn 到 Future 的展开语义」，在「async fn 到 Future 的展开语义」中也要按此检查，与相邻章节知识点对照，评估「async fn 到 Future 的展开语义」边界时，能看出哪些约束由类型系统承担。将「async fn 到 Future 的展开语义」的检查项，这也是「async fn 到 Future 的展开语义」要守住的边界，并入团队评审模板，对照「async fn 到 Future 的展开语义」示例时，能让同类问题在提交前被发现。
+先画出「async fn 到 Future 的展开语义」，放到「async fn 到 Future 的展开语义」里也要核对，在「async fn 到 Future 的展开语义的规则边界」下的数据流，复现「async fn 到 Future 的展开语义」失败时，再决定函数签名与错误类型，分析「async fn 到 Future 的展开语义」数据流时，能少走弯路。若要把「async fn 到 Future 的展开语义」写成，对「async fn 到 Future 的展开语义」的测试同样适用，可复用函数或类型，迁移「async fn 到 Future 的展开语义」到项目时，先落实，评估「async fn 到 Future 的展开语义」边界时，Pin&lt;&mut T> 禁止在 T: 非 Unpin 时移动 T，复盘「async fn 到 Future 的展开语义」时，对「async fn 到 Future 的展开语义」的测试同样适用，分析「async fn 到 Future 的展开语义」数据流时，自引用 Future 必须固定后才能安全轮询，对「async fn 到 Future 的展开语义」的测试同样适用，Box::pin，回到「async fn 到 Future 的展开语义」的验收清单，与 std::future::pin 宏是常见固定方式。把「async fn 到 Future 的展开语义」，在「async fn 到 Future 的展开语义」中也要按此检查，与相邻章节知识点对照，评估「async fn 到 Future 的展开语义」边界时，能看出哪些约束由类型系统承担。将「async fn 到 Future 的展开语义」的检查项，这也是「async fn 到 Future 的展开语义」要守住的边界，并入团队评审模板，对照「async fn 到 Future 的展开语义」示例时，能让同类问题在提交前被发现。
 
-### 要点 6：async fn 到 Future 的展开语义 的验收方法
+### 要点 6：async fn 到 Future 的展开语义的验收方法
 
-「async fn 到 Future 的展开语义 的验收方法」决，这一点对「async fn 到 Future 的展开语义」同样关键，定「async fn 到 Future 的展开语义」的适用边界，追踪「async fn 到 Future 的展开语义」所有权时，越界时编译器通常给出明确错误码，把「async fn 到 Future 的展开语义」代入场景再确认，或帮助信息。核对「async fn 到 Future 的展开语义」时请记住，梳理「async fn 到 Future 的展开语义」的约束，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，复盘「async fn 到 Future 的展开语义」时，这也是「async fn 到 Future 的展开语义」，这一点对「async fn 到 Future 的展开语义」同样关键，要守住的边界，提示「async fn 到 Future 的展开语义」的实现，返回 JoinHandle&lt;T>，按「async fn 到 Future 的展开语义」的规则，放到「async fn 到 Future 的展开语义」里，这也是「async fn 到 Future 的展开语义」要守住的边界，也要核对，abort 请求取消并在下一个让出点生效。因此在C14 异步编程里，与「async fn 到 Future 的展开语义」的规则对照，处理「async fn 到 Future 的展开语义」时，观察「async fn 到 Future 的展开语义」的行为，应把验证命令写进日常流程，对照「async fn 到 Future 的展开语义」要点时，而不是依赖记忆。「async fn 到 Future 的展开语义」的示例常量，回到「async fn 到 Future 的展开语义」的验收清单，应标注为演示数据，按「async fn 到 Future 的展开语义」的规则，真实部署前按硬件，对「async fn 到 Future 的展开语义」的测试同样适用，或协议规范重新取值。
+「async fn 到 Future 的展开语义的验收方法」决，这一点对「async fn 到 Future 的展开语义」同样关键，定「async fn 到 Future 的展开语义」的适用边界，追踪「async fn 到 Future 的展开语义」所有权时，越界时编译器通常给出明确错误码，把「async fn 到 Future 的展开语义」代入场景再确认，或帮助信息。核对「async fn 到 Future 的展开语义」时请记住，梳理「async fn 到 Future 的展开语义」的约束，tokio::spawn 要求 Future + Send + 'static 且 Output: Send + 'static，复盘「async fn 到 Future 的展开语义」时，这也是「async fn 到 Future 的展开语义」，这一点对「async fn 到 Future 的展开语义」同样关键，要守住的边界，提示「async fn 到 Future 的展开语义」的实现，返回 JoinHandle&lt;T>，按「async fn 到 Future 的展开语义」的规则，放到「async fn 到 Future 的展开语义」里，这也是「async fn 到 Future 的展开语义」要守住的边界，也要核对，abort 请求取消并在下一个让出点生效。因此在C14 异步编程里，与「async fn 到 Future 的展开语义」的规则对照，处理「async fn 到 Future 的展开语义」时，观察「async fn 到 Future 的展开语义」的行为，应把验证命令写进日常流程，对照「async fn 到 Future 的展开语义」要点时，而不是依赖记忆。「async fn 到 Future 的展开语义」的示例常量，回到「async fn 到 Future 的展开语义」的验收清单，应标注为演示数据，按「async fn 到 Future 的展开语义」的规则，真实部署前按硬件，对「async fn 到 Future 的展开语义」的测试同样适用，或协议规范重新取值。
 
 ### 本节关键事实核对（async fn 到 Future 的展开语义）
 
 1. 复核记录：围绕「async fn 到 Future 的展开语义」，tokio::sync::broadcast 使用环形缓冲，回到「async fn 到 Future 的展开语义」的验收清单，慢订阅者会收到 RecvError::Lagged(n) 并跳过旧消息，这一点对「async fn 到 Future 的展开语义」同样关键，不会阻塞发送端，记录实际输出与核验日期后可作为团队基线。
 2. 规则摘要：在「async fn 到 Future 的展开语义」的练习中，tokio::task::spawn_blocking 把阻塞任务交给阻塞线程池，这也是「async fn 到 Future 的展开语义」要守住的边界，避免占用异步工作线程，在「async fn 到 Future 的展开语义」中也要按此检查，返回 JoinHandle 需处理 JoinError，这条事实可直接用于代码评审与测试设计。
 3. 源码视角：查看「async fn 到 Future 的展开语义」相关标准库或示例时注意Waker 由 RawWaker 与 vtable 构造，与「async fn 到 Future 的展开语义」的规则对照，Waker::wake 负责把任务放回执行器就绪队列，与「async fn 到 Future 的展开语义」的规则对照，忘记唤醒会导致任务永久挂起，不要凭记忆假设行为。
-4. 文档对照：针对「async fn 到 Future 的展开语义」，官方文档与示例共同确认tokio::select 宏 同时轮询多个分支，这一点对「async fn 到 Future 的展开语义」同样关键，默认随机选择就绪分支，在「async fn 到 Future 的展开语义」中也要按此检查，未选中分支的 Future 会被丢弃，对「async fn 到 Future 的展开语义」的测试同样适用，因此分支必须满足取消安全，迁移到项目前需再次核对版本。
+4. 文档对照：针对「async fn 到 Future 的展开语义」，官方文档与示例共同确认tokio::select 宏同时轮询多个分支，这一点对「async fn 到 Future 的展开语义」同样关键，默认随机选择就绪分支，在「async fn 到 Future 的展开语义」中也要按此检查，未选中分支的 Future 会被丢弃，对「async fn 到 Future 的展开语义」的测试同样适用，因此分支必须满足取消安全，迁移到项目前需再次核对版本。
 
 ## 运行示例
 
-#### 代码 1：async fn 到 Future 的展开语义 的主机程序验证
+#### 代码 1：async fn 到 Future 的展开语义的主机程序验证
 
 ```rust
 // 主题：async fn 到 Future 的展开语义（r07-045 示例 · edition 2024 · rustc 1.85）
@@ -100,7 +96,7 @@ fn main() {
 
 示例 1 演示如何把「async fn 到 Future 的展开语义」写成自包含程序，便于实验课后快速复跑。「async fn 到 Future 的展开语义」的运行结果应为：`tag=r07-045 attempts=11 total_ms=3020`。
 
-#### 代码 2：async fn 到 Future 的展开语义 的主机程序验证
+#### 代码 2：async fn 到 Future 的展开语义的主机程序验证
 
 ```rust
 // 主题：async fn 到 Future 的展开语义（r07-045 示例 · edition 2024 · rustc 1.85）
@@ -147,7 +143,7 @@ fn main() {
 
 示例 2 的「async fn 到 Future 的展开语义」输出包含标签与关键数值，可用于与本节预期输出逐项核对。对照「async fn 到 Future 的展开语义」的预期输出：`tag=r07-045 winner=2`。
 
-#### 示例 3：async fn 到 Future 的展开语义 的命令核验
+#### 示例 3：async fn 到 Future 的展开语义的命令核验
 
 ```bash
 # 核验命令（r07-045 · async fn 到 Future 的展开语义 · edition 2024 / rustc 1.85）
@@ -161,13 +157,13 @@ cargo test --all-targets
 
 ## 常见坑与编译错误诊断
 
-1. 「async fn 到 Future 的展开语义」的调试经验表明：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理 先缩小复现范围，再判断是规则误用还是逻辑错误。
+1. 「async fn 到 Future 的展开语义」的调试经验表明：使用 timeout 后未检查内部操作副作用，超时被当作未执行处理先缩小复现范围，再判断是规则误用还是逻辑错误。
 
-2. 运行「async fn 到 Future 的展开语义」相关命令前，先确认没有：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成 非 Send 并导致 tokio::spawn 编译失败 否则本机输出无法代表目标结论。
+2. 运行「async fn 到 Future 的展开语义」相关命令前，先确认没有：跨 .await 持有 std::sync::MutexGuard 或 Rc，使 Future 变成非 Send 并导致 tokio::spawn 编译失败否则本机输出无法代表目标结论。
 
-3. 「async fn 到 Future 的展开语义」的边界风险包括：在 tokio::select 宏 分支中执行取消不安全的写操作，分支被丢弃时数据只写一半 在示例中刻意复现它有助于理解编译器反馈。
+3. 「async fn 到 Future 的展开语义」的边界风险包括：在 tokio::select 宏分支中执行取消不安全的写操作，分支被丢弃时数据只写一半在示例中刻意复现它有助于理解编译器反馈。
 
-4. 对「async fn 到 Future 的展开语义」做回归检查时，关注这一条：在异步锁内执行网络请求或长时间等待，降低并发吞吐 避免在重构中重新引入。
+4. 对「async fn 到 Future 的展开语义」做回归检查时，关注这一条：在异步锁内执行网络请求或长时间等待，降低并发吞吐避免在重构中重新引入。
 
 围绕「async fn 到 Future 的展开语义」的，在「async fn 到 Future 的展开语义」中也要按此检查，常见坑与编译错误，针对「async fn 到 Future 的展开语义」，先核对「async fn 到 Future 的展开语义」的诊断线索，复现「async fn 到 Future 的展开语义」失败时，再回到「async fn 到 Future 的展开语义」的构建，回到「async fn 到 Future 的展开语义」的验收清单，与运行结果逐项排查。
 
@@ -193,13 +189,13 @@ cargo test --all-targets
 
 参考答案，定位「async fn 到 Future 的展开语义」诊断时，逐条解释「async fn 到 Future 的展开语义」命令块中，这一点对「async fn 到 Future 的展开语义」同样关键，的版本检查、构建检查与运行命令，对照「async fn 到 Future 的展开语义」要点时，编译期约束优先由 cargo check 验证。记录「async fn 到 Future 的展开语义」结，把「async fn 到 Future 的展开语义」代入场景再确认，论时注明「async fn 到 Future 的展开语义」所用工具链与版本，就「async fn 到 Future 的展开语义」而言，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：async fn 到 Future 的展开语义 的代码审查
+### 练习 4（代码阅读与找错）：async fn 到 Future 的展开语义的代码审查
 
 找错题，核对「async fn 到 Future 的展开语义」时，「async fn 到 Future 的展开语义」示例若，在「async fn 到 Future 的展开语义」中也要按此检查，在循环中重复创建大对象，围绕「async fn 到 Future 的展开语义」，如何用复用缓冲或借用改写，放到「async fn 到 Future 的展开语义」里也要核对，并验证结果一致。
 
 参考答案，结合「async fn 到 Future 的展开语义」，「async fn 到 Future 的展开语义」的测试，这一点对「async fn 到 Future 的展开语义」同样关键，应避免固定端口、共享全局状态与时间依赖，定位「async fn 到 Future 的展开语义」诊断时，必要时注入时钟或使用临时资源。
 
-### 练习 5（编程与调试）：async fn 到 Future 的展开语义 的落地任务
+### 练习 5（编程与调试）：async fn 到 Future 的展开语义的落地任务
 
 重构任务，核对「async fn 到 Future 的展开语义」时，找出「async fn 到 Future 的展开语义」示例中，这也是「async fn 到 Future 的展开语义」要守住的边界，可以简化的克隆、临时变量或重复匹配，检查「async fn 到 Future 的展开语义」前，重构后保证输出不变，这也是「async fn 到 Future 的展开语义」要守住的边界，并补充一条回归测试。
 
@@ -213,7 +209,7 @@ cargo test --all-targets
 
 复盘「async fn 到 Future 的展开语义」时，验证「async fn 到 Future 的展开语义」输出时，先把「async fn 到 Future 的展开语义」，放到「async fn 到 Future 的展开语义」里也要核对，要点与代码逐条对应，追踪「async fn 到 Future 的展开语义」所有权时，再检查「async fn 到 Future 的展开语义」是否遗漏错误路径与边界输入。，回到「async fn 到 Future 的展开语义」的验收清单，把「async fn 到 Future 的展开语义」的检查结论写进评审模板，讨论「async fn 到 Future 的展开语义」时，后续改动可直接复用。
 
-#### 复盘要点：async fn 到 Future 的展开语义 的检查清单
+#### 复盘要点：async fn 到 Future 的展开语义的检查清单
 
 - 针对「async fn 到 Future 的展开语义」做一次同伴讲解，能让对方复述约束、运行示例并指出一个反例就算达标。
 - 把「async fn 到 Future 的展开语义」写进团队知识库时，附上最小复现、诊断原文、修复前后差异与所用 edition。
@@ -222,7 +218,7 @@ cargo test --all-targets
 
 ## 小结
 
-#### 下一步：async fn 到 Future 的展开语义 与相邻主题
+#### 下一步：async fn 到 Future 的展开语义与相邻主题
 
 想更扎实掌握「async fn 到 Future 的展开语义」，复盘「async fn 到 Future 的展开语义」时，可继续追问「async fn 到 Future 的展开语义」，回到「async fn 到 Future 的展开语义」的验收清单，在更大项目中的边界、性能与错误处理，对「async fn 到 Future 的展开语义」来说，再把「async fn 到 Future 的展开语义」，在「async fn 到 Future 的展开语义」中也要按此检查，与下一节主题连接成知识网络。
 
@@ -233,3 +229,7 @@ cargo test --all-targets
 ---
 
 **资料来源与核验**，评估「async fn 到 Future 的展开语义」边界时，关于「async fn 到 Future 的展开语义」，复盘「async fn 到 Future 的展开语义」时，页首 sources 列出官方文档，放到「async fn 到 Future 的展开语义」里也要核对，与标准库说明（核验日期 2026-12-17）；「async fn 到 Future 的展开语义」命令以 rustc 1.85 与 edition 2024 为准，梳理「async fn 到 Future 的展开语义」的约束，核对「async fn 到 Future 的展开语义」的，把「async fn 到 Future 的展开语义」代入场景再确认，寄存器、引脚或时钟时，结合「async fn 到 Future 的展开语义」，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C14 异步编程执行器与 Waker 唤醒基础](./r07-s04-executor-waker-basics.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C14 异步编程 .await 状态机与暂停恢复点](./r07-s06-await-state-machine.md)

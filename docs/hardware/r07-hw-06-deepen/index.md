@@ -1,0 +1,72 @@
+---
+title: "通信接口与中断 / DMA 协同硬件基础"
+description: "通信接口与中断 / DMA 协同硬件基础：共 58 篇文档"
+sidebar_label: "目录"
+---
+
+# 通信接口与中断 / DMA 协同硬件基础
+
+> 本目录共 **58 篇**。
+
+[← 上一目录：低功耗唤醒与看门狗硬件](../r07-hw-05-deepen/index.md) ｜ [↑ 上级目录](../index.mdx) ｜ [下一目录：rf →](../rf/index.mdx)
+
+## 目录
+
+1. [STM32F4 BOOT0 与 USB DFU：存储故障根因与复位恢复（双分区）](./r07-deepen-hw-06-001.md)
+2. [STM32F4 BOOT0 与 USB DFU：USB DFU/UART/MSC 下载接口](./r07-deepen-hw-06-002.md)
+3. [ATmega328P 复位与 ISP 下载：量产烧录/克隆与测试治具](./r07-deepen-hw-06-003.md)
+4. [MSP430 BSL 与 USB 升级：双分区/双 Bank 启动引脚与 BOOT（低功耗）](./r07-deepen-hw-06-004.md)
+5. [STC8H ISP 下载与 BOOT 引脚：恢复按键/状态指示/看门狗配合（满盘）](./r07-deepen-hw-06-005.md)
+6. [ATmega328P 复位与 ISP 下载：量产烧录/克隆与测试治具（坏块）](./r07-deepen-hw-06-006.md)
+7. [nRF52840 MCUboot 按键与 DFU：恢复按键/状态指示/看门狗配合（高速）](./r07-deepen-hw-06-007.md)
+8. [看门狗与 OTA 失败回滚硬件：恢复按键/状态指示/看门狗配合（加密）](./r07-deepen-hw-06-008.md)
+9. [STM32F4 BOOT0 与 USB DFU：SPI/QSPI/OSPI 总线与时钟模式（压测）](./r07-deepen-hw-06-009.md)
+10. [STM32H7 双 Bank 与 Bank Swap：量产烧录/克隆与测试治具（双分区）](./r07-deepen-hw-06-010.md)
+11. [Linux 开发板 U-Boot 环境与 OTA：存储测试点与仪器探头（双分区）](./r07-deepen-hw-06-011.md)
+12. [RP2350 USB Boot 与 A/B 分区：存储故障根因与复位恢复（坏块）](./r07-deepen-hw-06-012.md)
+13. [USB DFU 接口与 ESD 保护：USB DFU/UART/MSC 下载接口（高速）](./r07-deepen-hw-06-013.md)
+14. [UART 下载与自动复位电路：存储故障根因与复位恢复（清单）](./r07-deepen-hw-06-014.md)
+15. [STC8H ISP 下载与 BOOT 引脚：存储测试点与仪器探头（验收）](./r07-deepen-hw-06-015.md)
+16. [MSP430 BSL 与 USB 升级：存储故障根因与复位恢复（验收）](./r07-deepen-hw-06-016.md)
+17. [Linux 开发板 U-Boot 环境与 OTA：存储测试点与仪器探头（压测）](./r07-deepen-hw-06-017.md)
+18. [nRF5340 双核 DFU 与外部 Flash：SPI/QSPI/OSPI 总线与时钟模式（排错）](./r07-deepen-hw-06-018.md)
+19. [ESP32-S3 BOOT/EN 与 OTA 启动：存储故障根因与复位恢复（对照）](./r07-deepen-hw-06-019.md)
+20. [STM32H7 双 Bank 与 Bank Swap：存储故障根因与复位恢复（压测）](./r07-deepen-hw-06-020.md)
+21. [ESP32-S3 BOOT/EN 与 OTA 启动：存储接口引脚与供电（坏块）](./r07-deepen-hw-06-021.md)
+22. [看门狗与 OTA 失败回滚硬件：恢复按键/状态指示/看门狗配合（长稳）](./r07-deepen-hw-06-022.md)
+23. [nRF5340 双核 DFU 与外部 Flash：SPI/QSPI/OSPI 总线与时钟模式（回滚）](./r07-deepen-hw-06-023.md)
+24. [STC8H ISP 下载与 BOOT 引脚：EEPROM/FRAM 地址与写周期（验收）](./r07-deepen-hw-06-024.md)
+25. [STM32F4 BOOT0 与 USB DFU：擦除块/页大小与地址映射（校验）](./r07-deepen-hw-06-025.md)
+26. [nRF52840 MCUboot 按键与 DFU：双分区/双 Bank 启动引脚与 BOOT（校验）](./r07-deepen-hw-06-026.md)
+27. [STM32H7 双 Bank 与 Bank Swap：恢复按键/状态指示/看门狗配合（冷启动）](./r07-deepen-hw-06-027.md)
+28. [STM32H7 双 Bank 与 Bank Swap：存储测试点与仪器探头（冷启动）](./r07-deepen-hw-06-028.md)
+29. [STC8H ISP 下载与 BOOT 引脚：恢复按键/状态指示/看门狗配合（加密）](./r07-deepen-hw-06-029.md)
+30. [Linux 开发板 U-Boot 环境与 OTA：Flash 寿命/坏块与数据保留（清单）](./r07-deepen-hw-06-030.md)
+31. [nRF5340 双核 DFU 与外部 Flash：Flash 寿命/坏块与数据保留（校验）](./r07-deepen-hw-06-031.md)
+32. [ATmega328P 复位与 ISP 下载：存储接口引脚与供电（加密）](./r07-deepen-hw-06-032.md)
+33. [Linux 开发板 U-Boot 环境与 OTA：恢复按键/状态指示/看门狗配合（长稳）](./r07-deepen-hw-06-033.md)
+34. [ESP32-C3 BOOT 引脚与 USB 下载：存储测试点与仪器探头（掉电）](./r07-deepen-hw-06-034.md)
+35. [看门狗与 OTA 失败回滚硬件：存储测试点与仪器探头（长稳）](./r07-deepen-hw-06-035.md)
+36. [nRF5340 双核 DFU 与外部 Flash：存储接口引脚与供电（长稳）](./r07-deepen-hw-06-036.md)
+37. [Linux 开发板 U-Boot 环境与 OTA：存储测试点与仪器探头](./r07-deepen-hw-06-037.md)
+38. [nRF52840 MCUboot 按键与 DFU：量产烧录/克隆与测试治具（验收）](./r07-deepen-hw-06-038.md)
+39. [ATmega328P 复位与 ISP 下载：存储故障根因与复位恢复（验收）](./r07-deepen-hw-06-039.md)
+40. [ESP32-S3 BOOT/EN 与 OTA 启动：存储故障根因与复位恢复（压测）](./r07-deepen-hw-06-040.md)
+41. [MSP430 BSL 与 USB 升级：存储故障根因与复位恢复（掉电）](./r07-deepen-hw-06-041.md)
+42. [USB DFU 接口与 ESD 保护：存储测试点与仪器探头（长稳）](./r07-deepen-hw-06-042.md)
+43. [RP2350 USB Boot 与 A/B 分区：存储故障根因与复位恢复（冷启动）](./r07-deepen-hw-06-043.md)
+44. [ESP32-S3 BOOT/EN 与 OTA 启动：掉电检测与超级电容/备份电源（高速）](./r07-deepen-hw-06-044.md)
+45. [nRF5340 双核 DFU 与外部 Flash：擦除块/页大小与地址映射](./r07-deepen-hw-06-045.md)
+46. [STM32H7 双 Bank 与 Bank Swap：存储接口引脚与供电（双分区）](./r07-deepen-hw-06-046.md)
+47. [UART 下载与自动复位电路：存储故障根因与复位恢复（排错）](./r07-deepen-hw-06-047.md)
+48. [看门狗与 OTA 失败回滚硬件：恢复按键/状态指示/看门狗配合（高速）](./r07-deepen-hw-06-048.md)
+49. [MSP430 BSL 与 USB 升级：擦除块/页大小与地址映射（校验）](./r07-deepen-hw-06-049.md)
+50. [STM32H7 双 Bank 与 Bank Swap：擦除块/页大小与地址映射（排错）](./r07-deepen-hw-06-050.md)
+51. [USB DFU 接口与 ESD 保护：存储写入/擦除功耗与热（掉电）](./r07-deepen-hw-06-051.md)
+52. [USB DFU 接口与 ESD 保护：存储接口引脚与供电（压测）](./r07-deepen-hw-06-052.md)
+53. [MSP430 BSL 与 USB 升级：恢复按键/状态指示/看门狗配合（高速）](./r07-deepen-hw-06-053.md)
+54. [USB DFU 接口与 ESD 保护：存储写入/擦除功耗与热（回滚）](./r07-deepen-hw-06-054.md)
+55. [STM32F4 BOOT0 与 USB DFU：存储接口引脚与供电（清单）](./r07-deepen-hw-06-055.md)
+56. [ESP32-S3 BOOT/EN 与 OTA 启动：存储接口引脚与供电（排错）](./r07-deepen-hw-06-056.md)
+57. [ATmega328P 复位与 ISP 下载：恢复按键/状态指示/看门狗配合（校验）](./r07-deepen-hw-06-057.md)
+58. [nRF52840 MCUboot 按键与 DFU：双分区/双 Bank 启动引脚与 BOOT（验收）](./r07-deepen-hw-06-058.md)

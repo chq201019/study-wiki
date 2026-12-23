@@ -1,15 +1,13 @@
 ---
-title: "MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）（MSP430FR5949 · R01-004）"
-description: "MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）；适用 MSP430FR5949 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）（MSP430FR5949）"
+description: "MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）；适用 MSP430FR5949 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/外设/寄存器"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "外设/寄存器"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430FR59xx / MSP430FR5949 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia"
@@ -20,9 +18,9 @@ sources:
   - "MSP430FR59xx Reference Manual / TRM 外设寄存器章节（2026-12 核验）"
 ---
 
-# MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）（MSP430FR5949 · R01-004）
+# MSP430FR59xx 外设/寄存器速查表：SD24（F6xx）（MSP430FR5949）
 
-> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5949）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430FR59xx（代表型号：MSP430FR5949）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，R01） */
+/* MSP430FR59xx MSP430 寄存器级片段（CCS v12 / MSP430-GCC 9.3.1，） */
 #include <msp430.h>
 int main(void) {
     WDTCTL = WDTPW | WDTHOLD;  // 先停看门狗（必须带密码）
@@ -110,3 +108,7 @@ __interrupt void timer_a_isr(void) { P1OUT ^= BIT0; }
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：外设/寄存器 / r01-msp430fr59-periph-005](./r01-msp430fr59-periph-005.md)
+
+---
+
+**上一篇**：[MSP430FR59xx 外设/寄存器速查表：Timer_A / Timer_B（MSP-EXP](./r01-msp430fr59-periph-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430FR59xx 外设/寄存器速查表：GPIO（MSP430FR5969](./r01-msp430fr59-periph-005.md)

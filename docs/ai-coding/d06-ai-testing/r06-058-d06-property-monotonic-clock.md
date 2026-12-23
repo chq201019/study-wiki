@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：单调时钟 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：单调时钟：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "monotonic"]
+title: "属性测试与不变量：单调时钟的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：单调时钟：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "monotonic"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "pytest exit codes · https://docs.pytest.org/en/stable/reference/exit-codes.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：单调时钟 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：单调时钟的随机生成、收缩反例与固定种子复现
 
-对照 hlcq09：接口 UART；电流 449 mA；重试 1 次；步长 37 B。 基线 hlcq09：接口 CAN、时钟 160 MHz、温度 19 °C、校验 0x6FC1、偏移 0x814D；主题 属性测试与不变量：单调时钟。 基线 hlcq09：电压 2.4 V，阈值 56 %，总线 GPIO，步长 57 KB。
+对照 hlcq09：接口 UART；电流 449 mA；重试 1 次；步长 37 B。基线 hlcq09：接口 CAN、时钟 160 MHz、温度 19 °C、校验 0x6FC1、偏移 0x814D；主题属性测试与不变量：单调时钟。基线 hlcq09：电压 2.4 V，阈值 56 %，总线 GPIO，步长 57 KB。
 
 ## 适用范围与核验口径（bmnbmm）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-对照 hlcq09：频率 341 kHz、超时 323 ms、掩码 0x9D98、电流 671 mA、温度 88 °C。 复核 hlcq09：功率 787 mW、校验 0xF006、接口 DMA、掩码 0x63D3、阈值 77 %、电流 694 mA。 口径 hlcq09：阈值 70 %，电压 2.6 V，时钟 106 MHz，接口 CAN。
+对照 hlcq09：频率 341 kHz、超时 323 ms、掩码 0x9D98、电流 671 mA、温度 88 °C。复核 hlcq09：功率 787 mW、校验 0xF006、接口 DMA、掩码 0x63D3、阈值 77 %、电流 694 mA。口径 hlcq09：阈值 70 %，电压 2.6 V，时钟 106 MHz，接口 CAN。
 
 ## 核心要点（8 条）（bmnbmm）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k monotonic_clock` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-058） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-058） |
 
-对照 hlcq09：频率 318 kHz；样本 104 份；超时 138 ms；温度 19 °C；接口 ADC；总线 ADC。 口径 hlcq09：接口 CAN、重试 6 次、电流 34 mA、偏移 0xA013、功率 196 mW。 基线 hlcq09：掩码 0x098C，总线 SPI，时钟 231 MHz，校验 0x6FC1，样本 113 条。
+对照 hlcq09：频率 318 kHz；样本 104 份；超时 138 ms；温度 19 °C；接口 ADC；总线 ADC。口径 hlcq09：接口 CAN、重试 6 次、电流 34 mA、偏移 0xA013、功率 196 mW。基线 hlcq09：掩码 0x098C，总线 SPI，时钟 231 MHz，校验 0x6FC1，样本 113 条。
 
 ```python
 # 单调时钟 属性测试（Hypothesis 6.x，D06-new-058）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1043 record=D06-new-058"
 
 ## 可核验事实清单（10 条）（bmnbmm）
 
-- **事实 1：** 记录 D06-new-058：单调时钟 使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x0975 / 105 ms / 2.4 V / PWM / E0160 / 核验日期：2026-12-17）（D06-new-058）
+- **事实 1：** 记录 D06-new-058：单调时钟使用 Hypothesis 6.x / fast-check / proptest，主命令 `npx vitest run property`（0x0975 / 105 ms / 2.4 V / PWM / E0160 / 核验日期：2026-12-17）（D06-new-058）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「单调时钟」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0B3C / 118 ms / 2.5 V / ADC / E0163 / 核验日期：2026-12-17）（D06-new-058）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x0AFE / 131 ms / 2.6 V / I2C / E0166 / 核验日期：2026-12-17）（D06-new-058）
 - **事实 4：** 用例数量至少 9 条，覆盖正常、边界与非法输入三类（0x05D7 / 144 ms / 2.7 V / UART / E0169 / 核验日期：2026-12-17）（D06-new-058）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1043 record=D06-new-058"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40007019 / 72 MHz / 35 ms / 3.4 V / 79% / 89 KB / R06-D06 / E0819 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40007019 / 72 MHz / 35 ms / 3.4 V / 79% / 89 KB / E0819 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bmnbmm）
 
-记录 hlcq09：温度 27 °C，功率 376 mW，超时 238 ms，阈值 94 %，电流 142 mA，频率 112 kHz。 记录 hlcq09：电压 2.2 V、偏移 0xB74F、步长 40 B、掩码 0x63D3、接口 GPIO。 归档 hlcq09：时钟 187 MHz；校验 0xF006；超时 120 ms；电流 608 mA；命令 npx vitest run property。
+记录 hlcq09：温度 27 °C，功率 376 mW，超时 238 ms，阈值 94 %，电流 142 mA，频率 112 kHz。记录 hlcq09：电压 2.2 V、偏移 0xB74F、步长 40 B、掩码 0x63D3、接口 GPIO。归档 hlcq09：时钟 187 MHz；校验 0xF006；超时 120 ms；电流 608 mA；命令 npx vitest run property。
 
-验收 hlcq09：重试 7 轮；电压 1.8 V；接口 UART；校验 0x6FC1。 验收 hlcq09：时钟 216 MHz；掩码 0xB394；超时 151 ms；温度 41 °C；步长 4 KB；样本 90 份。 口径 hlcq09：电压 3.4 V、接口 UART、校验 0x414A、时钟 166 MHz。
+验收 hlcq09：重试 7 轮；电压 1.8 V；接口 UART；校验 0x6FC1。验收 hlcq09：时钟 216 MHz；掩码 0xB394；超时 151 ms；温度 41 °C；步长 4 KB；样本 90 份。口径 hlcq09：电压 3.4 V、接口 UART、校验 0x414A、时钟 166 MHz。
 
-记录 hlcq09：偏移 0xA5CF，电压 2.4 V，电流 735 mA，功率 378 mW，样本 58 组，超时 325 ms。 复核 hlcq09：温度 31 °C，接口 GPIO，步长 45 KB，重试 8 轮。 验收 hlcq09：样本 57 份；温度 72 °C；接口 UART；偏移 0xA013。 示例 hlcq09：超时 593 ms；温度 53 °C；偏移 0xC31A；掩码 0x63D3；功率 397 mW。 示例 hlcq09：总线 CAN、偏移 0xB74F、时钟 239 MHz、样本 52 条、校验 0x624E、电压 3.4 V。
+记录 hlcq09：偏移 0xA5CF，电压 2.4 V，电流 735 mA，功率 378 mW，样本 58 组，超时 325 ms。复核 hlcq09：温度 31 °C，接口 GPIO，步长 45 KB，重试 8 轮。验收 hlcq09：样本 57 份；温度 72 °C；接口 UART；偏移 0xA013。示例 hlcq09：超时 593 ms；温度 53 °C；偏移 0xC31A；掩码 0x63D3；功率 397 mW。示例 hlcq09：总线 CAN、偏移 0xB74F、时钟 239 MHz、样本 52 条、校验 0x624E、电压 3.4 V。
 
 ## 关联阅读（bmnbmm）
 
-- R06 配套深化页：[r06-deepen-058-d06-property-monotonic-clock.md](r06-deepen-058-d06-property-monotonic-clock.md)
-- 同模块 R06 关联页（D06-new-005）：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
+- 配套深化页：[r06-deepen-058-d06-property-monotonic-clock.md](r06-deepen-058-d06-property-monotonic-clock.md)
+- 同模块关联页（D06-new-005）：[r06-005-d06-unit-voltage-clamp.md](r06-005-d06-unit-voltage-clamp.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 pmc64：样本 60 条，阈值 83%，超时 208 ms，校验 0x0FD9，I2C 总线 211 MHz，主题 属性测试与不变量：单调时钟，核验日期 2026-12-17。 记录 pmc64：样本 64 条，阈值 69%，超时 406 ms，校验 0x0624，DMA 总线 169 MHz，主题 属性测试与不变量：单调时钟，核验日期 2026-12-17。 记录 pmc64：样本 26 条，阈值 73%，超时 406 ms，校验 0x0D79，SPI 总线 169 MHz，主题 属性测试与不变量：单调时钟，核验日期 2026-12-17。 记录 pmc64：样本 53 条，阈值 90%，超时 306 ms，校验 0x0DB0，CAN 总线 232 MHz，主题 属性测试与不变量：单调时钟，核验日期 2026-12-17。 记录 pmc64：样本 91 条，阈值 79%，超时 202 ms，校验 0x0946，SPI 总线 13 MHz，主题 属性测试与不变量：单调时钟，核验日期 2026-12-17。
+记录 pmc64：样本 60 条，阈值 83%，超时 208 ms，校验 0x0FD9，I2C 总线 211 MHz，主题属性测试与不变量：单调时钟，核验日期 2026-12-17。记录 pmc64：样本 64 条，阈值 69%，超时 406 ms，校验 0x0624，DMA 总线 169 MHz，主题属性测试与不变量：单调时钟，核验日期 2026-12-17。记录 pmc64：样本 26 条，阈值 73%，超时 406 ms，校验 0x0D79，SPI 总线 169 MHz，主题属性测试与不变量：单调时钟，核验日期 2026-12-17。记录 pmc64：样本 53 条，阈值 90%，超时 306 ms，校验 0x0DB0，CAN 总线 232 MHz，主题属性测试与不变量：单调时钟，核验日期 2026-12-17。记录 pmc64：样本 91 条，阈值 79%，超时 202 ms，校验 0x0946，SPI 总线 13 MHz，主题属性测试与不变量：单调时钟，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bmnbmm）
 
-核对 hlcq09：样本 102 组、总线 ADC、重试 2 轮、偏移 0xA013。 样例 hlcq09：电流 608 mA，偏移 0xB74F，总线 CAN，掩码 0x63D3，电压 2.3 V，步长 51 B。 记录 hlcq09：掩码 0x098C；温度 79 °C；阈值 93 %；校验 0x6FC1；频率 631 kHz。 验收 hlcq09：电流 323 mA、功率 611 mW、校验 0x414A、总线 ADC。 提醒 hlcq09：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：单调时钟」记录不符以官方最新页面为准。 核对 hlcq09：记录 D06-new-058 的主题为「属性测试与不变量：单调时钟」，命令 npx vitest run property 的退出码与原始输出需一并归档。
+核对 hlcq09：样本 102 组、总线 ADC、重试 2 轮、偏移 0xA013。样例 hlcq09：电流 608 mA，偏移 0xB74F，总线 CAN，掩码 0x63D3，电压 2.3 V，步长 51 B。记录 hlcq09：掩码 0x098C；温度 79 °C；阈值 93 %；校验 0x6FC1；频率 631 kHz。验收 hlcq09：电流 323 mA、功率 611 mW、校验 0x414A、总线 ADC。提醒 hlcq09：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：单调时钟」记录不符以官方最新页面为准。核对 hlcq09：记录 D06-new-058 的主题为「属性测试与不变量：单调时钟」，命令 npx vitest run property 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：长度守恒的随机生成、收缩反例与固定种子复现](./r06-057-d06-property-length-conservation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：状态可达性的随机生成、收缩反例与固定种子复现](./r06-059-d06-property-state-reachable.md)

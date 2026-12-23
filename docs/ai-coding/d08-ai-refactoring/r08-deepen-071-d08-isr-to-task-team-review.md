@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：中断处理拆分到任务——团队评审关口与证据复核"
-description: "深化重构·团队评审关口：中断处理拆分到任务（RTOS 与任务模型迁移）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "rtos-migrate", "isr-to-task", "deepen"]
+title: "深化重构：中断处理拆分到任务——团队评审关口与证据复核"
+description: "深化重构·团队评审关口：中断处理拆分到任务（RTOS 与任务模型迁移）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "rtos-migrate", "isr-to-task"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-071-rtos-migrate-isr-to-task.md"
 refactor_group: "RTOS 与任务模型迁移"
 refactor_kind: "RTOS 与任务模型迁移"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：中断处理拆分到任务——团队评审关口与证据复核
+# 深化重构：中断处理拆分到任务——团队评审关口与证据复核
 
-按 D08-D071 njct34 口径，分步提交 给出 耗时 478 ms，端口 /dev/ttyACM0 / 漏报率 5 %，同时队列 36 条，步长 3433 byte。 演练 njct34 对 并发共享状态 设置阈值并记录 深度 9 级 | 芯片 RP2040 133 MHz，行号 848 L，同时种子 32000 / 阈值 42 %、并发 30 通道。 留档 njct34 把「深化重构·团队评审关口：中断处理拆分到任务（RT」的权限范围拆为可复算项，其中 阈值 52 %，且电流 2109 mA、深度 2 层；步长 650 byte，且端口 /dev/ttyUSB1，频率分频 12。
+按 D08-D071 njct34 口径，分步提交给出耗时 478 ms，端口 /dev/ttyACM0 / 漏报率 5 %，同时队列 36 条，步长 3433 byte。演练 njct34 对并发共享状态设置阈值并记录深度 9 级 | 芯片 RP2040 133 MHz，行号 848 L，同时种子 32000 / 阈值 42 %、并发 30 通道。留档 njct34 把「深化重构·团队评审关口：中断处理拆分到任务（RT」的权限范围拆为可复算项，其中阈值 52 %，且电流 2109 mA、深度 2 层；步长 650 byte，且端口 /dev/ttyUSB1，频率分频 12。
 
 ## 适用范围与核验口径（njct34）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-校准 njct34 锁定 频率 26 Hz、行号 400 L；地址 0x50007060，耗时 293 ms，且频率分频 104，偏移 0x01D8；队列 63 项 并回写 权限审计。 在权限范围步骤中，审查 njct34 先固定 步长 3766 KB，深度 7 层，分辨率 x640；并耗时 439 ms，同时样本 948 份 再登记 兼容层。 围绕 并发共享状态 与 调用图，盘点 njct34 留档 线程 float32；并误差 49 %，且端口 /dev/ttyACM0；另队列 32 条。
+校准 njct34 锁定频率 26 Hz、行号 400 L；地址 0x50007060，耗时 293 ms，且频率分频 104，偏移 0x01D8；队列 63 项并回写权限审计。在权限范围步骤中，审查 njct34 先固定步长 3766 KB，深度 7 层，分辨率 x640；并耗时 439 ms，同时样本 948 份再登记兼容层。围绕并发共享状态与调用图，盘点 njct34 留档线程 float32；并误差 49 %，且端口 /dev/ttyACM0；另队列 32 条。
 
 ## 核心要点（8 条）（njct34）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D071） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D071） |
 
-口径 njct34 提示：「深化重构·团队评审关口：中断处理拆分到任务（RTOS 与任务模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D071）。 拆解 njct34 锁定 深度 10 级 / 芯片 MSP430F5529；并超时 76 ms，电压 31.1 V；阈值 44 %，误差 38 ppm、重试 7 轮 并回写 依赖版本。 口径 njct34 检查时采样 帧率 33 fps / 温度 57 °C，校验 0xCE26；行号 287 L / 线程 YUYV，同时电流 663 mA，关联项 采样率。
+口径 njct34 提示：「深化重构·团队评审关口：中断处理拆分到任务（RTOS 与任务模型迁移）」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D08-D071）。拆解 njct34 锁定深度 10 级 / 芯片 MSP430F5529；并超时 76 ms，电压 31.1 V；阈值 44 %，误差 38 ppm、重试 7 轮并回写依赖版本。口径 njct34 检查时采样帧率 33 fps / 温度 57 °C，校验 0xCE26；行号 287 L / 线程 YUYV，同时电流 663 mA，关联项采样率。
 
 ```diff
 @@ isr_task.c @@
@@ -73,12 +71,12 @@ sources:
 +     portYIELD_FROM_ISR(wake);
   }
 + /* 任务侧：ulTaskNotifyTake 后处理，栈高水位 >= 256 byte 才释放余量 */
-# R08 重构迁移：D08-D071 | 主题 中断处理拆分到任务 | 批次 RTOS 与任务模型迁移 | 样本 20 | 阈值 67% | 复核角度：团队评审关口
+#  重构迁移：D08-D071 | 主题 中断处理拆分到任务 | 批次 RTOS 与任务模型迁移 | 样本 20 | 阈值 67% | 复核角度：团队评审关口
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：中断处理拆分到任务（D08-D071）
+#  测试保护网与双轨验证：中断处理拆分到任务（D08-D071）
 set -euo pipefail
 git rev-parse HEAD > reports/rtos-migrate-isr-to-task-team-review_baseline.txt
 pytest -q -k isr_to_task_20 --junitxml=reports/rtos-migrate-isr-to-task-team-review_before.xml
@@ -89,7 +87,7 @@ echo "test net PASS D08-D071"
 ```
 
 ```yaml
-# R08 回滚方案：中断处理拆分到任务（D08-D071）
+#  回滚方案：中断处理拆分到任务（D08-D071）
 rollback:
   flag: "feature_flag_isr_to_task"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -133,7 +131,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（njct34）
 
-- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 中断处理拆分到任务；页面类型 独立深化；核验日期 2026-12-17（0x0343 / 0x4001523C / 124 ms / 2.2 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 127 MHz / 32 mA / 139 mW / 27 ppm / 34 °C / 25 bit / 127 byte / 86 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D071）
+- **事实 1：** 重构迁移主题：RTOS 与任务模型迁移 / 中断处理拆分到任务；页面类型独立深化；核验日期 2026-12-17（0x0343 / 0x4001523C / 124 ms / 2.2 V / ADC / E0122 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 26 KB / 127 MHz / 32 mA / 139 mW / 27 ppm / 34 °C / 25 bit / 127 byte / 86 Hz / 9 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D071）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 20 条，记录 reports/rtos-migrate-isr-to-task-team-review_before.xml（0x040A / 0x4001FCE0 / 137 ms / 2.3 V / SDIO / E0125 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 27 KB / 128 MHz / 35 mA / 146 mW / 28 ppm / 39 °C / 26 bit / 128 byte / 87 Hz / 12 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D071）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x0BC0 / 0x4002F2A8 / 150 ms / 2.4 V / CAN / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 129 MHz / 38 mA / 153 mW / 29 ppm / 44 °C / 27 bit / 129 byte / 88 Hz / 15 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D071）
 - **事实 4：** 双轨验证：比对 44 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x07B9 / 0x4001FABC / 163 ms / 2.5 V / USB / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 130 MHz / 41 mA / 160 mW / 30 ppm / 49 °C / 28 bit / 130 byte / 89 Hz / 18 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D071）
@@ -181,22 +179,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000C0D5 / 112 MHz / 223 ms / 3.1 V / 68% / 277 KB / 48 kHz / 16 bit / R08-D08 / E0808 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000C0D5 / 112 MHz / 223 ms / 3.1 V / 68% / 277 KB / 48 kHz / 16 bit / E0808 / 48 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（njct34）
 
-采样 njct34 将 版本核验、性能基线 与 频率分频 91、队列 64 项 / 种子 42137，同时掩码 0xED42，分辨率 x240 并列比对。 样例 njct34 将 回滚步骤、特性开关 与 覆盖率 65 %、深度 3 层；并超时 368 ms，同时采样率 50 Hz 并列比对。 在输出格式步骤中，对照 njct34 先固定 误差 103 %，校验 0xC7FC，且覆盖率 84 %；步长 2022 byte，且地址 0x5003E54C 再登记 测试保护网。
+采样 njct34 将版本核验、性能基线与频率分频 91、队列 64 项 / 种子 42137，同时掩码 0xED42，分辨率 x240 并列比对。样例 njct34 将回滚步骤、特性开关与覆盖率 65 %、深度 3 层；并超时 368 ms，同时采样率 50 Hz 并列比对。在输出格式步骤中，对照 njct34 先固定误差 103 %，校验 0xC7FC，且覆盖率 84 %；步长 2022 byte，且地址 0x5003E54C 再登记测试保护网。
 
-复跑 njct34 对「深化重构·团队评审关口：中断处理拆分到任务（RTOS 与」做 输出格式 抽检：电流 203 mA，同时版本 v6.5.1 | 地址 0x200033EC、频率 86 MHz，端口 :3000；并漏报率 4 %，且误差 41 ppm。 按 D08-D071 njct34 口径，回滚演练 给出 端口 /dev/ttyUSB0；并版本 v3.7.3，行号 363 L，用例 71 条、深度 7 级；并偏移 0x0871。 审查 njct34 把「深化重构·团队评审关口：中断处理拆分到任务（RT」的依赖版本拆为可复算项，其中 芯片 MSP430F5529；分辨率 x640，且队列 35 条；并覆盖率 96 %。
+复跑 njct34 对「深化重构·团队评审关口：中断处理拆分到任务（RTOS 与」做输出格式抽检：电流 203 mA，同时版本 v6.5.1 | 地址 0x200033EC、频率 86 MHz，端口 :3000；并漏报率 4 %，且误差 41 ppm。按 D08-D071 njct34 口径，回滚演练给出端口 /dev/ttyUSB0；并版本 v3.7.3，行号 363 L，用例 71 条、深度 7 级；并偏移 0x0871。审查 njct34 把「深化重构·团队评审关口：中断处理拆分到任务（RT」的依赖版本拆为可复算项，其中芯片 MSP430F5529；分辨率 x640，且队列 35 条；并覆盖率 96 %。
 
-复核 njct34 记录 日志字段 结果：频率 148 kHz、芯片 ESP32-S3 240 MHz / 温度 45 °C；另种子 30107；另队列 40 条；分辨率 x640。 基线 njct34 在版本核验审查中记录 版本 v7.7.6 / 频率分频 45 / 校验 0x158C；采样率 8 kHz，耗时 111 ms，且依赖 38 个。
+复核 njct34 记录日志字段结果：频率 148 kHz、芯片 ESP32-S3 240 MHz / 温度 45 °C；另种子 30107；另队列 40 条；分辨率 x640。基线 njct34 在版本核验审查中记录版本 v7.7.6 / 频率分频 45 / 校验 0x158C；采样率 8 kHz，耗时 111 ms，且依赖 38 个。
 
 - 本页属于 D08 AI 辅助重构与迁移的RTOS 与任务模型迁移，主题「中断处理拆分到任务 / RTOS 与任务模型迁移」，记录号 D08-D071，样本 20 条（D08-D071 / 样本 42 / 阈值 86% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「团队评审关口」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-071-rtos-migrate-isr-to-task.md（D08-D071 / 样本 59 / 阈值 93% / 核验日期：2026-12-17）。
@@ -206,8 +204,8 @@ rollback:
 
 ## 关联阅读（njct34）
 
-- R08 基础页：[r08-071-rtos-migrate-isr-to-task.md](r08-071-rtos-migrate-isr-to-task.md)
-- 同模块 R08 关联页（D08-N052）：[r08-052-rollback-dual-feature-flag-off.md](r08-052-rollback-dual-feature-flag-off.md)
+- 基础页：[r08-071-rtos-migrate-isr-to-task.md](r08-071-rtos-migrate-isr-to-task.md)
+- 同模块关联页（D08-N052）：[r08-052-rollback-dual-feature-flag-off.md](r08-052-rollback-dual-feature-flag-off.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（njct34）
@@ -217,3 +215,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：SDK 版本升级与弃用 API 清理——构建体积核算与证据复核](./r08-deepen-070-d08-sdk-version-size-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：互斥锁到消息队列重构——证据链归档与证据复核](./r08-deepen-072-d08-mutex-to-queue-evidence-archive.md)

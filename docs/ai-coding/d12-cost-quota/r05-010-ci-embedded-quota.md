@@ -1,9 +1,8 @@
 ---
 title: "CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南"
-description: "在嵌入式 CI/构建流水线中限制 AI 调用频率、时长与成本；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r05", "成本与配额管理", "新写", "coap-thread", "topic/coap", "topic/thread"]
+description: "在嵌入式 CI/构建流水线中限制 AI 调用频率、时长与成本；结合 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -17,7 +16,7 @@ sources:
 
 # CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南
 
-「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-010）。 本页按 嵌入式 CI 中的 AI 配额控制 组织：验收命令为 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`，通过标准为「CI 预算/超时生效」，核验日期 2026-12-16；算例口径 种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。
+「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D12-new-010）。本页按嵌入式 CI 中的 AI 配额控制组织：验收命令为 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`，通过标准为「CI 预算/超时生效」，核验日期 2026-12-16；算例口径种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。
 
 ## 对象、参数与验收锚点：CoAP/Thread项目嵌入式 CI…（D12-new-010）
 
@@ -56,39 +55,39 @@ sources:
 - **事实 6：** CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D12-new-010）
 - **事实 7：** CoAP 选项 delta 编码：nibble 0–12 直接表示，13 表示后跟 1 字节加 13，14 表示后跟 2 字节加 269，15 为保留值（报文格式错误）。（D12-new-010）
 - **事实 8：** CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D12-new-010）
-- **事实 9：** 在嵌入式 CI/构建流水线中限制 AI 调用频率、时长与成本：本页采用 CoAP 与 Thread/Matter 入网 作为落地对象，示例值均标注条件（D12-new-010）
+- **事实 9：** 在嵌入式 CI/构建流水线中限制 AI 调用频率、时长与成本：本页采用 CoAP 与 Thread/Matter 入网作为落地对象，示例值均标注条件（D12-new-010）
 - **事实 10：** 种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）（D12-new-010）
 
 ## 适用场景与风险边界：CoAP/Thread项目嵌入式 CI…（D12-new-010）
 
-「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」是 D12-new-010 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法 嵌入式 CI 中的 AI 配额控制，所有数值均标注来源/测试条件，种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。（记录 S3105-9865/1） 操作时先读 RFC 7252 CoAP 的版本与章节，再对照本地 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出；若结果不符，回到 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 检查配置差异。（记录 S3105-9865/2）
+「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」是 D12-new-010 的核心记录：对象 CoAP 与 Thread/Matter 入网，方法嵌入式 CI 中的 AI 配额控制，所有数值均标注来源/测试条件，种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。（记录 S3105-9865/1） 操作时先读 RFC 7252 CoAP 的版本与章节，再对照本地 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出；若结果不符，回到 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 检查配置差异。（记录 S3105-9865/2）
 
-工作底稿里应保留这一条：种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）（D12-new-010）（D12-new-010 / S3105-9865）。 具体到 D12-new-010：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26。 记录 D12-new-010 的关键前提：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；对应 S3105-9865 的证据文件。
+工作底稿里应保留这一条：种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）（D12-new-010）（D12-new-010 / S3105-9865）。具体到 D12-new-010：CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26。记录 D12-new-010 的关键前提：OpenThread CLI 节点 + ot-br-posix border router + Wireshark（802.15.4 抓包） + Python aiocoap 客户端；对应 S3105-9865 的证据文件。
 
-从风险控制角度，典型故障现象：ot-ctl state 一直是 detached；在 D12-new-010 中把它写成失败注入或回归用例（S3105-9865）。 把上述事实落到 CoAP 与 Thread/Matter 入网 场景：典型故障现象：节点加入后 1 min 内掉线，最终以 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出复核（D12-new-010 / S3105-9865）。 本页 S3105-9865 复算样例：0xFBD1（CRC16）、113 B 载荷、-65 dBm、1 s、625/345 token、USD 0.000602，记录于 D12-new-010。
+从风险控制角度，典型故障现象：ot-ctl state 一直是 detached；在 D12-new-010 中把它写成失败注入或回归用例（S3105-9865）。把上述事实落到 CoAP 与 Thread/Matter 入网场景：典型故障现象：节点加入后 1 min 内掉线，最终以 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出复核（D12-new-010 / S3105-9865）。本页 S3105-9865 复算样例：0xFBD1（CRC16）、113 B 载荷、-65 dBm、1 s、625/345 token、USD 0.000602，记录于 D12-new-010。
 
-风险前置检查：CI 任务失败重跑无限消耗；同时避免 缓存键漏了 commit/固件哈希。两项都要写成失败注入或回归用例（补充：见「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」）。（记录 S3105-9865/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S3105-9865/4）
+风险前置检查：CI 任务失败重跑无限消耗；同时避免缓存键漏了 commit/固件哈希。两项都要写成失败注入或回归用例（补充：见「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」）。（记录 S3105-9865/3） 关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写。（记录 S3105-9865/4）
 
-复核清单第 D12-new-010 项：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b（编号 S3105-9865）。 从风险控制角度，CI 任务失败重跑无限消耗；在 D12-new-010 中把它写成失败注入或回归用例（S3105-9865）。 在 D12-new-010 的核查（编号 S3105-9865）中，在 CI 配置中声明 AI 调用开关与预算。 本页 D12-new-010 的种子算例（S3105-9865）：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（USD 0.000602）。
+复核清单第 D12-new-010 项：日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b（编号 S3105-9865）。从风险控制角度，CI 任务失败重跑无限消耗；在 D12-new-010 中把它写成失败注入或回归用例（S3105-9865）。在 D12-new-010 的核查（编号 S3105-9865）中，在 CI 配置中声明 AI 调用开关与预算。本页 D12-new-010 的种子算例（S3105-9865）：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（USD 0.000602）。
 
-本页 D12-new-010 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕 嵌入式 CI 中的 AI 配额控制 收集可验证证据，种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。（记录 S3105-9865/5） 示例值核对行（D12-new-010 / S3105-9865）：113 B、CRC16=0xFBD1、-65 dBm、退避 1 s、token 625/345、费用 USD 0.000602。 最终交付包含：证据包、命令记录、种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 的预算说明、风险清单与验收签字。（记录 S3105-9865/6）
+本页 D12-new-010 的讨论边界限定在 CoAP 与 Thread/Matter 入网：不做无关 refactor，只围绕嵌入式 CI 中的 AI 配额控制收集可验证证据，种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。（记录 S3105-9865/5） 示例值核对行（D12-new-010 / S3105-9865）：113 B、CRC16=0xFBD1、-65 dBm、退避 1 s、token 625/345、费用 USD 0.000602。最终交付包含：证据包、命令记录、种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 的预算说明、风险清单与验收签字。（记录 S3105-9865/6）
 
-现场记录要点：CI 中默认关闭非必要 AI 调用；仅对失败任务触发诊断并按预算限额。（D12-new-010）；填写时附上 D12-new-010 与编号 S3105-9865。 把上述事实落到 CoAP 与 Thread/Matter 入网 场景：单次 CI 任务设置总 token/时长上限与熔断，超限输出已收集证据并失败。（D12-new-010），最终以 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出复核（D12-new-010 / S3105-9865）。 围绕 D12-new-010，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D12-new-010）；该条对应记录编号 S3105-9865。
+现场记录要点：CI 中默认关闭非必要 AI 调用；仅对失败任务触发诊断并按预算限额。（D12-new-010）；填写时附上 D12-new-010 与编号 S3105-9865。把上述事实落到 CoAP 与 Thread/Matter 入网场景：单次 CI 任务设置总 token/时长上限与熔断，超限输出已收集证据并失败。（D12-new-010），最终以 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 输出复核（D12-new-010 / S3105-9865）。围绕 D12-new-010，CoAP 固定报头 4 字节：Ver(2 bit)=01、Type(2 bit)、TKL(4 bit)、Code(8 bit)、Message ID(16 bit)，随后是 0–8 字节 Token 与选项。（D12-new-010）；该条对应记录编号 S3105-9865。
 
 ## 落地步骤要点（8 条）（D12-new-010）
 
-1. **范围与完成定义。** 「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法 嵌入式 CI 中的 AI 配额控制，禁止把示例值当实测，任何范围外优化另立任务。 记录 D12-new-010：对象 CoAP 与 Thread/Matter 入网，方法 嵌入式 CI 中的 AI 配额控制，验收命令 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`。
-2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。 本页输入标识 ci-embedded-quota，来源锚点 RFC 7252 CoAP，算例/预算 种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D12-new-010：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D12-new-010：先执行 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D12-new-010）：CI 预算/超时生效；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：CI 任务失败重跑无限消耗；次级风险：缓存键漏了 commit/固件哈希。两者都应写成反例/失败注入并加入回归集。 反例记录（D12-new-010）：CI 任务失败重跑无限消耗；次级风险 缓存键漏了 commit/固件哈希。
-7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按 种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 记录。 边界记录（D12-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D12-new-010）：下次重跑 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」的第一约束是边界：对象 CoAP 与 Thread/Matter 入网，方法嵌入式 CI 中的 AI 配额控制，禁止把示例值当实测，任何范围外优化另立任务。记录 D12-new-010：对象 CoAP 与 Thread/Matter 入网，方法嵌入式 CI 中的 AI 配额控制，验收命令 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`。
+2. **输入证据与上下文。** 输入证据按三层整理：常驻规则/版本、任务输入（日志/抓包摘要）、按需手册章节；主来源 RFC 7252 CoAP，噪声日志先裁剪并保留行号。本页输入标识 ci-embedded-quota，来源锚点 RFC 7252 CoAP，算例/预算种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D12-new-010：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D12-new-010：先执行 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D12-new-010）：CI 预算/超时生效；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：CI 任务失败重跑无限消耗；次级风险：缓存键漏了 commit/固件哈希。两者都应写成反例/失败注入并加入回归集。反例记录（D12-new-010）：CI 任务失败重跑无限消耗；次级风险缓存键漏了 commit/固件哈希。
+7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 记录。边界记录（D12-new-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D12-new-010）：下次重跑 `python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D12-new-010）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 嵌入式 CI 中的 AI 配额控制 的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-010）。
+以下命令按 CoAP 与 Thread/Matter 入网与嵌入式 CI 中的 AI 配额控制的路径改写后执行，输出与版本需保存到证据目录（记录 D12-new-010）。
 
 ```bash
 python3 tools/ci_budget_gate.py --job test-fw --limit-usd 2
@@ -143,11 +142,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D12-new-010）
 
-- **误区 1：** 把「CI 任务失败重跑无限消耗」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-010）。 纠正：缓存键漏了 commit/固件哈希（记录 D12-new-010）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D12-new-010）。 纠正：日志含密钥进云端（记录 D12-new-010）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缓存键漏了 commit/固件哈希，必须保留失败输出与 diff（D12-new-010）。 纠正：超限后无诊断输出（记录 D12-new-010）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 仅作口径说明，上板需仪器与环境记录（D12-new-010）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-new-010）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-010）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-new-010）。
+- **误区 1：** 把「CI 任务失败重跑无限消耗」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D12-new-010）。纠正：缓存键漏了 commit/固件哈希（记录 D12-new-010）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D12-new-010）。纠正：日志含密钥进云端（记录 D12-new-010）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缓存键漏了 commit/固件哈希，必须保留失败输出与 diff（D12-new-010）。纠正：超限后无诊断输出（记录 D12-new-010）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 3105 示例：帧长 113 B、CRC16=0xFBD1、RSSI -65 dBm、退避 1 s、输入约 625 token/输出约 345 token（示例单价折算 USD 0.000602） 仅作口径说明，上板需仪器与环境记录（D12-new-010）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D12-new-010）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D12-new-010）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D12-new-010）。
 
 ## 交付前自查（D12-new-010）
 
@@ -164,7 +163,7 @@ git diff --stat && git diff --check
 
 ## 参考与互链（D12-new-010）
 
-- R05 配套深化页：[r05-deepen-010-ci-embedded-quota-weaknet-stress.md](r05-deepen-010-ci-embedded-quota-weaknet-stress.md)
+- 配套深化页：[r05-deepen-010-ci-embedded-quota-weaknet-stress.md](r05-deepen-010-ci-embedded-quota-weaknet-stress.md)
 - 同模块关联：[r05-001-token-metering-mqtt.md](r05-001-token-metering-mqtt.md)
 - 跨模块阅读 D15：[r05-001-fw-wifi-provision.md](../d15-embedded-hardware/r05-001-fw-wifi-provision.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -173,7 +172,7 @@ git diff --stat && git diff --check
 
 ## 来源与核验日期（D12-new-010）
 
-以下来源用于「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」R05 口径核对（记录 D12-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「CoAP/Thread项目嵌入式 CI 中的 AI 配额控制指南」 口径核对（记录 D12-new-010），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-010）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-010）
@@ -181,3 +180,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-010）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-010）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D12-new-010）
+
+---
+
+**上一篇**：[专题：团队成本分摊与复盘（Wi-Fi 配网）](./r05-009-team-cost-allocation.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本核算口径与公式：抓包分析实战](./r05-011-cost-accounting-formula.md)

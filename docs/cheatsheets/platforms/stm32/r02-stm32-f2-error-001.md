@@ -1,18 +1,16 @@
 ---
-title: "STM32F2 错误码速查表：HardFault/崩溃与栈溢出（STM32F205RGT6 · R02-001）"
-description: "STM32F2 错误码速查表：HardFault/崩溃与栈溢出；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32F2 错误码速查表：HardFault/崩溃与栈溢出（STM32F205RGT6）"
+description: "STM32F2 错误码速查表：HardFault/崩溃与栈溢出；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/错误码"
   - "series/stm32-f2"
   - "topic/low-power"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-f2"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F205RGT6 / STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32F2 系列 Errata（2026-12 核验）"
 ---
 
-# STM32F2 错误码速查表：HardFault/崩溃与栈溢出（STM32F205RGT6 · R02-001）
+# STM32F2 错误码速查表：HardFault/崩溃与栈溢出（STM32F205RGT6）
 
-> **适用型号/版本**：STM32F2（代表：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：STM32F2（代表：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,23 +46,23 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · HardFault/崩溃与栈溢出**：Standby 下核心域断电；唤醒失败比对唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单（HardFault/崩溃与栈溢出）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 arm-none-eabi-size build/firmware.elf 的构建产物与日志用于比对。
 10. **HardFault/崩溃与栈溢出｜与其他错误区分**：勿把「HardFault/崩溃与栈溢出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **HardFault/崩溃与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； SDK/芯片升级后重新复验 Stop 唤醒后 Flash latency 未恢复导致取指异常 是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
+11. **HardFault/崩溃与栈溢出 / 迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；SDK/芯片升级后重新复验 Stop 唤醒后 Flash latency 未恢复导致取指异常是否仍存在、STM32CubeMX -q project.ioc 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · HardFault/崩溃与栈溢出**：核验日期 2026-12-16；基于 ST RM0033 STM32F205xx/207xx/215xx/217xx Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 ST STM32F2 系列 Datasheet Pin Definitions 与 Alternate function 表；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| PLL 设定超频导致系统不稳定或 HardFault | HardFault/崩溃与栈溢出 相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg |
-| Stop 唤醒后 Flash latency 未恢复导致取指异常 | HardFault/崩溃与栈溢出 相关现象/触发条件 | 查 GPIOA_BSRR 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
-| IWDG 复位（未喂狗） | HardFault/崩溃与栈溢出 相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI0 | 查验引脚复用；参考 arm-none-eabi-size build/firmware.elf |
-| DMA/TIM 更新中断标志未清导致重复进入 ISR | HardFault/崩溃与栈溢出 相关现象/触发条件 | 查 SYSCFG_EXTICR1–4 与日志；EXTI1 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| HardFault_Handler（总线错误/栈溢出） | HardFault/崩溃与栈溢出 相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI2 | 对照勘误表；参考 arm-none-eabi-gcc --version |
+| PLL 设定超频导致系统不稳定或 HardFault | HardFault/崩溃与栈溢出相关现象/触发条件 | 查 GPIOA_IDR/ODR 与日志；TIMx_UP | 先复核时钟/复位；参考 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg |
+| Stop 唤醒后 Flash latency 未恢复导致取指异常 | HardFault/崩溃与栈溢出相关现象/触发条件 | 查 GPIOA_BSRR 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
+| IWDG 复位（未喂狗） | HardFault/崩溃与栈溢出相关现象/触发条件 | 查 GPIOA_AFRL/AFRH 与日志；EXTI0 | 查验引脚复用；参考 arm-none-eabi-size build/firmware.elf |
+| DMA/TIM 更新中断标志未清导致重复进入 ISR | HardFault/崩溃与栈溢出相关现象/触发条件 | 查 SYSCFG_EXTICR1–4 与日志；EXTI1 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
+| HardFault_Handler（总线错误/栈溢出） | HardFault/崩溃与栈溢出相关现象/触发条件 | 查 GPIOA_MODER 与日志；EXTI2 | 对照勘误表；参考 arm-none-eabi-gcc --version |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · STM32F205RGT6 · R02-001
+/* STM32Cube STM32F2 HAL · STM32CubeF2 v1.9.x / HAL v1.9.x / LL v1.9.x · STM32F205RGT6 · 
  * 主题: HardFault/崩溃与栈溢出 | 焦点: DMA/TIM 更新中断标志未清导致重复进入 ISR */
 #include "stm32f2xx_hal.h"
 void r02_gpio_init(void) {
@@ -80,7 +78,7 @@ void r02_gpio_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F2（STM32F205RGT6）的「HardFault/崩溃与栈溢出」时，把 DMA/TIM 更新中断标志未清导致重复进入 ISR 作为入口、EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写） 作为交叉复核项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F2（STM32F205RGT6）的「HardFault/崩溃与栈溢出」时，把 DMA/TIM 更新中断标志未清导致重复进入 ISR 作为入口、EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写） 作为交叉复核项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -94,21 +92,21 @@ void r02_gpio_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；迁移前先复核本篇「HardFault/崩溃与栈溢出」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（STM32F205RGT6）：围绕「HardFault/崩溃与栈溢出」在 DMA/TIM 更新中断标志未清导致重复进入 ISR 上搭建最小复验，记录 `arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler` 的输出，并比对 `GPIOA_PUPDR` 的读回值。
-- 任务 B：以 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写） 作交叉排查，对照 `TIM1_CCER` 与 `EXTI3` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 未写） 作交叉排查，对照 `TIM1_CCER` 与 `EXTI3` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「TIM1 PWM 无输出（BDTR.MOE=0）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F205RGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 STM32F205RGT6｜SDK STM32CubeF2 v1.9.x｜文档 ST RM0033 STM32F205/207/215/217 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | STM32F2 | STM32F205RGT6
+#  复核命令单 | STM32F2 | STM32F205RGT6
 # 主题: HardFault/崩溃与栈溢出 | 焦点: DMA/TIM 更新中断标志未清导致重复进入 ISR
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32f2x.cfg
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -127,4 +125,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-stm32-f2-error-002.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-f2-error-002.md)
+
+---
+
+**上一篇**：[STM32F2 API 对照速查表：外设时钟配置 API（STM32F205RBT6](./r02-stm32-f2-api-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 错误码速查表：GPIO 输出无效/引脚占用（STM32F207ZGT6 · R0](./r02-stm32-f2-error-002.md)

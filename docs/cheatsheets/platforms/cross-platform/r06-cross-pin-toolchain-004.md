@@ -1,6 +1,6 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因（ESP32-C3 ↔ RP2040 · R06-004）"
-description: "ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与 R05/R06 入口链接（2026-12-17 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因（ESP32-C3 ↔ RP2040）"
+description: "ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因；聚焦 RTOS、中断优先级、时钟、看门狗与调度五类实时主题，含 12 个编号要点、双平台对照表与 RTOS 差异表、双侧代码、易错边界与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
@@ -8,7 +8,6 @@ tags:
   - "series/cross-pin"
   - "topic/watchdog"
   - "watchdog"
-  - "round/r06"
   - "rtos"
   - "interrupt-priority"
   - "clock"
@@ -17,10 +16,9 @@ category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "工具链命令"
 series: "cross-pin"
-round: "R06"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
-applies_to: "ESP32-C3 (ESP32-C3-WROOM-02) ↔ RP2040 (Raspberry Pi Pico) / R06 跨平台"
+applies_to: "ESP32-C3 (ESP32-C3-WROOM-02) ↔ RP2040 (Raspberry Pi Pico) / 跨平台"
 sources:
   - "Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）"
   - "Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）"
@@ -28,47 +26,47 @@ sources:
   - "Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因（ESP32-C3 ↔ RP2040 · R06-004）
+# 跨平台引脚复用与电气｜ESP32-C3 ↔ RP2040 工具链命令速查表：看门狗复位标志与原因（ESP32-C3 ↔ RP2040）
 
-> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R06-004 ｜ **本页**：R06-004-cross-pin-toolchain-watchdog
+> **适用型号/版本**：ESP32-C3 ↔ RP2040（代表：ESP32-C3 ↔ RP2040）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：ESP32-C3 ↔ RP2040（本页 R06-004-cross-pin-toolchain-watchdog）
-- 芯片/内核：RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU）（本页 R06-004-cross-pin-toolchain-watchdog）
-- 存储与 SDK：400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（典型 2 MB，按板卡）；无内部 Flash；ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x（本页 R06-004-cross-pin-toolchain-watchdog）
-- 文档版本：ESP32-C3 Technical Reference Manual v1.3 / ESP32-C3 Series Datasheet v1.4 / RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual（本页 R06-004-cross-pin-toolchain-watchdog）
-- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦 看门狗与复位安全：看门狗复位标志与原因（本页 R06-004-cross-pin-toolchain-watchdog）
-- 能力口径 A：ESP32-C3 的 看门狗与复位安全 口径：ESP-IDF FreeRTOS（单核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；时钟基线 160 MHz（CPU）+ APB 80 MHz（本页 R06-004-cross-pin-toolchain-watchdog）
-- 能力口径 B：RP2040 的 看门狗与复位安全 口径：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；时钟基线 133 MHz（默认 PLL 来自 12 MHz XOSC）（本页 R06-004-cross-pin-toolchain-watchdog）
-- 表型/平台组：工具链命令（cross-platform / cross-pin）（本页 R06-004-cross-pin-toolchain-watchdog）
-- 核验日期：2026-12-17（本页 R06-004-cross-pin-toolchain-watchdog）
-- 本页编号：R06-004-cross-pin-toolchain-watchdog
+- 适用型号：ESP32-C3 ↔ RP2040（本页）
+- 芯片/内核：RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU）（本页）
+- 存储与 SDK：400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（典型 2 MB，按板卡）；无内部 Flash；ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x（本页）
+- 文档版本：ESP32-C3 Technical Reference Manual v1.3 / ESP32-C3 Series Datasheet v1.4 / RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual（本页）
+- 主题范围：RTOS / 中断优先级 / 时钟 / 看门狗 / 调度；本表聚焦看门狗与复位安全：看门狗复位标志与原因（本页）
+- 能力口径 A：ESP32-C3 的看门狗与复位安全口径：ESP-IDF FreeRTOS（单核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；时钟基线 160 MHz（CPU）+ APB 80 MHz（本页）
+- 能力口径 B：RP2040 的看门狗与复位安全口径：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程配置（常见 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；时钟基线 133 MHz（默认 PLL 来自 12 MHz XOSC）（本页）
+- 表型/平台组：工具链命令（cross-platform / cross-pin）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. **跨平台对照范围｜跨平台引脚复用与电气：ESP32-C3 ↔ RP2040**：本页比较 ESP32-C3 与 RP2040 在「看门狗复位标志与原因」（看门狗与复位安全，关键词 看门狗）上的真实差异，核验日期 2026-12-17，本篇编号 R06-004-cross-pin-toolchain-watchdog；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本篇 R06-004-cross-pin-toolchain-watchdog）。
-2. **RTOS/中断/时钟能力口径对照**：ESP32-C3：ESP-IDF FreeRTOS（单核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；RP2040：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程设定（高发 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设定宏的迁移方式；焦点 esp_reset_reason() / esp_task_wdt_status()（状态查询接口） 与 watchdog_update() 分别来自两侧，不能混用外设实例名（本表 R06-004-cross-pin-toolchain-watchdog）。
-3. **引脚/调试/电平与时钟约束对照**：ESP32-C3：UART0 日志引脚（保留 TWDT 触发前后的任务列表输出）；3V3 电源去耦（Brownout 与看门狗复位区分）；RP2040：外部看门狗芯片（可选，接 RUN/复位脚）；BOOTSEL 按键（唯一进入 UF2 引导）；ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇 R06-004-cross-pin-toolchain-watchdog）。
-4. **控制器/寄存器/中断优先级对照**：ESP32-C3：sdkconfig：CONFIG_ESP_TASK_WDT_EN / CONFIG_ESP_TASK_WDT_TIMEOUT_S / CONFIG_ESP_TASK_WDT_PANIC；sdkconfig：CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0 / CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1；RP2040：CLOCKS_SLEEP_EN0/1；WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 ESP32-C3 Technical Reference Manual v1.3 与 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 和两侧 SDK 头文件比对复位值与保留位（本表 R06-004-cross-pin-toolchain-watchdog）。
-5. **API/命令与工具链对照**：ESP32-C3：esp_register_shutdown_handler()；esp_sleep_enable_timer_wakeup()（低功耗唤醒路径）；命令 `idf.py size`；RP2040：watchdog_enable()；watchdog_update()；命令 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH`；阻塞/异步/回调语义、栈单位与设定宏要分别实现，命令版本以相应 SDK/内核帮助为准（本表 R06-004-cross-pin-toolchain-watchdog）。
-6. **主对照表、RTOS 差异表、双平台代码与复验方法**：主表 5 行按「看门狗复位标志与原因」维度并且列出 ESP32-C3 与 RP2040 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设定宏逐项对照，代码片段含 ESP32-C3 侧与 RP2040 侧两份最小示例，查验卡/快照/示例向量均带 R06-004-cross-pin-toolchain-watchdog 定位码；先查验 esp_reset_reason() / esp_task_wdt_status()（状态查询接口） 与 watchdog_update() 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本表 R06-004-cross-pin-toolchain-watchdog）。
-7. **五类主题跨平台交叉对照**：除本域 看门狗与复位安全（看门狗）外，同页还需复核 RTOS 内核与并发（RTOS）：ESP32-C3 运行 ESP-IDF v5.5.x 自带的 FreeRTOS，ESP32-C3 运用 ESP-IDF FreeRTOS …；RP2040 运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 SMP 设置 configNUMBER_O…；中断优先级与响应（中断优先级）：ESP32-C3 中断体系：GPIO 中断矩阵 + RISC-V CLIC 中断控制器（ESP-IDF 封装），GPIO_PINn_REG…；RP2040 中断体系：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit），GPIO 0–29 各有 4 种…；时钟树与定时源（时钟）：ESP32-C3 时钟树：160 MHz（CPU）+ APB 80 MHz，主晶振经 PLL 倍频产生 CPU 时钟，APB 时钟驱动 T…；RP2040 时钟树：133 MHz（默认 PLL 来自 12 MHz XOSC），片内振荡器 ROSC + 外部 12 MHz XO…；调度与实时性（调度）：ESP32-C3 的 ESP-IDF FreeRTOS 单核调度器运行抢占式调度，任务优先级 0–24，同优先级按时间片轮转，无 SMP …；RP2040 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设置时要同步复核其余主题并保留两平台回归记录（本篇 R06-004-cross-pin-toolchain-watchdog）。
-8. **模块接线、探针与保护对照**：ESP32-C3：ESP32-C3 开发板 USB 串口/JTAG（UART0 日志 + 下载，3.3V 共地）；逻辑分析仪或示波器探头（测 SysTick/中断 GPIO 翻转与任务切换时延）；RP2040：RP2040 板卡 USB（BOOTSEL/串口日志）或 CMSIS-DAP 调试探针（SWDIO/SWCLK/GND）；逻辑分析仪（测 TIMER alarm/中断 GPIO 翻转与双核同步）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表 R06-004-cross-pin-toolchain-watchdog）。
-9. **错误码/现象与定位方法对照**：ESP32-C3：E (log) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time: IDLE0；E (log) task_wdt: Tasks currently running: CPU 0: IDLE0；E (log) task_wdt: 打印当前 CPU 任务列表（高优先级任务不让出）；RP2040：panic: ...（assert/内存越界）；看门狗复位（喂狗任务被高优先级任务饿死或阻塞）；调试时看门狗仍复位（PAUSE_DBG0/1 未设定或调试器不暂停）；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 ESP32-C3 的 `idf.py menuconfig` 与 RP2040 的 `ninja -C build` 留证（本表 R06-004-cross-pin-toolchain-watchdog）。
-10. **边界条件、版本与低功耗/安全对照**：ESP32-C3：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；双核芯片需分别核对 CPU0/CPU1 的 IDLE 任务与任务绑核；RP2040：RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时设定需留公差余量；喂狗应由存活的关键任务完成并用心跳/事件核实其他任务状态，而不是无条件中断喂狗；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本表 R06-004-cross-pin-toolchain-watchdog）。
-11. **从 ESP32-C3 迁到 RP2040 的 5 步方法与测试**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设置宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 RP2040 上逐项测试任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本篇 R06-004-cross-pin-toolchain-watchdog）。
-12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号 R06-004-cross-pin-toolchain-watchdog；ESP32-C3 依据 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions，RP2040 依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇 R06-004-cross-pin-toolchain-watchdog）。
+1. **跨平台对照范围｜跨平台引脚复用与电气：ESP32-C3 ↔ RP2040**：本页比较 ESP32-C3 与 RP2040 在「看门狗复位标志与原因」（看门狗与复位安全，关键词看门狗）上的真实差异，核验日期 2026-12-17，本篇编号；两侧 SDK/文档基线分别为 ESP-IDF v5.5.x / arduino-esp32 3.3.x 与 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；同页覆盖 RTOS、中断优先级、时钟、看门狗与调度五类主题，所有对照均以两侧手册/RTOS/内核文档能力口径为准（本篇）。
+2. **RTOS/中断/时钟能力口径对照**：ESP32-C3：ESP-IDF FreeRTOS（单核）；FreeRTOS 任务优先级 0–24（configMAX_PRIORITIES 默认 25，数值越大优先级越高）；硬件中断经 ESP-IDF 中断分配器分配优先级（ESP_INTR_FLAG_LEVEL1–3 常用，按 IDF 与芯片限制）；configTICK_RATE_HZ 默认 100 Hz（sdkconfig 可改 1000 Hz），SysTick/esp_timer 提供时基；Task Watchdog（TWDT）+ Interrupt Watchdog（IWDT）+ RTC WDT（按型号 TRM）；RP2040：FreeRTOS-Kernel 的 RP2040 移植（pico-sdk 配套，支持双核 SMP 与单核模式）；Cortex-M0+ NVIC 2 bit = 4 级优先级（数值越小越高）；configTICK_RATE_HZ 按工程设定（高发 1000 Hz）；SDK 用 TIMER alarm 池，两者定时资源需分别分配；RP2040 WATCHDOG（WATCHDOG_CTRL/TICK/LOAD）+ 软件看门狗任务；先判断两侧 RTOS 内核/调度模型、中断控制器与看门狗类型，再决定任务 API 与设定宏的迁移方式；焦点 esp_reset_reason / esp_task_wdt_status（状态查询接口） 与 watchdog_update 分别来自两侧，不能混用外设实例名（本表）。
+3. **引脚/调试/电平与时钟约束对照**：ESP32-C3：UART0 日志引脚（保留 TWDT 触发前后的任务列表输出）；3V3 电源去耦（Brownout 与看门狗复位区分）；RP2040：外部看门狗芯片（可选，接 RUN/复位脚）；BOOTSEL 按键（唯一进入 UF2 引导）；ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；对照两侧调试接口/电平/复位/BOOT 与晶振匹配，迁移时建立逐引脚对照表（本篇）。
+4. **控制器/寄存器/中断优先级对照**：ESP32-C3：sdkconfig：CONFIG_ESP_TASK_WDT_EN / CONFIG_ESP_TASK_WDT_TIMEOUT_S / CONFIG_ESP_TASK_WDT_PANIC；sdkconfig：CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0 / CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1；RP2040：CLOCKS_SLEEP_EN0/1；WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM）；初始化按「时钟/复位 → 中断优先级/向量 → 定时器/时基 → 外设/接口 → 看门狗/低功耗」重排，逐项以 ESP32-C3 Technical Reference Manual v1.3 与 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 和两侧 SDK 头文件比对复位值与保留位（本表）。
+5. **API/命令与工具链对照**：ESP32-C3：esp_register_shutdown_handler；esp_sleep_enable_timer_wakeup（低功耗唤醒路径）；命令 `idf.py size`；RP2040：watchdog_enable；watchdog_update；命令 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH`；阻塞/异步/回调语义、栈单位与设定宏要分别实现，命令版本以相应 SDK/内核帮助为准（本表）。
+6. **主对照表、RTOS 差异表、双平台代码与复验方法**：主表 5 行按「看门狗复位标志与原因」维度并且列出 ESP32-C3 与 RP2040 的引脚/寄存器/API/错误/命令事实，RTOS 差异表按 RTOS API/中断优先级/时钟与 tick/看门狗/调度设定宏逐项对照，代码片段含 ESP32-C3 侧与 RP2040 侧两份最小示例，查验卡/快照/示例向量均带定位码；先查验 esp_reset_reason / esp_task_wdt_status（状态查询接口） 与 watchdog_update 的供电、时钟、栈预算与版本差异，按两侧分别跑最小用例并记录数据（本表）。
+7. **五类主题跨平台交叉对照**：除本域看门狗与复位安全（看门狗）外，同页还需复核 RTOS 内核与并发（RTOS）：ESP32-C3 运行 ESP-IDF v5.5.x 自带的 FreeRTOS，ESP32-C3 运用 ESP-IDF FreeRTOS …；RP2040 运行 FreeRTOS-Kernel 移植（pico-sdk 配套，支持双核 SMP 设置 configNUMBER_O…；中断优先级与响应（中断优先级）：ESP32-C3 中断体系：GPIO 中断矩阵 + RISC-V CLIC 中断控制器（ESP-IDF 封装），GPIO_PINn_REG…；RP2040 中断体系：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit），GPIO 0–29 各有 4 种…；时钟树与定时源（时钟）：ESP32-C3 时钟树：160 MHz（CPU）+ APB 80 MHz，主晶振经 PLL 倍频产生 CPU 时钟，APB 时钟驱动 T…；RP2040 时钟树：133 MHz（默认 PLL 来自 12 MHz XOSC），片内振荡器 ROSC + 外部 12 MHz XO…；调度与实时性（调度）：ESP32-C3 的 ESP-IDF FreeRTOS 单核调度器运行抢占式调度，任务优先级 0–24，同优先级按时间片轮转，无 SMP …；RP2040 的 FreeRTOS 双核 SMP 调度：两核共享就绪队列，任务可绑定到指定核（xTaskCreatePinnedToC…；两侧 RTOS、中断优先级、时钟源、看门狗与调度策略不同，改一个接口或设置时要同步复核其余主题并保留两平台回归记录（本篇）。
+8. **模块接线、探针与保护对照**：ESP32-C3：ESP32-C3 开发板 USB 串口/JTAG（UART0 日志 + 下载，3.3V 共地）；逻辑分析仪或示波器探头（测 SysTick/中断 GPIO 翻转与任务切换时延）；RP2040：RP2040 板卡 USB（BOOTSEL/串口日志）或 CMSIS-DAP 调试探针（SWDIO/SWCLK/GND）；逻辑分析仪（测 TIMER alarm/中断 GPIO 翻转与双核同步）；按两侧电平决定电平转换/分压（5V↔3.3V 按实际）、TX/RX 交叉、SWD/调试引脚保留、共地与去耦；示波器/逻辑分析仪探头共地，比较两侧接线差异并优先选两侧都易复用的调试与测试方案（本表）。
+9. **错误码/现象与定位方法对照**：ESP32-C3：E (log) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time: IDLE0；E (log) task_wdt: Tasks currently running: CPU 0: IDLE0；E (log) task_wdt: 打印当前 CPU 任务列表（高优先级任务不让出）；RP2040：panic: ...（assert/内存越界）；看门狗复位（喂狗任务被高优先级任务饿死或阻塞）；调试时看门狗仍复位（PAUSE_DBG0/1 未设定或调试器不暂停）；把两侧错误归类为供电/时钟/引脚、优先级/标志未清、栈/堆耗尽、看门狗/低功耗，用 ESP32-C3 的 `idf.py menuconfig` 与 RP2040 的 `ninja -C build` 留证（本表）。
+10. **边界条件、版本与低功耗/安全对照**：ESP32-C3：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；双核芯片需分别核对 CPU0/CPU1 的 IDLE 任务与任务绑核；RP2040：RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时设定需留公差余量；喂狗应由存活的关键任务完成并用心跳/事件核实其他任务状态，而不是无条件中断喂狗；低功耗需比较睡眠模式/唤醒源/调试器漏电，安全需按两侧量产要求关闭调试与默认口令；量产前以两侧 SDK/RTOS 版本复核边界条件与勘误（本表）。
+11. **从 ESP32-C3 迁到 RP2040 的 5 步方法与测试**：步骤 1 对照引脚/调试/电平/供电与中断优先级并建立映射表；步骤 2 重写时钟树、定时器/tick、看门狗与控制器寄存器/接口；步骤 3 迁移 RTOS/线程/队列/信号量/定时器 API 与设置宏；步骤 4 对照错误码/复位标志/日志/逻辑分析仪波形定位；步骤 5 在 RP2040 上逐项测试任务周期、中断延迟、看门狗复位、低功耗与栈水位并记录版本与实测；任一步未通过都不算完成迁移，需回到对照表修订后再回归（本篇）。
+12. **来源、核验日期与口径边界**：核验日期 2026-12-17，本篇编号；ESP32-C3 依据 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions，RP2040 依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；未在两侧官方手册/RTOS/内核文档/勘误核到的差异不得用于量产签核；对照表与双平台示例中的参数需按各自手册与实板条件复测，记录型号、板卡版本、供电、时钟源、固件/SDK 版本与仪器（本篇）。
 
 ## 对照表
 
 | 对照维度 | ESP32-C3 做法/事实 | RP2040 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | ESP32-C3：idf.py size | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。 |
-| 目标配置/编译 | ESP32-C3：idf.py menuconfig | RP2040：ninja -C build | ESP32-C3 与 RP2040 的差异：双核芯片需分别检查 CPU0/CPU1 的 IDLE 任务与任务绑核；喂狗应由存活的关键任务完成并用心跳/事件确认其他任务状态，而不是无条件中断喂狗；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。 |
-| 烧录/固件下载 | ESP32-C3：idf.py -p /dev/ttyACM0 flash monitor | RP2040：picotool info -a build/blink.uf2 | ESP32-C3 与 RP2040 的差异：低功耗 Deep-sleep 唤醒后按复位流程重新初始化外设与看门狗；调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。 |
-| 调试/日志/寄存器 | ESP32-C3：idf.py build | RP2040：picotool load -x build/blink.uf2 | ESP32-C3 与 RP2040 的差异：ESP32-C3 的 TWDT 若开启 panic 会在超时后打印任务列表并复位；复位后读取 WATCHDOG->REASON 并记录；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。 |
-| 实时性/看门狗验证 | ESP32-C3：idf.py size-components | RP2040：picotool reboot -u | ESP32-C3 与 RP2040 的差异：喂狗必须由真正存活的关键任务完成，不能放在最低优先级任务或用定时器中断无条件喂狗；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。 |
+| SDK/版本检查 | ESP32-C3：idf.py size | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
+| 目标配置/编译 | ESP32-C3：idf.py menuconfig | RP2040：ninja -C build | ESP32-C3 与 RP2040 的差异：双核芯片需分别检查 CPU0/CPU1 的 IDLE 任务与任务绑核；喂狗应由存活的关键任务完成并用心跳/事件确认其他任务状态，而不是无条件中断喂狗；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
+| 烧录/固件下载 | ESP32-C3：idf.py -p /dev/ttyACM0 flash monitor | RP2040：picotool info -a build/blink.uf2 | ESP32-C3 与 RP2040 的差异：低功耗 Deep-sleep 唤醒后按复位流程重新初始化外设与看门狗；调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
+| 调试/日志/寄存器 | ESP32-C3：idf.py build | RP2040：picotool load -x build/blink.uf2 | ESP32-C3 与 RP2040 的差异：ESP32-C3 的 TWDT 若开启 panic 会在超时后打印任务列表并复位；复位后读取 WATCHDOG->REASON 并记录；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
+| 实时性/看门狗验证 | ESP32-C3：idf.py size-components | RP2040：picotool reboot -u | ESP32-C3 与 RP2040 的差异：喂狗必须由真正存活的关键任务完成，不能放在最低优先级任务或用定时器中断无条件喂狗；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 
@@ -85,7 +83,7 @@ sources:
 ### ESP32-C3 侧片段
 
 ```bash
-# R06-004 · ESP32-C3 · 看门狗与复位安全 工具链 | 核验日期 2026-12-17
+#  · ESP32-C3 · 看门狗与复位安全 工具链 | 核验日期 2026-12-17
 # SDK/工具: ESP-IDF v5.5.x / arduino-esp32 3.3.x
 # 主题: 看门狗复位标志与原因 | 适用: ESP32-C3-WROOM-02
 # 端口/设备名/目标地址按实机替换；命令选项以对应版本 --help 与官方文档为准
@@ -95,13 +93,13 @@ idf.py -p /dev/ttyACM0 flash monitor
 idf.py build
 idf.py size-components
 esptool.py --chip esp32c3 chip_id
-echo 'verify R06-004 watchdog esp32-c3 done'
+echo 'verify  watchdog esp32-c3 done'
 ```
 
 ### RP2040 侧片段
 
 ```bash
-# R06-004 · RP2040 · 看门狗与复位安全 工具链 | 核验日期 2026-12-17
+#  · RP2040 · 看门狗与复位安全 工具链 | 核验日期 2026-12-17
 # SDK/工具: pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x
 # 主题: 看门狗复位标志与原因 | 适用: Raspberry Pi Pico
 # 端口/设备名/目标地址按实机替换；命令选项以对应版本 --help 与官方文档为准
@@ -111,93 +109,93 @@ picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg
-echo 'verify R06-004 watchdog rp2040 done'
+echo 'verify  watchdog rp2040 done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「看门狗复位标志与原因」场景，先锁定焦点接口 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update()，再按对照表规划引脚/调试、中断优先级、时钟、API/命令、看门狗与调度测试点（本篇 R06-004-cross-pin-toolchain-watchdog）。 本页为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小测试；R06-004 已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号 R06-004-cross-pin-toolchain-watchdog）。
+本篇面向 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「看门狗复位标志与原因」场景，先锁定焦点接口 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update，再按对照表规划引脚/调试、中断优先级、时钟、API/命令、看门狗与调度测试点（本篇）。本页为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步测试；宜先按适用范围与版本复核数据手册/参考手册/RTOS 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- panic: ...（assert/内存越界）（本篇 R06-004-cross-pin-toolchain-watchdog 观察项）。
-- 看门狗复位（喂狗任务被高优先级任务饿死或阻塞）（本表 R06-004-cross-pin-toolchain-watchdog 观察项）。
-- 调试时看门狗仍复位（PAUSE_DBG0/1 未设置或调试器不暂停）（本篇 R06-004-cross-pin-toolchain-watchdog 观察项）。
-- 设定边界：3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update() 不可直接照搬其他型号/RTOS 版本的优先级、时钟、栈或看门狗设定，需按 ESP32-C3 Technical Reference Manual v1.3 对照复位值与保留位（本篇 R06-004-cross-pin-toolchain-watchdog）。
-- 版本边界：R06-004-cross-pin-toolchain-watchdog 以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表 R06-004-cross-pin-toolchain-watchdog）。
+- panic: ...（assert/内存越界）（本篇观察项）。
+- 看门狗复位（喂狗任务被高优先级任务饿死或阻塞）（本表观察项）。
+- 调试时看门狗仍复位（PAUSE_DBG0/1 未设置或调试器不暂停）（本篇观察项）。
+- 设定边界：3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update 不可直接照搬其他型号/RTOS 版本的优先级、时钟、栈或看门狗设定，需按 ESP32-C3 Technical Reference Manual v1.3 对照复位值与保留位（本篇）。
+- 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令/RTOS 设置在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建/RTOS 版本记录（本表）。
 
 ## 迁移提示
 
-- 本表为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页 R06-004-cross-pin-toolchain-watchdog 迁移前先核对「看门狗复位标志与原因」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update()），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
+- 本表为跨平台对照，涉及 ESP32-C3 与 RP2040；迁移前先比较两侧的 RTOS/中断优先级/时钟/看门狗/调度能力口径、调试接口与电平，再按 5 步验证；本页迁移前先核对「看门狗复位标志与原因」涉及的 RTOS/中断优先级/时钟/看门狗/调度差异（焦点 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update），先跑最小任务/中断/定时/看门狗用例，再逐项验证周期抖动、栈水位与低功耗；差异对照见下方 5 步方法。
 
 ## 从 ESP32-C3 迁到 RP2040 的 5 步方法与验证
 
-- 步骤 1（引脚/调试/电平）：对照 ESP32-C3 与 RP2040 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update() 的差异（R06-004-cross-pin-toolchain-watchdog）。
-- 步骤 2（时钟/中断/看门狗/寄存器）：把 ESP32-C3 的时钟树、中断优先级与看门狗配置改写为 RP2040 对应寄存器/接口，逐项回读并测节拍（R06-004-cross-pin-toolchain-watchdog）。
-- 步骤 3（RTOS/API/配置宏）：把 ESP32-C3 的 esp_register_shutdown_handler() 改写为 RP2040 的 watchdog_enable()，迁移任务/队列/信号量/定时器与配置宏（R06-004-cross-pin-toolchain-watchdog）。
-- 步骤 4（错误码/日志/波形）：对照两侧 E (log) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time: IDLE0 与 panic: ...（assert/内存越界），用 `idf.py size` 与 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` 留证并定位（R06-004-cross-pin-toolchain-watchdog）。
-- 步骤 5（验证/回归）：在 RP2040 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订（R06-004-cross-pin-toolchain-watchdog）。
+- 步骤 1（引脚/调试/电平）：对照 ESP32-C3 与 RP2040 的调试接口、引脚复用、电平与供电，建立逐引脚映射表并标出 3V3 电源去耦（与 Brownout/欠压复位区分） 与 watchdog_update 的差异。
+- 步骤 2（时钟/中断/看门狗/寄存器）：把 ESP32-C3 的时钟树、中断优先级与看门狗配置改写为 RP2040 对应寄存器/接口，逐项回读并测节拍。
+- 步骤 3（RTOS/API/配置宏）：把 ESP32-C3 的 esp_register_shutdown_handler 改写为 RP2040 的 watchdog_enable，迁移任务/队列/信号量/定时器与配置宏。
+- 步骤 4（错误码/日志/波形）：对照两侧 E (log) task_wdt: Task watchdog got triggered. The following tasks/users did not reset the watchdog in time: IDLE0 与 panic: ...（assert/内存越界），用 `idf.py size` 与 `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` 留证并定位。
+- 步骤 5（验证/回归）：在 RP2040 上验证任务周期、中断延迟、看门狗复位、低功耗与栈水位，记录两侧版本、实测值与失败案例，未通过则回到对照表修订。
 
-## R06 RTOS/中断/时钟实作任务单（R06-004）
+## RTOS/中断/时钟实作任务单
 
-- 任务 A（ESP32-C3 ↔ RP2040）：围绕「看门狗复位标志与原因」在 3V3 电源去耦（与 Brownout/欠压复位区分） 上搭建最小测试，记录 `picotool load -x build/blink.uf2` 的输出，并查验 `CLOCKS_SLEEP_EN0/1` 的读回值（R06-004-cross-pin-toolchain-watchdog）。
-- 任务 B：以 watchdog_update() 作交叉查验，对照 `WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM）` 与 `调试串口/USB（保留看门狗复位前的日志）` 查验时钟/电平/中断优先级/看门狗状态标志，记录 R06-004 实测数据与日志（R06-004-cross-pin-toolchain-watchdog）。
-- 任务 C：构造「hardware_alarm_claim: no free alarms（alarm_pool 用尽）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 复验，保留修改前后寄存器/日志/波形截图（R06-004-cross-pin-toolchain-watchdog）。
-- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：看门狗与复位安全（交叉五类）｜R06-004｜本篇 R06-004-cross-pin-toolchain-watchdog｜核验人/日期：______。
+- 任务 A（ESP32-C3 ↔ RP2040）：围绕「看门狗复位标志与原因」在 3V3 电源去耦（与 Brownout/欠压复位区分） 上搭建最小测试，记录 `picotool load -x build/blink.uf2` 的输出，并查验 `CLOCKS_SLEEP_EN0/1` 的读回值。
+- 任务 B：以 watchdog_update 作交叉查验，对照 `WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM）` 与 `调试串口/USB（保留看门狗复位前的日志）` 查验时钟/电平/中断优先级/看门狗状态标志，记录实测数据与日志。
+- 任务 C：构造「hardware_alarm_claim: no free alarms（alarm_pool 用尽）」边界场景，按本篇定位步骤排查并用 `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：看门狗与复位安全（交叉五类）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R06-004 复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
+#  复核命令单 | ESP32-C3 ↔ RP2040 | ESP32-C3 ↔ RP2040
 # 主题: 看门狗复位标志与原因 | 域: 看门狗与复位安全 | 焦点: 3V3 电源去耦（与 Brownout/欠压复位区分）
 ninja -C build
 picotool info -a build/blink.uf2
 picotool load -x build/blink.uf2
 picotool reboot -u
-echo 'verify R06-004 done'
+echo 'verify  done'
 ```
 
-## R06 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚/调试组合 | 3V3/VSYS/VBUS/GND（电源）；调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 / 外部看门狗芯片（可选，接 RUN/复位脚） 的复用、电平、调试口与时钟约束 | R06-004-P055 |
-| RTOS/中断/时钟配置（示例） | 优先级示例 8；tick 示例 6 ms；超时示例 754 ms | CLOCKS_SLEEP_EN0/1 / WATCHDOG->LOAD（重载值，24-bit 递减）；示例位域 0x6C，按 ESP32-C3 Technical Reference Manual v1.3 读回 | R06-004-R980 |
-| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 2988 ms；栈/队列深度示例 14 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | R06-004-T338 |
-| 保护/恢复与错误项 | 错误示例：看门狗复位后未读取/清除 REASON 导致误判启动原因；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | R06-004-E408 |
-| 复核命令与证据 | `picotool load -x build/blink.uf2` | ESP32-C3 ↔ RP2040；保留日志/波形/寄存器读回与版本 | R06-004-C080 |
+| 本页引脚/调试组合 | 3V3/VSYS/VBUS/GND（电源）；调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 / 外部看门狗芯片（可选，接 RUN/复位脚） 的复用、电平、调试口与时钟约束 | |
+| RTOS/中断/时钟配置（示例） | 优先级示例 8；tick 示例 6 ms；超时示例 754 ms | CLOCKS_SLEEP_EN0/1 / WATCHDOG->LOAD（重载值，24-bit 递减）；示例位域 0x6C，按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
+| 看门狗/栈/参数示例（非默认值） | 看门狗超时示例 2988 ms；栈/队列深度示例 14 | 示例值仅用于记录模板，实板按目标时钟/RTOS 配置重算 | |
+| 保护/恢复与错误项 | 错误示例：看门狗复位后未读取/清除 REASON 导致误判启动原因；复位恢复/重试上限示例 3 次 | 先断电量电平与时钟，再回读寄存器与日志后重试 | |
+| 复核命令与证据 | `picotool load -x build/blink.uf2` | ESP32-C3 ↔ RP2040；保留日志/波形/寄存器读回与版本 | |
 
-- 本页核对顺序：3V3/VSYS/VBUS/GND（电源） → CLOCKS_SLEEP_EN0/1 → 看门狗复位后未读取/清除 REASON 导致误判启动原因 → `picotool load -x build/blink.uf2`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页 R06-004-cross-pin-toolchain-watchdog）。
-- 本页唯一编号：R06-004-cross-pin-toolchain-watchdog-3824；与同细分同表型其他页的核对卡参数不同，便于抽检定位。
-- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点 外部看门狗芯片（可选，接 RUN/复位脚）（本页 R06-004-cross-pin-toolchain-watchdog）。
+- 本页核对顺序：3V3/VSYS/VBUS/GND（电源） → CLOCKS_SLEEP_EN0/1 → 看门狗复位后未读取/清除 REASON 导致误判启动原因 → `picotool load -x build/blink.uf2`；每步记录 2026-12-17 版本号、板卡/供电/时钟源与实测条件（本页）。
+- 本页唯一与同细分同表型其他页的核对卡参数不同，便于抽检定位。
+- 参数说明：表中的优先级/间隔/超时/分频/寄存器位域为记录模板示例，不是芯片或 RTOS 默认值；实际值须按官方手册、RTOS 文档与实板测量回填，本页焦点外部看门狗芯片（可选，接 RUN/复位脚）（本页）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 复核命令 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快照 1（看门狗与复位安全） | 3V3/VSYS/VBUS/GND（电源） | PSM->WDSEL（看门狗复位时哪些外设/电源域复位，按 TRM 核对） | save_and_disable_interrupts() / restore_interrupts()（关键喂狗窗口） | 调试时看门狗仍复位（PAUSE_DBG0/1 未配置或调试器不暂停） | `picotool load -x build/blink.uf2` | R06-004-cross-pin-toolchain-watchdog-S1-3312 |
-| 快照 2（看门狗与复位安全） | 普通 GPIO 喂狗心跳测试点（逻辑分析仪确认任务存活） | CLOCKS_CLK_SYS_CTRL | watchdog_enable() | 看门狗重载值/时钟分频算错导致超时偏离预期 | `picotool reboot -u` | R06-004-cross-pin-toolchain-watchdog-S2-6301 |
-| 快照 3（看门狗与复位安全） | 调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 | watchdog_update() | 看门狗复位后未读取/清除 REASON 导致误判启动原因 | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | R06-004-cross-pin-toolchain-watchdog-S3-5414 |
-| 快照 4（看门狗与复位安全） | 3V3 电源去耦（与 Brownout/欠压复位区分） | WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM） | watchdog_hw->ctrl / watchdog_hw->load（寄存器访问） | 低功耗 Dormant 期间看门狗行为与唤醒源未按 TRM 配置 | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | R06-004-cross-pin-toolchain-watchdog-S4-5660 |
-| 快照 5（看门狗与复位安全） | 外部看门狗芯片（可选，接 RUN/复位脚） | WATCHDOG->LOAD（重载值，24-bit 递减） | watchdog_reboot() | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | `ninja -C build` | R06-004-cross-pin-toolchain-watchdog-S5-0100 |
-| 快照 6（看门狗与复位安全） | BOOTSEL 按键（唯一进入 UF2 引导） | WATCHDOG->REASON（上次复位原因位） | watchdog_get_reason() | panic: ...（assert/内存越界） | `picotool info -a build/blink.uf2` | R06-004-cross-pin-toolchain-watchdog-S6-0711 |
-| 快照 7（看门狗与复位安全） | SWDIO/SWCLK（SWD 调试） | WATCHDOG->TICK（tick 生成与分频） | save_and_disable_interrupts() / restore_interrupts()（关键喂狗窗口） | 看门狗复位（喂狗任务被高优先级任务饿死或阻塞） | `picotool load -x build/blink.uf2` | R06-004-cross-pin-toolchain-watchdog-S7-7357 |
-| 快照 8（看门狗与复位安全） | 3V3/VSYS/VBUS/GND（电源） | PSM->WDSEL（看门狗复位时哪些外设/电源域复位，按 TRM 核对） | watchdog_enable() | 调试时看门狗仍复位（PAUSE_DBG0/1 未配置或调试器不暂停） | `picotool reboot -u` | R06-004-cross-pin-toolchain-watchdog-S8-3164 |
-| 快照 9（看门狗与复位安全） | 普通 GPIO 喂狗心跳测试点（逻辑分析仪确认任务存活） | CLOCKS_CLK_SYS_CTRL | watchdog_update() | 看门狗重载值/时钟分频算错导致超时偏离预期 | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | R06-004-cross-pin-toolchain-watchdog-S9-2207 |
-| 快照 10（看门狗与复位安全） | 调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 | watchdog_hw->ctrl / watchdog_hw->load（寄存器访问） | 看门狗复位后未读取/清除 REASON 导致误判启动原因 | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | R06-004-cross-pin-toolchain-watchdog-S10-4670 |
+| 快照 1（看门狗与复位安全） | 3V3/VSYS/VBUS/GND（电源） | PSM->WDSEL（看门狗复位时哪些外设/电源域复位，按 TRM 核对） | save_and_disable_interrupts / restore_interrupts（关键喂狗窗口） | 调试时看门狗仍复位（PAUSE_DBG0/1 未配置或调试器不暂停） | `picotool load -x build/blink.uf2` | |
+| 快照 2（看门狗与复位安全） | 普通 GPIO 喂狗心跳测试点（逻辑分析仪确认任务存活） | CLOCKS_CLK_SYS_CTRL | watchdog_enable | 看门狗重载值/时钟分频算错导致超时偏离预期 | `picotool reboot -u` | |
+| 快照 3（看门狗与复位安全） | 调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 | watchdog_update | 看门狗复位后未读取/清除 REASON 导致误判启动原因 | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | |
+| 快照 4（看门狗与复位安全） | 3V3 电源去耦（与 Brownout/欠压复位区分） | WATCHDOG->CTRL（ENABLE/TRIGGER/PAUSE_DBG0/PAUSE_DBG1 等位域，按 TRM） | watchdog_hw->ctrl / watchdog_hw->load（寄存器访问） | 低功耗 Dormant 期间看门狗行为与唤醒源未按 TRM 配置 | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | |
+| 快照 5（看门狗与复位安全） | 外部看门狗芯片（可选，接 RUN/复位脚） | WATCHDOG->LOAD（重载值，24-bit 递减） | watchdog_reboot | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | `ninja -C build` | |
+| 快照 6（看门狗与复位安全） | BOOTSEL 按键（唯一进入 UF2 引导） | WATCHDOG->REASON（上次复位原因位） | watchdog_get_reason | panic: ...（assert/内存越界） | `picotool info -a build/blink.uf2` | |
+| 快照 7（看门狗与复位安全） | SWDIO/SWCLK（SWD 调试） | WATCHDOG->TICK（tick 生成与分频） | save_and_disable_interrupts / restore_interrupts（关键喂狗窗口） | 看门狗复位（喂狗任务被高优先级任务饿死或阻塞） | `picotool load -x build/blink.uf2` | |
+| 快照 8（看门狗与复位安全） | 3V3/VSYS/VBUS/GND（电源） | PSM->WDSEL（看门狗复位时哪些外设/电源域复位，按 TRM 核对） | watchdog_enable | 调试时看门狗仍复位（PAUSE_DBG0/1 未配置或调试器不暂停） | `picotool reboot -u` | |
+| 快照 9（看门狗与复位安全） | 普通 GPIO 喂狗心跳测试点（逻辑分析仪确认任务存活） | CLOCKS_CLK_SYS_CTRL | watchdog_update | 看门狗重载值/时钟分频算错导致超时偏离预期 | `openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg` | |
+| 快照 10（看门狗与复位安全） | 调试串口/USB（保留看门狗复位前的日志） | CLOCKS_SLEEP_EN0/1 | watchdog_hw->ctrl / watchdog_hw->load（寄存器访问） | 看门狗复位后未读取/清除 REASON 导致误判启动原因 | `cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH` | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `WDT=IWDG-0 TIMEOUT=860ms PRESC=79 RELOAD=1761 RST=0x86` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V542 |
-| V2 | `WDT=IWDG-0 TIMEOUT=1939ms PRESC=145 RELOAD=1689 RST=0x7F` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V404 |
-| V3 | `WDT=IWDG-3 TIMEOUT=2761ms PRESC=213 RELOAD=3608 RST=0x0B` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V829 |
-| V4 | `WDT=IWDG-1 TIMEOUT=1689ms PRESC=144 RELOAD=3161 RST=0x89` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V668 |
-| V5 | `WDT=IWDG-1 TIMEOUT=1608ms PRESC=33 RELOAD=3396 RST=0xEB` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V424 |
-| V6 | `WDT=IWDG-0 TIMEOUT=1161ms PRESC=4 RELOAD=2890 RST=0x8F` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V549 |
-| V7 | `WDT=IWDG-1 TIMEOUT=1396ms PRESC=38 RELOAD=2772 RST=0x4B` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V645 |
-| V8 | `WDT=IWDG-0 TIMEOUT=890ms PRESC=100 RELOAD=3609 RST=0xE8` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V452 |
-| V9 | `WDT=IWDG-2 TIMEOUT=772ms PRESC=105 RELOAD=595 RST=0x9F` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V830 |
-| V10 | `WDT=IWDG-0 TIMEOUT=609ms PRESC=111 RELOAD=1450 RST=0x6C` | 看门狗超时/预分频/重载/复位标志记录模板 | R06-004-V231 |
+| V1 | `WDT=IWDG-0 TIMEOUT=860ms PRESC=79 RELOAD=1761 RST=0x86` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V2 | `WDT=IWDG-0 TIMEOUT=1939ms PRESC=145 RELOAD=1689 RST=0x7F` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V3 | `WDT=IWDG-3 TIMEOUT=2761ms PRESC=213 RELOAD=3608 RST=0x0B` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V4 | `WDT=IWDG-1 TIMEOUT=1689ms PRESC=144 RELOAD=3161 RST=0x89` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V5 | `WDT=IWDG-1 TIMEOUT=1608ms PRESC=33 RELOAD=3396 RST=0xEB` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V6 | `WDT=IWDG-0 TIMEOUT=1161ms PRESC=4 RELOAD=2890 RST=0x8F` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V7 | `WDT=IWDG-1 TIMEOUT=1396ms PRESC=38 RELOAD=2772 RST=0x4B` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V8 | `WDT=IWDG-0 TIMEOUT=890ms PRESC=100 RELOAD=3609 RST=0xE8` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V9 | `WDT=IWDG-2 TIMEOUT=772ms PRESC=105 RELOAD=595 RST=0x9F` | 看门狗超时/预分频/重载/复位标志记录模板 | |
+| V10 | `WDT=IWDG-0 TIMEOUT=609ms PRESC=111 RELOAD=1450 RST=0x6C` | 看门狗超时/预分频/重载/复位标志记录模板 | |
 
 ## 来源与口径
 
@@ -206,7 +204,7 @@ echo 'verify R06-004 done'
 - Espressif ESP32-C3 Series Datasheet v1.4 Pin Definitions
 - Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）
 
-- 口径说明（R06-004-cross-pin-toolchain-watchdog）：适用 ESP32-C3 ↔ RP2040，主题「看门狗复位标志与原因」，域 看门狗与复位安全 与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 ESP32-C3 ↔ RP2040，主题「看门狗复位标志与原因」，域看门狗与复位安全与交叉五类实时主题；所有寄存器/引脚/命令/API/RTOS 优先级/时钟/看门狗参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -215,5 +213,9 @@ echo 'verify R06-004 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R06-005（同系列同表型）](./r06-cross-pin-toolchain-005.md)
-- [上一轮同类速查表 R05](./r05-cross-pin-toolchain-004.md)
+- [相关速查表：（同系列同表型）](./r06-cross-pin-toolchain-005.md)
+- [上一轮同类速查表](./r05-cross-pin-toolchain-004.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ STM32L4/L4+ 工具链命令速查表：RTC 时](./r06-cross-pin-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ RP2350 工具链命令速查表：CPU 负载与空闲任](./r06-cross-pin-toolchain-005.md)

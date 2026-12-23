@@ -1,9 +1,8 @@
 ---
-title: "规格驱动：单元测试策略 的测试计划与追踪"
-description: "单元测试策略 · 测试计划与追踪：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "unit", "test-plan"]
+title: "规格驱动：单元测试策略的测试计划与追踪"
+description: "单元测试策略 · 测试计划与追踪：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "unit", "test-plan"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -15,9 +14,9 @@ sources:
   - "OpenAPI Specification · https://spec.openapis.org/oas/latest.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 规格驱动：单元测试策略 的测试计划与追踪
+# 规格驱动：单元测试策略的测试计划与追踪
 
-示例 buoa55：时钟 91 MHz；掩码 0xC0C6；样本 54 份；温度 84 °C；接口 PWM。 基线 buoa55：偏移 0xF57F；总线 DMA；步长 13 B；温度 49 °C；主题 单元测试策略 · 测试计划与追踪。 对照 buoa55：电压 2.5 V，超时 247 ms，掩码 0xF8F6，阈值 64 %，频率 476 kHz。
+示例 buoa55：时钟 91 MHz；掩码 0xC0C6；样本 54 份；温度 84 °C；接口 PWM。基线 buoa55：偏移 0xF57F；总线 DMA；步长 13 B；温度 49 °C；主题单元测试策略 · 测试计划与追踪。对照 buoa55：电压 2.5 V，超时 247 ms，掩码 0xF8F6，阈值 64 %，频率 476 kHz。
 
 ## 适用范围与核验口径（hzxkmu）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 buoa55：掩码 0xFA12；样本 44 条；时钟 162 MHz；电压 2.9 V；功率 784 mW。 复核 buoa55：电流 207 mA，时钟 63 MHz，接口 GPIO，阈值 80 %。 样例 buoa55：温度 48 °C，超时 495 ms，偏移 0x9218，功率 57 mW。
+归档 buoa55：掩码 0xFA12；样本 44 条；时钟 162 MHz；电压 2.9 V；功率 784 mW。复核 buoa55：电流 207 mA，时钟 63 MHz，接口 GPIO，阈值 80 %。样例 buoa55：温度 48 °C，超时 495 ms，偏移 0x9218，功率 57 mW。
 
 ## 核心要点（8 条）（hzxkmu）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-005） |
 | `pytest -q -k unit_test_plan --junitxml=reports/unit-test-plan.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-005） |
 
-配置 buoa55：电流 846 mA，重试 5 次，校验 0xEEE8，总线 CAN。 示例 buoa55：电压 3.3 V、阈值 69 %、电流 393 mA、接口 PWM、时钟 121 MHz、掩码 0x3098。 配置 buoa55：电流 526 mA；频率 770 kHz；超时 385 ms；总线 CAN；温度 58 °C；偏移 0xBE86。
+配置 buoa55：电流 846 mA，重试 5 次，校验 0xEEE8，总线 CAN。示例 buoa55：电压 3.3 V、阈值 69 %、电流 393 mA、接口 PWM、时钟 121 MHz、掩码 0x3098。配置 buoa55：电流 526 mA；频率 770 kHz；超时 385 ms；总线 CAN；温度 58 °C；偏移 0xBE86。
 
 ```markdown
 # 测试计划：单元测试策略 · 测试计划与追踪（D03-new-005）
@@ -139,27 +138,31 @@ def test_acceptance_unit_test_plan(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E094 / 128 MHz / 158 ms / 3.3 V / 77% / 212 KB / R06-D03 / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E094 / 128 MHz / 158 ms / 3.3 V / 77% / 212 KB / E0467 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hzxkmu）
 
-记录 buoa55：校验 0x6444；电压 2.8 V；接口 CAN；步长 15 B；重试 6 轮；时钟 230 MHz。 跟踪 buoa55：步长 55 B、校验 0x4A5B、电流 703 mA、接口 DMA、样本 56 份。 记录 buoa55：总线 PWM；频率 444 kHz；样本 76 条；功率 320 mW；时钟 84 MHz；偏移 0xBE86；命令 pytest --collect-only -q。
+记录 buoa55：校验 0x6444；电压 2.8 V；接口 CAN；步长 15 B；重试 6 轮；时钟 230 MHz。跟踪 buoa55：步长 55 B、校验 0x4A5B、电流 703 mA、接口 DMA、样本 56 份。记录 buoa55：总线 PWM；频率 444 kHz；样本 76 条；功率 320 mW；时钟 84 MHz；偏移 0xBE86；命令 pytest --collect-only -q。
 
-跟踪 buoa55：时钟 31 MHz；电流 449 mA；接口 CAN；功率 127 mW。 基线 buoa55：阈值 91 %，电压 2.3 V，总线 ADC，频率 782 kHz，接口 CAN，偏移 0xBE86。 记录 buoa55：超时 274 ms；掩码 0xC0C6；频率 724 kHz；偏移 0xA36E。
+跟踪 buoa55：时钟 31 MHz；电流 449 mA；接口 CAN；功率 127 mW。基线 buoa55：阈值 91 %，电压 2.3 V，总线 ADC，频率 782 kHz，接口 CAN，偏移 0xBE86。记录 buoa55：超时 274 ms；掩码 0xC0C6；频率 724 kHz；偏移 0xA36E。
 
-对照 buoa55：功率 414 mW、电压 2.1 V、重试 5 次、频率 58 kHz、校验 0x72CA、时钟 103 MHz。 示例 buoa55：温度 34 °C；总线 I2C；掩码 0xF8F6；电流 511 mA；偏移 0x735F；功率 257 mW。 样例 buoa55：电压 3.1 V，样本 29 条，频率 240 kHz，温度 45 °C，电流 513 mA，接口 UART。 归档 buoa55：重试 7 次；阈值 93 %；功率 548 mW；超时 302 ms；步长 22 KB；电流 154 mA。 示例 buoa55：温度 76 °C、偏移 0xD3AE、频率 741 kHz、阈值 89 %、功率 878 mW。
+对照 buoa55：功率 414 mW、电压 2.1 V、重试 5 次、频率 58 kHz、校验 0x72CA、时钟 103 MHz。示例 buoa55：温度 34 °C；总线 I2C；掩码 0xF8F6；电流 511 mA；偏移 0x735F；功率 257 mW。样例 buoa55：电压 3.1 V，样本 29 条，频率 240 kHz，温度 45 °C，电流 513 mA，接口 UART。归档 buoa55：重试 7 次；阈值 93 %；功率 548 mW；超时 302 ms；步长 22 KB；电流 154 mA。示例 buoa55：温度 76 °C、偏移 0xD3AE、频率 741 kHz、阈值 89 %、功率 878 mW。
 
 ## 关联阅读（hzxkmu）
 
-- R06 配套深化页：[r06-deepen-005-unit-test-plan.md](r06-deepen-005-unit-test-plan.md)
-- 同模块 R06 关联页（D03-new-017）：[r06-017-hil-adr.md](r06-017-hil-adr.md)
+- 配套深化页：[r06-deepen-005-unit-test-plan.md](r06-deepen-005-unit-test-plan.md)
+- 同模块关联页（D03-new-017）：[r06-017-hil-adr.md](r06-017-hil-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hzxkmu）
 
-复核 buoa55：样本 23 条；超时 424 ms；阈值 80 %；电压 1.8 V。 示例 buoa55：温度 44 °C；超时 64 ms；掩码 0xF8F6；频率 769 kHz。 记录 buoa55：电流 800 mA；偏移 0xD3AE；总线 I2C；频率 121 kHz；超时 570 ms。 复核 buoa55：步长 63 KB、频率 47 kHz、阈值 57 %、重试 1 轮、样本 79 条。 提醒 buoa55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · 测试计划与追踪」记录不符以官方最新页面为准。 核对 buoa55：记录 D03-new-005 的主题为「单元测试策略 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+复核 buoa55：样本 23 条；超时 424 ms；阈值 80 %；电压 1.8 V。示例 buoa55：温度 44 °C；超时 64 ms；掩码 0xF8F6；频率 769 kHz。记录 buoa55：电流 800 mA；偏移 0xD3AE；总线 I2C；频率 121 kHz；超时 570 ms。复核 buoa55：步长 63 KB、频率 47 kHz、阈值 57 %、重试 1 轮、样本 79 条。提醒 buoa55：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「单元测试策略 · 测试计划与追踪」记录不符以官方最新页面为准。核对 buoa55：记录 D03-new-005 的主题为「单元测试策略 · 测试计划与追踪」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Cucumber Gherkin 参考：[https://cucumber.io/docs/gherkin/](https://cucumber.io/docs/gherkin/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：单元测试策略的Given-When-Then 验收](./r06-004-unit-gherkin.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：集成测试的PRD 与验收标准](./r06-006-integration-prd.md)

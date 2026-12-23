@@ -1,6 +1,6 @@
 ---
-title: "STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）（STM32H503CBT6 · R04-002）"
-description: "STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）；适用 STM32H503CBT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与 R04 入口链接（2026-12-16 核验）。"
+title: "STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）（STM32H503CBT6）"
+description: "STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）；适用 STM32H503CBT6 与 STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x。聚焦 ADC/PWM/电源/电机/电池，含 12 个编号要点、引脚/寄存器/错误对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
@@ -8,12 +8,10 @@ tags:
   - "series/stm32-h5"
   - "topic/battery"
   - "battery"
-  - "round/r04"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "错误码"
 series: "stm32-h5"
-round: "R04"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32H5 / STM32H503CBT6 / STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x"
@@ -24,9 +22,9 @@ sources:
   - "ST STM32H5 系列 Errata（2026-12 核验）"
 ---
 
-# STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）（STM32H503CBT6 · R04-002）
+# STM32H5 错误码速查表：电池电压采样与分压（定位与恢复）（STM32H503CBT6）
 
-> **适用型号/版本**：STM32H5（代表：STM32H503CBT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R04-002 ｜ **本页**：R04-002-stm32-h5-error-battery
+> **适用型号/版本**：STM32H5（代表：STM32H503CBT6）｜ **SDK/工具链**：STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -34,19 +32,19 @@ sources:
 - 芯片/内核：Cortex-M33 250 MHz（TrustZone，带 ICACHE）
 - 存储与 SDK：128 KB–2 MB Flash，272–640 KB SRAM；STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x
 - 文档版本：ST RM0481 STM32H563/562/503 Reference Manual / STM32H5 系列数据手册
-- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦 电池/充电管理：STM32H5 电池供电与充电管理：ADC 分压采样、PVD 欠压保护、充电/保护板接口
+- 主题范围：ADC / PWM / 电源 / 电机 / 电池；本页聚焦电池/充电管理：STM32H5 电池供电与充电管理：ADC 分压采样、PVD 欠压保护、充电/保护板接口
 - 表型/平台组：错误码（stm32 / stm32-h5）
 - 核验日期：2026-12-16
-- 本篇编号：R04-002-stm32-h5-error-battery
+- 本篇
 
 ## 12 个核心要点
 
-1. **主题定位与适用范围｜电池电压采样与分压（定位与恢复）**：STM32H5（适用 STM32H503CBT6）以 STM32CubeH5 v1.4.x 为工具链，本篇聚焦「电池电压采样与分压（定位与恢复）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号 R04-002-stm32-h5-error-battery。
+1. **主题定位与适用范围｜电池电压采样与分压（定位与恢复）**：STM32H5（适用 STM32H503CBT6）以 STM32CubeH5 v1.4.x 为工具链，本篇聚焦「电池电压采样与分压（定位与恢复）」（电池/充电管理）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **电池电压采样与分压（定位与恢复）｜错误域与排查总览**：STM32H5（STM32H503CBT6）在 STM32CubeH5 v1.4.x 下排查「电池电压采样与分压（定位与恢复）」时，先区分硬件接线/电平、设定寄存器、时钟/分频、中断/DMA 与软件算法五类；STM32H5 电池供电与充电管理：ADC 分压采样、PVD 欠压保护、充电/保护板接口；入口错误：USB 与电池并且接入倒灌/发热（缺电源路径管理）。
 3. **电池电压采样与分压（定位与恢复）｜典型错误与触发条件**：USB 与电池并且接入倒灌/发热（缺电源路径管理）；分压电阻过大导致 ADC 输入阻抗误差。记录完整报错/状态寄存器/波形与复现步骤，防止只凭最后一行日志猜测。
-4. **电池电压采样与分压（定位与恢复）｜状态与寄存器定位**：调试时优先校验 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与 分压电阻过大导致 ADC 输入阻抗误差 的状态/错误标志；RCC_CSR、ADC_DR 需回读；电池电压读数偏差大（分压电阻、采样时间或参考电压设定错）。
+4. **电池电压采样与分压（定位与恢复）｜状态与寄存器定位**：调试时优先校验 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与分压电阻过大导致 ADC 输入阻抗误差的状态/错误标志；RCC_CSR、ADC_DR 需回读；电池电压读数偏差大（分压电阻、采样时间或参考电压设定错）。
 5. **电池电压采样与分压（定位与恢复）｜电气与接线排查**：3.3 V（FT 引脚耐 5 V，以相应 DS 表为准）；利用 PVD/BOR 与 ADC 欠压阈值做保护，低功耗时用 Stop/Standby + RTC 定时唤醒采样。先断电查短路/断路/上拉/续流/共地，再上电量测 ADC 输入、PWM 输出、电源轨与电机端波形。
-6. **电池电压采样与分压（定位与恢复）｜时钟/分频/采样时间比对**：ADC_CR 与 HAL_ADCEx_Calibration_Start() 相应的时钟源/分频/量程按数据手册重算；电池电压读数偏差大（分压电阻、采样时间或参考电压设定错） 常由时钟误差、预分频或晶振负载电容引起。
+6. **电池电压采样与分压（定位与恢复）｜时钟/分频/采样时间比对**：ADC_CR 与 HAL_ADCEx_Calibration_Start 相应的时钟源/分频/量程按数据手册重算；电池电压读数偏差大（分压电阻、采样时间或参考电压设定错） 常由时钟误差、预分频或晶振负载电容引起。
 7. **电池电压采样与分压（定位与恢复）｜中断/DMA/标志清除边界**：充电板不充电/发热（5V 输入不足、电池过放或保护板触发）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **电池电压采样与分压（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）；PWM/定时输出：HAL_ADC_PollForConversion 返回 HAL_TIMEOUT（ADEN 后未等待稳定或标志未清）；电源/低功耗：PWM 无输出（TIM 时钟未使能、AF 复用未配或 BDTR.MOE=0）；电机/执行器：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设置或 VREF+ 未接）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **电池电压采样与分压（定位与恢复）｜定位命令与日志**：arm-none-eabi-size build/firmware.elf；STM32CubeMX -q project.ioc；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
@@ -60,14 +58,14 @@ sources:
 | --- | --- | --- | --- |
 | USB 与电池同时接入倒灌/发热（缺电源路径管理） | 通道/参考配置不匹配（电池电压采样与分压（定位与恢复）） | 查 RCC_CSR 与日志；arm-none-eabi-size build/firmware.elf | 先查接线与电平；3V3/5V/GND（供电与共地） |
 | 分压电阻过大导致 ADC 输入阻抗误差 | 供电/去耦/地回流问题（电池电压采样与分压（定位与恢复）） | 查 ADC_DR 与日志；STM32CubeMX -q project.ioc | 回读状态寄存器；电池 B+/B-、保护板 P+/P- 接线点 |
-| 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | 时钟/预分频/采样时间误差（电池电压采样与分压（定位与恢复）） | 查 ADC_CR 与日志；STM32CubeMX -q project.ioc  # ADC/PWR 低功耗配置 | 重算时钟/分频；PA1（ADC 电池分压采样，按系列通道表） |
+| 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | 时钟/预分频/采样时间误差（电池电压采样与分压（定位与恢复）） | 查 ADC_CR 与日志；STM32CubeMX -q project.ioc # ADC/PWR 低功耗配置 | 重算时钟/分频；PA1（ADC 电池分压采样，按系列通道表） |
 | 充电板不充电/发热（5V 输入不足、电池过放或保护板触发） | 标志未清/FIFO 溢出（电池电压采样与分压（定位与恢复）） | 查 ADC_CFGR 与日志；arm-none-eabi-gcc --version | 清标志后重测；PA0（ADC 备用/NTC 采样） |
 | 欠压保护未触发导致电池过放（PVD/ADC 阈值未实现） | 引脚复用/驱动配置错（电池电压采样与分压（定位与恢复）） | 查 ADC_ISR 与日志；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | 对照勘误与手册；VBAT/VDD（备份域/主电源引脚，按封装） |
 
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32H5 HAL 电池采样 · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · R04-002
+/* STM32Cube STM32H5 HAL 电池采样 · STM32CubeH5 v1.4.x / HAL v1.4.x / LL v1.4.x · 
  * 主题: 电池电压采样与分压（定位与恢复） | 适用: STM32H503CBT6 | ADC 分压采样 + PWR 低功耗 */
 #include "stm32h5xx_hal.h"
 ADC_HandleTypeDef hadc1;
@@ -84,80 +82,80 @@ void r04_battery_sample(uint32_t *raw) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32H503CBT6 的「电池电压采样与分压（定位与恢复）」复核清单查验 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与 分压电阻过大导致 ADC 输入阻抗误差，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先查验本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；R04-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号 R04-002-stm32-h5-error-battery）。
+阅读本页后可直接按 STM32H503CBT6 的「电池电压采样与分压（定位与恢复）」复核清单查验 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与分压电阻过大导致 ADC 输入阻抗误差，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先查验本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
-- USB 与电池并且接入倒灌/发热（缺电源路径管理）（本页 R04-002-stm32-h5-error-battery 观察项）。
-- 分压电阻过大导致 ADC 输入阻抗误差（本篇 R04-002-stm32-h5-error-battery 观察项）。
-- 电池电压读数偏差大（分压电阻、采样时间或参考电压设定错）（本篇 R04-002-stm32-h5-error-battery 观察项）。
-- 设定边界：Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与 分压电阻过大导致 ADC 输入阻抗误差 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 ST RM0481 STM32H563/562/503 Reference Manual 对照复位值与保留位。（本篇 R04-002-stm32-h5-error-battery）
-- 版本边界：R04-002-stm32-h5-error-battery 以 STM32CubeH5 v1.4.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
+- USB 与电池并且接入倒灌/发热（缺电源路径管理）（本页观察项）。
+- 分压电阻过大导致 ADC 输入阻抗误差（本篇观察项）。
+- 电池电压读数偏差大（分压电阻、采样时间或参考电压设定错）（本篇观察项）。
+- 设定边界：Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与分压电阻过大导致 ADC 输入阻抗误差不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 ST RM0481 STM32H563/562/503 Reference Manual 对照复位值与保留位。（本篇）
+- 版本边界：以 STM32CubeH5 v1.4.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表 R04-002-stm32-h5-error-battery 迁移前先复核「电池电压采样与分压（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与 分压电阻过大导致 ADC 输入阻抗误差），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先复核本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先复核「电池电压采样与分压（定位与恢复）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 与分压电阻过大导致 ADC 输入阻抗误差），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
-## R04 模拟/功率实作任务单（R04-002）
+## 模拟/功率实作任务单
 
 - 任务 A（STM32H503CBT6）：围绕「电池电压采样与分压（定位与恢复）」在 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） 上搭建最小测试，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并复核 `ADC_DR` 的读回值。
-- 任务 B：以 分压电阻过大导致 ADC 输入阻抗误差 作交叉排查，对照 `ADC_CR` 与 `NRST/BOOT0（复位与启动）` 排查波形、电平与状态标志，记录 R04-002 实测数据。
+- 任务 B：以分压电阻过大导致 ADC 输入阻抗误差作交叉排查，对照 `ADC_CR` 与 `NRST/BOOT0（复位与启动）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「USB 与电池并接入倒灌/发热（缺电源路径管理）」边界场景，按本篇定位步骤排查并用 `STM32CubeMX -q project.ioc  # ADC/PWR 低功耗设置` 复验，保留修改前后寄存器/日志/波形截图。
-- 验收记录：型号 STM32H503CBT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜R04-002｜本页 R04-002-stm32-h5-error-battery｜核验人/日期：______。
+- 验收记录：型号 STM32H503CBT6｜SDK STM32CubeH5 v1.4.x｜文档 ST RM0481 STM32H563/562/503 Reference Manual｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
 ```bash
-# R04-002 复核命令单 | STM32H5 | STM32H503CBT6
+#  复核命令单 | STM32H5 | STM32H503CBT6
 # 主题: 电池电压采样与分压（定位与恢复） | 域: 电池/充电管理 | 焦点: Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电）
 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32h5x.cfg
-echo 'verify R04-002 done'
+echo 'verify  done'
 ```
 
-## R04 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | NRST/BOOT0（复位与启动）；电池 B+/B-、保护板 P+/P- 接线点 | Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） / 分压电阻过大导致 ADC 输入阻抗误差 复用与电平/量程核对 | R04-002-P483 |
-| 寄存器与标志 | ADC_CFGR / PWR_CR1 | 示例配置值 0x56；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | R04-002-R662 |
-| 时序/功率参数（示例） | PWM 示例 1800 Hz；占空比 59%；采样周期 44 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | R04-002-T845 |
-| 保护阈值与恢复 | 欠压/过流阈值示例 2745 mV；分压电阻过大导致 ADC 输入阻抗误差 | 断电检查接线与极性后重试并记录波形 | R04-002-E555 |
-| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32H503CBT6；保留日志/波形/寄存器读回 | R04-002-C124 |
+| 本页引脚组合 | NRST/BOOT0（复位与启动）；电池 B+/B-、保护板 P+/P- 接线点 | Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） / 分压电阻过大导致 ADC 输入阻抗误差复用与电平/量程核对 | |
+| 寄存器与标志 | ADC_CFGR / PWR_CR1 | 示例配置值 0x56；按 ST RM0481 STM32H563/562/503 Reference Manual 读回 | |
+| 时序/功率参数（示例） | PWM 示例 1800 Hz；占空比 59%；采样周期 44 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
+| 保护阈值与恢复 | 欠压/过流阈值示例 2745 mV；分压电阻过大导致 ADC 输入阻抗误差 | 断电检查接线与极性后重试并记录波形 | |
+| 复核命令与证据 | `arm-none-eabi-size build/firmware.elf` | STM32H503CBT6；保留日志/波形/寄存器读回 | |
 
 - 本表复核顺序：NRST/BOOT0（复位与启动） → ADC_CFGR → 分压电阻过大导致 ADC 输入阻抗误差 → `arm-none-eabi-size build/firmware.elf`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R04-002-stm32-h5-battery-4516；与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明（R04-002-stm32-h5-error-battery）：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电）。
+- 本篇唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电）。
 
 ### 本页引脚/寄存器/API/错误快照
 
 | 序号 | 引脚/信号 | 寄存器/接口 | API/命令 | 错误/边界 | 本页定位码 |
 | --- | --- | --- | --- | --- | --- |
-| 快照 1（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 接线点 | ADC_CFGR | HAL_ADCEx_Calibration_Start() | 分压电阻过大导致 ADC 输入阻抗误差 | R04-002-stm32-h5-error-battery-S1-1846 |
-| 快照 2（电池/充电管理） | PA1（ADC 电池分压采样，按系列通道表） | ADC_ISR | HAL_PWR_EnterSTOPMode() | 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | R04-002-stm32-h5-error-battery-S2-6927 |
-| 快照 3（电池/充电管理） | PA0（ADC 备用/NTC 采样） | PWR_CR1 | HAL_PWR_EnterSTANDBYMode() | 充电板不充电/发热（5V 输入不足、电池过放或保护板触发） | R04-002-stm32-h5-error-battery-S3-3455 |
-| 快照 4（电池/充电管理） | VBAT/VDD（备份域/主电源引脚，按封装） | RCC_CSR | HAL_PWR_PVD_IRQHandler() | 欠压保护未触发导致电池过放（PVD/ADC 阈值未实现） | R04-002-stm32-h5-error-battery-S4-7923 |
-| 快照 5（电池/充电管理） | NRST/BOOT0（复位与启动） | ADC_DR | HAL_ADC_Start() | Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） | R04-002-stm32-h5-error-battery-S5-6333 |
-| 快照 6（电池/充电管理） | 3V3/5V/GND（供电与共地） | ADC_CR | HAL_ADC_PollForConversion() | USB 与电池同时接入倒灌/发热（缺电源路径管理） | R04-002-stm32-h5-error-battery-S6-4072 |
-| 快照 7（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 接线点 | ADC_CFGR | HAL_ADC_GetValue() | 分压电阻过大导致 ADC 输入阻抗误差 | R04-002-stm32-h5-error-battery-S7-9722 |
-| 快照 8（电池/充电管理） | PA1（ADC 电池分压采样，按系列通道表） | ADC_ISR | HAL_ADCEx_Calibration_Start() | 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | R04-002-stm32-h5-error-battery-S8-4153 |
-| 快照 9（电池/充电管理） | PA0（ADC 备用/NTC 采样） | PWR_CR1 | HAL_PWR_EnterSTOPMode() | 充电板不充电/发热（5V 输入不足、电池过放或保护板触发） | R04-002-stm32-h5-error-battery-S9-1577 |
-| 快照 10（电池/充电管理） | VBAT/VDD（备份域/主电源引脚，按封装） | RCC_CSR | HAL_PWR_EnterSTANDBYMode() | 欠压保护未触发导致电池过放（PVD/ADC 阈值未实现） | R04-002-stm32-h5-error-battery-S10-8957 |
+| 快照 1（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 接线点 | ADC_CFGR | HAL_ADCEx_Calibration_Start | 分压电阻过大导致 ADC 输入阻抗误差 | |
+| 快照 2（电池/充电管理） | PA1（ADC 电池分压采样，按系列通道表） | ADC_ISR | HAL_PWR_EnterSTOPMode | 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | |
+| 快照 3（电池/充电管理） | PA0（ADC 备用/NTC 采样） | PWR_CR1 | HAL_PWR_EnterSTANDBYMode | 充电板不充电/发热（5V 输入不足、电池过放或保护板触发） | |
+| 快照 4（电池/充电管理） | VBAT/VDD（备份域/主电源引脚，按封装） | RCC_CSR | HAL_PWR_PVD_IRQHandler | 欠压保护未触发导致电池过放（PVD/ADC 阈值未实现） | |
+| 快照 5（电池/充电管理） | NRST/BOOT0（复位与启动） | ADC_DR | HAL_ADC_Start | Stop/Standby 续航短（调试器未断、外设时钟未关或 GPIO 漏电） | |
+| 快照 6（电池/充电管理） | 3V3/5V/GND（供电与共地） | ADC_CR | HAL_ADC_PollForConversion | USB 与电池同时接入倒灌/发热（缺电源路径管理） | |
+| 快照 7（电池/充电管理） | 电池 B+/B-、保护板 P+/P- 接线点 | ADC_CFGR | HAL_ADC_GetValue | 分压电阻过大导致 ADC 输入阻抗误差 | |
+| 快照 8（电池/充电管理） | PA1（ADC 电池分压采样，按系列通道表） | ADC_ISR | HAL_ADCEx_Calibration_Start | 电池电压读数偏差大（分压电阻、采样时间或参考电压配置错） | |
+| 快照 9（电池/充电管理） | PA0（ADC 备用/NTC 采样） | PWR_CR1 | HAL_PWR_EnterSTOPMode | 充电板不充电/发热（5V 输入不足、电池过放或保护板触发） | |
+| 快照 10（电池/充电管理） | VBAT/VDD（备份域/主电源引脚，按封装） | RCC_CSR | HAL_PWR_EnterSTANDBYMode | 欠压保护未触发导致电池过放（PVD/ADC 阈值未实现） | |
 
 ### 本页示例参数向量（页面哈希生成，非芯片默认值）
 
 | 向量 | 本页示例参数（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `BAT 3582mV 553mA NTC 33C 0xA4 0x2C` | 电池电压/电流/NTC 记录模板 | R04-002-V641 |
-| V2 | `BAT 3453mV 1393mA NTC 37C 0x71 0x3D` | 电池电压/电流/NTC 记录模板 | R04-002-V863 |
-| V3 | `BAT 4093mV 1317mA NTC 24C 0xB4 0x99` | 电池电压/电流/NTC 记录模板 | R04-002-V515 |
-| V4 | `BAT 3717mV 284mA NTC 35C 0x61 0x1C` | 电池电压/电流/NTC 记录模板 | R04-002-V204 |
-| V5 | `BAT 3784mV 1555mA NTC 41C 0x10 0xFA` | 电池电压/电流/NTC 记录模板 | R04-002-V558 |
-| V6 | `BAT 4055mV 141mA NTC 39C 0x56 0xA0` | 电池电压/电流/NTC 记录模板 | R04-002-V322 |
-| V7 | `BAT 3941mV 1379mA NTC 41C 0xF5 0x91` | 电池电压/电流/NTC 记录模板 | R04-002-V750 |
-| V8 | `BAT 3479mV 1841mA NTC 38C 0xA4 0x1C` | 电池电压/电流/NTC 记录模板 | R04-002-V463 |
-| V9 | `BAT 3941mV 1438mA NTC 59C 0x94 0x76` | 电池电压/电流/NTC 记录模板 | R04-002-V161 |
-| V10 | `BAT 3638mV 1439mA NTC 53C 0x0C 0xDB` | 电池电压/电流/NTC 记录模板 | R04-002-V018 |
+| V1 | `BAT 3582mV 553mA NTC 33C 0xA4 0x2C` | 电池电压/电流/NTC 记录模板 | |
+| V2 | `BAT 3453mV 1393mA NTC 37C 0x71 0x3D` | 电池电压/电流/NTC 记录模板 | |
+| V3 | `BAT 4093mV 1317mA NTC 24C 0xB4 0x99` | 电池电压/电流/NTC 记录模板 | |
+| V4 | `BAT 3717mV 284mA NTC 35C 0x61 0x1C` | 电池电压/电流/NTC 记录模板 | |
+| V5 | `BAT 3784mV 1555mA NTC 41C 0x10 0xFA` | 电池电压/电流/NTC 记录模板 | |
+| V6 | `BAT 4055mV 141mA NTC 39C 0x56 0xA0` | 电池电压/电流/NTC 记录模板 | |
+| V7 | `BAT 3941mV 1379mA NTC 41C 0xF5 0x91` | 电池电压/电流/NTC 记录模板 | |
+| V8 | `BAT 3479mV 1841mA NTC 38C 0xA4 0x1C` | 电池电压/电流/NTC 记录模板 | |
+| V9 | `BAT 3941mV 1438mA NTC 59C 0x94 0x76` | 电池电压/电流/NTC 记录模板 | |
+| V10 | `BAT 3638mV 1439mA NTC 53C 0x0C 0xDB` | 电池电压/电流/NTC 记录模板 | |
 
 ## 来源与口径
 
@@ -166,7 +164,7 @@ echo 'verify R04-002 done'
 - ST STM32CubeH5 v1.4.x HAL/LL Drivers Documentation
 - ST STM32H5 系列 Errata（2026-12 核验）
 
-- 口径说明（R04-002-stm32-h5-error-battery）：适用 STM32H503CBT6，主题「电池电压采样与分压（定位与恢复）」，域 电池/充电管理 与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 STM32H503CBT6，主题「电池电压采样与分压（定位与恢复）」，域电池/充电管理与交叉 ADC/PWM/电源/电机/电池；所有寄存器/引脚/命令/API 须按 2026-12-16 核验的相应版本官方手册再次查验，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -175,5 +173,9 @@ echo 'verify R04-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R04-003（同系列同表型）](./r04-stm32-h5-error-003.md)
-- [上一轮同类速查表 R03](./r03-stm32-h5-error-002.md)
+- [相关速查表：（同系列同表型）](./r04-stm32-h5-error-003.md)
+- [上一轮同类速查表](./r03-stm32-h5-error-002.md)
+
+---
+
+**上一篇**：[STM32H5 错误码速查表：MOSFET 栅极驱动与续流（定位与恢复）（STM32H563ZI](./r04-stm32-h5-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32H5 错误码速查表：充电芯片使能与状态（定位与恢复）（STM32H562RGT6](./r04-stm32-h5-error-003.md)

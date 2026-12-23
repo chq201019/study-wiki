@@ -1,12 +1,10 @@
 ---
-title: "深化：AI 辅助代码审查：权限与注入安全——R06 失败案例、复现验证与清单"
-description: "权限与注入安全：第2层 R06 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r06", "AI 辅助代码审查", "深化", "r06", "security", "deepen"]
+title: "深化：AI 辅助代码审查：权限与注入安全—— 失败案例、复现验证与清单"
+description: "权限与注入安全：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "security"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d07-ai-code-review/r06-004-security-review.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "SPDX License List · https://spdx.org/licenses/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：AI 辅助代码审查：权限与注入安全——R06 失败案例、复现验证与清单
+# AI 辅助代码审查：权限与注入安全—— 失败案例、复现验证与清单
 
-归档 qhmm78：偏移 0xA531，温度 82 °C，总线 PWM，重试 6 轮。 复核 qhmm78：接口 DMA，重试 3 轮，校验 0x6405，偏移 0x90D1，频率 646 kHz，阈值 68 %；主题 权限与注入安全。 基线 qhmm78：温度 72 °C、电压 2.3 V、频率 719 kHz、阈值 92 %、校验 0x314E。
+归档 qhmm78：偏移 0xA531，温度 82 °C，总线 PWM，重试 6 轮。复核 qhmm78：接口 DMA，重试 3 轮，校验 0x6405，偏移 0x90D1，频率 646 kHz，阈值 68 %；主题权限与注入安全。基线 qhmm78：温度 72 °C、电压 2.3 V、频率 719 kHz、阈值 92 %、校验 0x314E。
 
 ## 适用范围与核验口径（mybpsk）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 qhmm78：接口 CAN；校验 0x6806；样本 92 组；电流 258 mA。 复核 qhmm78：掩码 0x1365、电压 3.0 V、偏移 0xA639、超时 312 ms、频率 507 kHz。 配置 qhmm78：阈值 71 %，掩码 0x34AC，样本 108 条，校验 0x591E，偏移 0xF685，总线 GPIO。
+核对 qhmm78：接口 CAN；校验 0x6806；样本 92 组；电流 258 mA。复核 qhmm78：掩码 0x1365、电压 3.0 V、偏移 0xA639、超时 312 ms、频率 507 kHz。配置 qhmm78：阈值 71 %，掩码 0x34AC，样本 108 条，校验 0x591E，偏移 0xF685，总线 GPIO。
 
 ## 核心要点（8 条）（mybpsk）
 
@@ -56,7 +54,7 @@ sources:
 | `git log --oneline -5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-deepen-004） |
 | `git diff --unified=0 -- src/ \| head -109` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-deepen-004） |
 
-验收 qhmm78：时钟 141 MHz、重试 2 次、掩码 0xDA9F、超时 171 ms、电压 3.0 V、偏移 0x9159。 归档 qhmm78：偏移 0xA531；总线 I2C；功率 241 mW；校验 0x591E。 归档 qhmm78：样本 50 组，掩码 0x34AC，电流 104 mA，总线 GPIO，接口 ADC。
+验收 qhmm78：时钟 141 MHz、重试 2 次、掩码 0xDA9F、超时 171 ms、电压 3.0 V、偏移 0x9159。归档 qhmm78：偏移 0xA531；总线 I2C；功率 241 mW；校验 0x591E。归档 qhmm78：样本 50 组，掩码 0x34AC，电流 104 mA，总线 GPIO，接口 ADC。
 
 ```python
 # 主题：权限与注入安全（D07-deepen-004）
@@ -141,27 +139,31 @@ def test_review_security_review(value):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020AF / 32 MHz / 185 ms / 3.3 V / 62% / 239 KB / R06-D07 / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020AF / 32 MHz / 185 ms / 3.3 V / 62% / 239 KB / E0557 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mybpsk）
 
-复核 qhmm78：电流 92 mA；电压 2.3 V；接口 PWM；时钟 169 MHz；样本 30 份。 记录 qhmm78：超时 495 ms，电流 790 mA，功率 265 mW，校验 0x591E，电压 3.2 V。 跟踪 qhmm78：温度 62 °C，电流 785 mA，步长 58 KB，时钟 228 MHz，偏移 0xF685，频率 558 kHz；命令 git diff --unified=0。
+复核 qhmm78：电流 92 mA；电压 2.3 V；接口 PWM；时钟 169 MHz；样本 30 份。记录 qhmm78：超时 495 ms，电流 790 mA，功率 265 mW，校验 0x591E，电压 3.2 V。跟踪 qhmm78：温度 62 °C，电流 785 mA，步长 58 KB，时钟 228 MHz，偏移 0xF685，频率 558 kHz；命令 git diff --unified=0。
 
-口径 qhmm78：样本 70 组；电压 2.1 V；功率 113 mW；接口 GPIO；温度 34 °C；步长 36 B。 口径 qhmm78：总线 CAN、电流 406 mA、掩码 0xDA9F、温度 69 °C、校验 0x314E。 跟踪 qhmm78：重试 5 次、阈值 73 %、步长 59 B、偏移 0x90D1。
+口径 qhmm78：样本 70 组；电压 2.1 V；功率 113 mW；接口 GPIO；温度 34 °C；步长 36 B。口径 qhmm78：总线 CAN、电流 406 mA、掩码 0xDA9F、温度 69 °C、校验 0x314E。跟踪 qhmm78：重试 5 次、阈值 73 %、步长 59 B、偏移 0x90D1。
 
-记录 qhmm78：频率 635 kHz；步长 40 B；温度 33 °C；掩码 0x167B。 对照 qhmm78：步长 16 B；偏移 0xCD36；接口 I2C；电压 3.5 V；时钟 142 MHz；掩码 0x8998。 验收 qhmm78：时钟 85 MHz，温度 34 °C，总线 ADC，阈值 87 %，校验 0x314E。 验收 qhmm78：步长 19 B；重试 5 次；掩码 0xDA9F；接口 UART；温度 35 °C；功率 505 mW。 示例 qhmm78：阈值 65 %；重试 2 轮；电流 266 mA；电压 3.4 V；频率 742 kHz；时钟 117 MHz。
+记录 qhmm78：频率 635 kHz；步长 40 B；温度 33 °C；掩码 0x167B。对照 qhmm78：步长 16 B；偏移 0xCD36；接口 I2C；电压 3.5 V；时钟 142 MHz；掩码 0x8998。验收 qhmm78：时钟 85 MHz，温度 34 °C，总线 ADC，阈值 87 %，校验 0x314E。验收 qhmm78：步长 19 B；重试 5 次；掩码 0xDA9F；接口 UART；温度 35 °C；功率 505 mW。示例 qhmm78：阈值 65 %；重试 2 轮；电流 266 mA；电压 3.4 V；频率 742 kHz；时钟 117 MHz。
 
 ## 关联阅读（mybpsk）
 
-- R06 基础页：[r06-004-security-review.md](r06-004-security-review.md)
-- 同模块 R06 关联页（D07-new-008）：[r06-008-test-quality-review.md](r06-008-test-quality-review.md)
+- 基础页：[r06-004-security-review.md](r06-004-security-review.md)
+- 同模块关联页（D07-new-008）：[r06-008-test-quality-review.md](r06-008-test-quality-review.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mybpsk）
 
-验收 qhmm78：阈值 80 %；接口 ADC；样本 57 组；偏移 0x90D1。 验收 qhmm78：时钟 144 MHz，重试 3 轮，掩码 0xDA9F，电流 238 mA，电压 3.0 V，阈值 85 %。 归档 qhmm78：样本 46 组，频率 124 kHz，掩码 0xDA9F，校验 0x591E，功率 422 mW。 验收 qhmm78：温度 61 °C；样本 16 组；电流 842 mA；偏移 0x90D1；重试 4 轮。 提醒 qhmm78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限与注入安全」记录不符以官方最新页面为准。 核对 qhmm78：记录 D07-deepen-004 的主题为「权限与注入安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
+验收 qhmm78：阈值 80 %；接口 ADC；样本 57 组；偏移 0x90D1。验收 qhmm78：时钟 144 MHz，重试 3 轮，掩码 0xDA9F，电流 238 mA，电压 3.0 V，阈值 85 %。归档 qhmm78：样本 46 组，频率 124 kHz，掩码 0xDA9F，校验 0x591E，功率 422 mW。验收 qhmm78：温度 61 °C；样本 16 组；电流 842 mA；偏移 0x90D1；重试 4 轮。提醒 qhmm78：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「权限与注入安全」记录不符以官方最新页面为准。核对 qhmm78：记录 D07-deepen-004 的主题为「权限与注入安全」，命令 git diff --unified=0 的退出码与原始输出需一并归档。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CodeQL 文档：[https://codeql.github.com/docs/](https://codeql.github.com/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - SPDX License List：[https://spdx.org/licenses/](https://spdx.org/licenses/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[AI 辅助代码审查：边界条件遗漏—— 失败案例、复现验证与清单](./r06-deepen-003-boundary-miss.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[AI 辅助代码审查：并发竞态—— 失败案例、复现验证与清单](./r06-deepen-005-concurrency-race.md)

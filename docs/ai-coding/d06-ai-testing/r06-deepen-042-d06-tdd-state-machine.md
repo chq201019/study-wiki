@@ -1,12 +1,10 @@
 ---
-title: "深化：TDD 红绿重构工作流·连接状态机 的 AI 生成测试审查与失败修复——红未确认"
-description: "TDD 红绿重构工作流·连接状态机 的测试审查与失败修复（红未确认）：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "深化", "r06", "tdd", "review", "failure-fix"]
+title: "深化：TDD 红绿重构工作流·连接状态机的 AI 生成测试审查与失败修复——红未确认"
+description: "TDD 红绿重构工作流·连接状态机的测试审查与失败修复（红未确认）：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "tdd", "review", "failure-fix"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d06-ai-testing/r06-042-d06-tdd-state-machine.md"
 test_framework: "pytest / cargo test / JUnit 5"
 test_command: "mvn -q -Dtest=DeviceTest test"
@@ -20,9 +18,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：TDD 红绿重构工作流·连接状态机 的 AI 生成测试审查与失败修复——红未确认
+# TDD 红绿重构工作流·连接状态机的 AI 生成测试审查与失败修复——红未确认
 
-口径 sixd61：步长 10 KB，时钟 151 MHz，样本 45 份，温度 54 °C。 基线 sixd61：功率 76 mW；频率 502 kHz；电流 485 mA；时钟 8 MHz；校验 0xB110；主题 TDD 红绿重构工作流·连接状态机 的测试审查与失败修复红未确认。 样例 sixd61：掩码 0x56FC、温度 17 °C、超时 183 ms、步长 17 B。
+口径 sixd61：步长 10 KB，时钟 151 MHz，样本 45 份，温度 54 °C。基线 sixd61：功率 76 mW；频率 502 kHz；电流 485 mA；时钟 8 MHz；校验 0xB110；主题 TDD 红绿重构工作流·连接状态机的测试审查与失败修复红未确认。样例 sixd61：掩码 0x56FC、温度 17 °C、超时 183 ms、步长 17 B。
 
 ## 适用范围与核验口径（rogzxi）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://mutants.rs/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 sixd61：校验 0xB141；步长 51 B；总线 UART；电压 3.6 V。 复核 sixd61：频率 776 kHz，电压 3.4 V，接口 CAN，电流 268 mA。 示例 sixd61：总线 PWM，电流 556 mA，频率 353 kHz，校验 0x79AE，步长 44 B。
+归档 sixd61：校验 0xB141；步长 51 B；总线 UART；电压 3.6 V。复核 sixd61：频率 776 kHz，电压 3.4 V，接口 CAN，电流 268 mA。示例 sixd61：总线 PWM，电流 556 mA，频率 353 kHz，校验 0x79AE，步长 44 B。
 
 ## 核心要点（8 条）（rogzxi）
 
@@ -59,7 +57,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-deepen-042） |
 | `pytest -q -k state_machine --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-deepen-042） |
 
-基线 sixd61：电流 329 mA，超时 138 ms，重试 2 轮，温度 62 °C，频率 632 kHz。 配置 sixd61：总线 CAN；温度 32 °C；样本 96 份；超时 398 ms；接口 CAN。 记录 sixd61：重试 8 轮、电压 2.1 V、校验 0x4A5B、样本 45 组、阈值 76 %、偏移 0x64BD。
+基线 sixd61：电流 329 mA，超时 138 ms，重试 2 轮，温度 62 °C，频率 632 kHz。配置 sixd61：总线 CAN；温度 32 °C；样本 96 份；超时 398 ms；接口 CAN。记录 sixd61：重试 8 轮、电压 2.1 V、校验 0x4A5B、样本 45 组、阈值 76 %、偏移 0x64BD。
 
 ```python
 # AI 生成测试审查与修复（连接状态机，问题：红未确认）
@@ -99,7 +97,7 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-042"
 
 ## 可核验事实清单（10 条）（rogzxi）
 
-- **事实 1：** 记录 D06-deepen-042：连接状态机 使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0E31 / 30 ms / 2.7 V / UART / E0109 / 核验日期：2026-12-17）（D06-deepen-042）
+- **事实 1：** 记录 D06-deepen-042：连接状态机使用 pytest / cargo test / JUnit 5，主命令 `mvn -q -Dtest=DeviceTest test`（0x0E31 / 30 ms / 2.7 V / UART / E0109 / 核验日期：2026-12-17）（D06-deepen-042）
 - **事实 2：** 测试断言：先让新测试在旧实现上红，再写最小实现使其绿，最后在测试保护下重构；针对「连接状态机」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0390 / 43 ms / 2.8 V / CAN / E0112 / 核验日期：2026-12-17）（D06-deepen-042）
 - **事实 3：** 失败模式：AI 生成测试出现「红未确认」：先写实现再补测试，测试从未在缺陷版本上失败过（0x0906 / 56 ms / 2.9 V / SPI / E0115 / 核验日期：2026-12-17）（D06-deepen-042）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0633 / 69 ms / 3.0 V / SPI / E0118 / 核验日期：2026-12-17）（D06-deepen-042）
@@ -147,27 +145,31 @@ echo "verified: 20/20 stable, mutation_target=73%, record=D06-deepen-042"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 77% / 250 KB / R06-D06 / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000D0BA / 120 MHz / 196 ms / 3.2 V / 77% / 250 KB / E01062 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rogzxi）
 
-口径 sixd61：功率 519 mW、总线 UART、超时 130 ms、偏移 0xA794。 基线 sixd61：电压 2.8 V；电流 324 mA；时钟 240 MHz；偏移 0xA794；总线 UART；功率 667 mW。 样例 sixd61：接口 UART；频率 485 kHz；校验 0x4A5B；电压 3.3 V；命令 mvn -q -Dtest=DeviceTest test。
+口径 sixd61：功率 519 mW、总线 UART、超时 130 ms、偏移 0xA794。基线 sixd61：电压 2.8 V；电流 324 mA；时钟 240 MHz；偏移 0xA794；总线 UART；功率 667 mW。样例 sixd61：接口 UART；频率 485 kHz；校验 0x4A5B；电压 3.3 V；命令 mvn -q -Dtest=DeviceTest test。
 
-验收 sixd61：电流 835 mA、时钟 158 MHz、电压 3.1 V、阈值 85 %。 口径 sixd61：总线 DMA；阈值 65 %；功率 275 mW；时钟 111 MHz；重试 8 次；电流 471 mA。 记录 sixd61：样本 54 组，步长 20 B，总线 ADC，电流 190 mA，电压 2.5 V。
+验收 sixd61：电流 835 mA、时钟 158 MHz、电压 3.1 V、阈值 85 %。口径 sixd61：总线 DMA；阈值 65 %；功率 275 mW；时钟 111 MHz；重试 8 次；电流 471 mA。记录 sixd61：样本 54 组，步长 20 B，总线 ADC，电流 190 mA，电压 2.5 V。
 
-对照 sixd61：步长 25 KB、接口 PWM、偏移 0x0D58、重试 2 次、样本 90 份。 记录 sixd61：掩码 0x56FC；频率 775 kHz；阈值 91 %；时钟 88 MHz；样本 105 组。 示例 sixd61：接口 PWM；样本 16 条；阈值 61 %；偏移 0xA794；校验 0xB110。 记录 sixd61：掩码 0x56FC、样本 119 条、阈值 91 %、超时 248 ms、温度 60 °C。 对照 sixd61：阈值 57 %；总线 GPIO；电压 2.9 V；步长 45 KB。
+对照 sixd61：步长 25 KB、接口 PWM、偏移 0x0D58、重试 2 次、样本 90 份。记录 sixd61：掩码 0x56FC；频率 775 kHz；阈值 91 %；时钟 88 MHz；样本 105 组。示例 sixd61：接口 PWM；样本 16 条；阈值 61 %；偏移 0xA794；校验 0xB110。记录 sixd61：掩码 0x56FC、样本 119 条、阈值 91 %、超时 248 ms、温度 60 °C。对照 sixd61：阈值 57 %；总线 GPIO；电压 2.9 V；步长 45 KB。
 
 ## 关联阅读（rogzxi）
 
-- R06 基础页：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
-- 同模块 R06 关联页（D06-new-040）：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
+- 基础页：[r06-042-d06-tdd-state-machine.md](r06-042-d06-tdd-state-machine.md)
+- 同模块关联页（D06-new-040）：[r06-040-d06-boundary-ring-capacity.md](r06-040-d06-boundary-ring-capacity.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rogzxi）
 
-归档 sixd61：频率 451 kHz，重试 6 轮，偏移 0x0D58，温度 58 °C，步长 10 KB。 样例 sixd61：步长 18 B；电流 774 mA；频率 239 kHz；掩码 0xE011。 样例 sixd61：频率 752 kHz、超时 355 ms、温度 83 °C、功率 652 mW、步长 47 KB、总线 SPI。 跟踪 sixd61：接口 DMA，频率 196 kHz，重试 3 次，电流 810 mA，阈值 85 %。 提醒 sixd61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·连接状态机 的测试审查与失败修复红未确认」记录不符以官方最新页面为准。 核对 sixd61：记录 D06-deepen-042 的主题为「TDD 红绿重构工作流·连接状态机 的测试审查与失败修复红未确认」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
+归档 sixd61：频率 451 kHz，重试 6 轮，偏移 0x0D58，温度 58 °C，步长 10 KB。样例 sixd61：步长 18 B；电流 774 mA；频率 239 kHz；掩码 0xE011。样例 sixd61：频率 752 kHz、超时 355 ms、温度 83 °C、功率 652 mW、步长 47 KB、总线 SPI。跟踪 sixd61：接口 DMA，频率 196 kHz，重试 3 次，电流 810 mA，阈值 85 %。提醒 sixd61：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「TDD 红绿重构工作流·连接状态机的测试审查与失败修复红未确认」记录不符以官方最新页面为准。核对 sixd61：记录 D06-deepen-042 的主题为「TDD 红绿重构工作流·连接状态机的测试审查与失败修复红未确认」，命令 mvn -q -Dtest=DeviceTest test 的退出码与原始输出需一并归档。
 
 - cargo-mutants 文档：[https://mutants.rs/](https://mutants.rs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[TDD 红绿重构工作流·长度前缀分帧的 AI 生成测试审查与失败修复——先写实现](./r06-deepen-041-d06-tdd-frame-parser.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[TDD 红绿重构工作流·任务调度器的 AI 生成测试审查与失败修复——一次改太多](./r06-deepen-043-d06-tdd-scheduler.md)

@@ -1,18 +1,16 @@
 ---
-title: "跨平台引脚复用与电气｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用（ESP32-C3 ↔ 全志 H3/H6/A64/D1 · R02-002）"
-description: "ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用；适用 ESP32-C3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台引脚复用与电气｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用（ESP32-C3 ↔ 全志 H3/H6/A64/D1）"
+description: "ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用；适用 ESP32-C3 ↔ 全志 H3/H6/A64/D1 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-pin"
   - "topic/gpio"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-pin"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-C3 ↔ 全志 H3/H6/A64/D1 / ESP32-C3 ↔ 全志 H3/H6/A64/D1 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree"
 ---
 
-# 跨平台引脚复用与电气｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用（ESP32-C3 ↔ 全志 H3/H6/A64/D1 · R02-002）
+# 跨平台引脚复用与电气｜ESP32-C3 ↔ 全志 H3/H6/A64/D1 错误码速查表：GPIO 输出无效/引脚占用（ESP32-C3 ↔ 全志 H3/H6/A64/D1）
 
-> **适用型号/版本**：ESP32-C3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-C3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-002
+> **适用型号/版本**：ESP32-C3 ↔ 全志 H3/H6/A64/D1（代表：ESP32-C3 ↔ 全志 H3/H6/A64/D1）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / Linux 6.1/6.6 mainline（pinctrl-sunxi / pwm-sunxi）/ Orange Pi/Pine64 Armbian / Tina Linux（D1）/ libgpiod 2.x ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **GPIO 输出无效/引脚占用 / 低功耗/看门狗/复位错误边界**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设定需按 TRM 设置；全志 H3/H6/A64/D1：Linux SBC：`poweroff`/`reboot`、关闭外设（HDMI/USB/以太网/Wi-Fi）、CPU 调频、温控；AXP PMIC 管理电源与 RTC 唤醒（H3/H6/A64 板）；D1 板（Lichee RV）低功耗支持取决于 Tina/mainline 与 PMIC；深度 suspend 支持因板/内核而异，先 `cat /sys/power/state` 查明；注意 SD/eMMC 落盘；唤醒失败复核唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 echo 0 > /sys/class/pwm/pwmchip0/export 的构建产物与日志用于比对。
 10. **与其他错误区分（GPIO 输出无效/引脚占用）**：勿把「GPIO 输出无效/引脚占用」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与 全志 H3/H6/A64/D1 两侧； SDK/芯片升级后重新复验 E (xxx) ledc: ledc_set_duty: channel not configured 是否仍存在、cat /sys/class/thermal/thermal_zone0/temp 工具参数是否变化，并对比修改前后寄存器读值。
+11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与全志 H3/H6/A64/D1 两侧；SDK/芯片升级后重新复验 E (xxx) ledc: ledc_set_duty: channel not configured 是否仍存在、cat /sys/class/thermal/thermal_zone0/temp 工具参数是否变化，并对比修改前后寄存器读值。
 12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；基于 Orange Pi / Pine64 / Lichee RV 板级原理图与 Device Tree 与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| E (xxx) gpio: gpio_set_level: GPIO output not enabled | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；GPIO_INTR_LOW_LEVEL | 先复核时钟/复位；参考 cat /sys/kernel/debug/pinctrl/*/pinmux-pins |
-| E (xxx) ledc: ledc_set_duty: channel not configured | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；GPIO_INTR_HIGH_LEVEL | 回读状态寄存器；参考 ls /sys/class/pwm/ |
-| E (xxx) rmt: no free RMT TX channel | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TWDT 任务看门狗 | 查验引脚复用；参考 echo 0 > /sys/class/pwm/pwmchip0/export |
-| E (xxx) task_wdt: Task watchdog got triggered | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；RTC WDT | 清标志后重测；参考 cat /sys/class/thermal/thermal_zone0/temp |
-| Brownout detector was triggered（3.3V 电源跌落） | GPIO 输出无效/引脚占用 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；RTC_CNTL 唤醒中断 | 对照勘误表；参考 dmesg / grep -i sunxi |
+| E (xxx) gpio: gpio_set_level: GPIO output not enabled | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；GPIO_INTR_LOW_LEVEL | 先复核时钟/复位；参考 cat /sys/kernel/debug/pinctrl/*/pinmux-pins |
+| E (xxx) ledc: ledc_set_duty: channel not configured | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；GPIO_INTR_HIGH_LEVEL | 回读状态寄存器；参考 ls /sys/class/pwm/ |
+| E (xxx) rmt: no free RMT TX channel | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TWDT 任务看门狗 | 查验引脚复用；参考 echo 0 > /sys/class/pwm/pwmchip0/export |
+| E (xxx) task_wdt: Task watchdog got triggered | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；RTC WDT | 清标志后重测；参考 cat /sys/class/thermal/thermal_zone0/temp |
+| Brownout detector was triggered（3.3V 电源跌落） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；RTC_CNTL 唤醒中断 | 对照勘误表；参考 dmesg / grep -i sunxi |
 
 ## 命令 / 代码片段
 
 ### ESP32-C3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-C3 · ESP32-C3 ↔ 全志 H3/H6/A64/D1 · R02-002
+// ESP-IDF v5.5.x LEDC · ESP32-C3 · ESP32-C3 ↔ 全志 H3/H6/A64/D1 · 
 // 主题: GPIO 输出无效/引脚占用 | 焦点: D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### 全志 H3/H6/A64/D1 侧片段
 
 ```bash
-# 全志 H3/H6/A64/D1 · ESP32-C3 ↔ 全志 H3/H6/A64/D1 · R02-002 | 主题: GPIO 输出无效/引脚占用
+# 全志 H3/H6/A64/D1 · ESP32-C3 ↔ 全志 H3/H6/A64/D1 ·  | 主题: GPIO 输出无效/引脚占用
 # 焦点: D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpioset -c gpiochip0 6=1
 gpiomon -c gpiochip0 6
@@ -100,7 +98,7 @@ ls /sys/class/pwm/
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3 ↔ 全志 H3/H6/A64/D1 的「GPIO 输出无效/引脚占用」比对清单排查 D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异） 与 dtc 编译 overlays 报错（phandle/属性名错误），以免把其他系列或旧版本的设定套用到本篇对象。 本篇为跨平台对照，涉及 ESP32-C3 与 全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-002 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3 ↔ 全志 H3/H6/A64/D1 的「GPIO 输出无效/引脚占用」比对清单排查 D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异） 与 dtc 编译 overlays 报错（phandle/属性名错误），以免把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与全志 H3/H6/A64/D1 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,23 +110,23 @@ ls /sys/class/pwm/
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32-C3 与 全志 H3/H6/A64/D1 两侧；迁移前先复核本表「GPIO 输出无效/引脚占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32-C3 与全志 H3/H6/A64/D1 两侧；迁移前先复核本表「GPIO 输出无效/引脚占用」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-002）
+## 实作任务单
 
 - 任务 A（ESP32-C3 ↔ 全志 H3/H6/A64/D1）：围绕「GPIO 输出无效/引脚占用」在 D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异） 上搭建最小复验，记录 `idf.py -p /dev/ttyACM0 flash monitor` 的输出，并查验 `ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX` 的读回值。
-- 任务 B：以 dtc 编译 overlays 报错（phandle/属性名错误） 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `gpio-keys 中断（DT）` 查验周期、触发沿与标志清除，记录 R02-002 实测波形。
+- 任务 B：以 dtc 编译 overlays 报错（phandle/属性名错误） 作交叉查验，对照 `设备树 pwm 节点（allwinner,sunxi-pwm / allwinner,sun50i-pwm）` 与 `gpio-keys 中断（DT）` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「ESP_ERR_TIMEOUT（RTC 唤醒源未使能）」边界场景，按本篇定位步骤排查并用 `esptool.py --chip esp32c3 read_mac` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-C3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-002｜核验人/日期：______。
+- 验收记录：型号 ESP32-C3 ↔ 全志 H3/H6/A64/D1｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-002 复核命令单 | ESP32-C3 ↔ 全志 H3/H6/A64/D1 | ESP32-C3 ↔ 全志 H3/H6/A64/D1
+#  复核命令单 | ESP32-C3 ↔ 全志 H3/H6/A64/D1 | ESP32-C3 ↔ 全志 H3/H6/A64/D1
 # 主题: GPIO 输出无效/引脚占用 | 焦点: D1 使用 H3/H6 的设备树/引脚功能错误（SoC 差异）
 riscv32-esp-elf-gdb build/app.elf
 idf.py size
 gpiodetect
 gpioinfo
-echo 'verify R02-002 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -147,4 +145,8 @@ echo 'verify R02-002 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-003（同系列同表型）](./r02-cross-pin-error-003.md)
+- [相关速查表：（同系列同表型）](./r02-cross-pin-error-003.md)
+
+---
+
+**上一篇**：[跨平台引脚复用与电气｜ESP32-C3 ↔ RK3568/RK3566/RK3588 错误码速查](./r02-cross-pin-error-001.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台引脚复用与电气｜STM32F4 ↔ STM32F1 错误码速查表：中断不进与中断风暴（ST](./r02-cross-pin-error-003.md)

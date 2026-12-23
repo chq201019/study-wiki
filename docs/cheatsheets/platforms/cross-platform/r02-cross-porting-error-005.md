@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM32F4 ↔ nRF52 · R02-005）"
-description: "STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ nRF52 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM32F4 ↔ nRF52）"
+description: "STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差；适用 STM32F4 ↔ nRF52 与 STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/错误码"
   - "series/cross-porting"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "错误码"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F4 ↔ nRF52 / STM32F4 ↔ nRF52 / STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目）"
@@ -23,9 +21,9 @@ sources:
   - "nRF Connect SDK v3.0.x / nrfx 3.10 GPIO/GPIOTE/TIMER/RTC/POWER API 文档"
 ---
 
-# 跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM32F4 ↔ nRF52 · R02-005）
+# 跨平台移植指南+验证清单｜STM32F4 ↔ nRF52 错误码速查表：时钟/波特率偏差（STM32F4 ↔ nRF52）
 
-> **适用型号/版本**：STM32F4 ↔ nRF52（代表：STM32F4 ↔ nRF52）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-005
+> **适用型号/版本**：STM32F4 ↔ nRF52（代表：STM32F4 ↔ nRF52）｜ **SDK/工具链**：STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x / nRF Connect SDK v3.0.x（Zephyr）/ nrfx 3.10.x / nRF5 SDK 17.1（旧项目） ｜ **表型**：错误码 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,25 +46,25 @@ sources:
 8. **低功耗/看门狗/复位错误边界 · 时钟/波特率偏差**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；nRF52：System ON（CPU 运行）、System ON Idle（CPU 睡、外设/RAM 保持）、System OFF（仅唤醒可退出，RAM 内容丢失）；CONSTLAT/DCDC 设置；低频时钟可切 LFXO/LFRC 或合成时钟；唤醒失败复核唤醒源设置与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **防复发排查清单（时钟/波特率偏差）**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 arm-none-eabi-gcc --version 的构建产物与日志用于比对。
 10. **时钟/波特率偏差｜与其他错误区分**：勿把「时钟/波特率偏差」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **时钟/波特率偏差 / 迁移/升级后的回归**：本表为跨平台对照，涉及 STM32F4 与 nRF52 两侧； SDK/芯片升级后重新测试 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） 是否仍存在、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 工具参数是否变化，并对比修改前后寄存器读值。
+11. **时钟/波特率偏差 / 迁移/升级后的回归**：本表为跨平台对照，涉及 STM32F4 与 nRF52 两侧；SDK/芯片升级后重新测试低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） 是否仍存在、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界 · 时钟/波特率偏差**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Nordic nRF52840 Product Specification v1.11（GPIO/GPIOTE/PPI/TIMER/RTC/SAADC/POWER/CLOCK）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
-| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 时钟/波特率偏差 相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；TIMER0_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
-| 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） | 时钟/波特率偏差 相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMER1_IRQn | 回读状态寄存器；参考 west build -t menuconfig |
-| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 时钟/波特率偏差 相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMER2_IRQn | 比对引脚复用；参考 arm-none-eabi-gcc --version |
-| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 时钟/波特率偏差 相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；RTC0_IRQn | 清标志后重测；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
-| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 时钟/波特率偏差 相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；RTC1_IRQn | 对照勘误表；参考 cmake --build build --target firmware |
+| GPIOTE IN 事件不触发（未配 POLARITY/未清 EVENTS_IN） | 时钟/波特率偏差相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；TIMER0_IRQn | 先复核时钟/复位；参考 arm-none-eabi-gdb build/zephyr/zephyr.elf -ex 'target extended-remote :2331' |
+| 低功耗电流偏高（HFCLK 未关/调试器连接/未用引脚悬空） | 时钟/波特率偏差相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMER1_IRQn | 回读状态寄存器；参考 west build -t menuconfig |
+| HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 时钟/波特率偏差相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMER2_IRQn | 比对引脚复用；参考 arm-none-eabi-gcc --version |
+| EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；RTC0_IRQn | 清标志后重测；参考 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake |
+| TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 时钟/波特率偏差相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；RTC1_IRQn | 对照勘误表；参考 cmake --build build --target firmware |
 
 ## 命令 / 代码片段
 
 ### STM32F4 侧片段
 
 ```c
-/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF52 · R02-005
+/* STM32Cube STM32F4 TIM · STM32CubeF4 v1.28.x / HAL v1.28.x / LL v1.28.x · STM32F4 ↔ nRF52 · 
  * 主题: 时钟/波特率偏差 | 焦点: NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） */
 #include "stm32f4xx_hal.h"
 void r02_pwm_init(void) {
@@ -84,7 +82,7 @@ void r02_pwm_init(void) {
 ### nRF52 侧片段
 
 ```c
-/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · STM32F4 ↔ nRF52 · R02-005
+/* nRF Connect SDK v3.0.x / nrfx 3.10 TIMER · nRF52 · STM32F4 ↔ nRF52 · 
  * 主题: 时钟/波特率偏差 | 焦点: NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） */
 #include "nrfx_timer.h"
 static nrfx_timer_t t = NRFX_TIMER_INSTANCE(0);
@@ -98,7 +96,7 @@ void r02_timer_init(void) {
 
 ## 使用与核验建议
 
-处理 STM32F4 ↔ nRF52（STM32F4 ↔ nRF52）的「时钟/波特率偏差」时，把 NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） 作为入口、NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 作为交叉查验项，按对照表与代码片段做最小复验。 本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-005 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 STM32F4 ↔ nRF52（STM32F4 ↔ nRF52）的「时钟/波特率偏差」时，把 NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） 作为入口、NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 作为交叉查验项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 STM32F4 与 nRF52 两侧；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -112,21 +110,21 @@ void r02_timer_init(void) {
 
 - 本页为跨平台对照，涉及 STM32F4 与 nRF52 两侧；迁移前先比对本表「时钟/波特率偏差」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-005）
+## 实作任务单
 
 - 任务 A（STM32F4 ↔ nRF52）：围绕「时钟/波特率偏差」在 NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化） 上搭建最小测试，记录 `STM32CubeMX -q project.ioc` 的输出，并查验 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 作交叉排查，对照 `TIM1_CCER` 与 `SAADC_IRQn` 排查周期、触发沿与标志清除，记录 R02-005 实测波形。
+- 任务 B：以 NRF_ERROR_BUSY / NRF_ERROR_TIMEOUT（I2C/TWIM 传输） 作交叉排查，对照 `TIM1_CCER` 与 `SAADC_IRQn` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Stop 唤醒后 HSE 未就绪导致 USART 波特率异常」边界场景，按本篇定位步骤排查并用 `west build -b nrf52840dk/nrf52840 -p` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32F4 ↔ nRF52｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-005｜核验人/日期：______。
+- 验收记录：型号 STM32F4 ↔ nRF52｜SDK STM32CubeF4 v1.28.x｜文档 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-005 复核命令单 | STM32F4 ↔ nRF52 | STM32F4 ↔ nRF52
+#  复核命令单 | STM32F4 ↔ nRF52 | STM32F4 ↔ nRF52
 # 主题: 时钟/波特率偏差 | 焦点: NRF_ERROR_INVALID_STATE（模块未初始化或重复初始化）
 nrfjprog --ids
 nrfjprog --eraseall
 nrfjprog --program build/zephyr/zephyr.hex --chiperase --verify --reset
 nrfutil device list
-echo 'verify R02-005 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -145,4 +143,8 @@ echo 'verify R02-005 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-006（同系列同表型）](./r02-cross-porting-error-006.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-error-006.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ RP2350 错误码速查表：定时器/PWM 无输出](./r02-cross-porting-error-004.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F4 ↔ nRF5340 错误码速查表：低功耗无法唤醒/电流](./r02-cross-porting-error-006.md)

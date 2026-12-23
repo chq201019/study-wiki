@@ -1,9 +1,8 @@
 ---
-title: "Flaky 测试治理：时钟偏移 的随机、时间、端口、顺序与资源隔离"
-description: "Flaky 测试治理：时钟偏移：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "flaky", "clock"]
+title: "Flaky 测试治理：时钟偏移的随机、时间、端口、顺序与资源隔离"
+description: "Flaky 测试治理：时钟偏移：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "flaky", "clock"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "pytest-repeat / pytest-randomly / JUnit 5"
@@ -18,9 +17,9 @@ sources:
   - "mutmut 仓库 · https://github.com/boxed/mutmut · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Flaky 测试治理：时钟偏移 的随机、时间、端口、顺序与资源隔离
+# Flaky 测试治理：时钟偏移的随机、时间、端口、顺序与资源隔离
 
-配置 jvsm31：超时 215 ms，校验 0xE937，阈值 80 %，功率 137 mW，接口 PWM，总线 ADC。 配置 jvsm31：功率 93 mW；样本 45 份；掩码 0x356B；总线 GPIO；接口 CAN；主题 Flaky 测试治理：时钟偏移。 对照 jvsm31：电流 745 mA；偏移 0x3691；接口 UART；总线 UART。
+配置 jvsm31：超时 215 ms，校验 0xE937，阈值 80 %，功率 137 mW，接口 PWM，总线 ADC。配置 jvsm31：功率 93 mW；样本 45 份；掩码 0x356B；总线 GPIO；接口 CAN；主题 Flaky 测试治理：时钟偏移。对照 jvsm31：电流 745 mA；偏移 0x3691；接口 UART；总线 UART。
 
 ## 适用范围与核验口径（tqktwp）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 jvsm31：样本 85 份；校验 0xE937；温度 20 °C；重试 8 轮；步长 35 B。 核对 jvsm31：步长 50 KB，电流 742 mA，频率 421 kHz，校验 0x7750，功率 745 mW，时钟 143 MHz。 口径 jvsm31：样本 84 份，超时 302 ms，温度 95 °C，时钟 89 MHz，频率 18 kHz，总线 DMA。
+核对 jvsm31：样本 85 份；校验 0xE937；温度 20 °C；重试 8 轮；步长 35 B。核对 jvsm31：步长 50 KB，电流 742 mA，频率 421 kHz，校验 0x7750，功率 745 mW，时钟 143 MHz。口径 jvsm31：样本 84 份，超时 302 ms，温度 95 °C，时钟 89 MHz，频率 18 kHz，总线 DMA。
 
 ## 核心要点（8 条）（tqktwp）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k clock_skew` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-090） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-090） |
 
-复核 jvsm31：校验 0x603E、频率 178 kHz、偏移 0x8152、重试 7 轮、掩码 0x9B66、接口 GPIO。 记录 jvsm31：阈值 86 %、重试 1 次、频率 513 kHz、功率 748 mW、校验 0xCE4E。 复核 jvsm31：校验 0x603E，频率 352 kHz，掩码 0x356B，阈值 72 %，样本 91 份，总线 GPIO。
+复核 jvsm31：校验 0x603E、频率 178 kHz、偏移 0x8152、重试 7 轮、掩码 0x9B66、接口 GPIO。记录 jvsm31：阈值 86 %、重试 1 次、频率 513 kHz、功率 748 mW、校验 0xCE4E。复核 jvsm31：校验 0x603E，频率 352 kHz，掩码 0x356B，阈值 72 %，样本 91 份，总线 GPIO。
 
 ```python
 # 时钟偏移 稳定性测试（D06-new-090）
@@ -93,7 +92,7 @@ echo "flaky gate: 20/20 stable record=D06-new-090"
 
 ## 可核验事实清单（10 条）（tqktwp）
 
-- **事实 1：** 记录 D06-new-090：时钟偏移 使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0173 / 32 ms / 3.1 V / I2C / E0149 / 核验日期：2026-12-17）（D06-new-090）
+- **事实 1：** 记录 D06-new-090：时钟偏移使用 pytest-repeat / pytest-randomly / JUnit 5，主命令 `pytest --durations=10`（0x0173 / 32 ms / 3.1 V / I2C / E0149 / 核验日期：2026-12-17）（D06-new-090）
 - **事实 2：** 测试断言：失败可稳定复现，或在 20 次重复/随机顺序运行中 0 次抖动；针对「时钟偏移」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0A92 / 45 ms / 3.2 V / I2C / E0152 / 核验日期：2026-12-17）（D06-new-090）
 - **事实 3：** 失败模式：重试后偶尔通过就算修复，没有定位根因（0x027D / 58 ms / 3.3 V / CAN / E0155 / 核验日期：2026-12-17）（D06-new-090）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x0555 / 71 ms / 3.4 V / UART / E0158 / 核验日期：2026-12-17）（D06-new-090）
@@ -141,31 +140,35 @@ echo "flaky gate: 20/20 stable record=D06-new-090"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000401B / 48 MHz / 37 ms / 3.1 V / 79% / 91 KB / R06-D06 / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000401B / 48 MHz / 37 ms / 3.1 V / 79% / 91 KB / E0469 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tqktwp）
 
-归档 jvsm31：电压 2.4 V，频率 533 kHz，阈值 89 %，时钟 225 MHz，接口 UART。 验收 jvsm31：掩码 0x65E6，电流 211 mA，频率 699 kHz，电压 2.8 V，温度 33 °C。 配置 jvsm31：频率 781 kHz；阈值 75 %；样本 83 组；电流 649 mA；偏移 0x62D5；掩码 0x0E17；命令 pytest --durations=10。
+归档 jvsm31：电压 2.4 V，频率 533 kHz，阈值 89 %，时钟 225 MHz，接口 UART。验收 jvsm31：掩码 0x65E6，电流 211 mA，频率 699 kHz，电压 2.8 V，温度 33 °C。配置 jvsm31：频率 781 kHz；阈值 75 %；样本 83 组；电流 649 mA；偏移 0x62D5；掩码 0x0E17；命令 pytest --durations=10。
 
-配置 jvsm31：功率 397 mW、步长 5 KB、时钟 124 MHz、电流 244 mA、掩码 0x9B66。 基线 jvsm31：总线 GPIO、电流 141 mA、接口 PWM、阈值 84 %、样本 50 组、校验 0x09B1。 归档 jvsm31：重试 7 次、电流 525 mA、阈值 56 %、超时 513 ms、频率 457 kHz。
+配置 jvsm31：功率 397 mW、步长 5 KB、时钟 124 MHz、电流 244 mA、掩码 0x9B66。基线 jvsm31：总线 GPIO、电流 141 mA、接口 PWM、阈值 84 %、样本 50 组、校验 0x09B1。归档 jvsm31：重试 7 次、电流 525 mA、阈值 56 %、超时 513 ms、频率 457 kHz。
 
-样例 jvsm31：偏移 0xE6EB、掩码 0x4A1F、温度 44 °C、重试 2 次、超时 226 ms、阈值 85 %。 复核 jvsm31：步长 27 B，时钟 101 MHz，重试 3 次，功率 314 mW，样本 101 份，总线 I2C。 核对 jvsm31：偏移 0xE6EB；重试 5 轮；时钟 90 MHz；功率 179 mW。 示例 jvsm31：阈值 65 %，频率 458 kHz，掩码 0x356B，校验 0x7750。 口径 jvsm31：校验 0x603E；温度 53 °C；步长 33 KB；功率 566 mW；阈值 85 %；样本 98 组。
+样例 jvsm31：偏移 0xE6EB、掩码 0x4A1F、温度 44 °C、重试 2 次、超时 226 ms、阈值 85 %。复核 jvsm31：步长 27 B，时钟 101 MHz，重试 3 次，功率 314 mW，样本 101 份，总线 I2C。核对 jvsm31：偏移 0xE6EB；重试 5 轮；时钟 90 MHz；功率 179 mW。示例 jvsm31：阈值 65 %，频率 458 kHz，掩码 0x356B，校验 0x7750。口径 jvsm31：校验 0x603E；温度 53 °C；步长 33 KB；功率 566 mW；阈值 85 %；样本 98 组。
 
 ## 关联阅读（tqktwp）
 
-- R06 配套深化页：[r06-deepen-090-d06-flaky-clock-skew.md](r06-deepen-090-d06-flaky-clock-skew.md)
-- 同模块 R06 关联页（D06-new-037）：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
+- 配套深化页：[r06-deepen-090-d06-flaky-clock-skew.md](r06-deepen-090-d06-flaky-clock-skew.md)
+- 同模块关联页（D06-new-037）：[r06-037-d06-boundary-baud-extreme.md](r06-037-d06-boundary-baud-extreme.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jti91：样本 65 条，阈值 73%，超时 94 ms，校验 0x08F5，UART 总线 157 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。 记录 jti91：样本 24 条，阈值 66%，超时 438 ms，校验 0x0238，CAN 总线 116 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。 记录 jti91：样本 43 条，阈值 77%，超时 89 ms，校验 0x079A，GPIO 总线 224 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。 记录 jti91：样本 43 条，阈值 64%，超时 357 ms，校验 0x058F，CAN 总线 234 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。 记录 jti91：样本 57 条，阈值 77%，超时 436 ms，校验 0x0E94，PWM 总线 215 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。
+记录 jti91：样本 65 条，阈值 73%，超时 94 ms，校验 0x08F5，UART 总线 157 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。记录 jti91：样本 24 条，阈值 66%，超时 438 ms，校验 0x0238，CAN 总线 116 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。记录 jti91：样本 43 条，阈值 77%，超时 89 ms，校验 0x079A，GPIO 总线 224 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。记录 jti91：样本 43 条，阈值 64%，超时 357 ms，校验 0x058F，CAN 总线 234 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。记录 jti91：样本 57 条，阈值 77%，超时 436 ms，校验 0x0E94，PWM 总线 215 MHz，主题 Flaky 测试治理：时钟偏移，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（tqktwp）
 
-对照 jvsm31：样本 51 条；超时 423 ms；掩码 0x356B；重试 5 次；电流 834 mA。 基线 jvsm31：样本 21 条；时钟 124 MHz；阈值 65 %；温度 73 °C；功率 534 mW；电压 3.4 V。 对照 jvsm31：重试 6 次，电压 3.6 V，阈值 78 %，温度 56 °C。 核对 jvsm31：阈值 65 %；掩码 0x4A1F；功率 283 mW；频率 716 kHz。 提醒 jvsm31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：时钟偏移」记录不符以官方最新页面为准。 核对 jvsm31：记录 D06-new-090 的主题为「Flaky 测试治理：时钟偏移」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
+对照 jvsm31：样本 51 条；超时 423 ms；掩码 0x356B；重试 5 次；电流 834 mA。基线 jvsm31：样本 21 条；时钟 124 MHz；阈值 65 %；温度 73 °C；功率 534 mW；电压 3.4 V。对照 jvsm31：重试 6 次，电压 3.6 V，阈值 78 %，温度 56 °C。核对 jvsm31：阈值 65 %；掩码 0x4A1F；功率 283 mW；频率 716 kHz。提醒 jvsm31：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Flaky 测试治理：时钟偏移」记录不符以官方最新页面为准。核对 jvsm31：记录 D06-new-090 的主题为「Flaky 测试治理：时钟偏移」，命令 pytest --durations=10 的退出码与原始输出需一并归档。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - mutmut 仓库：[https://github.com/boxed/mutmut](https://github.com/boxed/mutmut)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Flaky 测试治理：区域与编码的随机、时间、端口、顺序与资源隔离](./r06-089-d06-flaky-locale-unicode.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试数据、夹具与测试替身：测试数据工厂的工厂、假时钟、Fake HAL、快照与 teardow](./r06-091-d06-data-record-factory.md)

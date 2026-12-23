@@ -1,18 +1,16 @@
 ---
-title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚（ESP32-S3 ↔ 经典 8051 · R02-008）"
-description: "ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 ESP32-S3 ↔ 经典 8051 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "跨平台移植指南+验证清单｜ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚（ESP32-S3 ↔ 经典 8051）"
+description: "ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚；适用 ESP32-S3 ↔ 经典 8051 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/cross-platform"
   - "sheet-type/引脚映射"
   - "series/cross-porting"
   - "topic/timer"
-  - "round/r02"
 category: "硬件速查表"
 platform: "cross-platform"
 sheet_type: "引脚映射"
 series: "cross-porting"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 ↔ 经典 8051 / ESP32-S3 ↔ 经典 8051 / ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP）"
@@ -23,9 +21,9 @@ sources:
   - "SDCC 4.4.0 Compiler Manual（mcs51 端口/__sfr/__interrupt）"
 ---
 
-# 跨平台移植指南+验证清单｜ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚（ESP32-S3 ↔ 经典 8051 · R02-008）
+# 跨平台移植指南+验证清单｜ESP32-S3 ↔ 经典 8051 引脚映射速查表：I2C/SPI/UART 复用引脚（ESP32-S3 ↔ 经典 8051）
 
-> **适用型号/版本**：ESP32-S3 ↔ 经典 8051（代表：ESP32-S3 ↔ 经典 8051）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-008
+> **适用型号/版本**：ESP32-S3 ↔ 经典 8051（代表：ESP32-S3 ↔ 经典 8051）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x / SDCC 4.4.0 / Keil C51 9.61 / AT89 用 ISP 下载（AT89S51/52 支持 SPI ISP） ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,7 +46,7 @@ sources:
 8. **典型模块引脚选择（I2C/SPI/UART 复用引脚）**：WS2812 灯带（GPIO21，RMT TX）、旋转编码器 EC11（GPIO40/41，注意 JTAG 复用）、红外接收头（GPIO38，RMT RX） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 ESP32-S3：3.3 V；GPIO 非 5 V 耐压；经典 8051：5 V（AT89S51/AT89C51 典型）；3.3 V 派生型号按 DS 设计电平与限流。
 9. **I2C/SPI/UART 复用引脚｜低功耗与定时引脚约束**：ESP32-S3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、LP GPIO 唤醒；Deep-sleep 可用 RTC 内存保存状态；ULP-RISC-V 协处理器可在低功耗域运行；经典 8051：Idle（CPU 停、外设继续，PCON.IDL=1）；Power-down（振荡器停，仅外部中断可唤醒，PCON.PD=1）；经典 8051 无独立看门狗（部分派生型号如 AT89S8253 带 WDT）；增强型派生型号需按各自手册使用看门狗寄存器；低功耗唤醒引脚需来自 PCON（0x87，IDL/PD 位） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。
 10. **I2C/SPI/UART 复用引脚 / 封装/板卡/版本差异**：同系列不同封装或板卡（MSP430 → STM32/RP2040、Linux SBC → MCU（或反向））可用 GPIO 与排针引出不同；本页文档版本与板级原理图需交叉比对，丝印编号不等于芯片物理引脚号。
-11. **迁移与原理图复用复核 · I2C/SPI/UART 复用引脚**：本表为跨平台对照，涉及 ESP32-S3 与 经典 8051 两侧； 迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
+11. **迁移与原理图复用复核 · I2C/SPI/UART 复用引脚**：本表为跨平台对照，涉及 ESP32-S3 与经典 8051 两侧；迁移时按「引脚功能—复用编号—电平—上下拉—启动状态」五列建表，逐项比对后再改原理图与初始化代码。
 12. **核验与来源（I2C/SPI/UART 复用引脚）**：核验日期 2026-12-16；依据 Espressif ESP32-S3 Technical Reference Manual v1.7（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Atmel/Microchip AT89S51/AT89C51 Datasheet（SFR/Timers/Interrupts/ISP）；未在官方文档核到的引脚/电气参数不得用于量产签核，实板测量仅作为本板复验依据。
 
 ## 对照表
@@ -66,7 +64,7 @@ sources:
 ### ESP32-S3 侧片段
 
 ```c
-// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ 经典 8051 · R02-008
+// ESP-IDF v5.5.x LEDC · ESP32-S3 · ESP32-S3 ↔ 经典 8051 · 
 // 主题: I2C/SPI/UART 复用引脚 | 焦点: P1.0–P1.7（准双向，常用 IO）
 #include "driver/ledc.h"
 void r02_pwm_init(void) {
@@ -90,7 +88,7 @@ void r02_pwm_init(void) {
 ### 经典 8051 侧片段
 
 ```c
-/* SDCC 4.4.0 (mcs51) INT · 经典 8051 · ESP32-S3 ↔ 经典 8051 · R02-008
+/* SDCC 4.4.0 (mcs51) INT · 经典 8051 · ESP32-S3 ↔ 经典 8051 · 
  * 主题: I2C/SPI/UART 复用引脚 | 焦点: P1.0–P1.7（准双向，常用 IO） */
 #include <8051.h>
 void int0_isr(void) __interrupt(0) { P1 ^= 0x01; }
@@ -101,7 +99,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-本篇面向 ESP32-S3 ↔ 经典 8051（ESP32-S3 ↔ 经典 8051）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P1.0–P1.7（准双向，常用 IO） 与 P3.0/RXD（串口接收），再用下方对照表规划引脚/寄存器/命令。 本篇为跨平台对照，涉及 ESP32-S3 与 经典 8051 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-008 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ESP32-S3 ↔ 经典 8051（ESP32-S3 ↔ 经典 8051）的「I2C/SPI/UART 复用引脚」场景，先锁定焦点资源 P1.0–P1.7（准双向，常用 IO） 与 P3.0/RXD（串口接收），再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32-S3 与经典 8051 两侧；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -113,23 +111,23 @@ void r02_exti_init(void) {
 
 ## 迁移提示
 
-- 本页为跨平台对照，涉及 ESP32-S3 与 经典 8051 两侧；迁移前先查验本篇「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
+- 本页为跨平台对照，涉及 ESP32-S3 与经典 8051 两侧；迁移前先查验本篇「I2C/SPI/UART 复用引脚」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-008）
+## 实作任务单
 
 - 任务 A（ESP32-S3 ↔ 经典 8051）：围绕「I2C/SPI/UART 复用引脚」在 P1.0–P1.7（准双向，常用 IO） 上搭建最小复验，记录 `idf.py flash` 的输出，并比对 `STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO）` 的读回值。
-- 任务 B：以 P3.0/RXD（串口接收） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `Timer0（000BH）` 比对周期、触发沿与标志清除，记录 R02-008 实测波形。
+- 任务 B：以 P3.0/RXD（串口接收） 作交叉比对，对照 `TIMG_T0CONFIG_REG` 与 `Timer0（000BH）` 比对周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「程序无法运行（复位电路/EA 引脚接错/晶振不起振）」边界场景，按本页定位步骤排查并用 `packihx firmware.ihx > firmware.hex` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 ESP32-S3 ↔ 经典 8051｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-008｜核验人/日期：______。
+- 验收记录：型号 ESP32-S3 ↔ 经典 8051｜SDK ESP-IDF v5.5.x｜文档 ESP32-S3 Technical Reference Manual v1.7｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-008 复核命令单 | ESP32-S3 ↔ 经典 8051 | ESP32-S3 ↔ 经典 8051
+#  复核命令单 | ESP32-S3 ↔ 经典 8051 | ESP32-S3 ↔ 经典 8051
 # 主题: I2C/SPI/UART 复用引脚 | 焦点: P1.0–P1.7（准双向，常用 IO）
 uv4 -b project.uvproj -o build.log（Keil C51）
 AT89S51 ISP 下载器（SPI）或通用编程器烧录
 s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdcc --version
-echo 'verify R02-008 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -148,4 +146,8 @@ echo 'verify R02-008 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-cross-porting-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r02-cross-porting-pinout-001.md)
+
+---
+
+**上一篇**：[跨平台移植指南+验证清单｜ESP32-S3 ↔ ATtiny 引脚映射速查表：ADC/模拟输入与](./r02-cross-porting-pinout-007.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[跨平台移植指南+验证清单｜STM32F1 ↔ STC8 移植/验证速查表：从 STM32F1 迁](./r02-cross-porting-porting-001.md)

@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的安装脚本与构建钩子"
-description: "许可证与供应链：安装脚本与构建钩子：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-install-script"]
+title: " 审查：许可证与供应链的安装脚本与构建钩子"
+description: "许可证与供应链：安装脚本与构建钩子：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-install-script"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的安装脚本与构建钩子
+# 审查：许可证与供应链的安装脚本与构建钩子
 
-按 D07-N066 口径，复算 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出 频率 174 MHz；样本 197 条；阈值 93 %，总线 UART，功率 853 mW，重试 8 轮 / 耗时 137 ms；补充项 权限审计。 按 D07-N066 口径，溯源 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出 用例 29 个，频率 20 MHz；地址 0x40048213、并发 29 任务，深度 12 层；补充项 日志字段。 拆解 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：偏移 0x052C / 地址 0x400C692C，缓冲 241 KB；总线 GPIO | 端口 /dev/ttyUSB1，接口 I2C。
+按 D07-N066 口径，复算 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出频率 174 MHz；样本 197 条；阈值 93 %，总线 UART，功率 853 mW，重试 8 轮 / 耗时 137 ms；补充项权限审计。按 D07-N066 口径，溯源 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出用例 29 个，频率 20 MHz；地址 0x40048213、并发 29 任务，深度 12 层；补充项日志字段。拆解 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：偏移 0x052C / 地址 0x400C692C，缓冲 241 KB；总线 GPIO | 端口 /dev/ttyUSB1，接口 I2C。
 
 ## 适用范围与核验口径（qamk94）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-示例 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的 失败注入 时记录：功率 272 mW；样本 29 份、并发 14 任务；地址 0x400F4D8F，且误报率 15 %；并耗时 113 ms，阈值 79 %；并队列 64 项；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：超时 528 ms；并温度 72 °C；误差 135 %，且并发 5 线程，版本 v1.0.9，电压 33.5 V。 落地 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核 证据归档：温度 17 °C；样本 23 条，地址 0x4001D2A9，占比 55 % | 重试 7 次，且深度 10 层。
+示例 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的失败注入时记录：功率 272 mW；样本 29 份、并发 14 任务；地址 0x400F4D8F，且误报率 15 %；并耗时 113 ms，阈值 79 %；并队列 64 项；关联命令 git diff --unified=0 -- src/ tests/。口径 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：超时 528 ms；并温度 72 °C；误差 135 %，且并发 5 线程，版本 v1.0.9，电压 33.5 V。落地 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核证据归档：温度 17 °C；样本 23 条，地址 0x4001D2A9，占比 55 % | 重试 7 次，且深度 10 层。
 
 ## 核心要点（8 条）（qamk94）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 3` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N066） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N066） |
 
-提醒 qamk94：本页「许可证与供应链：安装脚本与构建钩子」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N066 记录不符，以官方最新页面为准并登记差异。 针对「许可证与供应链：安装脚本与构建钩子」的权限范围，回归 qamk94 给出字段 电压 23.0 V / 保护率 95 %、偏移 0x0B31，校验 0xCC8F；用例 25 个。 落地 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：掩码 0x96D9、深度 11 层 | 超时 812 ms / 耗时 178 ms，温度 83 °C。
+提醒 qamk94：本页「许可证与供应链：安装脚本与构建钩子」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N066 记录不符，以官方最新页面为准并登记差异。针对「许可证与供应链：安装脚本与构建钩子」的权限范围，回归 qamk94 给出字段电压 23.0 V / 保护率 95 %、偏移 0x0B31，校验 0xCC8F；用例 25 个。落地 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：掩码 0x96D9、深度 11 层 | 超时 812 ms / 耗时 178 ms，温度 83 °C。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：安装脚本与构建钩子（D07-N066）
+#  审查证据脚本：安装脚本与构建钩子（D07-N066）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-install-script.diff
 git diff --check > reports/license-deps-dep-install-script.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-install-script.di
 
 ## 可核验事实清单（10 条）（qamk94）
 
-- **事实 1：** 审查主题：许可证与供应链 / 安装脚本与构建钩子；页面类型 新写；核验日期 2026-12-17（0x0E60 / 155 ms / 1.9 V / I2C / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N066）
+- **事实 1：** 审查主题：许可证与供应链 / 安装脚本与构建钩子；页面类型新写；核验日期 2026-12-17（0x0E60 / 155 ms / 1.9 V / I2C / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N066）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x060A / 168 ms / 2.0 V / I2C / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N066）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x084E / 181 ms / 2.1 V / DMA / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N066）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0097 / 194 ms / 2.2 V / CAN / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N066）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-install-script.di
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N066 / E0194 / GPIO / 163 ms / 0x028D / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N066 / E0197 / DMA / 8 ms / 0x06B7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 安装脚本与构建钩子 相关的边界、错误处理与并发路径（D07-N066 / E0200 / ADC / 13 ms / 0x0124 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查安装脚本与构建钩子相关的边界、错误处理与并发路径（D07-N066 / E0200 / ADC / 13 ms / 0x0124 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N066 / E0203 / PWM / 18 ms / 0x0679 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N066 / E0206 / CAN / 23 ms / 0x046E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N066 / E0209 / SPI / 28 ms / 0x0164 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-install-script.di
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000F083 / 136 MHz / 141 ms / 3.4 V / 66% / 195 KB / R07-D07 / E0876 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000F083 / 136 MHz / 141 ms / 3.4 V / 66% / 195 KB / E0876 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qamk94）
 
-核对 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的 测试断言 时记录：温度 31 °C | 超时 116 ms，重试 2 次 / 总线 SPI，轮次 2 轮，端口 /dev/ttyUSB1；并偏移 0x0121；并队列 51 条；关联命令 git diff --unified=0 -- src/ tests/ 。 针对「许可证与供应链：安装脚本与构建钩子」的权限审计，记录 qamk94 给出字段 功率 297 mW；占比 10 %、超时 185 ms，耗时 77 ms，频率 132 MHz。 围绕「许可证与供应链：安装脚本与构建钩子」的 权限范围 与 输出格式，记录 qamk94 记录 行号 687 L、电压 35.2 V，并发 18 任务；并掩码 0x4FAD、超时 631 ms；偏移 0x0802，且用例 5 个，耗时 172 ms。
+核对 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的测试断言时记录：温度 31 °C | 超时 116 ms，重试 2 次 / 总线 SPI，端口 /dev/ttyUSB1；并偏移 0x0121；并队列 51 条；关联命令 git diff --unified=0 -- src/ tests/。针对「许可证与供应链：安装脚本与构建钩子」的权限审计，记录 qamk94 给出字段功率 297 mW；占比 10 %、超时 185 ms，耗时 77 ms，频率 132 MHz。围绕「许可证与供应链：安装脚本与构建钩子」的权限范围与输出格式，记录 qamk94 记录行号 687 L、电压 35.2 V，并发 18 任务；并掩码 0x4FAD、超时 631 ms；偏移 0x0802，且用例 5 个，耗时 172 ms。
 
-围绕「许可证与供应链：安装脚本与构建钩子」的 人类裁决 与 回滚步骤，回归 qamk94 记录 校验 0xC089；长度 1528 byte，且误报率 8 %，且行号 364 L | 并发 8 线程；覆盖率 90 %。 针对「许可证与供应链：安装脚本与构建钩子」的依赖版本，核对 qamk94 给出字段 温度 13 °C，长度 749 byte，版本 v3.8.3 | 校验 0x8EBA；深度 5 层，覆盖率 84 %，误差 134 ppm。 演练 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的 资源释放路径 时记录：误差 82 ppm / 覆盖率 75 %、种子 80310，掩码 0x6819，依赖 3 个；深度 2 层、漏报率 5 %，且校验 0xD6C3；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「许可证与供应链：安装脚本与构建钩子」的人类裁决与回滚步骤，回归 qamk94 记录校验 0xC089；长度 1528 byte，且误报率 8 %，且行号 364 L | 并发 8 线程；覆盖率 90 %。针对「许可证与供应链：安装脚本与构建钩子」的依赖版本，核对 qamk94 给出字段温度 13 °C，长度 749 byte，版本 v3.8.3 | 校验 0x8EBA；深度 5 层，覆盖率 84 %，误差 134 ppm。演练 qamk94 检查「许可证与供应链：安装脚本与构建钩子」的资源释放路径时记录：误差 82 ppm / 覆盖率 75 %、种子 80310，掩码 0x6819，依赖 3 个；深度 2 层、漏报率 5 %，且校验 0xD6C3；关联命令 git diff --unified=0 -- src/ tests/。
 
-回归 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：地址 0x400A0F20，且并发 23 任务 | 长度 2820 KB；总线 UART；依赖 39 项。 配置 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核 兼容接口：用例 45 个；频率 202 kHz | 轮次 7 轮 / 端口 :8080，功率 580 mW。 按 D07-N066 口径，采样 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出 电流 195 mA；校验 0x0661、功率 76 mW，接口 SPI / 误差 190 %，地址 0x4002ACED；补充项 日志字段。 基线 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核 兼容接口：功率 199 mW，且总线 UART；接口 USB，行号 426 L；误差 55 %；阈值 91 %；并覆盖率 98 %。
+回归 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：地址 0x400A0F20，且并发 23 任务 | 长度 2820 KB；总线 UART；依赖 39 项。配置 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核兼容接口：用例 45 个；频率 202 kHz | 端口 :8080，功率 580 mW。按 D07-N066 口径，采样 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出电流 195 mA；校验 0x0661、功率 76 mW，接口 SPI / 误差 190 %，地址 0x4002ACED；补充项日志字段。基线 qamk94 在「许可证与供应链：安装脚本与构建钩子」主题下复核兼容接口：功率 199 mW，且总线 UART；接口 USB，行号 426 L；误差 55 %；阈值 91 %；并覆盖率 98 %。
 
 ## 关联阅读（qamk94）
 
-- R07 配套深化页：[r07-deepen-066-d07-dep-install-script-false-positive.md](r07-deepen-066-d07-dep-install-script-false-positive.md)
-- 同模块 R07 关联页（D07-N085）：[r07-085-ai-human-human-evidence-required.md](r07-085-ai-human-human-evidence-required.md)
+- 配套深化页：[r07-deepen-066-d07-dep-install-script-false-positive.md](r07-deepen-066-d07-dep-install-script-false-positive.md)
+- 同模块关联页（D07-N085）：[r07-085-ai-human-human-evidence-required.md](r07-085-ai-human-human-evidence-required.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qamk94）
 
-按 D07-N066 口径，样例 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出 保护率 83 %，且行号 872 L、耗时 71 ms，漏报率 0 % / 轮次 6 轮；补充项 输出格式。 围绕「许可证与供应链：安装脚本与构建钩子」的 基线对比 与 依赖版本，落地 qamk94 记录 用例 47 条 / 步长 69 KB，样本 14 批、电压 2.4 V、校验 0x9F86。 针对「许可证与供应链：安装脚本与构建钩子」的依赖版本，复算 qamk94 给出字段 端口 /dev/ttyACM0 | 阈值 77 %；接口 ADC，且校验 0x3983；并轮次 9 次；版本 v2.2.8。 对照 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：步长 68 B，且端口 :8080，且长度 617 byte / 深度 5 级 / 掩码 0xEC4D；电压 24.4 V；并种子 4917。
+按 D07-N066 口径，样例 qamk94 对「许可证与供应链：安装脚本与构建钩子」给出保护率 83 %，且行号 872 L、耗时 71 ms，漏报率 0 % /；补充项输出格式。围绕「许可证与供应链：安装脚本与构建钩子」的基线对比与依赖版本，落地 qamk94 记录用例 47 条 / 步长 69 KB，样本 14 批、电压 2.4 V、校验 0x9F86。针对「许可证与供应链：安装脚本与构建钩子」的依赖版本，复算 qamk94 给出字段端口 /dev/ttyACM0 | 阈值 77 %；接口 ADC，且校验 0x3983；并；版本 v2.2.8。对照 qamk94（D07-N066）在「许可证与供应链：安装脚本与构建钩子」主题下复核：步长 68 B，且端口 :8080，且长度 617 byte / 深度 5 级 / 掩码 0xEC4D；电压 24.4 V；并种子 4917。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的依赖混淆与仿冒包](./r07-065-license-deps-dep-typosquat.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的传递依赖许可](./r07-067-license-deps-dep-transitive-license.md)

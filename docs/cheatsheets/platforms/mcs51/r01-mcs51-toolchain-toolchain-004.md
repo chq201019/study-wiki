@@ -1,15 +1,13 @@
 ---
-title: "8051 工具链与下载 工具链命令速查表：STC8 USB 下载（STC8H8K64U）（Keil C51 / SDCC / STC-ISP · R01-004）"
-description: "8051 工具链与下载 工具链命令速查表：STC8 USB 下载（STC8H8K64U）；适用 Keil C51 / SDCC / STC-ISP 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "8051 工具链与下载工具链命令速查表：STC8 USB 下载（STC8H8K64U）（Keil C51 / SDCC / STC-ISP）"
+description: "8051 工具链与下载工具链命令速查表：STC8 USB 下载（STC8H8K64U）；适用 Keil C51 / SDCC / STC-ISP 与 Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / Keil C51 / SDCC / STC-ISP / Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6"
@@ -20,9 +18,9 @@ sources:
   - "8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# 8051 工具链与下载 工具链命令速查表：STC8 USB 下载（STC8H8K64U）（Keil C51 / SDCC / STC-ISP · R01-004）
+# 8051 工具链与下载工具链命令速查表：STC8 USB 下载（STC8H8K64U）（Keil C51 / SDCC / STC-ISP）
 
-> **适用型号/版本**：8051 工具链与下载（代表型号：Keil C51 / SDCC / STC-ISP）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：8051 工具链与下载（代表型号：Keil C51 / SDCC / STC-ISP）｜ **SDK/工具链**：Keil C51 v9.61 / SDCC 4.4.0 / STC-ISP v6.92 / stcgal 1.6 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -77,13 +75,13 @@ stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 main.hex
 
 ## 使用与核验建议
 
-用于 8051 工具链与下载 项目评审时，可按「STC8 USB 下载（STC8H8K64U）」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Keil C51 / SDCC / STC-ISP 的引脚占用、电平与 SDK 版本一致后再冻结方案。
+用于 8051 工具链与下载项目评审时，可按「STC8 USB 下载（STC8H8K64U）」逐条对照本表：每条给出设计依据/测试记录/责任人，并确认 Keil C51 / SDCC / STC-ISP 的引脚占用、电平与 SDK 版本一致后再冻结方案。
 
 ## 易错点与边界条件
 
 - 易错点：STC8H8K64U 支持硬件 USB 下载，需 3.3V 稳定供电与 D+/D- 走线；按官方文档操作。
 - 边界条件：不同型号寄存器名不同；不要混用头文件；SFR 地址以手册为准。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 8051 工具链与下载对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
@@ -95,7 +93,7 @@ stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 main.hex
 - Keil C51 User's Guide (v9.61)
 - SDCC 4.4.0 Compiler Manual & MCS51 Port
 - STC-ISP v6.92 用户手册与 stcgal 1.6 Documentation
-- 8051 工具链与下载 官方 SDK/工具链文档与 CLI --help（2026-12 核验）
+- 8051 工具链与下载官方 SDK/工具链文档与 CLI --help（2026-12 核验）
 
 - 口径说明：引脚/寄存器/电气参数/命令输出均标注适用型号与文档版本；以 2026-12-16 核验的官方数据手册、参考手册、SDK 文档为基线，实板测量结果仅作为本板验证依据。超出数据手册绝对最大额定值或未注明来源的参数不得用于设计签核。
 
@@ -107,3 +105,7 @@ stcgal -P stc8 -b 115200 -p /dev/ttyUSB0 main.hex
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-mcs51-toolchain-toolchain-003](./r01-mcs51-toolchain-toolchain-003.md)
+
+---
+
+**上一篇**：[8051 工具链与下载工具链命令速查表：计算波特率/定时器（AT89S52 / STC89C5](./r01-mcs51-toolchain-toolchain-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载工具链命令速查表：STC-ISP 烧录（Linux 替代）（AT89S5](./r01-mcs51-toolchain-toolchain-005.md)

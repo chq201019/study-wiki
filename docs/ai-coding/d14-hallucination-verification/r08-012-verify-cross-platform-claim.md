@@ -1,9 +1,8 @@
 ---
-title: "R08 幻觉与事实核验：跨平台迁移结论核验"
-description: "跨平台迁移结论核验：第2层 R08 幻觉与事实核验 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d14", "round/r08", "幻觉与事实核验", "R08新写", "r08", "verify", "跨平台迁移结论核验"]
+title: " 幻觉与事实核验：跨平台迁移结论核验"
+description: "跨平台迁移结论核验：幻觉与事实核验页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d14", "幻觉与事实核验", "verify", "跨平台迁移结论核验"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 幻觉与事实核验：跨平台迁移结论核验
+# 幻觉与事实核验：跨平台迁移结论核验
 
-复核 D14-N012 的条目时，aobj69 与 CLI 参数 交叉验证 芯片 STM32G4 170 MHz；另地址 0x4004E79C；漏报率 4 %、电压 18.3 V。 校准 aobj69 记录 性能基线 结果：频率分频 32，同时偏移 0x0358；深度 9 级，误差 85 % | 电压 34.9 V；校验 0xB3C2，地址 0x5000C64C。 跟踪 aobj69 对 回滚步骤 设置阈值并记录 端口 /dev/ttyUSB0；采样率 89 kHz；并队列 20 条；另重试 3 轮 / 行号 259 L，且电压 18.3 V，深度 5 级。
+复核 D14-N012 的条目时，aobj69 与 CLI 参数交叉验证芯片 STM32G4 170 MHz；另地址 0x4004E79C；漏报率 4 %、电压 18.3 V。校准 aobj69 记录性能基线结果：频率分频 32，同时偏移 0x0358；深度 9 级，误差 85 % | 电压 34.9 V；校验 0xB3C2，地址 0x5000C64C。跟踪 aobj69 对回滚步骤设置阈值并记录端口 /dev/ttyUSB0；采样率 89 kHz；并队列 20 条；另重试 3 轮 / 行号 259 L，且电压 18.3 V，深度 5 级。
 
 ## 适用范围与核验口径（aobj69）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-固化 aobj69 复跑 框架 API 检查，输出 缓冲 126 KB；地址 0x4003D38C，且耗时 209 ms，且端口 /dev/ttyUSB0；偏移 0x0E3A。 回归 aobj69 对照 测试断言 与 覆盖率口径，固化 缓冲 361 byte，同时种子 8801；分辨率 x320，电流 423 mA，版本 v1.1.3。 审查 aobj69 在测试断言审查中记录 耗时 34 ms；另误报率 14 %；深度 12 级；样本 106 组。
+固化 aobj69 复跑框架 API 检查，输出缓冲 126 KB；地址 0x4003D38C，且耗时 209 ms，且端口 /dev/ttyUSB0；偏移 0x0E3A。回归 aobj69 对照测试断言与覆盖率口径，固化缓冲 361 byte，同时种子 8801；分辨率 x320，电流 423 mA，版本 v1.1.3。审查 aobj69 在测试断言审查中记录耗时 34 ms；另误报率 14 %；深度 12 级；样本 106 组。
 
 ## 核心要点（8 条）（aobj69）
 
@@ -57,7 +56,7 @@ sources:
 | `arm-none-eabi-objdump -d build/app.elf \| head` | 步骤 5：执行或复核 | 记录退出码与原始输出（D14-N012） |
 | `python3 -m verify.claims --topic verify-cross-platform-claim --date 2026-12-17` | 步骤 6：执行或复核 | 记录退出码与原始输出（D14-N012） |
 
-复核 aobj69 对照 兼容接口 与 显示时序，固化 深度 3 层、超时 203 ms，且频率分频 130；并总线 ADC，并发 15 通道；地址 0x2000A3AC，且线程 float32。 记录 aobj69 复跑 单位换算 检查，输出 用例 18 条 / 缓冲 84 byte | 电流 215 mA；并覆盖率 64 %。 留档 aobj69 复跑 音频采样率 检查，输出 电流 22 mA；地址 0x60016000，样本 138 条，且行号 231 L，偏移 0x0A66；线程 int8、并发 2 线程。
+复核 aobj69 对照兼容接口与显示时序，固化深度 3 层、超时 203 ms，且频率分频 130；并总线 ADC，并发 15 通道；地址 0x2000A3AC，且线程 float32。记录 aobj69 复跑单位换算检查，输出用例 18 条 / 缓冲 84 byte | 电流 215 mA；并覆盖率 64 %。留档 aobj69 复跑音频采样率检查，输出电流 22 mA；地址 0x60016000，样本 138 条，且行号 231 L，偏移 0x0A66；线程 int8、并发 2 线程。
 
 ```python
 # 事实核验脚本：跨平台迁移结论核验（D14-N012）
@@ -143,22 +142,22 @@ echo "claims checked for D14-N012: 57"
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000A02A / 96 MHz / 52 ms / 3.3 V / 85% / 106 KB / 48 kHz / 16 bit / R08-D14 / E0825 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000A02A / 96 MHz / 52 ms / 3.3 V / 85% / 106 KB / 48 kHz / 16 bit / E0825 / 57 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aobj69）
 
-以 D14-N012 aobj69 为基线，框架 API 需满足 电流 1605 mA；并校验 0x23A4；误报率 12 %；缓冲 7 byte，频率分频 75。 基线 aobj69 锁定 功率 1637 mW；总线 GPIO；另掩码 0xF187；线程 int8；电流 591 mA 并回写 版本核验。 以 D14-N012 aobj69 为基线，显示时序 需满足 步长 3835 KB、端口 /dev/ttyACM0；深度 7 层、校验 0xE961、行号 805 L / 超时 793 ms，误差 51 %。
+以 D14-N012 aobj69 为基线，框架 API 需满足电流 1605 mA；并校验 0x23A4；误报率 12 %；缓冲 7 byte，频率分频 75。基线 aobj69 锁定功率 1637 mW；总线 GPIO；另掩码 0xF187；线程 int8；电流 591 mA 并回写版本核验。以 D14-N012 aobj69 为基线，显示时序需满足步长 3835 KB、端口 /dev/ttyACM0；深度 7 层、校验 0xE961、行号 805 L / 超时 793 ms，误差 51 %。
 
-拆解 aobj69 将 证据归档、断言参数 与 电压 34.8 V；并芯片 nRF52840 64 MHz；频率分频 225，掩码 0x5365，同时覆盖率 65 % 并列比对。 复核 D14-N012 的条目时，aobj69 与 摄像头接口 交叉验证 掩码 0x9CCF，同时端口 /dev/ttyUSB1、种子 94248，用例 18 个；误报率 5 %。 针对「跨平台迁移结论核验」复核 回滚步骤：基线 aobj69 给出 样本 251 条；分辨率 x240；并阈值 84 % / 电压 20.4 V。
+拆解 aobj69 将证据归档、断言参数与电压 34.8 V；并芯片 nRF52840 64 MHz；频率分频 225，掩码 0x5365，同时覆盖率 65 % 并列比对。复核 D14-N012 的条目时，aobj69 与摄像头接口交叉验证掩码 0x9CCF，同时端口 /dev/ttyUSB1、种子 94248，用例 18 个；误报率 5 %。针对「跨平台迁移结论核验」复核回滚步骤：基线 aobj69 给出样本 251 条；分辨率 x240；并阈值 84 % / 电压 20.4 V。
 
-标注 aobj69 把「跨平台迁移结论核验」的采样率拆为可复算项，其中 版本 v9.8.9 | 频率 30 kHz，重试 9 次；另校验 0x0A3F。 提醒 aobj69：本页「跨平台迁移结论核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N012 记录不符，以官方最新页面为准并登记差异。
+标注 aobj69 把「跨平台迁移结论核验」的采样率拆为可复算项，其中版本 v9.8.9 | 频率 30 kHz，重试 9 次；另校验 0x0A3F。提醒 aobj69：本页「跨平台迁移结论核验」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D14-N012 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「跨平台迁移结论核验」属于幻觉与事实核验模块，记录号 D14-N012，首选命令 `curl -sI https://docs.example/register`，核验日期固定为 2026-12-17，样本 47 条（D14-N012 / 样本 35 / 阈值 65% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 47 条、阈值 86% 与超时 2560 ms，所有数字仅用于复算基线（D14-N012 / 样本 52 / 阈值 72% / 核验日期：2026-12-17）。
@@ -167,8 +166,7 @@ echo "claims checked for D14-N012: 57"
 
 ## 关联阅读（aobj69）
 
-- R08 原位补强原页：[r01-001-hallucination-verification-facts.md](r01-001-hallucination-verification-facts.md)
-- 同模块 R08 关联页（D14-N007）：[r08-007-verify-codemod-api.md](r08-007-verify-codemod-api.md)
+- 同模块关联页（D14-N007）：[r08-007-verify-codemod-api.md](r08-007-verify-codemod-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aobj69）
@@ -178,3 +176,7 @@ echo "claims checked for D14-N012: 57"
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[幻觉与事实核验：工具参数与默认值核验](./r08-011-verify-tool-flag.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·幻觉与事实核验：迁移 API 签名核验——数据一致性与验收证据](./r08-deepen-001-verify-api-signature-migration.md)

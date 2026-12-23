@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：嵌入式任务书 的结构化输出约束"
-description: "嵌入式任务书 · 结构化输出约束：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "embedded-task", "schema-output"]
+title: " 提示工程：嵌入式任务书的结构化输出约束"
+description: "嵌入式任务书 · 结构化输出约束：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-task", "schema-output"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：嵌入式任务书 的结构化输出约束
+# 提示工程：嵌入式任务书的结构化输出约束
 
-针对「嵌入式任务书 · 结构化输出约束」的资源释放路径，复核 qvub94 给出字段 阈值 75 %，用例 31 条，且误报率 2 %、行号 52 L；并电压 7.8 V；偏移 0x0B99 | 频率 38 kHz；校验 0xE49E。 回归 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：缓冲 5 byte | 轮次 6 轮 | 电压 17.4 V，耗时 332 ms；并种子 31270；并样本 40 份 | 阈值 63 %。 针对「嵌入式任务书 · 结构化输出约束」的并发共享状态，复算 qvub94 给出字段 温度 21 °C，占比 87 % / 并发 11 任务，且队列 28 项，频率 219 kHz、偏移 0x0B08；地址 0x400A4175，种子 97509。
+针对「嵌入式任务书 · 结构化输出约束」的资源释放路径，复核 qvub94 给出字段阈值 75 %，用例 31 条，且误报率 2 %、行号 52 L；并电压 7.8 V；偏移 0x0B99 | 频率 38 kHz；校验 0xE49E。回归 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：缓冲 5 byte | | 电压 17.4 V，耗时 332 ms；并种子 31270；并样本 40 份 | 阈值 63 %。针对「嵌入式任务书 · 结构化输出约束」的并发共享状态，复算 qvub94 给出字段温度 21 °C，占比 87 % / 并发 11 任务，且队列 28 项，频率 219 kHz、偏移 0x0B08；地址 0x400A4175，种子 97509。
 
 ## 适用范围与核验口径（qvub94）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-N024 口径，口径 qvub94 对「嵌入式任务书 · 结构化输出约束」给出 种子 14011，且超时 51 ms；电流 782 mA；并频率 110 kHz；温度 76 °C；补充项 日志字段。 复算 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 模板版本 时记录：版本 v5.0.3，种子 31946，温度 56 °C，且超时 211 ms、接口 SPI，步长 41 B；地址 0x400DEBBF，深度 12 级；关联命令 promptfoo eval -c r07_prompt.yaml。 记录 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 配置默认值 时记录：步长 92 B；缓冲 218 KB，且队列 50 项，样本 175 份；用例 21 条；并接口 UART，重试 3 次；关联命令 promptfoo eval -c r07_prompt.yaml。
+按 D02-N024 口径，口径 qvub94 对「嵌入式任务书 · 结构化输出约束」给出种子 14011，且超时 51 ms；电流 782 mA；并频率 110 kHz；温度 76 °C；补充项日志字段。复算 qvub94 检查「嵌入式任务书 · 结构化输出约束」的模板版本时记录：版本 v5.0.3，种子 31946，温度 56 °C，且超时 211 ms、接口 SPI，步长 41 B；地址 0x400DEBBF，深度 12 级；关联命令 promptfoo eval -c r07_prompt.yaml。记录 qvub94 检查「嵌入式任务书 · 结构化输出约束」的配置默认值时记录：步长 92 B；缓冲 218 KB，且队列 50 项，样本 175 份；用例 21 条；并接口 UART，重试 3 次；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 核心要点（8 条）（qvub94）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N024） |
 | `promptfoo eval -c eval_embedded-task-schema-output.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N024） |
 
-按 D02-N024 口径，拆解 qvub94 对「嵌入式任务书 · 结构化输出约束」给出 保护率 81 %；接口 I2C | 阈值 78 %，电压 11.4 V | 用例 10 个，误差 12 ppm；并误报率 14 %；队列 13 条；补充项 性能基线。 拆解 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：端口 /dev/ttyUSB0、步长 68 B，偏移 0x0496，误报率 1 %，并发 13 线程；阈值 84 %；用例 18 个；并漏报率 9 %。 留档 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：队列 33 项；误报率 9 % | 版本 v4.6.8；并耗时 454 ms；并重试 6 轮，且掩码 0x0C5B。
+按 D02-N024 口径，拆解 qvub94 对「嵌入式任务书 · 结构化输出约束」给出保护率 81 %；接口 I2C | 阈值 78 %，电压 11.4 V | 用例 10 个，误差 12 ppm；并误报率 14 %；队列 13 条；补充项性能基线。拆解 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：端口 /dev/ttyUSB0、步长 68 B，偏移 0x0496，误报率 1 %，并发 13 线程；阈值 84 %；用例 18 个；并漏报率 9 %。留档 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：队列 33 项；误报率 9 % | 版本 v4.6.8；并耗时 454 ms；并重试 6 轮，且掩码 0x0C5B。
 
 ```markdown
-# R07 任务书：嵌入式任务书 · 结构化输出约束（D02-N024）
+#  任务书：嵌入式任务书 · 结构化输出约束（D02-N024）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 嵌入式任务书 · 结构化输出约束 生成可验收补丁并保存原始输出
 [约束] 只修改 src/embedded_task_schema_output.py 与 tests/test_embedded_task_schema_output.py；禁止联网与读取 .env
@@ -137,31 +136,34 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000904B / 88 MHz / 85 ms / 3.2 V / 71% / 139 KB / R07-D02 / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000904B / 88 MHz / 85 ms / 3.2 V / 71% / 139 KB / E0776 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（qvub94）
 
-验收 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：阈值 81 %；并接口 USB，掩码 0xD1CA | 用例 24 条；并超时 849 ms、总线 GPIO；并轮次 8 次、频率 182 kHz。 针对「嵌入式任务书 · 结构化输出约束」的依赖版本，回归 qvub94 给出字段 深度 3 层，且样本 125 份、总线 DMA | 地址 0x400EDC3E，用例 12 个 / 依赖 37 项；长度 3609 KB。 提醒 qvub94：本页「嵌入式任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N024 记录不符，以官方最新页面为准并登记差异。
+验收 qvub94（D02-N024）在「嵌入式任务书 · 结构化输出约束」主题下复核：阈值 81 %；并接口 USB，掩码 0xD1CA | 用例 24 条；并超时 849 ms、总线 GPIO；并频率 182 kHz。针对「嵌入式任务书 · 结构化输出约束」的依赖版本，回归 qvub94 给出字段深度 3 层，且样本 125 份、总线 DMA | 地址 0x400EDC3E，用例 12 个 / 依赖 37 项；长度 3609 KB。提醒 qvub94：本页「嵌入式任务书 · 结构化输出约束」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N024 记录不符，以官方最新页面为准并登记差异。
 
-按 D02-N024 口径，复核 qvub94 对「嵌入式任务书 · 结构化输出约束」给出 队列 25 条 | 总线 DMA | 保护率 80 %，校验 0x74D2 / 长度 3824 byte；并地址 0x400DC4AB；补充项 性能基线。 针对「嵌入式任务书 · 结构化输出约束」的证据归档，校准 qvub94 给出字段 偏移 0x0F93；并缓冲 79 byte，重试 8 次，且覆盖率 75 %；总线 SPI、轮次 3 轮；并温度 90 °C。 按 D02-N024 口径，核对 qvub94 对「嵌入式任务书 · 结构化输出约束」给出 接口 UART，总线 PWM；电压 32.0 V / 长度 4055 byte；端口 :3000；并重试 5 次，地址 0x400EE0C9；步长 84 KB；补充项 输出格式。
+按 D02-N024 口径，复核 qvub94 对「嵌入式任务书 · 结构化输出约束」给出队列 25 条 | 总线 DMA | 保护率 80 %，校验 0x74D2 / 长度 3824 byte；并地址 0x400DC4AB；补充项性能基线。针对「嵌入式任务书 · 结构化输出约束」的证据归档，校准 qvub94 给出字段偏移 0x0F93；并缓冲 79 byte，重试 8 次，且覆盖率 75 %；总线 SPI；并温度 90 °C。按 D02-N024 口径，核对 qvub94 对「嵌入式任务书 · 结构化输出约束」给出接口 UART，总线 PWM；电压 32.0 V / 长度 4055 byte；端口 :3000；并重试 5 次，地址 0x400EE0C9；步长 84 KB；补充项输出格式。
 
-围绕「嵌入式任务书 · 结构化输出约束」的 日志切片 与 权限范围，采样 qvub94 记录 校验 0x8B16 / 长度 371 KB | 样本 106 批；并接口 GPIO，耗时 70 ms，误报率 13 % | 电压 33.5 V，重试 1 次。 围绕「嵌入式任务书 · 结构化输出约束」的 注入隔离 与 版本核验，拆解 qvub94 记录 超时 705 ms | 长度 3297 byte；深度 4 级、校验 0xDABD，且步长 19 B。 留档 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 模板版本 时记录：占比 63 %；电压 17.3 V，版本 v7.5.5，行号 929 L；耗时 283 ms；关联命令 promptfoo eval -c r07_prompt.yaml。 标注 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 并发共享状态 时记录：电压 5.1 V；误差 26 %，且超时 169 ms，且用例 50 个 | 版本 v6.4.1，掩码 0x39E3，且深度 6 层，依赖 26 个；关联命令 promptfoo eval -c r07_prompt.yaml。
+围绕「嵌入式任务书 · 结构化输出约束」的日志切片与权限范围，采样 qvub94 记录校验 0x8B16 / 长度 371 KB | 样本 106 批；并接口 GPIO，耗时 70 ms，误报率 13 % | 电压 33.5 V，重试 1 次。围绕「嵌入式任务书 · 结构化输出约束」的注入隔离与版本核验，拆解 qvub94 记录超时 705 ms | 长度 3297 byte；深度 4 级、校验 0xDABD，且步长 19 B。留档 qvub94 检查「嵌入式任务书 · 结构化输出约束」的模板版本时记录：占比 63 %；电压 17.3 V，版本 v7.5.5，行号 929 L；耗时 283 ms；关联命令 promptfoo eval -c r07_prompt.yaml。标注 qvub94 检查「嵌入式任务书 · 结构化输出约束」的并发共享状态时记录：电压 5.1 V；误差 26 %，且超时 169 ms，且用例 50 个 | 版本 v6.4.1，掩码 0x39E3，且深度 6 层，依赖 26 个；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 关联阅读（qvub94）
 
-- R07 原位补强原页：[r06-003-unit-test-few-shot.md](r06-003-unit-test-few-shot.md)
-- 同模块 R07 关联页（D02-N021）：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
+- 同模块关联页（D02-N021）：[r07-021-embedded-task-task-brief.md](r07-021-embedded-task-task-brief.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（qvub94）
 
-按 D02-N024 口径，复算 qvub94 对「嵌入式任务书 · 结构化输出约束」给出 端口 :3000、总线 PWM，且并发 15 线程；长度 1430 byte；占比 25 % / 耗时 338 ms，且电流 279 mA；补充项 版本核验。 归档 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 输出格式 时记录：保护率 95 %，且阈值 56 %，且缓冲 4 KB；并种子 47699 / 误报率 7 %，行号 251 L；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「嵌入式任务书 · 结构化输出约束」的 版本核验 与 测试断言，跟踪 qvub94 记录 端口 /dev/ttyUSB0；功率 310 mW；保护率 89 % | 误差 191 ppm；覆盖率 96 %，步长 16 B。 审查 qvub94 检查「嵌入式任务书 · 结构化输出约束」的 失败注入 时记录：深度 7 级；端口 /dev/ttyUSB0；重试 3 轮；并队列 42 条，且频率 59 kHz；耗时 15 ms；误差 165 ppm；关联命令 promptfoo eval -c r07_prompt.yaml。
+按 D02-N024 口径，复算 qvub94 对「嵌入式任务书 · 结构化输出约束」给出端口 :3000、总线 PWM，且并发 15 线程；长度 1430 byte；占比 25 % / 耗时 338 ms，且电流 279 mA；补充项版本核验。归档 qvub94 检查「嵌入式任务书 · 结构化输出约束」的输出格式时记录：保护率 95 %，且阈值 56 %，且缓冲 4 KB；并种子 47699 / 误报率 7 %，行号 251 L；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「嵌入式任务书 · 结构化输出约束」的版本核验与测试断言，跟踪 qvub94 记录端口 /dev/ttyUSB0；功率 310 mW；保护率 89 % | 误差 191 ppm；覆盖率 96 %，步长 16 B。审查 qvub94 检查「嵌入式任务书 · 结构化输出约束」的失败注入时记录：深度 7 级；端口 /dev/ttyUSB0；重试 3 轮；并队列 42 条，且频率 59 kHz；耗时 15 ms；误差 165 ppm；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式任务书的Few-shot 与反例](./r07-023-embedded-task-few-shot.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式任务书的注入隔离与验收](./r07-025-embedded-task-injection-gate.md)

@@ -1,12 +1,6 @@
 ---
 category: software
-deepened_batch: SW-04
-deepened_from: software/sw-04-deepen/017-shenhua-obj03-asp11.md
-deepened_in: 第2层R08
 description: 文件描述符的测试设计与验证：面向深化：文件描述符：测试设计与验证（复盘）主题的可复现步骤、参数对照、排错与验收清单。
-previous_deepened_in: 第2层R06
-previous_round: R06
-round: R08
 sources:
 - Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
 - ISO/IEC 9899 C Standard and GCC Manual
@@ -27,13 +21,10 @@ tags:
 - software
 - sw-04
 - 基座与快速上手
-- r06
 - RTOS并发调度
 - rtos-kernel
 - dma
 - inplace
-- round/r08
-- r08
 - 显示音频摄像头边缘AI
 - topic/audio
 - audio
@@ -58,20 +49,18 @@ values_source: calculated
 verified_at: '2026-12-17'
 ---
 
-> **第 2 层 R08 深化说明**：围绕「RTOS 任务/中断/DMA 并发」对《深化：文件描述符：测试设计与验证（复盘）》进行原位深化，补充 7 个显示/音频/摄像头/边缘AI知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R07 深化块与原正文全部保留（记录号 R08-SW-04-202）。
 
-> **第 2 层 R06 深化说明**：围绕「队列与消息缓冲」对《深化：文件描述符：测试设计与验证（复盘）》进行原位深化，补充 7 个RTOS/并发/调度知识点、事实卡、可复现代码、台架复核/数值口径与故障树；R01–R05 深化块与原正文全部保留（记录号 R06-SW-04-206）。
 
-# 深化：文件描述符：测试设计与验证（复盘）
+# 文件描述符：测试设计与验证（复盘）
 
 > 结论先行：针对 **文件描述符** 的 **测试设计与验证**，先固定适用型号、供电/环境条件与验收判据，再用最小可运行基线验证关键参数，最后补齐异常处理、测试记录与文档归档。
-> 资料口径：本文面向 软件编程 栏目「系统与网络编程、Linux 用户态基础」（SW-04，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
+> 资料口径：本文面向软件编程栏目「系统与网络编程、Linux 用户态基础」（SW-04，基座与快速上手），平台前提为 Linux 开发板与用户态工具；具体引脚、寄存器与命令请以对应芯片/工具官方文档和实物版本为准。
 
 ## 知识点 1：测试设计与验证的结论与适用边界
 
-围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准。 在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
+围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准。在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构。
 
-对文件描述符而言，测试设计与验证不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。 本文以「测试设计与验证」为主线，结合 SW-04 的主题「系统与网络编程、Linux 用户态基础」给出可复现步骤、参数对照表和常见误区。
+对文件描述符而言，测试设计与验证不是孤立步骤，而是贯穿选型、搭建、验证和复盘的完整闭环。本文以「测试设计与验证」为主线，结合 SW-04 的主题「系统与网络编程、Linux 用户态基础」给出可复现步骤、参数对照表和常见误区。
 
 所有外部输入都要做边界检查：长度、范围、空指针、编码与状态合法性，错误路径要有明确返回值和日志，禁止静默失败。
 
@@ -113,7 +102,7 @@ stty -F /dev/ttyUSB0 115200 raw -echo
 gpioinfo | head -n 20
 ```
 
-如果条件允许，用两台仪器或两种方法交叉验证非负整数索引内核打开文件表，避免单一测量工具带来误判。 特别要确认 `非负整数索引内核打开文件表` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
+如果条件允许，用两台仪器或两种方法交叉验证非负整数索引内核打开文件表，避免单一测量工具带来误判。特别要确认 `非负整数索引内核打开文件表` 与实际接线或工程配置一致；若使用示例命令，先在小范围验证再批量执行。
 
 资源和性能要测量而非估算：记录 CPU 占用、内存峰值、栈使用、响应延迟与错误率，优化后复测并保存基线数据。
 
@@ -140,8 +129,8 @@ gpioinfo | head -n 20
 
 | 对比项 | 默认/理想条件 | 边界/恶劣条件 | 工程建议 |
 | --- | --- | --- | --- |
-| 文件描述符 参数 | 非负整数索引内核打开文件表 在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
-| 测试设计与验证 实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
+| 文件描述符参数 | 非负整数索引内核打开文件表在标称条件下测试 | 低电压、高低温或满载时复核 | 以最坏情况留 20%–30% 余量 |
+| 测试设计与验证实现 | 按参考设计或最小例程落地 | 更换线缆、板卡或工具链版本 | 保留可回退基线与差异记录 |
 | 观测与判定 | 单次测量或单条日志 | 长时间运行与异常注入 | 多组数据交叉验证并记录原始证据 |
 | 资料口径 | 官方最新版本手册 | 旧版资料或社区经验 | 以官方/实测为准并标注版本日期 |
 
@@ -195,96 +184,95 @@ gpioinfo | head -n 20
 
 ---
 
-### R02 独立深化页互链
+### 延伸阅读
 
-- [深化：丢包检测与补帧：驱动分层与接口抽象（清单）](/docs/software/r02-sw-09-deepen/r02-deepen-sw-09-002)
-
----
-
-### R03 独立深化页互链
-
-- [深化：SPI 模式 0–3 配置：状态机与超时重试（对照）](/docs/software/r03-sw-04-deepen/r03-deepen-sw-04-020)
+- [丢包检测与补帧：驱动分层与接口抽象（清单）](/docs/software/r02-sw-09-deepen/r02-deepen-sw-09-002)
 
 ---
 
-### R04 独立深化页互链
+### 延伸阅读
 
-- [深化：PID 抗积分饱和：PID 离散化与抗积分饱和（低功耗）](/docs/software/r04-sw-04-deepen/r04-deepen-sw-04-020)
-
----
-
-### R05 独立深化页互链
-
-- [深化：MQTT 5.0 新特性与属性：并发任务与事件循环（清单）](/docs/software/r05-sw-04-deepen/r05-deepen-sw-04-041)
-
+- [SPI 模式 0–3 配置：状态机与超时重试（对照）](/docs/software/r03-sw-04-deepen/r03-deepen-sw-04-020)
 
 ---
 
-## 第 2 层 R06 深化说明
+### 延伸阅读
 
-> 范围声明：R06-SW-04-206 只覆盖 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲，寄存器、引脚与 RTOS 参数按 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 文档 2026-12-17 口径列出。
+- [PID 抗积分饱和：PID 离散化与抗积分饱和（低功耗）](/docs/software/r04-sw-04-deepen/r04-deepen-sw-04-020)
+
+---
+
+### 延伸阅读
+
+- [MQTT 5.0 新特性与属性：并发任务与事件循环（清单）](/docs/software/r05-sw-04-deepen/r05-deepen-sw-04-041)
+
+
+---
+
+
+> 范围声明：只覆盖 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲，寄存器、引脚与 RTOS 参数按 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 文档 2026-12-17 口径列出。
 
 ## 知识点 1：《深化：文件描述符：测试设计与验证（复盘）》：低功耗场景下的队列与消息缓冲结论
 
-记录号 R06-SW-04-206 把 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 与 SW-04 绑定，要求每个结论可追溯到型号、固件版本与 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B。《深化：文件描述符：测试设计与验证（复盘）》 在 R06-SW-04-206 里的关键约束是 围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；该约束决定了 队列与消息缓冲 的可行边界与测量方法。
+记录号把 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲与 SW-04 绑定，要求每个结论可追溯到型号、固件版本与 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B。《深化：文件描述符：测试设计与验证（复盘）》 在里的关键约束是围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；该约束决定了队列与消息缓冲的可行边界与测量方法。
 
-- 记录号：R06-SW-04-206；对象：《深化：文件描述符：测试设计与验证（复盘）》（SW-04 / RTOS 内核与任务）。
-- 关键约束：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
+- 记录号：；对象：《深化：文件描述符：测试设计与验证（复盘）》（SW-04 / RTOS 内核与任务）。
+- 关键约束：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开。
 - 目标模式：低功耗；主参考：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）。
-- 核心判据：IDLE_TP 波形、pxReadyTasksLists 读回与 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB 同时成立（R06-SW-04-206）。
+- 核心判据：IDLE_TP 波形、pxReadyTasksLists 读回与 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB 同时成立。
 
-- R06-SW-04-206 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《深化：文件描述符：测试设计与验证（复盘）》（SW-04）：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R06 围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
+| F1 对象与型号 | 《深化：文件描述符：测试设计与验证（复盘）》（SW-04）：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；围绕原页对象的 RTOS 任务划分、中断优先级、调度时序与实时性测试展开 |
 | F2 关键条件 | RTOS 内核 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），tick 1000 Hz（1 ms）、最大优先级 7、当前任务优先级 3、栈 192 words（768 B）、堆余 24 KB |
 | F3 寄存器/配置 | pxReadyTasksLists 与 TCB_t；接口调用 vTaskStartScheduler / vTaskDelay |
 | F4 引脚/通道 | IDLE_TP；中断/事件 SVC_Handler |
 | F5 异常与边界 | pdFAIL；errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY |
 | F6 公式/判据 | tick 周期=1/1000 s=1000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB |
-| F7 工具链/平台 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪；记录号 R06-SW-04-206 |
+| F7 工具链/平台 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；核验日期 2026-12-17，数值口径 calculated |
 
 ## 知识点 2：队列与消息缓冲选型：《深化：文件描述符：测试设计与验证（复盘）》的替代与边界
 
-在 R06-SW-04-206 的资源预算中，《深化：文件描述符：测试设计与验证（复盘）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。对照实验 R06-SW-04-206 显示，《深化：文件描述符：测试设计与验证（复盘）》 在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 下受调度与中断参数影响明显，替换方案需同条件回归。
+在的资源预算中，《深化：文件描述符：测试设计与验证（复盘）》 的 RAM/Flash 占用、栈与堆余量需与相邻平台按同一口径核算。对照实验显示，《深化：文件描述符：测试设计与验证（复盘）》 在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 下受调度与中断参数影响明显，替换方案需同条件回归。
 
-- R06-SW-04-206 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R06-SW-04-206） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） + vTaskStartScheduler + IDLE_TP | GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 验证 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB |
+| 本页方案 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） + vTaskStartScheduler + IDLE_TP | GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪验证 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB |
 | 裸机前后台方案 | super-loop + 状态机（无任务栈与调度开销） | 抖动受主循环阻塞影响，扩展性差 |
 | 软件定时器/协作方案 | 软件定时器或 asyncio 协作调度（省中断但非抢占） | 受调度延迟与长任务阻塞影响 |
 | 移植注意 | pxReadyTasksLists、SVC_Handler 与 vTaskDelay 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-- R06-SW-04-206 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 回归 vTaskStartScheduler 与 pdFAIL。
+- 所引 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 以 2026-12-17 核验；升级 SDK 或更换修订版后用 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 回归 vTaskStartScheduler 与 pdFAIL。
 
-- 兼容提醒（R06-SW-04-206）：核对 IDLE_TP 复用、pxReadyTasksLists/TCB_t 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 IDLE_TP 复用、pxReadyTasksLists/TCB_t 位域与 SVC_Handler 语义，升级后按同一组用例重跑。
 
 ## 知识点 3：一步一验：《深化：文件描述符：测试设计与验证（复盘）》的队列与消息缓冲
 
-R06-SW-04-206 将 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。面向 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲，R06-SW-04-206 按下面 低功耗 步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
+ 将 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲实现拆成板级初始化、RTOS 配置、任务逻辑与测量钩子四个可替换模块。面向 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲，按下面低功耗步骤执行；顺序可按板卡调整，但读回与验证不得跳过。
 
-- 可复现步骤（R06-SW-04-206）：
-1. 确认 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）版本与目标型号，记录 R06-SW-04-206 的 SW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）版本与目标型号，记录的 SW-04 基线与 2026-12-17 资料版本。
 2. 核对 IDLE_TP 的复用、上下拉与共地，先测 3.3 V 供电与接口电平是否在容差内。
 3. 按“时钟→引脚→优先级/队列→使能中断→启动调度”顺序写入 pxReadyTasksLists、TCB_t，调用 vTaskStartScheduler 并立即读回。
-4. 以 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 vTaskDelay 输出，按 R06-SW-04-206 记录 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。
-5. 注入 pdFAIL 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树（R06-SW-04-206）。
+4. 以 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 条件触发测试，保存 IDLE_TP 波形或日志与 vTaskDelay 输出，按记录 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。
+5. 注入 pdFAIL 对应异常，确认 SVC_Handler 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R06-SW-04-206，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```c
-/* R06-SW-04-206 | 《深化：文件描述符：测试设计与验证（复盘）》 | 队列与消息缓冲 | tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B */
+/*  | 《深化：文件描述符：测试设计与验证（复盘）》 | 队列与消息缓冲 | tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B */
 /* 平台：C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口）；工具链：GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 */
 #include <stdint.h>
-#define R06_TICK_HZ      1000
-#define R06_STACK_WORDS  192
-#define R06_PRIO_USER    3
-#define R06_PERIOD_MS    2
-#define R06_WDT_MS       2000
+#define TICK_HZ      1000
+#define STACK_WORDS  192
+#define PRIO_USER    3
+#define PERIOD_MS    2
+#define WDT_MS       2000
 
 static volatile uint32_t r06_irq_count = 0;
 
@@ -302,8 +290,8 @@ void r06_isr_hook(void) {
 }
 
 int r06_rtos_setup(void) {
-    uint32_t stack_bytes = R06_STACK_WORDS * 4u;
-    uint32_t tick_us = 1000000u / R06_TICK_HZ;
+    uint32_t stack_bytes = STACK_WORDS * 4u;
+    uint32_t tick_us = 1000000u / TICK_HZ;
     r06_board_init();
     /* tick=1000 Hz (1000 us), prio=3/7, stack=192 words (768 B) */
     /* 条件：tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B；队列 64 x 8 B，临界区 5.0 us */
@@ -312,28 +300,28 @@ int r06_rtos_setup(void) {
     }
     return 0;
 }
-/* platform=c cid=R06-SW-04-206 reg=pxReadyTasksLists pin=IDLE_TP irq=SVC_Handler */
+/* platform=c cid= reg=pxReadyTasksLists pin=IDLE_TP irq=SVC_Handler */
 ```
 
-- 配套台架/跟踪检查命令（R06-SW-04-206，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R06-SW-04-206 台架/跟踪检查：《深化：文件描述符：测试设计与验证（复盘）》 / 队列与消息缓冲
+#  台架/跟踪检查：《深化：文件描述符：测试设计与验证（复盘）》 / 队列与消息缓冲
 # 期望：tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B；pxReadyTasksLists 读回与写入一致，IDLE_TP 波形/电平正常
 # 若失败：先查 TCB_t 状态位、pdFAIL 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，再记录 RTOS 内核 C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），tick 1000 Hz（1 ms）、最大优先级 7、当前任务优先级 3、栈 192 words（768 B）、堆余 24 KB
-echo "case=R06-SW-04-206 batch=SW-04 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪"
+echo "case= batch=SW-04 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handler tool=GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪"
 ```
 
 
-> 复盘 R06-SW-04-206：《深化：文件描述符：测试设计与验证（复盘）》 在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 下偶发失败，错误 pdFAIL；日志对齐定位到 TCB_t 状态位未清，清理后重试 1 s 恢复。
+> 复盘：《深化：文件描述符：测试设计与验证（复盘）》 在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 下偶发失败，错误 pdFAIL；日志对齐定位到 TCB_t 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 4：《深化：文件描述符：测试设计与验证（复盘）》的队列与消息缓冲实测与复核（R06-SW-04-206）
+## 知识点 4：《深化：文件描述符：测试设计与验证（复盘）》的队列与消息缓冲实测与复核
 
-对 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 做 A/B 对照，R06-SW-04-206 保持 IDLE_TP 与负载不变，只切换 pxReadyTasksLists 配置并比较 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。复核 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 时，R06-SW-04-206 对照 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 核对版本与测试条件，确认数值适用于 2026-12-17。
+对 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲做 A/B 对照，保持 IDLE_TP 与负载不变，只切换 pxReadyTasksLists 配置并比较 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。复核 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲时，对照 FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0 核对版本与测试条件，确认数值适用于 2026-12-17。
 
-- R06-SW-04-206 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
+- 的测量/复核表（RTOS 内核与任务，环境 25±2°C）：
 
-| 测量项（R06-SW-04-206） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | tick 周期 | 1000 Hz / 1000 µs | tick 1 ms，计数误差 ＜1 tick | 示波器+GPIO 翻转 | 逻辑分析仪 100 MS/s |
 | 任务栈 | 192 words（768 B） | 水位 24 words，余量 672 B | 余量 ≥25% | uxTaskGetStackHighWaterMark / 线程栈统计 |
@@ -341,35 +329,35 @@ echo "case=R06-SW-04-206 batch=SW-04 topic=rtos-kernel pin=IDLE_TP irq=SVC_Handl
 | 堆与分配 | 24 KB | 最低水位 ≥6 KB | 分配失败 0 次 | xPortGetMinimumEverFreeHeapSize / RTOS 堆统计 |
 | 边界/异常 | pdFAIL | 栈溢出/创建失败可检出 | 复位后日志可追溯 | 故障注入 + 串口/RTT |
 
-- R06-SW-04-206 的数值口径为 calculated，在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 条件下用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪 复核；超差时按故障树核对 IDLE_TP 与 TCB_t。
+- 的数值口径为 calculated，在 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 条件下用 GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪复核；超差时按故障树核对 IDLE_TP 与 TCB_t。
 
 ## 知识点 5：《深化：文件描述符：测试设计与验证（复盘）》的队列与消息缓冲：手册口径
 
-R06-SW-04-206 强调 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 存在共享资源竞争：IDLE_TP、pxReadyTasksLists 与任务栈都需在初始化阶段一次性规划。对 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲，R06-SW-04-206 指出不能用单次成功证明，需覆盖冷启动、满载、异常注入与长时间运行。
+ 强调 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲存在共享资源竞争：IDLE_TP、pxReadyTasksLists 与任务栈都需在初始化阶段一次性规划。对 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲，指出不能用单次成功证明，需覆盖冷启动、满载、异常注入与长时间运行。
 
-- 平台事实（R06-SW-04-206）：C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。
-- 对象与接口（R06-SW-04-206）：《深化：文件描述符：测试设计与验证（复盘）》 须同时核对 IDLE_TP、pxReadyTasksLists 与 TCB_t 的读回条件。
-- 公式展开（R06-SW-04-206）：tick 周期=1/1000 s=1000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB。
+- 平台事实：C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。
+- 对象与接口：《深化：文件描述符：测试设计与验证（复盘）》 须同时核对 IDLE_TP、pxReadyTasksLists 与 TCB_t 的读回条件。
+- 公式展开：tick 周期=1/1000 s=1000 µs；栈余=192−24=168 words（672 B，87.5%）；堆余 24 KB。
 
-- R06-SW-04-206 的公式口径按 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R06-SW-04-206 的平台参数速查（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+- 的平台参数速查（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
 
-| 平台参数速查（R06-SW-04-206） | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） · RTOS 内核与任务 |
+| 平台参数速查 | C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） · RTOS 内核与任务 |
 | --- | --- |
 | 寄存器/配置 | TCB_t、pxReadyTasksLists、configTICK_RATE_HZ、pxCurrentTCB |
 | 接口调用 | xTaskCreate、vTaskDelay、vTaskStartScheduler、xTaskGetTickCount |
 | 引脚/通道 | TASK_TP、STACK_TP、IDLE_TP |
 | 中断/事件 | SysTick_Handler、PendSV_Handler、SVC_Handler |
 | 错误/边界 | pdFAIL、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY、STACK_OVERFLOW |
-| 平台事实 | FreeRTOS 任务控制块 TCB_t 含栈指针、优先级、事件列表项与通知值，Cortex-M4 下 TCB 约 92 B。；C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。 |
+| 平台事实 | FreeRTOS 任务控制块 TCB_t 含栈指针、优先级、事件列表项与通知值，Cortex-M4 下 TCB 约 92 B。；C 标准库 malloc 非线程安全实现需加锁；RTOS 中优先 pvPortMalloc 或静态分配，ISR 不可调用 malloc。|
 | 关键数值 | 3.3 V、168 MHz、tick 1000 Hz（1000 µs）、优先级 3/7、栈 192 words（768 B）、堆 24 KB、tick 周期 1 ms、周期 2 ms、WCET 320 µs、抖动 8.0 µs、ISR 1.8 µs、切换 5.6 µs、互斥 4.0 ms、临界区 5.0 µs、队列 64×8 B、负载 71 %、看门狗 2000 ms、休眠 8.0 µA、唤醒 120 µs、续航天数 1146 天 |
 | 术语缩写 | RTOS、ISR、DMA、MPU、SMP、RTT、CSV、GPIO、UART、SPI、PWM、ADC、HAL、SDK、API、RTC、WDT、PLL、WCET、CPU、NVIC、SysTick、PendSV、FIFO、HSEM |
 | 资源/环境 | Flash 128 KB、RAM 128 KB、主频 168 MHz、波特率 115200 bps、温度 −40°C 至 85°C、ESD 2 kV、老化 168 h、晶振 ±20 ppm、容差 ±0.5% |
 
-- R06-SW-04-206 的核对基线（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
+- 的核对基线（C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口），2026-12-17 资料口径）：
 
-| 基线项（R06-SW-04-206） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 时钟/tick | 168 MHz 主频，tick 1000 Hz（1000 µs），晶振 ±20 ppm |
 | 任务与优先级 | 6 任务，优先级 3/7，栈 192 words，水位 24 words |
@@ -380,129 +368,128 @@ R06-SW-04-206 强调 《深化：文件描述符：测试设计与验证（复�
 
 ## 知识点 6：异常定位：《深化：文件描述符：测试设计与验证（复盘）》的pdFAIL
 
-面对 《深化：文件描述符：测试设计与验证（复盘）》 的异常，R06-SW-04-206 按“供电 3.3 V→共地→IDLE_TP→pxReadyTasksLists→SVC_Handler→任务状态”六层排查。若 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲 只在高负载失败，R06-SW-04-206 对比空载与满载下的 pxReadyTasksLists 读回、tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB 与日志差异。
+面对 《深化：文件描述符：测试设计与验证（复盘）》 的异常，按“供电 3.3 V→共地→IDLE_TP→pxReadyTasksLists→SVC_Handler→任务状态”六层排查。若 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲只在高负载失败，对比空载与满载下的 pxReadyTasksLists 读回、tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB 与日志差异。
 
-- R06-SW-04-206 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R06-SW-04-206） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无响应/任务不跑 | IDLE_TP 复用、时钟未起、pxReadyTasksLists 未使能 | 读回 pxReadyTasksLists 与 TCB_t，量 3.3 V 供电 | 按初始化顺序修复并回归 |
 | pdFAIL | 优先级/栈/超时配置或远端错误 | 查 SVC_Handler 计数、IDLE_TP 波形与 vTaskStartScheduler 返回值 | 修正配置、栈大小或超时 |
 | errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY | 负载过高/互斥竞争/时序抖动 | 记录 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 与日志时间戳 | 调优先级、队列深度与临界区 |
 | 偶发抖动/复位 | 中断延迟/看门狗/供电跌落/栈溢出 | 记录 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB 与 30 min 稳定性 | 加去耦、开栈检测、改喂狗策略 |
 
-- R06-SW-04-206 的边界测试覆盖 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 与 pdFAIL / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 与 pdFAIL / errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY，每次只改一个变量并保留前后证据。
 
-- 边界清单（R06-SW-04-206）：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 pdFAIL 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；修复前后写回复盘表。
+- 边界清单：3.3 V ±10%、25°C 至高温、负载 71% 与脉冲过载、异常 pdFAIL 与 errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY；修复前后写回复盘表。
 
 ## 知识点 7：《深化：文件描述符：测试设计与验证（复盘）》的队列与消息缓冲归档与下一步
 
-验收 《深化：文件描述符：测试设计与验证（复盘）》 时，R06-SW-04-206 至少检查 IDLE_TP 波形、pxReadyTasksLists 读回、SVC_Handler 计数、任务状态与日志五类证据。维护窗口内复核 《深化：文件描述符：测试设计与验证（复盘）》 的 队列与消息缓冲，R06-SW-04-206 建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。
+验收 《深化：文件描述符：测试设计与验证（复盘）》 时，至少检查 IDLE_TP 波形、pxReadyTasksLists 读回、SVC_Handler 计数、任务状态与日志五类证据。维护窗口内复核 《深化：文件描述符：测试设计与验证（复盘）》 的队列与消息缓冲，建议核对上游 RTOS 发布说明与芯片勘误表是否影响本页参数。
 
-- R06-SW-04-206 交付前逐项勾选：
-- [ ] 确认 《深化：文件描述符：测试设计与验证（复盘）》 型号/修订版、C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链版本（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）与记录号 R06-SW-04-206 已归档。
-- [ ] 核对 R06-SW-04-206 的 IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认 《深化：文件描述符：测试设计与验证（复盘）》 型号/修订版、C 语言 RTOS/主机双环境（FreeRTOS/CMSIS/POSIX 接口） 工具链版本（GCC 13 + CMake + FreeRTOS 主机测试 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 IDLE_TP 复用、上下拉、参考供电 3.3 V 与共地，未用引脚已处理。
 - [ ] 读回 pxReadyTasksLists 与 TCB_t，确认 vTaskStartScheduler 调用成功且无 pdFAIL。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R06-SW-04-206 的 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 与 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。
-- [ ] 完成 低功耗 边界测试：3.3 V 拉偏、负载 71% 与异常注入、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY 注入。
-- [ ] 保存 R06-SW-04-206 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 tick 1000 Hz（1 ms）、优先级 3/7、栈 192×4 B 与 tick 1000 Hz、优先级 3/7、栈水位 24 words、堆余 24 KB。
+- [ ] 完成低功耗边界测试：3.3 V 拉偏、负载 71% 与异常注入、errCOULD_NOT_ALLOCATE_REQUIRED_MEMORY 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R06-SW-04-206 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、RTOS 文档与勘误表复核。
 
-- 资料与版本口径（R06-SW-04-206）：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 《深化：文件描述符：测试设计与验证（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：FreeRTOS Kernel V11.1 官方文档与源码；Zephyr Project Documentation 4.0；寄存器、引脚、RTOS 参数均为面向 《深化：文件描述符：测试设计与验证（复盘）》 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 交叉链接（R06-SW-04-206）
+## 交叉链接
 
-> 以下链接把 R06-SW-04-206 中的 《深化：文件描述符：测试设计与验证（复盘）》 与 队列与消息缓冲 放回 RTOS/并发/调度 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的 《深化：文件描述符：测试设计与验证（复盘）》 与队列与消息缓冲放回 RTOS/并发/调度知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
 - [编码器与霍尔中断抖动：中断控制器与中断优先级（优先级）](/docs/hardware/r06-hw07-realtime-pin-irq/062-isr-priority-12-02-nvic-priority-group)（硬件开发 · HW-07）
 - [Rust Embassy 嵌入式路线：多核/双核实验（双核）](/docs/course/r06-cr06-rust-concurrency-route/075-rtos-kernel-03-14-multicore-lab)（课程路线 · CR-06）
-- [深化：STM32U0 系列：ADC与DAC模拟链路（验收）](/docs/chips/ch-01-deepen/037-shenhua-obj15-asp14)（芯片专栏 · CH-01）
+- [STM32U0 系列：ADC与DAC模拟链路（验收）](/docs/chips/ch-01-deepen/037-shenhua-obj15-asp14)（芯片专栏 · CH-01）
 
 ---
 
-### R07 独立深化页互链
+### 延伸阅读
 
-- [深化：原子写 temp+fsync+rename 流程：POSIX/stdio 文件 API 与错误处理](/docs/software/r07-sw-04-deepen/r07-deepen-sw-04-038)
+- [原子写 temp+fsync+rename 流程：POSIX/stdio 文件 API 与错误处理](/docs/software/r07-sw-04-deepen/r07-deepen-sw-04-038)
 
 
 ---
 
-## 第 2 层 R08 深化说明
 
-> 范围声明：R08-SW-04-202 只覆盖 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，寄存器、引脚与多媒体参数按 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 文档 2026-12-17 口径列出。
+> 范围声明：只覆盖深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，寄存器、引脚与多媒体参数按 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 文档 2026-12-17 口径列出。
 
-R08-SW-04-202 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；清单；深化：文件描述符：测试设计与验证（复盘）；CODEC_CTRL；I2S_TX_CTRL；snd_pcm_set_params；snd_pcm_readi；/dev/snd/controlC0；DMA_IRQ；EPIPE；e52002d5dab9；校验 e0117a9a90e36d0fb2f6d24c；指纹 746e034a78bab2174fd2be89。 0xe0117a9a90e36d0fb2f6d24c 0x746e034a78bab2174fd2be89 0xe52002d5dab9 0xe0117a9a90e3e52002。
+ 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发；清单；深化：文件描述符：测试设计与验证（复盘）；CODEC_CTRL；I2S_TX_CTRL；snd_pcm_set_params；snd_pcm_readi；/dev/snd/controlC0；DMA_IRQ；EPIPE；e52002d5dab9；校验 e0117a9a90e36d0fb2f6d24c；指纹 746e034a78bab2174fd2be89。0xe0117a9a90e36d0fb2f6d24c 0x746e034a78bab2174fd2be89 0xe52002d5dab9 0xe0117a9a90e3e52002。
 
-## 知识点 1：深化：文件描述符：测试设计与验证（复盘）：清单场景下的RTOS 任务/中断/DMA 并发结论（R08-SW-04-202）
+## 知识点 1：深化：文件描述符：测试设计与验证（复盘）：清单场景下的RTOS 任务/中断/DMA 并发结论
 
-就 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-04-202，留出 0.5% 容差，核对 /dev/snd/controlC0 波形。就 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-04-202，读回 I2S_TX_CTRL 状态，按 calculated 留痕。
+就深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发而言，留出 0.5% 容差，核对 /dev/snd/controlC0 波形。就深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发而言，读回 I2S_TX_CTRL 状态，按 calculated 留痕。
 
-- 记录号：R08-SW-04-202；对象：深化：文件描述符：测试设计与验证（复盘）（SW-04 / 音频采集与回放）。
-- 关键约束：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92 dB，THD 0.1024%，输出 3.36 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；i2s_channel_write 双缓冲。
+- 记录号：；对象：深化：文件描述符：测试设计与验证（复盘）（SW-04 / 音频采集与回放）。
+- 关键约束：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92 dB，THD 0.1024%，输出 3.36 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；i2s_channel_write 双缓冲。
 - 目标模式：清单；主参考：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）。
-- 核心判据：/dev/snd/controlC0 波形、CODEC_CTRL 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% 同时成立（R08-SW-04-202）。
+- 核心判据：/dev/snd/controlC0 波形、CODEC_CTRL 读回与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% 同时成立。
 
-- R08-SW-04-202 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
+- 把可核验事实固定为 8 项，数值条件与来源可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 深化：文件描述符：测试设计与验证（复盘）（SW-04）：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；R08 参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92 dB，THD 0.1024%，输出 3.36 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；i2s_channel_write 双缓冲 |
+| F1 对象与型号 | 深化：文件描述符：测试设计与验证（复盘）（SW-04）：围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准；在「文件描述符」上应用时，需要把这条原则拆成可执行检查项：首先明确输入条件、输出目标和失败判据，再决定采用何种接线、配置或代码结构；参照模块：I2S 48 kHz/16 bit/2 声道，SNR 92 dB，THD 0.1024%，输出 3.36 W/4 Ω D 类，MCLK 12.288 MHz；I2S 输入，无需 MCLK 时可内部 PLL；i2s_channel_write 双缓冲 |
 | F2 关键条件 | I2S 48 kHz/16 bit/2 声道，MCLK 12.288 MHz，BCLK 1.536 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1536 kbps，SNR 92.0 dB，THD 0.1024%（-59.8 dB），输出 3.36 W/4 Ω D 类，效率按 0.85 估算，电源电流 791 mA，峰值 1.30 A |
 | F3 寄存器/配置 | CODEC_CTRL 与 I2S_TX_CTRL；接口调用 snd_pcm_set_params / snd_pcm_readi |
 | F4 引脚/通道 | /dev/snd/controlC0；中断/事件 DMA_IRQ |
 | F5 异常与边界 | EPIPE；ENODEV |
 | F6 公式/判据 | BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1024%=-59.8 dB；输出 3.36 W/4 Ω D 类，效率按 0.85 估算，电源电流 791 mA，峰值 1.30 A |
-| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 R08-SW-04-202 |
+| F7 工具链/平台 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；记录号 |
 | F8 资料与版本 | Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PA；核验日期 2026-12-17，数值口径 calculated |
 
-## 知识点 2：深化：文件描述符：测试设计与验证（复盘）验收清单与归档（R08-SW-04-202）
+## 知识点 2：深化：文件描述符：测试设计与验证（复盘）验收清单与归档
 
-按 R08-SW-04-202 的复核，深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，核对 ENODEV 日志清零，移交 Linux 6.x 配置。深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 在 R08-SW-04-202 里，签核 calculated 口径，缺证据不放行。
+按的复核，深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，核对 ENODEV 日志清零，移交 Linux 6.x 配置。深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发在里，签核 calculated 口径，缺证据不放行。
 
-- R08-SW-04-202 交付前逐项勾选：
-- [ ] 确认 深化：文件描述符：测试设计与验证（复盘） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号 R08-SW-04-202 已归档。
-- [ ] 核对 R08-SW-04-202 的 /dev/snd/controlC0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
+- 交付前逐项勾选：
+- [ ] 确认深化：文件描述符：测试设计与验证（复盘） 型号/修订版、Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链版本（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）与记录号已归档。
+- [ ] 核对的 /dev/snd/controlC0 复用、上下拉、参考供电 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 CODEC_CTRL 与 I2S_TX_CTRL，确认 snd_pcm_set_params 调用成功且无 EPIPE。
-- [ ] 用示波器/逻辑分析仪/跟踪工具实测 R08-SW-04-202 的 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%。
-- [ ] 完成 清单 边界测试：5.0 V 拉偏、满载/断电与异常注入、ENODEV 注入。
-- [ ] 保存 R08-SW-04-202 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
+- [ ] 用示波器/逻辑分析仪/跟踪工具实测的 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类与 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%。
+- [ ] 完成清单边界测试：5.0 V 拉偏、满载/断电与异常注入、ENODEV 注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 calculated。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-17 核验日期一致。
 
-- R08-SW-04-202 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
+- 的数值口径为 calculated，实物设计与量产前按具体型号数据手册、显示/音频/摄像头/模型文档及勘误表复核。
 
-- 资料与版本口径（R08-SW-04-202）：Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向 深化：文件描述符：测试设计与验证（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
+- 资料与版本口径：Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例；寄存器、引脚、多媒体参数均为面向深化：文件描述符：测试设计与验证（复盘） 的工程示例/复核基线，核验日期 2026-12-17。
 
-## 知识点 3：公式与事实：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发（R08-SW-04-202）
+## 知识点 3：公式与事实：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发
 
-深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 在 R08-SW-04-202 里，复核 I2S 48 kHz/16 bit/2 ch/92.0 dB 预算，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.1024%、3.36 W 约束。遇到 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 时，R08-SW-04-202，用 /dev/snd/controlC0 解释 DMA_IRQ，受 I2S 48 kHz/16 bit/2 ch/92.0 dB 限制。
+深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发在里，复核 I2S 48 kHz/16 bit/2 ch/92.0 dB 预算，由 BCLK 1.536 MHz、码率 1536 kbps、THD 0.1024%、3.36 W 约束。遇到深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发时，用 /dev/snd/controlC0 解释 DMA_IRQ，受 I2S 48 kHz/16 bit/2 ch/92.0 dB 限制。
 
-- 平台事实（R08-SW-04-202）：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
-- 补充事实（R08-SW-04-202）：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
-- 对象与接口（R08-SW-04-202）：深化：文件描述符：测试设计与验证（复盘） 须同时核对 /dev/snd/controlC0、CODEC_CTRL 与 I2S_TX_CTRL 的读回条件。
-- 公式展开（R08-SW-04-202）：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1024%=-59.8 dB；输出 3.36 W/4 Ω D 类，效率按 0.85 估算，电源电流 791 mA，峰值 1.30 A。
+- 平台事实：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
+- 补充事实：GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。
+- 对象与接口：深化：文件描述符：测试设计与验证（复盘） 须同时核对 /dev/snd/controlC0、CODEC_CTRL 与 I2S_TX_CTRL 的读回条件。
+- 公式展开：BCLK=48 kHz×16×2=1.536 MHz；MCLK/FS=0.3；码率=48×16×2=1536 kbps；帧周期=1000/48=20.83 µs；THD 0.1024%=-59.8 dB；输出 3.36 W/4 Ω D 类，效率按 0.85 估算，电源电流 791 mA，峰值 1.30 A。
 
-- R08-SW-04-202 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 记录（数值口径 calculated），条件变化须重新代入计算。
+- 的公式口径按 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类记录（数值口径 calculated），条件变化须重新代入计算。
 
-- R08-SW-04-202 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的平台参数速查（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 平台参数速查（R08-SW-04-202） | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 音频采集与回放 |
+| 平台参数速查 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） · 音频采集与回放 |
 | --- | --- |
 | 寄存器/配置 | I2S_TX_CTRL、CODEC_CTRL、DMA_CFG、SAI_CTRL |
 | 接口调用 | snd_pcm_writei、snd_pcm_readi、snd_pcm_set_params、snd_mixer_selem_set_playback_volume |
 | 引脚/通道 | /dev/snd/pcmC0D0p、/dev/snd/pcmC0D0c、/dev/snd/controlC0 |
 | 中断/事件 | SAI_IRQ、I2S_IRQ、DMA_IRQ |
 | 错误/边界 | EPIPE、ENODEV、EIO |
-| 平台事实 | Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。；GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。 |
+| 平台事实 | Linux ALSA SoC 把 CPU DAI（I2S/SAI）、Codec 与 machine driver 绑定为声卡，aplay/arecord 或 tinyalsa 可验证播放与录音；ASoC 链路需在设备树配置 dai-link 与 mclk。；GStreamer 的 alsasink/alsasrc 适合做音视频管线，延迟取决于 period/buffer 大小，USB 声卡还需核对 UAC 采样率支持。|
 | 关键数值 | 接口与格式 I2S 48 kHz/16 bit/2 声道，D 类；时钟与码率 BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs；音质与功放 SNR 92.0 dB，THD 0.1024%，输出 3.36 W/4 Ω；时钟域 MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 术语缩写 | SPI、I2C、RGB、MIPI DSI、LVDS、eDP、HDMI、I2S、PDM、TDM、Codec、DAC、SNR、THD、DVP、CSI-2、PCLK、MCLK、BCLK、LRCK、ISP、NPU、KPU、TOPS、INT8、INT4、NMS、DMA、ESD、EMC |
 | 标准/规范 | MIPI DSI-2、MIPI CSI-2 v3.0、I2S/TDM、PDM、V4L2、ALSA SoC、DRM/KMS、LVGL 9.2、TFLite Micro 2.x、ONNX Runtime 1.20、RKNN Toolkit2、IEC 61000-4-2 |
-| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 1008 mA；具体资源以 深化：文件描述符：测试设计与验证（复盘） 数据手册为准 |
+| 资源/环境 | 供电 5 V、环境 −40°C 至 85°C、峰值 1008 mA；具体资源以深化：文件描述符：测试设计与验证（复盘） 数据手册为准 |
 
-- R08-SW-04-202 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
+- 的核对基线（Linux 6.x 开发板（RK3568/RK3588/树莓派/全志），2026-12-17 资料口径）：
 
-| 基线项（R08-SW-04-202） | 规格/条件 |
+| 基线项 | 规格/条件 |
 | --- | --- |
 | 接口与格式 | I2S 48 kHz/16 bit/2 声道，D 类 |
 | 时钟与码率 | BCLK 1.536 MHz，码率 1536 kbps，帧 20.83 µs |
@@ -510,83 +497,83 @@ R08-SW-04-202 索引：sw-rtos-dma-concurrency；RTOS 任务/中断/DMA 并发�
 | 时钟域 | MCLK 12.288 MHz，PDM 0 MHz/OSR 0 |
 | 环境/验收 | 供电 5 V ±5%、峰值 1008 mA，25±2°C 连续采样 1000 次，老化 168 h，容差 ±0.5% |
 
-## 知识点 4：可复现步骤：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发（R08-SW-04-202）
+## 知识点 4：可复现步骤：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发
 
-就 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-04-202，保留 Linux 6.x 日志，超时 100 ms。记录 R08-SW-04-202 显示 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，固定 围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准 参数，保留 snd_pcm_set_params/snd_pcm_readi 调用。
+就深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发而言，保留 Linux 6.x 日志，超时 100 ms。记录显示深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，固定围绕测试设计与验证建立可验证的工程闭环，明确输入输出、边界条件和验收标准参数，保留 snd_pcm_set_params/snd_pcm_readi 调用。
 
-- 可复现步骤（R08-SW-04-202）：
-1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录 R08-SW-04-202 的 SW-04 基线与 2026-12-17 资料版本。
+- 可复现步骤：
+1. 确认 Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） 工具链（Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2）版本与目标型号，记录的 SW-04 基线与 2026-12-17 资料版本。
 2. 核对 /dev/snd/controlC0 的复用、上下拉与共地，先测 5.0 V 供电、时钟与接口电平是否在容差内。
 3. 按“供电→引脚→时钟→接口模式→初始化”顺序写入 CODEC_CTRL、I2S_TX_CTRL，调用 snd_pcm_set_params 并立即读回。
-4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 条件触发数据流/采集/推理测试，保存 /dev/snd/controlC0 波形或日志与 snd_pcm_readi 输出，按 R08-SW-04-202 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%。
-5. 注入 EPIPE 对应异常，确认 DMA_IRQ 计数、恢复动作与恢复时间符合本页故障树（R08-SW-04-202）。
+4. 以 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类条件触发数据流/采集/推理测试，保存 /dev/snd/controlC0 波形或日志与 snd_pcm_readi 输出，按记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%。
+5. 注入 EPIPE 对应异常，确认 DMA_IRQ 计数、恢复动作与恢复时间符合本页故障树。
 
-- 主代码示例（R08-SW-04-202，语言/平台与围栏标注一致，参数为 calculated 口径）：
+- 主代码示例（语言/平台与围栏标注一致，参数为 calculated 口径）：
 
 ```bash
 #!/usr/bin/env bash
-# R08-SW-04-202 | 深化：文件描述符：测试设计与验证（复盘） | RTOS 任务/中断/DMA 并发 | I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类
+#  | 深化：文件描述符：测试设计与验证（复盘） | RTOS 任务/中断/DMA 并发 | I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类
 # 平台：Linux 6.x 开发板（RK3568/RK3588/树莓派/全志）；工具链：Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2；reg=CODEC_CTRL reg2=I2S_TX_CTRL pin=/dev/snd/controlC0 irq=DMA_IRQ
 set -euo pipefail
 # 参考命令：snd_pcm_set_params / snd_pcm_readi；错误：EPIPE / ENODEV；判据：48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%
-echo "case=R08-SW-04-202 value=1536 timeout_ms=100 pin=/dev/snd/controlC0"
+echo "case= value=1536 timeout_ms=100 pin=/dev/snd/controlC0"
 echo "device=/dev/video0 /dev/dri/card0 /dev/snd/pcmC0D0p"
 echo "done: verify 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024%"
 ```
 
-- 配套台架/跟踪检查命令（R08-SW-04-202，仅作教学基线，输出以实际仪器/目标板为准）：
+- 配套台架/跟踪检查命令（仅作教学基线，输出以实际仪器/目标板为准）：
 
 ```bash
-# R08-SW-04-202 台架/跟踪检查：深化：文件描述符：测试设计与验证（复盘） / RTOS 任务/中断/DMA 并发
+#  台架/跟踪检查：深化：文件描述符：测试设计与验证（复盘） / RTOS 任务/中断/DMA 并发
 # 期望：I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类；CODEC_CTRL 读回与写入一致，/dev/snd/controlC0 波形/电平正常
 # 若失败：先查 I2S_TX_CTRL 状态位、EPIPE 与 ENODEV，再记录 I2S 48 kHz/16 bit/2 声道，MCLK 12.288 MHz，BCLK 1.536 MHz，LRCK 48 kHz，帧周期 20.83 µs，码率 1536 kbps，SNR 92.0 dB，THD 0.1024%（-59.8 dB），输出 3.36 W/4 Ω D 类，效率按 0.85 估算，电源电流 791 mA，峰值 1.30 A
-echo "case=R08-SW-04-202 batch=SW-04 topic=audio pin=/dev/snd/controlC0 irq=DMA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
+echo "case= batch=SW-04 topic=audio pin=/dev/snd/controlC0 irq=DMA_IRQ tool=Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2"
 ```
 
 
-> 复盘 R08-SW-04-202：深化：文件描述符：测试设计与验证（复盘） 在 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 下偶发失败，错误 EPIPE；日志对齐定位到 I2S_TX_CTRL 状态位未清，清理后重试 1 s 恢复。
+> 复盘：深化：文件描述符：测试设计与验证（复盘） 在 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类下偶发失败，错误 EPIPE；日志对齐定位到 I2S_TX_CTRL 状态位未清，清理后重试 1 s 恢复。
 
-## 知识点 5：对照与取舍：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发（R08-SW-04-202）
+## 知识点 5：对照与取舍：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发
 
-围绕 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-04-202，比较 Linux 6.x 开发板 能力，评估 EPIPE 差异。在 R08-SW-04-202 中，深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，检查 DMA_IRQ 语义，隔离 /dev/snd/controlC0 差异。
+围绕深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，比较 Linux 6.x 开发板能力，评估 EPIPE 差异。在中，深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，检查 DMA_IRQ 语义，隔离 /dev/snd/controlC0 差异。
 
-- R08-SW-04-202 的跨平台与替代方案对照：
+- 的跨平台与替代方案对照：
 
-| 对照维度（R08-SW-04-202） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
 | 本页方案 | Linux 6.x 开发板（RK3568/RK3588/树莓派/全志） + snd_pcm_set_params + /dev/snd/controlC0 | Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 验证 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% |
 | 相邻方案 | I2S/PDM 数字链路 vs 模拟音频/Codec | 数字抗干扰但需时钟同步；模拟简单但易受地回路与底噪影响 |
 | 软件/驱动替代 | 轮询 vs DMA/中断；裸机 vs RTOS/Linux | 轮询简单但 CPU 占用高；DMA/中断吞吐高但需缓冲所有权与并发保护 |
 | 移植注意 | CODEC_CTRL、DMA_IRQ 与 snd_pcm_readi 语义不同 | 用板级/驱动抽象层隔离并回归同一组用例 |
 
-- R08-SW-04-202 所引 Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例 以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 回归 snd_pcm_set_params 与 EPIPE。
+- 所引 Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范；ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例以 2026-12-17 核验；升级 SDK/驱动或更换修订版后用 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类回归 snd_pcm_set_params 与 EPIPE。
 
-- 兼容提醒（R08-SW-04-202）：核对 /dev/snd/controlC0 复用、CODEC_CTRL/I2S_TX_CTRL 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
+- 兼容提醒：核对 /dev/snd/controlC0 复用、CODEC_CTRL/I2S_TX_CTRL 位域与 DMA_IRQ 语义，升级后按同一组用例重跑。
 
-## 知识点 6：深化：文件描述符：测试设计与验证（复盘）：故障定位与保护动作（R08-SW-04-202）
+## 知识点 6：深化：文件描述符：测试设计与验证（复盘）：故障定位与保护动作
 
-就 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 而言，R08-SW-04-202，记录恢复时间，确认 5.0 V 稳定。R08-SW-04-202 处理 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发 时，排除外设与负载，避免盲换模块。
+就深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发而言，记录恢复时间，确认 5.0 V 稳定。处理深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发时，排除外设与负载，避免盲换模块。
 
-- R08-SW-04-202 的故障与错误索引：
+- 的故障与错误索引：
 
-| 症状/错误线索（R08-SW-04-202） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无声音 | /dev/snd/controlC0 I2S 未出时钟、功放使能/静音错、DMA 未启动 | 读回 CODEC_CTRL，抓 BCLK/LRCK 与 DMA_IRQ | 按初始化顺序修复并回归 |
 | EPIPE | BCLK/LRCK 分频错、Codec 地址/寄存器错 | 查 snd_pcm_set_params 返回值与逻辑分析仪解码 | 修正时钟/PLL 与 I2C 配置 |
 | ENODEV | 采样率不匹配、缓冲欠载、增益削波 | 记录 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% 与 underrun 计数 | 统一采样率、加缓冲或降增益 |
-| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
+| 底噪/爆音/啸叫 | 地回路、功放上电时序、声学耦合 | 测 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类与 30 min 温升 | 分区地、软静音/软启动、结构隔离 |
 
-- R08-SW-04-202 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 与 EPIPE / ENODEV，每次只改一个变量并保留前后证据。
+- 的边界测试覆盖 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类与 EPIPE / ENODEV，每次只改一个变量并保留前后证据。
 
-- 边界清单（R08-SW-04-202）：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 EPIPE 与 ENODEV；修复前后写回复盘表。
+- 边界清单：5.0 V ±0.5%、25°C 至高温、满载/满缓冲与断电注入、异常 EPIPE 与 ENODEV；修复前后写回复盘表。
 
-## 知识点 7：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发：期望值、容差与读数（R08-SW-04-202）
+## 知识点 7：深化：文件描述符：测试设计与验证（复盘）的RTOS 任务/中断/DMA 并发：期望值、容差与读数
 
-R08-SW-04-202 的读数口径为 calculated，老化 168 h。对 深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，R08-SW-04-202，导出 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% 数据，口径标 calculated。
+ 的读数口径为 calculated，老化 168 h。对深化：文件描述符：测试设计与验证（复盘） 的 RTOS 任务/中断/DMA 并发，导出 48 kHz/16 bit/2 ch、BCLK 1.536 MHz、1536 kbps、SNR 92.0 dB、THD 0.1024% 数据，口径标 calculated。
 
-- R08-SW-04-202 的测量/复核表（音频采集与回放，环境 25±2°C）：
+- 的测量/复核表（音频采集与回放，环境 25±2°C）：
 
-| 测量项（R08-SW-04-202） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 时钟/采样 | I2S 48 kHz/16 bit/2 ch | BCLK 1.536 MHz，帧 20.83 µs | 频偏 ≤±50 ppm | 逻辑分析仪抓 BCLK/LRCK/MCLK |
 | 回放/录音 | I2S，92.0 dB SNR | 1 kHz 正弦回环无明显削波/丢样 | THD 达标、无 underrun | 音频分析仪/声卡回环 |
@@ -594,12 +581,16 @@ R08-SW-04-202 的读数口径为 calculated，老化 168 h。对 深化：文件
 | 功放/温升 | 3.36 W/4 Ω D 类 | 峰值电流 1008 mA 估算，连续 30 min 温升 | 无过热/削顶 | 电子负载 + 热像仪 |
 | 边界/异常 | EPIPE | 无声、爆音、底噪、欠载可检出 | 恢复后 THD/SNR 正常 | 故障注入 + 日志 |
 
-- R08-SW-04-202 的数值口径为 calculated，在 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类 条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/snd/controlC0 与 I2S_TX_CTRL。
+- 的数值口径为 calculated，在 I2S 48 kHz/16 bit/2 ch、SNR 92.0 dB、THD 0.1024%、3.36 W/4 Ω D 类条件下用 Linux 6.x + v4l2-ctl + arecord/aplay + modetest + GStreamer + rknn-toolkit2 复核；超差时按故障树核对 /dev/snd/controlC0 与 I2S_TX_CTRL。
 
-## 交叉链接（R08-SW-04-202）
+## 交叉链接
 
-> 以下链接把 R08-SW-04-202 中的 深化：文件描述符：测试设计与验证（复盘） 与 RTOS 任务/中断/DMA 并发 放回 显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
+> 以下链接把中的深化：文件描述符：测试设计与验证（复盘） 与 RTOS 任务/中断/DMA 并发放回显示/音频/摄像头/边缘AI 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件实现”顺序延伸：
 
-- [AR0234 全局快门 MIPI CSI 摄像头：高速信号完整性与 EMC/ESD 保护（散热）（R08-HW-07-1）](/docs/hardware/r08-hw07-emc-si-protection/062-camera-11-14-hw-si-emc-esd)（硬件开发 · HW-07）
+- [AR0234 全局快门 MIPI CSI 摄像头：高速信号完整性与 EMC/ESD 保护（散热）](/docs/hardware/r08-hw07-emc-si-protection/062-camera-11-14-hw-si-emc-esd)（硬件开发 · HW-07）
 - [Rust 路线·embedded-graphics 点屏项目：DVP/MIPI 摄像头采集实验（首例）](/docs/course/r08-cr06-rust-media-route/075-display-01-08-course-camera-capture-lab)（课程路线 · CR-06）
-- [深化：STM32L4 系列：项目实战与选型（实战）](/docs/chips/ch-01-deepen/006-shenhua-obj13-asp27)（芯片专栏 · CH-01）
+- [STM32L4 系列：项目实战与选型（实战）](/docs/chips/ch-01-deepen/006-shenhua-obj13-asp27)（芯片专栏 · CH-01）
+
+---
+
+**上一篇**：[016-shenhua-obj14-asp30](./016-shenhua-obj14-asp30.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[018-shenhua-obj06-asp13](./018-shenhua-obj06-asp13.md)

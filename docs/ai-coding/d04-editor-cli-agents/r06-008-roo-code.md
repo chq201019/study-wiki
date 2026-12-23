@@ -1,9 +1,8 @@
 ---
-title: "Roo Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Roo Code 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "roo-code"]
+title: "Roo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Roo Code 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "roo-code"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "opencode 官方文档 · https://opencode.ai/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Roo Code：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Roo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-验收 smjb16：步长 5 B；接口 UART；电压 3.5 V；总线 SPI；重试 1 轮；样本 50 条。 配置 smjb16：电流 877 mA；频率 112 kHz；总线 PWM；阈值 64 %；主题 Roo Code 的非交互配置、权限沙箱与测试门禁。 跟踪 smjb16：阈值 84 %，步长 48 B，功率 617 mW，时钟 120 MHz。
+验收 smjb16：步长 5 B；接口 UART；电压 3.5 V；总线 SPI；重试 1 轮；样本 50 条。配置 smjb16：电流 877 mA；频率 112 kHz；总线 PWM；阈值 64 %；主题 Roo Code 的非交互配置、权限沙箱与测试门禁。跟踪 smjb16：阈值 84 %，步长 48 B，功率 617 mW，时钟 120 MHz。
 
 ## 适用范围与核验口径（whxepm）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://docs.roocode.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 smjb16：电压 3.0 V，重试 7 次，接口 SPI，功率 447 mW，时钟 186 MHz，偏移 0x1AC4。 验收 smjb16：掩码 0xA2EE、电流 514 mA、偏移 0xECA6、接口 PWM、温度 63 °C、校验 0x7F0F。 跟踪 smjb16：偏移 0xC529，掩码 0xF7B4，阈值 90 %，步长 26 B。
+样例 smjb16：电压 3.0 V，重试 7 次，接口 SPI，功率 447 mW，时钟 186 MHz，偏移 0x1AC4。验收 smjb16：掩码 0xA2EE、电流 514 mA、偏移 0xECA6、接口 PWM、温度 63 °C、校验 0x7F0F。跟踪 smjb16：偏移 0xC529，掩码 0xF7B4，阈值 90 %，步长 26 B。
 
 ## 核心要点（8 条）（whxepm）
 
@@ -39,7 +38,7 @@ sources:
 2. 非交互调用可用于 CI 与批量修复：`roo run --non-interactive --timeout 145`，需设置最大轮数与超时避免失控（PWM / 25 ms / 核验日期：2026-12-17）（D04-new-008）
 3. 配置文件位置为 .roo/rules，权限白名单只放开 pytest、git diff 与必要读取路径（UART / 32 ms / 核验日期：2026-12-17）（D04-new-008）
 4. 工具接入点为 .roo/mcp.json；MCP 或扩展配置应设置只读属性并限制参数范围（SPI / 39 ms / 核验日期：2026-12-17）（D04-new-008）
-5. 门禁能力为 自定义模式与规则；对外部命令与写入操作保留审批与审计事件（PWM / 46 ms / 核验日期：2026-12-17）（D04-new-008）
+5. 门禁能力为自定义模式与规则；对外部命令与写入操作保留审批与审计事件（PWM / 46 ms / 核验日期：2026-12-17）（D04-new-008）
 6. 许可口径为 Apache-2.0（以仓库 LICENSE 为准），分发或团队采购前以官方页面与仓库 LICENSE 为准（UART / 53 ms / 核验日期：2026-12-17）（D04-new-008）
 7. 自动化测试任务将输入上下文控制在 36000 tokens 内，输出保留 20% 余量并记录费用口径（GPIO / 60 ms / 核验日期：2026-12-17）（D04-new-008）
 8. 失败回退策略：先停用自动写权限，保留日志与 diff，再由人工确认是否回滚（ADC / 67 ms / 核验日期：2026-12-17）（D04-new-008）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-008） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-008） |
 
-核对 smjb16：校验 0xCBAB，温度 49 °C，总线 CAN，偏移 0x07C5，步长 6 KB，重试 6 次。 记录 smjb16：功率 814 mW、掩码 0xF7B4、电压 2.3 V、步长 37 B、校验 0x0D2A。 验收 smjb16：步长 15 B、频率 258 kHz、时钟 176 MHz、超时 140 ms、电压 2.8 V、掩码 0xC6A9。
+核对 smjb16：校验 0xCBAB，温度 49 °C，总线 CAN，偏移 0x07C5，步长 6 KB，重试 6 次。记录 smjb16：功率 814 mW、掩码 0xF7B4、电压 2.3 V、步长 37 B、校验 0x0D2A。验收 smjb16：步长 15 B、频率 258 kHz、时钟 176 MHz、超时 140 ms、电压 2.8 V、掩码 0xC6A9。
 
 ```markdown
 # Roo Code 规则文件（D04-new-008）
@@ -147,31 +146,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400050E1 / 56 MHz / 235 ms / 3.2 V / 73% / 289 KB / R06-D04 / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400050E1 / 56 MHz / 235 ms / 3.2 V / 73% / 289 KB / E0708 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（whxepm）
 
-示例 smjb16：温度 61 °C；功率 407 mW；校验 0xDE02；电压 2.0 V；重试 4 轮。 归档 smjb16：功率 350 mW，接口 CAN，电流 571 mA，温度 68 °C。 记录 smjb16：步长 37 KB；电压 3.0 V；总线 I2C；温度 55 °C；超时 270 ms；命令 roo --version。
+示例 smjb16：温度 61 °C；功率 407 mW；校验 0xDE02；电压 2.0 V；重试 4 轮。归档 smjb16：功率 350 mW，接口 CAN，电流 571 mA，温度 68 °C。记录 smjb16：步长 37 KB；电压 3.0 V；总线 I2C；温度 55 °C；超时 270 ms；命令 roo --version。
 
-跟踪 smjb16：温度 80 °C；功率 756 mW；超时 278 ms；重试 8 次；样本 80 条；时钟 46 MHz。 配置 smjb16：样本 15 份，偏移 0x5B3C，超时 234 ms，时钟 176 MHz，电流 437 mA，功率 482 mW。 基线 smjb16：步长 42 B，接口 PWM，电流 494 mA，掩码 0x5BFD，功率 538 mW，重试 5 次。
+跟踪 smjb16：温度 80 °C；功率 756 mW；超时 278 ms；重试 8 次；样本 80 条；时钟 46 MHz。配置 smjb16：样本 15 份，偏移 0x5B3C，超时 234 ms，时钟 176 MHz，电流 437 mA，功率 482 mW。基线 smjb16：步长 42 B，接口 PWM，电流 494 mA，掩码 0x5BFD，功率 538 mW，重试 5 次。
 
-核对 smjb16：接口 ADC；阈值 73 %；偏移 0xECA6；电流 418 mA；功率 484 mW。 核对 smjb16：接口 CAN；温度 58 °C；功率 426 mW；重试 2 次。 样例 smjb16：样本 20 条；掩码 0xF7B4；温度 69 °C；校验 0x7449；时钟 120 MHz；偏移 0x1AC4。 跟踪 smjb16：电流 479 mA；频率 308 kHz；电压 2.5 V；超时 333 ms；接口 PWM。 记录 smjb16：电流 443 mA，掩码 0xF7B4，样本 80 份，接口 GPIO，步长 20 KB，温度 36 °C。
+核对 smjb16：接口 ADC；阈值 73 %；偏移 0xECA6；电流 418 mA；功率 484 mW。核对 smjb16：接口 CAN；温度 58 °C；功率 426 mW；重试 2 次。样例 smjb16：样本 20 条；掩码 0xF7B4；温度 69 °C；校验 0x7449；时钟 120 MHz；偏移 0x1AC4。跟踪 smjb16：电流 479 mA；频率 308 kHz；电压 2.5 V；超时 333 ms；接口 PWM。记录 smjb16：电流 443 mA，掩码 0xF7B4，样本 80 份，接口 GPIO，步长 20 KB，温度 36 °C。
 
 ## 关联阅读（whxepm）
 
-- R06 配套深化页：[r06-deepen-008-roo-code.md](r06-deepen-008-roo-code.md)
-- 同模块 R06 关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
+- 配套深化页：[r06-deepen-008-roo-code.md](r06-deepen-008-roo-code.md)
+- 同模块关联页（D04-new-013）：[r06-013-qwen-code.md](r06-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 ewa30：样本 90 条，阈值 64%，超时 71 ms，校验 0x00F2，I2C 总线 133 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ewa30：样本 79 条，阈值 64%，超时 158 ms，校验 0x0074，ADC 总线 76 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 ewa30：样本 46 条，阈值 88%，超时 347 ms，校验 0x0FC5，UART 总线 143 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 ewa30：样本 90 条，阈值 64%，超时 71 ms，校验 0x00F2，I2C 总线 133 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ewa30：样本 79 条，阈值 64%，超时 158 ms，校验 0x0074，ADC 总线 76 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 ewa30：样本 46 条，阈值 88%，超时 347 ms，校验 0x0FC5，UART 总线 143 MHz，主题 Roo Code 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（whxepm）
 
-跟踪 smjb16：功率 378 mW，电流 279 mA，重试 4 轮，校验 0x7449，接口 DMA，总线 I2C。 对照 smjb16：温度 91 °C，重试 2 次，接口 DMA，阈值 86 %。 示例 smjb16：偏移 0xC529，步长 11 KB，重试 8 轮，样本 67 组，温度 57 °C，接口 UART。 记录 smjb16：偏移 0xC529，接口 SPI，温度 38 °C，电压 2.7 V，步长 13 B，时钟 108 MHz。 提醒 smjb16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 smjb16：记录 D04-new-008 的主题为「Roo Code 的非交互配置、权限沙箱与测试门禁」，命令 roo --version 的退出码与原始输出需一并归档。
+跟踪 smjb16：功率 378 mW，电流 279 mA，重试 4 轮，校验 0x7449，接口 DMA，总线 I2C。对照 smjb16：温度 91 °C，重试 2 次，接口 DMA，阈值 86 %。示例 smjb16：偏移 0xC529，步长 11 KB，重试 8 轮，样本 67 组，温度 57 °C，接口 UART。记录 smjb16：偏移 0xC529，接口 SPI，温度 38 °C，电压 2.7 V，步长 13 B，时钟 108 MHz。提醒 smjb16：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Roo Code 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 smjb16：记录 D04-new-008 的主题为「Roo Code 的非交互配置、权限沙箱与测试门禁」，命令 roo --version 的退出码与原始输出需一并归档。
 
 - Roo Code 文档：[https://docs.roocode.com/](https://docs.roocode.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - opencode 官方文档：[https://opencode.ai/docs/](https://opencode.ai/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Cline：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-007-cline.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Kilo Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-009-kilo-code.md)

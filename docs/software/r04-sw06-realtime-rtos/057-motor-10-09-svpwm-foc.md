@@ -1,15 +1,12 @@
 ---
 category: software
-description: 优先级反转实测的SVPWM/FOC 坐标变换：面向 SW-06 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接（R04-SW-06-103）。
-round: R04
+description: 优先级反转实测的SVPWM/FOC 坐标变换：面向 SW-06 的模拟/电源/电机/电池专题，含 datasheet 口径数值、可复现步骤、台架记录、故障树与跨栏目链接。
 sources:
 - FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0（kernel/timers/workqueue）
 - ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
 - STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
 - Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
 tags:
-- round/r04
-- r04
 - software
 - sw-06
 - 模拟电源电机电池
@@ -27,19 +24,19 @@ verified_at: '2026-12-16'
 
 # 优先级反转实测：SVPWM/FOC 坐标变换（排错）
 
-> 一句话结论：先固定 优先级反转实测 的 PWM_OUT 与 PWM_CCR 条件，再谈 SVPWM/FOC 坐标变换；R04-SW-06-103 给出从接线到验收的完整路径。
+> 一句话结论：先固定优先级反转实测的 PWM_OUT 与 PWM_CCR 条件，再谈 SVPWM/FOC 坐标变换；给出从接线到验收的完整路径。
 
 ## 知识点 1：优先级反转实测的SVPWM/FOC 坐标变换：排错适用条件
 
-在 R04-SW-06-103 中，优先级反转实测 的 SVPWM/FOC 坐标变换 被量化成可测指标：5.0 V 参考、10 kHz 开关频率与 30 mV 级纹波预算。R04-SW-06-103 关注的不是孤立读数，而是 优先级反转实测 从 PWM_OUT 激励到 PWM_CCR 状态再到 k_timer_start 返回值的完整闭环。
+在中，优先级反转实测的 SVPWM/FOC 坐标变换被量化成可测指标：5.0 V 参考、10 kHz 开关频率与 30 mV 级纹波预算。关注的不是孤立读数，而是优先级反转实测从 PWM_OUT 激励到 PWM_CCR 状态再到 k_timer_start 返回值的完整闭环。
 
-记录号 R04-SW-06-103 中，本页对象「优先级反转实测」在 SW-06 的关键约束为：低优先级日志任务持 I2C 锁 2 ms，高优先级控制任务等待导致 2 ms 抖动；改优先级继承互斥量后阻塞上限降到 0.1 ms。R04-SW-06-103 将主题 电机与执行器 与 排错 模式绑定，所有结论都带适用条件。
+记录号中，本页对象「优先级反转实测」在 SW-06 的关键约束为：低优先级日志任务持 I2C 锁 2 ms，高优先级控制任务等待导致 2 ms 抖动；改优先级继承互斥量后阻塞上限降到 0.1 ms。将主题电机与执行器与排错模式绑定，所有结论都带适用条件。
 
 - 适用对象：优先级反转实测（SW-06 / 电机与执行器）。
 - 目标模式：排错；主参考：FreeRTOS V11 / Zephyr 4.0 实时控制。
-- 核心判据：PWM_OUT 波形、PWM_CCR 读回与 84.9% 效率/误差目标同时成立（R04-SW-06-103）。
+- 核心判据：PWM_OUT 波形、PWM_CCR 读回与 84.9% 效率/误差目标同时成立。
 
-下表把 R04-SW-06-103 的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
+下表把的可核验事实固定为 8 项，数值条件与来源均可逐项复核：
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
@@ -49,62 +46,62 @@ verified_at: '2026-12-16'
 | F4 引脚/通道 | PWM_OUT；中断/事件 k_timer expiry |
 | F5 异常与边界 | tick 丢失；互斥锁死锁 |
 | F6 公式/判据 | 四倍频计数/圈=400；1 ms 采到 N 脉冲时 rpm=N×60/(400×0.001)；死区 200 ns 对应周期占比 0.2% |
-| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 R04-SW-06-103 |
+| F7 工具链/平台 | FreeRTOS V11 / Zephyr 4.0 实时控制；FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪；记录号 |
 | F8 资料与版本 | FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；核验日期 2026-12-16，数值口径 datasheet |
 
 ## 知识点 2：优先级反转实测的排错版本差异与兼容
 
-把 优先级反转实测 的 SVPWM/FOC 坐标变换 与其他方案对照时，R04-SW-06-103 比较 PWM_CCR、k_timer_start、精度、功耗与物料成本，而不是只比较引脚数量。对照实验 R04-SW-06-103 显示，优先级反转实测 在 10 kHz 与 5.0 V 参考下的表现优于通用轮询方案，但占用 PWM_CCR 与 PWM_OUT 资源。
+把优先级反转实测的 SVPWM/FOC 坐标变换与其他方案对照时，比较 PWM_CCR、k_timer_start、精度、功耗与物料成本，而不是只比较引脚数量。对照实验显示，优先级反转实测在 10 kHz 与 5.0 V 参考下的表现优于通用轮询方案，但占用 PWM_CCR 与 PWM_OUT 资源。
 
-R04-SW-06-103 的跨平台与替代方案对照：
+ 的跨平台与替代方案对照：
 
-| 对照维度（R04-SW-06-103） | 方案/接口 | 取舍与验证 |
+| 对照维度 | 方案/接口 | 取舍与验证 |
 | --- | --- | --- |
-| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + k_timer_start + PWM_OUT | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 验证 |
+| 本页方案 | FreeRTOS V11 / Zephyr 4.0 实时控制 + k_timer_start + PWM_OUT | FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪验证 |
 | 相邻硬件方案 | 外置专用芯片/前端模块（增加 BOM 与面积） | 精度或隔离更高，需核算成本 |
 | 软件轮询/模拟方案 | GPIO 轮询或软件滤波（省外设但占 CPU） | 受抖动与中断延迟影响 |
 | 移植注意 | PWM_CCR、k_timer expiry 与 xSemaphoreTake 语义不同 | 用板级抽象层隔离并回归同一组用例 |
 
-版本与兼容提醒（R04-SW-06-103）：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档 以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PWM_OUT 后，R04-SW-06-103 要求用同一组 5.0 V / 10 kHz / 20 kSPS 用例重跑，确认 k_timer_start 行为与 tick 丢失 处理不变。
+版本与兼容提醒：本页所引 FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档以 2026-12-16 核验；升级 SDK、切换芯片修订版或更改 PWM_OUT 后，要求用同一组 5.0 V / 10 kHz / 20 kSPS 用例重跑，确认 k_timer_start 行为与 tick 丢失处理不变。
 
 ## 知识点 3：SVPWM/FOC 坐标变换最终检查：优先级反转实测
 
-把 优先级反转实测 交接给团队时，R04-SW-06-103 附上接线图、物料清单、固件版本、FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 版本与 2026-12-16 核验日期。对 优先级反转实测 的 SVPWM/FOC 坐标变换 做复盘，R04-SW-06-103 不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
+把优先级反转实测交接给团队时，附上接线图、物料清单、固件版本、FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪版本与 2026-12-16 核验日期。对优先级反转实测的 SVPWM/FOC 坐标变换做复盘，不只记录最终参数，还要保存失败版本、错误现场与修改前后波形。
 
-R04-SW-06-103 交付前逐项勾选：
-- [ ] 确认 优先级反转实测 型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制 工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号 R04-SW-06-103 已归档。
-- [ ] 核对 R04-SW-06-103 的 PWM_OUT 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
+ 交付前逐项勾选：
+- [ ] 确认优先级反转实测型号/修订版、FreeRTOS V11 / Zephyr 4.0 实时控制工具链版本（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）与记录号已归档。
+- [ ] 核对的 PWM_OUT 复用、外围分压/上拉、参考 5.0 V 与共地，未用引脚已处理。
 - [ ] 读回 PWM_CCR 与 IWDG_KR，确认 k_timer_start 调用成功且无 tick 丢失。
-- [ ] 用示波器/万用表实测 R04-SW-06-103 的 10 kHz、50%、200 ns 死区与 30 mVpp 纹波条件。
-- [ ] 完成 排错 边界测试：9 V 拉偏、1 A 负载、85°C 过温与 互斥锁死锁 注入。
-- [ ] 保存 R04-SW-06-103 的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
+- [ ] 用示波器/万用表实测的 10 kHz、50%、200 ns 死区与 30 mVpp 纹波条件。
+- [ ] 完成排错边界测试：9 V 拉偏、1 A 负载、85°C 过温与互斥锁死锁注入。
+- [ ] 保存的原始波形、寄存器转储、CSV 数据与失败复现记录，数值口径标明 datasheet。
 - [ ] 对照跨栏目链接确认 hardware/chips/reference/quickstart/software 入口可达，来源与 2026-12-16 核验日期一致。
 
-资料与版本口径（R04-SW-06-103）：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向 优先级反转实测 的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
+资料与版本口径：FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0；ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档；本页全部寄存器、引脚、电气参数与数值均为面向优先级反转实测的工程示例/复核基线，实物设计前按具体型号数据手册、参考手册与勘误表复核，核验日期 2026-12-16，数值口径 datasheet。
 
 ## 知识点 4：从PWM_CCR看优先级反转实测的SVPWM/FOC 坐标变换
 
-从原理看，Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数；这解释了 R04-SW-06-103 中 优先级反转实测 的 SVPWM/FOC 坐标变换 为什么必须同时核对 PWM_CCR 与 IWDG_KR。对 优先级反转实测 的 SVPWM/FOC 坐标变换，R04-SW-06-103 把信号链拆成前端调理、PWM_CCR 采样/定时与 xSemaphoreTake 数据处理三段，任何一段饱和都会让后级失真。
+从原理看，Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数；这解释了中优先级反转实测的 SVPWM/FOC 坐标变换为什么必须同时核对 PWM_CCR 与 IWDG_KR。对优先级反转实测的 SVPWM/FOC 坐标变换，把信号链拆成前端调理、PWM_CCR 采样/定时与 xSemaphoreTake 数据处理三段，任何一段饱和都会让后级失真。
 
-平台事实（R04-SW-06-103）：Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数。本页对象 优先级反转实测（R04-SW-06-103）的 SVPWM/FOC 坐标变换 因此必须同时核对 PWM_OUT、PWM_CCR 与 IWDG_KR 的实测/读回条件。
+平台事实：Zephyr 的 k_timer 回调在 ISR 上下文运行，应只提交 k_work；k_cycle_get_32 提供高分辨率周期计数。本页对象优先级反转实测的 SVPWM/FOC 坐标变换因此必须同时核对 PWM_OUT、PWM_CCR 与 IWDG_KR 的实测/读回条件。
 
-公式与口径（R04-SW-06-103）：电机与执行器 的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
+公式与口径：电机与执行器的关键关系写成可计算形式，并与 datasheet 数值口径一起记录；若实际供电、参考、温度或器件批次变化，应重新代入本文条件而不是沿用结论。
 
 ## 知识点 5：优先级反转实测的排错实现与代码
 
-为了复现 优先级反转实测 的 SVPWM/FOC 坐标变换，R04-SW-06-103 建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 IWDG_KR 状态变化。接线前在 R04-SW-06-103 中用万用表确认 9 V 电源极性、共地与 PWM_OUT 无短路，再上电执行 k_timer_start 初始化。
+为了复现优先级反转实测的 SVPWM/FOC 坐标变换，建议把供电限流设到额定电流的 1.2 倍，观察启动浪涌与 IWDG_KR 状态变化。接线前在中用万用表确认 9 V 电源极性、共地与 PWM_OUT 无短路，再上电执行 k_timer_start 初始化。
 
-可复现步骤（R04-SW-06-103）：
-1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制 工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录 R04-SW-06-103 的 SW-06 基线。
+可复现步骤：
+1. 确认 FreeRTOS V11 / Zephyr 4.0 实时控制工具链（FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪）版本与目标型号，记录的 SW-06 基线。
 2. 核对 PWM_OUT 的复用、外围分压/上拉与共地，先测 9 V 输入与 5.0 V 参考是否在容差内。
 3. 按“时钟→引脚/模拟模式→参考/增益→频率/占空比→中断/保护”顺序写入 PWM_CCR、IWDG_KR，调用 k_timer_start 并立即读回。
-4. 以 10 kHz / 20 kSPS 条件触发测试，保存 PWM_OUT 波形与 xSemaphoreTake 输出，按 R04-SW-06-103 记录偏差。
-5. 注入 tick 丢失 对应异常，确认 k_timer expiry 计数、保护动作与恢复时间符合本页故障树（R04-SW-06-103）。
+4. 以 10 kHz / 20 kSPS 条件触发测试，保存 PWM_OUT 波形与 xSemaphoreTake 输出，按记录偏差。
+5. 注入 tick 丢失对应异常，确认 k_timer expiry 计数、保护动作与恢复时间符合本页故障树。
 
-主代码示例（R04-SW-06-103，语言/平台与围栏标注一致，参数为 datasheet 口径）：
+主代码示例（语言/平台与围栏标注一致，参数为 datasheet 口径）：
 
 ```c
-/* R04-SW-06-103 | 优先级反转实测 | 1 kHz control task | 10 kHz PWM */
+/*  | 优先级反转实测 | 1 kHz control task | 10 kHz PWM */
 void control_task(void *arg) {
     TickType_t last = xTaskGetTickCount();
     const TickType_t period = pdMS_TO_TICKS(1);
@@ -112,32 +109,32 @@ void control_task(void *arg) {
         float rpm = encoder_rpm(100 * 4);
         float duty = pid_update(&pid, 1000.0f, rpm);
         pwm_set_duty(duty); /* 50% nominal, dead 200 ns */
-        if (fault_latched()) { pwm_stop(); log_fault("R04-SW-06-103", "tick 丢失"); }
+        if (fault_latched()) { pwm_stop(); log_fault("", "tick 丢失"); }
         vTaskDelayUntil(&last, period);
     }
 }
 /* 周期抖动目标 <= 2 us，PWM_CCR / IWDG_KR 由 ISR 置标志 */
 ```
 
-配套台架检查命令（R04-SW-06-103，仅作教学基线，输出以实际仪器为准）：
+配套台架检查命令（仅作教学基线，输出以实际仪器为准）：
 
 ```bash
-# R04-SW-06-103 台架检查：优先级反转实测 / SVPWM/FOC 坐标变换
+#  台架检查：优先级反转实测 / SVPWM/FOC 坐标变换
 # 期望：PWM_OUT 满足 5.0 V 参考、10 kHz / 20 kSPS 条件，PWM_CCR 读回与写入一致
 # 若失败：先查 IWDG_KR 状态位、tick 丢失 与 互斥锁死锁，再记录输入 9 V / 负载 1 A
-echo "case=R04-SW-06-103 batch=SW-06 topic=motor pin=PWM_OUT tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
+echo "case= batch=SW-06 topic=motor pin=PWM_OUT tool=FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪"
 ```
 
 
-案例记录 R04-SW-06-103：在某次 排错 验证中，优先级反转实测 出现“tick 丢失”。在 R04-SW-06-103 现场，工程师先测量 9 V 供电与 PWM_OUT 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 观察 k_timer expiry 是否有边沿/错误帧，随后读回 PWM_CCR 发现目标位未按预期生效。该 R04-SW-06-103 案例的根因是初始化顺序与 k_timer_start 的调用时机冲突；修正后恢复到 10 kHz/50% 设定，误差降至容差内，温升 31°C。
+案例记录：在某次排错验证中，优先级反转实测出现“tick 丢失”。在现场，工程师先测量 9 V 供电与 PWM_OUT 对地阻抗，再用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪观察 k_timer expiry 是否有边沿/错误帧，随后读回 PWM_CCR 发现目标位未按预期生效。该案例的根因是初始化顺序与 k_timer_start 的调用时机冲突；修正后恢复到 10 kHz/50% 设定，误差降至容差内，温升 31°C。
 
 ## 知识点 6：台架复核：优先级反转实测的SVPWM/FOC 坐标变换
 
-测量 优先级反转实测 的 SVPWM/FOC 坐标变换 时，R04-SW-06-103 记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。R04-SW-06-103 的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
+测量优先级反转实测的 SVPWM/FOC 坐标变换时，记录示波器带宽、探头倍率、耦合方式与触发电平，纹波测量统一开启 20 MHz 带宽限制。的测量顺序是：先静态电压与共地，再空载波形与纹波，然后带载测跌落、效率与温升，最后做保护动作验证。
 
-R04-SW-06-103 的测量/复核表（电机与执行器，环境 25±2°C）：
+ 的测量/复核表（电机与执行器，环境 25±2°C）：
 
-| 测量项（R04-SW-06-103） | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
+| 测量项 | 条件/设定 | 计算或手册期望 | 容差/判定 | 复核方式 |
 | --- | --- | --- | --- | --- |
 | 转速/编码器 | 1000 rpm / 100 CPR | 四倍频 400 计数/圈 | 稳态误差 ＜2% | 1 ms 测速并与转速计比对 |
 | PWM/死区 | 10 kHz / 200 ns | T=100.0 µs | 上下桥无直通 | 双通道栅极波形 |
@@ -145,27 +142,31 @@ R04-SW-06-103 的测量/复核表（电机与执行器，环境 25±2°C）：
 | 启动/负载 | 母线 9 V | 限流斜坡 ≤1000 rpm | 无失步/堵转 | 突加负载观察恢复 |
 | 温升/保护 | 目标 31°C 温升 | 堵转 ＜2 s 动作 | 保护后需人工复位 | 堵转试验与热成像 |
 
-数值口径说明（R04-SW-06-103）：datasheet。本页表格中的期望值按 SW-06 对象说明与公式计算，在 R04-SW-06-103 中实际测试需在 9 V 输入、1 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪 复核；若 R04-SW-06-103 的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
+数值口径说明：datasheet。本页表格中的期望值按 SW-06 对象说明与公式计算，在中实际测试需在 9 V 输入、1 A 负载、25±2°C 环境下用 FreeRTOS/Zephyr + 跟踪工具 + 示波器 + 逻辑分析仪复核；若的实测与期望偏差超过容差，先按故障树核对接线与参考，再调整参数。
 
 ## 知识点 7：优先级反转实测常见失败模式与互斥锁死锁
 
-在 R04-SW-06-103 中，优先级反转实测 的 tick 丢失 通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。在 R04-SW-06-103 的故障树中，优先级反转实测 的 SVPWM/FOC 坐标变换 失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。
+在中，优先级反转实测的 tick 丢失通常不是独立根因，需回溯时钟门控、参考电压、引脚模式与焊点。在的故障树中，优先级反转实测的 SVPWM/FOC 坐标变换失败分为无输出、输出偏低/偏高、纹波过大、抖动/失步与保护误触发五类。
 
-R04-SW-06-103 的故障与错误索引：
+ 的故障与错误索引：
 
-| 症状/错误线索（R04-SW-06-103） | 优先怀疑 | 定位动作 | 处理与回归 |
+| 症状/错误线索 | 优先怀疑 | 定位动作 | 处理与回归 |
 | --- | --- | --- | --- |
 | 无输出/读数为 0 | PWM_OUT 复用、时钟门控、PWM_CCR 未使能 | 读回 PWM_CCR 与 IWDG_KR，量供电 9 V | 按初始化顺序修复并回归 |
 | tick 丢失 | 标志未清/模式不匹配/外围过载 | 查 k_timer expiry 计数与 PWM_OUT 波形 | 清标志、降额或重配 |
 | 互斥锁死锁 | 参考/共地/采样时序偏差 | 测 VREF、地与 50.0 µs 采样窗 | 加去耦、调采样时间 |
 | 读数漂移或保护误触发 | 温升/基准漂移/阈值迟滞不足 | 记录 31°C 温升与阈值 | 补偿温漂并加迟滞 |
 
-边界条件（R04-SW-06-103）：至少覆盖 9 V ±10%、3.3 V 负载 1 A、环境 25°C 至 85°C、tick 丢失 与 互斥锁死锁 两类异常；每次只改一个变量，并把修复前后 PWM_OUT 波形与 PWM_CCR 读回写入复盘表。
+边界条件：至少覆盖 9 V ±10%、3.3 V 负载 1 A、环境 25°C 至 85°C、tick 丢失与互斥锁死锁两类异常；每次只改一个变量，并把修复前后 PWM_OUT 波形与 PWM_CCR 读回写入复盘表。
 
-## 交叉链接（R04-SW-06-103）
+## 交叉链接
 
-以下链接用于把 R04-SW-06-103 中的 优先级反转实测 与 SVPWM/FOC 坐标变换 放回 模拟/电源/电机/电池 知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
+以下链接用于把中的优先级反转实测与 SVPWM/FOC 坐标变换放回模拟/电源/电机/电池知识网络，建议按“硬件原理→芯片外设→参考速查→快速上手→软件算法”顺序延伸：
 
 - [电机相电流与反电动势：功率环路布局与 EMC（热设计）](/docs/hardware/r04-hw08-power-motor-test/092-motor-08-19-power-loop-emc)（硬件开发 · HW-08）
 - [电池管理阶段：电路/波形直觉（验收）](/docs/course/r04-cr04-embedded-analog-route/078-battery-05-04-circuit-intuition)（课程路线 · CR-04）
 - [CH32V307 RISC-V 模拟外设：PWM 定时器与死区](/docs/chips/r04-ch06-riscv-domestic-analog/017-pwm-02-08-pwm-deadtime)（芯片专栏 · CH-06）
+
+---
+
+**上一篇**：[定时器触发 ADC 与 PID：PID 离散化与抗积分饱和（成本）](./056-motor-03-07-pid-antiwindup.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[DMA 缓存一致性处理：CAN/Modbus 驱动通信（面试）](./058-pwm-04-17-motor-protocol.md)

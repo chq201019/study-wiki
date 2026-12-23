@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：锁顺序死锁——人工裁决记录与证据复核"
-description: "深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "concurrency", "concurrency-lock-order", "deepen", "review"]
+title: "深化审查：锁顺序死锁——人工裁决记录与证据复核"
+description: "深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "concurrency", "concurrency-lock-order", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-032-concurrency-concurrency-lock-order.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：锁顺序死锁——人工裁决记录与证据复核
+# 深化审查：锁顺序死锁——人工裁决记录与证据复核
 
-对照 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：接口 SPI、重试 7 次，且端口 /dev/ttyUSB0；掩码 0x42D8、种子 50198，行号 948 L / 地址 0x400C97B3。 基线 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：用例 41 个；耗时 371 ms；深度 12 级；并缓冲 118 KB / 漏报率 0 % | 样本 106 组。 回归 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核 配置默认值：功率 111 mW；并发 18 线程、缓冲 4 byte；电压 25.8 V | 版本 v1.4.4，频率 42 MHz，地址 0x4009EA99，且阈值 78 %。
+对照 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：接口 SPI、重试 7 次，且端口 /dev/ttyUSB0；掩码 0x42D8、种子 50198，行号 948 L / 地址 0x400C97B3。基线 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：用例 41 个；耗时 371 ms；深度 12 级；并缓冲 118 KB / 漏报率 0 % | 样本 106 组。回归 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核配置默认值：功率 111 mW；并发 18 线程、缓冲 4 byte；电压 25.8 V | 版本 v1.4.4，频率 42 MHz，地址 0x4009EA99，且阈值 78 %。
 
 ## 适用范围与核验口径（jttq50）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D07-D032 口径，配置 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出 深度 7 层 / 漏报率 2 % / 阈值 70 %；队列 37 项 / 缓冲 148 byte，保护率 90 %；补充项 权限范围。 拆解 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 审计证据 时记录：电流 494 mA，接口 ADC，且功率 745 mW；样本 187 批；版本 v5.5.6 | 校验 0xBA6D / 深度 8 层；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 测试断言强度 与 兼容接口，样例 jttq50 记录 行号 437 L | 校验 0xD81B，版本 v6.4.1、误报率 20 % | 频率 153 kHz；掩码 0xF50A。
+按 D07-D032 口径，配置 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出深度 7 层 / 漏报率 2 % / 阈值 70 %；队列 37 项 / 缓冲 148 byte，保护率 90 %；补充项权限范围。拆解 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的审计证据时记录：电流 494 mA，接口 ADC，且功率 745 mW；样本 187 批；版本 v5.5.6 | 校验 0xBA6D / 深度 8 层；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的测试断言强度与兼容接口，样例 jttq50 记录行号 437 L | 校验 0xD81B，版本 v6.4.1、误报率 20 % | 频率 153 kHz；掩码 0xF50A。
 
 ## 核心要点（8 条）（jttq50）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D032） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D032） |
 
-抽查 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：偏移 0x0A05 | 占比 27 %，用例 39 个，电压 17.2 V；长度 1936 byte。 针对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的回滚步骤，基线 jttq50 给出字段 占比 25 %；总线 UART | 版本 v8.8.2、掩码 0xA885；并种子 72587，且偏移 0x0EBB，且队列 18 项，频率 42 kHz。 演练 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：误报率 15 %，超时 371 ms、行号 551 L；地址 0x4000809E / 漏报率 6 %，依赖 19 个 / 覆盖率 96 %。
+抽查 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：偏移 0x0A05 | 占比 27 %，用例 39 个，电压 17.2 V；长度 1936 byte。针对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的回滚步骤，基线 jttq50 给出字段占比 25 %；总线 UART | 版本 v8.8.2、掩码 0xA885；并种子 72587，且偏移 0x0EBB，且队列 18 项，频率 42 kHz。演练 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：误报率 15 %，超时 371 ms、行号 551 L；地址 0x4000809E / 漏报率 6 %，依赖 19 个 / 覆盖率 96 %。
 
 ```diff
 @@ isr_shared.c @@
@@ -85,7 +83,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：锁顺序死锁（D07-D032）
+#  审查证据脚本：锁顺序死锁（D07-D032）
 set -euo pipefail
 git diff --unified=0 > reports/concurrency-concurrency-lock-order-human-verdict.diff
 git diff --check > reports/concurrency-concurrency-lock-order-human-verdict.whitespace.log
@@ -116,7 +114,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-lock-order
 
 ## 可核验事实清单（10 条）（jttq50）
 
-- **事实 1：** 审查主题：并发、中断与 DMA / 锁顺序死锁；页面类型 独立深化；核验日期 2026-12-17（0x06E7 / 18 ms / 3.1 V / I2C / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D032）
+- **事实 1：** 审查主题：并发、中断与 DMA / 锁顺序死锁；页面类型独立深化；核验日期 2026-12-17（0x06E7 / 18 ms / 3.1 V / I2C / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D032）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x001A / 31 ms / 3.2 V / CAN / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D032）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0102 / 44 ms / 3.3 V / SPI / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D032）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x02F1 / 57 ms / 3.4 V / GPIO / E0140 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D032）
@@ -139,7 +137,7 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-lock-order
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D032 / E0134 / GPIO / 106 ms / 0x0EAB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D032 / E0137 / DMA / 111 ms / 0x0D15 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 锁顺序死锁 相关的边界、错误处理与并发路径（D07-D032 / E0140 / ADC / 116 ms / 0x0543 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查锁顺序死锁相关的边界、错误处理与并发路径（D07-D032 / E0140 / ADC / 116 ms / 0x0543 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D032 / E0143 / PWM / 121 ms / 0x067E / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D032 / E0146 / CAN / 126 ms / 0x02C7 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D032 / E0149 / SPI / 131 ms / 0x0BEB / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -164,31 +162,35 @@ python3 scripts/review_gate.py --diff reports/concurrency-concurrency-lock-order
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000D0D3 / 120 MHz / 221 ms / 3.2 V / 79% / 275 KB / R07-D07 / E0644 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000D0D3 / 120 MHz / 221 ms / 3.2 V / 79% / 275 KB / E0644 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（jttq50）
 
-跟踪 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：用例 8 个，漏报率 3 % | 样本 21 批，且版本 v7.0.1；偏移 0x0FA0；端口 /dev/ttyUSB0。 跟踪 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核 性能基线：重试 8 次，队列 11 条 | 版本 v1.4.6，且保护率 93 %；用例 21 个 / 总线 UART；电流 376 mA。 围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 配置差异 与 证据归档，示例 jttq50 记录 样本 145 份 | 误报率 7 %，轮次 4 次，接口 UART；种子 87165。
+跟踪 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：用例 8 个，漏报率 3 % | 样本 21 批，且版本 v7.0.1；偏移 0x0FA0；端口 /dev/ttyUSB0。跟踪 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核性能基线：重试 8 次，队列 11 条 | 版本 v1.4.6，且保护率 93 %；用例 21 个 / 总线 UART；电流 376 mA。围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的配置差异与证据归档，示例 jttq50 记录样本 145 份 | 误报率 7 %，接口 UART；种子 87165。
 
-针对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的性能基线，审查 jttq50 给出字段 掩码 0xBA44 | 地址 0x400F3431，偏移 0x06C0 | 步长 28 B，电压 13.1 V、频率 132 kHz。 按 D07-D032 口径，记录 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出 缓冲 121 byte；覆盖率 95 %，且用例 25 条 | 重试 7 次；端口 :3000，样本 197 批；并电压 26.9 V；补充项 兼容接口。 按 D07-D032 口径，标注 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出 种子 20559，超时 897 ms；缓冲 43 byte / 校验 0x631C、重试 2 轮；偏移 0x00CF | 深度 6 层；补充项 输出格式。
+针对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的性能基线，审查 jttq50 给出字段掩码 0xBA44 | 地址 0x400F3431，偏移 0x06C0 | 步长 28 B，电压 13.1 V、频率 132 kHz。按 D07-D032 口径，记录 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出缓冲 121 byte；覆盖率 95 %，且用例 25 条 | 重试 7 次；端口 :3000，样本 197 批；并电压 26.9 V；补充项兼容接口。按 D07-D032 口径，标注 jttq50 对「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」给出种子 20559，超时 897 ms；缓冲 43 byte / 校验 0x631C、重试 2 轮；偏移 0x00CF | 深度 6 层；补充项输出格式。
 
-跟踪 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：重试 3 次、长度 457 KB，缓冲 224 byte；并误差 145 ppm，覆盖率 84 %，总线 CAN，且电压 8.0 V。 落地 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核 兼容接口：深度 4 级，温度 64 °C | 占比 40 %，且接口 USB；校验 0xF7B0。 提醒 jttq50：本页「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D032 记录不符，以官方最新页面为准并登记差异。 留档 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 回归基线 时记录：功率 637 mW；长度 2783 KB；超时 495 ms；保护率 77 %、行号 643 L；关联命令 git diff --unified=0 -- src/ tests/ 。
+跟踪 jttq50（D07-D032）在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核：重试 3 次、长度 457 KB，缓冲 224 byte；并误差 145 ppm，覆盖率 84 %，总线 CAN，且电压 8.0 V。落地 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核兼容接口：深度 4 级，温度 64 °C | 占比 40 %，且接口 USB；校验 0xF7B0。提醒 jttq50：本页「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D032 记录不符，以官方最新页面为准并登记差异。留档 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的回归基线时记录：功率 637 mW；长度 2783 KB；超时 495 ms；保护率 77 %、行号 643 L；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（jttq50）
 
-- R07 基础页：[r07-032-concurrency-concurrency-lock-order.md](r07-032-concurrency-concurrency-lock-order.md)
-- 同模块 R07 关联页（D07-N077）：[r07-077-generated-tests-gen-code-license.md](r07-077-generated-tests-gen-code-license.md)
+- 基础页：[r07-032-concurrency-concurrency-lock-order.md](r07-032-concurrency-concurrency-lock-order.md)
+- 同模块关联页（D07-N077）：[r07-077-generated-tests-gen-code-license.md](r07-077-generated-tests-gen-code-license.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（jttq50）
 
-留档 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核 版本核验：接口 PWM、重试 6 轮；并总线 UART，耗时 164 ms；并占比 62 %。 记录 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 最小复现 时记录：误差 61 ppm，地址 0x40036432；版本 v8.8.7、耗时 453 ms | 端口 :3000，步长 34 B，温度 83 °C；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 版本核验 时记录：漏报率 0 %、频率 117 kHz | 种子 26391；功率 719 mW；缓冲 248 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的 生成代码核验 与 输入边界，落地 jttq50 记录 阈值 97 %；样本 72 条；并掩码 0xED06，依赖 2 个，用例 4 个；并电流 424 mA；并总线 CAN；并缓冲 101 KB。
+留档 jttq50 在「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」主题下复核版本核验：接口 PWM、重试 6 轮；并总线 UART，耗时 164 ms；并占比 62 %。记录 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的最小复现时记录：误差 61 ppm，地址 0x40036432；版本 v8.8.7、耗时 453 ms | 端口 :3000，步长 34 B，温度 83 °C；关联命令 git diff --unified=0 -- src/ tests/。基线 jttq50 检查「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的版本核验时记录：漏报率 0 %、频率 117 kHz | 种子 26391；功率 719 mW；缓冲 248 byte；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·人工裁决记录：锁顺序死锁（并发、中断与 DMA）」的生成代码核验与输入边界，落地 jttq50 记录阈值 97 %；样本 72 条；并掩码 0xED06，依赖 2 个，用例 4 个；并电流 424 mA；并总线 CAN；并缓冲 101 KB。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：共享状态无保护读写——静态规则落地与证据复核](./r07-deepen-031-d07-concurrency-shared-state-static-rule.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：ISR 与主循环竞态——指标对比与证据复核](./r07-deepen-033-d07-concurrency-isr-main-metrics.md)

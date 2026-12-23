@@ -1,9 +1,8 @@
 ---
 title: "LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型"
-description: "按中英混合、协议术语与硬件文档选择嵌入模型并实测；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关）给出可执行命令…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r05", "知识库与 RAG", "新写", "lorawan", "topic/lorawan"]
+description: "按中英混合、协议术语与硬件文档选择嵌入模型并实测；结合 LoRa/LoRaWAN 入网与距离排错（STM32G4+SX1262 (SPI) / ESP32-S3+SX1276 (SPI) / RP2040+SX1262 / SX1302 网关）给出可执行命令…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "lorawan", "topic/lorawan"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 sources:
@@ -16,7 +15,7 @@ sources:
 
 # LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型
 
-「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-007）。 本页按 嵌入模型选型 组织：验收命令为 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，通过标准为「领域 Recall@5 达标」，核验日期 2026-12-16；算例口径 种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。
+「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」不假设读者已记住手册细节，因此把对象「LoRa/LoRaWAN 入网与距离排错」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D10-new-007）。本页按嵌入模型选型组织：验收命令为 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，通过标准为「领域 Recall@5 达标」，核验日期 2026-12-16；算例口径种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。
 
 ## 本页信息卡：LoRa/LoRaWAN 入网与距离排错…（D10-new-007）
 
@@ -55,39 +54,39 @@ sources:
 - **事实 6：** SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-007）
 - **事实 7：** SX1276 RegOpMode（0x01）bit7=1 为 LoRa 模式，典型值 0x80；RegModemConfig1（0x1D）配置 BW 与 CR，RegModemConfig2（0x1E）配置 SF 与 CRC 使能。（D10-new-007）
 - **事实 8：** LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz。（D10-new-007）
-- **事实 9：** 按中英混合、协议术语与硬件文档选择嵌入模型并实测：本页采用 LoRa/LoRaWAN 入网与距离排错 作为落地对象，示例值均标注条件（D10-new-007）
+- **事实 9：** 按中英混合、协议术语与硬件文档选择嵌入模型并实测：本页采用 LoRa/LoRaWAN 入网与距离排错作为落地对象，示例值均标注条件（D10-new-007）
 - **事实 10：** 种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）（D10-new-007）
 
 ## 工程场景与边界条件：LoRa/LoRaWAN 入网与距离排错…（D10-new-007）
 
-面向 LoRa/LoRaWAN 入网与距离排错 的「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」（D10-new-007）：先列 嵌入模型选型 的输入/输出与判定阈值，再运行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 对照结果。（记录 S0796-2982/1） 事实依据来自 Semtech SX1276 产品页 与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…。（记录 S0796-2982/2）
+面向 LoRa/LoRaWAN 入网与距离排错的「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」（D10-new-007）：先列嵌入模型选型的输入/输出与判定阈值，再运行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 对照结果。（记录 S0796-2982/1） 事实依据来自 Semtech SX1276 产品页与本地命令输出，适用范围与版本在核验日期 2026-12-16 固定；参数 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…。（记录 S0796-2982/2）
 
-将 领域 Recall@5 达标 列为 D10-new-007 的必填证据（编号 S0796-2982）。 对 D10-new-007 而言，候选 2–3 个模型离线编码+检索对比，这是后续判定与回归的依据（S0796-2982）。 对 D10-new-007 的验收而言，评估维度：中文/英文/缩写（GATT、LwIP、CoAP）召回、上下文长度、向量维度、部署资源与许可。（D10-new-007）；核对通过后登记 S0796-2982。
+将领域 Recall@5 达标列为 D10-new-007 的必填证据（编号 S0796-2982）。对 D10-new-007 而言，候选 2–3 个模型离线编码+检索对比，这是后续判定与回归的依据（S0796-2982）。对 D10-new-007 的验收而言，评估维度：中文/英文/缩写（GATT、LwIP、CoAP）召回、上下文长度、向量维度、部署资源与许可。（D10-new-007）；核对通过后登记 S0796-2982。
 
-面向 LoRa/LoRaWAN 入网与距离排错，构建 30–50 条查询的领域评估集，测 Recall@k/MRR，而不是只看通用榜单。（D10-new-007）；若偏差超阈值，按 D10-new-007 的步骤回退（S0796-2982）。 在执行记录中补充：本地部署需核算内存/延迟/许可证；变更模型要重建索引并回归。（D10-new-007），并由 D10-new-007 的验收清单核对（S0796-2982）。 记录 D10-new-007/S0796-2982 的示例参数：84 B 帧、0x625C 校验、-66 dBm、2 s 退避、1116/436 token（USD 0.000858）。
+面向 LoRa/LoRaWAN 入网与距离排错，构建 30–50 条查询的领域评估集，测 Recall@k/MRR，而不是只看通用榜单。（D10-new-007）；若偏差超阈值，按 D10-new-007 的步骤回退（S0796-2982）。在执行记录中补充：本地部署需核算内存/延迟/许可证；变更模型要重建索引并回归。（D10-new-007），并由 D10-new-007 的验收清单核对（S0796-2982）。记录 D10-new-007/S0796-2982 的示例参数：84 B 帧、0x625C 校验、-66 dBm、2 s 退避、1116/436 token（USD 0.000858）。
 
-操作时先读 Semtech SX1276 产品页 的版本与章节，再对照本地 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（记录 S0796-2982/3） 本页 D10-new-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S0796-2982/4）
+操作时先读 Semtech SX1276 产品页的版本与章节，再对照本地 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 输出；若结果不符，回到 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 检查配置差异（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（记录 S0796-2982/3） 本页 D10-new-007 的示例与阈值均需按实际版本复跑；升级后先更新证据再修改结论。（记录 S0796-2982/4）
 
-检查 D10-new-007 时不要漏掉：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-007）；把它对应到编号 S0796-2982 的命令输出。 从 LoRa/LoRaWAN 入网与距离排错 的观测点出发，LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（D10-new-007）；D10-new-007 的复跑结果记入 S0796-2982。 现场核对项（D10-new-007）：种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）（D10-new-007），同时保留 S0796-2982 的原始输出。 编号 S0796-2982（D10-new-007）的算例条件：CRC16=0x625C，帧长 84 B，信号 -66 dBm，重试退避 2 s，预算 1116+436 token（USD 0.000858）。
+检查 D10-new-007 时不要漏掉：SX1276 频率寄存器 RegFrf（0x06–0x08）满足 freq = Frf × 32 MHz / 2^19，例如 868.1 MHz 对应 Frf=0x6C8CCC 附近（按晶振校准）。（D10-new-007）；把它对应到编号 S0796-2982 的命令输出。从 LoRa/LoRaWAN 入网与距离排错的观测点出发，LoRaWAN EU868 默认三个上行信道 868.1/868.3/868.5 MHz（BW125），支持 DR0(SF12)–DR5(SF7)；US915 使用 902–928 MHz，8 个下行信道 923.3–927.5 MHz（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（D10-new-007）；D10-new-007 的复跑结果记入 S0796-2982。现场核对项（D10-new-007）：种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）（D10-new-007），同时保留 S0796-2982 的原始输出。编号 S0796-2982（D10-new-007）的算例条件：CRC16=0x625C，帧长 84 B，信号 -66 dBm，重试退避 2 s，预算 1116+436 token（USD 0.000858）。
 
-D10-new-007 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`；本文用 嵌入模型选型 组织事实、操作与反例，种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。（记录 S0796-2982/5） 记录 D10-new-007/S0796-2982 的示例参数：84 B 帧、0x625C 校验、-66 dBm、2 s 退避、1116/436 token（USD 0.000858）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（记录 S0796-2982/6）
+D10-new-007 记录的对象为 LoRa/LoRaWAN 入网与距离排错，主验证命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`；本文用嵌入模型选型组织事实、操作与反例，种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。（记录 S0796-2982/5） 记录 D10-new-007/S0796-2982 的示例参数：84 B 帧、0x625C 校验、-66 dBm、2 s 退避、1116/436 token（USD 0.000858）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」）。（记录 S0796-2982/6）
 
-检查 D10-new-007 时不要漏掉：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00；把它对应到编号 S0796-2982 的命令输出。 从 LoRa/LoRaWAN 入网与距离排错 的观测点出发，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；D10-new-007 的复跑结果记入 S0796-2982。 对 D10-new-007 而言，典型故障现象：上报距离只有 200 m，这是后续判定与回归的依据（S0796-2982）。
+检查 D10-new-007 时不要漏掉：SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）、RegModemConfig2 0x1E（SF/CRC）、RegPayloadLength 0x22、RegFifo 0x00；把它对应到编号 S0796-2982 的命令输出。从 LoRa/LoRaWAN 入网与距离排错的观测点出发，SX1276 模块 + STM32/ESP32 开发板 + 频谱仪/功率计 + LoRaWAN 网关（EU868/US915）+ ChirpStack；D10-new-007 的复跑结果记入 S0796-2982。对 D10-new-007 而言，典型故障现象：上报距离只有 200 m，这是后续判定与回归的依据（S0796-2982）。
 
 ## 实践要点速览（8 条）（D10-new-007）
 
-1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的退出码/摘要，再决定是否修改配置或代码。 记录 D10-new-007：对象 LoRa/LoRaWAN 入网与距离排错，方法 嵌入模型选型，验收命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 rag-embedding-model，来源锚点 Semtech SX1276 产品页，算例/预算 种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。
-3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。 核验口径 D10-new-007：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
-4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。 步骤记录 D10-new-007：先执行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。 通过标准（D10-new-007）：领域 Recall@5 达标；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。 反例记录（D10-new-007）：只看通用榜单不测领域；次级风险 缩写/型号切词差导致召回低。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D10-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。 复查安排（D10-new-007）：下次重跑 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 开始前先确认问题可复现与可验收：记录基线 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的退出码/摘要，再决定是否修改配置或代码。记录 D10-new-007：对象 LoRa/LoRaWAN 入网与距离排错，方法嵌入模型选型，验收命令 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 rag-embedding-model，来源锚点 Semtech SX1276 产品页，算例/预算种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858）。
+3. **事实参数与口径。** 参数与寄存器以 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）… 为准，写清单位、位宽与条件（如 EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…）；涉及写 1 清除/只读位需回读确认。核验口径 D10-new-007：EU868 863–870 MHz，默认上行 868.1/868.3/868.5 MHz；US915 902–928 MHz；BW 125/250/500 kHz；SF7–SF12；CR 4/5–4/8；前导 8…；寄存器/字段 SX1276：RegOpMode 0x01（LoRa 模式 0x80）、RegFrf 0x06–0x08（freq=Frf×32 MHz/2^19）、RegPaConfig 0x09、RegModemConfig1 0x1D（BW/CR）…。
+4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D10-new-007：先执行 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 对每个假设写预测与观测；若结果不符，先检查版本/配置/时间同步，再更新证据表。通过标准（D10-new-007）：领域 Recall@5 达标；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 失败排查按现象→证据→假设→修复→回归五栏记录；连续两轮假设不收敛就回到最小复现。反例记录（D10-new-007）：只看通用榜单不测领域；次级风险缩写/型号切词差导致召回低。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D10-new-007）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 本页结论只适用于已核验版本（2026-12-16）；发现官方文档更新时先修订事实卡与复查日期。复查安排（D10-new-007）：下次重跑 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…`，更新来源日期与遗留项清单。
 
 ## 取材命令与落地模板（D10-new-007）
 
-以下命令按 LoRa/LoRaWAN 入网与距离排错 与 嵌入模型选型 的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-007）。
+以下命令按 LoRa/LoRaWAN 入网与距离排错与嵌入模型选型的路径改写后执行，输出与版本需保存到证据目录（记录 D10-new-007）。
 
 ```bash
 python3 tools/embed_eval.py --model bge-m3 --suite protocol_eval.json
@@ -142,11 +141,11 @@ git diff --stat && git diff --check
 
 ## 误区与纠正（D10-new-007）
 
-- **误区 1：** 把「只看通用榜单不测领域」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-007）。 纠正：缩写/型号切词差导致召回低（记录 D10-new-007）。
-- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页 的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错 匹配（D10-new-007）。 纠正：忽略许可证限制（记录 D10-new-007）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 缩写/型号切词差导致召回低，必须保留失败输出与 diff（D10-new-007）。 纠正：换模型未重建索引（记录 D10-new-007）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858） 仅作口径说明，上板需仪器与环境记录（D10-new-007）。 纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-new-007）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-007）。 纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-new-007）。
+- **误区 1：** 把「只看通用榜单不测领域」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D10-new-007）。纠正：缩写/型号切词差导致召回低（记录 D10-new-007）。
+- **误区 2：** 未核对版本与来源就引用参数：Semtech SX1276 产品页的适用版本/章节需与 LoRa/LoRaWAN 入网与距离排错匹配（D10-new-007）。纠正：忽略许可证限制（记录 D10-new-007）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖缩写/型号切词差导致召回低，必须保留失败输出与 diff（D10-new-007）。纠正：换模型未重建索引（记录 D10-new-007）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 796 示例：帧长 84 B、CRC16=0x625C、RSSI -66 dBm、退避 2 s、输入约 1116 token/输出约 436 token（示例单价折算 USD 0.000858） 仅作口径说明，上板需仪器与环境记录（D10-new-007）。纠正：EU868 频点/占空比与地区参数不匹配（记录 D10-new-007）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D10-new-007）。纠正：AppKey/DevEUI 使用 LSB/MSB 字节序错误（记录 D10-new-007）。
 
 ## 交付前自查（D10-new-007）
 
@@ -157,13 +156,13 @@ git diff --stat && git diff --check
 - [ ] OTAA 3 次内入网成功且 DevAddr 正确（D10-new-007）
 - [ ] 连续 100 帧上报丢包 <2%（D10-new-007）
 - [ ] 已保存 `python3 tools/embed_eval.py --model bge-m3 --suite protocol_ev…` 的原始输出、退出码与版本/日期（2026-12-16…（D10-new-007）
-- [ ] 已核对 Semtech SX1276 产品页 的适用版本/章节并标注来源（D10-new-007）
+- [ ] 已核对 Semtech SX1276 产品页的适用版本/章节并标注来源（D10-new-007）
 - [ ] 已做失败路径/边界注入并验证恢复或明确报错（D10-new-007）
 - [ ] 已执行脱敏检查（password/token/private key/MAC/IP）（D10-new-007）
 
 ## 参考与互链（D10-new-007）
 
-- R05 配套深化页：[r05-deepen-007-rag-embedding-model-team-seat.md](r05-deepen-007-rag-embedding-model-team-seat.md)
+- 配套深化页：[r05-deepen-007-rag-embedding-model-team-seat.md](r05-deepen-007-rag-embedding-model-team-seat.md)
 - 同模块关联：[r05-009-rag-rerank.md](r05-009-rag-rerank.md)
 - 跨模块阅读 D13：[r05-001-secret-leak-triage.md](../d13-security-compliance/r05-001-secret-leak-triage.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -172,10 +171,14 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D10-new-007）
 
-以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」R05 口径核对（记录 D10-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「LoRa/LoRaWAN 入网与距离排错场景下的嵌入模型选型」 口径核对（记录 D10-new-007），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - Semtech SX1276 产品页：[https://www.semtech.com/products/wireless-rf/lora-connect/sx1276](https://www.semtech.com/products/wireless-rf/lora-connect/sx1276)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-007）
 - LoRaWAN 规范 1.0.3：[https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/](https://lora-alliance.org/resource_hub/lorawan-specification-v1-0-3/)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-007）
 - ESP-IDF SPI Master 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/spi_master.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-007）
 - STM32G4 参考手册 RM0440：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-007）
 - tcpdump 手册页：[https://www.tcpdump.org/manpages/tcpdump.1.html](https://www.tcpdump.org/manpages/tcpdump.1.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D10-new-007）
+
+---
+
+**上一篇**：[引用落地与拒绝机制：BLE GATT 实战](./r05-006-rag-citation-grounding.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[混合检索（BM25+向量）——面向以太网 PHY的操作与验收](./r05-008-rag-hybrid-search.md)

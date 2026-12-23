@@ -1,15 +1,13 @@
 ---
-title: "ESP32-S3 工具链命令速查表：串口监控（ESP32-S3-WROOM-1 N16R8 · R01-013）"
-description: "ESP32-S3 工具链命令速查表：串口监控；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "ESP32-S3 工具链命令速查表：串口监控（ESP32-S3-WROOM-1 N16R8）"
+description: "ESP32-S3 工具链命令速查表：串口监控；适用 ESP32-S3-WROOM-1 N16R8 与 ESP-IDF v5.5.x / arduino-esp32 3.3.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/esp32"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "esp32"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ESP32-S3 / ESP32-S3-WROOM-1 N16R8 / ESP-IDF v5.5.x / arduino-esp32 3.3.x"
@@ -20,9 +18,9 @@ sources:
   - "ESP32-S3 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# ESP32-S3 工具链命令速查表：串口监控（ESP32-S3-WROOM-1 N16R8 · R01-013）
+# ESP32-S3 工具链命令速查表：串口监控（ESP32-S3-WROOM-1 N16R8）
 
-> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：ESP32-S3（代表型号：ESP32-S3-WROOM-1 N16R8）｜ **SDK/工具链**：ESP-IDF v5.5.x / arduino-esp32 3.3.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ idf.py size && idf.py size-components
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-esp32-s3-toolchain-008](./r01-esp32-s3-toolchain-008.md)
+
+---
+
+**上一篇**：[ESP32-S3 工具链命令速查表：esptool 识别芯片（ESP32-S3-Zero · R](./r01-esp32-s3-toolchain-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ESP32-S3 模块接线速查表：I2C OLED SSD1306 0.96寸（ESP32-S3](./r01-esp32-s3-wiring-001.md)

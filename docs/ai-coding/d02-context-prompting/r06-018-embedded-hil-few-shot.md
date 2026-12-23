@@ -1,9 +1,8 @@
 ---
-title: "提示工程：嵌入式 HIL 测试 的Few-shot 与反例"
-description: "嵌入式 HIL 测试 · Few-shot 与反例：第2层 R06 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r06", "上下文与提示工程", "新写", "r06", "embedded-hil", "few-shot"]
+title: "提示工程：嵌入式 HIL 测试的Few-shot 与反例"
+description: "嵌入式 HIL 测试 · Few-shot 与反例：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "embedded-hil", "few-shot"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 提示工程：嵌入式 HIL 测试 的Few-shot 与反例
+# 提示工程：嵌入式 HIL 测试的Few-shot 与反例
 
-配置 rnzu34：功率 198 mW，超时 209 ms，频率 364 kHz，电压 2.3 V，接口 SPI，总线 CAN。 记录 rnzu34：电流 681 mA，阈值 63 %，接口 SPI，步长 9 B，偏移 0x60C0；主题 嵌入式 HIL 测试 · Few-shot 与反例。 基线 rnzu34：功率 280 mW、电流 161 mA、步长 21 B、校验 0xD89F、接口 PWM。
+配置 rnzu34：功率 198 mW，超时 209 ms，频率 364 kHz，电压 2.3 V，接口 SPI，总线 CAN。记录 rnzu34：电流 681 mA，阈值 63 %，接口 SPI，步长 9 B，偏移 0x60C0；主题嵌入式 HIL 测试 · Few-shot 与反例。基线 rnzu34：功率 280 mW、电流 161 mA、步长 21 B、校验 0xD89F、接口 PWM。
 
 ## 适用范围与核验口径（ordnfv）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 rnzu34：超时 323 ms，电流 569 mA，温度 79 °C，时钟 113 MHz，频率 644 kHz。 样例 rnzu34：掩码 0xAF98，重试 2 次，频率 422 kHz，超时 519 ms，电流 590 mA。 核对 rnzu34：总线 CAN；校验 0x1F55；掩码 0x7B85；阈值 83 %。
+归档 rnzu34：超时 323 ms，电流 569 mA，温度 79 °C，时钟 113 MHz，频率 644 kHz。样例 rnzu34：掩码 0xAF98，重试 2 次，频率 422 kHz，超时 519 ms，电流 590 mA。核对 rnzu34：总线 CAN；校验 0x1F55；掩码 0x7B85；阈值 83 %。
 
 ## 核心要点（8 条）（ordnfv）
 
@@ -53,7 +52,7 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-new-018） |
 | `promptfoo eval -c eval_embedded-hil-few-shot.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-new-018） |
 
-归档 rnzu34：阈值 86 %，样本 14 组，电流 145 mA，掩码 0x9032，温度 88 °C。 归档 rnzu34：掩码 0xAF98；频率 584 kHz；步长 16 KB；接口 GPIO。 示例 rnzu34：样本 112 组、时钟 113 MHz、校验 0x21D9、温度 65 °C。
+归档 rnzu34：阈值 86 %，样本 14 组，电流 145 mA，掩码 0x9032，温度 88 °C。归档 rnzu34：掩码 0xAF98；频率 584 kHz；步长 16 KB；接口 GPIO。示例 rnzu34：样本 112 组、时钟 113 MHz、校验 0x21D9、温度 65 °C。
 
 ```markdown
 # 任务书模板：嵌入式 HIL 测试 · Few-shot 与反例（D02-new-018）
@@ -141,27 +140,31 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40003057 / 40 MHz / 97 ms / 3.4 V / 62% / 151 KB / R06-D02 / E0697 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40003057 / 40 MHz / 97 ms / 3.4 V / 62% / 151 KB / E0697 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（ordnfv）
 
-配置 rnzu34：步长 38 KB、接口 I2C、时钟 91 MHz、电压 1.9 V、电流 860 mA、校验 0x7601。 复核 rnzu34：偏移 0x11DE；频率 84 kHz；样本 111 组；掩码 0x9032；超时 353 ms。 示例 rnzu34：功率 410 mW；总线 CAN；电压 2.4 V；样本 34 份；命令 promptfoo eval -c promptfooconfig.yaml。
+配置 rnzu34：步长 38 KB、接口 I2C、时钟 91 MHz、电压 1.9 V、电流 860 mA、校验 0x7601。复核 rnzu34：偏移 0x11DE；频率 84 kHz；样本 111 组；掩码 0x9032；超时 353 ms。示例 rnzu34：功率 410 mW；总线 CAN；电压 2.4 V；样本 34 份；命令 promptfoo eval -c promptfooconfig.yaml。
 
-对照 rnzu34：功率 879 mW，超时 46 ms，接口 CAN，阈值 77 %，时钟 56 MHz。 复核 rnzu34：重试 5 次，时钟 70 MHz，步长 62 B，总线 DMA，功率 456 mW。 配置 rnzu34：阈值 84 %，超时 389 ms，频率 623 kHz，温度 46 °C。
+对照 rnzu34：功率 879 mW，超时 46 ms，接口 CAN，阈值 77 %，时钟 56 MHz。复核 rnzu34：重试 5 次，时钟 70 MHz，步长 62 B，总线 DMA，功率 456 mW。配置 rnzu34：阈值 84 %，超时 389 ms，频率 623 kHz，温度 46 °C。
 
-基线 rnzu34：功率 99 mW，电压 2.5 V，阈值 95 %，样本 85 份，步长 10 B。 基线 rnzu34：接口 UART；温度 26 °C；总线 I2C；步长 33 B；掩码 0xCD92。 示例 rnzu34：校验 0xED84；时钟 233 MHz；电流 143 mA；电压 2.2 V；总线 GPIO；样本 30 组。 记录 rnzu34：超时 239 ms；总线 DMA；电压 3.3 V；校验 0xD89F。 配置 rnzu34：偏移 0x11DE；电压 2.7 V；校验 0x21D9；步长 20 KB；时钟 67 MHz；样本 58 条。
+基线 rnzu34：功率 99 mW，电压 2.5 V，阈值 95 %，样本 85 份，步长 10 B。基线 rnzu34：接口 UART；温度 26 °C；总线 I2C；步长 33 B；掩码 0xCD92。示例 rnzu34：校验 0xED84；时钟 233 MHz；电流 143 mA；电压 2.2 V；总线 GPIO；样本 30 组。记录 rnzu34：超时 239 ms；总线 DMA；电压 3.3 V；校验 0xD89F。配置 rnzu34：偏移 0x11DE；电压 2.7 V；校验 0x21D9；步长 20 KB；时钟 67 MHz；样本 58 条。
 
 ## 关联阅读（ordnfv）
 
-- R06 配套深化页：[r06-deepen-018-embedded-hil-few-shot.md](r06-deepen-018-embedded-hil-few-shot.md)
-- 同模块 R06 关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
+- 配套深化页：[r06-deepen-018-embedded-hil-few-shot.md](r06-deepen-018-embedded-hil-few-shot.md)
+- 同模块关联页（D02-new-007）：[r06-007-integration-e2e-context-budget.md](r06-007-integration-e2e-context-budget.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（ordnfv）
 
-样例 rnzu34：总线 DMA，偏移 0x8B25，电流 548 mA，接口 SPI，超时 169 ms。 配置 rnzu34：功率 572 mW、校验 0x1F55、掩码 0x7B85、阈值 75 %、步长 17 KB。 记录 rnzu34：阈值 92 %、掩码 0xCE5B、步长 11 KB、接口 UART、重试 1 轮、校验 0x7601。 样例 rnzu34：时钟 209 MHz；样本 30 条；电流 558 mA；阈值 62 %；温度 82 °C。 提醒 rnzu34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · Few-shot 与反例」记录不符以官方最新页面为准。 核对 rnzu34：记录 D02-new-018 的主题为「嵌入式 HIL 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
+样例 rnzu34：总线 DMA，偏移 0x8B25，电流 548 mA，接口 SPI，超时 169 ms。配置 rnzu34：功率 572 mW、校验 0x1F55、掩码 0x7B85、阈值 75 %、步长 17 KB。记录 rnzu34：阈值 92 %、掩码 0xCE5B、步长 11 KB、接口 UART、重试 1 轮、校验 0x7601。样例 rnzu34：时钟 209 MHz；样本 30 条；电流 558 mA；阈值 62 %；温度 82 °C。提醒 rnzu34：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL 测试 · Few-shot 与反例」记录不符以官方最新页面为准。核对 rnzu34：记录 D02-new-018 的主题为「嵌入式 HIL 测试 · Few-shot 与反例」，命令 promptfoo eval -c promptfooconfig.yaml 的退出码与原始输出需一并归档。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OWASP LLM01 Prompt Injection：[https://genai.owasp.org/llmrisk/llm01-prompt-injection/](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：嵌入式 HIL 测试的上下文预算与分层](./r06-017-embedded-hil-context-budget.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式 HIL 测试的结构化输出 Schema](./r06-019-embedded-hil-output-schema.md)

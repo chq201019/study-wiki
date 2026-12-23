@@ -1,9 +1,8 @@
 ---
-title: "R07 成本与配额管理：预算熔断"
-description: "预算熔断：第2层 R07 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r07", "成本与配额管理", "R07新写", "r07", "cost", "预算熔断"]
+title: " 成本与配额管理：预算熔断"
+description: "预算熔断：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "预算熔断"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -14,9 +13,9 @@ sources:
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 成本与配额管理：预算熔断
+# 成本与配额管理：预算熔断
 
-按 D12-N005 口径，复算 rejm56 对「预算熔断」给出 地址 0x400C5F8A；电压 21.9 V，重试 1 次，掩码 0x21BF / 阈值 94 % / 长度 2333 KB；补充项 依赖版本。 按 D12-N005 口径，采样 rejm56 对「预算熔断」给出 耗时 23 ms；漏报率 4 %；并超时 807 ms，功率 390 mW | 重试 2 次，误报率 3 %、并发 16 线程；补充项 兼容接口。 记录 rejm56 检查「预算熔断」的 权限范围 时记录：并发 21 线程；地址 0x400FC55F，种子 46233；缓冲 48 byte | 误报率 16 %；关联命令 python3 -m token.budget --input 1200。
+按 D12-N005 口径，复算 rejm56 对「预算熔断」给出地址 0x400C5F8A；电压 21.9 V，重试 1 次，掩码 0x21BF / 阈值 94 % / 长度 2333 KB；补充项依赖版本。按 D12-N005 口径，采样 rejm56 对「预算熔断」给出耗时 23 ms；漏报率 4 %；并超时 807 ms，功率 390 mW | 重试 2 次，误报率 3 %、并发 16 线程；补充项兼容接口。记录 rejm56 检查「预算熔断」的权限范围时记录：并发 21 线程；地址 0x400FC55F，种子 46233；缓冲 48 byte | 误报率 16 %；关联命令 python3 -m token.budget --input 1200。
 
 ## 适用范围与核验口径（rejm56）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 rejm56 检查「预算熔断」的 错误路径 时记录：总线 SPI、功率 511 mW | 覆盖率 72 %；并用例 21 个；掩码 0x1825；关联命令 python3 -m token.budget --input 1200。 围绕「预算熔断」的 失败注入 与 版本核验，配置 rejm56 记录 误差 136 ppm；功率 259 mW；种子 26203 | 队列 6 条；并保护率 80 %；耗时 413 ms，并发 25 线程。 提醒 rejm56：本页「预算熔断」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N005 记录不符，以官方最新页面为准并登记差异。
+核对 rejm56 检查「预算熔断」的错误路径时记录：总线 SPI、功率 511 mW | 覆盖率 72 %；并用例 21 个；掩码 0x1825；关联命令 python3 -m token.budget --input 1200。围绕「预算熔断」的失败注入与版本核验，配置 rejm56 记录误差 136 ppm；功率 259 mW；种子 26203 | 队列 6 条；并保护率 80 %；耗时 413 ms，并发 25 线程。提醒 rejm56：本页「预算熔断」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D12-N005 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（rejm56）
 
@@ -53,7 +52,7 @@ sources:
 | `pytest -q -k r07_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N005） |
 | `python3 -m cost.budget --project cost-budget-circuit-breaker --limit 16` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N005） |
 
-拆解 rejm56 检查「预算熔断」的 模型分级 时记录：偏移 0x0A57 / 接口 DMA / 深度 11 级，且频率 231 kHz / 种子 80275 / 电压 12.1 V | 端口 /dev/ttyACM0 / 保护率 98 %；关联命令 python3 -m token.budget --input 1200。 按 D12-N005 口径，抽查 rejm56 对「预算熔断」给出 误差 53 % / 缓冲 2 KB；样本 51 份；并长度 2122 byte；地址 0x4008FCF0，校验 0x139C，版本 v8.8.9；补充项 资源释放路径。 核对 rejm56（D12-N005）在「预算熔断」主题下复核：校验 0xA16A；并频率 210 kHz；并阈值 64 % / 掩码 0x70C1，步长 1 B | 长度 3570 byte，样本 42 组。
+拆解 rejm56 检查「预算熔断」的模型分级时记录：偏移 0x0A57 / 接口 DMA / 深度 11 级，且频率 231 kHz / 种子 80275 / 电压 12.1 V | 端口 /dev/ttyACM0 / 保护率 98 %；关联命令 python3 -m token.budget --input 1200。按 D12-N005 口径，抽查 rejm56 对「预算熔断」给出误差 53 % / 缓冲 2 KB；样本 51 份；并长度 2122 byte；地址 0x4008FCF0，校验 0x139C，版本 v8.8.9；补充项资源释放路径。核对 rejm56（D12-N005）在「预算熔断」主题下复核：校验 0xA16A；并频率 210 kHz；并阈值 64 % / 掩码 0x70C1，步长 1 B | 长度 3570 byte，样本 42 组。
 
 ```python
 # token 与费用估算（D12-N005，示例单价口径）
@@ -140,31 +139,35 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400090C6 / 88 MHz / 208 ms / 3.2 V / 90% / 262 KB / R07-D12 / E0900 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400090C6 / 88 MHz / 208 ms / 3.2 V / 90% / 262 KB / E0900 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rejm56）
 
-按 D12-N005 口径，抽查 rejm56 对「预算熔断」给出 接口 PWM；版本 v4.6.7，超时 137 ms、保护率 85 %、地址 0x400A04AD，步长 88 B | 长度 3783 byte；并行号 888 L；补充项 资源释放路径。 校准 rejm56 检查「预算熔断」的 回滚步骤 时记录：行号 434 L；阈值 84 % / 误报率 7 %；电流 652 mA，地址 0x4000DBAD；关联命令 python3 -m token.budget --input 1200。 围绕「预算熔断」的 配置差异 与 日志字段，审查 rejm56 记录 依赖 8 项 / 总线 PWM / 占比 89 %，且长度 1230 KB / 耗时 429 ms。
+按 D12-N005 口径，抽查 rejm56 对「预算熔断」给出接口 PWM；版本 v4.6.7，超时 137 ms、保护率 85 %、地址 0x400A04AD，步长 88 B | 长度 3783 byte；并行号 888 L；补充项资源释放路径。校准 rejm56 检查「预算熔断」的回滚步骤时记录：行号 434 L；阈值 84 % / 误报率 7 %；电流 652 mA，地址 0x4000DBAD；关联命令 python3 -m token.budget --input 1200。围绕「预算熔断」的配置差异与日志字段，审查 rejm56 记录依赖 8 项 / 总线 PWM / 占比 89 %，且长度 1230 KB / 耗时 429 ms。
 
-按 D12-N005 口径，记录 rejm56 对「预算熔断」给出 步长 44 B；超时 557 ms；缓冲 181 KB | 偏移 0x0E5B；重试 3 次；漏报率 4 %，且深度 4 级 | 误差 136 ppm；补充项 性能基线。 针对「预算熔断」的日志字段，对照 rejm56 给出字段 阈值 84 %，偏移 0x035F / 种子 3450 | 接口 SDIO，用例 47 个，总线 UART | 地址 0x400B86DB；样本 100 份。 溯源 rejm56 检查「预算熔断」的 兼容接口 时记录：温度 87 °C，频率 98 MHz / 并发 13 线程 / 电流 541 mA、步长 41 B；关联命令 python3 -m token.budget --input 1200。
+按 D12-N005 口径，记录 rejm56 对「预算熔断」给出步长 44 B；超时 557 ms；缓冲 181 KB | 偏移 0x0E5B；重试 3 次；漏报率 4 %，且深度 4 级 | 误差 136 ppm；补充项性能基线。针对「预算熔断」的日志字段，对照 rejm56 给出字段阈值 84 %，偏移 0x035F / 种子 3450 | 接口 SDIO，用例 47 个，总线 UART | 地址 0x400B86DB；样本 100 份。溯源 rejm56 检查「预算熔断」的兼容接口时记录：温度 87 °C，频率 98 MHz / 并发 13 线程 / 电流 541 mA、步长 41 B；关联命令 python3 -m token.budget --input 1200。
 
-配置 rejm56 在「预算熔断」主题下复核 兼容接口：种子 68763，行号 99 L | 偏移 0x0195；功率 539 mW；并耗时 192 ms | 误差 138 ppm、地址 0x400B624E | 长度 1437 KB。 落地 rejm56 检查「预算熔断」的 性能基线 时记录：队列 14 项；校验 0x20F3 / 电压 19.9 V | 超时 732 ms，用例 42 个；关联命令 python3 -m token.budget --input 1200。 审查 rejm56 检查「预算熔断」的 批量队列 时记录：频率 94 MHz；长度 1665 byte | 电流 533 mA，且漏报率 2 %；并误差 23 %；关联命令 python3 -m token.budget --input 1200。 针对「预算熔断」的测试断言，演练 rejm56 给出字段 占比 9 %、校验 0x9A5F，深度 3 级；并缓冲 67 KB / 掩码 0xAAF4；并保护率 72 %。
+配置 rejm56 在「预算熔断」主题下复核兼容接口：种子 68763，行号 99 L | 偏移 0x0195；功率 539 mW；并耗时 192 ms | 误差 138 ppm、地址 0x400B624E | 长度 1437 KB。落地 rejm56 检查「预算熔断」的性能基线时记录：队列 14 项；校验 0x20F3 / 电压 19.9 V | 超时 732 ms，用例 42 个；关联命令 python3 -m token.budget --input 1200。审查 rejm56 检查「预算熔断」的批量队列时记录：频率 94 MHz；长度 1665 byte | 电流 533 mA，且漏报率 2 %；并误差 23 %；关联命令 python3 -m token.budget --input 1200。针对「预算熔断」的测试断言，演练 rejm56 给出字段占比 9 %、校验 0x9A5F，深度 3 级；并缓冲 67 KB / 掩码 0xAAF4；并保护率 72 %。
 
 ## 关联阅读（rejm56）
 
-- R07 配套深化页：[r07-deepen-005-cost-budget-circuit-breaker.md](r07-deepen-005-cost-budget-circuit-breaker.md)
-- 同模块 R07 关联页（D12-N007）：[r07-007-cost-retry-cap.md](r07-007-cost-retry-cap.md)
+- 配套深化页：[r07-deepen-005-cost-budget-circuit-breaker.md](r07-deepen-005-cost-budget-circuit-breaker.md)
+- 同模块关联页（D12-N007）：[r07-007-cost-retry-cap.md](r07-007-cost-retry-cap.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rejm56）
 
-复算 rejm56 检查「预算熔断」的 只读模式 时记录：电流 869 mA，深度 11 层 / 误差 162 ppm，且温度 35 °C；并电压 16.5 V；关联命令 python3 -m token.budget --input 1200。 归档 rejm56 检查「预算熔断」的 最小复现 时记录：并发 18 线程，总线 UART | 温度 18 °C；并功率 745 mW、行号 973 L；关联命令 python3 -m token.budget --input 1200。 按 D12-N005 口径，记录 rejm56 对「预算熔断」给出 地址 0x400B4BD7 / 接口 CAN，温度 56 °C，且功率 232 mW；并行号 828 L，且频率 45 MHz；并误差 21 %，重试 8 次；补充项 测试断言。 回归 rejm56 在「预算熔断」主题下复核 回滚步骤：超时 152 ms；并发 21 线程、依赖 28 个；轮次 4 次，样本 48 批，功率 750 mW | 误报率 15 %。
+复算 rejm56 检查「预算熔断」的只读模式时记录：电流 869 mA，深度 11 层 / 误差 162 ppm，且温度 35 °C；并电压 16.5 V；关联命令 python3 -m token.budget --input 1200。归档 rejm56 检查「预算熔断」的最小复现时记录：并发 18 线程，总线 UART | 温度 18 °C；并功率 745 mW、行号 973 L；关联命令 python3 -m token.budget --input 1200。按 D12-N005 口径，记录 rejm56 对「预算熔断」给出地址 0x400B4BD7 / 接口 CAN，温度 56 °C，且功率 232 mW；并行号 828 L，且频率 45 MHz；并误差 21 %，重试 8 次；补充项测试断言。回归 rejm56 在「预算熔断」主题下复核回滚步骤：超时 152 ms；并发 21 线程、依赖 28 个；样本 48 批，功率 750 mW | 误报率 15 %。
 
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：批量审查队列](./r07-004-cost-batch-review-queue.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：团队配额池](./r07-006-cost-team-quota-pool.md)

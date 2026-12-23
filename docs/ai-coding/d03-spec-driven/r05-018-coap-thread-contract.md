@@ -1,9 +1,8 @@
 ---
-title: "CoAP 与 Thread/Matter 入网 接口契约撰写指南"
-description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写 接口契约…（第2层 R05，核验日期 2026-12-16）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r05", "规格驱动开发", "新写", "coap-thread", "topic/coap", "topic/thread"]
+title: "CoAP 与 Thread/Matter 入网接口契约撰写指南"
+description: "为 CoAP 与 Thread/Matter 入网（ESP32-C6 (Wi-Fi 6+BLE 5+802.15.4) / ESP32-H2 (BLE 5+802.15.4) / nRF52840 (Thread+BLE) / nRF52833）编写接口契约…（核验日期 2026-12-16）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "coap-thread", "topic/coap", "topic/thread"]
 category: AI 辅助开发
-round: R05
 updated: 2026-12-16
 verified_at: 2026-12-16
 manual_ref: "CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项 Uri-Host=3、Observe=6、Uri-Path=11、Content-Format=12、Uri-Query=15、Block2=23、Block1=27；802.15.4 信道 11–26"
@@ -16,9 +15,9 @@ sources:
   - "nRF52840 产品规格书 · https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html · 2026-12-16 访问 · 核验日期：2026-12-16"
 ---
 
-# CoAP 与 Thread/Matter 入网 接口契约撰写指南
+# CoAP 与 Thread/Matter 入网接口契约撰写指南
 
-「CoAP 与 Thread/Matter 入网 接口契约撰写指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-018）。 本页按 接口契约 组织：验收命令为 `ot-ctl state`，通过标准为「接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…」，核验日期 2026-12-16；算例口径 种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）。
+「CoAP 与 Thread/Matter 入网接口契约撰写指南」不假设读者已记住手册细节，因此把对象「CoAP 与 Thread/Matter 入网」的关键参数、可复现命令、失败样例与来源版本写在本页（记录 D03-new-018）。本页按接口契约组织：验收命令为 `ot-ctl state`，通过标准为「接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…」，核验日期 2026-12-16；算例口径种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）。
 
 ## 场景事实卡：CoAP 与 Thread/Matter…（D03-new-018）
 
@@ -62,34 +61,34 @@ sources:
 
 ## 工程场景与边界条件：CoAP 与 Thread/Matter…（D03-new-018）
 
-D03-new-018 把「CoAP 与 Thread/Matter 入网 接口契约撰写指南」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法 接口契约，预算口径 种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）（补充：见「CoAP 与 Thread/Matter 入网 接口契约撰写指南」）。（记录 S4773-5529/1） 关键参数包括 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，寄存器/协议字段涉及 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S4773-5529/2）
+D03-new-018 把「CoAP 与 Thread/Matter 入网接口契约撰写指南」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法接口契约，预算口径种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）（补充：见「CoAP 与 Thread/Matter 入网接口契约撰写指南」）。（记录 S4773-5529/1） 关键参数包括 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…，寄存器/协议字段涉及 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…；任何示例值都写成可复算条件而非“实测”口吻。（记录 S4773-5529/2）
 
-记录 D03-new-018 的关键前提：评审并映射测试/验收证据；对应 S4773-5529 的证据文件。 在 D03-new-018 的核查（编号 S4773-5529）中，错误语义必须列全：CONNACK 0x04/0x05、ATT 0x0D、CoAP 4.04、TCP errno、HTTP 4xx/5xx 的期望处理。（D03-new-018）。 检查 D03-new-018 时不要漏掉：寄存器/外设契约标明地址、位域、复位值、读写属性与访问宽度（8/16/32 位）。（D03-new-018）；把它对应到编号 S4773-5529 的命令输出。
+记录 D03-new-018 的关键前提：评审并映射测试/验收证据；对应 S4773-5529 的证据文件。在 D03-new-018 的核查（编号 S4773-5529）中，错误语义必须列全：CONNACK 0x04/0x05、ATT 0x0D、CoAP 4.04、TCP errno、HTTP 4xx/5xx 的期望处理。（D03-new-018）。检查 D03-new-018 时不要漏掉：寄存器/外设契约标明地址、位域、复位值、读写属性与访问宽度（8/16/32 位）。（D03-new-018）；把它对应到编号 S4773-5529 的命令输出。
 
-在执行记录中补充：版本变更遵循兼容原则：新增字段可选，删除/改名需升版本并保留过渡期。（D03-new-018），并由 D03-new-018 的验收清单核对（S4773-5529）。 面向 CoAP 与 Thread/Matter 入网，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D03-new-018）；若偏差超阈值，按 D03-new-018 的步骤回退（S4773-5529）。 本页 D03-new-018 的种子算例（S4773-5529）：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（USD 0.000955）。
+在执行记录中补充：版本变更遵循兼容原则：新增字段可选，删除/改名需升版本并保留过渡期。（D03-new-018），并由 D03-new-018 的验收清单核对（S4773-5529）。面向 CoAP 与 Thread/Matter 入网，CoAP GET 的 Code 为 0.01（0x01），2.05 Content 为 0x45，4.04 Not Found 为 0x84；Code 采用 3 位 class + 5 位 detail。（D03-new-018）；若偏差超阈值，按 D03-new-018 的步骤回退（S4773-5529）。本页 D03-new-018 的种子算例（S4773-5529）：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（USD 0.000955）。
 
-如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「CoAP 与 Thread/Matter 入网 接口契约撰写指南」）。（记录 S4773-5529/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网 故障先读本页清单避免重复踩坑。（记录 S4773-5529/4）
+如果 RFC 7252 CoAP 的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「CoAP 与 Thread/Matter 入网接口契约撰写指南」）。（记录 S4773-5529/3） 归档时保留成功路径、失败尝试与最终 diff；下次遇到同类 CoAP 与 Thread/Matter 入网故障先读本页清单避免重复踩坑。（记录 S4773-5529/4）
 
-现场记录要点：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-new-018）；填写时附上 D03-new-018 与编号 S4773-5529。 在执行记录中补充：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并由 D03-new-018 的验收清单核对（S4773-5529）。 把以下内容写入 D03-new-018 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S4773-5529）。 示例值核对行（D03-new-018 / S4773-5529）：101 B、CRC16=0xE115、-83 dBm、退避 8 s、token 893/573、费用 USD 0.000955。
+现场记录要点：CoAP Uri-Path 选项号为 11 且每个路径段一个选项，Content-Format 为 12，Uri-Query 为 15，Block2 为 23，Block1 为 27。（D03-new-018）；填写时附上 D03-new-018 与编号 S4773-5529。在执行记录中补充：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta/length nibble：0–12 直接、13(+13 1B)、14(+269 2B)、15 保留，并由 D03-new-018 的验收清单核对（S4773-5529）。把以下内容写入 D03-new-018 的复现记录：CoAP ACK_TIMEOUT 2 s、ACK_RANDOM_FACTOR 1.5、MAX_RETRANSMIT 4、EXCHANGE_LIFETIME 247 s；Thread 802.15.4 250 kbps，信道 11=2405 MHz 到 26=2480 MHz 步进 5 MHz（S4773-5529）。示例值核对行（D03-new-018 / S4773-5529）：101 B、CRC16=0xE115、-83 dBm、退避 8 s、token 893/573、费用 USD 0.000955。
 
-D03-new-018 把「CoAP 与 Thread/Matter 入网 接口契约撰写指南」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法 接口契约，预算口径 种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）（补充：见「CoAP 与 Thread/Matter 入网 接口契约撰写指南」）。（记录 S4773-5529/5） 本页 D03-new-018 的种子算例（S4773-5529）：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（USD 0.000955）。 复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「CoAP 与 Thread/Matter 入网 接口契约撰写指南」）。（记录 S4773-5529/6）
+D03-new-018 把「CoAP 与 Thread/Matter 入网接口契约撰写指南」当作可验证工程：对象 CoAP 与 Thread/Matter 入网，方法接口契约，预算口径种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）（补充：见「CoAP 与 Thread/Matter 入网接口契约撰写指南」）。（记录 S4773-5529/5） 本页 D03-new-018 的种子算例（S4773-5529）：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（USD 0.000955）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「CoAP 与 Thread/Matter 入网接口契约撰写指南」）。（记录 S4773-5529/6）
 
-在 D03-new-018 的证据表中补一行：典型故障现象：ot-ctl state 一直是 detached（编号 S4773-5529）。 面向 CoAP 与 Thread/Matter 入网 的交叉验证：典型故障现象：节点加入后 1 min 内掉线，与 S4773-5529 对应的日志/抓包时间窗一并归档（D03-new-018）。 将 日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b 列为 D03-new-018 的必填证据（编号 S4773-5529）。
+在 D03-new-018 的证据表中补一行：典型故障现象：ot-ctl state 一直是 detached（编号 S4773-5529）。面向 CoAP 与 Thread/Matter 入网的交叉验证：典型故障现象：节点加入后 1 min 内掉线，与 S4773-5529 对应的日志/抓包时间窗一并归档（D03-new-018）。将日志样例：I (5001) ot: radio: channel=15 panid=0x1a2b 列为 D03-new-018 的必填证据（编号 S4773-5529）。
 
 ## 方法要点（8 条）（D03-new-018）
 
-1. **范围与完成定义。** 处理「CoAP 与 Thread/Matter 入网 接口契约撰写指南」时先固定完成定义：以 `ot-ctl state` 复跑并满足「接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。 记录 D03-new-018：对象 CoAP 与 Thread/Matter 入网，方法 接口契约，验收命令 `ot-ctl state`。
-2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。 本页输入标识 coap-thread-contract，来源锚点 RFC 7252 CoAP，算例/预算 种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）。
-3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。 核验口径 D03-new-018：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
-4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。 步骤记录 D03-new-018：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
-5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。 通过标准（D03-new-018）：接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 高频失败模式：接口契约 缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。 反例记录（D03-new-018）：接口契约 缺少可测字段或版本引用；次级风险 规格与测试/接口契约不一致。
-7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。 边界记录（D03-new-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
-8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。 复查安排（D03-new-018）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
+1. **范围与完成定义。** 处理「CoAP 与 Thread/Matter 入网接口契约撰写指南」时先固定完成定义：以 `ot-ctl state` 复跑并满足「接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…」，改动范围限定在 CoAP 与 Thread/Matter 入网，不顺手修改无关模块。记录 D03-new-018：对象 CoAP 与 Thread/Matter 入网，方法接口契约，验收命令 `ot-ctl state`。
+2. **输入证据与上下文。** 给模型或同事的上下文用路径+行号+时间窗，附 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta… 的最小事实集；缺失信息先澄清，不凭记忆猜寄存器。本页输入标识 coap-thread-contract，来源锚点 RFC 7252 CoAP，算例/预算种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955）。
+3. **事实参数与口径。** 参数与寄存器以 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项… 为准，写清单位、位宽与条件（如 CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…）；涉及写 1 清除/只读位需回读确认。核验口径 D03-new-018：CoAP 默认 UDP 5683、DTLS 5684；4 字节固定报头：Ver=01、Type(2)、TKL(4) 0–8、Code(8)、Message ID(16)、Token(0–8)；选项 delta…；寄存器/字段 CoAP Code：GET 0.01=0x01、2.05 Content=0x45、4.04 Not Found=0x84、4.05 Method Not Allowed=0x85、5.03 Service Unavailable=0xA3；选项…。
+4. **执行步骤与复现。** 抓包/日志/仪器取证前先确认观测点与过滤条件；先抓 100 包验证可见性，再执行故障激励。步骤记录 D03-new-018：先执行 `ot-ctl state` 保存基线，再逐项修改与复跑。
+5. **验证方法与通过标准。** 通过标准是可重复：同一命令连续复跑结果一致；主机模型实验需标注 host-model，上板验证另附仪器条件。通过标准（D03-new-018）：接口契约给出精确字符串/字节布局：MQTT topic 命名、QoS、retain、payload JSON…；证据需含原始输出与核验日期 2026-12-16。
+6. **失败模式与纠偏。** 高频失败模式：接口契约缺少可测字段或版本引用；次级风险：规格与测试/接口契约不一致。两者都应写成反例/失败注入并加入回归集。反例记录（D03-new-018）：接口契约缺少可测字段或版本引用；次级风险规格与测试/接口契约不一致。
+7. **权限数据与成本边界。** 成本与配额按任务统计输入/输出/重试；超限先压缩上下文或切小模型，不无上限重试。边界记录（D03-new-018）：只读/写入分级、脱敏检查与 token 预算均需留痕。
+8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D03-new-018）：下次重跑 `ot-ctl state`，更新来源日期与遗留项清单。
 
 ## 复现命令与模块模板（D03-new-018）
 
-以下命令按 CoAP 与 Thread/Matter 入网 与 接口契约 的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-018）（补充：见「CoAP 与 Thread/Matter 入网 接口契约撰写指南」）。
+以下命令按 CoAP 与 Thread/Matter 入网与接口契约的路径改写后执行，输出与版本需保存到证据目录（记录 D03-new-018）（补充：见「CoAP 与 Thread/Matter 入网接口契约撰写指南」）。
 
 ```bash
 ot-ctl state
@@ -103,7 +102,7 @@ sha256sum evidence_D03-new-018.log 2>/dev/null || true
 git diff --stat && git diff --check
 ```
 
-### 接口契约 字段模板（D03-new-018）
+### 接口契约字段模板（D03-new-018）
 
 ```yaml
 - field: "接口/协议名称与版本"
@@ -139,11 +138,11 @@ git diff --stat && git diff --check
 
 ## 失败样例与纠正（D03-new-018）
 
-- **误区 1：** 把「接口契约 缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-018）。 纠正：规格与测试/接口契约不一致（记录 D03-new-018）。
-- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网 匹配（D03-new-018）。 纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-018）。
-- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖 规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-018）。 纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-018）。
-- **误区 4：** 把示例/主机模型数据冒充实测：种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955） 仅作口径说明，上板需仪器与环境记录（D03-new-018）。 纠正：接口契约 缺少可测字段或版本引用（记录 D03-new-018）。
-- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-018）。 纠正：规格与测试/接口契约不一致（记录 D03-new-018）。
+- **误区 1：** 把「接口契约缺少可测字段或版本引用」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D03-new-018）。纠正：规格与测试/接口契约不一致（记录 D03-new-018）。
+- **误区 2：** 未核对版本与来源就引用参数：RFC 7252 CoAP 的适用版本/章节需与 CoAP 与 Thread/Matter 入网匹配（D03-new-018）。纠正：Thread 数据集（信道/PAN ID/网络密钥）不一致（记录 D03-new-018）。
+- **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖规格与测试/接口契约不一致，必须保留失败输出与 diff（D03-new-018）。纠正：CoAP 选项 delta 编码错误导致解析失败（记录 D03-new-018）。
+- **误区 4：** 把示例/主机模型数据冒充实测：种子 4773 示例：帧长 101 B、CRC16=0xE115、RSSI -83 dBm、退避 8 s、输入约 893 token/输出约 573 token（示例单价折算 USD 0.000955） 仅作口径说明，上板需仪器与环境记录（D03-new-018）。纠正：接口契约缺少可测字段或版本引用（记录 D03-new-018）。
+- **误区 5：** 权限/脱敏图省事：直接外发完整日志、pcap 或固件，或关闭证书校验，都会造成不可接受的越权风险（D03-new-018）。纠正：规格与测试/接口契约不一致（记录 D03-new-018）。
 
 ## 验收检查清单（D03-new-018）
 
@@ -160,7 +159,7 @@ git diff --stat && git diff --check
 
 ## 延伸阅读（D03-new-018）
 
-- R05 配套深化页：[r05-deepen-018-coap-thread-contract-egress-offline.md](r05-deepen-018-coap-thread-contract-egress-offline.md)
+- 配套深化页：[r05-deepen-018-coap-thread-contract-egress-offline.md](r05-deepen-018-coap-thread-contract-egress-offline.md)
 - 同模块关联：[r05-005-wifi-provision-testplan.md](r05-005-wifi-provision-testplan.md)
 - 跨模块阅读 D06：[r05-001-wifi-provision-boundary-equivalence.md](../d06-ai-testing/r05-001-wifi-provision-boundary-equivalence.md)
 - 专栏入口：[index.mdx](../index.mdx)
@@ -169,7 +168,7 @@ git diff --stat && git diff --check
 
 ## 来源与口径核对（D03-new-018）
 
-以下来源用于「CoAP 与 Thread/Matter 入网 接口契约撰写指南」R05 口径核对（记录 D03-new-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
+以下来源用于「CoAP 与 Thread/Matter 入网接口契约撰写指南」 口径核对（记录 D03-new-018），核验日期统一为 2026-12-16；价格、许可、版本、API 与寄存器等易变信息使用前请再次打开官方页面确认。
 
 - RFC 7252 CoAP：[https://www.rfc-editor.org/rfc/rfc7252.html](https://www.rfc-editor.org/rfc/rfc7252.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-018）
 - ESP-IDF OpenThread 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/network/esp_openthread.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-018）
@@ -177,3 +176,7 @@ git diff --stat && git diff --check
 - OpenThread Thread 入门：[https://openthread.io/guides/thread-primer](https://openthread.io/guides/thread-primer)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-018）
 - CSA Matter 概览：[https://csa-iot.org/all-solutions/matter/](https://csa-iot.org/all-solutions/matter/)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-018）
 - nRF52840 产品规格书：[https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html](https://docs.nordicsemi.com/bundle/ps_nrf52840/page/keyfeatures_html5.html)（2026-12-16 访问；核验日期：2026-12-16；记录 D03-new-018）
+
+---
+
+**上一篇**：[架构决策记录 ADR模板：CoAP/Thread协议栈规格包](./r05-017-coap-thread-adr.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[从需求到证据：CoAP/Thread 验收标准](./r05-019-coap-thread-acceptance.md)

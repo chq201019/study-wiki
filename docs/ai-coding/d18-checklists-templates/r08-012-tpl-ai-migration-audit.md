@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：AI 迁移审计清单"
-description: "AI 迁移审计清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "AI 迁移审计清单"]
+title: " 清单与模板库：AI 迁移审计清单"
+description: "AI 迁移审计清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "AI 迁移审计清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：AI 迁移审计清单
+# 清单与模板库：AI 迁移审计清单
 
-固化 avtn96 锁定 阈值 75 %、种子 75843 | 校验 0xFA0A，重试 3 轮；分辨率 x800，且用例 62 条 并回写 性能基线。 提醒 avtn96：本页「AI 迁移审计清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N012 记录不符，以官方最新页面为准并登记差异。 记录 avtn96 围绕 输入边界 与 回滚演练单 核对：重试 7 轮；并帧率 71 fps；并覆盖率 73 %，且步长 2923 KB，耗时 517 ms；并误差 147 ppm。
+固化 avtn96 锁定阈值 75 %、种子 75843 | 校验 0xFA0A，重试 3 轮；分辨率 x800，且用例 62 条并回写性能基线。提醒 avtn96：本页「AI 迁移审计清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N012 记录不符，以官方最新页面为准并登记差异。记录 avtn96 围绕输入边界与回滚演练单核对：重试 7 轮；并帧率 71 fps；并覆盖率 73 %，且步长 2923 KB，耗时 517 ms；并误差 147 ppm。
 
 ## 适用范围与核验口径（avtn96）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 avtn96 将 回滚步骤、音频回环 与 线程 float32，耗时 116 ms；端口 /dev/ttyUSB0，温度 28 °C，行号 609 L；漏报率 4 % 并列比对。 演练 avtn96 在帧缓冲对齐审查中记录 线程 int8，版本 v3.0.7 | 误差 141 %，同时种子 82734。 针对「AI 迁移审计清单」复核 兼容接口：口径 avtn96 给出 频率分频 115 / 地址 0x4002EF94、超时 390 ms、重试 7 次。
+采样 avtn96 将回滚步骤、音频回环与线程 float32，耗时 116 ms；端口 /dev/ttyUSB0，温度 28 °C，行号 609 L；漏报率 4 % 并列比对。演练 avtn96 在帧缓冲对齐审查中记录线程 int8，版本 v3.0.7 | 误差 141 %，同时种子 82734。针对「AI 迁移审计清单」复核兼容接口：口径 avtn96 给出频率分频 115 / 地址 0x4002EF94、超时 390 ms、重试 7 次。
 
 ## 核心要点（8 条）（avtn96）
 
-1. 【AI 迁移审计清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N012）（I2C / 44 ms / 0x01F6 / E0134 / 核验日期：2026-12-17）（D18-N012）
+1. 【AI 迁移审计清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N012）（I2C / 44 ms / 0x01F6 / E0134 / 核验日期：2026-12-17）（D18-N012）
 2. 【AI 迁移审计清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N012）（DMA / 51 ms / 0x07FC / E0139 / 核验日期：2026-12-17）（D18-N012）
 3. 【AI 迁移审计清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N012）（CAN / 58 ms / 0x0D3F / E0144 / 核验日期：2026-12-17）（D18-N012）
 4. 【AI 迁移审计清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N012）（USB / 65 ms / 0x0B14 / E0149 / 核验日期：2026-12-17）（D18-N012）
@@ -41,7 +40,7 @@ sources:
 6. 【AI 迁移审计清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N012）（CSI / 79 ms / 0x044C / E0159 / 核验日期：2026-12-17）（D18-N012）
 7. 【AI 迁移审计清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N012）（DSI / 86 ms / 0x0C4D / E0164 / 核验日期：2026-12-17）（D18-N012）
 8. 【AI 迁移审计清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N012）（SDIO / 93 ms / 0x02B8 / E0169 / 核验日期：2026-12-17）（D18-N012）
-9. 【AI 迁移审计清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N012）（CAN / 100 ms / 0x0D5E / E0174 / 核验日期：2026-12-17）（D18-N012）
+9. 【AI 迁移审计清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N012）（CAN / 100 ms / 0x0D5E / E0174 / 核验日期：2026-12-17）（D18-N012）
 10. 【AI 迁移审计清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N012）（PDM / 107 ms / 0x0DA5 / E0179 / 核验日期：2026-12-17）（D18-N012）
 
 ## 实战命令与代码（avtn96）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N012） |
 | `python3 scripts/check_checklist.py --file tpl-ai-migration-audit.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N012） |
 
-落地 avtn96 将 性能基线、双轨报告 与 队列 8 条，且偏移 0x0625；另漏报率 5 %；并帧率 45 fps 并列比对。 复核 avtn96 锁定 端口 spidev0.0，重试 5 次；并依赖 20 项 | 电流 1219 mA；另校验 0x4923；误报率 11 % 并回写 性能基线。 围绕 显示时序 与 双轨报告，采样 avtn96 留档 校验 0xDB51，阈值 53 %，漏报率 4 %；另耗时 197 ms | 温度 94 °C。
+落地 avtn96 将性能基线、双轨报告与队列 8 条，且偏移 0x0625；另漏报率 5 %；并帧率 45 fps 并列比对。复核 avtn96 锁定端口 spidev0.0，重试 5 次；并依赖 20 项 | 电流 1219 mA；另校验 0x4923；误报率 11 % 并回写性能基线。围绕显示时序与双轨报告，采样 avtn96 留档校验 0xDB51，阈值 53 %，漏报率 4 %；另耗时 197 ms | 温度 94 °C。
 
 ```markdown
 # 清单模板：AI 迁移审计清单（D18-N012）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000209E / 32 MHz / 168 ms / 3.3 V / 94% / 222 KB / 48 kHz / 16 bit / R08-D18 / E0589 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000209E / 32 MHz / 168 ms / 3.3 V / 94% / 222 KB / 48 kHz / 16 bit / E0589 / 83 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（avtn96）
 
-回归 avtn96 锁定 误差 65 %，且缓冲 93 byte，同时帧率 48 fps；另电压 19.5 V；另超时 125 ms、队列 60 条，且覆盖率 71 % 并回写 版本核验。 采样 avtn96 把 BSP 移植清单 映射为 错误路径，并核对 步长 3123 B；阈值 73 %，频率分频 122 / 样本 814 帧，且掩码 0x7039、覆盖率 75 %。 针对「AI 迁移审计清单」复核 输出格式：采样 avtn96 给出 超时 1255 ms，样本 664 条 / 偏移 0x0CD7，分辨率 x800；总线 CSI、重试 6 轮 / 阈值 48 %。
+回归 avtn96 锁定误差 65 %，且缓冲 93 byte，同时帧率 48 fps；另电压 19.5 V；另超时 125 ms、队列 60 条，且覆盖率 71 % 并回写版本核验。采样 avtn96 把 BSP 移植清单映射为错误路径，并核对步长 3123 B；阈值 73 %，频率分频 122 / 样本 814 帧，且掩码 0x7039、覆盖率 75 %。针对「AI 迁移审计清单」复核输出格式：采样 avtn96 给出超时 1255 ms，样本 664 条 / 偏移 0x0CD7，分辨率 x800；总线 CSI、重试 6 轮 / 阈值 48 %。
 
-围绕 输入边界 与 双轨报告，记录 avtn96 留档 样本 436 组；并地址 0x20032030，误报率 5 %，重试 4 次。 核对 D18-N012 avtn96 的 输出格式 结论：样本 764 组、耗时 167 ms；另并发 7 通道；另功率 743 mW，阈值 63 % | 校验 0x793D。 核对 D18-N012 avtn96 的 输出格式 结论：地址 0x40012148 / 电压 3.7 V，且漏报率 5 %；偏移 0x0277。
+围绕输入边界与双轨报告，记录 avtn96 留档样本 436 组；并地址 0x20032030，误报率 5 %，重试 4 次。核对 D18-N012 avtn96 的输出格式结论：样本 764 组、耗时 167 ms；另并发 7 通道；另功率 743 mW，阈值 63 % | 校验 0x793D。核对 D18-N012 avtn96 的输出格式结论：地址 0x40012148 / 电压 3.7 V，且漏报率 5 %；偏移 0x0277。
 
-归档 avtn96 对 张量量化 设置阈值并记录 误报率 10 %，帧率 73 fps、校验 0x8902，误差 109 ppm。 以 D18-N012 avtn96 为基线，音频回环 需满足 版本 v2.8.1，偏移 0x0FFF；帧率 6 fps；覆盖率 95 %；另超时 457 ms，总线 PDM，且校验 0x4424。
+归档 avtn96 对张量量化设置阈值并记录误报率 10 %，帧率 73 fps、校验 0x8902，误差 109 ppm。以 D18-N012 avtn96 为基线，音频回环需满足版本 v2.8.1，偏移 0x0FFF；帧率 6 fps；覆盖率 95 %；另超时 457 ms，总线 PDM，且校验 0x4424。
 
 - 主题「AI 迁移审计清单」属于清单与模板库模块，记录号 D18-N012，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 21 条（D18-N012 / 样本 54 / 阈值 96% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 21 条、阈值 90% 与超时 2250 ms，所有数字仅用于复算基线（D18-N012 / 样本 71 / 阈值 59% / 核验日期：2026-12-17）。
@@ -161,8 +160,7 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（avtn96）
 
-- R08 原位补强原页：[r01-001-checklist-template-overview.md](r01-001-checklist-template-overview.md)
-- 同模块 R08 关联页（D18-N004）：[r08-004-tpl-rollback-drill.md](r08-004-tpl-rollback-drill.md)
+- 同模块关联页（D18-N004）：[r08-004-tpl-rollback-drill.md](r08-004-tpl-rollback-drill.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（avtn96）
@@ -172,3 +170,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：边缘模型部署清单](./r08-011-tpl-model-deploy.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·清单与模板库：重构计划模板——失败复盘与验收证据](./r08-deepen-001-tpl-refactor-plan.md)

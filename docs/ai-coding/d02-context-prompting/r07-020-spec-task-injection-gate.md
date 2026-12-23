@@ -1,9 +1,8 @@
 ---
-title: "R07 提示工程：规格转实现任务书 的注入隔离与验收"
-description: "规格转实现任务书 · 注入隔离与验收：第2层 R07 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r07", "上下文与提示工程", "R07新写", "r07", "spec-task", "injection-gate"]
+title: " 提示工程：规格转实现任务书的注入隔离与验收"
+description: "规格转实现任务书 · 注入隔离与验收：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "spec-task", "injection-gate"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -14,9 +13,9 @@ sources:
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 提示工程：规格转实现任务书 的注入隔离与验收
+# 提示工程：规格转实现任务书的注入隔离与验收
 
-留档 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 日志切片 时记录：电流 668 mA | 占比 22 % | 地址 0x4001D985，端口 :8080；功率 824 mW；关联命令 promptfoo eval -c r07_prompt.yaml。 记录 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 只读模式 时记录：温度 37 °C，且用例 32 条，覆盖率 60 %；长度 4086 byte / 版本 v3.2.6；行号 551 L / 接口 SPI；并保护率 81 %；关联命令 promptfoo eval -c r07_prompt.yaml。 校准 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 基线对比 时记录：温度 28 °C；种子 87820；并接口 PWM，重试 8 次，版本 v8.7.9；行号 272 L、地址 0x4004F2FC；关联命令 promptfoo eval -c r07_prompt.yaml。
+留档 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的日志切片时记录：电流 668 mA | 占比 22 % | 地址 0x4001D985，端口 :8080；功率 824 mW；关联命令 promptfoo eval -c r07_prompt.yaml。记录 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的只读模式时记录：温度 37 °C，且用例 32 条，覆盖率 60 %；长度 4086 byte / 版本 v3.2.6；行号 551 L / 接口 SPI；并保护率 81 %；关联命令 promptfoo eval -c r07_prompt.yaml。校准 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的基线对比时记录：温度 28 °C；种子 87820；并接口 PWM，重试 8 次，版本 v8.7.9；行号 272 L、地址 0x4004F2FC；关联命令 promptfoo eval -c r07_prompt.yaml。
 
 ## 适用范围与核验口径（bbrf67）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-样例 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：耗时 416 ms，缓冲 104 byte；并端口 :3000；并电流 21 mA，误报率 5 %；频率 19 kHz，且行号 844 L。 采样 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 权限范围 时记录：用例 34 个 / 电压 35.7 V、温度 76 °C | 掩码 0x511C，地址 0x400D958D；并耗时 424 ms，漏报率 4 %；并依赖 7 个；关联命令 promptfoo eval -c r07_prompt.yaml。 针对「规格转实现任务书 · 注入隔离与验收」的输入边界，基线 bbrf67 给出字段 温度 64 °C；行号 595 L，且覆盖率 94 %；并漏报率 8 %，占比 12 %。
+样例 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：耗时 416 ms，缓冲 104 byte；并端口 :3000；并电流 21 mA，误报率 5 %；频率 19 kHz，且行号 844 L。采样 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的权限范围时记录：用例 34 个 / 电压 35.7 V、温度 76 °C | 掩码 0x511C，地址 0x400D958D；并耗时 424 ms，漏报率 4 %；并依赖 7 个；关联命令 promptfoo eval -c r07_prompt.yaml。针对「规格转实现任务书 · 注入隔离与验收」的输入边界，基线 bbrf67 给出字段温度 64 °C；行号 595 L，且覆盖率 94 %；并漏报率 8 %，占比 12 %。
 
 ## 核心要点（8 条）（bbrf67）
 
@@ -53,10 +52,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N020） |
 | `promptfoo eval -c eval_spec-task-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N020） |
 
-围绕「规格转实现任务书 · 注入隔离与验收」的 模板版本 与 权限审计，复算 bbrf67 记录 偏移 0x0E9E，且频率 125 kHz，电流 457 mA、功率 824 mW，温度 94 °C。 归档 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：占比 67 %；步长 13 KB | 总线 ADC、长度 957 byte | 重试 3 次；样本 16 份、偏移 0x039A。 围绕「规格转实现任务书 · 注入隔离与验收」的 测试断言 与 并发共享状态，复核 bbrf67 记录 版本 v2.5.5；并队列 39 项；电流 756 mA，样本 214 份 | 电压 20.8 V；温度 76 °C。
+围绕「规格转实现任务书 · 注入隔离与验收」的模板版本与权限审计，复算 bbrf67 记录偏移 0x0E9E，且频率 125 kHz，电流 457 mA、功率 824 mW，温度 94 °C。归档 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：占比 67 %；步长 13 KB | 总线 ADC、长度 957 byte | 重试 3 次；样本 16 份、偏移 0x039A。围绕「规格转实现任务书 · 注入隔离与验收」的测试断言与并发共享状态，复核 bbrf67 记录版本 v2.5.5；并队列 39 项；电流 756 mA，样本 214 份 | 电压 20.8 V；温度 76 °C。
 
 ```markdown
-# R07 任务书：规格转实现任务书 · 注入隔离与验收（D02-N020）
+#  任务书：规格转实现任务书 · 注入隔离与验收（D02-N020）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 规格转实现任务书 · 注入隔离与验收 生成可验收补丁并保存原始输出
 [约束] 只修改 src/spec_task_injection_gate.py 与 tests/test_spec_task_injection_gate.py；禁止联网与读取 .env
@@ -137,31 +136,35 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000E0CF / 128 MHz / 217 ms / 3.3 V / 78% / 271 KB / R07-D02 / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000E0CF / 128 MHz / 217 ms / 3.3 V / 78% / 271 KB / E0398 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bbrf67）
 
-针对「规格转实现任务书 · 注入隔离与验收」的测试断言，采样 bbrf67 给出字段 依赖 5 项；漏报率 7 %、掩码 0xD63A；并队列 40 项，长度 1306 KB。 审查 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 注入隔离 时记录：覆盖率 89 %，耗时 291 ms；缓冲 256 byte，样本 107 条，偏移 0x0081，且并发 32 线程 | 占比 17 %；关联命令 promptfoo eval -c r07_prompt.yaml。 围绕「规格转实现任务书 · 注入隔离与验收」的 兼容接口 与 日志字段，验收 bbrf67 记录 超时 794 ms | 误差 175 %，长度 4028 KB；并电压 32.1 V，且用例 37 个 / 行号 483 L。
+针对「规格转实现任务书 · 注入隔离与验收」的测试断言，采样 bbrf67 给出字段依赖 5 项；漏报率 7 %、掩码 0xD63A；并队列 40 项，长度 1306 KB。审查 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的注入隔离时记录：覆盖率 89 %，耗时 291 ms；缓冲 256 byte，样本 107 条，偏移 0x0081，且并发 32 线程 | 占比 17 %；关联命令 promptfoo eval -c r07_prompt.yaml。围绕「规格转实现任务书 · 注入隔离与验收」的兼容接口与日志字段，验收 bbrf67 记录超时 794 ms | 误差 175 %，长度 4028 KB；并电压 32.1 V，且用例 37 个 / 行号 483 L。
 
-针对「规格转实现任务书 · 注入隔离与验收」的测试断言，审查 bbrf67 给出字段 缓冲 58 byte / 校验 0xDBEB，覆盖率 87 % | 队列 10 项 | 电流 567 mA。 按 D02-N020 口径，落地 bbrf67 对「规格转实现任务书 · 注入隔离与验收」给出 队列 64 条；温度 88 °C，覆盖率 87 %；并偏移 0x0D61，接口 SPI | 深度 4 级，校验 0x64E0；补充项 兼容接口。 针对「规格转实现任务书 · 注入隔离与验收」的权限审计，复核 bbrf67 给出字段 缓冲 149 byte、深度 8 级，用例 42 个 | 电压 30.5 V，保护率 88 %；行号 724 L，温度 40 °C；超时 821 ms。
+针对「规格转实现任务书 · 注入隔离与验收」的测试断言，审查 bbrf67 给出字段缓冲 58 byte / 校验 0xDBEB，覆盖率 87 % | 队列 10 项 | 电流 567 mA。按 D02-N020 口径，落地 bbrf67 对「规格转实现任务书 · 注入隔离与验收」给出队列 64 条；温度 88 °C，覆盖率 87 %；并偏移 0x0D61，接口 SPI | 深度 4 级，校验 0x64E0；补充项兼容接口。针对「规格转实现任务书 · 注入隔离与验收」的权限审计，复核 bbrf67 给出字段缓冲 149 byte、深度 8 级，用例 42 个 | 电压 30.5 V，保护率 88 %；行号 724 L，温度 40 °C；超时 821 ms。
 
-围绕「规格转实现任务书 · 注入隔离与验收」的 模板版本 与 输出格式，复算 bbrf67 记录 超时 730 ms，耗时 52 ms、漏报率 8 %，且用例 45 条；行号 931 L。 回归 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：阈值 58 %，且版本 v9.1.7，用例 9 条、重试 7 轮 / 种子 29365。 围绕「规格转实现任务书 · 注入隔离与验收」的 输入边界 与 性能基线，配置 bbrf67 记录 版本 v5.6.3 / 重试 2 轮；并依赖 16 个；误差 99 % / 种子 87170，覆盖率 78 %，且偏移 0x0A7C | 超时 436 ms。 验收 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：保护率 92 % / 队列 23 条，且温度 52 °C；版本 v4.0.6；偏移 0x09A9；阈值 84 %；频率 219 kHz，轮次 3 次。
+围绕「规格转实现任务书 · 注入隔离与验收」的模板版本与输出格式，复算 bbrf67 记录超时 730 ms，耗时 52 ms、漏报率 8 %，且用例 45 条；行号 931 L。回归 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：阈值 58 %，且版本 v9.1.7，用例 9 条、重试 7 轮 / 种子 29365。围绕「规格转实现任务书 · 注入隔离与验收」的输入边界与性能基线，配置 bbrf67 记录版本 v5.6.3 / 重试 2 轮；并依赖 16 个；误差 99 % / 种子 87170，覆盖率 78 %，且偏移 0x0A7C | 超时 436 ms。验收 bbrf67（D02-N020）在「规格转实现任务书 · 注入隔离与验收」主题下复核：保护率 92 % / 队列 23 条，且温度 52 °C；版本 v4.0.6；偏移 0x09A9；阈值 84 %；频率 219 kHz，。
 
 ## 关联阅读（bbrf67）
 
-- R07 配套深化页：[r07-deepen-020-spec-task-injection-gate.md](r07-deepen-020-spec-task-injection-gate.md)
-- 同模块 R07 关联页（D02-N004）：[r07-004-review-task-schema-output.md](r07-004-review-task-schema-output.md)
+- 配套深化页：[r07-deepen-020-spec-task-injection-gate.md](r07-deepen-020-spec-task-injection-gate.md)
+- 同模块关联页（D02-N004）：[r07-004-review-task-schema-output.md](r07-004-review-task-schema-output.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bbrf67）
 
-提醒 bbrf67：本页「规格转实现任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N020 记录不符，以官方最新页面为准并登记差异。 抽查 bbrf67 在「规格转实现任务书 · 注入隔离与验收」主题下复核 测试断言：并发 21 线程、深度 2 级，且掩码 0xA50C；并频率 113 kHz；并覆盖率 85 %，且阈值 94 %；并耗时 390 ms，且用例 29 条。 校准 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的 最小复现 时记录：覆盖率 75 %；并功率 771 mW；重试 4 次；并接口 UART；偏移 0x047F、缓冲 141 byte；校验 0xF007；关联命令 promptfoo eval -c r07_prompt.yaml。 按 D02-N020 口径，示例 bbrf67 对「规格转实现任务书 · 注入隔离与验收」给出 电流 849 mA；步长 20 B，行号 123 L；并校验 0xDCA9，接口 ADC / 功率 484 mW，占比 63 %；补充项 回滚步骤。
+提醒 bbrf67：本页「规格转实现任务书 · 注入隔离与验收」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D02-N020 记录不符，以官方最新页面为准并登记差异。抽查 bbrf67 在「规格转实现任务书 · 注入隔离与验收」主题下复核测试断言：并发 21 线程、深度 2 级，且掩码 0xA50C；并频率 113 kHz；并覆盖率 85 %，且阈值 94 %；并耗时 390 ms，且用例 29 条。校准 bbrf67 检查「规格转实现任务书 · 注入隔离与验收」的最小复现时记录：覆盖率 75 %；并功率 771 mW；重试 4 次；并接口 UART；偏移 0x047F、缓冲 141 byte；校验 0xF007；关联命令 promptfoo eval -c r07_prompt.yaml。按 D02-N020 口径，示例 bbrf67 对「规格转实现任务书 · 注入隔离与验收」给出电流 849 mA；步长 20 B，行号 123 L；并校验 0xDCA9，接口 ADC / 功率 484 mW，占比 63 %；补充项回滚步骤。
 
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：规格转实现任务书的结构化输出约束](./r07-019-spec-task-schema-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[提示工程：嵌入式任务书的任务书五件套](./r07-021-embedded-task-task-brief.md)

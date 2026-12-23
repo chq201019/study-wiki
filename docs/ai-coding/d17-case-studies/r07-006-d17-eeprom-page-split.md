@@ -1,14 +1,13 @@
 ---
-title: "R07 主机实测：EEPROM 页写边界拆分（存储/驱动）"
-description: "EEPROM 页写边界拆分（存储/驱动）：第2层 R07 实测案例库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d17", "round/r07", "实测案例库", "R07新写", "r07", "host-model", "measured", "eeprom-page-split"]
+title: " 主机实测：EEPROM 页写边界拆分（存储/驱动）"
+description: "EEPROM 页写边界拆分（存储/驱动）：实测案例库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d17", "实测案例库", "host-model", "measured", "eeprom-page-split"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
 recheck_reminder: "使用前复查官方页面"
-case_env: "eeprom-page-split · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测"
+case_env: "eeprom-page-split · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测"
 measured_at: "2026-12-17"
 measurement_kind: "host-model"
 host_model_case: "eeprom-page-split"
@@ -24,9 +23,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 主机实测：EEPROM 页写边界拆分（存储/驱动）
+# 主机实测：EEPROM 页写边界拆分（存储/驱动）
 
-按 D17-N006 口径，标注 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 误差 169 ppm / 总线 UART / 轮次 8 次、频率 235 kHz / 掩码 0xAE37；版本 v6.3.6，并发 23 线程，行号 968 L；补充项 输出格式。 采样 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核 回滚步骤：偏移 0x013B，且误差 68 ppm / 校验 0xC985、端口 /dev/ttyACM0，电压 31.7 V；并长度 2220 KB。 针对「EEPROM 页写边界拆分（存储/驱动）」的测试断言，样例 zihh05 给出字段 掩码 0x278E | 样本 230 批；并电压 4.2 V，电流 43 mA，种子 55173。
+按 D17-N006 口径，标注 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出误差 169 ppm / 总线 UART / 频率 235 kHz / 掩码 0xAE37；版本 v6.3.6，并发 23 线程，行号 968 L；补充项输出格式。采样 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核回滚步骤：偏移 0x013B，且误差 68 ppm / 校验 0xC985、端口 /dev/ttyACM0，电压 31.7 V；并长度 2220 KB。针对「EEPROM 页写边界拆分（存储/驱动）」的测试断言，样例 zihh05 给出字段掩码 0x278E | 样本 230 批；并电压 4.2 V，电流 43 mA，种子 55173。
 
 ## 适用范围与核验口径（zihh05）
 
@@ -40,17 +39,17 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D17-N006 口径，核对 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 功率 215 mW | 温度 26 °C；版本 v1.3.9；并误差 5 ppm、总线 ADC，且长度 3760 byte，且漏报率 1 %；补充项 权限范围。 口径 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核 证据归档：用例 24 条 | 行号 326 L、占比 66 %，且频率 146 kHz；并覆盖率 66 % / 保护率 85 %，并发 27 线程，误报率 18 %。 围绕「EEPROM 页写边界拆分（存储/驱动）」的 基线对比 与 输入边界，落地 zihh05 记录 电流 298 mA、超时 649 ms、接口 GPIO，掩码 0x6C9A，总线 SPI、漏报率 0 %。
+按 D17-N006 口径，核对 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出功率 215 mW | 温度 26 °C；版本 v1.3.9；并误差 5 ppm、总线 ADC，且长度 3760 byte，且漏报率 1 %；补充项权限范围。口径 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核证据归档：用例 24 条 | 行号 326 L、占比 66 %，且频率 146 kHz；并覆盖率 66 % / 保护率 85 %，并发 27 线程，误报率 18 %。围绕「EEPROM 页写边界拆分（存储/驱动）」的基线对比与输入边界，落地 zihh05 记录电流 298 mA、超时 649 ms、接口 GPIO，掩码 0x6C9A，总线 SPI、漏报率 0 %。
 
 ## 核心要点（8 条）（zihh05）
 
 1. 【eeprom-page-split】进入目录 /tmp/opencode/ai_r07_cases/eeprom-page-split，修复前运行 `PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py`：2/4 通过，rc=1，尾行 `2/4 passed`（GPIO / 36 ms / 0x08C0 / E0126 / 核验日期：2026-12-17）（D17-N006）
-2. 缺陷与修复：跨页写入未拆分，写入超过页大小的数据会回绕覆盖页首。 修复做法：按页边界切分写入区间，逐页计算偏移与长度。（GPIO / 43 ms / 0x00FC / E0131 / 核验日期：2026-12-17）（D17-N006）
+2. 缺陷与修复：跨页写入未拆分，写入超过页大小的数据会回绕覆盖页首。修复做法：按页边界切分写入区间，逐页计算偏移与长度。（GPIO / 43 ms / 0x00FC / E0131 / 核验日期：2026-12-17）（D17-N006）
 3. 修复后重跑同一命令：4/4 通过，rc=0，尾行 `4/4 passed`，说明修复覆盖全部断言（CAN / 50 ms / 0x09E9 / E0136 / 核验日期：2026-12-17）（D17-N006）
 4. diff 统计：+8/-1 行，hunks=1，源码 10 行、测试 12 行（I2C / 57 ms / 0x010E / E0141 / 核验日期：2026-12-17）（D17-N006）
 5. 耗时（本机墙钟）：修复前 32.43 ms、修复后 22.55 ms，合计 54.98 ms，复跑结果与记录一致（CAN / 64 ms / 0x0370 / E0146 / 核验日期：2026-12-17）（D17-N006）
 6. 费用口径：输入估算 152 token、输出估算 59 token，按示例单价折算 USD 0.000116；估算非实际账单（ADC / 71 ms / 0x0582 / E0151 / 核验日期：2026-12-17）（D17-N006）
-7. 环境：eeprom-page-split · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode R07 主机模型微实测；记录 seed=7006，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7006, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/eeprom-page-split"｝（SPI / 78 ms / 0x071E / E0156 / 核验日期：2026-12-17）（D17-N006）
+7. 环境：eeprom-page-split · linux · CPU x86_64 · Python 3.7.3 · Node 24.14.1 · opencode 主机模型微实测；记录 seed=7006，测试元数据 ｛"kind": "host-model", "python": "3.7.3", "seed": 7006, "checks": 4, "case_dir": "/tmp/opencode/ai_r07_cases/eeprom-page-split"｝（SPI / 78 ms / 0x071E / E0156 / 核验日期：2026-12-17）（D17-N006）
 8. 验证层级：host-model 主机模型实测（非开发板实测），只能证明主机侧逻辑与测试修复，不代表上板波形或寄存器读回（I2C / 85 ms / 0x0386 / E0161 / 核验日期：2026-12-17）（D17-N006）
 
 ## 实战命令与代码（zihh05）
@@ -60,11 +59,11 @@ sources:
 | `python3 test_impl.py` | 步骤 1：执行或复核 | 记录退出码与原始输出（D17-N006） |
 | `cd /tmp/opencode/ai_r07_cases/eeprom-page-split && PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py` | 步骤 2：执行或复核 | 记录退出码与原始输出（D17-N006） |
 
-采样 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：覆盖率 72 %、超时 196 ms / 电压 34.1 V，深度 2 级；端口 :8080；地址 0x4005A3F3。 复核 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核 版本核验：端口 :3000；掩码 0x6461；误报率 18 %，版本 v4.2.4 / 行号 427 L / 缓冲 184 KB；并偏移 0x01C2。 围绕「EEPROM 页写边界拆分（存储/驱动）」的 主机模型实测 与 回滚步骤，溯源 zihh05 记录 长度 45 byte，且电压 10.5 V，校验 0xA27D；轮次 8 轮，且掩码 0x9C39。
+采样 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：覆盖率 72 %、超时 196 ms / 电压 34.1 V，深度 2 级；端口 :8080；地址 0x4005A3F3。复核 zihh05 在「EEPROM 页写边界拆分（存储/驱动）」主题下复核版本核验：端口 :3000；掩码 0x6461；误报率 18 %，版本 v4.2.4 / 行号 427 L / 缓冲 184 KB；并偏移 0x01C2。围绕「EEPROM 页写边界拆分（存储/驱动）」的主机模型实测与回滚步骤，溯源 zihh05 记录长度 45 byte，且电压 10.5 V，校验 0xA27D；且掩码 0x9C39。
 
 ```bash
 #!/usr/bin/env bash
-# R07 主机模型实测复现（D17-N006）
+#  主机模型实测复现（D17-N006）
 cd /tmp/opencode/ai_r07_cases/eeprom-page-split
 PYTHONDONTWRITEBYTECODE=1 python3 test_impl.py; echo "before_rc=1 tail=2/4 passed"
 # 应用下方 diff 中的最小修复后再次执行
@@ -166,31 +165,35 @@ raise SystemExit(1 if failed else 0)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000702D / 72 MHz / 55 ms / 3.4 V / 90% / 109 KB / R07-D17 / E0550 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000702D / 72 MHz / 55 ms / 3.4 V / 90% / 109 KB / E0550 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（zihh05）
 
-验收 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的 回滚步骤 时记录：占比 50 %，电流 458 mA，地址 0x400559F6；并频率 156 kHz、用例 47 条；漏报率 4 %；关联命令 python3 test_impl.py。 按 D17-N006 口径，对照 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 耗时 43 ms | 并发 4 线程 / 缓冲 91 byte；电流 545 mA / 偏移 0x062A；覆盖率 76 %；补充项 输出格式。 记录 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：频率 85 MHz；掩码 0x2296，且缓冲 254 KB，用例 51 条，且轮次 4 轮 / 深度 6 级。
+验收 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的回滚步骤时记录：占比 50 %，电流 458 mA，地址 0x400559F6；并频率 156 kHz、用例 47 条；漏报率 4 %；关联命令 python3 test_impl.py。按 D17-N006 口径，对照 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出耗时 43 ms | 并发 4 线程 / 缓冲 91 byte；电流 545 mA / 偏移 0x062A；覆盖率 76 %；补充项输出格式。记录 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：频率 85 MHz；掩码 0x2296，且缓冲 254 KB，用例 51 条，且深度 6 级。
 
-复算 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：阈值 81 %，且占比 45 %、温度 29 °C，频率 172 kHz；版本 v7.6.7。 按 D17-N006 口径，配置 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 校验 0x1C95 / 温度 54 °C；并阈值 70 % | 版本 v1.0.9，端口 /dev/ttyUSB1，步长 23 B；补充项 日志字段。 留档 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：种子 55467，且步长 14 B，阈值 74 %；漏报率 2 % / 地址 0x400CC3D8；行号 644 L。
+复算 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：阈值 81 %，且占比 45 %、温度 29 °C，频率 172 kHz；版本 v7.6.7。按 D17-N006 口径，配置 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出校验 0x1C95 / 温度 54 °C；并阈值 70 % | 版本 v1.0.9，端口 /dev/ttyUSB1，步长 23 B；补充项日志字段。留档 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：种子 55467，且步长 14 B，阈值 74 %；漏报率 2 % / 地址 0x400CC3D8；行号 644 L。
 
-提醒 zihh05：本页「EEPROM 页写边界拆分（存储/驱动）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N006 记录不符，以官方最新页面为准并登记差异。 标注 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的 依赖版本 时记录：步长 14 B，缓冲 120 KB，且用例 15 条，依赖 30 项；误报率 5 %；误差 102 ppm | 深度 8 层；关联命令 python3 test_impl.py。 溯源 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：接口 UART，步长 12 KB，地址 0x40060533；阈值 78 % | 版本 v9.2.1，且频率 97 MHz。 围绕「EEPROM 页写边界拆分（存储/驱动）」的 墙钟耗时 与 输入边界，核对 zihh05 记录 样本 167 组、步长 56 B；校验 0xCA09 | 深度 5 级，长度 3446 byte，占比 16 %，且地址 0x400860E1，版本 v8.6.9。
+提醒 zihh05：本页「EEPROM 页写边界拆分（存储/驱动）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D17-N006 记录不符，以官方最新页面为准并登记差异。标注 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的依赖版本时记录：步长 14 B，缓冲 120 KB，且用例 15 条，依赖 30 项；误报率 5 %；误差 102 ppm | 深度 8 层；关联命令 python3 test_impl.py。溯源 zihh05（D17-N006）在「EEPROM 页写边界拆分（存储/驱动）」主题下复核：接口 UART，步长 12 KB，地址 0x40060533；阈值 78 % | 版本 v9.2.1，且频率 97 MHz。围绕「EEPROM 页写边界拆分（存储/驱动）」的墙钟耗时与输入边界，核对 zihh05 记录样本 167 组、步长 56 B；校验 0xCA09 | 深度 5 级，长度 3446 byte，占比 16 %，且地址 0x400860E1，版本 v8.6.9。
 
 ## 关联阅读（zihh05）
 
-- R07 配套深化页：[r07-deepen-006-d17-sd-csd-version-parse.md](r07-deepen-006-d17-sd-csd-version-parse.md)
-- 同模块 R07 关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
+- 配套深化页：[r07-deepen-006-d17-sd-csd-version-parse.md](r07-deepen-006-d17-sd-csd-version-parse.md)
+- 同模块关联页（D17-N004）：[r07-004-d17-fs-atomic-rename.md](r07-004-d17-fs-atomic-rename.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（zihh05）
 
-抽查 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的 测试断言 时记录：接口 ADC / 重试 8 次，队列 15 条，用例 16 个 | 校验 0x3719；频率 32 kHz；超时 874 ms；关联命令 python3 test_impl.py。 记录 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的 基线对比 时记录：端口 :3000；并阈值 77 % | 覆盖率 94 %；并温度 81 °C | 保护率 72 % / 漏报率 8 %；关联命令 python3 test_impl.py。 按 D17-N006 口径，拆解 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 电流 658 mA、行号 137 L；依赖 24 项；步长 39 KB；并频率 40 MHz；补充项 输入边界。 按 D17-N006 口径，样例 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出 行号 54 L；漏报率 9 %、频率 22 kHz；并并发 29 线程；缓冲 47 byte；补充项 权限审计。
+抽查 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的测试断言时记录：接口 ADC / 重试 8 次，队列 15 条，用例 16 个 | 校验 0x3719；频率 32 kHz；超时 874 ms；关联命令 python3 test_impl.py。记录 zihh05 检查「EEPROM 页写边界拆分（存储/驱动）」的基线对比时记录：端口 :3000；并阈值 77 % | 覆盖率 94 %；并温度 81 °C | 保护率 72 % / 漏报率 8 %；关联命令 python3 test_impl.py。按 D17-N006 口径，拆解 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出电流 658 mA、行号 137 L；依赖 24 项；步长 39 KB；并频率 40 MHz；补充项输入边界。按 D17-N006 口径，样例 zihh05 对「EEPROM 页写边界拆分（存储/驱动）」给出行号 54 L；漏报率 9 %、频率 22 kHz；并并发 29 线程；缓冲 47 byte；补充项权限审计。
 
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest exit codes：[https://docs.pytest.org/en/stable/reference/exit-codes.html](https://docs.pytest.org/en/stable/reference/exit-codes.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[主机实测：环形缓冲区回绕边界（存储/并发）](./r07-005-d17-ringbuf-wrap-boundary.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[主机实测：OTA 校验失败回滚标志（OTA）](./r07-007-d17-ota-rollback-flag.md)

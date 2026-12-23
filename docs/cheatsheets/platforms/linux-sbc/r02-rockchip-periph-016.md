@@ -1,18 +1,16 @@
 ---
-title: "RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器（RK3568（Rock 3A / 泰山派） · R02-016）"
-description: "RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器（RK3568（Rock 3A / 泰山派））"
+description: "RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器；适用 RK3568（Rock 3A / 泰山派） 与 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
   - "sheet-type/外设/寄存器"
   - "series/rockchip"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "外设/寄存器"
 series: "rockchip"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "RK3568/RK3566/RK3588 / RK3568（Rock 3A / 泰山派） / Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x"
@@ -23,9 +21,9 @@ sources:
   - "libgpiod 2.1.x / Linux gpio+pwm 子系统文档"
 ---
 
-# RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器（RK3568（Rock 3A / 泰山派） · R02-016）
+# RK3568/RK3566/RK3588 外设/寄存器速查表：GPIO 模式与数据寄存器（RK3568（Rock 3A / 泰山派））
 
-> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-016
+> **适用型号/版本**：RK3568/RK3566/RK3588（代表：RK3568（Rock 3A / 泰山派））｜ **SDK/工具链**：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,24 +46,24 @@ sources:
 8. **中断优先级与并发（GPIO 模式与数据寄存器）**：timerfd（用户态定时） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **GPIO 模式与数据寄存器｜高发寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 RK3568/RK3566/RK3588；设备树编译失败（dtc: ERROR (phandle_references)） 是「GPIO 模式与数据寄存器」高发故障；对照本页手册与勘误表排查寄存器复位值、保留位和写入顺序。
 10. **GPIO 模式与数据寄存器 / 调试观测与读回**：运用 gpioinfo、gpioget -c gpiochip0 42 或调试器读回 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 与外设状态寄存器；结合 UART 引脚（uartX_TX/RX 复用） 的实测波形/电平判断是设置故障还是电气故障。
-11. **迁移与兼容性查验 · GPIO 模式与数据寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_SWPORT_DDR_H/L（方向） 等目标寄存器逐项复验。
+11. **迁移与兼容性查验 · GPIO 模式与数据寄存器**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_SWPORT_DDR_H/L（方向） 等目标寄存器逐项复验。
 12. **来源与边界说明（GPIO 模式与数据寄存器）**：核验日期 2026-12-16；参照 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
 | 寄存器/接口 | 用途/关键位域 | 本页焦点 | 易错边界 |
 | --- | --- | --- | --- |
-| GPIO_SWPORT_DDR_H/L（方向） | GPIO 模式/数据（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；I2C/SPI/UART DMA 中断 标志需按手册清除 |
+| GPIO_SWPORT_DDR_H/L（方向） | GPIO 模式/数据（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；I2C/SPI/UART DMA 中断标志需按手册清除 |
 | GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） | 中断/复用设置（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；watchdog（dw_wdt） 标志需按手册清除 |
 | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 定时器/PWM（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；timerfd（用户态定时） 标志需按手册清除 |
-| /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 低功耗/唤醒（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前查明时钟已使能；rk808/rk806 PMIC 中断 标志需按手册清除 |
+| /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 低功耗/唤醒（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前查明时钟已使能；rk808/rk806 PMIC 中断标志需按手册清除 |
 | 设备树 pwm 节点（rockchip,rk3568-pwm / rk3588-pwm） | 外设时钟/状态（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；gpio-keys 中断（设备树） 标志需按手册清除 |
-| /sys/devices/system/cpu/cpu*/cpufreq/ | 看门狗/复位（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件 标志需按手册清除 |
+| /sys/devices/system/cpu/cpu*/cpufreq/ | 看门狗/复位（GPIO 模式与数据寄存器） | GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 写前核实时钟已使能；libgpiod gpiomon 边沿事件标志需按手册清除 |
 
 ## 命令 / 代码片段
 
 ```bash
-# RK3568/RK3566/RK3588 · RK3568（Rock 3A / 泰山派） · R02-016 | 主题: GPIO 模式与数据寄存器
+# RK3568/RK3566/RK3588 · RK3568（Rock 3A / 泰山派） ·  | 主题: GPIO 模式与数据寄存器
 # 焦点: GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） | 工具版本: libgpiod 2.x / Linux 6.6+
 gpiodetect
 gpioinfo
@@ -75,7 +73,7 @@ cat /sys/kernel/debug/gpio
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（RK3568（Rock 3A / 泰山派））的「GPIO 模式与数据寄存器」场景，先锁定焦点资源 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 与 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>），再用下方对照表规划引脚/寄存器/命令。 迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-016 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RK3568/RK3566/RK3588（RK3568（Rock 3A / 泰山派））的「GPIO 模式与数据寄存器」场景，先锁定焦点资源 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 与 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>），再用下方对照表规划引脚/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ cat /sys/kernel/debug/gpio
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「GPIO 模式与数据寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-016）
+## 实作任务单
 
 - 任务 A（RK3568（Rock 3A / 泰山派））：围绕「GPIO 模式与数据寄存器」在 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 上搭建最小测试，记录 `cat /sys/class/gpio/gpiochip0/label` 的输出，并比对 `GPIO_SWPORT_DDR_H/L（方向）` 的读回值。
-- 任务 B：以 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>） 作交叉查验，对照 `timerfd_settime()（用户态）` 与 `libgpiod gpiomon 边沿事件` 查验周期、触发沿与标志清除，记录 R02-016 实测波形。
+- 任务 B：以 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>） 作交叉查验，对照 `timerfd_settime()（用户态）` 与 `libgpiod gpiomon 边沿事件` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「sysfs gpio 编号换算错误（未按 bank×32+port×8+pin）」边界场景，按本篇定位步骤排查并用 `dmesg / grep -i pinctrl` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-016｜核验人/日期：______。
+- 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-016 复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
+#  复核命令单 | RK3568/RK3566/RK3588 | RK3568（Rock 3A / 泰山派）
 # 主题: GPIO 模式与数据寄存器 | 焦点: GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM）
 gpioinfo
 gpioget -c gpiochip0 42
 gpioset -c gpiochip0 42=1
 gpiomon -c gpiochip0 42
-echo 'verify R02-016 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-016 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-017（同系列同表型）](./r02-rockchip-periph-017.md)
+- [相关速查表：（同系列同表型）](./r02-rockchip-periph-017.md)
+
+---
+
+**上一篇**：[RK3568/RK3566/RK3588 外设/寄存器速查表：寄存器读写宽度与保留位（RK356](./r02-rockchip-periph-015.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[RK3568/RK3566/RK3588 外设/寄存器速查表：上下拉/开漏/驱动强度配置（RK3](./r02-rockchip-periph-017.md)

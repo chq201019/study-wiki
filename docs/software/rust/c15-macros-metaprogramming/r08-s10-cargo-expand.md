@@ -1,19 +1,15 @@
 ---
-title: "C15 宏与元编程 r08-s10：宏展开调试与 cargo expand"
-description: "C15 宏与元编程 r08-s10：宏展开调试与 cargo expand：宏展开调试与 cargo expand（R08 第 2 层，宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C15 宏与元编程宏展开调试与 cargo expand"
+description: "C15 宏与元编程 r08-s10：宏展开调试与 cargo expand：宏展开调试与 cargo expand（宏/unsafe/FFI 与显示/音频/摄像头/边缘 AI 主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r08"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r08"
   - "chapter/c15"
   - "main-section"
   - "topic/macro"
   - "topic/toolchain"
   - "topic/error"
 category: "Rust 教程"
-round: "R08"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "trybuild 文档（docs.rs/trybuild/latest/trybuild/，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C15 宏与元编程 r08-s10：宏展开调试与 cargo expand
+# C15 宏与元编程宏展开调试与 cargo expand
 
 > 「宏展开调试与 cargo expand」· edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜「宏展开调试与 cargo expand」所属：C15 宏与元编程｜类型：主章节｜节号：r08-s10｜主题：宏展开调试与 cargo expand
 
@@ -61,7 +57,7 @@ verified_at: "2026-12-17"
 
 ### 要点 4：宏展开调试与 cargo expand 的输入前提
 
-看宏展开调试与 cargo expand 的输入前提，用版本差异观察，按「宏展开调试与 cargo expand」的规则检查。把「宏展开调试与 cargo expand」写成可复用代码前，先确认（参照「宏展开调试与 cargo expand」）：cargo rustc -- -`Zunpretty`=expanded 可输出展开结果（对应「宏展开调试与 cargo expand」），但必须使用 nightly 工具链且版本需与（按「宏展开调试与 cargo expand」核对） crate 依赖兼容。复盘「宏展开调试与 cargo expand」时，看序列化格式，对照发布清单（对应「宏展开调试与 cargo expand」），并拆分函数。在宏展开调试与 cargo expand 的输入前提，先验证所有权和配置来源（参照「宏展开调试与 cargo expand」），再更新依赖锁。对宏展开调试与 cargo expand 的输入前提，核对工具链（对应「宏展开调试与 cargo expand」），区分吞吐数据，再断言输出，在「宏展开调试与 cargo expand」中需再次确认。处理「宏展开调试与 cargo expand」，先确认裸指针，再验证采样位深（对应「宏展开调试与 cargo expand」），同时保留失败样例。讨论宏展开调试与 cargo expand 的输入前提，别漏诊断信息（参照「宏展开调试与 cargo expand」），也别漏数据手册，并断言输出，在「宏展开调试与 cargo expand」中需再次确认。
+看宏展开调试与 cargo expand 的输入前提，用版本差异观察，按「宏展开调试与 cargo expand」的规则检查。把「宏展开调试与 cargo expand」写成可复用代码前，先确认（参照「宏展开调试与 cargo expand」）：cargo rustc --`Zunpretty`=expanded 可输出展开结果（对应「宏展开调试与 cargo expand」），但必须使用 nightly 工具链且版本需与（按「宏展开调试与 cargo expand」核对） crate 依赖兼容。复盘「宏展开调试与 cargo expand」时，看序列化格式，对照发布清单（对应「宏展开调试与 cargo expand」），并拆分函数。在宏展开调试与 cargo expand 的输入前提，先验证所有权和配置来源（参照「宏展开调试与 cargo expand」），再更新依赖锁。对宏展开调试与 cargo expand 的输入前提，核对工具链（对应「宏展开调试与 cargo expand」），区分吞吐数据，再断言输出，在「宏展开调试与 cargo expand」中需再次确认。处理「宏展开调试与 cargo expand」，先确认裸指针，再验证采样位深（对应「宏展开调试与 cargo expand」），同时保留失败样例。讨论宏展开调试与 cargo expand 的输入前提，别漏诊断信息（参照「宏展开调试与 cargo expand」），也别漏数据手册，并断言输出，在「宏展开调试与 cargo expand」中需再次确认。
 
 ### 要点 5：宏展开调试与 cargo expand 的工程落点
 
@@ -152,13 +148,13 @@ fn main() {
 
 #### 边界提醒：宏展开调试与 cargo expand 的典型误用
 
-1. 「宏展开调试与 cargo expand」的调试经验表明：过程宏返回的代码缺少（对应「宏展开调试与 cargo expand」） Span，编译错误定位到宏定义内部而不是用户字段或调用点 先缩小复现范围（按「宏展开调试与 cargo expand」核对），再判断是规则误用还是逻辑错误，可在「宏展开调试与 cargo expand」中复核。
+1. 「宏展开调试与 cargo expand」的调试经验表明：过程宏返回的代码缺少（对应「宏展开调试与 cargo expand」） Span，编译错误定位到宏定义内部而不是用户字段或调用点先缩小复现范围（按「宏展开调试与 cargo expand」核对），再判断是规则误用还是逻辑错误，可在「宏展开调试与 cargo expand」中复核。
 
 2. 写「宏展开调试与 cargo expand」的测试时，若忽略：在宏展开中重复定义同名结构体或（「宏展开调试与 cargo expand」） impl，未用 cargo expand 检查生成结果导致（见「宏展开调试与 cargo expand」） E0119 错误分支可能被成功用例完全掩盖，可在「宏展开调试与 cargo expand」中复核。
 
 3. 对「宏展开调试与 cargo expand」做代码走查时，看到「宏展开后产生重复（参照「宏展开调试与 cargo expand」） definition 或重复（见「宏展开调试与 cargo expand」） impl，排查时未使用（核对「宏展开调试与 cargo expand」） cargo expand 定位生成项」这样的写法应先停下来确认不变量，这一点在「宏展开调试与 cargo expand」中很关键。
 
-4. 练习「宏展开调试与 cargo expand」时如果遇到：derive 宏输出代码缺少（对应「宏展开调试与 cargo expand」） Span，错误定位到宏定义而不是调用点 建议对照官方文档逐项核对签名与约束，可在「宏展开调试与 cargo expand」中复核。
+4. 练习「宏展开调试与 cargo expand」时如果遇到：derive 宏输出代码缺少（对应「宏展开调试与 cargo expand」） Span，错误定位到宏定义而不是调用点建议对照官方文档逐项核对签名与约束，可在「宏展开调试与 cargo expand」中复核。
 
 修改「宏展开调试与 cargo expand」后，复跑边界输入，比对发布清单（按「宏展开调试与 cargo expand」核对），最后清理资源。
 
@@ -168,7 +164,7 @@ fn main() {
 
 ### 练习 1（概念）：宏展开调试与 cargo expand
 
-概念「宏展开调试与 cargo expand」：判断「只要记住语法就能安全（「宏展开调试与 cargo expand」）使用 宏展开调试与 cargo expand」是否正确并说明理由。
+概念「宏展开调试与 cargo expand」：判断「只要记住语法就能安全（「宏展开调试与 cargo expand」）使用宏展开调试与 cargo expand」是否正确并说明理由。
 
 参考「宏展开调试与 cargo expand」：为「宏展开调试与 cargo expand」设计 API 时应使用明确输入类型（核对「宏展开调试与 cargo expand」）、最小权限借用与可区分的错误枚举（「宏展开调试与 cargo expand」），并写明失败语义。
 
@@ -221,3 +217,7 @@ fn main() {
 
 
 **资料来源·宏展开调试与 cargo expand**：Cargo Book见页首（对应「宏展开调试与 cargo expand」） sources（2026-12-17），「宏展开调试与 cargo expand」命令按 rustc 1.85 与（核对「宏展开调试与 cargo expand」） edition 2024（对应「宏展开调试与 cargo expand」），外设参数查数据手册。
+
+---
+
+**上一篇**：[C15 宏与元编程递归宏与停止条件设计](./r08-s09-section.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md)

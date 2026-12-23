@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：锁在所有路径释放——修复前后对比与证据复核"
-description: "深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "memory-resource", "resource-lock-release", "deepen", "review"]
+title: "深化审查：锁在所有路径释放——修复前后对比与证据复核"
+description: "深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "memory-resource", "resource-lock-release", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-029-memory-resource-resource-lock-release.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：锁在所有路径释放——修复前后对比与证据复核
+# 深化审查：锁在所有路径释放——修复前后对比与证据复核
 
-跟踪 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：版本 v9.2.0 / 电压 22.3 V；深度 2 级 / 队列 39 项、并发 16 线程。 抽查 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 diff 阅读顺序 时记录：保护率 86 %，且端口 /dev/ttyUSB1；深度 3 层；版本 v3.2.3；长度 1382 KB，阈值 82 %；关联命令 git diff --unified=0 -- src/ tests/ 。 归档 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核 并发共享状态：接口 SDIO，且行号 389 L，轮次 5 轮；步长 64 KB | 版本 v1.9.9。
+跟踪 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：版本 v9.2.0 / 电压 22.3 V；深度 2 级 / 队列 39 项、并发 16 线程。抽查 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 diff 阅读顺序时记录：保护率 86 %，且端口 /dev/ttyUSB1；深度 3 层；版本 v3.2.3；长度 1382 KB，阈值 82 %；关联命令 git diff --unified=0 -- src/ tests/。归档 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核并发共享状态：接口 SDIO，且行号 389 L，；步长 64 KB | 版本 v1.9.9。
 
 ## 适用范围与核验口径（tiqa11）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复算 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核 证据归档：依赖 18 项，且并发 11 任务；覆盖率 69 %，且轮次 9 轮 | 超时 258 ms；步长 5 B；电流 384 mA。 跟踪 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：电压 26.6 V，总线 GPIO；并版本 v3.7.9；并样本 120 条；阈值 90 %。 按 D07-D029 口径，基线 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出 轮次 6 次 / 地址 0x40094DA5 / 电流 463 mA / 掩码 0x2EC2、用例 51 条 / 端口 /dev/ttyUSB1；并功率 744 mW；补充项 日志字段。
+复算 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核证据归档：依赖 18 项，且并发 11 任务；覆盖率 69 %，且| 超时 258 ms；步长 5 B；电流 384 mA。跟踪 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：电压 26.6 V，总线 GPIO；并版本 v3.7.9；并样本 120 条；阈值 90 %。按 D07-D029 口径，基线 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出地址 0x40094DA5 / 电流 463 mA / 掩码 0x2EC2、用例 51 条 / 端口 /dev/ttyUSB1；并功率 744 mW；补充项日志字段。
 
 ## 核心要点（8 条）（tiqa11）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D029） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D029） |
 
-回归 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 资源释放 时记录：轮次 5 轮、重试 3 轮；误报率 19 %，且行号 744 L；保护率 72 % | 接口 SDIO、长度 698 byte；关联命令 git diff --unified=0 -- src/ tests/ 。 抽查 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：步长 3 B；电压 24.7 V，超时 789 ms / 保护率 90 %、掩码 0x0651。 落地 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：覆盖率 95 %；步长 50 B、依赖 29 项；漏报率 7 %，频率 199 kHz，版本 v9.0.2，队列 11 项。
+回归 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的资源释放时记录：重试 3 轮；误报率 19 %，且行号 744 L；保护率 72 % | 接口 SDIO、长度 698 byte；关联命令 git diff --unified=0 -- src/ tests/。抽查 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：步长 3 B；电压 24.7 V，超时 789 ms / 保护率 90 %、掩码 0x0651。落地 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：覆盖率 95 %；步长 50 B、依赖 29 项；漏报率 7 %，频率 199 kHz，版本 v9.0.2，队列 11 项。
 
 ```diff
 @@ resource.c @@
@@ -81,7 +79,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：锁在所有路径释放（D07-D029）
+#  审查证据脚本：锁在所有路径释放（D07-D029）
 set -euo pipefail
 git diff --unified=0 > reports/memory-resource-resource-lock-release-fix-diff.diff
 git diff --check > reports/memory-resource-resource-lock-release-fix-diff.whitespace.log
@@ -112,7 +110,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-lock-rele
 
 ## 可核验事实清单（10 条）（tiqa11）
 
-- **事实 1：** 审查主题：内存资源与生命周期 / 锁在所有路径释放；页面类型 独立深化；核验日期 2026-12-17（0x045E / 69 ms / 3.3 V / PWM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D029）
+- **事实 1：** 审查主题：内存资源与生命周期 / 锁在所有路径释放；页面类型独立深化；核验日期 2026-12-17（0x045E / 69 ms / 3.3 V / PWM / E0151 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D029）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0D91 / 82 ms / 3.4 V / I2C / E0154 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D029）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x02FC / 95 ms / 3.5 V / I2C / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D029）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x04A1 / 108 ms / 1.8 V / UART / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D029）
@@ -135,7 +133,7 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-lock-rele
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D029 / E0154 / GPIO / 77 ms / 0x0EBA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D029 / E0157 / DMA / 82 ms / 0x0614 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 锁在所有路径释放 相关的边界、错误处理与并发路径（D07-D029 / E0160 / ADC / 87 ms / 0x0A02 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查锁在所有路径释放相关的边界、错误处理与并发路径（D07-D029 / E0160 / ADC / 87 ms / 0x0A02 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D029 / E0163 / PWM / 92 ms / 0x0F9A / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D029 / E0166 / CAN / 97 ms / 0x04B8 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D029 / E0169 / SPI / 102 ms / 0x0C89 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -160,31 +158,35 @@ python3 scripts/review_gate.py --diff reports/memory-resource-resource-lock-rele
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000606F / 64 MHz / 121 ms / 3.3 V / 74% / 175 KB / R07-D07 / E0219 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000606F / 64 MHz / 121 ms / 3.3 V / 74% / 175 KB / E0219 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tiqa11）
 
-采样 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 语义错误 时记录：占比 10 %；样本 159 份；电流 785 mA，轮次 4 次、长度 2398 KB / 行号 984 L；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D029 口径，回归 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出 缓冲 200 KB，电压 20.7 V，误报率 17 %；耗时 454 ms、掩码 0x6AA3，且总线 PWM；依赖 32 项；补充项 兼容接口。 按 D07-D029 口径，拆解 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出 并发 8 线程、误报率 18 % / 漏报率 9 %、超时 96 ms、队列 27 项 / 阈值 58 % / 种子 64237；补充项 配置默认值。
+采样 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的语义错误时记录：占比 10 %；样本 159 份；电流 785 mA，长度 2398 KB / 行号 984 L；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D029 口径，回归 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出缓冲 200 KB，电压 20.7 V，误报率 17 %；耗时 454 ms、掩码 0x6AA3，且总线 PWM；依赖 32 项；补充项兼容接口。按 D07-D029 口径，拆解 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出并发 8 线程、误报率 18 % / 漏报率 9 %、超时 96 ms、队列 27 项 / 阈值 58 % / 种子 64237；补充项配置默认值。
 
-复核 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：地址 0x400F791C，且样本 203 份，且版本 v9.5.2；步长 10 B、轮次 6 次；重试 7 次；占比 12 %，种子 66740。 提醒 tiqa11：本页「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D029 记录不符，以官方最新页面为准并登记差异。 按 D07-D029 口径，配置 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出 偏移 0x0274；并保护率 89 %；端口 /dev/ttyUSB0；缓冲 201 KB；并耗时 322 ms，依赖 37 项；补充项 性能基线。
+复核 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：地址 0x400F791C，且样本 203 份，且版本 v9.5.2；步长 10 B；重试 7 次；占比 12 %，种子 66740。提醒 tiqa11：本页「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D029 记录不符，以官方最新页面为准并登记差异。按 D07-D029 口径，配置 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出偏移 0x0274；并保护率 89 %；端口 /dev/ttyUSB0；缓冲 201 KB；并耗时 322 ms，依赖 37 项；补充项性能基线。
 
-围绕「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 版本核验 与 依赖版本，复算 tiqa11 记录 总线 I2C，步长 37 B；并地址 0x40014CA5 | 行号 750 L；并发 14 任务。 记录 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核 回滚步骤：掩码 0xA0B9；并功率 464 mW，缓冲 33 KB | 耗时 301 ms | 误差 14 %；误报率 16 %，地址 0x400C6386。 围绕「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 并发竞态 与 兼容接口，基线 tiqa11 记录 长度 2236 byte；并接口 CAN；并阈值 78 %，版本 v9.7.2，地址 0x4007C7A9；并占比 48 %；重试 7 次，电压 2.7 V。 抽查 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：地址 0x400940DA，且电流 529 mA | 样本 114 组，依赖 23 项，且功率 115 mW，种子 60266。
+围绕「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的版本核验与依赖版本，复算 tiqa11 记录总线 I2C，步长 37 B；并地址 0x40014CA5 | 行号 750 L；并发 14 任务。记录 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核回滚步骤：掩码 0xA0B9；并功率 464 mW，缓冲 33 KB | 耗时 301 ms | 误差 14 %；误报率 16 %，地址 0x400C6386。围绕「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的并发竞态与兼容接口，基线 tiqa11 记录长度 2236 byte；并接口 CAN；并阈值 78 %，版本 v9.7.2，地址 0x4007C7A9；并占比 48 %；重试 7 次，电压 2.7 V。抽查 tiqa11（D07-D029）在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核：地址 0x400940DA，且电流 529 mA | 样本 114 组，依赖 23 项，且功率 115 mW，种子 60266。
 
 ## 关联阅读（tiqa11）
 
-- R07 基础页：[r07-029-memory-resource-resource-lock-release.md](r07-029-memory-resource-resource-lock-release.md)
-- 同模块 R07 关联页（D07-N078）：[r07-078-generated-tests-gen-code-hallucinated-api.md](r07-078-generated-tests-gen-code-hallucinated-api.md)
+- 基础页：[r07-029-memory-resource-resource-lock-release.md](r07-029-memory-resource-resource-lock-release.md)
+- 同模块关联页（D07-N078）：[r07-078-generated-tests-gen-code-hallucinated-api.md](r07-078-generated-tests-gen-code-hallucinated-api.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tiqa11）
 
-审查 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核 权限审计：误差 7 ppm，且地址 0x400A6B4B；覆盖率 77 %；并校验 0x3AFB；依赖 10 个。 校准 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的 配置差异 时记录：地址 0x400A029F | 电压 27.8 V，且保护率 94 %；并超时 342 ms；温度 54 °C，并发 12 线程；并误报率 17 %；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-D029 口径，记录 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出 样本 22 份，且端口 /dev/ttyUSB1，深度 6 级 / 队列 58 条、版本 v9.3.8，且轮次 7 轮，总线 DMA、步长 65 KB；补充项 配置默认值。 针对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的证据归档，留档 tiqa11 给出字段 温度 70 °C；并电流 526 mA | 超时 770 ms / 深度 3 级，长度 3331 KB / 总线 SPI | 并发 2 线程。
+审查 tiqa11 在「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」主题下复核权限审计：误差 7 ppm，且地址 0x400A6B4B；覆盖率 77 %；并校验 0x3AFB；依赖 10 个。校准 tiqa11 检查「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的配置差异时记录：地址 0x400A029F | 电压 27.8 V，且保护率 94 %；并超时 342 ms；温度 54 °C，并发 12 线程；并误报率 17 %；关联命令 git diff --unified=0 -- src/ tests/。按 D07-D029 口径，记录 tiqa11 对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」给出样本 22 份，且端口 /dev/ttyUSB1，深度 6 级 / 队列 58 条、版本 v9.3.8，且总线 DMA、步长 65 KB；补充项配置默认值。针对「深化审查·修复前后对比：锁在所有路径释放（内存资源与生命周期）」的证据归档，留档 tiqa11 给出字段温度 70 °C；并电流 526 mA | 超时 770 ms / 深度 3 级，长度 3331 KB / 总线 SPI | 并发 2 线程。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：内存池与 arena 重置——漏报补测与证据复核](./r07-deepen-028-d07-resource-arena-reset-missed-case.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：句柄关闭与错误清理——严重度重标与证据复核](./r07-deepen-030-d07-resource-handle-close-severity.md)

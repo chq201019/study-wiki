@@ -1,16 +1,12 @@
 ---
-title: "C03 所有权与移动 r02-s26：E0382 use of moved value 的阅读与修复"
-description: "C03 所有权与移动 r02-s26：E0382 use of moved value 的阅读与修复：主章节（R02 第 2 层），包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
+title: "C03 所有权与移动 E0382 use of moved value 的阅读与修复"
+description: "C03 所有权与移动 r02-s26：E0382 use of moved value 的阅读与修复：主章节，包含学习目标、6 个编号要点、可运行示例、常见错误与练习验收。"
 tags:
-  - "round/r02"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r02"
   - "chapter/c03"
   - "main-section"
 category: "Rust 教程"
-round: "R02"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -22,7 +18,7 @@ sources:
   - "std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）"
 verified_at: "2026-12-16"
 ---
-# C03 所有权与移动 r02-s26：E0382 use of moved value 的阅读与修复
+# C03 所有权与移动 E0382 use of moved value 的阅读与修复
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-16）｜章节：C03 所有权与移动｜类型：主章节｜节号：r02-s26
 
@@ -92,7 +88,7 @@ fn main() {
 }
 ```
 
-示例 1 采用依赖精简的写法展示「E0382 use of moved value 的阅读与修复」，便于把注意力集中在规则本身与输出变化上。 「E0382 use of moved value 的阅读与修复」预期输出：`tag=r02-026 state=Active(14) | tag=r02-026 state=Done | tag=r02-026 state=Done`。 运行后建议记录「E0382 use of moved value 的阅读与修复」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
+示例 1 采用依赖精简的写法展示「E0382 use of moved value 的阅读与修复」，便于把注意力集中在规则本身与输出变化上。「E0382 use of moved value 的阅读与修复」预期输出：`tag=r02-026 state=Active(14) | tag=r02-026 state=Done | tag=r02-026 state=Done`。运行后建议记录「E0382 use of moved value 的阅读与修复」示例的命令、输出与版本信息，作为可复现实验笔记的证据。
 
 ### 示例 2：对比示例：验证「E0382 use of moved value 的阅读与修复」的边界与输出
 
@@ -107,7 +103,7 @@ fn main() {
 }
 ```
 
-示例 2 为「E0382 use of moved value 的阅读与修复」构造了一个可直接运行的验证场景，先读代码预测输出再执行对照。 「E0382 use of moved value 的阅读与修复」预期输出：`tag=r02-026 values=[] missing=true`。 把这段代码迁移到自己的工程时，请为「E0382 use of moved value 的阅读与修复」补一条断言或单元测试固定当前行为。
+示例 2 为「E0382 use of moved value 的阅读与修复」构造了一个可直接运行的验证场景，先读代码预测输出再执行对照。「E0382 use of moved value 的阅读与修复」预期输出：`tag=r02-026 values=[] missing=true`。把这段代码迁移到自己的工程时，请为「E0382 use of moved value 的阅读与修复」补一条断言或单元测试固定当前行为。
 
 ### 示例 3：命令行核验与复现：E0382 use of moved value 的阅读与修复
 
@@ -117,7 +113,7 @@ rustc --edition 2024 --crate-name check_r02_026 --emit=metadata -
 # 建议在 Cargo 工程中执行：cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
 
-示例 3 把「E0382 use of moved value 的阅读与修复」拆成初始化、核心操作与结果输出三段，逐段修改可以验证不同假设。 「E0382 use of moved value 的阅读与修复」执行提示：`「E0382 use of moved value 的阅读与修复」的 cargo check 退出码 0，edition 2024 下无错误`。 你可以尝试改动「E0382 use of moved value 的阅读与修复」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
+示例 3 把「E0382 use of moved value 的阅读与修复」拆成初始化、核心操作与结果输出三段，逐段修改可以验证不同假设。「E0382 use of moved value 的阅读与修复」执行提示：`「E0382 use of moved value 的阅读与修复」的 cargo check 退出码 0，edition 2024 下无错误`。你可以尝试改动「E0382 use of moved value 的阅读与修复」示例中的数值或注释掉一行关键语句，观察编译器与输出如何响应。
 
 ## 三、常见坑与编译错误
 
@@ -153,7 +149,7 @@ rustc --edition 2024 --crate-name check_r02_026 --emit=metadata -
 
 ### 练习 4（编程与调试）
 
-实践任务：为「E0382 use of moved value 的阅读与修复」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。 参考答案与验收标准：先搭出「E0382 use of moved value 的阅读与修复」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。 可参考「E0382 use of moved value 的阅读与修复」的事实：闭包会根据使用方式选择共享借用、可变借用或 move 捕获，move 闭包会把捕获值的所有权搬进闭包环境。
+实践任务：为「E0382 use of moved value 的阅读与修复」设计一个小型演示工程，要求把核心逻辑拆成可测试函数，提供至少三个测试用例覆盖正常、边界与失败路径，并在 README 中写明运行命令与已知限制。参考答案与验收标准：先搭出「E0382 use of moved value 的阅读与修复」的最小骨架，再逐项加入输入校验、错误处理与测试，对照本节要点检查是否仍有隐式复制、借用重叠或未处理分支，最后记录工具链版本与运行输出。可参考「E0382 use of moved value 的阅读与修复」的事实：闭包会根据使用方式选择共享借用、可变借用或 move 捕获，move 闭包会把捕获值的所有权搬进闭包环境。
 
 **自检清单**：(1) 写清「E0382 use of moved value 的阅读与修复」的输入、输出与失败路径并准备最小复现代码；(2) 在本地运行「E0382 use of moved value 的阅读与修复」示例对照预期输出并记录工具链版本与命令；(3) 检查「E0382 use of moved value 的阅读与修复」是否触发常见编译错误或运行时边界并补测试；(4) 确认「E0382 use of moved value 的阅读与修复」没有用隐式克隆、误导性生命周期或未说明的 unsafe 绕过规则；(5) 把「E0382 use of moved value 的阅读与修复」的结论与限制写入实验笔记方便后续复习与团队评审。
 
@@ -172,3 +168,7 @@ rustc --edition 2024 --crate-name check_r02_026 --emit=metadata -
 ---
 
 **资料来源与核验**：本节「E0382 use of moved value 的阅读与修复」参考 The Rust Programming Language: What Is Ownership（doc.rust-lang.org/book/ch04-01-what-is-ownership.html，核验日期 2026-12-16）、Rust Reference: Destructors（doc.rust-lang.org/reference/destructors.html，核验日期 2026-12-16）、std::mem 模块文档（doc.rust-lang.org/std/mem/index.html，核验日期 2026-12-16）。「E0382 use of moved value 的阅读与修复」的正文版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器、引脚与时钟配置时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C03 所有权与移动借用检查器心智模型：所有者、借用与生命周期](./r02-s25-borrow-checker-mental-model.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C03 所有权与移动 E0505 cannot move out because borrowe](./r02-s27-e0505-move-while-borrowed.md)

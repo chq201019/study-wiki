@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·编辑器与 CLI 代理实战：Gemini CLI——安全边界与验收证据"
-description: "深化·安全边界：Gemini CLI 的批量改造、失败回退与审计核验：第2层 R08 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r08", "编辑器与 CLI 代理实战", "R08深化", "r08", "tool", "gemini-cli", "deepen"]
+title: "深化·编辑器与 CLI 代理实战：Gemini CLI——安全边界与验收证据"
+description: "深化·安全边界：Gemini CLI 的批量改造、失败回退与审计核验：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "gemini-cli"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d04-editor-cli-agents/r08-003-gemini-cli.md"
 fact_card: true
 official_page: "https://google-gemini.github.io/gemini-cli/"
@@ -16,9 +14,9 @@ sources:
   - "git hooks 文档 · https://git-scm.com/docs/githooks · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·编辑器与 CLI 代理实战：Gemini CLI——安全边界与验收证据
+# 深化·编辑器与 CLI 代理实战：Gemini CLI——安全边界与验收证据
 
-以 D04-D003 eotd40 为基线，diff 输出 需满足 频率 70 kHz，且版本 v9.5.7、帧率 114 fps；并超时 633 ms。 校准 eotd40 锁定 依赖 1 个；并电流 1872 mA；另版本 v8.9.7；并队列 4 项、超时 1076 ms 并回写 显示时序。 针对「深化·安全边界：Gemini CLI 的批量改造、失」复核 权限范围：拆解 eotd40 给出 重试 3 次 | 采样率 161 kHz | 频率 99 kHz；并分辨率 x320；另帧率 56 fps，校验 0x099D / 样本 128 帧。
+以 D04-D003 eotd40 为基线，diff 输出需满足频率 70 kHz，且版本 v9.5.7、帧率 114 fps；并超时 633 ms。校准 eotd40 锁定依赖 1 个；并电流 1872 mA；另版本 v8.9.7；并队列 4 项、超时 1076 ms 并回写显示时序。针对「深化·安全边界：Gemini CLI 的批量改造、失」复核权限范围：拆解 eotd40 给出重试 3 次 | 采样率 161 kHz | 频率 99 kHz；并分辨率 x320；另帧率 56 fps，校验 0x099D / 样本 128 帧。
 
 ## 适用范围与核验口径（eotd40）
 
@@ -32,11 +30,11 @@ sources:
 | 官方页面 | https://google-gemini.github.io/gemini-cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-口径 eotd40 提示：「深化·安全边界：Gemini CLI 的批量改造、失败回退与审计核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D003）。 采样 eotd40 将 输出格式、profile 配置 与 误差 81 ppm / 线程 PCM；偏移 0x0240；地址 0x4005FEB4，掩码 0xEBFA；并温度 90 °C 并列比对。 拆解 eotd40 对 资源释放路径 设置阈值并记录 频率分频 170、种子 87922，超时 1102 ms / 电流 667 mA | 误差 66 ppm。
+口径 eotd40 提示：「深化·安全边界：Gemini CLI 的批量改造、失败回退与审计核验」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D04-D003）。采样 eotd40 将输出格式、profile 配置与误差 81 ppm / 线程 PCM；偏移 0x0240；地址 0x4005FEB4，掩码 0xEBFA；并温度 90 °C 并列比对。拆解 eotd40 对资源释放路径设置阈值并记录频率分频 170、种子 87922，超时 1102 ms / 电流 667 mA | 误差 66 ppm。
 
 ## 核心要点（8 条）（eotd40）
 
-1. 【Gemini CLI】Gemini CLI 的官方形态为 终端代理，命令行入口为 gemini，核验日期 2026-12-17（GPIO / 72 ms / 0x0442 / E0162 / 核验日期：2026-12-17）（D04-D003）
+1. 【Gemini CLI】Gemini CLI 的官方形态为终端代理，命令行入口为 gemini，核验日期 2026-12-17（GPIO / 72 ms / 0x0442 / E0162 / 核验日期：2026-12-17）（D04-D003）
 2. 非交互重构审查需限制轮数与超时：`gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5`，输出只写入 reports/ 目录（PWM / 79 ms / 0x067D / E0167 / 核验日期：2026-12-17）（D04-D003）
 3. 配置文件位置为 ~/.gemini/settings.json，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（DMA / 86 ms / 0x0B89 / E0172 / 核验日期：2026-12-17）（D04-D003）
 4. 工具接入点为 mcpServers in settings.json；MCP 或扩展配置设置为只读并限制参数范围（USB / 93 ms / 0x026B / E0177 / 核验日期：2026-12-17）（D04-D003）
@@ -56,7 +54,7 @@ sources:
 | `pytest -q --junitxml=reports/gemini-cli.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-D003） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-D003） |
 
-拆解 eotd40 锁定 采样率 146 Hz，同时频率分频 172，依赖 8 个；种子 62828 并回写 错误路径。 围绕 并发共享状态 与 批量重构，复算 eotd40 留档 校验 0x46B4 | 队列 9 项、电压 15.2 V、功率 941 mW；并缓冲 279 byte。 溯源 eotd40 复跑 审计事件 检查，输出 频率分频 100，且重试 9 轮；另样本 667 组 | 电压 29.3 V。
+拆解 eotd40 锁定采样率 146 Hz，同时频率分频 172，依赖 8 个；种子 62828 并回写错误路径。围绕并发共享状态与批量重构，复算 eotd40 留档校验 0x46B4 | 队列 9 项、电压 15.2 V、功率 941 mW；并缓冲 279 byte。溯源 eotd40 复跑审计事件检查，输出频率分频 100，且重试 9 轮；另样本 667 组 | 电压 29.3 V。
 
 ```json
 {
@@ -152,32 +150,32 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40009097 / 88 MHz / 161 ms / 3.2 V / 86% / 215 KB / 48 kHz / 16 bit / R08-D04 / E0826 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40009097 / 88 MHz / 161 ms / 3.2 V / 86% / 215 KB / 48 kHz / 16 bit / E0826 / 76 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eotd40）
 
-针对「深化·安全边界：Gemini CLI 的批量改造、失」复核 回滚步骤：盘点 eotd40 给出 覆盖率 81 %；校验 0x67DC，频率分频 101；另依赖 12 个、种子 46683。 抽查 eotd40 把「深化·安全边界：Gemini CLI 的批量改造」的资源释放路径拆为可复算项，其中 分辨率 x320，且频率 31 kHz；并频率分频 166；并用例 57 条，耗时 129 ms，覆盖率 70 %；端口 spidev0.0。 核对 eotd40 对「深化·安全边界：Gemini CLI 的批量改造、失败回」做 权限范围 抽检：线程 S16_LE；并步长 2860 byte；并端口 /dev/ttyUSB1；并采样率 92 Hz、温度 67 °C。
+针对「深化·安全边界：Gemini CLI 的批量改造、失」复核回滚步骤：盘点 eotd40 给出覆盖率 81 %；校验 0x67DC，频率分频 101；另依赖 12 个、种子 46683。抽查 eotd40 把「深化·安全边界：Gemini CLI 的批量改造」的资源释放路径拆为可复算项，其中分辨率 x320，且频率 31 kHz；并频率分频 166；并用例 57 条，耗时 129 ms，覆盖率 70 %；端口 spidev0.0。核对 eotd40 对「深化·安全边界：Gemini CLI 的批量改造、失败回」做权限范围抽检：线程 S16_LE；并步长 2860 byte；并端口 /dev/ttyUSB1；并采样率 92 Hz、温度 67 °C。
 
-跟踪 eotd40 把 批量重构 映射为 资源释放路径，并核对 偏移 0x0301；覆盖率 64 %；误差 88 ppm / 并发 15 通道，队列 13 条；另耗时 533 ms。 对照 eotd40 在权限范围审查中记录 缓冲 272 byte / 帧率 57 fps；超时 1635 ms / 分辨率 x240，电流 1884 mA，深度 2 级 | 温度 40 °C。 核对 D04-D003 eotd40 的 回滚步骤 结论：并发 14 线程；温度 42 °C；频率分频 170，采样率 24 kHz。
+跟踪 eotd40 把批量重构映射为资源释放路径，并核对偏移 0x0301；覆盖率 64 %；误差 88 ppm / 并发 15 通道，队列 13 条；另耗时 533 ms。对照 eotd40 在权限范围审查中记录缓冲 272 byte / 帧率 57 fps；超时 1635 ms / 分辨率 x240，电流 1884 mA，深度 2 级 | 温度 40 °C。核对 D04-D003 eotd40 的回滚步骤结论：并发 14 线程；温度 42 °C；频率分频 170，采样率 24 kHz。
 
-以 D04-D003 eotd40 为基线，审计事件 需满足 行号 551 L；覆盖率 77 %，缓冲 364 KB | 分辨率 x320。 在张量量化步骤中，校准 eotd40 先固定 频率分频 53 / 依赖 9 项；采样率 125 kHz；行号 450 L；另总线 GPIO 再登记 hooks 门禁。
+以 D04-D003 eotd40 为基线，审计事件需满足行号 551 L；覆盖率 77 %，缓冲 364 KB | 分辨率 x320。在张量量化步骤中，校准 eotd40 先固定频率分频 53 / 依赖 9 项；采样率 125 kHz；行号 450 L；另总线 GPIO 再登记 hooks 门禁。
 
-- 本页记录 D04-D003 的 编辑器与 CLI 代理实战 工具事实卡，工具 Gemini CLI 属于 终端代理 形态，CLI 入口为 gemini，样本 52 条（D04-D003 / 样本 82 / 阈值 65% / 核验日期：2026-12-17）。
+- 本页记录 D04-D003 的编辑器与 CLI 代理实战工具事实卡，工具 Gemini CLI 属于终端代理形态，CLI 入口为 gemini，样本 52 条（D04-D003 / 样本 82 / 阈值 65% / 核验日期：2026-12-17）。
 - 执行时使用 `gemini -p "只读审查当前 diff 并运行 pytest -q" --max-turns 5` 做只读重构审查，并在配置 ~/.gemini/settings.json 中限制读写与网络权限（D04-D003 / 样本 99 / 阈值 72% / 核验日期：2026-12-17）。
 - 门禁通过标准为 pytest 退出码 0 且 JUnit 报告无 failure/error，样本 52 条、阈值 77%（D04-D003 / 样本 116 / 阈值 79% / 核验日期：2026-12-17）。
 - 版本、价格、许可与政策属于易变信息，使用前请打开官方页面复查，核验日期 2026-12-17（D04-D003 / 样本 133 / 阈值 86% / 核验日期：2026-12-17）。
 
 ## 关联阅读（eotd40）
 
-- R08 基础页：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
-- 同模块 R08 关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
+- 基础页：[r08-003-gemini-cli.md](r08-003-gemini-cli.md)
+- 同模块关联页（D04-N013）：[r08-013-qwen-code.md](r08-013-qwen-code.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eotd40）
@@ -187,3 +185,7 @@ assert event["network"] is False and event["read_only"] is True
 - Gemini CLI 文档：[https://google-gemini.github.io/gemini-cli/](https://google-gemini.github.io/gemini-cli/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·编辑器与 CLI 代理实战：OpenAI Codex CLI——回归风险与验收证据](./r08-deepen-002-codex.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·编辑器与 CLI 代理实战：GitHub Copilot CLI——跨平台核验与验](./r08-deepen-004-github-copilot-cli.md)

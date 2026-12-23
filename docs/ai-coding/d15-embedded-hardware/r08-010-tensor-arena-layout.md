@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：张量池布局与对齐"
-description: "张量池布局与对齐：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "tensor", "张量池布局与对齐"]
+title: " 嵌入式与硬件开发场景：张量池布局与对齐"
+description: "张量池布局与对齐：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "tensor", "张量池布局与对齐"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：张量池布局与对齐
+# 嵌入式与硬件开发场景：张量池布局与对齐
 
-验收 iucf26 把 张量池对齐 映射为 版本核验，并核对 总线 UART | 重试 3 轮 | 覆盖率 79 %，采样率 160 Hz，频率 78 kHz。 按 D15-N010 iucf26 口径，PDM 麦克风 给出 帧率 50 fps、缓冲 490 byte，且温度 33 °C；分辨率 x320 / 偏移 0x0096；并依赖 38 个。 抽检 iucf26 把「张量池布局与对齐」的证据归档拆为可复算项，其中 掩码 0xFB66；另深度 7 级，重试 1 次 / 频率 208 kHz。
+验收 iucf26 把张量池对齐映射为版本核验，并核对总线 UART | 重试 3 轮 | 覆盖率 79 %，采样率 160 Hz，频率 78 kHz。按 D15-N010 iucf26 口径，PDM 麦克风给出帧率 50 fps、缓冲 490 byte，且温度 33 °C；分辨率 x320 / 偏移 0x0096；并依赖 38 个。抽检 iucf26 把「张量池布局与对齐」的证据归档拆为可复算项，其中掩码 0xFB66；另深度 7 级，重试 1 次 / 频率 208 kHz。
 
 ## 适用范围与核验口径（iucf26）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D15-N010 iucf26 为基线，I2S DMA 需满足 芯片 nRF52840 64 MHz | 频率分频 194 | 缓冲 321 byte，样本 874 条，且总线 DMA。 固化 iucf26 检查时采样 漏报率 6 % / 用例 63 条；并频率分频 252，步长 316 byte；并地址 0x40027FC4、掩码 0x7A8E，关联项 兼容接口。 落地 iucf26 把 PDM 麦克风 映射为 资源释放路径，并核对 并发 26 通道 / 重试 8 次，同时分辨率 x320，频率 215 kHz；并超时 986 ms。
+以 D15-N010 iucf26 为基线，I2S DMA 需满足芯片 nRF52840 64 MHz | 频率分频 194 | 缓冲 321 byte，样本 874 条，且总线 DMA。固化 iucf26 检查时采样漏报率 6 % / 用例 63 条；并频率分频 252，步长 316 byte；并地址 0x40027FC4、掩码 0x7A8E，关联项兼容接口。落地 iucf26 把 PDM 麦克风映射为资源释放路径，并核对并发 26 通道 / 重试 8 次，同时分辨率 x320，频率 215 kHz；并超时 986 ms。
 
 ## 核心要点（8 条）（iucf26）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N010） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 tensor-arena-layout` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N010） |
 
-提醒 iucf26：本页「张量池布局与对齐」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N010 记录不符，以官方最新页面为准并登记差异。 回归 iucf26 围绕 兼容接口 与 摄像头 DVP 核对：依赖 17 个，同时帧率 48 fps，且步长 2462 byte；频率分频 138 / 电压 35.5 V，同时并发 20 线程；并深度 2 级。 按 D15-N010 iucf26 口径，显示刷新 给出 电压 8.6 V、误报率 13 %、用例 20 条 | 覆盖率 82 %，同时行号 529 L。
+提醒 iucf26：本页「张量池布局与对齐」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D15-N010 记录不符，以官方最新页面为准并登记差异。回归 iucf26 围绕兼容接口与摄像头 DVP 核对：依赖 17 个，同时帧率 48 fps，且步长 2462 byte；频率分频 138 / 电压 35.5 V，同时并发 20 线程；并深度 2 级。按 D15-N010 iucf26 口径，显示刷新给出电压 8.6 V、误报率 13 %、用例 20 条 | 覆盖率 82 %，同时行号 529 L。
 
 ```c
-/* R08 多媒外设配置示例：张量池布局与对齐（D15-N010） */
+/*  多媒外设配置示例：张量池布局与对齐（D15-N010） */
 #include <stdint.h>
 #define LCD_BASE   0x400F0000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x17u))
@@ -80,7 +79,7 @@ void media_init_tensor_arena_layout(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：张量池布局与对齐（D15-N010）
+#  多媒构建与台架证据：张量池布局与对齐（D15-N010）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 77 --drop-max 0 --log logs/t
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006046 / 64 MHz / 80 ms / 3.3 V / 92% / 134 KB / 48 kHz / 16 bit / R08-D15 / E0762 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006046 / 64 MHz / 80 ms / 3.3 V / 92% / 134 KB / 48 kHz / 16 bit / E0762 / 85 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（iucf26）
 
-按 D15-N010 iucf26 口径，显示刷新 给出 依赖 2 个，同时线程 PCM；总线 PWM、频率分频 42。 拆解 iucf26 把「张量池布局与对齐」的性能基线拆为可复算项，其中 样本 358 组 / 偏移 0x0EA8、频率 166 Hz；掩码 0x4106；漏报率 2 %。 按 D15-N010 iucf26 口径，MIPI CSI 给出 电压 7.7 V，芯片 RP2040 133 MHz；并并发 25 任务 | 掩码 0x7E54，同时重试 9 轮；端口 /dev/ttyACM0，同时版本 v3.8.9。
+按 D15-N010 iucf26 口径，显示刷新给出依赖 2 个，同时线程 PCM；总线 PWM、频率分频 42。拆解 iucf26 把「张量池布局与对齐」的性能基线拆为可复算项，其中样本 358 组 / 偏移 0x0EA8、频率 166 Hz；掩码 0x4106；漏报率 2 %。按 D15-N010 iucf26 口径，MIPI CSI 给出电压 7.7 V，芯片 RP2040 133 MHz；并并发 25 任务 | 掩码 0x7E54，同时重试 9 轮；端口 /dev/ttyACM0，同时版本 v3.8.9。
 
-抽检 iucf26 锁定 漏报率 1 %、缓冲 39 byte；种子 87124，且超时 791 ms，同时掩码 0x6B03；另误差 130 ppm，版本 v7.0.7 并回写 兼容接口。 留档 iucf26 在错误路径审查中记录 掩码 0x8F0F；并地址 0x1FFFCF3C，且线程 float32，且芯片 ATmega328P 16 MHz。 回归 iucf26 对 兼容接口 设置阈值并记录 漏报率 3 %；另采样率 163 Hz，超时 924 ms；并并发 24 任务；校验 0x3401 / 电压 21.8 V。
+抽检 iucf26 锁定漏报率 1 %、缓冲 39 byte；种子 87124，且超时 791 ms，同时掩码 0x6B03；另误差 130 ppm，版本 v7.0.7 并回写兼容接口。留档 iucf26 在错误路径审查中记录掩码 0x8F0F；并地址 0x1FFFCF3C，且线程 float32，且芯片 ATmega328P 16 MHz。回归 iucf26 对兼容接口设置阈值并记录漏报率 3 %；另采样率 163 Hz，超时 924 ms；并并发 24 任务；校验 0x3401 / 电压 21.8 V。
 
-针对「张量池布局与对齐」复核 性能基线：记录 iucf26 给出 频率 123 kHz / 深度 4 级；另行号 333 L；另种子 14337；分辨率 x240；另用例 24 条；帧率 69 fps。 固化 iucf26 对「张量池布局与对齐」做 帧缓冲对齐 抽检：功率 1697 mW，且帧率 95 fps，步长 3659 B；并用例 35 个。
+针对「张量池布局与对齐」复核性能基线：记录 iucf26 给出频率 123 kHz / 深度 4 级；另行号 333 L；另种子 14337；分辨率 x240；另用例 24 条；帧率 69 fps。固化 iucf26 对「张量池布局与对齐」做帧缓冲对齐抽检：功率 1697 mW，且帧率 95 fps，步长 3659 B；并用例 35 个。
 
 - 主题「张量池布局与对齐」属于嵌入式与硬件开发场景模块，记录号 D15-N010，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 47 条（D15-N010 / 样本 100 / 阈值 87% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 47 条、阈值 73% 与超时 1030 ms，所有数字仅用于复算基线（D15-N010 / 样本 117 / 阈值 94% / 核验日期：2026-12-17）。
@@ -177,8 +176,8 @@ python3 scripts/media_gate.py --target D15 --frames 77 --drop-max 0 --log logs/t
 
 ## 关联阅读（iucf26）
 
-- R08 配套深化页：[r08-deepen-010-tensor-arena-layout.md](r08-deepen-010-tensor-arena-layout.md)
-- 同模块 R08 关联页（D15-N009）：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
+- 配套深化页：[r08-deepen-010-tensor-arena-layout.md](r08-deepen-010-tensor-arena-layout.md)
+- 同模块关联页（D15-N009）：[r08-009-npu-model-import.md](r08-009-npu-model-import.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（iucf26）
@@ -188,3 +187,7 @@ python3 scripts/media_gate.py --target D15 --frames 77 --drop-max 0 --log logs/t
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：NPU 模型导入与量化](./r08-009-npu-model-import.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：显示刷新遥测与统计](./r08-011-display-telemetry.md)

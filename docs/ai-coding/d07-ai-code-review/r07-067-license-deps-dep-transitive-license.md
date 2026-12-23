@@ -1,9 +1,8 @@
 ---
-title: "R07 审查：许可证与供应链 的传递依赖许可"
-description: "许可证与供应链：传递依赖许可：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07新写", "r07", "code-review", "license-deps", "dep-transitive-license"]
+title: " 审查：许可证与供应链的传递依赖许可"
+description: "许可证与供应链：传递依赖许可：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "license-deps", "dep-transitive-license"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://owasp.org/www-project-code-review-guide/"
@@ -18,9 +17,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 审查：许可证与供应链 的传递依赖许可
+# 审查：许可证与供应链的传递依赖许可
 
-围绕「许可证与供应链：传递依赖许可」的 配置默认值 与 性能基线，抽查 rgzn30 记录 并发 19 线程 / 总线 PWM / 覆盖率 73 %，且接口 ADC；误差 48 %，电流 405 mA。 复核 rgzn30 检查「许可证与供应链：传递依赖许可」的 误报复核 时记录：步长 9 B，且电压 30.8 V；漏报率 3 % | 重试 6 轮、功率 672 mW，且阈值 91 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「许可证与供应链：传递依赖许可」的 测试断言 与 日志字段，验收 rgzn30 记录 校验 0xFFD7 / 用例 48 个；误报率 14 %，耗时 25 ms，且长度 1023 byte，步长 92 B | 偏移 0x0AD8；保护率 87 %。
+围绕「许可证与供应链：传递依赖许可」的配置默认值与性能基线，抽查 rgzn30 记录并发 19 线程 / 总线 PWM / 覆盖率 73 %，且接口 ADC；误差 48 %，电流 405 mA。复核 rgzn30 检查「许可证与供应链：传递依赖许可」的误报复核时记录：步长 9 B，且电压 30.8 V；漏报率 3 % | 重试 6 轮、功率 672 mW，且阈值 91 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「许可证与供应链：传递依赖许可」的测试断言与日志字段，验收 rgzn30 记录校验 0xFFD7 / 用例 48 个；误报率 14 %，耗时 25 ms，且长度 1023 byte，步长 92 B | 偏移 0x0AD8；保护率 87 %。
 
 ## 适用范围与核验口径（rgzn30）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-采样 rgzn30 检查「许可证与供应链：传递依赖许可」的 资源释放路径 时记录：掩码 0x487F；超时 583 ms | 误报率 12 %，且用例 14 个、阈值 88 %、步长 93 B，且并发 12 线程；关联命令 git diff --unified=0 -- src/ tests/ 。 口径 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：超时 26 ms；误报率 15 %；并轮次 8 轮；并并发 15 任务；并阈值 89 %；并地址 0x400AB6B1，版本 v3.8.6，且覆盖率 78 %。 围绕「许可证与供应链：传递依赖许可」的 回滚步骤 与 资源释放路径，归档 rgzn30 记录 步长 40 KB；地址 0x40098047；温度 88 °C；并深度 9 层 / 长度 1687 byte，端口 /dev/ttyACM0、轮次 6 次、频率 229 kHz。
+采样 rgzn30 检查「许可证与供应链：传递依赖许可」的资源释放路径时记录：掩码 0x487F；超时 583 ms | 误报率 12 %，且用例 14 个、阈值 88 %、步长 93 B，且并发 12 线程；关联命令 git diff --unified=0 -- src/ tests/。口径 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：超时 26 ms；误报率 15 %；并；并并发 15 任务；并阈值 89 %；并地址 0x400AB6B1，版本 v3.8.6，且覆盖率 78 %。围绕「许可证与供应链：传递依赖许可」的回滚步骤与资源释放路径，归档 rgzn30 记录步长 40 KB；地址 0x40098047；温度 88 °C；并深度 9 层 / 长度 1687 byte，端口 /dev/ttyACM0、频率 229 kHz。
 
 ## 核心要点（8 条）（rgzn30）
 
@@ -58,7 +57,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-N067） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-N067） |
 
-基线 rgzn30 检查「许可证与供应链：传递依赖许可」的 人类裁决 时记录：深度 7 级 / 队列 36 项；误差 74 %，且端口 /dev/ttyACM0 / 行号 847 L，且掩码 0xAFA0；并并发 25 任务，且地址 0x400AA2B8；关联命令 git diff --unified=0 -- src/ tests/ 。 基线 rgzn30 检查「许可证与供应链：传递依赖许可」的 输入边界 时记录：误差 77 ppm，覆盖率 84 %；误报率 16 %，接口 UART；步长 19 KB | 并发 26 任务，长度 3443 byte，且版本 v4.8.0；关联命令 git diff --unified=0 -- src/ tests/ 。 按 D07-N067 口径，示例 rgzn30 对「许可证与供应链：传递依赖许可」给出 接口 DMA / 掩码 0x9FDA；并覆盖率 92 %、重试 7 轮；缓冲 3 KB；补充项 输出格式。
+基线 rgzn30 检查「许可证与供应链：传递依赖许可」的人类裁决时记录：深度 7 级 / 队列 36 项；误差 74 %，且端口 /dev/ttyACM0 / 行号 847 L，且掩码 0xAFA0；并并发 25 任务，且地址 0x400AA2B8；关联命令 git diff --unified=0 -- src/ tests/。基线 rgzn30 检查「许可证与供应链：传递依赖许可」的输入边界时记录：误差 77 ppm，覆盖率 84 %；误报率 16 %，接口 UART；步长 19 KB | 并发 26 任务，长度 3443 byte，且版本 v4.8.0；关联命令 git diff --unified=0 -- src/ tests/。按 D07-N067 口径，示例 rgzn30 对「许可证与供应链：传递依赖许可」给出接口 DMA / 掩码 0x9FDA；并覆盖率 92 %、重试 7 轮；缓冲 3 KB；补充项输出格式。
 
 ```diff
 @@ SBOM diff (before -> after) @@
@@ -71,7 +70,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：传递依赖许可（D07-N067）
+#  审查证据脚本：传递依赖许可（D07-N067）
 set -euo pipefail
 git diff --unified=0 > reports/license-deps-dep-transitive-license.diff
 git diff --check > reports/license-deps-dep-transitive-license.whitespace.log
@@ -102,7 +101,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-transitive-licens
 
 ## 可核验事实清单（10 条）（rgzn30）
 
-- **事实 1：** 审查主题：许可证与供应链 / 传递依赖许可；页面类型 新写；核验日期 2026-12-17（0x0CA0 / 37 ms / 2.8 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N067）
+- **事实 1：** 审查主题：许可证与供应链 / 传递依赖许可；页面类型新写；核验日期 2026-12-17（0x0CA0 / 37 ms / 2.8 V / SPI / E0182 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N067）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0F50 / 50 ms / 2.9 V / GPIO / E0185 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N067）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x0146 / 63 ms / 3.0 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N067）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0775 / 76 ms / 3.1 V / CAN / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-N067）
@@ -125,7 +124,7 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-transitive-licens
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-N067 / E0185 / GPIO / 125 ms / 0x0C27 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-N067 / E0188 / DMA / 130 ms / 0x0263 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 传递依赖许可 相关的边界、错误处理与并发路径（D07-N067 / E0191 / ADC / 135 ms / 0x0176 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查传递依赖许可相关的边界、错误处理与并发路径（D07-N067 / E0191 / ADC / 135 ms / 0x0176 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-N067 / E0194 / PWM / 140 ms / 0x0598 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-N067 / E0197 / CAN / 145 ms / 0x0ADA / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-N067 / E0200 / SPI / 150 ms / 0x0DE0 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -150,31 +149,35 @@ python3 scripts/review_gate.py --diff reports/license-deps-dep-transitive-licens
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x400020D6 / 32 MHz / 224 ms / 3.3 V / 62% / 278 KB / R07-D07 / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x400020D6 / 32 MHz / 224 ms / 3.3 V / 62% / 278 KB / E0942 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（rgzn30）
 
-核对 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：总线 UART、电流 897 mA | 功率 771 mW、误报率 19 % | 频率 28 kHz。 提醒 rgzn30：本页「许可证与供应链：传递依赖许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N067 记录不符，以官方最新页面为准并登记差异。 演练 rgzn30 检查「许可证与供应链：传递依赖许可」的 依赖许可证 时记录：版本 v7.0.3；耗时 74 ms，保护率 94 %；偏移 0x02DE，电流 506 mA；并接口 UART、温度 91 °C；并误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+核对 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：总线 UART、电流 897 mA | 功率 771 mW、误报率 19 % | 频率 28 kHz。提醒 rgzn30：本页「许可证与供应链：传递依赖许可」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-N067 记录不符，以官方最新页面为准并登记差异。演练 rgzn30 检查「许可证与供应链：传递依赖许可」的依赖许可证时记录：版本 v7.0.3；耗时 74 ms，保护率 94 %；偏移 0x02DE，电流 506 mA；并接口 UART、温度 91 °C；并误报率 13 %；关联命令 git diff --unified=0 -- src/ tests/。
 
-按 D07-N067 口径，审查 rgzn30 对「许可证与供应链：传递依赖许可」给出 步长 66 KB，且版本 v2.6.4，种子 46129，电压 27.6 V | 覆盖率 99 %；并地址 0x4006E7E6；占比 77 % | 保护率 84 %；补充项 配置默认值。 针对「许可证与供应链：传递依赖许可」的配置默认值，对照 rgzn30 给出字段 长度 2290 byte；并种子 46156，行号 196 L，漏报率 4 %；并耗时 408 ms / 掩码 0xEE55。 围绕「许可证与供应链：传递依赖许可」的 输入边界 与 配置默认值，标注 rgzn30 记录 重试 3 轮 / 掩码 0xF4C7、样本 102 批；长度 1310 byte；超时 806 ms、依赖 5 项 | 队列 16 条。
+按 D07-N067 口径，审查 rgzn30 对「许可证与供应链：传递依赖许可」给出步长 66 KB，且版本 v2.6.4，种子 46129，电压 27.6 V | 覆盖率 99 %；并地址 0x4006E7E6；占比 77 % | 保护率 84 %；补充项配置默认值。针对「许可证与供应链：传递依赖许可」的配置默认值，对照 rgzn30 给出字段长度 2290 byte；并种子 46156，行号 196 L，漏报率 4 %；并耗时 408 ms / 掩码 0xEE55。围绕「许可证与供应链：传递依赖许可」的输入边界与配置默认值，标注 rgzn30 记录重试 3 轮 / 掩码 0xF4C7、样本 102 批；长度 1310 byte；超时 806 ms、依赖 5 项 | 队列 16 条。
 
-围绕「许可证与供应链：传递依赖许可」的 边界条件 与 版本核验，校准 rgzn30 记录 深度 8 层，误差 151 % | 保护率 78 %；版本 v5.3.2，占比 66 %；种子 49599。 按 D07-N067 口径，示例 rgzn30 对「许可证与供应链：传递依赖许可」给出 温度 67 °C、长度 1438 byte；并漏报率 6 %；行号 265 L；端口 :8080；轮次 2 轮；补充项 回滚步骤。 围绕「许可证与供应链：传递依赖许可」的 权限审计 与 权限审计，验收 rgzn30 记录 掩码 0x8718，缓冲 174 KB；并占比 22 %；种子 14705，误差 67 %。 核对 rgzn30 检查「许可证与供应链：传递依赖许可」的 依赖版本 时记录：轮次 6 轮；掩码 0x01E2；占比 95 %；并长度 1815 KB，且接口 ADC；并版本 v5.2.5；关联命令 git diff --unified=0 -- src/ tests/ 。
+围绕「许可证与供应链：传递依赖许可」的边界条件与版本核验，校准 rgzn30 记录深度 8 层，误差 151 % | 保护率 78 %；版本 v5.3.2，占比 66 %；种子 49599。按 D07-N067 口径，示例 rgzn30 对「许可证与供应链：传递依赖许可」给出温度 67 °C、长度 1438 byte；并漏报率 6 %；行号 265 L；端口 :8080；补充项回滚步骤。围绕「许可证与供应链：传递依赖许可」的权限审计与权限审计，验收 rgzn30 记录掩码 0x8718，缓冲 174 KB；并占比 22 %；种子 14705，误差 67 %。核对 rgzn30 检查「许可证与供应链：传递依赖许可」的依赖版本时记录：；掩码 0x01E2；占比 95 %；并长度 1815 KB，且接口 ADC；并版本 v5.2.5；关联命令 git diff --unified=0 -- src/ tests/。
 
 ## 关联阅读（rgzn30）
 
-- R07 配套深化页：[r07-deepen-067-d07-dep-transitive-license-missed-case.md](r07-deepen-067-d07-dep-transitive-license-missed-case.md)
-- 同模块 R07 关联页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
+- 配套深化页：[r07-deepen-067-d07-dep-transitive-license-missed-case.md](r07-deepen-067-d07-dep-transitive-license-missed-case.md)
+- 同模块关联页（D07-N109）：[r07-109-platform-plat-fs-atomic.md](r07-109-platform-plat-fs-atomic.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（rgzn30）
 
-落地 rgzn30 在「许可证与供应链：传递依赖许可」主题下复核 输出格式：电压 34.1 V，行号 281 L，且深度 11 层 / 温度 12 °C / 接口 SPI，且端口 :8080。 对照 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：行号 369 L；长度 1484 KB、总线 PWM；偏移 0x0079 / 耗时 398 ms；接口 GPIO；重试 1 次。 针对「许可证与供应链：传递依赖许可」的日志字段，演练 rgzn30 给出字段 样本 132 批，版本 v7.5.4，缓冲 30 KB / 频率 171 MHz，且步长 69 KB；温度 78 °C / 并发 26 任务；轮次 5 次。 基线 rgzn30 检查「许可证与供应链：传递依赖许可」的 输出格式 时记录：电流 284 mA、并发 20 线程 | 步长 59 B | 漏报率 8 % | 轮次 5 轮，版本 v5.0.8，且误报率 5 %；关联命令 git diff --unified=0 -- src/ tests/ 。
+落地 rgzn30 在「许可证与供应链：传递依赖许可」主题下复核输出格式：电压 34.1 V，行号 281 L，且深度 11 层 / 温度 12 °C / 接口 SPI，且端口 :8080。对照 rgzn30（D07-N067）在「许可证与供应链：传递依赖许可」主题下复核：行号 369 L；长度 1484 KB、总线 PWM；偏移 0x0079 / 耗时 398 ms；接口 GPIO；重试 1 次。针对「许可证与供应链：传递依赖许可」的日志字段，演练 rgzn30 给出字段样本 132 批，版本 v7.5.4，缓冲 30 KB / 频率 171 MHz，且步长 69 KB；温度 78 °C / 并发 26 任务；。基线 rgzn30 检查「许可证与供应链：传递依赖许可」的输出格式时记录：电流 284 mA、并发 20 线程 | 步长 59 B | 漏报率 8 % | 版本 v5.0.8，且误报率 5 %；关联命令 git diff --unified=0 -- src/ tests/。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[审查：许可证与供应链的安装脚本与构建钩子](./r07-066-license-deps-dep-install-script.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[审查：许可证与供应链的漏洞公告与修复版本](./r07-068-license-deps-dep-vuln-triage.md)

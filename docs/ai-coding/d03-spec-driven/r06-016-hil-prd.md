@@ -1,9 +1,8 @@
 ---
 title: "规格驱动：嵌入式 HIL 的PRD 与验收标准"
-description: "嵌入式 HIL · PRD 与验收标准：第2层 R06 规格驱动开发 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d03", "round/r06", "规格驱动开发", "新写", "r06", "hil", "prd"]
+description: "嵌入式 HIL · PRD 与验收标准：规格驱动开发页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d03", "规格驱动开发", "hil", "prd"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "官方手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -17,7 +16,7 @@ sources:
 
 # 规格驱动：嵌入式 HIL 的PRD 与验收标准
 
-基线 ikde95：电压 2.6 V；温度 36 °C；校验 0x1710；总线 GPIO；电流 50 mA。 配置 ikde95：掩码 0x6619；功率 375 mW；超时 295 ms；样本 78 条；主题 嵌入式 HIL · PRD 与验收标准。 对照 ikde95：电压 3.0 V、总线 GPIO、偏移 0x3505、电流 623 mA、阈值 65 %。
+基线 ikde95：电压 2.6 V；温度 36 °C；校验 0x1710；总线 GPIO；电流 50 mA。配置 ikde95：掩码 0x6619；功率 375 mW；超时 295 ms；样本 78 条；主题嵌入式 HIL · PRD 与验收标准。对照 ikde95：电压 3.0 V、总线 GPIO、偏移 0x3505、电流 623 mA、阈值 65 %。
 
 ## 适用范围与核验口径（uorhqv）
 
@@ -31,7 +30,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-归档 ikde95：电压 3.0 V；超时 574 ms；时钟 65 MHz；样本 92 条。 复核 ikde95：总线 ADC；重试 5 轮；掩码 0x48D2；阈值 94 %；校验 0x3DE7。 示例 ikde95：电压 2.9 V；温度 33 °C；功率 267 mW；偏移 0x6EEA；校验 0x3DE7；阈值 68 %。
+归档 ikde95：电压 3.0 V；超时 574 ms；时钟 65 MHz；样本 92 条。复核 ikde95：总线 ADC；重试 5 轮；掩码 0x48D2；阈值 94 %；校验 0x3DE7。示例 ikde95：电压 2.9 V；温度 33 °C；功率 267 mW；偏移 0x6EEA；校验 0x3DE7；阈值 68 %。
 
 ## 核心要点（8 条）（uorhqv）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k acceptance` | 步骤 4：执行或复核 | 记录退出码与原始输出（D03-new-016） |
 | `pytest -q -k hil_prd --junitxml=reports/hil-prd.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D03-new-016） |
 
-记录 ikde95：时钟 221 MHz，阈值 93 %，频率 157 kHz，电流 893 mA。 记录 ikde95：偏移 0x9B0C，超时 441 ms，电流 818 mA，接口 CAN，温度 39 °C。 对照 ikde95：校验 0xEF73；接口 UART；时钟 48 MHz；电流 630 mA。
+记录 ikde95：时钟 221 MHz，阈值 93 %，频率 157 kHz，电流 893 mA。记录 ikde95：偏移 0x9B0C，超时 441 ms，电流 818 mA，接口 CAN，温度 39 °C。对照 ikde95：校验 0xEF73；接口 UART；时钟 48 MHz；电流 630 mA。
 
 ```markdown
 # 测试计划：嵌入式 HIL · PRD 与验收标准（D03-new-016）
@@ -139,27 +138,31 @@ def test_acceptance_hil_prd(device):
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40001031 / 24 MHz / 59 ms / 3.2 V / 72% / 113 KB / R06-D03 / E0812 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40001031 / 24 MHz / 59 ms / 3.2 V / 72% / 113 KB / E0812 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uorhqv）
 
-核对 ikde95：超时 588 ms；阈值 81 %；总线 ADC；偏移 0x6EEA；电压 2.6 V。 口径 ikde95：样本 88 条；阈值 59 %；电流 300 mA；超时 311 ms；重试 2 次。 基线 ikde95：频率 294 kHz；重试 3 轮；校验 0x1710；步长 11 B；功率 680 mW；时钟 148 MHz；命令 pytest --collect-only -q。
+核对 ikde95：超时 588 ms；阈值 81 %；总线 ADC；偏移 0x6EEA；电压 2.6 V。口径 ikde95：样本 88 条；阈值 59 %；电流 300 mA；超时 311 ms；重试 2 次。基线 ikde95：频率 294 kHz；重试 3 轮；校验 0x1710；步长 11 B；功率 680 mW；时钟 148 MHz；命令 pytest --collect-only -q。
 
-记录 ikde95：校验 0xEF73、样本 78 份、总线 SPI、功率 691 mW、步长 58 KB、电压 2.1 V。 口径 ikde95：超时 489 ms，电压 3.5 V，功率 682 mW，重试 8 轮。 配置 ikde95：偏移 0x9B0C、电压 3.6 V、掩码 0x48D2、电流 638 mA。
+记录 ikde95：校验 0xEF73、样本 78 份、总线 SPI、功率 691 mW、步长 58 KB、电压 2.1 V。口径 ikde95：超时 489 ms，电压 3.5 V，功率 682 mW，重试 8 轮。配置 ikde95：偏移 0x9B0C、电压 3.6 V、掩码 0x48D2、电流 638 mA。
 
-对照 ikde95：样本 119 份、校验 0x023D、接口 ADC、温度 42 °C。 复核 ikde95：时钟 57 MHz；偏移 0xA5FC；电流 389 mA；阈值 64 %；频率 83 kHz。 对照 ikde95：功率 416 mW；样本 35 条；掩码 0x48D2；接口 DMA。 复核 ikde95：功率 804 mW；电压 2.8 V；频率 247 kHz；总线 CAN；超时 574 ms；时钟 140 MHz。 配置 ikde95：频率 729 kHz，阈值 88 %，功率 298 mW，掩码 0xAD84，偏移 0x92B4，重试 6 次。
+对照 ikde95：样本 119 份、校验 0x023D、接口 ADC、温度 42 °C。复核 ikde95：时钟 57 MHz；偏移 0xA5FC；电流 389 mA；阈值 64 %；频率 83 kHz。对照 ikde95：功率 416 mW；样本 35 条；掩码 0x48D2；接口 DMA。复核 ikde95：功率 804 mW；电压 2.8 V；频率 247 kHz；总线 CAN；超时 574 ms；时钟 140 MHz。配置 ikde95：频率 729 kHz，阈值 88 %，功率 298 mW，掩码 0xAD84，偏移 0x92B4，重试 6 次。
 
 ## 关联阅读（uorhqv）
 
-- R06 配套深化页：[r06-deepen-016-hil-prd.md](r06-deepen-016-hil-prd.md)
-- 同模块 R06 关联页（D03-new-017）：[r06-017-hil-adr.md](r06-017-hil-adr.md)
+- 配套深化页：[r06-deepen-016-hil-prd.md](r06-deepen-016-hil-prd.md)
+- 同模块关联页（D03-new-017）：[r06-017-hil-adr.md](r06-017-hil-adr.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（uorhqv）
 
-示例 ikde95：总线 CAN，时钟 46 MHz，频率 248 kHz，接口 UART，重试 8 轮，校验 0x18B1。 配置 ikde95：样本 13 组，温度 54 °C，接口 DMA，电流 626 mA，时钟 157 MHz，校验 0x18B1。 验收 ikde95：电流 50 mA，重试 6 次，校验 0x1710，电压 1.8 V，样本 24 条。 对照 ikde95：掩码 0x6619，样本 102 份，时钟 118 MHz，重试 8 次。 提醒 ikde95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · PRD 与验收标准」记录不符以官方最新页面为准。 核对 ikde95：记录 D03-new-016 的主题为「嵌入式 HIL · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
+示例 ikde95：总线 CAN，时钟 46 MHz，频率 248 kHz，接口 UART，重试 8 轮，校验 0x18B1。配置 ikde95：样本 13 组，温度 54 °C，接口 DMA，电流 626 mA，时钟 157 MHz，校验 0x18B1。验收 ikde95：电流 50 mA，重试 6 次，校验 0x1710，电压 1.8 V，样本 24 条。对照 ikde95：掩码 0x6619，样本 102 份，时钟 118 MHz，重试 8 次。提醒 ikde95：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「嵌入式 HIL · PRD 与验收标准」记录不符以官方最新页面为准。核对 ikde95：记录 D03-new-016 的主题为「嵌入式 HIL · PRD 与验收标准」，命令 pytest --collect-only -q 的退出码与原始输出需一并归档。
 
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAPI Specification：[https://spec.openapis.org/oas/latest.html](https://spec.openapis.org/oas/latest.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - JSON Schema 文档：[https://json-schema.org/](https://json-schema.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[规格驱动：属性与变异测试的测试计划与追踪](./r06-015-property-test-plan.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[规格驱动：嵌入式 HIL 的ADR 决策记录](./r06-017-hil-adr.md)

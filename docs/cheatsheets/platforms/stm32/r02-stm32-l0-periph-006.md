@@ -1,18 +1,16 @@
 ---
-title: "STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L053R8T6 · R02-006）"
-description: "STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L053R8T6）"
+description: "STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器；适用 STM32L053R8T6 与 STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/外设/寄存器"
   - "series/stm32-l0"
   - "topic/interrupt"
-  - "round/r02"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "外设/寄存器"
 series: "stm32-l0"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32L0 / STM32L053R8T6 / STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x"
@@ -23,9 +21,9 @@ sources:
   - "ST STM32L0 系列 Errata（2026-12 核验）"
 ---
 
-# STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L053R8T6 · R02-006）
+# STM32L0 外设/寄存器速查表：引脚复用 AFR 寄存器（STM32L053R8T6）
 
-> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-006
+> **适用型号/版本**：STM32L0（代表：STM32L053R8T6）｜ **SDK/工具链**：STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x ｜ **表型**：外设/寄存器 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -46,10 +44,10 @@ sources:
 6. **时钟使能、复位与访问前提（引脚复用 AFR 寄存器）**：记录与复现时保留 EXTI_IMR1/RTSR1/FTSR1/PR1 的外设时钟/复位是否已使能；arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler 可用于查明构建目标与工具版本；写寄存器前查明外设未处于复位状态、位宽与保留位按手册处理。
 7. **引脚复用 AFR 寄存器｜寄存器设定顺序（焦点 EXTI_IMR1/RTSR1/FTSR1/PR1）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 EXTI_IMR1/RTSR1/FTSR1/PR1 与 GPIOA_OTYPER 核实写入生效。
 8. **引脚复用 AFR 寄存器 / 中断优先级与并发**：EXTI9_5 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
-9. **高发寄存器误配与勘误 · 引脚复用 AFR 寄存器**：禁止把其他系列寄存器/位域套用到 STM32L0；Stop 唤醒后 MSI 未恢复导致 UART 波特率错误 是「引脚复用 AFR 寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
+9. **高发寄存器误配与勘误 · 引脚复用 AFR 寄存器**：禁止把其他系列寄存器/位域套用到 STM32L0；Stop 唤醒后 MSI 未恢复导致 UART 波特率错误是「引脚复用 AFR 寄存器」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
 10. **调试观测与读回（引脚复用 AFR 寄存器）**：使用 arm-none-eabi-size build/firmware.elf、STM32CubeMX -q project.ioc 或调试器读回 EXTI_IMR1/RTSR1/FTSR1/PR1 与外设状态寄存器；结合 PA8（普通 IO/MCO，按 AF 表） 的实测波形/电平判断是设定故障还是电气故障。
-11. **引脚复用 AFR 寄存器｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异； 更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项复验。
-12. **引脚复用 AFR 寄存器 / 来源与边界说明**：核验日期 2026-12-16；依据 ST STM32L0 系列 Datasheet Pin Definitions 与 Alternate function 表 与 ST STM32CubeL0 v1.12.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
+11. **引脚复用 AFR 寄存器｜迁移与兼容性复核**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIOA_BSRR/BRR 等目标寄存器逐项复验。
+12. **引脚复用 AFR 寄存器 / 来源与边界说明**：核验日期 2026-12-16；依据 ST STM32L0 系列 Datasheet Pin Definitions 与 Alternate function 表与 ST STM32CubeL0 v1.12.x HAL/LL Drivers Documentation；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 
 ## 对照表
 
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32Cube STM32L0 EXTI · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · STM32L053R8T6 · R02-006
+/* STM32Cube STM32L0 EXTI · STM32CubeL0 v1.12.x / HAL v1.12.x / LL v1.12.x · STM32L053R8T6 · 
  * 主题: 引脚复用 AFR 寄存器 | 焦点: EXTI_IMR1/RTSR1/FTSR1/PR1 */
 #include "stm32l0xx_hal.h"
 void r02_exti_init(void) {
@@ -81,7 +79,7 @@ void r02_exti_init(void) {
 
 ## 使用与核验建议
 
-阅读本页后可直接按 STM32L053R8T6 的「引脚复用 AFR 寄存器」复核清单排查 EXTI_IMR1/RTSR1/FTSR1/PR1 与 GPIOA_OTYPER，防止把其他系列或旧版本的设置套用到本页对象。 迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；R02-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本页后可直接按 STM32L053R8T6 的「引脚复用 AFR 寄存器」复核清单排查 EXTI_IMR1/RTSR1/FTSR1/PR1 与 GPIOA_OTYPER，防止把其他系列或旧版本的设置套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -95,21 +93,21 @@ void r02_exti_init(void) {
 
 - 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；迁移前先比对本篇「引脚复用 AFR 寄存器」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-006）
+## 实作任务单
 
 - 任务 A（STM32L053R8T6）：围绕「引脚复用 AFR 寄存器」在 EXTI_IMR1/RTSR1/FTSR1/PR1 上搭建最小复验，记录 `arm-none-eabi-size build/firmware.elf` 的输出，并查验 `GPIOA_IDR/ODR` 的读回值。
-- 任务 B：以 GPIOA_OTYPER 作交叉排查，对照 `TIM21_CCMR1` 与 `TIMx_CCx` 排查周期、触发沿与标志清除，记录 R02-006 实测波形。
+- 任务 B：以 GPIOA_OTYPER 作交叉排查，对照 `TIM21_CCMR1` 与 `TIMx_CCx` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「LPTIM1 不计数（时钟源 LSE/LSI 未就绪或未使能）」边界场景，按本篇定位步骤排查并用 `arm-none-eabi-gcc --version` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-006｜核验人/日期：______。
+- 验收记录：型号 STM32L053R8T6｜SDK STM32CubeL0 v1.12.x｜文档 ST RM0377 STM32L0x1/x2/x3 Reference Manual｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-006 复核命令单 | STM32L0 | STM32L053R8T6
+#  复核命令单 | STM32L0 | STM32L053R8T6
 # 主题: 引脚复用 AFR 寄存器 | 焦点: EXTI_IMR1/RTSR1/FTSR1/PR1
 cmake --build build --target firmware
 STM32_Programmer_CLI -c port=SWD -w build/firmware.elf -v -rst
 openocd -f interface/stlink.cfg -f target/stm32l0.cfg
 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_1_IRQHandler
-echo 'verify R02-006 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -128,4 +126,8 @@ echo 'verify R02-006 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-001（同系列同表型）](./r02-stm32-l0-periph-001.md)
+- [相关速查表：（同系列同表型）](./r02-stm32-l0-periph-001.md)
+
+---
+
+**上一篇**：[STM32L0 外设/寄存器速查表：外设时钟使能与复位（STM32L031K6T6 ·](./r02-stm32-l0-periph-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32L0 引脚映射速查表：GPIO 输入输出与上下拉（STM32L053R8T6 · R0](./r02-stm32-l0-pinout-001.md)

@@ -1,12 +1,10 @@
 ---
-title: "R07 深化·总览与工具选型：OpenAI Codex CLI——漏报补测与验收证据"
-description: "深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档：第2层 R07 总览与工具选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d01", "round/r07", "总览与工具选型", "R07深化", "r07", "tool", "codex", "deepen"]
+title: "深化·总览与工具选型：OpenAI Codex CLI——漏报补测与验收证据"
+description: "深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档：总览与工具选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d01", "总览与工具选型", "tool", "codex"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d01-overview-tools/r07-002-codex.md"
 fact_card: true
 official_page: "https://developers.openai.com/codex/cli/"
@@ -17,9 +15,9 @@ sources:
   - "Anthropic · Building effective agents · https://www.anthropic.com/engineering/building-effective-agents · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化·总览与工具选型：OpenAI Codex CLI——漏报补测与验收证据
+# 深化·总览与工具选型：OpenAI Codex CLI——漏报补测与验收证据
 
-围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 许可条款 与 兼容接口，记录 eqeq91 记录 重试 2 次，漏报率 1 %；轮次 3 轮 / 频率 220 kHz，电流 676 mA；阈值 66 % / 误差 142 ppm。 提醒 eqeq91：本页「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D002 记录不符，以官方最新页面为准并登记差异。 针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的错误路径，溯源 eqeq91 给出字段 覆盖率 83 %；频率 205 MHz / 功率 850 mW；校验 0x8557，且缓冲 219 byte，端口 /dev/ttyUSB0；并误报率 15 %。
+围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的许可条款与兼容接口，记录 eqeq91 记录重试 2 次，漏报率 1 %；频率 220 kHz，电流 676 mA；阈值 66 % / 误差 142 ppm。提醒 eqeq91：本页「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D01-D002 记录不符，以官方最新页面为准并登记差异。针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的错误路径，溯源 eqeq91 给出字段覆盖率 83 %；频率 205 MHz / 功率 850 mW；校验 0x8557，且缓冲 219 byte，端口 /dev/ttyUSB0；并误报率 15 %。
 
 ## 适用范围与核验口径（eqeq91）
 
@@ -33,11 +31,11 @@ sources:
 | 官方页面 | https://developers.openai.com/codex/cli/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的错误路径，验收 eqeq91 给出字段 总线 GPIO，端口 /dev/ttyUSB1；漏报率 4 %，误差 24 ppm、掩码 0x256B。 针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的依赖版本，归档 eqeq91 给出字段 掩码 0xDC12 | 版本 v8.9.7 | 电流 87 mA，且阈值 70 %；漏报率 9 % / 并发 10 线程。 落地 eqeq91（D01-D002）在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核：行号 892 L；并电压 20.1 V；并队列 63 条，且漏报率 9 %；误差 40 ppm，且深度 12 级，校验 0x7320。
+针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的错误路径，验收 eqeq91 给出字段总线 GPIO，端口 /dev/ttyUSB1；漏报率 4 %，误差 24 ppm、掩码 0x256B。针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的依赖版本，归档 eqeq91 给出字段掩码 0xDC12 | 版本 v8.9.7 | 电流 87 mA，且阈值 70 %；漏报率 9 % / 并发 10 线程。落地 eqeq91（D01-D002）在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核：行号 892 L；并电压 20.1 V；并队列 63 条，且漏报率 9 %；误差 40 ppm，且深度 12 级，校验 0x7320。
 
 ## 核心要点（8 条）（eqeq91）
 
-1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为 终端代理，命令行入口为 codex，核验日期 2026-12-17（PWM / 68 ms / 0x0AD2 / E0158 / 核验日期：2026-12-17）（D01-D002）
+1. 【OpenAI Codex CLI】OpenAI Codex CLI 的官方形态为终端代理，命令行入口为 codex，核验日期 2026-12-17（PWM / 68 ms / 0x0AD2 / E0158 / 核验日期：2026-12-17）（D01-D002）
 2. 非交互审查需限制轮数与超时：`codex -p "只读审查当前 diff 并运行 pytest -q" --max-turns 3`，输出只写入 reports/ 目录（SPI / 75 ms / 0x0052 / E0163 / 核验日期：2026-12-17）（D01-D002）
 3. 配置文件位置为 ~/.codex/config.toml，权限白名单只放开读取、pytest 与 git diff，拒绝 .env 与 rm/curl（ADC / 82 ms / 0x08DD / E0168 / 核验日期：2026-12-17）（D01-D002）
 4. 工具接入点为 MCP in config.toml；MCP 或扩展配置设置为只读并限制参数范围（PWM / 89 ms / 0x0A9B / E0173 / 核验日期：2026-12-17）（D01-D002）
@@ -57,7 +55,7 @@ sources:
 | `pytest -q --junitxml=reports/codex.xml` | 步骤 5：执行或复核 | 记录退出码与原始输出（D01-D002） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D01-D002） |
 
-围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 配置默认值 与 性能基线，基线 eqeq91 记录 重试 1 次，且轮次 1 次，且功率 629 mW、电流 846 mA，且阈值 74 %，且样本 165 条。 演练 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核 版本核验：频率 217 kHz；深度 5 层 / 阈值 98 %，漏报率 4 %，长度 209 byte。 示例 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核 输出格式：地址 0x4000E790；并阈值 93 %、重试 2 轮，漏报率 1 % / 种子 67599，温度 12 °C；并并发 2 任务、轮次 9 次。
+围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的配置默认值与性能基线，基线 eqeq91 记录重试 1 次，且且功率 629 mW、电流 846 mA，且阈值 74 %，且样本 165 条。演练 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核版本核验：频率 217 kHz；深度 5 层 / 阈值 98 %，漏报率 4 %，长度 209 byte。示例 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核输出格式：地址 0x4000E790；并阈值 93 %、重试 2 轮，漏报率 1 % / 种子 67599，温度 12 °C；并并发 2 任务。
 
 ```toml
 model = "provider/model-id"
@@ -154,31 +152,35 @@ assert event["network"] is False and event["read_only"] is True
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x40003027 / 40 MHz / 49 ms / 3.4 V / 74% / 103 KB / R07-D01 / E0359 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x40003027 / 40 MHz / 49 ms / 3.4 V / 74% / 103 KB / E0359 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eqeq91）
 
-围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 非交互模式 与 输出格式，标注 eqeq91 记录 保护率 91 %、轮次 8 轮，且深度 12 级 / 用例 47 条；电压 27.6 V、频率 194 kHz；误报率 10 %，样本 39 批。 针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的证据归档，溯源 eqeq91 给出字段 长度 687 byte，电压 20.5 V / 版本 v7.9.9；依赖 25 个 / 校验 0x70C0、缓冲 66 KB | 用例 10 条，误报率 6 %。 归档 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核 错误路径：种子 62022 / 总线 SPI，且误差 24 ppm，且掩码 0x93C1、误报率 8 % | 依赖 1 个。
+围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的非交互模式与输出格式，标注 eqeq91 记录保护率 91 %、且深度 12 级 / 用例 47 条；电压 27.6 V、频率 194 kHz；误报率 10 %，样本 39 批。针对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的证据归档，溯源 eqeq91 给出字段长度 687 byte，电压 20.5 V / 版本 v7.9.9；依赖 25 个 / 校验 0x70C0、缓冲 66 KB | 用例 10 条，误报率 6 %。归档 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核错误路径：种子 62022 / 总线 SPI，且误差 24 ppm，且掩码 0x93C1、误报率 8 % | 依赖 1 个。
 
-校准 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 只读模式 时记录：阈值 82 %；保护率 92 %，深度 9 级 / 队列 40 条，且轮次 7 次；关联命令 codex --version。 围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 回滚步骤 与 证据归档，复算 eqeq91 记录 种子 63822；并覆盖率 67 %、电流 29 mA / 行号 452 L、并发 25 任务。 记录 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 回归基线 时记录：深度 8 级；并阈值 71 %；用例 38 条，温度 16 °C / 耗时 21 ms；队列 40 项、行号 682 L；关联命令 codex --version。
+校准 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的只读模式时记录：阈值 82 %；保护率 92 %，深度 9 级 / 队列 40 条，且；关联命令 codex --version。围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的回滚步骤与证据归档，复算 eqeq91 记录种子 63822；并覆盖率 67 %、电流 29 mA / 行号 452 L、并发 25 任务。记录 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的回归基线时记录：深度 8 级；并阈值 71 %；用例 38 条，温度 16 °C / 耗时 21 ms；队列 40 项、行号 682 L；关联命令 codex --version。
 
-围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 兼容接口 与 权限审计，校准 eqeq91 记录 依赖 12 个，耗时 437 ms / 漏报率 0 %，电流 296 mA、并发 26 线程。 按 D01-D002 口径，验收 eqeq91 对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」给出 队列 12 条，偏移 0x069F / 长度 3599 byte，重试 1 轮，且版本 v8.4.5，温度 73 °C，端口 /dev/ttyACM0；补充项 输出格式。 核对 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核 兼容接口：误报率 12 %，且偏移 0x0BF9；阈值 57 %，电压 2.2 V | 深度 5 层 / 重试 3 次。 配置 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核 版本核验：误报率 8 %；用例 29 个，且版本 v4.4.5 / 地址 0x400C7D6D；端口 /dev/ttyUSB1、行号 153 L，电流 280 mA。
+围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的兼容接口与权限审计，校准 eqeq91 记录依赖 12 个，耗时 437 ms / 漏报率 0 %，电流 296 mA、并发 26 线程。按 D01-D002 口径，验收 eqeq91 对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」给出队列 12 条，偏移 0x069F / 长度 3599 byte，重试 1 轮，且版本 v8.4.5，温度 73 °C，端口 /dev/ttyACM0；补充项输出格式。核对 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核兼容接口：误报率 12 %，且偏移 0x0BF9；阈值 57 %，电压 2.2 V | 深度 5 层 / 重试 3 次。配置 eqeq91 在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核版本核验：误报率 8 %；用例 29 个，且版本 v4.4.5 / 地址 0x400C7D6D；端口 /dev/ttyUSB1、行号 153 L，电流 280 mA。
 
 ## 关联阅读（eqeq91）
 
-- R07 基础页：[r07-002-codex.md](r07-002-codex.md)
-- 同模块 R07 关联页（D01-N007）：[r07-007-cline.md](r07-007-cline.md)
+- 基础页：[r07-002-codex.md](r07-002-codex.md)
+- 同模块关联页（D01-N007）：[r07-007-cline.md](r07-007-cline.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eqeq91）
 
-演练 eqeq91（D01-D002）在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核：并发 6 任务，且温度 33 °C，且缓冲 162 KB / 耗时 357 ms；并深度 2 层 / 队列 34 条 / 总线 DMA，步长 57 B。 围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 MCP 接入 与 版本核验，复核 eqeq91 记录 漏报率 5 % | 超时 547 ms | 电流 723 mA，缓冲 207 byte / 误报率 4 % | 依赖 15 项、并发 32 线程，行号 272 L。 按 D01-D002 口径，标注 eqeq91 对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」给出 用例 28 条 | 端口 :8080；步长 81 KB / 依赖 5 项，且覆盖率 61 % / 误差 106 % / 地址 0x400F1811；补充项 性能基线。 对照 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 审计证据 时记录：样本 129 组；频率 43 MHz，掩码 0x5A7C | 重试 3 轮 / 轮次 9 次 | 漏报率 6 %；关联命令 codex --version。
+演练 eqeq91（D01-D002）在「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」主题下复核：并发 6 任务，且温度 33 °C，且缓冲 162 KB / 耗时 357 ms；并深度 2 层 / 队列 34 条 / 总线 DMA，步长 57 B。围绕「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的 MCP 接入与版本核验，复核 eqeq91 记录漏报率 5 % | 超时 547 ms | 电流 723 mA，缓冲 207 byte / 误报率 4 % | 依赖 15 项、并发 32 线程，行号 272 L。按 D01-D002 口径，标注 eqeq91 对「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」给出用例 28 条 | 端口 :8080；步长 81 KB / 依赖 5 项，且覆盖率 61 % / 误差 106 % / 地址 0x400F1811；补充项性能基线。对照 eqeq91 检查「深化·漏报补测：OpenAI Codex CLI 的版本年审、权限回退与证据归档」的审计证据时记录：样本 129 组；频率 43 MHz，掩码 0x5A7C | 重试 3 轮 / | 漏报率 6 %；关联命令 codex --version。
 
 - OpenAI Codex CLI 文档：[https://developers.openai.com/codex/cli/](https://developers.openai.com/codex/cli/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - openai/codex 仓库：[https://github.com/openai/codex](https://github.com/openai/codex)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic · Building effective agents：[https://www.anthropic.com/engineering/building-effective-agents](https://www.anthropic.com/engineering/building-effective-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·总览与工具选型：Claude Code——误报复盘与验收证据](./r07-deepen-001-claude.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·总览与工具选型：Gemini CLI——修复前后对比与验收证据](./r07-deepen-003-gemini-cli.md)

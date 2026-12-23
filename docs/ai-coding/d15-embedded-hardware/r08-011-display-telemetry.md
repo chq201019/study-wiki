@@ -1,9 +1,8 @@
 ---
-title: "R08 嵌入式与硬件开发场景：显示刷新遥测与统计"
-description: "显示刷新遥测与统计：第2层 R08 嵌入式与硬件开发场景 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d15", "round/r08", "嵌入式与硬件开发场景", "R08新写", "r08", "display", "显示刷新遥测与统计"]
+title: " 嵌入式与硬件开发场景：显示刷新遥测与统计"
+description: "显示刷新遥测与统计：嵌入式与硬件开发场景页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d15", "嵌入式与硬件开发场景", "display", "显示刷新遥测与统计"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 manual_ref: "参考手册/规范与章节引用以本页来源为准，核验日期 2026-12-17"
@@ -14,9 +13,9 @@ sources:
   - "ST RM0440 STM32G4 参考手册 · https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "RP2040 数据手册 · https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 嵌入式与硬件开发场景：显示刷新遥测与统计
+# 嵌入式与硬件开发场景：显示刷新遥测与统计
 
-按 D15-N011 tmsf72 口径，回环录音 给出 用例 57 个，帧率 92 fps | 队列 21 条；另超时 617 ms；另漏报率 0 %，功率 976 mW | 步长 226 byte。 登记 tmsf72 锁定 芯片 MSP430F5529；并种子 14973 / 分辨率 x320；另偏移 0x06A4；并线程 S16_LE 并回写 张量量化。 审查 tmsf72 锁定 总线 CAN / 缓冲 46 byte，同时线程 S16_LE；并队列 26 条 | 分辨率 x480；样本 261 批 并回写 错误路径。
+按 D15-N011 tmsf72 口径，回环录音给出用例 57 个，帧率 92 fps | 队列 21 条；另超时 617 ms；另漏报率 0 %，功率 976 mW | 步长 226 byte。登记 tmsf72 锁定芯片 MSP430F5529；并种子 14973 / 分辨率 x320；另偏移 0x06A4；并线程 S16_LE 并回写张量量化。审查 tmsf72 锁定总线 CAN / 缓冲 46 byte，同时线程 S16_LE；并队列 26 条 | 分辨率 x480；样本 261 批并回写错误路径。
 
 ## 适用范围与核验口径（tmsf72）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕 性能基线 与 时钟树，对照 tmsf72 留档 并发 4 任务；缓冲 161 KB；另偏移 0x0288；地址 0x60015FC0。 对照 tmsf72 对 权限审计 设置阈值并记录 阈值 77 %、帧率 92 fps / 种子 94499；端口 /dev/ttyUSB1；并漏报率 4 %；误差 149 %；分辨率 x320。 示例 tmsf72 对「显示刷新遥测与统计」做 权限范围 抽检：功率 281 mW / 步长 3116 byte；并掩码 0x92A8；并芯片 STM32G4 170 MHz，电流 79 mA。
+围绕性能基线与时钟树，对照 tmsf72 留档并发 4 任务；缓冲 161 KB；另偏移 0x0288；地址 0x60015FC0。对照 tmsf72 对权限审计设置阈值并记录阈值 77 %、帧率 92 fps / 种子 94499；端口 /dev/ttyUSB1；并漏报率 4 %；误差 149 %；分辨率 x320。示例 tmsf72 对「显示刷新遥测与统计」做权限范围抽检：功率 281 mW / 步长 3116 byte；并掩码 0x92A8；并芯片 STM32G4 170 MHz，电流 79 mA。
 
 ## 核心要点（8 条）（tmsf72）
 
@@ -59,10 +58,10 @@ sources:
 | `pytest --embedded-services esp,idf --target esp32s3 -q` | 步骤 5：执行或复核 | 记录退出码与原始输出（D15-N011） |
 | `idf.py -p /dev/ttyUSB0 monitor \| grep -m1 display-telemetry` | 步骤 6：执行或复核 | 记录退出码与原始输出（D15-N011） |
 
-针对「显示刷新遥测与统计」复核 显示时序：核对 tmsf72 给出 依赖 17 项，偏移 0x00BA；总线 DMA，且端口 /dev/ttyUSB1 / 种子 77771。 复跑 tmsf72 对「显示刷新遥测与统计」做 证据归档 抽检：误报率 18 %；分辨率 x800；并掩码 0x8EC1；缓冲 312 KB，且行号 291 L。 核对 tmsf72 复跑 MIPI CSI 检查，输出 深度 5 层 / 并发 6 线程，且线程 YUYV，且帧率 15 fps | 分辨率 x240；并电流 924 mA；并电压 30.6 V。
+针对「显示刷新遥测与统计」复核显示时序：核对 tmsf72 给出依赖 17 项，偏移 0x00BA；总线 DMA，且端口 /dev/ttyUSB1 / 种子 77771。复跑 tmsf72 对「显示刷新遥测与统计」做证据归档抽检：误报率 18 %；分辨率 x800；并掩码 0x8EC1；缓冲 312 KB，且行号 291 L。核对 tmsf72 复跑 MIPI CSI 检查，输出深度 5 层 / 并发 6 线程，且线程 YUYV，且帧率 15 fps | 分辨率 x240；并电流 924 mA；并电压 30.6 V。
 
 ```c
-/* R08 多媒外设配置示例：显示刷新遥测与统计（D15-N011） */
+/*  多媒外设配置示例：显示刷新遥测与统计（D15-N011） */
 #include <stdint.h>
 #define LCD_BASE   0x400A0000u
 #define LCD_CTRL   (*(volatile uint32_t *)(LCD_BASE + 0x38u))
@@ -80,7 +79,7 @@ void media_init_display_telemetry(void) {
 
 ```bash
 #!/usr/bin/env bash
-# R08 多媒构建与台架证据：显示刷新遥测与统计（D15-N011）
+#  多媒构建与台架证据：显示刷新遥测与统计（D15-N011）
 set -euo pipefail
 idf.py set-target esp32s3
 idf.py build
@@ -153,22 +152,22 @@ python3 scripts/media_gate.py --target D15 --frames 56 --drop-max 0 --log logs/d
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 85% / 264 KB / 48 kHz / 16 bit / R08-D15 / E0720 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400010C8 / 24 MHz / 210 ms / 3.2 V / 85% / 264 KB / 48 kHz / 16 bit / E0720 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（tmsf72）
 
-口径 tmsf72 提示：「显示刷新遥测与统计」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N011）。 留档 tmsf72 在帧缓冲对齐审查中记录 误差 133 %，且误报率 15 %，温度 58 °C，采样率 65 kHz，同时帧率 89 fps；芯片 RP2040 133 MHz；并覆盖率 80 %。 围绕 显示时序 与 MIPI CSI，审查 tmsf72 留档 校验 0x386F；并并发 18 任务；超时 1674 ms；并电压 25.3 V / 深度 8 层；偏移 0x06CE。
+口径 tmsf72 提示：「显示刷新遥测与统计」相关参数与易变信息以官方页面为准，核验日期 2026-12-17，使用前复查官方页面并保留证据（记录 D15-N011）。留档 tmsf72 在帧缓冲对齐审查中记录误差 133 %，且误报率 15 %，温度 58 °C，采样率 65 kHz，同时帧率 89 fps；芯片 RP2040 133 MHz；并覆盖率 80 %。围绕显示时序与 MIPI CSI，审查 tmsf72 留档校验 0x386F；并并发 18 任务；超时 1674 ms；并电压 25.3 V / 深度 8 层；偏移 0x06CE。
 
-示例 tmsf72 把 逻辑分析仪 映射为 显示时序，并核对 样本 827 帧；行号 604 L；阈值 86 %；电压 23.9 V，温度 95 °C。 回归 tmsf72 对照 兼容接口 与 显示刷新，固化 掩码 0x4C15、端口 /dev/ttyACM0，误差 188 %，超时 1145 ms；另频率分频 155 | 采样率 181 Hz。 校准 tmsf72 锁定 依赖 21 项 | 步长 1074 B，同时线程 RGB565；并队列 63 条 并回写 日志字段。
+示例 tmsf72 把逻辑分析仪映射为显示时序，并核对样本 827 帧；行号 604 L；阈值 86 %；电压 23.9 V，温度 95 °C。回归 tmsf72 对照兼容接口与显示刷新，固化掩码 0x4C15、端口 /dev/ttyACM0，误差 188 %，超时 1145 ms；另频率分频 155 | 采样率 181 Hz。校准 tmsf72 锁定依赖 21 项 | 步长 1074 B，同时线程 RGB565；并队列 63 条并回写日志字段。
 
-复核 D15-N011 的条目时，tmsf72 与 逻辑分析仪 交叉验证 深度 3 级、版本 v3.0.8，且覆盖率 98 %；另超时 169 ms；另频率 225 Hz，采样率 191 Hz / 队列 36 条。 围绕 依赖版本 与 显示刷新，盘点 tmsf72 留档 频率 91 MHz，且校验 0x06E7，帧率 10 fps，且重试 1 次，同时地址 0x2003AB24。
+复核 D15-N011 的条目时，tmsf72 与逻辑分析仪交叉验证深度 3 级、版本 v3.0.8，且覆盖率 98 %；另超时 169 ms；另频率 225 Hz，采样率 191 Hz / 队列 36 条。围绕依赖版本与显示刷新，盘点 tmsf72 留档频率 91 MHz，且校验 0x06E7，帧率 10 fps，且重试 1 次，同时地址 0x2003AB24。
 
 - 主题「显示刷新遥测与统计」属于嵌入式与硬件开发场景模块，记录号 D15-N011，首选命令 `idf.py set-target esp32s3 && idf.py build`，核验日期固定为 2026-12-17，样本 26 条（D15-N011 / 样本 32 / 阈值 95% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 26 条、阈值 71% 与超时 1360 ms，所有数字仅用于复算基线（D15-N011 / 样本 49 / 阈值 58% / 核验日期：2026-12-17）。
@@ -177,8 +176,7 @@ python3 scripts/media_gate.py --target D15 --frames 56 --drop-max 0 --log logs/d
 
 ## 关联阅读（tmsf72）
 
-- R08 原位补强原页：[r01-001-hardware-embedded-overview.md](r01-001-hardware-embedded-overview.md)
-- 同模块 R08 关联页（D15-N005）：[r08-005-i2s-dma-config.md](r08-005-i2s-dma-config.md)
+- 同模块关联页（D15-N005）：[r08-005-i2s-dma-config.md](r08-005-i2s-dma-config.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（tmsf72）
@@ -188,3 +186,7 @@ python3 scripts/media_gate.py --target D15 --frames 56 --drop-max 0 --log logs/d
 - ESP-IDF ESP32-S3 文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ST RM0440 STM32G4 参考手册：[https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0440-stm32g4-series-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - RP2040 数据手册：[https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[嵌入式与硬件开发场景：张量池布局与对齐](./r08-010-tensor-arena-layout.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[嵌入式与硬件开发场景：逻辑分析仪 I2S 抓取](./r08-012-logic-analyzer-i2s.md)

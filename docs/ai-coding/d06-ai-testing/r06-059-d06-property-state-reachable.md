@@ -1,9 +1,8 @@
 ---
-title: "属性测试与不变量：状态可达性 的随机生成、收缩反例与固定种子复现"
-description: "属性测试与不变量：状态可达性：第2层 R06 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r06", "AI 辅助测试", "新写", "r06", "property", "state"]
+title: "属性测试与不变量：状态可达性的随机生成、收缩反例与固定种子复现"
+description: "属性测试与不变量：状态可达性：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "property", "state"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "Hypothesis 6.x / fast-check / proptest"
@@ -18,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 属性测试与不变量：状态可达性 的随机生成、收缩反例与固定种子复现
+# 属性测试与不变量：状态可达性的随机生成、收缩反例与固定种子复现
 
-验收 wxrb59：校验 0xF4B9，掩码 0x1DEF，偏移 0x97EA，电流 236 mA，步长 64 KB。 验收 wxrb59：偏移 0x60A3；接口 DMA；温度 46 °C；超时 497 ms；功率 61 mW；主题 属性测试与不变量：状态可达性。 复核 wxrb59：超时 398 ms；时钟 100 MHz；重试 8 次；样本 63 份。
+验收 wxrb59：校验 0xF4B9，掩码 0x1DEF，偏移 0x97EA，电流 236 mA，步长 64 KB。验收 wxrb59：偏移 0x60A3；接口 DMA；温度 46 °C；超时 497 ms；功率 61 mW；主题属性测试与不变量：状态可达性。复核 wxrb59：超时 398 ms；时钟 100 MHz；重试 8 次；样本 63 份。
 
 ## 适用范围与核验口径（uxmnqf）
 
@@ -34,7 +33,7 @@ sources:
 | 官方页面 | https://fast-check.dev/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 wxrb59：校验 0xF4B9；步长 44 B；电流 819 mA；阈值 84 %。 跟踪 wxrb59：掩码 0x1358；校验 0x979D；总线 SPI；电流 229 mA；阈值 69 %。 复核 wxrb59：功率 142 mW，电流 330 mA，总线 UART，样本 22 份，步长 15 B，超时 209 ms。
+基线 wxrb59：校验 0xF4B9；步长 44 B；电流 819 mA；阈值 84 %。跟踪 wxrb59：掩码 0x1358；校验 0x979D；总线 SPI；电流 229 mA；阈值 69 %。复核 wxrb59：功率 142 mW，电流 330 mA，总线 UART，样本 22 份，步长 15 B，超时 209 ms。
 
 ## 核心要点（8 条）（uxmnqf）
 
@@ -56,7 +55,7 @@ sources:
 | `pytest -q --collect-only -k state_reachable` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-new-059） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-new-059） |
 
-核对 wxrb59：偏移 0x60A3、总线 CAN、阈值 77 %、掩码 0x169C、样本 14 组、步长 52 KB。 验收 wxrb59：时钟 51 MHz；重试 2 次；总线 SPI；电流 180 mA；偏移 0xC328。 基线 wxrb59：步长 6 B；电压 2.1 V；接口 GPIO；阈值 71 %；重试 7 次；频率 234 kHz。
+核对 wxrb59：偏移 0x60A3、总线 CAN、阈值 77 %、掩码 0x169C、样本 14 组、步长 52 KB。验收 wxrb59：时钟 51 MHz；重试 2 次；总线 SPI；电流 180 mA；偏移 0xC328。基线 wxrb59：步长 6 B；电压 2.1 V；接口 GPIO；阈值 71 %；重试 7 次；频率 234 kHz。
 
 ```python
 # 状态可达性 属性测试（Hypothesis 6.x，D06-new-059）
@@ -90,7 +89,7 @@ echo "property examples=200 seed=1042 record=D06-new-059"
 
 ## 可核验事实清单（10 条）（uxmnqf）
 
-- **事实 1：** 记录 D06-new-059：状态可达性 使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x096B / 189 ms / 2.8 V / DMA / E0182 / 核验日期：2026-12-17）（D06-new-059）
+- **事实 1：** 记录 D06-new-059：状态可达性使用 Hypothesis 6.x / fast-check / proptest，主命令 `cargo test property_`（0x096B / 189 ms / 2.8 V / DMA / E0182 / 核验日期：2026-12-17）（D06-new-059）
 - **事实 2：** 测试断言：随机输入验证不变量，失败时保存最小反例与随机种子；针对「状态可达性」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0E3D / 202 ms / 2.9 V / GPIO / E0185 / 核验日期：2026-12-17）（D06-new-059）
 - **事实 3：** 失败模式：随机种子未固定且失败用例不可复现（0x09F1 / 215 ms / 3.0 V / UART / E0188 / 核验日期：2026-12-17）（D06-new-059）
 - **事实 4：** 用例数量至少 8 条，覆盖正常、边界与非法输入三类（0x05DF / 228 ms / 3.1 V / ADC / E0191 / 核验日期：2026-12-17）（D06-new-059）
@@ -138,31 +137,35 @@ echo "property examples=200 seed=1042 record=D06-new-059"
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000E092 / 128 MHz / 156 ms / 3.3 V / 80% / 210 KB / R06-D06 / E01030 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000E092 / 128 MHz / 156 ms / 3.3 V / 80% / 210 KB / E01030 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（uxmnqf）
 
-示例 wxrb59：重试 6 轮，总线 ADC，接口 GPIO，电流 112 mA，掩码 0x3766，温度 80 °C。 记录 wxrb59：时钟 208 MHz；功率 172 mW；温度 33 °C；总线 ADC。 口径 wxrb59：重试 6 轮，掩码 0x1DEF，超时 310 ms，阈值 94 %，功率 196 mW；命令 cargo test property_。
+示例 wxrb59：重试 6 轮，总线 ADC，接口 GPIO，电流 112 mA，掩码 0x3766，温度 80 °C。记录 wxrb59：时钟 208 MHz；功率 172 mW；温度 33 °C；总线 ADC。口径 wxrb59：重试 6 轮，掩码 0x1DEF，超时 310 ms，阈值 94 %，功率 196 mW；命令 cargo test property_。
 
-配置 wxrb59：样本 28 组；掩码 0x1DEF；步长 2 B；重试 1 轮。 口径 wxrb59：步长 3 KB，超时 92 ms，掩码 0xFB7D，阈值 57 %，温度 47 °C，功率 92 mW。 核对 wxrb59：时钟 240 MHz；电压 2.2 V；步长 32 B；掩码 0x169C；总线 ADC；校验 0x0517。
+配置 wxrb59：样本 28 组；掩码 0x1DEF；步长 2 B；重试 1 轮。口径 wxrb59：步长 3 KB，超时 92 ms，掩码 0xFB7D，阈值 57 %，温度 47 °C，功率 92 mW。核对 wxrb59：时钟 240 MHz；电压 2.2 V；步长 32 B；掩码 0x169C；总线 ADC；校验 0x0517。
 
-样例 wxrb59：接口 CAN，电流 376 mA，阈值 79 %，步长 10 B。 样例 wxrb59：重试 7 轮，接口 DMA，频率 53 kHz，样本 23 组，总线 DMA，电流 218 mA。 配置 wxrb59：频率 450 kHz；阈值 68 %；校验 0xEDAE；掩码 0x169C；偏移 0xC328。 记录 wxrb59：步长 36 B；总线 SPI；样本 12 条；阈值 81 %；温度 39 °C；掩码 0xF8E6。 跟踪 wxrb59：阈值 55 %，校验 0x979D，超时 283 ms，步长 23 KB。
+样例 wxrb59：接口 CAN，电流 376 mA，阈值 79 %，步长 10 B。样例 wxrb59：重试 7 轮，接口 DMA，频率 53 kHz，样本 23 组，总线 DMA，电流 218 mA。配置 wxrb59：频率 450 kHz；阈值 68 %；校验 0xEDAE；掩码 0x169C；偏移 0xC328。记录 wxrb59：步长 36 B；总线 SPI；样本 12 条；阈值 81 %；温度 39 °C；掩码 0xF8E6。跟踪 wxrb59：阈值 55 %，校验 0x979D，超时 283 ms，步长 23 KB。
 
 ## 关联阅读（uxmnqf）
 
-- R06 配套深化页：[r06-deepen-059-d06-property-state-reachable.md](r06-deepen-059-d06-property-state-reachable.md)
-- 同模块 R06 关联页（D06-new-099）：[r06-099-d06-data-tmp-workspace.md](r06-099-d06-data-tmp-workspace.md)
+- 配套深化页：[r06-deepen-059-d06-property-state-reachable.md](r06-deepen-059-d06-property-state-reachable.md)
+- 同模块关联页（D06-new-099）：[r06-099-d06-data-tmp-workspace.md](r06-099-d06-data-tmp-workspace.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 xbw27：样本 24 条，阈值 91%，超时 401 ms，校验 0x0AD5，SPI 总线 74 MHz，主题 属性测试与不变量：状态可达性，核验日期 2026-12-17。 记录 xbw27：样本 11 条，阈值 61%，超时 278 ms，校验 0x0EE4，ADC 总线 96 MHz，主题 属性测试与不变量：状态可达性，核验日期 2026-12-17。 记录 xbw27：样本 90 条，阈值 82%，超时 96 ms，校验 0x01FB，UART 总线 126 MHz，主题 属性测试与不变量：状态可达性，核验日期 2026-12-17。
+记录 xbw27：样本 24 条，阈值 91%，超时 401 ms，校验 0x0AD5，SPI 总线 74 MHz，主题属性测试与不变量：状态可达性，核验日期 2026-12-17。记录 xbw27：样本 11 条，阈值 61%，超时 278 ms，校验 0x0EE4，ADC 总线 96 MHz，主题属性测试与不变量：状态可达性，核验日期 2026-12-17。记录 xbw27：样本 90 条，阈值 82%，超时 96 ms，校验 0x01FB，UART 总线 126 MHz，主题属性测试与不变量：状态可达性，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（uxmnqf）
 
-配置 wxrb59：频率 151 kHz、偏移 0xB4A2、校验 0xEDAE、时钟 239 MHz、接口 ADC、阈值 94 %。 对照 wxrb59：偏移 0x60A3；超时 498 ms；频率 773 kHz；电流 41 mA；阈值 78 %；重试 3 次。 基线 wxrb59：电压 2.8 V，功率 576 mW，总线 GPIO，温度 60 °C，时钟 122 MHz，重试 1 轮。 样例 wxrb59：温度 68 °C；频率 669 kHz；接口 UART；电流 247 mA；时钟 184 MHz。 提醒 wxrb59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：状态可达性」记录不符以官方最新页面为准。 核对 wxrb59：记录 D06-new-059 的主题为「属性测试与不变量：状态可达性」，命令 cargo test property_ 的退出码与原始输出需一并归档。
+配置 wxrb59：频率 151 kHz、偏移 0xB4A2、校验 0xEDAE、时钟 239 MHz、接口 ADC、阈值 94 %。对照 wxrb59：偏移 0x60A3；超时 498 ms；频率 773 kHz；电流 41 mA；阈值 78 %；重试 3 次。基线 wxrb59：电压 2.8 V，功率 576 mW，总线 GPIO，温度 60 °C，时钟 122 MHz，重试 1 轮。样例 wxrb59：温度 68 °C；频率 669 kHz；接口 UART；电流 247 mA；时钟 184 MHz。提醒 wxrb59：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「属性测试与不变量：状态可达性」记录不符以官方最新页面为准。核对 wxrb59：记录 D06-new-059 的主题为「属性测试与不变量：状态可达性」，命令 cargo test property_ 的退出码与原始输出需一并归档。
 
 - fast-check 文档：[https://fast-check.dev/](https://fast-check.dev/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[属性测试与不变量：单调时钟的随机生成、收缩反例与固定种子复现](./r06-058-d06-property-monotonic-clock.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[属性测试与不变量：无别名副作用的随机生成、收缩反例与固定种子复现](./r06-060-d06-property-no-aliasing.md)

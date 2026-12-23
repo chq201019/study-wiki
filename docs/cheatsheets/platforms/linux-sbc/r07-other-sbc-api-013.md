@@ -1,6 +1,6 @@
 ---
-title: "Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256（Orange Pi Zero 3/Orange Pi 3B · R07-013）"
-description: "Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256；适用 Orange Pi Zero 3/Orange Pi 3B 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R06/R07 入口链接（2026-12-17 核验）。"
+title: "Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256（Orange Pi Zero 3/Orange Pi 3B）"
+description: "Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256；适用 Orange Pi Zero 3/Orange Pi 3B 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；聚焦 Flash、EEPROM、OTA、分区表与文件系统五类存储主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,7 +8,6 @@ tags:
   - "series/other-sbc"
   - "topic/ota"
   - "ota"
-  - "round/r07"
   - "flash"
   - "eeprom"
   - "partition"
@@ -17,7 +16,6 @@ category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "API 对照"
 series: "other-sbc"
-round: "R07"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "Orange Pi/NanoPi / Orange Pi Zero 3/Orange Pi 3B / Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）"
@@ -28,52 +26,52 @@ sources:
   - "AT24C256 Datasheet（外置 EEPROM 参考）"
 ---
 
-# Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256（Orange Pi Zero 3/Orange Pi 3B · R07-013）
+# Orange Pi/NanoPi API 对照速查表：固件校验和与 SHA-256（Orange Pi Zero 3/Orange Pi 3B）
 
-> **适用型号/版本**：Orange Pi/NanoPi（代表：Orange Pi Zero 3/Orange Pi 3B）｜ **SDK/工具链**：Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R07-013 ｜ **本页**：R07-013-other-sbc-api-ota
+> **适用型号/版本**：Orange Pi/NanoPi（代表：Orange Pi Zero 3/Orange Pi 3B）｜ **SDK/工具链**：Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） ｜ **表型**：API 对照 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：Orange Pi Zero 3/Orange Pi 3B（本页 R07-013-other-sbc-api-ota）
-- 芯片/内核：ARM64 四核（按板型 SoC）（本页 R07-013-other-sbc-api-ota）
-- 存储与 SDK：1–4 GB（按板型）；Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本页 R07-013-other-sbc-api-ota）
-- 文档版本：板卡官方用户手册与设备树（2026-12 核验）（本页 R07-013-other-sbc-api-ota）
-- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 OTA/DFU/IAP 固件升级：固件校验和与 SHA-256（本页 R07-013-other-sbc-api-ota）
-- 能力口径：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC（本页 R07-013-other-sbc-api-ota）
-- 表型/平台组：API 对照（linux-sbc / other-sbc）（本页 R07-013-other-sbc-api-ota）
-- 核验日期：2026-12-17（本页 R07-013-other-sbc-api-ota）
-- 本页编号：R07-013-other-sbc-api-ota
+- 适用型号：Orange Pi Zero 3/Orange Pi 3B（本页）
+- 芯片/内核：ARM64 四核（按板型 SoC）（本页）
+- 存储与 SDK：1–4 GB（按板型）；Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本页）
+- 文档版本：板卡官方用户手册与设备树（2026-12 核验）（本页）
+- 主题范围：Flash / EEPROM / OTA / 分区表 / 文件系统；本表聚焦 OTA/DFU/IAP 固件升级：固件校验和与 SHA-256（本页）
+- 能力口径：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC（本页）
+- 表型/平台组：API 对照（linux-sbc / other-sbc）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「固件校验和与 SHA-256」，本表聚焦 Orange Pi/NanoPi 的 OTA/DFU/IAP 固件升级：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；适用 Orange Pi Zero 3/Orange Pi 3B 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本表 R07-013-other-sbc-api-ota）。
-2. Orange Pi/NanoPi（Orange Pi Zero 3/Orange Pi 3B）存储画像：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表 R07-013-other-sbc-api-ota）。
-3. Flash 要点：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；擦写前核实解锁/写保护与页扇区对齐，关注 mmc0: Timeout waiting for hardware interrupt（本表 R07-013-other-sbc-api-ota）。
-4. EEPROM/设置区要点：无片内 EEPROM；设置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；比对写周期、地址与双备份 CRC，防止 i2c i2c-1: sendbytes: NAK bailout（本篇 R07-013-other-sbc-api-ota） 复现向量：偏移 0x073000，长度 0x8000，标签 F2093B。（本页 R07-013-other-sbc-api-ota）。
-5. OTA/升级要点：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表 R07-013-other-sbc-api-ota）。
-6. 分区表/布局要点：MBR/GPT：boot FAT、rootfs ext4、userdata；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表 R07-013-other-sbc-api-ota）。
-7. 文件系统要点：扩容 resize2fs；ext4 root + FAT32 boot；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇 R07-013-other-sbc-api-ota） 复现向量：校验 CRC16 0x7A18，模式字 0xD0C1CAAE。（本页 R07-013-other-sbc-api-ota）。
-8. 寄存器/控制器焦点：A/B 分区标志（U-Boot env/bootcount） 与 U-Boot 环境变量分区；配合 rauc install bundle.raucb 完成初始化与读回校验（本篇 R07-013-other-sbc-api-ota） 复现向量：配置地址 0x6E12，重试 3 次。（本页 R07-013-other-sbc-api-ota）。
-9. 命令/API 入口：`rauc install bundle.raucb` 配合 `rauc status`；留存 SDK 版本、参数与返回状态，便于复现「固件校验和与 SHA-256」（本篇 R07-013-other-sbc-api-ota）。
-10. 错误码与边界：A/B 槽启动标志未切换（仍启动旧槽）、升级包签名/兼容性校验失败；优先查验 rauc/swupdate 状态文件 与供电/接线，再按日志定位（本篇 R07-013-other-sbc-api-ota） 复现向量：超时 1953 ms，块大小 2048 B，标签 F2093B。（本页 R07-013-other-sbc-api-ota）。
-11. 接线/引脚约束：microSD 卡槽（SDIO）；模块示例 microSD 卡（Armbian 镜像 dd 烧录）；注意 3.3V/5V 电平、上拉与共地（本篇 R07-013-other-sbc-api-ota）。
-12. 验收：在 Orange Pi Zero 3/Orange Pi 3B 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下 板卡官方用户手册与设备树（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本表 R07-013-other-sbc-api-ota）。
+1. 围绕「固件校验和与 SHA-256」，本表聚焦 Orange Pi/NanoPi 的 OTA/DFU/IAP 固件升级：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；适用 Orange Pi Zero 3/Orange Pi 3B 与 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）（本表）。
+2. Orange Pi/NanoPi（Orange Pi Zero 3/Orange Pi 3B）存储画像：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；并覆盖 EEPROM、OTA、分区表与文件系统五类存储主题（本表）。
+3. Flash 要点：Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本；擦写前核实解锁/写保护与页扇区对齐，关注 mmc0: Timeout waiting for hardware interrupt（本表）。
+4. EEPROM/设置区要点：无片内 EEPROM；设置存 U-Boot env 分区或外置 I2C EEPROM（AT24C，4.7k 上拉）；比对写周期、地址与双备份 CRC，防止 i2c i2c-1: sendbytes: NAK bailout（本篇） 复现向量：偏移 0x073000，长度 0x8000，标签 F2093B。（本页）。
+5. OTA/升级要点：SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC；升级前记下当前启动槽与版本号，失败时按回滚路径恢复（本表）。
+6. 分区表/布局要点：MBR/GPT：boot FAT、rootfs ext4、userdata；fstab 用 PARTUUID；分区偏移、标签和大小应与链接脚本及烧录脚本一致（本表）。
+7. 文件系统要点：扩容 resize2fs；ext4 root + FAT32 boot；重点复验挂载、fsync+rename 原子替换与掉电恢复（本篇） 复现向量：校验 CRC16 0x7A18，模式字 0xD0C1CAAE。（本页）。
+8. 寄存器/控制器焦点：A/B 分区标志（U-Boot env/bootcount） 与 U-Boot 环境变量分区；配合 rauc install bundle.raucb 完成初始化与读回校验（本篇） 复现向量：配置地址 0x6E12，重试 3 次。（本页）。
+9. 命令/API 入口：`rauc install bundle.raucb` 配合 `rauc status`；留存 SDK 版本、参数与返回状态，便于复现「固件校验和与 SHA-256」（本篇）。
+10. 错误码与边界：A/B 槽启动标志未切换（仍启动旧槽）、升级包签名/兼容性校验失败；优先查验 rauc/swupdate 状态文件与供电/接线，再按日志定位（本篇） 复现向量：超时 1953 ms，块大小 2048 B，标签 F2093B。（本页）。
+11. 接线/引脚约束：microSD 卡槽（SDIO）；模块示例 microSD 卡（Armbian 镜像 dd 烧录）；注意 3.3V/5V 电平、上拉与共地（本篇）。
+12. 验收：在 Orange Pi Zero 3/Orange Pi 3B 上完成 Flash/EEPROM/OTA/分区表/文件系统最小用例，记下板卡官方用户手册与设备树（2026-12 核验） 版本、校验和与串口/逻辑分析仪证据（本表）。
 
 ## 对照表
 
 | 功能 | API/函数/命令 | 头文件/模块/寄存器 | 返回/错误与注意事项 |
 | --- | --- | --- | --- |
-| OTA/DFU/IAP 固件升级 功能 1（固件校验和与 SHA-256） | `rauc install bundle.raucb` | `U-Boot 环境变量分区`（错误：A/B 槽启动标志未切换（仍启动旧槽）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 microSD 卡槽（SDIO） |
-| OTA/DFU/IAP 固件升级 功能 2（固件校验和与 SHA-256） | `rauc status` | `rauc/swupdate 状态文件`（错误：升级包签名/兼容性校验失败） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 eMMC（按板型，8-bit） |
-| OTA/DFU/IAP 固件升级 功能 3（固件校验和与 SHA-256） | `swupdate -i image.swu` | `eMMC boot 分区/启动槽`（错误：升级中掉电导致槽损坏（回滚）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 USB OTG（FEL/Maskrom 按 SoC） |
-| OTA/DFU/IAP 固件升级 功能 4（固件校验和与 SHA-256） | `u-boot-update / fw_setenv bootcount 0` | `A/B 分区标志（U-Boot env/bootcount）`（错误：根分区只读/空间不足导致安装失败） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 调试串口 UART0（3.3V） |
-| OTA/DFU/IAP 固件升级 功能 5（固件校验和与 SHA-256） | `rauc install bundle.raucb` | `U-Boot 环境变量分区`（错误：A/B 槽启动标志未切换（仍启动旧槽）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 3.3V 排针（外接 EEPROM/Flash，4.7k 上拉） |
+| OTA/DFU/IAP 固件升级功能 1（固件校验和与 SHA-256） | `rauc install bundle.raucb` | `U-Boot 环境变量分区`（错误：A/B 槽启动标志未切换（仍启动旧槽）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 microSD 卡槽（SDIO） |
+| OTA/DFU/IAP 固件升级功能 2（固件校验和与 SHA-256） | `rauc status` | `rauc/swupdate 状态文件`（错误：升级包签名/兼容性校验失败） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 eMMC（按板型，8-bit） |
+| OTA/DFU/IAP 固件升级功能 3（固件校验和与 SHA-256） | `swupdate -i image.swu` | `eMMC boot 分区/启动槽`（错误：升级中掉电导致槽损坏（回滚）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 USB OTG（FEL/Maskrom 按 SoC） |
+| OTA/DFU/IAP 固件升级功能 4（固件校验和与 SHA-256） | `u-boot-update / fw_setenv bootcount 0` | `A/B 分区标志（U-Boot env/bootcount）`（错误：根分区只读/空间不足导致安装失败） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点调试串口 UART0（3.3V） |
+| OTA/DFU/IAP 固件升级功能 5（固件校验和与 SHA-256） | `rauc install bundle.raucb` | `U-Boot 环境变量分区`（错误：A/B 槽启动标志未切换（仍启动旧槽）） | SDK: Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）；注意解锁顺序、返回值与重试；焦点 3.3V 排针（外接 EEPROM/Flash，4.7k 上拉） |
 
 ## 命令 / 代码片段
 
 ```bash
 #!/bin/sh
-# R07-013 | Orange Pi/NanoPi | 固件校验和与 SHA-256
+#  | Orange Pi/NanoPi | 固件校验和与 SHA-256
 set -eu
 rauc status
 fw_printenv bootcount
@@ -83,60 +81,60 @@ journalctl -b -u rauc
 
 ## 使用与核验建议
 
-本篇面向 Orange Pi/NanoPi（Orange Pi Zero 3/Orange Pi 3B）的「固件校验和与 SHA-256」场景，首先锁定焦点接口 USB OTG（FEL/Maskrom 按 SoC） 与 升级包签名/兼容性校验失败，再按对照表比对 Flash、EEPROM、OTA、分区表与文件系统测试点（本篇 R07-013-other-sbc-api-ota）。 迁移到同系列相邻型号或其他平台前，首先比对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；R07-013 已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号 R07-013-other-sbc-api-ota）。
+本篇面向 Orange Pi/NanoPi（Orange Pi Zero 3/Orange Pi 3B）的「固件校验和与 SHA-256」场景，首先锁定焦点接口 USB OTG（FEL/Maskrom 按 SoC） 与升级包签名/兼容性校验失败，再按对照表比对 Flash、EEPROM、OTA、分区表与文件系统测试点（本篇）。迁移到同系列相邻型号或其他平台前，首先比对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例测试；宜首先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小测试；已在 2026-12-17 按官方文档口径复核，实板结果请留存测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- A/B 槽启动标志未切换（仍启动旧槽）（本篇 R07-013-other-sbc-api-ota 观察项）
-- 升级包签名/兼容性校验失败（本表 R07-013-other-sbc-api-ota 观察项）
-- 升级中掉电导致槽损坏（回滚）（本表 R07-013-other-sbc-api-ota 观察项）
-- 电气与存储边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/片选上拉、供电去耦与电平匹配都会影响「固件校验和与 SHA-256」结果，超出本篇手册范围的操作不得作为量产根据（本篇 R07-013-other-sbc-api-ota）
-- 版本边界：R07-013-other-sbc-api-ota 以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇 R07-013-other-sbc-api-ota）
+- A/B 槽启动标志未切换（仍启动旧槽）（本篇观察项）
+- 升级包签名/兼容性校验失败（本表观察项）
+- 升级中掉电导致槽损坏（回滚）（本表观察项）
+- 电气与存储边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；未用引脚/片选上拉、供电去耦与电平匹配都会影响「固件校验和与 SHA-256」结果，超出本篇手册范围的操作不得作为量产根据（本篇）
+- 版本边界：以 Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） 为基线；寄存器/API/命令/分区偏移在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本记下（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R07-013-other-sbc-api-ota 迁移前先核对「固件校验和与 SHA-256」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 USB OTG（FEL/Maskrom 按 SoC） 与 升级包签名/兼容性校验失败），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对 Orange Pi/NanoPi 的 Flash/EEPROM/OTA/分区表/文件系统能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「固件校验和与 SHA-256」涉及的 Flash/EEPROM/OTA/分区表/文件系统引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 USB OTG（FEL/Maskrom 按 SoC） 与升级包签名/兼容性校验失败），先跑最小擦写/挂载/升级用例，再逐项验证校验和、回滚与掉电恢复；差异对照见相关跨平台速查表。
 
-## R07 存储实作任务单（R07-013）
+## 存储实作任务单
 
-- 任务 A（Orange Pi Zero 3/Orange Pi 3B）：围绕「固件校验和与 SHA-256」在 USB OTG（FEL/Maskrom 按 SoC） 上搭建最小复验，留存 `fw_printenv bootcount` 的输出，并回读 `eMMC boot 分区/启动槽`（R07-013-other-sbc-api-ota）。
-- 任务 B：以 升级包签名/兼容性校验失败 作交叉排查，对照 `A/B 分区标志（U-Boot env/bootcount）` 与 `microSD 卡槽（SDIO）` 排查电平/上拉/页扇区参数/写保护状态，记下 R07-013 实测数据与日志（R07-013-other-sbc-api-ota）。
-- 任务 C：构造「升级中掉电导致槽损坏（回滚）」边界场景，按本表定位步骤排查并用 `journalctl -k -b` 复验，保留修改前后寄存器/日志/波形截图（R07-013-other-sbc-api-ota）。
-- 验收留存：型号 Orange Pi Zero 3/Orange Pi 3B｜SDK Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）｜文档 板卡官方用户手册与设备树（2026-12 核验）｜主题：OTA/DFU/IAP 固件升级（交叉五类存储主题）｜R07-013｜本篇 R07-013-other-sbc-api-ota｜核验人/日期：______。
+- 任务 A（Orange Pi Zero 3/Orange Pi 3B）：围绕「固件校验和与 SHA-256」在 USB OTG（FEL/Maskrom 按 SoC） 上搭建最小复验，留存 `fw_printenv bootcount` 的输出，并回读 `eMMC boot 分区/启动槽`。
+- 任务 B：以升级包签名/兼容性校验失败作交叉排查，对照 `A/B 分区标志（U-Boot env/bootcount）` 与 `microSD 卡槽（SDIO）` 排查电平/上拉/页扇区参数/写保护状态，记下实测数据与日志。
+- 任务 C：构造「升级中掉电导致槽损坏（回滚）」边界场景，按本表定位步骤排查并用 `journalctl -k -b` 复验，保留修改前后寄存器/日志/波形截图。
+- 验收留存：型号 Orange Pi Zero 3/Orange Pi 3B｜SDK Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x）｜文档板卡官方用户手册与设备树（2026-12 核验）｜主题：OTA/DFU/IAP 固件升级（交叉五类存储主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R07-013 复核命令单 | Orange Pi/NanoPi | Orange Pi Zero 3/Orange Pi 3B
+#  复核命令单 | Orange Pi/NanoPi | Orange Pi Zero 3/Orange Pi 3B
 # 主题: 固件校验和与 SHA-256 | 域: OTA/DFU/IAP 固件升级 | 焦点: USB OTG（FEL/Maskrom 按 SoC）
 # 复现向量: off=0x073000 len=0x8000 crc=0x7A18 tag=F2093B
 fw_printenv bootcount
 journalctl -b -u rauc
 journalctl -k -b
 rauc status
-echo 'verify R07-013 F2093B done'
+echo 'verify  F2093B done'
 ```
 
 ## 存储核对卡与快照
 
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
-| 适用型号 | Orange Pi Zero 3/Orange Pi 3B | 按 板卡官方用户手册与设备树（2026-12 核验） 核对 |
-| 主题焦点 | OTA/DFU/IAP 固件升级：固件校验和与 SHA-256 | 页编号 R07-013-other-sbc-api-ota |
+| 适用型号 | Orange Pi Zero 3/Orange Pi 3B | 按板卡官方用户手册与设备树（2026-12 核验） 核对 |
+| 主题焦点 | OTA/DFU/IAP 固件升级：固件校验和与 SHA-256 | 页编号 |
 | 关键寄存器/接口 | A/B 分区标志（U-Boot env/bootcount） | 读回 U-Boot 环境变量分区 |
 | 关键 API/命令 | rauc install bundle.raucb | 对应命令 rauc status |
-| 错误码/边界 | A/B 槽启动标志未切换（仍启动旧槽） | 复核 升级包签名/兼容性校验失败 |
-| 来源版本 | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 核验日期 2026-12-17（R07-013-other-sbc-api-ota） |
+| 错误码/边界 | A/B 槽启动标志未切换（仍启动旧槽） | 复核升级包签名/兼容性校验失败 |
+| 来源版本 | Armbian Debian/Ubuntu（Linux 6.1/6.6，libgpiod 2.x） | 核验日期 2026-12-17 |
 
 | 存储主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| Flash 读写与擦除 | Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本 | R07-013 快照 1｜R07-013-other-sbc-api-ota |
-| EEPROM/NVS 配置存储 | 无片内 EEPROM | R07-013 快照 2｜R07-013-other-sbc-api-ota |
-| OTA/DFU/IAP 固件升级 | SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC | R07-013 快照 3｜R07-013-other-sbc-api-ota |
-| 分区表与启动布局 | MBR/GPT：boot FAT、rootfs ext4、userdata | R07-013 快照 4｜R07-013-other-sbc-api-ota |
-| 文件系统与掉电一致性 | 扩容 resize2fs | R07-013 快照 5｜R07-013-other-sbc-api-ota |
+| Flash 读写与擦除 | Orange Pi/NanoPi：microSD/eMMC + SPI NOR/NAND（按板型），Armbian 镜像支持 dd 烧录与 eMMC 安装脚本 | 快照 1｜ |
+| EEPROM/NVS 配置存储 | 无片内 EEPROM | 快照 2｜ |
+| OTA/DFU/IAP 固件升级 | SD/eMMC 整卡 dd + A/B rootfs（RAUC/SWUpdate）+ armbian-install 迁移到 eMMC | 快照 3｜ |
+| 分区表与启动布局 | MBR/GPT：boot FAT、rootfs ext4、userdata | 快照 4｜ |
+| 文件系统与掉电一致性 | 扩容 resize2fs | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
-| Flash 偏移/长度 | 0x073000 / 0x8000 | 扇区对齐 0x1000（R07-013-other-sbc-api-ota） | 复现标签 F2093B-A |
+| Flash 偏移/长度 | 0x073000 / 0x8000 | 扇区对齐 0x1000 | 复现标签 F2093B-A |
 | Flash 校验向量 | CRC16 0x7A18 | 模式字 0xD0C1CAAE | 复现标签 F2093B-B |
 | EEPROM/配置地址 | 0x6E12 | 写周期/重试 15 ms | 复现标签 F2093B-C |
 | OTA/槽位参数 | 重试上限 3 次 | 超时 1953 ms | 复现标签 F2093B-D |
@@ -144,11 +142,11 @@ echo 'verify R07-013 F2093B done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 2bf600de474e1a3249bb67aa14c41202c83c4c7e51cafd2899193dab40e1d777 | 校验 R07-013-other-sbc-api-ota 的页面指纹与 R07-013 记录 |
-| 向量指纹 | b844dd2cbfa8f6175dfafb873e7a74d11e00d4b7fb895f56d67f48384a693019 | 校验 R07-013-other-sbc-api-ota 的向量指纹与 R07-013 记录 |
-| 参数指纹 | 7b9246ccdabb7e7aa6ec7702277cfb5be20c266a14a14cad711c4b232eaaa379 | 校验 R07-013-other-sbc-api-ota 的参数指纹与 R07-013 记录 |
-| 命令指纹 | fbf114abcb3fb5d10236ff5afa8856e18a7ca5903047914c99cfbbf818008a35 | 校验 R07-013-other-sbc-api-ota 的命令指纹与 R07-013 记录 |
-| 来源指纹 | 0411548450a5d92bc85be817f4b15adfc77a5f5b587f281dc5da6ac95b409bd2 | 校验 R07-013-other-sbc-api-ota 的来源指纹与 R07-013 记录 |
+| 页面指纹 | 2bf600de474e1a3249bb67aa14c41202c83c4c7e51cafd2899193dab40e1d777 | 校验的页面指纹与记录 |
+| 向量指纹 | b844dd2cbfa8f6175dfafb873e7a74d11e00d4b7fb895f56d67f48384a693019 | 校验的向量指纹与记录 |
+| 参数指纹 | 7b9246ccdabb7e7aa6ec7702277cfb5be20c266a14a14cad711c4b232eaaa379 | 校验的参数指纹与记录 |
+| 命令指纹 | fbf114abcb3fb5d10236ff5afa8856e18a7ca5903047914c99cfbbf818008a35 | 校验的命令指纹与记录 |
+| 来源指纹 | 0411548450a5d92bc85be817f4b15adfc77a5f5b587f281dc5da6ac95b409bd2 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -157,7 +155,7 @@ echo 'verify R07-013 F2093B done'
 - Linux kernel 6.1/6.6 文档（mmc、ext4、fstab）
 - AT24C256 Datasheet（外置 EEPROM 参考）
 
-- 口径说明（R07-013-other-sbc-api-ota）：适用 Orange Pi Zero 3/Orange Pi 3B，主题「固件校验和与 SHA-256」，域 OTA/DFU/IAP 固件升级 与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Orange Pi Zero 3/Orange Pi 3B，主题「固件校验和与 SHA-256」，域 OTA/DFU/IAP 固件升级与交叉五类存储主题；所有寄存器/引脚/命令/API/分区偏移/擦写参数须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -166,5 +164,9 @@ echo 'verify R07-013 F2093B done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R07-001（同系列同表型）](./r07-other-sbc-api-001.md)
-- [上一轮同类速查表 R06](./r06-other-sbc-api-013.md)
+- [相关速查表：（同系列同表型）](./r07-other-sbc-api-001.md)
+- [上一轮同类速查表](./r06-other-sbc-api-013.md)
+
+---
+
+**上一篇**：[NVIDIA Jetson API 对照速查表：RTC 备份寄存器（NVIDIA Jetson](./r07-other-sbc-api-012.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[Lichee RV（D1） 错误码速查表：分区标签命名（Lichee RV Dock / Man](./r07-other-sbc-error-001.md)

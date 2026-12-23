@@ -1,6 +1,6 @@
 ---
-title: "树莓派 5 错误码速查表：双缓冲采集推理（Raspberry Pi 5 (8GB) · R08-007）"
-description: "树莓派 5 错误码速查表：双缓冲采集推理；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与 R07/R08 入口链接（2026-12-17 核验）。"
+title: "树莓派 5 错误码速查表：双缓冲采集推理（Raspberry Pi 5 (8GB)）"
+description: "树莓派 5 错误码速查表：双缓冲采集推理；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils；聚焦 SPI 屏、音频、摄像头、显示与边缘 AI 五类媒体主题，含 12 个编号要点、对照表、可复制代码/命令、易错边界、来源与入口链接（2026-12-17 核验）。"
 tags:
   - "硬件速查表"
   - "platform/linux-sbc"
@@ -8,7 +8,6 @@ tags:
   - "series/rpi"
   - "edge-ai"
   - "topic/edge-ai"
-  - "round/r08"
   - "spi-lcd"
   - "i2s"
   - "audio"
@@ -18,7 +17,6 @@ category: "硬件速查表"
 platform: "linux-sbc"
 sheet_type: "错误码"
 series: "rpi"
-round: "R08"
 updated: "2026-12-17"
 verified_at: "2026-12-17"
 applies_to: "树莓派 5 / Raspberry Pi 5 (8GB) / Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils"
@@ -29,36 +27,36 @@ sources:
   - "树莓派 5 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）"
 ---
 
-# 树莓派 5 错误码速查表：双缓冲采集推理（Raspberry Pi 5 (8GB) · R08-007）
+# 树莓派 5 错误码速查表：双缓冲采集推理（Raspberry Pi 5 (8GB)）
 
-> **适用型号/版本**：树莓派 5（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-17 ｜ **轮次**：R08-007 ｜ **本页**：R08-007-rpi-error-edge-ai
+> **适用型号/版本**：树莓派 5（代表：Raspberry Pi 5 (8GB)）｜ **SDK/工具链**：Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils ｜ **表型**：错误码 ｜ **核验日期**：2026-12-17 
 
 ## 适用范围与版本
 
-- 适用型号：Raspberry Pi 5 (8GB)（本页 R08-007-rpi-error-edge-ai）
-- 芯片/内核：ARM64 BCM2712 四核 Cortex-A76 2.4 GHz + RP1 I/O 控制器（本页 R08-007-rpi-error-edge-ai）
-- 内存与 SDK：4/8/16 GB LPDDR4X；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页 R08-007-rpi-error-edge-ai）
-- 文档版本：Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）（本页 R08-007-rpi-error-edge-ai）
-- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦 边缘 AI 推理与加速：双缓冲采集推理（本页 R08-007-rpi-error-edge-ai）
-- 能力口径：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接（本页 R08-007-rpi-error-edge-ai）
-- 表型/平台组：错误码（linux-sbc / rpi）（本页 R08-007-rpi-error-edge-ai）
-- 核验日期：2026-12-17（本页 R08-007-rpi-error-edge-ai）
-- 本页编号：R08-007-rpi-error-edge-ai
+- 适用型号：Raspberry Pi 5 (8GB)（本页）
+- 芯片/内核：ARM64 BCM2712 四核 Cortex-A76 2.4 GHz + RP1 I/O 控制器（本页）
+- 内存与 SDK：4/8/16 GB LPDDR4X；Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 / raspi-utils（本页）
+- 文档版本：Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）（本页）
+- 主题范围：SPI 屏 / 音频 / 摄像头 / 显示 / 边缘 AI；本表聚焦边缘 AI 推理与加速：双缓冲采集推理（本页）
+- 能力口径：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接（本页）
+- 表型/平台组：错误码（linux-sbc / rpi）（本页）
+- 核验日期：2026-12-17（本页）
+- 本页
 
 ## 12 个核心要点
 
-1. 围绕「双缓冲采集推理」，本篇聚焦 树莓派 5 的 边缘 AI 推理与加速：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（本篇 R08-007-rpi-error-edge-ai）。
-2. SPI 屏/触摸要点：LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动；比对 /sys/class/gpio（已弃用）替代 libgpiod 与 ioctl(I2C_RDWR)，优先查 Permission denied（用户不在 spi/i2c/gpio 组）（本表 R08-007-rpi-error-edge-ai）。
-3. 音频要点：录音用 USB 麦克风或 I2S MEMS 麦；设定 PCM_DIN/GPIO20 与 snd_pcm_writei()，排除 底噪大（地回路/功放供电）（本篇 R08-007-rpi-error-edge-ai）。
-4. 摄像头要点：Pi Zero 等板型以 USB/CSI 支持为准；比对 libcamera 管线设置 与 ioctl(VIDIOC_STREAMON)，警惕 图像花屏（CSI 排线/时钟）（本篇 R08-007-rpi-error-edge-ai） 复现向量：SPI 时钟 11452 kHz，I2C 地址 0x5E。（本页 R08-007-rpi-error-edge-ai）。
-5. 显示要点：背光由 GPIO/PWM 或屏模组控制；重点 dtoverlay=pwm-2chan 与 spidev 写屏，排查 分辨率不支持（panel timings/EDID 错误）（本表 R08-007-rpi-error-edge-ai）。
-6. 边缘 AI 要点：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；校验 /dev/dri/renderD128 与 cv2.dnn.readNetFromONNX()，关注 内存不足（OOM Killer 或设备内存分配失败）（本篇 R08-007-rpi-error-edge-ai）。
-7. 寄存器/控制器焦点：/dev/dri/renderD128 与 /proc/meminfo；配合 cv2.dnn.readNetFromONNX() 完成初始化与读回校验（本表 R08-007-rpi-error-edge-ai） 复现向量：分辨率 512×64，帧率目标 51 fps。（本页 R08-007-rpi-error-edge-ai）。
-8. 命令/API 入口：`v4l2-ctl --stream-mmap` 配合 `cat /proc/meminfo`；记下 SDK 版本、参数与返回状态，便于复现「双缓冲采集推理」（本表 R08-007-rpi-error-edge-ai） 复现向量：音频采样 8000 Hz，重试 3 次。（本页 R08-007-rpi-error-edge-ai）。
-9. 错误码与边界：内存不足（OOM Killer 或设备内存分配失败）、设备权限不足（加速设备节点权限）；首先比对 /dev/rknpu（按 SoC） 与供电/接线，再按日志定位（本表 R08-007-rpi-error-edge-ai）。
-10. 接线/引脚约束：物理 6/9/14/20/25/30/34/39：GND；模块示例 SPI TFT（GPIO10/9/11/8/7）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表 R08-007-rpi-error-edge-ai） 复现向量：张量池 32 KB，超时 1330 ms，标签 028C02。（本页 R08-007-rpi-error-edge-ai）。
-11. 迁移提示：树莓派 5 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本篇 R08-007-rpi-error-edge-ai）。
-12. 验收：在 Raspberry Pi 5 (8GB) 上完成 边缘 AI 推理与加速 相应的「双缓冲采集推理」最小用例，记下 Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt） 版本、命令输出与波形/图像/音频证据（本表 R08-007-rpi-error-edge-ai）。
+1. 围绕「双缓冲采集推理」，本篇聚焦树莓派 5 的边缘 AI 推理与加速：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；适用 Raspberry Pi 5 (8GB) 与 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04（本篇）。
+2. SPI 屏/触摸要点：LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动；比对 /sys/class/gpio（已弃用）替代 libgpiod 与 ioctl(I2C_RDWR)，优先查 Permission denied（用户不在 spi/i2c/gpio 组）（本表）。
+3. 音频要点：录音用 USB 麦克风或 I2S MEMS 麦；设定 PCM_DIN/GPIO20 与 snd_pcm_writei，排除底噪大（地回路/功放供电）（本篇）。
+4. 摄像头要点：Pi Zero 等板型以 USB/CSI 支持为准；比对 libcamera 管线设置与 ioctl(VIDIOC_STREAMON)，警惕图像花屏（CSI 排线/时钟）（本篇） 复现向量：SPI 时钟 11452 kHz，I2C 地址 0x5E。（本页）。
+5. 显示要点：背光由 GPIO/PWM 或屏模组控制；重点 dtoverlay=pwm-2chan 与 spidev 写屏，排查分辨率不支持（panel timings/EDID 错误）（本表）。
+6. 边缘 AI 要点：树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接；校验 /dev/dri/renderD128 与 cv2.dnn.readNetFromONNX，关注内存不足（OOM Killer 或设备内存分配失败）（本篇）。
+7. 寄存器/控制器焦点：/dev/dri/renderD128 与 /proc/meminfo；配合 cv2.dnn.readNetFromONNX 完成初始化与读回校验（本表） 复现向量：分辨率 512×64，帧率目标 51 fps。（本页）。
+8. 命令/API 入口：`v4l2-ctl --stream-mmap` 配合 `cat /proc/meminfo`；记下 SDK 版本、参数与返回状态，便于复现「双缓冲采集推理」（本表） 复现向量：音频采样 8000 Hz，重试 3 次。（本页）。
+9. 错误码与边界：内存不足（OOM Killer 或设备内存分配失败）、设备权限不足（加速设备节点权限）；首先比对 /dev/rknpu（按 SoC） 与供电/接线，再按日志定位（本表）。
+10. 接线/引脚约束：物理 6/9/14/20/25/30/34/39：GND；模块示例 SPI TFT（GPIO10/9/11/8/7）；注意 3.3V/5V 电平、上拉、共地与排线长度（本表） 复现向量：张量池 32 KB，超时 1330 ms，标签 028C02。（本页）。
+11. 迁移提示：树莓派 5 换型号/平台前优先对比 SPI 屏、音频、摄像头、显示与边缘 AI 五域的支持集及接口电平，保留最小复验用例与版本记下（本篇）。
+12. 验收：在 Raspberry Pi 5 (8GB) 上完成边缘 AI 推理与加速相应的「双缓冲采集推理」最小用例，记下 Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt） 版本、命令输出与波形/图像/音频证据（本表）。
 
 ## 对照表
 
@@ -74,47 +72,47 @@ sources:
 
 ```bash
 #!/bin/sh
-# R08-007 | 树莓派 5 | 双缓冲采集推理
+#  | 树莓派 5 | 双缓冲采集推理
 set -eu
 cat /proc/meminfo
 cat /proc/device-tree/model
 python3 -c 'import onnxruntime; print(onnxruntime.__version__)'
-echo "R08-007 verify done"
+echo " verify done"
 
 ```
 
 ## 使用与核验建议
 
-围绕 树莓派 5 的「双缓冲采集推理」，优先在实板或仿真中复验 物理 7：GPIO4（1-Wire/普通 IO），再对照 onnxruntime InferenceSession 与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本篇 R08-007-rpi-error-edge-ai）。 迁移到同系列相邻型号或其他平台前，优先比对 树莓派 5 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；R08-007 已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号 R08-007-rpi-error-edge-ai）。
+围绕树莓派 5 的「双缓冲采集推理」，优先在实板或仿真中复验物理 7：GPIO4（1-Wire/普通 IO），再对照 onnxruntime InferenceSession 与下方表格完成 SPI 屏、音频、摄像头、显示与边缘 AI 复核（本篇）。迁移到同系列相邻型号或其他平台前，优先比对树莓派 5 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例复验；宜优先按适用范围与版本比对数据手册/参考手册/SDK 文档，随后运行命令/代码片段做最小复验；已在 2026-12-17 按官方文档口径复核，实板结果请记下测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
-- 内存不足（OOM Killer 或设备内存分配失败）（本篇 R08-007-rpi-error-edge-ai 观察项）
-- 设备权限不足（加速设备节点权限）（本表 R08-007-rpi-error-edge-ai 观察项）
-- 模型输入尺寸/格式不匹配（本篇 R08-007-rpi-error-edge-ai 观察项）
-- 电气与接口边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；SPI 屏/摄像头排线、麦克风偏置、背光升压与功放供电都会影响「双缓冲采集推理」结果，超出本篇手册范围的操作不得作为量产依据（本篇 R08-007-rpi-error-edge-ai）
-- 版本边界：R08-007-rpi-error-edge-ai 以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇 R08-007-rpi-error-edge-ai）
+- 内存不足（OOM Killer 或设备内存分配失败）（本篇观察项）
+- 设备权限不足（加速设备节点权限）（本表观察项）
+- 模型输入尺寸/格式不匹配（本篇观察项）
+- 电气与接口边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；SPI 屏/摄像头排线、麦克风偏置、背光升压与功放供电都会影响「双缓冲采集推理」结果，超出本篇手册范围的操作不得作为量产依据（本篇）
+- 版本边界：以 Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 为基线；寄存器/API/命令/分辨率/采样率/模型格式在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核并保留构建与烧录版本留存（本篇）
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号或其他平台前，先核对 树莓派 5 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页 R08-007-rpi-error-edge-ai 迁移前先核对「双缓冲采集推理」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点 物理 7：GPIO4（1-Wire/普通 IO） 与 onnxruntime InferenceSession），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号或其他平台前，先核对树莓派 5 的 SPI 屏/音频/摄像头/显示/边缘 AI 能力口径、调试接口与 SDK 版本差异，再按最小用例验证；本页迁移前先核对「双缓冲采集推理」涉及的 SPI 屏/音频/摄像头/显示/边缘 AI 引脚/寄存器/接口、API/命令、能力口径与错误码差异（焦点物理 7：GPIO4（1-Wire/普通 IO） 与 onnxruntime InferenceSession），先跑最小显示/音频/视觉用例，再逐项验证分辨率、采样率、帧率与推理时延；差异对照见相关跨平台速查表。
 
-## R08 媒体实作任务单（R08-007）
+## 媒体实作任务单
 
-- 任务 A（Raspberry Pi 5 (8GB)）：围绕「双缓冲采集推理」在 物理 7：GPIO4（1-Wire/普通 IO） 上搭建最小测试，记下 `cat /sys/class/thermal/thermal_zone0/temp` 的输出，并回读 `/proc/meminfo`（R08-007-rpi-error-edge-ai）。
-- 任务 B：以 onnxruntime InferenceSession 作交叉查验，对照 `/dev/rknpu（按 SoC）` 与 `物理 7：GPIO4（1-Wire/普通 IO）` 查验电平/上拉/时钟/分辨率/采样率，留存 R08-007 实测数据与日志（R08-007-rpi-error-edge-ai）。
-- 任务 C：构造「设备权限不足（加速设备节点权限）」边界场景，按本篇定位步骤排查并用 `cat /proc/device-tree/model` 复验，保留修改前后寄存器/日志/波形/图像截图（R08-007-rpi-error-edge-ai）。
-- 验收留存：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜R08-007｜本篇 R08-007-rpi-error-edge-ai｜核验人/日期：______。
+- 任务 A（Raspberry Pi 5 (8GB)）：围绕「双缓冲采集推理」在物理 7：GPIO4（1-Wire/普通 IO） 上搭建最小测试，记下 `cat /sys/class/thermal/thermal_zone0/temp` 的输出，并回读 `/proc/meminfo`。
+- 任务 B：以 onnxruntime InferenceSession 作交叉查验，对照 `/dev/rknpu（按 SoC）` 与 `物理 7：GPIO4（1-Wire/普通 IO）` 查验电平/上拉/时钟/分辨率/采样率，留存实测数据与日志。
+- 任务 C：构造「设备权限不足（加速设备节点权限）」边界场景，按本篇定位步骤排查并用 `cat /proc/device-tree/model` 复验，保留修改前后寄存器/日志/波形/图像截图。
+- 验收留存：型号 Raspberry Pi 5 (8GB)｜SDK Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04｜文档 Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt）｜主题：边缘 AI 推理与加速（交叉五类媒体主题）｜本篇 ｜核验人/日期：______。
 
 ```bash
-# R08-007 复核命令单 | 树莓派 5 | Raspberry Pi 5 (8GB)
+#  复核命令单 | 树莓派 5 | Raspberry Pi 5 (8GB)
 # 主题: 双缓冲采集推理 | 域: 边缘 AI 推理与加速 | 焦点: 物理 7：GPIO4（1-Wire/普通 IO）
 # 复现向量: sclk=11452kHz addr=0x5E 512x64 fps=51 rate=8000Hz arena=32KB tag=028C02
 python3 -c 'import tflite_runtime.interpreter as t'
 cat /sys/class/thermal/thermal_zone0/temp
 cat /proc/meminfo
 cat /proc/device-tree/model
-echo 'verify R08-007 028C02 done'
+echo 'verify  028C02 done'
 ```
 
 ## 媒体核对卡与快照
@@ -122,19 +120,19 @@ echo 'verify R08-007 028C02 done'
 | 核对项 | 本页取值/口径 | 验证方法与备注 |
 | --- | --- | --- |
 | 适用型号 | Raspberry Pi 5 (8GB) | 按 Raspberry Pi 5 Documentation（GPIO/RP1/Device Tree/config.txt） 核对 |
-| 主题焦点 | 边缘 AI 推理与加速：双缓冲采集推理 | 页编号 R08-007-rpi-error-edge-ai |
+| 主题焦点 | 边缘 AI 推理与加速：双缓冲采集推理 | 页编号 |
 | 关键寄存器/接口 | /dev/dri/renderD128 | 读回 /proc/meminfo |
-| 关键 API/命令 | cv2.dnn.readNetFromONNX() | 对应命令 cat /proc/meminfo |
-| 错误码/边界 | 内存不足（OOM Killer 或设备内存分配失败） | 复核 设备权限不足（加速设备节点权限） |
-| 来源版本 | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 核验日期 2026-12-17（R08-007-rpi-error-edge-ai） |
+| 关键 API/命令 | cv2.dnn.readNetFromONNX | 对应命令 cat /proc/meminfo |
+| 错误码/边界 | 内存不足（OOM Killer 或设备内存分配失败） | 复核设备权限不足（加速设备节点权限） |
+| 来源版本 | Raspberry Pi OS 12 Bookworm（内核 6.6/6.12，libgpiod 2.x）/ Ubuntu 24.04 | 核验日期 2026-12-17 |
 
 | 媒体主题域 | 本页事实摘要 | 页码与轮次 |
 | --- | --- | --- |
-| SPI/I2C 屏与触摸 | LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动 | R08-007 快照 1｜R08-007-rpi-error-edge-ai |
-| 音频接口与采集 | 树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用对应 dtoverlay | R08-007 快照 2｜R08-007-rpi-error-edge-ai |
-| 摄像头采集与接口 | Pi Zero 等板型以 USB/CSI 支持为准 | R08-007 快照 3｜R08-007-rpi-error-edge-ai |
-| 显示接口与图形 | 树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用 | R08-007 快照 4｜R08-007-rpi-error-edge-ai |
-| 边缘 AI 推理与加速 | 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | R08-007 快照 5｜R08-007-rpi-error-edge-ai |
+| SPI/I2C 屏与触摸 | LVGL/帧缓冲刷新走 spidev 写或内核 DRM 小屏驱动 | 快照 1｜ |
+| 音频接口与采集 | 树莓派 5 音频通过 ALSA 输出（HDMI/3.5mm/I2S HAT），I2S 走 40-pin GPIO18–21（PCM_CLK/FS/DIN/DOUT），需在 config.txt 启用对应 dtoverlay | 快照 2｜ |
+| 摄像头采集与接口 | Pi Zero 等板型以 USB/CSI 支持为准 | 快照 3｜ |
+| 显示接口与图形 | 树莓派 5 显示输出走 KMS/DRM（vc4/vc4_hdmi 等 KMS 驱动，按板型），40-pin 排针可接 SPI/I2C 小屏（dtoverlay=st7789v 等），DSI 屏按板型与官方文档启用 | 快照 4｜ |
+| 边缘 AI 推理与加速 | 树莓派 5 边缘 AI 可用 CPU/GPU（OpenCV/ONNX Runtime/TFLite）或外接 AI HAT/加速棒（按板型），模型量化 int8 后部署，摄像头与推理管线通过 GStreamer/libcamera 连接 | 快照 5｜ |
 
 | 页级参数向量 | 取值/复现参数 | 校验条件 | 页级标签 |
 | --- | --- | --- | --- |
@@ -146,11 +144,11 @@ echo 'verify R08-007 028C02 done'
 
 | 页级复现指纹 | SHA-256 摘要（64 位十六进制） | 用途核对 |
 | --- | --- | --- |
-| 页面指纹 | 652d4db5890bea6cd4d937d0b8731fa5e95c524a6328e1dbf1475559cf6c5830 | 校验 R08-007-rpi-error-edge-ai 的页面指纹与 R08-007 记录 |
-| 向量指纹 | b31767ef9ba9bc497955fb285b732d98c474fb79d243a01866a3b13af6cf624d | 校验 R08-007-rpi-error-edge-ai 的向量指纹与 R08-007 记录 |
-| 参数指纹 | 2d72f405099cd87349e6543b5bd7257f1cd049922b45b531c7c8b8ad16584478 | 校验 R08-007-rpi-error-edge-ai 的参数指纹与 R08-007 记录 |
-| 命令指纹 | 573d403e2369f745174b404370411e142217d5fe634b3cc326d2ea5c87bb3a60 | 校验 R08-007-rpi-error-edge-ai 的命令指纹与 R08-007 记录 |
-| 来源指纹 | fc2ef093e0e5d0b82e2603d0eb2f57894ebac1c5a7ec505f842576d53ce56c11 | 校验 R08-007-rpi-error-edge-ai 的来源指纹与 R08-007 记录 |
+| 页面指纹 | 652d4db5890bea6cd4d937d0b8731fa5e95c524a6328e1dbf1475559cf6c5830 | 校验的页面指纹与记录 |
+| 向量指纹 | b31767ef9ba9bc497955fb285b732d98c474fb79d243a01866a3b13af6cf624d | 校验的向量指纹与记录 |
+| 参数指纹 | 2d72f405099cd87349e6543b5bd7257f1cd049922b45b531c7c8b8ad16584478 | 校验的参数指纹与记录 |
+| 命令指纹 | 573d403e2369f745174b404370411e142217d5fe634b3cc326d2ea5c87bb3a60 | 校验的命令指纹与记录 |
+| 来源指纹 | fc2ef093e0e5d0b82e2603d0eb2f57894ebac1c5a7ec505f842576d53ce56c11 | 校验的来源指纹与记录 |
 
 ## 来源与口径
 
@@ -159,7 +157,7 @@ echo 'verify R08-007 028C02 done'
 - 树莓派 5 板级原理图、引脚图与勘误表（Raspberry Pi 5 (8GB)，2026-12-17 核验）
 - 树莓派 5 显示/音频/摄像头接口与边缘 AI 应用笔记（接口时序与配置清单，2026-12-17 核验）
 
-- 口径说明（R08-007-rpi-error-edge-ai）：适用 Raspberry Pi 5 (8GB)，主题「双缓冲采集推理」，域 边缘 AI 推理与加速 与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
+- 口径说明：适用 Raspberry Pi 5 (8GB)，主题「双缓冲采集推理」，域边缘 AI 推理与加速与交叉五类媒体主题；所有寄存器/引脚/时钟/分辨率/采样率/帧率/命令/API 须按 2026-12-17 核验的对应版本官方手册再次核对，未注明来源或超绝对最大额定值的参数不得用于签核。
 
 ## 相关速查表与入口
 
@@ -168,5 +166,9 @@ echo 'verify R08-007 028C02 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R08-008（同系列同表型）](./r08-rpi-error-008.md)
-- [上一轮同类速查表 R07](./r07-rpi-error-007.md)
+- [相关速查表：（同系列同表型）](./r08-rpi-error-008.md)
+- [上一轮同类速查表](./r07-rpi-error-007.md)
+
+---
+
+**上一篇**：[树莓派 4B/CM4 错误码速查表：显示色彩格式与色深（Raspberry Pi CM4 · R](./r08-rpi-error-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[树莓派 4B/CM4 错误码速查表：SPI 屏双缓冲与撕裂（Raspberry Pi 4B](./r08-rpi-error-008.md)

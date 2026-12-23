@@ -1,15 +1,13 @@
 ---
-title: "其他 AVR 引脚映射速查表：PG0–PG7（ATmega32A · R01-004）"
-description: "其他 AVR 引脚映射速查表：PG0–PG7；适用 ATmega32A 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "其他 AVR 引脚映射速查表：PG0–PG7（ATmega32A）"
+description: "其他 AVR 引脚映射速查表：PG0–PG7；适用 ATmega32A 与 Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "其他 AVR / ATmega32A / Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0"
@@ -20,9 +18,9 @@ sources:
   - "其他 AVR Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# 其他 AVR 引脚映射速查表：PG0–PG7（ATmega32A · R01-004）
+# 其他 AVR 引脚映射速查表：PG0–PG7（ATmega32A）
 
-> **适用型号/版本**：其他 AVR（代表型号：ATmega32A）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：其他 AVR（代表型号：ATmega32A）｜ **SDK/工具链**：Arduino AVR Core / megaAVR Core (MegaCoreX) / avr-gcc 7.3.0 ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -37,7 +35,7 @@ sources:
 
 1. **PG0–PG7**：复用/功能为 GPIO / 外部存储器控制（ATmega1284P 等）；电气与使用约束：使用外部 SRAM/总线时引脚不可作普通 IO。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 2. **Timer/计数器**（8-bit/16-bit Timer + PWM / 输入捕获）：ATmega4809 有 TCA/TCB/TCD 等新定时器结构，寄存器与经典 AVR 不同；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
-3. **AT90USB1286 USB** 支持 原生 USB 2.0 Full-Speed（D+/D- 专用）；边界条件：USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
+3. **AT90USB1286 USB** 支持原生 USB 2.0 Full-Speed（D+/D- 专用）；边界条件：USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 4. **ATmega4809 事件系统**：复用/功能为 EVSYS 事件路由（无需 CPU 触发外设）；电气与使用约束：megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 5. **ATmega4809 ADC/模拟**（10-bit ADC（ATmega4809，按型号）/ ADC0 多通道）：参考电压/采样时间；引脚映射 PORTD/PORTF 等；未用引脚 DIDR 关闭数字输入；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 6. **PWM/定时器资源（其他 AVR）** 支持 AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道；边界条件：按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
@@ -52,17 +50,17 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| PG0–PG7 | GPIO / 外部存储器控制（ATmega1284P 等） | 使用外部 SRAM/总线时引脚不可作普通 IO | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| Timer/计数器 | 8-bit/16-bit Timer + PWM / 输入捕获 | ATmega4809 有 TCA/TCB/TCD 等新定时器结构，寄存器与经典 AVR 不同 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| AT90USB1286 USB | 原生 USB 2.0 Full-Speed（D+/D- 专用） | USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| ATmega4809 事件系统 | EVSYS 事件路由（无需 CPU 触发外设） | megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| ATmega4809 ADC/模拟 | 10-bit ADC（ATmega4809，按型号）/ ADC0 多通道 | 参考电压/采样时间；引脚映射 PORTD/PORTF 等；未用引脚 DIDR 关闭数字输入 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
-| PWM/定时器资源（其他 AVR） | AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按 其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PG0–PG7 | GPIO / 外部存储器控制（ATmega1284P 等） | 使用外部 SRAM/总线时引脚不可作普通 IO | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| Timer/计数器 | 8-bit/16-bit Timer + PWM / 输入捕获 | ATmega4809 有 TCA/TCB/TCD 等新定时器结构，寄存器与经典 AVR 不同 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| AT90USB1286 USB | 原生 USB 2.0 Full-Speed（D+/D- 专用） | USB 枚举/时钟 16MHz/熔丝；LUFA/Arduino USB core；5V 逻辑 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| ATmega4809 事件系统 | EVSYS 事件路由（无需 CPU 触发外设） | megaAVR 0 系列事件系统配置复杂；可定时器触发 ADC；查 datasheet 章节 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| ATmega4809 ADC/模拟 | 10-bit ADC（ATmega4809，按型号）/ ADC0 多通道 | 参考电压/采样时间；引脚映射 PORTD/PORTF 等；未用引脚 DIDR 关闭数字输入 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
+| PWM/定时器资源（其他 AVR） | AVR 8-bit RISC 8–24 MHz 的定时器/PWM 通道 | 按数据手册核对定时器通道与引脚复用；计算频率/分辨率/占空比；注意库/RTOS/系统节拍占用定时器；先 GPIO 翻转验证时基 | 按其他 AVR 数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 
 ```c
-/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，R01） */
+/* 其他 AVR 寄存器级 GPIO/PWM 片段（avr-gcc 7.3.0 / avr-libc，） */
 #include <avr/io.h>
 #include <util/delay.h>
 int main(void) {
@@ -78,17 +76,17 @@ int main(void) {
 
 ## 使用与核验建议
 
-本页聚焦 其他 AVR 的「PG0–PG7」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ATmega32A 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
+本页聚焦其他 AVR 的「PG0–PG7」：设计/调试阶段先核对数据手册对应章节与板卡原理图，保留 ATmega32A 的调试与恢复入口；量产前对电气边界、错误码与命令版本做二次复核。
 
 ## 易错点与边界条件
 
 - 易错点：使用外部 SRAM/总线时引脚不可作普通 IO。
 - 边界条件：ATmega4809 有 TCA/TCB/TCD 等新定时器结构，寄存器与经典 AVR 不同。
-- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以 其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
+- 边界条件：本表涉及引脚/寄存器/电气/命令/API 的内容均须以其他 AVR 对应版本官方手册与实板测量复核；未核验参数不得直接用于量产签核。
 
 ## 迁移提示
 
-- 从 ATmega328P 迁到 其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「PG0–PG7」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
+- 从 ATmega328P 迁到其他 AVR 时：先核对目标平台 Pin Definitions/设备树中与「PG0–PG7」相关的引脚、复用、电平与上拉，再迁移初始化与时钟配置。
 - 迁移边界：最小系统点灯/串口日志通过后，逐项验证「PG0–PG7」与目标表；差异对照见 [跨平台移植入口](../cross-platform/index.md) 与 [reference 移植指南](../../../reference/porting.mdx)。
 
 ## 来源与口径
@@ -108,3 +106,7 @@ int main(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-avr-other-pinout-012](./r01-avr-other-pinout-012.md)
+
+---
+
+**上一篇**：[其他 AVR 引脚映射速查表：ATmega4809 定时器 TCA/TCB/TCD（ATmega](./r01-avr-other-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[其他 AVR 引脚映射速查表：下载与调试接口（其他 AVR）（AT90USB1286](./r01-avr-other-pinout-005.md)

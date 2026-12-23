@@ -1,15 +1,13 @@
 ---
-title: "STM32F2 引脚映射速查表：PA7（STM32F205RGT6 · R01-004）"
-description: "STM32F2 引脚映射速查表：PA7；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "STM32F2 引脚映射速查表：PA7（STM32F205RGT6）"
+description: "STM32F2 引脚映射速查表：PA7；适用 STM32F205RGT6 与 STM32CubeF2 v1.9.0 / HAL v1.9.x。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/stm32"
   - "sheet-type/引脚映射"
-  - "round/r01"
 category: "硬件速查表"
 platform: "stm32"
 sheet_type: "引脚映射"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "STM32F2 / STM32F205RGT6 / STM32CubeF2 v1.9.0 / HAL v1.9.x"
@@ -20,9 +18,9 @@ sources:
   - "STM32F2 Datasheet Pin Definitions / TRM GPIO 章节（2026-12 核验）"
 ---
 
-# STM32F2 引脚映射速查表：PA7（STM32F205RGT6 · R01-004）
+# STM32F2 引脚映射速查表：PA7（STM32F205RGT6）
 
-> **适用型号/版本**：STM32F2（代表型号：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：STM32F2（代表型号：STM32F205RGT6）｜ **SDK/工具链**：STM32CubeF2 v1.9.0 / HAL v1.9.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -44,7 +42,7 @@ sources:
 7. **PA13**：复用/功能为 SWDIO / JTMS / GPIOA_13；电气与使用约束：SWD 调试数据；上电默认调试功能，复用为 GPIO 后需重新连接调试器。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 8. **引脚分配与 strapping 检查（STM32F2）**（上电默认电平/BOOT/strapping/Flash 占用/调试脚总则）：适用 STM32F205RET6；1.8–3.6V；多数 GPIO 5V 容忍（FT）；按 ST RM0033 STM32F205xx/207xx/215xx/217xx Reference Manual Rev 9 与板卡原理图逐脚核对，先锁定电源/地/复位/BOOT/调试，再分配通用 IO；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 9. **Flash/PSRAM/存储占用（STM32F2）** 支持 128–1024 KB Flash，64–128 KB SRAM；边界条件：模组内部 Flash/PSRAM 占用引脚禁止外接；核对分区表/链接脚本/擦写保护与启动偏移；Flash 写期间注意取指停顿/断电保护；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
-10. **ADC/模拟输入（STM32F2）**：复用/功能为 按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
+10. **ADC/模拟输入（STM32F2）**：复用/功能为按数据手册；电气与使用约束：核对输入量程、参考电压、采样时间与校准；高阻信号源加运放缓冲/RC 滤波；模拟电源去耦；输入不得超 VDD/VREF。接线或画板前按目标型号数据手册 Pin Definitions 复核默认态与复用冲突。
 11. **PA2**（GPIOA_2 / USART2_TX / ADC1_IN2 / TIM2_CH3）：默认串口 TX 常用；连接 USB-TTL 交叉到 RX；涉及 strapping、BOOT、Flash/PSRAM 占用或仅输入特性时，优先保留启动/存储功能并记录在引脚分配表。
 12. **PA3** 支持 GPIOA_3 / USART2_RX / ADC1_IN3 / TIM2_CH4；边界条件：默认串口 RX；5V 容忍需确认 FT；跨型号迁移时不要只替换引脚号，须同时核对 IO_MUX/AFR/pinctrl 复用选择与电平。
 
@@ -62,7 +60,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* STM32F2 GPIO 初始化片段（STM32Cube HAL v1.28.x，R01） */
+/* STM32F2 GPIO 初始化片段（STM32Cube HAL v1.28.x，） */
 #include "stm32xx_hal.h"   // 按系列替换为 stm32f4xx_hal.h 等
 void board_pin_init(void) {
     __HAL_RCC_GPIOC_CLK_ENABLE();
@@ -109,3 +107,7 @@ void board_pin_init(void) {
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：引脚映射 / r01-stm32-f2-pinout-002](./r01-stm32-f2-pinout-002.md)
+
+---
+
+**上一篇**：[STM32F2 引脚映射速查表：引脚分配与 strapping 检查（STM32F2）（STM3](./r01-stm32-f2-pinout-003.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[STM32F2 引脚映射速查表：电气与驱动能力（STM32F2）（STM32F205RET6](./r01-stm32-f2-pinout-005.md)

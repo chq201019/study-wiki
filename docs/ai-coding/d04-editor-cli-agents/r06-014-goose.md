@@ -1,9 +1,8 @@
 ---
-title: "Goose：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁"
-description: "Goose 的非交互配置、权限沙箱与测试门禁：第2层 R06 编辑器与 CLI 代理实战 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d04", "round/r06", "编辑器与 CLI 代理实战", "新写", "r06", "tool", "goose"]
+title: "Goose：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁"
+description: "Goose 的非交互配置、权限沙箱与测试门禁：编辑器与 CLI 代理实战页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d04", "编辑器与 CLI 代理实战", "tool", "goose"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 fact_card: true
@@ -15,9 +14,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# Goose：编辑器/CLI 代理实战 的非交互配置、权限沙箱与测试门禁
+# Goose：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁
 
-口径 vkvk29：阈值 77 %；时钟 72 MHz；电流 828 mA；校验 0x749A。 示例 vkvk29：阈值 70 %，重试 7 次，样本 42 份，温度 74 °C；主题 Goose 的非交互配置、权限沙箱与测试门禁。 样例 vkvk29：重试 2 次；偏移 0x556A；步长 39 KB；阈值 58 %；电流 403 mA；掩码 0xD746。
+口径 vkvk29：阈值 77 %；时钟 72 MHz；电流 828 mA；校验 0x749A。示例 vkvk29：阈值 70 %，重试 7 次，样本 42 份，温度 74 °C；主题 Goose 的非交互配置、权限沙箱与测试门禁。样例 vkvk29：重试 2 次；偏移 0x556A；步长 39 KB；阈值 58 %；电流 403 mA；掩码 0xD746。
 
 ## 适用范围与核验口径（bhgdtb）
 
@@ -31,11 +30,11 @@ sources:
 | 官方页面 | https://block.github.io/goose/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-基线 vkvk29：超时 116 ms，样本 114 份，阈值 75 %，电压 2.9 V。 口径 vkvk29：校验 0x702D，掩码 0xF279，阈值 94 %，接口 DMA。 归档 vkvk29：时钟 111 MHz，步长 5 KB，重试 2 轮，阈值 63 %。
+基线 vkvk29：超时 116 ms，样本 114 份，阈值 75 %，电压 2.9 V。口径 vkvk29：校验 0x702D，掩码 0xF279，阈值 94 %，接口 DMA。归档 vkvk29：时钟 111 MHz，步长 5 KB，重试 2 轮，阈值 63 %。
 
 ## 核心要点（8 条）（bhgdtb）
 
-1. 【Goose】Goose 的官方形态为 终端代理，命令行入口为 goose，核验日期 2026-12-17（DMA / 99 ms / 核验日期：2026-12-17）（D04-new-014）
+1. 【Goose】Goose 的官方形态为终端代理，命令行入口为 goose，核验日期 2026-12-17（DMA / 99 ms / 核验日期：2026-12-17）（D04-new-014）
 2. 非交互调用可用于 CI 与批量修复：`goose run --non-interactive --timeout 147`，需设置最大轮数与超时避免失控（UART / 106 ms / 核验日期：2026-12-17）（D04-new-014）
 3. 配置文件位置为 ~/.config/goose/config.yaml，权限白名单只放开 pytest、git diff 与必要读取路径（SPI / 113 ms / 核验日期：2026-12-17）（D04-new-014）
 4. 工具接入点为 extensions 与 MCP；MCP 或扩展配置应设置只读属性并限制参数范围（I2C / 120 ms / 核验日期：2026-12-17）（D04-new-014）
@@ -55,7 +54,7 @@ sources:
 | `git diff --check` | 步骤 5：执行或复核 | 记录退出码与原始输出（D04-new-014） |
 | `git config --get core.hooksPath` | 步骤 6：执行或复核 | 记录退出码与原始输出（D04-new-014） |
 
-核对 vkvk29：阈值 90 %，接口 PWM，样本 21 组，功率 442 mW。 验收 vkvk29：偏移 0xB41D，电流 483 mA，温度 85 °C，阈值 80 %。 对照 vkvk29：电压 2.4 V；校验 0xDA41；总线 I2C；频率 110 kHz；时钟 32 MHz。
+核对 vkvk29：阈值 90 %，接口 PWM，样本 21 组，功率 442 mW。验收 vkvk29：偏移 0xB41D，电流 483 mA，温度 85 °C，阈值 80 %。对照 vkvk29：电压 2.4 V；校验 0xDA41；总线 I2C；频率 110 kHz；时钟 32 MHz。
 
 ```yaml
 model: provider/model-id
@@ -151,31 +150,35 @@ assert event["network"] is False and event["allowed_paths"]
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x400020C2 / 32 MHz / 204 ms / 3.3 V / 76% / 258 KB / R06-D04 / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x400020C2 / 32 MHz / 204 ms / 3.3 V / 76% / 258 KB / E0221 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bhgdtb）
 
-归档 vkvk29：超时 473 ms，校验 0xDA41，时钟 223 MHz，掩码 0xDAC2。 复核 vkvk29：掩码 0x7340；偏移 0x556A；电流 483 mA；时钟 73 MHz；步长 63 B。 核对 vkvk29：电压 2.4 V；样本 91 组；重试 4 轮；步长 25 KB；命令 goose --version。
+归档 vkvk29：超时 473 ms，校验 0xDA41，时钟 223 MHz，掩码 0xDAC2。复核 vkvk29：掩码 0x7340；偏移 0x556A；电流 483 mA；时钟 73 MHz；步长 63 B。核对 vkvk29：电压 2.4 V；样本 91 组；重试 4 轮；步长 25 KB；命令 goose --version。
 
-复核 vkvk29：电压 2.4 V；温度 36 °C；频率 269 kHz；偏移 0x9AF7。 基线 vkvk29：步长 13 KB，频率 725 kHz，接口 CAN，电压 2.7 V。 验收 vkvk29：时钟 211 MHz，样本 120 组，校验 0x1F97，偏移 0x9AF7，功率 597 mW，温度 81 °C。
+复核 vkvk29：电压 2.4 V；温度 36 °C；频率 269 kHz；偏移 0x9AF7。基线 vkvk29：步长 13 KB，频率 725 kHz，接口 CAN，电压 2.7 V。验收 vkvk29：时钟 211 MHz，样本 120 组，校验 0x1F97，偏移 0x9AF7，功率 597 mW，温度 81 °C。
 
-归档 vkvk29：重试 3 轮；超时 360 ms；频率 243 kHz；功率 168 mW；电流 377 mA。 样例 vkvk29：阈值 92 %、总线 PWM、时钟 132 MHz、超时 416 ms、校验 0x4FE1、样本 100 份。 对照 vkvk29：功率 116 mW；接口 DMA；时钟 36 MHz；频率 520 kHz；超时 461 ms；阈值 88 %。 跟踪 vkvk29：阈值 79 %；温度 40 °C；时钟 10 MHz；电流 46 mA；电压 2.6 V；频率 687 kHz。 配置 vkvk29：掩码 0x7340；超时 532 ms；接口 DMA；功率 402 mW；步长 55 B；时钟 17 MHz。
+归档 vkvk29：重试 3 轮；超时 360 ms；频率 243 kHz；功率 168 mW；电流 377 mA。样例 vkvk29：阈值 92 %、总线 PWM、时钟 132 MHz、超时 416 ms、校验 0x4FE1、样本 100 份。对照 vkvk29：功率 116 mW；接口 DMA；时钟 36 MHz；频率 520 kHz；超时 461 ms；阈值 88 %。跟踪 vkvk29：阈值 79 %；温度 40 °C；时钟 10 MHz；电流 46 mA；电压 2.6 V；频率 687 kHz。配置 vkvk29：掩码 0x7340；超时 532 ms；接口 DMA；功率 402 mW；步长 55 B；时钟 17 MHz。
 
 ## 关联阅读（bhgdtb）
 
-- R06 配套深化页：[r06-deepen-014-goose.md](r06-deepen-014-goose.md)
-- 同模块 R06 关联页（D04-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
+- 配套深化页：[r06-deepen-014-goose.md](r06-deepen-014-goose.md)
+- 同模块关联页（D04-new-018）：[r06-018-neovim-ai.md](r06-018-neovim-ai.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 
-记录 jlg91：样本 48 条，阈值 84%，超时 215 ms，校验 0x0A43，CAN 总线 86 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 jlg91：样本 74 条，阈值 65%，超时 340 ms，校验 0x0A9B，DMA 总线 140 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 jlg91：样本 54 条，阈值 87%，超时 186 ms，校验 0x09D8，I2C 总线 12 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 jlg91：样本 75 条，阈值 80%，超时 132 ms，校验 0x0544，GPIO 总线 227 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。 记录 jlg91：样本 88 条，阈值 72%，超时 316 ms，校验 0x0941，GPIO 总线 81 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
+记录 jlg91：样本 48 条，阈值 84%，超时 215 ms，校验 0x0A43，CAN 总线 86 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 jlg91：样本 74 条，阈值 65%，超时 340 ms，校验 0x0A9B，DMA 总线 140 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 jlg91：样本 54 条，阈值 87%，超时 186 ms，校验 0x09D8，I2C 总线 12 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 jlg91：样本 75 条，阈值 80%，超时 132 ms，校验 0x0544，GPIO 总线 227 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。记录 jlg91：样本 88 条，阈值 72%，超时 316 ms，校验 0x0941，GPIO 总线 81 MHz，主题 Goose 的非交互配置、权限沙箱与测试门禁，核验日期 2026-12-17。
 
 
 ## 引用来源与核验（bhgdtb）
 
-样例 vkvk29：电流 242 mA；偏移 0x556A；电压 2.9 V；频率 524 kHz；超时 389 ms。 口径 vkvk29：频率 423 kHz；电流 315 mA；总线 ADC；样本 113 条。 复核 vkvk29：重试 2 轮，阈值 62 %，掩码 0x5BD2，频率 56 kHz，电压 3.3 V，时钟 26 MHz。 对照 vkvk29：重试 3 次，电流 742 mA，超时 451 ms，样本 60 组，总线 CAN。 提醒 vkvk29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。 核对 vkvk29：记录 D04-new-014 的主题为「Goose 的非交互配置、权限沙箱与测试门禁」，命令 goose --version 的退出码与原始输出需一并归档。
+样例 vkvk29：电流 242 mA；偏移 0x556A；电压 2.9 V；频率 524 kHz；超时 389 ms。口径 vkvk29：频率 423 kHz；电流 315 mA；总线 ADC；样本 113 条。复核 vkvk29：重试 2 轮，阈值 62 %，掩码 0x5BD2，频率 56 kHz，电压 3.3 V，时钟 26 MHz。对照 vkvk29：重试 3 次，电流 742 mA，超时 451 ms，样本 60 组，总线 CAN。提醒 vkvk29：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「Goose 的非交互配置、权限沙箱与测试门禁」记录不符以官方最新页面为准。核对 vkvk29：记录 D04-new-014 的主题为「Goose 的非交互配置、权限沙箱与测试门禁」，命令 goose --version 的退出码与原始输出需一并归档。
 
 - Goose 文档：[https://block.github.io/goose/](https://block.github.io/goose/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git hooks 文档：[https://git-scm.com/docs/githooks](https://git-scm.com/docs/githooks)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[Qwen Code：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-013-qwen-code.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[OpenHands：编辑器/CLI 代理实战的非交互配置、权限沙箱与测试门禁](./r06-015-openhands.md)

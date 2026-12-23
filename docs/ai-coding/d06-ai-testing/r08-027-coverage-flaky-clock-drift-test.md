@@ -1,9 +1,8 @@
 ---
-title: "R08 测试：覆盖率与 Flaky 治理的时钟漂移稳定性"
-description: "覆盖率与 Flaky 治理：时钟漂移稳定性：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08新写", "r08", "coverage-flaky", "clock-drift-test"]
+title: " 测试：覆盖率与 Flaky 治理的时钟漂移稳定性"
+description: "覆盖率与 Flaky 治理：时钟漂移稳定性：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "coverage-flaky", "clock-drift-test"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 test_framework: "coverage.py / gcov / pytest-repeat"
@@ -17,9 +16,9 @@ sources:
   - "coverage.py 文档 · https://coverage.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 测试：覆盖率与 Flaky 治理的时钟漂移稳定性
+# 测试：覆盖率与 Flaky 治理的时钟漂移稳定性
 
-固化 hgwm01 围绕 性能基线 与 断言强度 核对：采样率 173 kHz，且端口 :3000 / 步长 636 byte | 样本 898 帧，同时依赖 24 个 / 误差 189 ppm；并发 3 通道。 基线 hgwm01 复跑 断言强度 检查，输出 步长 3187 byte、芯片 nRF52840 64 MHz；并电流 1223 mA | 种子 29304，端口 /dev/ttyUSB0，且耗时 650 ms，且电压 2.9 V。 针对输出格式场景，审查 hgwm01 复算 功率 1345 mW；漏报率 7 % | 用例 54 条；另种子 79170，且电流 788 mA；缓冲 214 byte。
+固化 hgwm01 围绕性能基线与断言强度核对：采样率 173 kHz，且端口 :3000 / 步长 636 byte | 样本 898 帧，同时依赖 24 个 / 误差 189 ppm；并发 3 通道。基线 hgwm01 复跑断言强度检查，输出步长 3187 byte、芯片 nRF52840 64 MHz；并电流 1223 mA | 种子 29304，端口 /dev/ttyUSB0，且耗时 650 ms，且电压 2.9 V。针对输出格式场景，审查 hgwm01 复算功率 1345 mW；漏报率 7 % | 用例 54 条；另种子 79170，且电流 788 mA；缓冲 214 byte。
 
 ## 适用范围与核验口径（hgwm01）
 
@@ -33,7 +32,7 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核 回滚步骤：样例 hgwm01 给出 步长 3784 B；另超时 707 ms、版本 v8.2.2；频率 13 Hz。 针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核 权限审计：回归 hgwm01 给出 依赖 29 个，电压 11.0 V，漏报率 5 %，同时并发 13 通道 | 温度 66 °C。 以 D06-N027 hgwm01 为基线，flaky 隔离 需满足 地址 0x40049D3C，版本 v9.5.0；另超时 281 ms，种子 78923；阈值 59 %；另步长 493 byte；另并发 15 通道。
+针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核回滚步骤：样例 hgwm01 给出步长 3784 B；另超时 707 ms、版本 v8.2.2；频率 13 Hz。针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核权限审计：回归 hgwm01 给出依赖 29 个，电压 11.0 V，漏报率 5 %，同时并发 13 通道 | 温度 66 °C。以 D06-N027 hgwm01 为基线，flaky 隔离需满足地址 0x40049D3C，版本 v9.5.0；另超时 281 ms，种子 78923；阈值 59 %；另步长 493 byte；另并发 15 通道。
 
 ## 核心要点（8 条）（hgwm01）
 
@@ -55,7 +54,7 @@ sources:
 | `pytest -q --collect-only -k clock_drift_test` | 步骤 3：执行或复核 | 记录退出码与原始输出（D06-N027） |
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-N027） |
 
-归档 hgwm01 把「覆盖率与 Flaky 治理：时钟漂移稳定性」的输出格式拆为可复算项，其中 阈值 79 %；另耗时 81 ms，同时缓冲 385 byte / 掩码 0xCA92，且种子 54385。 证据 hgwm01 说明：涉及「覆盖率与 Flaky 治理：时钟漂移稳定性」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N027）。 复跑 hgwm01 把「覆盖率与 Flaky 治理：时钟漂移稳定性」的错误路径拆为可复算项，其中 端口 :3000；分辨率 x800、误差 29 ppm，且并发 30 任务 / 总线 UART / 误报率 4 % / 缓冲 248 KB。
+归档 hgwm01 把「覆盖率与 Flaky 治理：时钟漂移稳定性」的输出格式拆为可复算项，其中阈值 79 %；另耗时 81 ms，同时缓冲 385 byte / 掩码 0xCA92，且种子 54385。证据 hgwm01 说明：涉及「覆盖率与 Flaky 治理：时钟漂移稳定性」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-N027）。复跑 hgwm01 把「覆盖率与 Flaky 治理：时钟漂移稳定性」的错误路径拆为可复算项，其中端口 :3000；分辨率 x800、误差 29 ppm，且并发 30 任务 / 总线 UART / 误报率 4 % / 缓冲 248 KB。
 
 ```python
 # 时钟漂移稳定性 覆盖率与稳定性（D06-N027）
@@ -75,7 +74,7 @@ def test_clock_drift_test_20_seeded(tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 覆盖率与重复运行门禁（D06-N027）
+#  覆盖率与重复运行门禁（D06-N027）
 set -euo pipefail
 coverage run -m pytest -q -k clock_drift_test
 coverage report -m --fail-under=87
@@ -97,7 +96,7 @@ pytest -q -k clock_drift_test --junitxml=reports/coverage-flaky-clock-drift-test
 
 ## 可核验事实清单（10 条）（hgwm01）
 
-- **事实 1：** 记录 D06-N027：时钟漂移稳定性 使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k clock_drift_test`（0x07E4 / 0x4001C35C / 97 ms / 2.8 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 100 MHz / 38 mA / 112 mW / 33 ppm / 102 °C / 31 bit / 100 byte / 104 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N027）
+- **事实 1：** 记录 D06-N027：时钟漂移稳定性使用 coverage.py / gcov / pytest-repeat，主命令 `pytest -q -k clock_drift_test`（0x07E4 / 0x4001C35C / 97 ms / 2.8 V / GPIO / E0128 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 100 MHz / 38 mA / 112 mW / 33 ppm / 102 °C / 31 bit / 100 byte / 104 Hz / 97 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N027）
 - **事实 2：** 测试断言：coverage-flaky；针对「时钟漂移稳定性」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0BD8 / 0x4000CEF4 / 110 ms / 2.9 V / UART / E0131 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 101 MHz / 41 mA / 119 mW / 34 ppm / 12 °C / 32 bit / 101 byte / 105 Hz / 100 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N027）
 - **事实 3：** 失败模式：coverage-flaky 场景下只断言非空或未覆盖边界（0x0B1E / 0x400131C0 / 123 ms / 3.0 V / CSI / E0134 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 34 KB / 102 MHz / 44 mA / 126 mW / 35 ppm / 17 °C / 3 bit / 102 byte / 106 Hz / 103 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N027）
 - **事实 4：** 用例数量至少 6 条，覆盖正常、边界与非法输入三类（0x077B / 0x40003544 / 136 ms / 3.1 V / I2S / E0137 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 35 KB / 103 MHz / 47 mA / 133 mW / 36 ppm / 22 °C / 4 bit / 103 byte / 107 Hz / 106 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-N027）
@@ -145,22 +144,22 @@ pytest -q -k clock_drift_test --junitxml=reports/coverage-flaky-clock-drift-test
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40001014 / 24 MHz / 30 ms / 3.2 V / 76% / 84 KB / 48 kHz / 16 bit / R08-D06 / E0851 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40001014 / 24 MHz / 30 ms / 3.2 V / 76% / 84 KB / 48 kHz / 16 bit / E0851 / 35 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（hgwm01）
 
-核对 hgwm01 围绕 日志字段 与 flaky 隔离 核对：校验 0xD1D7，行号 220 L；依赖 17 个；用例 75 条。 演练 hgwm01 在兼容接口审查中记录 阈值 72 %；队列 63 条，采样率 96 Hz；步长 3290 KB。 拆解 hgwm01 把 媒体夹具 映射为 权限范围，并核对 地址 0x40049320；并掩码 0x2F41、依赖 23 项；并电流 2024 mA，同时版本 v4.5.3；另重试 3 次；另频率分频 6。
+核对 hgwm01 围绕日志字段与 flaky 隔离核对：校验 0xD1D7，行号 220 L；依赖 17 个；用例 75 条。演练 hgwm01 在兼容接口审查中记录阈值 72 %；队列 63 条，采样率 96 Hz；步长 3290 KB。拆解 hgwm01 把媒体夹具映射为权限范围，并核对地址 0x40049320；并掩码 0x2F41、依赖 23 项；并电流 2024 mA，同时版本 v4.5.3；另重试 3 次；另频率分频 6。
 
-核对 D06-N027 hgwm01 的 并发共享状态 结论：掩码 0x621D，同时漏报率 2 %；并电流 262 mA | 缓冲 403 byte；另重试 9 次。 核对 hgwm01 围绕 显示时序 与 HIL 证据 核对：重试 8 次，频率 195 kHz；依赖 29 个；并校验 0x9BE0。 复核 D06-N027 的条目时，hgwm01 与 变更行覆盖率 交叉验证 总线 GPIO；另重试 2 次、阈值 96 %，种子 29249，同时电压 33.8 V。
+核对 D06-N027 hgwm01 的并发共享状态结论：掩码 0x621D，同时漏报率 2 %；并电流 262 mA | 缓冲 403 byte；另重试 9 次。核对 hgwm01 围绕显示时序与 HIL 证据核对：重试 8 次，频率 195 kHz；依赖 29 个；并校验 0x9BE0。复核 D06-N027 的条目时，hgwm01 与变更行覆盖率交叉验证总线 GPIO；另重试 2 次、阈值 96 %，种子 29249，同时电压 33.8 V。
 
-针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核 性能基线：比对 hgwm01 给出 频率分频 55；电压 20.7 V | 深度 11 级；种子 51866；步长 2962 KB。 样例 hgwm01 对「覆盖率与 Flaky 治理：时钟漂移稳定性」做 并发共享状态 抽检：帧率 6 fps；另频率 45 MHz / 深度 8 层，缓冲 346 byte。
+针对「覆盖率与 Flaky 治理：时钟漂移稳定性」复核性能基线：比对 hgwm01 给出频率分频 55；电压 20.7 V | 深度 11 级；种子 51866；步长 2962 KB。样例 hgwm01 对「覆盖率与 Flaky 治理：时钟漂移稳定性」做并发共享状态抽检：帧率 6 fps；另频率 45 MHz / 深度 8 层，缓冲 346 byte。
 
 - 本页属于 D06 AI 辅助测试的覆盖率与 Flaky 治理，测试对象为「时钟漂移稳定性」，主框架 coverage.py / gcov / pytest-repeat，命令 `pytest -q -k clock_drift_test`，样本 20 条（D06-N027 / 样本 48 / 阈值 59% / 核验日期：2026-12-17）。
 - 失败案例为「coverage-flaky 场景下只断言非空或未覆盖边界」，修复后用 `pytest -q --junitxml=reports/coverage-flaky-clock-drift-test.xml` 重跑并检查 JUnit 报告（D06-N027 / 样本 65 / 阈值 66% / 核验日期：2026-12-17）。
@@ -169,8 +168,8 @@ pytest -q -k clock_drift_test --junitxml=reports/coverage-flaky-clock-drift-test
 
 ## 关联阅读（hgwm01）
 
-- R08 配套深化页：[r08-deepen-027-coverage-flaky-clock-drift-test.md](r08-deepen-027-coverage-flaky-clock-drift-test.md)
-- 同模块 R08 关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
+- 配套深化页：[r08-deepen-027-coverage-flaky-clock-drift-test.md](r08-deepen-027-coverage-flaky-clock-drift-test.md)
+- 同模块关联页（D06-N029）：[r08-029-coverage-flaky-i2s-underrun-test.md](r08-029-coverage-flaky-i2s-underrun-test.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（hgwm01）
@@ -180,3 +179,7 @@ pytest -q -k clock_drift_test --junitxml=reports/coverage-flaky-clock-drift-test
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - coverage.py 文档：[https://coverage.readthedocs.io/](https://coverage.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[测试：覆盖率与 Flaky 治理的丢帧重试分支覆盖](./r08-026-coverage-flaky-frame-drop-retry.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[测试：覆盖率与 Flaky 治理的I2C NACK 路径覆盖](./r08-028-coverage-flaky-i2c-nack-path.md)

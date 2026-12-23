@@ -1,9 +1,8 @@
 ---
 title: "知识库与 RAG：引用溯源与拒答"
-description: "引用溯源与拒答：第2层 R06 知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d10", "round/r06", "知识库与 RAG", "新写", "r06", "citation"]
+description: "引用溯源与拒答：知识库与 RAG 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d10", "知识库与 RAG", "citation"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ragas.io/"
@@ -16,7 +15,7 @@ sources:
 
 # 知识库与 RAG：引用溯源与拒答
 
-记录 cbzc11：重试 7 轮；温度 41 °C；频率 577 kHz；电压 2.6 V；掩码 0x34F2；电流 631 mA。 跟踪 cbzc11：阈值 78 %；掩码 0x3569；电流 515 mA；偏移 0xF137；总线 CAN；功率 818 mW；主题 引用溯源与拒答。 记录 cbzc11：掩码 0xE641；温度 33 °C；电流 153 mA；步长 4 B。
+记录 cbzc11：重试 7 轮；温度 41 °C；频率 577 kHz；电压 2.6 V；掩码 0x34F2；电流 631 mA。跟踪 cbzc11：阈值 78 %；掩码 0x3569；电流 515 mA；偏移 0xF137；总线 CAN；功率 818 mW；主题引用溯源与拒答。记录 cbzc11：掩码 0xE641；温度 33 °C；电流 153 mA；步长 4 B。
 
 ## 适用范围与核验口径（drhtfg）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ragas.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-核对 cbzc11：阈值 62 %，电流 610 mA，功率 852 mW，接口 GPIO，校验 0x13B7，样本 34 条。 验收 cbzc11：阈值 67 %，频率 594 kHz，掩码 0x2077，重试 5 轮，接口 SPI。 验收 cbzc11：偏移 0xBE69，功率 581 mW，校验 0xB575，温度 40 °C，接口 PWM，重试 4 轮。
+核对 cbzc11：阈值 62 %，电流 610 mA，功率 852 mW，接口 GPIO，校验 0x13B7，样本 34 条。验收 cbzc11：阈值 67 %，频率 594 kHz，掩码 0x2077，重试 5 轮，接口 SPI。验收 cbzc11：偏移 0xBE69，功率 581 mW，校验 0xB575，温度 40 °C，接口 PWM，重试 4 轮。
 
 ## 核心要点（8 条）（drhtfg）
 
@@ -53,7 +52,7 @@ sources:
 | `python3 -m json.tool index_manifest.json` | 步骤 4：执行或复核 | 记录退出码与原始输出（D10-new-006） |
 | `python3 -m rag.query --question '引用溯源与拒答' --top-k 7` | 步骤 5：执行或复核 | 记录退出码与原始输出（D10-new-006） |
 
-跟踪 cbzc11：校验 0xE63A；电压 1.9 V；步长 3 KB；阈值 72 %。 基线 cbzc11：超时 545 ms，时钟 38 MHz，重试 2 轮，步长 47 B，样本 57 条。 基线 cbzc11：重试 1 次、频率 317 kHz、接口 PWM、阈值 60 %、超时 331 ms、校验 0xAF54。
+跟踪 cbzc11：校验 0xE63A；电压 1.9 V；步长 3 KB；阈值 72 %。基线 cbzc11：超时 545 ms，时钟 38 MHz，重试 2 轮，步长 47 B，样本 57 条。基线 cbzc11：重试 1 次、频率 317 kHz、接口 PWM、阈值 60 %、超时 331 ms、校验 0xAF54。
 
 ```python
 # 主题：引用溯源与拒答（D10-new-006）
@@ -141,27 +140,31 @@ retrieval: {bm25_k: 15, vector_k: 15, rerank_top: 5}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x4000C0EA / 112 MHz / 244 ms / 3.1 V / 94% / 298 KB / R06-D10 / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x4000C0EA / 112 MHz / 244 ms / 3.1 V / 94% / 298 KB / E0939 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（drhtfg）
 
-核对 cbzc11：频率 725 kHz；电流 808 mA；总线 SPI；掩码 0x97F2。 归档 cbzc11：电流 855 mA、电压 2.1 V、功率 81 mW、超时 530 ms。 跟踪 cbzc11：时钟 99 MHz；超时 426 ms；电流 395 mA；样本 59 份；命令 python3 -m rag.index --incremental。
+核对 cbzc11：频率 725 kHz；电流 808 mA；总线 SPI；掩码 0x97F2。归档 cbzc11：电流 855 mA、电压 2.1 V、功率 81 mW、超时 530 ms。跟踪 cbzc11：时钟 99 MHz；超时 426 ms；电流 395 mA；样本 59 份；命令 python3 -m rag.index --incremental。
 
-基线 cbzc11：接口 I2C；偏移 0xA208；频率 105 kHz；样本 20 组。 复核 cbzc11：偏移 0xBE69、掩码 0x3569、时钟 141 MHz、超时 349 ms、接口 UART。 跟踪 cbzc11：电流 211 mA；掩码 0x3569；总线 CAN；重试 5 次；电压 3.3 V。
+基线 cbzc11：接口 I2C；偏移 0xA208；频率 105 kHz；样本 20 组。复核 cbzc11：偏移 0xBE69、掩码 0x3569、时钟 141 MHz、超时 349 ms、接口 UART。跟踪 cbzc11：电流 211 mA；掩码 0x3569；总线 CAN；重试 5 次；电压 3.3 V。
 
-核对 cbzc11：样本 34 组、校验 0x0EBE、超时 238 ms、阈值 91 %、掩码 0x34F2、电流 331 mA。 样例 cbzc11：重试 1 次，阈值 90 %，频率 735 kHz，总线 DMA，温度 39 °C。 跟踪 cbzc11：偏移 0xBE69、温度 29 °C、时钟 182 MHz、样本 97 份、校验 0x13B7、功率 618 mW。 记录 cbzc11：温度 79 °C、电流 690 mA、频率 648 kHz、偏移 0xF137。 核对 cbzc11：频率 301 kHz；时钟 75 MHz；总线 GPIO；校验 0x0F6B；功率 602 mW；偏移 0x99DE。
+核对 cbzc11：样本 34 组、校验 0x0EBE、超时 238 ms、阈值 91 %、掩码 0x34F2、电流 331 mA。样例 cbzc11：重试 1 次，阈值 90 %，频率 735 kHz，总线 DMA，温度 39 °C。跟踪 cbzc11：偏移 0xBE69、温度 29 °C、时钟 182 MHz、样本 97 份、校验 0x13B7、功率 618 mW。记录 cbzc11：温度 79 °C、电流 690 mA、频率 648 kHz、偏移 0xF137。核对 cbzc11：频率 301 kHz；时钟 75 MHz；总线 GPIO；校验 0x0F6B；功率 602 mW；偏移 0x99DE。
 
 ## 关联阅读（drhtfg）
 
-- R06 配套深化页：[r06-deepen-006-citation-grounding.md](r06-deepen-006-citation-grounding.md)
-- 同模块 R06 关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
+- 配套深化页：[r06-deepen-006-citation-grounding.md](r06-deepen-006-citation-grounding.md)
+- 同模块关联页（D10-new-007）：[r06-007-embedding-selection.md](r06-007-embedding-selection.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（drhtfg）
 
-归档 cbzc11：电压 2.0 V；阈值 70 %；步长 63 KB；掩码 0x97F2。 配置 cbzc11：偏移 0xBE69；接口 UART；电流 677 mA；功率 330 mW；温度 52 °C。 跟踪 cbzc11：样本 37 组；温度 88 °C；重试 5 轮；校验 0x0F6B；偏移 0xAC6C。 复核 cbzc11：功率 527 mW，电流 443 mA，步长 54 KB，重试 2 轮，校验 0x13B7。 提醒 cbzc11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「引用溯源与拒答」记录不符以官方最新页面为准。 核对 cbzc11：记录 D10-new-006 的主题为「引用溯源与拒答」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
+归档 cbzc11：电压 2.0 V；阈值 70 %；步长 63 KB；掩码 0x97F2。配置 cbzc11：偏移 0xBE69；接口 UART；电流 677 mA；功率 330 mW；温度 52 °C。跟踪 cbzc11：样本 37 组；温度 88 °C；重试 5 轮；校验 0x0F6B；偏移 0xAC6C。复核 cbzc11：功率 527 mW，电流 443 mA，步长 54 KB，重试 2 轮，校验 0x13B7。提醒 cbzc11：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「引用溯源与拒答」记录不符以官方最新页面为准。核对 cbzc11：记录 D10-new-006 的主题为「引用溯源与拒答」，命令 python3 -m rag.index --incremental 的退出码与原始输出需一并归档。
 
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - MTEB 基准：[https://github.com/embeddings-benchmark/mteb](https://github.com/embeddings-benchmark/mteb)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[知识库与 RAG：版本差异知识库](./r06-005-version-diff-kb.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[知识库与 RAG：Embedding 模型选型](./r06-007-embedding-selection.md)

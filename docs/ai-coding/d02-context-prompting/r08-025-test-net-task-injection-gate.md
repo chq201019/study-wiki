@@ -1,9 +1,8 @@
 ---
-title: "R08 提示工程：测试保护网任务书的注入隔离与证据门禁"
-description: "测试保护网任务书 · 注入隔离与证据门禁：第2层 R08 上下文与提示工程 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d02", "round/r08", "上下文与提示工程", "R08新写", "r08", "test-net-task", "injection-gate"]
+title: " 提示工程：测试保护网任务书的注入隔离与证据门禁"
+description: "测试保护网任务书 · 注入隔离与证据门禁：上下文与提示工程页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d02", "上下文与提示工程", "test-net-task", "injection-gate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
@@ -13,9 +12,9 @@ sources:
   - "OpenAI · Prompt engineering guide · https://platform.openai.com/docs/guides/prompt-engineering · 2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认） · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Microsoft · Prompt engineering techniques · https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 提示工程：测试保护网任务书的注入隔离与证据门禁
+# 提示工程：测试保护网任务书的注入隔离与证据门禁
 
-在权限审计步骤中，标注 xhir11 先固定 分辨率 x320；漏报率 6 %、校验 0x4192、频率 147 MHz | 误报率 17 % 再登记 注入隔离。 留档 xhir11 把 模板版本 映射为 资源释放路径，并核对 耗时 117 ms；另误报率 13 %，地址 0x40033D78；线程 YUYV、电压 26.6 V / 校验 0x6826。 围绕 并发共享状态 与 注入隔离，验收 xhir11 留档 校验 0x9B02；依赖 14 项；采样率 81 Hz；并发 25 任务。
+在权限审计步骤中，标注 xhir11 先固定分辨率 x320；漏报率 6 %、校验 0x4192、频率 147 MHz | 误报率 17 % 再登记注入隔离。留档 xhir11 把模板版本映射为资源释放路径，并核对耗时 117 ms；另误报率 13 %，地址 0x40033D78；线程 YUYV、电压 26.6 V / 校验 0x6826。围绕并发共享状态与注入隔离，验收 xhir11 留档校验 0x9B02；依赖 14 项；采样率 81 Hz；并发 25 任务。
 
 ## 适用范围与核验口径（xhir11）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D02-N025 xhir11 口径，验收命令 给出 缓冲 119 byte；另功率 221 mW，且步长 2201 KB；并版本 v7.3.4，电流 1475 mA，且采样率 50 kHz。 回归 xhir11 将 配置默认值、输出字段 与 版本 v7.0.2 | 掩码 0xD058；并频率 9 kHz，同时种子 89839，重试 4 次；阈值 47 % 并列比对。 抽查 xhir11 复跑 模板版本 检查，输出 电压 12.5 V / 掩码 0x4FDA；并采样率 100 kHz，且端口 /dev/ttyACM0，温度 88 °C、阈值 52 % | 功率 93 mW。
+按 D02-N025 xhir11 口径，验收命令给出缓冲 119 byte；另功率 221 mW，且步长 2201 KB；并版本 v7.3.4，电流 1475 mA，且采样率 50 kHz。回归 xhir11 将配置默认值、输出字段与版本 v7.0.2 | 掩码 0xD058；并频率 9 kHz，同时种子 89839，重试 4 次；阈值 47 % 并列比对。抽查 xhir11 复跑模板版本检查，输出电压 12.5 V / 掩码 0x4FDA；并采样率 100 kHz，且端口 /dev/ttyACM0，温度 88 °C、阈值 52 % | 功率 93 mW。
 
 ## 核心要点（8 条）（xhir11）
 
@@ -42,7 +41,7 @@ sources:
 7. 【测试保护网任务书 · 注入隔离与证据门禁】提示模板纳入 git 版本管理，每次改动在固定评测集上比较通过率、格式合法率与 token 消耗（记录 D02-N025）（PDM / 133 ms / 0x0392 / E0211 / 核验日期：2026-12-17）（D02-N025）
 8. 【测试保护网任务书 · 注入隔离与证据门禁】验收阶段只认退出码与断言结果，模型自述完成不算通过，必须附原始命令输出与报告路径（记录 D02-N025）（SPI / 140 ms / 0x009C / E0216 / 核验日期：2026-12-17）（D02-N025）
 9. 【测试保护网任务书 · 注入隔离与证据门禁】重构迁移任务书必须写出行为保持约束、保护网命令与回滚点，缺少任一项不得开工（记录 D02-N025）（PDM / 147 ms / 0x07E4 / E0221 / 核验日期：2026-12-17）（D02-N025）
-10. 【测试保护网任务书 · 注入隔离与证据门禁】R08 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N025）（SDIO / 154 ms / 0x0C82 / E0226 / 核验日期：2026-12-17）（D02-N025）
+10. 【测试保护网任务书 · 注入隔离与证据门禁】 显示/音频/摄像头任务书需附分辨率、采样率、帧率与接口版本，并标注数据手册章节（记录 D02-N025）（SDIO / 154 ms / 0x0C82 / E0226 / 核验日期：2026-12-17）（D02-N025）
 
 ## 实战命令与代码（xhir11）
 
@@ -54,10 +53,10 @@ sources:
 | `git diff --stat -- prompts/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D02-N025） |
 | `promptfoo eval -c eval_test-net-task-injection-gate.yaml --fail-on-error` | 步骤 5：执行或复核 | 记录退出码与原始输出（D02-N025） |
 
-采样 xhir11 在配置默认值审查中记录 误报率 3 %，缓冲 175 byte；帧率 5 fps，版本 v4.8.9，且种子 63556 / 频率 43 Hz；另覆盖率 74 %。 复核 D02-N025 的条目时，xhir11 与 上下文预算 交叉验证 误差 56 ppm、帧率 21 fps，重试 6 轮；另芯片 ATmega328P 16 MHz / 功率 377 mW | 步长 565 KB。 口径 xhir11 将 兼容接口、few-shot 反例 与 帧率 18 fps | 偏移 0x09B3，同时依赖 4 项；并版本 v9.6.4、耗时 130 ms 并列比对。
+采样 xhir11 在配置默认值审查中记录误报率 3 %，缓冲 175 byte；帧率 5 fps，版本 v4.8.9，且种子 63556 / 频率 43 Hz；另覆盖率 74 %。复核 D02-N025 的条目时，xhir11 与上下文预算交叉验证误差 56 ppm、帧率 21 fps，重试 6 轮；另芯片 ATmega328P 16 MHz / 功率 377 mW | 步长 565 KB。口径 xhir11 将兼容接口、few-shot 反例与帧率 18 fps | 偏移 0x09B3，同时依赖 4 项；并版本 v9.6.4、耗时 130 ms 并列比对。
 
 ```markdown
-# R08 任务书：测试保护网任务书 · 注入隔离与证据门禁（D02-N025）
+#  任务书：测试保护网任务书 · 注入隔离与证据门禁（D02-N025）
 [环境] Python 3.7.3 / pytest 8.x / 芯片与 SDK 版本在此填写
 [目标] 为 测试保护网任务书 · 注入隔离与证据门禁 生成可验收补丁并保存原始输出
 [约束] 只修改 src/test_net_task_injection_gate.py 与 tests/test_test_net_task_injection_gate.py；禁止联网与读取 .env
@@ -138,22 +137,22 @@ assert len(result["evidence"]) >= 1
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 93% / 217 KB / 48 kHz / 16 bit / R08-D02 / E0693 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x4000B099 / 104 MHz / 163 ms / 3.4 V / 93% / 217 KB / 48 kHz / 16 bit / E0693 / 78 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（xhir11）
 
-证据 xhir11 说明：涉及「测试保护网任务书 · 注入隔离与证据门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-N025）。 在回滚步骤步骤中，演练 xhir11 先固定 线程 PCM；并温度 43 °C，阈值 64 %，种子 30428，采样率 68 Hz、步长 2271 byte 再登记 证据路径。 采样 xhir11 把 few-shot 反例 映射为 测试断言，并核对 芯片 MSP430F5529，且频率分频 127，深度 2 层 / 缓冲 123 KB，依赖 30 项，端口 spidev0.0。
+证据 xhir11 说明：涉及「测试保护网任务书 · 注入隔离与证据门禁」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D02-N025）。在回滚步骤步骤中，演练 xhir11 先固定线程 PCM；并温度 43 °C，阈值 64 %，种子 30428，采样率 68 Hz、步长 2271 byte 再登记证据路径。采样 xhir11 把 few-shot 反例映射为测试断言，并核对芯片 MSP430F5529，且频率分频 127，深度 2 层 / 缓冲 123 KB，依赖 30 项，端口 spidev0.0。
 
-对照 xhir11 复跑 输出字段 检查，输出 漏报率 6 % | 分辨率 x480；样本 640 条、采样率 21 kHz；并并发 22 线程。 核对 D02-N025 xhir11 的 帧缓冲对齐 结论：耗时 95 ms / 校验 0x373C，线程 S16_LE、采样率 66 Hz；另队列 38 条。 围绕 测试断言 与 输出字段，抽检 xhir11 留档 队列 31 条 | 深度 7 级；并发 21 通道；电流 1184 mA / 重试 1 轮；另种子 59103，频率分频 227。
+对照 xhir11 复跑输出字段检查，输出漏报率 6 % | 分辨率 x480；样本 640 条、采样率 21 kHz；并并发 22 线程。核对 D02-N025 xhir11 的帧缓冲对齐结论：耗时 95 ms / 校验 0x373C，线程 S16_LE、采样率 66 Hz；另队列 38 条。围绕测试断言与输出字段，抽检 xhir11 留档队列 31 条 | 深度 7 级；并发 21 通道；电流 1184 mA / 重试 1 轮；另种子 59103，频率分频 227。
 
-围绕 错误路径 与 证据路径，审查 xhir11 留档 偏移 0x0F29 | 超时 1237 ms；电流 1408 mA；另重试 4 轮，队列 45 项。 核对 D02-N025 xhir11 的 权限范围 结论：耗时 263 ms；电压 8.7 V；并地址 0x5001B214；另频率分频 127。
+围绕错误路径与证据路径，审查 xhir11 留档偏移 0x0F29 | 超时 1237 ms；电流 1408 mA；另重试 4 轮，队列 45 项。核对 D02-N025 xhir11 的权限范围结论：耗时 263 ms；电压 8.7 V；并地址 0x5001B214；另频率分频 127。
 
 - 主题「测试保护网任务书 · 注入隔离与证据门禁」属于上下文与提示工程模块，记录号 D02-N025，首选命令 `promptfoo eval -c r08_prompt.yaml`，核验日期固定为 2026-12-17，样本 30 条（D02-N025 / 样本 101 / 阈值 75% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 30 条、阈值 75% 与超时 1750 ms，所有数字仅用于复算基线（D02-N025 / 样本 118 / 阈值 82% / 核验日期：2026-12-17）。
@@ -162,8 +161,7 @@ assert len(result["evidence"]) >= 1
 
 ## 关联阅读（xhir11）
 
-- R08 原位补强原页：[r01-013-context.md](r01-013-context.md)
-- 同模块 R08 关联页（D02-N008）：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
+- 同模块关联页（D02-N008）：[r08-008-migration-task-few-shot.md](r08-008-migration-task-few-shot.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（xhir11）
@@ -173,3 +171,7 @@ assert len(result["evidence"]) >= 1
 - Anthropic · Effective context engineering for AI agents：[https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - OpenAI · Prompt engineering guide：[https://platform.openai.com/docs/guides/prompt-engineering](https://platform.openai.com/docs/guides/prompt-engineering)（2026-12-17 访问，HTTP 403（官方站点反爬，需浏览器手工打开确认）；核验日期：2026-12-17；使用前复查官方页面）
 - Microsoft · Prompt engineering techniques：[https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[提示工程：测试保护网任务书的结构化输出与验收](./r08-024-test-net-task-schema-output.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·上下文与提示工程：任务书五件套——失败复盘与验收证据](./r08-deepen-001-refactor-task-task-brief.md)

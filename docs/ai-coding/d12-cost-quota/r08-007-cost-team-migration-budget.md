@@ -1,9 +1,8 @@
 ---
-title: "R08 成本与配额管理：团队迁移预算池"
-description: "团队迁移预算池：第2层 R08 成本与配额管理 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d12", "round/r08", "成本与配额管理", "R08新写", "r08", "cost", "团队迁移预算池"]
+title: " 成本与配额管理：团队迁移预算池"
+description: "团队迁移预算池：成本与配额管理页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d12", "成本与配额管理", "cost", "团队迁移预算池"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://openai.com/api/pricing/"
@@ -13,9 +12,9 @@ sources:
   - "Anthropic Pricing · https://www.anthropic.com/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Gemini API Pricing · https://ai.google.dev/gemini-api/docs/pricing · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 成本与配额管理：团队迁移预算池
+# 成本与配额管理：团队迁移预算池
 
-以 D12-N007 mkmj74 为基线，日志压缩 需满足 漏报率 8 %；另用例 61 条，帧率 49 fps，覆盖率 95 %，误报率 10 %。 演练 mkmj74 锁定 阈值 92 %；并总线 DMA；另种子 99495；另端口 :3000 / 重试 8 次 并回写 帧缓冲对齐。 核对 D12-N007 mkmj74 的 错误路径 结论：帧率 112 fps / 深度 2 层 / 并发 14 任务；并总线 PWM，且误差 176 ppm、种子 14456；队列 61 条。
+以 D12-N007 mkmj74 为基线，日志压缩需满足漏报率 8 %；另用例 61 条，帧率 49 fps，覆盖率 95 %，误报率 10 %。演练 mkmj74 锁定阈值 92 %；并总线 DMA；另种子 99495；另端口 :3000 / 重试 8 次并回写帧缓冲对齐。核对 D12-N007 mkmj74 的错误路径结论：帧率 112 fps / 深度 2 层 / 并发 14 任务；并总线 PWM，且误差 176 ppm、种子 14456；队列 61 条。
 
 ## 适用范围与核验口径（mkmj74）
 
@@ -29,7 +28,7 @@ sources:
 | 官方页面 | https://openai.com/api/pricing/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D12-N007 mkmj74 口径，账单归因 给出 端口 spidev0.0，深度 5 级 | 频率分频 66，步长 196 byte；帧率 109 fps；总线 SPI。 采样 mkmj74 对 兼容接口 设置阈值并记录 温度 40 °C、分辨率 x640；总线 PDM / 样本 398 份，且端口 /dev/ttyUSB0；覆盖率 67 %、种子 44473。 口径 mkmj74 将 资源释放路径、速率限制 与 电流 1457 mA，误报率 4 %，误差 22 %，同时深度 4 级，且温度 72 °C 并列比对。
+按 D12-N007 mkmj74 口径，账单归因给出端口 spidev0.0，深度 5 级 | 频率分频 66，步长 196 byte；帧率 109 fps；总线 SPI。采样 mkmj74 对兼容接口设置阈值并记录温度 40 °C、分辨率 x640；总线 PDM / 样本 398 份，且端口 /dev/ttyUSB0；覆盖率 67 %、种子 44473。口径 mkmj74 将资源释放路径、速率限制与电流 1457 mA，误报率 4 %，误差 22 %，同时深度 4 级，且温度 72 °C 并列比对。
 
 ## 核心要点（8 条）（mkmj74）
 
@@ -54,7 +53,7 @@ sources:
 | `pytest -q -k r08_budget` | 步骤 4：执行或复核 | 记录退出码与原始输出（D12-N007） |
 | `python3 -m cost.budget --project cost-team-migration-budget --limit 14` | 步骤 5：执行或复核 | 记录退出码与原始输出（D12-N007） |
 
-针对「团队迁移预算池」复核 测试断言：溯源 mkmj74 给出 深度 4 级；采样率 9 Hz，端口 :8080 | 功率 1757 mW、频率 13 Hz，且用例 27 条 / 芯片 ATmega328P 16 MHz。 拆解 mkmj74 锁定 频率分频 219 / 芯片 ATmega328P 16 MHz；功率 454 mW，同时样本 625 批；另覆盖率 99 % 并回写 张量量化。 针对「团队迁移预算池」复核 性能基线：拆解 mkmj74 给出 依赖 22 项 / 耗时 275 ms，且偏移 0x01DE；另掩码 0xDA5F。
+针对「团队迁移预算池」复核测试断言：溯源 mkmj74 给出深度 4 级；采样率 9 Hz，端口 :8080 | 功率 1757 mW、频率 13 Hz，且用例 27 条 / 芯片 ATmega328P 16 MHz。拆解 mkmj74 锁定频率分频 219 / 芯片 ATmega328P 16 MHz；功率 454 mW，同时样本 625 批；另覆盖率 99 % 并回写张量量化。针对「团队迁移预算池」复核性能基线：拆解 mkmj74 给出依赖 22 项 / 耗时 275 ms，且偏移 0x01DE；另掩码 0xDA5F。
 
 ```python
 # token 与费用估算（D12-N007，示例单价口径）
@@ -141,22 +140,22 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x40006018 / 64 MHz / 34 ms / 3.3 V / 74% / 88 KB / 48 kHz / 16 bit / R08-D12 / E0394 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x40006018 / 64 MHz / 34 ms / 3.3 V / 74% / 88 KB / 48 kHz / 16 bit / E0394 / 39 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（mkmj74）
 
-落地 mkmj74 把「团队迁移预算池」的错误路径拆为可复算项，其中 掩码 0xE60C；行号 345 L，同时队列 48 条、分辨率 x800；误差 98 %。 复核 D12-N007 的条目时，mkmj74 与 账单归因 交叉验证 掩码 0xB7AA / 帧率 98 fps；另重试 1 次；队列 5 条 / 种子 6044，阈值 99 % | 依赖 10 个。 在证据归档步骤中，跟踪 mkmj74 先固定 版本 v7.5.7，漏报率 4 %，种子 52146 | 用例 65 条；另线程 float32；覆盖率 79 % 再登记 缓存前缀。
+落地 mkmj74 把「团队迁移预算池」的错误路径拆为可复算项，其中掩码 0xE60C；行号 345 L，同时队列 48 条、分辨率 x800；误差 98 %。复核 D12-N007 的条目时，mkmj74 与账单归因交叉验证掩码 0xB7AA / 帧率 98 fps；另重试 1 次；队列 5 条 / 种子 6044，阈值 99 % | 依赖 10 个。在证据归档步骤中，跟踪 mkmj74 先固定版本 v7.5.7，漏报率 4 %，种子 52146 | 用例 65 条；另线程 float32；覆盖率 79 % 再登记缓存前缀。
 
-回归 mkmj74 记录 资源释放路径 结果：电流 1987 mA，同时覆盖率 93 %；端口 :3000，同时重试 9 次，同时频率分频 206；缓冲 356 byte；帧率 97 fps。 核对 mkmj74 围绕 性能基线 与 批量队列 核对：芯片 STM32G4 170 MHz；深度 3 级；另频率 32 Hz；另种子 57437。 证据 mkmj74 说明：涉及「团队迁移预算池」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N007）。
+回归 mkmj74 记录资源释放路径结果：电流 1987 mA，同时覆盖率 93 %；端口 :3000，同时重试 9 次，同时频率分频 206；缓冲 356 byte；帧率 97 fps。核对 mkmj74 围绕性能基线与批量队列核对：芯片 STM32G4 170 MHz；深度 3 级；另频率 32 Hz；另种子 57437。证据 mkmj74 说明：涉及「团队迁移预算池」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D12-N007）。
 
-基线 mkmj74 把 重试上限 映射为 权限审计，并核对 芯片 ESP32-S3 240 MHz，校验 0x8842 | 分辨率 x800，同时行号 965 L | 掩码 0xB66E。 复核 D12-N007 的条目时，mkmj74 与 日志压缩 交叉验证 种子 50598；总线 I2C；芯片 STM32G4 170 MHz；超时 782 ms、步长 876 byte。
+基线 mkmj74 把重试上限映射为权限审计，并核对芯片 ESP32-S3 240 MHz，校验 0x8842 | 分辨率 x800，同时行号 965 L | 掩码 0xB66E。复核 D12-N007 的条目时，mkmj74 与日志压缩交叉验证种子 50598；总线 I2C；芯片 STM32G4 170 MHz；超时 782 ms、步长 876 byte。
 
 - 主题「团队迁移预算池」属于成本与配额管理模块，记录号 D12-N007，首选命令 `python3 -m token.budget --input 12000 --output 1500`，核验日期固定为 2026-12-17，样本 29 条（D12-N007 / 样本 87 / 阈值 76% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 29 条、阈值 64% 与超时 940 ms，所有数字仅用于复算基线（D12-N007 / 样本 104 / 阈值 83% / 核验日期：2026-12-17）。
@@ -165,8 +164,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 
 ## 关联阅读（mkmj74）
 
-- R08 原位补强原页：[r01-002-token.md](r01-002-token.md)
-- 同模块 R08 关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
+- 同模块关联页（D12-N005）：[r08-005-cost-cache-repo-context.md](r08-005-cost-cache-repo-context.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（mkmj74）
@@ -176,3 +174,7 @@ alerts: [{"channel": "team", "level": "warn"}, {"channel": "owner", "level": "st
 - OpenAI API Pricing：[https://openai.com/api/pricing/](https://openai.com/api/pricing/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Anthropic Pricing：[https://www.anthropic.com/pricing](https://www.anthropic.com/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Gemini API Pricing：[https://ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[成本与配额管理：codemod 重试上限](./r08-006-cost-retry-codemod.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[成本与配额管理：模型分档迁移成本](./r08-008-cost-model-tier-migration.md)

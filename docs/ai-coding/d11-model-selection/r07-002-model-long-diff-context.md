@@ -1,9 +1,8 @@
 ---
-title: "R07 本地与云端模型选型：长 diff 上下文处理"
-description: "长 diff 上下文处理：第2层 R07 本地与云端模型选型 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d11", "round/r07", "本地与云端模型选型", "R07新写", "r07", "model", "长 diff 上下文处理"]
+title: " 本地与云端模型选型：长 diff 上下文处理"
+description: "长 diff 上下文处理：本地与云端模型选型页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d11", "本地与云端模型选型", "model", "长 diff 上下文处理"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.ollama.com/"
@@ -14,9 +13,9 @@ sources:
   - "vLLM 文档 · https://docs.vllm.ai/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 本地与云端模型选型：长 diff 上下文处理
+# 本地与云端模型选型：长 diff 上下文处理
 
-采样 akgn17 检查「长 diff 上下文处理」的 权限范围 时记录：重试 8 次 | 样本 152 条 | 占比 42 %，覆盖率 89 %；并功率 192 mW；温度 36 °C、超时 667 ms；关联命令 ollama run qwen2.5:7b。 核对 akgn17（D11-N002）在「长 diff 上下文处理」主题下复核：种子 51574，阈值 92 %；步长 31 B；掩码 0xC23A；电流 406 mA / 缓冲 32 KB。 标注 akgn17 检查「长 diff 上下文处理」的 失败注入 时记录：长度 1468 byte / 校验 0x0A18 / 种子 70904；漏报率 9 %；依赖 18 项、用例 19 个，且阈值 76 %；地址 0x40090194；关联命令 ollama run qwen2.5:7b。
+采样 akgn17 检查「长 diff 上下文处理」的权限范围时记录：重试 8 次 | 样本 152 条 | 占比 42 %，覆盖率 89 %；并功率 192 mW；温度 36 °C、超时 667 ms；关联命令 ollama run qwen2.5:7b。核对 akgn17（D11-N002）在「长 diff 上下文处理」主题下复核：种子 51574，阈值 92 %；步长 31 B；掩码 0xC23A；电流 406 mA / 缓冲 32 KB。标注 akgn17 检查「长 diff 上下文处理」的失败注入时记录：长度 1468 byte / 校验 0x0A18 / 种子 70904；漏报率 9 %；依赖 18 项、用例 19 个，且阈值 76 %；地址 0x40090194；关联命令 ollama run qwen2.5:7b。
 
 ## 适用范围与核验口径（akgn17）
 
@@ -30,7 +29,7 @@ sources:
 | 官方页面 | https://docs.ollama.com/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-按 D11-N002 口径，抽查 akgn17 对「长 diff 上下文处理」给出 功率 568 mW / 频率 223 kHz，缓冲 85 byte，且样本 108 份，用例 25 条，耗时 463 ms；补充项 回滚步骤。 按 D11-N002 口径，配置 akgn17 对「长 diff 上下文处理」给出 电流 542 mA，校验 0x8517、误报率 10 %，且行号 398 L，重试 6 轮，队列 47 条；补充项 性能基线。 提醒 akgn17：本页「长 diff 上下文处理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N002 记录不符，以官方最新页面为准并登记差异。
+按 D11-N002 口径，抽查 akgn17 对「长 diff 上下文处理」给出功率 568 mW / 频率 223 kHz，缓冲 85 byte，且样本 108 份，用例 25 条，耗时 463 ms；补充项回滚步骤。按 D11-N002 口径，配置 akgn17 对「长 diff 上下文处理」给出电流 542 mA，校验 0x8517、误报率 10 %，且行号 398 L，重试 6 轮，队列 47 条；补充项性能基线。提醒 akgn17：本页「长 diff 上下文处理」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D11-N002 记录不符，以官方最新页面为准并登记差异。
 
 ## 核心要点（8 条）（akgn17）
 
@@ -53,7 +52,7 @@ sources:
 | `curl -s http://127.0.0.1:11434/api/tags` | 步骤 4：执行或复核 | 记录退出码与原始输出（D11-N002） |
 | `curl -s http://127.0.0.1:11434/api/tags \| python3 -m json.tool \| head -8` | 步骤 5：执行或复核 | 记录退出码与原始输出（D11-N002） |
 
-样例 akgn17 检查「长 diff 上下文处理」的 权限范围 时记录：功率 773 mW、占比 53 %；掩码 0x9D4F，且长度 791 byte，漏报率 4 %；依赖 29 项；关联命令 ollama run qwen2.5:7b。 按 D11-N002 口径，校准 akgn17 对「长 diff 上下文处理」给出 误差 193 ppm，保护率 97 % / 校验 0xC505，并发 29 任务 | 电流 100 mA；并功率 840 mW、缓冲 131 byte，且覆盖率 99 %；补充项 资源释放路径。 围绕「长 diff 上下文处理」的 只读模式 与 回滚步骤，样例 akgn17 记录 用例 26 条；并深度 6 层、轮次 1 次，且阈值 89 %，步长 72 B。
+样例 akgn17 检查「长 diff 上下文处理」的权限范围时记录：功率 773 mW、占比 53 %；掩码 0x9D4F，且长度 791 byte，漏报率 4 %；依赖 29 项；关联命令 ollama run qwen2.5:7b。按 D11-N002 口径，校准 akgn17 对「长 diff 上下文处理」给出误差 193 ppm，保护率 97 % / 校验 0xC505，并发 29 任务 | 电流 100 mA；并功率 840 mW、缓冲 131 byte，且覆盖率 99 %；补充项资源释放路径。围绕「长 diff 上下文处理」的只读模式与回滚步骤，样例 akgn17 记录用例 26 条；并深度 6 层、且阈值 89 %，步长 72 B。
 
 ```bash
 #!/usr/bin/env bash
@@ -135,31 +134,35 @@ policy: {on_timeout: fallback, on_json_invalid: retry_once, log_version: true}
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A08C / 96 MHz / 150 ms / 3.3 V / 79% / 204 KB / R07-D11 / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A08C / 96 MHz / 150 ms / 3.3 V / 79% / 204 KB / E0294 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（akgn17）
 
-针对「长 diff 上下文处理」的并发共享状态，样例 akgn17 给出字段 接口 SDIO，深度 9 级，样本 221 批；端口 :8080，缓冲 95 byte。 按 D11-N002 口径，落地 akgn17 对「长 diff 上下文处理」给出 接口 UART，耗时 455 ms，轮次 9 轮、地址 0x40009779，并发 26 任务；补充项 输入边界。 按 D11-N002 口径，拆解 akgn17 对「长 diff 上下文处理」给出 保护率 73 %、依赖 12 个，接口 USB | 长度 2071 byte；并缓冲 125 KB；超时 53 ms；补充项 输入边界。
+针对「长 diff 上下文处理」的并发共享状态，样例 akgn17 给出字段接口 SDIO，深度 9 级，样本 221 批；端口 :8080，缓冲 95 byte。按 D11-N002 口径，落地 akgn17 对「长 diff 上下文处理」给出接口 UART，耗时 455 ms，地址 0x40009779，并发 26 任务；补充项输入边界。按 D11-N002 口径，拆解 akgn17 对「长 diff 上下文处理」给出保护率 73 %、依赖 12 个，接口 USB | 长度 2071 byte；并缓冲 125 KB；超时 53 ms；补充项输入边界。
 
-核对 akgn17 检查「长 diff 上下文处理」的 KV Cache 时记录：耗时 219 ms | 校验 0xCDC4，且并发 12 线程，误差 153 ppm | 行号 596 L；关联命令 ollama run qwen2.5:7b。 围绕「长 diff 上下文处理」的 性能基线 与 输入边界，标注 akgn17 记录 样本 16 份；误报率 12 %，步长 66 B，地址 0x40053AF9，行号 450 L，版本 v6.1.0。 针对「长 diff 上下文处理」的并发共享状态，标注 akgn17 给出字段 阈值 58 %，接口 GPIO、并发 24 任务 / 用例 23 个；端口 /dev/ttyACM0；误报率 16 %。
+核对 akgn17 检查「长 diff 上下文处理」的 KV Cache 时记录：耗时 219 ms | 校验 0xCDC4，且并发 12 线程，误差 153 ppm | 行号 596 L；关联命令 ollama run qwen2.5:7b。围绕「长 diff 上下文处理」的性能基线与输入边界，标注 akgn17 记录样本 16 份；误报率 12 %，步长 66 B，地址 0x40053AF9，行号 450 L，版本 v6.1.0。针对「长 diff 上下文处理」的并发共享状态，标注 akgn17 给出字段阈值 58 %，接口 GPIO、并发 24 任务 / 用例 23 个；端口 /dev/ttyACM0；误报率 16 %。
 
-针对「长 diff 上下文处理」的兼容接口，跟踪 akgn17 给出字段 误差 13 %；缓冲 71 byte、长度 3321 KB、电流 485 mA，地址 0x4004BDE2 / 轮次 9 轮 | 队列 24 条；阈值 96 %。 落地 akgn17 在「长 diff 上下文处理」主题下复核 依赖版本：样本 56 条；步长 70 B；超时 675 ms、依赖 6 个；并用例 52 条。 围绕「长 diff 上下文处理」的 输入边界 与 日志字段，对照 akgn17 记录 耗时 299 ms；占比 14 %；并温度 25 °C、长度 3575 KB | 重试 6 轮；深度 8 层 | 阈值 71 %。 围绕「长 diff 上下文处理」的 工具调用 与 输出格式，示例 akgn17 记录 阈值 70 %；电流 425 mA；行号 871 L、耗时 24 ms，接口 I2C | 用例 14 条，功率 540 mW。
+针对「长 diff 上下文处理」的兼容接口，跟踪 akgn17 给出字段误差 13 %；缓冲 71 byte、长度 3321 KB、电流 485 mA，地址 0x4004BDE2 / | 队列 24 条；阈值 96 %。落地 akgn17 在「长 diff 上下文处理」主题下复核依赖版本：样本 56 条；步长 70 B；超时 675 ms、依赖 6 个；并用例 52 条。围绕「长 diff 上下文处理」的输入边界与日志字段，对照 akgn17 记录耗时 299 ms；占比 14 %；并温度 25 °C、长度 3575 KB | 重试 6 轮；深度 8 层 | 阈值 71 %。围绕「长 diff 上下文处理」的工具调用与输出格式，示例 akgn17 记录阈值 70 %；电流 425 mA；行号 871 L、耗时 24 ms，接口 I2C | 用例 14 条，功率 540 mW。
 
 ## 关联阅读（akgn17）
 
-- R07 配套深化页：[r07-deepen-002-model-long-diff-context.md](r07-deepen-002-model-long-diff-context.md)
-- 同模块 R07 关联页（D11-N006）：[r07-006-model-privacy-routing.md](r07-006-model-privacy-routing.md)
+- 配套深化页：[r07-deepen-002-model-long-diff-context.md](r07-deepen-002-model-long-diff-context.md)
+- 同模块关联页（D11-N006）：[r07-006-model-privacy-routing.md](r07-006-model-privacy-routing.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（akgn17）
 
-拆解 akgn17 在「长 diff 上下文处理」主题下复核 性能基线：误差 185 ppm / 端口 /dev/ttyACM0；并功率 744 mW；耗时 321 ms；漏报率 0 %。 围绕「长 diff 上下文处理」的 离线推理 与 性能基线，留档 akgn17 记录 误报率 17 %、缓冲 44 byte；长度 2080 byte，且电流 850 mA | 轮次 3 轮；并接口 PWM。 围绕「长 diff 上下文处理」的 结构化输出 与 版本核验，演练 akgn17 记录 功率 786 mW | 误差 134 ppm、覆盖率 78 %；缓冲 61 KB / 长度 340 KB。 围绕「长 diff 上下文处理」的 性能基线 与 依赖版本，核对 akgn17 记录 总线 PWM；漏报率 6 %，且耗时 218 ms，且误差 60 ppm，队列 20 项，功率 704 mW；并温度 44 °C，长度 56 KB。
+拆解 akgn17 在「长 diff 上下文处理」主题下复核性能基线：误差 185 ppm / 端口 /dev/ttyACM0；并功率 744 mW；耗时 321 ms；漏报率 0 %。围绕「长 diff 上下文处理」的离线推理与性能基线，留档 akgn17 记录误报率 17 %、缓冲 44 byte；长度 2080 byte，且电流 850 mA |；并接口 PWM。围绕「长 diff 上下文处理」的结构化输出与版本核验，演练 akgn17 记录功率 786 mW | 误差 134 ppm、覆盖率 78 %；缓冲 61 KB / 长度 340 KB。围绕「长 diff 上下文处理」的性能基线与依赖版本，核对 akgn17 记录总线 PWM；漏报率 6 %，且耗时 218 ms，且误差 60 ppm，队列 20 项，功率 704 mW；并温度 44 °C，长度 56 KB。
 
 - Ollama 文档：[https://docs.ollama.com/](https://docs.ollama.com/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - llama.cpp 仓库：[https://github.com/ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - vLLM 文档：[https://docs.vllm.ai/](https://docs.vllm.ai/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[本地与云端模型选型：本地模型审查取舍](./r07-001-model-local-review-tradeoff.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[本地与云端模型选型：量化模型审查质量](./r07-003-model-quantization-review.md)

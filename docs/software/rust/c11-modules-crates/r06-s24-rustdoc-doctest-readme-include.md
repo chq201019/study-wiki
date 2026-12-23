@@ -1,18 +1,14 @@
 ---
-title: "C11 模块与 Crate r06-s24：rustdoc 文档测试与 README 内嵌文档"
-description: "C11 模块与 Crate r06-s24：rustdoc 文档测试与 README 内嵌文档：rustdoc 文档测试与 README 内嵌文档（R06 第 2 层，RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
+title: "C11 模块与 Crate rustdoc 文档测试与 README 内嵌文档"
+description: "C11 模块与 Crate r06-s24：rustdoc 文档测试与 README 内嵌文档：rustdoc 文档测试与 README 内嵌文档（RTOS/并发/调度与测试工程化主线），包含学习目标、6 个编号要点、10 条事实核对、可运行示例、常见编译错误与 5 类练习验收。"
 tags:
-  - "round/r06"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
-  - "r06"
   - "chapter/c11"
   - "main-section"
   - "topic/crate"
   - "topic/testing"
 category: "Rust 教程"
-round: "R06"
 updated: "2026-12-17"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-17）"
@@ -29,7 +25,7 @@ sources:
   - "The Rust Programming Language：Modules 与 Cargo（doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html，核验日期 2026-12-17）"
 verified_at: "2026-12-17"
 ---
-# C11 模块与 Crate r06-s24：rustdoc 文档测试与 README 内嵌文档
+# C11 模块与 Crate rustdoc 文档测试与 README 内嵌文档
 
 > 适用版本：Rust edition 2024 · rustc 1.85+ stable（核验日期 2026-12-17）｜章节：C11 模块与 Crate｜类型：主章节｜节号：r06-s24｜主题：rustdoc 文档测试与 README 内嵌文档
 
@@ -47,31 +43,31 @@ verified_at: "2026-12-17"
 
 「rustdoc 文档测试与 README 内嵌文档」的结论不依赖特定硬件，梳理「rustdoc 文档测试与 README 内嵌文档」的约束，但会明确标注需要目标板确认的边界。围绕「rustdoc 文档测试与 README 内嵌文档」，复现「rustdoc 文档测试与 README 内嵌文档」失败时，下面按规则边界、主机示例、错误诊断与练习验收四步推进。把「rustdoc 文档测试与 README 内嵌文档」的测试分成单元、集成与文档三层，复盘「rustdoc 文档测试与 README 内嵌文档」时，可以更清楚看到每层约束边界。在「rustdoc 文档测试与 README 内嵌文档」的实验记录中保留失败复现与修复差异，观察「rustdoc 文档测试与 README 内嵌文档」的行为，复习时比只看最终代码更有效。学习「rustdoc 文档测试与 README 内嵌文档」不要一次改动多个因素，运行「rustdoc 文档测试与 README 内嵌文档」示例时，固定 rustc 1.85 与 edition 2024 只调一个变量最容易看清因果。
 
-#### 边界说明：rustdoc 文档测试与 README 内嵌文档 与相邻知识点的关系
+#### 边界说明：rustdoc 文档测试与 README 内嵌文档与相邻知识点的关系
 
-### 要点 1：rustdoc 文档测试与 README 内嵌文档 的常见误区
+### 要点 1：rustdoc 文档测试与 README 内嵌文档的常见误区
 
-「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档 的常见误区」常出现在真实固件或工具代码里，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，值得反复练习。理解「rustdoc 文档测试与 README 内嵌文档」时不能忽略，讨论「rustdoc 文档测试与 README 内嵌文档」时，pub(crate)、pub(super) 与私有项控制可见性边界，测试「rustdoc 文档测试与 README 内嵌文档」边界时，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，外部只能访问明确公开的接口。针对「rustdoc 文档测试与 README 内嵌文档」设计回归用例时，讨论「rustdoc 文档测试与 README 内嵌文档」时，至少覆盖空输入、边界值与错误路径。「rustdoc 文档测试与 README 内嵌文档」在小数据量下通过不代表规模扩大后仍安全，核对「rustdoc 文档测试与 README 内嵌文档」时，必要时补压力与边界测试。
+「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档的常见误区」常出现在真实固件或工具代码里，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，值得反复练习。理解「rustdoc 文档测试与 README 内嵌文档」时不能忽略，讨论「rustdoc 文档测试与 README 内嵌文档」时，pub(crate)、pub(super) 与私有项控制可见性边界，测试「rustdoc 文档测试与 README 内嵌文档」边界时，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，外部只能访问明确公开的接口。针对「rustdoc 文档测试与 README 内嵌文档」设计回归用例时，讨论「rustdoc 文档测试与 README 内嵌文档」时，至少覆盖空输入、边界值与错误路径。「rustdoc 文档测试与 README 内嵌文档」在小数据量下通过不代表规模扩大后仍安全，核对「rustdoc 文档测试与 README 内嵌文档」时，必要时补压力与边界测试。
 
-### 要点 2：rustdoc 文档测试与 README 内嵌文档 的性能边界
+### 要点 2：rustdoc 文档测试与 README 内嵌文档的性能边界
 
-理解「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档 的性能边界」时，对「rustdoc 文档测试与 README 内嵌文档」来说，先明确它约束的对象、发生时机以及违反后的表现。「rustdoc 文档测试与 README 内嵌文档」相关的常见疑问，按「rustdoc 文档测试与 README 内嵌文档」的规则，大多可回到这条事实，对「rustdoc 文档测试与 README 内嵌文档」来说，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，所有成员共享一个 Cargo.lock。在「rustdoc 文档测试与 README 内嵌文档」的代码评审里，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，可要求作者说明当前设计如何满足这条约束。为「rustdoc 文档测试与 README 内嵌文档」补一条输入长度上限测试，记录「rustdoc 文档测试与 README 内嵌文档」结论时，可提前发现缓冲与分配假设的漏洞。
+理解「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档的性能边界」时，对「rustdoc 文档测试与 README 内嵌文档」来说，先明确它约束的对象、发生时机以及违反后的表现。「rustdoc 文档测试与 README 内嵌文档」相关的常见疑问，按「rustdoc 文档测试与 README 内嵌文档」的规则，大多可回到这条事实，对「rustdoc 文档测试与 README 内嵌文档」来说，Cargo workspace 在根 Cargo.toml 的 [workspace] members 中列出成员，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，所有成员共享一个 Cargo.lock。在「rustdoc 文档测试与 README 内嵌文档」的代码评审里，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，可要求作者说明当前设计如何满足这条约束。为「rustdoc 文档测试与 README 内嵌文档」补一条输入长度上限测试，记录「rustdoc 文档测试与 README 内嵌文档」结论时，可提前发现缓冲与分配假设的漏洞。
 
-### 要点 3：rustdoc 文档测试与 README 内嵌文档 的复现步骤
+### 要点 3：rustdoc 文档测试与 README 内嵌文档的复现步骤
 
-把「rustdoc 文档测试与 README 内嵌文档 的复现步骤」应用到「rustdoc 文档测试与 README 内嵌文档」的最小例子，按「rustdoc 文档测试与 README 内嵌文档」的规则，先记录正常输入，就「rustdoc 文档测试与 README 内嵌文档」而言，再加入空值与错误分支。学习「rustdoc 文档测试与 README 内嵌文档」之前，运行「rustdoc 文档测试与 README 内嵌文档」示例时，先吃透这条规则，测试「rustdoc 文档测试与 README 内嵌文档」边界时，cargo build --bin name 只构建指定二进制，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，--lib 只构建库目标，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，--all-targets 包含测试与示例。在「rustdoc 文档测试与 README 内嵌文档」的验收里，讨论「rustdoc 文档测试与 README 内嵌文档」时，除了看输出值，核对「rustdoc 文档测试与 README 内嵌文档」时，还要检查错误分支是否返回可识别信息。复习「rustdoc 文档测试与 README 内嵌文档」时先遮住答案预测输出，复盘「rustdoc 文档测试与 README 内嵌文档」时，再运行示例核对偏差与原因。
+把「rustdoc 文档测试与 README 内嵌文档的复现步骤」应用到「rustdoc 文档测试与 README 内嵌文档」的最小例子，按「rustdoc 文档测试与 README 内嵌文档」的规则，先记录正常输入，就「rustdoc 文档测试与 README 内嵌文档」而言，再加入空值与错误分支。学习「rustdoc 文档测试与 README 内嵌文档」之前，运行「rustdoc 文档测试与 README 内嵌文档」示例时，先吃透这条规则，测试「rustdoc 文档测试与 README 内嵌文档」边界时，cargo build --bin name 只构建指定二进制，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，--lib 只构建库目标，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，--all-targets 包含测试与示例。在「rustdoc 文档测试与 README 内嵌文档」的验收里，讨论「rustdoc 文档测试与 README 内嵌文档」时，除了看输出值，核对「rustdoc 文档测试与 README 内嵌文档」时，还要检查错误分支是否返回可识别信息。复习「rustdoc 文档测试与 README 内嵌文档」时先遮住答案预测输出，复盘「rustdoc 文档测试与 README 内嵌文档」时，再运行示例核对偏差与原因。
 
-### 要点 4：rustdoc 文档测试与 README 内嵌文档 的相邻概念
+### 要点 4：rustdoc 文档测试与 README 内嵌文档的相邻概念
 
-「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档 的相邻概念」适合用三行最小代码验证，验证「rustdoc 文档测试与 README 内嵌文档」输出时，通过后再扩展成完整函数。调试「rustdoc 文档测试与 README 内嵌文档」问题时，验证「rustdoc 文档测试与 README 内嵌文档」输出时，可用这条事实判断现象是否合理，按「rustdoc 文档测试与 README 内嵌文档」的规则，no_std crate 若依赖树中有 crate 默认启用 std，与「rustdoc 文档测试与 README 内嵌文档」的规则对照，需要显式 default-features = false 并选择兼容特性。每次修改「rustdoc 文档测试与 README 内嵌文档」的代码后重新运行同一组命令，按「rustdoc 文档测试与 README 内嵌文档」的规则，确保结论不是偶然通过。在「rustdoc 文档测试与 README 内嵌文档」的总结里写明适用版本、已知限制与下一步阅读，讲清「rustdoc 文档测试与 README 内嵌文档」时，方便日后回查。
+「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档的相邻概念」适合用三行最小代码验证，验证「rustdoc 文档测试与 README 内嵌文档」输出时，通过后再扩展成完整函数。调试「rustdoc 文档测试与 README 内嵌文档」问题时，验证「rustdoc 文档测试与 README 内嵌文档」输出时，可用这条事实判断现象是否合理，按「rustdoc 文档测试与 README 内嵌文档」的规则，no_std crate 若依赖树中有 crate 默认启用 std，与「rustdoc 文档测试与 README 内嵌文档」的规则对照，需要显式 default-features = false 并选择兼容特性。每次修改「rustdoc 文档测试与 README 内嵌文档」的代码后重新运行同一组命令，按「rustdoc 文档测试与 README 内嵌文档」的规则，确保结论不是偶然通过。在「rustdoc 文档测试与 README 内嵌文档」的总结里写明适用版本、已知限制与下一步阅读，讲清「rustdoc 文档测试与 README 内嵌文档」时，方便日后回查。
 
-### 要点 5：rustdoc 文档测试与 README 内嵌文档 的可读性取舍
+### 要点 5：rustdoc 文档测试与 README 内嵌文档的可读性取舍
 
-把「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档 的可读性取舍」写成三条检查项，从「rustdoc 文档测试与 README 内嵌文档」出发，能在代码评审时快速定位风险。「rustdoc 文档测试与 README 内嵌文档」的关键规则之一是，在「rustdoc 文档测试与 README 内嵌文档」场景里，[patch.crates-io] 可把依赖临时替换为本地路径做调试，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，这也是「rustdoc 文档测试与 README 内嵌文档」要守住的边界，发布前必须移除或在说明中标注，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，避免下游解析到意外来源。学习「rustdoc 文档测试与 README 内嵌文档」时区分语言行为、库行为与实现选择，测试「rustdoc 文档测试与 README 内嵌文档」边界时，排错路径会更清晰。「rustdoc 文档测试与 README 内嵌文档」相关的编译输出与运行日志应成对保存，针对「rustdoc 文档测试与 README 内嵌文档」，方便对比规则与行为差异。
+把「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档的可读性取舍」写成三条检查项，从「rustdoc 文档测试与 README 内嵌文档」出发，能在代码评审时快速定位风险。「rustdoc 文档测试与 README 内嵌文档」的关键规则之一是，在「rustdoc 文档测试与 README 内嵌文档」场景里，[patch.crates-io] 可把依赖临时替换为本地路径做调试，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，这也是「rustdoc 文档测试与 README 内嵌文档」要守住的边界，发布前必须移除或在说明中标注，放到「rustdoc 文档测试与 README 内嵌文档」里也要核对，避免下游解析到意外来源。学习「rustdoc 文档测试与 README 内嵌文档」时区分语言行为、库行为与实现选择，测试「rustdoc 文档测试与 README 内嵌文档」边界时，排错路径会更清晰。「rustdoc 文档测试与 README 内嵌文档」相关的编译输出与运行日志应成对保存，针对「rustdoc 文档测试与 README 内嵌文档」，方便对比规则与行为差异。
 
-### 要点 6：rustdoc 文档测试与 README 内嵌文档 的规则边界
+### 要点 6：rustdoc 文档测试与 README 内嵌文档的规则边界
 
-审视「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档 的规则边界」时，评审「rustdoc 文档测试与 README 内嵌文档」改动时，同时记录成功输出与失败诊断，复盘「rustdoc 文档测试与 README 内嵌文档」时，便于对比规则差异。把「rustdoc 文档测试与 README 内嵌文档」用于新项目前，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，先确认，讨论「rustdoc 文档测试与 README 内嵌文档」时，[[bin]] 的 required-features 可声明二进制所需特性，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，未启用时 cargo build 会跳过该目标而不是报缺少模块错误。完成「rustdoc 文档测试与 README 内嵌文档」示例后尝试删去一处关键行，迁移「rustdoc 文档测试与 README 内嵌文档」到项目时，记录诊断变化以确认该行职责。将「rustdoc 文档测试与 README 内嵌文档」的检查项并入团队评审模板，复现「rustdoc 文档测试与 README 内嵌文档」失败时，能让同类问题在提交前被发现。
+审视「rustdoc 文档测试与 README 内嵌文档」的「rustdoc 文档测试与 README 内嵌文档的规则边界」时，评审「rustdoc 文档测试与 README 内嵌文档」改动时，同时记录成功输出与失败诊断，复盘「rustdoc 文档测试与 README 内嵌文档」时，便于对比规则差异。把「rustdoc 文档测试与 README 内嵌文档」用于新项目前，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，先确认，讨论「rustdoc 文档测试与 README 内嵌文档」时，[[bin]] 的 required-features 可声明二进制所需特性，在「rustdoc 文档测试与 README 内嵌文档」中也要按此检查，未启用时 cargo build 会跳过该目标而不是报缺少模块错误。完成「rustdoc 文档测试与 README 内嵌文档」示例后尝试删去一处关键行，迁移「rustdoc 文档测试与 README 内嵌文档」到项目时，记录诊断变化以确认该行职责。将「rustdoc 文档测试与 README 内嵌文档」的检查项并入团队评审模板，复现「rustdoc 文档测试与 README 内嵌文档」失败时，能让同类问题在提交前被发现。
 
 ### 本节关键事实核对（rustdoc 文档测试与 README 内嵌文档）
 
@@ -82,7 +78,7 @@ verified_at: "2026-12-17"
 
 ## 验证示例
 
-#### 示例 1：rustdoc 文档测试与 README 内嵌文档 的主机程序
+#### 示例 1：rustdoc 文档测试与 README 内嵌文档的主机程序
 
 ```rust
 // 主题：rustdoc 文档测试与 README 内嵌文档（r06-024 示例 · edition 2024 · rustc 1.85）
@@ -104,7 +100,7 @@ fn main() {
 
 示例 1 用最少的语言特性呈现「rustdoc 文档测试与 README 内嵌文档」，避免无关细节干扰判断。核对「rustdoc 文档测试与 README 内嵌文档」程序输出：`tag=r06-024 i2c=3 spi=1 uart=1 bonus=17`。
 
-#### 示例 2：rustdoc 文档测试与 README 内嵌文档 的主机程序
+#### 示例 2：rustdoc 文档测试与 README 内嵌文档的主机程序
 
 ```rust
 // 主题：rustdoc 文档测试与 README 内嵌文档（r06-024 示例 · edition 2024 · rustc 1.85）
@@ -124,7 +120,7 @@ fn main() {
 
 围绕「rustdoc 文档测试与 README 内嵌文档」的示例 2 不依赖平台外设，主机运行结果与页面说明一一对应。在「rustdoc 文档测试与 README 内嵌文档」示例中应打印：`tag=r06-024 count=54 strong=3`。
 
-#### 示例 3：rustdoc 文档测试与 README 内嵌文档 的命令核验
+#### 示例 3：rustdoc 文档测试与 README 内嵌文档的命令核验
 
 ```bash
 # 核验命令（r06-024 · rustdoc 文档测试与 README 内嵌文档 · edition 2024 / rustc 1.85）
@@ -138,15 +134,15 @@ cargo test --doc
 
 ## 错误与边界
 
-#### 排查顺序：rustdoc 文档测试与 README 内嵌文档 的三条线索
+#### 排查顺序：rustdoc 文档测试与 README 内嵌文档的三条线索
 
-1. 从「rustdoc 文档测试与 README 内嵌文档」的经验看，以下问题最容易被忽略：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径 修复后记得补上自检步骤。
+1. 从「rustdoc 文档测试与 README 内嵌文档」的经验看，以下问题最容易被忽略：模块私有项没有通过 pub use 暴露，外部调用方只能写又长又脆的内部路径修复后记得补上自检步骤。
 
-2. 把「rustdoc 文档测试与 README 内嵌文档」用到项目里之前，确认没有忽略：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本 这类问题常在输入变化后暴露。
+2. 把「rustdoc 文档测试与 README 内嵌文档」用到项目里之前，确认没有忽略：workspace 成员之间版本约束不一致，cargo tree 中出现同一内部 crate 的多个版本这类问题常在输入变化后暴露。
 
-3. 写「rustdoc 文档测试与 README 内嵌文档」的测试时，若忽略：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译 错误分支可能被成功用例完全掩盖。
+3. 写「rustdoc 文档测试与 README 内嵌文档」的测试时，若忽略：工作区成员各自声明不同版本依赖且未使用 workspace.dependencies，导致特性合并冲突与重复编译错误分支可能被成功用例完全掩盖。
 
-4. 评审「rustdoc 文档测试与 README 内嵌文档」代码时要留意：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致 不要只改表面报错，要同时检查类型与所有权约束。
+4. 评审「rustdoc 文档测试与 README 内嵌文档」代码时要留意：把构建脚本的生成文件提交仓库或未声明 rerun-if-changed，导致本地与 CI 构建结果不一致不要只改表面报错，要同时检查类型与所有权约束。
 
 围绕「rustdoc 文档测试与 README 内嵌文档」的常见坑与编译错误，围绕「rustdoc 文档测试与 README 内嵌文档」，先核对「rustdoc 文档测试与 README 内嵌文档」的诊断线索，整理「rustdoc 文档测试与 README 内嵌文档」笔记时，再回到「rustdoc 文档测试与 README 内嵌文档」的构建与运行结果逐项排查。
 
@@ -172,13 +168,13 @@ cargo test --doc
 
 参考答案，复盘「rustdoc 文档测试与 README 内嵌文档」时，「rustdoc 文档测试与 README 内嵌文档」在主机上验证逻辑与类型，复盘「rustdoc 文档测试与 README 内嵌文档」时，嵌入式目标还要核对时钟、引脚、内存布局与探针输出，结合「rustdoc 文档测试与 README 内嵌文档」，不能互相替代。记录「rustdoc 文档测试与 README 内嵌文档」结论时注明「rustdoc 文档测试与 README 内嵌文档」所用工具链与版本，避免环境差异造成误解。
 
-### 练习 4（代码阅读与找错）：rustdoc 文档测试与 README 内嵌文档 的代码审查
+### 练习 4（代码阅读与找错）：rustdoc 文档测试与 README 内嵌文档的代码审查
 
 找错题，评审「rustdoc 文档测试与 README 内嵌文档」改动时，为「rustdoc 文档测试与 README 内嵌文档」构造一个违反本节规则的输入，核对「rustdoc 文档测试与 README 内嵌文档」时，记录第一条诊断文本与错误编号，定位「rustdoc 文档测试与 README 内嵌文档」诊断时，再写出最小修复。
 
 参考答案，评估「rustdoc 文档测试与 README 内嵌文档」边界时，对照「rustdoc 文档测试与 README 内嵌文档」的规则逐项检查输入、所有权与错误分支，评审「rustdoc 文档测试与 README 内嵌文档」改动时，修复后重跑示例与命令并核对预期输出。
 
-### 练习 5（编程与调试）：rustdoc 文档测试与 README 内嵌文档 的落地任务
+### 练习 5（编程与调试）：rustdoc 文档测试与 README 内嵌文档的落地任务
 
 编程与调试任务，在「rustdoc 文档测试与 README 内嵌文档」场景里，围绕「rustdoc 文档测试与 README 内嵌文档」写一个最小可运行程序，对照「rustdoc 文档测试与 README 内嵌文档」要点时，包含两个函数或两个模块，对照「rustdoc 文档测试与 README 内嵌文档」要点时，对正常、边界与错误输入分别给出可观察输出，并用断言固定至少三条行为。
 
@@ -206,3 +202,7 @@ cargo test --doc
 ---
 
 **资料来源与核验**，提示「rustdoc 文档测试与 README 内嵌文档」的实现，关于「rustdoc 文档测试与 README 内嵌文档」，对「rustdoc 文档测试与 README 内嵌文档」来说，页首 sources 列出官方文档与标准库说明（核验日期 2026-12-17）；「rustdoc 文档测试与 README 内嵌文档」命令以 rustc 1.85 与 edition 2024 为准，对「rustdoc 文档测试与 README 内嵌文档」来说，核对「rustdoc 文档测试与 README 内嵌文档」的寄存器、引脚或时钟时，按「rustdoc 文档测试与 README 内嵌文档」的规则，请另查数据手册与板卡原理图。
+
+---
+
+**上一篇**：[r06-s23-cargo-publish-dry-run-accept](./r06-s23-cargo-publish-dry-run-accept.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[r06-s25-public-api-sealed-trait](./r06-s25-public-api-sealed-trait.md)

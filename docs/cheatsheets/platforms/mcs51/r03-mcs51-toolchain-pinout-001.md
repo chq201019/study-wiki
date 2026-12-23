@@ -1,18 +1,16 @@
 ---
-title: "8051 工具链与下载 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（SDCC 4.4.0 + stcgal 1.6 · R03-001）"
-description: "8051 工具链与下载 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚；适用 SDCC 4.4.0 + stcgal 1.6 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "8051 工具链与下载引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（SDCC 4.4.0 + stcgal 1.6）"
+description: "8051 工具链与下载引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚；适用 SDCC 4.4.0 + stcgal 1.6 与 SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/mcs51"
   - "sheet-type/引脚映射"
   - "series/mcs51-toolchain"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "mcs51"
 sheet_type: "引脚映射"
 series: "mcs51-toolchain"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "8051 工具链与下载 / SDCC 4.4.0 + stcgal 1.6 / SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim"
@@ -23,9 +21,9 @@ sources:
   - "stcgal 1.6 Documentation（STC89/STC15/STC8 下载协议，2026-12 核验）"
 ---
 
-# 8051 工具链与下载 引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（SDCC 4.4.0 + stcgal 1.6 · R03-001）
+# 8051 工具链与下载引脚映射速查表：I2C 开漏输出与 5V 电平转换引脚（SDCC 4.4.0 + stcgal 1.6）
 
-> **适用型号/版本**：8051 工具链与下载（代表：SDCC 4.4.0 + stcgal 1.6）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-001
+> **适用型号/版本**：8051 工具链与下载（代表：SDCC 4.4.0 + stcgal 1.6）｜ **SDK/工具链**：SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -43,7 +41,7 @@ sources:
 2. **I2C 实例与引脚总览**：工具链不绑定单一控制器：软件模拟或 STC8 硬件 I2C 按目标型号；焦点资源 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射，备用/交叉资源 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射。先按 SDCC 4.4.0 User Manual 校验封装与引脚复用编号，再改原理图或板级连线。
 3. **I2C 开漏输出与 5V 电平转换引脚｜信号分组与方向**：软件 I2C：任意两组 GPIO（常用 P1.5/P1.6）；STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射。比对每个引脚的输入/输出/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **I2C 开漏输出与 5V 电平转换引脚｜电平、上拉与终端**：STC 系列下载需冷启动，RX/TX 务必交叉；下载器电平 5 V 或 3.3 V 与目标板一致（TX/RX 交叉，共地）。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
-5. **I2C 开漏输出与 5V 电平转换引脚｜时钟与引脚复用约束**：写代码前先锁定 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 的外设时钟源与复用选择；P1（软件位操作） 与 P2/P3（备用软件口） 决定分频/模式；工具链不绑定单一控制器：软件模拟或 STC8 硬件 I2C 按目标型号。
+5. **I2C 开漏输出与 5V 电平转换引脚｜时钟与引脚复用约束**：写代码前先锁定 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射的外设时钟源与复用选择；P1（软件位操作） 与 P2/P3（备用软件口） 决定分频/模式；工具链不绑定单一控制器：软件模拟或 STC8 硬件 I2C 按目标型号。
 6. **I2C 开漏输出与 5V 电平转换引脚｜启动、调试与下载避让**：USB-TTL RX → 单片机 P3.1(TXD)、USB-TTL GND ↔ 目标板 GND 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex。
 7. **I2C 开漏输出与 5V 电平转换引脚｜四类总线交叉比对**：同页还需比对 SPI：下载/烧录接口：AT89S51 SPI ISP；UART：UART 是 8051 工具链的下载与日志主通道（STC 串口 ISP / BSL）；CAN：8051 工具链不绑定 CAN 控制器：通过 SPI/GPIO 外接 MCP2515，需目标程序支持；防止同一引脚被多总线/多外设占用。
 8. **I2C 开漏输出与 5V 电平转换引脚｜典型模块引脚选择**：STC89 串口冷启动下载（P3.0/P3.1）、STC15/STC8 串口下载（stcgal/STC-ISP） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```bash
-# R03-001 · 8051 工具链与下载 · I2C 工具链 | 核验日期 2026-12-16
+#  · 8051 工具链与下载 · I2C 工具链 | 核验日期 2026-12-16
 # SDK/工具: SDCC 4.4.0 / Keil C51 9.61 / STC-ISP v6.9x / stcgal 1.6 / uCsim
 stcgal -P stc8 -p /dev/ttyUSB0 firmware.hex
 uv4 -b project.uvproj -o build.log（Keil C51）
@@ -73,12 +71,12 @@ s51 -t 8051 firmware.ihx（uCsim 仿真）
 sdobjcopy -O ihex firmware.ihx
 sdcc --version
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
-echo 'verify R03-001 I2C done'
+echo 'verify  I2C done'
 ```
 
 ## 使用与核验建议
 
-本篇面向 8051 工具链与下载（SDCC 4.4.0 + stcgal 1.6）的「I2C 开漏输出与 5V 电平转换引脚」场景，先锁定焦点资源 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 与 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射，再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 8051 工具链与下载（SDCC 4.4.0 + stcgal 1.6）的「I2C 开漏输出与 5V 电平转换引脚」场景，先锁定焦点资源 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射与 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,54 +90,54 @@ echo 'verify R03-001 I2C done'
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；迁移前先查验本篇「I2C 开漏输出与 5V 电平转换引脚」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项测试中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-001）
+## 总线实作任务单
 
-- 任务 A（SDCC 4.4.0 + stcgal 1.6）：围绕「I2C 开漏输出与 5V 电平转换引脚」在 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 上搭建最小复验，记录 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 的输出，并查验 `P2/P3（备用软件口）` 的读回值。
-- 任务 B：以 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 作交叉复核，对照 `STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD` 与 `STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射` 复核波形、电平与状态标志，记录 R03-001 实测数据。
+- 任务 A（SDCC 4.4.0 + stcgal 1.6）：围绕「I2C 开漏输出与 5V 电平转换引脚」在 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射上搭建最小复验，记录 `stcgal -P stc15 -p /dev/ttyUSB0 -b 115200 firmware.hex` 的输出，并查验 `P2/P3（备用软件口）` 的读回值。
+- 任务 B：以 STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射作交叉复核，对照 `STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD` 与 `STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射` 复核波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「软件 I2C 无 ACK（上拉缺失/延时不足/从机地址错）」边界场景，按本篇定位步骤排查并用 `uv4 -b project.uvproj -o build.log（Keil C51）` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 SDCC 4.4.0 + stcgal 1.6｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-001｜核验人/日期：______。
+- 验收记录：型号 SDCC 4.4.0 + stcgal 1.6｜SDK SDCC 4.4.0｜文档 SDCC 4.4.0 User Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-001 复核命令单 | 8051 工具链与下载 | SDCC 4.4.0 + stcgal 1.6
+#  复核命令单 | 8051 工具链与下载 | SDCC 4.4.0 + stcgal 1.6
 # 主题: I2C 开漏输出与 5V 电平转换引脚 | 总线: I2C | 焦点: STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射
 sdcc -mmcs51 --model-large -o firmware.ihx main.c
 packihx firmware.ihx > firmware.hex
 makebin -p firmware.ihx firmware.bin
 stcgal -P stc89 -p /dev/ttyUSB0 firmware.hex
-echo 'verify R03-001 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射；STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 | STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 / STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 复用与电平核对 | R03-001-P219 |
-| 寄存器与标志 | P1（软件位操作） / STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD | 示例地址 0x51；按 SDCC 4.4.0 User Manual 读回 | R03-001-R524 |
-| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-001-T427 |
-| 错误注入与恢复 | stcgal: Failed to communicate with the MCU（波特率过高或冷启动时机） | 轮询超时 19 ms；清标志后重试并记录波形 | R03-001-E794 |
-| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | SDCC 4.4.0 + stcgal 1.6；保留日志/抓包/寄存器读回 | R03-001-C777 |
+| 本页引脚组合 | STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射；STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 | STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 / STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射复用与电平核对 | |
+| 寄存器与标志 | P1（软件位操作） / STC8：I2CCFG/I2CMSCR/I2CMSST/I2CSLCR/I2CSLST/I2CTXD/I2CRXD | 示例地址 0x51；按 SDCC 4.4.0 User Manual 读回 | |
+| 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | stcgal: Failed to communicate with the MCU（波特率过高或冷启动时机） | 轮询超时 19 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `uv4 -b project.uvproj -o build.log（Keil C51）` | SDCC 4.4.0 + stcgal 1.6；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：STC8 硬件 I2C：SDA/SCL 按 P_SW2/P_SW3 重映射 → P1（软件位操作） → stcgal: Failed to communicate with the MCU（波特率过高或冷启动时机） → `uv4 -b project.uvproj -o build.log（Keil C51）`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本表唯一编号：R03-001-mcs51-toolchain-i2c-1054；与同细分同表型其他页的比对卡参数不同，便于抽检定位。
+- 本表唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x65 0xE6 0x54 0x71 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V677 |
-| V2 | `[S] 0x6C 0xCD 0x45 0xF7 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V108 |
-| V3 | `[S] 0x17 0xC3 0x1F 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V282 |
-| V4 | `[S] 0x55 0x9E 0x9D 0xAF [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V454 |
-| V5 | `[S] 0x27 0xEF 0x07 0x5F [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V348 |
-| V6 | `[S] 0x4A 0xF9 0x5E 0x6E [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V833 |
-| V7 | `[S] 0x29 0xA2 0xF1 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V592 |
-| V8 | `[S] 0x12 0x7D 0x8A 0x1C [P]` | I2C 地址/寄存器读写抓包比对 | R03-001-V371 |
+| V1 | `[S] 0x65 0xE6 0x54 0x71 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x6C 0xCD 0x45 0xF7 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x17 0xC3 0x1F 0x30 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x55 0x9E 0x9D 0xAF [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x27 0xEF 0x07 0x5F [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x4A 0xF9 0x5E 0x6E [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x29 0xA2 0xF1 0x74 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x12 0x7D 0x8A 0x1C [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-001 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x51; SPEED=400000; BITRATE=500k; SAMPLE=77; TIMEOUT_MS=19
-echo 'R03-001 i2c mcs51-toolchain 661753'
+echo ' i2c mcs51-toolchain 661753'
 ```
 
 ## 来源与口径
@@ -158,5 +156,9 @@ echo 'R03-001 i2c mcs51-toolchain 661753'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-002（同系列同表型）](./r03-mcs51-toolchain-pinout-002.md)
-- [上一轮同类速查表 R02](./r02-mcs51-toolchain-pinout-001.md)
+- [相关速查表：（同系列同表型）](./r03-mcs51-toolchain-pinout-002.md)
+- [上一轮同类速查表](./r02-mcs51-toolchain-pinout-001.md)
+
+---
+
+**上一篇**：[8051 工具链与下载外设/寄存器速查表：SPI 四线 QSPI 控制与地址模式（SDCC 4](./r03-mcs51-toolchain-periph-006.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[8051 工具链与下载引脚映射速查表：I2C 时钟拉伸与总线恢复引脚（Keil C51 + S](./r03-mcs51-toolchain-pinout-002.md)

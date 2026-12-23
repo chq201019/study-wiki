@@ -1,12 +1,10 @@
 ---
-title: "R08 深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核"
-description: "深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与工具链升级）：第2层 R08 AI 辅助重构与迁移 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d08", "round/r08", "AI 辅助重构与迁移", "R08深化", "r08", "refactor", "migration", "dependency-upgrade", "lockfile-upgrade", "deepen"]
+title: "深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核"
+description: "深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与工具链升级）：AI 辅助重构与迁移页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d08", "AI 辅助重构与迁移", "refactor", "migration", "dependency-upgrade", "lockfile-upgrade"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d08-ai-refactoring/r08-106-dependency-upgrade-lockfile-upgrade.md"
 refactor_group: "依赖与工具链升级"
 refactor_kind: "依赖与工具链升级"
@@ -22,9 +20,9 @@ sources:
   - "git revert 文档 · https://git-scm.com/docs/git-revert · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "Semantic Versioning 2.0.0 · https://semver.org/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核
+# 深化重构：锁文件升级与版本漂移控制——构建体积核算与证据复核
 
-围绕 输入边界 与 调用图，抽检 bvaj00 留档 阈值 57 %；缓冲 338 byte；并队列 51 项；并端口 :8080。 复核 D08-D106 的条目时，bvaj00 与 依赖地图 交叉验证 行号 174 L；另温度 92 °C | 重试 4 次 | 并发 23 任务，且漏报率 4 %。 核对 bvaj00 围绕 权限范围 与 特性开关 核对：频率 221 MHz；温度 55 °C | 覆盖率 91 % | 耗时 515 ms，且端口 /dev/ttyUSB0，并发 20 任务，深度 4 层。
+围绕输入边界与调用图，抽检 bvaj00 留档阈值 57 %；缓冲 338 byte；并队列 51 项；并端口 :8080。复核 D08-D106 的条目时，bvaj00 与依赖地图交叉验证行号 174 L；另温度 92 °C | 重试 4 次 | 并发 23 任务，且漏报率 4 %。核对 bvaj00 围绕权限范围与特性开关核对：频率 221 MHz；温度 55 °C | 覆盖率 91 % | 耗时 515 ms，且端口 /dev/ttyUSB0，并发 20 任务，深度 4 层。
 
 ## 适用范围与核验口径（bvaj00）
 
@@ -38,7 +36,7 @@ sources:
 | 官方页面 | https://adr.github.io/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-针对错误路径场景，固化 bvaj00 复算 阈值 89 %；校验 0xA35F；用例 27 条；另并发 9 通道；芯片 ESP32-S3 240 MHz；另掩码 0xDEC4。 复核 bvaj00 把「深化重构·构建体积核算：锁文件升级与版本漂移控制」的版本核验拆为可复算项，其中 芯片 MSP430F5529 | 电流 81 mA、总线 I2C，同时偏移 0x0674。 比对 bvaj00 对照 错误路径 与 测试保护网，固化 超时 597 ms，种子 42550、地址 0x20033ECC | 分辨率 x800 / 功率 360 mW。
+针对错误路径场景，固化 bvaj00 复算阈值 89 %；校验 0xA35F；用例 27 条；另并发 9 通道；芯片 ESP32-S3 240 MHz；另掩码 0xDEC4。复核 bvaj00 把「深化重构·构建体积核算：锁文件升级与版本漂移控制」的版本核验拆为可复算项，其中芯片 MSP430F5529 | 电流 81 mA、总线 I2C，同时偏移 0x0674。比对 bvaj00 对照错误路径与测试保护网，固化超时 597 ms，种子 42550、地址 0x20033ECC | 分辨率 x800 / 功率 360 mW。
 
 ## 核心要点（8 条）（bvaj00）
 
@@ -62,7 +60,7 @@ sources:
 | `python3 scripts/perf_snapshot.py --max-regress 5` | 步骤 5：执行或复核 | 记录退出码与原始输出（D08-D106） |
 | `git diff --check` | 步骤 6：执行或复核 | 记录退出码与原始输出（D08-D106） |
 
-记录 bvaj00 对 兼容接口 设置阈值并记录 超时 1232 ms，温度 55 °C，同时误报率 20 % | 掩码 0x2931，用例 70 条。 标注 bvaj00 锁定 频率 146 MHz；另电流 156 mA，且帧率 65 fps / 掩码 0xF336，且校验 0xAC2C 并回写 权限范围。 复核 bvaj00 对「深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与」做 证据归档 抽检：电压 26.3 V | 功率 383 mW，漏报率 1 % | 误报率 11 %；并端口 /dev/ttyACM0。
+记录 bvaj00 对兼容接口设置阈值并记录超时 1232 ms，温度 55 °C，同时误报率 20 % | 掩码 0x2931，用例 70 条。标注 bvaj00 锁定频率 146 MHz；另电流 156 mA，且帧率 65 fps / 掩码 0xF336，且校验 0xAC2C 并回写权限范围。复核 bvaj00 对「深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与」做证据归档抽检：电压 26.3 V | 功率 383 mW，漏报率 1 % | 误报率 11 %；并端口 /dev/ttyACM0。
 
 ```diff
 @@ package-lock diff @@
@@ -72,12 +70,12 @@ sources:
 + "test-runner": "2.1.0"     # 断言 API 兼容，需跑迁移后 412 条用例
 + integrity: "sha512-..."    # 固定制品哈希，禁止漂移
 + license: "MIT"             # 与 SPDX 清单一致
-# R08 重构迁移：D08-D106 | 主题 锁文件升级与版本漂移控制 | 批次 依赖与工具链升级 | 样本 30 | 阈值 81% | 复核角度：构建体积核算
+#  重构迁移：D08-D106 | 主题 锁文件升级与版本漂移控制 | 批次 依赖与工具链升级 | 样本 30 | 阈值 81% | 复核角度：构建体积核算
 ```
 
 ```bash
 #!/usr/bin/env bash
-# R08 测试保护网与双轨验证：锁文件升级与版本漂移控制（D08-D106）
+#  测试保护网与双轨验证：锁文件升级与版本漂移控制（D08-D106）
 set -euo pipefail
 git rev-parse HEAD > reports/dependency-upgrade-lockfile-upgrade-size-budget_baseline.txt
 pytest -q -k lockfile_upgrade_30 --junitxml=reports/dependency-upgrade-lockfile-upgrade-size-budget_before.xml
@@ -88,7 +86,7 @@ echo "test net PASS D08-D106"
 ```
 
 ```yaml
-# R08 回滚方案：锁文件升级与版本漂移控制（D08-D106）
+#  回滚方案：锁文件升级与版本漂移控制（D08-D106）
 rollback:
   flag: "feature_flag_lockfile_upgrade"        # 关闭后流量 100% 回到旧路径
   revert: "git revert --no-edit <merge_commit>"
@@ -132,7 +130,7 @@ rollback:
 
 ## 可核验事实清单（10 条）（bvaj00）
 
-- **事实 1：** 重构迁移主题：依赖与工具链升级 / 锁文件升级与版本漂移控制；页面类型 独立深化；核验日期 2026-12-17（0x02A8 / 0x40024184 / 240 ms / 2.1 V / I2S / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 43 MHz / 67 mA / 255 mW / 62 ppm / 55 °C / 30 bit / 243 byte / 191 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D106）
+- **事实 1：** 重构迁移主题：依赖与工具链升级 / 锁文件升级与版本漂移控制；页面类型独立深化；核验日期 2026-12-17（0x02A8 / 0x40024184 / 240 ms / 2.1 V / I2S / E0157 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 61 KB / 43 MHz / 67 mA / 255 mW / 62 ppm / 55 °C / 30 bit / 243 byte / 191 Hz / 10 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D106）
 - **事实 2：** 改造前提：保护网在旧实现上全绿，样本 30 条，记录 reports/dependency-upgrade-lockfile-upgrade-size-budget_before.xml（0x05B2 / 0x4000401C / 13 ms / 2.2 V / USB / E0160 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 62 KB / 44 MHz / 70 mA / 262 mW / 63 ppm / 60 °C / 31 bit / 244 byte / 192 Hz / 13 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D106）
 - **事实 3：** 步骤数量：5 步拆分（基线、保护网、分步改造、双轨验证、回滚演练），每步可独立提交（0x098B / 0x40013B8C / 26 ms / 2.3 V / CSI / E0163 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 63 KB / 45 MHz / 73 mA / 269 mW / 64 ppm / 65 °C / 32 bit / 245 byte / 193 Hz / 16 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D106）
 - **事实 4：** 双轨验证：比对 54 个用例的输出、错误码与耗时，差异数为 0 才可切换（0x07A4 / 0x40014A10 / 39 ms / 2.4 V / USB / E0166 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 64 KB / 46 MHz / 76 mA / 276 mW / 65 ppm / 70 °C / 3 bit / 246 byte / 194 Hz / 19 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D08-D106）
@@ -180,22 +178,22 @@ rollback:
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400040AA / 48 MHz / 180 ms / 3.1 V / 81% / 234 KB / 48 kHz / 16 bit / R08-D08 / E0296 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400040AA / 48 MHz / 180 ms / 3.1 V / 81% / 234 KB / 48 kHz / 16 bit / E0296 / 95 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（bvaj00）
 
-围绕 显示时序 与 双轨验证，复核 bvaj00 留档 频率 89 Hz；并误报率 15 %；芯片 ATmega328P 16 MHz，同时队列 42 条，同时重试 3 次。 固化 bvaj00 对 配置默认值 设置阈值并记录 耗时 566 ms；偏移 0x0A2E / 分辨率 x240，依赖 36 个。 按 D08-D106 bvaj00 口径，双轨验证 给出 帧率 34 fps，同时地址 0x4005937C / 温度 69 °C；另端口 :8080；并重试 1 次，同时误差 63 %。
+围绕显示时序与双轨验证，复核 bvaj00 留档频率 89 Hz；并误报率 15 %；芯片 ATmega328P 16 MHz，同时队列 42 条，同时重试 3 次。固化 bvaj00 对配置默认值设置阈值并记录耗时 566 ms；偏移 0x0A2E / 分辨率 x240，依赖 36 个。按 D08-D106 bvaj00 口径，双轨验证给出帧率 34 fps，同时地址 0x4005937C / 温度 69 °C；另端口 :8080；并重试 1 次，同时误差 63 %。
 
-固化 bvaj00 对照 测试断言 与 特性开关，固化 误差 155 ppm，频率 230 kHz；电压 34.7 V、样本 568 组；版本 v8.3.8。 围绕 兼容接口 与 兼容层，留档 bvaj00 留档 端口 /dev/ttyACM0，功率 1196 mW；另偏移 0x0042，同时分辨率 x640；并覆盖率 74 %；深度 7 层。 以 D08-D106 bvaj00 为基线，性能基线 需满足 误差 108 %；电压 31.4 V | 重试 6 轮；另偏移 0x0F4F，且帧率 68 fps。
+固化 bvaj00 对照测试断言与特性开关，固化误差 155 ppm，频率 230 kHz；电压 34.7 V、样本 568 组；版本 v8.3.8。围绕兼容接口与兼容层，留档 bvaj00 留档端口 /dev/ttyACM0，功率 1196 mW；另偏移 0x0042，同时分辨率 x640；并覆盖率 74 %；深度 7 层。以 D08-D106 bvaj00 为基线，性能基线需满足误差 108 %；电压 31.4 V | 重试 6 轮；另偏移 0x0F4F，且帧率 68 fps。
 
-复核 bvaj00 在兼容接口审查中记录 重试 8 轮，且误报率 11 %，且频率分频 104；并温度 15 °C、误差 122 %。 提醒 bvaj00：本页「深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与工具链升级）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D106 记录不符，以官方最新页面为准并登记差异。
+复核 bvaj00 在兼容接口审查中记录重试 8 轮，且误报率 11 %，且频率分频 104；并温度 15 °C、误差 122 %。提醒 bvaj00：本页「深化重构·构建体积核算：锁文件升级与版本漂移控制（依赖与工具链升级）」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D08-D106 记录不符，以官方最新页面为准并登记差异。
 
 - 本页属于 D08 AI 辅助重构与迁移的依赖与工具链升级，主题「锁文件升级与版本漂移控制 / 依赖与工具链升级」，记录号 D08-D106，样本 30 条（D08-D106 / 样本 77 / 阈值 70% / 核验日期：2026-12-17）。
 - 本页为独立深化，围绕「构建体积核算」复核保护网、双轨差异、回滚与证据，基础页为 d08-ai-refactoring/r08-106-dependency-upgrade-lockfile-upgrade.md（D08-D106 / 样本 94 / 阈值 77% / 核验日期：2026-12-17）。
@@ -205,8 +203,8 @@ rollback:
 
 ## 关联阅读（bvaj00）
 
-- R08 基础页：[r08-106-dependency-upgrade-lockfile-upgrade.md](r08-106-dependency-upgrade-lockfile-upgrade.md)
-- 同模块 R08 关联页（D08-N029）：[r08-029-framework-config-format.md](r08-029-framework-config-format.md)
+- 基础页：[r08-106-dependency-upgrade-lockfile-upgrade.md](r08-106-dependency-upgrade-lockfile-upgrade.md)
+- 同模块关联页（D08-N029）：[r08-029-framework-config-format.md](r08-029-framework-config-format.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（bvaj00）
@@ -216,3 +214,7 @@ rollback:
 - Architecture Decision Records：[https://adr.github.io/](https://adr.github.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - git revert 文档：[https://git-scm.com/docs/git-revert](https://git-scm.com/docs/git-revert)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semantic Versioning 2.0.0：[https://semver.org/](https://semver.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化重构：取消传播与资源清理迁移——数据一致性与证据复核](./r08-deepen-105-d08-cancellation-cleanup-data-consistency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化重构：传递依赖许可复核——团队评审关口与证据复核](./r08-deepen-107-d08-transitive-license-team-review.md)

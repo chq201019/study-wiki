@@ -1,18 +1,16 @@
 ---
-title: "MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置（MSP430F6736（100-pin） · R02-001）"
-description: "MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R02 入口链接（2026-12-16 核验）。"
+title: "MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置（MSP430F6736（100-pin））"
+description: "MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置；适用 MSP430F6736（100-pin） 与 TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x。含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
   - "series/msp430f6xx"
   - "topic/pwm"
-  - "round/r02"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
 series: "msp430f6xx"
-round: "R02"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430F6xx / MSP430F6736（100-pin） / TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x"
@@ -23,9 +21,9 @@ sources:
   - "MSP430 GCC 14.2 / mspdebug 文档（2026-12 核验）"
 ---
 
-# MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置（MSP430F6736（100-pin） · R02-001）
+# MSP430F6xx 工具链命令速查表：CMake/Kconfig 配置（MSP430F6736（100-pin））
 
-> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R02-001
+> **适用型号/版本**：MSP430F6xx（代表：MSP430F6736（100-pin））｜ **SDK/工具链**：TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -48,34 +46,34 @@ sources:
 8. **日志、串口与错误定位 · CMake/Kconfig 设定**：msp430-objdump -d firmware.elf | grep -A12 SD24；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读（CMake/Kconfig 设置）**：设置前排查 msp430-objcopy -O ihex firmware.elf firmware.hex 的校验/回读选项；P1/P2 中断反复进入（P1IFG 未清） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **CMake/Kconfig 设置｜低功耗与功耗测量命令**：P1/P2、Timer、RTC、WDT、LCD 可唤醒；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；运用 msp430-objdump -d firmware.elf | grep -A12 SD24 或外接电流表测试各模式电流与唤醒周期。
-11. **CMake/Kconfig 设置 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异； 切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
+11. **CMake/Kconfig 设置 / 迁移与复现构建**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验 · CMake/Kconfig 设置**：核验日期 2026-12-16；参照 TI MSP430F673x/F672x Datasheet SLAS731（Ports/Timer_A/B/SD24_B/LCD/ADC12） 与 TI MSP430x5xx and MSP430x6xx Family User's Guide SLAU208；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
 ## 对照表
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境排查（CMake/Kconfig 设置） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | R02-001 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
-| 构建/编译（CMake/Kconfig 设置） | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2（按本篇版本） | R02-001 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
-| 烧录/下载（CMake/Kconfig 设定） | `msp430-objdump -d firmware.elf / grep -A12 SD24` | TI MSP430 GCC 14.2（按本篇版本） | R02-001 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
-| 调试/寄存器查看（CMake/Kconfig 设置） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本表版本） | R02-001 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
-| 日志/产物核验（CMake/Kconfig 设定） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2（按本篇版本） | R02-001 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
+| 版本/环境排查（CMake/Kconfig 设置） | `mspdebug tilib 'erase'` | TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
+| 构建/编译（CMake/Kconfig 设置） | `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
+| 烧录/下载（CMake/Kconfig 设定） | `msp430-objdump -d firmware.elf / grep -A12 SD24` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
+| 调试/寄存器查看（CMake/Kconfig 设置） | `mspdebug rf2500 'prog firmware.elf'` | TI MSP430 GCC 14.2（按本表版本） | 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
+| 日志/产物核验（CMake/Kconfig 设定） | `msp430-gcc -mmcu=msp430f6736 -Os -o firmware.elf main.c` | TI MSP430 GCC 14.2（按本篇版本） | 焦点: mspdebug tilib 'erase'；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
 ```bash
-# MSP430F6xx · 工具链命令 · CMake/Kconfig 配置（R02-001）
+# MSP430F6xx · 工具链命令 · CMake/Kconfig 配置（）
 # 适用: MSP430F6736（100-pin） | SDK: TI MSP430 GCC 14.2 / DriverLib（MSP430Ware）/ CCS 20.x | 核验: 2026-12-16
 mspdebug tilib 'erase'
 mspdebug tilib gdb（配合 msp430-gdb firmware.elf）
 msp430-objdump -d firmware.elf | grep -A12 SD24
 mspdebug rf2500 'prog firmware.elf'
-echo 'R02-001 | CMake/Kconfig 配置 | mspdebug tilib 'erase''
+echo ' | CMake/Kconfig 配置 | mspdebug tilib 'erase''
 ```
 
 ## 使用与核验建议
 
-处理 MSP430F6xx（MSP430F6736（100-pin））的「CMake/Kconfig 设置」时，把 mspdebug tilib 'erase' 作为入口、msp430-objdump -d firmware.elf / grep -A12 SD24 作为交叉查验项，按对照表与代码片段做最小测试。 迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；R02-001 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 MSP430F6xx（MSP430F6736（100-pin））的「CMake/Kconfig 设置」时，把 mspdebug tilib 'erase' 作为入口、msp430-objdump -d firmware.elf / grep -A12 SD24 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -89,21 +87,21 @@ echo 'R02-001 | CMake/Kconfig 配置 | mspdebug tilib 'erase''
 
 - 迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；迁移前先查验本篇「CMake/Kconfig 设置」涉及的引脚/寄存器/API 与目标型号的差异，先跑最小系统与串口日志，再逐项复验中断、定时器/PWM 与低功耗模式；差异对照见相关跨平台速查表。
 
-## R02 实作任务单（R02-001）
+## 实作任务单
 
 - 任务 A（MSP430F6736（100-pin））：围绕「CMake/Kconfig 设置」在 mspdebug tilib 'erase' 上搭建最小测试，记录 `mspdebug tilib gdb（配合 msp430-gdb firmware.elf）` 的输出，并复核 `UCSCTL0–12` 的读回值。
-- 任务 B：以 msp430-objdump -d firmware.elf / grep -A12 SD24 作交叉排查，对照 `TA2CTL/TA2CCTL0–2/TA2CCR0–2` 与 `SD24B_VECTOR` 排查周期、触发沿与标志清除，记录 R02-001 实测波形。
+- 任务 B：以 msp430-objdump -d firmware.elf / grep -A12 SD24 作交叉排查，对照 `TA2CTL/TA2CCTL0–2/TA2CCR0–2` 与 `SD24B_VECTOR` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「mspdebug 找不到器件（SBW/JTAG 接线/供电/跳线）」边界场景，按本页定位步骤排查并用 `mspdebug rf2500 'prog firmware.elf'` 复验，保留修改前后寄存器/日志截图。
-- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜R02-001｜核验人/日期：______。
+- 验收记录：型号 MSP430F6736（100-pin）｜SDK TI MSP430 GCC 14.2｜文档 MSP430F673x/F672x Datasheet SLAS731｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 
 ```bash
-# R02-001 复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
+#  复核命令单 | MSP430F6xx | MSP430F6736（100-pin）
 # 主题: CMake/Kconfig 配置 | 焦点: mspdebug tilib 'erase'
 msp430-objcopy -O ihex firmware.elf firmware.hex
 msp430-size firmware.elf
 mspdebug tilib 'prog firmware.elf'
 mspdebug tilib 'erase'
-echo 'verify R02-001 done'
+echo 'verify  done'
 ```
 
 ## 来源与口径
@@ -122,4 +120,8 @@ echo 'verify R02-001 done'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R02-002（同系列同表型）](./r02-msp430f6xx-toolchain-002.md)
+- [相关速查表：（同系列同表型）](./r02-msp430f6xx-toolchain-002.md)
+
+---
+
+**上一篇**：[MSP430F6xx 移植/验证速查表：从 ATmega328P 迁到 MSP430F6xx—](./r02-msp430f6xx-porting-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430F6xx 工具链命令速查表：OpenOCD/GDB 脚本（MSP430F6726](./r02-msp430f6xx-toolchain-002.md)

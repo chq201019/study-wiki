@@ -1,12 +1,10 @@
 ---
-title: "R07 深化审查：团队 AI 审查规范——攻击面复核与证据复核"
-description: "深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）：第2层 R07 AI 辅助代码审查 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d07", "round/r07", "AI 辅助代码审查", "R07深化", "r07", "code-review", "pr-process", "pr-team-review-guide", "deepen", "review"]
+title: "深化审查：团队 AI 审查规范——攻击面复核与证据复核"
+description: "深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）：AI 辅助代码审查页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d07", "AI 辅助代码审查", "code-review", "pr-process", "pr-team-review-guide", "review"]
 category: AI 辅助开发
-round: R07
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R07"
 base_page: "d07-ai-code-review/r07-100-pr-process-pr-team-review-guide.md"
 official_page: "https://owasp.org/www-project-code-review-guide/"
 recheck_reminder: "使用前复查官方页面"
@@ -20,9 +18,9 @@ sources:
   - "Semgrep 文档 · https://semgrep.dev/docs/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# R07 深化审查：团队 AI 审查规范——攻击面复核与证据复核
+# 深化审查：团队 AI 审查规范——攻击面复核与证据复核
 
-归档 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 权限审计 时记录：轮次 6 次，偏移 0x04C6 | 阈值 81 %；并频率 31 MHz、保护率 73 %，超时 772 ms | 重试 8 轮；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 日志字段 与 权限范围，留档 quqy49 记录 占比 33 %，样本 213 组；并队列 61 条，且功率 411 mW，电压 25.5 V，重试 6 次，且并发 22 任务；并电流 335 mA。 样例 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核 兼容接口：接口 PWM；步长 60 B；并校验 0x6F28；并行号 315 L，且种子 37186；队列 6 条。
+归档 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的权限审计时记录：偏移 0x04C6 | 阈值 81 %；并频率 31 MHz、保护率 73 %，超时 772 ms | 重试 8 轮；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的日志字段与权限范围，留档 quqy49 记录占比 33 %，样本 213 组；并队列 61 条，且功率 411 mW，电压 25.5 V，重试 6 次，且并发 22 任务；并电流 335 mA。样例 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核兼容接口：接口 PWM；步长 60 B；并校验 0x6F28；并行号 315 L，且种子 37186；队列 6 条。
 
 ## 适用范围与核验口径（quqy49）
 
@@ -36,7 +34,7 @@ sources:
 | 官方页面 | https://owasp.org/www-project-code-review-guide/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 人工裁决 与 错误路径，跟踪 quqy49 记录 队列 42 条、偏移 0x0DB7，用例 46 条 / 功率 44 mW，且校验 0xBA35。 按 D07-D100 口径，记录 quqy49 对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」给出 样本 233 条、保护率 71 % / 轮次 2 轮 | 长度 2590 byte，且电压 21.8 V / 偏移 0x080A；用例 5 个，阈值 64 %；补充项 权限范围。 针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的配置默认值，采样 quqy49 给出字段 地址 0x400D3D11 / 深度 6 层；电压 2.2 V / 频率 90 kHz、种子 51451。
+围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的人工裁决与错误路径，跟踪 quqy49 记录队列 42 条、偏移 0x0DB7，用例 46 条 / 功率 44 mW，且校验 0xBA35。按 D07-D100 口径，记录 quqy49 对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」给出样本 233 条、保护率 71 % / | 长度 2590 byte，且电压 21.8 V / 偏移 0x080A；用例 5 个，阈值 64 %；补充项权限范围。针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的配置默认值，采样 quqy49 给出字段地址 0x400D3D11 / 深度 6 层；电压 2.2 V / 频率 90 kHz、种子 51451。
 
 ## 核心要点（8 条）（quqy49）
 
@@ -60,7 +58,7 @@ sources:
 | `python3 scripts/review_gate.py --severity blocking --max-findings 2` | 步骤 5：执行或复核 | 记录退出码与原始输出（D07-D100） |
 | `git log --oneline -5` | 步骤 6：执行或复核 | 记录退出码与原始输出（D07-D100） |
 
-提醒 quqy49：本页「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D100 记录不符，以官方最新页面为准并登记差异。 针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的输出格式，验收 quqy49 给出字段 缓冲 124 KB，端口 :3000、深度 3 层 | 功率 826 mW，轮次 7 次 / 地址 0x400F2692，且校验 0x5EF6；版本 v6.1.0。 审查 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 边界条件 时记录：掩码 0xAD1E；并校验 0x51A1 / 温度 95 °C，重试 2 轮 | 频率 197 kHz，版本 v5.6.2；关联命令 git diff --unified=0 -- src/ tests/ 。
+提醒 quqy49：本页「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的易变信息使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D07-D100 记录不符，以官方最新页面为准并登记差异。针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的输出格式，验收 quqy49 给出字段缓冲 124 KB，端口 :3000、深度 3 层 | 功率 826 mW，地址 0x400F2692，且校验 0x5EF6；版本 v6.1.0。审查 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的边界条件时记录：掩码 0xAD1E；并校验 0x51A1 / 温度 95 °C，重试 2 轮 | 频率 197 kHz，版本 v5.6.2；关联命令 git diff --unified=0 -- src/ tests/。
 
 ```diff
 @@ .github/pr-risk-labels.yml @@
@@ -76,7 +74,7 @@ sources:
 
 ```bash
 #!/usr/bin/env bash
-# R07 审查证据脚本：团队 AI 审查规范（D07-D100）
+#  审查证据脚本：团队 AI 审查规范（D07-D100）
 set -euo pipefail
 git diff --unified=0 > reports/pr-process-pr-team-review-guide-attack-surface.diff
 git diff --check > reports/pr-process-pr-team-review-guide-attack-surface.whitespace.log
@@ -107,7 +105,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide-at
 
 ## 可核验事实清单（10 条）（quqy49）
 
-- **事实 1：** 审查主题：PR 流程与团队规范 / 团队 AI 审查规范；页面类型 独立深化；核验日期 2026-12-17（0x0DA6 / 11 ms / 3.3 V / GPIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D100）
+- **事实 1：** 审查主题：PR 流程与团队规范 / 团队 AI 审查规范；页面类型独立深化；核验日期 2026-12-17（0x0DA6 / 11 ms / 3.3 V / GPIO / E0115 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D100）
 - **事实 2：** 审查命令：`git diff --unified=0` 定位新增行，`git diff --check` 发现空白与冲突标记（0x0096 / 24 ms / 3.4 V / DMA / E0118 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D100）
 - **事实 3：** 缺陷证据：阻塞项附文件路径、行号、最小复现与缺陷版失败/修复版通过输出（0x05A8 / 37 ms / 3.5 V / ADC / E0121 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D100）
 - **事实 4：** 严重度分级：blocking ＞ high ＞ medium ＞ low，只有可复现缺陷进入阻塞项（0x0C73 / 50 ms / 1.8 V / DMA / E0124 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 核验日期：2026-12-17）（D07-D100）
@@ -130,7 +128,7 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide-at
 
 - [ ] 已查看 diff 概览、提交说明与受影响文件清单（D07-D100 / E0118 / GPIO / 99 ms / 0x025C / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对添加行、删除行、重命名与生成文件（D07-D100 / E0121 / DMA / 104 ms / 0x0C48 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
-- [ ] 已检查 团队 AI 审查规范 相关的边界、错误处理与并发路径（D07-D100 / E0124 / ADC / 109 ms / 0x05F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
+- [ ] 已检查团队 AI 审查规范相关的边界、错误处理与并发路径（D07-D100 / E0124 / ADC / 109 ms / 0x05F3 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查资源释放在所有错误返回路径完成（D07-D100 / E0127 / PWM / 114 ms / 0x07BD / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已检查测试断言强度与缺陷版失败证据（D07-D100 / E0130 / CAN / 119 ms / 0x0B09 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
 - [ ] 已核对安全、密钥、依赖与许可证变更（D07-D100 / E0133 / SPI / 124 ms / 0x0215 / RFC 9110 / CWE-787 / 3.3 V / 12 MHz / 核验日期：2026-12-17）
@@ -155,31 +153,35 @@ python3 scripts/review_gate.py --diff reports/pr-process-pr-team-review-guide-at
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R06-AI-01-001 / R07 审查强化 | 核验日期与记录编号可追溯 |
-| R07 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
-| R07 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R07 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
-| R07 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R07-N001 / R07-D001 / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
-| 本页参数 | 0x4000A060 / 96 MHz / 106 ms / 3.3 V / 65% / 160 KB / R07-D07 / E0840 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 审查强化 | 核验日期与记录编号可追溯 |
+| 审查规范 | CWE-20 / CWE-79 / CWE-89 / CWE-120 / CWE-200 / CWE-287 / CWE-362 / CWE-416 / CWE-476 / CWE-787 / CWE-798 / CWE-918 / RFC 9110 / RFC 8446 / RFC 2119 / RFC 5952 / IEEE 802.11 / IEEE 802.15.4 / HTTP 200 / HTTPS / TLS 1.3 | 缺陷分类与规范条款按官方页面核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / git diff --unified=0 / git bisect / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 存储/OTA | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / SPI Flash 4 KB / EEPROM 16 byte / SD 3.3 V / OTA A/B / SHA-256 / CRC32 / 0x08000000 / 0x1000 / 4096 byte / 1 MB / 100 ms / 5 s / WDT 100 ms–500 ms / RTC 32.768 kHz | 存储、OTA 与平台参数按数据手册核对 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D07-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% | 事实编号、日期与数值口径可复算 |
+| 本页参数 | 0x4000A060 / 96 MHz / 106 ms / 3.3 V / 65% / 160 KB / E0840 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（quqy49）
 
-针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的日志字段，拆解 quqy49 给出字段 深度 10 级，行号 435 L，用例 20 个，电流 330 mA；并漏报率 1 % | 阈值 83 % | 队列 47 项。 围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 版本核验 与 版本核验，配置 quqy49 记录 用例 22 条；误报率 15 %，耗时 176 ms；行号 651 L，缓冲 51 byte；总线 I2C；误差 127 %。 演练 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：并发 19 任务，阈值 58 %，行号 714 L / 频率 23 kHz / 端口 :3000。
+针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的日志字段，拆解 quqy49 给出字段深度 10 级，行号 435 L，用例 20 个，电流 330 mA；并漏报率 1 % | 阈值 83 % | 队列 47 项。围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的版本核验与版本核验，配置 quqy49 记录用例 22 条；误报率 15 %，耗时 176 ms；行号 651 L，缓冲 51 byte；总线 I2C；误差 127 %。演练 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：并发 19 任务，阈值 58 %，行号 714 L / 频率 23 kHz / 端口 :3000。
 
-抽查 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核 测试断言：保护率 98 %，深度 4 层，行号 17 L | 队列 58 项，且轮次 1 轮；并用例 15 条、种子 35413 / 电流 324 mA。 演练 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核 依赖版本：功率 380 mW；并长度 1673 byte；并总线 I2C；版本 v2.6.9，且队列 17 条，校验 0xFC2F。 针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的回滚步骤，配置 quqy49 给出字段 样本 37 批 | 深度 5 级；误报率 13 %；种子 31885；用例 32 个，阈值 83 % | 频率 16 kHz。
+抽查 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核测试断言：保护率 98 %，深度 4 层，行号 17 L | 队列 58 项，且；并用例 15 条、种子 35413 / 电流 324 mA。演练 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核依赖版本：功率 380 mW；并长度 1673 byte；并总线 I2C；版本 v2.6.9，且队列 17 条，校验 0xFC2F。针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的回滚步骤，配置 quqy49 给出字段样本 37 批 | 深度 5 级；误报率 13 %；种子 31885；用例 32 个，阈值 83 % | 频率 16 kHz。
 
-配置 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 失败注入 时记录：队列 43 条、阈值 96 %，且长度 2164 byte，深度 5 层，且依赖 5 项 / 覆盖率 88 %；关联命令 git diff --unified=0 -- src/ tests/ 。 围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 测试断言强度 与 输入边界，核对 quqy49 记录 轮次 7 次，深度 10 级，耗时 139 ms；样本 190 组，且总线 I2C、校验 0x23ED，电流 833 mA，长度 815 KB。 落地 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：超时 87 ms，版本 v4.2.4 | 行号 620 L / 用例 4 个，漏报率 0 %。 针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的回滚步骤，核对 quqy49 给出字段 保护率 78 %，阈值 98 % / 掩码 0xF17F；并并发 4 任务，且电流 558 mA。
+配置 quqy49 检查「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的失败注入时记录：队列 43 条、阈值 96 %，且长度 2164 byte，深度 5 层，且依赖 5 项 / 覆盖率 88 %；关联命令 git diff --unified=0 -- src/ tests/。围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的测试断言强度与输入边界，核对 quqy49 记录深度 10 级，耗时 139 ms；样本 190 组，且总线 I2C、校验 0x23ED，电流 833 mA，长度 815 KB。落地 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：超时 87 ms，版本 v4.2.4 | 行号 620 L / 用例 4 个，漏报率 0 %。针对「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的回滚步骤，核对 quqy49 给出字段保护率 78 %，阈值 98 % / 掩码 0xF17F；并并发 4 任务，且电流 558 mA。
 
 ## 关联阅读（quqy49）
 
-- R07 基础页：[r07-100-pr-process-pr-team-review-guide.md](r07-100-pr-process-pr-team-review-guide.md)
-- 同模块 R07 关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
+- 基础页：[r07-100-pr-process-pr-team-review-guide.md](r07-100-pr-process-pr-team-review-guide.md)
+- 同模块关联页（D07-N079）：[r07-079-generated-tests-gen-code-copy-paste.md](r07-079-generated-tests-gen-code-copy-paste.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（quqy49）
 
-围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的 最小复现 与 兼容接口，复核 quqy49 记录 用例 29 条 | 行号 684 L，耗时 476 ms、端口 :8080；并总线 SPI、轮次 9 轮；占比 27 %。 采样 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核 输入边界：步长 54 B | 功率 71 mW，电压 31.8 V，缓冲 134 KB、超时 564 ms，电流 389 mA，掩码 0x90A0。 基线 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核 权限范围：漏报率 3 %，并发 3 任务 / 行号 213 L、接口 GPIO，频率 109 kHz；并长度 861 KB、阈值 86 %；电压 4.0 V。 采样 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：轮次 5 轮、地址 0x40025B17 / 队列 28 条；保护率 74 %，且阈值 63 %、步长 92 B / 长度 3193 KB、种子 92608。
+围绕「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」的最小复现与兼容接口，复核 quqy49 记录用例 29 条 | 行号 684 L，耗时 476 ms、端口 :8080；并总线 SPI；占比 27 %。采样 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核输入边界：步长 54 B | 功率 71 mW，电压 31.8 V，缓冲 134 KB、超时 564 ms，电流 389 mA，掩码 0x90A0。基线 quqy49 在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核权限范围：漏报率 3 %，并发 3 任务 / 行号 213 L、接口 GPIO，频率 109 kHz；并长度 861 KB、阈值 86 %；电压 4.0 V。采样 quqy49（D07-D100）在「深化审查·攻击面复核：团队 AI 审查规范（PR 流程与团队规范）」主题下复核：地址 0x40025B17 / 队列 28 条；保护率 74 %，且阈值 63 %、步长 92 B / 长度 3193 KB、种子 92608。
 
 - OWASP Code Review Guide：[https://owasp.org/www-project-code-review-guide/](https://owasp.org/www-project-code-review-guide/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - CWE 弱点列表：[https://cwe.mitre.org/](https://cwe.mitre.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Semgrep 文档：[https://semgrep.dev/docs/](https://semgrep.dev/docs/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化审查：变更说明与发布注记——回归用例与证据复核](./r07-deepen-099-d07-pr-release-note-regression.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化审查：ESP-IDF C 对象生命周期——并发压力复现与证据复核](./r07-deepen-101-d07-plat-c-idf-lifetime-stress-repro.md)

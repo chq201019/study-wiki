@@ -2,15 +2,12 @@
 title: "C01 安装与 Cargo s28：target 配置与自定义 JSON target"
 description: "C01 安装与 Cargo「C01 安装与 Cargo s28：target 配置与自定义 JSON target」：主章节，包含学习目标、原理要点、可运行示例、常见错误与练习题。"
 tags:
-  - "round/r01"
-  - "branch/b"
   - "rust"
   - "rust-tutorial"
   - "c01"
   - "main-section"
   - "chapter/c01"
 category: "Rust 教程"
-round: "R01"
 updated: "2026-12-16"
 edition: "2024"
 toolchain: "rustc 1.85+ stable（核验日期 2026-12-16）"
@@ -41,27 +38,27 @@ sources:
 
 ### 要点 1：概念边界与核心模型
 
-理解「target 配置与自定义 JSON target」时不要跳过「概念边界与核心模型」：它连接了语法表象与真实行为。.cargo/config.toml 可以为特定 target 指定 linker、runner 与 rustflags，把平台相关参数从命令行沉淀到工程配置中。 实际项目里，遇到与直觉不符的报错时，先确认值的作用域、借用区间与类型推断结果，通常比搜索答案更有效。
+理解「target 配置与自定义 JSON target」时不要跳过「概念边界与核心模型」：它连接了语法表象与真实行为。.cargo/config.toml 可以为特定 target 指定 linker、runner 与 rustflags，把平台相关参数从命令行沉淀到工程配置中。实际项目里，遇到与直觉不符的报错时，先确认值的作用域、借用区间与类型推断结果，通常比搜索答案更有效。
 
 ### 要点 2：类型、内存与数据布局
 
-「类型、内存与数据布局」是「target 配置与自定义 JSON target」最容易出现理解偏差的部分。cargo tree、cargo metadata 与 rustup show 是排查依赖冲突、feature 合并和工具链错位的常用诊断入口。 正确的学习方式是先构造最小复现，再观察编译器或运行结果，原因在于任何优化或重构都应保留可回滚的版本，并说明修改前后的可观察差异与验证方式。
+「类型、内存与数据布局」是「target 配置与自定义 JSON target」最容易出现理解偏差的部分。cargo tree、cargo metadata 与 rustup show 是排查依赖冲突、feature 合并和工具链错位的常用诊断入口。正确的学习方式是先构造最小复现，再观察编译器或运行结果，原因在于任何优化或重构都应保留可回滚的版本，并说明修改前后的可观察差异与验证方式。
 
 ### 要点 3：执行流程与关键机制
 
-把「target 配置与自定义 JSON target」的「执行流程与关键机制」讲清楚，需要区分保证、成本与限制。edition 决定语言兼容性边界，2024 edition 需要 rustc 1.85 及以上，并且可以在同一个 workspace 中按包分别声明。 落到日常开发，不要用 unwrap、clone 或随意添加生命周期来压掉警告，先确认这些操作是否真的符合业务语义。
+把「target 配置与自定义 JSON target」的「执行流程与关键机制」讲清楚，需要区分保证、成本与限制。edition 决定语言兼容性边界，2024 edition 需要 rustc 1.85 及以上，并且可以在同一个 workspace 中按包分别声明。落到日常开发，不要用 unwrap、clone 或随意添加生命周期来压掉警告，先确认这些操作是否真的符合业务语义。
 
 ### 要点 4：API、命令与工具链落地
 
-当你在「target 配置与自定义 JSON target」中遇到与「API、命令与工具链落地」有关的疑问时，回到标准库文档与编译器提示通常最快。workspace 用根 Cargo.toml 的 members 统一管理多个 crate，成员共享 target 目录与 Cargo.lock，依赖解析更加一致。 同时要记住，对于涉及性能或内存的结论，先建立可重复的基线数据，再做小步修改并对比结果。
+当你在「target 配置与自定义 JSON target」中遇到与「API、命令与工具链落地」有关的疑问时，回到标准库文档与编译器提示通常最快。workspace 用根 Cargo.toml 的 members 统一管理多个 crate，成员共享 target 目录与 Cargo.lock，依赖解析更加一致。同时要记住，对于涉及性能或内存的结论，先建立可重复的基线数据，再做小步修改并对比结果。
 
 ### 要点 5：错误模式与诊断线索
 
-从工程视角审视「target 配置与自定义 JSON target」的「错误模式与诊断线索」，应当关心可读性、可测试性与可移植性。rustup 同时管理工具链、目标三元组与组件，rust-toolchain.toml 可以把版本固定到仓库，避免不同机器解析出不同编译器。 因此建议把验证步骤固定下来：对于平台相关能力，先在主机上验证纯逻辑，再用交叉编译或目标机运行验证硬件与系统差异。
+从工程视角审视「target 配置与自定义 JSON target」的「错误模式与诊断线索」，应当关心可读性、可测试性与可移植性。rustup 同时管理工具链、目标三元组与组件，rust-toolchain.toml 可以把版本固定到仓库，避免不同机器解析出不同编译器。因此建议把验证步骤固定下来：对于平台相关能力，先在主机上验证纯逻辑，再用交叉编译或目标机运行验证硬件与系统差异。
 
 ### 要点 6：工程实践与验收标准
 
-「工程实践与验收标准」不是孤立知识点，它会影响「target 配置与自定义 JSON target」示例的写法与调试路径。交叉编译依赖目标三元组，例如 thumbv7m-none-eabi 对应 Cortex-M3，aarch64-unknown-linux-musl 对应静态链接的 ARM64 Linux。 一个直接的建议是，把编译器的完整报错、触发位置与修复后的 diff 记录在同一处，下次遇到同类问题可以直接复用。
+「工程实践与验收标准」不是孤立知识点，它会影响「target 配置与自定义 JSON target」示例的写法与调试路径。交叉编译依赖目标三元组，例如 thumbv7m-none-eabi 对应 Cortex-M3，aarch64-unknown-linux-musl 对应静态链接的 ARM64 Linux。一个直接的建议是，把编译器的完整报错、触发位置与修复后的 diff 记录在同一处，下次遇到同类问题可以直接复用。
 
 阅读官方文档与源码时，围绕「target 配置与自定义 JSON target」同时记录方法签名、Panic 条件、Feature 开关与最低 Rust 版本，这些信息往往比示例片段更能解释边界行为，也便于升级依赖时快速核对兼容性。
 
@@ -69,7 +66,7 @@ sources:
 
 ## 二、可复现示例
 
-下面的示例均围绕本节主题给出，建议先在全新 Cargo 工程或临时目录中运行，再逐项修改输入观察变化。运行示例时建议先阅读代码再预测输出，实际结果与预测不一致时，正是需要回查「target 配置与自定义 JSON target」概念边界的地方。 当前工具链以 edition 2024、rustc 1.85+ 为基线，若你使用更高版本，请留意编译器提示是否新增 lint。
+下面的示例均围绕本节主题给出，建议先在全新 Cargo 工程或临时目录中运行，再逐项修改输入观察变化。运行示例时建议先阅读代码再预测输出，实际结果与预测不一致时，正是需要回查「target 配置与自定义 JSON target」概念边界的地方。当前工具链以 edition 2024、rustc 1.85+ 为基线，若你使用更高版本，请留意编译器提示是否新增 lint。
 
 ### 示例 1：交叉编译与产物检查
 
@@ -81,7 +78,7 @@ file target/thumbv7m-none-eabi/release/topic_79a064_cli
 cargo size --release --target thumbv7m-none-eabi 2>/dev/null || true
 ```
 
-交叉编译前先确认目标标准库已安装，构建后用 file 与 size 工具核对架构与段大小。 示例围绕「target 配置与自定义 JSON target」构造最小可复现场景，先观察正常路径，再尝试修改输入或注释一行代码，比较编译器反馈与输出差异。 运行示例时建议先阅读代码再预测输出，实际结果与预测不一致时，正是需要回查「target 配置与自定义 JSON target」概念边界的地方。
+交叉编译前先确认目标标准库已安装，构建后用 file 与 size 工具核对架构与段大小。示例围绕「target 配置与自定义 JSON target」构造最小可复现场景，先观察正常路径，再尝试修改输入或注释一行代码，比较编译器反馈与输出差异。运行示例时建议先阅读代码再预测输出，实际结果与预测不一致时，正是需要回查「target 配置与自定义 JSON target」概念边界的地方。
 
 ### 示例 2：.cargo/config.toml 目标配置
 
@@ -96,15 +93,15 @@ linker = "aarch64-linux-musl-gcc"
 target-dir = "target"
 ```
 
-把目标相关参数写入配置文件后，团队成员与 CI 使用同一条 cargo build 命令即可得到一致结果。 示例刻意保持依赖精简，便于把注意力放在语言机制本身；迁移到项目时再按需引入第三方 crate 与配置。 这段示例可以直接保存到独立 Cargo 工程中运行，重点留意类型标注、所有权转移与错误处理和正文要点的对应关系。
+把目标相关参数写入配置文件后，团队成员与 CI 使用同一条 cargo build 命令即可得到一致结果。示例刻意保持依赖精简，便于把注意力放在语言机制本身；迁移到项目时再按需引入第三方 crate 与配置。这段示例可以直接保存到独立 Cargo 工程中运行，重点留意类型标注、所有权转移与错误处理和正文要点的对应关系。
 
 ## 三、常见坑与编译错误
 
-1. **编译期错误**：易错场景：PATH 中残留旧版本 rustc 遮蔽了 rustup shim，表现为 rustup 显示正确而 cargo 仍调用系统旧编译器。 修复时不要只改表面报错，应同时检查相关类型、作用域与所有权约束。
+1. **编译期错误**：易错场景：PATH 中残留旧版本 rustc 遮蔽了 rustup shim，表现为 rustup 显示正确而 cargo 仍调用系统旧编译器。修复时不要只改表面报错，应同时检查相关类型、作用域与所有权约束。
 
-2. **运行期陷阱**：常见误区：目标三元组未安装标准库，编译时出现 can't find crate for core，需要先执行 rustup target add。 优先核对官方文档与本节示例，确认 API 签名、Panic 条件与版本差异。
+2. **运行期陷阱**：常见误区：目标三元组未安装标准库，编译时出现 can't find crate for core，需要先执行 rustup target add。优先核对官方文档与本节示例，确认 API 签名、Panic 条件与版本差异。
 
-3. **工程配置误区**：触发信号：误删或手工合并 Cargo.lock 导致依赖版本漂移，应在版本控制中保留并由 cargo update 精确升级。 处理方式是先最小化复现，再对照编译器主错误与 help 建议逐项排除。
+3. **工程配置误区**：触发信号：误删或手工合并 Cargo.lock 导致依赖版本漂移，应在版本控制中保留并由 cargo update 精确升级。处理方式是先最小化复现，再对照编译器主错误与 help 建议逐项排除。
 
 > 调试提示：遇到报错时先保留完整错误编号与触发代码，运行 `cargo check`、`cargo test` 或对应工具命令验证最小复现；确认根因后再修改，并在修复后补一条回归测试或检查项。
 
@@ -126,7 +123,7 @@ target-dir = "target"
 
 概念题四：为什么说「target 配置与自定义 JSON target」不能只靠记忆结论，而要通过最小实验验证？
 
-参考答案：因为编译器版本、edition、依赖 feature 与平台目标都会影响具体行为。edition 决定语言兼容性边界，2024 edition 需要 rustc 1.85 及以上，并且可以在同一个 workspace 中按包分别声明。 通过最小实验记录触发条件与修复结果，才能把知识转化为可复用的诊断经验。
+参考答案：因为编译器版本、edition、依赖 feature 与平台目标都会影响具体行为。edition 决定语言兼容性边界，2024 edition 需要 rustc 1.85 及以上，并且可以在同一个 workspace 中按包分别声明。通过最小实验记录触发条件与修复结果，才能把知识转化为可复用的诊断经验。
 
 ### 练习 4（编程与调试）
 
@@ -149,3 +146,7 @@ target-dir = "target"
 ---
 
 **资料来源与核验**：The Cargo Book（doc.rust-lang.org/cargo，核验日期 2026-12-16）；The rustup Book（rust-lang.github.io/rustup，核验日期 2026-12-16）；Rust Reference: Conditional compilation（doc.rust-lang.org/reference，核验日期 2026-12-16）。正文中的版本与命令以核验日期 2026-12-16 的稳定工具链口径为准，涉及具体芯片寄存器与引脚时请同时核对对应数据手册与板卡原理图。
+
+---
+
+**上一篇**：[C01 安装与 Cargo s27：linker 与 objcopy/objdump](./r01-s27-linker-objcopy.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C01 安装与 Cargo s29：嵌入式目标初探 thumbv7m](./r01-s29-embedded-target-first.md)

@@ -1,15 +1,13 @@
 ---
-title: "MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）（MSP430G2231 · R01-003）"
-description: "MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）；适用 MSP430G2231 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（R01，2026-12-16 核验）。"
+title: "MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）（MSP430G2231）"
+description: "MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）；适用 MSP430G2231 与 TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23。含 12 个编号要点、对照表、命令/代码片段、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/msp430"
   - "sheet-type/工具链命令"
-  - "round/r01"
 category: "硬件速查表"
 platform: "msp430"
 sheet_type: "工具链命令"
-round: "R01"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "MSP430G2 LaunchPad / MSP430G2231 / TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23"
@@ -20,9 +18,9 @@ sources:
   - "MSP430G2 LaunchPad 官方 SDK/工具链文档与 CLI --help（2026-12 核验）"
 ---
 
-# MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）（MSP430G2231 · R01-003）
+# MSP430G2 LaunchPad 工具链命令速查表：功耗测量（EnergyTrace）（MSP430G2231）
 
-> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP430G2231）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R01
+> **适用型号/版本**：MSP430G2 LaunchPad（代表型号：MSP430G2231）｜ **SDK/工具链**：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 ｜ **表型**：工具链命令 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -107,3 +105,7 @@ msp430-elf-gcc -mmcu=msp430g2553 -print-file-name=crt0.o
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
 - [相关速查表：工具链命令 / r01-msp430g2-toolchain-004](./r01-msp430g2-toolchain-004.md)
+
+---
+
+**上一篇**：[MSP430G2 LaunchPad 工具链命令速查表：GCC 编译（MSP430G2452](./r01-msp430g2-toolchain-002.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[MSP430G2 LaunchPad 工具链命令速查表：读取器件信息（MSP430G2553IN](./r01-msp430g2-toolchain-004.md)

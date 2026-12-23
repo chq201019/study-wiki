@@ -1,18 +1,16 @@
 ---
-title: "ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（Arduino Mega 2560 R3 · R03-006）"
-description: "ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与 R03 入口链接（2026-12-16 核验）。"
+title: "ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（Arduino Mega 2560 R3）"
+description: "ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置；适用 Arduino Mega 2560 R3 与 avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x。聚焦 I2C/SPI/UART/CAN 通信总线，含 12 个编号要点、寄存器/引脚对照表、可复制代码或命令、易错边界、来源与入口链接（2026-12-16 核验）。"
 tags:
   - "硬件速查表"
   - "platform/avr"
   - "sheet-type/引脚映射"
   - "series/atmega2560"
   - "topic/i2c"
-  - "round/r03"
 category: "硬件速查表"
 platform: "avr"
 sheet_type: "引脚映射"
 series: "atmega2560"
-round: "R03"
 updated: "2026-12-16"
 verified_at: "2026-12-16"
 applies_to: "ATmega2560 / Arduino Mega 2560 R3 / avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x"
@@ -23,9 +21,9 @@ sources:
   - "Microchip ATmega2560 Errata（2026-12 核验）"
 ---
 
-# ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（Arduino Mega 2560 R3 · R03-006）
+# ATmega2560 引脚映射速查表：I2C SDA/SCL 引脚映射与上拉位置（Arduino Mega 2560 R3）
 
-> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 ｜ **轮次**：R03-006
+> **适用型号/版本**：ATmega2560（代表：Arduino Mega 2560 R3）｜ **SDK/工具链**：avr-gcc 14.2 + avr-libc 2.2.0 / Arduino AVR Core 1.8.x ｜ **表型**：引脚映射 ｜ **核验日期**：2026-12-16 
 
 ## 适用范围与版本
 
@@ -47,7 +45,7 @@ sources:
 6. **I2C SDA/SCL 引脚映射与上拉位置｜启动、调试与下载避让**：D22–D29（PA0–PA7）、D30–D37（PC7–PC0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i。
 7. **I2C SDA/SCL 引脚映射与上拉位置｜四类总线交叉查验**：同页还需查验 SPI：SPI0（主机/从机，最高 F_CPU/2）；UART：USART0–USART3（4 路）；CAN：无内置 CAN 控制器：SPI + MCP2515 外置 CAN 控制器 + CAN 收发器；以免同一引脚被多总线/多外设占用。
 8. **I2C SDA/SCL 引脚映射与上拉位置｜典型模块引脚选择**：按键（D2/PE4 + INT0）、旋转编码器 EC11（D2/D3 或 PCINT） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
-9. **I2C SDA/SCL 引脚映射与上拉位置｜中断/DMA 引脚限制**：Wire.begin() 与 TWAR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
+9. **I2C SDA/SCL 引脚映射与上拉位置｜中断/DMA 引脚限制**：Wire.begin 与 TWAR 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。
 10. **I2C SDA/SCL 引脚映射与上拉位置｜封装/板卡差异**：同系列不同封装或板卡（Arduino Mega 2560 Pro 等）排针引出不同；以板级原理图和 Microchip ATmega2560 Datasheet DS40002200 的 Pin Definitions 交叉查验，丝印号不等于芯片引脚号。
 11. **I2C SDA/SCL 引脚映射与上拉位置｜迁移与原理图复核**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；迁移时按「信号功能—复用编号—电平—上拉/终端—启动状态」五列建表，逐项复核后再改原理图与初始化代码。
 12. **I2C SDA/SCL 引脚映射与上拉位置｜来源与核验边界**：核验日期 2026-12-16；依据 Microchip ATmega2560 Datasheet DS40002200（I/O Ports / External Interrupts / Timer0-5 / WDT / Sleep） 与 Arduino Mega 2560 Rev3 Schematic 与 Pin Mapping（2026-12 核验）；未在官方手册核到的引脚/电气参数不得用于量产签核，实板测量仅作本板复验依据。
@@ -65,7 +63,7 @@ sources:
 ## 命令 / 代码片段
 
 ```c
-/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · R03-006
+/* avr-gcc 14.2 / avr-libc 2.2.0 · ATmega2560 · 
  * 主题: I2C SDA/SCL 引脚映射与上拉位置 | 适用: Arduino Mega 2560 R3 | TWI 100 kHz @ 16 MHz（需 4.7k 上拉） */
 #include <avr/io.h>
 void r03_twi_start(void) {
@@ -82,7 +80,7 @@ void r03_twi_start(void) {
 
 ## 使用与核验建议
 
-本篇面向 ATmega2560（Arduino Mega 2560 R3）的「I2C SDA/SCL 引脚映射与上拉位置」场景，先锁定焦点资源 I2C OLED（D20/SDA，D21/SCL） 与 D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL），再用对照表规划引脚/电平/寄存器/命令。 迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；R03-006 已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 ATmega2560（Arduino Mega 2560 R3）的「I2C SDA/SCL 引脚映射与上拉位置」场景，先锁定焦点资源 I2C OLED（D20/SDA，D21/SCL） 与 D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL），再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -96,54 +94,54 @@ void r03_twi_start(void) {
 
 - 迁移到同系列相邻型号/其他平台前先复核本表总线引脚、寄存器与 API 差异；迁移前先复核本表「I2C SDA/SCL 引脚映射与上拉位置」涉及的 I2C/SPI/UART/CAN 引脚、寄存器/API 与时钟/电平差异，先跑最小回环与日志，再逐项复验中断/DMA/过滤器与错误恢复；差异对照见相关跨平台速查表。
 
-## R03 总线实作任务单（R03-006）
+## 总线实作任务单
 
 - 任务 A（Arduino Mega 2560 R3）：围绕「I2C SDA/SCL 引脚映射与上拉位置」在 I2C OLED（D20/SDA，D21/SCL） 上搭建最小测试，记录 `avrdude -c usbasp -p m2560 -U lfuse:r:-:h -U hfuse:r:-:h -U efuse:r:-:h` 的输出，并复核 `TWSR` 的读回值。
-- 任务 B：以 D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 作交叉查验，对照 `TWAR` 与 `I2C OLED（D20/SDA，D21/SCL）` 查验波形、电平与状态标志，记录 R03-006 实测数据。
+- 任务 B：以 D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 作交叉查验，对照 `TWAR` 与 `I2C OLED（D20/SDA，D21/SCL）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「TWSR 状态 0x48：SLA+R 收到 NACK」边界场景，按本篇定位步骤排查并用 `avr-objdump -d firmware.elf / grep -A15 __vector_1` 复验，保留修改前后寄存器/日志/抓包截图。
-- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜R03-006｜核验人/日期：______。
+- 验收记录：型号 Arduino Mega 2560 R3｜SDK avr-gcc 14.2 + avr-libc 2.2.0｜文档 Microchip ATmega2560 Datasheet DS40002200｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
 ```bash
-# R03-006 复核命令单 | ATmega2560 | Arduino Mega 2560 R3
+#  复核命令单 | ATmega2560 | Arduino Mega 2560 R3
 # 主题: I2C SDA/SCL 引脚映射与上拉位置 | 总线: I2C | 焦点: I2C OLED（D20/SDA，D21/SCL）
 avr-objcopy -O ihex -R .eeprom firmware.elf firmware.hex
 avr-size --format=avr --mcu=atmega2560 firmware.elf
 avrdude -c arduino -P /dev/ttyUSB0 -p m2560 -U flash:w:firmware.hex:i
 avrdude -c usbasp -p m2560 -U flash:w:firmware.hex:i
-echo 'verify R03-006 done'
+echo 'verify  done'
 ```
 
-## R03 本页专用核对卡
+## 本页专用核对卡
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | I2C OLED（D20/SDA，D21/SCL）；D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） | I2C OLED（D20/SDA，D21/SCL） / D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 复用与电平核对 | R03-006-P270 |
-| 寄存器与标志 | TWDR / TWAMR | 示例地址 0x13；按 Microchip ATmega2560 Datasheet DS40002200 读回 | R03-006-R961 |
-| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | R03-006-T377 |
-| 错误注入与恢复 | TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） | 轮询超时 43 ms；清标志后重试并记录波形 | R03-006-E036 |
-| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | R03-006-C360 |
+| 本页引脚组合 | I2C OLED（D20/SDA，D21/SCL）；D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） | I2C OLED（D20/SDA，D21/SCL） / D14–D21（PJ1/PJ0/PH1/PH0/PD3/PD2/PD1/PD0，I2C D20=SDA/D21=SCL） 复用与电平核对 | |
+| 寄存器与标志 | TWDR / TWAMR | 示例地址 0x13；按 Microchip ATmega2560 Datasheet DS40002200 读回 | |
+| 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 78% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
+| 错误注入与恢复 | TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） | 轮询超时 43 ms；清标志后重试并记录波形 | |
+| 复核命令与证据 | `avr-objdump -d firmware.elf / grep -A15 __vector_1` | Arduino Mega 2560 R3；保留日志/抓包/寄存器读回 | |
 
 - 本篇复核顺序：I2C OLED（D20/SDA，D21/SCL） → TWDR → TWSR 状态 0x20：SLA+W 收到 NACK（地址错/从机未接/上拉缺失） → `avr-objdump -d firmware.elf / grep -A15 __vector_1`；每步记录 2026-12-16 版本号与实板测量条件。
-- 本篇唯一编号：R03-006-atmega2560-i2c-4172；与同细分同表型其他页的复核卡参数不同，便于抽检定位。
+- 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
 - 参数说明：表中的地址/速率/位数/采样点/超时数为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填。
 
 ### 总线示例向量（回环/抓包模板，非实测结论）
 
 | 向量 | 示例字节序列（页面哈希生成，非芯片默认值） | 用途 | 本页编号 |
 | --- | --- | --- | --- |
-| V1 | `[S] 0x19 0x5F 0x87 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V816 |
-| V2 | `[S] 0x4D 0x01 0x67 0x0B [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V167 |
-| V3 | `[S] 0x35 0x62 0x61 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V247 |
-| V4 | `[S] 0x56 0x92 0x15 0x84 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V191 |
-| V5 | `[S] 0x56 0x27 0xF6 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V787 |
-| V6 | `[S] 0x1B 0xBF 0x73 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V088 |
-| V7 | `[S] 0x6F 0xA8 0x2A 0x91 [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V216 |
-| V8 | `[S] 0x39 0xCB 0xFD 0xBB [P]` | I2C 地址/寄存器读写抓包比对 | R03-006-V935 |
+| V1 | `[S] 0x19 0x5F 0x87 0x85 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V2 | `[S] 0x4D 0x01 0x67 0x0B [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V3 | `[S] 0x35 0x62 0x61 0xE1 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V4 | `[S] 0x56 0x92 0x15 0x84 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V5 | `[S] 0x56 0x27 0xF6 0x90 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V6 | `[S] 0x1B 0xBF 0x73 0xC4 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V7 | `[S] 0x6F 0xA8 0x2A 0x91 [P]` | I2C 地址/寄存器读写抓包比对 | |
+| V8 | `[S] 0x39 0xCB 0xFD 0xBB [P]` | I2C 地址/寄存器读写抓包比对 | |
 
 ```bash
-# R03-006 本页专用核对卡（示例参数，实板回填）
+#  本页专用核对卡（示例参数，实板回填）
 ADDR=0x13; SPEED=100000; BITRATE=500k; SAMPLE=78; TIMEOUT_MS=43
-echo 'R03-006 i2c atmega2560 243139'
+echo ' i2c atmega2560 243139'
 ```
 
 ## 来源与口径
@@ -162,5 +160,9 @@ echo 'R03-006 i2c atmega2560 243139'
 - [跨平台速查表入口](../cross-platform/index.md)
 - [速查表总索引](../../index.md)
 - [reference 速查表入口](../../../reference/index.mdx)
-- [相关速查表：R03-007（同系列同表型）](./r03-atmega2560-pinout-007.md)
-- [上一轮同类速查表 R02](./r02-atmega2560-pinout-006.md)
+- [相关速查表：（同系列同表型）](./r03-atmega2560-pinout-007.md)
+- [上一轮同类速查表](./r02-atmega2560-pinout-006.md)
+
+---
+
+**上一篇**：[ATmega2560 引脚映射速查表：CAN 错误帧与总线故障引脚排查（RAMPS 1.4 控制](./r03-atmega2560-pinout-005.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[ATmega2560 引脚映射速查表：I2C 多实例引脚复用与重映射（Arduino Mega](./r03-atmega2560-pinout-007.md)

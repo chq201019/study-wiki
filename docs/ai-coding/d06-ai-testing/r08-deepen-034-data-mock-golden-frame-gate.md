@@ -1,12 +1,10 @@
 ---
-title: "R08 深化·AI 辅助测试：黄金帧快照门禁——跨平台核验与验收证据"
-description: "深化·跨平台核验：黄金帧快照门禁 的测试审查与失败修复：第2层 R08 AI 辅助测试 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d06", "round/r08", "AI 辅助测试", "R08深化", "r08", "data-mock", "golden-frame-gate", "deepen"]
+title: "深化·AI 辅助测试：黄金帧快照门禁——跨平台核验与验收证据"
+description: "深化·跨平台核验：黄金帧快照门禁的测试审查与失败修复：AI 辅助测试页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d06", "AI 辅助测试", "data-mock", "golden-frame-gate"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R08"
 base_page: "d06-ai-testing/r08-034-data-mock-golden-frame-gate.md"
 test_framework: "pytest fixture / unittest.mock / CMock"
 test_command: "pytest -q -k golden_frame_gate --maxfail=1 --tb=short"
@@ -19,9 +17,9 @@ sources:
   - "Hypothesis 属性测试文档 · https://hypothesis.readthedocs.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "GoogleTest 文档 · https://google.github.io/googletest/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 深化·AI 辅助测试：黄金帧快照门禁——跨平台核验与验收证据
+# 深化·AI 辅助测试：黄金帧快照门禁——跨平台核验与验收证据
 
-证据 eiys31 说明：涉及「深化·跨平台核验：黄金帧快照门禁 的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D034）。 复核 eiys31 锁定 线程 float32 / 重试 7 轮；总线 CSI；阈值 77 %，且覆盖率 68 %，耗时 501 ms 并回写 显示时序。 按 D06-D034 eiys31 口径，属性不变量 给出 电流 530 mA，且校验 0x94A4，总线 GPIO，同时频率 78 Hz。
+证据 eiys31 说明：涉及「深化·跨平台核验：黄金帧快照门禁的测试审查与失败修复」的指令、寄存器与价格数字需在 2026-12-17 核验基础上使用前复查官方页面（记录 D06-D034）。复核 eiys31 锁定线程 float32 / 重试 7 轮；总线 CSI；阈值 77 %，且覆盖率 68 %，耗时 501 ms 并回写显示时序。按 D06-D034 eiys31 口径，属性不变量给出电流 530 mA，且校验 0x94A4，总线 GPIO，同时频率 78 Hz。
 
 ## 适用范围与核验口径（eiys31）
 
@@ -35,13 +33,13 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 D06-D034 的条目时，eiys31 与 夹具清理 交叉验证 并发 17 任务；种子 32326，误差 155 %、耗时 407 ms，芯片 ATmega328P 16 MHz、深度 10 级；版本 v4.1.9。 针对「深化·跨平台核验：黄金帧快照门禁 的测试审查与失败修」复核 依赖版本：核对 eiys31 给出 样本 457 条；另帧率 22 fps，且耗时 679 ms / 采样率 191 kHz，用例 36 个。 采样 eiys31 对照 权限范围 与 变更行覆盖率，固化 依赖 32 项；偏移 0x02BF / 功率 922 mW | 端口 /dev/ttyACM0，地址 0x2003F9E0 / 重试 5 轮。
+复核 D06-D034 的条目时，eiys31 与夹具清理交叉验证并发 17 任务；种子 32326，误差 155 %、耗时 407 ms，芯片 ATmega328P 16 MHz、深度 10 级；版本 v4.1.9。针对「深化·跨平台核验：黄金帧快照门禁的测试审查与失败修」复核依赖版本：核对 eiys31 给出样本 457 条；另帧率 22 fps，且耗时 679 ms / 采样率 191 kHz，用例 36 个。采样 eiys31 对照权限范围与变更行覆盖率，固化依赖 32 项；偏移 0x02BF / 功率 922 mW | 端口 /dev/ttyACM0，地址 0x2003F9E0 / 重试 5 轮。
 
 ## 核心要点（8 条）（eiys31）
 
 1. 【黄金帧快照门禁】框架与命令：pytest fixture / unittest.mock / CMock；主验证命令 `pytest -q -k golden_frame_gate --maxfail=1 --tb=short`，核验日期 2026-12-17（PWM / 98 ms / 0x07D8 / E0188 / 核验日期：2026-12-17）（D06-D034）
 2. 测试目标：黄金帧快照门禁；断言口径为「data-mock；针对「黄金帧快照门禁」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入」（ADC / 105 ms / 0x0562 / E0193 / 核验日期：2026-12-17）（D06-D034）
-3. 失败案例：跨平台核验：黄金帧快照门禁 审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 112 ms / 0x0C07 / E0198 / 核验日期：2026-12-17）（D06-D034）
+3. 失败案例：跨平台核验：黄金帧快照门禁审查发现断言过弱、边界遗漏或夹具残留；先在缺陷版本确认测试失败并记录原始输出（USB / 112 ms / 0x0C07 / E0198 / 核验日期：2026-12-17）（D06-D034）
 4. 用例结构：1 个正常路径 + 4 个边界值 + 1 个非法输入，至少 10 个用例（GPIO / 119 ms / 0x04CF / E0203 / 核验日期：2026-12-17）（D06-D034）
 5. 确定性：固定随机种子 1039、清理临时目录、禁用外网，重复运行 20 次结果一致（PWM / 126 ms / 0x0AF3 / E0208 / 核验日期：2026-12-17）（D06-D034）
 6. 覆盖率与有效性：变更行覆盖率不低于 70%，变异杀死率不低于 66%（CAN / 133 ms / 0x0E8F / E0213 / 核验日期：2026-12-17）（D06-D034）
@@ -58,7 +56,7 @@ sources:
 | `git diff --stat -- src/ tests/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D06-D034） |
 | `pytest -q -k golden_frame_gate --count=20` | 步骤 5：执行或复核 | 记录退出码与原始输出（D06-D034） |
 
-针对「深化·跨平台核验：黄金帧快照门禁 的测试审查与失败修」复核 张量量化：口径 eiys31 给出 样本 610 组；掩码 0x6F87、偏移 0x0B12；芯片 ESP32-S3 240 MHz；误差 102 %，功率 1273 mW，漏报率 6 %。 在输入边界步骤中，溯源 eiys31 先固定 电压 16.3 V，同时阈值 72 %、功率 1745 mW | 误报率 10 % | 频率分频 83；并行号 731 L 再登记 断言强度。 跟踪 eiys31 对 显示时序 设置阈值并记录 采样率 93 kHz；另地址 0x2001678C、步长 3893 byte，同时漏报率 2 %，缓冲 512 byte，且版本 v5.3.7 | 耗时 29 ms。
+针对「深化·跨平台核验：黄金帧快照门禁的测试审查与失败修」复核张量量化：口径 eiys31 给出样本 610 组；掩码 0x6F87、偏移 0x0B12；芯片 ESP32-S3 240 MHz；误差 102 %，功率 1273 mW，漏报率 6 %。在输入边界步骤中，溯源 eiys31 先固定电压 16.3 V，同时阈值 72 %、功率 1745 mW | 误报率 10 % | 频率分频 83；并行号 731 L 再登记断言强度。跟踪 eiys31 对显示时序设置阈值并记录采样率 93 kHz；另地址 0x2001678C、步长 3893 byte，同时漏报率 2 %，缓冲 512 byte，且版本 v5.3.7 | 耗时 29 ms。
 
 ```python
 # 黄金帧快照门禁 夹具与替身（D06-D034）
@@ -80,7 +78,7 @@ def test_golden_frame_gate_39_sequence(hal, tmp_path):
 
 ```bash
 #!/usr/bin/env bash
-# R08 夹具与清理核验（D06-D034）
+#  夹具与清理核验（D06-D034）
 set -euo pipefail
 pytest -q -k golden_frame_gate --setup-show
 pytest -q -k golden_frame_gate --basetemp=/tmp/opencode/r08_pytest_data-mock-golden-frame-gate-cross-platform
@@ -101,9 +99,9 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 
 ## 可核验事实清单（10 条）（eiys31）
 
-- **事实 1：** 记录 D06-D034：黄金帧快照门禁 使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k golden_frame_gate --maxfail=1 --tb=short`（0x0BAC / 0x4002A958 / 178 ms / 3.4 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 181 MHz / 98 mA / 193 mW / 93 ppm / 88 °C / 31 bit / 181 byte / 284 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
+- **事实 1：** 记录 D06-D034：黄金帧快照门禁使用 pytest fixture / unittest.mock / CMock，主命令 `pytest -q -k golden_frame_gate --maxfail=1 --tb=short`（0x0BAC / 0x4002A958 / 178 ms / 3.4 V / SPI / E0188 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 28 KB / 181 MHz / 98 mA / 193 mW / 93 ppm / 88 °C / 31 bit / 181 byte / 284 Hz / 63 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
 - **事实 2：** 测试断言：data-mock；针对「黄金帧快照门禁」至少覆盖 1 个正常例、1 个边界例与 1 个非法输入（0x0F92 / 0x4001C378 / 191 ms / 3.5 V / PWM / E0191 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 29 KB / 182 MHz / 101 mA / 200 mW / 94 ppm / 93 °C / 32 bit / 182 byte / 285 Hz / 66 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
-- **事实 3：** 失败模式：跨平台核验：黄金帧快照门禁 审查发现断言过弱、边界遗漏或夹具残留（0x03A4 / 0x40007048 / 204 ms / 1.8 V / CAN / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 183 MHz / 104 mA / 207 mW / 95 ppm / 98 °C / 3 bit / 183 byte / 286 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
+- **事实 3：** 失败模式：跨平台核验：黄金帧快照门禁审查发现断言过弱、边界遗漏或夹具残留（0x03A4 / 0x40007048 / 204 ms / 1.8 V / CAN / E0194 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 30 KB / 183 MHz / 104 mA / 207 mW / 95 ppm / 98 °C / 3 bit / 183 byte / 286 Hz / 69 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
 - **事实 4：** 用例数量至少 10 条，覆盖正常、边界与非法输入三类（0x0968 / 0x4002DD8C / 217 ms / 1.9 V / SDIO / E0197 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 31 KB / 184 MHz / 107 mA / 214 mW / 96 ppm / 103 °C / 4 bit / 184 byte / 287 Hz / 72 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
 - **事实 5：** 随机种子固定为 1039，重复运行 20 次目标 0 次抖动（0x072B / 0x400190FC / 230 ms / 2.0 V / DSI / E0200 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 32 KB / 185 MHz / 110 mA / 221 mW / 97 ppm / 13 °C / 5 bit / 185 byte / 288 Hz / 75 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
 - **事实 6：** 变更行覆盖率目标 0.70，变异杀死率目标 0.66（0x049F / 0x40005E7C / 243 ms / 2.1 V / UART / E0203 / RFC 9110 / HTTP 200 / TLS 1.3 / CWE-787 / 33 KB / 186 MHz / 113 mA / 228 mW / 98 ppm / 18 °C / 6 bit / 186 byte / 289 Hz / 78 fps / 0xAA / 0x55 / ADC / PWM / DMA / I2S / PDM / CSI / DSI / --maxfail / --junitxml / 核验日期：2026-12-17）（D06-D034）
@@ -149,32 +147,32 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400060E4 / 64 MHz / 238 ms / 3.3 V / 93% / 292 KB / 48 kHz / 16 bit / R08-D06 / E0833 / 63 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400060E4 / 64 MHz / 238 ms / 3.3 V / 93% / 292 KB / 48 kHz / 16 bit / E0833 / 63 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（eiys31）
 
-核对 D06-D034 eiys31 的 证据归档 结论：地址 0x4002C284、缓冲 114 byte；并漏报率 9 %；并掩码 0x634C。 按 D06-D034 eiys31 口径，断言强度 给出 误报率 20 %，电流 1740 mA、种子 64358，深度 4 层；用例 12 条；并总线 I2C。 留档 eiys31 把「深化·跨平台核验：黄金帧快照门禁 的测试审查与失」的显示时序拆为可复算项，其中 电流 1645 mA | 频率 53 MHz、深度 6 层，偏移 0x064B，且电压 29.7 V，行号 577 L，同时阈值 50 %。
+核对 D06-D034 eiys31 的证据归档结论：地址 0x4002C284、缓冲 114 byte；并漏报率 9 %；并掩码 0x634C。按 D06-D034 eiys31 口径，断言强度给出误报率 20 %，电流 1740 mA、种子 64358，深度 4 层；用例 12 条；并总线 I2C。留档 eiys31 把「深化·跨平台核验：黄金帧快照门禁的测试审查与失」的显示时序拆为可复算项，其中电流 1645 mA | 频率 53 MHz、深度 6 层，偏移 0x064B，且电压 29.7 V，行号 577 L，同时阈值 50 %。
 
-针对回滚步骤场景，标注 eiys31 复算 功率 946 mW，依赖 37 项；误差 96 ppm；频率分频 44，同时电压 6.9 V，校验 0x3069，地址 0x20032B4C。 以 D06-D034 eiys31 为基线，媒体夹具 需满足 阈值 78 %、超时 559 ms，且频率 102 kHz / 分辨率 x320，缓冲 4 KB，且覆盖率 64 %。 以 D06-D034 eiys31 为基线，flaky 隔离 需满足 队列 8 项，芯片 nRF52840 64 MHz / 采样率 116 Hz；温度 30 °C、掩码 0xDDC0，且总线 CAN。
+针对回滚步骤场景，标注 eiys31 复算功率 946 mW，依赖 37 项；误差 96 ppm；频率分频 44，同时电压 6.9 V，校验 0x3069，地址 0x20032B4C。以 D06-D034 eiys31 为基线，媒体夹具需满足阈值 78 %、超时 559 ms，且频率 102 kHz / 分辨率 x320，缓冲 4 KB，且覆盖率 64 %。以 D06-D034 eiys31 为基线，flaky 隔离需满足队列 8 项，芯片 nRF52840 64 MHz / 采样率 116 Hz；温度 30 °C、掩码 0xDDC0，且总线 CAN。
 
-基线 eiys31 把「深化·跨平台核验：黄金帧快照门禁 的测试审查与失」的日志字段拆为可复算项，其中 并发 18 通道，且阈值 75 %，且依赖 40 项，同时耗时 130 ms；电流 1766 mA、种子 21482；另样本 685 条。 针对「深化·跨平台核验：黄金帧快照门禁 的测试审查与失败修」复核 采样率：口径 eiys31 给出 阈值 85 % | 端口 /dev/ttyUSB1；总线 PDM；行号 543 L；并队列 13 条。
+基线 eiys31 把「深化·跨平台核验：黄金帧快照门禁的测试审查与失」的日志字段拆为可复算项，其中并发 18 通道，且阈值 75 %，且依赖 40 项，同时耗时 130 ms；电流 1766 mA、种子 21482；另样本 685 条。针对「深化·跨平台核验：黄金帧快照门禁的测试审查与失败修」复核采样率：口径 eiys31 给出阈值 85 % | 端口 /dev/ttyUSB1；总线 PDM；行号 543 L；并队列 13 条。
 
 - 本页属于 D06 AI 辅助测试的测试数据与替身，测试对象为「黄金帧快照门禁」，主框架 pytest fixture / unittest.mock / CMock，命令 `pytest -q -k golden_frame_gate --maxfail=1 --tb=short`，样本 39 条（D06-D034 / 样本 108 / 阈值 96% / 核验日期：2026-12-17）。
-- 失败案例为「跨平台核验：黄金帧快照门禁 审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-golden-frame-gate-cross-platform.xml` 重跑并检查 JUnit 报告（D06-D034 / 样本 125 / 阈值 59% / 核验日期：2026-12-17）。
+- 失败案例为「跨平台核验：黄金帧快照门禁审查发现断言过弱、边界遗漏或夹具残留」，修复后用 `pytest -q --junitxml=reports/data-mock-golden-frame-gate-cross-platform.xml` 重跑并检查 JUnit 报告（D06-D034 / 样本 125 / 阈值 59% / 核验日期：2026-12-17）。
 - 关键阈值：样本 39 条、变更行覆盖 0.70、变异杀死 0.66、种子 1039（D06-D034 / 样本 142 / 阈值 66% / 核验日期：2026-12-17）。
 - 框架版本与命令参数以官方页面为准，使用前请复查并记录核验日期 2026-12-17（D06-D034 / 样本 159 / 阈值 73% / 核验日期：2026-12-17）。
 
 ## 关联阅读（eiys31）
 
-- R08 基础页：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
-- 同模块 R08 关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
+- 基础页：[r08-034-data-mock-golden-frame-gate.md](r08-034-data-mock-golden-frame-gate.md)
+- 同模块关联页（D06-N020）：[r08-020-boundary-dma-length-align.md](r08-020-boundary-dma-length-align.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（eiys31）
@@ -184,3 +182,7 @@ python3 -m pytest -q -k golden_frame_gate --junitxml=reports/data-mock-golden-fr
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - Hypothesis 属性测试文档：[https://hypothesis.readthedocs.io/](https://hypothesis.readthedocs.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GoogleTest 文档：[https://google.github.io/googletest/](https://google.github.io/googletest/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[深化·AI 辅助测试：Fake 摄像头传感器——安全边界与验收证据](./r08-deepen-033-data-mock-fake-camera-sensor.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[深化·AI 辅助测试：媒体夹具清理——评审关口与验收证据](./r08-deepen-035-data-mock-fixture-cleanup-media.md)

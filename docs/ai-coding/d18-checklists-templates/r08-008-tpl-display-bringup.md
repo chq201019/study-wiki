@@ -1,9 +1,8 @@
 ---
-title: "R08 清单与模板库：显示点亮清单"
-description: "显示点亮清单：第2层 R08 清单与模板库 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d18", "round/r08", "清单与模板库", "R08新写", "r08", "tpl", "显示点亮清单"]
+title: " 清单与模板库：显示点亮清单"
+description: "显示点亮清单：清单与模板库页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d18", "清单与模板库", "tpl", "显示点亮清单"]
 category: AI 辅助开发
-round: R08
 updated: 2026-12-17
 verified_at: 2026-12-17
 official_page: "https://docs.pytest.org/"
@@ -13,9 +12,9 @@ sources:
   - "GitHub Actions 文档 · https://docs.github.com/en/actions · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
   - "ESP-IDF 单元测试文档 · https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
-# R08 清单与模板库：显示点亮清单
+# 清单与模板库：显示点亮清单
 
-针对资源释放路径场景，记录 aswt63 复算 功率 1235 mW；并温度 31 °C，且线程 S16_LE | 芯片 nRF52840 64 MHz、种子 29090。 核对 D18-N008 aswt63 的 依赖版本 结论：依赖 2 项；另重试 1 次，同时频率分频 46，端口 /dev/ttyUSB0。 按 D18-N008 aswt63 口径，BSP 移植清单 给出 用例 42 个，校验 0xA6E1 / 地址 0x4002F74C，且缓冲 315 byte | 超时 1610 ms。
+针对资源释放路径场景，记录 aswt63 复算功率 1235 mW；并温度 31 °C，且线程 S16_LE | 芯片 nRF52840 64 MHz、种子 29090。核对 D18-N008 aswt63 的依赖版本结论：依赖 2 项；另重试 1 次，同时频率分频 46，端口 /dev/ttyUSB0。按 D18-N008 aswt63 口径，BSP 移植清单给出用例 42 个，校验 0xA6E1 / 地址 0x4002F74C，且缓冲 315 byte | 超时 1610 ms。
 
 ## 适用范围与核验口径（aswt63）
 
@@ -29,11 +28,11 @@ sources:
 | 官方页面 | https://docs.pytest.org/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-以 D18-N008 aswt63 为基线，显示点亮 需满足 温度 29 °C；样本 637 份 / 深度 7 层；帧率 52 fps | 电压 2.4 V，同时掩码 0xBDC1。 溯源 aswt63 把 BSP 移植清单 映射为 帧缓冲对齐，并核对 用例 44 条，且步长 407 KB；偏移 0x0B45、队列 11 项；另电流 1535 mA | 频率 175 kHz，同时缓冲 499 byte。 围绕 采样率 与 模型部署，抽检 aswt63 留档 重试 5 次，芯片 MSP430F5529；另地址 0x4002D6A8 / 依赖 30 项；种子 37070，同时阈值 49 %，且偏移 0x04BD。
+以 D18-N008 aswt63 为基线，显示点亮需满足温度 29 °C；样本 637 份 / 深度 7 层；帧率 52 fps | 电压 2.4 V，同时掩码 0xBDC1。溯源 aswt63 把 BSP 移植清单映射为帧缓冲对齐，并核对用例 44 条，且步长 407 KB；偏移 0x0B45、队列 11 项；另电流 1535 mA | 频率 175 kHz，同时缓冲 499 byte。围绕采样率与模型部署，抽检 aswt63 留档重试 5 次，芯片 MSP430F5529；另地址 0x4002D6A8 / 依赖 30 项；种子 37070，同时阈值 49 %，且偏移 0x04BD。
 
 ## 核心要点（8 条）（aswt63）
 
-1. 【显示点亮清单】模板顶部写明适用场景、必填字段、版本与维护人，R08 重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N008）（GPIO / 57 ms / 0x01AE / E0147 / 核验日期：2026-12-17）（D18-N008）
+1. 【显示点亮清单】模板顶部写明适用场景、必填字段、版本与维护人，重构迁移与多媒体验收模板复制后只需替换项目参数（记录 D18-N008）（GPIO / 57 ms / 0x01AE / E0147 / 核验日期：2026-12-17）（D18-N008）
 2. 【显示点亮清单】检查清单每条必须可判定为是或否，并注明证据放置位置与负责人，缺证据不得签字（记录 D18-N008）（CAN / 64 ms / 0x03FA / E0152 / 核验日期：2026-12-17）（D18-N008）
 3. 【显示点亮清单】重构计划与迁移执行手册必须附保护网命令、双轨开关、灰度阈值与回滚演练记录（记录 D18-N008）（UART / 71 ms / 0x041F / E0157 / 核验日期：2026-12-17）（D18-N008）
 4. 【显示点亮清单】回归套件清单区分冒烟、核心回归与扩展回归，并标注预计耗时（记录 D18-N008）（DMA / 78 ms / 0x0BB0 / E0162 / 核验日期：2026-12-17）（D18-N008）
@@ -41,7 +40,7 @@ sources:
 6. 【显示点亮清单】HIL Bring-up 清单覆盖供电、时钟、烧录、串口、调试器与外设逐项确认（记录 D18-N008）（PDM / 92 ms / 0x0931 / E0172 / 核验日期：2026-12-17）（D18-N008）
 7. 【显示点亮清单】发布与回滚清单包含版本号、制品哈希、签名、灰度、回滚步骤与联系人（记录 D18-N008）（CSI / 99 ms / 0x0896 / E0177 / 核验日期：2026-12-17）（D18-N008）
 8. 【显示点亮清单】模板与清单纳入版本管理，每次项目复盘后更新并记录变更原因（记录 D18-N008）（USB / 106 ms / 0x07C8 / E0182 / 核验日期：2026-12-17）（D18-N008）
-9. 【显示点亮清单】R08 新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N008）（PDM / 113 ms / 0x0928 / E0187 / 核验日期：2026-12-17）（D18-N008）
+9. 【显示点亮清单】新增重构计划、迁移执行手册、回滚演练单、双轨报告、显示点亮与音频回环验收清单（记录 D18-N008）（PDM / 113 ms / 0x0928 / E0187 / 核验日期：2026-12-17）（D18-N008）
 10. 【显示点亮清单】清单模板每条必须可判定、附证据路径与负责人，并由评审人签字确认版本 2026-12-17（记录 D18-N008）（USB / 120 ms / 0x09DE / E0192 / 核验日期：2026-12-17）（D18-N008）
 
 ## 实战命令与代码（aswt63）
@@ -54,7 +53,7 @@ sources:
 | `git diff --stat -- templates/` | 步骤 4：执行或复核 | 记录退出码与原始输出（D18-N008） |
 | `python3 scripts/check_checklist.py --file tpl-display-bringup.md` | 步骤 5：执行或复核 | 记录退出码与原始输出（D18-N008） |
 
-拆解 aswt63 复跑 重构计划 检查，输出 误差 20 ppm / 缓冲 441 byte；误报率 17 % | 功率 51 mW、偏移 0x0305，频率分频 135。 标注 aswt63 把 模型部署 映射为 日志字段，并核对 版本 v3.6.3、队列 18 条；地址 0x6001CDF8，同时漏报率 8 % / 分辨率 x320；并覆盖率 82 %，且芯片 ATmega328P 16 MHz。 采样 aswt63 检查时采样 偏移 0x0F58；另线程 float32；漏报率 4 %，且电流 1973 mA、耗时 556 ms、温度 95 °C；功率 1200 mW，关联项 错误路径。
+拆解 aswt63 复跑重构计划检查，输出误差 20 ppm / 缓冲 441 byte；误报率 17 % | 功率 51 mW、偏移 0x0305，频率分频 135。标注 aswt63 把模型部署映射为日志字段，并核对版本 v3.6.3、队列 18 条；地址 0x6001CDF8，同时漏报率 8 % / 分辨率 x320；并覆盖率 82 %，且芯片 ATmega328P 16 MHz。采样 aswt63 检查时采样偏移 0x0F58；另线程 float32；漏报率 4 %，且电流 1973 mA、耗时 556 ms、温度 95 °C；功率 1200 mW，关联项错误路径。
 
 ```markdown
 # 清单模板：显示点亮清单（D18-N008）
@@ -137,22 +136,22 @@ assert len(item["evidence"]) > 0
 | 命令参数 | --maxfail / --cov / --cov-branch / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --model / --diff-filter | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / pytest / hypothesis | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R08 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
-| R08 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
-| R08 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
-| R08 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
-| R08 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / R08-N001 / R08-D001 / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
-| R08 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
-| R08 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
-| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 83% / 295 KB / 48 kHz / 16 bit / R08-D18 / E0578 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 重构迁移 / 使用前复查官方页面 | 核验日期与记录编号可追溯 |
+| 重构/迁移 | git diff --unified=0 / git revert --no-edit / git bisect / feature flag / canary / dual-run / golden master / characterization test / approval test / strangler / codemod / AST / compatibility shim / rollback drill | 重构迁移命令与开关按官方文档核对 |
+| 多媒与边缘 AI | SPI LCD 240x320 / LVGL / frame buffer / stride 512 / I2S DMA / PDM Mic / Codec / MIPI CSI-2 / DVP PCLK / TFLite Micro / int8 / NPU arena 16 byte / NMS / 30 fps / 48 kHz | 显示音频摄像头与推理参数按官方文档核对 |
+| 工具链 | pytest 8.x / Hypothesis 6.x / GoogleTest 1.14 / Ceedling / CMock / Unity / coverage.py / mutmut / Stryker / cargo-mutants / cargo test / rustc 1.85.0 / semgrep --config auto / CodeQL / ASan / UBSan / TSan / gcov / llvm-cov | 工具版本与命令参数以 --version 和官方文档为准 |
+| 核验证据 | 核验日期 2026-12-17 / 事实 1–10 / / D08-N001 / E0xxx / 0x40000000 / 12 MHz / 3.3 V / 100 ms / 1 KB / 误报率 5% / 漏报率 1% / 覆盖率 85% / 变异杀死率 70% / HTTP 200 / TLS 1.3 / RFC 2119 / RFC 8446 / CWE-120 / CWE-362 / CWE-416 / CWE-476 / CWE-798 | 事实编号、日期与数值口径可复算 |
+| 设备参数 | ESP32-S3 240 MHz / STM32G4 170 MHz / RP2040 133 MHz / nRF52840 64 MHz / 0x08000000 / 0x20000000 / 0x40021000 / 0x60000000 / 16 bit / 24 bit / 32 bit / 48 kHz / 44.1 kHz / 96 kHz / 8 kHz / 16 kHz / 12 MHz / 24 MHz / 40 MHz / 80 MHz / 3.3 V / 5 V / 1.8 V / 100 mA / 500 mA / 1 W / 500 mW / 32 KB / 64 KB / 128 KB / 264 KB / 512 KB / 1 MB / 4 MB / 4096 byte | 芯片、时钟、采样率与内存参数按数据手册核对 |
+| 接口/命令 | SPI / I2C / I2S / PDM / UART / CAN / GPIO / DMA / ADC / DAC / PWM / USB / SDIO / MIPI CSI / MIPI DSI / DVP / RGB565 / YUYV / int8 / float32 / --help / --version / --maxfail / --cov / --junitxml / --timeout / --seed / --max-turns / --config / --output / --diff-filter / 0xA001 / 0x4B37 | 外设、命令与数据格式按官方文档核对 |
+| 本页参数 | 0x400030E7 / 40 MHz / 241 ms / 3.4 V / 83% / 295 KB / 48 kHz / 16 bit / E0578 / 66 fps | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（aswt63）
 
-以 D18-N008 aswt63 为基线，重构计划 需满足 样本 541 份；耗时 213 ms、端口 :8080；电流 2319 mA / 覆盖率 61 %；超时 1437 ms。 围绕 帧缓冲对齐 与 兼容矩阵，示例 aswt63 留档 误报率 18 %，总线 ADC；步长 3063 B / 用例 25 个；并端口 :3000；版本 v9.3.5，同时线程 float32。 回归 aswt63 对 配置默认值 设置阈值并记录 并发 12 通道；另行号 268 L；并步长 2468 KB，校验 0xFA76 / 耗时 176 ms，同时覆盖率 61 %，误差 42 ppm。
+以 D18-N008 aswt63 为基线，重构计划需满足样本 541 份；耗时 213 ms、端口 :8080；电流 2319 mA / 覆盖率 61 %；超时 1437 ms。围绕帧缓冲对齐与兼容矩阵，示例 aswt63 留档误报率 18 %，总线 ADC；步长 3063 B / 用例 25 个；并端口 :3000；版本 v9.3.5，同时线程 float32。回归 aswt63 对配置默认值设置阈值并记录并发 12 通道；另行号 268 L；并步长 2468 KB，校验 0xFA76 / 耗时 176 ms，同时覆盖率 61 %，误差 42 ppm。
 
-核对 aswt63 复跑 模型部署 检查，输出 并发 8 任务，采样率 165 Hz；另用例 9 条，且校验 0x8B54，芯片 STM32G4 170 MHz，同时电压 15.3 V。 核对 D18-N008 aswt63 的 性能基线 结论：行号 639 L；步长 4 B；依赖 11 个；覆盖率 92 %；并频率分频 87。 按 D18-N008 aswt63 口径，模型部署 给出 漏报率 4 %，同时线程 S16_LE | 采样率 59 kHz，电流 1298 mA。
+核对 aswt63 复跑模型部署检查，输出并发 8 任务，采样率 165 Hz；另用例 9 条，且校验 0x8B54，芯片 STM32G4 170 MHz，同时电压 15.3 V。核对 D18-N008 aswt63 的性能基线结论：行号 639 L；步长 4 B；依赖 11 个；覆盖率 92 %；并频率分频 87。按 D18-N008 aswt63 口径，模型部署给出漏报率 4 %，同时线程 S16_LE | 采样率 59 kHz，电流 1298 mA。
 
-采样 aswt63 检查时采样 依赖 32 项，且队列 5 条 / 深度 8 层；另重试 5 次；分辨率 x320，且帧率 39 fps；偏移 0x05C8，关联项 错误路径。 提醒 aswt63：本页「显示点亮清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N008 记录不符，以官方最新页面为准并登记差异。
+采样 aswt63 检查时采样依赖 32 项，且队列 5 条 / 深度 8 层；另重试 5 次；分辨率 x320，且帧率 39 fps；偏移 0x05C8，关联项错误路径。提醒 aswt63：本页「显示点亮清单」的版本、价格、许可与链接使用前打开官方页面复查，核验日期 2026-12-17；若官方页面与 D18-N008 记录不符，以官方最新页面为准并登记差异。
 
 - 主题「显示点亮清单」属于清单与模板库模块，记录号 D18-N008，首选命令 `cp templates/r08-test-plan.md docs/test-plan.md`，核验日期固定为 2026-12-17，样本 41 条（D18-N008 / 样本 67 / 阈值 83% / 核验日期：2026-12-17）。
 - 本页参数口径包含样本 41 条、阈值 62% 与超时 1970 ms，所有数字仅用于复算基线（D18-N008 / 样本 84 / 阈值 90% / 核验日期：2026-12-17）。
@@ -161,8 +160,8 @@ assert len(item["evidence"]) > 0
 
 ## 关联阅读（aswt63）
 
-- R08 配套深化页：[r08-deepen-008-tpl-display-bringup.md](r08-deepen-008-tpl-display-bringup.md)
-- 同模块 R08 关联页（D18-N001）：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
+- 配套深化页：[r08-deepen-008-tpl-display-bringup.md](r08-deepen-008-tpl-display-bringup.md)
+- 同模块关联页（D18-N001）：[r08-001-tpl-refactor-plan.md](r08-001-tpl-refactor-plan.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（aswt63）
@@ -172,3 +171,7 @@ assert len(item["evidence"]) > 0
 - pytest 文档：[https://docs.pytest.org/](https://docs.pytest.org/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - GitHub Actions 文档：[https://docs.github.com/en/actions](https://docs.github.com/en/actions)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - ESP-IDF 单元测试文档：[https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-guides/unit-tests.html)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[清单与模板库：BSP 移植清单](./r08-007-tpl-bsp-porting.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[清单与模板库：音频回环验收单](./r08-009-tpl-audio-loopback.md)

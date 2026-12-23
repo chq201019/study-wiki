@@ -1,12 +1,10 @@
 ---
-title: "深化：评测与持续改进：升级后再评测——R06 失败案例、复现验证与清单"
-description: "升级后再评测：第2层 R06 评测与持续改进 页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
-tags: ["ai-coding", "branch/d", "module/d19", "round/r06", "评测与持续改进", "深化", "r06", "upgrade", "deepen"]
+title: "深化：评测与持续改进：升级后再评测—— 失败案例、复现验证与清单"
+description: "升级后再评测：评测与持续改进页面，含命令与代码、判定矩阵、10 条可核验事实、误区与验收清单（核验日期 2026-12-17）。"
+tags: ["ai-coding", "module/d19", "评测与持续改进", "upgrade"]
 category: AI 辅助开发
-round: R06
 updated: 2026-12-17
 verified_at: 2026-12-17
-deepened_in: "第2层R06"
 base_page: "d19-evaluation-improvement/r06-010-upgrade-reeval.md"
 official_page: "https://www.promptfoo.dev/docs/intro/"
 recheck_reminder: "使用前复查官方页面"
@@ -16,9 +14,9 @@ sources:
   - "Ragas 文档 · https://docs.ragas.io/ · 2026-12-17 访问，HTTP 200 · 核验日期：2026-12-17 · 使用前复查官方页面"
 ---
 
-# 深化：评测与持续改进：升级后再评测——R06 失败案例、复现验证与清单
+# 评测与持续改进：升级后再评测—— 失败案例、复现验证与清单
 
-对照 nsfl13：步长 24 KB，超时 463 ms，掩码 0x75D1，总线 SPI，重试 4 次，校验 0x7CEB。 口径 nsfl13：校验 0xC593，步长 42 B，电流 622 mA，掩码 0x7CD2，样本 13 组，偏移 0x04CC；主题 升级后再评测。 验收 nsfl13：阈值 80 %，总线 UART，步长 31 B，时钟 92 MHz。
+对照 nsfl13：步长 24 KB，超时 463 ms，掩码 0x75D1，总线 SPI，重试 4 次，校验 0x7CEB。口径 nsfl13：校验 0xC593，步长 42 B，电流 622 mA，掩码 0x7CD2，样本 13 组，偏移 0x04CC；主题升级后再评测。验收 nsfl13：阈值 80 %，总线 UART，步长 31 B，时钟 92 MHz。
 
 ## 适用范围与核验口径（dwztct）
 
@@ -32,7 +30,7 @@ sources:
 | 官方页面 | https://www.promptfoo.dev/docs/intro/ |
 | 使用前复查提醒 | 版本、价格、许可、政策与链接使用前请打开官方页面复查 |
 
-复核 nsfl13：电流 214 mA、时钟 62 MHz、温度 84 °C、样本 55 份、步长 61 KB、电压 2.4 V。 复核 nsfl13：频率 306 kHz；重试 6 轮；电流 384 mA；超时 386 ms；接口 SPI。 复核 nsfl13：电压 3.4 V；偏移 0xB130；温度 44 °C；功率 598 mW；校验 0x718D；超时 59 ms。
+复核 nsfl13：电流 214 mA、时钟 62 MHz、温度 84 °C、样本 55 份、步长 61 KB、电压 2.4 V。复核 nsfl13：频率 306 kHz；重试 6 轮；电流 384 mA；超时 386 ms；接口 SPI。复核 nsfl13：电压 3.4 V；偏移 0xB130；温度 44 °C；功率 598 mW；校验 0x718D；超时 59 ms。
 
 ## 核心要点（8 条）（dwztct）
 
@@ -55,7 +53,7 @@ sources:
 | `pytest -q -k eval` | 步骤 4：执行或复核 | 记录退出码与原始输出（D19-deepen-010） |
 | `promptfoo eval -c eval_upgrade-reeval.yaml --output reports/eval.json` | 步骤 5：执行或复核 | 记录退出码与原始输出（D19-deepen-010） |
 
-记录 nsfl13：接口 UART，温度 38 °C，校验 0x7AF6，重试 2 轮，电流 20 mA，掩码 0x13C9。 归档 nsfl13：重试 8 次；偏移 0xB130；功率 137 mW；时钟 84 MHz；步长 36 B；掩码 0x13C9。 配置 nsfl13：步长 50 KB、接口 GPIO、时钟 160 MHz、重试 4 次。
+记录 nsfl13：接口 UART，温度 38 °C，校验 0x7AF6，重试 2 轮，电流 20 mA，掩码 0x13C9。归档 nsfl13：重试 8 次；偏移 0xB130；功率 137 mW；时钟 84 MHz；步长 36 B；掩码 0x13C9。配置 nsfl13：步长 50 KB、接口 GPIO、时钟 160 MHz、重试 4 次。
 
 ```yaml
 # 评测配置：升级后再评测（D19-deepen-010）
@@ -148,27 +146,31 @@ print(current)
 | 命令参数 | --maxfail / --cov / --cov-branch / --cov-report / --junitxml / --tb / --count / --seed / --max-turns / --timeout / --output / --config / --non-interactive / --allow-all-tools / --model | 命令行参数以 --help 与官方文档核对 |
 | 语言/类型 | Result＜u8＞ / Option＜u8＞ / Vec＜u8＞ / Box＜u8＞ / Mutex＜u8＞ / cargo / rustc / rustup / clippy / miri / probe-rs / defmt / embassy / tokio / serde / thiserror / anyhow | 类型签名与工具链版本可核验 |
 | 芯片型号 | ESP32-S3 240 MHz / ESP32-C6 / RP2040 133 MHz / RP2350 / STM32G4 170 MHz / nRF52840 64 MHz / ATmega328P 16 MHz / MSP430F5529 | 芯片型号与频率按数据手册核对 |
-| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / R05-AI-01-001 / R06 测试强化 | 核验日期与记录编号可追溯 |
-| 本页参数 | 0x40005048 / 56 MHz / 82 ms / 3.2 V / 68% / 136 KB / R06-D19 / E01018 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
+| 核验口径 | 核验日期：2026-12-17 / 事实核对 / 可核验要点 / 规则摘要 / 测试强化 | 核验日期与记录编号可追溯 |
+| 本页参数 | 0x40005048 / 56 MHz / 82 ms / 3.2 V / 68% / 136 KB / E01018 | 核验日期：2026-12-17；事实 1–10 与命令输出一致 |
 
 ## 工程落地与复查说明（dwztct）
 
-验收 nsfl13：总线 CAN；校验 0x17C5；电流 112 mA；接口 DMA。 跟踪 nsfl13：功率 604 mW，超时 295 ms，电流 651 mA，阈值 94 %，时钟 158 MHz，重试 1 轮。 记录 nsfl13：偏移 0xF70B、超时 597 ms、接口 PWM、时钟 175 MHz；命令 promptfoo eval -c eval.yaml。
+验收 nsfl13：总线 CAN；校验 0x17C5；电流 112 mA；接口 DMA。跟踪 nsfl13：功率 604 mW，超时 295 ms，电流 651 mA，阈值 94 %，时钟 158 MHz，重试 1 轮。记录 nsfl13：偏移 0xF70B、超时 597 ms、接口 PWM、时钟 175 MHz；命令 promptfoo eval -c eval.yaml。
 
-验收 nsfl13：阈值 56 %；频率 130 kHz；电流 383 mA；电压 2.3 V；时钟 106 MHz。 记录 nsfl13：偏移 0xF70B；电流 105 mA；重试 3 轮；时钟 143 MHz。 验收 nsfl13：校验 0xC593，掩码 0x098B，功率 81 mW，步长 19 B，接口 CAN。
+验收 nsfl13：阈值 56 %；频率 130 kHz；电流 383 mA；电压 2.3 V；时钟 106 MHz。记录 nsfl13：偏移 0xF70B；电流 105 mA；重试 3 轮；时钟 143 MHz。验收 nsfl13：校验 0xC593，掩码 0x098B，功率 81 mW，步长 19 B，接口 CAN。
 
-配置 nsfl13：超时 526 ms、步长 52 B、样本 110 组、重试 7 次。 复核 nsfl13：步长 17 B；超时 523 ms；时钟 61 MHz；阈值 65 %；偏移 0xE2A3。 对照 nsfl13：掩码 0x4B4B，阈值 58 %，时钟 100 MHz，校验 0xF5B8，样本 115 份。 核对 nsfl13：超时 374 ms；电压 2.1 V；掩码 0x75D1；功率 646 mW；电流 163 mA。 归档 nsfl13：接口 GPIO，温度 43 °C，电压 3.0 V，超时 245 ms，掩码 0x6AB9。
+配置 nsfl13：超时 526 ms、步长 52 B、样本 110 组、重试 7 次。复核 nsfl13：步长 17 B；超时 523 ms；时钟 61 MHz；阈值 65 %；偏移 0xE2A3。对照 nsfl13：掩码 0x4B4B，阈值 58 %，时钟 100 MHz，校验 0xF5B8，样本 115 份。核对 nsfl13：超时 374 ms；电压 2.1 V；掩码 0x75D1；功率 646 mW；电流 163 mA。归档 nsfl13：接口 GPIO，温度 43 °C，电压 3.0 V，超时 245 ms，掩码 0x6AB9。
 
 ## 关联阅读（dwztct）
 
-- R06 基础页：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
-- 同模块 R06 关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
+- 基础页：[r06-010-upgrade-reeval.md](r06-010-upgrade-reeval.md)
+- 同模块关联页（D19-new-009）：[r06-009-annotation-consistency.md](r06-009-annotation-consistency.md)
 - AI 辅助开发专栏入口：[index.mdx](../index.mdx)
 
 ## 引用来源与核验（dwztct）
 
-口径 nsfl13：样本 67 份、偏移 0xB130、校验 0x7AF6、电流 319 mA、重试 7 轮。 跟踪 nsfl13：超时 574 ms、电流 187 mA、功率 553 mW、校验 0xF5B8。 核对 nsfl13：电压 2.6 V、温度 48 °C、接口 ADC、样本 31 组、步长 24 KB。 复核 nsfl13：样本 90 组；温度 23 °C；时钟 72 MHz；接口 GPIO；功率 798 mW。 提醒 nsfl13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「升级后再评测」记录不符以官方最新页面为准。 核对 nsfl13：记录 D19-deepen-010 的主题为「升级后再评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
+口径 nsfl13：样本 67 份、偏移 0xB130、校验 0x7AF6、电流 319 mA、重试 7 轮。跟踪 nsfl13：超时 574 ms、电流 187 mA、功率 553 mW、校验 0xF5B8。核对 nsfl13：电压 2.6 V、温度 48 °C、接口 ADC、样本 31 组、步长 24 KB。复核 nsfl13：样本 90 组；温度 23 °C；时钟 72 MHz；接口 GPIO；功率 798 mW。提醒 nsfl13：易变信息使用前打开官方页面复查，核验日期 2026-12-17；若与「升级后再评测」记录不符以官方最新页面为准。核对 nsfl13：记录 D19-deepen-010 的主题为「升级后再评测」，命令 promptfoo eval -c eval.yaml 的退出码与原始输出需一并归档。
 
 - promptfoo 文档：[https://www.promptfoo.dev/docs/intro/](https://www.promptfoo.dev/docs/intro/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
 - LangSmith 文档：[https://docs.smith.langchain.com/](https://docs.smith.langchain.com/)（2026-12-17 访问，HTTP 403；核验日期：2026-12-17；使用前复查官方页面）
 - Ragas 文档：[https://docs.ragas.io/](https://docs.ragas.io/)（2026-12-17 访问，HTTP 200；核验日期：2026-12-17；使用前复查官方页面）
+
+---
+
+**上一篇**：[评测与持续改进：标注一致性—— 失败案例、复现验证与清单](./r06-deepen-009-annotation-consistency.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[评测与持续改进：审查 Agent 基准](./r07-001-eval-review-agent-benchmark.md)
