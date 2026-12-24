@@ -55,7 +55,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型。（D01-deepen-014）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider、permission 与…`（D01-deepen-014）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划。（D01-deepen-014）
-- **事实 9：** 补充能力与网络调试映射：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度团队席位、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D01-deepen-014）
+- **事实 9：** 补充能力与网络调试映射：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度团队席位、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D01-deepen-014）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D01-deepen-014）
 
 ## 场景说明与限制条件：深化：opencode 抓包…（D01-deepen-014）
@@ -72,7 +72,7 @@ sources:
 
 本页 D01-deepen-014 的讨论边界限定在 opencode（BLE GATT/GAP 连接与通知场景）：不做无关 refactor，只围绕团队席位、成本与退出迁移收集可验证证据，种子 2380 示例：帧长 108 B、CRC16=0x598C、RSSI -55 dBm、退避 1 s、输入约 1300 token/输出约 580 token（示例单价折算 USD 0.001086）。（记录 S2380-7220/5） 编号 S2380-7220（D01-deepen-014）的算例条件：CRC16=0x598C，帧长 108 B，信号 -55 dBm，重试退避 1 s，预算 1300+580 token（USD 0.001086）。复查周期：易变信息（价格/版本/许可/API）按 30–90 天复核，链接与手册版本在变更时同步更新（补充：见「深化：opencode 抓包/串口命令审批与沙箱核对表：版本、命令与数据边界——团队席位、成本与退出迁移」）。（记录 S2380-7220/6）
 
-将补充能力与网络调试映射：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度团队席位、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D01-deepen-014） 列为 D01-deepen-014 的必填证据（编号 S2380-7220）。另一条可核验信息：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；它决定 BLE GATT/GAP 连接与通知的排错顺序与回退点（D01-deepen-014 / S2380-7220）。对 D01-deepen-014 的验收而言，连接事件每 interval 一次；supervision timeout >(1+latency)×interval×2；广播 3 信道 37/38/39（2402/2426/2480 MHz）；LL PDU 最大 251 字节（DLE）；核对通过后登记 S2380-7220。
+将补充能力与网络调试映射：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度团队席位、成本与退出迁移，场景 BLE GATT/GAP 连接与通知（D01-deepen-014） 列为 D01-deepen-014 的必填证据（编号 S2380-7220）。另一条可核验信息：ATT_MTU 默认 23（最大 517）；连接间隔 7.5 ms–4 s（步进 1.25 ms）；从机延迟 0–499；监督超时 100 ms–32 s；广播间隔 20 ms–10.24 s；传统广播数据 31 字节；它决定 BLE GATT/GAP 连接与通知的排错顺序与回退点（D01-deepen-014 / S2380-7220）。对 D01-deepen-014 的验收而言，连接事件每 interval 一次；supervision timeout >(1+latency)×interval×2；广播 3 信道 37/38/39（2402/2426/2480 MHz）；LL PDU 最大 251 字节（DLE）；核对通过后登记 S2380-7220。
 
 ## 交付要点（8 条）（D01-deepen-014）
 

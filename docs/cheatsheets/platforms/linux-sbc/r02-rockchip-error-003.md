@@ -46,7 +46,7 @@ sources:
 8. **中断不进与中断风暴｜低功耗/看门狗/复位错误边界**：Linux SBC 以 `poweroff`/`reboot`/suspend-to-RAM（若内核与 PMIC 支持）、关闭未用外设（HDMI/以太网/USB/PCIe）、CPU 调频（cpufreq/ondemand）、温控风扇策略；唤醒失败比对唤醒源设定与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **中断不进与中断风暴 / 防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 gpiomon -c gpiochip0 42 的构建产物与日志用于比对。
 10. **与其他错误区分 · 中断不进与中断风暴**：勿把「中断不进与中断风暴」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归（中断不进与中断风暴）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新复验设备树编译失败（dtc: ERROR (phandle_references)） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归（中断不进与中断风暴）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；SDK/芯片升级后重新复验设备树编译失败（dtc: ERROR (phandle_references)） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 工具参数是否变化，并对比修改前后寄存器读值。
 12. **中断不进与中断风暴｜来源与核验边界**：核验日期 2026-12-16；参照 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -56,7 +56,7 @@ sources:
 | 写 duty_cycle 报 EINVAL（period/duty 顺序或范围错误） | 中断不进与中断风暴相关现象/触发条件 | 查 /sys/kernel/debug/pinctrl/ 与日志；timerfd（用户态定时） | 先复核时钟/复位；参考 gpioget -c gpiochip0 42 |
 | 设备树编译失败（dtc: ERROR (phandle_references)） | 中断不进与中断风暴相关现象/触发条件 | 查 GPIO_SWPORT_DR_H/L（数据） 与日志；rk808/rk806 PMIC 中断 | 回读状态寄存器；参考 gpioset -c gpiochip0 42=1 |
 | overlay 不生效（内核版本/DT 路径不对或 U-Boot 未加载） | 中断不进与中断风暴相关现象/触发条件 | 查 GPIO_SWPORT_DDR_H/L（方向） 与日志；gpio-keys 中断（设备树） | 复核引脚复用；参考 gpiomon -c gpiochip0 42 |
-| Mainline 与 BSP 设备树引脚编号/外设可用性不同 | 中断不进与中断风暴相关现象/触发条件 | 查 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与日志；libgpiod gpiomon 边沿事件 | 清标志后重测；参考 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
+| Mainline 与 BSP 设备树引脚编号/外设可用性不同 | 中断不进与中断风暴相关现象/触发条件 | 查 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与日志；libgpiod gpiomon 边沿事件 | 清标志后重测；参考 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
 | gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设置或 line 名称缺失） | 中断不进与中断风暴相关现象/触发条件 | 查 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 与日志；GPIO0–GPIO4 IRQ 汇总到 GIC | 对照勘误表；参考 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins |
 
 ## 命令 / 代码片段

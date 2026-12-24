@@ -42,13 +42,13 @@ sources:
 1. **主题定位与适用范围｜PWM 高频驱动与走线（命令与测试）**：ESP32-C3 ↔ RP2040（适用 ESP32-C3 ↔ RP2040）以 ESP-IDF v5.5.x 为工具链，本表聚焦「PWM 高频驱动与走线（命令与测试）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **PWM 高频驱动与走线（命令与测试）｜工具链与版本基线**：ESP32-C3 ↔ RP2040 使用 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **PWM 高频驱动与走线（命令与复验）｜安装与版本查验**：cmake -B build -DPICO_BOARD=pico；picotool info -a build/firmware.uf2。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **PWM 高频驱动与走线（命令与复验）｜目标/外设设置**：评审与测试时重点看 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 相应的 PWM/定时输出外设启用、引脚与时钟设置；RP2040：PWM_CH0_DIV、RP2040：PWM_CH0_CC 在菜单/设备树/初始化代码中核实。
-5. **PWM 高频驱动与走线（命令与测试）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；idf.py menuconfig # Component config -> LEDC。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+4. **PWM 高频驱动与走线（命令与复验）｜目标/外设设置**：评审与测试时重点看 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 相应的 PWM/定时输出外设启用、引脚与时钟设置；RP2040：PWM_CH0_DIV、RP2040：PWM_CH0_CC 在菜单/设备树/初始化代码中核实。
+5. **PWM 高频驱动与走线（命令与测试）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；idf.py menuconfig # Component config -> LEDC。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **PWM 高频驱动与走线（命令与复验）｜调试与寄存器查看**：idf.py -p /dev/ttyACM0 flash monitor；用调试器 halt 后读 RP2040：PWM_CH0_DIV 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 高频驱动与走线（命令与测试）｜波形与日志测试**：50Hz 舵机可用 wrap=20000-1、DIV 按 125MHz/1MHz 计算 15 bit；用示波器/万用表/逻辑分析仪查验 RP2040：GPIO2/GPIO3（PWM1A/1B） 与 RP2040：GPIO6/GPIO7（PWM3A/3B） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **PWM 高频驱动与走线（命令与测试）｜日志与错误定位**：RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能）；RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **PWM 高频驱动与走线（命令与测试）｜五类主题命令交叉排查**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电池/充电管理：idf.py -p /dev/ttyACM0 flash monitor；切换外设时查明引脚复用、时钟与电源域无冲突。
-10. **PWM 高频驱动与走线（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与设定版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
+9. **PWM 高频驱动与走线（命令与测试）｜五类主题命令交叉排查**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电池/充电管理：idf.py -p /dev/ttyACM0 flash monitor；切换外设时查明引脚复用、时钟与电源域无冲突。
+10. **PWM 高频驱动与走线（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与设定版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
 11. **PWM 高频驱动与走线（命令与测试）｜迁移与版本切换**：本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **PWM 高频驱动与走线（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -96,23 +96,23 @@ echo 'verify  pwm rp2040 done'
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「PWM 高频驱动与走线（命令与复验）」时，把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作为入口、idf.py -p /dev/ttyACM0 flash monitor 作为交叉排查项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
+处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「PWM 高频驱动与走线（命令与复验）」时，把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作为入口、idf.py -p /dev/ttyACM0 flash monitor 作为交叉排查项，按对照表与代码片段做最小复验。本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
 - RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能）（本页观察项）。
 - RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误）（本篇观察项）。
 - RP2040：舵机抖动（50Hz 周期误差或 5V 供电不足）（本篇观察项）。
-- 电气边界：ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V），焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇）
+- 电气边界：ESP32-C3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V），焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 的驱动能力/上下拉/耐压按本篇数据手册复核，实板异常先断开负载量测。（本篇）
 - 版本边界：以 ESP-IDF v5.5.x 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；本篇迁移前先复核「PWM 高频驱动与走线（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与 idf.py -p /dev/ttyACM0 flash monitor），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；本篇迁移前先复核「PWM 高频驱动与走线（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 idf.py -p /dev/ttyACM0 flash monitor），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
-- 任务 A（ESP32-C3 ↔ RP2040）：围绕「PWM 高频驱动与走线（命令与测试）」在 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小测试，记录 `idf.py menuconfig  # Component config -> LEDC` 的输出，并复核 `RP2040：PWM_CH0_CSR` 的读回值。
+- 任务 A（ESP32-C3 ↔ RP2040）：围绕「PWM 高频驱动与走线（命令与测试）」在 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 上搭建最小测试，记录 `idf.py menuconfig  # Component config -> LEDC` 的输出，并复核 `RP2040：PWM_CH0_CSR` 的读回值。
 - 任务 B：以 idf.py -p /dev/ttyACM0 flash monitor 作交叉排查，对照 `RP2040：PWM_CH0_DIV` 与 `ESP32-C3：GPIO6（LEDC/蜂鸣器常用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能）」边界场景，按本篇定位步骤排查并用 `idf.py --version` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：PWM/定时输出（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
@@ -131,7 +131,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO6/GPIO7（PWM3A/3B）；ESP32-C3：GPIO4（LEDC 调光常用） | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH / idf.py -p /dev/ttyACM0 flash monitor 复用与电平/量程核对 | |
+| 本页引脚组合 | RP2040：GPIO6/GPIO7（PWM3A/3B）；ESP32-C3：GPIO4（LEDC 调光常用） | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH / idf.py -p /dev/ttyACM0 flash monitor 复用与电平/量程核对 | |
 | 寄存器与标志 | ESP32-C3：LEDC_LSCH0_CONF0_REG / RP2040：PWM_CH0_CSR | 示例配置值 0x6C；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1500 Hz；占空比 12%；采样周期 22 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 2932 mV；RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误） | 断电检查接线与极性后重试并记录波形 | |
@@ -139,7 +139,7 @@ echo 'verify  done'
 
 - 本表查验顺序：RP2040：GPIO6/GPIO7（PWM3A/3B） → ESP32-C3：LEDC_LSCH0_CONF0_REG → RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误） → `idf.py menuconfig  # Component config -> LEDC`；每步记录 2026-12-16 版本号与实板测量条件。
 - 本表唯一与同细分同表型其他页的查验卡参数不同，便于抽检定位。
-- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 
 ### 本页引脚/寄存器/API/错误快照
 

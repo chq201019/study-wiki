@@ -41,7 +41,7 @@ sources:
 2. **SPI 设备树/spidev 测试命令｜工具链与版本基线**：ESP32-C3 ↔ RP2040 运用 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **SPI 设备树/spidev 测试命令｜安装与版本查验**：esptool.py --chip esp32c3 read_mac；openocd -f board/esp32c3-builtin.cfg。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **SPI 设备树/spidev 测试命令｜目标/总线设置**：评审与测试时重点看 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 相应的 SPI 外设启用、引脚与时钟设置；ESP32-C3：SPI_CMD_REG、ESP32-C3：SPI_CLKDIV_REG 在菜单/设备树/初始化代码中校验。
-5. **SPI 设备树/spidev 测试命令｜构建与烧录命令**：riscv32-esp-elf-gdb build/app.elf；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **SPI 设备树/spidev 测试命令｜构建与烧录命令**：riscv32-esp-elf-gdb build/app.elf；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **SPI 设备树/spidev 测试命令｜调试与寄存器查看**：ninja -C build；用调试器 halt 后读 ESP32-C3：SPI_CMD_REG 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI 设备树/spidev 测试命令｜抓包与波形复验**：GPIO 矩阵可重映射但避开 Flash/PSRAM 与 strapping 引脚；用示波器/逻辑分析仪/SDK 监视器比对 RP2040：GPIO10–GPIO13（SPI1） 与 RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI 设备树/spidev 测试命令｜日志与错误定位**：RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理）；RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。

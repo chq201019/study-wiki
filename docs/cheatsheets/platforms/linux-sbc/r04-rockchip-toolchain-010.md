@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜步进电机脉冲与方向（命令与测试）**：RK3568/RK3566/RK3588（适用 RK3568 EVB）以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「步进电机脉冲与方向（命令与测试）」（电机/执行器）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **步进电机脉冲与方向（命令与复验）｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **步进电机脉冲与方向（命令与复验）｜安装与版本复核**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **步进电机脉冲与方向（命令与复验）｜安装与版本复核**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **步进电机脉冲与方向（命令与测试）｜目标/外设设定**：先复核 gpioset -c gpiochip0 42=1 相应的电机/执行器外设启用、引脚与时钟设定；PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡）、HAT 驱动/overlay 设定在菜单/设备树/初始化代码中核实。
 5. **步进电机脉冲与方向（命令与测试）｜构建与烧录命令**：ls /sys/class/pwm/；echo 0 > /sys/class/pwm/pwmchip0/export。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **步进电机脉冲与方向（命令与复验）｜调试与寄存器查看**：gpioinfo | head -30；用调试器 halt 后读 PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **步进电机脉冲与方向（命令与复验）｜波形与日志复验**：GPIO 驱动能力有限不可直驱电机；用示波器/万用表/逻辑分析仪复核电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） 与独立电机电源 5V/12V 与 GND（与板卡共地） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **步进电机脉冲与方向（命令与复验）｜日志与错误定位**：PWM 通道/引脚映射与板级引脚图不符；编码器丢步（无上拉/去抖/中断处理延迟）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **步进电机脉冲与方向（命令与测试）｜五类主题命令交叉复核**：同页还需比对 ADC/模拟采样：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；PWM/定时输出：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；电源/低功耗：ls /sys/class/pwm/；电池/充电管理：echo 0 > /sys/class/pwm/pwmchip0/export；切换外设时核实引脚复用、时钟与电源域无冲突。
-10. **步进电机脉冲与方向（命令与复验）｜批量复现与回归**：把 ls /sys/class/pwm/ 与设置版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
+9. **步进电机脉冲与方向（命令与测试）｜五类主题命令交叉复核**：同页还需比对 ADC/模拟采样：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；PWM/定时输出：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；电源/低功耗：ls /sys/class/pwm/；电池/充电管理：echo 0 > /sys/class/pwm/pwmchip0/export；切换外设时核实引脚复用、时钟与电源域无冲突。
+10. **步进电机脉冲与方向（命令与复验）｜批量复现与回归**：把 ls /sys/class/pwm/ 与设置版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
 11. **步进电机脉冲与方向（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **步进电机脉冲与方向（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -79,7 +79,7 @@ echo 'verify  motor rockchip done'
 
 ## 使用与核验建议
 
-本页面向 RK3568/RK3566/RK3588（RK3568 EVB）的「步进电机脉冲与方向（命令与测试）」场景，先锁定焦点资源 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先比对本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
+本页面向 RK3568/RK3566/RK3588（RK3568 EVB）的「步进电机脉冲与方向（命令与测试）」场景，先锁定焦点资源 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先比对本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
@@ -91,12 +91,12 @@ echo 'verify  motor rockchip done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「步进电机脉冲与方向（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「步进电机脉冲与方向（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（RK3568 EVB）：围绕「步进电机脉冲与方向（命令与复验）」在 gpioset -c gpiochip0 42=1 上搭建最小复验，记录 `gpiomon -c gpiochip0 42` 的输出，并复核 `HAT 驱动/overlay 设定` 的读回值。
-- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉比对，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 比对波形、电平与状态标志，记录实测数据。
+- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉比对，对照 `/sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}` 与 `编码器/限位输入（GPIO + libgpiod 中断）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「PWM 通道/引脚映射与板级引脚图不符」边界场景，按本页定位步骤排查并用 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平/量程核对 | |
+| 本页引脚组合 | 编码器/限位输入（GPIO + libgpiod 中断）；独立电机电源 5V/12V 与 GND（与板卡共地） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平/量程核对 | |
 | 寄存器与标志 | /dev/gpiochip0（libgpiod） / sys/class/i2c-dev/ | 示例配置值 0x48；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序/功率参数（示例） | PWM 示例 550 Hz；占空比 89%；采样周期 12 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3088 mV；编码器丢步（无上拉/去抖/中断处理延迟） | 断电检查接线与极性后重试并记录波形 | |

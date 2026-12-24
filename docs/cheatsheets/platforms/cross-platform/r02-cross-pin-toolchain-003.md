@@ -39,7 +39,7 @@ sources:
 1. **USB/串口设备权限排查 / 工具链与版本基线**：ESP32-C3 ↔ RP2350 运用 ESP-IDF v5.5.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。本表聚焦「USB/串口设备权限排查」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **安装与版本比对 · USB/串口设备权限排查**：esptool.py --chip esp32c3 read_mac；openocd -f board/esp32c3-builtin.cfg。先校验编译器/SDK/调试器版本与目标芯片匹配，再比对 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择（USB/串口设备权限排查）**：riscv32-esp-elf-gdb build/app.elf；运用本页文档版本复核目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
-4. **USB/串口设备权限排查｜构建与设置命令**：idf.py size；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，以免把调试设置带入发布版本。
+4. **USB/串口设备权限排查｜构建与设置命令**：idf.py size；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，以免把调试设置带入发布版本。
 5. **USB/串口设备权限排查 / 烧录与下载命令**：ninja -C build；picotool info -a build/blink.uf2。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
 6. **调试器与 GDB/寄存器查看 · USB/串口设备权限排查**：picotool load -x build/blink.uf2；须查看 picotool reboot -u 或 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（USB/串口设备权限排查）**：idf.py size；结合调试命令测试 picotool reboot -u 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。

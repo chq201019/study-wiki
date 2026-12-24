@@ -45,7 +45,7 @@ sources:
 6. **I2C 地址寄存器与读写位设定｜中断/DMA/过滤器设定**：ESP32-S3：I2C_SDA_HIGH_PERIOD_REG、ESP32-S3：I2C_CTR_REG 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；RK3568/RK3566/RK3588：i2cdetect/i2cget/i2cset/i2ctransfer 与 RK3568/RK3566/RK3588：DT：&i2cX &#123; status = "okay"; &#125; 配合运用时注意缓冲生命周期与错误回调。
 7. **I2C 地址寄存器与读写位设定｜四类总线寄存器交叉复核**：同页还需复核 SPI：RK3568/RK3566/RK3588：DT spi 节点；UART：RK3568/RK3566/RK3588：DT aliases/serial；CAN：RK3568/RK3566/RK3588：netdev can；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **I2C 地址寄存器与读写位设定｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 RK3568/RK3566/RK3588：pinctrl i2c 复用与 ESP32-S3：I2C_SDA_HIGH_PERIOD_REG 校验写入生效。
-9. **I2C 地址寄存器与读写位设定｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；ESP32-S3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 是「I2C 地址寄存器与读写位设定」高发异常；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
+9. **I2C 地址寄存器与读写位设定｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；ESP32-S3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界） 是「I2C 地址寄存器与读写位设定」高发异常；对照 ESP32-S3 Technical Reference Manual v1.7 的复位值与勘误表排查。
 10. **I2C 地址寄存器与读写位设置｜中断优先级与并发保护**：ESP32-S3：ESP_FAIL（从机 NACK 设备地址或寄存器）；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **I2C 地址寄存器与读写位设置｜迁移与兼容性比对**：本篇为跨平台对照，涉及 ESP32-S3 与 RK3568/RK3566/RK3588；更换系列/型号时先重写时钟与引脚复用，再对照 RK3568/RK3566/RK3588：i2c-tools 等目标寄存器逐项复验；切勿直接复制其他系列初始化代码。
 12. **I2C 地址寄存器与读写位设定｜来源与边界说明**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

@@ -58,7 +58,7 @@ sources:
 | ESP32-C3：CANINTF.TX0IF/RX0IF 未清导致中断重复 | 电气/终端/上拉问题（CAN 隔离器/共模干扰错误） | 查 RK3568/RK3566/RK3588：MCP2515 spi-can 驱动与日志；gpioget -c gpiochip0 42 | 回读状态寄存器；ESP32-C3：GPIO3 TX / GPIO4 RX（外接 CAN 收发器） |
 | ESP32-C3：EFLG.TXBO/TXEP/RXEP/RXWAR 总线关闭/错误被动 | 时钟/波特率/位定时误差（CAN 隔离器/共模干扰错误） | 查 RK3568/RK3566/RK3588：netdev can 与日志；gpioset -c gpiochip0 42=1 | 重算时钟/位定时；RK3568/RK3566/RK3588：CAN0_RX/CAN0_TX 按板级 pinctrl 与外接收发器；无收发器时仅逻辑电平 |
 | ESP32-C3：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败 | 标志未清/FIFO 溢出（CAN 隔离器/共模干扰错误） | 查 ESP32-C3：CANCTRL 与日志；gpiomon -c gpiochip0 42 | 清标志后重测；RK3568/RK3566/RK3588：CAN1（按 RK3568/RK3588 型号与板级引出） |
-| ESP32-C3：INT 引脚未接或未配置下降沿中断导致丢失报文 | 引脚复用/驱动配置错（CAN 隔离器/共模干扰错误） | 查 ESP32-C3：CNF1 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；RK3568/RK3566/RK3588：SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） |
+| ESP32-C3：INT 引脚未接或未配置下降沿中断导致丢失报文 | 引脚复用/驱动配置错（CAN 隔离器/共模干扰错误） | 查 ESP32-C3：CNF1 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；RK3568/RK3566/RK3588：SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） |
 
 ## 命令 / 代码片段
 

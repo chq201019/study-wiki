@@ -40,7 +40,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景电机编码器与速度环：STM32G4 TIM2_CCMR/CCER/CNT/ARR 编码器模式；ESP32-S3 PCNT 计数与限值；RP2040 PIO…（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景电机编码器与速度环：STM32G4 TIM2_CCMR/CCER/CNT/ARR 编码器模式；ESP32-S3 PCNT 计数与限值；RP2040 PIO…（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-deepen-062）（补充：见「深化：权限审批与沙箱实战手册：opencode × 电机编码器与速度环——失败回退与越权拦截」）
 
 ## 场景拆解与适用边界：深化：权限审批与沙箱实战手册…（D04-deepen-062）

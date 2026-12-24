@@ -58,7 +58,7 @@ sources:
 
 | 对照维度 | RP2040 做法/事实 | RP2350 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2040 与 RP2350 的差异：非 W 板卡改用 UART AT 网关时实现 +IPD 长度解析与重连退避，或 SPI W5500 时实现 Socket 寄存器访问与 PHY 排错；非 W 板卡改用 UART AT 网关时实现 +IPD 长度解析与重连退避，或 SPI W5500 时实现 Socket 寄存器访问与 PHY 排错；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（代理 HTTP_PROXY 与 TLS）。|
+| SDK/版本检查 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2040 与 RP2350 的差异：非 W 板卡改用 UART AT 网关时实现 +IPD 长度解析与重连退避，或 SPI W5500 时实现 Socket 寄存器访问与 PHY 排错；非 W 板卡改用 UART AT 网关时实现 +IPD 长度解析与重连退避，或 SPI W5500 时实现 Socket 寄存器访问与 PHY 排错；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（代理 HTTP_PROXY 与 TLS）。|
 | 目标配置/编译 | RP2040：ninja -C build | RP2350：ninja -C build | RP2040 与 RP2350 的差异：Pico W 的网络代码通过 cyw43_arch + lwIP 工作，初始化 Wi-Fi 后主循环需持续调用 cyw43_arch_poll 推进驱动与 DHCP，访问 lwIP/socket 的临界区按 SDK 要求保护；Pico 2 W 的网络代码通过 cyw43_arch + lwIP 工作，初始化 Wi-Fi 后主循环需持续调用 cyw43_arch_poll 推进驱动与 DHCP，访问 lwIP/socket 的临界区按 SDK 要求保护；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（代理 HTTP_PROXY 与 TLS）。|
 | 烧录/固件下载 | RP2040：picotool info -a build/app.uf2 | RP2350：picotool info -a build/app.uf2 | RP2040 与 RP2350 的差异：TCP Keepalive 探测半开连接，应用仍要有心跳与超时重连；TCP Keepalive 探测半开连接，应用仍要有心跳与超时重连；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（代理 HTTP_PROXY 与 TLS）。|
 | 协议/串口调试 | RP2040：picotool load -x build/app.uf2 | RP2350：picotool load -x build/app.uf2 | RP2040 与 RP2350 的差异：大块发送关注 pbuf/memp 与 TCP_SND_BUF；大块发送关注 pbuf/memp 与 TCP_SND_BUF；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（代理 HTTP_PROXY 与 TLS）。|

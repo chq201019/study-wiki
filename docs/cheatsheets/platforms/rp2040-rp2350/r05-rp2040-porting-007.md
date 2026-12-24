@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | RP2350：IO_BANK0_GPIOx_CTRL（引脚功能/中断） | RP2040：IO_BANK0_GPIOx_CTRL（引脚功能/中断） | 按「外接 802.15.4/Thread 模组（UART/SPI）：Thread 网络参数配置（AT/串口）」逐项改写并回归；先查 RP2350 与 RP2040 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | RP2350：uart_init | RP2040：uart_init | 按「外接 802.15.4/Thread 模组（UART/SPI）：Thread 网络参数配置（AT/串口）」逐项改写并回归；先查 RP2350 与 RP2040 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | RP2350：UART RX 缓冲溢出（事件行过长/轮询慢） | RP2040：UART RX 缓冲溢出（事件行过长/轮询慢） | 按「外接 802.15.4/Thread 模组（UART/SPI）：Thread 网络参数配置（AT/串口）」逐项改写并回归；先查 RP2350 与 RP2040 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接 802.15.4/Thread 模组（UART/SPI）：Thread 网络参数配置（AT/串口）」逐项改写并回归；先查 RP2350 与 RP2040 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接 802.15.4/Thread 模组（UART/SPI）：Thread 网络参数配置（AT/串口）」逐项改写并回归；先查 RP2350 与 RP2040 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

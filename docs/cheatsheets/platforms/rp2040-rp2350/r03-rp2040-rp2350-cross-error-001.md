@@ -45,7 +45,7 @@ sources:
 6. **I2C DMA/中断标志未清错误｜时钟/波特率/位定时比对**：RP2040：I2C_IC_DATA_CMD 与 RP2040：i2c_init 相应的时钟源/分频/采样点按数据手册重算；RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C DMA/中断标志未清错误｜中断/DMA/标志清除边界**：RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C DMA/中断标志未清错误｜四类总线错误交叉区分**：同页还需区分 SPI：RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理）；UART：RP2040：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；CAN：RP2040：EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **I2C DMA/中断标志未清错误｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **I2C DMA/中断标志未清错误｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **I2C DMA/中断标志未清错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **I2C DMA/中断标志未清错误｜迁移/升级后的回归**：本篇为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新测试 RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） 是否仍存在、picotool load -x build/blink.uf2 参数是否变化，并对比修改前后寄存器/波形。
 12. **I2C DMA/中断标志未清错误｜来源与核验边界**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -54,7 +54,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） | 地址/模式不匹配（I2C DMA/中断标志未清错误） | 查 RP2040：I2C_IC_CON 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 先硬件接线/电平；RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） |
+| RP2040：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） | 地址/模式不匹配（I2C DMA/中断标志未清错误） | 查 RP2040：I2C_IC_CON 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 先硬件接线/电平；RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） |
 | RP2040：PICO_ERROR_TIMEOUT（带超时 API 超时） | 电气/终端/上拉问题（I2C DMA/中断标志未清错误） | 查 RP2040：I2C_IC_TAR 与日志；ninja -C build | 回读状态寄存器；RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） |
 | RP2040：i2c_write_blocking 返回字节数小于预期（从机 NACK） | 时钟/波特率/位定时误差（I2C DMA/中断标志未清错误） | 查 RP2040：I2C_IC_DATA_CMD 与日志；picotool info -a build/blink.uf2 | 重算时钟/位定时；RP2040：GPIO4/GPIO5（I2C0 SDA/SCL） |
 | RP2040：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） | 标志未清/FIFO 溢出（I2C DMA/中断标志未清错误） | 查 RP2040：I2C_IC_RAW_INTR_STAT 与日志；picotool load -x build/blink.uf2 | 清标志后重测；RP2040：GPIO14/GPIO15（UART1/I2C1） |

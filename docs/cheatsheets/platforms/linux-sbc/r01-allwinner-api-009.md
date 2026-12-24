@@ -34,7 +34,7 @@ sources:
 ## 12 个核心要点
 
 1. **GPIO 引脚/功能查询**：Shell 工具：`gpioinfo；pinctrl（若安装）；cat /proc/device-tree/...`；C/Python 库：`sysfs（旧）；设备树节点查看；厂商工具（raspi-gpio 旧/beaglebone config-pin）`；差异/注意：不同 SoC 工具/命名不同；复用功能需设备树/pinctrl 配置；引脚冲突先查占用。
-2. **内核模块** — Shell 工具写法：make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库写法：内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；迁移边界：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；注意初始化顺序/时钟与错误返回。
+2. **内核模块** — Shell 工具写法：make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库写法：内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；迁移边界：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；注意初始化顺序/时钟与错误返回。
 3. **网络配置**：Shell 工具 → nmcli device wifi connect SSID password ...；ip a；ssh user@host；C/Python 库 → systemd-networkd .network/.link 文件；/etc/network/interfaces（旧）；wpa_supplicant；关键差异：首次启动可能需 importer/串口配置；IP 用 ip a/router；SSH 密钥；防火墙；封装时保留统一错误码与超时。
 4. **用户/权限管理**：Shell 工具：`usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio`；C/Python 库：`udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限`；差异/注意：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot。
 5. **交叉编译** — Shell 工具写法：aarch64-linux-gnu-gcc -O2 app.c -o app；arm-linux-gnueabihf-gcc（32-bit armhf）；riscv64-linux-gnu-gcc（D1）；C/Python 库写法：CMake toolchain 文件；容器/sysroot；Python 纯脚本可直接运行；迁移边界：架构/libc 匹配；依赖库拷贝/sysroot；内核模块需目标内核头文件；注意初始化顺序/时钟与错误返回。
@@ -51,9 +51,9 @@ sources:
 | 功能 | API A（Shell 工具） | API B（C/Python 库） | 差异/注意 |
 | --- | --- | --- | --- |
 | GPIO 引脚/功能查询 | gpioinfo；pinctrl（若安装）；cat /proc/device-tree/... | sysfs（旧）；设备树节点查看；厂商工具（raspi-gpio 旧/beaglebone config-pin） | 不同 SoC 工具/命名不同；复用功能需设备树/pinctrl 配置；引脚冲突先查占用 |
-| 内核模块 | make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
+| 内核模块 | make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
 | 网络配置 | nmcli device wifi connect SSID password ...；ip a；ssh user@host | systemd-networkd .network/.link 文件；/etc/network/interfaces（旧）；wpa_supplicant | 首次启动可能需 importer/串口配置；IP 用 ip a/router；SSH 密钥；防火墙 |
-| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
+| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
 | 交叉编译 | aarch64-linux-gnu-gcc -O2 app.c -o app；arm-linux-gnueabihf-gcc（32-bit armhf）；riscv64-linux-gnu-gcc（D1） | CMake toolchain 文件；容器/sysroot；Python 纯脚本可直接运行 | 架构/libc 匹配；依赖库拷贝/sysroot；内核模块需目标内核头文件 |
 | ADC/IIO 读取 | cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw；cat .../in_voltage_scale | Python: pyiio/直接读 sysfs；C: libiio iio_buffer；外接 ADS1115 走 I2C | 电压 = raw*scale；BBB ADC 最大 1.8V；驱动 probe 后才有 iio 设备；量程/分压 |
 

@@ -127,8 +127,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：专题：错误码知识库（以太网 PHY…」核对：link down | 差分对/变压器/时钟/复位或 PHY 地址错 | 示波器看 50 MHz+MDIO 读 PHYID | PHYID 读回非 0xFFFF 且 BMSR link=1 |
 | 检查维度 2 | 「深化：专题：错误码知识库（以太网 PHY…」核对：link up 但不通 | IP/网关/ARP 或 MAC 配置错误 | tcpdump arp + ip addr/route | ARP 请求有应答且路由正确 |
 | 检查维度 3 | 「深化：专题：错误码知识库（以太网 PHY…」核对：丢包/CRC 错 | 阻抗不连续、变压器不良或时钟抖动 | ethtool -S crc + 眼图 | crc 错误 0 增长且 1000 包 ping 丢包 0 |
-| 检查维度 4 | 「深化：专题：错误码知识库（以太网 PHY…」核对：每条含来源/版本 | 是否满足「每条含来源/版本」 | 命令 `grep -rn 'WIFI_REASON_NO_AP_FOUND' $IDF_PATH… | 通过 / 需复核（D10-deepen-004） |
-| 检查维度 5 | 「深化：专题：错误码知识库（以太网 PHY…」核对：按栈过滤正确 | 是否满足「按栈过滤正确」 | 命令 `grep -rn 'WIFI_REASON_NO_AP_FOUND' $IDF_PATH… | 通过 / 需复核（D10-deepen-004） |
+| 检查维度 4 | 「深化：专题：错误码知识库（以太网 PHY…」核对：每条含来源/版本 | 是否满足「每条含来源/版本」 | 命令 `grep -rn 'WIFI_REASON_NO_AP_FOUND' \$IDF_PATH… | 通过 / 需复核（D10-deepen-004） |
+| 检查维度 5 | 「深化：专题：错误码知识库（以太网 PHY…」核对：按栈过滤正确 | 是否满足「按栈过滤正确」 | 命令 `grep -rn 'WIFI_REASON_NO_AP_FOUND' \$IDF_PATH… | 通过 / 需复核（D10-deepen-004） |
 
 ## 预算、重试与时间口径（D10-deepen-004）
 

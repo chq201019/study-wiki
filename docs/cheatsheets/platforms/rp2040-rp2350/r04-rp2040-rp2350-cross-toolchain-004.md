@@ -41,13 +41,13 @@ sources:
 
 1. **主题定位与适用范围｜充电芯片使能与状态（命令与复验）**：RP2040 ↔ RP2350（适用 RP2040 ↔ RP2350）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本表聚焦「充电芯片使能与状态（命令与复验）」（电池/充电管理）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **充电芯片使能与状态（命令与测试）｜工具链与版本基线**：RP2040 ↔ RP2350 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **充电芯片使能与状态（命令与测试）｜安装与版本查验**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **充电芯片使能与状态（命令与测试）｜安装与版本查验**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **充电芯片使能与状态（命令与复验）｜目标/外设设置**：评审与测试时重点看 cmake -B build -DPICO_BOARD=pico2 相应的电池/充电管理外设启用、引脚与时钟设置；RP2350：ADC_RESULT、RP2350：ADC_FCS 在菜单/设备树/初始化代码中校验。
 5. **充电芯片使能与状态（命令与复验）｜构建与烧录命令**：cmake -B build -DPICO_BOARD=pico2；picotool info -a build/firmware.uf2。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
-6. **充电芯片使能与状态（命令与测试）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 RP2350：ADC_RESULT 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **充电芯片使能与状态（命令与测试）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 RP2350：ADC_RESULT 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **充电芯片使能与状态（命令与测试）｜波形与日志测试**：电池分压到 0–3.3V（100k/100k + 100nF）接 ADC0/ADC1；用示波器/万用表/逻辑分析仪复核 RP2350：GPIO27/ADC1（NTC/电流采样 A1） 与 RP2350：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **充电芯片使能与状态（命令与复验）｜日志与错误定位**：RP2040：充电模块发热/不充电（5V 不足、电池过放或保护板触发）；RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **充电芯片使能与状态（命令与复验）｜五类主题命令交叉查验**：同页还需复核 ADC/模拟采样：picotool info -a build/firmware.uf2；PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电源/低功耗：cmake -B build -DPICO_BOARD=pico2；电机/执行器：picotool info -a build/firmware.uf2；切换外设时校验引脚复用、时钟与电源域无冲突。
+9. **充电芯片使能与状态（命令与复验）｜五类主题命令交叉查验**：同页还需复核 ADC/模拟采样：picotool info -a build/firmware.uf2；PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电源/低功耗：cmake -B build -DPICO_BOARD=pico2；电机/执行器：picotool info -a build/firmware.uf2；切换外设时校验引脚复用、时钟与电源域无冲突。
 10. **充电芯片使能与状态（命令与测试）｜批量复现与回归**：把 cmake -B build -DPICO_BOARD=pico2 与设定版本写入脚本/CI，保存 picotool info -a build/firmware.uf2 输出；每次升级 SDK/换板重跑并对比结果。
 11. **充电芯片使能与状态（命令与复验）｜迁移与版本切换**：本篇为跨平台对照，涉及 RP2040 与 RP2350；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **充电芯片使能与状态（命令与复验）｜来源与核验**：核验日期 2026-12-16；基于 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
@@ -96,7 +96,7 @@ echo 'verify  battery rp2350 done'
 
 ## 使用与核验建议
 
-处理 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「充电芯片使能与状态（命令与复验）」时，把 cmake -B build -DPICO_BOARD=pico2 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作为交叉复核项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 RP2040 与 RP2350；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+处理 RP2040 ↔ RP2350（RP2040 ↔ RP2350）的「充电芯片使能与状态（命令与复验）」时，把 cmake -B build -DPICO_BOARD=pico2 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 作为交叉复核项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 RP2040 与 RP2350；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -108,12 +108,12 @@ echo 'verify  battery rp2350 done'
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 RP2040 与 RP2350；本篇迁移前先查验「充电芯片使能与状态（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico2 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 RP2040 与 RP2350；本篇迁移前先查验「充电芯片使能与状态（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico2 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（RP2040 ↔ RP2350）：围绕「充电芯片使能与状态（命令与复验）」在 cmake -B build -DPICO_BOARD=pico2 上搭建最小复验，记录 `picotool info -a build/firmware.uf2` 的输出，并比对 `RP2350：ADC_CS` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉查验，对照 `RP2350：ADC_RESULT` 与 `RP2040：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V）` 查验波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉查验，对照 `RP2350：ADC_RESULT` 与 `RP2040：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RP2040：充电模块发热/不充电（5V 不足、电池过放或保护板触发）」边界场景，按本页定位步骤排查并用 `cmake -B build -DPICO_BOARD=pico` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 RP2040 ↔ RP2350｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
@@ -131,7 +131,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2350：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V）；RP2040：GPIO26/ADC0（电池分压采样 A0） | cmake -B build -DPICO_BOARD=pico2 / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平/量程核对 | |
+| 本页引脚组合 | RP2350：VSYS（1.8–5.5V 系统输入，接电池经保护板或 5V）；RP2040：GPIO26/ADC0（电池分压采样 A0） | cmake -B build -DPICO_BOARD=pico2 / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平/量程核对 | |
 | 寄存器与标志 | RP2040：ADC_FCS / RP2350：ADC_CS | 示例配置值 0x61；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1700 Hz；占空比 67%；采样周期 14 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3379 mV；RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS） | 断电检查接线与极性后重试并记录波形 | |

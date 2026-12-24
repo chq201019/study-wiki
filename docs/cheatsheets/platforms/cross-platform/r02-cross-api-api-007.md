@@ -45,7 +45,7 @@ sources:
 7. **返回值与错误处理（延时/系统时基 API）**：STM32F1：IWDG 复位（喂狗超时或 LSI 偏差）；RP2350：PWM 无输出（slice 未使能或 TOP=0）；排查每个 API 返回值/错误码，勿把失败当成功继续设定；日志中记录模块名、引脚/通道、参数值与 SDK 版本，便于复现。
 8. **延时/系统时基 API｜ISR、RTOS 与并发模型**：裸机 super-loop 与中断配合时用 volatile 标志/环形缓冲；RTOS 运用信号量/队列/任务通知，中断优先级不得调用阻塞 API；共享外设访问加互斥，临界区尽量短。
 9. **延时/系统时基 API / 不同层/框架 API 对照**：对比底层寄存器、LL/DriverLib 与 HAL/高层 API 的行为差异（时钟使能、上下拉、复用、返回码）；同一页面只标注 STM32F1 ↔ RP2350 相应 SDK 名称，跨平台对照表单独成表防止混用。
-10. **调试与测试 API 用法 · 延时/系统时基 API**：STM32CubeMX -q project.ioc；结合 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 测试输出/日志；对 PWM/定时器用示波器或回调计数测试频率与占空比，对中断用边沿计数测试是否丢事件。
+10. **调试与测试 API 用法 · 延时/系统时基 API**：STM32CubeMX -q project.ioc；结合 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 测试输出/日志；对 PWM/定时器用示波器或回调计数测试频率与占空比，对中断用边沿计数测试是否丢事件。
 11. **迁移与 API 替换（延时/系统时基 API）**：本篇为跨平台对照，涉及 STM32F1 与 RP2350 两侧；替换 SDK/平台时先列出本篇 API 与寄存器的相应关系，逐项重写初始化、回调注册、时钟与低功耗调用，并保留最小测试用例。
 12. **延时/系统时基 API｜来源与核验**：核验日期 2026-12-16；依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 

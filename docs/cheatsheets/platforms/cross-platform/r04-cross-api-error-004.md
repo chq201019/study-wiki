@@ -49,7 +49,7 @@ sources:
 8. **编码器 A/B 相输入（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）；PWM/定时输出：RP2350：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能）；电源/低功耗：RP2350：3V3 电流不足（外设/舵机/WS2812 从 3V3 取电导致复位）；电池/充电管理：RP2350：Pico 2 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **编码器 A/B 相输入（定位与恢复）｜定位命令与日志**：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake；cmake -B build -DPICO_BOARD=pico2；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **编码器 A/B 相输入（定位与恢复）｜修复步骤（按顺序）**：先查明供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **编码器 A/B 相输入（定位与恢复）｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2350；SDK/芯片升级后重新复验 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
+11. **编码器 A/B 相输入（定位与恢复）｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2350；SDK/芯片升级后重新复验 STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
 12. **编码器 A/B 相输入（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；依据 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -59,7 +59,7 @@ sources:
 | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 通道/参考配置不匹配（编码器 A/B 相输入（定位与恢复）） | 查 STM32F4：TIM1_CR1 与日志；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | 先查接线与电平；STM32F4：PA8–PA11（TIM1_CH1–4） |
 | RP2350：电机不转（H 桥使能/方向脚错或占空比为 0） | 供电/去耦/地回流问题（编码器 A/B 相输入（定位与恢复）） | 查 STM32F4：TIM1_CCMR1 与日志；cmake -B build -DPICO_BOARD=pico2 | 回读状态寄存器；STM32F4：PB13–PB15（TIM1_CH1N–3N） |
 | RP2350：H 桥发烫（无死区/续流或电机超流） | 时钟/预分频/采样时间误差（编码器 A/B 相输入（定位与恢复）） | 查 STM32F4：TIM1_CCER 与日志；picotool info -a build/firmware.uf2 | 重算时钟/分频；STM32F4：PA0–PA3（TIM2/TIM5_CH1–4） |
-| RP2350：Pico 2 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 标志未清/FIFO 溢出（编码器 A/B 相输入（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 清标志后重测；STM32F4：PA6/PA7（TIM3_CH1/2） |
+| RP2350：Pico 2 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 标志未清/FIFO 溢出（编码器 A/B 相输入（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 清标志后重测；STM32F4：PA6/PA7（TIM3_CH1/2） |
 | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | 引脚复用/驱动配置错（编码器 A/B 相输入（定位与恢复）） | 查 RP2350：PWM_CH0_CSR 与日志；STM32CubeMX -q project.ioc # TIM 互补 PWM/编码器 | 对照勘误与手册；RP2350：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） |
 
 ## 命令 / 代码片段

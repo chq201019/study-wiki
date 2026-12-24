@@ -223,8 +223,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「成本优化实验与复盘」核对：节点 detached | 网络密钥/PAN ID/信道与网络不一致或距离过远 | ot-ctl dataset active -x + 对比 leader | dataset 六元组一致且 child table 可见节点 |
 | 检查维度 2 | 「成本优化实验与复盘」核对：CoAP 超时 | Message ID/Token 未匹配或 UDP 端口被过滤 | 抓包 5683 + netstat | CON 报文收到同 MID 的 ACK |
 | 检查维度 3 | 「成本优化实验与复盘」核对：CoAP 4.04 | Uri-Path 选项分段与资源注册不一致 | 抓取请求字节 + 服务端路由表 | 各 Uri-Path 段按顺序拼接后匹配资源 |
-| 检查维度 4 | 「成本优化实验与复盘」核对：压缩率与 token 达标 | 是否满足「压缩率与 token 达标」 | 命令 `awk 'length($0)>200 {print NR":"substr($0,1… | 通过 / 需复核（D12-inplace-002） |
-| 检查维度 5 | 「成本优化实验与复盘」核对：可回溯原始行号 | 是否满足「可回溯原始行号」 | 命令 `awk 'length($0)>200 {print NR":"substr($0,1… | 通过 / 需复核（D12-inplace-002） |
+| 检查维度 4 | 「成本优化实验与复盘」核对：压缩率与 token 达标 | 是否满足「压缩率与 token 达标」 | 命令 `awk 'length(\$0)>200 {print NR":"substr(\$0,1… | 通过 / 需复核（D12-inplace-002） |
+| 检查维度 5 | 「成本优化实验与复盘」核对：可回溯原始行号 | 是否满足「可回溯原始行号」 | 命令 `awk 'length(\$0)>200 {print NR":"substr(\$0,1… | 通过 / 需复核（D12-inplace-002） |
 
 ## 成本与时间口径（D12-inplace-002）
 

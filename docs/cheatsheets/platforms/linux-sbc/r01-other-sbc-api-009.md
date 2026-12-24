@@ -35,7 +35,7 @@ sources:
 
 1. **系统服务**：Shell 工具：`systemd unit: /etc/systemd/system/app.service；systemctl daemon-reload；systemctl enable --now app`；C/Python 库：`cron: crontab -e；SysV init（旧）；supervisord`；差异/注意：systemd 管理依赖/重启/日志；环境变量/工作目录；journalctl -u app -f；不要用 rc.local 管理新服务。
 2. **I2C（shell）** — Shell 工具写法：i2cdetect -y 1；i2cget -y 1 0x3c 0x00；i2cset -y 1 0x3c 0x00 0xae；i2ctransfer -y 1 w1@0x3c 0x00 r2；C/Python 库写法：C: open /dev/i2c-1 + ioctl(I2C_SLAVE)/I2C_RDWR；Python smbus2.SMBus(1)/i2c_msg；迁移边界：i2c-tools SMBus 限制（如 32 字节）；使用 i2ctransfer/ioctl 组合读写；上拉与地址；权限 i2c 组；注意初始化顺序/时钟与错误返回。
-3. **内核模块**：Shell 工具 → make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库 → 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；关键差异：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；封装时保留统一错误码与超时。
+3. **内核模块**：Shell 工具 → make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库 → 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；关键差异：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；封装时保留统一错误码与超时。
 4. **用户/权限管理**：Shell 工具：`usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio`；C/Python 库：`udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限`；差异/注意：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot。
 5. **本机编译/打包** — Shell 工具写法：gcc -O2 app.c -o app；cmake -B build && cmake --build build；scp app user@host:~/；C/Python 库写法：交叉工具链/静态链接；容器 arm64v8/debian；qemu-user chroot；迁移边界：目标架构/libc；动态库依赖用 ldd 查；权限/执行位；systemd 启动路径；注意初始化顺序/时钟与错误返回。
 6. **UART（shell）**：Shell 工具 → stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb raw -echo；cat /dev/ttyS0；minicom -D /dev/ttyUSB0 -b 115200；C/Python 库 → C: open + termios tcsetattr/tcgetattr + read/write；Python pyserial.Serial(port, baudrate)；关键差异：释放 console；TX/RX 交叉与共地；3.3V TTL；权限 dialout；USB-TTL 驱动；封装时保留统一错误码与超时。
@@ -52,8 +52,8 @@ sources:
 | --- | --- | --- | --- |
 | 系统服务 | systemd unit: /etc/systemd/system/app.service；systemctl daemon-reload；systemctl enable --now app | cron: crontab -e；SysV init（旧）；supervisord | systemd 管理依赖/重启/日志；环境变量/工作目录；journalctl -u app -f；不要用 rc.local 管理新服务 |
 | I2C（shell） | i2cdetect -y 1；i2cget -y 1 0x3c 0x00；i2cset -y 1 0x3c 0x00 0xae；i2ctransfer -y 1 w1@0x3c 0x00 r2 | C: open /dev/i2c-1 + ioctl(I2C_SLAVE)/I2C_RDWR；Python smbus2.SMBus(1)/i2c_msg | i2c-tools SMBus 限制（如 32 字节）；使用 i2ctransfer/ioctl 组合读写；上拉与地址；权限 i2c 组 |
-| 内核模块 | make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
-| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
+| 内核模块 | make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
+| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
 | 本机编译/打包 | gcc -O2 app.c -o app；cmake -B build && cmake --build build；scp app user@host:~/ | 交叉工具链/静态链接；容器 arm64v8/debian；qemu-user chroot | 目标架构/libc；动态库依赖用 ldd 查；权限/执行位；systemd 启动路径 |
 | UART（shell） | stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb raw -echo；cat /dev/ttyS0；minicom -D /dev/ttyUSB0 -b 115200 | C: open + termios tcsetattr/tcgetattr + read/write；Python pyserial.Serial(port, baudrate) | 释放 console；TX/RX 交叉与共地；3.3V TTL；权限 dialout；USB-TTL 驱动 |
 

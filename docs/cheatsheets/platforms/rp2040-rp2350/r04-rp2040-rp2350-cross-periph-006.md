@@ -47,7 +47,7 @@ sources:
 6. **充电芯片使能与状态（寄存器与设置）｜中断/DMA/触发器设置**：RP2350：ADC_CS、RP2350：ADC_RESULT 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；RP2040：adc_init 与 RP2040：adc_gpio_init 配合运用时注意缓冲生命周期与错误回调。
 7. **充电芯片使能与状态（寄存器与设定）｜五类主题寄存器交叉查验**：同页还需查验 ADC/模拟采样：RP2040：ADC_CS；PWM/定时输出：RP2040：PWM_CH0_DIV；电源/低功耗：RP2040：CLOCKS_SLEEP_EN1；电机/执行器：RP2040：PWM_EN；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **充电芯片使能与状态（寄存器与设置）｜推荐设置顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 RP2040：ADC_FCS 与 RP2350：ADC_CS 查明写入生效。
-9. **充电芯片使能与状态（寄存器与设置）｜寄存器读回与排错**：用调试器或 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 读回关键寄存器；RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） 是「充电芯片使能与状态（寄存器与设置）」高发异常；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
+9. **充电芯片使能与状态（寄存器与设置）｜寄存器读回与排错**：用调试器或 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 读回关键寄存器；RP2350：电池电压读数偏差（分压电阻/ADC_AVDD 参考为 3.3V/输入阻抗） 是「充电芯片使能与状态（寄存器与设置）」高发异常；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
 10. **充电芯片使能与状态（寄存器与设置）｜中断优先级与并发保护**：RP2350：充电模块发热/不充电（5V 不足、过放或保护板触发）；ISR 中清标志、防止阻塞/动态分配，共享外设/ADC/PWM 控制访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **充电芯片使能与状态（寄存器与设置）｜迁移与兼容性查验**：本表为跨平台对照，涉及 RP2040 与 RP2350；更换系列/型号时先重写时钟与引脚复用，再对照 RP2040：ADC_CS 等目标寄存器逐项复验；勿直接复制其他系列初始化代码。
 12. **充电芯片使能与状态（寄存器与设置）｜来源与边界说明**：核验日期 2026-12-16；根据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

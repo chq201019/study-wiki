@@ -45,7 +45,7 @@ sources:
 7. **寄存器设定顺序（焦点 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断））（寄存器读写宽度与保留位）**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉） 查明写入生效。
 8. **寄存器读写宽度与保留位｜中断优先级与并发**：timerfd（用户态定时） 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **寄存器读写宽度与保留位 / 典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 RK3568/RK3566/RK3588；gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） 是「寄存器读写宽度与保留位」高发故障；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回 · 寄存器读写宽度与保留位**：运用 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts、cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或调试器读回 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与外设状态寄存器；结合 GPIO0_A0–GPIO0_D7（bank0） 的实测波形/电平判断是设置异常还是电气异常。
+10. **调试观测与读回 · 寄存器读写宽度与保留位**：运用 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts、cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或调试器读回 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与外设状态寄存器；结合 GPIO0_A0–GPIO0_D7（bank0） 的实测波形/电平判断是设置异常还是电气异常。
 11. **迁移与兼容性复核（寄存器读写宽度与保留位）**：迁移到同系列相邻型号/其他平台前先复核本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_SWPORT_DR_H/L（数据） 等目标寄存器逐项复验。
 12. **寄存器读写宽度与保留位｜来源与边界说明**：核验日期 2026-12-16；参照 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 

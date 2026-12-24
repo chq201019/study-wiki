@@ -51,7 +51,7 @@ sources:
 | 错误码/现象 | 可能原因 | 排查与修复 | 边界/易误判 |
 | --- | --- | --- | --- |
 | can0: error -ENODEV / ip link set can0 报错 | CAN 控制器驱动未加载/overlay 未配置/SPI CAN HAT 未识别/内核模块缺失 | 确认设备树 overlay（如 mcp2515-can0）与中断/振荡器频率；'dmesg \| grep -i can/mcp2515'；'lsmod' 查驱动；加载模块；检查 SPI 接线/供电；核对总线设备 | MCP2515 需要正确晶振频率配置（8/16MHz），overlay 参数错会 probe 失败；CAN 收发器供电 |
-| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout $USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
+| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout \$USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
 | ssh: connect to host ... port 22: Connection refused / No route to host | 系统未启动完/网络未配置/IP 变化/SSH 未安装/防火墙/主机名解析 | 串口 console/HDMI 查看启动与 IP（'ip a'）；确认 Wi-Fi/以太网配置；'ping'/'arp'；路由器查看客户端；检查 ssh 服务与防火墙；使用 mDNS 'hostname.local' | 首次启动可能需在 HDMI/串口配置 Wi-Fi/用户；不同系统默认无 SSH/默认密码策略；电源不足也会导致网络异常 |
 | 树莓派 I2C/SPI 设备不存在 | overlay 未启用/config.txt 路径错误/内核版本/引脚被占用 | 'raspi-config' 或 /boot/firmware/config.txt 启用 i2c/spi；检查 dmesg/ls /dev；备份 config；重启；Pi 5 检查 RP1 支持 | Bookworm 路径 /boot/firmware；旧系统 /boot；overlay 与内核版本绑定；HAT EEPROM 占用 ID 引脚 |
 | 串口乱码/无输出 | 波特率/RX-TX 交叉/GND/电平（3.3V vs 5V/RS232）/console | 确认波特率 115200/9600；TX↔RX 交叉且共地；USB-TTL 电平 3.3V；检查是否为 console 输出；示波器看 TX 波形；不要接 RS232 ±12V | USB-TTL 的 VCC 不要直接给目标板供电导致倒灌；地线未接是常见原因 |

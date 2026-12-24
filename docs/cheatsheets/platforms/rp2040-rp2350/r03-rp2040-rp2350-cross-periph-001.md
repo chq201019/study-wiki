@@ -45,7 +45,7 @@ sources:
 6. **SPI CRC/校验与错误标志寄存器｜中断/DMA/过滤器设置**：RP2040：SPI_SSPDR、RP2040：SPI_SSPSR 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；RP2040：spi_read_blocking 与 RP2040：spi_write_read_blocking 配合运用时注意缓冲生命周期与错误回调。
 7. **SPI CRC/校验与错误标志寄存器｜四类总线寄存器交叉比对**：同页还需比对 I2C：RP2040：I2C_IC_DATA_CMD；UART：RP2040：UART_UARTFBRD；CAN：RP2040：CNF2；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **SPI CRC/校验与错误标志寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 RP2040：SPI_SSPCR0 与 RP2040：SPI_SSPDR 校验写入生效。
-9. **SPI CRC/校验与错误标志寄存器｜寄存器读回与排错**：用调试器或 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 读回关键寄存器；RP2350：DMA 与 CPU 并访问 SPI 导致数据错位是「SPI CRC/校验与错误标志寄存器」高发异常；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
+9. **SPI CRC/校验与错误标志寄存器｜寄存器读回与排错**：用调试器或 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 读回关键寄存器；RP2350：DMA 与 CPU 并访问 SPI 导致数据错位是「SPI CRC/校验与错误标志寄存器」高发异常；对照 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 的复位值与勘误表排查。
 10. **SPI CRC/校验与错误标志寄存器｜中断优先级与并发保护**：RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理）；ISR 中清标志、防止阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **SPI CRC/校验与错误标志寄存器｜迁移与兼容性查验**：本表为跨平台对照，涉及 RP2040 与 RP2350；更换系列/型号时先重写时钟与引脚复用，再对照 RP2350：SPI_SSPSR 等目标寄存器逐项复验；勿直接复制其他系列初始化代码。
 12. **SPI CRC/校验与错误标志寄存器｜来源与边界说明**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

@@ -58,7 +58,7 @@ sources:
 | --- | --- | --- | --- |
 | H 桥发烫（无死区/续流或电机超流） | 通道/参考配置不匹配（舵机供电与 PWM（定位与恢复）） | 查设备树 pwm/gpio 节点与日志；gpioset -c gpiochip0 42=1 | 先查接线与电平；H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） |
 | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | 供电/去耦/地回流问题（舵机供电与 PWM（定位与恢复）） | 查 /sys/class/i2c-dev/ 与日志；gpiomon -c gpiochip0 42 | 回读状态寄存器；编码器/限位输入（GPIO + libgpiod 中断） |
-| PWM 通道/引脚映射与板级引脚图不符 | 时钟/预分频/采样时间误差（舵机供电与 PWM（定位与恢复）） | 查 PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 重算时钟/分频；电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
+| PWM 通道/引脚映射与板级引脚图不符 | 时钟/预分频/采样时间误差（舵机供电与 PWM（定位与恢复）） | 查 PWM 驱动 pwm-bcm2835/pwm-rockchip/pwm-sunxi（按板卡） 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 重算时钟/分频；电机电流采样（ADC 扩展板或 HAT 电流传感器 INA219） |
 | 编码器丢步（无上拉/去抖/中断处理延迟） | 标志未清/FIFO 溢出（舵机供电与 PWM（定位与恢复）） | 查 HAT 驱动/overlay 配置与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 清标志后重测；独立电机电源 5V/12V 与 GND（与板卡共地） |
 | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | 引脚复用/驱动配置错（舵机供电与 PWM（定位与恢复）） | 查 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与日志；ls /sys/class/pwm/ | 对照勘误与手册；40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） |
 

@@ -38,14 +38,14 @@ sources:
 
 1. **目标芯片/板级选择 / 工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。本篇聚焦「目标芯片/板级选择」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **安装与版本查验 · 目标芯片/板级选择**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。先核实编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
-3. **目标芯片/板级选择（目标芯片/板级选择）**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；运用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
+3. **目标芯片/板级选择（目标芯片/板级选择）**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；运用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **目标芯片/板级选择｜构建与设定命令**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；ls /sys/class/pwm/。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
 5. **目标芯片/板级选择 / 烧录与下载命令**：echo 0 > /sys/class/pwm/pwmchip0/export；cat /sys/class/gpio/gpiochip0/label。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
 6. **调试器与 GDB/寄存器查看 · 目标芯片/板级选择**：wdctl / systemctl status watchdog（查看看门狗状态）；须查看 dmesg | grep -i pinctrl 或 gpioinfo 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（目标芯片/板级选择）**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；结合调试命令复验 dmesg | grep -i pinctrl 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
-8. **目标芯片/板级选择｜日志、串口与错误定位**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
+8. **目标芯片/板级选择｜日志、串口与错误定位**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **目标芯片/板级选择 / 固件校验、熔丝/选项与回读**：量产签核前复核 echo 0 > /sys/class/pwm/pwmchip0/export 的校验/回读选项；gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设定或 line 名称缺失） 高发于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
-10. **低功耗与功耗测量命令 · 目标芯片/板级选择**：PMIC（RK806/RK809）管理休眠与 RTC 唤醒；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 或外接电流表测试各模式电流与唤醒周期。
+10. **低功耗与功耗测量命令 · 目标芯片/板级选择**：PMIC（RK806/RK809）管理休眠与 RTC 唤醒；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 或外接电流表测试各模式电流与唤醒周期。
 11. **迁移与复现构建（目标芯片/板级选择）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **目标芯片/板级选择｜来源与核验**：核验日期 2026-12-16；基于 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | RP2040：CLOCKS_SLEEP_EN0/1 | ESP32-C3：TIMG_T1CONFIG_REG | 按「定时器预分频与计数周期」逐项改写并回归；先对照 RP2040 与 ESP32-C3 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | RP2040：set_sys_clock_khz / set_sys_clock_pll | ESP32-C3：esp_timer_create | 按「定时器预分频与计数周期」逐项改写并回归；先对照 RP2040 与 ESP32-C3 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | RP2040：clock_gpio_init 配置到非支持 GPIO 导致无输出 | ESP32-C3：E (log) gptimer: gptimer_new_timer: no free timer（GPTimer 实例耗尽） | 按「定时器预分频与计数周期」逐项改写并回归；先对照 RP2040 与 ESP32-C3 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3：esptool.py --chip esp32c3 read_mac | 按「定时器预分频与计数周期」逐项改写并回归；先对照 RP2040 与 ESP32-C3 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3：esptool.py --chip esp32c3 read_mac | 按「定时器预分频与计数周期」逐项改写并回归；先对照 RP2040 与 ESP32-C3 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

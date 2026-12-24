@@ -37,11 +37,11 @@ sources:
 2. **GPIO 输入/中断** — Shell 工具写法：shell: gpioget -c gpiochip0 17 / gpiomon -c gpiochip0 17；C/Python 库写法：Python: gpiozero Button(17).when_pressed / libgpiod edge events；sysfs（旧）；迁移边界：Linux 非硬实时，事件延迟/去抖需考虑；libgpiod v2 监视器/事件；sysfs 已弃用；注意初始化顺序/时钟与错误返回。
 3. **固件/启动配置**：Shell 工具 → vcgencmd get_throttled；rpi-eeprom-update；/boot/firmware/config.txt；C/Python 库 → RK: extlinux.conf/rkdeveloptool/linker；Allwinner: sunxi-fel/SPL；Jetson: jetson-io/flash.sh；关键差异：备份原引导/镜像；错 dtb/固件可能无法启动；串口 console 救砖；电源/散热；封装时保留统一错误码与超时。
 4. **串口调试**：Shell 工具：`minicom -D /dev/ttyUSB0 -b 115200；picocom -b 115200 /dev/ttyUSB0`；C/Python 库：`screen /dev/ttyUSB0 115200；stty；Python pyserial`；差异/注意：权限 dialout；console 占用；3.3V TTL vs RS232；TX/RX 交叉 + GND；退出快捷键。
-5. **内核模块** — Shell 工具写法：make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库写法：内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；迁移边界：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；注意初始化顺序/时钟与错误返回。
+5. **内核模块** — Shell 工具写法：make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库写法：内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；迁移边界：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；注意初始化顺序/时钟与错误返回。
 6. **网络配置**：Shell 工具 → nmcli device wifi connect SSID password ...；ip a；ssh user@host；C/Python 库 → systemd-networkd .network/.link 文件；/etc/network/interfaces（旧）；wpa_supplicant；关键差异：首次启动可能需 importer/串口配置；IP 用 ip a/router；SSH 密钥；防火墙；封装时保留统一错误码与超时。
 7. **UART（shell）**：Shell 工具：`stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb raw -echo；cat /dev/ttyS0；minicom -D /dev/ttyUSB0 -b 115200`；C/Python 库：`C: open + termios tcsetattr/tcgetattr + read/write；Python pyserial.Serial(port, baudrate)`；差异/注意：释放 console；TX/RX 交叉与共地；3.3V TTL；权限 dialout；USB-TTL 驱动。
 8. **GPIO 引脚/功能查询** — Shell 工具写法：gpioinfo；pinctrl（若安装）；cat /proc/device-tree/...；C/Python 库写法：sysfs（旧）；设备树节点查看；厂商工具（raspi-gpio 旧/beaglebone config-pin）；迁移边界：不同 SoC 工具/命名不同；复用功能需设备树/pinctrl 配置；引脚冲突先查占用；注意初始化顺序/时钟与错误返回。
-9. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
+9. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
 10. **PWM（sysfs）**：Shell 工具：`echo 0 > /sys/class/pwm/pwmchip0/export；echo 1000000 > .../period；echo 500000 > .../duty_cycle；echo 1 > .../enable`；C/Python 库：`C/Python: 读写 sysfs 属性；新内核 PWM cdev ioctl/字符设备（按版本）`；差异/注意：period/duty 单位 ns；通道需先 export；overlay/pinctrl 使能；不同 SoC PWM 映射。
 11. **系统服务** — Shell 工具写法：systemd unit: /etc/systemd/system/app.service；systemctl daemon-reload；systemctl enable --now app；C/Python 库写法：cron: crontab -e；SysV init（旧）；supervisord；迁移边界：systemd 管理依赖/重启/日志；环境变量/工作目录；journalctl -u app -f；不要用 rc.local 管理新服务；注意初始化顺序/时钟与错误返回。
 12. **本机编译/打包**：Shell 工具 → gcc -O2 app.c -o app；cmake -B build && cmake --build build；scp app user@host:~/；C/Python 库 → 交叉工具链/静态链接；容器 arm64v8/debian；qemu-user chroot；关键差异：目标架构/libc；动态库依赖用 ldd 查；权限/执行位；systemd 启动路径；封装时保留统一错误码与超时。
@@ -54,7 +54,7 @@ sources:
 | GPIO 输入/中断 | shell: gpioget -c gpiochip0 17 / gpiomon -c gpiochip0 17 | Python: gpiozero Button(17).when_pressed / libgpiod edge events；sysfs（旧） | Linux 非硬实时，事件延迟/去抖需考虑；libgpiod v2 监视器/事件；sysfs 已弃用 |
 | 固件/启动配置 | vcgencmd get_throttled；rpi-eeprom-update；/boot/firmware/config.txt | RK: extlinux.conf/rkdeveloptool/linker；Allwinner: sunxi-fel/SPL；Jetson: jetson-io/flash.sh | 备份原引导/镜像；错 dtb/固件可能无法启动；串口 console 救砖；电源/散热 |
 | 串口调试 | minicom -D /dev/ttyUSB0 -b 115200；picocom -b 115200 /dev/ttyUSB0 | screen /dev/ttyUSB0 115200；stty；Python pyserial | 权限 dialout；console 占用；3.3V TTL vs RS232；TX/RX 交叉 + GND；退出快捷键 |
-| 内核模块 | make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
+| 内核模块 | make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
 | 网络配置 | nmcli device wifi connect SSID password ...；ip a；ssh user@host | systemd-networkd .network/.link 文件；/etc/network/interfaces（旧）；wpa_supplicant | 首次启动可能需 importer/串口配置；IP 用 ip a/router；SSH 密钥；防火墙 |
 
 ## 命令 / 代码片段

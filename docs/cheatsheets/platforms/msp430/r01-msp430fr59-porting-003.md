@@ -54,7 +54,7 @@ sources:
 | 引脚复用表与原理图核对 | MSP430F6xx 引脚示例：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7 | MSP430FR59xx 引脚示例：P1.0–P1.7、P2.0–P2.7、P3.0–P3.7 | 在原理图/引脚分配表逐脚标注目标复用功能、默认电平、上下拉与占用外设；交叉检查 strapping/BOOT/Flash/调试脚；评审后再改板/焊接 |
 | 烧录与调试 | MSP430F6xx：'msp430-elf-objcopy -O ihex main.elf main.hex' | MSP430FR59xx：'msp430-elf-objcopy -O ihex main.elf main.hex' | 替换烧录器/调试探针/命令；确认目标供电、共地、SWD/ISP/UART 线序与驱动权限；保留恢复手段 |
 | GPIO 上电默认态与输出驱动 | MSP430F6xx 上电默认：1.8–3.6V；GPIO 3.3V 逻辑；部分引脚 5V 容忍（按数据手册）；输出能力见数据手册 | MSP430FR59xx 上电默认：1.8–3.6V；GPIO 3.3V 逻辑；FRAM 写入无需擦除；输出能力见数据手册 | 列出复位后默认方向/电平、上下拉、驱动电流与 5V 容忍；外接继电器/MOSFET 加默认下拉防误动作；必要时加缓冲/电平转换 |
-| 工具链构建 | MSP430F6xx：'msp430-elf-gcc -mmcu=msp430f6736 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430FR59xx：'msp430-elf-gcc -mmcu=msp430fr5969 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
+| 工具链构建 | MSP430F6xx：'msp430-elf-gcc -mmcu=msp430f6736 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430FR59xx：'msp430-elf-gcc -mmcu=msp430fr5969 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | 存储与配置迁移 | MSP430F6xx：128–512 KB Flash / 8–32 KB RAM（按型号） | MSP430FR59xx：64 KB FRAM / 2 KB SRAM（FR5969）；256 KB FRAM / 8 KB SRAM（FR5994） | 迁移分区表/链接脚本/EEPROM/NVS/FRAM 布局；数据加版本号、CRC 与掉电保护；保留回滚/双备份 |
 
 ## 命令 / 代码片段

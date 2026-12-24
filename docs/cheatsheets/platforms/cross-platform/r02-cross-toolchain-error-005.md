@@ -57,7 +57,7 @@ sources:
 | Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 时钟/波特率偏差相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
 | HAL_TIM_PWM_Start 返回 HAL_ERROR（PWM 通道未初始化） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 比对引脚复用；参考 arm-none-eabi-size build/firmware.elf |
 | IWDG 复位（喂狗超时或 LSI 时钟偏差） | 时钟/波特率偏差相关现象/触发条件 | 查 STM32F4：GPIOA_OSPEEDR 与日志；TIMER_IRQ_0 | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| Flash latency 与主频不匹配导致取指 HardFault | 时钟/波特率偏差相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；TIMER_IRQ_1 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| Flash latency 与主频不匹配导致取指 HardFault | 时钟/波特率偏差相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；TIMER_IRQ_1 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 
 ## 命令 / 代码片段
 

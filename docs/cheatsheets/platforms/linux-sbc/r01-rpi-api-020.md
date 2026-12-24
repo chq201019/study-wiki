@@ -38,7 +38,7 @@ sources:
 3. **SPI（shell）**：Shell 工具 → spidev_test -D /dev/spidev0.0 -v -s 1000000；ls /dev/spidev*；C/Python 库 → C: open /dev/spidev0.0 + ioctl SPI_IOC_WR_MODE/SPI_IOC_MESSAGE；Python spidev.SpiDev(0,0)；关键差异：设备树启 spidev；模式/速率/位宽；CS 数量；回环测试 MOSI-MISO；权限 spi 组；封装时保留统一错误码与超时。
 4. **UART/串口（termios vs pyserial）**：Shell 工具：`Shell: stty -F /dev/ttyS0 115200 raw -echo；C: termios/cfsetispeed；Python: serial.Serial('/dev/ttyS0', 115200)`；C/Python 库：`console 占用需释放；/dev/serial0 软链接；3.3V TTL`；差异/注意：波特率/TX-RX 交叉/GND；权限 dialout；minicom/picocom 交互。
 5. **串口调试** — Shell 工具写法：minicom -D /dev/ttyUSB0 -b 115200；picocom -b 115200 /dev/ttyUSB0；C/Python 库写法：screen /dev/ttyUSB0 115200；stty；Python pyserial；迁移边界：权限 dialout；console 占用；3.3V TTL vs RS232；TX/RX 交叉 + GND；退出快捷键；注意初始化顺序/时钟与错误返回。
-6. **内核模块**：Shell 工具 → make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库 → 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；关键差异：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；封装时保留统一错误码与超时。
+6. **内核模块**：Shell 工具 → make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg | tail；C/Python 库 → 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名；关键差异：内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名；封装时保留统一错误码与超时。
 7. **SPI 传输（spidev_test vs spidev 库）**：Shell 工具：`Shell: spidev_test -D /dev/spidev0.0 -s 1000000 -v；C: ioctl SPI_IOC_MESSAGE；Python: spidev.SpiDev(0,0)`；C/Python 库：`设备树 spidev 节点/overlay；max_speed_hz/mode/bits_per_word`；差异/注意：节点不存在先查 overlay；全双工收发全 0/FF 查模式/CS/接线/电平。
 8. **设备树 overlay（config.txt）** — Shell 工具写法：Pi: `dtoverlay=pwm,pin=12,func=4` 写入 /boot/firmware/config.txt；reboot；C/Python 库写法：其他平台: extlinux.conf / uEnv / dtb 覆盖；configfs overlay；dtc 编译；迁移边界：Pi 4/5/旧系统路径差异；overlay 参数查文档；修改前备份；dmesg 验证；注意初始化顺序/时钟与错误返回。
 9. **I2C 读写（i2ctransfer vs smbus2）**：Shell 工具 → Shell: i2ctransfer -y 1 w1@0x3c 0x00 r2；C: ioctl I2C_RDWR；Python: smbus2.SMBus(1).read_i2c_block_data；C/Python 库 → 旧 i2cget/i2cset：受 SMBus 32 字节/寄存器命令限制；关键差异：组合写读用 i2ctransfer/ioctl；地址 7-bit；上拉/电平；错误 EIO 排查；封装时保留统一错误码与超时。
@@ -55,7 +55,7 @@ sources:
 | SPI（shell） | spidev_test -D /dev/spidev0.0 -v -s 1000000；ls /dev/spidev* | C: open /dev/spidev0.0 + ioctl SPI_IOC_WR_MODE/SPI_IOC_MESSAGE；Python spidev.SpiDev(0,0) | 设备树启 spidev；模式/速率/位宽；CS 数量；回环测试 MOSI-MISO；权限 spi 组 |
 | UART/串口（termios vs pyserial） | Shell: stty -F /dev/ttyS0 115200 raw -echo；C: termios/cfsetispeed；Python: serial.Serial('/dev/ttyS0', 115200) | console 占用需释放；/dev/serial0 软链接；3.3V TTL | 波特率/TX-RX 交叉/GND；权限 dialout；minicom/picocom 交互 |
 | 串口调试 | minicom -D /dev/ttyUSB0 -b 115200；picocom -b 115200 /dev/ttyUSB0 | screen /dev/ttyUSB0 115200；stty；Python pyserial | 权限 dialout；console 占用；3.3V TTL vs RS232；TX/RX 交叉 + GND；退出快捷键 |
-| 内核模块 | make -C /lib/modules/$(uname -r)/build M=$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
+| 内核模块 | make -C /lib/modules/\$(uname -r)/build M=\$PWD modules；sudo insmod app.ko；dmesg \| tail | 内核树内驱动：Kconfig/Makefile + dt compatible；modprobe 依赖/别名 | 内核头文件/版本匹配；MODULE_LICENSE；probe 错误看 dmesg；安全启动签名 |
 
 ## 命令 / 代码片段
 

@@ -43,12 +43,12 @@ sources:
 2. **电流采样与功耗测量（命令与复验）｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **电流采样与功耗测量（命令与复验）｜安装与版本查验**：cmake -B build -DPICO_BOARD=pico；picotool info -a build/firmware.uf2。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **电流采样与功耗测量（命令与复验）｜目标/外设设定**：记录与复现时保留 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 相应的电源/低功耗外设启用、引脚与时钟设定；RESETS_RESET、WATCHDOG_CTRL 在菜单/设备树/初始化代码中查明。
-5. **电流采样与功耗测量（命令与测试）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
+5. **电流采样与功耗测量（命令与测试）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **电流采样与功耗测量（命令与测试）｜调试与寄存器查看**：picotool info -a build/blink.uf2；用调试器 halt 后读 RESETS_RESET 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **电流采样与功耗测量（命令与测试）｜波形与日志测试**：RP2040 内核 1.1V 由板载稳压器从 3V3 产生，勿外接；用示波器/万用表/逻辑分析仪查验 GND（数字地/模拟地，AGND 单点汇接） 与 RUN（复位，Pico 板按钮，低有效） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **电流采样与功耗测量（命令与复验）｜日志与错误定位**：低功耗电流偏高（GPIO 未 DORMANT/数字输入浮空）；Watchdog/复位后外设未重新初始化；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **电流采样与功耗测量（命令与复验）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；PWM/定时输出：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电池/充电管理：ninja -C build；切换外设时查明引脚复用、时钟与电源域无冲突。
-10. **电流采样与功耗测量（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
+9. **电流采样与功耗测量（命令与复验）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；PWM/定时输出：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电池/充电管理：ninja -C build；切换外设时查明引脚复用、时钟与电源域无冲突。
+10. **电流采样与功耗测量（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
 11. **电流采样与功耗测量（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **电流采样与功耗测量（命令与复验）｜来源与核验**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 Raspberry Pi RP2040 Errata（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

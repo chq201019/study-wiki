@@ -43,7 +43,7 @@ sources:
 5. **从 STM32F4 平台迁到 RP2040 平台｜中断与回调改写**：源运用 EXTI0，目标运用 PIO1_IRQ_1；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项查验。
 6. **从 STM32F4 平台迁到 RP2040 平台 / 定时器/PWM/时钟改写**：源定时器 TIM1/TIM8（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM5（32-bit 通用）、TIM3/TIM4（16-bit 通用）、TIM6/TIM7（基本）、TIM9–TIM14（部分型号）；目标定时器 PIO/Watchdog 也可产生定时；将源寄存器 TIM1_ARR 与目标 WATCHDOG_CTRL/TICK/LOAD 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
 7. **低功耗/看门狗改写 · 从 STM32F4 平台迁到 RP2040 平台**：源低功耗 Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；目标低功耗 Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；重写唤醒源、时钟门控与状态保存，复核看门狗超时/喂狗与复位行为，测量各模式电流。
-8. **工具链/构建改写（从 STM32F4 平台迁到 RP2040 平台）**：目标构建命令 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；烧录/调试按目标文档版本与调试接口设定；源工具链命令（如 cmake --build build --target firmware）不得直接复用，更新启动文件/链接脚本/板级设定。
+8. **工具链/构建改写（从 STM32F4 平台迁到 RP2040 平台）**：目标构建命令 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；烧录/调试按目标文档版本与调试接口设定；源工具链命令（如 cmake --build build --target firmware）不得直接复用，更新启动文件/链接脚本/板级设定。
 9. **从 STM32F4 平台迁到 RP2040 平台｜5 步迁移法（要点版）**：① 引脚/电源/电平查验；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
 10. **从 STM32F4 平台迁到 RP2040 平台 / 测试用例与回归**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项测试；对比迁移前后频率、占空比、响应延迟与电流；保留 ninja -C build 的构建与烧录记录。
 11. **易错边界与回滚 · 从 STM32F4 平台迁到 RP2040 平台**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
@@ -57,7 +57,7 @@ sources:
 | 中断与回调 | EXTI0 | PIO1_IRQ_1 | 按 RTC/低功耗定时迁移改写并回归测试；目标 RP2040 |
 | 定时器/PWM | TIM1_ARR | WATCHDOG_CTRL/TICK/LOAD | 按 RTC/低功耗定时迁移改写并回归复验；目标 RP2040 |
 | 低功耗/唤醒 | RCC_APB2ENR | WATCHDOG_CTRL | 按 RTC/低功耗定时迁移改写并回归测试；目标 RP2040 |
-| 工具链/烧录 | cmake --build build --target firmware | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按 RTC/低功耗定时迁移改写并回归测试；目标 RP2040 |
+| 工具链/烧录 | cmake --build build --target firmware | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按 RTC/低功耗定时迁移改写并回归测试；目标 RP2040 |
 
 ## 命令 / 代码片段
 
@@ -93,7 +93,7 @@ int main(void) {
 - 步骤 1（引脚与电气）：查验 STM32F4 与 RP2040 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 3V3/VSYS/VBUS/GND（电源） 的目标引脚。
 - 步骤 2（GPIO 与复用）：把源侧 GPIOA_OSPEEDR / HAL_NVIC_EnableIRQ 改为目标侧 SIO_GPIO_OUT_SET/CLEAR/XOR / gpio_put，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI0 到 PIO1_IRQ_1、TIM1_ARR 到 WATCHDOG_CTRL/TICK/LOAD，按目标时钟重算分频/周期/占空比并测波形。
-- 步骤 4（低功耗与工具链）：按目标 WATCHDOG_CTRL 设置低功耗与唤醒，按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 构建/烧录/调试，复核看门狗与复位行为。
+- 步骤 4（低功耗与工具链）：按目标 WATCHDOG_CTRL 设置低功耗与唤醒，按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 构建/烧录/调试，复核看门狗与复位行为。
 - 步骤 5（回归验收）：依次复验点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测频率/电流与遗留差异。
 
 ## 实作任务单

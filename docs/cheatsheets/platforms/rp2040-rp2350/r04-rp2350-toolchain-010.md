@@ -42,7 +42,7 @@ sources:
 1. **主题定位与适用范围｜主电源输入与稳压（命令与复验）**：RP2350（适用 Pimoroni Pico Plus 2）以 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x 为工具链，本篇聚焦「主电源输入与稳压（命令与复验）」（电源/低功耗）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本页编号。
 2. **主电源输入与稳压（命令与测试）｜工具链与版本基线**：RP2350 运用 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **主电源输入与稳压（命令与测试）｜安装与版本查验**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **主电源输入与稳压（命令与复验）｜目标/外设设定**：写代码前先锁定 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 相应的电源/低功耗外设启用、引脚与时钟设定；POWMAN_*（电源管理控制/状态，按 TRM）、CLOCKS_SLEEP_EN0 在菜单/设备树/初始化代码中校验。
+4. **主电源输入与稳压（命令与复验）｜目标/外设设定**：写代码前先锁定 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 相应的电源/低功耗外设启用、引脚与时钟设定；POWMAN_*（电源管理控制/状态，按 TRM）、CLOCKS_SLEEP_EN0 在菜单/设备树/初始化代码中校验。
 5. **主电源输入与稳压（命令与测试）｜构建与烧录命令**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **主电源输入与稳压（命令与测试）｜调试与寄存器查看**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；用调试器 halt 后读 POWMAN_*（电源管理控制/状态，按 TRM） 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **主电源输入与稳压（命令与测试）｜波形与日志测试**：低功耗前后按 pico-sdk 设置时钟与 GPIO ISO；用示波器/万用表/逻辑分析仪比对 VBUS（USB 5V 输入，经二极管/开关到 VSYS） 与 VSYS（系统输入 1.8–5.5V，USB 5V 或电池/外部 5V） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -79,7 +79,7 @@ echo 'verify  power rp2350 done'
 
 ## 使用与核验建议
 
-本篇面向 RP2350（Pimoroni Pico Plus 2）的「主电源输入与稳压（命令与复验）」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+本篇面向 RP2350（Pimoroni Pico Plus 2）的「主电源输入与稳压（命令与复验）」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -91,11 +91,11 @@ echo 'verify  power rp2350 done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「主电源输入与稳压（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 与 picotool info -a build/blink.uf2），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「主电源输入与稳压（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 picotool info -a build/blink.uf2），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
-- 任务 A（Pimoroni Pico Plus 2）：围绕「主电源输入与稳压（命令与测试）」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小测试，记录 `ninja -C build` 的输出，并复核 `CLOCKS_SLEEP_EN0` 的读回值。
+- 任务 A（Pimoroni Pico Plus 2）：围绕「主电源输入与稳压（命令与测试）」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 上搭建最小测试，记录 `ninja -C build` 的输出，并复核 `CLOCKS_SLEEP_EN0` 的读回值。
 - 任务 B：以 picotool info -a build/blink.uf2 作交叉排查，对照 `CLOCKS_SLEEP_EN1` 与 `RUN（复位，低有效）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「Brownout/复位（VSYS 跌落或电机/射频瞬态电流大）」边界场景，按本篇定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 Pimoroni Pico Plus 2｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RUN（复位，低有效）；VSYS（系统输入 1.8–5.5V，USB 5V 或电池/外部 5V） | cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平/量程核对 | |
+| 本页引脚组合 | RUN（复位，低有效）；VSYS（系统输入 1.8–5.5V，USB 5V 或电池/外部 5V） | cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平/量程核对 | |
 | 寄存器与标志 | PADS_BANK0_GPIOx（ISO/IE 低功耗配置） / WATCHDOG_CTRL | 示例配置值 0x57；按 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 读回 | |
 | 时序/功率参数（示例） | PWM 示例 450 Hz；占空比 14%；采样周期 10 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 2551 mV；3V3 电流不足（外设/舵机/WS2812 从 3V3 取电导致复位） | 断电检查接线与极性后重试并记录波形 | |
@@ -122,7 +122,7 @@ echo 'verify  done'
 
 - 本表复核顺序：RUN（复位，低有效） → PADS_BANK0_GPIOx（ISO/IE 低功耗设定） → 3V3 电流不足（外设/舵机/WS2812 从 3V3 取电导致复位） → `picotool info -a build/firmware.uf2`；每步记录 2026-12-16 版本号与实板测量条件。
 - 本篇唯一与同细分同表型其他页的比对卡参数不同，便于抽检定位。
-- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 
 ### 本页引脚/寄存器/API/错误快照
 

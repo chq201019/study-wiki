@@ -54,7 +54,7 @@ sources:
 | vcgencmd: command not found / get_throttled 显示欠压 | 非树莓派系统无 vcgencmd / 供电不足/线缆压降/过热 | 仅 Pi 可用 vcgencmd；'get_throttled' 非 0 查 bit 含义（欠压/过热/降频）；更换 5V/3A+（Pi 5 5V/5A 或 PD）电源与短线；改善散热；读 thermal sysfs | 树莓派 4/5 对电源要求高；普通手机充电线/小电流适配器会导致掉 USB/重启/降频；其他板卡用 thermal sysfs/厂商工具 |
 | i2c transfer failed: Remote I/O error (EIO) / NACK | 地址错/接线松动/上拉缺失/供电/电平/从机忙/时钟拉伸不支持 | 确认地址 7-bit 与命令；检查 SDA/SCL/GND/VCC；上拉 4.7kΩ 到 3.3V；示波器看/逻辑分析仪；降速 100kHz；确认从机支持该速率与时钟拉伸 | 5V 从机与 3.3V 主控电平不匹配/上拉到 5V 可能异常；长杜邦线/面包板接触不良常见 |
 | can0: error -ENODEV / ip link set can0 报错 | CAN 控制器驱动未加载/overlay 未配置/SPI CAN HAT 未识别/内核模块缺失 | 确认设备树 overlay（如 mcp2515-can0）与中断/振荡器频率；'dmesg \| grep -i can/mcp2515'；'lsmod' 查驱动；加载模块；检查 SPI 接线/供电；核对总线设备 | MCP2515 需要正确晶振频率配置（8/16MHz），overlay 参数错会 probe 失败；CAN 收发器供电 |
-| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
+| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/\$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
 | rkdeveloptool 无法进入 Maskrom | Maskrom 按键/上电时序/USB OTG 口/驱动/权限/Loader | 确认板卡 Maskrom 进入方式（按键/短路）；换 USB 数据线/OTG 口；Linux udev 权限；'rkdeveloptool ld' 查设备；核对 Loader/镜像与 DDR | 不同板卡 Recovery/Maskrom 按键不同；Loader 与板卡 DDR/存储必须匹配；刷错可能需短接救砖 |
 
 ## 命令 / 代码片段

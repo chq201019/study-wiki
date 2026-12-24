@@ -42,7 +42,7 @@ sources:
 7. **时钟与复位**：关键寄存器/接口 CLOCKS_CLK_REF_CTRL / CLK_SYS_CTRL / CLK_PERI_CTRL / RESETS_RESET / XOSC / PLL_SYS / PLL_USB / WATCHDOG；配置与用法：外部晶振 12MHz 经 PLL 生成 133MHz（RP2040）/150MHz（RP2350）；clock tree 计算查 datasheet；易错/边界：改 PLL 需按 datasheet 顺序配置与等待 lock；XOSC 启动失败会卡在时钟初始化。
 8. **网络** 寄存器组：以太网/Wi-Fi；systemd-networkd / NetworkManager / ifupdown；ssh/scp/rsync；使用要点：IP 获取/DHCP/静态 IP；SSH 密钥登录；mDNS（.local）；限制条件：无网络时用串口 console 查 IP；rfkill 软阻塞 Wi-Fi；防火墙/路由器隔离；初始化前先确认外设时钟/引脚复用与复位值。
 9. **PWM** — 配置入口 /sys/class/pwm/pwmchipN/；新内核 PWM cdev（/dev/pwmchipN）；设备树 pwm 节点；export 通道，period/duty_cycle/enable；polarity；驱动强度/引脚复用；边界条件：pwmchip 编号/通道映射按内核与板卡；period/duty 单位 ns；overlay 未生效；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-10. **内核模块**：关键寄存器/接口 /lib/modules/$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；配置与用法：out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；易错/边界：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序。
+10. **内核模块**：关键寄存器/接口 /lib/modules/\$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；配置与用法：out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；易错/边界：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序。
 11. **SIO / 双核** 寄存器组：SIO_GPIO_OUT/OE/IN / SIO_CPUID / SIO_FIFO_ST / SIO_FIFO_WR/RD / 自旋锁；使用要点：SIO 直接快速访问 GPIO；双核用 FIFO/自旋锁同步；MicroPython `_thread` 或 pico-sdk multicore；限制条件：双核共享外设寄存器需加锁；FIFO 满/空会阻塞，避免死锁；初始化前先确认外设时钟/引脚复用与复位值。
 12. **温度/供电/时钟** — 配置入口 /sys/class/thermal/thermal_zoneN/temp；vcgencmd（Pi）；cpufreq；RTC /dev/rtcN；查看温度/降频/供电状态；RTC 电池与 hwclock；CPU governor；边界条件：非树莓派无 vcgencmd；供电不足/过热导致 throttle；RTC 无电池时时间丢失；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 

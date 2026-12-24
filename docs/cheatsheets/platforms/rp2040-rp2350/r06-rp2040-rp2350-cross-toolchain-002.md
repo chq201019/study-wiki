@@ -63,7 +63,7 @@ sources:
 | 对照维度 | RP2040 做法/事实 | RP2350 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
 | SDK/版本检查 | RP2040：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg | RP2350：openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg | RP2040 与 RP2350 的差异：调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|
-| 目标配置/编译 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2040 与 RP2350 的差异：复位后读取 WATCHDOG->REASON 并记录；复位后读取 WATCHDOG->REASON 并记录；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|
+| 目标配置/编译 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2040 与 RP2350 的差异：复位后读取 WATCHDOG->REASON 并记录；复位后读取 WATCHDOG->REASON 并记录；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|
 | 烧录/固件下载 | RP2040：ninja -C build | RP2350：ninja -C build | RP2040 与 RP2350 的差异：RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；RP2350 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|
 | 调试/日志/寄存器 | RP2040：picotool info -a build/blink.uf2 | RP2350：picotool info -a build/blink.uf2 | RP2040 与 RP2350 的差异：喂狗应由存活的关键任务完成并用心跳/事件确认其他任务状态，而不是无条件中断喂狗；喂狗应由存活的关键任务完成并用心跳/事件确认其他任务状态，而不是无条件中断喂狗；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|
 | 实时性/看门狗验证 | RP2040：picotool load -x build/blink.uf2 | RP2350：picotool load -x build/blink.uf2 | RP2040 与 RP2350 的差异：调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（看门狗预警与早期唤醒中断）。|

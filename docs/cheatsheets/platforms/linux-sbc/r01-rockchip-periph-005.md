@@ -41,7 +41,7 @@ sources:
 6. **设备树 DT / Overlay** — 配置入口 dts/dtsi/dtb；dtc / fdtdump / fdtoverlay；/proc/device-tree；config.txt（Pi）/extlinux.conf（RK）；描述引脚复用、外设节点、GPIO 极性、status = "okay"；overlay 动态修改；边界条件：dtb/内核版本匹配；overlay 名称/路径/兼容字符串；修改后重启验证；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **系统服务 / 日志**：关键寄存器/接口 systemd unit；journalctl；cron；/etc/rc.local（旧）；配置与用法：开机自启应用服务；Restart=on-failure；日志持久化；易错/边界：服务环境变量/工作目录；权限；死循环脚本占满 CPU；看门狗/自动重启。
 8. **温度/供电/时钟** 寄存器组：/sys/class/thermal/thermal_zoneN/temp；vcgencmd（Pi）；cpufreq；RTC /dev/rtcN；使用要点：查看温度/降频/供电状态；RTC 电池与 hwclock；CPU governor；限制条件：非树莓派无 vcgencmd；供电不足/过热导致 throttle；RTC 无电池时时间丢失；初始化前先确认外设时钟/引脚复用与复位值。
-9. **内核模块与驱动** — 配置入口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/$(uname -r)/build；编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；边界条件：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **内核模块与驱动** — 配置入口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/\$(uname -r)/build；编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；边界条件：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **I2C 控制器**：关键寄存器/接口 /dev/i2c-N；i2c-dev ioctl I2C_SLAVE/I2C_RDWR；i2cdetect/i2cget/i2cset/i2ctransfer；smbus2；配置与用法：内核 I2C adapter；设备树节点/overlay 使能；7/10-bit 地址；时钟频率；易错/边界：Remote I/O error 多为 wiring/地址/上拉；SMBus 块传输限制；i2c 权限组。
 11. **网络与远程访问** 寄存器组：`ssh`/`scp`/`rsync`；systemd-networkd/NetworkManager/ifupdown；`ip a`；使用要点：首次启动可能需串口/HDMI 配置 Wi-Fi；SSH 密钥登录更安全；注意防火墙；限制条件：找不到主机：IP 变化/mDNS/路由器 DHCP 租约；串口 console 可查启动日志与 IP；初始化前先确认外设时钟/引脚复用与复位值。
 12. **USB / 外设热插拔** — 配置入口 USB 主机控制器；udev；lsusb/dmesg；/dev/ttyUSBx、/dev/videoX；USB 转串口/摄像头/存储热插拔；udev 规则持久化设备名；边界条件：供电不足导致枚举失败；USB 设备权限；驱动缺失（CH340/CP210x 等）；调试时先用最小寄存器读回/状态寄存器确认外设就绪。

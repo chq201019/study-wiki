@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜核心电压与电源域（命令与复验）**：ESP32-C3 ↔ RP2040（适用 ESP32-C3 ↔ RP2040）以 ESP-IDF v5.5.x 为工具链，本表聚焦「核心电压与电源域（命令与复验）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **核心电压与电源域（命令与测试）｜工具链与版本基线**：ESP32-C3 ↔ RP2040 运用 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **核心电压与电源域（命令与复验）｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；idf.py menuconfig # Component config -> Power Management。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **核心电压与电源域（命令与复验）｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；idf.py menuconfig # Component config -> Power Management。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **核心电压与电源域（命令与复验）｜目标/外设设置**：量产签核前复核 idf.py -p /dev/ttyACM0 flash monitor 相应的电源/低功耗外设启用、引脚与时钟设置；RP2040：PADS_BANK0_GPIOx（DORMANT/IE 设置）、ESP32-C3：RTC_CNTL_POWER_CNTL_REG 在菜单/设备树/初始化代码中查明。
 5. **核心电压与电源域（命令与复验）｜构建与烧录命令**：idf.py -p /dev/ttyACM0 flash monitor；idf.py --version。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **核心电压与电源域（命令与测试）｜调试与寄存器查看**：cmake -B build -DPICO_BOARD=pico；用调试器 halt 后读 RP2040：PADS_BANK0_GPIOx（DORMANT/IE 设定） 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **核心电压与电源域（命令与测试）｜波形与日志测试**：低功耗时设置 GPIO DORMANT 与时钟门控并关闭外设；用示波器/万用表/逻辑分析仪查验 RP2040：3V3_EN（Pico 板上稳压器使能，拉低关断） 与 ESP32-C3：5V/VIN（USB 或排针输入） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **核心电压与电源域（命令与复验）｜日志与错误定位**：RP2040：VBUS 与 VSYS 并供电倒灌（Pico 板 VBUS 经二极管，VSYS 外部供电时注意）；ESP32-C3：Brownout detector was triggered（3.3V 电源跌落/供电不足）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **核心电压与电源域（命令与复验）｜五类主题命令交叉查验**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；PWM/定时输出：idf.py menuconfig # Component config -> LEDC；电机/执行器：idf.py -p /dev/ttyACM0 flash monitor；电池/充电管理：idf.py --version；切换外设时核实引脚复用、时钟与电源域无冲突。
-10. **核心电压与电源域（命令与测试）｜批量复现与回归**：把 idf.py -p /dev/ttyACM0 flash monitor 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **核心电压与电源域（命令与复验）｜五类主题命令交叉查验**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；PWM/定时输出：idf.py menuconfig # Component config -> LEDC；电机/执行器：idf.py -p /dev/ttyACM0 flash monitor；电池/充电管理：idf.py --version；切换外设时核实引脚复用、时钟与电源域无冲突。
+10. **核心电压与电源域（命令与测试）｜批量复现与回归**：把 idf.py -p /dev/ttyACM0 flash monitor 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **核心电压与电源域（命令与复验）｜迁移与版本切换**：本表为跨平台对照，涉及 ESP32-C3 与 RP2040；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **核心电压与电源域（命令与复验）｜来源与核验**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

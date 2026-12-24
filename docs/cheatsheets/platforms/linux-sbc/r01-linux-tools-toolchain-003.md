@@ -53,7 +53,7 @@ sources:
 | 按树莓派启用 I2C/SPI | sudo raspi-config nonint do_i2c 0 && sudo raspi-config nonint do_spi 0 && sudo reboot | raspi-config（Raspberry Pi OS） | 也可手改 /boot/firmware/config.txt：dtparam=i2c_arm=on/spi=on；重启生效 |
 | libgpiod v2 请求线 | gpioget -c gpiochip0 17 && gpioset -c gpiochip0 17=1 | libgpiod v2.x | v1 语法不同（gpioset gpiochip0 17=1）；用 --help 确认；权限 gpiogroup |
 | 查找 GPIO 名 | gpiofind GPIO17 | libgpiod v2.x | 按 line name 查找 chip/offset；设备树未命名则查 'gpioinfo' |
-| 串口权限/udev | sudo usermod -aG dialout,gpio,i2c,spi $USER && newgrp dialout | Linux | 重新登录生效；udev 规则可指定设备组/权限；避免长期 root |
+| 串口权限/udev | sudo usermod -aG dialout,gpio,i2c,spi \$USER && newgrp dialout | Linux | 重新登录生效；udev 规则可指定设备组/权限；避免长期 root |
 | I2C 传输（i2ctransfer） | i2ctransfer -y 1 w1@0x3c 0x00 r2 | i2c-tools 4.3 | 组合写读；避免 i2cget 的 SMBus 限制；总线/地址/上拉 |
 | 串口交互 | minicom -D /dev/ttyUSB0 -b 115200 | minicom 2.9 / picocom 3.1 | USB-TTL 设备节点；退出 Ctrl+A Ctrl+Q（minicom）/Ctrl+A Ctrl+X（picocom） |
 

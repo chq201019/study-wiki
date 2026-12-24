@@ -34,7 +34,7 @@ sources:
 ## 12 个核心要点
 
 1. **系统服务**：Shell 工具：`systemd unit: /etc/systemd/system/app.service；systemctl daemon-reload；systemctl enable --now app`；C/Python 库：`cron: crontab -e；SysV init（旧）；supervisord`；差异/注意：systemd 管理依赖/重启/日志；环境变量/工作目录；journalctl -u app -f；不要用 rc.local 管理新服务。
-2. **用户/权限管理** — Shell 工具写法：usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio；C/Python 库写法：udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；迁移边界：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；注意初始化顺序/时钟与错误返回。
+2. **用户/权限管理** — Shell 工具写法：usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio；C/Python 库写法：udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；迁移边界：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；注意初始化顺序/时钟与错误返回。
 3. **CAN（shell）**：Shell 工具 → ip link set can0 up type can bitrate 500000；candump can0；cansend can0 123#1122；C/Python 库 → C: socket(PF_CAN, SOCK_RAW, CAN_RAW) + bind + struct can_frame；Python python-can；关键差异：需 can-utils；CAN 控制器/overlay；120Ω 终端；bus-off；权限/网络命名空间；封装时保留统一错误码与超时。
 4. **ADC/IIO 读取**：Shell 工具：`cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw；cat .../in_voltage_scale`；C/Python 库：`Python: pyiio/直接读 sysfs；C: libiio iio_buffer；外接 ADS1115 走 I2C`；差异/注意：电压 = raw*scale；BBB ADC 最大 1.8V；驱动 probe 后才有 iio 设备；量程/分压。
 5. **设备树 overlay（config.txt）** — Shell 工具写法：Pi: `dtoverlay=pwm,pin=12,func=4` 写入 /boot/firmware/config.txt；reboot；C/Python 库写法：其他平台: extlinux.conf / uEnv / dtb 覆盖；configfs overlay；dtc 编译；迁移边界：Pi 4/5/旧系统路径差异；overlay 参数查文档；修改前备份；dmesg 验证；注意初始化顺序/时钟与错误返回。
@@ -51,7 +51,7 @@ sources:
 | 功能 | API A（Shell 工具） | API B（C/Python 库） | 差异/注意 |
 | --- | --- | --- | --- |
 | 系统服务 | systemd unit: /etc/systemd/system/app.service；systemctl daemon-reload；systemctl enable --now app | cron: crontab -e；SysV init（旧）；supervisord | systemd 管理依赖/重启/日志；环境变量/工作目录；journalctl -u app -f；不要用 rc.local 管理新服务 |
-| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
+| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
 | CAN（shell） | ip link set can0 up type can bitrate 500000；candump can0；cansend can0 123#1122 | C: socket(PF_CAN, SOCK_RAW, CAN_RAW) + bind + struct can_frame；Python python-can | 需 can-utils；CAN 控制器/overlay；120Ω 终端；bus-off；权限/网络命名空间 |
 | ADC/IIO 读取 | cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw；cat .../in_voltage_scale | Python: pyiio/直接读 sysfs；C: libiio iio_buffer；外接 ADS1115 走 I2C | 电压 = raw*scale；BBB ADC 最大 1.8V；驱动 probe 后才有 iio 设备；量程/分压 |
 | 设备树 overlay（config.txt） | Pi: 'dtoverlay=pwm,pin=12,func=4' 写入 /boot/firmware/config.txt；reboot | 其他平台: extlinux.conf / uEnv / dtb 覆盖；configfs overlay；dtc 编译 | Pi 4/5/旧系统路径差异；overlay 参数查文档；修改前备份；dmesg 验证 |

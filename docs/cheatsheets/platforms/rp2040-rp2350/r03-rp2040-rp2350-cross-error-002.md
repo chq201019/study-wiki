@@ -47,7 +47,7 @@ sources:
 8. **I2C 电平/ESD 导致的随机错误｜四类总线错误交叉区分**：同页还需区分 SPI：RP2350：SPI 发送前未拉低 CS（需 GPIO 手动管理）；UART：RP2350：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；CAN：RP2350：EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **I2C 电平/ESD 导致的随机错误｜定位命令与日志**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **I2C 电平/ESD 导致的随机错误｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
-11. **I2C 电平/ESD 导致的随机错误｜迁移/升级后的回归**：本表为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新测试 RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
+11. **I2C 电平/ESD 导致的随机错误｜迁移/升级后的回归**：本表为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新测试 RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
 12. **I2C 电平/ESD 导致的随机错误｜来源与核验边界**：核验日期 2026-12-16；根据 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -57,7 +57,7 @@ sources:
 | RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回） | 地址/模式不匹配（I2C 电平/ESD 导致的随机错误） | 查 RP2040：I2C_IC_RAW_INTR_STAT 与日志；openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg | 先硬件接线/电平；RP2350：GPIO0/GPIO1（UART0/I2C0 复用） |
 | RP2350：PICO_ERROR_TIMEOUT（带超时 API 超时） | 电气/终端/上拉问题（I2C 电平/ESD 导致的随机错误） | 查 RP2040：I2C_IC_ENABLE 与日志；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | 回读状态寄存器；RP2350：GPIO2/GPIO3（I2C1/UART0） |
 | RP2350：i2c_write_blocking 返回字节数小于预期（从机 NACK） | 时钟/波特率/位定时误差（I2C 电平/ESD 导致的随机错误） | 查 RP2040：I2C_IC_FS_SPKLEN 与日志；arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ | 重算时钟/位定时；RP2350：GPIO4/GPIO5（I2C0） |
-| RP2350：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） | 标志未清/FIFO 溢出（I2C 电平/ESD 导致的随机错误） | 查 RP2350：I2C_IC_CON 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 清标志后重测；RP2350：GPIO14/GPIO15（UART1/I2C1/PWM） |
+| RP2350：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） | 标志未清/FIFO 溢出（I2C 电平/ESD 导致的随机错误） | 查 RP2350：I2C_IC_CON 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 清标志后重测；RP2350：GPIO14/GPIO15（UART1/I2C1/PWM） |
 | RP2350：gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形 | 引脚复用/驱动配置错（I2C 电平/ESD 导致的随机错误） | 查 RP2350：I2C_IC_TAR 与日志；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg | 对照勘误与手册；RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用） |
 
 ## 命令 / 代码片段

@@ -44,7 +44,7 @@ sources:
 3. **限位开关与急停输入（引脚与电气）｜信号分组与方向**：RP2350：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2）；RP2350：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM）。查验每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **限位开关与急停输入（引脚与电气）｜电平、量程与去耦**：RP2350：RP2350 有 12 个 PWM slice（24 通道）与 PIO，可输出多路电机/舵机控制；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **限位开关与急停输入（引脚与电气）｜时钟与引脚复用约束**：写代码前先锁定 RP2040：GPIO14/GPIO15（编码器 A/B 或限位输入） 的外设时钟源与复用选择；RP2350：PWM_CH0_CSR 与 RP2350：PWM_CH0_CC 决定分频/模式；RP2350：PWM0–PWM11（24 通道）或 PIO + 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器。
-6. **限位开关与急停输入（引脚与电气）｜启动、调试与下载避让**：RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用）、RP2350：GPIO22（WS2812 PIO 常用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **限位开关与急停输入（引脚与电气）｜启动、调试与下载避让**：RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用）、RP2350：GPIO22（WS2812 PIO 常用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **限位开关与急停输入（引脚与电气）｜五类主题交叉比对**：同页还需比对 ADC/模拟采样：RP2040 ↔ RP2350：ADC0–ADC3（GPIO26–GPIO29，12 位 SAR，含片内温度传感器通道 4）；PWM/定时输出：RP2350：PWM0–PWM11（12 个 slice，每 slice 2 通道 A/B，共 24 路），GPIO 可映射；电源/低功耗：RP2350：Pico 2 电源树：USB 5V（VBUS）→ 3.3V 稳压器 → RP2350 内核 1.1V 稳压；电池/充电管理：RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **限位开关与急停输入（引脚与电气）｜典型模块引脚选择**：RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）、RP2350：超声波 HC-SR04（GPIO3 TRIG / GPIO2 ECHO 分压） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **限位开关与急停输入（引脚与电气）｜中断/DMA/触发引脚限制**：RP2350：pwm_set_wrap 与 RP2350：PWM_CH0_TOP 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

@@ -44,7 +44,7 @@ sources:
 9. **PWM（sysfs）**：Shell 工具 → echo 0 > /sys/class/pwm/pwmchip0/export；echo 1000000 > .../period；echo 500000 > .../duty_cycle；echo 1 > .../enable；C/Python 库 → C/Python: 读写 sysfs 属性；新内核 PWM cdev ioctl/字符设备（按版本）；关键差异：period/duty 单位 ns；通道需先 export；overlay/pinctrl 使能；不同 SoC PWM 映射；封装时保留统一错误码与超时。
 10. **树莓派/板卡信息**：Shell 工具：`vcgencmd measure_temp/measure_volts/get_throttled；cat /proc/device-tree/model`；C/Python 库：`其他板卡: cat /sys/class/thermal/thermal_zone0/temp；lscpu；dmesg`；差异/注意：vcgencmd 仅 Pi；温度单位 m°C；供电不足/过热会 throttle；型号/设备树核对。
 11. **GPIO 输入/中断** — Shell 工具写法：shell: gpioget -c gpiochip0 17 / gpiomon -c gpiochip0 17；C/Python 库写法：Python: gpiozero Button(17).when_pressed / libgpiod edge events；sysfs（旧）；迁移边界：Linux 非硬实时，事件延迟/去抖需考虑；libgpiod v2 监视器/事件；sysfs 已弃用；注意初始化顺序/时钟与错误返回。
-12. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
+12. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
 
 ## 对照表
 

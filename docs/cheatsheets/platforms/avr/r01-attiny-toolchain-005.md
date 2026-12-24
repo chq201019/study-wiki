@@ -50,7 +50,7 @@ sources:
 
 | 任务 | 命令 | 适用版本 | 备注/边界 |
 | --- | --- | --- | --- |
-| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups $USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
+| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups \$USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
 | avr-gcc 直接编译 | avr-gcc -mmcu=t85 -DF_CPU=16000000UL -Os -Wall -o app.elf app.c | avr-gcc 7.3.0 | MCU/主频宏必须正确；注意不同板卡 F_CPU（3.3V 8MHz） |
 | 读取/写熔丝位 | avrdude -c usbasp -p t85 -U hfuse:r:-:h -U lfuse:r:-:h -U efuse:r:-:h | avrdude 8.0 | 先读后写并备份；CKDIV8/BOOTSZ/BODLEVEL/RSTDISBL/DWEN 风险高 |
 | 烧录 bootloader | avrdude -c usbasp -p m328p -U flash:w:optiboot.hex:i -U lfuse:w:0xFF:m -U hfuse:w:0xDE:m | avrdude 8.0 | 仅作示意：fuse 值必须按目标板/晶振/波特率核对；板卡间不通用 |

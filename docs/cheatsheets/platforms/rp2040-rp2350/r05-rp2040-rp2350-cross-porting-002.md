@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | RP2040：IO_BANK0_GPIOx_CTRL/PADS_BANK0_GPIOx（CS/RESET/BUSY/DIO1） | RP2350：IO_BANK0_GPIOx_CTRL/PADS_BANK0_GPIOx（CS/RESET/BUSY/DIO1） | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRa 天线匹配与净空」逐项改写并回归；先查 RP2040 与 RP2350 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | RP2040：spi_init | RP2350：spi_init | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRa 天线匹配与净空」逐项改写并回归；先查 RP2040 与 RP2350 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | RP2040：DIO1 中断不触发（IRQ 映射未配置/GPIO 中断未清） | RP2350：DIO1 中断不触发（IRQ 映射未配置/GPIO 中断未清） | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRa 天线匹配与净空」逐项改写并回归；先查 RP2040 与 RP2350 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRa 天线匹配与净空」逐项改写并回归；先查 RP2040 与 RP2350 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRa 天线匹配与净空」逐项改写并回归；先查 RP2040 与 RP2350 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

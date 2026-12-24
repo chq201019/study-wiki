@@ -41,12 +41,12 @@ sources:
 2. **UART 串口工具与波特率测试命令｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **UART 串口工具与波特率测试命令｜安装与版本复核**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **UART 串口工具与波特率测试命令｜目标/总线设置**：记录与复现时保留 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 相应的 UART 外设启用、引脚与时钟设置；UART_UARTIBRD、UART_UARTFBRD 在菜单/设备树/初始化代码中核实。
-5. **UART 串口工具与波特率测试命令｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
+5. **UART 串口工具与波特率测试命令｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **UART 串口工具与波特率测试命令｜调试与寄存器查看**：picotool info -a build/blink.uf2；用调试器 halt 后读 UART_UARTIBRD 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **UART 串口工具与波特率测试命令｜抓包与波形复验**：接收用中断/轮询或 PIO 扩展；用示波器/逻辑分析仪/SDK 监视器复核 GPIO0 TX / GPIO1 RX（UART0） 与 GPIO4 TX / GPIO5 RX（UART1） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **UART 串口工具与波特率测试命令｜日志与错误定位**：uart_init 前未设置 GPIO_FUNC_UART 导致引脚无输出；UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **UART 串口工具与波特率测试命令｜四类总线命令交叉查验**：同页还需复核 I2C：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；SPI：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；CAN：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；切换总线时查明引脚复用、时钟与电源域无冲突。
-10. **UART 串口工具与波特率测试命令｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 输出；每次升级 SDK/换板重跑并对比结果。
+9. **UART 串口工具与波特率测试命令｜四类总线命令交叉查验**：同页还需复核 I2C：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；SPI：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；CAN：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；切换总线时查明引脚复用、时钟与电源域无冲突。
+10. **UART 串口工具与波特率测试命令｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 输出；每次升级 SDK/换板重跑并对比结果。
 11. **UART 串口工具与波特率测试命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **UART 串口工具与波特率测试命令｜来源与核验**：核验日期 2026-12-16；根据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 Raspberry Pi RP2040 Errata（2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -76,14 +76,14 @@ echo 'verify  UART done'
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 XIAO RP2040 的「UART 串口工具与波特率测试命令」排查清单复核 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 XIAO RP2040 的「UART 串口工具与波特率测试命令」排查清单复核 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - uart_init 前未设置 GPIO_FUNC_UART 导致引脚无输出。
 - UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节。
 - 波特率误差（uart_set_baudrate 使用 48 MHz 外设时钟计算）。
-- 设置边界：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 不可直接照搬其他型号的复用/时钟/中断设置，需按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 对照复位值与保留位。
+- 设置边界：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 不可直接照搬其他型号的复用/时钟/中断设置，需按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 对照复位值与保留位。
 - 版本边界：pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
@@ -93,7 +93,7 @@ echo 'verify  UART done'
 ## 总线实作任务单
 
 - 任务 A（XIAO RP2040）：围绕「UART 串口工具与波特率测试命令」在 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 上搭建最小测试，记录 `arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ` 的输出，并比对 `UART_UARTFBRD` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉排查，对照 `UART_UARTLCR_H` 与 `GPIO0 TX / GPIO1 RX（UART0）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉排查，对照 `UART_UARTLCR_H` 与 `GPIO0 TX / GPIO1 RX（UART0）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
@@ -111,7 +111,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）；GPIO14/GPIO15（UART1/I2C1） | gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平核对 | |
+| 本页引脚组合 | GPIO0/GPIO1（UART0 TX/RX，I2C0 复用）；GPIO14/GPIO15（UART1/I2C1） | gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平核对 | |
 | 寄存器与标志 | UART_UARTCR / UART_UARTFR | 示例地址 0x53；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
 | 时序参数（示例） | 速率 300000 Hz；位定时示例 500 kbit/s；采样点 80% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | uart_init 前未设置 GPIO_FUNC_UART 导致引脚无输出 | 轮询超时 32 ms；清标志后重试并记录波形 | |

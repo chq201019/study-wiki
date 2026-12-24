@@ -68,7 +68,7 @@ verified_at: "2026-12-17"
 
 ### 本节关键事实核对（宏调试案例：follow-set 与卫生性错误）
 
-1. 测试依据：为「宏调试案例：follow-set 与卫生性错误」设计断言可引用`macro_rules` 宏对宏内部引入的局部变量具有卫生性（参照「宏调试案例：follow-set 与卫生性错误」），调用点传入的标识符按调用点上下文解析（「宏调试案例：follow-set 与卫生性错误」），$crate 指向定义宏的（核对「宏调试案例：follow-set 与卫生性错误」） crate 根，并把失败输入纳入回归集，这一点在「宏调试案例：follow-set 与卫生性错误」中很关键。
+1. 测试依据：为「宏调试案例：follow-set 与卫生性错误」设计断言可引用`macro_rules` 宏对宏内部引入的局部变量具有卫生性（参照「宏调试案例：follow-set 与卫生性错误」），调用点传入的标识符按调用点上下文解析（「宏调试案例：follow-set 与卫生性错误」），\$crate 指向定义宏的（核对「宏调试案例：follow-set 与卫生性错误」） crate 根，并把失败输入纳入回归集，这一点在「宏调试案例：follow-set 与卫生性错误」中很关键。
 2. 可核验要点：`#[recursion_limit = "256"]` 可提高宏递归上限，默认 `recursion_limit` 为 128，无限递归宏最终触发编译错误（核对「宏调试案例：follow-set 与卫生性错误」），可结合「宏调试案例：follow-set 与卫生性错误」的最小程序复现。
 3. 教学要点：讲「宏调试案例：follow-set 与卫生性错误」时先说明syn 把 `TokenStream` 解析为抽象语法树，quote 宏生成新 `TokenStream`，`quote_spanned` 宏保留 `Span` 以便把错误定位回源位置（核对「宏调试案例：follow-set 与卫生性错误」），再让学习者用反例验证，在「宏调试案例：follow-set 与卫生性错误」中需再次确认。
 4. 事实核对：在「宏调试案例：follow-set 与卫生性错误」中，derive 宏只能看到类型语法树（对应「宏调试案例：follow-set 与卫生性错误」），不能做类型检查，辅助属性（按「宏调试案例：follow-set 与卫生性错误」核对）必须在 `proc_macro_derive`(`Name`, attributes(a,（核对「宏调试案例：follow-set 与卫生性错误」） b)) 中声明，用于示例时请保留命令与版本记录，在「宏调试案例：follow-set 与卫生性错误」中需再次确认。

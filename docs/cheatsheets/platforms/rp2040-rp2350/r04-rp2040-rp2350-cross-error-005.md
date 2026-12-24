@@ -47,7 +47,7 @@ sources:
 6. **PWM 舵机 50Hz 控制（定位与恢复）｜时钟/分频/采样时间查验**：RP2350：PWM_CH0_CC 与 RP2350：pwm_set_wrap 相应的时钟源/分频/量程按数据手册重算；RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能） 常由时钟误差、预分频或晶振负载电容引起。
 7. **PWM 舵机 50Hz 控制（定位与恢复）｜中断/DMA/标志清除边界**：RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **PWM 舵机 50Hz 控制（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：RP2350：ADC 输入超过 3.3V 损坏（无 5V 耐压）；电源/低功耗：RP2350：VBUS 与 VSYS 并供电倒灌（外部给 VSYS 供电需注意）；电机/执行器：RP2040：电机不转（H 桥使能/方向脚错或占空比为 0）；电池/充电管理：RP2040：充电模块发热/不充电（5V 不足、电池过放或保护板触发）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **PWM 舵机 50Hz 控制（定位与恢复）｜定位命令与日志**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **PWM 舵机 50Hz 控制（定位与恢复）｜定位命令与日志**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **PWM 舵机 50Hz 控制（定位与恢复）｜修复步骤（按顺序）**：先查明供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **PWM 舵机 50Hz 控制（定位与恢复）｜迁移/升级后的回归**：本篇为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新复验 RP2350：PWM 频率错（clk_sys 分频/wrap 计算错误） 是否仍存在、picotool info -a build/firmware.uf2 参数是否变化，并对比修改前后寄存器/波形。
 12. **PWM 舵机 50Hz 控制（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；根据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -57,10 +57,10 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
 | RP2350：PWM 频率错（clk_sys 分频/wrap 计算错误） | 通道/参考配置不匹配（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2350：PWM_CH0_CSR 与日志；picotool info -a build/firmware.uf2 | 先查接线与电平；RP2350：GPIO0/GPIO1（PWM0A/0B） |
-| RP2350：舵机抖动（50Hz 周期误差或 5V 供电不足） | 供电/去耦/地回流问题（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2350：PWM_CH0_DIV 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 回读状态寄存器；RP2350：GPIO2/GPIO3（PWM1A/1B） |
+| RP2350：舵机抖动（50Hz 周期误差或 5V 供电不足） | 供电/去耦/地回流问题（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2350：PWM_CH0_DIV 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 回读状态寄存器；RP2350：GPIO2/GPIO3（PWM1A/1B） |
 | RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能） | 时钟/预分频/采样时间误差（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2350：PWM_CH0_CC 与日志；cmake -B build -DPICO_BOARD=pico | 重算时钟/分频；RP2350：GPIO6/GPIO7（PWM3A/3B） |
 | RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误） | 标志未清/FIFO 溢出（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2350：PWM_CH0_TOP 与日志；picotool info -a build/firmware.uf2 | 清标志后重测；RP2350：GPIO14/GPIO15（PWM7A/7B） |
-| RP2040：舵机抖动（50Hz 周期误差或 5V 供电不足） | 引脚复用/驱动配置错（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2040：PWM_CH0_CSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 对照勘误与手册；RP2040：GPIO0/GPIO1（PWM0A/0B） |
+| RP2040：舵机抖动（50Hz 周期误差或 5V 供电不足） | 引脚复用/驱动配置错（PWM 舵机 50Hz 控制（定位与恢复）） | 查 RP2040：PWM_CH0_CSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 对照勘误与手册；RP2040：GPIO0/GPIO1（PWM0A/0B） |
 
 ## 命令 / 代码片段
 

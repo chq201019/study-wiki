@@ -58,7 +58,7 @@ sources:
 | RP2040：UART0 默认用于 BOOTSEL/日志，外设优先 UART1 | 电气/终端/上拉问题（UART TX/RX 接反/未共地错误） | 查 RP2040：UART_UARTFBRD 与日志；arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler | 回读状态寄存器；RP2040：GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） |
 | STM32F4：HAL_UART_ERROR_ORE（接收溢出） | 时钟/波特率/位定时误差（UART TX/RX 接反/未共地错误） | 查 RP2040：UART_UARTLCR_H 与日志；arm-none-eabi-size build/firmware.elf | 重算时钟/位定时；RP2040：GPIO2/GPIO3（I2C1 SDA/SCL/UART0） |
 | STM32F4：HAL_UART_ERROR_FE（帧错误，波特率/地线异常） | 标志未清/FIFO 溢出（UART TX/RX 接反/未共地错误） | 查 RP2040：UART_UARTCR 与日志；STM32CubeMX -q project.ioc | 清标志后重测；RP2040：GPIO14/GPIO15（UART1/I2C1） |
-| STM32F4：HAL_UART_ERROR_NE（噪声错误） | 引脚复用/驱动配置错（UART TX/RX 接反/未共地错误） | 查 STM32F4：USART_SR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 对照勘误与手册；STM32F4：PA9 TX / PA10 RX（USART1） |
+| STM32F4：HAL_UART_ERROR_NE（噪声错误） | 引脚复用/驱动配置错（UART TX/RX 接反/未共地错误） | 查 STM32F4：USART_SR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 对照勘误与手册；STM32F4：PA9 TX / PA10 RX（USART1） |
 
 ## 命令 / 代码片段
 

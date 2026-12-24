@@ -40,11 +40,11 @@ sources:
 2. **安装与版本排查 · USB/串口设备权限排查**：esptool.py --chip esp32c3 chip_id；esptool.py --chip esp32c3 read_mac。先查明编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择（USB/串口设备权限排查）**：openocd -f board/esp32c3-builtin.cfg；运用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **USB/串口设备权限排查｜构建与设置命令**：riscv32-esp-elf-gdb build/app.elf；idf.py size。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，以免把调试设置带入发布版本。
-5. **USB/串口设备权限排查 / 烧录与下载命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
+5. **USB/串口设备权限排查 / 烧录与下载命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
 6. **调试器与 GDB/寄存器查看 · USB/串口设备权限排查**：picotool info -a build/blink.uf2；需查看 picotool load -x build/blink.uf2 或 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（USB/串口设备权限排查）**：riscv32-esp-elf-gdb build/app.elf；结合调试命令复验 picotool load -x build/blink.uf2 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **USB/串口设备权限排查｜日志、串口与错误定位**：openocd -f board/esp32c3-builtin.cfg；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
-9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 的校验/回读选项；E (xxx) ledc: ledc_set_duty: channel not configured 高发于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
+9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 的校验/回读选项；E (xxx) ledc: ledc_set_duty: channel not configured 高发于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并校验恢复方法。
 10. **低功耗与功耗测量命令 · USB/串口设备权限排查**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设置需按 TRM 设置；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 openocd -f board/esp32c3-builtin.cfg 或外接电流表复验各模式电流与唤醒周期。
 11. **迁移与复现构建（USB/串口设备权限排查）**：本篇为跨平台对照，涉及 ESP32-C3 与 RP2040 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **USB/串口设备权限排查｜来源与核验**：核验日期 2026-12-16；基于 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

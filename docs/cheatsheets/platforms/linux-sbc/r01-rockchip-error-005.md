@@ -51,7 +51,7 @@ sources:
 | 错误码/现象 | 可能原因 | 排查与修复 | 边界/易误判 |
 | --- | --- | --- | --- |
 | I2C/SPI 外设驱动 probe 失败 | 设备树 clock/reset/中断/供电/pinctrl 缺失或错误/驱动未编入内核 | 'dmesg \| grep -i <driver>' 查 probe 错误；核对 dts 节点 compatible/reg/interrupts/clocks/pinctrl/status；确认驱动='y'/模块；检查硬件供电与复位脚 | 设备树节点虽写但时钟/复位未使能会 probe 失败；厂商内核与主线驱动绑定/属性名可能不同 |
-| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
+| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/\$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
 | i2c-tools 操作后设备异常/总线卡死 | 从机不支持该操作/寄存器写错/地址冲突/上拉/热插拔/速率过高 | 断电重启/隔离从机；用逻辑分析仪检查波形与 ACK；核对芯片手册寄存器/时序；降低速率；避免带电插拔；恢复总线后重新扫描 | 某些传感器写配置寄存器会改变地址/进入 bootloader；EEPROM 页写边界/写周期需等待 |
 | gpioset/gpioget: unknown option / invalid argument | libgpiod v1 与 v2 命令行语法不同（-c/--chip、line=value 等） | 'gpioset --version'/'gpioinfo --version' 确认版本；v2 使用新语法/上下文；参考 '--help'；脚本兼容两种版本或固定依赖 | Debian 12 与 Ubuntu 24 的 libgpiod 版本/工具包可能不同；v2 API 也变化大 |
 | ADC/IIO 读数为 0 或设备不存在 | ADC 驱动/overlay 未启用/通道 pinmux 未设/输入超量程/参考电压/fixed 分压 | 查看 '/sys/bus/iio/devices'；'iio_info'；确认 dts adc 节点 status=okay 与 pinctrl；BBB AIN 输入 ≤1.8V；外接 ADC（ADS1115）走 I2C；检查分压/接线 | BBB ADC 1.8V 上限，接 3.3V 传感器需分压；很多 SoC 内置 ADC 只用于按键/电压监测范围受限 |

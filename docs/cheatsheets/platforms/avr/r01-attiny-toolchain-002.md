@@ -53,7 +53,7 @@ sources:
 | Arduino CLI 上传 | arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:uno . | Arduino CLI 1.x | UNO/Nano 为 USB 转串口，Leonardo/Micro 为原生 USB；端口名不同 |
 | 查看开发板/端口 | arduino-cli board list && arduino-cli board listall \| grep -i avr | Arduino CLI 1.x | 识别 CH340/FT232/USB CDC；权限 dialout；Linux 驱动 |
 | avr-gcc 直接编译 | avr-gcc -mmcu=t85 -DF_CPU=16000000UL -Os -Wall -o app.elf app.c | avr-gcc 7.3.0 | MCU/主频宏必须正确；注意不同板卡 F_CPU（3.3V 8MHz） |
-| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups $USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
+| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups \$USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
 | Arduino CLI 编译 | arduino-cli compile --fqbn arduino:avr:uno . | Arduino CLI 1.x / AVR Core 1.8.6 | FQBN 按板卡（uno/mega/leonardo/nano）；库与核心版本锁定 |
 | 安装 AVR 核心 | arduino-cli core install arduino:avr && arduino-cli core list | Arduino CLI 1.x | 离线环境需预装核心；第三方板卡需额外 board URL |
 

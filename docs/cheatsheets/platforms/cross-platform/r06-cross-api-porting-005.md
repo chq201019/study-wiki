@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器 | STM32F1：RCC_APB2ENR | RK3568：/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor | STM32F1 与 RK3568 的差异：STM32F1 的调度分析：用 vTaskGetRunTimeStats（需 configGENERATE_RUN_TIME_STATS 与周期计数器）估算 CPU 占用，用 uxTaskGetStackHighWaterMark 做栈预算，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动与中断延迟；注意 RT 线程必须阻塞等待事件而非忙等，且需设置 sched_rt_runtime_us 防系统饿死；对照两侧寄存器/接口/命令后再在 RK3568 侧跑最小验证（抢占式内核/RTOS 配置对照）。|
 | API/命令 | STM32F1：HAL_GPIO_WritePin（任务心跳引脚） | RK3568：pthread_setschedparam | STM32F1 与 RK3568 的差异：M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；PREEMPT_RT 自 Linux 6.12 合入主线，旧版内核需按板卡/发行版确认是否带 RT 补丁；对照两侧寄存器/接口/命令后再在 RK3568 侧跑最小验证（抢占式内核/RTOS 配置对照）。|
 | 错误/日志 | STM32F1：中断/嵌套过深导致任务栈溢出（无 FPU 型号仍需按字预算栈） | RK3568：gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） | STM32F1 与 RK3568 的差异：M3/M4/M7 可用 DWT/SWO；RK3568（四核 Cortex-A55） 的 Linux 调度调优顺序：确认内核抢占型号（PREEMPT_RT/6.12+）、关闭无用服务与功耗管理干扰、isolcpus+nohz_full 隔离核心、将实时线程绑核并设 SCHED_FIFO + mlockall、中断亲和移出实时核、跑 cyclictest 记录 min/avg/max 与温度频率；对照两侧寄存器/接口/命令后再在 RK3568 侧跑最小验证（抢占式内核/RTOS 配置对照）。|
-| 验证/回归 | STM32F1：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | RK3568：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/board.dtb > board.dts | STM32F1 与 RK3568 的差异：实时控制任务采用固定周期 vTaskDelayUntil、避免动态分配与阻塞等待，长耗时工作拆分或下调优先级；注意 RT 线程必须阻塞等待事件而非忙等，且需设置 sched_rt_runtime_us 防系统饿死；对照两侧寄存器/接口/命令后再在 RK3568 侧跑最小验证（抢占式内核/RTOS 配置对照）。|
+| 验证/回归 | STM32F1：cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | RK3568：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/board.dtb > board.dts | STM32F1 与 RK3568 的差异：实时控制任务采用固定周期 vTaskDelayUntil、避免动态分配与阻塞等待，长耗时工作拆分或下调优先级；注意 RT 线程必须阻塞等待事件而非忙等，且需设置 sched_rt_runtime_us 防系统饿死；对照两侧寄存器/接口/命令后再在 RK3568 侧跑最小验证（抢占式内核/RTOS 配置对照）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 

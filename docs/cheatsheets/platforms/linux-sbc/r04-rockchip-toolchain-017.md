@@ -42,7 +42,7 @@ sources:
 1. **主题定位与适用范围｜充电芯片使能与状态（命令与复验）**：RK3568/RK3566/RK3588（适用 RK3566（Orange Pi 3B / Zero 3））以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本表聚焦「充电芯片使能与状态（命令与复验）」（电池/充电管理）；同页交叉复核 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **充电芯片使能与状态（命令与测试）｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **充电芯片使能与状态（命令与测试）｜安装与版本比对**：ls /sys/class/pwm/；echo 0 > /sys/class/pwm/pwmchip0/export。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **充电芯片使能与状态（命令与测试）｜目标/外设设定**：先复核 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的电池/充电管理外设启用、引脚与时钟设定；设备树 battery/power-supply 节点、/sys/class/thermal/thermal_zone0/temp 在菜单/设备树/初始化代码中查明。
+4. **充电芯片使能与状态（命令与测试）｜目标/外设设定**：先复核 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的电池/充电管理外设启用、引脚与时钟设定；设备树 battery/power-supply 节点、/sys/class/thermal/thermal_zone0/temp 在菜单/设备树/初始化代码中查明。
 5. **充电芯片使能与状态（命令与复验）｜构建与烧录命令**：cat /sys/class/power_supply/*/status；gpiodetect。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **充电芯片使能与状态（命令与测试）｜调试与寄存器查看**：gpioinfo；用调试器 halt 后读设备树 battery/power-supply 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **充电芯片使能与状态（命令与复验）｜波形与日志复验**：禁止无保护直连或反接；用示波器/万用表/逻辑分析仪复核 GPIO 电源按键/充电状态（按 HAT 原理图） 与 GND（电池/适配器/板卡共地，单点汇流） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -79,7 +79,7 @@ echo 'verify  battery rockchip done'
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（RK3566（Orange Pi 3B / Zero 3））的「充电芯片使能与状态（命令与测试）」场景，先锁定焦点资源 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+本篇面向 RK3568/RK3566/RK3588（RK3566（Orange Pi 3B / Zero 3））的「充电芯片使能与状态（命令与测试）」场景，先锁定焦点资源 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -91,11 +91,11 @@ echo 'verify  battery rockchip done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「充电芯片使能与状态（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先查验「充电芯片使能与状态（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
-- 任务 A（RK3566（Orange Pi 3B / Zero 3））：围绕「充电芯片使能与状态（命令与测试）」在 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并查验 `/sys/class/thermal/thermal_zone0/temp` 的读回值。
+- 任务 A（RK3566（Orange Pi 3B / Zero 3））：围绕「充电芯片使能与状态（命令与测试）」在 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并查验 `/sys/class/thermal/thermal_zone0/temp` 的读回值。
 - 任务 B：以 ls /sys/class/pwm/ 作交叉查验，对照 `/sys/class/power_supply/*/capacity` 与 `电池 B+/B-、保护板 P+/P- 与充电模块接线点` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「I2C 总线冲突/地址冲突导致电量计不识别」边界场景，按本篇定位步骤排查并用 `echo 0 > /sys/class/pwm/pwmchip0/export` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 RK3566（Orange Pi 3B / Zero 3）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电池/充电管理（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 电池 B+/B-、保护板 P+/P- 与充电模块接线点；GND（电池/适配器/板卡共地，单点汇流） | dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平/量程核对 | |
+| 本页引脚组合 | 电池 B+/B-、保护板 P+/P- 与充电模块接线点；GND（电池/适配器/板卡共地，单点汇流） | dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平/量程核对 | |
 | 寄存器与标志 | /sys/class/power_supply/*/voltage_now / sys/bus/i2c/devices/ | 示例配置值 0x42；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1450 Hz；占空比 29%；采样周期 6 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3147 mV；关机后 RTC/唤醒未配置导致无法定时开机 | 断电检查接线与极性后重试并记录波形 | |
@@ -122,7 +122,7 @@ echo 'verify  done'
 
 - 本表比对顺序：电池 B+/B-、保护板 P+/P- 与充电模块接线点 → /sys/class/power_supply/*/voltage_now → 关机后 RTC/唤醒未设置导致无法定时开机 → `gpiomon -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
 - 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本表焦点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
 
 ### 本页引脚/寄存器/API/错误快照
 

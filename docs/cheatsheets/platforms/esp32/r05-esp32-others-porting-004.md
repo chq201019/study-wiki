@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | RP2040：PADS_BANK0_GPIOx（上下拉/驱动强度） | ESP32-C2/C5/C61/H2/P4：UART_CONF0_REG | 按「外接 Wi-Fi 模组（AT/SDIO/SPI）：Wi-Fi 断线重连与状态机」逐项改写并回归；先查 RP2040 与 ESP32-C2/C5/C61/H2/P4 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | RP2040：cyw43_arch_gpio_put | ESP32-C2/C5/C61/H2/P4：gpio_config | 按「外接 Wi-Fi 模组（AT/SDIO/SPI）：Wi-Fi 断线重连与状态机」逐项改写并回归；先查 RP2040 与 ESP32-C2/C5/C61/H2/P4 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | RP2040：AP 模式客户端无法获取 IP（DHCP server 未配置） | ESP32-C2/C5/C61/H2/P4：UART RX 缓冲溢出（未按行解析 +IPD 或任务阻塞） | 按「外接 Wi-Fi 模组（AT/SDIO/SPI）：Wi-Fi 断线重连与状态机」逐项改写并回归；先查 RP2040 与 ESP32-C2/C5/C61/H2/P4 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C2/C5/C61/H2/P4：idf.py set-target esp32c2 | 按「外接 Wi-Fi 模组（AT/SDIO/SPI）：Wi-Fi 断线重连与状态机」逐项改写并回归；先查 RP2040 与 ESP32-C2/C5/C61/H2/P4 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C2/C5/C61/H2/P4：idf.py set-target esp32c2 | 按「外接 Wi-Fi 模组（AT/SDIO/SPI）：Wi-Fi 断线重连与状态机」逐项改写并回归；先查 RP2040 与 ESP32-C2/C5/C61/H2/P4 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

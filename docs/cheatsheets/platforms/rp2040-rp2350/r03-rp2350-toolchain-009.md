@@ -39,14 +39,14 @@ sources:
 
 1. **总线定位与适用范围｜I2C 时钟/上拉测量与波形捕获**：RP2350（适用 Adafruit Feather RP2350）以 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x 为工具链，本篇聚焦「I2C 时钟/上拉测量与波形捕获」（I2C）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C 时钟/上拉测量与波形捕获｜工具链与版本基线**：RP2350 使用 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **I2C 时钟/上拉测量与波形捕获｜安装与版本查验**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **I2C 时钟/上拉测量与波形捕获｜目标/总线设置**：先比对 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 相应的 I2C 外设启用、引脚与时钟设置；I2C_IC_CON、I2C_IC_TAR 在菜单/设备树/初始化代码中核实。
+3. **I2C 时钟/上拉测量与波形捕获｜安装与版本查验**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+4. **I2C 时钟/上拉测量与波形捕获｜目标/总线设置**：先比对 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 相应的 I2C 外设启用、引脚与时钟设置；I2C_IC_CON、I2C_IC_TAR 在菜单/设备树/初始化代码中核实。
 5. **I2C 时钟/上拉测量与波形捕获｜构建与烧录命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **I2C 时钟/上拉测量与波形捕获｜调试与寄存器查看**：picotool reboot -u；用调试器 halt 后读 I2C_IC_CON 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 时钟/上拉测量与波形捕获｜抓包与波形测试**：I2C 引脚务必调用 gpio_set_function(pin, GPIO_FUNC_I2C) 并启用上拉（外部 4.7k 更稳）；用示波器/逻辑分析仪/SDK 监视器查验 GPIO2 SDA / GPIO3 SCL（I2C1） 与 GPIO0/GPIO1（UART0/I2C0 复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C 时钟/上拉测量与波形捕获｜日志与错误定位**：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）；gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **I2C 时钟/上拉测量与波形捕获｜四类总线命令交叉查验**：同页还需查验 SPI：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；UART：ninja -C build；CAN：picotool info -a build/blink.uf2；切换总线时查明引脚复用、时钟与电源域无冲突。
-10. **I2C 时钟/上拉测量与波形捕获｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **I2C 时钟/上拉测量与波形捕获｜四类总线命令交叉查验**：同页还需查验 SPI：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；UART：ninja -C build；CAN：picotool info -a build/blink.uf2；切换总线时查明引脚复用、时钟与电源域无冲突。
+10. **I2C 时钟/上拉测量与波形捕获｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **I2C 时钟/上拉测量与波形捕获｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **I2C 时钟/上拉测量与波形捕获｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 Raspberry Pi RP2350 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/POWMAN/TRNG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -76,7 +76,7 @@ echo 'verify  I2C done'
 
 ## 使用与核验建议
 
-本篇面向 RP2350（Adafruit Feather RP2350）的「I2C 时钟/上拉测量与波形捕获」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RP2350（Adafruit Feather RP2350）的「I2C 时钟/上拉测量与波形捕获」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；推荐先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,7 +92,7 @@ echo 'verify  I2C done'
 
 ## 总线实作任务单
 
-- 任务 A（Adafruit Feather RP2350）：围绕「I2C 时钟/上拉测量与波形捕获」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `I2C_IC_TAR` 的读回值。
+- 任务 A（Adafruit Feather RP2350）：围绕「I2C 时钟/上拉测量与波形捕获」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `I2C_IC_TAR` 的读回值。
 - 任务 B：以 picotool info -a build/blink.uf2 作交叉查验，对照 `I2C_IC_DATA_CMD` 与 `GPIO16–GPIO21（PWM/I2C/SPI 常用）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形」边界场景，按本篇定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 Adafruit Feather RP2350｜SDK pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x｜文档 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual｜总线：I2C（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
@@ -111,7 +111,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO4/GPIO5（I2C0）；GPIO16–GPIO21（PWM/I2C/SPI 常用） | cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平核对 | |
+| 本页引脚组合 | GPIO4/GPIO5（I2C0）；GPIO16–GPIO21（PWM/I2C/SPI 常用） | cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平核对 | |
 | 寄存器与标志 | I2C_IC_RAW_INTR_STAT / I2C_IC_FS_SPKLEN | 示例地址 0x1F；按 RP2350 Datasheet（2025 版）/ RP2350 Technical Reference Manual 读回 | |
 | 时序参数（示例） | 速率 100000 Hz；位定时示例 125 kbit/s；采样点 81% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复） | 轮询超时 13 ms；清标志后重试并记录波形 | |

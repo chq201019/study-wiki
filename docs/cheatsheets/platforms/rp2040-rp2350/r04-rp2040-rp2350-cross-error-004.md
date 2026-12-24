@@ -58,7 +58,7 @@ sources:
 | --- | --- | --- | --- |
 | RP2040：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能） | 通道/参考配置不匹配（PWM 互补输出与死区（定位与恢复）） | 查 RP2350：PWM_CH0_CC 与日志；cmake -B build -DPICO_BOARD=pico | 先查接线与电平；RP2350：GPIO6/GPIO7（PWM3A/3B） |
 | RP2040：PWM 频率错（clk_sys 分频/wrap 计算错误） | 供电/去耦/地回流问题（PWM 互补输出与死区（定位与恢复）） | 查 RP2350：PWM_CH0_TOP 与日志；picotool info -a build/firmware.uf2 | 回读状态寄存器；RP2350：GPIO14/GPIO15（PWM7A/7B） |
-| RP2040：舵机抖动（50Hz 周期误差或 5V 供电不足） | 时钟/预分频/采样时间误差（PWM 互补输出与死区（定位与恢复）） | 查 RP2040：PWM_CH0_CSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 重算时钟/分频；RP2040：GPIO0/GPIO1（PWM0A/0B） |
+| RP2040：舵机抖动（50Hz 周期误差或 5V 供电不足） | 时钟/预分频/采样时间误差（PWM 互补输出与死区（定位与恢复）） | 查 RP2040：PWM_CH0_CSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 重算时钟/分频；RP2040：GPIO0/GPIO1（PWM0A/0B） |
 | RP2350：PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能） | 标志未清/FIFO 溢出（PWM 互补输出与死区（定位与恢复）） | 查 RP2040：PWM_CH0_DIV 与日志；cmake -B build -DPICO_BOARD=pico2 | 清标志后重测；RP2040：GPIO2/GPIO3（PWM1A/1B） |
 | RP2350：PWM 频率错（clk_sys 分频/wrap 计算错误） | 引脚复用/驱动配置错（PWM 互补输出与死区（定位与恢复）） | 查 RP2040：PWM_CH0_CC 与日志；picotool info -a build/firmware.uf2 | 对照勘误与手册；RP2040：GPIO6/GPIO7（PWM3A/3B） |
 

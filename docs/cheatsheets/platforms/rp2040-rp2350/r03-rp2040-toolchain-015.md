@@ -39,14 +39,14 @@ sources:
 
 1. **总线定位与适用范围｜SPI 设备树/spidev 测试命令**：RP2040（适用 Pico WH）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「SPI 设备树/spidev 测试命令」（SPI）；同页交叉查验 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI 设备树/spidev 测试命令｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **SPI 设备树/spidev 测试命令｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **SPI 设备树/spidev 测试命令｜目标/总线设置**：先复核 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 相应的 SPI 外设启用、引脚与时钟设置；SPI_SSPCR1、SPI_SSPDR 在菜单/设备树/初始化代码中校验。
+3. **SPI 设备树/spidev 测试命令｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+4. **SPI 设备树/spidev 测试命令｜目标/总线设置**：先复核 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 相应的 SPI 外设启用、引脚与时钟设置；SPI_SSPCR1、SPI_SSPDR 在菜单/设备树/初始化代码中校验。
 5. **SPI 设备树/spidev 测试命令｜构建与烧录命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **SPI 设备树/spidev 测试命令｜调试与寄存器查看**：picotool reboot -u；用调试器 halt 后读 SPI_SSPCR1 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI 设备树/spidev 测试命令｜抓包与波形测试**：pico-sdk 的 SPI 默认 8-bit MSB first；用示波器/逻辑分析仪/SDK 监视器查验 GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） 与 GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI 设备树/spidev 测试命令｜日志与错误定位**：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF；spi_init 时钟超过从机上限（Flash 典型 40–80 MHz，屏常 10–40 MHz）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **SPI 设备树/spidev 测试命令｜四类总线命令交叉查验**：同页还需比对 I2C：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；UART：ninja -C build；CAN：picotool info -a build/blink.uf2；切换总线时校验引脚复用、时钟与电源域无冲突。
-10. **SPI 设备树/spidev 测试命令｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **SPI 设备树/spidev 测试命令｜四类总线命令交叉查验**：同页还需比对 I2C：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；UART：ninja -C build；CAN：picotool info -a build/blink.uf2；切换总线时校验引脚复用、时钟与电源域无冲突。
+10. **SPI 设备树/spidev 测试命令｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI 设备树/spidev 测试命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **SPI 设备树/spidev 测试命令｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -76,7 +76,7 @@ echo 'verify  SPI done'
 
 ## 使用与核验建议
 
-本篇面向 RP2040（Pico WH）的「SPI 设备树/spidev 测试命令」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本篇面向 RP2040（Pico WH）的「SPI 设备树/spidev 测试命令」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用对照表规划引脚/电平/寄存器/命令。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -92,7 +92,7 @@ echo 'verify  SPI done'
 
 ## 总线实作任务单
 
-- 任务 A（Pico WH）：围绕「SPI 设备树/spidev 测试命令」在 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `SPI_SSPSR` 的读回值。
+- 任务 A（Pico WH）：围绕「SPI 设备树/spidev 测试命令」在 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 上搭建最小复验，记录 `ninja -C build` 的输出，并比对 `SPI_SSPSR` 的读回值。
 - 任务 B：以 picotool info -a build/blink.uf2 作交叉排查，对照 `SPI_SSPCPSR` 与 `SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「spi_init 时钟超过从机上限（Flash 典型 40–80 MHz，屏常 10–40 MHz）」边界场景，按本页定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 Pico WH｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
@@ -111,7 +111,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）；GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平核对 | |
+| 本页引脚组合 | SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）；GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH / picotool info -a build/blink.uf2 复用与电平核对 | |
 | 寄存器与标志 | SPI_SSPDR / SPI_SSPCPSR | 示例地址 0x5B；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
 | 时序参数（示例） | 速率 100000 Hz；位定时示例 500 kbit/s；采样点 84% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF | 轮询超时 32 ms；清标志后重试并记录波形 | |

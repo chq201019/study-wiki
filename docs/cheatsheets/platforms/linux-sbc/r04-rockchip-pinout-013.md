@@ -44,7 +44,7 @@ sources:
 3. **主电源输入与稳压（引脚与电气）｜信号分组与方向**：5V/12V 直流输入（按板卡，电源适配器规格按官方手册）；3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流）。查验每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **主电源输入与稳压（引脚与电气）｜电平、量程与去耦**：SoC 高负载需散热片/风扇，过热会触发 thermal 降频或关机（/sys/class/thermal/thermal_zone*/temp）；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **主电源输入与稳压（引脚与电气）｜时钟与引脚复用约束**：写代码前先锁定 RTC 电池/唤醒引脚（按板卡） 的外设时钟源与复用选择；/sys/class/thermal/thermal_zone0/temp 与 /sys/class/regulator/regulator.*/name 决定分频/模式；RK3568/RK3566/RK3588 电源/热管理/低功耗。
-6. **主电源输入与稳压（引脚与电气）｜启动、调试与下载避让**：GPIO3_A0–GPIO3_D7（bank3）、GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
+6. **主电源输入与稳压（引脚与电气）｜启动、调试与下载避让**：GPIO3_A0–GPIO3_D7（bank3）、GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
 7. **主电源输入与稳压（引脚与电气）｜五类主题交叉查验**：同页还需查验 ADC/模拟采样：RK3568/RK3566/RK3588 内置 SARADC（IIO 子系统，典型 12 位，输入量程高发 0–1.8V，按 SoC/板级 DT 与手册查验）；PWM/定时输出：通道/引脚映射按 SoC TRM 与板级设备树（pinctrl 复用为 pwmX）；电机/执行器：RK3568/RK3566/RK3588 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器；电池/充电管理：RK3568/RK3566/RK3588 电池/充电管理：UPS HAT/充电模块 + I2C 电量计 + 系统电源路径；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **主电源输入与稳压（引脚与电气）｜典型模块引脚选择**：按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon）、旋转编码器 EC11（两路 GPIO 中断 + 去抖） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **主电源输入与稳压（引脚与电气）｜中断/DMA/触发引脚限制**：cat /sys/class/thermal/thermal_zone0/temp 与 /sys/class/hwmon/ 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

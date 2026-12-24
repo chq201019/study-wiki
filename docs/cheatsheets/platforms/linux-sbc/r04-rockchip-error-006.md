@@ -58,7 +58,7 @@ sources:
 | --- | --- | --- | --- |
 | 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | 通道/参考配置不匹配（NTC 温度采样（定位与恢复）） | 查 /sys/class/power_supply/*/capacity 与日志；gpioset -c gpiochip0 42=1 | 先查接线与电平；电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） |
 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | 供电/去耦/地回流问题（NTC 温度采样（定位与恢复）） | 查 /sys/class/power_supply/*/voltage_now 与日志；gpiomon -c gpiochip0 42 | 回读状态寄存器；5V/12V 电源输入（适配器或 UPS 输出，按板卡） |
-| 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | 时钟/预分频/采样时间误差（NTC 温度采样（定位与恢复）） | 查 /sys/class/power_supply/*/status 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 重算时钟/分频；I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） |
+| 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | 时钟/预分频/采样时间误差（NTC 温度采样（定位与恢复）） | 查 /sys/class/power_supply/*/status 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 重算时钟/分频；I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） |
 | 过放损坏（无保护板或欠压关机阈值未实现） | 标志未清/FIFO 溢出（NTC 温度采样（定位与恢复）） | 查 /sys/bus/i2c/devices/ 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 清标志后重测；电池 B+/B-、保护板 P+/P- 与充电模块接线点 |
 | I2C 总线冲突/地址冲突导致电量计不识别 | 引脚复用/驱动配置错（NTC 温度采样（定位与恢复）） | 查设备树 battery/power-supply 节点与日志；ls /sys/class/pwm/ | 对照勘误与手册；GPIO 电源按键/充电状态（按 HAT 原理图） |
 

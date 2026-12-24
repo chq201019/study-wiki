@@ -54,7 +54,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型。（D01-new-014）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider、permission 与…`（D01-new-014）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划。（D01-new-014）
-- **事实 9：** 补充能力与网络调试映射：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度抓包/串口命令审批与沙箱，场景 BLE GATT/GAP 连接与通知（D01-new-014）
+- **事实 9：** 补充能力与网络调试映射：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。；本页角度抓包/串口命令审批与沙箱，场景 BLE GATT/GAP 连接与通知（D01-new-014）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D01-new-014）
 
 ## 场景拆解与适用边界：opencode 抓包/串口命令审批与沙…（D01-new-014）

@@ -45,7 +45,7 @@ sources:
 7. **pinctrl 设备树 pinmux 设定｜寄存器设定顺序（焦点 GPIO_SWPORT_DDR_H/L（方向））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_SWPORT_DDR_H/L（方向） 与 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 查明写入生效。
 8. **pinctrl 设备树 pinmux 设置 / 中断优先级与并发**：watchdog（dw_wdt） 等中断共享/嵌套时需设优先级、以免在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · pinctrl 设备树 pinmux 设定**：禁止把其他系列寄存器/位域套用到 RK3568/RK3566/RK3588；gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设定或 line 名称缺失） 是「pinctrl 设备树 pinmux 设定」高发异常；对照本页手册与勘误表查验寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（pinctrl 设备树 pinmux 设定）**：运用 gpiomon -c gpiochip0 42、dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 或调试器读回 GPIO_SWPORT_DDR_H/L（方向） 与外设状态寄存器；结合调试串口 UART2（通常 1500000 8N1） 的实测波形/电平判断是设定故障还是电气故障。
+10. **调试观测与读回（pinctrl 设备树 pinmux 设定）**：运用 gpiomon -c gpiochip0 42、dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 或调试器读回 GPIO_SWPORT_DDR_H/L（方向） 与外设状态寄存器；结合调试串口 UART2（通常 1500000 8N1） 的实测波形/电平判断是设定故障还是电气故障。
 11. **pinctrl 设备树 pinmux 设定｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 /sys/kernel/debug/pinctrl/ 等目标寄存器逐项复验。
 12. **pinctrl 设备树 pinmux 设定 / 来源与边界说明**：核验日期 2026-12-16；基于 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 

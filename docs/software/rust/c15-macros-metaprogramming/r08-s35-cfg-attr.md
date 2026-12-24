@@ -69,8 +69,8 @@ cfg_attr 与条件编译组合宏的诊断线索是核心线索（按「cfg_attr
 
 1. 规则依据：`#[macro_export]` 导出的宏即使没有 pub use 也可（核对「cfg_attr 与条件编译组合宏」）通过 `crate_name::macro_name` 调用，crate 重命名时相对路径（对应「cfg_attr 与条件编译组合宏」）需要同步调整，这是「cfg_attr 与条件编译组合宏」示例的关键前提。
 2. 复核记录：围绕「cfg_attr 与条件编译组合宏」，`macro_rules` 宏通过模式匹配 token tree 生成代码（按「cfg_attr 与条件编译组合宏」核对），片段说明符包括 expr（对应「cfg_attr 与条件编译组合宏」）、ty、ident、path（核对「cfg_attr 与条件编译组合宏」）、tt、item、stmt（按「cfg_attr 与条件编译组合宏」核对）、pat、literal（核对「cfg_attr 与条件编译组合宏」）、block、meta、vis 与（对应「cfg_attr 与条件编译组合宏」） lifetime，记录实际输出与核验日期后可作团队基线，在「cfg_attr 与条件编译组合宏」中需再次确认。
-3. 口径说明：在「cfg_attr 与条件编译组合宏」中，重复展开使用 $(...)*、$(...)+ 与 $(...)，可带分隔符如 $(...),*（按「cfg_attr 与条件编译组合宏」核对），未匹配的可选片段需用 $(...) 包裹（见「cfg_attr 与条件编译组合宏」）使用，页首 sources 与（「cfg_attr 与条件编译组合宏」） verified_at 记录核验日期，可在「cfg_attr 与条件编译组合宏」中复核。
-4. 排错线索：`macro_rules` 宏对宏内部引入的局部变量具有卫生性（「cfg_attr 与条件编译组合宏」），调用点传入的标识符按调用点上下文解析（按「cfg_attr 与条件编译组合宏」核对），$crate 指向定义宏的（参照「cfg_attr 与条件编译组合宏」） crate 根，分析「cfg_attr 与条件编译组合宏」现象时先检查该条件。
+3. 口径说明：在「cfg_attr 与条件编译组合宏」中，重复展开使用 \$(...)*、\$(...)+ 与 \$(...)，可带分隔符如 \$(...),*（按「cfg_attr 与条件编译组合宏」核对），未匹配的可选片段需用 \$(...) 包裹（见「cfg_attr 与条件编译组合宏」）使用，页首 sources 与（「cfg_attr 与条件编译组合宏」） verified_at 记录核验日期，可在「cfg_attr 与条件编译组合宏」中复核。
+4. 排错线索：`macro_rules` 宏对宏内部引入的局部变量具有卫生性（「cfg_attr 与条件编译组合宏」），调用点传入的标识符按调用点上下文解析（按「cfg_attr 与条件编译组合宏」核对），\$crate 指向定义宏的（参照「cfg_attr 与条件编译组合宏」） crate 根，分析「cfg_attr 与条件编译组合宏」现象时先检查该条件。
 
 ## 示例验证
 

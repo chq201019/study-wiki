@@ -53,7 +53,7 @@ sources:
 | i2c-tools 操作后设备异常/总线卡死 | 从机不支持该操作/寄存器写错/地址冲突/上拉/热插拔/速率过高 | 断电重启/隔离从机；用逻辑分析仪检查波形与 ACK；核对芯片手册寄存器/时序；降低速率；避免带电插拔；恢复总线后重新扫描 | 某些传感器写配置寄存器会改变地址/进入 bootloader；EEPROM 页写边界/写周期需等待 |
 | 串口乱码/无输出 | 波特率/RX-TX 交叉/GND/电平（3.3V vs 5V/RS232）/console | 确认波特率 115200/9600；TX↔RX 交叉且共地；USB-TTL 电平 3.3V；检查是否为 console 输出；示波器看 TX 波形；不要接 RS232 ±12V | USB-TTL 的 VCC 不要直接给目标板供电导致倒灌；地线未接是常见原因 |
 | CAN bus-off / 收不到帧 | 终端电阻缺失/波特率不匹配/收发器/CANH/CANL 接线/共地 | 总线两端各 120Ω；双绞线；确认所有节点波特率一致；共地/隔离；用 CAN 分析仪/'candump -L'；检查 bus-off 计数与重启用 'ip link set can0 type can restart-ms 100' | CAN 不是点对点直接杜邦线；无终端/反射会 bus-off；5V 收发器与 3.3V 逻辑电平注意 |
-| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout $USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
+| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout \$USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
 | ADC/IIO 读数为 0 或设备不存在 | ADC 驱动/overlay 未启用/通道 pinmux 未设/输入超量程/参考电压/fixed 分压 | 查看 '/sys/bus/iio/devices'；'iio_info'；确认 dts adc 节点 status=okay 与 pinctrl；BBB AIN 输入 ≤1.8V；外接 ADC（ADS1115）走 I2C；检查分压/接线 | BBB ADC 1.8V 上限，接 3.3V 传感器需分压；很多 SoC 内置 ADC 只用于按键/电压监测范围受限 |
 | gpioset/gpioget: unknown option / invalid argument | libgpiod v1 与 v2 命令行语法不同（-c/--chip、line=value 等） | 'gpioset --version'/'gpioinfo --version' 确认版本；v2 使用新语法/上下文；参考 '--help'；脚本兼容两种版本或固定依赖 | Debian 12 与 Ubuntu 24 的 libgpiod 版本/工具包可能不同；v2 API 也变化大 |
 

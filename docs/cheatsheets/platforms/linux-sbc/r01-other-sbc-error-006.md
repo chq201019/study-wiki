@@ -54,7 +54,7 @@ sources:
 | 交叉编译/运行报 Exec format error / GLIBC 不匹配 | 架构不匹配（arm64 vs armhf vs riscv64）/libc 版本不兼容/动态库缺失 | 'uname -m'/'file' 确认目标架构；使用对应交叉编译器（aarch64/armhf/riscv64）；在目标或匹配 sysroot/容器中编译/链接；静态链接或用较旧 GLIBC 构建 | 树莓派 64-bit 系统需 aarch64；32-bit 需 armhf；Python 扩展/C++ 库需在目标环境验证 |
 | CAN bus-off / 收不到帧 | 终端电阻缺失/波特率不匹配/收发器/CANH/CANL 接线/共地 | 总线两端各 120Ω；双绞线；确认所有节点波特率一致；共地/隔离；用 CAN 分析仪/'candump -L'；检查 bus-off 计数与重启用 'ip link set can0 type can restart-ms 100' | CAN 不是点对点直接杜邦线；无终端/反射会 bus-off；5V 收发器与 3.3V 逻辑电平注意 |
 | ssh: connect to host ... port 22: Connection refused / No route to host | 系统未启动完/网络未配置/IP 变化/SSH 未安装/防火墙/主机名解析 | 串口 console/HDMI 查看启动与 IP（'ip a'）；确认 Wi-Fi/以太网配置；'ping'/'arp'；路由器查看客户端；检查 ssh 服务与防火墙；使用 mDNS 'hostname.local' | 首次启动可能需在 HDMI/串口配置 Wi-Fi/用户；不同系统默认无 SSH/默认密码策略；电源不足也会导致网络异常 |
-| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout $USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
+| Permission denied: /dev/i2c-1 / dev/gpiochip0 / dev/spidev0.0 | 用户不在相应组/无 udev 规则/以非 root 运行 | 'sudo usermod -aG i2c,spi,gpio,dialout \$USER' 后重新登录；或写 udev 规则；检查设备权限 'ls -l'；不要在脚本中长期 sudo | 组成员变更需重新登录/reboot 才生效；不同发行版组名/udev 策略可能不同 |
 | vcgencmd: command not found / get_throttled 显示欠压 | 非树莓派系统无 vcgencmd / 供电不足/线缆压降/过热 | 仅 Pi 可用 vcgencmd；'get_throttled' 非 0 查 bit 含义（欠压/过热/降频）；更换 5V/3A+（Pi 5 5V/5A 或 PD）电源与短线；改善散热；读 thermal sysfs | 树莓派 4/5 对电源要求高；普通手机充电线/小电流适配器会导致掉 USB/重启/降频；其他板卡用 thermal sysfs/厂商工具 |
 
 ## 命令 / 代码片段

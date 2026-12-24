@@ -43,11 +43,11 @@ sources:
 2. **电源去耦与地回流（命令与复验）｜工具链与版本基线**：ESP32-C3 ↔ RP2040 使用 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M0+ 133 MHz（无 FPU），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **电源去耦与地回流（命令与复验）｜安装与版本查验**：idf.py --version；cmake -B build -DPICO_BOARD=pico。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **电源去耦与地回流（命令与复验）｜目标/外设设置**：写代码前先锁定 picotool info -a build/firmware.uf2 相应的电源/低功耗外设启用、引脚与时钟设置；RP2040：CLOCKS_CLK_SYS_CTRL、RP2040：CLOCKS_SLEEP_EN0 在菜单/设备树/初始化代码中校验。
-5. **电源去耦与地回流（命令与测试）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **电源去耦与地回流（命令与测试）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **电源去耦与地回流（命令与测试）｜调试与寄存器查看**：idf.py menuconfig # Component config -> Power Management；用调试器 halt 后读 RP2040：CLOCKS_CLK_SYS_CTRL 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **电源去耦与地回流（命令与复验）｜波形与日志复验**：RP2040：Pico 的 VBUS 与 VSYS 之间有二极管，外部给 VSYS 供电时切勿并且让 VBUS 倒灌；用示波器/万用表/逻辑分析仪比对 RP2040：VBUS（USB 5V 输入，经二极管/开关到 VSYS） 与 RP2040：VSYS（系统输入 1.8–5.5V，Pico 典型 5V/电池 3.7V） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **电源去耦与地回流（命令与测试）｜日志与错误定位**：ESP32-C3：Deep-sleep 电流偏高（GPIO 未保持/外设漏电）；RP2040：Brownout/复位（VSYS 跌落到 3.3V 稳压器压差下方或电机/射频瞬态电流大）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **电源去耦与地回流（命令与测试）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：idf.py --version；PWM/定时输出：cmake -B build -DPICO_BOARD=pico；电机/执行器：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；切换外设时校验引脚复用、时钟与电源域无冲突。
+9. **电源去耦与地回流（命令与测试）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：idf.py --version；PWM/定时输出：cmake -B build -DPICO_BOARD=pico；电机/执行器：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；切换外设时校验引脚复用、时钟与电源域无冲突。
 10. **电源去耦与地回流（命令与测试）｜批量复现与回归**：把 picotool info -a build/firmware.uf2 与设定版本写入脚本/CI，保存 idf.py --version 输出；每次升级 SDK/换板重跑并对比结果。
 11. **电源去耦与地回流（命令与测试）｜迁移与版本切换**：本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **电源去耦与地回流（命令与测试）｜来源与核验**：核验日期 2026-12-16；依据 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

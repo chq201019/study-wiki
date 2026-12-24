@@ -52,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | libgpiod 版本/引脚 | gpiodetect && gpioinfo && gpioset --version | libgpiod v2.x / v1.x | 版本语法不同；Pi 5 RP1 chip 名不同；gpioinfo 查占用 |
 | 设备树反编译 | dtc -I dtb -O dts /boot/firmware/overlays/my.dtbo -o my.dts | dtc 1.7.x | 检查 overlay/引脚复用/GPIO 极性；修改后重新编译部署并重启 |
-| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio $USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
+| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio \$USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
 | I2C 扫描 | i2cdetect -y 1 | i2c-tools 4.3 | 需安装 i2c-tools；确认 overlay/设备树已启用 I2C；地址 0x3C 等；权限 i2c 组 |
 | SSH/SCP 传输 | ssh pi@192.168.1.50 && scp app user@host:/home/user/ | OpenSSH 9.x | 首次连接确认指纹；密钥登录；主机 IP 用 'ip a'/路由器查；默认密码修改 |
 | RK 烧录（rkdeveloptool） | rkdeveloptool ld && rkdeveloptool list && rkdeveloptool wl 0x0 image.img && rkdeveloptool rd | rkdeveloptool 1.3 | Maskrom 模式进入方式按板卡；USB 权限/驱动；Loader/镜像与 DDR 匹配 |

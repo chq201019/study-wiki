@@ -37,7 +37,7 @@ sources:
 ## 12 个核心要点
 
 1. **单元测试与静态查验命令 / 工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。本篇聚焦「单元测试与静态查验命令」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
-2. **安装与版本查验 · 单元测试与静态查验命令**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先校验编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
+2. **安装与版本查验 · 单元测试与静态查验命令**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先校验编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择（单元测试与静态查验命令）**：ls /sys/class/pwm/；使用本篇文档版本查验目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **单元测试与静态查验命令｜构建与设置命令**：echo 0 > /sys/class/pwm/pwmchip0/export；cat /sys/class/gpio/gpiochip0/label。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，防止把调试设置带入发布版本。
 5. **单元测试与静态查验命令 / 烧录与下载命令**：wdctl / systemctl status watchdog（查看看门狗状态）；dmesg | grep -i pinctrl。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。

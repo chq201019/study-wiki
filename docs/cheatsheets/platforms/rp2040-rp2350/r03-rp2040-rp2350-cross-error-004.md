@@ -45,7 +45,7 @@ sources:
 6. **SPI 片选 CS 错误与 MODF｜时钟/波特率/位定时查验**：RP2040：SPI_SSPCR0 与 RP2040：spi_read_blocking 相应的时钟源/分频/采样点按数据手册重算；RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 片选 CS 错误与 MODF｜中断/DMA/标志清除边界**：RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 片选 CS 错误与 MODF｜四类总线错误交叉区分**：同页还需区分 I2C：RP2350：SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）；UART：RP2350：UART0 默认用于 BOOTSEL/日志，外设优先 UART1；CAN：RP2040：MCP2515 SPI 读回 0xFF（SPI 时钟/CS/供电或 8 MHz 晶振未起振）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **SPI 片选 CS 错误与 MODF｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **SPI 片选 CS 错误与 MODF｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 片选 CS 错误与 MODF｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读复验。
 11. **SPI 片选 CS 错误与 MODF｜迁移/升级后的回归**：本表为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新测试 RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误） 是否仍存在、ninja -C build 参数是否变化，并对比修改前后寄存器/波形。
 12. **SPI 片选 CS 错误与 MODF｜来源与核验边界**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -54,9 +54,9 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误） | 地址/模式不匹配（SPI 片选 CS 错误与 MODF） | 查 RP2350：SPI_SSPSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 先硬件接线/电平；RP2040：GPIO6–GPIO9（SPI0 常用） |
+| RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误） | 地址/模式不匹配（SPI 片选 CS 错误与 MODF） | 查 RP2350：SPI_SSPSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 先硬件接线/电平；RP2040：GPIO6–GPIO9（SPI0 常用） |
 | RP2350：DMA 与 CPU 同时访问 SPI 导致数据错位 | 电气/终端/上拉问题（SPI 片选 CS 错误与 MODF） | 查 RP2350：SPI_SSPCPSR 与日志；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg | 回读状态寄存器；RP2040：GPIO10–GPIO13（SPI1） |
-| RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 时钟/波特率/位定时误差（SPI 片选 CS 错误与 MODF） | 查 RP2040：SPI_SSPCR0 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 重算时钟/位定时；RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0） |
+| RP2040：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 时钟/波特率/位定时误差（SPI 片选 CS 错误与 MODF） | 查 RP2040：SPI_SSPCR0 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 重算时钟/位定时；RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0） |
 | RP2040：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF | 标志未清/FIFO 溢出（SPI 片选 CS 错误与 MODF） | 查 RP2040：SPI_SSPCR1 与日志；ninja -C build | 清标志后重测；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） |
 | RP2040：spi_init 时钟超过从机上限（Flash 常见 40–80 MHz，屏常 10–40 MHz） | 引脚复用/驱动配置错（SPI 片选 CS 错误与 MODF） | 查 RP2040：SPI_SSPDR 与日志；picotool info -a build/blink.uf2 | 对照勘误与手册；RP2350：GPIO6 SCK / GPIO7 MOSI / GPIO4 MISO / GPIO5 CS（SPI0 示例） |
 

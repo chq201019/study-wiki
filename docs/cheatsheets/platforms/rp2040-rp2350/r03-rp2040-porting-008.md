@@ -44,7 +44,7 @@ sources:
 5. **从 STM32F4 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 HAL_CAN_AddTxMessage；目标侧 spi_write_blocking；两端 120Ω 终端、共地。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F4 平台迁到 RP2040 平台｜时钟/波特率/位定时与采样点**：源侧 CAN_RF0R 的参数按源时钟计算；目标侧按 CNF3 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 STM32F4 平台迁到 RP2040 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义 HAL_CAN_ERROR_EWG（错误警告）；目标侧 EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
-8. **从 STM32F4 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 arm-none-eabi-gcc --version；目标侧 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+8. **从 STM32F4 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 arm-none-eabi-gcc --version；目标侧 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
 9. **从 STM32F4 平台迁到 RP2040 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
 10. **从 STM32F4 平台迁到 RP2040 平台｜测试清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
 11. **从 STM32F4 平台迁到 RP2040 平台｜回归与量产查验**：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT、TXB0CTRL 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
@@ -58,7 +58,7 @@ sources:
 | 控制器实例/寄存器 | STM32F4：CAN_TSR | RP2040：CNF2 | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；|
 | API/驱动调用 | STM32F4：HAL_CAN_AddTxMessage | RP2040：spi_write_blocking | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；|
 | 中断/DMA/错误处理 | STM32F4：HAL_CAN_ERROR_EWG（错误警告） | RP2040：EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错） | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；|
-| 工具链/测试/验证 | STM32F4：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F4：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「CAN 错误恢复/总线关闭迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
@@ -95,7 +95,7 @@ void r03_mcp2515_cfg(void) {
 - 步骤 1（引脚与电气）：比对 STM32F4 与 RP2040 的 CAN 引脚、封装/排针、电平与上拉/终端，建立引脚对照表，标出 CNF1 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 CAN_TSR 改写为目标侧 CNF2，重排时钟/复位与引脚复用初始化并回读核实。
 - 步骤 3（API/中断/DMA/错误）：把源侧 HAL_CAN_AddTxMessage 改写为目标侧 spi_write_blocking，按目标平台重写中断/DMA/过滤器与 EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错） 的错误恢复。
-- 步骤 4（工具链与实测）：按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
+- 步骤 4（工具链与实测）：按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 构建/烧录/调试，用逻辑分析仪/示波器/总线分析仪测试波形与协议。
 - 步骤 5（回归验收）：依次测试地址扫描/回环、单帧/多帧传输、多从机/长线压力、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异。
 
 ## 总线实作任务单

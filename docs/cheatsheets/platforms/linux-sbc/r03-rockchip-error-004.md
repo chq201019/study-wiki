@@ -45,7 +45,7 @@ sources:
 6. **SPI 模式/CPOL/CPHA 不匹配错误｜时钟/波特率/位定时比对**：DT spi 节点与 ioctl(SPI_IOC_MESSAGE) 相应的时钟源/分频/采样点按数据手册重算；SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） 常由时钟误差、预分频或晶振负载电容引起。
 7. **SPI 模式/CPOL/CPHA 不匹配错误｜中断/DMA/标志清除边界**：mainline 与 BSP 设备树 SPI 节点命名/引脚不一致；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **SPI 模式/CPOL/CPHA 不匹配错误｜四类总线错误交叉区分**：同页还需区分 I2C：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突）；UART：串口乱码（波特率不匹配/时钟源或地线异常）；CAN：bus-off/error-passive（终端缺失、无节点 ACK、位定时错）；勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **SPI 模式/CPOL/CPHA 不匹配错误｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **SPI 模式/CPOL/CPHA 不匹配错误｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 模式/CPOL/CPHA 不匹配错误｜修复步骤（按顺序）**：先核实供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **SPI 模式/CPOL/CPHA 不匹配错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） 是否仍存在、ls /sys/class/pwm/ 参数是否变化，并对比修改前后寄存器/波形。
 12. **SPI 模式/CPOL/CPHA 不匹配错误｜来源与核验边界**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -55,7 +55,7 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 地址/模式不匹配（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spidev 与日志；gpiomon -c gpiochip0 42 | 先硬件接线/电平；spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT |
-| SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 电气/终端/上拉问题（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spi-core 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；SPI NOR Flash 占用引脚不得外接 |
+| SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错） | 电气/终端/上拉问题（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spi-core 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；SPI NOR Flash 占用引脚不得外接 |
 | SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） | 时钟/波特率/位定时误差（SPI 模式/CPOL/CPHA 不匹配错误） | 查 DT spi 节点与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 重算时钟/位定时；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） |
 | mainline 与 BSP 设备树 SPI 节点命名/引脚不一致 | 标志未清/FIFO 溢出（SPI 模式/CPOL/CPHA 不匹配错误） | 查 pinctrl spi 复用与日志；ls /sys/class/pwm/ | 清标志后重测；SPI TFT（spidev + GPIO DC/RST） |
 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 引脚复用/驱动配置错（SPI 模式/CPOL/CPHA 不匹配错误） | 查 spidev_test 与日志；gpiodetect | 对照勘误与手册；spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT |

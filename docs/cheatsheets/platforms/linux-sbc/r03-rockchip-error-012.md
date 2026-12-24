@@ -58,7 +58,7 @@ sources:
 | console 占用导致登录/业务冲突 | 电气/终端/上拉问题（UART 帧错误 FE/噪声 NE 错误） | 查 DT aliases/serial 与日志；gpioget -c gpiochip0 42 | 回读状态寄存器；UART 引脚（uartX_TX/RX 复用） |
 | Permission denied（tty 组权限） | 时钟/波特率/位定时误差（UART 帧错误 FE/噪声 NE 错误） | 查 RS485 属性与日志；gpioset -c gpiochip0 42=1 | 重算时钟/位定时；调试串口 UART2（通常 1500000 8N1） |
 | /dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 标志未清/FIFO 溢出（UART 帧错误 FE/噪声 NE 错误） | 查 serial_core 与日志；gpiomon -c gpiochip0 42 | 清标志后重测；UART2 调试串口（通常 1500000 8N1，按板级 dts） |
-| 串口乱码（波特率不匹配/时钟源或地线问题） | 引脚复用/驱动配置错（UART 帧错误 FE/噪声 NE 错误） | 查 tty/serial 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；UART TX/RX 按板级排针与 pinmux 表 |
+| 串口乱码（波特率不匹配/时钟源或地线问题） | 引脚复用/驱动配置错（UART 帧错误 FE/噪声 NE 错误） | 查 tty/serial 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；UART TX/RX 按板级排针与 pinmux 表 |
 
 ## 命令 / 代码片段
 

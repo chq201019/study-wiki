@@ -47,7 +47,7 @@ sources:
 6. **PWM 频率与占空比计算（寄存器与设置）｜中断/DMA/触发器设置**：设备树 pwm 节点 + pinctrl（pwmX）、用户态 sysfs / libgpiod 覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；dtc -I dtb -O dts 查看 pwm 节点与 cat /sys/kernel/debug/pinctrl/*/pinmux-pins 配合使用时注意缓冲生命周期与错误回调。
 7. **PWM 频率与占空比计算（寄存器与设置）｜五类主题寄存器交叉复核**：同页还需复核 ADC/模拟采样：IIO 触发/缓冲（按内核设置）；电源/低功耗：rtcwake -m mem -s 60；电机/执行器：/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125;；电池/充电管理：/sys/class/power_supply/*/voltage_now；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **PWM 频率与占空比计算（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与设备树 pwm 节点 + pinctrl（pwmX） 查明写入生效。
-9. **PWM 频率与占空比计算（寄存器与设定）｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；BSP 与 mainline PWM 通道编号/极性差异是「PWM 频率与占空比计算（寄存器与设定）」高发异常；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
+9. **PWM 频率与占空比计算（寄存器与设定）｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；BSP 与 mainline PWM 通道编号/极性差异是「PWM 频率与占空比计算（寄存器与设定）」高发异常；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
 10. **PWM 频率与占空比计算（寄存器与设定）｜中断优先级与并发保护**：/sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载）；ISR 中清标志、防止阻塞/动态分配，共享外设/ADC/PWM 控制访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **PWM 频率与占空比计算（寄存器与设定）｜迁移与兼容性查验**：迁移到同系列相邻型号/其他平台前先查验本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 overlay/dtbo 设定（按板卡） 等目标寄存器逐项测试；切勿直接复制其他系列初始化代码。
 12. **PWM 频率与占空比计算（寄存器与设定）｜来源与边界说明**：核验日期 2026-12-16；依据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

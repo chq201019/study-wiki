@@ -43,7 +43,7 @@ sources:
 5. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜中断与回调改写**：源使用 EXTI2，目标使用 libgpiod gpiomon 边沿事件；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台 / 定时器/PWM/时钟改写**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器用户态 timerfd/clock_gettime；将源寄存器 TIM2_SR 与目标 clock_gettime(CLOCK_MONOTONIC) 对照，按目标时钟源重算分频/周期/比较值并查验 PWM 极性。
 7. **低功耗/看门狗改写 · 从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台**：源低功耗 Standby 最低功耗，退出复位；目标低功耗注意 eMMC/SD 数据落盘；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
-8. **工具链/构建改写（从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台）**：目标构建命令 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；烧录/调试按目标文档版本与调试接口设定；源工具链命令（如 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake）不得直接复用，更新启动文件/链接脚本/板级设定。
+8. **工具链/构建改写（从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台）**：目标构建命令 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；烧录/调试按目标文档版本与调试接口设定；源工具链命令（如 cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake）不得直接复用，更新启动文件/链接脚本/板级设定。
 9. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜5 步迁移法（要点版）**：① 引脚/电源/电平查验；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归复验与记录；相应下方 5 步清单逐项打勾。
 10. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台 / 复验用例与回归**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项复验；对比迁移前后频率、占空比、响应延迟与电流；保留 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 的构建与烧录记录。
 11. **易错边界与回滚 · 从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
@@ -57,7 +57,7 @@ sources:
 | 中断与回调 | EXTI2 | libgpiod gpiomon 边沿事件 | 按看门狗/复位源迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
 | 定时器/PWM | TIM2_SR | clock_gettime(CLOCK_MONOTONIC) | 按看门狗/复位源迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
 | 低功耗/唤醒 | RCC_APB1ENR | U-Boot 环境变量（按板级） | 按看门狗/复位源迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
-| 工具链/烧录 | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 按看门狗/复位源迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
+| 工具链/烧录 | cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 按看门狗/复位源迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
 
 ## 命令 / 代码片段
 
@@ -107,7 +107,7 @@ dmesg | tail -n 20
 - 步骤 1（引脚与电气）：复核 STM32F1 与 RK3568/RK3566/RK3588 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 的目标引脚。
 - 步骤 2（GPIO 与复用）：把源侧 GPIOA_CRH / HAL_GPIO_WritePin 改为目标侧 GPIO_SWPORT_DDR_H/L（方向） / libgpiod v2: gpiod_line_event_wait，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI2 到 libgpiod gpiomon 边沿事件、TIM2_SR 到 clock_gettime(CLOCK_MONOTONIC)，按目标时钟重算分频/周期/占空比并测波形。
-- 步骤 4（低功耗与工具链）：按目标 U-Boot 环境变量（按板级） 设定低功耗与唤醒，按 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 构建/烧录/调试，查验看门狗与复位行为。
+- 步骤 4（低功耗与工具链）：按目标 U-Boot 环境变量（按板级） 设定低功耗与唤醒，按 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 构建/烧录/调试，查验看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测频率/电流与遗留差异。
 
 ## 实作任务单

@@ -56,7 +56,7 @@ sources:
 | --- | --- | --- | --- |
 | RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致配置寄存器写不进 | 地址/模式不匹配（CAN 过滤器/FIFO 溢出丢帧） | 查 STM32F4：CAN_BTR 与日志；arm-none-eabi-size build/firmware.elf | 先硬件接线/电平；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
 | RP2350：INT 引脚未接或未配置边沿中断导致丢帧 | 电气/终端/上拉问题（CAN 过滤器/FIFO 溢出丢帧） | 查 RP2350：CANCTRL 与日志；STM32CubeMX -q project.ioc | 回读状态寄存器；RP2350：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT |
-| STM32F4：HAL_CAN_ERROR_BOF（Bus-Off） | 时钟/波特率/位定时误差（CAN 过滤器/FIFO 溢出丢帧） | 查 RP2350：CNF1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 重算时钟/位定时；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
+| STM32F4：HAL_CAN_ERROR_BOF（Bus-Off） | 时钟/波特率/位定时误差（CAN 过滤器/FIFO 溢出丢帧） | 查 RP2350：CNF1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 重算时钟/位定时；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
 | STM32F4：HAL_CAN_ERROR_EPV（错误被动） | 标志未清/FIFO 溢出（CAN 过滤器/FIFO 溢出丢帧） | 查 RP2350：CNF2 与日志；ninja -C build | 清标志后重测；RP2350：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT |
 | STM32F4：HAL_CAN_ERROR_EWG（错误警告） | 引脚复用/驱动配置错（CAN 过滤器/FIFO 溢出丢帧） | 查 RP2350：CNF3 与日志；picotool info -a build/blink.uf2 | 对照勘误与手册；STM32F4：PA11 CAN1_RX / PA12 CAN1_TX；PB12 CAN2_RX / PB13 CAN2_TX（按 AF 表） |
 

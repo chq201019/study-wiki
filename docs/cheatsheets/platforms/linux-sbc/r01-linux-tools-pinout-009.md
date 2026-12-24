@@ -52,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | GPIO 12 / 13 / 18 / 19 | PWM0/PWM1 或 PCM/SPI1 复用 | 树莓派 PWM 需 'dtoverlay=pwm' / 'pwm-2chan'；Pi 5 由 RP1 管理，核对内核文档 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | GPIO 26 / 21 / 20 / 16 / 12 / 13 / 6 / 5 | BeagleBone/RK/Allwinner 各有自己的编号体系 | 跨板不能照搬 GPIO 编号；先 'gpiodetect'/'gpioinfo' 查 chip 与 line 名称 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
-| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/\$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | 下载与调试接口（Linux pinmux/设备树/工具） | config.txt / extlinux.conf / SSH / UART console | 记录 Linux pinmux/设备树/工具下载/调试引脚、电平与工具链（libgpiod v2.x / gpiozero / i2c-tools / spidev / can-utils / dtc 1.7.x）；保留测试点/排针与恢复路径；避免外围电路把 BOOT/复位脚拉错 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | UART 设备 | /dev/ttyS0、/dev/ttyAMA0、/dev/ttyUSB0 | 用 'stty -F /dev/ttyS0 115200 cs8 -cstopb -parenb raw -echo' 配置；'minicom/picocom'；检查 console 占用与 dialout 权限 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | 串口/SSH 文件传输 | 'scp'、'rsync -avz'、'ssh' | 默认关闭密码登录前先配置 SSH key；主机名/IP 用 'ip a' 或路由器查看 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |

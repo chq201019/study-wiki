@@ -44,7 +44,7 @@ sources:
 3. **保险丝与反接保护（引脚与电气）｜信号分组与方向**：RP2040：3V3_EN（Pico 板上稳压器使能，拉低关断）；RP2350：VBUS（USB 5V 输入，经二极管/开关到 VSYS）。复核每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **保险丝与反接保护（引脚与电气）｜电平、量程与去耦**：低功耗时设置 GPIO DORMANT 与时钟门控并关闭外设；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **保险丝与反接保护（引脚与电气）｜时钟与引脚复用约束**：实板测试重点 RP2040：3V3（板载稳压输出，供 RP2040 IO 与外设，最大约 300mA 量级按板卡） 的外设时钟源与复用选择；RP2040：PADS_BANK0_GPIOx（DORMANT/IE 设置） 与 RP2350：POWMAN_*（电源管理控制/状态，按 TRM） 决定分频/模式；RP2040 ↔ RP2350：Pico 电源树：USB 5V（VBUS）→ 3.3V LDO/DC-DC（3V3 输出）→ RP2040 1.1V 内核稳压。
-6. **保险丝与反接保护（引脚与电气）｜启动、调试与下载避让**：RP2350：SWDIO/SWCLK（SWD 调试，TrustZone 可限制）、RP2350：3V3/VSYS/VBUS/GND（电源） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **保险丝与反接保护（引脚与电气）｜启动、调试与下载避让**：RP2350：SWDIO/SWCLK（SWD 调试，TrustZone 可限制）、RP2350：3V3/VSYS/VBUS/GND（电源） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **保险丝与反接保护（引脚与电气）｜五类主题交叉比对**：同页还需比对 ADC/模拟采样：输入范围 0–3.3V（ADC_AVDD）；PWM/定时输出：RP2040 ↔ RP2350：PWM0–PWM7（8 个 slice，每 slice 2 通道 A/B，共 16 路），16 个 GPIO 可映射；电机/执行器：RP2350：PWM0–PWM11（24 通道）或 PIO + 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器；电池/充电管理：RP2350：单节 3.7V 锂电池经充放电/保护模块接 VSYS（1.8–5.5V），ADC0–ADC3 分压测压，POWMAN 低功耗管理；防止同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **保险丝与反接保护（引脚与电气）｜典型模块引脚选择**：RP2040：继电器模块（GPIO20 + 三极管）、RP2350：按键（GPIO15 上拉 + 边沿中断） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **保险丝与反接保护（引脚与电气）｜中断/DMA/触发引脚限制**：RP2040：set_sys_clock_khz 与 RP2350：CLOCKS_SLEEP_EN0 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

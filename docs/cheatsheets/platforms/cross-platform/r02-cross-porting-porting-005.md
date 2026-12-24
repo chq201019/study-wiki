@@ -43,7 +43,7 @@ sources:
 5. **中断与回调改写（从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台）**：源运用 EXTI2，目标运用 watchdog（dw_wdt）；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜定时器/PWM/时钟改写**：源定时器 TIM1（高级 16-bit，4 通道互补/死区/刹车）、TIM2/TIM3/TIM4/TIM5（通用，TIM2/TIM5 在部分型号 32-bit）、TIM6/TIM7（基本秒级时基）、TIM8（高级，高密度型号）；目标定时器 PWM 控制器（pwm-rockchip）经由 `/sys/class/pwm/pwmchipN` 暴露，通道数按 SoC TRM 与 DT；将源寄存器 TIM2_SR 与目标 clock_gettime(CLOCK_MONOTONIC) 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
 7. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台 / 低功耗/看门狗改写**：源低功耗 Sleep / Stop / Standby；目标低功耗 PMIC（RK806/RK809）管理休眠与 RTC 唤醒；重写唤醒源、时钟门控与状态保存，查验看门狗超时/喂狗与复位行为，测量各模式电流。
-8. **工具链/构建改写 · 从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台**：目标构建命令 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler）不得直接复用，更新启动文件/链接脚本/板级设置。
+8. **工具链/构建改写 · 从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台**：目标构建命令 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 arm-none-eabi-objdump -d build/firmware.elf | grep -A12 EXTI0_IRQHandler）不得直接复用，更新启动文件/链接脚本/板级设置。
 9. **5 步迁移法（要点版）（从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台）**：① 引脚/电源/电平复核；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归测试与记录；相应下方 5 步清单逐项打勾。
 10. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台｜测试用例与回归**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项测试；对比迁移前后频率、占空比、响应延迟与电流；保留 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 的构建与烧录记录。
 11. **从 STM32F1 平台迁到 RK3568/RK3566/RK3588 平台 / 易错边界与回滚**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
@@ -57,7 +57,7 @@ sources:
 | 中断与回调 | EXTI2 | watchdog（dw_wdt） | 按 ADC/比较器迁移改写并回归复验；目标 RK3568/RK3566/RK3588 |
 | 定时器/PWM | TIM2_SR | clock_gettime(CLOCK_MONOTONIC) | 按 ADC/比较器迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
 | 低功耗/唤醒 | RCC_CSR | U-Boot 环境变量（按板级） | 按 ADC/比较器迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
-| 工具链/烧录 | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler | dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 按 ADC/比较器迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
+| 工具链/烧录 | arm-none-eabi-objdump -d build/firmware.elf / grep -A12 EXTI0_IRQHandler | dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 按 ADC/比较器迁移改写并回归测试；目标 RK3568/RK3566/RK3588 |
 
 ## 命令 / 代码片段
 
@@ -107,7 +107,7 @@ dmesg | tail -n 20
 - 步骤 1（引脚与电气）：比对 STM32F1 与 RK3568/RK3566/RK3588 的引脚功能、封装/排针、电平与驱动能力，建立引脚对照表，标出 PA5/PA6/PA7（SPI1 SCK/MISO/MOSI，TIM3_CH1/CH2） 的目标引脚。
 - 步骤 2（GPIO 与复用）：把源侧 GPIOA_BRR / HAL_RCC_OscConfig 改为目标侧 /sys/kernel/debug/pinctrl / libgpiod v2: gpiod_line_event_wait，并复验上下拉、开漏与方向。
 - 步骤 3（中断/定时器/PWM）：重写 EXTI2 到 watchdog（dw_wdt）、TIM2_SR 到 clock_gettime(CLOCK_MONOTONIC)，按目标时钟重算分频/周期/占空比并测波形。
-- 步骤 4（低功耗与工具链）：按目标 U-Boot 环境变量（按板级） 设定低功耗与唤醒，按 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 构建/烧录/调试，比对看门狗与复位行为。
+- 步骤 4（低功耗与工具链）：按目标 U-Boot 环境变量（按板级） 设定低功耗与唤醒，按 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 构建/烧录/调试，比对看门狗与复位行为。
 - 步骤 5（回归验收）：依次测试点灯、按键中断、编码器、PWM/舵机、UART 日志、低功耗唤醒与全功能，记录 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 版本、实测频率/电流与遗留差异。
 
 ## 实作任务单

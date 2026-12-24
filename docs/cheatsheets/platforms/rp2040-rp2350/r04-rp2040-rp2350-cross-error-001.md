@@ -58,7 +58,7 @@ sources:
 | --- | --- | --- | --- |
 | RP2350：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高） | 通道/参考配置不匹配（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2040：ADC_RESULT 与日志；cmake -B build -DPICO_BOARD=pico2 | 先查接线与电平；RP2040：GPIO27/ADC1（A1） |
 | RP2350：ADC 输入超过 3.3V 损坏（无 5V 耐压） | 供电/去耦/地回流问题（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2040：ADC_FCS 与日志；picotool info -a build/firmware.uf2 | 回读状态寄存器；RP2040：GPIO28/ADC2（A2） |
-| RP2350：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） | 时钟/预分频/采样时间误差（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2040：ADC_FIFO 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 重算时钟/分频；RP2040：GPIO29/ADC3（A3） |
+| RP2350：读数为 0 或满量程（未 adc_gpio_init 或通道选择错） | 时钟/预分频/采样时间误差（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2040：ADC_FIFO 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 重算时钟/分频；RP2040：GPIO29/ADC3（A3） |
 | RP2040：ADC 读数跳动（ADC_AVDD 去耦不足/输入源阻抗高/走线长） | 标志未清/FIFO 溢出（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2350：ADC_CS 与日志；cmake -B build -DPICO_BOARD=pico | 清标志后重测；RP2350：GPIO26/ADC0（A0） |
 | RP2040：ADC 输入超过 3.3V 损坏（无 5V 耐压） | 引脚复用/驱动配置错（ADC 过压保护与误差预算（定位与恢复）） | 查 RP2350：ADC_RESULT 与日志；picotool info -a build/firmware.uf2 | 对照勘误与手册；RP2350：GPIO27/ADC1（A1） |
 

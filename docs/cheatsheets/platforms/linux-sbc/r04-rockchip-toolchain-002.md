@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜复位与上电时序（命令与复验）**：RK3568/RK3566/RK3588（适用 RK3566（Orange Pi 3B / Zero 3））以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「复位与上电时序（命令与复验）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **复位与上电时序（命令与测试）｜工具链与版本基线**：RK3568/RK3566/RK3588 使用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **复位与上电时序（命令与复验）｜安装与版本查验**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **复位与上电时序（命令与复验）｜安装与版本查验**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **复位与上电时序（命令与测试）｜目标/外设设定**：写代码前先锁定 gpioset -c gpiochip0 42=1 相应的电源/低功耗外设启用、引脚与时钟设定；/sys/class/thermal/thermal_zone0/temp、/sys/class/regulator/regulator.*/name 在菜单/设备树/初始化代码中校验。
 5. **复位与上电时序（命令与复验）｜构建与烧录命令**：ls /sys/class/pwm/；echo 0 > /sys/class/pwm/pwmchip0/export。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **复位与上电时序（命令与测试）｜调试与寄存器查看**：cat /sys/class/thermal/thermal_zone0/temp；用调试器 halt 后读 /sys/class/thermal/thermal_zone0/temp 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **复位与上电时序（命令与复验）｜波形与日志复验**：RK3568/RK3566/RK3588 开发板（如 Firefly/Radxa/Orange Pi 5/鲁班猫等）电源：典型 12V/5V DC 适配器，按板卡官方规格选电源（满载峰值电流/瞬态）；用示波器/万用表/逻辑分析仪比对 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） 与 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **复位与上电时序（命令与复验）｜日志与错误定位**：过热降频/关机（散热不足或环境温度高）；欠压告警/复位（电源适配器电流不足或线缆压降大）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **复位与上电时序（命令与复验）｜五类主题命令交叉排查**：同页还需复核 ADC/模拟采样：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；PWM/定时输出：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；电机/执行器：ls /sys/class/pwm/；电池/充电管理：echo 0 > /sys/class/pwm/pwmchip0/export；切换外设时核实引脚复用、时钟与电源域无冲突。
-10. **复位与上电时序（命令与复验）｜批量复现与回归**：把 ls /sys/class/pwm/ 与设定版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
+9. **复位与上电时序（命令与复验）｜五类主题命令交叉排查**：同页还需复核 ADC/模拟采样：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；PWM/定时输出：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；电机/执行器：ls /sys/class/pwm/；电池/充电管理：echo 0 > /sys/class/pwm/pwmchip0/export；切换外设时核实引脚复用、时钟与电源域无冲突。
+10. **复位与上电时序（命令与复验）｜批量复现与回归**：把 ls /sys/class/pwm/ 与设定版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
 11. **复位与上电时序（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **复位与上电时序（命令与测试）｜来源与核验**：核验日期 2026-12-16；基于 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -79,7 +79,7 @@ echo 'verify  power rockchip done'
 
 ## 使用与核验建议
 
-本篇面向 RK3568/RK3566/RK3588（RK3566（Orange Pi 3B / Zero 3））的「复位与上电时序（命令与复验）」场景，先锁定焦点资源 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+本篇面向 RK3568/RK3566/RK3588（RK3566（Orange Pi 3B / Zero 3））的「复位与上电时序（命令与复验）」场景，先锁定焦点资源 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -91,12 +91,12 @@ echo 'verify  power rockchip done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「复位与上电时序（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「复位与上电时序（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（RK3566（Orange Pi 3B / Zero 3））：围绕「复位与上电时序（命令与复验）」在 gpioset -c gpiochip0 42=1 上搭建最小复验，记录 `gpiomon -c gpiochip0 42` 的输出，并复核 `/sys/class/regulator/regulator.*/name` 的读回值。
-- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `/sys/class/hwmon/` 与 `RTC 电池/唤醒引脚（按板卡）` 查验波形、电平与状态标志，记录实测数据。
+- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `/sys/class/hwmon/` 与 `RTC 电池/唤醒引脚（按板卡）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「过热降频/关机（散热不足或环境温度高）」边界场景，按本页定位步骤排查并用 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 RK3566（Orange Pi 3B / Zero 3）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RTC 电池/唤醒引脚（按板卡）；3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平/量程核对 | |
+| 本页引脚组合 | RTC 电池/唤醒引脚（按板卡）；3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平/量程核对 | |
 | 寄存器与标志 | /sys/power/state / rtcwake -m mem -s 60 | 示例配置值 0x5A；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1400 Hz；占空比 57%；采样周期 43 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3064 mV；欠压告警/复位（电源适配器电流不足或线缆压降大） | 断电检查接线与极性后重试并记录波形 | |

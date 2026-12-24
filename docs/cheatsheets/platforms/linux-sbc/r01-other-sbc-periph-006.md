@@ -42,7 +42,7 @@ sources:
 7. **PWM**：关键寄存器/接口 /sys/class/pwm/pwmchipN/pwmX/{period,duty_cycle,enable}；新内核 pwm cdev；配置与用法：PWM 由 SoC 控制器与 pinctrl 提供；period 单位 ns；duty_cycle ≤ period；易错/边界：节点无法 export：pinctrl 未配置/被占用；不同板卡 PWM 引脚与通道映射不同。
 8. **硬件监控 / 调试** 寄存器组：dmesg -w、journalctl -k；lsusb/lspci/lsmod；gpioinfo/i2cdetect/spidev_test；使用要点：先查驱动 probe、电源、时钟、引脚复用，再改应用代码；限制条件：内核版本/设备树/overlay 任一不匹配都可能表现成“硬件坏了”；初始化前先确认外设时钟/引脚复用与复位值。
 9. **权限与 udev** — 配置入口 gpio/i2c/spi/dialout 组；/etc/udev/rules.d/*.rules；将用户加入对应组并重新登录；为自定义 USB 设备写 udev 规则；边界条件：只改组未重新登录不生效；root 运行 GUI 应用可能带来环境差异；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-10. **内核模块与驱动**：关键寄存器/接口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/$(uname -r)/build；配置与用法：编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；易错/边界：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误。
+10. **内核模块与驱动**：关键寄存器/接口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/\$(uname -r)/build；配置与用法：编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；易错/边界：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误。
 11. **存储与启动** 寄存器组：microSD/eMMC/NVMe/SPI NOR；bootloader（U-Boot/UEFI/EEPROM/bootrom）；刷机工具；使用要点：镜像烧录（dd/rpi-imager/rkdeveloptool/sunxi-fel/balenaEtcher）；备份原系统；限制条件：写错设备名会覆盖系统盘；供电不足掉盘；启动介质顺序/引导配置；初始化前先确认外设时钟/引脚复用与复位值。
 12. **权限 / 用户 / 安全** — 配置入口 gpio/i2c/spi/dialout/video 组；udev 规则；SSH 密钥；sudo；最小权限运行应用；关闭默认密码；防火墙（ufw/nftables）；边界条件：改组成员需重新登录；root 运行服务风险；默认密码暴露公网；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 

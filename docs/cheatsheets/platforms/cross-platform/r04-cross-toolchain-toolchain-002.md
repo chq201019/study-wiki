@@ -44,7 +44,7 @@ sources:
 3. **编码器 A/B 相输入（命令与测试）｜安装与版本复核**：idf.py -p /dev/ttyACM0 flash monitor；idf.py --version。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **编码器 A/B 相输入（命令与测试）｜目标/外设设定**：评审与测试时重点看 cmake -B build -DPICO_BOARD=pico 相应的电机/执行器外设启用、引脚与时钟设定；RP2040：PWM_CH0_CC、RP2040：PWM_CH0_TOP 在菜单/设备树/初始化代码中校验。
 5. **编码器 A/B 相输入（命令与复验）｜构建与烧录命令**：cmake -B build -DPICO_BOARD=pico；picotool info -a build/firmware.uf2。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
-6. **编码器 A/B 相输入（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 RP2040：PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **编码器 A/B 相输入（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 RP2040：PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **编码器 A/B 相输入（命令与测试）｜波形与日志测试**：电流采样用 ADC0–ADC3 分压/运放调理；用示波器/万用表/逻辑分析仪查验 RP2040：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 与 RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **编码器 A/B 相输入（命令与测试）｜日志与错误定位**：ESP32-C3：H 桥发烫（无死区/续流或电机超流）；ESP32-C3：Brownout 复位（电机启动电流拉低 5V/3.3V）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **编码器 A/B 相输入（命令与复验）｜五类主题命令交叉查验**：同页还需查验 ADC/模拟采样：idf.py -p /dev/ttyACM0 flash monitor；PWM/定时输出：idf.py --version；电源/低功耗：cmake -B build -DPICO_BOARD=pico；电池/充电管理：picotool info -a build/firmware.uf2；切换外设时校验引脚复用、时钟与电源域无冲突。
@@ -96,7 +96,7 @@ echo 'verify  motor rp2040 done'
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「编码器 A/B 相输入（命令与复验）」时，把 cmake -B build -DPICO_BOARD=pico 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作为交叉查验项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 ESP32-C3 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+处理 ESP32-C3 ↔ RP2040（ESP32-C3 ↔ RP2040）的「编码器 A/B 相输入（命令与复验）」时，把 cmake -B build -DPICO_BOARD=pico 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作为交叉查验项，按对照表与代码片段做最小复验。本表为跨平台对照，涉及 ESP32-C3 与 RP2040；推荐先按适用范围与版本比对数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -108,12 +108,12 @@ echo 'verify  motor rp2040 done'
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；本表迁移前先复核「编码器 A/B 相输入（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2040；本表迁移前先复核「编码器 A/B 相输入（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2040）：围绕「编码器 A/B 相输入（命令与复验）」在 cmake -B build -DPICO_BOARD=pico 上搭建最小复验，记录 `picotool info -a build/firmware.uf2` 的输出，并复核 `RP2040：PWM_CH0_CSR` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉查验，对照 `RP2040：PWM_CH0_CC` 与 `ESP32-C3：GPIO0/GPIO1（编码器 A/B 或限位输入，注意 strapping/启动）` 查验波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉查验，对照 `RP2040：PWM_CH0_CC` 与 `ESP32-C3：GPIO0/GPIO1（编码器 A/B 或限位输入，注意 strapping/启动）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：H 桥发烫（无死区/续流或电机超流）」边界场景，按本页定位步骤排查并用 `idf.py menuconfig  # Component config -> LEDC / PCNT` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 ESP32-C3 ↔ RP2040｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
@@ -131,7 +131,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机）；ESP32-C3：GPIO4/GPIO5/GPIO6（PWM 输出到 H 桥） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平/量程核对 | |
+| 本页引脚组合 | RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机）；ESP32-C3：GPIO4/GPIO5/GPIO6（PWM 输出到 H 桥） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平/量程核对 | |
 | 寄存器与标志 | ESP32-C3：LEDC_LSCH0_DUTY_REG / RP2040：PWM_CH0_CSR | 示例配置值 0x36；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1350 Hz；占空比 86%；采样周期 30 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 2503 mV；ESP32-C3：Brownout 复位（电机启动电流拉低 5V/3.3V） | 断电检查接线与极性后重试并记录波形 | |

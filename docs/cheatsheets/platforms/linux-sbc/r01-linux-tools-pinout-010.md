@@ -50,7 +50,7 @@ sources:
 
 | 引脚/焊盘 | 复用与功能 | 电气/约束 | 使用建议 |
 | --- | --- | --- | --- |
-| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/\$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | GPIO 权限 | '/dev/gpiochip*'、'/dev/i2c-*'、'/dev/spidev*' | 将用户加入 gpio/i2c/spi/dialout 组并重新登录；或写 udev 规则；不要长期用 root 跑应用 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | GPIO 编号公式 | RK3568: bank*32 + (A=0,B=8,C=16,D=24)+idx；sunxi: bank*32+idx；BBB: bank*32+idx | 设备树里使用 phandle + pin 编号，用户态用 libgpiod line offset，不混用 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | GPIO 12 / 13 / 18 / 19 | PWM0/PWM1 或 PCM/SPI1 复用 | 树莓派 PWM 需 'dtoverlay=pwm' / 'pwm-2chan'；Pi 5 由 RP1 管理，核对内核文档 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |

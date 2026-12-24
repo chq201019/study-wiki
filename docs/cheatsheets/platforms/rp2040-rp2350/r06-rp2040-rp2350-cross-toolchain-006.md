@@ -66,7 +66,7 @@ sources:
 | 目标配置/编译 | RP2040：picotool info -a build/blink.uf2 | RP2350：picotool info -a build/blink.uf2 | RP2040 与 RP2350 的差异：Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（定时器预分频与计数周期）。|
 | 烧录/固件下载 | RP2040：picotool load -x build/blink.uf2 | RP2350：picotool load -x build/blink.uf2 | RP2040 与 RP2350 的差异：RP2040 默认运行在片内 ROSC/PLL 配置（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；RP2350 默认运行在片内 ROSC/PLL 配置（150 MHz（默认来自 12 MHz XOSC + PLL）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（定时器预分频与计数周期）。|
 | 调试/日志/寄存器 | RP2040：picotool reboot -u | RP2350：picotool reboot -u | RP2040 与 RP2350 的差异：修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（定时器预分频与计数周期）。|
-| 实时性/看门狗验证 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2040 与 RP2350 的差异：XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（定时器预分频与计数周期）。|
+| 实时性/看门狗验证 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2040 与 RP2350 的差异：XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（定时器预分频与计数周期）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 

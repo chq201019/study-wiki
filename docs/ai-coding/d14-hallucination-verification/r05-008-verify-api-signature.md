@@ -126,8 +126,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「API/函数签名核验——面向GNSS/NFC…」核对：GNSS 无定位 | 天线被遮挡/冷启动时间不足/供电不足 | 串口看 GGA 质量与卫星数 | 室外 2 min 内 quality≥1 且 satellites≥4 |
 | 检查维度 2 | 「API/函数签名核验——面向GNSS/NFC…」核对：NMEA 校验错误 | XOR 校验计算范围或换行处理错误 | 原始字节 + 校验脚本 | 每条句子校验通过率 100% |
 | 检查维度 3 | 「API/函数签名核验——面向GNSS/NFC…」核对：NFC 读不到 | 天线失谐/协议模式不匹配/距离远 | 示波器看 13.56 MHz 载波 + 手机测试 | NTAG 在 2 cm 内稳定识别 |
-| 检查维度 4 | 「API/函数签名核验——面向GNSS/NFC…」核对：签名与头文件一致 | 是否满足「签名与头文件一致」 | 命令 `grep -rn 'esp_wifi_set_config' $IDF_PATH… | 通过 / 需复核（D14-new-008） |
-| 检查维度 5 | 「API/函数签名核验——面向GNSS/NFC…」核对：最小样例可编译 | 是否满足「最小样例可编译」 | 命令 `grep -rn 'esp_wifi_set_config' $IDF_PATH… | 通过 / 需复核（D14-new-008） |
+| 检查维度 4 | 「API/函数签名核验——面向GNSS/NFC…」核对：签名与头文件一致 | 是否满足「签名与头文件一致」 | 命令 `grep -rn 'esp_wifi_set_config' \$IDF_PATH… | 通过 / 需复核（D14-new-008） |
+| 检查维度 5 | 「API/函数签名核验——面向GNSS/NFC…」核对：最小样例可编译 | 是否满足「最小样例可编译」 | 命令 `grep -rn 'esp_wifi_set_config' \$IDF_PATH… | 通过 / 需复核（D14-new-008） |
 
 ## token/重试预算表（D14-new-008）
 

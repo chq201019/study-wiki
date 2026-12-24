@@ -41,7 +41,7 @@ sources:
 2. **I2C 扫描与寄存器读写命令｜工具链与版本基线**：RP2040 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **I2C 扫描与寄存器读写命令｜安装与版本比对**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **I2C 扫描与寄存器读写命令｜目标/总线设置**：评审与测试时重点看 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 相应的 I2C 外设启用、引脚与时钟设置；I2C_IC_FS_SPKLEN、I2C_IC_CON 在菜单/设备树/初始化代码中查明。
-5. **I2C 扫描与寄存器读写命令｜构建与烧录命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
+5. **I2C 扫描与寄存器读写命令｜构建与烧录命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **I2C 扫描与寄存器读写命令｜调试与寄存器查看**：ninja -C build；用调试器 halt 后读 I2C_IC_FS_SPKLEN 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 扫描与寄存器读写命令｜抓包与波形复验**：阻塞 API 在异常时会卡住，量产代码用带 timeout 版本；用示波器/逻辑分析仪/SDK 监视器复核 GPIO4 SDA / GPIO5 SCL（I2C0） 与 GPIO2 SDA / GPIO3 SCL（I2C1） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C 扫描与寄存器读写命令｜日志与错误定位**：i2c_write_blocking 返回字节数小于预期（从机 NACK）；SDA 被从机拉低导致总线卡死（需发 9 个 SCL 恢复）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。

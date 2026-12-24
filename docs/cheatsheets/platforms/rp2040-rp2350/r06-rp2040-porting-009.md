@@ -67,7 +67,7 @@ sources:
 | 控制器/寄存器/中断优先级 | nRF52：NVIC->ISER / IPR / ICER（中断使能与优先级，Zephyr 启动代码封装） | RP2040：IO_IRQ_BANK0 | 按「中断优先级反转与屏蔽」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | nRF52：gpio_add_callback | RP2040：portYIELD_FROM_ISR | 按「中断优先级反转与屏蔽」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | nRF52：GPIOTE/PPI 通道耗尽（NRF_ERROR_NO_MEM） | RP2040：中断反复进入（未清 IO_BANK0 INTRx 状态） | 按「中断优先级反转与屏蔽」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | nRF52：west --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「中断优先级反转与屏蔽」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | nRF52：west --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「中断优先级反转与屏蔽」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

@@ -58,7 +58,7 @@ sources:
 
 | 对照维度 | ESP32-C3 做法/事实 | RP2040 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | ESP32-C3：openocd -f board/esp32c3-builtin.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：发布负载大小受 outbox 与网络缓冲限制，大包应分片或改用 HTTP；Pico W 的 MQTT 运行在 CYW43439 + LwIP 之上，必须先 cyw43_arch_init/enable_sta_mode/连接 Wi-Fi，再初始化 MQTT 客户端并周期调用 cyw43_arch_poll；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（MQTT 网关桥接 BLE/Modbus）。|
+| SDK/版本检查 | ESP32-C3：openocd -f board/esp32c3-builtin.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：发布负载大小受 outbox 与网络缓冲限制，大包应分片或改用 HTTP；Pico W 的 MQTT 运行在 CYW43439 + LwIP 之上，必须先 cyw43_arch_init/enable_sta_mode/连接 Wi-Fi，再初始化 MQTT 客户端并周期调用 cyw43_arch_poll；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（MQTT 网关桥接 BLE/Modbus）。|
 | 目标配置/编译 | ESP32-C3：riscv32-esp-elf-gdb build/app.elf | RP2040：ninja -C build | ESP32-C3 与 RP2040 的差异：订阅主题使用层级与通配符（+ 单层、# 多层）并校验权限；访问 lwIP 的临界区用 cyw43_arch_lwip_begin/end 保护，主题层级与 QoS 按业务配置，Keep Alive 超时要检测并重连；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（MQTT 网关桥接 BLE/Modbus）。|
 | 烧录/固件下载 | ESP32-C3：idf.py size | RP2040：picotool info -a build/app.uf2 | ESP32-C3 与 RP2040 的差异：MQTT over TLS 配 8883 与 CA 证书/主机名校验，重连退避避免惊群，抓包可看 CONNECT/CONNACK/PUBLISH/PUBACK；MQTT over TLS 走 8883 并配置 CA/主机名校验；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（MQTT 网关桥接 BLE/Modbus）。|
 | 协议/串口调试 | ESP32-C3：idf.py menuconfig # Wi-Fi/BLE/802.15.4/以太网组件配置 | RP2040：picotool load -x build/app.uf2 | ESP32-C3 与 RP2040 的差异：esp-mqtt 支持 QoS0/1/2、遗嘱（LWT）、Retain、自动重连与事件回调；非 W 板卡用外接 ESP-AT 的 AT+MQTT* 指令，不要把 MQTT 客户端 API 与 cyw43 混用；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（MQTT 网关桥接 BLE/Modbus）。|

@@ -39,13 +39,13 @@ sources:
 
 1. **总线定位与适用范围｜I2C 总线恢复 9 时钟命令与脚本**：RK3568/RK3566/RK3588（适用 RK3566（Orange Pi 3B / Zero 3））以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「I2C 总线恢复 9 时钟命令与脚本」（I2C）；同页交叉复核 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C 总线恢复 9 时钟命令与脚本｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **I2C 总线恢复 9 时钟命令与脚本｜安装与版本查验**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **I2C 总线恢复 9 时钟命令与脚本｜安装与版本查验**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **I2C 总线恢复 9 时钟命令与脚本｜目标/总线设定**：写代码前先锁定 gpiomon -c gpiochip0 42 相应的 I2C 外设启用、引脚与时钟设定；DT i2c 节点、pinctrl i2c 复用在菜单/设备树/初始化代码中查明。
 5. **I2C 总线恢复 9 时钟命令与脚本｜构建与烧录命令**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；ls /sys/class/pwm/。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **I2C 总线恢复 9 时钟命令与脚本｜调试与寄存器查看**：gpiodetect；用调试器 halt 后读 DT i2c 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 总线恢复 9 时钟命令与脚本｜抓包与波形复验**：RK3568/RK3588 的 I2C 引脚经 pinctrl 复用，DT 中需并启用 i2cX 节点并设定 pinctrl；用示波器/逻辑分析仪/SDK 监视器比对 i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT 与常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C 总线恢复 9 时钟命令与脚本｜日志与错误定位**：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突）；Remote I/O error/NACK（从机地址错/上拉缺失/未供电）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **I2C 总线恢复 9 时钟命令与脚本｜四类总线命令交叉查验**：同页还需复核 SPI：gpiomon -c gpiochip0 42；UART：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；CAN：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；切换总线时校验引脚复用、时钟与电源域无冲突。
+9. **I2C 总线恢复 9 时钟命令与脚本｜四类总线命令交叉查验**：同页还需复核 SPI：gpiomon -c gpiochip0 42；UART：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；CAN：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；切换总线时校验引脚复用、时钟与电源域无冲突。
 10. **I2C 总线恢复 9 时钟命令与脚本｜批量复现与回归**：把 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 与设定版本写入脚本/CI，保存 gpiomon -c gpiochip0 42 输出；每次升级 SDK/换板重跑并对比结果。
 11. **I2C 总线恢复 9 时钟命令与脚本｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **I2C 总线恢复 9 时钟命令与脚本｜来源与核验**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

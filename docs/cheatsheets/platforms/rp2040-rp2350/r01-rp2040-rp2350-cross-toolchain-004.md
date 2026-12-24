@@ -50,7 +50,7 @@ sources:
 
 | 任务 | 命令 | 适用版本 | 备注/边界 |
 | --- | --- | --- | --- |
-| 复制到 RPI-RP2 | cp build/blink.uf2 /media/$USER/RPI-RP2/ | 任意文件管理器 | 按住 BOOTSEL 插 USB 出现 RPI-RP2 盘；拷贝完成后自动重启；容量不足查 UF2 大小 |
+| 复制到 RPI-RP2 | cp build/blink.uf2 /media/\$USER/RPI-RP2/ | 任意文件管理器 | 按住 BOOTSEL 插 USB 出现 RPI-RP2 盘；拷贝完成后自动重启；容量不足查 UF2 大小 |
 | MicroPython REPL | mpremote connect /dev/ttyACM0 repl | MicroPython v1.24.x/v1.25.x | 首次刷 MicroPython UF2；BOOTSEL；设备节点权限 dialout |
 | 双目标构建对照 | cmake -B build-2040 -G Ninja -DPICO_BOARD=pico && cmake -B build-2350 -G Ninja -DPICO_BOARD=pico2 && cmake --build build-2040 && cmake --build build-2350 | pico-sdk v2.1.x | 分别生成 RP2040/RP2350 固件；UF2 family ID 不同；回归测试 |
 | UF2 烧录（picotool） | picotool load -f build/blink.uf2 && picotool reboot -f -u | picotool 2.x | 需进入 BOOTSEL/USB 引导；load -f 强制；reboot -u 运行 |

@@ -45,7 +45,7 @@ sources:
 7. **GPIO 中断使能与标志清除｜寄存器设置顺序（焦点 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉） 与 /sys/kernel/debug/pinctrl/ 核实写入生效。
 8. **GPIO 中断使能与标志清除 / 中断优先级与并发**：GPIO0–GPIO4 IRQ 汇总到 GIC 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误 · GPIO 中断使能与标志清除**：禁止把其他系列寄存器/位域套用到 RK3568/RK3566/RK3588；pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux） 是「GPIO 中断使能与标志清除」高发异常；对照本篇手册与勘误表排查寄存器复位值、保留位和写入顺序。
-10. **调试观测与读回（GPIO 中断使能与标志清除）**：运用 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts、cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或调试器读回 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉） 与外设状态寄存器；结合 GPIO2_A0–GPIO2_D7（bank2） 的实测波形/电平判断是设定异常还是电气异常。
+10. **调试观测与读回（GPIO 中断使能与标志清除）**：运用 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts、cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或调试器读回 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉） 与外设状态寄存器；结合 GPIO2_A0–GPIO2_D7（bank2） 的实测波形/电平判断是设定异常还是电气异常。
 11. **GPIO 中断使能与标志清除｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇寄存器与引脚差异；更换系列/型号时先重写时钟与引脚复用初始化，再对照 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 等目标寄存器逐项测试。
 12. **GPIO 中断使能与标志清除 / 来源与边界说明**：核验日期 2026-12-16；基于 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 

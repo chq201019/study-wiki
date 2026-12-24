@@ -46,7 +46,7 @@ sources:
 8. **低功耗无法唤醒/电流偏高 / 低功耗/看门狗/复位错误边界**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；唤醒失败查验唤醒源设置与标志清除，电流偏高查验未用引脚/调试器/时钟；看门狗复位查验喂狗周期与低功耗下时钟是否仍走。
 9. **防复发查验清单 · 低功耗无法唤醒/电流偏高**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 STM32CubeMX -q project.ioc 的构建产物与日志用于比对。
 10. **与其他错误区分（低功耗无法唤醒/电流偏高）**：切勿把「低功耗无法唤醒/电流偏高」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；SDK/芯片升级后重新测试 hardware_alarm_claim: no free alarms（alarm_pool 用尽） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
+11. **低功耗无法唤醒/电流偏高｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040 两侧；SDK/芯片升级后重新测试 hardware_alarm_claim: no free alarms（alarm_pool 用尽） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
 12. **低功耗无法唤醒/电流偏高 / 来源与核验边界**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -56,7 +56,7 @@ sources:
 | Flash latency 与主频不匹配导致取指 HardFault | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO1_IRQ_1 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
 | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 STM32F4：GPIOA_BSRR 与日志；EXTI0 | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
 | panic: ...（assert/内存越界） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 RP2040：PADS_BANK0_GPIOx（IE/OD/DRIVE/PUE/PDE/SCHMITT） 与日志；EXTI1 | 复核引脚复用；参考 STM32CubeMX -q project.ioc |
-| OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；EXTI2 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与日志；EXTI2 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 | picotool: no RP2040 found in BOOTSEL mode | 低功耗无法唤醒/电流偏高相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；EXTI3 | 对照勘误表；参考 ninja -C build |
 
 ## 命令 / 代码片段

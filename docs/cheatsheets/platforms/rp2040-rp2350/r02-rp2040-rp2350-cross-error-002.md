@@ -44,7 +44,7 @@ sources:
 6. **中断相关错误边界（GPIO 输出无效/引脚占用）**：RP2040：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit）；GPIO 0–29 各有 4 种中断（LEVEL_LOW/HIGH/EDGE_LOW/HIGH）经 IO_BANK0 INTR0–3 汇聚到 PROC0/PROC1 INTE/INTF；另有 TIMER_IRQ_0–3、PWM_IRQ_WRAP、PIO0_IRQ_0/1 等；RP2350：Cortex-M33 NVIC（RISC-V 模式使用 PLIC/CLINT）：每 GPIO 4 种中断，经 IO_BANK0 INTR0–3 汇聚；新增 SECCFG/TrustZone 中断归属；TIMER_IRQ_0–3、PWM_IRQ_WRAP_0/1、PIO0–2 IRQ；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
 7. **GPIO 输出无效/引脚占用｜定时器/PWM 错误边界**：RP2040：hardware_timer（TIMER，64-bit 微秒计数器，4 个 alarm，可触发 IRQ 0–3）；PIO/Watchdog 也可产生定时；无通用 TIMx 外设；RP2350：hardware_timer（64-bit 微秒计数器，4 个 alarm）；另有 AON Timer（POWMAN 域）与 Watchdog；PIO 可作额外精确计时；RP2040：PWM：8 个 slice（slice0–7），每 slice 2 个通道（A/B，共 16 通道）；16-bit 计数器与 compare，时钟来自 clk_sys（默认 125 MHz）经 8-bit 分频（CSR）与 8.4 小数 wrap/level 扩展；RP2350：PWM：12 个 slice（slice0–11），每 slice 2 通道（A/B，共 24 通道）；16-bit 计数，时钟来自 clk_sys，支持分数分频与 wrap；提供 12 个独立 slice 资源；无输出复核时钟源/分频/周期/通道使能/输出极性，PWM 频率按时钟/((PSC+1)(ARR+1)) 或相应公式重算，必要时用示波器核实。
 8. **GPIO 输出无效/引脚占用 / 低功耗/看门狗/复位错误边界**：RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败复核唤醒源设定与标志清除，电流偏高复核未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
-9. **防复发查验清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 的构建产物与日志用于比对。
+9. **防复发查验清单 · GPIO 输出无效/引脚占用**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设定加静态断言/注释；保留 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 的构建产物与日志用于比对。
 10. **与其他错误区分（GPIO 输出无效/引脚占用）**：勿把「GPIO 输出无效/引脚占用」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
 11. **GPIO 输出无效/引脚占用｜迁移/升级后的回归**：本表为跨平台对照，涉及 RP2040 与 RP2350 两侧；SDK/芯片升级后重新测试 GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） 是否仍存在、ninja -C build 工具参数是否变化，并对比修改前后寄存器读值。
 12. **GPIO 输出无效/引脚占用 / 来源与核验边界**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -55,7 +55,7 @@ sources:
 | --- | --- | --- | --- |
 | OTP 写保护/安全启动设定错误导致无法启动或无法调试 | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与日志；PIO1_IRQ_0 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
 | GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 POWMAN 低功耗寄存器（仅 RP2350） 与日志；PIO2_IRQ_0 | 回读状态寄存器；参考 minicom -D /dev/ttyACM0 -b 115200 |
-| PWM 无输出（slice 未使能或 TOP=0） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；IO_IRQ_BANK0 | 查验引脚复用；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| PWM 无输出（slice 未使能或 TOP=0） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 RP2040：SIO_GPIO_OUT 与日志；IO_IRQ_BANK0 | 查验引脚复用；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 | XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 RP2350：IO_BANK0_GPIOx_CTRL（FUNCSEL 扩展） 与日志；TIMER_IRQ_0 | 清标志后重测；参考 ninja -C build |
 | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | GPIO 输出无效/引脚占用相关现象/触发条件 | 查 IO_BANK0_GPIOx_CTRL（两代共用，RP2350 FUNCSEL 扩展） 与日志；TIMER_IRQ_1 | 对照勘误表；参考 picotool info -a build/blink.uf2 |
 

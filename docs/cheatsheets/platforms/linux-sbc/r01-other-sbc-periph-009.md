@@ -38,7 +38,7 @@ sources:
 3. **UART** — 配置入口 /dev/ttySx、/dev/ttyAMAx、/dev/ttyUSBx；termios；minicom/picocom/stty；设备树 uart 节点；波特率/校验/流控；控制台占用串口需释放；边界条件：console 占用；权限 dialout；3.3V TTL vs RS232；TX/RX/GND 接法；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 4. **系统服务 / 日志**：关键寄存器/接口 systemd unit；journalctl；cron；/etc/rc.local（旧）；配置与用法：开机自启应用服务；Restart=on-failure；日志持久化；易错/边界：服务环境变量/工作目录；权限；死循环脚本占满 CPU；看门狗/自动重启。
 5. **电源与热管理** 寄存器组：/sys/class/thermal/thermal_zone*/temp；vcgencmd（Pi）；`dmesg | grep -i voltage`；使用要点：供电不足导致降频/重启/USB 掉线；检查电源适配器电流与线缆压降；限制条件：vcgencmd 仅树莓派有效；其他板卡读 thermal sysfs/厂商工具；过热先改善散热；初始化前先确认外设时钟/引脚复用与复位值。
-6. **内核模块与驱动** — 配置入口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/$(uname -r)/build；编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；边界条件：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+6. **内核模块与驱动** — 配置入口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/\$(uname -r)/build；编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；边界条件：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **PWM**：关键寄存器/接口 /sys/class/pwm/pwmchipN/；新内核 PWM cdev（/dev/pwmchipN）；设备树 pwm 节点；配置与用法：export 通道，period/duty_cycle/enable；polarity；驱动强度/引脚复用；易错/边界：pwmchip 编号/通道映射按内核与板卡；period/duty 单位 ns；overlay 未生效。
 8. **CAN / SocketCAN** 寄存器组：can0；ip link set can0 up type can bitrate；cansend/candump；python-can；使用要点：SocketCAN 帧结构；CAN 控制器驱动/SPI CAN HAT 设备树节点；120Ω 终端；限制条件：bus-off/被动错误；终端/波特率；驱动 probe 失败看 dmesg；初始化前先确认外设时钟/引脚复用与复位值。
 9. **设备树** — 配置入口 dts/dtsi/dtb；`dtc -I dtb -O dts`；overlay；/proc/device-tree；设备树描述引脚复用、外设使能与 GPIO 极性/编号；修改后需部署到 boot 分区；边界条件：dtb 与内核版本不匹配会导致启动失败；overlay 路径/文件名/兼容字符串错误会静默不生效；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
@@ -55,7 +55,7 @@ sources:
 | UART | /dev/ttySx、/dev/ttyAMAx、/dev/ttyUSBx；termios；minicom/picocom/stty | 设备树 uart 节点；波特率/校验/流控；控制台占用串口需释放 | console 占用；权限 dialout；3.3V TTL vs RS232；TX/RX/GND 接法 |
 | 系统服务 / 日志 | systemd unit；journalctl；cron；/etc/rc.local（旧） | 开机自启应用服务；Restart=on-failure；日志持久化 | 服务环境变量/工作目录；权限；死循环脚本占满 CPU；看门狗/自动重启 |
 | 电源与热管理 | /sys/class/thermal/thermal_zone*/temp；vcgencmd（Pi）；'dmesg \| grep -i voltage' | 供电不足导致降频/重启/USB 掉线；检查电源适配器电流与线缆压降 | vcgencmd 仅树莓派有效；其他板卡读 thermal sysfs/厂商工具；过热先改善散热 |
-| 内核模块与驱动 | 'insmod'/'modprobe'/'lsmod'/'modinfo'；/lib/modules/$(uname -r)/build | 编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE | 内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误 |
+| 内核模块与驱动 | 'insmod'/'modprobe'/'lsmod'/'modinfo'；/lib/modules/\$(uname -r)/build | 编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE | 内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误 |
 
 ## 命令 / 代码片段
 

@@ -41,7 +41,7 @@ sources:
 3. **启动/Strapping 与复位引脚｜中断/定时器/PWM 引脚**：GIC 接收 GPIO 控制器汇聚中断；定时器资源：看门狗 `/dev/watchdog`（dw_wdt）；PWM 资源：支持 period/duty_cycle/polarity。常用向量/通道参考 libgpiod gpiomon 边沿事件、GPIO0–GPIO4 IRQ 汇总到 GIC，输出引脚以复用表与板级图为准。
 4. **启动/Strapping 与复位引脚 / 电源、复位与启动边界**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；重点引脚（含复位/启动相关）GPIO1_A0–GPIO1_D7（bank1，42 相应 GPIO1_B2）、GPIO2_A0–GPIO2_D7（bank2）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「启动/Strapping 与复位引脚」的首要排查项。
 5. **GPIO 电气与驱动能力 · 启动/Strapping 与复位引脚**：记录与复现时保留 PMIC/RTC 中断引脚的输入阈值/输出电流/上下拉设置；内核 pinctrl-rockchip 负责 pinmux 与上下拉/驱动强度；用户态经由 libgpiod 的 line 编号（不是 bank 表达式）访问，需先用 `gpioinfo` 看 line 名称/offset；开漏/推挽与外部上拉电阻需按数据手册电气表计算，防止直接驱动大电流负载。
-6. **调试、烧录与启动复用（启动/Strapping 与复位引脚）**：调试/烧录接口条件见 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；GPIO3_A0–GPIO3_D7（bank3） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 的目标设置。
+6. **调试、烧录与启动复用（启动/Strapping 与复位引脚）**：调试/烧录接口条件见 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；GPIO3_A0–GPIO3_D7（bank3） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 的目标设置。
 7. **启动/Strapping 与复位引脚｜焦点引脚/资源细查**：PMIC/RTC 中断引脚 —— 对照本页版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO0_A0–GPIO0_D7（bank0） 组合运用时，排查是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **启动/Strapping 与复位引脚 / 典型模块引脚选择**：继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑）、I2C OLED（Linux i2c-dev / i2cdetect）、SPI TFT（spidev + GPIO DC/RST） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
 9. **低功耗与定时引脚约束 · 启动/Strapping 与复位引脚**：PMIC（RK806/RK809）管理休眠与 RTC 唤醒；低功耗唤醒引脚需来自 U-Boot 环境变量（按板级） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。

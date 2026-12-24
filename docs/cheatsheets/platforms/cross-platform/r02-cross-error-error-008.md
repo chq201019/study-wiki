@@ -46,7 +46,7 @@ sources:
 8. **低功耗/看门狗/复位错误边界（烧录/下载连接失败）**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设定 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败比对唤醒源设定与标志清除，电流偏高比对未用引脚/调试器/时钟；看门狗复位比对喂狗周期与低功耗下时钟是否仍走。
 9. **烧录/下载连接失败｜防复发排查清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 STM32CubeMX -q project.ioc 的构建产物与日志用于比对。
 10. **烧录/下载连接失败 / 与其他错误区分**：切勿把「烧录/下载连接失败」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先复验供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 烧录/下载连接失败**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新复验 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 烧录/下载连接失败**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新复验 EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（烧录/下载连接失败）**：核验日期 2026-12-16；基于 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -56,7 +56,7 @@ sources:
 | HardFault_Handler（CFSR/MMFAR/BFAR 可定位非法访问） | 烧录/下载连接失败相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；PWM_IRQ_WRAP_1 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
 | EXTI 中断不进（SYSCFGEN 未开或 EXTICR 端口错误） | 烧录/下载连接失败相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；PIO0_IRQ_0 | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
 | TIM1/TIM8 PWM 无输出（BDTR.MOE=0 或 GPIO AF 编号错） | 烧录/下载连接失败相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；PIO1_IRQ_0 | 复核引脚复用；参考 STM32CubeMX -q project.ioc |
-| RCC 外设时钟未使能，寄存器写入无效 | 烧录/下载连接失败相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| RCC 外设时钟未使能，寄存器写入无效 | 烧录/下载连接失败相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；PIO2_IRQ_0 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 | Stop 唤醒后 HSE 未就绪导致 USART 波特率异常 | 烧录/下载连接失败相关现象/触发条件 | 查 STM32F4：GPIOA_IDR/ODR 与日志；EXTI0 | 对照勘误表；参考 ninja -C build |
 
 ## 命令 / 代码片段

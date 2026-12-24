@@ -42,7 +42,7 @@ sources:
 3. **I2C 总线电容与上拉电阻核算｜信号分组与方向**：RP2350：GPIO14/GPIO15（UART1/I2C1/PWM）；RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用）。复核每个引脚的输入/输出/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **I2C 总线电容与上拉电阻核算｜电平、上拉与终端**：RP2350：I2C 引脚务必调用 gpio_set_function(pin, GPIO_FUNC_I2C) 并启用上拉（外部 4.7k 更稳）；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
 5. **I2C 总线电容与上拉电阻核算｜时钟与引脚复用约束**：先查验 RP2350：GPIO4/GPIO5（I2C0） 的外设时钟源与复用选择；RP2350：I2C_IC_DATA_CMD 与 RP2350：I2C_IC_RAW_INTR_STAT 决定分频/模式；RP2350：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）。
-6. **I2C 总线电容与上拉电阻核算｜启动、调试与下载避让**：RP2040：GPIO10–GPIO13（SPI1）、RP2040：GPIO14/GPIO15（UART1/I2C1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **I2C 总线电容与上拉电阻核算｜启动、调试与下载避让**：RP2040：GPIO10–GPIO13（SPI1）、RP2040：GPIO14/GPIO15（UART1/I2C1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **I2C 总线电容与上拉电阻核算｜四类总线交叉比对**：同页还需比对 SPI：RP2040：SPI0/SPI1（片外 QSPI Flash 占用专用 QSPI 接口）；UART：RP2350：UART0/UART1（可映射到多组 GPIO）；CAN：RP2040：无内置 CAN 控制器：SPI0/SPI1 + MCP2515（外置 CAN 控制器）+ CAN 收发器；防止同一引脚被多总线/多外设占用。
 8. **I2C 总线电容与上拉电阻核算｜典型模块引脚选择**：RP2040：超声波 HC-SR04（GPIO3 TRIG / GPIO2 ECHO 分压）、RP2040：低功耗唤醒按键（Dormant + GPIO 唤醒） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **I2C 总线电容与上拉电阻核算｜中断/DMA 引脚限制**：RP2350：i2c_read_blocking 与 RP2350：I2C_IC_ENABLE 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。

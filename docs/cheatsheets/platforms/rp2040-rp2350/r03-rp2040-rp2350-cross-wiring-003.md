@@ -47,7 +47,7 @@ sources:
 8. **CAN 收发器模块与 120Ω 终端｜驱动设定与软件配合**：RP2040：mcp2515_reset（外置驱动） 与 RP2040：TXB0CTRL 配合设定引脚方向/开漏/上下拉/波特率/模式；RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致设定寄存器写不进出现时先断线量电平，再查寄存器与日志。
 9. **CAN 收发器模块与 120Ω 终端｜时钟/终端/走线约束**：PIO 软 CAN 仅适合低速实验，不用于量产；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **CAN 收发器模块与 120Ω 终端｜多模块冲突规划**：并使用 RP2350：I2C OLED（GPIO4 SDA / GPIO5 SCL） 与 RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 时列出各自占用引脚/地址/片选/总线实例；比对 RP2040：RXB0CTRL 冲突并分配独立 CS/中断/电源使能。
-11. **CAN 收发器模块与 120Ω 终端｜测量、抓包与复用查验**：用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 查明设定，用示波器/逻辑分析仪看 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 波形；本篇为跨平台对照，涉及 RP2040 与 RP2350；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+11. **CAN 收发器模块与 120Ω 终端｜测量、抓包与复用查验**：用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 查明设定，用示波器/逻辑分析仪看 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 波形；本篇为跨平台对照，涉及 RP2040 与 RP2350；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 收发器模块与 120Ω 终端｜来源与核验边界**：核验日期 2026-12-16；根据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止使用。
 
 ## 对照表

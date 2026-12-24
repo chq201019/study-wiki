@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | STM32G4：SPI_CR2 | RP2040：SPI0_SSPCR0/SSPSR/SSPDR/SSPDMACR | 按「外接以太网控制器（SPI W5500）：SPI 以太网 W5500 接线」逐项改写并回归；先查 STM32G4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | STM32G4：HAL_SPI_TransmitReceive | RP2040：spi_set_baudrate | 按「外接以太网控制器（SPI W5500）：SPI 以太网 W5500 接线」逐项改写并回归；先查 STM32G4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | STM32G4：Sn_IR 中断未清导致反复进 EXTI 回调 | RP2040：W5500 版本寄存器读回 0x00/0xFF（MISO/CS/SCK/供电错） | 按「外接以太网控制器（SPI W5500）：SPI 以太网 W5500 接线」逐项改写并回归；先查 STM32G4 与 RP2040 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | STM32G4：openocd -f interface/stlink.cfg -f target/stm32f4x.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接以太网控制器（SPI W5500）：SPI 以太网 W5500 接线」逐项改写并回归；先查 STM32G4 与 RP2040 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | STM32G4：openocd -f interface/stlink.cfg -f target/stm32f4x.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接以太网控制器（SPI W5500）：SPI 以太网 W5500 接线」逐项改写并回归；先查 STM32G4 与 RP2040 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

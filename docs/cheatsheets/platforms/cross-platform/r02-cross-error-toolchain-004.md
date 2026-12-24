@@ -41,8 +41,8 @@ sources:
 3. **目标芯片/板级选择 · 批量编译与复现构建**：idf.py -p /dev/ttyACM0 flash monitor；运用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **构建与设定命令（批量编译与复现构建）**：esptool.py --chip esp32c3 chip_id；esptool.py --chip esp32c3 read_mac。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
 5. **批量编译与复现构建｜烧录与下载命令**：openocd -f board/esp32c3-builtin.cfg；riscv32-esp-elf-gdb build/app.elf。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
-6. **批量编译与复现构建 / 调试器与 GDB/寄存器查看**：idf.py size；需查看 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 或 picotool info -a build/blink.uf2 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
-7. **GPIO/定时器观测命令 · 批量编译与复现构建**：esptool.py --chip esp32c3 chip_id；结合调试命令复验 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
+6. **批量编译与复现构建 / 调试器与 GDB/寄存器查看**：idf.py size；需查看 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 或 picotool info -a build/blink.uf2 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
+7. **GPIO/定时器观测命令 · 批量编译与复现构建**：esptool.py --chip esp32c3 chip_id；结合调试命令复验 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位（批量编译与复现构建）**：idf.py -p /dev/ttyACM0 flash monitor；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **批量编译与复现构建｜固件校验、熔丝/选项与回读**：写代码前先锁定 openocd -f board/esp32c3-builtin.cfg 的校验/回读选项；XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
 10. **批量编译与复现构建 / 低功耗与功耗测量命令**：ESP32-C3：Light-sleep / Deep-sleep；支持 RTC 定时器、ext0/ext1、GPIO 唤醒；Deep-sleep 下 RTC 内存保持；C3 低功耗电流与 GPIO 保持设置需按 TRM 设置；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 idf.py -p /dev/ttyACM0 flash monitor 或外接电流表复验各模式电流与唤醒周期。
@@ -53,11 +53,11 @@ sources:
 
 | 任务 | 命令 | 适用 SDK/版本 | 备注 |
 | --- | --- | --- | --- |
-| 版本/环境查验（批量编译与复现构建） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 构建/编译（批量编译与复现构建） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 烧录/下载（批量编译与复现构建） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 调试/寄存器查看（批量编译与复现构建） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
-| 日志/产物核验（批量编译与复现构建） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；接线按板级原理图 |
+| 版本/环境查验（批量编译与复现构建） | `idf.py set-target esp32c3` | ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；接线按板级原理图 |
+| 构建/编译（批量编译与复现构建） | `idf.py build` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；接线按板级原理图 |
+| 烧录/下载（批量编译与复现构建） | `idf.py -p /dev/ttyACM0 flash monitor` | ESP-IDF v5.5.x（按本表版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；接线按板级原理图 |
+| 调试/寄存器查看（批量编译与复现构建） | `esptool.py --chip esp32c3 chip_id` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；接线按板级原理图 |
+| 日志/产物核验（批量编译与复现构建） | `esptool.py --chip esp32c3 read_mac` | ESP-IDF v5.5.x（按本篇版本） | 焦点: cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；接线按板级原理图 |
 
 ## 命令 / 代码片段
 
@@ -85,7 +85,7 @@ picotool reboot -u
 
 ## 使用与核验建议
 
-本页面向 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「批量编译与复现构建」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+本页面向 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「批量编译与复现构建」场景，先锁定焦点资源 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 与 picotool info -a build/blink.uf2，再用下方对照表规划引脚/寄存器/命令。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350 两侧；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -101,7 +101,7 @@ picotool reboot -u
 
 ## 实作任务单
 
-- 任务 A（ESP32-C3 ↔ RP2350）：围绕「批量编译与复现构建」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 上搭建最小测试，记录 `ninja -C build` 的输出，并复核 `AVR DDRx/PORTx/PINx` 的读回值。
+- 任务 A（ESP32-C3 ↔ RP2350）：围绕「批量编译与复现构建」在 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 上搭建最小测试，记录 `ninja -C build` 的输出，并复核 `AVR DDRx/PORTx/PINx` 的读回值。
 - 任务 B：以 picotool info -a build/blink.uf2 作交叉排查，对照 `TIMER_ARMED` 与 `IO_IRQ_BANK0` 排查周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「Brownout detector was triggered（3.3V 电源跌落）」边界场景，按本篇定位步骤排查并用 `picotool load -x build/blink.uf2` 复验，保留修改前后寄存器/日志截图。
 - 验收记录：型号 ESP32-C3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。

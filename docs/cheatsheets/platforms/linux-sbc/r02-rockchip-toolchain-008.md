@@ -41,7 +41,7 @@ sources:
 3. **目标芯片/板级选择 · 构建与编译命令**：gpiodetect；运用本页文档版本比对目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **构建与设定命令（构建与编译命令）**：gpioinfo；gpioget -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
 5. **构建与编译命令｜烧录与下载命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
-6. **构建与编译命令 / 调试器与 GDB/寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；须查看 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或 echo 0 > /sys/class/pwm/pwmchip0/export 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
+6. **构建与编译命令 / 调试器与 GDB/寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；须查看 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 或 echo 0 > /sys/class/pwm/pwmchip0/export 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令 · 构建与编译命令**：gpioinfo；结合调试命令测试 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位（构建与编译命令）**：gpiodetect；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **构建与编译命令｜固件校验、熔丝/选项与回读**：先比对 gpioset -c gpiochip0 42=1 的校验/回读选项；pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux） 高发于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。

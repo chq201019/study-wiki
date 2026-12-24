@@ -201,11 +201,11 @@ cargo test --all-targets
 
 下一节将继续围绕本章主题推进（「宏内部局部变量命名与冲突避免」），遇到与「宏内部局部变量命名与冲突避免」相关的前置概念不清时（对应「宏内部局部变量命名与冲突避免」），可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md) ｜ [下一节：$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
+- [本章目录](./index.mdx) ｜ [上一节：声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md) ｜ [下一节：\$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
 
 
 **文档来源·宏内部局部变量命名与冲突避免**：std 文档见页首 sources（2026-12-17），「宏内部局部变量命名与冲突避免」命令按 rustc 1.85 与（按「宏内部局部变量命名与冲突避免」核对） edition 2024（核对「宏内部局部变量命名与冲突避免」），外设参数查数据手册。
 
 ---
 
-**上一篇**：[C15 宏与元编程声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程 $crate 路径与跨 crate 导出](./r08-s13-crate-crate.md)
+**上一篇**：[C15 宏与元编程声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程 \$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md)

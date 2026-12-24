@@ -35,7 +35,7 @@ sources:
 
 1. **本机编译/打包**：Shell 工具：`gcc -O2 app.c -o app；cmake -B build && cmake --build build；scp app user@host:~/`；C/Python 库：`交叉工具链/静态链接；容器 arm64v8/debian；qemu-user chroot`；差异/注意：目标架构/libc；动态库依赖用 ldd 查；权限/执行位；systemd 启动路径。
 2. **GPIO 输入/中断** — Shell 工具写法：shell: gpioget -c gpiochip0 17 / gpiomon -c gpiochip0 17；C/Python 库写法：Python: gpiozero Button(17).when_pressed / libgpiod edge events；sysfs（旧）；迁移边界：Linux 非硬实时，事件延迟/去抖需考虑；libgpiod v2 监视器/事件；sysfs 已弃用；注意初始化顺序/时钟与错误返回。
-3. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
+3. **用户/权限管理**：Shell 工具 → usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio；C/Python 库 → udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限；关键差异：组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot；封装时保留统一错误码与超时。
 4. **CAN（shell）**：Shell 工具：`ip link set can0 up type can bitrate 500000；candump can0；cansend can0 123#1122`；C/Python 库：`C: socket(PF_CAN, SOCK_RAW, CAN_RAW) + bind + struct can_frame；Python python-can`；差异/注意：需 can-utils；CAN 控制器/overlay；120Ω 终端；bus-off；权限/网络命名空间。
 5. **GPIO 引脚/功能查询** — Shell 工具写法：gpioinfo；pinctrl（若安装）；cat /proc/device-tree/...；C/Python 库写法：sysfs（旧）；设备树节点查看；厂商工具（raspi-gpio 旧/beaglebone config-pin）；迁移边界：不同 SoC 工具/命名不同；复用功能需设备树/pinctrl 配置；引脚冲突先查占用；注意初始化顺序/时钟与错误返回。
 6. **交叉编译**：Shell 工具 → aarch64-linux-gnu-gcc -O2 app.c -o app；arm-linux-gnueabihf-gcc（32-bit armhf）；riscv64-linux-gnu-gcc（D1）；C/Python 库 → CMake toolchain 文件；容器/sysroot；Python 纯脚本可直接运行；关键差异：架构/libc 匹配；依赖库拷贝/sysroot；内核模块需目标内核头文件；封装时保留统一错误码与超时。
@@ -52,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | 本机编译/打包 | gcc -O2 app.c -o app；cmake -B build && cmake --build build；scp app user@host:~/ | 交叉工具链/静态链接；容器 arm64v8/debian；qemu-user chroot | 目标架构/libc；动态库依赖用 ldd 查；权限/执行位；systemd 启动路径 |
 | GPIO 输入/中断 | shell: gpioget -c gpiochip0 17 / gpiomon -c gpiochip0 17 | Python: gpiozero Button(17).when_pressed / libgpiod edge events；sysfs（旧） | Linux 非硬实时，事件延迟/去抖需考虑；libgpiod v2 监视器/事件；sysfs 已弃用 |
-| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render $USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
+| 用户/权限管理 | usermod -aG gpio,i2c,spi,dialout,video,render \$USER；newgrp gpio | udev 规则 /etc/udev/rules.d/99-mydev.rules；sudo 最小权限 | 组变更需重新登录；root 运行服务有风险；udev 触发/权限需 reload/reboot |
 | CAN（shell） | ip link set can0 up type can bitrate 500000；candump can0；cansend can0 123#1122 | C: socket(PF_CAN, SOCK_RAW, CAN_RAW) + bind + struct can_frame；Python python-can | 需 can-utils；CAN 控制器/overlay；120Ω 终端；bus-off；权限/网络命名空间 |
 | GPIO 引脚/功能查询 | gpioinfo；pinctrl（若安装）；cat /proc/device-tree/... | sysfs（旧）；设备树节点查看；厂商工具（raspi-gpio 旧/beaglebone config-pin） | 不同 SoC 工具/命名不同；复用功能需设备树/pinctrl 配置；引脚冲突先查占用 |
 | 交叉编译 | aarch64-linux-gnu-gcc -O2 app.c -o app；arm-linux-gnueabihf-gcc（32-bit armhf）；riscv64-linux-gnu-gcc（D1） | CMake toolchain 文件；容器/sysroot；Python 纯脚本可直接运行 | 架构/libc 匹配；依赖库拷贝/sysroot；内核模块需目标内核头文件 |

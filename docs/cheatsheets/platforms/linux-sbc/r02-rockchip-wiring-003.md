@@ -45,7 +45,7 @@ sources:
 7. **低功耗与唤醒接线（电机驱动 A4988/TB6612）**：注意 eMMC/SD 数据落盘；需低功耗唤醒的按键/传感器接到可唤醒引脚（参考 U-Boot 环境变量（按板级）），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
 8. **电机驱动 A4988/TB6612｜多模块引脚冲突规划**：继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑） 与 I2C OLED（Linux i2c-dev / i2cdetect） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；按键（GPIO 边沿 + gpio-keys/DT 或 gpiomon） 与 RTC 定时唤醒（/dev/rtc0 wakealarm） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **电机驱动 A4988/TB6612 / 上电与复位行为复核**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；PWM 引脚（pwmXmY 复用） 等启动相关引脚勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
-10. **调试与测量步骤 · 电机驱动 A4988/TB6612**：先断开负载测 VCC/GND/信号电平，再接模块用 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 clock_gettime(CLOCK_MONOTONIC) 设置与实测频率。
+10. **调试与测量步骤 · 电机驱动 A4988/TB6612**：先断开负载测 VCC/GND/信号电平，再接模块用 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 clock_gettime(CLOCK_MONOTONIC) 设置与实测频率。
 11. **迁移与替换模块复核（电机驱动 A4988/TB6612）**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **电机驱动 A4988/TB6612｜来源与核验边界**：核验日期 2026-12-16；基于 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出 GPIO 绝对最大额定值的接法禁止使用。
 

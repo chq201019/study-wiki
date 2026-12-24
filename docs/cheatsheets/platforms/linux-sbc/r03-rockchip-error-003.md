@@ -58,7 +58,7 @@ sources:
 | i2c timeout（SCL 被拉低或从机挂死） | 电气/终端/上拉问题（I2C 电平/ESD 导致的随机错误） | 查 i2c-core 与日志；gpioget -c gpiochip0 42 | 回读状态寄存器；I2C 引脚（i2cX_SDA/SCL 复用） |
 | i2cdetect Permission denied（用户组/udev 权限） | 时钟/波特率/位定时误差（I2C 电平/ESD 导致的随机错误） | 查 i2c-tools 与日志；gpioset -c gpiochip0 42=1 | 重算时钟/位定时；I2C OLED（Linux i2c-dev / i2cdetect） |
 | i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） | 标志未清/FIFO 溢出（I2C 电平/ESD 导致的随机错误） | 查 DT i2c 节点与日志；gpiomon -c gpiochip0 42 | 清标志后重测；i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT |
-| Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 引脚复用/驱动配置错（I2C 电平/ESD 导致的随机错误） | 查 pinctrl i2c 复用与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） |
+| Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 引脚复用/驱动配置错（I2C 电平/ESD 导致的随机错误） | 查 pinctrl i2c 复用与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 对照勘误与手册；常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） |
 
 ## 命令 / 代码片段
 

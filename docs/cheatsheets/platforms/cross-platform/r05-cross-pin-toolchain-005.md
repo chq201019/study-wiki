@@ -62,7 +62,7 @@ sources:
 | 目标配置/编译 | ESP32-C3：idf.py build | RP2350：picotool info -a build/app.uf2 | ESP32-C3 与 RP2350 的差异：ESP-IDF esp-tls 默认基于 mbedTLS，启用 CA 校验与主机名校验，生产环境禁止关闭证书验证；握手错误用 mbedtls_strerror 定位，常见为 -0x2700 证书/时间/主机名；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（TLS 内存/栈占用优化）。|
 | 烧录/固件下载 | ESP32-C3：idf.py -p /dev/ttyACM0 flash monitor | RP2350：picotool load -x build/app.uf2 | ESP32-C3 与 RP2350 的差异：证书用 PEM/DER 解析，系统时间可通过 SNTP 或 RTC 同步，过期由应用处理；生产禁止跳过证书校验，双向 mTLS 配客户端证书并保护私钥；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（TLS 内存/栈占用优化）。|
 | 协议/串口调试 | ESP32-C3：esptool.py --chip esp32c3 chip_id | RP2350：screen /dev/ttyACM0 115200 | ESP32-C3 与 RP2350 的差异：双向 mTLS 需配置客户端证书与私钥并保护密钥存储；TLS 占 RAM/栈较大，按会话数裁剪配置；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（TLS 内存/栈占用优化）。|
-| 网络/空口验证 | ESP32-C3：esptool.py --chip esp32c3 read_mac | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2350 的差异：TLS 占用较多 RAM/栈，按会话数调整 mbedTLS 配置并复用连接，硬件加密加速以型号 TRM 与 SDK 菜单为准；非 W 板卡对外接 AT 模组配置 SSL 与证书槽位，先同步时间再发起 TLS 连接；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（TLS 内存/栈占用优化）。|
+| 网络/空口验证 | ESP32-C3：esptool.py --chip esp32c3 read_mac | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2350 的差异：TLS 占用较多 RAM/栈，按会话数调整 mbedTLS 配置并复用连接，硬件加密加速以型号 TRM 与 SDK 菜单为准；非 W 板卡对外接 AT 模组配置 SSL 与证书槽位，先同步时间再发起 TLS 连接；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（TLS 内存/栈占用优化）。|
 
 ## 命令 / 代码片段
 

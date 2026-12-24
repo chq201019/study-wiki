@@ -41,7 +41,7 @@ sources:
 3. **外设时钟使能与复位 / 中断控制器与标志清除**：中断需在 pinctrl 中设为 GPIO 功能并设置上下拉，以免悬浮抖动；高发向量/中断源 libgpiod gpiomon 边沿事件、GPIO0–GPIO4 IRQ 汇总到 GIC；中断标志通常写 1 清或在 ISR 读状态清零，未清标志会造成重复进入或丢失边沿。
 4. **定时器/PWM 寄存器 · 外设时钟使能与复位**：RTC（rk808/rk806 或内部 RTC）支持唤醒（按 PMIC/固件）；PWM 资源：Rockchip 也有 PWM 风扇/背光控制；关键寄存器 clock_gettime(CLOCK_MONOTONIC)、pwm-rockchip 驱动（rockchip,rk3568-pwm）；不同 SoC/内核版本 pwmchip 编号可能变化，务必先 `ls /sys/class/pwm/`；看门狗需在设备树启用并在用户态喂狗，否则重启
 5. **低功耗控制寄存器（外设时钟使能与复位）**：注意 eMMC/SD 数据落盘；相关寄存器 U-Boot 环境变量（按板级）、/sys/devices/system/cpu/cpu*/cpufreq/；进入前后按顺序设置唤醒源、清 pending、关闭未用时钟，并核实唤醒后的时钟恢复。
-6. **外设时钟使能与复位｜时钟使能、复位与访问前提**：评审与测试时重点看 GPIO_SWPORT_DDR_H/L（方向） 的外设时钟/复位是否已使能；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
+6. **外设时钟使能与复位｜时钟使能、复位与访问前提**：评审与测试时重点看 GPIO_SWPORT_DDR_H/L（方向） 的外设时钟/复位是否已使能；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 可用于核实构建目标与工具版本；写寄存器前核实外设未处于复位状态、位宽与保留位按手册处理。
 7. **外设时钟使能与复位 / 寄存器设定顺序（焦点 GPIO_SWPORT_DDR_H/L（方向））**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设定完成后回读 GPIO_SWPORT_DDR_H/L（方向） 与 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 核实写入生效。
 8. **中断优先级与并发 · 外设时钟使能与复位**：pwm-rockchip 中断等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **典型寄存器误配与勘误（外设时钟使能与复位）**：禁止把其他系列寄存器/位域套用到 RK3568/RK3566/RK3588；pinctrl 设定冲突导致外设不工作（同一引脚被多节点复用） 是「外设时钟使能与复位」高发异常；对照本篇手册与勘误表查验寄存器复位值、保留位和写入顺序。

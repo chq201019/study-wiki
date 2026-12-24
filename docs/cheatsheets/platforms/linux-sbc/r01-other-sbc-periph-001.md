@@ -42,9 +42,9 @@ sources:
 7. **UART**：关键寄存器/接口 /dev/ttySx、/dev/ttyAMAx、/dev/ttyUSBx；termios；minicom/picocom/stty；配置与用法：设备树 uart 节点；波特率/校验/流控；控制台占用串口需释放；易错/边界：console 占用；权限 dialout；3.3V TTL vs RS232；TX/RX/GND 接法。
 8. **存储与启动** 寄存器组：microSD/eMMC/NVMe/SPI NOR；bootloader（U-Boot/UEFI/EEPROM/bootrom）；刷机工具；使用要点：镜像烧录（dd/rpi-imager/rkdeveloptool/sunxi-fel/balenaEtcher）；备份原系统；限制条件：写错设备名会覆盖系统盘；供电不足掉盘；启动介质顺序/引导配置；初始化前先确认外设时钟/引脚复用与复位值。
 9. **ADC / IIO** — 配置入口 /sys/bus/iio/devices/iio:deviceN/in_voltageX_raw/scale；libiio；外接 ADS1115；读取 raw 与 scale 换算；BBB 内部 ADC 上限 1.8V；外接 ADC 通过 I2C/SPI；边界条件：输入必须限幅；ADC 参考电压/分压比影响结果；不要直接把 5V 接入 3.3V ADC；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
-10. **内核模块与驱动**：关键寄存器/接口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/$(uname -r)/build；配置与用法：编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；易错/边界：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误。
+10. **内核模块与驱动**：关键寄存器/接口 `insmod`/`modprobe`/`lsmod`/`modinfo`；/lib/modules/\$(uname -r)/build；配置与用法：编写 out-of-tree 模块需目标内核头文件与正确 ARCH/CROSS_COMPILE；易错/边界：内核版本升级后外部模块需重新编译(A Vermagic)；dmesg 查 probe 错误。
 11. **交叉编译 / 部署** 寄存器组：aarch64-linux-gnu-* / arm-linux-gnueabihf-* / riscv64-linux-gnu-*；CMake toolchain；scp/rsync；使用要点：目标架构与 libc 匹配；内核模块需目标内核头文件；容器/qemu-user 构建；限制条件：Exec format error 架构不对；GLIBC 版本不兼容；内核模块 vermagic 不匹配；初始化前先确认外设时钟/引脚复用与复位值。
-12. **内核模块** — 配置入口 /lib/modules/$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；边界条件：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+12. **内核模块** — 配置入口 /lib/modules/\$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；边界条件：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 
 ## 对照表
 

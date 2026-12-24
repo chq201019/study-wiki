@@ -62,7 +62,7 @@ sources:
 | 连接/收发 API | STM32F1：HAL_SPI_Transmit_DMA | RP2040：spi_set_baudrate | STM32F1 与 RP2040 的差异：SPI 走线短并共地，3.3V 电源加 100nF+10uF 去耦；网络参数写 SIPR/子网/网关与 Socket 端口/模式；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（以太网变压器与 RJ45 接线）。|
 | 协议/安全 API | STM32F1：HAL_GPIO_WritePin | RP2040：spi_write_blocking | STM32F1 与 RP2040 的差异：若用 LwIP 接入需实现 W5500 驱动与 netif 并在收包中断中及时排空 RX 缓冲；LwIP 接入时需实现 W5500 驱动与 netif 并保证收包中断/轮询及时，非 W 板卡若使用 GPIO23/24/25/29 的 SPI 引脚需避开板载无线占用（按板卡）；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（以太网变压器与 RJ45 接线）。|
 | 错误处理/重连 | STM32F1：PHY Link Down（网线/变压器/W5500 复位未完成） | RP2040：SPI0 时钟/模式不对导致读写错位（CPOL/CPHA/波特率） | STM32F1 与 RP2040 的差异：W5500 使用 SPI 模式 0、先以 10–20 MHz 验证通信再提高，CS 在事务全程拉低并满足建立/保持时间，INT 接 EXTI 下降沿且清 Sn_IR；Pico 系列 SPI0 使用 GPIO6–9（SCK/MISO/MOSI/CS，按官方 pinout 与板级确认），SPI 模式 0 先以 10–20 MHz 验证 W5500 版本寄存器再提高；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（以太网变压器与 RJ45 接线）。|
-| 调试/验证命令 | STM32F1：openocd -f interface/stlink.cfg -f target/stm32f1x.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | STM32F1 与 RP2040 的差异：W5500 复位后等待 PHY Link 就绪再开 Socket，网络参数（MAC/IP/子网/网关）与 Socket 端口/模式按寄存器写入；W5500 CS 事务全程拉低、INT 接 GPIO 边沿中断并清 Sn_IR，RST 复位后等待 PHY Link；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（以太网变压器与 RJ45 接线）。|
+| 调试/验证命令 | STM32F1：openocd -f interface/stlink.cfg -f target/stm32f1x.cfg | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | STM32F1 与 RP2040 的差异：W5500 复位后等待 PHY Link 就绪再开 Socket，网络参数（MAC/IP/子网/网关）与 Socket 端口/模式按寄存器写入；W5500 CS 事务全程拉低、INT 接 GPIO 边沿中断并清 Sn_IR，RST 复位后等待 PHY Link；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（以太网变压器与 RJ45 接线）。|
 
 ## 命令 / 代码片段
 

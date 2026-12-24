@@ -53,7 +53,7 @@ sources:
 | 设置 GPIO 输出 | gpioset gpiochip0 17=1 | libgpiod v2.x | v2 语法可能为 'gpioset -c gpiochip0 17=1'；输出高阻/上下拉用 '-b pull-up' 等选项按版本 |
 | 设备树反编译 | dtc -I dtb -O dts /boot/firmware/overlays/my.dtbo -o my.dts | dtc 1.7.x | 检查 overlay/引脚复用/GPIO 极性；修改后重新编译部署并重启 |
 | SSH/SCP 传输 | ssh pi@192.168.1.50 && scp app user@host:/home/user/ | OpenSSH 9.x | 首次连接确认指纹；密钥登录；主机 IP 用 'ip a'/路由器查；默认密码修改 |
-| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio $USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
+| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio \$USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
 | SPI 配置查看 | ls /dev/spidev* && dmesg \| grep -i spi | Linux | 设备树 spidev 节点/CS；驱动 probe 日志；权限 spi 组 |
 | 查看系统/CPU 温度 | uname -a && cat /proc/cpuinfo \| head -30 && cat /sys/class/thermal/thermal_zone0/temp | Linux | 温度单位为毫摄氏度（如 45000=45°C）；树莓派可用 'vcgencmd measure_temp' |
 

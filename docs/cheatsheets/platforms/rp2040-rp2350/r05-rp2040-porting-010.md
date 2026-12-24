@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | STM32F4：FLASH_ACR/OPTION 字节（读保护/安全启动相关，按系列） | RP2040：PADS_BANK0_GPIOx（上下拉/驱动强度） | 按「外接模组 TLS 会话槽位与内存」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | STM32F4：mbedtls_ssl_write | RP2040：AT+CIPCLOSE | 按「外接模组 TLS 会话槽位与内存」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | STM32F4：硬件加密加速未配置导致握手慢（时钟/库配置） | RP2040：时间未同步导致证书校验失败 | 按「外接模组 TLS 会话槽位与内存」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | STM32F4：STM32CubeMX -q project.ioc | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接模组 TLS 会话槽位与内存」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | STM32F4：STM32CubeMX -q project.ioc | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接模组 TLS 会话槽位与内存」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

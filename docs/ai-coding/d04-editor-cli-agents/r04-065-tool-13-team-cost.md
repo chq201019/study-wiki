@@ -39,7 +39,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景 DAC 波形与滤波输出：STM32G4 DAC_CR/DHR12R1 与 TIM6 触发、DMA 循环模式；RP2040 PWM 占空比与 PWM_CSR（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景 DAC 波形与滤波输出：STM32G4 DAC_CR/DHR12R1 与 TIM6 触发、DMA 循环模式；RP2040 PWM 占空比与 PWM_CSR（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-065）（补充：见「opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例」）
 
 ## 场景拆解与适用边界：opencode 团队策略成本与退出…（D04-new-065）

@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | 树莓派 5：/sys/kernel/tracing/（ftrace 事件开关，按内核配置） | RK3566：/sys/kernel/tracing/（ftrace 事件开关，按内核配置） | 按「Linux SCHED_DEADLINE」逐项改写并回归；先对照树莓派 5 与 RK3566 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | 树莓派 5：pthread_setschedparam | RK3566：pthread_setschedparam | 按「Linux SCHED_DEADLINE」逐项改写并回归；先对照树莓派 5 与 RK3566 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | 树莓派 5：gpioinfo: error: ... Permission denied（用户不在 gpio 组或未用 sudo） | RK3566：gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未配置或 line 名称缺失） | 按「Linux SCHED_DEADLINE」逐项改写并回归；先对照树莓派 5 与 RK3566 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | 树莓派 5：pinctrl get 12 | RK3566：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/board.dtb > board.dts | 按「Linux SCHED_DEADLINE」逐项改写并回归；先对照树莓派 5 与 RK3566 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | 树莓派 5：pinctrl get 12 | RK3566：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/board.dtb > board.dts | 按「Linux SCHED_DEADLINE」逐项改写并回归；先对照树莓派 5 与 RK3566 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

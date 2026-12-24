@@ -54,7 +54,7 @@ sources:
 | PlatformIO 编译烧录 | pio run -e uno -t upload && pio device monitor -b 115200 | PlatformIO Core 6.x | platformio.ini 配置 board/framework/upload_port；库依赖 |
 | 读取/写熔丝位 | avrdude -c usbasp -p m328p -U hfuse:r:-:h -U lfuse:r:-:h -U efuse:r:-:h | avrdude 8.0 | 先读后写并备份；CKDIV8/BOOTSZ/BODLEVEL/RSTDISBL/DWEN 风险高 |
 | ISP 读芯片签名 | avrdude -c usbasp -p m328p -U signature:r:-:h | avrdude 8.0 | 确认 1E 95 0F（ATmega328P）；接线/供电/降速 -B 32 |
-| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups $USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
+| 串口/ISP 权限 | ls -l /dev/ttyUSB0 /dev/ttyACM0 && groups \$USER | Linux | 用户加入 dialout 组并重新登录；CH340 驱动；避免 ModemManager 抢占串口 |
 | 编译错误定位 | avr-gcc -mmcu=m328p -DF_CPU=16000000UL -Os -Wall -Wextra -Wl,-Map=app.map -o app.elf app.c | avr-gcc 7.3.0 | region overflow 查 .map；未定义引用查库链接；中断向量/ISR 名称 |
 
 ## 命令 / 代码片段

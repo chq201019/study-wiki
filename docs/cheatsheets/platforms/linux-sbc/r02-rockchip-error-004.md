@@ -39,7 +39,7 @@ sources:
 1. **定时器/PWM 无输出｜错误域与排查总览**：RK3568/RK3566/RK3588（RK3588S（Orange Pi 5 / Radxa Rock 5A））在 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 下排查「定时器/PWM 无输出」时，先区分构建/烧录/启动/运行时/外设设定五类异常；本篇以 gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） 与 sysfs gpio 编号换算错误（未按 bank×32+port×8+pin） 为入口，结合本篇版本手册定位。
 2. **定时器/PWM 无输出 / 典型错误与触发条件**：gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED）；pinctrl 设置冲突导致外设不工作（同一引脚被多节点复用）。记录完整报错文本、退出码、复位原因与复现步骤，防止只凭最后一行日志猜测。
 3. **根因定位（寄存器与状态） · 定时器/PWM 无输出**：写代码前先锁定 sysfs gpio 编号换算错误（未按 bank×32+port×8+pin） 与写 duty_cycle 报 EINVAL（period/duty 顺序或范围错误） 的设置是否与目标系列匹配；GRF_GPIOx_y_DRV/ PULL（驱动/上下拉）、rtc 节点 /dev/rtc0（hctosys/wakealarm） 与 gpio-keys 中断（设备树） 标志位需回读；比对外设时钟/复位、引脚复用与启动设置。
-4. **定位命令与日志（定时器/PWM 无输出）**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
+4. **定位命令与日志（定时器/PWM 无输出）**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **定时器/PWM 无输出｜修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设定方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读复验。
 6. **定时器/PWM 无输出 / 中断相关错误边界**：Linux GPIO 中断：设备树 gpio-keys/gpio-leds/外设节点设置 `interrupt-parent = <&gpioX>; interrupts = <RK_Pxy IRQ_TYPE_EDGE_FALLING>;`；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
 7. **定时器/PWM 错误边界 · 定时器/PWM 无输出**：PWM 控制器（pwm-rockchip）借助 `/sys/class/pwm/pwmchipN` 暴露，通道数按 SoC TRM 与 DT；RK3568/RK3588 内置多路 PWM（pwm-rockchip 驱动），通道借助 DT 节点与 pinctrl 复用引出到排针（如 PWM3/PWM4 等，按板级原理图）；无输出查验时钟源/分频/周期/通道使能/输出极性，PWM 频率按时钟/((PSC+1)(ARR+1)) 或相应公式重算，必要时用示波器查明。
@@ -54,7 +54,7 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/复验 |
 | --- | --- | --- | --- |
 | gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） | 定时器/PWM 无输出相关现象/触发条件 | 查 GRF_GPIOx_y_DRV/ PULL（驱动/上下拉） 与日志；gpio-keys 中断（设备树） | 先复核时钟/复位；参考 gpiomon -c gpiochip0 42 |
-| pinctrl 设置冲突导致外设不工作（同一引脚被多节点复用） | 定时器/PWM 无输出相关现象/触发条件 | 查 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>） 与日志；libgpiod gpiomon 边沿事件 | 回读状态寄存器；参考 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
+| pinctrl 设置冲突导致外设不工作（同一引脚被多节点复用） | 定时器/PWM 无输出相关现象/触发条件 | 查 pinctrl-rockchip 设备树节点（rockchip,pins = &lt;bank RK_Pxy RK_FUNC_GPIO &pcfg_pull_up>） 与日志；libgpiod gpiomon 边沿事件 | 回读状态寄存器；参考 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
 | sysfs gpio 编号换算错误（未按 bank×32+port×8+pin） | 定时器/PWM 无输出相关现象/触发条件 | 查 /sys/kernel/debug/pinctrl/ 与日志；GPIO0–GPIO4 IRQ 汇总到 GIC | 查验引脚复用；参考 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins |
 | pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_SWPORT_DR_H/L（数据） 与日志；pwm-rockchip 中断 | 清标志后重测；参考 ls /sys/class/pwm/ |
 | 写 duty_cycle 报 EINVAL（period/duty 顺序或范围错误） | 定时器/PWM 无输出相关现象/触发条件 | 查 GPIO_SWPORT_DDR_H/L（方向） 与日志；I2C/SPI/UART DMA 中断 | 对照勘误表；参考 echo 0 > /sys/class/pwm/pwmchip0/export |

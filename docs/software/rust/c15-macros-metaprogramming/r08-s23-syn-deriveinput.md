@@ -70,7 +70,7 @@ verified_at: "2026-12-17"
 
 1. 可核验要点：宏展开后的重复（对应「syn 解析 DeriveInput 字段列表」） impl、重复 struct 与重复常量会触发（核对「syn 解析 DeriveInput 字段列表」） E0119 或 E0428（「syn 解析 DeriveInput 字段列表」），排查时优先展开宏并搜索生成项名称（按「syn 解析 DeriveInput 字段列表」核对），可结合「syn 解析 DeriveInput 字段列表」的最小程序复现。
 2. 教学要点：讲「syn 解析 DeriveInput 字段列表」时先说明`macro_rules` 宏规则按定义顺序自上而下匹配（见「syn 解析 DeriveInput 字段列表」），命中第一条后立即展开（「syn 解析 DeriveInput 字段列表」），全部不匹配时编译器报告（核对「syn 解析 DeriveInput 字段列表」） no rules expected the token（「syn 解析 DeriveInput 字段列表」），再让学习者用反例验证，这一点在「syn 解析 DeriveInput 字段列表」中很关键。
-3. 事实核对：在「syn 解析 DeriveInput 字段列表」中，声明宏按定义位置的文本作用域查找（核对「syn 解析 DeriveInput 字段列表」），`#[macro_export]` 把宏导出到 crate 根（见「syn 解析 DeriveInput 字段列表」），$crate 指回定义宏的（「syn 解析 DeriveInput 字段列表」） crate，跨 crate 调用时需一并导出依赖项（按「syn 解析 DeriveInput 字段列表」核对），用于示例时请保留命令与版本记录，在「syn 解析 DeriveInput 字段列表」中需再次确认。
+3. 事实核对：在「syn 解析 DeriveInput 字段列表」中，声明宏按定义位置的文本作用域查找（核对「syn 解析 DeriveInput 字段列表」），`#[macro_export]` 把宏导出到 crate 根（见「syn 解析 DeriveInput 字段列表」），\$crate 指回定义宏的（「syn 解析 DeriveInput 字段列表」） crate，跨 crate 调用时需一并导出依赖项（按「syn 解析 DeriveInput 字段列表」核对），用于示例时请保留命令与版本记录，在「syn 解析 DeriveInput 字段列表」中需再次确认。
 4. 边界说明：cfg 宏展开为编译期布尔常量（见「syn 解析 DeriveInput 字段列表」），`#[cfg_attr(cond, attr)]` 按条件附加属性，`compile_error` 宏在宏展开中输出自定义编译诊断（参照「syn 解析 DeriveInput 字段列表」），为「syn 解析 DeriveInput 字段列表」设计测试时应覆盖此规则，可回到「syn 解析 DeriveInput 字段列表」检查表。
 
 ## 示例与验证

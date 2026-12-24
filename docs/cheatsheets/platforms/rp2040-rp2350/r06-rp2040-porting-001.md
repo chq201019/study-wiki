@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | nRF52：WDT->RUNSTATUS（运行状态）与 POWER->RESETREAS（复位原因寄存器，含看门狗位，按型号 PS） | RP2040：PSM->WDSEL（看门狗复位时哪些外设/电源域复位，按 TRM 核对） | 按「外部看门狗监控芯片」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | nRF52：nrfx_wdt_init / nrfx_wdt_channel_alloc / nrfx_wdt_feed | RP2040：watchdog_enable | 按「外部看门狗监控芯片」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | nRF52：复位原因未清导致启动误判 | RP2040：低功耗 Dormant 期间看门狗行为与唤醒源未按 TRM 配置 | 按「外部看门狗监控芯片」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | nRF52：west --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外部看门狗监控芯片」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | nRF52：west --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外部看门狗监控芯片」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

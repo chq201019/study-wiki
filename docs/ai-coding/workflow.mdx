@@ -599,7 +599,7 @@ git diff --name-only | Where-Object { $_ -and ($declared -notcontains $_) }
 | 可用平台与模型 | macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型。（D01-inplace-025） |
 | CLI/配置命令或快捷键实例 | `opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider、permission 与 agent。`（D01-inplace-025） |
 | 权限/沙箱能力 | permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划。（D01-inplace-025） |
-| 补充事实与适用版本 | opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。适用版本：2026-12 当前稳定版（D01-inplace-025） |
+| 补充事实与适用版本 | opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则。适用版本：2026-12 当前稳定版（D01-inplace-025） |
 | 官方来源 URL 与核验日期 | [opencode 文档](https://opencode.ai/docs/)；[opencode 仓库](https://github.com/sst/opencode)；核验日期：2026-12-16（核验日期 2026-12-16；价格、配额与模型清单属易变信息，以官网当前结算/发布页为准。）（D01-inplace-025） |
 
 ### 命令与模板示例
@@ -787,7 +787,7 @@ codex --version | tee /tmp/r03_D04-inplace-001.log
 
 交付证据应包括命令、版本、diff、失败日志与复核日期（补充：见「agent 开发工作流」）。对 Claude Code（终端编码代理 / IDE 插件 · Anthropic） 而言，特别要检查默认逐次询问工具调用；--permission-mode plan 只读规划… 与订阅与 API 的留存/训练规则依 Anthropic Privacy Policy…… 是否已有对应检查项；无法自动验证的部分写明人工步骤与责任人（D04-inplace-001）（补充：见「agent 开发工作流」）。
 
-页面 D04-inplace-001 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 66/4095、Vref 3300 mV → 53 mV；周期 1162 tick、占空比 257‰ → 比较值 299；4362 mA 经 22 mΩ 检流 → 959 mV；输入 2462 token、输出 762 token 按 0.30/1.20 美元每百万 token 估算 $0.001653。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「agent 开发工作流」）。
+页面 D04-inplace-001 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 66/4095、Vref 3300 mV → 53 mV；周期 1162 tick、占空比 257‰ → 比较值 299；4362 mA 经 22 mΩ 检流 → 959 mV；输入 2462 token、输出 762 token 按 0.30/1.20 美元每百万 token 估算 \$0.001653。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「agent 开发工作流」）。
 
 ### 要点（8 条，D04-inplace-001）
 

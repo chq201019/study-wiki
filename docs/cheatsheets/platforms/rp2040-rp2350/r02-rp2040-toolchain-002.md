@@ -40,7 +40,7 @@ sources:
 2. **安装与版本排查（OpenOCD/GDB 脚本）**：picotool load -x build/blink.uf2；picotool reboot -u。先查明编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **OpenOCD/GDB 脚本｜目标芯片/板级选择**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；运用本页文档版本比对目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **OpenOCD/GDB 脚本 / 构建与设定命令**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
-5. **烧录与下载命令 · OpenOCD/GDB 脚本**：minicom -D /dev/ttyACM0 -b 115200；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
+5. **烧录与下载命令 · OpenOCD/GDB 脚本**：minicom -D /dev/ttyACM0 -b 115200；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
 6. **调试器与 GDB/寄存器查看（OpenOCD/GDB 脚本）**：ninja -C build；需查看 picotool info -a build/blink.uf2 或 picotool reboot -u 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **OpenOCD/GDB 脚本｜GPIO/定时器观测命令**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；结合调试命令测试 picotool info -a build/blink.uf2 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **OpenOCD/GDB 脚本 / 日志、串口与错误定位**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。

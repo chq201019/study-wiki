@@ -38,14 +38,14 @@ sources:
 
 1. **GPIO/寄存器查看命令 / 工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。本篇聚焦「GPIO/寄存器查看命令」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **安装与版本查验 · GPIO/寄存器查看命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；minicom -D /dev/ttyACM0 -b 115200。先查明编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
-3. **目标芯片/板级选择（GPIO/寄存器查看命令）**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；运用本篇文档版本比对目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
+3. **目标芯片/板级选择（GPIO/寄存器查看命令）**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；运用本篇文档版本比对目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **GPIO/寄存器查看命令｜构建与设置命令**：ninja -C build；picotool info -a build/blink.uf2。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，以免把调试设置带入发布版本。
 5. **GPIO/寄存器查看命令 / 烧录与下载命令**：picotool load -x build/blink.uf2；picotool reboot -u。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
 6. **调试器与 GDB/寄存器查看 · GPIO/寄存器查看命令**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；须查看 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 或 minicom -D /dev/ttyACM0 -b 115200 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（GPIO/寄存器查看命令）**：ninja -C build；结合调试命令复验 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
-8. **GPIO/寄存器查看命令｜日志、串口与错误定位**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
+8. **GPIO/寄存器查看命令｜日志、串口与错误定位**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **GPIO/寄存器查看命令 / 固件校验、熔丝/选项与回读**：实板测试重点 picotool load -x build/blink.uf2 的校验/回读选项；GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） 高发于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并核实恢复方法。
-10. **低功耗与功耗测量命令 · GPIO/寄存器查看命令**：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 或外接电流表测试各模式电流与唤醒周期。
+10. **低功耗与功耗测量命令 · GPIO/寄存器查看命令**：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；使用 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 或外接电流表测试各模式电流与唤醒周期。
 11. **迁移与复现构建（GPIO/寄存器查看命令）**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **GPIO/寄存器查看命令｜来源与核验**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

@@ -55,7 +55,7 @@ sources:
 | Linux 内核日志 | dmesg -w | util-linux | 驱动 probe/引脚冲突/电源/USB 错误；Ctrl+C 退出；配合 'journalctl -k' |
 | 查看运行时设备树 | ls /proc/device-tree/ && cat /proc/device-tree/model | Linux | 确认板卡 model/dtb 是否匹配；查看 gpio/pinctrl 节点 status |
 | CAN 总线上线 | sudo ip link set can0 up type can bitrate 500000 && candump can0 | can-utils 2023.03 | 需 CAN 控制器驱动/overlay（如 MCP2515）；120Ω 终端；bus-off 排查 |
-| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio $USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
+| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio \$USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
 
 ## 命令 / 代码片段
 

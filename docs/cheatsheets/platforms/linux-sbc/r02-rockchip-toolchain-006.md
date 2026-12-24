@@ -41,7 +41,7 @@ sources:
 3. **SDK 安装与版本排查｜目标芯片/板级选择**：cat /sys/class/gpio/gpiochip0/label；使用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **SDK 安装与版本复核 / 构建与设定命令**：wdctl / systemctl status watchdog（查看看门狗状态）；dmesg | grep -i pinctrl。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
 5. **烧录与下载命令 · SDK 安装与版本排查**：gpiodetect；gpioinfo。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
-6. **调试器与 GDB/寄存器查看（SDK 安装与版本查验）**：gpioget -c gpiochip0 42；需查看 gpioset -c gpiochip0 42=1 或 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
+6. **调试器与 GDB/寄存器查看（SDK 安装与版本查验）**：gpioget -c gpiochip0 42；需查看 gpioset -c gpiochip0 42=1 或 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **SDK 安装与版本复核｜GPIO/定时器观测命令**：wdctl / systemctl status watchdog（查看看门狗状态）；结合调试命令测试 gpioset -c gpiochip0 42=1 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **SDK 安装与版本查验 / 日志、串口与错误定位**：cat /sys/class/gpio/gpiochip0/label；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **固件校验、熔丝/选项与回读 · SDK 安装与版本比对**：记录与复现时保留 gpiodetect 的校验/回读选项；overlay 不生效（内核版本/DT 路径不对或 U-Boot 未加载） 高发于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并查明恢复方法。
@@ -72,14 +72,14 @@ wdctl / systemctl status watchdog（查看看门狗状态）
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 RK3568（Rock 3A / 泰山派） 的「SDK 安装与版本排查」复核清单排查 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 RK3568（Rock 3A / 泰山派） 的「SDK 安装与版本排查」复核清单排查 gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts，以免把其他系列或旧版本的设定套用到本篇对象。迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - overlay 不生效（内核版本/DT 路径不对或 U-Boot 未加载）。
 - Mainline 与 BSP 设备树引脚编号/外设可用性不同。
 - gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设置或 line 名称缺失）。
-- 设定边界：gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 不可直接照搬其他型号的复用/时钟/中断设置，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。
+- 设定边界：gpioset -c gpiochip0 42=1 与 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 不可直接照搬其他型号的复用/时钟/中断设置，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
@@ -89,7 +89,7 @@ wdctl / systemctl status watchdog（查看看门狗状态）
 ## 实作任务单
 
 - 任务 A（RK3568（Rock 3A / 泰山派））：围绕「SDK 安装与版本复核」在 gpioset -c gpiochip0 42=1 上搭建最小测试，记录 `gpiomon -c gpiochip0 42` 的输出，并查验 `GRF_GPIOx_y_DRV/ PULL（驱动/上下拉）` 的读回值。
-- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `/dev/watchdog（dw_wdt）` 与 `I2C/SPI/UART DMA 中断` 查验周期、触发沿与标志清除，记录实测波形。
+- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `/dev/watchdog（dw_wdt）` 与 `I2C/SPI/UART DMA 中断` 查验周期、触发沿与标志清除，记录实测波形。
 - 任务 C：构造「pwmchip export 报 EINVAL/EBUSY（pwm 节点未启用或引脚未 pinmux）」边界场景，按本页定位步骤排查并用 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 复验，保留修改前后寄存器/日志截图。
 - 验收记录：型号 RK3568（Rock 3A / 泰山派）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜范围：GPIO/中断/定时器/PWM/低功耗｜核验人/日期：______。
 

@@ -92,14 +92,14 @@ echo 'verify  UART done'
 
 ## 使用与核验建议
 
-阅读本篇后可直接按 ESP32-C3 ↔ RP2350 的「UART 日志捕获与时间戳命令」查验清单查验 openocd -f board/esp32c3-builtin.cfg 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH，防止把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+阅读本篇后可直接按 ESP32-C3 ↔ RP2350 的「UART 日志捕获与时间戳命令」查验清单查验 openocd -f board/esp32c3-builtin.cfg 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH，防止把其他系列或旧版本的设定套用到本篇对象。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - RP2350：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节。
 - RP2350：波特率误差（uart_set_baudrate 运用 48 MHz 外设时钟计算）。
 - RP2350：TX/RX 未交叉或未共地导致无日志/乱码。
-- 设定边界：openocd -f board/esp32c3-builtin.cfg 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 不可直接照搬其他型号的复用/时钟/中断设置，需按 ESP32-C3 Technical Reference Manual v1.3 对照复位值与保留位。
+- 设定边界：openocd -f board/esp32c3-builtin.cfg 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 不可直接照搬其他型号的复用/时钟/中断设置，需按 ESP32-C3 Technical Reference Manual v1.3 对照复位值与保留位。
 - 版本边界：ESP-IDF v5.5.x；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
@@ -109,7 +109,7 @@ echo 'verify  UART done'
 ## 总线实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2350）：围绕「UART 日志捕获与时间戳命令」在 openocd -f board/esp32c3-builtin.cfg 上搭建最小测试，记录 `riscv32-esp-elf-gdb build/app.elf` 的输出，并复核 `ESP32-C3：UART_CONF1_REG` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉排查，对照 `ESP32-C3：UART_CLKDIV_REG` 与 `ESP32-C3：USB CDC 串口（GPIO18/19）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉排查，对照 `ESP32-C3：UART_CLKDIV_REG` 与 `ESP32-C3：USB CDC 串口（GPIO18/19）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 ESP32-C3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜总线：UART（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
@@ -127,7 +127,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：红外接收头（GPIO3，RMT RX）；RP2350：GPIO0 TX / GPIO1 RX（UART0） | openocd -f board/esp32c3-builtin.cfg / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平核对 | |
+| 本页引脚组合 | ESP32-C3：红外接收头（GPIO3，RMT RX）；RP2350：GPIO0 TX / GPIO1 RX（UART0） | openocd -f board/esp32c3-builtin.cfg / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平核对 | |
 | 寄存器与标志 | ESP32-C3：UART_STATUS_REG / ESP32-C3：UART_INT_RAW_REG | 示例地址 0x5F；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
 | 时序参数（示例） | 速率 200000 Hz；位定时示例 500 kbit/s；采样点 82% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 轮询超时 38 ms；清标志后重试并记录波形 | |

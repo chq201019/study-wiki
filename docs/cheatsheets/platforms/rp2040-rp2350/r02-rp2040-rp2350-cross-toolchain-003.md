@@ -38,14 +38,14 @@ sources:
 
 1. **USB/串口设备权限排查 / 工具链与版本基线**：RP2040 ↔ RP2350 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。本篇聚焦「USB/串口设备权限排查」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **安装与版本查验 · USB/串口设备权限排查**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；minicom -D /dev/ttyACM0 -b 115200。先核实编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
-3. **目标芯片/板级选择（USB/串口设备权限排查）**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；运用本篇文档版本查验目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
+3. **目标芯片/板级选择（USB/串口设备权限排查）**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；运用本篇文档版本查验目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **USB/串口设备权限排查｜构建与设定命令**：ninja -C build；picotool info -a build/blink.uf2。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
 5. **USB/串口设备权限排查 / 烧录与下载命令**：picotool load -x build/blink.uf2；picotool reboot -u。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
 6. **调试器与 GDB/寄存器查看 · USB/串口设备权限排查**：openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；需查看 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 或 minicom -D /dev/ttyACM0 -b 115200 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（USB/串口设备权限排查）**：ninja -C build；结合调试命令复验 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
-8. **USB/串口设备权限排查｜日志、串口与错误定位**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
+8. **USB/串口设备权限排查｜日志、串口与错误定位**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **USB/串口设备权限排查 / 固件校验、熔丝/选项与回读**：实板测试重点 picotool load -x build/blink.uf2 的校验/回读选项；picotool: no RP2040 found in BOOTSEL mode 高发于烧录链路或目标设定故障；须改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
-10. **低功耗与功耗测量命令 · USB/串口设备权限排查**：RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；使用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 或外接电流表测试各模式电流与唤醒周期。
+10. **低功耗与功耗测量命令 · USB/串口设备权限排查**：RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；测量前断开调试器与指示灯，查明所有未用引脚/时钟已处理；使用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 或外接电流表测试各模式电流与唤醒周期。
 11. **迁移与复现构建（USB/串口设备权限排查）**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **USB/串口设备权限排查｜来源与核验**：核验日期 2026-12-16；基于 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

@@ -41,7 +41,7 @@ sources:
 6. **交叉编译/部署** — 配置入口工具链前缀 aarch64-linux-gnu- / arm-linux-gnueabihf- / riscv64-linux-gnu-；CMake toolchain；qemu-user；确认目标架构（arm64/armhf/riscv64）与 libc 版本；静态编译或拷贝所需库；边界条件：Exec format error 多为架构不匹配；GLIBC 版本不匹配需在目标或容器中编译；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 7. **权限与 udev**：关键寄存器/接口 gpio/i2c/spi/dialout 组；/etc/udev/rules.d/*.rules；配置与用法：将用户加入对应组并重新登录；为自定义 USB 设备写 udev 规则；易错/边界：只改组未重新登录不生效；root 运行 GUI 应用可能带来环境差异。
 8. **UART / console** 寄存器组：/dev/ttySx、/dev/ttyAMAx、/dev/ttyUSBx；termios；stty/minicom/picocom；使用要点：配置波特率/数据位/校验/流控；确认不被 console 占用；用户加入 dialout 组；限制条件：收不到数据：TX/RX 反接、GND 未共地、console 占用、baud 不匹配、3.3V/5V 电平；初始化前先确认外设时钟/引脚复用与复位值。
-9. **内核模块** — 配置入口 /lib/modules/$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；边界条件：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
+9. **内核模块** — 配置入口 /lib/modules/\$(uname -r)/build；insmod/modprobe/lsmod/depmod/modinfo；dmesg；out-of-tree 模块编译；设备树匹配 compatible；platform/i2c/spi 驱动框架；边界条件：内核头文件缺失/版本不匹配；模块签名/安全启动限制；probe 顺序；调试时先用最小寄存器读回/状态寄存器确认外设就绪。
 10. **设备树 DT / Overlay**：关键寄存器/接口 dts/dtsi/dtb；dtc / fdtdump / fdtoverlay；/proc/device-tree；config.txt（Pi）/extlinux.conf（RK）；配置与用法：描述引脚复用、外设节点、GPIO 极性、status = "okay"；overlay 动态修改；易错/边界：dtb/内核版本匹配；overlay 名称/路径/兼容字符串；修改后重启验证。
 11. **GPIO 字符设备** 寄存器组：/dev/gpiochipN；libgpiod v2 API（gpiod_chip_open / line request）；/sys/class/gpio（旧）；使用要点：request 输出/输入/中断线；bias 上拉/下拉/禁用；消费电子标签；限制条件：不同内核/libgpiod 版本 API 不同；引脚可能被驱动占用；权限/udev 组；初始化前先确认外设时钟/引脚复用与复位值。
 12. **I2C 控制器** — 配置入口 /dev/i2c-N；i2c-dev ioctl I2C_SLAVE/I2C_RDWR；i2cdetect/i2cget/i2cset/i2ctransfer；smbus2；内核 I2C adapter；设备树节点/overlay 使能；7/10-bit 地址；时钟频率；边界条件：Remote I/O error 多为 wiring/地址/上拉；SMBus 块传输限制；i2c 权限组；调试时先用最小寄存器读回/状态寄存器确认外设就绪。

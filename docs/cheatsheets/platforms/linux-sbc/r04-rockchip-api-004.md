@@ -48,7 +48,7 @@ sources:
 7. **PWM 调光与限流（API 与寄存器）｜超时、重试与故障恢复 API**：PWM 无输出（引脚 pinmux 未设为 pwmX 或被其他外设占用）；超时/重试次数要有上限并记录日志；外设挂死时先复位外设/关闭再重新初始化，勿无限循环等待。
 8. **PWM 调光与限流（API 与寄存器）｜五类主题 API 交叉对照**：同页还需对照 ADC/模拟采样：iio_info | head -50 查看 SARADC 通道；电源/低功耗：cat /sys/class/regulator/regulator.*/name；电机/执行器：gpioset；电池/充电管理：cat /sys/class/power_supply/*/voltage_now；同平台多外设共用引脚/DMA/中断时统一分配资源。
 9. **PWM 调光与限流（API 与寄存器）｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享外设访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
-10. **PWM 调光与限流（API 与寄存器）｜调试与测试 API 用法**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试测试。
+10. **PWM 调光与限流（API 与寄存器）｜调试与测试 API 用法**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试测试。
 11. **PWM 调光与限流（API 与寄存器）｜迁移与 API 替换**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；替换 SDK/平台时列出本篇 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
 12. **PWM 调光与限流（API 与寄存器）｜来源与核验**：核验日期 2026-12-16；依据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 

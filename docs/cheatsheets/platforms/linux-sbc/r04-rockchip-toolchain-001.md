@@ -44,7 +44,7 @@ sources:
 3. **电源去耦与地回流（命令与复验）｜安装与版本查验**：gpioinfo；gpioget -c gpiochip0 42。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **电源去耦与地回流（命令与复验）｜目标/外设设置**：先复核 cat /sys/class/thermal/thermal_zone0/temp 相应的电源/低功耗外设启用、引脚与时钟设置；/sys/class/hwmon/、/sys/power/state 在菜单/设备树/初始化代码中核实。
 5. **电源去耦与地回流（命令与复验）｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
-6. **电源去耦与地回流（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/hwmon/ 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **电源去耦与地回流（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/hwmon/ 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **电源去耦与地回流（命令与复验）｜波形与日志复验**：板载 PMIC（RK806/RK808 等）由 regulator 框架管理（/sys/class/regulator/）；用示波器/万用表/逻辑分析仪查验 GND（多排针共地，电机/大电流独立回路单点汇接） 与板载 PMIC/稳压器与电源指示（按板卡） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **电源去耦与地回流（命令与复验）｜日志与错误定位**：5V 排针带大负载导致板卡重启/掉压；低功耗唤醒失败（唤醒源未设置/固件不支持）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **电源去耦与地回流（命令与复验）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：gpioinfo；PWM/定时输出：gpioget -c gpiochip0 42；电机/执行器：gpioset -c gpiochip0 42=1；电池/充电管理：gpiomon -c gpiochip0 42；切换外设时核实引脚复用、时钟与电源域无冲突。

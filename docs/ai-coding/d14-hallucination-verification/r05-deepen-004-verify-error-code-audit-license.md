@@ -127,8 +127,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：专题：错误码核验（GNSS/NFC…」核对：GNSS 无定位 | 天线被遮挡/冷启动时间不足/供电不足 | 串口看 GGA 质量与卫星数 | 室外 2 min 内 quality≥1 且 satellites≥4 |
 | 检查维度 2 | 「深化：专题：错误码核验（GNSS/NFC…」核对：NMEA 校验错误 | XOR 校验计算范围或换行处理错误 | 原始字节 + 校验脚本 | 每条句子校验通过率 100% |
 | 检查维度 3 | 「深化：专题：错误码核验（GNSS/NFC…」核对：NFC 读不到 | 天线失谐/协议模式不匹配/距离远 | 示波器看 13.56 MHz 载波 + 手机测试 | NTAG 在 2 cm 内稳定识别 |
-| 检查维度 4 | 「深化：专题：错误码核验（GNSS/NFC…」核对：码值带栈/版本/符号 | 是否满足「码值带栈/版本/符号」 | 命令 `grep -rn 'WIFI_REASON_AUTH_FAIL' $IDF_PATH… | 通过 / 需复核（D14-deepen-004） |
-| 检查维度 5 | 「深化：专题：错误码核验（GNSS/NFC…」核对：头文件/规范核对 | 是否满足「头文件/规范核对」 | 命令 `grep -rn 'WIFI_REASON_AUTH_FAIL' $IDF_PATH… | 通过 / 需复核（D14-deepen-004） |
+| 检查维度 4 | 「深化：专题：错误码核验（GNSS/NFC…」核对：码值带栈/版本/符号 | 是否满足「码值带栈/版本/符号」 | 命令 `grep -rn 'WIFI_REASON_AUTH_FAIL' \$IDF_PATH… | 通过 / 需复核（D14-deepen-004） |
+| 检查维度 5 | 「深化：专题：错误码核验（GNSS/NFC…」核对：头文件/规范核对 | 是否满足「头文件/规范核对」 | 命令 `grep -rn 'WIFI_REASON_AUTH_FAIL' \$IDF_PATH… | 通过 / 需复核（D14-deepen-004） |
 
 ## token/重试预算表（D14-deepen-004）
 

@@ -62,7 +62,7 @@ sources:
 | 目标配置/编译 | ESP32-C3：idf.py menuconfig # Wi-Fi/BLE/802.15.4/以太网组件配置 | RP2040：picotool info -a build/app.uf2 | ESP32-C3 与 RP2040 的差异：BLE 广播间隔 20–100 ms 常为发现速度与功耗折中；Pico W 的 BLE 与 Wi-Fi 共用 CYW43439 与天线，BLE 协议栈使用 pico-sdk 的 BTstack 示例，需先 cyw43_arch_init 再启动 BTstack HCI；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（BLE Mesh/Thread 共存）。|
 | 烧录/固件下载 | ESP32-C3：idf.py -p /dev/ttyACM0 monitor | RP2040：picotool load -x build/app.uf2 | ESP32-C3 与 RP2040 的差异：连接参数（min/max interval、latency、timeout）需满足对端规范并避免 Android/iOS 拒绝；广播间隔、连接参数与 GATT 属性表按 BTstack 配置并检查内存/属性表长度；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（BLE Mesh/Thread 共存）。|
 | 协议/串口调试 | ESP32-C3：idf.py size-components | RP2040：screen /dev/ttyACM0 115200 | ESP32-C3 与 RP2040 的差异：GATT 服务/特征值由 16-bit UUID 或 128-bit UUID 定义，Notify 需 CCCD 订阅且 MTU 协商后按有效负载分包；GPIO23/24/25/29 被板载无线占用不可复用；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（BLE Mesh/Thread 共存）。|
-| 网络/空口验证 | ESP32-C3：idf.py --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：配对优先 LE Secure Connections，调试阶段可用 Just Works 但量产需绑定与密钥存储；非 W 板卡需 UART 外接 BLE AT 模组；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（BLE Mesh/Thread 共存）。|
+| 网络/空口验证 | ESP32-C3：idf.py --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：配对优先 LE Secure Connections，调试阶段可用 Just Works 但量产需绑定与密钥存储；非 W 板卡需 UART 外接 BLE AT 模组；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（BLE Mesh/Thread 共存）。|
 
 ## 命令 / 代码片段
 

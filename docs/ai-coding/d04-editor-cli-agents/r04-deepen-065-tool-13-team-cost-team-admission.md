@@ -40,7 +40,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景 DAC 波形与滤波输出：STM32G4 DAC_CR/DHR12R1 与 TIM6 触发、DMA 循环模式；RP2040 PWM 占空比与 PWM_CSR（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景 DAC 波形与滤波输出：STM32G4 DAC_CR/DHR12R1 与 TIM6 触发、DMA 循环模式；RP2040 PWM 占空比与 PWM_CSR（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-deepen-065）（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）
 
 ## 场景拆解与适用边界：深化：opencode 团队策略成本…（D04-deepen-065）
@@ -49,7 +49,7 @@ sources:
 
 若要把本页 tool-13-team-cost-team-admission 迁移到新芯片、新 SDK 或新工具版本，先重跑 git diff --check && idf.py set-target esp32s3… 与关键边界样例，确认 permission 可按 edit/bash/webfetch 设 ask/allow… 与会话与配置保存在本地项目目录，模型请求发往所选 provider；数据留存/训练取决于…… 的检查仍然有效，再更新来源日期与适用版本（D04-deepen-065）。
 
-页面 D04-deepen-065 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 381/4095、Vref 3300 mV → 307 mV；周期 1381 tick、占空比 481‰ → 比较值 664；581 mA 经 41 mΩ 检流 → 238 mV；输入 1281 token、输出 581 token 按 0.30/1.20 美元每百万 token 估算 $0.001081。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）。
+页面 D04-deepen-065 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 381/4095、Vref 3300 mV → 307 mV；周期 1381 tick、占空比 481‰ → 比较值 664；581 mA 经 41 mΩ 检流 → 238 mV；输入 1281 token、输出 581 token 按 0.30/1.20 美元每百万 token 估算 \$0.001081。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「深化：opencode 团队策略成本与退出实战拆分与验收：DAC 波形案例——团队准入评分卡」）。
 
 ## 落地步骤要点（D04-deepen-065）
 

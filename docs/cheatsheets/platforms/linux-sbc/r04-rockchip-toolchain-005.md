@@ -42,7 +42,7 @@ sources:
 1. **主题定位与适用范围｜核心电压与电源域（命令与测试）**：RK3568/RK3566/RK3588（适用 RK3568 EVB）以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「核心电压与电源域（命令与测试）」（电源/低功耗）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **核心电压与电源域（命令与测试）｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **核心电压与电源域（命令与复验）｜安装与版本排查**：ls /sys/class/pwm/；echo 0 > /sys/class/pwm/pwmchip0/export。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **核心电压与电源域（命令与复验）｜目标/外设设置**：调试时优先查明 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的电源/低功耗外设启用、引脚与时钟设置；/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor、rtcwake -m mem -s 60 在菜单/设备树/初始化代码中查明。
+4. **核心电压与电源域（命令与复验）｜目标/外设设置**：调试时优先查明 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的电源/低功耗外设启用、引脚与时钟设置；/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor、rtcwake -m mem -s 60 在菜单/设备树/初始化代码中查明。
 5. **核心电压与电源域（命令与复验）｜构建与烧录命令**：cat /sys/class/thermal/thermal_zone0/temp；gpiodetect。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **核心电压与电源域（命令与测试）｜调试与寄存器查看**：gpioinfo；用调试器 halt 后读 /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **核心电压与电源域（命令与测试）｜波形与日志测试**：空闲功耗较高，可用 cpufreq governor/关闭未用外设/挂起（若支持）；用示波器/万用表/逻辑分析仪查验散热片/风扇（高负载 SoC 需散热，按板卡） 与 RTC 电池/唤醒引脚（按板卡） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
@@ -79,23 +79,23 @@ echo 'verify  power rockchip done'
 
 ## 使用与核验建议
 
-阅读本页后可直接按 RK3568 EVB 的「核心电压与电源域（命令与测试）」查验清单复核 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/，以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
+阅读本页后可直接按 RK3568 EVB 的「核心电压与电源域（命令与测试）」查验清单复核 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/，以免把其他系列或旧版本的设定套用到本页对象。迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本页编号）。
 
 ## 易错点与边界条件
 
 - RTC 时间丢失（RTC 电池未装/未使能）（本篇观察项）。
 - PMIC/regulator 设置冲突（设备树节点错误）（本页观察项）。
 - 过热降频/关机（散热不足或环境温度高）（本篇观察项）。
-- 设定边界：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/ 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。（本篇）
+- 设定边界：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/ 不可直接照搬其他型号的复用、时钟、中断或模拟设定，需按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 对照复位值与保留位。（本篇）
 - 版本边界：以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为基线；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「核心电压与电源域（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本篇迁移前先查验「核心电压与电源域（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与 ls /sys/class/pwm/），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
-- 任务 A（RK3568 EVB）：围绕「核心电压与电源域（命令与测试）」在 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并复核 `rtcwake -m mem -s 60` 的读回值。
+- 任务 A（RK3568 EVB）：围绕「核心电压与电源域（命令与测试）」在 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并复核 `rtcwake -m mem -s 60` 的读回值。
 - 任务 B：以 ls /sys/class/pwm/ 作交叉比对，对照 `/sys/class/thermal/thermal_zone0/temp` 与 `板载 PMIC/稳压器与电源指示（按板卡）` 比对波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「RTC 时间丢失（RTC 电池未装/未使能）」边界场景，按本页定位步骤排查并用 `echo 0 > /sys/class/pwm/pwmchip0/export` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 板载 PMIC/稳压器与电源指示（按板卡）；RTC 电池/唤醒引脚（按板卡） | dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平/量程核对 | |
+| 本页引脚组合 | 板载 PMIC/稳压器与电源指示（按板卡）；RTC 电池/唤醒引脚（按板卡） | dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平/量程核对 | |
 | 寄存器与标志 | /sys/class/regulator/regulator.*/name / sys/power/state | 示例配置值 0x61；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序/功率参数（示例） | PWM 示例 100 Hz；占空比 62%；采样周期 11 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 2691 mV；PMIC/regulator 配置冲突（设备树节点错误） | 断电检查接线与极性后重试并记录波形 | |
@@ -122,7 +122,7 @@ echo 'verify  done'
 
 - 本篇复核顺序：板载 PMIC/稳压器与电源指示（按板卡） → /sys/class/regulator/regulator.*/name → PMIC/regulator 设定冲突（设备树节点错误） → `gpiomon -c gpiochip0 42`；每步记录 2026-12-16 版本号与实板测量条件。
 - 本篇唯一与同细分同表型其他页的复核卡参数不同，便于抽检定位。
-- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
+- 参数说明：表中的频率/占空比/采样周期/保护阈值/地址等为记录模板示例，不是芯片出厂默认值；所有实际值须按官方手册与实板测量回填，本篇焦点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
 
 ### 本页引脚/寄存器/API/错误快照
 

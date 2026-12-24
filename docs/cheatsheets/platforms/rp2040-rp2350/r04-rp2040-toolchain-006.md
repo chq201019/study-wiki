@@ -43,12 +43,12 @@ sources:
 2. **PWM 互补输出与死区（命令与复验）｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **PWM 互补输出与死区（命令与复验）｜安装与版本排查**：cmake -B build -DPICO_BOARD=pico；picotool info -a build/firmware.uf2。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **PWM 互补输出与死区（命令与复验）｜目标/外设设置**：写代码前先锁定 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 相应的 PWM/定时输出外设启用、引脚与时钟设置；PWM_CH0_CC、PWM_CH0_TOP 在菜单/设备树/初始化代码中核实。
-5. **PWM 互补输出与死区（命令与复验）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
+5. **PWM 互补输出与死区（命令与复验）｜构建与烧录命令**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **PWM 互补输出与死区（命令与复验）｜调试与寄存器查看**：picotool info -a build/blink.uf2；用调试器 halt 后读 PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 互补输出与死区（命令与测试）｜波形与日志测试**：RP2040 有 8 个 PWM slice（16 通道），同一 slice 的 A/B 共享频率与 wrap，占空比独立；用示波器/万用表/逻辑分析仪查验 GPIO6/GPIO7（PWM3A/3B） 与 GPIO14/GPIO15（PWM7A/7B） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **PWM 互补输出与死区（命令与复验）｜日志与错误定位**：舵机抖动（50Hz 周期误差或 5V 供电不足）；GPIO 作为 PWM 时与 I2C/SPI/UART 复用冲突；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **PWM 互补输出与死区（命令与测试）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电池/充电管理：ninja -C build；切换外设时查明引脚复用、时钟与电源域无冲突。
-10. **PWM 互补输出与死区（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
+9. **PWM 互补输出与死区（命令与测试）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电机/执行器：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电池/充电管理：ninja -C build；切换外设时查明引脚复用、时钟与电源域无冲突。
+10. **PWM 互补输出与死区（命令与复验）｜批量复现与回归**：把 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 与设置版本写入脚本/CI，保存 cmake -B build -DPICO_BOARD=pico 输出；每次升级 SDK/换板重跑并对比结果。
 11. **PWM 互补输出与死区（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **PWM 互补输出与死区（命令与测试）｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

@@ -57,7 +57,7 @@ sources:
 | picotool: no RP2350 found in BOOTSEL mode | 时钟/波特率偏差相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI15_10 | 回读状态寄存器；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
 | OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 时钟/波特率偏差相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 查验引脚复用；参考 arm-none-eabi-size build/firmware.elf |
 | OTP 写保护/安全启动设置错误导致无法启动或无法调试 | 时钟/波特率偏差相关现象/触发条件 | 查 MSP430 PxDIR/PxOUT/PxIN/PxREN/PxSEL 与日志；TIMx_CCx | 清标志后重测；参考 STM32CubeMX -q project.ioc |
-| GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| GPIO 中断不触发（INTR 未清或 PROC INTE 未使能） | 时钟/波特率偏差相关现象/触发条件 | 查 Linux /dev/gpiochipN + libgpiod/pinctrl/DT 与日志；IO_IRQ_BANK0 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 
 ## 命令 / 代码片段
 

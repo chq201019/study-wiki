@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | nRF52：CLOCK->TASKS_HFCLKSTART / HFCLKSTAT（HFCLK 启停与状态） | RP2040：CLOCKS->CLK_REF_SELECTED / CLK_SYS_SELECTED（当前时钟源回读） | 按「双核时钟域与门控」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | nRF52：k_uptime_get / k_cycle_get_32 | RP2040：set_sys_clock_khz / set_sys_clock_pll | 按「双核时钟域与门控」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | nRF52：LFCLK 未起振或源选择错误导致 RTC/低功耗定时偏差 | RP2040：XOSC_STARTUP_TIMEOUT（晶振/启动延时/负载电容问题） | 按「双核时钟域与门控」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | nRF52：west build -t menuconfig | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「双核时钟域与门控」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | nRF52：west build -t menuconfig | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「双核时钟域与门控」逐项改写并回归；先对照 nRF52 与 RP2040 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

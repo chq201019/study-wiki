@@ -41,12 +41,12 @@ sources:
 2. **SPI DMA 吞吐测试与性能命令｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **SPI DMA 吞吐测试与性能命令｜安装与版本查验**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **SPI DMA 吞吐测试与性能命令｜目标/总线设定**：实板测试重点 gpioset -c gpiochip0 42=1 相应的 SPI 外设启用、引脚与时钟设定；pinctrl spi 复用、spidev_test 在菜单/设备树/初始化代码中查明。
-5. **SPI DMA 吞吐测试与性能命令｜构建与烧录命令**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **SPI DMA 吞吐测试与性能命令｜构建与烧录命令**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。构建目录保持独立，修改设置后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **SPI DMA 吞吐测试与性能命令｜调试与寄存器查看**：ls /sys/class/pwm/；用调试器 halt 后读 pinctrl spi 复用与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI DMA 吞吐测试与性能命令｜抓包与波形复验**：SPI 需在 DT 启用 spiX 节点并挂 spidev/设备驱动，pinctrl 复用正确；用示波器/逻辑分析仪/SDK 监视器复核 SPI TFT（spidev + GPIO DC/RST） 与 spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI DMA 吞吐测试与性能命令｜日志与错误定位**：mainline 与 BSP 设备树 SPI 节点命名/引脚不一致；/dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **SPI DMA 吞吐测试与性能命令｜四类总线命令交叉排查**：同页还需复核 I2C：gpioset -c gpiochip0 42=1；UART：gpiomon -c gpiochip0 42；CAN：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；切换总线时查明引脚复用、时钟与电源域无冲突。
-10. **SPI DMA 吞吐测试与性能命令｜批量复现与回归**：把 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与设置版本写入脚本/CI，保存 gpioset -c gpiochip0 42=1 输出；每次升级 SDK/换板重跑并对比结果。
+9. **SPI DMA 吞吐测试与性能命令｜四类总线命令交叉排查**：同页还需复核 I2C：gpioset -c gpiochip0 42=1；UART：gpiomon -c gpiochip0 42；CAN：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；切换总线时查明引脚复用、时钟与电源域无冲突。
+10. **SPI DMA 吞吐测试与性能命令｜批量复现与回归**：把 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与设置版本写入脚本/CI，保存 gpioset -c gpiochip0 42=1 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI DMA 吞吐测试与性能命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **SPI DMA 吞吐测试与性能命令｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -76,7 +76,7 @@ echo 'verify  SPI done'
 
 ## 使用与核验建议
 
-围绕 RK3568/RK3566/RK3588 的「SPI DMA 吞吐测试与性能命令」，先在实板或仿真中测试 gpioset -c gpiochip0 42=1，再对照 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+围绕 RK3568/RK3566/RK3588 的「SPI DMA 吞吐测试与性能命令」，先在实板或仿真中测试 gpioset -c gpiochip0 42=1，再对照 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与下方表格完成设置复核。迁移到同系列相邻型号/其他平台前先复核本页总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
@@ -93,7 +93,7 @@ echo 'verify  SPI done'
 ## 总线实作任务单
 
 - 任务 A（RK3566（Orange Pi 3B / Zero 3））：围绕「SPI DMA 吞吐测试与性能命令」在 gpioset -c gpiochip0 42=1 上搭建最小测试，记录 `gpiomon -c gpiochip0 42` 的输出，并查验 `spidev` 的读回值。
-- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `spi-core` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 查验波形、电平与状态标志，记录实测数据。
+- 任务 B：以 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作交叉查验，对照 `spi-core` 与 `spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）」边界场景，按本篇定位步骤排查并用 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 RK3566（Orange Pi 3B / Zero 3）｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
 
@@ -111,7 +111,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平核对 | |
+| 本页引脚组合 | spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） | gpioset -c gpiochip0 42=1 / dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 复用与电平核对 | |
 | 寄存器与标志 | spidev_test / spi-core | 示例地址 0x5E；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序参数（示例） | 速率 100000 Hz；位定时示例 375 kbit/s；采样点 77% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | /dev/spidevX.Y 不存在（DT spi 节点/spidev 未启用） | 轮询超时 32 ms；清标志后重试并记录波形 | |

@@ -48,7 +48,7 @@ sources:
 7. **充电芯片使能与状态（API 与寄存器）｜超时、重试与故障恢复 API**：RP2040：Pico 复位（电池内阻大时电机/WS2812 瞬态拉低 VSYS）；超时/重试次数要有上限并记录日志；外设挂死时先复位外设/关闭再重新初始化，切勿无限循环等待。
 8. **充电芯片使能与状态（API 与寄存器）｜五类主题 API 交叉对照**：同页还需对照 ADC/模拟采样：RP2040：adc_select_input；PWM/定时输出：RP2040：pwm_set_clkdiv；电源/低功耗：STM32F1：HAL_PWR_EnterSLEEPMode；电机/执行器：STM32F1：HAL_TIMEx_PWMN_Start；同平台多外设共用引脚/DMA/中断时统一分配资源。
 9. **充电芯片使能与状态（API 与寄存器）｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享外设访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
-10. **充电芯片使能与状态（API 与寄存器）｜调试与复验 API 用法**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试复验。
+10. **充电芯片使能与状态（API 与寄存器）｜调试与复验 API 用法**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试复验。
 11. **充电芯片使能与状态（API 与寄存器）｜迁移与 API 替换**：本篇为跨平台对照，涉及 STM32F1 与 RP2040；替换 SDK/平台时列出本篇 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
 12. **充电芯片使能与状态（API 与寄存器）｜来源与核验**：核验日期 2026-12-16；依据 ST STM32CubeF1 v1.8.x HAL/LL Drivers Documentation 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 

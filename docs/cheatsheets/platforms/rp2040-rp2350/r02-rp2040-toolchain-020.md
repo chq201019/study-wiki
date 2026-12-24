@@ -39,10 +39,10 @@ sources:
 1. **链接脚本/内存布局查验｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。本篇聚焦「链接脚本/内存布局查验」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **链接脚本/内存布局查验 / 安装与版本查验**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。先校验编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择 · 链接脚本/内存布局排查**：minicom -D /dev/ttyACM0 -b 115200；使用本篇文档版本查验目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
-4. **构建与设定命令（链接脚本/内存布局查验）**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
+4. **构建与设定命令（链接脚本/内存布局查验）**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
 5. **链接脚本/内存布局排查｜烧录与下载命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
 6. **链接脚本/内存布局查验 / 调试器与 GDB/寄存器查看**：picotool reboot -u；需查看 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 或 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
-7. **GPIO/定时器观测命令 · 链接脚本/内存布局查验**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；结合调试命令测试 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
+7. **GPIO/定时器观测命令 · 链接脚本/内存布局查验**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；结合调试命令测试 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **日志、串口与错误定位（链接脚本/内存布局排查）**：minicom -D /dev/ttyACM0 -b 115200；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。
 9. **链接脚本/内存布局比对｜固件校验、熔丝/选项与回读**：写代码前先锁定 picotool info -a build/blink.uf2 的校验/回读选项；OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） 高发于烧录链路或目标设置异常；须改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **链接脚本/内存布局查验 / 低功耗与功耗测量命令**：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设置；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 minicom -D /dev/ttyACM0 -b 115200 或外接电流表测试各模式电流与唤醒周期。

@@ -62,7 +62,7 @@ sources:
 | 连接/收发 API | STM32F1：AT+SEND | RP2350：AT+JOIN | STM32F1 与 RP2350 的差异：Thread 入网参数（Channel/PAN ID/Master Key）需与边界路由器一致，入网成功后保存参数并处理父节点切换；模组 3.3V 供电加 100nF+10uF 与峰值余量；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Thread 与 Wi-Fi 共存）。|
 | 协议/安全 API | STM32F1：HAL_UART_Init | RP2350：AT+STATE | STM32F1 与 RP2350 的差异：主控仅需通过网口/串口访问业务数据，不依赖主机侧协调器；若用 SPI 模组则确认 SPI 模式/CS/中断与 DMA 缓冲；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Thread 与 Wi-Fi 共存）。|
 | 错误处理/重连 | STM32F1：入网失败（PAN ID/Channel/Master Key 或边界路由器不匹配） | RP2350：入网失败（PAN ID/Channel/Master Key/边界路由器不匹配） | STM32F1 与 RP2350 的差异：外接 802.15.4/Thread 模组通过 USART 与 STM32 通信时，TX/RX 交叉并共地，AT 事件按 CRLF 缓冲与超时处理；若使用带无线板卡做网关，需明确主控仅通过串口/网络与模组通信，不把外接 802.15.4 能力写成片内；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Thread 与 Wi-Fi 共存）。|
-| 调试/验证命令 | STM32F1：openocd -f interface/stlink.cfg -f target/stm32f4x.cfg | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | STM32F1 与 RP2350 的差异：Thread 入网参数（Channel/PAN ID/Master Key）需与边界路由器一致，入网成功后保存参数并处理父节点切换；非 W 板卡外接 802.15.4/Thread 模组时，UART TX/RX 交叉共地并先验证 AT/帧协议，Thread 入网参数需与边界路由器一致（Channel/PAN ID/Master Key），入网后保存网络参数并处理父节点切换；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Thread 与 Wi-Fi 共存）。|
+| 调试/验证命令 | STM32F1：openocd -f interface/stlink.cfg -f target/stm32f4x.cfg | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | STM32F1 与 RP2350 的差异：Thread 入网参数（Channel/PAN ID/Master Key）需与边界路由器一致，入网成功后保存参数并处理父节点切换；非 W 板卡外接 802.15.4/Thread 模组时，UART TX/RX 交叉共地并先验证 AT/帧协议，Thread 入网参数需与边界路由器一致（Channel/PAN ID/Master Key），入网后保存网络参数并处理父节点切换；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Thread 与 Wi-Fi 共存）。|
 
 ## 命令 / 代码片段
 

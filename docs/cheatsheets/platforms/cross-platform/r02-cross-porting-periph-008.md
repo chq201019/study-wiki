@@ -45,7 +45,7 @@ sources:
 7. **寄存器设置顺序（焦点 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX） · ADC/比较器触发与采样寄存器**：先时钟/复位，再引脚复用与方向，再外设参数（周期/比较值/触发沿），再清标志、开中断，最后使能外设输出；设置完成后回读 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 校验写入生效。
 8. **中断优先级与并发（ADC/比较器触发与采样寄存器）**：RTC WDT 等中断共享/嵌套时需设优先级、防止在 ISR 中阻塞或调用非可重入函数；RTOS 场景用队列/信号量移交任务处理，共享变量加 volatile/临界区保护。
 9. **ADC/比较器触发与采样寄存器｜典型寄存器误配与勘误**：禁止把其他系列寄存器/位域套用到 ESP32 classic ↔ RP2350；OTP 写保护/安全启动设定错误导致无法启动或无法调试是「ADC/比较器触发与采样寄存器」高发故障；对照本篇手册与勘误表复核寄存器复位值、保留位和写入顺序。
-10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：使用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH、ninja -C build 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 GPIO4/GPIO5（I2C0） 的实测波形/电平判断是设置异常还是电气异常。
+10. **ADC/比较器触发与采样寄存器 / 调试观测与读回**：使用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH、ninja -C build 或调试器读回 ESP32 GPIO_ENABLE/OUT/IN/PINn/IO_MUX 与外设状态寄存器；结合 GPIO4/GPIO5（I2C0） 的实测波形/电平判断是设置异常还是电气异常。
 11. **迁移与兼容性复核 · ADC/比较器触发与采样寄存器**：本篇为跨平台对照，涉及 ESP32 classic 与 RP2350 两侧；更换系列/型号时先重写时钟与引脚复用初始化，再对照 ESP32 classic：GPIO_ENABLE_REG 等目标寄存器逐项复验。
 12. **来源与边界说明（ADC/比较器触发与采样寄存器）**：核验日期 2026-12-16；基于 Espressif ESP32 Technical Reference Manual v5.3（GPIO/IO_MUX/LEDC/PCNT/RMT/RTC_CNTL） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。
 

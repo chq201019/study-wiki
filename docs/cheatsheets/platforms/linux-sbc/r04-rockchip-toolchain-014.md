@@ -44,7 +44,7 @@ sources:
 3. **舵机供电与 PWM（命令与测试）｜安装与版本查验**：gpioinfo；gpioget -c gpiochip0 42。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **舵机供电与 PWM（命令与复验）｜目标/外设设置**：调试时优先校验 gpioinfo | head -30 相应的电机/执行器外设启用、引脚与时钟设置；设备树 pwm/gpio 节点、/sys/class/i2c-dev/ 在菜单/设备树/初始化代码中校验。
 5. **舵机供电与 PWM（命令与测试）｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
-6. **舵机供电与 PWM（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读设备树 pwm/gpio 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **舵机供电与 PWM（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读设备树 pwm/gpio 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **舵机供电与 PWM（命令与复验）｜波形与日志复验**：编码器/限位接 GPIO（3.3V 逻辑，5V 信号需电平转换）用 libgpiod 中断/线程获取；用示波器/万用表/逻辑分析仪查验 H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） 与编码器/限位输入（GPIO + libgpiod 中断） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **舵机供电与 PWM（命令与测试）｜日志与错误定位**：H 桥发烫（无死区/续流或电机超流）；GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **舵机供电与 PWM（命令与复验）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：gpioinfo；PWM/定时输出：gpioget -c gpiochip0 42；电源/低功耗：gpioset -c gpiochip0 42=1；电池/充电管理：gpiomon -c gpiochip0 42；切换外设时核实引脚复用、时钟与电源域无冲突。

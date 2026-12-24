@@ -50,7 +50,7 @@ sources:
 
 | 迁移项 | 源平台：MSP430G2 LaunchPad | 目标平台：MSP430F5529 | 迁移动作/验收 |
 | --- | --- | --- | --- |
-| 工具链构建 | MSP430G2 LaunchPad：'msp430-elf-gcc -mmcu=msp430g2553 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430F5529：'msp430-elf-gcc -mmcu=msp430f5529 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
+| 工具链构建 | MSP430G2 LaunchPad：'msp430-elf-gcc -mmcu=msp430g2553 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430F5529：'msp430-elf-gcc -mmcu=msp430f5529 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | ADC/PWM/定时器精度 | MSP430G2 LaunchPad：1.8–3.6V（目标）；LaunchPad 5V USB 经稳压；GPIO 3.3V 逻辑 | MSP430F5529：1.8–3.6V 目标；GPIO 3.3V 逻辑；LaunchPad 40-pin 排针 | 核对 ADC 位数/通道/参考电压/采样时间与 PWM 时钟/分辨率/极性；用已知电压/占空比和示波器测量验收；更新换算公式与校准 |
 | 中断优先级与实时性 | MSP430G2 LaunchPad 中断/RTOS：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 | MSP430F5529 中断/RTOS：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 | 重排中断优先级/向量表/分组；确认 ISR 时长与抖动；RTOS 下使用 FromISR/同步对象；测量最坏中断延迟与任务栈高水位 |
 | RTC/低功耗时钟 | MSP430G2 LaunchPad：16-bit RISC 16 MHz（MSP430G2553） | MSP430F5529：16-bit RISC 25 MHz，USB 2.0 Full-Speed | 迁移 32.768kHz/高速晶振负载电容与起振等待；核对 RTC 备份域/电池、日历格式、唤醒周期与时钟故障标志；实测睡眠电流与唤醒时间 |

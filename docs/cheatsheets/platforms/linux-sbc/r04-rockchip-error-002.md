@@ -49,7 +49,7 @@ sources:
 8. **MOSFET 栅极驱动与续流（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：采样率/触发设定错误导致无法连续采样；PWM/定时输出：/sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载）；电源/低功耗：欠压告警/复位（电源适配器电流不足或线缆压降大）；电池/充电管理：欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足）；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
 9. **MOSFET 栅极驱动与续流（定位与恢复）｜定位命令与日志**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **MOSFET 栅极驱动与续流（定位与恢复）｜修复步骤（按顺序）**：先核实供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **MOSFET 栅极驱动与续流（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验编码器丢步（无上拉/去抖/中断处理延迟） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 参数是否变化，并对比修改前后寄存器/波形。
+11. **MOSFET 栅极驱动与续流（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验编码器丢步（无上拉/去抖/中断处理延迟） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 参数是否变化，并对比修改前后寄存器/波形。
 12. **MOSFET 栅极驱动与续流（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；依据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -59,7 +59,7 @@ sources:
 | 编码器丢步（无上拉/去抖/中断处理延迟） | 通道/参考配置不匹配（MOSFET 栅极驱动与续流（定位与恢复）） | 查 HAT 驱动/overlay 配置与日志；gpioget -c gpiochip0 42 | 先查接线与电平；独立电机电源 5V/12V 与 GND（与板卡共地） |
 | 电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高） | 供电/去耦/地回流问题（MOSFET 栅极驱动与续流（定位与恢复）） | 查 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与日志；gpioset -c gpiochip0 42=1 | 回读状态寄存器；40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） |
 | 板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降） | 时钟/预分频/采样时间误差（MOSFET 栅极驱动与续流（定位与恢复）） | 查 /dev/gpiochip0（libgpiod） 与日志；gpiomon -c gpiochip0 42 | 重算时钟/分频；PWM 通道输出（经 HAT/驱动板到 H 桥） |
-| H 桥发烫（无死区/续流或电机超流） | 标志未清/FIFO 溢出（MOSFET 栅极驱动与续流（定位与恢复）） | 查设备树 pwm/gpio 节点与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 清标志后重测；H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） |
+| H 桥发烫（无死区/续流或电机超流） | 标志未清/FIFO 溢出（MOSFET 栅极驱动与续流（定位与恢复）） | 查设备树 pwm/gpio 节点与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 清标志后重测；H 桥/电机驱动模块（TB6612/L298N/DRV8833，VM 独立供电） |
 | GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突 | 引脚复用/驱动配置错（MOSFET 栅极驱动与续流（定位与恢复）） | 查 /sys/class/i2c-dev/ 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 对照勘误与手册；编码器/限位输入（GPIO + libgpiod 中断） |
 
 ## 命令 / 代码片段

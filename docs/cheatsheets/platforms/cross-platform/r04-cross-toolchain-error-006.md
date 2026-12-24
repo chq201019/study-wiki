@@ -47,7 +47,7 @@ sources:
 6. **MOSFET 栅极驱动与续流（定位与恢复）｜时钟/分频/采样时间复核**：RP2040：PWM_CH0_CC 与 STM32F4：HAL_TIM_Encoder_Start 相应的时钟源/分频/量程按数据手册重算；STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接） 常由时钟误差、预分频或晶振负载电容引起。
 7. **MOSFET 栅极驱动与续流（定位与恢复）｜中断/DMA/标志清除边界**：STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR）；复核中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **MOSFET 栅极驱动与续流（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：RP2040：读数为 0 或满量程（未 adc_gpio_init 或通道选择错）；PWM/定时输出：STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）；电源/低功耗：STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未设定或 VREF+ 未接）；电池/充电管理：STM32F4：欠压保护未触发导致电池过放（PVD/ADC 阈值未实现）；勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **MOSFET 栅极驱动与续流（定位与恢复）｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；STM32CubeMX -q project.ioc # TIM 互补 PWM/编码器；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **MOSFET 栅极驱动与续流（定位与恢复）｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；STM32CubeMX -q project.ioc # TIM 互补 PWM/编码器；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **MOSFET 栅极驱动与续流（定位与恢复）｜修复步骤（按顺序）**：先查明供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **MOSFET 栅极驱动与续流（定位与恢复）｜迁移/升级后的回归**：本篇为跨平台对照，涉及 STM32F4 与 RP2040；SDK/芯片升级后重新复验 RP2040：Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） 是否仍存在、cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake 参数是否变化，并对比修改前后寄存器/波形。
 12. **MOSFET 栅极驱动与续流（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；根据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -56,7 +56,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| RP2040：Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 通道/参考配置不匹配（MOSFET 栅极驱动与续流（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 先查接线与电平；STM32F4：PA6/PA7（TIM3_CH1/2） |
+| RP2040：Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 通道/参考配置不匹配（MOSFET 栅极驱动与续流（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 先查接线与电平；STM32F4：PA6/PA7（TIM3_CH1/2） |
 | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | 供电/去耦/地回流问题（MOSFET 栅极驱动与续流（定位与恢复）） | 查 RP2040：PWM_CH0_CSR 与日志；STM32CubeMX -q project.ioc # TIM 互补 PWM/编码器 | 回读状态寄存器；RP2040：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） |
 | STM32F4：ADC 转换结果恒为 0 或满量程（未开 ADC 时钟、通道未配置或 VREF+ 未接） | 时钟/预分频/采样时间误差（MOSFET 栅极驱动与续流（定位与恢复）） | 查 RP2040：PWM_CH0_CC 与日志；arm-none-eabi-gcc --version | 重算时钟/分频；RP2040：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） |
 | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 标志未清/FIFO 溢出（MOSFET 栅极驱动与续流（定位与恢复）） | 查 RP2040：PWM_CH0_TOP 与日志；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | 清标志后重测；RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机） |

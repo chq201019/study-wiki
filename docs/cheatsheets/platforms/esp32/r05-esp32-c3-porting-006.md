@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | RP2040：SX1262 GetIrqStatus/ClearIrqStatus/SetPaConfig | ESP32-C3：GPIO_ENABLE_REG | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRaWAN ADR 与链路预算」逐项改写并回归；先查 RP2040 与 ESP32-C3 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | RP2040：gpio_set_dir | ESP32-C3：gpio_install_isr_service | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRaWAN ADR 与链路预算」逐项改写并回归；先查 RP2040 与 ESP32-C3 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | RP2040：SPI0 与 W5500/其他外设共用 CS 冲突（未独立片选） | ESP32-C3：DIO1 中断不触发（IRQ 映射未配置或未清 IRQ） | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRaWAN ADR 与链路预算」逐项改写并回归；先查 RP2040 与 ESP32-C3 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3：idf.py size | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRaWAN ADR 与链路预算」逐项改写并回归；先查 RP2040 与 ESP32-C3 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3：idf.py size | 按「外接 LoRaWAN 模组（SX1262/AT）：LoRaWAN ADR 与链路预算」逐项改写并回归；先查 RP2040 与 ESP32-C3 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

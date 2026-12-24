@@ -39,7 +39,7 @@ sources:
 1. **ADC/模拟采样异常 / 错误域与排查总览**：RK3568/RK3566/RK3588（RK3568（Rock 3A / 泰山派））在 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 下排查「ADC/模拟采样异常」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以 Mainline 与 BSP 设备树引脚编号/外设可用性不同与 gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） 为入口，结合本篇版本手册定位。
 2. **典型错误与触发条件 · ADC/模拟采样异常**：Mainline 与 BSP 设备树引脚编号/外设可用性不同；gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设置或 line 名称缺失）。记录完整报错文本、退出码、复位原因与复现步骤，以免只凭最后一行日志猜测。
 3. **根因定位（寄存器与状态）（ADC/模拟采样异常）**：实板复验重点 gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） 与 sysfs gpio 编号换算错误（未按 bank×32+port×8+pin） 的设定是否与目标系列匹配；GPIO_SWPORT_DR_H/L（数据）、clock_gettime(CLOCK_MONOTONIC) 与 watchdog（dw_wdt） 标志位需回读；查验外设时钟/复位、引脚复用与启动设定。
-4. **ADC/模拟采样异常｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
+4. **ADC/模拟采样异常｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；若为崩溃类故障，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **ADC/模拟采样异常 / 修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设置方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **中断相关错误边界 · ADC/模拟采样异常**：中断需在 pinctrl 中设为 GPIO 功能并设定上下拉，防止悬浮抖动；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
 7. **定时器/PWM 错误边界（ADC/模拟采样异常）**：PWM 控制器（pwm-rockchip）经由 `/sys/class/pwm/pwmchipN` 暴露，通道数按 SoC TRM 与 DT；Rockchip 也有 PWM 风扇/背光控制；无输出复核时钟源/分频/周期/通道使能/输出极性，PWM 频率按时钟/((PSC+1)(ARR+1)) 或相应公式重算，必要时用示波器查明。
@@ -53,7 +53,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| Mainline 与 BSP 设备树引脚编号/外设可用性不同 | ADC/模拟采样异常相关现象/触发条件 | 查 GPIO_SWPORT_DR_H/L（数据） 与日志；watchdog（dw_wdt） | 先复核时钟/复位；参考 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
+| Mainline 与 BSP 设备树引脚编号/外设可用性不同 | ADC/模拟采样异常相关现象/触发条件 | 查 GPIO_SWPORT_DR_H/L（数据） 与日志；watchdog（dw_wdt） | 先复核时钟/复位；参考 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts |
 | gpioinfo 显示 line 未命名/找不到目标引脚（DT pinctrl 未设定或 line 名称缺失） | ADC/模拟采样异常相关现象/触发条件 | 查 GPIO_SWPORT_DDR_H/L（方向） 与日志；timerfd（用户态定时） | 回读状态寄存器；参考 cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins |
 | gpioset 报 EBUSY（line 被驱动占用，如 gpio-keys/LED） | ADC/模拟采样异常相关现象/触发条件 | 查 GPIO_INTEN/INTMASK/INTTYPE/INTSTATUS/POLARITY（中断） 与日志；rk808/rk806 PMIC 中断 | 复核引脚复用；参考 ls /sys/class/pwm/ |
 | pinctrl 设定冲突导致外设不工作（同一引脚被多节点复用） | ADC/模拟采样异常相关现象/触发条件 | 查 GRF_GPIOx_y_IOMUX（引脚复用，按 SoC TRM） 与日志；gpio-keys 中断（设备树） | 清标志后重测；参考 echo 0 > /sys/class/pwm/pwmchip0/export |

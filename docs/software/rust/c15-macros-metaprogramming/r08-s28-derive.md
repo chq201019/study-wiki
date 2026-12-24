@@ -71,7 +71,7 @@ verified_at: "2026-12-17"
 
 ### 本节关键事实核对（derive 宏：最小字段统计派生）
 
-1. 可核验要点：声明宏按定义位置的文本作用域查找（核对「derive 宏：最小字段统计派生」），`#[macro_export]` 把宏导出到 crate 根（按「derive 宏：最小字段统计派生」核对），$crate 指回定义宏的（「derive 宏：最小字段统计派生」） crate，跨 crate 调用时需一并导出依赖项（对应「derive 宏：最小字段统计派生」），可结合「derive 宏：最小字段统计派生」的最小程序复现。
+1. 可核验要点：声明宏按定义位置的文本作用域查找（核对「derive 宏：最小字段统计派生」），`#[macro_export]` 把宏导出到 crate 根（按「derive 宏：最小字段统计派生」核对），\$crate 指回定义宏的（「derive 宏：最小字段统计派生」） crate，跨 crate 调用时需一并导出依赖项（对应「derive 宏：最小字段统计派生」），可结合「derive 宏：最小字段统计派生」的最小程序复现。
 2. 教学要点：讲「derive 宏：最小字段统计派生」时先说明编译器默认 `recursion_limit` 为 128，递归宏可用 `#[recursion_limit = "256"]` 提高上限，缺少停止条件的递归最终触发编译错误（按「derive 宏：最小字段统计派生」核对），再让学习者用反例验证，在「derive 宏：最小字段统计派生」中需再次确认。
 3. 事实核对：在「derive 宏：最小字段统计派生」中，`syn::Error::new`(span, msg) 配合 `to_compile_error` 生成带源码跨度的编译错误（按「derive 宏：最小字段统计派生」核对），`Span::call_site` 定位到宏调用处，用于示例时请保留命令与版本记录，这一点在「derive 宏：最小字段统计派生」中很关键。
 4. 边界说明：`build.rs` 在 crate 编译前运行，通过 `cargo:rerun-if-changed`、`cargo:rerun-if-env-changed`、`cargo:rustc-cfg` 与 `cargo:rustc-link-search` 向 `Cargo` 传递指令，为「derive 宏：最小字段统计派生」设计测试时应覆盖此规则，对「derive 宏：最小字段统计派生」示例同样成立。

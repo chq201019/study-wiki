@@ -46,7 +46,7 @@ sources:
 8. **低功耗/看门狗/复位错误边界（定时器/PWM 无输出）**：STM32F4：Sleep / Stop / Standby；Stop 模式主时钟停、1.2 V 域与 SRAM 保持，EXTI/RTC 唤醒；Standby 下核心域掉电；F4 的 Stop 进入前需设置 PWR_CR 并清 PWR_CSR.WU；唤醒后 HSE 需重新起振；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；唤醒失败复核唤醒源设置与标志清除，电流偏高排查未用引脚/调试器/时钟；看门狗复位复核喂狗周期与低功耗下时钟是否仍走。
 9. **定时器/PWM 无输出｜防复发查验清单**：引脚复用与启动引脚表评审；外设时钟/复位/标志清除代码审查；错误处理返回码全覆盖；关键设置加静态断言/注释；保留 STM32CubeMX -q project.ioc 的构建产物与日志用于比对。
 10. **定时器/PWM 无输出 / 与其他错误区分**：切勿把「定时器/PWM 无输出」与电源跌落（Brownout/复位）、探针接触不良、USB/串口驱动权限、头文件版本不匹配混为一谈；先测试供电和最小点灯/串口工程，再逐步加入外设。
-11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新复验 RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
+11. **迁移/升级后的回归 · 定时器/PWM 无输出**：本篇为跨平台对照，涉及 STM32F4 与 RP2350 两侧；SDK/芯片升级后重新复验 RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 工具参数是否变化，并对比修改前后寄存器读值。
 12. **来源与核验边界（定时器/PWM 无输出）**：核验日期 2026-12-16；基于 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 ST RM0090 STM32F405/407/415/417/427/429/437/439 Reference Manual（GPIO/EXTI/NVIC/TIM/RCC/PWR）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -56,7 +56,7 @@ sources:
 | Flash latency 与主频不匹配导致取指 HardFault | 定时器/PWM 无输出相关现象/触发条件 | 查 STM32 GPIOx_MODER/OTYPER/OSPEEDR/PUPDR/AFR（F1 为 CRL/CRH/AFIO） 与日志；EXTI3 | 先复核时钟/复位；参考 arm-none-eabi-objdump -d build/firmware.elf / grep -A12 TIM1_UP_TIM10_IRQHandler |
 | RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） | 定时器/PWM 无输出相关现象/触发条件 | 查 RP2040/RP2350 IO_BANK0/PADS_BANK0/SIO 与日志；EXTI4 | 回读状态寄存器；参考 arm-none-eabi-size build/firmware.elf |
 | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 定时器/PWM 无输出相关现象/触发条件 | 查 nRF GPIO_PIN_CNF/GPIOTE/PPI/DPPIC 与日志；EXTI9_5 | 查验引脚复用；参考 STM32CubeMX -q project.ioc |
-| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI15_10 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| picotool: no RP2350 found in BOOTSEL mode | 定时器/PWM 无输出相关现象/触发条件 | 查 AVR DDRx/PORTx/PINx 与日志；EXTI15_10 | 清标志后重测；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 | OpenOCD: Failed to connect to target（SWD 接线/安全启动阻止调试） | 定时器/PWM 无输出相关现象/触发条件 | 查 8051 P0–P3 / PxM0/PxM1（STC） 与日志；TIMx_UP | 对照勘误表；参考 ninja -C build |
 
 ## 命令 / 代码片段

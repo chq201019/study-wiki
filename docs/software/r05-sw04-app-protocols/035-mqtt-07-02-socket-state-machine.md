@@ -33,7 +33,7 @@ verified_at: '2026-12-16'
  将主题 MQTT/TLS 与应用协议与清单模式绑定，所有结论都带 broker8.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
 - 记录号：；对象：MQTT 主题通配符与 ACL（SW-04 / MQTT/TLS 与应用协议）。
-- 关键约束：+ 单层通配、# 多层通配（必须末位），$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户。
+- 关键约束：+ 单层通配、# 多层通配（必须末位），\$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户。
 - 目标模式：清单；主参考：C 语言嵌入式/主机双环境。
 - 核心判据：TP_TX 电平/波形、TCP_PCB 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
@@ -41,7 +41,7 @@ verified_at: '2026-12-16'
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | MQTT 主题通配符与 ACL（SW-04）：+ 单层通配、# 多层通配（必须末位），$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户 |
+| F1 对象与型号 | MQTT 主题通配符与 ACL（SW-04）：+ 单层通配、# 多层通配（必须末位），\$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户 |
 | F2 关键条件 | Broker broker8.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
 | F3 寄存器/配置 | TCP_PCB 与 MQTT_FIXED_HDR；接口调用 tls_verify_cert / mqtt_publish(topic, payload, qos) |
 | F4 引脚/通道 | TP_TX；中断/事件 TCP_RX_IRQ |

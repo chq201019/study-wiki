@@ -40,11 +40,11 @@ sources:
 2. **安装与版本排查（串口监视与日志过滤）**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg。先查明编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **串口监视与日志过滤｜目标芯片/板级选择**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；运用本页文档版本比对目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **串口监视与日志过滤 / 构建与设定命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；minicom -D /dev/ttyACM0 -b 115200。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
-5. **烧录与下载命令 · 串口监视与日志过滤**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
+5. **烧录与下载命令 · 串口监视与日志过滤**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
 6. **调试器与 GDB/寄存器查看（串口监视与日志过滤）**：picotool info -a build/blink.uf2；需查看 picotool load -x build/blink.uf2 或 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **串口监视与日志过滤｜GPIO/定时器观测命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；结合调试命令测试 picotool load -x build/blink.uf2 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **串口监视与日志过滤 / 日志、串口与错误定位**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
-9. **固件校验、熔丝/选项与回读 · 串口监视与日志过滤**：记录与复现时保留 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 的校验/回读选项；panic: ...（assert/内存越界） 典型于烧录链路或目标设置故障；需改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
+9. **固件校验、熔丝/选项与回读 · 串口监视与日志过滤**：记录与复现时保留 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 的校验/回读选项；panic: ...（assert/内存越界） 典型于烧录链路或目标设置故障；需改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **低功耗与功耗测量命令（串口监视与日志过滤）**：pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；使用 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 或外接电流表测试各模式电流与唤醒周期。
 11. **串口监视与日志过滤｜迁移与复现构建**：迁移到同系列相邻型号/其他平台前先复核本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **串口监视与日志过滤 / 来源与核验**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

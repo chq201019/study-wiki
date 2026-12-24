@@ -58,7 +58,7 @@ sources:
 
 | 对照维度 | ESP32-C3 做法/事实 | RP2350 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | ESP32-C3：esptool.py --chip esp32c3 read_mac | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2350 的差异：STA 连接前配置 SSID/密码与 WPA2/WPA3 模式，DHCP 由 esp_netif 提供；初始化顺序为 cyw43_arch_init → enable_sta_mode → wifi_connect_timeout_ms，访问 lwIP 前后用 cyw43_arch_lwip_begin/end 保护，主循环周期调用 cyw43_arch_poll；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Wi-Fi 2.4 GHz 频段选择）。|
+| SDK/版本检查 | ESP32-C3：esptool.py --chip esp32c3 read_mac | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2350 的差异：STA 连接前配置 SSID/密码与 WPA2/WPA3 模式，DHCP 由 esp_netif 提供；初始化顺序为 cyw43_arch_init → enable_sta_mode → wifi_connect_timeout_ms，访问 lwIP 前后用 cyw43_arch_lwip_begin/end 保护，主循环周期调用 cyw43_arch_poll；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Wi-Fi 2.4 GHz 频段选择）。|
 | 目标配置/编译 | ESP32-C3：openocd -f board/esp32c3-builtin.cfg | RP2350：ninja -C build | ESP32-C3 与 RP2350 的差异：开启 Modem-sleep 时广播/组播丢包与延迟需用 DTIM 与 wake window 权衡；非 W 板卡没有 CYW43439，需用 UART AT 或 SPI W5500 方案；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Wi-Fi 2.4 GHz 频段选择）。|
 | 烧录/固件下载 | ESP32-C3：riscv32-esp-elf-gdb build/app.elf | RP2350：picotool info -a build/app.uf2 | ESP32-C3 与 RP2350 的差异：Wi-Fi 与 BLE/802.15.4 共存按 SDK 共存策略配置；Wi-Fi 连接失败先查天线净空、3.3V 供电、AP 2.4 GHz 兼容与密码/信号；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Wi-Fi 2.4 GHz 频段选择）。|
 | 协议/串口调试 | ESP32-C3：idf.py size | RP2350：picotool load -x build/app.uf2 | ESP32-C3 与 RP2350 的差异：Wi-Fi 使用 2.4 GHz 射频，天线净空 ≥15 mm 并做 50 Ω 匹配；Pico 2 W 的 CYW43439 占用 GPIO23/24/25/29 与板载天线，用户代码不得再把这些引脚分配给其他外设；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（Wi-Fi 2.4 GHz 频段选择）。|

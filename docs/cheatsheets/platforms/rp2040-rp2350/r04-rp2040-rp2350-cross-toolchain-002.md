@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜MOSFET 栅极驱动与续流（命令与复验）**：RP2040 ↔ RP2350（适用 RP2040 ↔ RP2350）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「MOSFET 栅极驱动与续流（命令与复验）」（电机/执行器）；同页交叉比对 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **MOSFET 栅极驱动与续流（命令与测试）｜工具链与版本基线**：RP2040 ↔ RP2350 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M0+ 133 MHz（无 FPU） / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **MOSFET 栅极驱动与续流（命令与复验）｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；cmake -B build -DPICO_BOARD=pico。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **MOSFET 栅极驱动与续流（命令与复验）｜安装与版本排查**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；cmake -B build -DPICO_BOARD=pico。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **MOSFET 栅极驱动与续流（命令与复验）｜目标/外设设置**：设置前查验 picotool info -a build/firmware.uf2 相应的电机/执行器外设启用、引脚与时钟设置；RP2040：PWM_CH0_CC、RP2040：PWM_CH0_TOP 在菜单/设备树/初始化代码中核实。
-5. **MOSFET 栅极驱动与续流（命令与复验）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **MOSFET 栅极驱动与续流（命令与复验）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **MOSFET 栅极驱动与续流（命令与复验）｜调试与寄存器查看**：cmake -B build -DPICO_BOARD=pico2；用调试器 halt 后读 RP2040：PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **MOSFET 栅极驱动与续流（命令与复验）｜波形与日志复验**：RP2350：RP2350 有 12 个 PWM slice（24 通道）与 PIO，可输出多路电机/舵机控制；用示波器/万用表/逻辑分析仪比对 RP2040：GPIO2/GPIO3（H 桥使能/方向或第二路 PWM） 与 RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **MOSFET 栅极驱动与续流（命令与复验）｜日志与错误定位**：RP2350：Pico 2 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落）；RP2040：电机不转（H 桥使能/方向脚错或占空比为 0）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **MOSFET 栅极驱动与续流（命令与复验）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；PWM/定时输出：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；切换外设时查明引脚复用、时钟与电源域无冲突。
-10. **MOSFET 栅极驱动与续流（命令与测试）｜批量复现与回归**：把 picotool info -a build/firmware.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **MOSFET 栅极驱动与续流（命令与复验）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；PWM/定时输出：cmake -B build -DPICO_BOARD=pico；电源/低功耗：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；切换外设时查明引脚复用、时钟与电源域无冲突。
+10. **MOSFET 栅极驱动与续流（命令与测试）｜批量复现与回归**：把 picotool info -a build/firmware.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **MOSFET 栅极驱动与续流（命令与测试）｜迁移与版本切换**：本篇为跨平台对照，涉及 RP2040 与 RP2350；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **MOSFET 栅极驱动与续流（命令与复验）｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节） 与 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

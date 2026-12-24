@@ -46,7 +46,7 @@ sources:
 5. **从 STM32F4 平台迁到 RP2040 平台｜API/驱动调用对照**：源侧 __HAL_RCC_PWR_CLK_ENABLE；目标侧 sleep_ms；低功耗时设定 GPIO DORMANT 与时钟门控并关闭外设。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 STM32F4 平台迁到 RP2040 平台｜时钟/分频/采样时间/死区**：源侧 PWR_CR 的参数按源时钟计算；目标侧按 PADS_BANK0_GPIOx（DORMANT/IE 设定） 与目标时钟重算预分频、PWM 周期/占空比、ADC 采样时间或比较器阈值，并实测误差。
 7. **从 STM32F4 平台迁到 RP2040 平台｜中断/DMA/触发与错误处理**：源侧错误语义 ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短）；目标侧 VBUS 与 VSYS 并供电倒灌（Pico 板 VBUS 经二极管，VSYS 外部供电时注意）；把中断向量/优先级、DMA 通道、FIFO/触发与错误恢复逻辑按目标 SDK 重写。
-8. **从 STM32F4 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 STM32CubeMX -q project.ioc；目标侧 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+8. **从 STM32F4 平台迁到 RP2040 平台｜工具链/构建/烧录迁移**：源侧 STM32CubeMX -q project.ioc；目标侧 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
 9. **从 STM32F4 平台迁到 RP2040 平台｜5 步迁移流程**：步骤 1 引脚/电平/量程/去耦对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/触发迁移；步骤 4 时钟/分频/保护阈值/错误处理回归；步骤 5 工具链构建烧录与实板验收。
 10. **从 STM32F4 平台迁到 RP2040 平台｜复验清单与通过标准**：最小回环/电压采样 → 寄存器读写 → PWM 波形与 ADC 采样 → 电机/电池带载测试 → 错误注入（过压、断线、过流、欠压）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
 11. **从 STM32F4 平台迁到 RP2040 平台｜回归与量产查验**：3V3_EN（Pico 板上稳压器使能，拉低关断）、RESETS_RESET 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
@@ -60,7 +60,7 @@ sources:
 | 控制器实例/寄存器配置 | STM32F4：RCC_APB2ENR | RP2040：CLOCKS_SLEEP_EN1 | 按「核心电压与电源域（迁移与回归）」逐项改写并回归；|
 | API/驱动调用 | STM32F4：__HAL_RCC_PWR_CLK_ENABLE | RP2040：sleep_ms | 按「核心电压与电源域（迁移与回归）」逐项改写并回归；|
 | 中断/DMA/错误处理 | STM32F4：ADC 读数跳动大（模拟引脚未设 analog、VDDA/VREF 去耦不足或采样时间过短） | RP2040：VBUS 与 VSYS 同时供电倒灌（Pico 板 VBUS 经二极管，VSYS 外部供电时注意） | 按「核心电压与电源域（迁移与回归）」逐项改写并回归；|
-| 工具链/测试/验证 | STM32F4：STM32CubeMX -q project.ioc | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「核心电压与电源域（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | STM32F4：STM32CubeMX -q project.ioc | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「核心电压与电源域（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 
@@ -92,7 +92,7 @@ void r04_sleep_ms(void) {
 - 步骤 1（引脚与电气）：比对 STM32F4 与 RP2040 的电源/低功耗引脚、封装/排针、电平/量程与去耦，建立引脚对照表，标出 CLOCKS_SLEEP_EN0 的目标引脚。
 - 步骤 2（控制器与寄存器）：把源侧 RCC_APB2ENR 改写为目标侧 CLOCKS_SLEEP_EN1，重排时钟/复位/引脚复用/模拟模式初始化并回读校验。
 - 步骤 3（API/中断/DMA/错误）：把源侧 __HAL_RCC_PWR_CLK_ENABLE 改写为目标侧 sleep_ms，按目标平台重写中断/DMA/触发与 VBUS 与 VSYS 并供电倒灌（Pico 板 VBUS 经二极管，VSYS 外部供电时注意） 的错误恢复。
-- 步骤 4（工具链与实测）：按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值。
+- 步骤 4（工具链与实测）：按 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 构建/烧录/调试，用示波器/万用表/逻辑分析仪/电子负载复验波形、电压与保护阈值。
 - 步骤 5（回归验收）：依次测试电压采样/回环、PWM 波形、ADC 校准、电机/电池带载、错误注入与低功耗恢复，记录 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 版本、实测数据与遗留差异。
 
 ## 模拟/功率实作任务单

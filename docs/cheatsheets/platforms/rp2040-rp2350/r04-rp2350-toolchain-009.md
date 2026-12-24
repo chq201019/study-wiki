@@ -43,11 +43,11 @@ sources:
 2. **PWM 高频驱动与走线（命令与测试）｜工具链与版本基线**：RP2350 运用 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **PWM 高频驱动与走线（命令与复验）｜安装与版本比对**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -B build -DPICO_BOARD=pico2。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **PWM 高频驱动与走线（命令与测试）｜目标/外设设置**：实板测试重点 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 相应的 PWM/定时输出外设启用、引脚与时钟设置；PWM_INTR、PWM_CH0_CSR 在菜单/设备树/初始化代码中核实。
-5. **PWM 高频驱动与走线（命令与复验）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
+5. **PWM 高频驱动与走线（命令与复验）｜构建与烧录命令**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **PWM 高频驱动与走线（命令与测试）｜调试与寄存器查看**：ninja -C build；用调试器 halt 后读 PWM_INTR 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 高频驱动与走线（命令与测试）｜波形与日志测试**：WS2812 可用 PIO；用示波器/万用表/逻辑分析仪查验 GPIO40–GPIO47（Pico 2 新增 GPIO，PWM 映射按 Pico 2 引脚图） 与 GPIO0/GPIO1（PWM0A/0B） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **PWM 高频驱动与走线（命令与测试）｜日志与错误定位**：PIO 与 PWM 并使用导致资源不足；PWM 无输出（未 pwm_set_enabled 或 GPIO 未设置 PWM 功能）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **PWM 高频驱动与走线（命令与复验）｜五类主题命令交叉复核**：同页还需查验 ADC/模拟采样：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；电源/低功耗：cmake -B build -DPICO_BOARD=pico2；电机/执行器：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；切换外设时查明引脚复用、时钟与电源域无冲突。
+9. **PWM 高频驱动与走线（命令与复验）｜五类主题命令交叉复核**：同页还需查验 ADC/模拟采样：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；电源/低功耗：cmake -B build -DPICO_BOARD=pico2；电机/执行器：picotool info -a build/firmware.uf2；电池/充电管理：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；切换外设时查明引脚复用、时钟与电源域无冲突。
 10. **PWM 高频驱动与走线（命令与复验）｜批量复现与回归**：把 picotool info -a build/firmware.uf2 与设置版本写入脚本/CI，保存 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 输出；每次升级 SDK/换板重跑并对比结果。
 11. **PWM 高频驱动与走线（命令与复验）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **PWM 高频驱动与走线（命令与测试）｜来源与核验**：核验日期 2026-12-16；基于 RP2350 Errata（含 RP2350-E9 GPIO 输入漏电勘误，2026-12 核验） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

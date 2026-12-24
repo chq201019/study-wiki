@@ -44,7 +44,7 @@ sources:
 3. **电流采样与功耗测量（命令与测试）｜安装与版本排查**：gpioinfo；gpioget -c gpiochip0 42。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **电流采样与功耗测量（命令与测试）｜目标/外设设定**：先复核 cat /sys/class/thermal/thermal_zone0/temp 相应的电源/低功耗外设启用、引脚与时钟设定；/sys/class/thermal/thermal_zone0/temp、/sys/class/regulator/regulator.*/name 在菜单/设备树/初始化代码中查明。
 5. **电流采样与功耗测量（命令与测试）｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
-6. **电流采样与功耗测量（命令与测试）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/thermal/thermal_zone0/temp 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **电流采样与功耗测量（命令与测试）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/thermal/thermal_zone0/temp 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **电流采样与功耗测量（命令与测试）｜波形与日志测试**：RK3568/RK3566/RK3588 开发板（如 Firefly/Radxa/Orange Pi 5/鲁班猫等）电源：典型 12V/5V DC 适配器，按板卡官方规格选电源（满载峰值电流/瞬态）；用示波器/万用表/逻辑分析仪比对 5V/12V 直流输入（按板卡，电源适配器规格按官方手册） 与 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **电流采样与功耗测量（命令与测试）｜日志与错误定位**：过热降频/关机（散热不足或环境温度高）；欠压告警/复位（电源适配器电流不足或线缆压降大）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **电流采样与功耗测量（命令与复验）｜五类主题命令交叉复核**：同页还需查验 ADC/模拟采样：gpioinfo；PWM/定时输出：gpioget -c gpiochip0 42；电机/执行器：gpioset -c gpiochip0 42=1；电池/充电管理：gpiomon -c gpiochip0 42；切换外设时查明引脚复用、时钟与电源域无冲突。

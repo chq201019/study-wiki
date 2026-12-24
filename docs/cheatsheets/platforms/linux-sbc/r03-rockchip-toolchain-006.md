@@ -42,7 +42,7 @@ sources:
 3. **I2C 时钟/上拉测量与波形捕获｜安装与版本排查**：gpioinfo；gpioget -c gpiochip0 42。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **I2C 时钟/上拉测量与波形捕获｜目标/总线设定**：设定前复核 gpioinfo 相应的 I2C 外设启用、引脚与时钟设定；i2c-tools、DT i2c 节点在菜单/设备树/初始化代码中查明。
 5. **I2C 时钟/上拉测量与波形捕获｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
-6. **I2C 时钟/上拉测量与波形捕获｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 i2c-tools 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **I2C 时钟/上拉测量与波形捕获｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 i2c-tools 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 时钟/上拉测量与波形捕获｜抓包与波形测试**：用户态用 i2c-dev，先 i2cdetect -l 查实际总线号，禁止照搬其他平台总线号；用示波器/逻辑分析仪/SDK 监视器比对常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） 与 I2C 引脚（i2cX_SDA/SCL 复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C 时钟/上拉测量与波形捕获｜日志与错误定位**：Remote I/O error/NACK（从机地址错/上拉缺失/未供电）；i2c timeout（SCL 被拉低或从机挂死）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **I2C 时钟/上拉测量与波形捕获｜四类总线命令交叉比对**：同页还需查验 SPI：gpioinfo；UART：gpioget -c gpiochip0 42；CAN：gpioset -c gpiochip0 42=1；切换总线时查明引脚复用、时钟与电源域无冲突。

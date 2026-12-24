@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | STM32F4：EXTI_IMR（模组 STATE 中断） | RP2040：PADS_BANK0_GPIOx（上下拉/驱动强度） | 按「外接 BLE 模组（UART AT）：BLE 广播与扫描（GAP）」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | STM32F4：HAL_GPIO_WritePin | RP2040：gpio_init | 按「外接 BLE 模组（UART AT）：BLE 广播与扫描（GAP）」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | STM32F4：模组 STATE 中断抖动（未去抖/EXTI 边沿配置错） | RP2040：模组供电跌落导致重启（射频峰值电流） | 按「外接 BLE 模组（UART AT）：BLE 广播与扫描（GAP）」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | STM32F4：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接 BLE 模组（UART AT）：BLE 广播与扫描（GAP）」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | STM32F4：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接 BLE 模组（UART AT）：BLE 广播与扫描（GAP）」逐项改写并回归；先查 STM32F4 与 RP2040 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

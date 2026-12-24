@@ -127,8 +127,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「LwIP/TCP项目多来源交叉核验指南」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
 | 检查维度 2 | 「LwIP/TCP项目多来源交叉核验指南」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
 | 检查维度 3 | 「LwIP/TCP项目多来源交叉核验指南」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「LwIP/TCP项目多来源交叉核验指南」核对：来源分级明确 | 是否满足「来源分级明确」 | 命令 `sha256sum manual.pdf && git -C $IDF_PATH… | 通过 / 需复核（D14-new-010） |
-| 检查维度 5 | 「LwIP/TCP项目多来源交叉核验指南」核对：高置信有 ≥2 来源 | 是否满足「高置信有 ≥2 来源」 | 命令 `sha256sum manual.pdf && git -C $IDF_PATH… | 通过 / 需复核（D14-new-010） |
+| 检查维度 4 | 「LwIP/TCP项目多来源交叉核验指南」核对：来源分级明确 | 是否满足「来源分级明确」 | 命令 `sha256sum manual.pdf && git -C \$IDF_PATH… | 通过 / 需复核（D14-new-010） |
+| 检查维度 5 | 「LwIP/TCP项目多来源交叉核验指南」核对：高置信有 ≥2 来源 | 是否满足「高置信有 ≥2 来源」 | 命令 `sha256sum manual.pdf && git -C \$IDF_PATH… | 通过 / 需复核（D14-new-010） |
 
 ## 时间窗口与预算（D14-new-010）
 

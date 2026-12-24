@@ -41,7 +41,7 @@ verified_at: '2026-12-17'
 遇到 《Shell 脚本进阶》 的 RGB 并口与 MIPI DSI/LVDS/eDP 时，对照通用硬件/板级多媒体设计手册，避免 NPU_INIT_ERR 被掩盖。处理 《Shell 脚本进阶》 的 RGB 并口与 MIPI DSI/LVDS/eDP 时，读回 NPU_CTRL_REG 状态，记录 NPU_CTRL_REG 状态。
 
 - 记录号：；对象：《Shell 脚本进阶》（HW-06 / 边缘 AI 与模型推理）。
-- 关键约束：本课目标：写出出错就停、不会误删文件的脚本；这些情况下 set e 不生效：最后一条最坑：local 是命令，它的退出码覆盖了 $ 的结果；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.26 M 参数/4.24 MB，内存 512 MB，带宽 0.624 GB/s，推理 275.2 ms，功耗 0.78 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM。
+- 关键约束：本课目标：写出出错就停、不会误删文件的脚本；这些情况下 set e 不生效：最后一条最坑：local 是命令，它的退出码覆盖了 \$ 的结果；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.26 M 参数/4.24 MB，内存 512 MB，带宽 0.624 GB/s，推理 275.2 ms，功耗 0.78 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM。
 - 目标模式：压测；主参考：通用硬件/板级多媒体设计。
 - 核心判据：NPU_RST 波形、THERMAL_CTRL_REG 读回与 0.02 TOPS、275.2 ms、3.63 fps、4.24 MB、0.78 W、0.026 TOPS/W 同时成立。
 
@@ -49,7 +49,7 @@ verified_at: '2026-12-17'
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《Shell 脚本进阶》（HW-06）：本课目标：写出出错就停、不会误删文件的脚本；这些情况下 set e 不生效：最后一条最坑：local 是命令，它的退出码覆盖了 $ 的结果；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.26 M 参数/4.24 MB，内存 512 MB，带宽 0.624 GB/s，推理 275.2 ms，功耗 0.78 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM |
+| F1 对象与型号 | 《Shell 脚本进阶》（HW-06）：本课目标：写出出错就停、不会误删文件的脚本；这些情况下 set e 不生效：最后一条最坑：local 是命令，它的退出码覆盖了 \$ 的结果；参照模块：Cortex-M7 CMSIS-NN 0.02 TOPS（INT8），模型 MobileNetV1 96×96 输入 96×96，4.26 M 参数/4.24 MB，内存 512 MB，带宽 0.624 GB/s，推理 275.2 ms，功耗 0.78 W；ST Edge AI Core/CMSIS-NN；Cortex-M7 + 外部 SDRAM |
 | F2 关键条件 | Cortex-M7 CMSIS-NN，0.02 TOPS（INT8），模型 MobileNetV1 96×96，输入 96×96，4.26 M 参数/4.24 MB，内存 512 MB，带宽 0.624 GB/s，单帧推理 275.2 ms，功耗 0.78 W |
 | F3 寄存器/配置 | THERMAL_CTRL_REG 与 NPU_CTRL_REG；接口调用 thermal_monitor / ai_board_init |
 | F4 引脚/通道 | NPU_RST；中断/事件 DDR_IRQ |

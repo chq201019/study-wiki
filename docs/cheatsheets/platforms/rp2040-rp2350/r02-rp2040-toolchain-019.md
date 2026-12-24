@@ -39,7 +39,7 @@ sources:
 1. **低功耗电流测量命令 / 工具链与版本基线**：RP2040 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。本表聚焦「低功耗电流测量命令」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **安装与版本复核 · 低功耗电流测量命令**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。先核实编译器/SDK/调试器版本与目标芯片匹配，再复核 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择（低功耗电流测量命令）**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；运用本页文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
-4. **低功耗电流测量命令｜构建与设定命令**：minicom -D /dev/ttyACM0 -b 115200；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
+4. **低功耗电流测量命令｜构建与设定命令**：minicom -D /dev/ttyACM0 -b 115200；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，防止把调试设定带入发布版本。
 5. **低功耗电流测量命令 / 烧录与下载命令**：ninja -C build；picotool info -a build/blink.uf2。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
 6. **调试器与 GDB/寄存器查看 · 低功耗电流测量命令**：picotool load -x build/blink.uf2；需查看 picotool reboot -u 或 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（低功耗电流测量命令）**：minicom -D /dev/ttyACM0 -b 115200；结合调试命令复验 picotool reboot -u 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。

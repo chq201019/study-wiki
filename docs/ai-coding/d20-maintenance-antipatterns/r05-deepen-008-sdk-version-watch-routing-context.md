@@ -128,8 +128,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：connect 超时/拒绝 | 端口未监听、路由/ARP 未通或防火墙拒绝 | Wireshark 看 SYN/SYN-ACK/RST | SYN 有响应且三次握手完成 |
 | 检查维度 2 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：recv 半包/粘包 | 未按长度字段/分隔符组帧 | 抓包对比应用读取日志 | 解析器在任意分片下输出一致 |
 | 检查维度 3 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：吞吐低/卡顿 | 零窗口、重传或 Nagle 与小包叠加 | tshark zero_window/retransmission + 窗口值 | 无连续零窗口且重传 <1% |
-| 检查维度 4 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：组件清单/订阅完整 | 是否满足「组件清单/订阅完整」 | 命令 `idf.py --version && cat $IDF_PATH… | 通过 / 需复核（D20-deepen-008） |
-| 检查维度 5 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：通告评估记录 | 是否满足「通告评估记录」 | 命令 `idf.py --version && cat $IDF_PATH… | 通过 / 需复核（D20-deepen-008） |
+| 检查维度 4 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：组件清单/订阅完整 | 是否满足「组件清单/订阅完整」 | 命令 `idf.py --version && cat \$IDF_PATH… | 通过 / 需复核（D20-deepen-008） |
+| 检查维度 5 | 「深化：SDK/协议栈版本跟踪——面向LwIP…」核对：通告评估记录 | 是否满足「通告评估记录」 | 命令 `idf.py --version && cat \$IDF_PATH… | 通过 / 需复核（D20-deepen-008） |
 
 ## 预算与权限边界表（D20-deepen-008）
 

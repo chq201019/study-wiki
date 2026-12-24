@@ -39,10 +39,10 @@ sources:
 1. **批量编译与复现构建｜工具链与版本基线**：RP2350 运用 pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。本篇聚焦「批量编译与复现构建」，命令按 2026-12-16 核验；示例路径与串口需按主机实际设备替换。
 2. **批量编译与复现构建 / 安装与版本排查**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。先校验编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择 · 批量编译与复现构建**：minicom -D /dev/ttyACM0 -b 115200；运用本页文档版本查验目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
-4. **构建与设定命令（批量编译与复现构建）**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
+4. **构建与设定命令（批量编译与复现构建）**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
 5. **批量编译与复现构建｜烧录与下载命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
 6. **批量编译与复现构建 / 调试器与 GDB/寄存器查看**：picotool reboot -u；需查看 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 或 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
-7. **GPIO/定时器观测命令 · 批量编译与复现构建**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；结合调试命令复验 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
+7. **GPIO/定时器观测命令 · 批量编译与复现构建**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；结合调试命令复验 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位（批量编译与复现构建）**：minicom -D /dev/ttyACM0 -b 115200；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
 9. **批量编译与复现构建｜固件校验、熔丝/选项与回读**：写代码前先锁定 picotool info -a build/blink.uf2 的校验/回读选项；hardware_alarm_claim: no free alarms（alarm_pool 用尽） 典型于烧录链路或目标设置异常；需改熔丝/选项字节/BOOT 设置时先备份原值并查明恢复方法。
 10. **批量编译与复现构建 / 低功耗与功耗测量命令**：pico-sdk powman API；测量前断开调试器与指示灯，校验所有未用引脚/时钟已处理；运用 minicom -D /dev/ttyACM0 -b 115200 或外接电流表测试各模式电流与唤醒周期。

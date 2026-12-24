@@ -40,7 +40,7 @@ sources:
 2. **设置菜单与宏开关｜安装与版本排查**：dmesg | grep -i pinctrl；gpiodetect。先查明编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **设定菜单与宏开关 / 目标芯片/板级选择**：gpioinfo；运用本篇文档版本复核目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **构建与设定命令 · 设定菜单与宏开关**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
-5. **烧录与下载命令（设置菜单与宏开关）**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
+5. **烧录与下载命令（设置菜单与宏开关）**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。烧录前校验供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志校验。
 6. **设定菜单与宏开关｜调试器与 GDB/寄存器查看**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；需查看 ls /sys/class/pwm/ 或 cat /sys/class/gpio/gpiochip0/label 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **设置菜单与宏开关 / GPIO/定时器观测命令**：gpioget -c gpiochip0 42；结合调试命令复验 ls /sys/class/pwm/ 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **日志、串口与错误定位 · 设置菜单与宏开关**：gpioinfo；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志复核芯片型号、存储容量与复位原因。

@@ -45,7 +45,7 @@ sources:
 6. **UART RS485 方向切换丢包错误｜时钟/波特率/位定时查验**：RK3568/RK3566/RK3588：termios 与 RK3568/RK3566/RK3588：open/tcsetattr/read/write 相应的时钟源/分频/采样点按数据手册重算；ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART RS485 方向切换丢包错误｜中断/DMA/标志清除边界**：ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时获取导致溢出）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART RS485 方向切换丢包错误｜四类总线错误交叉区分**：同页还需区分 I2C：RK3568/RK3566/RK3588：i2cdetect Permission denied（用户组/udev 权限）；SPI：ESP32-C3：ESP_ERR_TIMEOUT（spi_device_polling_transmit 超时）；CAN：ESP32-C3：CANINTF.TX0IF/RX0IF 未清导致中断重复；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **UART RS485 方向切换丢包错误｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **UART RS485 方向切换丢包错误｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART RS485 方向切换丢包错误｜修复步骤（按顺序）**：先查明供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **UART RS485 方向切换丢包错误｜迁移/升级后的回归**：本表为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；SDK/芯片升级后重新测试 RK3568/RK3566/RK3588：Permission denied（tty 组权限） 是否仍存在、idf.py --version 参数是否变化，并对比修改前后寄存器/波形。
 12. **UART RS485 方向切换丢包错误｜来源与核验边界**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -54,7 +54,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| RK3568/RK3566/RK3588：Permission denied（tty 组权限） | 地址/模式不匹配（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：serial_core 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；RK3568/RK3566/RK3588：UART TX/RX 按板级排针与 pinmux 表 |
+| RK3568/RK3566/RK3588：Permission denied（tty 组权限） | 地址/模式不匹配（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：serial_core 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；RK3568/RK3566/RK3588：UART TX/RX 按板级排针与 pinmux 表 |
 | ESP32-C3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） | 电气/终端/上拉问题（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：tty/serial 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 回读状态寄存器；RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用） |
 | ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 时钟/波特率/位定时误差（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：termios 与日志；ls /sys/class/pwm/ | 重算时钟/位定时；RK3568/RK3566/RK3588：调试串口 UART2（通常 1500000 8N1） |
 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 标志未清/FIFO 溢出（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：DT aliases/serial 与日志；idf.py --version | 清标志后重测；ESP32-C3：GPIO20 RX / GPIO21 TX（UART0） |

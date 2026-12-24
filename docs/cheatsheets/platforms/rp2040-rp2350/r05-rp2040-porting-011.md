@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | nRF52：RADIO 地址与包格式（BASE0/PREFIX0/PCNF0/PCNF1） | RP2040：SPI0_SSPCR0/SSPSR/SSPDR/SSPDMACR（W5500 备选） | 按「外接 AT 网关：TCP Keepalive 与重连」逐项改写并回归；先查 nRF52 与 RP2040 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | nRF52：zsock_close | RP2040：AT+CIPSTART=0,"TCP","host",port | 按「外接 AT 网关：TCP Keepalive 与重连」逐项改写并回归；先查 nRF52 与 RP2040 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | nRF52：zsock_connect 返回 -ECONNREFUSED（对端未监听） | RP2040：+IPD 长度解析错导致数据错位 | 按「外接 AT 网关：TCP Keepalive 与重连」逐项改写并回归；先查 nRF52 与 RP2040 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | nRF52：west build -p always | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | 按「外接 AT 网关：TCP Keepalive 与重连」逐项改写并回归；先查 nRF52 与 RP2040 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | nRF52：west build -p always | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | 按「外接 AT 网关：TCP Keepalive 与重连」逐项改写并回归；先查 nRF52 与 RP2040 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

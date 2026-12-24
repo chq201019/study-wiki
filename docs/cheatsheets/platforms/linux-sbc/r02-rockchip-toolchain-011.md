@@ -40,11 +40,11 @@ sources:
 2. **安装与版本排查 · GPIO/寄存器查看命令**：gpiodetect；gpioinfo。先查明编译器/SDK/调试器版本与目标芯片匹配，再排查 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择（GPIO/寄存器查看命令）**：gpioget -c gpiochip0 42；运用本篇文档版本查验目标型号相应设定；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **GPIO/寄存器查看命令｜构建与设定命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
-5. **GPIO/寄存器查看命令 / 烧录与下载命令**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
+5. **GPIO/寄存器查看命令 / 烧录与下载命令**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
 6. **调试器与 GDB/寄存器查看 · GPIO/寄存器查看命令**：ls /sys/class/pwm/；需查看 echo 0 > /sys/class/pwm/pwmchip0/export 或 wdctl / systemctl status watchdog（查看看门狗状态） 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（GPIO/寄存器查看命令）**：gpioset -c gpiochip0 42=1；结合调试命令测试 echo 0 > /sys/class/pwm/pwmchip0/export 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **GPIO/寄存器查看命令｜日志、串口与错误定位**：gpioget -c gpiochip0 42；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
-9. **GPIO/寄存器查看命令 / 固件校验、熔丝/选项与回读**：实板测试重点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 的校验/回读选项；设备树编译失败（dtc: ERROR (phandle_references)） 高发于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
+9. **GPIO/寄存器查看命令 / 固件校验、熔丝/选项与回读**：实板测试重点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 的校验/回读选项；设备树编译失败（dtc: ERROR (phandle_references)） 高发于烧录链路或目标设定故障；需改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。
 10. **低功耗与功耗测量命令 · GPIO/寄存器查看命令**：深度休眠支持取决于板级 PMIC/固件与内核版本，切勿假设与 MCU 相同；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 gpioget -c gpiochip0 42 或外接电流表复验各模式电流与唤醒周期。
 11. **迁移与复现构建（GPIO/寄存器查看命令）**：迁移到同系列相邻型号/其他平台前先比对本页寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，运用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **GPIO/寄存器查看命令｜来源与核验**：核验日期 2026-12-16；参照 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

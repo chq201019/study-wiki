@@ -37,7 +37,7 @@ verified_at: '2026-12-17'
 按的复核，《02 Makefile 变量与函数》 的跨平台接口选型与替代，关注 150 mA 峰值，条件为 1920×1080@30 fps/CSI/72.28 MHz。就 《02 Makefile 变量与函数》 的跨平台接口选型与替代而言，区分手册值与台架值，满足 ±1% 容差。
 
 - 记录号：；对象：《02 Makefile 变量与函数》（HW-04 / 摄像头与图像采集）。
-- 关键约束：$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；参照模块：1920×1080（8 MP），30 fps，MIPI CSI-2 2-lane 908 Mbps/lane，像素时钟 72.28 MHz，I2C 0x10，焦距 3.1 mm，IR-CUT 有，补光无；Raspberry Pi Camera V2 兼容。
+- 关键约束：\$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；参照模块：1920×1080（8 MP），30 fps，MIPI CSI-2 2-lane 908 Mbps/lane，像素时钟 72.28 MHz，I2C 0x10，焦距 3.1 mm，IR-CUT 有，补光无；Raspberry Pi Camera V2 兼容。
 - 目标模式：量化；主参考：通用硬件/板级多媒体设计。
 - 核心判据：CAM_RST 波形、SENSOR_I2C_REG 读回与 1920×1080@30 fps、帧 33.33 ms、原始 77.76 MB/s、上限 181.6 MB/s、焦距 3.1 mm 同时成立。
 
@@ -45,7 +45,7 @@ verified_at: '2026-12-17'
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《02 Makefile 变量与函数》（HW-04）：$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；参照模块：1920×1080（8 MP），30 fps，MIPI CSI-2 2-lane 908 Mbps/lane，像素时钟 72.28 MHz，I2C 0x10，焦距 3.1 mm，IR-CUT 有，补光无；Raspberry Pi Camera V2 兼容 |
+| F1 对象与型号 | 《02 Makefile 变量与函数》（HW-04）：\$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；参照模块：1920×1080（8 MP），30 fps，MIPI CSI-2 2-lane 908 Mbps/lane，像素时钟 72.28 MHz，I2C 0x10，焦距 3.1 mm，IR-CUT 有，补光无；Raspberry Pi Camera V2 兼容 |
 | F2 关键条件 | 1920×1080（8 MP），30 fps，MIPI CSI-2 2-lane×908 Mbps，80% 有效带宽 181.6 MB/s，像素时钟 72.28 MHz，I2C 0x10，焦距 3.1 mm，IR-CUT 有，补光无，帧周期 33.33 ms，原始数据率 77.76 MB/s |
 | F3 寄存器/配置 | SENSOR_I2C_REG 与 MIPI_DPHY_REG；接口调用 camera_board_init / af_move |
 | F4 引脚/通道 | CAM_RST；中断/事件 CSI_IRQ |
@@ -56,7 +56,7 @@ verified_at: '2026-12-17'
 
 ## 知识点 2：跨平台接口选型与替代实操：《02 Makefile 变量与函数》接线与初始化
 
- 以通用硬件/板级多媒体设计的 af_move 收尾，并保存 $ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only 配置。处理 《02 Makefile 变量与函数》 的跨平台接口选型与替代时，保存 CAM_RST 波形，一次只改一变量。
+ 以通用硬件/板级多媒体设计的 af_move 收尾，并保存 \$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only 配置。处理 《02 Makefile 变量与函数》 的跨平台接口选型与替代时，保存 CAM_RST 波形，一次只改一变量。
 
 - 可复现步骤：
 1. 确认通用硬件/板级多媒体设计工具链（板级调试 + 示波器/逻辑分析仪 + 数据手册复核）版本与目标型号，记录的 HW-04 基线与 2026-12-17 资料版本。

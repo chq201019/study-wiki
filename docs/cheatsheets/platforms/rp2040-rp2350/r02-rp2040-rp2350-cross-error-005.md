@@ -57,7 +57,7 @@ sources:
 | XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振） | 时钟/波特率偏差相关现象/触发条件 | 查 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 与日志；PWM_IRQ_WRAP_0 | 回读状态寄存器；参考 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' |
 | hardware_alarm_claim: no free alarms（alarm_pool 用尽） | 时钟/波特率偏差相关现象/触发条件 | 查 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与日志；PWM_IRQ_WRAP_1 | 复核引脚复用；参考 arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ |
 | panic: ...（assert/内存越界） | 时钟/波特率偏差相关现象/触发条件 | 查 POWMAN 低功耗寄存器（仅 RP2350） 与日志；PIO0_IRQ_0 | 清标志后重测；参考 minicom -D /dev/ttyACM0 -b 115200 |
-| OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） | 时钟/波特率偏差相关现象/触发条件 | 查 RP2040：PADS_BANK0_GPIOx（IE/OD/DRIVE/PUE/PDE/SCHMITT） 与日志；PIO1_IRQ_0 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） | 时钟/波特率偏差相关现象/触发条件 | 查 RP2040：PADS_BANK0_GPIOx（IE/OD/DRIVE/PUE/PDE/SCHMITT） 与日志；PIO1_IRQ_0 | 对照勘误表；参考 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 
 ## 命令 / 代码片段
 

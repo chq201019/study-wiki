@@ -46,7 +46,7 @@ sources:
 5. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜API/驱动调用对照**：源侧 ls /sys/class/pwm/；目标侧 ls /sys/class/pwm/；风扇/背光可按 DT 设定 cooling/backlight。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜时钟/分频/采样时间/死区**：源侧 pwm-rockchip 驱动的参数按源时钟计算；目标侧按 pwm-sunxi 驱动与目标时钟重算预分频、PWM 周期/占空比、ADC 采样时间或比较器阈值，并实测误差。
 7. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜中断/DMA/触发与错误处理**：源侧错误语义 /sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载）；目标侧 /sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载）；把中断向量/优先级、DMA 通道、FIFO/触发与错误恢复逻辑按目标 SDK 重写。
-8. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜工具链/构建/烧录迁移**：源侧 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；目标侧 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+8. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜工具链/构建/烧录迁移**：源侧 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；目标侧 dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
 9. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜5 步迁移流程**：步骤 1 引脚/电平/量程/去耦对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/触发迁移；步骤 4 时钟/分频/保护阈值/错误处理回归；步骤 5 工具链构建烧录与实板验收。
 10. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜复验清单与通过标准**：最小回环/电压采样 → 寄存器读写 → PWM 波形与 ADC 采样 → 电机/电池带载测试 → 错误注入（过压、断线、过流、欠压）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
 11. **从 RK3568/RK3566/RK3588 平台迁到全志 H3/H6/A64/D1 平台｜回归与量产查验**：GPIO 排针（3.3V 逻辑，libgpiod 控制）、设备树 pwm 节点 + pinctrl（sunxi-pins） 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
@@ -60,7 +60,7 @@ sources:
 | 控制器实例/寄存器配置 | RK3568/RK3566/RK3588：/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 全志 H3/H6/A64/D1：/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; | 按「PWM 舵机 50Hz 控制（迁移与回归）」逐项改写并回归；|
 | API/驱动调用 | RK3568/RK3566/RK3588：ls /sys/class/pwm/ | 全志 H3/H6/A64/D1：ls /sys/class/pwm/ | 按「PWM 舵机 50Hz 控制（迁移与回归）」逐项改写并回归；|
 | 中断/DMA/错误处理 | RK3568/RK3566/RK3588：/sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载） | 全志 H3/H6/A64/D1：/sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载） | 按「PWM 舵机 50Hz 控制（迁移与回归）」逐项改写并回归；|
-| 工具链/测试/验证 | RK3568/RK3566/RK3588：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 全志 H3/H6/A64/D1：dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts | 按「PWM 舵机 50Hz 控制（迁移与回归）」逐项改写并回归；|
+| 工具链/测试/验证 | RK3568/RK3566/RK3588：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 全志 H3/H6/A64/D1：dtc -I dtb -O dts /boot/dtb/allwinner/sun8i-h3-orangepi-pc.dtb > board.dts | 按「PWM 舵机 50Hz 控制（迁移与回归）」逐项改写并回归；|
 
 ## 命令 / 代码片段
 

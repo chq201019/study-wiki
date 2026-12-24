@@ -47,7 +47,7 @@ sources:
 6. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设置）｜中断/DMA/触发器设置**：驱动：rockchip-saradc、设备树 stable-adc/io-channels 节点覆盖中断使能、FIFO 阈值/DMA 请求或触发选择；i2cdetect -y 0 外接 ADS1115 与 dmesg | grep -i saradc 配合运用时注意缓冲生命周期与错误回调。
 7. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设置）｜五类主题寄存器交叉查验**：同页还需查验 PWM/定时输出：overlay/dtbo 设置（按板卡）；电源/低功耗：rtcwake -m mem -s 60；电机/执行器：/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125;；电池/充电管理：/sys/class/power_supply/*/voltage_now；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）｜推荐设定顺序**：时钟/复位 → 引脚复用/模拟模式 → 控制器模式/分频/量程 → 阈值/滤波器/触发 → 清标志 → 开中断/DMA → 使能外设；每步回读 /sys/bus/iio/devices/iio:deviceN/in_voltageN_raw 与驱动：rockchip-saradc 校验写入生效。
-9. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；采样率/触发设定错误导致无法连续采样是「外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）」高发故障；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
+9. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；采样率/触发设定错误导致无法连续采样是「外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）」高发故障；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
 10. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设置）｜中断优先级与并发保护**：IIO 设备不存在（DT 未启用/驱动未编入/内核版本差异）；ISR 中清标志、以免阻塞/动态分配，共享外设/ADC/PWM 控制访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 IIO 触发/缓冲（按内核设定） 等目标寄存器逐项测试；勿直接复制其他系列初始化代码。
 12. **外部 ADC 扩展：采样时间与输入阻抗（寄存器与设定）｜来源与边界说明**：核验日期 2026-12-16；基于 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

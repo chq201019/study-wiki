@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜核心电压与电源域（命令与测试）**：RP2040（适用 XIAO RP2040）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「核心电压与电源域（命令与测试）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **核心电压与电源域（命令与复验）｜工具链与版本基线**：RP2040 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **核心电压与电源域（命令与测试）｜安装与版本比对**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **核心电压与电源域（命令与测试）｜安装与版本比对**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **核心电压与电源域（命令与复验）｜目标/外设设置**：写代码前先锁定 cmake -B build -DPICO_BOARD=pico 相应的电源/低功耗外设启用、引脚与时钟设置；RESETS_RESET、WATCHDOG_CTRL 在菜单/设备树/初始化代码中核实。
 5. **核心电压与电源域（命令与测试）｜构建与烧录命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **核心电压与电源域（命令与复验）｜调试与寄存器查看**：picotool reboot -u；用调试器 halt 后读 RESETS_RESET 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **核心电压与电源域（命令与复验）｜波形与日志复验**：Pico 的 VBUS 与 VSYS 之间有二极管，外部给 VSYS 供电时切勿并且让 VBUS 倒灌；用示波器/万用表/逻辑分析仪复核 GND（数字地/模拟地，AGND 单点汇接） 与 RUN（复位，Pico 板按钮，低有效） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **核心电压与电源域（命令与复验）｜日志与错误定位**：低功耗电流偏高（GPIO 未 DORMANT/数字输入浮空）；Watchdog/复位后外设未重新初始化；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **核心电压与电源域（命令与复验）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；PWM/定时输出：ninja -C build；电机/执行器：picotool info -a build/blink.uf2；电池/充电管理：picotool load -x build/blink.uf2；切换外设时查明引脚复用、时钟与电源域无冲突。
-10. **核心电压与电源域（命令与复验）｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **核心电压与电源域（命令与复验）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；PWM/定时输出：ninja -C build；电机/执行器：picotool info -a build/blink.uf2；电池/充电管理：picotool load -x build/blink.uf2；切换外设时查明引脚复用、时钟与电源域无冲突。
+10. **核心电压与电源域（命令与复验）｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设置版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **核心电压与电源域（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **核心电压与电源域（命令与复验）｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -79,7 +79,7 @@ echo 'verify  power rp2040 done'
 
 ## 使用与核验建议
 
-本篇面向 RP2040（XIAO RP2040）的「核心电压与电源域（命令与复验）」场景，先锁定焦点资源 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+本篇面向 RP2040（XIAO RP2040）的「核心电压与电源域（命令与复验）」场景，先锁定焦点资源 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小复验；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -91,12 +91,12 @@ echo 'verify  power rp2040 done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「核心电压与电源域（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「核心电压与电源域（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（XIAO RP2040）：围绕「核心电压与电源域（命令与测试）」在 cmake -B build -DPICO_BOARD=pico 上搭建最小测试，记录 `picotool info -a build/firmware.uf2` 的输出，并比对 `WATCHDOG_CTRL` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉排查，对照 `CLOCKS_CLK_SYS_CTRL` 与 `3V3_EN（Pico 板上稳压器使能，拉低关断）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉排查，对照 `CLOCKS_CLK_SYS_CTRL` 与 `3V3_EN（Pico 板上稳压器使能，拉低关断）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「低功耗电流偏高（GPIO 未 DORMANT/数字输入浮空）」边界场景，按本篇定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 XIAO RP2040｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：电源/低功耗（交叉 ADC/PWM/电源/电机/电池）｜本页 ｜核验人/日期：______。
 
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | 3V3_EN（Pico 板上稳压器使能，拉低关断）；RUN（复位，Pico 板按钮，低有效） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平/量程核对 | |
+| 本页引脚组合 | 3V3_EN（Pico 板上稳压器使能，拉低关断）；RUN（复位，Pico 板按钮，低有效） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平/量程核对 | |
 | 寄存器与标志 | CLOCKS_SLEEP_EN0 / PADS_BANK0_GPIOx（DORMANT/IE 配置） | 示例配置值 0x4F；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1650 Hz；占空比 58%；采样周期 33 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3213 mV；Watchdog/复位后外设未重新初始化 | 断电检查接线与极性后重试并记录波形 | |

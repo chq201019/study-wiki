@@ -44,7 +44,7 @@ sources:
 3. **PWM 调光与限流（命令与测试）｜安装与版本排查**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **PWM 调光与限流（命令与复验）｜目标/外设设置**：记录与复现时保留 picotool reboot -u 相应的 PWM/定时输出外设启用、引脚与时钟设置；PWM_CH0_CC、PWM_CH0_TOP 在菜单/设备树/初始化代码中校验。
 5. **PWM 调光与限流（命令与测试）｜构建与烧录命令**：cmake -B build -DPICO_BOARD=pico2；picotool info -a build/firmware.uf2。构建目录保持独立，修改设置后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
-6. **PWM 调光与限流（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **PWM 调光与限流（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 PWM_CH0_CC 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 调光与限流（命令与复验）｜波形与日志复验**：50Hz 舵机推荐 wrap=20000-1 并匹配 DIV；用示波器/万用表/逻辑分析仪查验 GPIO6/GPIO7（PWM3A/3B） 与 GPIO14/GPIO15（PWM7A/7B） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **PWM 调光与限流（命令与测试）｜日志与错误定位**：舵机抖动（50Hz 周期误差或 5V 供电不足）；同一 slice A/B 频率共享导致设置冲突；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **PWM 调光与限流（命令与复验）｜五类主题命令交叉查验**：同页还需比对 ADC/模拟采样：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；电源/低功耗：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；电机/执行器：cmake -B build -DPICO_BOARD=pico2；电池/充电管理：picotool info -a build/firmware.uf2；切换外设时查明引脚复用、时钟与电源域无冲突。

@@ -41,7 +41,7 @@ sources:
 3. **目标芯片/板级选择（目标芯片/板级选择）**：picotool reboot -u；运用本篇文档版本复核目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **目标芯片/板级选择｜构建与设定命令**：openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。构建目录保持独立，修改设定后重新生成；观察编译告警与内存占用，以免把调试设定带入发布版本。
 5. **目标芯片/板级选择 / 烧录与下载命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；minicom -D /dev/ttyACM0 -b 115200。烧录前查明供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志查明。
-6. **调试器与 GDB/寄存器查看 · 目标芯片/板级选择**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；须查看 ninja -C build 或 picotool load -x build/blink.uf2 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
+6. **调试器与 GDB/寄存器查看 · 目标芯片/板级选择**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；须查看 ninja -C build 或 picotool load -x build/blink.uf2 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令（目标芯片/板级选择）**：openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg；结合调试命令测试 ninja -C build 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，防止跨版本复制命令。
 8. **目标芯片/板级选择｜日志、串口与错误定位**：picotool reboot -u；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志比对芯片型号、存储容量与复位原因。
 9. **目标芯片/板级选择 / 固件校验、熔丝/选项与回读**：量产签核前复核 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 的校验/回读选项；RP2350-E9：GPIO 输入中间电平漏电/误读（需上拉/下拉或按勘误规避） 高发于烧录链路或目标设定异常；须改熔丝/选项字节/BOOT 设定时先备份原值并核实恢复方法。

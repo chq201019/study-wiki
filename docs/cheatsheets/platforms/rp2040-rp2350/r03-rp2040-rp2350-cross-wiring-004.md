@@ -47,7 +47,7 @@ sources:
 8. **CAN/CAN FD 收发器与分裂终端接线｜驱动设置与软件配合**：RP2350：mcp2515_reset（外置驱动） 与 RP2040：CANINTF 配合设置引脚方向/开漏/上下拉/波特率/模式；RP2350：SPI CPOL/CPHA 或 CS 时序不匹配导致设置寄存器写不进出现时先断线量电平，再查寄存器与日志。
 9. **CAN/CAN FD 收发器与分裂终端接线｜时钟/终端/走线约束**：PIO 软 CAN 仅适合低速实验，不用于量产；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **CAN/CAN FD 收发器与分裂终端接线｜多模块冲突规划**：并且运用 RP2350：旋转编码器 EC11（GPIO18/19 + 中断/PIO） 与 RP2350：PWM 调光 LED（GPIO16，slice0） 时列出各自占用引脚/地址/片选/总线实例；复核 RP2350：CANCTRL 冲突并分配独立 CS/中断/电源使能。
-11. **CAN/CAN FD 收发器与分裂终端接线｜测量、抓包与复用比对**：用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 核实设置，用示波器/逻辑分析仪看 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 波形；本篇为跨平台对照，涉及 RP2040 与 RP2350；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+11. **CAN/CAN FD 收发器与分裂终端接线｜测量、抓包与复用比对**：用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 核实设置，用示波器/逻辑分析仪看 RP2040：GPIO6–GPIO9（SPI0）外接 MCP2515：SCK/MOSI/MISO/CS + INT 波形；本篇为跨平台对照，涉及 RP2040 与 RP2350；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN/CAN FD 收发器与分裂终端接线｜来源与核验边界**：核验日期 2026-12-16；依据 pico-sdk 2.1.x C SDK Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_watchdog） 与 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman）；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止运用。
 
 ## 对照表

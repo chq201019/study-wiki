@@ -45,7 +45,7 @@ sources:
 6. **UART 流控 CTS 阻塞/死锁｜时钟/波特率/位定时查验**：ESP32-C3：UART_STATUS_REG 与 ESP32-C3：uart_set_pin 相应的时钟源/分频/采样点按数据手册重算；RK3568/RK3566/RK3588：Permission denied（tty 组权限） 常由时钟误差、预分频或晶振负载电容引起。
 7. **UART 流控 CTS 阻塞/死锁｜中断/DMA/标志清除边界**：ESP32-C3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **UART 流控 CTS 阻塞/死锁｜四类总线错误交叉区分**：同页还需区分 I2C：RK3568/RK3566/RK3588：Remote I/O error/NACK（从机地址错/上拉缺失/未供电）；SPI：RK3568/RK3566/RK3588：SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突）；CAN：RK3568/RK3566/RK3588：candump 无数据（TX/RX 接反或未接共地/终端）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **UART 流控 CTS 阻塞/死锁｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **UART 流控 CTS 阻塞/死锁｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART 流控 CTS 阻塞/死锁｜修复步骤（按顺序）**：先校验供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **UART 流控 CTS 阻塞/死锁｜迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；SDK/芯片升级后重新测试 RK3568/RK3566/RK3588：串口乱码（波特率不匹配/时钟源或地线故障） 是否仍存在、idf.py --version 参数是否变化，并对比修改前后寄存器/波形。
 12. **UART 流控 CTS 阻塞/死锁｜来源与核验边界**：核验日期 2026-12-16；根据 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验） 与 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -54,7 +54,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| RK3568/RK3566/RK3588：串口乱码（波特率不匹配/时钟源或地线问题） | 地址/模式不匹配（UART 流控 CTS 阻塞/死锁） | 查 ESP32-C3：UART_CONF1_REG 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用） |
+| RK3568/RK3566/RK3588：串口乱码（波特率不匹配/时钟源或地线问题） | 地址/模式不匹配（UART 流控 CTS 阻塞/死锁） | 查 ESP32-C3：UART_CONF1_REG 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用） |
 | RK3568/RK3566/RK3588：console 占用导致登录/业务冲突 | 电气/终端/上拉问题（UART 流控 CTS 阻塞/死锁） | 查 ESP32-C3：UART_CLKDIV_REG 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 回读状态寄存器；ESP32-C3：GPIO20/GPIO21（UART0 RX/TX） |
 | RK3568/RK3566/RK3588：Permission denied（tty 组权限） | 时钟/波特率/位定时误差（UART 流控 CTS 阻塞/死锁） | 查 ESP32-C3：UART_STATUS_REG 与日志；ls /sys/class/pwm/ | 重算时钟/位定时；ESP32-C3：WS2812 灯带（GPIO8，RMT TX） |
 | ESP32-C3：ESP_ERR_INVALID_ARG（波特率/引脚/缓冲区大小非法） | 标志未清/FIFO 溢出（UART 流控 CTS 阻塞/死锁） | 查 ESP32-C3：UART_FIFO_REG 与日志；idf.py --version | 清标志后重测；ESP32-C3：红外接收头（GPIO3，RMT RX） |

@@ -41,14 +41,14 @@ sources:
 
 1. **主题定位与适用范围｜ADC 过压保护与误差预算（命令与测试）**：RP2040（适用 Pico WH）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「ADC 过压保护与误差预算（命令与测试）」（ADC/模拟采样）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **ADC 过压保护与误差预算（命令与测试）｜工具链与版本基线**：RP2040 使用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **ADC 过压保护与误差预算（命令与复验）｜安装与版本查验**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **ADC 过压保护与误差预算（命令与复验）｜安装与版本查验**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **ADC 过压保护与误差预算（命令与测试）｜目标/外设设定**：先查验 cmake -B build -DPICO_BOARD=pico 相应的 ADC/模拟采样外设启用、引脚与时钟设定；ADC_FCS、ADC_FIFO 在菜单/设备树/初始化代码中核实。
 5. **ADC 过压保护与误差预算（命令与测试）｜构建与烧录命令**：picotool info -a build/blink.uf2；picotool load -x build/blink.uf2。构建目录保持独立，修改设定后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **ADC 过压保护与误差预算（命令与测试）｜调试与寄存器查看**：picotool reboot -u；用调试器 halt 后读 ADC_FCS 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **ADC 过压保护与误差预算（命令与测试）｜波形与日志测试**：RP2040 的 ADC 只有 4 个外部通道 GPIO26–29 + 内部温度传感器，参考电压来自 3.3V ADC_AVDD（不是外部 VREF 引脚）；用示波器/万用表/逻辑分析仪查验 GPIO28/ADC2（A2） 与 GPIO29/ADC3（A3） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **ADC 过压保护与误差预算（命令与复验）｜日志与错误定位**：读数为 0 或满量程（未 adc_gpio_init 或通道选择错）；温度传感器读数未校准（仅作相对温升参考）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **ADC 过压保护与误差预算（命令与测试）｜五类主题命令交叉复核**：同页还需复核 PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电源/低功耗：ninja -C build；电机/执行器：picotool info -a build/blink.uf2；电池/充电管理：picotool load -x build/blink.uf2；切换外设时核实引脚复用、时钟与电源域无冲突。
-10. **ADC 过压保护与误差预算（命令与复验）｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
+9. **ADC 过压保护与误差预算（命令与测试）｜五类主题命令交叉复核**：同页还需复核 PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电源/低功耗：ninja -C build；电机/执行器：picotool info -a build/blink.uf2；电池/充电管理：picotool load -x build/blink.uf2；切换外设时核实引脚复用、时钟与电源域无冲突。
+10. **ADC 过压保护与误差预算（命令与复验）｜批量复现与回归**：把 picotool info -a build/blink.uf2 与设定版本写入脚本/CI，保存 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 输出；每次升级 SDK/换板重跑并对比结果。
 11. **ADC 过压保护与误差预算（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **ADC 过压保护与误差预算（命令与复验）｜来源与核验**：核验日期 2026-12-16；依据 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节） 与 Raspberry Pi RP2040 Technical Reference Manual（GPIO/IRQ/PIO/TIMER/PWM/WATCHDOG）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -79,7 +79,7 @@ echo 'verify  adc rp2040 done'
 
 ## 使用与核验建议
 
-本篇面向 RP2040（Pico WH）的「ADC 过压保护与误差预算（命令与测试）」场景，先锁定焦点资源 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+本篇面向 RP2040（Pico WH）的「ADC 过压保护与误差预算（命令与测试）」场景，先锁定焦点资源 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH，再用对照表规划引脚、电平、寄存器与命令。迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；推荐先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -91,12 +91,12 @@ echo 'verify  adc rp2040 done'
 
 ## 迁移提示
 
-- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「ADC 过压保护与误差预算（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 迁移到同系列相邻型号/其他平台前先比对本表模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；本表迁移前先比对「ADC 过压保护与误差预算（命令与测试）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico 与 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项测试中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（Pico WH）：围绕「ADC 过压保护与误差预算（命令与复验）」在 cmake -B build -DPICO_BOARD=pico 上搭建最小复验，记录 `picotool info -a build/firmware.uf2` 的输出，并查验 `ADC_FIFO` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉查验，对照 `ADC_DIV` 与 `GPIO27/ADC1（A1）` 查验波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉查验，对照 `ADC_DIV` 与 `GPIO27/ADC1（A1）` 查验波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「读数为 0 或满量程（未 adc_gpio_init 或通道选择错）」边界场景，按本页定位步骤排查并用 `ninja -C build` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 Pico WH｜SDK pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x｜文档 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual｜主题：ADC/模拟采样（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
@@ -114,7 +114,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | GPIO27/ADC1（A1）；GPIO29/ADC3（A3） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平/量程核对 | |
+| 本页引脚组合 | GPIO27/ADC1（A1）；GPIO29/ADC3（A3） | cmake -B build -DPICO_BOARD=pico / cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平/量程核对 | |
 | 寄存器与标志 | ADC_INTR / ADC_RESULT | 示例配置值 0x29；按 RP2040 Datasheet（2024-08 版）/ RP2040 Technical Reference Manual 读回 | |
 | 时序/功率参数（示例） | PWM 示例 350 Hz；占空比 24%；采样周期 24 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3173 mV；温度传感器读数未校准（仅作相对温升参考） | 断电检查接线与极性后重试并记录波形 | |

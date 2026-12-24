@@ -47,7 +47,7 @@ sources:
 6. **电池保护板与均衡（定位与恢复）｜时钟/分频/采样时间复核**：/sys/bus/i2c/devices/ 与 cat /sys/class/power_supply/*/status 相应的时钟源/分频/量程按数据手册重算；过放损坏（无保护板或欠压关机阈值未实现） 常由时钟误差、预分频或晶振负载电容引起。
 7. **电池保护板与均衡（定位与恢复）｜中断/DMA/标志清除边界**：I2C 总线冲突/地址冲突导致电量计不识别；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **电池保护板与均衡（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：SARADC 读数跳动（模拟电源去耦不足/输入源阻抗高/地回流大）；PWM/定时输出：export/写 period 返回 EINVAL（通道不存在/顺序错）；电源/低功耗：低功耗唤醒失败（唤醒源未设置/固件不支持）；电机/执行器：PWM 通道/引脚映射与板级引脚图不符；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **电池保护板与均衡（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **电池保护板与均衡（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **电池保护板与均衡（定位与恢复）｜修复步骤（按顺序）**：先核实供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **电池保护板与均衡（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新复验充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） 是否仍存在、ls /sys/class/pwm/ 参数是否变化，并对比修改前后寄存器/波形。
 12. **电池保护板与均衡（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -57,7 +57,7 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | 通道/参考配置不匹配（电池保护板与均衡（定位与恢复）） | 查 /sys/class/power_supply/*/voltage_now 与日志；gpiomon -c gpiochip0 42 | 先查接线与电平；5V/12V 电源输入（适配器或 UPS 输出，按板卡） |
-| 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | 供电/去耦/地回流问题（电池保护板与均衡（定位与恢复）） | 查 /sys/class/power_supply/*/status 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） |
+| 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | 供电/去耦/地回流问题（电池保护板与均衡（定位与恢复）） | 查 /sys/class/power_supply/*/status 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） |
 | 过放损坏（无保护板或欠压关机阈值未实现） | 时钟/预分频/采样时间误差（电池保护板与均衡（定位与恢复）） | 查 /sys/bus/i2c/devices/ 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 重算时钟/分频；电池 B+/B-、保护板 P+/P- 与充电模块接线点 |
 | I2C 总线冲突/地址冲突导致电量计不识别 | 标志未清/FIFO 溢出（电池保护板与均衡（定位与恢复）） | 查设备树 battery/power-supply 节点与日志；ls /sys/class/pwm/ | 清标志后重测；GPIO 电源按键/充电状态（按 HAT 原理图） |
 | 关机后 RTC/唤醒未配置导致无法定时开机 | 引脚复用/驱动配置错（电池保护板与均衡（定位与恢复）） | 查 /sys/class/thermal/thermal_zone0/temp 与日志；echo 0 > /sys/class/pwm/pwmchip0/export | 对照勘误与手册；GND（电池/适配器/板卡共地，单点汇流） |

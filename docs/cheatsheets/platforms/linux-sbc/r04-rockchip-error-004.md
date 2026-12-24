@@ -47,7 +47,7 @@ sources:
 6. **充电芯片使能与状态（定位与恢复）｜时钟/分频/采样时间比对**：/sys/class/power_supply/*/voltage_now 与 systemctl status ups 或自定义守护相应的时钟源/分频/量程按数据手册重算；充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） 常由时钟误差、预分频或晶振负载电容引起。
 7. **充电芯片使能与状态（定位与恢复）｜中断/DMA/标志清除边界**：欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足）；查验中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **充电芯片使能与状态（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 ADC/模拟采样：采样率/触发设定错误导致无法连续采样；PWM/定时输出：/sys/class/pwm 为空（DT pwm 节点未启用/驱动未加载）；电源/低功耗：欠压告警/复位（电源适配器电流不足或线缆压降大）；电机/执行器：H 桥发烫（无死区/续流或电机超流）；勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **充电芯片使能与状态（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **充电芯片使能与状态（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **充电芯片使能与状态（定位与恢复）｜修复步骤（按顺序）**：先核实供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **充电芯片使能与状态（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先比对本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新测试关机后 RTC/唤醒未设置导致无法定时开机是否仍存在、ls /sys/class/pwm/ 参数是否变化，并对比修改前后寄存器/波形。
 12. **充电芯片使能与状态（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -57,7 +57,7 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
 | 关机后 RTC/唤醒未配置导致无法定时开机 | 通道/参考配置不匹配（充电芯片使能与状态（定位与恢复）） | 查 /sys/class/thermal/thermal_zone0/temp 与日志；gpiomon -c gpiochip0 42 | 先查接线与电平；GND（电池/适配器/板卡共地，单点汇流） |
-| 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | 供电/去耦/地回流问题（充电芯片使能与状态（定位与恢复）） | 查 /sys/class/power_supply/*/capacity 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） |
+| 电量计读数偏差（I2C 地址/分流电阻/校准寄存器） | 供电/去耦/地回流问题（充电芯片使能与状态（定位与恢复）） | 查 /sys/class/power_supply/*/capacity 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；电池/UPS HAT 接口（如 INA219/MAX17048 电量计 I2C） |
 | 充电模块发热/不充电（适配器功率不足/电池过放/保护板触发） | 时钟/预分频/采样时间误差（充电芯片使能与状态（定位与恢复）） | 查 /sys/class/power_supply/*/voltage_now 与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 重算时钟/分频；5V/12V 电源输入（适配器或 UPS 输出，按板卡） |
 | 欠压导致系统重启/文件系统损坏（UPS 切换延迟/电源不足） | 标志未清/FIFO 溢出（充电芯片使能与状态（定位与恢复）） | 查 /sys/class/power_supply/*/status 与日志；ls /sys/class/pwm/ | 清标志后重测；I2C SDA/SCL 排针（接电量计/充电管理芯片，3.3V 上拉） |
 | 过放损坏（无保护板或欠压关机阈值未实现） | 引脚复用/驱动配置错（充电芯片使能与状态（定位与恢复）） | 查 /sys/bus/i2c/devices/ 与日志；echo 0 > /sys/class/pwm/pwmchip0/export | 对照勘误与手册；电池 B+/B-、保护板 P+/P- 与充电模块接线点 |

@@ -44,7 +44,7 @@ sources:
 3. **PWM 舵机 50Hz 控制（引脚与电气）｜信号分组与方向**：PWM 通道 pwmchipN/pwmX（export 后设定）；风扇/舵机/背光负载（外置驱动/供电）。查验每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **PWM 舵机 50Hz 控制（引脚与电气）｜电平、量程与去耦**：PWM 控制信号 3.3V 逻辑，驱动电机/舵机需外置 H 桥/驱动板并独立供电共地；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **PWM 舵机 50Hz 控制（引脚与电气）｜时钟与引脚复用约束**：记录与复现时保留 GPIO 排针（3.3V 逻辑，libgpiod 控制） 的外设时钟源与复用选择；设备树 pwm 节点 + pinctrl（pwmX） 与用户态 sysfs / libgpiod 决定分频/模式；通道/引脚映射按 SoC TRM 与板级设备树（pinctrl 复用为 pwmX）。
-6. **PWM 舵机 50Hz 控制（引脚与电气）｜启动、调试与下载避让**：板载 LED/按键 GPIO（gpio-keys/gpio-leds）、PMIC/RTC 中断引脚等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
+6. **PWM 舵机 50Hz 控制（引脚与电气）｜启动、调试与下载避让**：板载 LED/按键 GPIO（gpio-keys/gpio-leds）、PMIC/RTC 中断引脚等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
 7. **PWM 舵机 50Hz 控制（引脚与电气）｜五类主题交叉复核**：同页还需复核 ADC/模拟采样：RK3568/RK3566/RK3588 内置 SARADC（IIO 子系统，典型 12 位，输入量程高发 0–1.8V，按 SoC/板级 DT 与手册复核）；电源/低功耗：RK3568/RK3566/RK3588 电源/热管理/低功耗；电机/执行器：RK3568/RK3566/RK3588 电机/执行器驱动：PWM/GPIO 子系统或外置 HAT/驱动器；电池/充电管理：RK3568/RK3566/RK3588 电池/充电管理：UPS HAT/充电模块 + I2C 电量计 + 系统电源路径；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **PWM 舵机 50Hz 控制（引脚与电气）｜典型模块引脚选择**：PWM 调光 LED（PWM 节点 + pinmux）、舵机 SG90（50 Hz PWM，需外部 5V 供电共地） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **PWM 舵机 50Hz 控制（引脚与电气）｜中断/DMA/触发引脚限制**：写 period/duty_cycle/enable=1 与 overlay/dtbo 设定（按板卡） 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

@@ -47,7 +47,7 @@ sources:
 8. **SPI 时钟过高/走线导致的误码｜四类总线错误交叉区分**：同页还需区分 I2C：RP2350：PICO_ERROR_GENERIC（无 ACK/总线错误时返回）；UART：RP2350：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；CAN：RP2350：EFLG.TXBO/TXEP/RXEP（终端缺失/无节点 ACK/位定时错）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **SPI 时钟过高/走线导致的误码｜定位命令与日志**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **SPI 时钟过高/走线导致的误码｜修复步骤（按顺序）**：先查明供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **SPI 时钟过高/走线导致的误码｜迁移/升级后的回归**：本篇为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新复验 RP2350：SPI 发送前未拉低 CS（需 GPIO 手动管理） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
+11. **SPI 时钟过高/走线导致的误码｜迁移/升级后的回归**：本篇为跨平台对照，涉及 RP2040 与 RP2350；SDK/芯片升级后重新复验 RP2350：SPI 发送前未拉低 CS（需 GPIO 手动管理） 是否仍存在、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 参数是否变化，并对比修改前后寄存器/波形。
 12. **SPI 时钟过高/走线导致的误码｜来源与核验边界**：核验日期 2026-12-16；根据 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -57,7 +57,7 @@ sources:
 | RP2350：SPI 发送前未拉低 CS（需 GPIO 手动管理） | 地址/模式不匹配（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPCR0 与日志；openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg | 先硬件接线/电平；RP2350：GPIO10 SCK / GPIO11 MOSI / GPIO12 MISO / GPIO13 CS（SPI1） |
 | RP2350：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF | 电气/终端/上拉问题（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPCR1 与日志；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | 回读状态寄存器；RP2350：GPIO6–GPIO9（SPI0） |
 | RP2350：spi_init 时钟超过从机上限（Flash 常见 40–80 MHz，屏常 10–40 MHz） | 时钟/波特率/位定时误差（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPDR 与日志；arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ | 重算时钟/位定时；RP2350：GPIO10–GPIO13（SPI1/HSTX 复用） |
-| RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误） | 标志未清/FIFO 溢出（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH | 清标志后重测；RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用） |
+| RP2350：PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误） | 标志未清/FIFO 溢出（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPSR 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH | 清标志后重测；RP2350：GPIO16–GPIO21（PWM/I2C/SPI 常用） |
 | RP2350：DMA 与 CPU 同时访问 SPI 导致数据错位 | 引脚复用/驱动配置错（SPI 时钟过高/走线导致的误码） | 查 RP2350：SPI_SSPCPSR 与日志；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg | 对照勘误与手册；RP2350：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） |
 
 ## 命令 / 代码片段

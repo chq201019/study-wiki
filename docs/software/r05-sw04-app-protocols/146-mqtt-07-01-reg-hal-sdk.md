@@ -31,7 +31,7 @@ verified_at: '2026-12-16'
  将主题 MQTT/TLS 与应用协议与复盘模式绑定，所有结论都带 broker1.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、5 ms/0.0% 的适用条件。
 
 - 记录号：；对象：MQTT 主题通配符与 ACL（SW-04 / MQTT/TLS 与应用协议）。
-- 关键约束：+ 单层通配、# 多层通配（必须末位），$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户。
+- 关键约束：+ 单层通配、# 多层通配（必须末位），\$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户。
 - 目标模式：复盘；主参考：C 语言嵌入式/主机双环境。
 - 核心判据：UART_TX 电平/波形、MQTT_FIXED_HDR 读回与 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 同时成立。
 
@@ -39,7 +39,7 @@ verified_at: '2026-12-16'
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | MQTT 主题通配符与 ACL（SW-04）：+ 单层通配、# 多层通配（必须末位），$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户 |
+| F1 对象与型号 | MQTT 主题通配符与 ACL（SW-04）：+ 单层通配、# 多层通配（必须末位），\$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户 |
 | F2 关键条件 | Broker broker1.example.net:1883（关闭（明文 1883））、QoS 0、keepalive 30 s、主题 dev/node-100/telemetry、MTU 1500、RTT 5 ms、丢包 0.0% |
 | F3 寄存器/配置 | MQTT_FIXED_HDR 与 TCP_PCB；接口调用 mqtt_keepalive / tls_verify_cert |
 | F4 引脚/通道 | UART_TX；中断/事件 TCP_TX_IRQ |
@@ -159,7 +159,7 @@ echo "case= batch=SW-04 topic=mqtt pin=UART_TX tool=GCC 13/Clang 18 + CMake + �
 
 ## 知识点 7：MQTT 主题通配符与 ACL与相邻方案的对照
 
-从选型看，认为 MQTT 主题通配符与 ACL 适合复盘场景的前提是 + 单层通配、# 多层通配（必须末位），$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户；若条件变化，需重新核算 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 余量。从物料与维护角度，建议把 MQTT 主题通配符与 ACL 的关键参数集中到配置表，换料或换平台时只改板级适配层。
+从选型看，认为 MQTT 主题通配符与 ACL 适合复盘场景的前提是 + 单层通配、# 多层通配（必须末位），\$SYS 系统主题，订阅 a/+/c 不匹配 a/b/c/d，ACL 按主题前缀隔离租户；若条件变化，需重新核算 QoS 0、keepalive 30 s、RTT 5 ms、丢包 0.0%、重连总退避 15 s 余量。从物料与维护角度，建议把 MQTT 主题通配符与 ACL 的关键参数集中到配置表，换料或换平台时只改板级适配层。
 
  的跨平台与替代方案对照：
 

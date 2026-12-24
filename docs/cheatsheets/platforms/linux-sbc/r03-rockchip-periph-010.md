@@ -45,7 +45,7 @@ sources:
 6. **UART RS485 方向控制寄存器｜中断/DMA/过滤器设置**：RS485 属性、serial_core 覆盖中断使能、FIFO 阈值/DMA 请求或过滤器；open/tcsetattr/read/write 与 stty -F /dev/ttyXX 115200 cs8 -cstopb -parenb 配合运用时注意缓冲生命周期与错误回调。
 7. **UART RS485 方向控制寄存器｜四类总线寄存器交叉查验**：同页还需查验 I2C：i2c-dev；SPI：spi-core；CAN：DT can 节点；共享引脚/时钟/中断时按优先级与外设时钟门控统一规划。
 8. **UART RS485 方向控制寄存器｜推荐设定顺序**：时钟/复位 → 引脚复用与电气模式 → 控制器模式/位定时/帧格式 → 过滤器/FIFO/阈值 → 清标志 → 开中断/DMA → 使能外设；每步回读 termios 与 RS485 属性核实写入生效。
-9. **UART RS485 方向控制寄存器｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；console 占用导致登录/业务冲突是「UART RS485 方向控制寄存器」高发故障；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
+9. **UART RS485 方向控制寄存器｜寄存器读回与排错**：用调试器或 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 读回关键寄存器；console 占用导致登录/业务冲突是「UART RS485 方向控制寄存器」高发故障；对照 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 的复位值与勘误表排查。
 10. **UART RS485 方向控制寄存器｜中断优先级与并发保护**：Permission denied（tty 组权限）；ISR 中清标志、以免阻塞/动态分配，共享总线访问加互斥或消息队列；DMA 缓冲与缓存一致性按平台要求处理。
 11. **UART RS485 方向控制寄存器｜迁移与兼容性比对**：迁移到同系列相邻型号/其他平台前先比对本页总线引脚、寄存器与 API 差异；更换系列/型号时先重写时钟与引脚复用，再对照 serial_core 等目标寄存器逐项测试；切勿直接复制其他系列初始化代码。
 12. **UART RS485 方向控制寄存器｜来源与边界说明**：核验日期 2026-12-16；根据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；寄存器/位域以相应版本 Reference Manual 与 Datasheet 为准，未注明来源的时序/电流数值不得用于签核。

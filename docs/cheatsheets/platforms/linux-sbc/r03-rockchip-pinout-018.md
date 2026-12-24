@@ -42,7 +42,7 @@ sources:
 3. **UART 隔离/浪涌保护与共地引脚｜信号分组与方向**：UART TX/RX 按板级排针与 pinmux 表；UART 引脚（uartX_TX/RX 复用）。查验每个引脚的输入/输出/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **UART 隔离/浪涌保护与共地引脚｜电平、上拉与终端**：RK3568/RK3588 调试串口常用 UART2（1500000 8N1），业务串口需在 DT 启用并查明不被 console/getty 占用；3.3V 逻辑；5V 仅供电；GPIO 不耐 5V。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
 5. **UART 隔离/浪涌保护与共地引脚｜时钟与引脚复用约束**：评审与测试时重点看 UART2 调试串口（通常 1500000 8N1，按板级 dts） 的外设时钟源与复用选择；serial_core 与 tty/serial 决定分频/模式；UART0–UART9（RK3568/RK3588，按封装与板级 DT。
-6. **UART 隔离/浪涌保护与共地引脚｜启动、调试与下载避让**：UART 引脚（uartX_TX/RX 复用）、PWM 引脚（pwmXmY 复用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
+6. **UART 隔离/浪涌保护与共地引脚｜启动、调试与下载避让**：UART 引脚（uartX_TX/RX 复用）、PWM 引脚（pwmXmY 复用） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。
 7. **UART 隔离/浪涌保护与共地引脚｜四类总线交叉复核**：同页还需复核 I2C：I2C0–I2C5（RK3568）/ I2C0–I2C9（RK3588），按 SoC TRM 与板级 DT 启用；SPI：SPI0–SPI3（RK3568/RK3588，按型号与板级 pinmux）；CAN：需外接 CAN 收发器）；以免同一引脚被多总线/多外设占用。
 8. **UART 隔离/浪涌保护与共地引脚｜典型模块引脚选择**：风扇 PWM 温控（pwm + thermal）、RTC 定时唤醒（/dev/rtc0 wakealarm） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **UART 隔离/浪涌保护与共地引脚｜中断/DMA 引脚限制**：open/tcsetattr/read/write 与 termios 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。

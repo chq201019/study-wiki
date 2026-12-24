@@ -43,12 +43,12 @@ sources:
 2. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜安装与版本复核**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜目标/外设设置**：记录与复现时保留 gpioinfo 相应的电源/低功耗外设启用、引脚与时钟设置；/sys/class/hwmon/、/sys/power/state 在菜单/设备树/初始化代码中校验。
-5. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜构建与烧录命令**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
+5. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜构建与烧录命令**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜调试与寄存器查看**：ls /sys/class/pwm/；用调试器 halt 后读 /sys/class/hwmon/ 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜波形与日志复验**：板载 PMIC（RK806/RK808 等）由 regulator 框架管理（/sys/class/regulator/）；用示波器/万用表/逻辑分析仪比对 GND（多排针共地，电机/大电流独立回路单点汇接） 与板载 PMIC/稳压器与电源指示（按板卡） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜日志与错误定位**：5V 排针带大负载导致板卡重启/掉压；低功耗唤醒失败（唤醒源未设置/固件不支持）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜五类主题命令交叉查验**：同页还需查验 ADC/模拟采样：gpioset -c gpiochip0 42=1；PWM/定时输出：gpiomon -c gpiochip0 42；电机/执行器：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；电池/充电管理：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；切换外设时核实引脚复用、时钟与电源域无冲突。
-10. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜批量复现与回归**：把 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与设定版本写入脚本/CI，保存 gpioset -c gpiochip0 42=1 输出；每次升级 SDK/换板重跑并对比结果。
+9. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜五类主题命令交叉查验**：同页还需查验 ADC/模拟采样：gpioset -c gpiochip0 42=1；PWM/定时输出：gpiomon -c gpiochip0 42；电机/执行器：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；电池/充电管理：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；切换外设时核实引脚复用、时钟与电源域无冲突。
+10. **模拟电源 AVCC/VDDA 与参考（命令与复验）｜批量复现与回归**：把 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 与设定版本写入脚本/CI，保存 gpioset -c gpiochip0 42=1 输出；每次升级 SDK/换板重跑并对比结果。
 11. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **模拟电源 AVCC/VDDA 与参考（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图与 libgpiod 2.1.x / Linux gpio+pwm 子系统文档；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 

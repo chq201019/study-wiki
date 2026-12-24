@@ -41,7 +41,7 @@ sources:
 2. **I2C 扫描与寄存器读写命令｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **I2C 扫描与寄存器读写命令｜安装与版本复核**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **I2C 扫描与寄存器读写命令｜目标/总线设置**：调试时优先核实 gpioget -c gpiochip0 42 相应的 I2C 外设启用、引脚与时钟设置；i2c-tools、DT i2c 节点在菜单/设备树/初始化代码中核实。
-5. **I2C 扫描与寄存器读写命令｜构建与烧录命令**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **I2C 扫描与寄存器读写命令｜构建与烧录命令**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **I2C 扫描与寄存器读写命令｜调试与寄存器查看**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；用调试器 halt 后读 i2c-tools 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C 扫描与寄存器读写命令｜抓包与波形复验**：RK3568/RK3588 的 I2C 引脚经 pinctrl 复用，DT 中需并启用 i2cX 节点并设定 pinctrl；用示波器/逻辑分析仪/SDK 监视器复核 I2C 引脚（i2cX_SDA/SCL 复用） 与 I2C OLED（Linux i2c-dev / i2cdetect） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C 扫描与寄存器读写命令｜日志与错误定位**：i2c timeout（SCL 被拉低或从机挂死）；i2cdetect Permission denied（用户组/udev 权限）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。

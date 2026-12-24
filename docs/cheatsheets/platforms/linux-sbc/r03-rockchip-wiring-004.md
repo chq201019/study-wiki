@@ -47,7 +47,7 @@ sources:
 8. **CAN 收发器模块与 120Ω 终端｜驱动设置与软件配合**：candump/cansend/cangen 与 MCP2515 spi-can 驱动配合设置引脚方向/开漏/上下拉/波特率/模式；ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪） 出现时先断线量电平，再查寄存器与日志。
 9. **CAN 收发器模块与 120Ω 终端｜时钟/终端/走线约束**：RK3568/RK3588 的 CAN 控制器需外接收发器与 120Ω 终端，DT 启用 canX 并设定 pinctrl；I2C/SPI 走线短且地回流完整，CAN/RS485 用双绞线并加终端，UART 长距离用 RS232/RS485 转换而非裸 TTL。
 10. **CAN 收发器模块与 120Ω 终端｜多模块冲突规划**：并且运用超声波 HC-SR04（GPIO + 分压/电平转换） 与风扇 PWM 温控（pwm + thermal） 时列出各自占用引脚/地址/片选/总线实例；查验 netdev can 冲突并分配独立 CS/中断/电源使能。
-11. **CAN 收发器模块与 120Ω 终端｜测量、抓包与复用查验**：用 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 查明设定，用示波器/逻辑分析仪看 CAN1（按 RK3568/RK3588 型号与板级引出） 波形；迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
+11. **CAN 收发器模块与 120Ω 终端｜测量、抓包与复用查验**：用 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 查明设定，用示波器/逻辑分析仪看 CAN1（按 RK3568/RK3588 型号与板级引出） 波形；迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；替换模块/开发板时复核引脚复用、电平、上拉/终端与驱动极性。
 12. **CAN 收发器模块与 120Ω 终端｜来源与核验边界**：核验日期 2026-12-16；依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；模块接线图与电气参数以模块数据手册和本篇数据手册为准，超出绝对最大额定值的接法禁止使用。
 
 ## 对照表

@@ -55,7 +55,7 @@ sources:
 | sysfs GPIO（旧） | /sys/class/gpio/export、direction、value | 已弃用，新内核可能需 'gpio-sysfs' 兼容；不要在新项目中使用，迁移到 libgpiod | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | ADC / IIO | /sys/bus/iio/devices/iio:deviceN/in_voltageX_raw | 读取 raw 后按 scale 换算电压；BBB ADC 最大 1.8V；外接 ADS1115 通过 I2C | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 | PWM 设备 | /sys/class/pwm/pwmchipN/ 或 pwm cdev（新内核） | export 通道 → 设置 period/duty_cycle → enable；注意 period 单位 ns 与极性 | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
-| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
+| 交叉编译 | 'aarch64-linux-gnu-gcc' / 'arm-linux-gnueabihf-gcc' | 目标为 64-bit ARM 用 aarch64，32-bit 用 armhf；内核模块需用目标内核头文件 '/lib/modules/\$(uname -r)/build' | 按 Linux pinmux/设备树/工具数据手册确认默认功能/上下拉后使用 |
 
 ## 命令 / 代码片段
 

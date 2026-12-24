@@ -69,7 +69,7 @@ D15-deepen-010 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主�
 
 如果 tcpdump 手册页的条目与旧文章冲突，以当前官方文档+可复现实验为准，并在页面追加修订说明（补充：见「深化：抓包分析项目GNSS NMEA 解析固件实现指南——网络出口、代理与离线回退」）。（记录 S6145-4234/3） 本页结论只适用于已核验的版本与条件；升级 SDK/工具/模型后先做小样本回归，再更新事实与日期。（记录 S6145-4234/4）
 
-在 D15-deepen-010 的核查（编号 S6145-4234）中，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)。结合 Wireshark/tcpdump 抓包与空口分析的现场条件，校验和把 $ 或 * 算进去；在 D15-deepen-010 中以 `python3 tools/nmea_parse.py samples.txt` 复验并登记 S6145-4234。对 D15-deepen-010 的验收而言，坐标转换误差 <1e-4°；核对通过后登记 S6145-4234。对 D15-deepen-010 的预算口径（S6145-4234）：输入 865 token、输出 505 token、折算 USD 0.000865；伴随 0x11B1/33 B/-80 dBm/1 s 的复算参数。
+在 D15-deepen-010 的核查（编号 S6145-4234）中，日志样例：listening on wlan0, link-type IEEE802_11_RADIO (802.11 plus radiotap header)。结合 Wireshark/tcpdump 抓包与空口分析的现场条件，校验和把 \$ 或 * 算进去；在 D15-deepen-010 中以 `python3 tools/nmea_parse.py samples.txt` 复验并登记 S6145-4234。对 D15-deepen-010 的验收而言，坐标转换误差 <1e-4°；核对通过后登记 S6145-4234。对 D15-deepen-010 的预算口径（S6145-4234）：输入 865 token、输出 505 token、折算 USD 0.000865；伴随 0x11B1/33 B/-80 dBm/1 s 的复算参数。
 
 阅读「深化：抓包分析项目GNSS NMEA 解析固件实现指南——网络出口、代理与离线回退」（D15-deepen-010）前先确认 snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…，再按网络出口、代理与离线回退收集证据并运行 `python3 tools/nmea_parse.py samples.txt`。（记录 S6145-4234/5） 记录 D15-deepen-010/S6145-4234 的示例参数：33 B 帧、0x11B1 校验、-80 dBm、1 s 退避、865/505 token（USD 0.000865）。关联阅读给出基础页/深化页与跨模块入口；需要上板/台架证据时另立任务，不与主机模型结果混写（补充：见「深化：抓包分析项目GNSS NMEA 解析固件实现指南——网络出口、代理与离线回退」）。（记录 S6145-4234/6）
 
@@ -82,7 +82,7 @@ D15-deepen-010 记录的对象为 Wireshark/tcpdump 抓包与空口分析，主�
 3. **事实参数与口径。** 事实层锁定版本前提与核验日期 2026-12-16，示例算例种子 6145 示例：帧长 33 B、CRC16=0x11B1、RSSI -80 dBm、退避 1 s、输入约 865 token/输出约 505 token（示例单价折算 USD 0.000865） 仅用于说明计算口径。核验口径 D15-deepen-010：snaplen -s0 全包；ring buffer -C 32 -W 8；混杂模式 vs monitor mode；pcap/pcapng；802.11 管理帧 type=0 subtype 0x04/0x05…；寄存器/字段 802.11 Frame Control 字段 type(2 bit)/subtype(4 bit)/ToDS/FromDS/Retry/PwrMgt/MoreData/Protected；MQTT 报文类型 1 CONNECT/3 PUBLISH/8…。
 4. **执行步骤与复现。** 复现命令写入脚本，固定版本/配置/网络条件；每步保留退出码与原始输出，失败先回退到上一可复现点。步骤记录 D15-deepen-010：先执行 `python3 tools/nmea_parse.py samples.txt` 保存基线，再逐项修改与复跑。
 5. **验证方法与通过标准。** 验收证据必须覆盖坏校验 100% 丢弃与异常路径；保留 `python3 tools/nmea_parse.py samples.txt` 输出、关键日志/抓包字段与截图/文件哈希。通过标准（D15-deepen-010）：坏校验 100% 丢弃；证据需含原始输出与核验日期 2026-12-16。
-6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-deepen-010）：校验和把 $ 或 * 算进去；次级风险负号/方向处理错。
+6. **失败模式与纠偏。** 避免把「重启后好了」当根因；保留失败现场与旧日志，修复后验证错误路径不再触发。反例记录（D15-deepen-010）：校验和把 \$ 或 * 算进去；次级风险负号/方向处理错。
 7. **权限数据与成本边界。** 数据侧脱敏：密码、token、私钥、完整 MAC/IP 与客户数据不进日志与云端上下文；预算按种子 6145 示例：帧长 33 B、CRC16=0x11B1、RSSI -80 dBm、退避 1 s、输入约 865 token/输出约 505 token（示例单价折算 USD 0.000865） 记录。边界记录（D15-deepen-010）：只读/写入分级、脱敏检查与 token 预算均需留痕。
 8. **归档复查与迁移。** 归档包括成功/失败记录、diff、来源与复查日期；团队模板按版本维护并季度复核易变信息。复查安排（D15-deepen-010）：下次重跑 `python3 tools/nmea_parse.py samples.txt`，更新来源日期与遗留项清单。
 
@@ -143,7 +143,7 @@ git diff --stat && git diff --check
 
 ## 典型失败与修正（D15-deepen-010）
 
-- **误区 1：** 把「校验和把 $ 或 * 算进去」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-010）。纠正：负号/方向处理错（记录 D15-deepen-010）。
+- **误区 1：** 把「校验和把 \$ 或 * 算进去」当作偶发问题忽略：应先补复现条件与失败注入，再改代码（D15-deepen-010）。纠正：负号/方向处理错（记录 D15-deepen-010）。
 - **误区 2：** 未核对版本与来源就引用参数：tcpdump 手册页的适用版本/章节需与 Wireshark/tcpdump 抓包与空口分析匹配（D15-deepen-010）。纠正：坏校验仍更新位置（记录 D15-deepen-010）。
 - **误区 3：** 只保留成功日志或删测试换“变绿”：会掩盖负号/方向处理错，必须保留失败输出与 diff（D15-deepen-010）。纠正：无定位时输出 0,0 误导（记录 D15-deepen-010）。
 - **误区 4：** 把示例/主机模型数据冒充实测：种子 6145 示例：帧长 33 B、CRC16=0x11B1、RSSI -80 dBm、退避 1 s、输入约 865 token/输出约 505 token（示例单价折算 USD 0.000865） 仅作口径说明，上板需仪器与环境记录（D15-deepen-010）。纠正：未切换到 monitor mode 或信道不匹配（记录 D15-deepen-010）。

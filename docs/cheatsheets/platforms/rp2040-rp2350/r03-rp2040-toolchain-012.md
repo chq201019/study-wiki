@@ -42,7 +42,7 @@ sources:
 3. **SPI Flash ID/读写擦除命令｜安装与版本查验**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **SPI Flash ID/读写擦除命令｜目标/总线设定**：写代码前先锁定 picotool reboot -u 相应的 SPI 外设启用、引脚与时钟设定；SPI_SSPDR、SPI_SSPSR 在菜单/设备树/初始化代码中核实。
 5. **SPI Flash ID/读写擦除命令｜构建与烧录命令**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
-6. **SPI Flash ID/读写擦除命令｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 SPI_SSPDR 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **SPI Flash ID/读写擦除命令｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 SPI_SSPDR 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI Flash ID/读写擦除命令｜抓包与波形复验**：pico-sdk 的 SPI 默认 8-bit MSB first；用示波器/逻辑分析仪/SDK 监视器查验 GPIO16–GPIO21（PWM 常用/I2C0/SPI0） 与 SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI Flash ID/读写擦除命令｜日志与错误定位**：spi_init 时钟超过从机上限（Flash 典型 40–80 MHz，屏常 10–40 MHz）；PICO_ERROR_GENERIC（spi_read_blocking 参数/超时错误）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **SPI Flash ID/读写擦除命令｜四类总线命令交叉查验**：同页还需复核 I2C：picotool reboot -u；UART：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；CAN：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；切换总线时校验引脚复用、时钟与电源域无冲突。

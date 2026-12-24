@@ -51,7 +51,7 @@ sources:
 | 迁移项 | 源平台：MSP430G2 LaunchPad | 目标平台：MSP430FR59xx | 迁移动作/验收 |
 | --- | --- | --- | --- |
 | 外设寄存器模型 | 源外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ） | 目标外设示例：GPIO（PxDIR / PxOUT / PxIN / PxREN / PxDS / PxSEL / PxSEL2（按系列）/ PxIES / PxIE / PxIFG / PxIV）；时钟系统（G2）（DCOCTL / BCSCTL1 / BCSCTL2 / BCSCTL3；CALDCO_xMHZ / CALBC1_xMHZ） | 用目标 HAL/LL 或 SDK 重建外设初始化；核对寄存器名/位域/时钟使能/复位值差异，不直接复制寄存器操作 |
-| 工具链构建 | MSP430G2 LaunchPad：'msp430-elf-gcc -mmcu=msp430g2553 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430FR59xx：'msp430-elf-gcc -mmcu=msp430fr5969 -O2 -Wall -I$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
+| 工具链构建 | MSP430G2 LaunchPad：'msp430-elf-gcc -mmcu=msp430g2553 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | MSP430FR59xx：'msp430-elf-gcc -mmcu=msp430fr5969 -O2 -Wall -I\$MSP430_GCC_INCLUDE_DIR main.c -o main.elf' | 固定 SDK/工具链版本；重建工程/CMake/Makefile/板级配置；CI 保存构建产物与 size 报告 |
 | 安全/量产配置与回归归档 | MSP430G2 LaunchPad：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia 1.8.10E23 | MSP430FR59xx：TI CCS v12.x / MSP430-GCC 9.3.1.11 / Energia | 对比读保护/调试锁定/安全启动/密钥/熔丝配置差异，明确量产开放与锁定状态；归档迁移差异表、测试记录、固件版本与恢复说明 |
 | 启动配置与下载 | MSP430G2 LaunchPad 启动/调试：RST/NMI（SBW）、SBW: TEST + RST/NMI | MSP430FR59xx 启动/调试：RST/NMI（SBW）、SBW: TEST + RST/NMI | 迁移 BOOT/strapping/BOOTSEL/BOOT0/复位按键与测试点；烧录前备份原固件并确认能进入恢复模式 |
 | 量产与恢复路径 | 源平台：MSP430G2 LaunchPad | 目标平台：MSP430FR59xx | 锁定量产工具/固件版本/签名/读保护/熔丝/APPROTECT/RDP 配置；演练擦除/救砖/恢复与产线测试夹具 |

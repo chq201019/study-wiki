@@ -71,7 +71,7 @@ recursion_limit 与宏展开体积控制的失败路径决定性能测量能否�
 
 ### 本节关键事实核对（recursion_limit 与宏展开体积控制）
 
-1. 事实核对：在「recursion_limit 与宏展开体积控制」中，声明宏按定义位置的文本作用域查找（见「recursion_limit 与宏展开体积控制」），`#[macro_export]` 把宏导出到 crate 根（对应「recursion_limit 与宏展开体积控制」），$crate 指回定义宏的（参照「recursion_limit 与宏展开体积控制」） crate，跨 crate 调用时需一并导出依赖项（按「recursion_limit 与宏展开体积控制」核对），用于示例时请保留命令与版本记录，这一点在「recursion_limit 与宏展开体积控制」中很关键。
+1. 事实核对：在「recursion_limit 与宏展开体积控制」中，声明宏按定义位置的文本作用域查找（见「recursion_limit 与宏展开体积控制」），`#[macro_export]` 把宏导出到 crate 根（对应「recursion_limit 与宏展开体积控制」），\$crate 指回定义宏的（参照「recursion_limit 与宏展开体积控制」） crate，跨 crate 调用时需一并导出依赖项（按「recursion_limit 与宏展开体积控制」核对），用于示例时请保留命令与版本记录，这一点在「recursion_limit 与宏展开体积控制」中很关键。
 2. 边界说明：cfg 宏展开为编译期布尔常量（参照「recursion_limit 与宏展开体积控制」），`#[cfg_attr(cond, attr)]` 按条件附加属性，`compile_error` 宏在宏展开中输出自定义编译诊断（「recursion_limit 与宏展开体积控制」），为「recursion_limit 与宏展开体积控制」设计测试时应覆盖此规则，对「recursion_limit 与宏展开体积控制」示例同样成立。
 3. 源码视角：查看「recursion_limit 与宏展开体积控制」相关标准库或示例时注意`proc-macro2` 包装 `proc_macro` 类型，使 `TokenStream` 可在普通 crate 与单元测试中构造和断言（「recursion_limit 与宏展开体积控制」），常用接口有 `parse_quote` 宏与 `Span::call_site`。
 4. 文档对照：对「recursion_limit 与宏展开体积控制」来说，`#[proc_macro_derive(Name)]` 定义 derive 宏，`#[proc_macro_attribute]` 定义属性宏，`#[proc_macro]` 定义函数式宏，三者在编译期由独立进程执行（对应「recursion_limit 与宏展开体积控制」），迁移到项目前需再次核对版本，可回到「recursion_limit 与宏展开体积控制」检查表。

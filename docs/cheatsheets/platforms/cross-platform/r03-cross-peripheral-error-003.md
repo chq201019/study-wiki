@@ -47,7 +47,7 @@ sources:
 8. **UART RS485 方向切换丢包错误｜四类总线错误交叉区分**：同页还需区分 I2C：ESP32-C3：ESP_ERR_INVALID_ARG（SDA/SCL 引脚、时钟或地址越界）；SPI：ESP32-C3：ESP_ERR_NO_MEM（DMA 缓冲或描述符分配失败）；CAN：ESP32-C3：SPI 片选时序或 CPOL/CPHA 不匹配导致寄存器读写失败；勿把电源跌落/探针接触/驱动权限误判为协议错误。
 9. **UART RS485 方向切换丢包错误｜定位命令与日志**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **UART RS485 方向切换丢包错误｜修复步骤（按顺序）**：先查明供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
-11. **UART RS485 方向切换丢包错误｜迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；SDK/芯片升级后重新测试 ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 参数是否变化，并对比修改前后寄存器/波形。
+11. **UART RS485 方向切换丢包错误｜迁移/升级后的回归**：本篇为跨平台对照，涉及 ESP32-C3 与 RK3568/RK3566/RK3588；SDK/芯片升级后重新测试 ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） 是否仍存在、dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 参数是否变化，并对比修改前后寄存器/波形。
 12. **UART RS485 方向切换丢包错误｜来源与核验边界**：核验日期 2026-12-16；根据 ESP-IDF v5.5.x ESP-IDF Programming Guide（GPIO & RTC GPIO / LEDC / GPTimer / Sleep Modes） 与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
 
 ## 对照表
@@ -57,7 +57,7 @@ sources:
 | ESP32-C3：ESP_ERR_NO_MEM（uart_driver_install 环形缓冲分配失败） | 地址/模式不匹配（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：serial_core 与日志；gpioget -c gpiochip0 42 | 先硬件接线/电平；RK3568/RK3566/RK3588：UART 引脚（uartX_TX/RX 复用） |
 | ESP32-C3：UART_FIFO_OVF / UART_BUFFER_FULL（未及时读取导致溢出） | 电气/终端/上拉问题（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：tty/serial 与日志；gpioset -c gpiochip0 42=1 | 回读状态寄存器；RK3568/RK3566/RK3588：调试串口 UART2（通常 1500000 8N1） |
 | ESP32-C3：UART_FRAME_ERR / UART_PARITY_ERR（波特率误差或地线/干扰） | 时钟/波特率/位定时误差（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：termios 与日志；gpiomon -c gpiochip0 42 | 重算时钟/位定时；ESP32-C3：GPIO20 RX / GPIO21 TX（UART0） |
-| ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed | 标志未清/FIFO 溢出（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：DT aliases/serial 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 清标志后重测；ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用） |
+| ESP32-C3：E (xxx) uart: uart_driver_install: ... already installed | 标志未清/FIFO 溢出（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：DT aliases/serial 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 清标志后重测；ESP32-C3：GPIO4 TX / GPIO5 RX（UART1 备用） |
 | RK3568/RK3566/RK3588：/dev/ttyS2 不存在（DT uart 节点未启用或编号不同） | 引脚复用/驱动配置错（UART RS485 方向切换丢包错误） | 查 RK3568/RK3566/RK3588：RS485 属性与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 对照勘误与手册；ESP32-C3：GPIO20/GPIO21（UART0 RX/TX） |
 
 ## 命令 / 代码片段

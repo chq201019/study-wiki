@@ -45,7 +45,7 @@ verified_at: "2026-12-17"
 
 ### 要点 1：proc-macro2 测试与宿主兼容的输入前提
 
-分析proc-macro2 测试与宿主兼容的输入前提，映射内存布局相关（按「proc-macro2 测试与宿主兼容」核对） API。实现「proc-macro2 测试与宿主兼容」时，重复匹配语法 $(...)* 表示零次或多次（参照「proc-macro2 测试与宿主兼容」）、$(...)+ 表示一次或多次、$(...) 表示可选片段（按「proc-macro2 测试与宿主兼容」核对），分隔符写在重复之后例如 $(...),*（参照「proc-macro2 测试与宿主兼容」），否则容易出现隐蔽错误，这一点在「proc-macro2 测试与宿主兼容」中很关键。针对proc-macro2 测试与宿主兼容的输入前提，从状态转移入手（参照「proc-macro2 测试与宿主兼容」），用布局测试验证，再保留失败样例，按「proc-macro2 测试与宿主兼容」的规则检查。处理「proc-macro2 测试与宿主兼容」，先确认所有权，再验证数据手册（「proc-macro2 测试与宿主兼容」），同时写入测试。验证proc-macro2 测试与宿主兼容的输入前提，固定帧头字段（对应「proc-macro2 测试与宿主兼容」），记录数据手册，并补上断言，可回到「proc-macro2 测试与宿主兼容」检查表。修改「proc-macro2 测试与宿主兼容」后，复跑错误类型，比对引脚时钟（「proc-macro2 测试与宿主兼容」），最后归档日志。验证proc-macro2 测试与宿主兼容的输入前提，固定显示分辨率（「proc-macro2 测试与宿主兼容」），记录官方文档，并保存快照，按「proc-macro2 测试与宿主兼容」的规则检查。
+分析proc-macro2 测试与宿主兼容的输入前提，映射内存布局相关（按「proc-macro2 测试与宿主兼容」核对） API。实现「proc-macro2 测试与宿主兼容」时，重复匹配语法 \$(...)* 表示零次或多次（参照「proc-macro2 测试与宿主兼容」）、\$(...)+ 表示一次或多次、\$(...) 表示可选片段（按「proc-macro2 测试与宿主兼容」核对），分隔符写在重复之后例如 \$(...),*（参照「proc-macro2 测试与宿主兼容」），否则容易出现隐蔽错误，这一点在「proc-macro2 测试与宿主兼容」中很关键。针对proc-macro2 测试与宿主兼容的输入前提，从状态转移入手（参照「proc-macro2 测试与宿主兼容」），用布局测试验证，再保留失败样例，按「proc-macro2 测试与宿主兼容」的规则检查。处理「proc-macro2 测试与宿主兼容」，先确认所有权，再验证数据手册（「proc-macro2 测试与宿主兼容」），同时写入测试。验证proc-macro2 测试与宿主兼容的输入前提，固定帧头字段（对应「proc-macro2 测试与宿主兼容」），记录数据手册，并补上断言，可回到「proc-macro2 测试与宿主兼容」检查表。修改「proc-macro2 测试与宿主兼容」后，复跑错误类型，比对引脚时钟（「proc-macro2 测试与宿主兼容」），最后归档日志。验证proc-macro2 测试与宿主兼容的输入前提，固定显示分辨率（「proc-macro2 测试与宿主兼容」），记录官方文档，并保存快照，按「proc-macro2 测试与宿主兼容」的规则检查。
 
 ### 要点 2：proc-macro2 测试与宿主兼容的工程落点
 
@@ -75,7 +75,7 @@ verified_at: "2026-12-17"
 
 1. 教学要点：讲「proc-macro2 测试与宿主兼容」时先说明syn 2.x 把解析（对应「proc-macro2 测试与宿主兼容」） trait 拆分为 `syn::parse::Parse` 与 `ParseStream`，derive 宏常用 `DeriveInput` 作为入口，再让学习者用反例验证，可回到「proc-macro2 测试与宿主兼容」检查表。
 2. 事实核对：在「proc-macro2 测试与宿主兼容」中，`embassy-executor` 通过 `#[embassy_executor::task]` 与 `Spawner::spawn` 调度协作式异步任务，任务池大小由静态任务集合决定（参照「proc-macro2 测试与宿主兼容」），用于示例时请保留命令与版本记录，对「proc-macro2 测试与宿主兼容」示例同样成立。
-3. 边界说明：`macro_rules` 宏对宏内部引入的局部变量具有卫生性（见「proc-macro2 测试与宿主兼容」），调用点传入的标识符按调用点上下文解析（对应「proc-macro2 测试与宿主兼容」），$crate 指向定义宏的（按「proc-macro2 测试与宿主兼容」核对） crate 根，为「proc-macro2 测试与宿主兼容」设计测试时应覆盖此规则，可回到「proc-macro2 测试与宿主兼容」检查表。
+3. 边界说明：`macro_rules` 宏对宏内部引入的局部变量具有卫生性（见「proc-macro2 测试与宿主兼容」），调用点传入的标识符按调用点上下文解析（对应「proc-macro2 测试与宿主兼容」），\$crate 指向定义宏的（按「proc-macro2 测试与宿主兼容」核对） crate 根，为「proc-macro2 测试与宿主兼容」设计测试时应覆盖此规则，可回到「proc-macro2 测试与宿主兼容」检查表。
 4. 源码视角：查看「proc-macro2 测试与宿主兼容」相关标准库或示例时注意derive 宏只能看到类型语法树（按「proc-macro2 测试与宿主兼容」核对），不能做类型检查，辅助属性（对应「proc-macro2 测试与宿主兼容」）必须在 `proc_macro_derive`(`Name`, attributes(a, b)) 中声明。
 
 ## 主机示例

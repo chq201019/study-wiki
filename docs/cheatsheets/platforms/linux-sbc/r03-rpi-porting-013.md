@@ -44,7 +44,7 @@ sources:
 5. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜API/驱动调用对照**：源侧 open/tcsetattr/read/write；目标侧 open/tcsetattr/read/write；UART0 默认可能被蓝牙/console 占用，需在 config.txt 关闭 console 或启用 mini UART 并复核 /dev/ttyAMA0 与 /dev/ttyS0 相应关系。把阻塞/中断/DMA 语义映射到目标 API，保留超时、重试与错误码转换。
 6. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜时钟/波特率/位定时与采样点**：源侧 tty/serial 的参数按源时钟计算；目标侧按 tty/serial 与目标时钟重算波特率分频、I2C 时序、SPI 预分频或 CAN NBTP/采样点，并实测误差。
 7. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜中断/DMA/过滤器与错误处理**：源侧错误语义串口乱码（波特率不匹配/时钟源或地线异常）；目标侧串口乱码（波特率/时钟源或 TX/RX 接反/未共地）；把中断向量/优先级、DMA 通道、FIFO/过滤器与错误恢复逻辑按目标 SDK 重写。
-8. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜工具链/构建/烧录迁移**：源侧 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；目标侧 gpionotify -c gpiochip0 17；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
+8. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜工具链/构建/烧录迁移**：源侧 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；目标侧 gpionotify -c gpiochip0 17；按目标 SDK 重建工程、链接脚本与烧录/调试流程。
 9. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜5 步迁移流程**：步骤 1 引脚/电平/上拉终端对照；步骤 2 控制器实例/寄存器初始化重写；步骤 3 API/中断/DMA/过滤器迁移；步骤 4 时钟/位定时/错误处理回归；步骤 5 工具链构建烧录与实板验收。
 10. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜测试清单与通过标准**：最小回环/地址扫描 → 寄存器读写 → 中断/DMA 传输 → 多帧/多从机/长线压力 → 错误注入（NACK、断线、终端缺失）→ 低功耗/复位恢复；每项记录波形、日志、版本与实测数据。
 11. **从 RK3568/RK3566/RK3588 平台迁到树莓派 3/4/5/Zero 平台｜回归与量产排查**：物理 32/33：GPIO12/GPIO13（UART4/PWM，按型号复用）、termios 的默认/复位态与上电时序复核；保留源/目标对照表、测试脚本与实板记录；未在目标板复测的结论不得直接签核。
@@ -58,7 +58,7 @@ sources:
 | 控制器实例/寄存器 | RK3568/RK3566/RK3588：serial_core | 树莓派 3/4/5/Zero：serial_core | 按「UART 自动下载/调试口迁移」逐项改写并回归；|
 | API/驱动调用 | RK3568/RK3566/RK3588：open/tcsetattr/read/write | 树莓派 3/4/5/Zero：open/tcsetattr/read/write | 按「UART 自动下载/调试口迁移」逐项改写并回归；|
 | 中断/DMA/错误处理 | RK3568/RK3566/RK3588：串口乱码（波特率不匹配/时钟源或地线问题） | 树莓派 3/4/5/Zero：串口乱码（波特率/时钟源或 TX/RX 接反/未共地） | 按「UART 自动下载/调试口迁移」逐项改写并回归；|
-| 工具链/测试/验证 | RK3568/RK3566/RK3588：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 树莓派 3/4/5/Zero：gpionotify -c gpiochip0 17 | 按「UART 自动下载/调试口迁移」逐项改写并回归；|
+| 工具链/测试/验证 | RK3568/RK3566/RK3588：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 树莓派 3/4/5/Zero：gpionotify -c gpiochip0 17 | 按「UART 自动下载/调试口迁移」逐项改写并回归；|
 
 ## 命令 / 代码片段
 

@@ -66,7 +66,7 @@ sources:
 | 同步/队列 API | STM32F1：osDelay / osThreadGetCount | RP2040：xTaskGetTickCount | STM32F1 与 RP2040 的差异：M3/M4/M7 可用 DWT/SWO；实时任务用固定周期 vTaskDelayUntil 与 GPIO 心跳测量，关闭不必要的调试打印与动态分配；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（优先级反转与继承）。|
 | 定时/时钟 API | STM32F1：HAL_GPIO_WritePin（任务心跳引脚） | RP2040：uxTaskGetStackHighWaterMark | STM32F1 与 RP2040 的差异：实时控制任务采用固定周期 vTaskDelayUntil、避免动态分配与阻塞等待，长耗时工作拆分或下调优先级；alarm_pool 的 4 个 alarm 资源有限，与 FreeRTOS 定时器/软件定时器需统一规划；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（优先级反转与继承）。|
 | 中断/看门狗 API | STM32F1：中断/嵌套过深导致任务栈溢出（无 FPU 型号仍需按字预算栈） | RP2040：panic: ...（assert/内存越界） | STM32F1 与 RP2040 的差异：STM32F1 的调度分析：用 vTaskGetRunTimeStats（需 configGENERATE_RUN_TIME_STATS 与周期计数器）估算 CPU 占用，用 uxTaskGetStackHighWaterMark 做栈预算，用 GPIO 翻转 + 逻辑分析仪测任务周期抖动与中断延迟；RP2040 的双核调度需要同时关注 SMP 共享队列与核间通信：SMP 模式下两核都可执行任意任务，非 SMP 模式下可用 multicore_launch_core1 启动第二核并只用 FIFO/自旋锁通信；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（优先级反转与继承）。|
-| 错误处理/验证 | STM32F1：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | STM32F1 与 RP2040 的差异：M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；实时任务用固定周期 vTaskDelayUntil 与 GPIO 心跳测量，关闭不必要的调试打印与动态分配；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（优先级反转与继承）。|
+| 错误处理/验证 | STM32F1：arm-none-eabi-gcc --version | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | STM32F1 与 RP2040 的差异：M0/M0+ 无 DWT->CYCCNT 与 SWO/ITM，需用定时器或 GPIO 测量；实时任务用固定周期 vTaskDelayUntil 与 GPIO 心跳测量，关闭不必要的调试打印与动态分配；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（优先级反转与继承）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照
 

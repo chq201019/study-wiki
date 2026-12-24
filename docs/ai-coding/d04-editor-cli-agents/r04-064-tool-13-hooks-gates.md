@@ -39,7 +39,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景过流/过温保护状态机：STM32G4 COMP_CSR 与 TIM1_BKIN/BDTR；ESP32-S3 MCPWM 故障检测与刹车；nRF52840 COMP…（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景过流/过温保护状态机：STM32G4 COMP_CSR 与 TIM1_BKIN/BDTR；ESP32-S3 MCPWM 故障检测与刹车；nRF52840 COMP…（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-064）（补充：见「在过流/过温保护状态机任务中核验 opencode 的hooks 自定义命令与门禁实战」）
 
 ## 场景拆解与适用边界：在过流/过温保护状态机任务中核验…（D04-new-064）

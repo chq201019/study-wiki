@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | RP2040：FreeRTOSConfig.h：configNUMBER_OF_CORES / configTICK_RATE_HZ / configUSE_PREEMPTION / configUSE_TIME_SLICING | ESP32-P4：任务状态/水位：uxTaskGetStackHighWaterMark / eTaskGetState / vTaskGetRunTimeStats | 按「FreeRTOS 抢占与 SMP 配置」逐项改写并回归；先对照 RP2040 与 ESP32-P4 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | RP2040：vTaskList | ESP32-P4：vTaskDelay | 按「FreeRTOS 抢占与 SMP 配置」逐项改写并回归；先对照 RP2040 与 ESP32-P4 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | RP2040：双核负载不均或共享资源竞争导致周期性抖动 | ESP32-P4：高优先级任务不让出导致低优先级任务/IDLE 饥饿（最终触发 TWDT） | 按「FreeRTOS 抢占与 SMP 配置」逐项改写并回归；先对照 RP2040 与 ESP32-P4 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-P4：idf.py menuconfig | 按「FreeRTOS 抢占与 SMP 配置」逐项改写并回归；先对照 RP2040 与 ESP32-P4 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-P4：idf.py menuconfig | 按「FreeRTOS 抢占与 SMP 配置」逐项改写并回归；先对照 RP2040 与 ESP32-P4 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

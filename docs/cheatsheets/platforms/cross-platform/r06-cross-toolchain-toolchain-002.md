@@ -65,7 +65,7 @@ sources:
 | SDK/版本检查 | ESP32-C3：idf.py size-components | RP2040：picotool info -a build/blink.uf2 | ESP32-C3 与 RP2040 的差异：RTC 时钟可来自外部 32.768 kHz 晶振或内部 RC（按型号/板级），内部 RC 精度有限，长周期 RTC/日历需校准并记录误差；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
 | 目标配置/编译 | ESP32-C3：esptool.py --chip esp32c3 chip_id | RP2040：picotool load -x build/blink.uf2 | ESP32-C3 与 RP2040 的差异：SysTick/esp_timer 受 CONFIG_FREERTOS_HZ 与电源管理影响，低功耗 Tickless 需使能相关配置并按 IDF 版本核对；Dormant/低功耗切换前按 SDK 保存/恢复时钟与外设状态；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
 | 烧录/固件下载 | ESP32-C3：esptool.py --chip esp32c3 read_mac | RP2040：picotool reboot -u | ESP32-C3 与 RP2040 的差异：ESP32-C3 的 CPU 时钟档位（160 MHz（CPU）+ APB 80 MHz）与 APB 时钟共同决定外设与定时器基准；RP2040 默认运行在片内 ROSC/PLL 配置（133 MHz（默认 PLL 来自 12 MHz XOSC）），可提升/降低 clk_sys 并使用 clk_gpout 输出到 GPIO 供示波器实测；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
-| 调试/日志/寄存器 | ESP32-C3：idf.py menuconfig | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：修改 CPU 频率/低功耗模式时需同步重算 UART 波特率、SPI 时钟与 GPTimer 分频；修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
+| 调试/日志/寄存器 | ESP32-C3：idf.py menuconfig | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：修改 CPU 频率/低功耗模式时需同步重算 UART 波特率、SPI 时钟与 GPTimer 分频；修改系统时钟后必须同步重算 clk_peri 下游的 UART/SPI/I2C 分频与 TIMER 假设；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
 | 实时性/看门狗验证 | ESP32-C3：idf.py -p /dev/ttyACM0 flash monitor | RP2040：ninja -C build | ESP32-C3 与 RP2040 的差异：RTC 时钟可来自外部 32.768 kHz 晶振或内部 RC（按型号/板级），内部 RC 精度有限，长周期 RTC/日历需校准并记录误差；XOSC 起振失败会阻塞时钟初始化，需检查晶振与负载电容；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（时钟源与硬件定时器对照）。|
 
 ## RTOS/中断/时钟/看门狗/调度差异对照

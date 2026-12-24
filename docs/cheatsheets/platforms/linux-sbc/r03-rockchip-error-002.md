@@ -45,7 +45,7 @@ sources:
 6. **I2C DMA/中断标志未清错误｜时钟/波特率/位定时比对**：i2c-dev 与 DT：&i2cX &#123; status = "okay"; &#125; 相应的时钟源/分频/采样点按数据手册重算；i2cdetect Permission denied（用户组/udev 权限） 常由时钟误差、预分频或晶振负载电容引起。
 7. **I2C DMA/中断标志未清错误｜中断/DMA/标志清除边界**：i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突）；排查中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **I2C DMA/中断标志未清错误｜四类总线错误交叉区分**：同页还需区分 SPI：SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）；UART：console 占用导致登录/业务冲突；CAN：candump 无数据（TX/RX 接反或未接共地/终端）；切勿把电源跌落/探针接触/驱动权限误判为协议错误。
-9. **I2C DMA/中断标志未清错误｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **I2C DMA/中断标志未清错误｜定位命令与日志**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；保存寄存器 dump、错误计数、逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **I2C DMA/中断标志未清错误｜修复步骤（按顺序）**：先核实供电/共地/上拉/终端，再复核引脚复用与时钟，再按手册重写模式/位定时/过滤器，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **I2C DMA/中断标志未清错误｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先查验本篇总线引脚、寄存器与 API 差异；SDK/芯片升级后重新复验 Remote I/O error/NACK（从机地址错/上拉缺失/未供电） 是否仍存在、gpiodetect 参数是否变化，并对比修改前后寄存器/波形。
 12. **I2C DMA/中断标志未清错误｜来源与核验边界**：核验日期 2026-12-16；根据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -54,7 +54,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
-| Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 地址/模式不匹配（I2C DMA/中断标志未清错误） | 查 DT i2c 节点与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） |
+| Remote I/O error/NACK（从机地址错/上拉缺失/未供电） | 地址/模式不匹配（I2C DMA/中断标志未清错误） | 查 DT i2c 节点与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 先硬件接线/电平；常用排针 I2C 节点 i2c4/i2c5（以板级 dts 为准） |
 | i2c timeout（SCL 被拉低或从机挂死） | 电气/终端/上拉问题（I2C DMA/中断标志未清错误） | 查 pinctrl i2c 复用与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 回读状态寄存器；I2C 引脚（i2cX_SDA/SCL 复用） |
 | i2cdetect Permission denied（用户组/udev 权限） | 时钟/波特率/位定时误差（I2C DMA/中断标志未清错误） | 查 i2c-dev 与日志；ls /sys/class/pwm/ | 重算时钟/位定时；I2C OLED（Linux i2c-dev / i2cdetect） |
 | i2cdetect 总线不存在（DT i2cX 未启用或 pinctrl 冲突） | 标志未清/FIFO 溢出（I2C DMA/中断标志未清错误） | 查 i2c-core 与日志；gpiodetect | 清标志后重测；i2cX_SDA/SCL 按 RK3568/RK3588 pinctrl 表与板级 DT |

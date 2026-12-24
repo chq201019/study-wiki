@@ -62,7 +62,7 @@ sources:
 | 控制器实例/寄存器/接口 | RP2040：W5500 Sn_TX_FSR/Sn_RX_RSR | ESP32-S3：DMA_IN_CONF_REG | 按「外接以太网控制器（SPI W5500）：以太网变压器与 RJ45 接线」逐项改写并回归；先查 RP2040 与 ESP32-S3 的协议能力口径，再执行验证步骤 |
 | API/命令/工具链 | RP2040：gpio_init | ESP32-S3：esp_eth_mac_new_w5500 | 按「外接以太网控制器（SPI W5500）：以太网变压器与 RJ45 接线」逐项改写并回归；先查 RP2040 与 ESP32-S3 的协议能力口径，再执行验证步骤 |
 | 错误码/重试/日志 | RP2040：W5500 3.3V 供电不足或去耦不足 | ESP32-S3：TCP 连接超时（ARP 失败/防火墙/端口未监听） | 按「外接以太网控制器（SPI W5500）：以太网变压器与 RJ45 接线」逐项改写并回归；先查 RP2040 与 ESP32-S3 的协议能力口径，再执行验证步骤 |
-| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-S3：idf.py flash | 按「外接以太网控制器（SPI W5500）：以太网变压器与 RJ45 接线」逐项改写并回归；先查 RP2040 与 ESP32-S3 的协议能力口径，再执行验证步骤 |
+| 固件/安全/验证与回归 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-S3：idf.py flash | 按「外接以太网控制器（SPI W5500）：以太网变压器与 RJ45 接线」逐项改写并回归；先查 RP2040 与 ESP32-S3 的协议能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

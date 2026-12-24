@@ -127,8 +127,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：Wi-Fi 配网项目Skill…」核对：STA 反复断连 reason=201 | 扫描列表为空或目标 BSSID 不在信道内 | esp_wifi_scan_start + 空口抓包 beacon | 确认 AP 2.4 GHz 开启、信道一致、RSSI≥−80 dBm |
 | 检查维度 2 | 「深化：Wi-Fi 配网项目Skill…」核对：认证失败 reason=202 | 密码/安全模式错误或 AP 开了 MAC 过滤 | 串口日志 + AP 侧关联日志 | 同 SSID 用手机连接成功并核对安全模式 WPA2/WPA3 |
 | 检查维度 3 | 「深化：Wi-Fi 配网项目Skill…」核对：握手超时 reason=15/204 | PMF/加密套件兼容性或信号过弱 | 空口抓 EAPOL 四步握手 | 四步握手完整且重试 <3 次 |
-| 检查维度 4 | 「深化：Wi-Fi 配网项目Skill…」核对：答案含来源/版本/适用栈 | 是否满足「答案含来源/版本/适用栈」 | 命令 `grep -rn 'WIFI_REASON_' $IDF_PATH/components… | 通过 / 需复核（D09-deepen-010） |
-| 检查维度 5 | 「深化：Wi-Fi 配网项目Skill…」核对：抽样核对 100% 一致 | 是否满足「抽样核对 100% 一致」 | 命令 `grep -rn 'WIFI_REASON_' $IDF_PATH/components… | 通过 / 需复核（D09-deepen-010） |
+| 检查维度 4 | 「深化：Wi-Fi 配网项目Skill…」核对：答案含来源/版本/适用栈 | 是否满足「答案含来源/版本/适用栈」 | 命令 `grep -rn 'WIFI_REASON_' \$IDF_PATH/components… | 通过 / 需复核（D09-deepen-010） |
+| 检查维度 5 | 「深化：Wi-Fi 配网项目Skill…」核对：抽样核对 100% 一致 | 是否满足「抽样核对 100% 一致」 | 命令 `grep -rn 'WIFI_REASON_' \$IDF_PATH/components… | 通过 / 需复核（D09-deepen-010） |
 
 ## 时间窗口与预算（D09-deepen-010）
 

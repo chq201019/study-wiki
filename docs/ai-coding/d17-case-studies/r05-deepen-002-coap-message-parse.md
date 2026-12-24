@@ -178,4 +178,4 @@ PASS 6/6
 
 ---
 
-**上一篇**：[MQTT 主题过滤器匹配与 $SYS 边界主机模型](./r05-deepen-001-mqtt-topic-match.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE 广播 AD Structure 长度边界解析主机模型](./r05-deepen-003-ble-adv-parse.md)
+**上一篇**：[MQTT 主题过滤器匹配与 \$SYS 边界主机模型](./r05-deepen-001-mqtt-topic-match.md) ｜ **返回目录**：[目录](./index.md) ｜ **下一篇**：[BLE 广播 AD Structure 长度边界解析主机模型](./r05-deepen-003-ble-adv-parse.md)

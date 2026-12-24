@@ -44,7 +44,7 @@ sources:
 3. **编码器 A/B 相输入（引脚与电气）｜信号分组与方向**：RP2040：GPIO14/GPIO15（编码器 A/B 或限位输入）；ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（MCPWM/LEDC PWM）。复核每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **编码器 A/B 相输入（引脚与电气）｜电平、量程与去耦**：电机 VM 与 Pico 3V3 务必分开供电并共地，VM 加 100–470uF 电解 + 100nF，感性负载加续流；ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **编码器 A/B 相输入（引脚与电气）｜时钟与引脚复用约束**：量产签核前复核 RP2040：GPIO6/GPIO7（步进脉冲/方向或舵机） 的外设时钟源与复用选择；RP2040：PWM_EN 与 ESP32-S3：MCPWM0_TIMER0_CFG0_REG 决定分频/模式；ESP32-S3 ↔ RP2040：MCPWM0/MCPWM1（互补、死区、刹车、捕获）或 LEDC + 外置 H 桥/步进驱动器（DRV8825/TMC2209）。
-6. **编码器 A/B 相输入（引脚与电气）｜启动、调试与下载避让**：RP2040：GPIO10–GPIO13（SPI1）、RP2040：GPIO14/GPIO15（UART1/I2C1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **编码器 A/B 相输入（引脚与电气）｜启动、调试与下载避让**：RP2040：GPIO10–GPIO13（SPI1）、RP2040：GPIO14/GPIO15（UART1/I2C1） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **编码器 A/B 相输入（引脚与电气）｜五类主题交叉查验**：同页还需查验 ADC/模拟采样：输入范围 0–3.3V（ADC_AVDD）；PWM/定时输出：ESP32-S3 ↔ RP2040：LEDC 高速 8 路 + 低速 8 路（4+4 定时器，共 16 路）与 MCPWM0/1（互补、死区、刹车、捕获）；电源/低功耗：RP2040：Pico 电源树：USB 5V（VBUS）→ 3.3V LDO/DC-DC（3V3 输出）→ RP2040 1.1V 内核稳压；电池/充电管理：USB 5V 与电池路径需管理；防止同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **编码器 A/B 相输入（引脚与电气）｜典型模块引脚选择**：RP2040：继电器模块（GPIO20 + 三极管）、ESP32-S3：按键（GPIO0 为 BOOT，宜 GPIO4） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **编码器 A/B 相输入（引脚与电气）｜中断/DMA/触发引脚限制**：RP2040：gpio_init 与 ESP32-S3：MCPWM0_OPERATOR0_CFG0_REG 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

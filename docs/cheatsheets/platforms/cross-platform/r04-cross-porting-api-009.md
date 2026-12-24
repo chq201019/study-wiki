@@ -48,7 +48,7 @@ sources:
 7. **电流采样与功耗测量（API 与寄存器）｜超时、重试与故障恢复 API**：RP2040：VBUS 与 VSYS 并且供电倒灌（Pico 板 VBUS 经二极管，VSYS 外部供电时注意）；超时/重试次数要有上限并记录日志；外设挂死时先复位外设/关闭再重新初始化，切勿无限循环等待。
 8. **电流采样与功耗测量（API 与寄存器）｜五类主题 API 交叉对照**：同页还需对照 ADC/模拟采样：RP2040：adc_init；PWM/定时输出：RP2040：pwm_set_chan_level；电机/执行器：RP2040：pwm_set_enabled；电池/充电管理：RP2040：adc_read；同平台多外设共用引脚/DMA/中断时统一分配资源。
 9. **电流采样与功耗测量（API 与寄存器）｜ISR/RTOS 与并发模型**：裸机用 volatile 标志/环形缓冲；RTOS 用信号量/队列/任务通知，ISR 中不得调用阻塞 API；共享外设访问加互斥，临界区尽量短，DMA 缓冲用静态/对齐内存。
-10. **电流采样与功耗测量（API 与寄存器）｜调试与测试 API 用法**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试测试。
+10. **电流采样与功耗测量（API 与寄存器）｜调试与测试 API 用法**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；对 ADC/PWM/电源/电机/电池分别用已知电压、示波器、电子负载、编码器与充放电测试测试。
 11. **电流采样与功耗测量（API 与寄存器）｜迁移与 API 替换**：本篇为跨平台对照，涉及 STM32F1 与 RP2040；替换 SDK/平台时列出本页 API 与寄存器相应关系，逐项重写初始化、回调注册、超时与错误处理，并保留最小回归用例。
 12. **电流采样与功耗测量（API 与寄存器）｜来源与核验**：核验日期 2026-12-16；依据 ST RM0008 STM32F101xx/103xx Reference Manual（GPIO and AFIO/EXTI/NVIC/TIM/RCC/PWR） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；API 签名/返回值以相应版本 SDK 头文件与官方文档为准。
 

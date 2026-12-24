@@ -69,7 +69,7 @@ verified_at: "2026-12-17"
 
 1. 复核记录：围绕「#[macro_export] 作用域与宏重导出」，宏展开后的重复 impl（按「#[macro_export] 作用域与宏重导出」核对）、重复 struct 与重复常量会触发（参照「#[macro_export] 作用域与宏重导出」） E0119 或 E0428（核对「#[macro_export] 作用域与宏重导出」），排查时优先展开宏并搜索生成项名称（「#[macro_export] 作用域与宏重导出」），记录实际输出与核验日期后可作团队基线，这一点在「#[macro_export] 作用域与宏重导出」中很关键。
 2. 口径说明：在「#[macro_export] 作用域与宏重导出」中，`macro_rules` 宏规则按定义顺序自上而下匹配（参照「#[macro_export] 作用域与宏重导出」），命中第一条后立即展开（参照「#[macro_export] 作用域与宏重导出」），全部不匹配时编译器报告（见「#[macro_export] 作用域与宏重导出」） no rules expected the token（见「#[macro_export] 作用域与宏重导出」），页首 sources 与（对应「#[macro_export] 作用域与宏重导出」） verified_at 记录核验日期，对「#[macro_export] 作用域与宏重导出」示例同样成立。
-3. 排错线索：声明宏按定义位置的文本作用域查找（见「#[macro_export] 作用域与宏重导出」），`#[macro_export]` 把宏导出到 crate 根（参照「#[macro_export] 作用域与宏重导出」），$crate 指回定义宏的（参照「#[macro_export] 作用域与宏重导出」） crate，跨 crate 调用时需一并导出依赖项（按「#[macro_export] 作用域与宏重导出」核对），分析「#[macro_export] 作用域与宏重导出」现象时先检查该条件。
+3. 排错线索：声明宏按定义位置的文本作用域查找（见「#[macro_export] 作用域与宏重导出」），`#[macro_export]` 把宏导出到 crate 根（参照「#[macro_export] 作用域与宏重导出」），\$crate 指回定义宏的（参照「#[macro_export] 作用域与宏重导出」） crate，跨 crate 调用时需一并导出依赖项（按「#[macro_export] 作用域与宏重导出」核对），分析「#[macro_export] 作用域与宏重导出」现象时先检查该条件。
 4. 测试依据：为「#[macro_export] 作用域与宏重导出」设计断言可引用cfg 宏展开为编译期布尔常量（见「#[macro_export] 作用域与宏重导出」），`#[cfg_attr(cond, attr)]` 按条件附加属性，`compile_error` 宏在宏展开中输出自定义编译诊断（按「#[macro_export] 作用域与宏重导出」核对），并把失败输入纳入回归集，对「#[macro_export] 作用域与宏重导出」示例同样成立。
 
 ## 代码与输出
@@ -194,11 +194,11 @@ cargo test --all-targets
 
 在进入下一节之前，请把「#[macro_export] 作用域与宏重导出」的关键命令与预期输出记录到实验笔记中（对应「#[macro_export] 作用域与宏重导出」），便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ [下一节：宏生成 impl 与访问器方法](./r08-s15-impl.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
+- [本章目录](./index.mdx) ｜ [上一节：\$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ [下一节：宏生成 impl 与访问器方法](./r08-s15-impl.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
 
 
 **来源核验·#[macro_export] 作用域与宏重导出**：std 文档见页首 sources（2026-12-17），「#[macro_export] 作用域与宏重导出」命令按 rustc 1.85 与（参照「#[macro_export] 作用域与宏重导出」） edition 2024（对应「#[macro_export] 作用域与宏重导出」），外设参数查数据手册。
 
 ---
 
-**上一篇**：[C15 宏与元编程 $crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程宏生成 impl 与访问器方法](./r08-s15-impl.md)
+**上一篇**：[C15 宏与元编程 \$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程宏生成 impl 与访问器方法](./r08-s15-impl.md)

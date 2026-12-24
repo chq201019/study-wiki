@@ -60,7 +60,7 @@ sources:
 | STM32F4：ADC 标志未清/overrun 导致后续转换丢失（DMA 或中断未及时读 DR） | 供电/去耦/地回流问题（步进电机脉冲与方向（定位与恢复）） | 查 STM32F4：TIM1_CR1 与日志；cmake -G Ninja -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake | 回读状态寄存器；STM32F4：PA8–PA11（TIM1_CH1–4） |
 | RP2040：电机不转（H 桥使能/方向脚错或占空比为 0） | 时钟/预分频/采样时间误差（步进电机脉冲与方向（定位与恢复）） | 查 STM32F4：TIM1_CCMR1 与日志；cmake -B build -DPICO_BOARD=pico | 重算时钟/分频；STM32F4：PB13–PB15（TIM1_CH1N–3N） |
 | RP2040：H 桥发烫（无死区/续流或电机电流超限） | 标志未清/FIFO 溢出（步进电机脉冲与方向（定位与恢复）） | 查 STM32F4：TIM1_CCER 与日志；picotool info -a build/firmware.uf2 | 清标志后重测；STM32F4：PA0–PA3（TIM2/TIM5_CH1–4） |
-| RP2040：Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 引脚复用/驱动配置错（步进电机脉冲与方向（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | 对照勘误与手册；STM32F4：PA6/PA7（TIM3_CH1/2） |
+| RP2040：Pico 复位（电机启动电流从 3V3 取电导致 VSYS/3V3 跌落） | 引脚复用/驱动配置错（步进电机脉冲与方向（定位与恢复）） | 查 STM32F4：TIM1_CCR1 与日志；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | 对照勘误与手册；STM32F4：PA6/PA7（TIM3_CH1/2） |
 
 ## 命令 / 代码片段
 

@@ -54,7 +54,7 @@ sources:
 | 设备树修改后外设仍不可用 / 引脚未复用 | 实际加载的 dtb 不对/overlay 未生效/status=disabled/驱动缺失/pinctrl 冲突 | 确认 '/proc/device-tree/model' 与启动配置；'dmesg \| grep pinctrl/overlay'；查看 '/sys/kernel/debug/pinctrl' 与 'gpioinfo'；核对 dts pinctrl 节点；重新编译 dtb 并部署到正确分区 | Rockchip/Allwinner 启动配置在 extlinux.conf/uEnv/SPL，改错 dtb 不生效；overlay 路径/名称必须匹配 |
 | sunxi-fel 无设备/烧录失败 | 未进入 FEL/USB OTG 线/驱动/权限/工具版本 | 按住 FEL/UBOOT 键上电；换 OTG 线/口；'lsusb' 查设备；sudo/udev 权限；确认镜像/工具（D1 可能用不同工具） | FEL 模式需要 USB0 OTG；部分板卡 OTG 口与供电口不同；刷错 SPL/u-boot 可救砖 |
 | I2C/SPI 外设驱动 probe 失败 | 设备树 clock/reset/中断/供电/pinctrl 缺失或错误/驱动未编入内核 | 'dmesg \| grep -i <driver>' 查 probe 错误；核对 dts 节点 compatible/reg/interrupts/clocks/pinctrl/status；确认驱动='y'/模块；检查硬件供电与复位脚 | 设备树节点虽写但时钟/复位未使能会 probe 失败；厂商内核与主线驱动绑定/属性名可能不同 |
-| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
+| 内核模块 insmod 报 invalid module format / vermagic | 模块针对的内核版本与运行内核不一致/配置/SMP/预抢占签名差异/安全启动 | 使用目标机 '/lib/modules/\$(uname -r)/build' 头文件重新编译；核对 'uname -r' 与 Makefile；确保 ARCH/CROSS_COMPILE 正确；检查内核配置签名/模块签名要求 | 升级内核后必须重编外部模块；容器/chroot 内核与宿主不同；'modinfo' 查看 vermagic |
 | 串口乱码/无输出 | 波特率/RX-TX 交叉/GND/电平（3.3V vs 5V/RS232）/console | 确认波特率 115200/9600；TX↔RX 交叉且共地；USB-TTL 电平 3.3V；检查是否为 console 输出；示波器看 TX 波形；不要接 RS232 ±12V | USB-TTL 的 VCC 不要直接给目标板供电导致倒灌；地线未接是常见原因 |
 
 ## 命令 / 代码片段

@@ -41,7 +41,7 @@ sources:
 2. **SPI DMA 吞吐测试与性能命令｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **SPI DMA 吞吐测试与性能命令｜安装与版本排查**：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **SPI DMA 吞吐测试与性能命令｜目标/总线设定**：评审与测试时重点看 openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg 相应的 SPI 外设启用、引脚与时钟设定；SPI_SSPCR1、SPI_SSPDR 在菜单/设备树/初始化代码中查明。
-5. **SPI DMA 吞吐测试与性能命令｜构建与烧录命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
+5. **SPI DMA 吞吐测试与性能命令｜构建与烧录命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **SPI DMA 吞吐测试与性能命令｜调试与寄存器查看**：ninja -C build；用调试器 halt 后读 SPI_SSPCR1 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI DMA 吞吐测试与性能命令｜抓包与波形测试**：spi_init 后务必手动 gpio_put(cs, 0/1) 控制片选；用示波器/逻辑分析仪/SDK 监视器比对 GPIO10–GPIO13（SPI1） 与 GPIO16–GPIO21（PWM 常用/I2C0/SPI0） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI DMA 吞吐测试与性能命令｜日志与错误定位**：CPOL/CPHA 与从机模式不一致导致读到 0x00/0xFF；spi_init 时钟超过从机上限（Flash 高发 40–80 MHz，屏常 10–40 MHz）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。

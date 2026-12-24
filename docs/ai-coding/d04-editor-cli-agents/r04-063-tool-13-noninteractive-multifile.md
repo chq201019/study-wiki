@@ -39,7 +39,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景运放/电桥模拟前端：STM32G4 OPAMP_CSR 与 ADC 通道配置、内部 PGA 增益；外部仪表放大器增益电阻与基准（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景运放/电桥模拟前端：STM32G4 OPAMP_CSR 与 ADC 通道配置、内部 PGA 增益；外部仪表放大器增益电阻与基准（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-063）（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）
 
 ## 场景拆解与适用边界：opencode 配置实录…（D04-new-063）
@@ -48,7 +48,7 @@ sources:
 
 实施时先记录基线：运行 git diff --check && idf.py set-target esp32s3… 保存退出码、输出摘要与时间；再按单变量原则处理围绕 opencode 的非交互批量与多文件补丁实战（命令行参数、超时预算、统一 diff…。若出现 permission 可按 edit/bash/webfetch 设 ask/allow…，停止叠加补丁，回到最小复现并对照官方来源修正（tool-13-noninteractive-multifile）。
 
-页面 D04-new-063 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 174/4095、Vref 3300 mV → 140 mV；周期 1174 tick、占空比 274‰ → 比较值 322；374 mA 经 34 mΩ 检流 → 127 mV；输入 1074 token、输出 374 token 按 0.30/1.20 美元每百万 token 估算 $0.000771。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）。
+页面 D04-new-063 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 174/4095、Vref 3300 mV → 140 mV；周期 1174 tick、占空比 274‰ → 比较值 322；374 mA 经 34 mΩ 检流 → 127 mV；输入 1074 token、输出 374 token 按 0.30/1.20 美元每百万 token 估算 \$0.000771。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）」）。
 
 ## 关键要点（8 条）（D04-new-063）
 

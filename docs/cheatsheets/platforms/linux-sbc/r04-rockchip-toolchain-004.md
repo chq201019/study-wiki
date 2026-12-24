@@ -43,11 +43,11 @@ sources:
 2. **低功耗模式与唤醒（命令与测试）｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
 3. **低功耗模式与唤醒（命令与复验）｜安装与版本复核**：gpioget -c gpiochip0 42；gpioset -c gpiochip0 42=1。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **低功耗模式与唤醒（命令与复验）｜目标/外设设置**：量产签核前复核 gpiodetect 相应的电源/低功耗外设启用、引脚与时钟设置；/sys/class/regulator/regulator.*/name、/sys/class/hwmon/ 在菜单/设备树/初始化代码中核实。
-5. **低功耗模式与唤醒（命令与测试）｜构建与烧录命令**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
+5. **低功耗模式与唤醒（命令与测试）｜构建与烧录命令**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **低功耗模式与唤醒（命令与测试）｜调试与寄存器查看**：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；用调试器 halt 后读 /sys/class/regulator/regulator.*/name 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **低功耗模式与唤醒（命令与复验）｜波形与日志复验**：SoC 高负载需散热片/风扇，过热会触发 thermal 降频或关机（/sys/class/thermal/thermal_zone*/temp）；用示波器/万用表/逻辑分析仪复核 3V3 排针/板载稳压（仅小电流外设，注意 LDO 限流） 与 GND（多排针共地，电机/大电流独立回路单点汇接） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **低功耗模式与唤醒（命令与复验）｜日志与错误定位**：欠压告警/复位（电源适配器电流不足或线缆压降大）；5V 排针带大负载导致板卡重启/掉压；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **低功耗模式与唤醒（命令与测试）｜五类主题命令交叉比对**：同页还需查验 ADC/模拟采样：gpioget -c gpiochip0 42；PWM/定时输出：gpioset -c gpiochip0 42=1；电机/执行器：gpiomon -c gpiochip0 42；电池/充电管理：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；切换外设时校验引脚复用、时钟与电源域无冲突。
+9. **低功耗模式与唤醒（命令与测试）｜五类主题命令交叉比对**：同页还需查验 ADC/模拟采样：gpioget -c gpiochip0 42；PWM/定时输出：gpioset -c gpiochip0 42=1；电机/执行器：gpiomon -c gpiochip0 42；电池/充电管理：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；切换外设时校验引脚复用、时钟与电源域无冲突。
 10. **低功耗模式与唤醒（命令与复验）｜批量复现与回归**：把 gpiomon -c gpiochip0 42 与设定版本写入脚本/CI，保存 gpioget -c gpiochip0 42 输出；每次升级 SDK/换板重跑并对比结果。
 11. **低功耗模式与唤醒（命令与测试）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先复核本页模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **低功耗模式与唤醒（命令与测试）｜来源与核验**：核验日期 2026-12-16；根据 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

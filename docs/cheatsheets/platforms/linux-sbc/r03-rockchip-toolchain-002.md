@@ -42,7 +42,7 @@ sources:
 3. **CAN 日志回放与总线负载测试｜安装与版本查验**：gpioinfo；gpioget -c gpiochip0 42。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **CAN 日志回放与总线负载测试｜目标/总线设定**：设定前查验 gpioinfo 相应的 CAN 外设启用、引脚与时钟设定；SocketCAN can_raw、can_bcm 在菜单/设备树/初始化代码中校验。
 5. **CAN 日志回放与总线负载测试｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
-6. **CAN 日志回放与总线负载测试｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 SocketCAN can_raw 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **CAN 日志回放与总线负载测试｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 SocketCAN can_raw 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **CAN 日志回放与总线负载测试｜抓包与波形复验**：SocketCAN 用 ip link 设 bitrate 后 up；用示波器/逻辑分析仪/SDK 监视器比对 CAN1（按 RK3568/RK3588 型号与板级引出） 与 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **CAN 日志回放与总线负载测试｜日志与错误定位**：ip link set can0 up 失败（收发器/时钟/pinctrl 未就绪）；bus-off/error-passive（终端缺失、无节点 ACK、位定时错）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **CAN 日志回放与总线负载测试｜四类总线命令交叉排查**：同页还需复核 I2C：gpioinfo；SPI：gpioget -c gpiochip0 42；UART：gpioset -c gpiochip0 42=1；切换总线时核实引脚复用、时钟与电源域无冲突。

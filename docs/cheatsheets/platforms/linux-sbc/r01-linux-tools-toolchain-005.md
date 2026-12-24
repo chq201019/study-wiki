@@ -55,7 +55,7 @@ sources:
 | GPIO 总览 | gpiodetect && gpioinfo | libgpiod v2.x | 查看 gpiochip 名称/每行 offset/名称/占用/方向；Pi 5 与 Pi 4 chip 名不同 |
 | 发送 CAN 帧 | cansend can0 123#1122334455667788 | can-utils 2023.03 | 标准帧/扩展帧格式；'candump -L can0' 记录；波特率/终端 |
 | libgpiod v2 请求线 | gpioget -c gpiochip0 17 && gpioset -c gpiochip0 17=1 | libgpiod v2.x | v1 语法不同（gpioset gpiochip0 17=1）；用 --help 确认；权限 gpiogroup |
-| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio $USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
+| USB/串口权限 | sudo usermod -aG dialout,i2c,spi,gpio \$USER && newgrp dialout | Linux | 重新登录生效；udev 规则；不要长期 root 运行应用 |
 
 ## 命令 / 代码片段
 

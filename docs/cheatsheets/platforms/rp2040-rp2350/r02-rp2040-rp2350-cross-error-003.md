@@ -39,7 +39,7 @@ sources:
 1. **中断不进与中断风暴 / 错误域与排查总览**：RP2040 ↔ RP2350（RP2040 ↔ RP2350）在 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 下排查「中断不进与中断风暴」时，先区分构建/烧录/启动/运行时/外设设置五类异常；本篇以 panic: ...（assert/内存越界） 与 OTP 写保护/安全启动设置错误导致无法启动或无法调试为入口，结合本篇版本手册定位。
 2. **典型错误与触发条件 · 中断不进与中断风暴**：RP2040：panic: ...（assert/内存越界）；RP2350：hardware_alarm_claim: no free alarms（alarm_pool 用尽）；RP2040：OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式）；RP2350：picotool: no RP2350 found in BOOTSEL mode。记录完整报错文本、退出码、复位原因与复现步骤，防止只凭最后一行日志猜测。
 3. **根因定位（寄存器与状态）（中断不进与中断风暴）**：实板测试重点 OTP 写保护/安全启动设定错误导致无法启动或无法调试与 PWM 无输出（slice 未使能或 TOP=0） 的设定是否与目标系列匹配；RP2040：IO_BANK0_GPIOx_CTRL（FUNCSEL/OUTOVER/INOVER）；RP2350：IO_BANK0_GPIOx_CTRL（FUNCSEL 扩展）、RP2040：TIMER_TIMEHW/TIMER_TIMELW；RP2350：TIMER_INTR/INTE/INTF 与 PIO1_IRQ_0 标志位需回读；查验外设时钟/复位、引脚复用与启动设定。
-4. **中断不进与中断风暴｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
+4. **中断不进与中断风暴｜定位命令与日志**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build；若为崩溃类异常，保存 PC/LR/栈指针与故障状态寄存器，结合反汇编/符号表定位到函数与行。
 5. **中断不进与中断风暴 / 修复步骤（按顺序）**：1) 复核目标型号与 SDK 版本；2) 使能正确外设时钟并释放复位；3) 按手册设置方向/复用/上下拉/中断触发；4) 清标志后开中断/使能输出；5) 重新编译烧录并回读测试。
 6. **中断相关错误边界 · 中断不进与中断风暴**：RP2040：Cortex-M0+ NVIC：32 个中断向量，4 级优先级（2 bit）；GPIO 0–29 各有 4 种中断（LEVEL_LOW/HIGH/EDGE_LOW/HIGH）经 IO_BANK0 INTR0–3 汇聚到 PROC0/PROC1 INTE/INTF；另有 TIMER_IRQ_0–3、PWM_IRQ_WRAP、PIO0_IRQ_0/1 等；RP2350：Cortex-M33 NVIC（RISC-V 模式运用 PLIC/CLINT）：每 GPIO 4 种中断，经 IO_BANK0 INTR0–3 汇聚；新增 SECCFG/TrustZone 中断归属；TIMER_IRQ_0–3、PWM_IRQ_WRAP_0/1、PIO0–2 IRQ；中断不进先查使能位、优先级、端口选择与向量表；中断风暴先查标志清除与 ISR 内耗时；共享变量与防抖按 RTOS/裸机模型处理。
 7. **定时器/PWM 错误边界（中断不进与中断风暴）**：RP2040：hardware_timer（TIMER，64-bit 微秒计数器，4 个 alarm，可触发 IRQ 0–3）；PIO/Watchdog 也可产生定时；无通用 TIMx 外设；RP2350：hardware_timer（64-bit 微秒计数器，4 个 alarm）；另有 AON Timer（POWMAN 域）与 Watchdog；PIO 可作额外精确计时；RP2040：PWM：8 个 slice（slice0–7），每 slice 2 个通道（A/B，共 16 通道）；16-bit 计数器与 compare，时钟来自 clk_sys（默认 125 MHz）经 8-bit 分频（CSR）与 8.4 小数 wrap/level 扩展；RP2350：PWM：12 个 slice（slice0–11），每 slice 2 通道（A/B，共 24 通道）；16-bit 计数，时钟来自 clk_sys，支持分数分频与 wrap；提供 12 个独立 slice 资源；无输出比对时钟源/分频/周期/通道使能/输出极性，PWM 频率按时钟/((PSC+1)(ARR+1)) 或相应公式重算，必要时用示波器查明。
@@ -53,7 +53,7 @@ sources:
 
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/测试 |
 | --- | --- | --- | --- |
-| panic: ...（assert/内存越界） | 中断不进与中断风暴相关现象/触发条件 | 查 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 与日志；PIO1_IRQ_0 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH |
+| panic: ...（assert/内存越界） | 中断不进与中断风暴相关现象/触发条件 | 查 PADS_BANK0_GPIOx（RP2350 增加 ISO 等位） 与日志；PIO1_IRQ_0 | 先复核时钟/复位；参考 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH |
 | OpenOCD: Error: Failed to connect to target（SWD 接线/BOOTSEL 模式） | 中断不进与中断风暴相关现象/触发条件 | 查 SIO_GPIO_IN/OUT/OE/SET/CLEAR/XOR（一致） 与日志；PIO1_IRQ_1 | 回读状态寄存器；参考 ninja -C build |
 | picotool: no RP2040 found in BOOTSEL mode | 中断不进与中断风暴相关现象/触发条件 | 查 POWMAN 低功耗寄存器（仅 RP2350） 与日志；IO_IRQ_BANK0 | 复核引脚复用；参考 picotool info -a build/blink.uf2 |
 | GPIO 中断回调不触发（未清 INTR 或未开 PROC INTE） | 中断不进与中断风暴相关现象/触发条件 | 查 RP2040：SIO_GPIO_IN 与日志；IO_IRQ_BANK0_NS | 清标志后重测；参考 picotool load -x build/blink.uf2 |

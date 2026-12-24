@@ -58,7 +58,7 @@ sources:
 
 | 对照维度 | ESP32-C3 做法/事实 | RP2040 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | ESP32-C3：idf.py -p /dev/ttyACM0 monitor | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：TCP Keepalive 用于探测半开连接，应用层仍需心跳/超时重连；TCP Keepalive 探测半开连接，应用仍要有心跳与超时重连；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（Socket 非阻塞与超时）。|
+| SDK/版本检查 | ESP32-C3：idf.py -p /dev/ttyACM0 monitor | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：TCP Keepalive 用于探测半开连接，应用层仍需心跳/超时重连；TCP Keepalive 探测半开连接，应用仍要有心跳与超时重连；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（Socket 非阻塞与超时）。|
 | 目标配置/编译 | ESP32-C3：idf.py size-components | RP2040：picotool info -a build/blink.uf2 | ESP32-C3 与 RP2040 的差异：发送大块数据关注 pbuf/memp 与 TCP_SND_BUF 配置，避免长时间阻塞；大块发送关注 pbuf/memp 与 TCP_SND_BUF；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（Socket 非阻塞与超时）。|
 | 烧录/固件下载 | ESP32-C3：idf.py --version | RP2040：picotool load -x build/blink.uf2 | ESP32-C3 与 RP2040 的差异：网络排查先看 DHCP/IP/网关/DNS 与 ARP，再抓包看握手/重传；调试按 DHCP/IP/网关/DNS → ARP → TCP 握手顺序排查；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（Socket 非阻塞与超时）。|
 | 协议/串口调试 | ESP32-C3：idf.py set-target esp32c3 | RP2040：picotool reboot -u | ESP32-C3 与 RP2040 的差异：Wi-Fi/Thread/W5500 接口切换时使用不同 netif 与路由优先级；非 W 板卡改用 UART AT 网关时实现 +IPD 长度解析与重连退避，或 SPI W5500 时实现 Socket 寄存器访问与 PHY 排错；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（Socket 非阻塞与超时）。|

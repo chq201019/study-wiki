@@ -66,7 +66,7 @@ sources:
 | 控制器/寄存器/中断优先级 | 树莓派 5：/dev/watchdog 与 /dev/watchdog0（设备节点，按内核驱动） | RK3568：/dev/watchdog 与 /dev/watchdog0（设备节点，按内核驱动） | 按「systemd 运行时看门狗」逐项改写并回归；先对照树莓派 5 与 RK3568 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | RTOS API/命令/工具链 | 树莓派 5：systemctl show -p RuntimeWatchdogUSec | RK3568：systemctl show -p RuntimeWatchdogUSec | 按「systemd 运行时看门狗」逐项改写并回归；先对照树莓派 5 与 RK3568 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 | 错误码/喂狗/日志定位 | 树莓派 5：看门狗设备不存在（内核未启用对应驱动或设备树节点未启） | RK3568：看门狗设备不存在（内核未启用对应驱动或设备树节点未启） | 按「systemd 运行时看门狗」逐项改写并回归；先对照树莓派 5 与 RK3568 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
-| 验证/回归/迁移清单 | 树莓派 5：pinctrl get 12 | RK3568：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/board.dtb > board.dts | 按「systemd 运行时看门狗」逐项改写并回归；先对照树莓派 5 与 RK3568 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
+| 验证/回归/迁移清单 | 树莓派 5：pinctrl get 12 | RK3568：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/board.dtb > board.dts | 按「systemd 运行时看门狗」逐项改写并回归；先对照树莓派 5 与 RK3568 的 RTOS/中断优先级/时钟/看门狗能力口径，再执行验证步骤 |
 
 ## 命令 / 代码片段
 

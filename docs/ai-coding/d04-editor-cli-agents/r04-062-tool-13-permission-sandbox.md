@@ -39,7 +39,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景电机编码器与速度环：STM32G4 TIM2_CCMR/CCER/CNT/ARR 编码器模式；ESP32-S3 PCNT 计数与限值；RP2040 PIO…（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景电机编码器与速度环：STM32G4 TIM2_CCMR/CCER/CNT/ARR 编码器模式；ESP32-S3 PCNT 计数与限值；RP2040 PIO…（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-new-062）（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）
 
 ## 场景拆解与适用边界：权限审批与沙箱实战手册：openco…（D04-new-062）
@@ -48,7 +48,7 @@ sources:
 
 实施时先记录基线：运行 git diff --check && idf.py set-target esp32s3… 保存退出码、输出摘要与时间；再按单变量原则处理围绕 opencode 的权限审批与沙箱实战（审批档位、白名单/拒绝规则、只读模式与沙箱隔离…。若出现 permission 可按 edit/bash/webfetch 设 ask/allow…，停止叠加补丁，回到最小复现并对照官方来源修正（tool-13-permission-sandbox）。
 
-页面 D04-new-062 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 77/4095、Vref 3300 mV → 62 mV；周期 1077 tick、占空比 177‰ → 比较值 191；277 mA 经 37 mΩ 检流 → 102 mV；输入 977 token、输出 277 token 按 0.30/1.20 美元每百万 token 估算 $0.000625。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）。
+页面 D04-new-062 的算例只用于说明口径：本页算例（示例条件，非实测）：12 位原始码 77/4095、Vref 3300 mV → 62 mV；周期 1077 tick、占空比 177‰ → 比较值 191；277 mA 经 37 mΩ 检流 → 102 mV；输入 977 token、输出 277 token 按 0.30/1.20 美元每百万 token 估算 \$0.000625。；涉及硬件实测值时需补充仪器型号、量程、环境与原始波形，不得把示例计算冒充台架实测（补充：见「权限审批与沙箱实战手册：opencode × 电机编码器与速度环」）。
 
 ## 交付要点（8 条）（D04-new-062）
 

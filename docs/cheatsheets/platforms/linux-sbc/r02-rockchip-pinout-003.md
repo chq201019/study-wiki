@@ -41,7 +41,7 @@ sources:
 3. **中断/定时器/PWM 引脚（定时器通道与 PWM 输出引脚）**：中断需在 pinctrl 中设为 GPIO 功能并设定上下拉，以免悬浮抖动；定时器资源：PWM 控制器（pwm-rockchip）借助 `/sys/class/pwm/pwmchipN` 暴露，通道数按 SoC TRM 与 DT；PWM 资源：Rockchip 也有 PWM 风扇/背光控制。常用向量/通道参考 watchdog（dw_wdt）、timerfd（用户态定时），输出引脚以复用表与板级图为准。
 4. **定时器通道与 PWM 输出引脚｜电源、复位与启动边界**：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V；重点引脚（含复位/启动相关）板级 40-pin 排针（Rock 3A/5B、Orange Pi 等，按各板引脚图）、I2C 引脚（i2cX_SDA/SCL 复用）；上电默认电平、strapping/BOOT 与外部上下拉冲突是「定时器通道与 PWM 输出引脚」的首要排查项。
 5. **定时器通道与 PWM 输出引脚 / GPIO 电气与驱动能力**：实板复验重点 GPIO2_A0–GPIO2_D7（bank2） 的输入阈值/输出电流/上下拉设定；Rockchip 引脚在设备树中用 `rockchip,pins = <bank pin function &pcfg>` 描述，其中 bank 与 RK_PA0–RK_PD7 宏；GPIO 功能为 RK_FUNC_GPIO；开漏/推挽与外部上拉电阻需按数据手册电气表计算，以免直接驱动大电流负载。
-6. **调试、烧录与启动复用 · 定时器通道与 PWM 输出引脚**：调试/烧录接口条件见 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 的目标设置。
+6. **调试、烧录与启动复用 · 定时器通道与 PWM 输出引脚**：调试/烧录接口条件见 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 等调试/启动复用引脚在下载或调试期间切勿外接强拉；烧录前核实 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 的目标设置。
 7. **焦点引脚/资源细查（定时器通道与 PWM 输出引脚）**：GPIO2_A0–GPIO2_D7（bank2） —— 对照本页版本手册复核其复用编号、上下拉、封装引脚号与可路由的外设；与 GPIO4_A0–GPIO4_D7（bank4，RK3588 部分封装有） 组合运用时，查验是否落在同一中断线/定时器通道或端口组，必要时重排引脚。
 8. **定时器通道与 PWM 输出引脚｜典型模块引脚选择**：继电器模块（GPIO + 三极管/光耦，注意 3.3V 逻辑）、I2C OLED（Linux i2c-dev / i2cdetect）、SPI TFT（spidev + GPIO DC/RST） 优先选用普通 GPIO/带 PWM/ADC/中断的引脚；避开启动、非易失存储/PSRAM占用的引脚、USB 与调试引脚，并按 3.3V 逻辑；5V 仅供电；GPIO 不耐 5V 设计电平与限流。
 9. **定时器通道与 PWM 输出引脚 / 低功耗与定时引脚约束**：注意 eMMC/SD 数据落盘；低功耗唤醒引脚需来自 U-Boot 环境变量（按板级） 相应的可唤醒域；休眠前保存方向/电平，唤醒后先恢复时钟与外设再继续业务。

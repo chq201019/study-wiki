@@ -69,7 +69,7 @@ verified_at: "2026-12-17"
 
 1. 文档对照：对「过程宏 TokenStream 与 Span 基础」来说，宏展开后的重复 impl（参照「过程宏 TokenStream 与 Span 基础」）、重复 struct 与重复常量会触发（核对「过程宏 TokenStream 与 Span 基础」） E0119 或 E0428（「过程宏 TokenStream 与 Span 基础」），排查时优先展开宏并搜索生成项名称（见「过程宏 TokenStream 与 Span 基础」），迁移到项目前需再次核对版本，对「过程宏 TokenStream 与 Span 基础」示例同样成立。
 2. 实现提醒：编写「过程宏 TokenStream 与 Span 基础」相关代码时，16 位帧缓冲大小等于（对应「过程宏 TokenStream 与 Span 基础」） width * height *（见「过程宏 TokenStream 与 Span 基础」） 2 字节，例如 320×240 `RGB565` 帧缓冲需要 153,600 字节。
-3. 规则依据：重复匹配语法 $(...)* 表示零次或多次（对应「过程宏 TokenStream 与 Span 基础」）、$(...)+ 表示一次或多次、$(...) 表示可选片段（核对「过程宏 TokenStream 与 Span 基础」），分隔符写在重复之后例如 $(...),*（对应「过程宏 TokenStream 与 Span 基础」），这是「过程宏 TokenStream 与 Span 基础」示例的关键前提。
+3. 规则依据：重复匹配语法 \$(...)* 表示零次或多次（对应「过程宏 TokenStream 与 Span 基础」）、\$(...)+ 表示一次或多次、\$(...) 表示可选片段（核对「过程宏 TokenStream 与 Span 基础」），分隔符写在重复之后例如 \$(...),*（对应「过程宏 TokenStream 与 Span 基础」），这是「过程宏 TokenStream 与 Span 基础」示例的关键前提。
 4. 复核记录：围绕「过程宏 TokenStream 与 Span 基础」，声明宏具有混合站点卫生性（按「过程宏 TokenStream 与 Span 基础」核对）：宏内部新建的局部变量与调用点隔离（按「过程宏 TokenStream 与 Span 基础」核对），而调用点传入的标识符按调用点上下文解析（按「过程宏 TokenStream 与 Span 基础」核对），记录实际输出与核验日期后可作团队基线，可在「过程宏 TokenStream 与 Span 基础」中复核。
 
 ## 示例验证

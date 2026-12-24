@@ -40,11 +40,11 @@ sources:
 2. **构建与编译命令 / 安装与版本查验**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg。先查明编译器/SDK/调试器版本与目标芯片匹配，再查验 PATH、Python/CMake/Ninja/驱动权限（Linux 串口通常需 dialout 组）。
 3. **目标芯片/板级选择 · 构建与编译命令**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；运用本篇文档版本比对目标型号相应设置；选择错误目标会生成不匹配的启动文件/链接脚本/外设寄存器定义，表现为烧录失败或运行即异常。
 4. **构建与设置命令（构建与编译命令）**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；minicom -D /dev/ttyACM0 -b 115200。构建目录保持独立，修改设置后重新生成；观察编译告警与内存占用，以免把调试设置带入发布版本。
-5. **构建与编译命令｜烧录与下载命令**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；ninja -C build。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
+5. **构建与编译命令｜烧录与下载命令**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；ninja -C build。烧录前核实供电、复位/启动引脚与调试探针接线，烧录后做读回/校验或串口启动日志核实。
 6. **构建与编译命令 / 调试器与 GDB/寄存器查看**：picotool info -a build/blink.uf2；需查看 picotool load -x build/blink.uf2 或 openocd -f interface/cmsis-dap.cfg -f target/rp2350.cfg 时用调试器 halt 后读寄存器/内存，设置断点在初始化与 ISR；退出调试前恢复运行并断开调试器对低功耗测量的影响。
 7. **GPIO/定时器观测命令 · 构建与编译命令**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；结合调试命令复验 picotool load -x build/blink.uf2 输出；命令行工具/脚本中的注释标明目标 SDK 版本与适用型号，以免跨版本复制命令。
 8. **日志、串口与错误定位（构建与编译命令）**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；串口无输出先查波特率、TX/RX 交叉、共地与复位；日志分级过滤，保留启动日志查验芯片型号、存储容量与复位原因。
-9. **构建与编译命令｜固件校验、熔丝/选项与回读**：先比对 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 的校验/回读选项；XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振） 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
+9. **构建与编译命令｜固件校验、熔丝/选项与回读**：先比对 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 的校验/回读选项；XOSC_STARTUP_TIMEOUT（12 MHz 晶振未起振） 典型于烧录链路或目标设定异常；需改熔丝/选项字节/BOOT 设定时先备份原值并校验恢复方法。
 10. **构建与编译命令 / 低功耗与功耗测量命令**：pico-sdk powman API；测量前断开调试器与指示灯，核实所有未用引脚/时钟已处理；运用 gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' 或外接电流表测试各模式电流与唤醒周期。
 11. **迁移与复现构建 · 构建与编译命令**：迁移到同系列相邻型号/其他平台前先查验本篇寄存器与引脚差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，使用干净的构建目录复现；工具链路径与版本写入项目文档。
 12. **来源与核验（构建与编译命令）**：核验日期 2026-12-16；基于 RP2350 Errata（含 RP2350-E9 GPIO 输入漏电勘误，2026-12 核验） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

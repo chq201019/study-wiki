@@ -39,14 +39,14 @@ sources:
 
 1. **总线定位与适用范围｜SPI Flash ID/读写擦除命令**：RK3568/RK3566/RK3588（适用 RK3568 EVB）以 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian 为工具链，本篇聚焦「SPI Flash ID/读写擦除命令」（SPI）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **SPI Flash ID/读写擦除命令｜工具链与版本基线**：RK3568/RK3566/RK3588 运用 Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian / Buildroot / libgpiod 2.x；ARM64：RK3568/3566 四核 Cortex-A55（22nm）；RK3588 四核 A76 + 四核 A55（8nm），RK3568/3566 1–8 GB LPDDR4/4X；RK3588 4–32 GB LPDDR4X/5。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **SPI Flash ID/读写擦除命令｜安装与版本查验**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
-4. **SPI Flash ID/读写擦除命令｜目标/总线设置**：评审与测试时重点看 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的 SPI 外设启用、引脚与时钟设置；DT spi 节点、pinctrl spi 复用在菜单/设备树/初始化代码中校验。
+3. **SPI Flash ID/读写擦除命令｜安装与版本查验**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+4. **SPI Flash ID/读写擦除命令｜目标/总线设置**：评审与测试时重点看 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 相应的 SPI 外设启用、引脚与时钟设置；DT spi 节点、pinctrl spi 复用在菜单/设备树/初始化代码中校验。
 5. **SPI Flash ID/读写擦除命令｜构建与烧录命令**：ls /sys/class/pwm/；gpiodetect。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
 6. **SPI Flash ID/读写擦除命令｜调试与寄存器查看**：gpioinfo；用调试器 halt 后读 DT spi 节点与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **SPI Flash ID/读写擦除命令｜抓包与波形复验**：注意部分 SPI NOR Flash 启动介质占用，外设勿冲突；用示波器/逻辑分析仪/SDK 监视器复核 SPI NOR Flash 占用引脚不得外接与 SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **SPI Flash ID/读写擦除命令｜日志与错误定位**：SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）；SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **SPI Flash ID/读写擦除命令｜四类总线命令交叉查验**：同页还需复核 I2C：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；UART：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；CAN：ls /sys/class/pwm/；切换总线时查明引脚复用、时钟与电源域无冲突。
-10. **SPI Flash ID/读写擦除命令｜批量复现与回归**：把 ls /sys/class/pwm/ 与设定版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
+9. **SPI Flash ID/读写擦除命令｜四类总线命令交叉查验**：同页还需复核 I2C：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；UART：cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins；CAN：ls /sys/class/pwm/；切换总线时查明引脚复用、时钟与电源域无冲突。
+10. **SPI Flash ID/读写擦除命令｜批量复现与回归**：把 ls /sys/class/pwm/ 与设定版本写入脚本/CI，保存 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 输出；每次升级 SDK/换板重跑并对比结果。
 11. **SPI Flash ID/读写擦除命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **SPI Flash ID/读写擦除命令｜来源与核验**：核验日期 2026-12-16；依据 Rockchip Linux 6.1/6.6 BSP 与 mainline pinctrl-rockchip / pwm-rockchip 文档与 Radxa Rock 3A/Rock 5B、Orange Pi 5 等板级 Device Tree 与引脚图；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。
 
@@ -76,14 +76,14 @@ echo 'verify  SPI done'
 
 ## 使用与核验建议
 
-处理 RK3568/RK3566/RK3588（RK3568 EVB）的「SPI Flash ID/读写擦除命令」时，把 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作为入口、ls /sys/class/pwm/ 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
+处理 RK3568/RK3566/RK3588（RK3568 EVB）的「SPI Flash ID/读写擦除命令」时，把 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 作为入口、ls /sys/class/pwm/ 作为交叉查验项，按对照表与代码片段做最小测试。迁移到同系列相邻型号/其他平台前先复核本篇总线引脚、寄存器与 API 差异；宜先按适用范围与版本复核数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本。
 
 ## 易错点与边界条件
 
 - SPI 读到 0x00/0xFF（CS/pinmux/模式或供电错）。
 - SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突）。
 - mainline 与 BSP 设备树 SPI 节点命名/引脚不一致。
-- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
+- 电气边界：3.3V 逻辑；5V 仅供电；GPIO 不耐 5V，焦点 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 的驱动能力/上下拉/耐压按本篇数据手册查验，实板异常先断开负载量测。
 - 版本边界：Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian；寄存器/API/命令在不同版本可能变化，按目标版本手册与相应 SDK 头文件复核，保留构建版本记录。
 
 ## 迁移提示
@@ -92,7 +92,7 @@ echo 'verify  SPI done'
 
 ## 总线实作任务单
 
-- 任务 A（RK3568 EVB）：围绕「SPI Flash ID/读写擦除命令」在 dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并复核 `spidev_test` 的读回值。
+- 任务 A（RK3568 EVB）：围绕「SPI Flash ID/读写擦除命令」在 dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts 上搭建最小测试，记录 `cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins` 的输出，并复核 `spidev_test` 的读回值。
 - 任务 B：以 ls /sys/class/pwm/ 作交叉排查，对照 `spidev` 与 `SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「mainline 与 BSP 设备树 SPI 节点命名/引脚不一致」边界场景，按本篇定位步骤排查并用 `gpiodetect` 复验，保留修改前后寄存器/日志/抓包截图。
 - 验收记录：型号 RK3568 EVB｜SDK Linux 6.1/6.6（Rockchip BSP 5.10/6.1 或 mainline 6.6+）/ Debian/Ubuntu Armbian｜文档 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree｜总线：SPI（交叉 I2C/SPI/UART/CAN）｜核验人/日期：______。
@@ -111,7 +111,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）；spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT | dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平核对 | |
+| 本页引脚组合 | SPI 引脚（spiX_CS/CLK/MOSI/MISO 复用）；spiX_CLK/MOSI/MISO/CS 按 pinctrl 与板级 DT | dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts / ls /sys/class/pwm/ 复用与电平核对 | |
 | 寄存器与标志 | pinctrl spi 复用 / spidev | 示例地址 0x2F；按 Rockchip RK3568/RK3588 TRM（2026-12 核验版）/ 板级 Device Tree 读回 | |
 | 时序参数（示例） | 速率 400000 Hz；位定时示例 500 kbit/s；采样点 79% | 示例值仅用于记录模板，实板按目标时钟/收发器重算 | |
 | 错误注入与恢复 | SPI 传输超时/数据错位（时钟过高或 DMA/引脚冲突） | 轮询超时 25 ms；清标志后重试并记录波形 | |

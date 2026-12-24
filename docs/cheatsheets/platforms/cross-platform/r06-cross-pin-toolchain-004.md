@@ -62,7 +62,7 @@ sources:
 
 | 对照维度 | ESP32-C3 做法/事实 | RP2040 做法/事实 | 差异/迁移/验证 |
 | --- | --- | --- | --- |
-| SDK/版本检查 | ESP32-C3：idf.py size | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
+| SDK/版本检查 | ESP32-C3：idf.py size | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | ESP32-C3 与 RP2040 的差异：长阻塞/长临界区/Flash 擦写需评估超时或临时调整订阅；RP2040 的看门狗计数时钟来自内部 RC 振荡器（约 32 kHz 级，精度有限，按 TRM 与实测校准），超时配置需留公差余量；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
 | 目标配置/编译 | ESP32-C3：idf.py menuconfig | RP2040：ninja -C build | ESP32-C3 与 RP2040 的差异：双核芯片需分别检查 CPU0/CPU1 的 IDLE 任务与任务绑核；喂狗应由存活的关键任务完成并用心跳/事件确认其他任务状态，而不是无条件中断喂狗；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
 | 烧录/固件下载 | ESP32-C3：idf.py -p /dev/ttyACM0 flash monitor | RP2040：picotool info -a build/blink.uf2 | ESP32-C3 与 RP2040 的差异：低功耗 Deep-sleep 唤醒后按复位流程重新初始化外设与看门狗；调试时可按需 PAUSE_DBG0/1 冻结看门狗，但量产必须验证不冻结场景；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|
 | 调试/日志/寄存器 | ESP32-C3：idf.py build | RP2040：picotool load -x build/blink.uf2 | ESP32-C3 与 RP2040 的差异：ESP32-C3 的 TWDT 若开启 panic 会在超时后打印任务列表并复位；复位后读取 WATCHDOG->REASON 并记录；对照两侧寄存器/接口/命令后再在 RP2040 侧跑最小验证（看门狗复位标志与原因）。|

@@ -44,7 +44,7 @@ sources:
 3. **MOSFET 栅极驱动与续流（命令与复验）｜安装与版本查验**：gpioinfo；gpioget -c gpiochip0 42。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **MOSFET 栅极驱动与续流（命令与测试）｜目标/外设设置**：记录与复现时保留 gpioinfo | head -30 相应的电机/执行器外设启用、引脚与时钟设置；/sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125;、/dev/gpiochip0（libgpiod） 在菜单/设备树/初始化代码中校验。
 5. **MOSFET 栅极驱动与续流（命令与测试）｜构建与烧录命令**：gpioset -c gpiochip0 42=1；gpiomon -c gpiochip0 42。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
-6. **MOSFET 栅极驱动与续流（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **MOSFET 栅极驱动与续流（命令与复验）｜调试与寄存器查看**：dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；用调试器 halt 后读 /sys/class/pwm/pwmchipN/pwmX/&#123;period,duty_cycle,enable&#125; 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **MOSFET 栅极驱动与续流（命令与复验）｜波形与日志复验**：RK3568/RK3566/RK3588 板卡驱动电机/舵机：用 PWM 子系统输出控制信号（或 USB/I2C 的 PCA9685 HAT）经 TB6612/L298N/DRV8833/BTS7960 等驱动；用示波器/万用表/逻辑分析仪复核 40-pin/P8/P9 排针 GPIO/PWM（3.3V 逻辑，按板级 pinout） 与 PWM 通道输出（经 HAT/驱动板到 H 桥） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **MOSFET 栅极驱动与续流（命令与复验）｜日志与错误定位**：电机不转（PWM 未 enable/占空比为 0/H 桥使能未拉高）；板卡重启/欠压（电机启动电流从板卡 5V 取电或地线压降）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **MOSFET 栅极驱动与续流（命令与测试）｜五类主题命令交叉复核**：同页还需复核 ADC/模拟采样：gpioinfo；PWM/定时输出：gpioget -c gpiochip0 42；电源/低功耗：gpioset -c gpiochip0 42=1；电池/充电管理：gpiomon -c gpiochip0 42；切换外设时查明引脚复用、时钟与电源域无冲突。

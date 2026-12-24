@@ -47,7 +47,7 @@ sources:
 6. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜时钟/分频/采样时间复核**：设备树 stable-adc/io-channels 节点与 cat /sys/bus/iio/devices/iio:device0/in_voltage0_raw 相应的时钟源/分频/量程按数据手册重算；通道编号与板级/DT 不相应（in_voltageN 映射错） 常由时钟误差、预分频或晶振负载电容引起。
 7. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜中断/DMA/标志清除边界**：BSP 与 mainline DT 不一致导致通道缺失；比对中断使能/清除方式、FIFO 阈值、DMA 缓冲生命周期与缓存一致性；标志未清会导致重复进中断或后续传输阻塞。
 8. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜五类主题错误交叉区分**：同页还需区分 PWM/定时输出：PWM 无输出（引脚 pinmux 未设为 pwmX 或被其他外设占用）；电源/低功耗：5V 排针带大负载导致板卡重启/掉压；电机/执行器：GPIO 被驱动占用（gpioinfo consumer）或 pinmux 冲突；电池/充电管理：I2C 总线冲突/地址冲突导致电量计不识别；切勿把电源跌落/探针接触/驱动权限误判为外设协议错误。
-9. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
+9. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜定位命令与日志**：gpiomon -c gpiochip0 42；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts；保存寄存器 dump、错误计数、示波器/逻辑分析仪抓包与版本信息，形成可复现最小案例。
 10. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜修复步骤（按顺序）**：先查明供电/共地/去耦/续流，再复核引脚复用与时钟，再按手册重写模式/分频/增益/保护阈值，清状态标志后重启外设，最后重新编译烧录并回读测试。
 11. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜迁移/升级后的回归**：迁移到同系列相邻型号/其他平台前先复核本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；SDK/芯片升级后重新测试 SARADC 读数跳动（模拟电源去耦不足/输入源阻抗高/地回流大） 是否仍存在、ls /sys/class/pwm/ 参数是否变化，并对比修改前后寄存器/波形。
 12. **外部 ADC 扩展：通道分配与输入引脚（定位与恢复）｜来源与核验边界**：核验日期 2026-12-16；基于 libgpiod 2.1.x / Linux gpio+pwm 子系统文档与 Rockchip RK3568/RK3588 TRM（GPIO/PWM/GRF/PMU 章节，2026-12 核验）；报错文本随 SDK/工具版本变化，以相应版本文档与实测日志为准。
@@ -57,7 +57,7 @@ sources:
 | 错误码/现象 | 含义/触发条件 | 定位方法 | 处理/验证 |
 | --- | --- | --- | --- |
 | SARADC 读数跳动（模拟电源去耦不足/输入源阻抗高/地回流大） | 通道/参考配置不匹配（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查 /sys/bus/iio/devices/iio:deviceN/in_voltageN_scale 与日志；gpiomon -c gpiochip0 42 | 先查接线与电平；VDDA_ADC/AVCC（模拟电源，去耦按板级参考设计） |
-| 读数饱和/损坏（输入超过 1.8V 量程或 3.3V） | 供电/去耦/地回流问题（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查驱动：rockchip-saradc 与日志；dtc -I dtb -O dts /boot/dtbs/$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；AGND/GND（模拟地/数字地单点汇接） |
+| 读数饱和/损坏（输入超过 1.8V 量程或 3.3V） | 供电/去耦/地回流问题（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查驱动：rockchip-saradc 与日志；dtc -I dtb -O dts /boot/dtbs/\$(uname -r)/rockchip/rk3568-rock-3a.dtb > board.dts | 回读状态寄存器；AGND/GND（模拟地/数字地单点汇接） |
 | 通道编号与板级/DT 不对应（in_voltageN 映射错） | 时钟/预分频/采样时间误差（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查设备树 stable-adc/io-channels 节点与日志；cat /sys/kernel/debug/pinctrl/pinctrl-rockchip-pinctrl/pinmux-pins | 重算时钟/分频；外接 ADC 扩展（ADS1115 I2C / MCP3008 SPI） |
 | BSP 与 mainline DT 不一致导致通道缺失 | 标志未清/FIFO 溢出（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查 IIO 触发/缓冲（按内核配置） 与日志；ls /sys/class/pwm/ | 清标志后重测；40-pin 排针 GPIO/I2C/SPI（3.3V 逻辑） |
 | 采样率/触发配置错误导致无法连续采样 | 引脚复用/驱动配置错（外部 ADC 扩展：通道分配与输入引脚（定位与恢复）） | 查用户态：iio_info / iio_readdev / libiio 与日志；echo 0 > /sys/class/pwm/pwmchip0/export | 对照勘误与手册；分压/运放调理电路（输入衰减到 ADC 量程） |

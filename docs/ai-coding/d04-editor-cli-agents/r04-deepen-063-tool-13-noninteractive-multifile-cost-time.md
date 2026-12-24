@@ -40,7 +40,7 @@ sources:
 - **事实 6：** 平台与模型：macOS、Linux、Windows；TUI、桌面端与 IDE 扩展；支持多家 provider（数量随版本变化，以官方文档为准）与本地模型（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
 - **事实 7：** 命令示例：`opencode；opencode run "任务"；opencode auth login；在 opencode.json 配置 model、provider…`（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
 - **事实 8：** 权限与沙箱：permission 可按 edit/bash/webfetch 设 ask/allow/deny，支持路径级规则；默认询问写操作，可切 plan agent 只读规划（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
-- **事实 9：** 补充配置事实：opencode.json 支持 $schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景运放/电桥模拟前端：STM32G4 OPAMP_CSR 与 ADC 通道配置、内部 PGA 增益；外部仪表放大器增益电阻与基准（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
+- **事实 9：** 补充配置事实：opencode.json 支持 \$schema、provider 自定义 baseURL、agent 定义与 MCP servers；AGENTS.md 自动作为项目规则；场景运放/电桥模拟前端：STM32G4 OPAMP_CSR 与 ADC 通道配置、内部 PGA 增益；外部仪表放大器增益电阻与基准（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
 - **事实 10：** 官方来源：opencode 文档 https://opencode.ai/docs/；核验日期 2026-12-16（D04-deepen-063）（补充：见「深化：opencode 配置实录：非交互批量与多文件补丁实战（模拟前端）——成本耗时实测对比」）
 
 ## 场景拆解与适用边界：深化：opencode 配置实录…（D04-deepen-063）

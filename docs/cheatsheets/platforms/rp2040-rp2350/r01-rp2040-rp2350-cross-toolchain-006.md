@@ -52,7 +52,7 @@ sources:
 | --- | --- | --- | --- |
 | CMake 清理重配 | rm -rf build && cmake -B build -G Ninja -DPICO_BOARD=pico | pico-sdk v2.1.x | 切换 RP2040/RP2350/PICO_BOARD 后需彻底重新配置；缓存错误易困扰 |
 | MicroPython REPL | mpremote connect /dev/ttyACM0 repl | MicroPython v1.24.x/v1.25.x | 首次刷 MicroPython UF2；BOOTSEL；设备节点权限 dialout |
-| 复制到 RPI-RP2 | cp build/blink.uf2 /media/$USER/RPI-RP2/ | 任意文件管理器 | 按住 BOOTSEL 插 USB 出现 RPI-RP2 盘；拷贝完成后自动重启；容量不足查 UF2 大小 |
+| 复制到 RPI-RP2 | cp build/blink.uf2 /media/\$USER/RPI-RP2/ | 任意文件管理器 | 按住 BOOTSEL 插 USB 出现 RPI-RP2 盘；拷贝完成后自动重启；容量不足查 UF2 大小 |
 | 双目标构建对照 | cmake -B build-2040 -G Ninja -DPICO_BOARD=pico && cmake -B build-2350 -G Ninja -DPICO_BOARD=pico2 && cmake --build build-2040 && cmake --build build-2350 | pico-sdk v2.1.x | 分别生成 RP2040/RP2350 固件；UF2 family ID 不同；回归测试 |
 | 查看产物/信息 | picotool info -a build/blink.uf2 | picotool 2.x | 查看 UF2 family ID、程序名、二进制大小；family ID 不匹配会拒刷 |
 | picotool 检查 family | picotool info -a build-2040/blink.uf2 && picotool info -a build-2350/blink.uf2 | picotool 2.x | 对比 family ID/程序名/架构；确认烧录目标 |

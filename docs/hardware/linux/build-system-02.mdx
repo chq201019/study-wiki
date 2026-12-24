@@ -601,7 +601,7 @@ echo "case= batch=HW-04 topic=adc pin=TP1(VOUT) tool=4.5–6.5 位万用表 + �
  把 《02 Makefile 变量与函数》 的存储故障根因与复位恢复拆成供电、MISO/FLASH 电平、SPI_CFG_REG 状态与 PWR_FAULT_IRQ 计数四层，任一层不吻合即判失败。记录号把 《02 Makefile 变量与函数》 的存储故障根因与复位恢复与 HW-04 绑定，要求每个结论可追溯到型号、固件版本与块 512 B、挂载 25 ms、fsync 8.0 ms、掉电 500 次、CRC16。
 
 - 记录号：；对象：《02 Makefile 变量与函数》（HW-04 / 文件系统与掉电一致性）。
-- 关键约束：$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
+- 关键约束：\$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开。
 - 目标模式：排错；主参考：通用存储硬件/板级设计。
 - 核心判据：MISO/FLASH 波形、SPI_CFG_REG 读回与块 512 B、挂载 25 ms、fsync 8.0 ms、掉电 500 次、CRC16 同时成立。
 
@@ -609,7 +609,7 @@ echo "case= batch=HW-04 topic=adc pin=TP1(VOUT) tool=4.5–6.5 位万用表 + �
 
 | 编号 | 可核验具体事实（绑定本页对象与条件） |
 | --- | --- |
-| F1 对象与型号 | 《02 Makefile 变量与函数》（HW-04）：$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
+| F1 对象与型号 | 《02 Makefile 变量与函数》（HW-04）：\$ OBJDIR 里的竖线是 order only 前置条件：为什么 build/ 目录需要 order only；因为目录的 mtime 会在每次往里放文件时变化；围绕原页对象的存储接口、Flash/文件系统/OTA、驱动、测试或故障展开 |
 | F2 关键条件 | 块 512 B×64 块，挂载 25 ms，fsync/commit 8.0 ms，掉电测试 500 次，CRC16 |
 | F3 寄存器/配置 | SPI_CFG_REG 与 WP_STATUS_REG；接口调用 powerloss_save_state / spi_flash_read_id |
 | F4 引脚/通道 | MISO/FLASH；中断/事件 PWR_FAULT_IRQ |

@@ -128,8 +128,8 @@ git diff --stat && git diff --check
 | 检查维度 1 | 「深化：寄存器地址核验：MQTT/TLS …」核对：CONNACK 0x05 | 用户名/密码或 ACL 不允许 | broker 日志 + mosquitto_sub -d | 凭据正确且 ACL 放行发布/订阅主题 |
 | 检查维度 2 | 「深化：寄存器地址核验：MQTT/TLS …」核对：TLS 校验失败 | 系统时间未同步、CA 不匹配或缺少 SNI | openssl s_client + 串口日志 | 证书链校验通过且 NotBefore/NotAfter 覆盖当前时间 |
 | 检查维度 3 | 「深化：寄存器地址核验：MQTT/TLS …」核对：周期性断线 | Keep Alive 期间无 PINGREQ 或网络 NAT 超时 | 抓包看 PINGREQ/PINGRESP | 每个 keepalive 窗口内至少一次 PINGREQ |
-| 检查维度 4 | 「深化：寄存器地址核验：MQTT/TLS …」核对：答案含型号/章节/版本 | 是否满足「答案含型号/章节/版本」 | 命令 `grep -n 'ADC_CR\\|0x0*' $IDF_PATH/components… | 通过 / 需复核（D14-deepen-001） |
-| 检查维度 5 | 「深化：寄存器地址核验：MQTT/TLS …」核对：地址与手册一致 | 是否满足「地址与手册一致」 | 命令 `grep -n 'ADC_CR\\|0x0*' $IDF_PATH/components… | 通过 / 需复核（D14-deepen-001） |
+| 检查维度 4 | 「深化：寄存器地址核验：MQTT/TLS …」核对：答案含型号/章节/版本 | 是否满足「答案含型号/章节/版本」 | 命令 `grep -n 'ADC_CR\\|0x0*' \$IDF_PATH/components… | 通过 / 需复核（D14-deepen-001） |
+| 检查维度 5 | 「深化：寄存器地址核验：MQTT/TLS …」核对：地址与手册一致 | 是否满足「地址与手册一致」 | 命令 `grep -n 'ADC_CR\\|0x0*' \$IDF_PATH/components… | 通过 / 需复核（D14-deepen-001） |
 
 ## 预算、重试与时间口径（D14-deepen-001）
 

@@ -41,13 +41,13 @@ sources:
 
 1. **主题定位与适用范围｜主电源输入与稳压（命令与测试）**：ESP32-C3 ↔ RP2350（适用 ESP32-C3 ↔ RP2350）以 ESP-IDF v5.5.x 为工具链，本篇聚焦「主电源输入与稳压（命令与测试）」（电源/低功耗）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **主电源输入与稳压（命令与测试）｜工具链与版本基线**：ESP32-C3 ↔ RP2350 运用 ESP-IDF v5.5.x / arduino-esp32 3.3.x / pico-sdk 2.1.x（C/C++，支持 Arm 与 RISC-V 构建）/ MicroPython 1.25.x；RISC-V RV32IMC 单核 160 MHz / 双核 Cortex-M33（带 FPU/TrustZone）或双核 RISC-V Hazard3，最高 150 MHz（可切换），400 KB SRAM；典型 4 MB SPI Flash；无 PSRAM 接口 / 520 KB SRAM + 8 KB OTP；外部 QSPI Flash（Pico 2 为 4 MB，支持 XIP）。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **主电源输入与稳压（命令与测试）｜安装与版本查验**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **主电源输入与稳压（命令与测试）｜安装与版本查验**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **主电源输入与稳压（命令与测试）｜目标/外设设定**：写代码前先锁定 idf.py menuconfig # Component config -> Power Management 相应的电源/低功耗外设启用、引脚与时钟设定；RP2350：POWMAN_*（电源管理控制/状态，按 TRM）、RP2350：CLOCKS_SLEEP_EN0 在菜单/设备树/初始化代码中校验。
 5. **主电源输入与稳压（命令与测试）｜构建与烧录命令**：idf.py menuconfig # Component config -> Power Management；idf.py -p /dev/ttyACM0 flash monitor。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **主电源输入与稳压（命令与复验）｜调试与寄存器查看**：idf.py --version；用调试器 halt 后读 RP2350：POWMAN_*（电源管理控制/状态，按 TRM） 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **主电源输入与稳压（命令与复验）｜波形与日志复验**：外部给 VSYS 供电时防止 VBUS 倒灌；用示波器/万用表/逻辑分析仪查验 RP2350：VBUS（USB 5V 输入，经二极管/开关到 VSYS） 与 RP2350：VSYS（系统输入 1.8–5.5V，USB 5V 或电池/外部 5V） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **主电源输入与稳压（命令与复验）｜日志与错误定位**：RP2350：3V3 电流不足（外设/舵机/WS2812 从 3V3 取电导致复位）；RP2350：VBUS 与 VSYS 并供电倒灌（外部给 VSYS 供电需注意）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **主电源输入与稳压（命令与复验）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：picotool info -a build/firmware.uf2；PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；电机/执行器：idf.py menuconfig # Component config -> LEDC / PCNT；电池/充电管理：esptool.py --chip esp32c3 chip_id；切换外设时核实引脚复用、时钟与电源域无冲突。
+9. **主电源输入与稳压（命令与复验）｜五类主题命令交叉比对**：同页还需比对 ADC/模拟采样：picotool info -a build/firmware.uf2；PWM/定时输出：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；电机/执行器：idf.py menuconfig # Component config -> LEDC / PCNT；电池/充电管理：esptool.py --chip esp32c3 chip_id；切换外设时核实引脚复用、时钟与电源域无冲突。
 10. **主电源输入与稳压（命令与测试）｜批量复现与回归**：把 idf.py menuconfig # Component config -> Power Management 与设定版本写入脚本/CI，保存 picotool info -a build/firmware.uf2 输出；每次升级 SDK/换板重跑并对比结果。
 11. **主电源输入与稳压（命令与测试）｜迁移与版本切换**：本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；切换工具链/SDK 版本时记录编译器、SDK、板级设置与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **主电源输入与稳压（命令与复验）｜来源与核验**：核验日期 2026-12-16；基于 Espressif ESP32-C3 Technical Reference Manual v1.3（GPIO/IO_MUX/LEDC/RMT/RTC_CNTL） 与 Raspberry Pi RP2350 Datasheet（2025 版，GPIO/PADS_BANK0/POWMAN/TIMER/PWM/OTP 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

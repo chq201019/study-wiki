@@ -44,7 +44,7 @@ sources:
 3. **电机电流采样（命令与复验）｜安装与版本复核**：idf.py -p /dev/ttyACM0 flash monitor；idf.py --version。先校验编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **电机电流采样（命令与测试）｜目标/外设设定**：设定前排查 cmake -B build -DPICO_BOARD=pico2 相应的电机/执行器外设启用、引脚与时钟设定；ESP32-C3：LEDC_LSCH0_CONF0_REG、ESP32-C3：LEDC_LSCH0_DUTY_REG 在菜单/设备树/初始化代码中校验。
 5. **电机电流采样（命令与测试）｜构建与烧录命令**：cmake -B build -DPICO_BOARD=pico2；picotool info -a build/firmware.uf2。构建目录保持独立，修改设定后重新生成；烧录前核实供电、复位/BOOT 与探针接线。
-6. **电机电流采样（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 ESP32-C3：LEDC_LSCH0_CONF0_REG 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **电机电流采样（命令与复验）｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 ESP32-C3：LEDC_LSCH0_CONF0_REG 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **电机电流采样（命令与复验）｜波形与日志复验**：电机 VM 与 3.3V 分开供电并共地，VM 加 100–470uF 电解 + 100nF，感性负载加续流；用示波器/万用表/逻辑分析仪查验 ESP32-C3：GPIO7/GPIO10（H 桥使能/方向控制） 与 ESP32-C3：GPIO0/GPIO1（编码器 A/B 或限位输入，注意 strapping/启动） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **电机电流采样（命令与测试）｜日志与错误定位**：ESP32-C3：H 桥发烫（无死区/续流或电机超流）；ESP32-C3：Brownout 复位（电机启动电流拉低 5V/3.3V）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **电机电流采样（命令与复验）｜五类主题命令交叉排查**：同页还需比对 ADC/模拟采样：idf.py -p /dev/ttyACM0 flash monitor；PWM/定时输出：idf.py --version；电源/低功耗：cmake -B build -DPICO_BOARD=pico2；电池/充电管理：picotool info -a build/firmware.uf2；切换外设时核实引脚复用、时钟与电源域无冲突。
@@ -96,7 +96,7 @@ echo 'verify  motor rp2350 done'
 
 ## 使用与核验建议
 
-处理 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「电机电流采样（命令与测试）」时，把 cmake -B build -DPICO_BOARD=pico2 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
+处理 ESP32-C3 ↔ RP2350（ESP32-C3 ↔ RP2350）的「电机电流采样（命令与测试）」时，把 cmake -B build -DPICO_BOARD=pico2 作为入口、cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 作为交叉查验项，按对照表与代码片段做最小测试。本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；宜先按适用范围与版本查验数据手册/参考手册，随后运行命令/代码片段做最小测试；已在 2026-12-16 按官方文档口径复核，实板结果请记录测试条件与版本（本篇编号）。
 
 ## 易错点与边界条件
 
@@ -108,12 +108,12 @@ echo 'verify  motor rp2350 done'
 
 ## 迁移提示
 
-- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；本篇迁移前先复核「电机电流采样（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico2 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
+- 本篇为跨平台对照，涉及 ESP32-C3 与 RP2350；本篇迁移前先复核「电机电流采样（命令与复验）」涉及的 ADC/PWM/电源/电机/电池引脚、寄存器/API 与时钟/电平差异（焦点 cmake -B build -DPICO_BOARD=pico2 与 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH），先跑最小电压/PWM 测试与日志，再逐项复验中断/DMA/保护阈值与低功耗；差异对照见相关跨平台速查表。
 
 ## 模拟/功率实作任务单
 
 - 任务 A（ESP32-C3 ↔ RP2350）：围绕「电机电流采样（命令与测试）」在 cmake -B build -DPICO_BOARD=pico2 上搭建最小测试，记录 `picotool info -a build/firmware.uf2` 的输出，并复核 `ESP32-C3：LEDC_LSTIMER0_CONF_REG` 的读回值。
-- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 作交叉排查，对照 `ESP32-C3：LEDC_LSCH0_CONF0_REG` 与 `RP2350：GPIO6/GPIO7（步进脉冲/方向或舵机）` 排查波形、电平与状态标志，记录实测数据。
+- 任务 B：以 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 作交叉排查，对照 `ESP32-C3：LEDC_LSCH0_CONF0_REG` 与 `RP2350：GPIO6/GPIO7（步进脉冲/方向或舵机）` 排查波形、电平与状态标志，记录实测数据。
 - 任务 C：构造「ESP32-C3：H 桥发烫（无死区/续流或电机超流）」边界场景，按本篇定位步骤排查并用 `idf.py menuconfig  # Component config -> LEDC / PCNT` 复验，保留修改前后寄存器/日志/波形截图。
 - 验收记录：型号 ESP32-C3 ↔ RP2350｜SDK ESP-IDF v5.5.x｜文档 ESP32-C3 Technical Reference Manual v1.3｜主题：电机/执行器（交叉 ADC/PWM/电源/电机/电池）｜本篇 ｜核验人/日期：______。
 
@@ -131,7 +131,7 @@ echo 'verify  done'
 
 | 记录项 | 本页参数（示例/待实测） | 判定依据 | 本页编号 |
 | --- | --- | --- | --- |
-| 本页引脚组合 | ESP32-C3：GPIO0/GPIO1（编码器 A/B 或限位输入，注意 strapping/启动）；RP2350：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） | cmake -B build -DPICO_BOARD=pico2 / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 复用与电平/量程核对 | |
+| 本页引脚组合 | ESP32-C3：GPIO0/GPIO1（编码器 A/B 或限位输入，注意 strapping/启动）；RP2350：GPIO0/GPIO1（PWM 输出到 H 桥 IN1/IN2） | cmake -B build -DPICO_BOARD=pico2 / cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 复用与电平/量程核对 | |
 | 寄存器与标志 | RP2350：PWM_CH0_TOP / ESP32-C3：LEDC_LSTIMER0_CONF_REG | 示例配置值 0x4D；按 ESP32-C3 Technical Reference Manual v1.3 读回 | |
 | 时序/功率参数（示例） | PWM 示例 1950 Hz；占空比 81%；采样周期 16 ms | 示例值仅用于记录模板，实板按目标时钟/电源/驱动重算 | |
 | 保护阈值与恢复 | 欠压/过流阈值示例 3177 mV；ESP32-C3：Brownout 复位（电机启动电流拉低 5V/3.3V） | 断电检查接线与极性后重试并记录波形 | |

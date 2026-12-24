@@ -44,7 +44,7 @@ sources:
 3. **PWM 互补输出与死区（引脚与电气）｜信号分组与方向**：ESP32-S3：GPIO4/GPIO5/GPIO6/GPIO7（通用 PWM）；ESP32-S3：GPIO18（LEDC/SPI 复用）。复核每个引脚的输入/输出/模拟/开漏/推挽属性与复用功能编号，防止与调试口、启动脚或程序存储引脚重叠。
 4. **PWM 互补输出与死区（引脚与电气）｜电平、量程与去耦**：50Hz 舵机宜 wrap=20000-1 并匹配 DIV；ESP32-S3：3.3 V；GPIO 非 5 V 耐压；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误。模拟输入不得超过 ADC 量程/参考，I2C 需上拉，电机/感性负载需续流，电源脚就近 100nF+10uF 去耦并按 DS 电气表核算。
 5. **PWM 互补输出与死区（引脚与电气）｜时钟与引脚复用约束**：设定前比对 ESP32-S3：GPIO15/GPIO16/GPIO17（LEDC/舵机常用） 的外设时钟源与复用选择；ESP32-S3：LEDC_HSCH0_CONF0_REG 与 ESP32-S3：LEDC_HSCH0_DUTY_REG 决定分频/模式；ESP32-S3 ↔ RP2350：LEDC 高速 8 路 + 低速 8 路（4+4 定时器，共 16 路）与 MCPWM0/1（互补、死区、刹车、捕获）。
-6. **PWM 互补输出与死区（引脚与电气）｜启动、调试与下载避让**：RP2350：GPIO0/GPIO1（UART0/I2C0 复用）、RP2350：GPIO2/GPIO3（I2C1/UART0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **PWM 互补输出与死区（引脚与电气）｜启动、调试与下载避让**：RP2350：GPIO0/GPIO1（UART0/I2C0 复用）、RP2350：GPIO2/GPIO3（I2C1/UART0） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **PWM 互补输出与死区（引脚与电气）｜五类主题交叉查验**：同页还需查验 ADC/模拟采样：无内置 DAC；电源/低功耗：ESP32-S3 ↔ RP2350：3.3V 单电源（5V USB 经 LDO），双核电源管理、Light-sleep/Deep-sleep 与 ULP-RISC-V 低功耗域；电机/执行器：RP2350：PWM0–PWM11（24 通道）或 PIO + 外置 H 桥（DRV8833/TB6612/L298N）或步进驱动器；电池/充电管理：ESP32-S3 ↔ RP2350：单节 3.7V 锂电池经充电/保护板供电，ADC1（GPIO1/2/4 等）分压测压，支持 USB 与电池协同；以免同一引脚被 ADC/PWM/电机驱动或多路电源复用占用。
 8. **PWM 互补输出与死区（引脚与电气）｜典型模块引脚选择**：RP2350：WS2812 灯带（GPIO22，PIO0 程序）、RP2350：HSTX 数字视频输出（GPIO12–19 复用，按板级） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **PWM 互补输出与死区（引脚与电气）｜中断/DMA/触发引脚限制**：ESP32-S3：ledc_channel_config 与 ESP32-S3：LEDC_LSTIMER0_CONF_REG 关联的中断/DMA/触发通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析、PID 与重试放到任务/主循环。

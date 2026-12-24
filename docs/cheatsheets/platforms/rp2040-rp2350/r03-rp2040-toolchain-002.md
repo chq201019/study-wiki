@@ -39,13 +39,13 @@ sources:
 
 1. **总线定位与适用范围｜I2C SDK 初始化与设备探测命令**：RP2040（适用 Raspberry Pi Pico W）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「I2C SDK 初始化与设备探测命令」（I2C）；同页交叉比对 I2C、SPI、UART、CAN 四类总线的引脚复用、时钟/中断与错误边界。核验日期 2026-12-16。
 2. **I2C SDK 初始化与设备探测命令｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **I2C SDK 初始化与设备探测命令｜安装与版本排查**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **I2C SDK 初始化与设备探测命令｜安装与版本排查**：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **I2C SDK 初始化与设备探测命令｜目标/总线设定**：量产签核前复核 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 相应的 I2C 外设启用、引脚与时钟设定；I2C_IC_RAW_INTR_STAT、I2C_IC_ENABLE 在菜单/设备树/初始化代码中查明。
 5. **I2C SDK 初始化与设备探测命令｜构建与烧录命令**：ninja -C build；picotool info -a build/blink.uf2。构建目录保持独立，修改设定后重新生成；烧录前查明供电、复位/BOOT 与探针接线。
 6. **I2C SDK 初始化与设备探测命令｜调试与寄存器查看**：picotool load -x build/blink.uf2；用调试器 halt 后读 I2C_IC_RAW_INTR_STAT 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **I2C SDK 初始化与设备探测命令｜抓包与波形测试**：I2C 引脚务必调用 gpio_set_function(pin, GPIO_FUNC_I2C) 并启用上拉（外部 4.7k 更稳）；用示波器/逻辑分析仪/SDK 监视器复核 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 与 GPIO2/GPIO3（I2C1 SDA/SCL/UART0） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **I2C SDK 初始化与设备探测命令｜日志与错误定位**：gpio_set_function 未设为 GPIO_FUNC_I2C 导致无波形；PICO_ERROR_GENERIC（无 ACK/总线错误时返回）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **I2C SDK 初始化与设备探测命令｜四类总线命令交叉复核**：同页还需复核 SPI：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；UART：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；CAN：ninja -C build；切换总线时校验引脚复用、时钟与电源域无冲突。
+9. **I2C SDK 初始化与设备探测命令｜四类总线命令交叉复核**：同页还需复核 SPI：arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ；UART：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；CAN：ninja -C build；切换总线时校验引脚复用、时钟与电源域无冲突。
 10. **I2C SDK 初始化与设备探测命令｜批量复现与回归**：把 ninja -C build 与设置版本写入脚本/CI，保存 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 输出；每次升级 SDK/换板重跑并对比结果。
 11. **I2C SDK 初始化与设备探测命令｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先比对本篇总线引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **I2C SDK 初始化与设备探测命令｜来源与核验**：核验日期 2026-12-16；根据 Raspberry Pi RP2040 Errata（2026-12 核验） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

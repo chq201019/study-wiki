@@ -43,7 +43,7 @@ sources:
 5. **从 RP2040 平台迁到 ESP32 classic 平台 / 中断与回调改写**：源运用 TIMER_IRQ_2，目标运用 GPIO_INTR_POSEDGE；重写中断使能、边沿触发、端口选择、标志清除与 ISR 注册；中断优先级/向量名/回调上下文差异逐项比对。
 6. **定时器/PWM/时钟改写 · 从 RP2040 平台迁到 ESP32 classic 平台**：源定时器 PIO/Watchdog 也可产生定时；目标定时器系统时基来自 esp_timer（LAC timer）；将源寄存器 TIMER_TIMEHW/TIMER_TIMELW 与目标 TIMG_T0CONFIG_REG 对照，按目标时钟源重算分频/周期/比较值并比对 PWM 极性。
 7. **低功耗/看门狗改写（从 RP2040 平台迁到 ESP32 classic 平台）**：源低功耗 Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；目标低功耗 ULP 协处理器可在 Deep-sleep 运行；重写唤醒源、时钟门控与状态保存，比对看门狗超时/喂狗与复位行为，测量各模式电流。
-8. **从 RP2040 平台迁到 ESP32 classic 平台｜工具链/构建改写**：目标构建命令 idf.py --version；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH）不得直接复用，更新启动文件/链接脚本/板级设置。
+8. **从 RP2040 平台迁到 ESP32 classic 平台｜工具链/构建改写**：目标构建命令 idf.py --version；烧录/调试按目标文档版本与调试接口设置；源工具链命令（如 cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH）不得直接复用，更新启动文件/链接脚本/板级设置。
 9. **从 RP2040 平台迁到 ESP32 classic 平台 / 5 步迁移法（要点版）**：① 引脚/电源/电平查验；② GPIO 与复用重写；③ 中断/定时器/PWM 重写；④ 低功耗/看门狗/工具链适配；⑤ 最小系统到全功能的回归测试与记录；相应下方 5 步清单逐项打勾。
 10. **复验用例与回归 · 从 RP2040 平台迁到 ESP32 classic 平台**：点灯/按键中断/编码器/PWM 示波器/串口日志/低功耗唤醒逐项复验；对比迁移前后频率、占空比、响应延迟与电流；保留 idf.py set-target esp32 的构建与烧录记录。
 11. **易错边界与回滚（从 RP2040 平台迁到 ESP32 classic 平台）**：禁止直接照搬源寄存器定义；注意启动/BOOT/调试引脚复用、中断标志清除、时钟未使能、电平不兼容、看门狗复位；保留源工程与引脚表，出现回归可回滚比对。
@@ -57,7 +57,7 @@ sources:
 | 中断与回调 | TIMER_IRQ_2 | GPIO_INTR_POSEDGE | 按调试引脚与烧录接口迁移改写并回归测试；目标 ESP32 classic |
 | 定时器/PWM | TIMER_TIMEHW/TIMER_TIMELW | TIMG_T0CONFIG_REG | 按调试引脚与烧录接口迁移改写并回归测试；目标 ESP32 classic |
 | 低功耗/唤醒 | CLOCKS_CLK_SYS_CTRL | RTC_CNTL_STATE0_REG | 按调试引脚与烧录接口迁移改写并回归测试；目标 ESP32 classic |
-| 工具链/烧录 | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH | idf.py --version | 按调试引脚与烧录接口迁移改写并回归复验；目标 ESP32 classic |
+| 工具链/烧录 | cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH | idf.py --version | 按调试引脚与烧录接口迁移改写并回归复验；目标 ESP32 classic |
 
 ## 命令 / 代码片段
 

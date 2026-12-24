@@ -62,7 +62,7 @@ sources:
 | 目标配置/编译 | RP2040：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | RP2350：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333' | RP2040 与 RP2350 的差异：广播间隔、连接参数与 GATT 属性表按 BTstack 配置并检查内存/属性表长度；广播间隔、连接参数与 GATT 属性表按 BTstack 配置并检查内存/属性表长度；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（BLE 广播与扫描（GAP））。|
 | 烧录/固件下载 | RP2040：arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ | RP2350：arm-none-eabi-objdump -d build/blink.elf / grep -A10 TIMER_IRQ | RP2040 与 RP2350 的差异：GPIO23/24/25/29 被板载无线占用不可复用；GPIO23/24/25/29 被板载无线占用不可复用；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（BLE 广播与扫描（GAP））。|
 | 协议/串口调试 | RP2040：minicom -D /dev/ttyACM0 -b 115200 | RP2350：minicom -D /dev/ttyACM0 -b 115200 | RP2040 与 RP2350 的差异：非 W 板卡需 UART 外接 BLE AT 模组；非 W 板卡需 UART 外接 BLE AT 模组；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（BLE 广播与扫描（GAP））。|
-| 网络/空口验证 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=$PICO_SDK_PATH | RP2040 与 RP2350 的差异：BLE 连接距离差时先查天线净空、金属遮挡、供电与 2.4 GHz 干扰；BLE 连接距离差时先查天线净空、金属遮挡、供电与 2.4 GHz 干扰；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（BLE 广播与扫描（GAP））。|
+| 网络/空口验证 | RP2040：cmake -G Ninja -B build -DPICO_BOARD=pico_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2350：cmake -G Ninja -B build -DPICO_BOARD=pico2_w -DPICO_SDK_PATH=\$PICO_SDK_PATH | RP2040 与 RP2350 的差异：BLE 连接距离差时先查天线净空、金属遮挡、供电与 2.4 GHz 干扰；BLE 连接距离差时先查天线净空、金属遮挡、供电与 2.4 GHz 干扰；对照两侧寄存器/接口/命令后再在 RP2350 侧跑最小验证（BLE 广播与扫描（GAP））。|
 
 ## 命令 / 代码片段
 

@@ -42,7 +42,7 @@ sources:
 3. **SPI 双线/四线 QSPI/OSPI 引脚｜信号分组与方向**：RP2040：GPIO16–GPIO21（PWM 常用/I2C0/SPI0）；RP2040：SPI TFT（GPIO18 SCK/GPIO19 MOSI/GPIO17 CS）。查验每个引脚的输入/输出/开漏/推挽属性与复用功能编号，以免与调试口、启动脚或程序存储引脚重叠。
 4. **SPI 双线/四线 QSPI/OSPI 引脚｜电平、上拉与终端**：spi_init 后务必手动 gpio_put(cs, 0/1) 控制片选；RP2040：3.3 V；GPIO 非 5 V 耐压（ADC 输入 0–3.3 V）；RP2350：3.3 V；GPIO 非 5 V 耐压；输入高阻时注意 RP2350-E9 勘误。I2C 需外部上拉，CAN/RS485 需终端与共地，SPI/UART 长线需串联电阻或电平转换；按数据手册电气表核算。
 5. **SPI 双线/四线 QSPI/OSPI 引脚｜时钟与引脚复用约束**：写代码前先锁定 RP2040：GPIO10–GPIO13（SPI1） 的外设时钟源与复用选择；RP2350：SPI_SSPSR 与 RP2350：SPI_SSPCPSR 决定分频/模式；RP2350：SPI0/SPI1（片外 QSPI Flash 占用专用 QSPI 接口）。
-6. **SPI 双线/四线 QSPI/OSPI 引脚｜启动、调试与下载避让**：RP2350：SWDIO/SWCLK（SWD 调试，TrustZone 可限制）、RP2350：3V3/VSYS/VBUS/GND（电源） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH。
+6. **SPI 双线/四线 QSPI/OSPI 引脚｜启动、调试与下载避让**：RP2350：SWDIO/SWCLK（SWD 调试，TrustZone 可限制）、RP2350：3V3/VSYS/VBUS/GND（电源） 等启动/调试相关引脚不得被外设强拉；烧录/调试探针接线见 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH。
 7. **SPI 双线/四线 QSPI/OSPI 引脚｜四类总线交叉复核**：同页还需复核 I2C：RP2040：I2C0/I2C1（两组控制器，GPIO 可映射到多组引脚）；UART：RP2350：UART0/UART1（可映射到多组 GPIO）；CAN：RP2040：无内置 CAN 控制器：SPI0/SPI1 + MCP2515（外置 CAN 控制器）+ CAN 收发器；防止同一引脚被多总线/多外设占用。
 8. **SPI 双线/四线 QSPI/OSPI 引脚｜典型模块引脚选择**：RP2040：无源蜂鸣器（GPIO17，PWM）、RP2040：WS2812 灯带（GPIO22，PIO0 程序） 选引脚时优先普通 GPIO/带相应外设复用脚，避开启动、调试、程序存储/PSRAM 占用与仅输入引脚。
 9. **SPI 双线/四线 QSPI/OSPI 引脚｜中断/DMA 引脚限制**：RP2040：spi_set_format 与 RP2040：SPI_SSPCR0 关联的中断/DMA 通道需与引脚复用一起规划；ISR/DMA 回调中只置标志，解析与重试放到任务/主循环。

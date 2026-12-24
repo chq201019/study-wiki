@@ -42,7 +42,7 @@ sources:
 3. **UART 日志捕获与时间戳命令｜安装与版本查验**：picotool reboot -u；openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg。先查明编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **UART 日志捕获与时间戳命令｜目标/总线设定**：写代码前先锁定 picotool reboot -u 相应的 UART 外设启用、引脚与时钟设定；UART_UARTIBRD、UART_UARTFBRD 在菜单/设备树/初始化代码中查明。
 5. **UART 日志捕获与时间戳命令｜构建与烧录命令**：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
-6. **UART 日志捕获与时间戳命令｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；用调试器 halt 后读 UART_UARTIBRD 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
+6. **UART 日志捕获与时间戳命令｜调试与寄存器查看**：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；用调试器 halt 后读 UART_UARTIBRD 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **UART 日志捕获与时间戳命令｜抓包与波形测试**：接收用中断/轮询或 PIO 扩展；用示波器/逻辑分析仪/SDK 监视器查验 GPIO4 TX / GPIO5 RX（UART1） 与 GPIO0/GPIO1（UART0 TX/RX，I2C0 复用） 的波形、ACK/NACK、CS 与波特率/位定时。
 8. **UART 日志捕获与时间戳命令｜日志与错误定位**：UART_UARTFR.TXFF/RXFE 轮询不当导致丢字节；波特率误差（uart_set_baudrate 运用 48 MHz 外设时钟计算）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
 9. **UART 日志捕获与时间戳命令｜四类总线命令交叉查验**：同页还需比对 I2C：picotool reboot -u；SPI：openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg；CAN：gdb-multiarch build/blink.elf -ex 'target extended-remote :3333'；切换总线时查明引脚复用、时钟与电源域无冲突。

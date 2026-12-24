@@ -41,13 +41,13 @@ sources:
 
 1. **主题定位与适用范围｜PWM 高频驱动与走线（命令与复验）**：RP2040（适用 XIAO RP2040）以 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x 为工具链，本篇聚焦「PWM 高频驱动与走线（命令与复验）」（PWM/定时输出）；同页交叉查验 ADC、PWM、电源、电机、电池五类模拟/功率主题的引脚、寄存器、工具链与边界。核验日期 2026-12-16，本篇编号。
 2. **PWM 高频驱动与走线（命令与测试）｜工具链与版本基线**：RP2040 运用 pico-sdk 2.1.x（C/C++）/ MicroPython 1.24.x / Arduino-Pico 4.x；双核 Cortex-M0+ 133 MHz（无 FPU），264 KB SRAM（6 banks）+ 外部 QSPI Flash（Pico 2 MB）；无内部 Flash。命令按 2026-12-16 核验，示例端口/路径需按主机实际设备替换。
-3. **PWM 高频驱动与走线（命令与测试）｜安装与版本排查**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
+3. **PWM 高频驱动与走线（命令与测试）｜安装与版本排查**：picotool info -a build/firmware.uf2；cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH。先核实编译器/SDK/调试器版本与目标芯片匹配，再查 PATH、USB 权限（Linux 串口通常需 dialout 组）。
 4. **PWM 高频驱动与走线（命令与测试）｜目标/外设设置**：量产签核前复核 arm-none-eabi-objdump -d build/blink.elf | grep -A10 TIMER_IRQ 相应的 PWM/定时输出外设启用、引脚与时钟设置；PWM_CH0_DIV、PWM_CH0_CC 在菜单/设备树/初始化代码中查明。
 5. **PWM 高频驱动与走线（命令与复验）｜构建与烧录命令**：ninja -C build；picotool info -a build/blink.uf2。构建目录保持独立，修改设置后重新生成；烧录前校验供电、复位/BOOT 与探针接线。
 6. **PWM 高频驱动与走线（命令与测试）｜调试与寄存器查看**：picotool load -x build/blink.uf2；用调试器 halt 后读 PWM_CH0_DIV 与状态寄存器，在初始化与 ISR 设断点；低功耗测量前断开调试器。
 7. **PWM 高频驱动与走线（命令与复验）｜波形与日志复验**：PWM 时钟来自 clk_sys 经 DIV 分频；用示波器/万用表/逻辑分析仪比对 GPIO2/GPIO3（PWM1A/1B） 与 GPIO6/GPIO7（PWM3A/3B） 的电压、PWM 占空比、ADC 噪声与开关节点波形。
 8. **PWM 高频驱动与走线（命令与复验）｜日志与错误定位**：PWM 频率错（clk_sys 分频/wrap 计算错误）；舵机抖动（50Hz 周期误差或 5V 供电不足）；保留完整报错、退出码、启动日志与寄存器 dump，按错误码对照本平台 SDK 文档定位。
-9. **PWM 高频驱动与走线（命令与测试）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：picotool info -a build/firmware.uf2；电源/低功耗：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=$PICO_SDK_PATH；电机/执行器：ninja -C build；电池/充电管理：picotool info -a build/blink.uf2；切换外设时核实引脚复用、时钟与电源域无冲突。
+9. **PWM 高频驱动与走线（命令与测试）｜五类主题命令交叉比对**：同页还需复核 ADC/模拟采样：picotool info -a build/firmware.uf2；电源/低功耗：cmake -G Ninja -B build -DPICO_BOARD=pico -DPICO_SDK_PATH=\$PICO_SDK_PATH；电机/执行器：ninja -C build；电池/充电管理：picotool info -a build/blink.uf2；切换外设时核实引脚复用、时钟与电源域无冲突。
 10. **PWM 高频驱动与走线（命令与测试）｜批量复现与回归**：把 ninja -C build 与设置版本写入脚本/CI，保存 picotool info -a build/firmware.uf2 输出；每次升级 SDK/换板重跑并对比结果。
 11. **PWM 高频驱动与走线（命令与复验）｜迁移与版本切换**：迁移到同系列相邻型号/其他平台前先查验本篇模拟/PWM/电源/电机/电池引脚、寄存器与 API 差异；切换工具链/SDK 版本时记录编译器、SDK、板级设定与生成命令，用干净构建目录复现；工具链路径与版本写入项目文档。
 12. **PWM 高频驱动与走线（命令与复验）｜来源与核验**：核验日期 2026-12-16；基于 Raspberry Pi RP2040 Errata（2026-12 核验） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；命令选项以相应版本 --help 与官方文档为准，不同主机/驱动版本参数可能变化。

@@ -68,7 +68,7 @@ verified_at: "2026-12-17"
 ### 本节关键事实核对（章末项目：声明宏 CRUD 与最小 derive 宏）
 
 1. 复核记录：围绕「章末项目：声明宏 CRUD 与最小 derive 宏」，`#[macro_export]` 导出的宏即使没有 pub use 也可（参照「章末项目：声明宏 CRUD 与最小 derive 宏」）通过 `crate_name::macro_name` 调用，crate 重命名时相对路径（核对「章末项目：声明宏 CRUD 与最小 derive 宏」）需要同步调整，记录实际输出与核验日期后可作团队基线，这一点在「章末项目：声明宏 CRUD 与最小 derive 宏」中很关键。
-2. 口径说明：在「章末项目：声明宏 CRUD 与最小 derive 宏」中，重复展开使用 $(...)*、$(...)+ 与 $(...)，可带分隔符如 $(...),*（核对「章末项目：声明宏 CRUD 与最小 derive 宏」），未匹配的可选片段需用 $(...) 包裹（参照「章末项目：声明宏 CRUD 与最小 derive 宏」）使用，页首 sources 与（参照「章末项目：声明宏 CRUD 与最小 derive 宏」） verified_at 记录核验日期，可在「章末项目：声明宏 CRUD 与最小 derive 宏」中复核。
+2. 口径说明：在「章末项目：声明宏 CRUD 与最小 derive 宏」中，重复展开使用 \$(...)*、\$(...)+ 与 \$(...)，可带分隔符如 \$(...),*（核对「章末项目：声明宏 CRUD 与最小 derive 宏」），未匹配的可选片段需用 \$(...) 包裹（参照「章末项目：声明宏 CRUD 与最小 derive 宏」）使用，页首 sources 与（参照「章末项目：声明宏 CRUD 与最小 derive 宏」） verified_at 记录核验日期，可在「章末项目：声明宏 CRUD 与最小 derive 宏」中复核。
 3. 排错线索：expr、ty（「章末项目：声明宏 CRUD 与最小 derive 宏」）、pat、stmt 等片段说明符之后只能跟 =>（「章末项目：声明宏 CRUD 与最小 derive 宏」）、逗号或分号等有限 token（参照「章末项目：声明宏 CRUD 与最小 derive 宏」），否则宏定义阶段报错，分析「章末项目：声明宏 CRUD 与最小 derive 宏」现象时先检查该条件。
 4. 测试依据：为「章末项目：声明宏 CRUD 与最小 derive 宏」设计断言可引用过程宏（「章末项目：声明宏 CRUD 与最小 derive 宏」）必须放在 `crate-type` = ["`proc-macro`"] 的独立 crate 中，并实现 `#[proc_macro]`、`#[proc_macro_derive]` 或 `#[proc_macro_attribute]` 入口函数，并把失败输入纳入回归集，在「章末项目：声明宏 CRUD 与最小 derive 宏」中需再次确认。
 

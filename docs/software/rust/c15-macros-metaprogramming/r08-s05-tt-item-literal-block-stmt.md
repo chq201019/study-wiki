@@ -51,7 +51,7 @@ verified_at: "2026-12-17"
 
 ### 要点 3：片段说明符 tt item literal block stmt 的控制流
 
-看片段说明符 tt item literal block stmt 的控制流，用内存布局观察，在「片段说明符 tt item literal block stmt」中需再次确认。记录「片段说明符 tt item literal block stmt」实验结论时，应把依据写清（对应「片段说明符 tt item literal block stmt」）：重复展开使用 $(...)*、$(...)+ 与 $(...)，可带分隔符如 $(...),*（按「片段说明符 tt item literal block stmt」核对），未匹配的可选片段需用 $(...) 包裹（对应「片段说明符 tt item literal block stmt」）使用。复盘「片段说明符 tt item literal block stmt」时，看权限边界，对照内存对齐（参照「片段说明符 tt item literal block stmt」），并写入测试。测试片段说明符 tt item literal block stmt 的控制流，覆盖输出校验（「片段说明符 tt item literal block stmt」），颜色通道与更新依赖锁，这一点在「片段说明符 tt item literal block stmt」中很关键。在片段说明符 tt item literal block stmt 的控制流，先验证错误类型和采样位深（对应「片段说明符 tt item literal block stmt」），再对照文档。评审「片段说明符 tt item literal block stmt」时，确认交叉目标，检查调用约束（参照「片段说明符 tt item literal block stmt」），并更新依赖锁。讲解「片段说明符 tt item literal block stmt」时，用宏匹配顺序说明引脚时钟（见「片段说明符 tt item literal block stmt」），并清理缓冲区。
+看片段说明符 tt item literal block stmt 的控制流，用内存布局观察，在「片段说明符 tt item literal block stmt」中需再次确认。记录「片段说明符 tt item literal block stmt」实验结论时，应把依据写清（对应「片段说明符 tt item literal block stmt」）：重复展开使用 \$(...)*、\$(...)+ 与 \$(...)，可带分隔符如 \$(...),*（按「片段说明符 tt item literal block stmt」核对），未匹配的可选片段需用 \$(...) 包裹（对应「片段说明符 tt item literal block stmt」）使用。复盘「片段说明符 tt item literal block stmt」时，看权限边界，对照内存对齐（参照「片段说明符 tt item literal block stmt」），并写入测试。测试片段说明符 tt item literal block stmt 的控制流，覆盖输出校验（「片段说明符 tt item literal block stmt」），颜色通道与更新依赖锁，这一点在「片段说明符 tt item literal block stmt」中很关键。在片段说明符 tt item literal block stmt 的控制流，先验证错误类型和采样位深（对应「片段说明符 tt item literal block stmt」），再对照文档。评审「片段说明符 tt item literal block stmt」时，确认交叉目标，检查调用约束（参照「片段说明符 tt item literal block stmt」），并更新依赖锁。讲解「片段说明符 tt item literal block stmt」时，用宏匹配顺序说明引脚时钟（见「片段说明符 tt item literal block stmt」），并清理缓冲区。
 
 ### 要点 4：片段说明符 tt item literal block stmt 的性能边界
 
@@ -72,7 +72,7 @@ verified_at: "2026-12-17"
 ### 本节关键事实核对（片段说明符 tt item literal block stmt）
 
 1. 源码视角：查看「片段说明符 tt item literal block stmt」相关标准库或示例时注意`RGB565` 每个像素占 16 位，红 5 位（核对「片段说明符 tt item literal block stmt」）、绿 6 位、蓝 5 位，常见打包公式为 ((r >> 3) &lt;&lt; 11) | ((g >> 2) &lt;&lt; 5) | (b >> 3)，按「片段说明符 tt item literal block stmt」的规则检查。
-2. 文档对照：对「片段说明符 tt item literal block stmt」来说，重复匹配语法 $(...)* 表示零次或多次（对应「片段说明符 tt item literal block stmt」）、$(...)+ 表示一次或多次、$(...) 表示可选片段（按「片段说明符 tt item literal block stmt」核对），分隔符写在重复之后例如 $(...),*（核对「片段说明符 tt item literal block stmt」），迁移到项目前需再次核对版本，在「片段说明符 tt item literal block stmt」中需再次确认。
+2. 文档对照：对「片段说明符 tt item literal block stmt」来说，重复匹配语法 \$(...)* 表示零次或多次（对应「片段说明符 tt item literal block stmt」）、\$(...)+ 表示一次或多次、\$(...) 表示可选片段（按「片段说明符 tt item literal block stmt」核对），分隔符写在重复之后例如 \$(...),*（核对「片段说明符 tt item literal block stmt」），迁移到项目前需再次核对版本，在「片段说明符 tt item literal block stmt」中需再次确认。
 3. 实现提醒：编写「片段说明符 tt item literal block stmt」相关代码时，expr 片段之后的合法跟随记号受 `follow-set` 限制，后面接 =>、逗号或分号通常合法（见「片段说明符 tt item literal block stmt」），直接接二元运算符或左花括号会触发编译错误，可回到「片段说明符 tt item literal block stmt」检查表。
 4. 规则依据：过程宏 crate （见「片段说明符 tt item literal block stmt」）必须在 `Cargo.toml` 的 [lib] 中声明 `proc-macro` = true，且只能导出 derive（核对「片段说明符 tt item literal block stmt」）、属性宏或函数式宏，不能（核对「片段说明符 tt item literal block stmt」）同时导出普通函数，这是「片段说明符 tt item literal block stmt」示例的关键前提。
 
@@ -199,11 +199,11 @@ cargo test --all-targets
 
 若想把「片段说明符 tt item literal block stmt」扩展到并发、协议或嵌入式场景（「片段说明符 tt item literal block stmt」），先列出需要新增的错误类型与超时边界，在「片段说明符 tt item literal block stmt」中需再次确认。
 
-- [本章目录](./index.mdx) ｜ [上一节：片段说明符 ident ty pat 对比](./r08-s04-ident-ty-pat.md) ｜ [下一节：重复展开 $(...)* 与 $(...)+](./r08-s06-section.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
+- [本章目录](./index.mdx) ｜ [上一节：片段说明符 ident ty pat 对比](./r08-s04-ident-ty-pat.md) ｜ [下一节：重复展开 \$(...)* 与 \$(...)+](./r08-s06-section.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx)
 
 
 **核验说明·片段说明符 tt item literal block stmt**：std 文档见页首 sources（2026-12-17），「片段说明符 tt item literal block stmt」命令按 rustc 1.85 与（见「片段说明符 tt item literal block stmt」） edition 2024（参照「片段说明符 tt item literal block stmt」），外设参数查数据手册。
 
 ---
 
-**上一篇**：[C15 宏与元编程片段说明符 ident ty pat 对比](./r08-s04-ident-ty-pat.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程重复展开 $(...)* 与 $(...)+](./r08-s06-section.md)
+**上一篇**：[C15 宏与元编程片段说明符 ident ty pat 对比](./r08-s04-ident-ty-pat.md) ｜ **返回目录**：[章节目录](./index.mdx) ｜ **下一篇**：[C15 宏与元编程重复展开 \$(...)* 与 \$(...)+](./r08-s06-section.md)

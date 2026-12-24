@@ -45,7 +45,7 @@ sources:
 7. **中断按键与低功耗唤醒 / 低功耗与唤醒接线**：RP2040：Sleep（WFI/WFE）、Dormant（关闭大部分时钟/电源域，仅保留 IO 唤醒、ROSC 与 watchdog）、SLEEP_EN 设定；pico-sdk sleep_run_from_xosc / sleep_goto_dormant_until_pin；RP2350：Sleep（WFI/WFE）、Dormant、Power-down（POWMAN 管理多电源域、AON timer 唤醒、引脚唤醒）；支持内核电压调节与 EDP/低功耗调试；pico-sdk powman API；需低功耗唤醒的按键/传感器接到可唤醒引脚（参考 RESETS_RESET），外部上下拉阻值兼顾静态漏电；休眠前关闭模块电源或使能脚。
 8. **多模块引脚冲突规划 · 中断按键与低功耗唤醒**：舵机 SG90（GPIO16，50 Hz PWM） 与无源蜂鸣器（GPIO17，PWM） 并运用时，列出各自占用的 GPIO/定时器/中断/I2C 地址/SPI 片选；光敏 ADC（GPIO26 ADC0） 与超声波 HC-SR04（GPIO3 TRIG / GPIO2 ECHO 分压） 不得同属一个冲突通道，必要时分时复用或扩展 IO。
 9. **上电与复位行为查验（中断按键与低功耗唤醒）**：上电瞬间 GPIO 默认态、strapping/BOOT 引脚外部电路、继电器/舵机上电抖振都要预先评估；GPIO22（WS2812 PIO 常用） 等启动相关引脚切勿接会拉偏电平的模块，复位按钮与下载自动复位电路按需隔离。
-10. **中断按键与低功耗唤醒｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=$PICO_SDK_PATH 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 WATCHDOG_CTRL/TICK/LOAD 设置与实测频率。
+10. **中断按键与低功耗唤醒｜调试与测量步骤**：先断开负载测 VCC/GND/信号电平，再接模块用 cmake -G Ninja -B build -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350 -DPICO_SDK_PATH=\$PICO_SDK_PATH 校验目标与日志；必要时用示波器/逻辑分析仪看 PWM/中断波形，记录 WATCHDOG_CTRL/TICK/LOAD 设置与实测频率。
 11. **中断按键与低功耗唤醒 / 迁移与替换模块复核**：本篇为跨平台对照，涉及 RP2040 与 RP2350 两侧；替换模块/开发板时复核引脚复用、电平、上拉阻值、电源电流与驱动极性，先做空载点灯/回读测试再带载。
 12. **来源与核验边界 · 中断按键与低功耗唤醒**：核验日期 2026-12-16；基于 pico-sdk 2.1.x RP2350 Documentation（hardware_gpio/hardware_pwm/hardware_timer/hardware_powman） 与 Raspberry Pi RP2040 Datasheet（2024-08 版，GPIO/IO_BANK0/PADS_BANK0/TIMER/PWM/CLOCKS/WATCHDOG 章节）；模块接线图与电气参数以模块数据手册和本页数据手册为准，超出 GPIO 绝对最大额定值的接法禁止运用。
 

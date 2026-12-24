@@ -71,7 +71,7 @@ verified_at: "2026-12-17"
 1. 源码视角：查看「错误案例：宏展开信息与 compile_error 定位」相关标准库或示例时注意`build.rs` 在 crate 编译前运行，通过 `cargo:rerun-if-changed`、`cargo:rerun-if-env-changed`、`cargo:rustc-cfg` 与 `cargo:rustc-link-search` 向 `Cargo` 传递指令。
 2. 文档对照：对「错误案例：宏展开信息与 compile_error 定位」来说，matches 宏宏把表达式与模式匹配转换为（对应「错误案例：宏展开信息与 compile_error 定位」） bool，常用于枚举分支断言与测试代码（核对「错误案例：宏展开信息与 compile_error 定位」），不产生额外运行时分配（按「错误案例：宏展开信息与 compile_error 定位」核对），迁移到项目前需再次核对版本，对「错误案例：宏展开信息与 compile_error 定位」示例同样成立。
 3. 实现提醒：编写「错误案例：宏展开信息与 compile_error 定位」相关代码时，`#[macro_export]` 导出的宏即使没有 pub use 也可（「错误案例：宏展开信息与 compile_error 定位」）通过 `crate_name::macro_name` 调用，crate 重命名时相对路径（参照「错误案例：宏展开信息与 compile_error 定位」）需要同步调整。
-4. 规则依据：重复展开使用 $(...)*（核对「错误案例：宏展开信息与 compile_error 定位」）、$(...)+ 与 $(...)，可带分隔符如 $(...),*，未匹配的可选片段需用 $(...) 包裹（核对「错误案例：宏展开信息与 compile_error 定位」）使用，这是「错误案例：宏展开信息与 compile_error 定位」示例的关键前提。
+4. 规则依据：重复展开使用 \$(...)*（核对「错误案例：宏展开信息与 compile_error 定位」）、\$(...)+ 与 \$(...)，可带分隔符如 \$(...),*，未匹配的可选片段需用 \$(...) 包裹（核对「错误案例：宏展开信息与 compile_error 定位」）使用，这是「错误案例：宏展开信息与 compile_error 定位」示例的关键前提。
 
 ## 示例与命令
 
