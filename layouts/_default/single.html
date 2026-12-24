@@ -1,6 +1,84 @@
 {{ define "main" }}
-<article class="doc-page" data-pagefind-body>
-  {{ if not (strings.Contains .Content "<h1") }}<h1>{{ .Title }}</h1>{{ end }}
-  {{ .Content }}
-</article>
+{{- $key := .RelPermalink -}}
+{{- $pageInfo := index hugo.Data.nav.pages $key -}}
+{{- $sidebarId := "" -}}
+{{- $path := slice -}}
+{{- with $pageInfo -}}
+  {{- with .sidebar -}}{{- $sidebarId = . -}}{{- end -}}
+  {{- with .path -}}{{- $path = . -}}{{- end -}}
+{{- end -}}
+<div class="docs-layout{{ if not $sidebarId }} docs-layout-no-sidebar{{ end }}">
+  {{- if $sidebarId }}
+  <aside class="doc-sidebar" id="doc-sidebar" data-pagefind-ignore>
+    <div class="sidebar-inner" data-sidebar="{{ $sidebarId }}" data-current="{{ $key }}">
+      <nav class="menu" aria-label="文档侧边栏">
+        {{ partial "sidebar-tree.html" (dict "items" (index hugo.Data.nav.sidebars $sidebarId) "path" $path "depth" 0 "current" $key "prefix" "") }}
+      </nav>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" data-sidebar-close hidden></div>
+  {{- end }}
+  <div class="doc-main">
+    <div class="doc-container">
+      <div class="doc-topbar">
+        {{- if $sidebarId }}
+        <button class="sidebar-mobile-toggle" type="button" data-sidebar-toggle aria-label="打开文档目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>目录</span>
+        </button>
+        {{- end }}
+        {{ partial "breadcrumbs.html" (dict "page" . "sidebarId" $sidebarId "path" $path) }}
+      </div>
+      <div class="doc-grid{{ if not $sidebarId }} doc-grid-narrow{{ end }}">
+        <div class="doc-content">
+          <article class="markdown doc-page" data-pagefind-body>
+            {{ if not (strings.Contains .Content "<h1") }}<h1>{{ .Title }}</h1>{{ end }}
+            {{ .Content }}
+          </article>
+          {{- with .Params.tags }}
+          <footer class="doc-tags" data-pagefind-ignore>
+            <span class="doc-tags-label">标签：</span>
+            <ul class="tag-list">
+              {{- range . }}
+                {{- $slug := index hugo.Data.tags.slugByTag . }}
+                {{- if $slug }}
+              <li><a rel="tag" class="tag-chip" href="/docs/tags/{{ $slug }}/">{{ . }}</a></li>
+                {{- end }}
+              {{- end }}
+            </ul>
+          </footer>
+          {{- end }}
+          {{- with $pageInfo }}
+            {{- if or .prev .next }}
+          <nav class="pagination" aria-label="文档分页" data-pagefind-ignore>
+            {{- with .prev }}
+            <a class="pagination-link pagination-prev" href="{{ .href }}">
+              <span class="pagination-label">上一页</span>
+              <span class="pagination-title">{{ .label }}</span>
+            </a>
+            {{- else }}
+            <span class="pagination-spacer"></span>
+            {{- end }}
+            {{- with .next }}
+            <a class="pagination-link pagination-next" href="{{ .href }}">
+              <span class="pagination-label">下一页</span>
+              <span class="pagination-title">{{ .label }}</span>
+            </a>
+            {{- end }}
+          </nav>
+            {{- end }}
+          {{- end }}
+        </div>
+        {{- if strings.Contains .TableOfContents "<li" }}
+        <aside class="doc-toc" data-pagefind-ignore>
+          <div class="toc-inner">
+            <div class="toc-title">本页目录</div>
+            {{ .TableOfContents }}
+          </div>
+        </aside>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>
 {{ end }}

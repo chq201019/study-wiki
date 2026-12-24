@@ -1,5 +1,18 @@
-<footer class="site-footer" data-pagefind-ignore>
-  <div class="site-footer-inner">
-    <p>Copyright © {{ now.Year }} study.chennet.dpdns.org · Built with Hugo.</p>
+{{- $footer := hugo.Data.nav.footer -}}
+<footer class="footer" data-pagefind-ignore>
+  <div class="footer-inner">
+    <div class="footer-columns">
+      {{- range $footer.columns }}
+      <div class="footer-col">
+        <div class="footer-title">{{ .title }}</div>
+        <ul class="footer-links">
+          {{- range .links }}
+          <li><a href="{{ .href }}"{{ if strings.HasPrefix .href "mailto:" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    <div class="footer-copyright">{{ $footer.copyright }}</div>
   </div>
 </footer>

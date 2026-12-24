@@ -9,6 +9,8 @@
     "rewrite:links": "node scripts/rewrite-links.mjs"
   },
   "devDependencies": {
+    "katex": "^0.16.47",
+    "mermaid": "^11.17.2",
     "pagefind": "1.6.0"
   },
   "engines": {

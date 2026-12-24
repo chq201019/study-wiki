@@ -2,10 +2,12 @@
 <html lang="zh-CN">
 {{ partial "head.html" . }}
 <body>
+  <a class="skip-to-content" href="#main-content">跳到主要内容</a>
   {{ partial "header.html" . }}
   <main id="main-content" class="site-main">
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "footer.html" . }}
+  {{ partial "search-modal.html" . }}
 </body>
 </html>

@@ -310,6 +310,28 @@ function main() {
     }
   }
 
+  // Record the category index path for each doc in its assigned sidebar so
+  // templates can expand only the active path (full sidebars have 30k+ items).
+  const sidebarPaths = {};
+  for (const tree of Object.values(sidebarTrees)) {
+    const walkTree = (items, prefix) => {
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        const p = [...prefix, i];
+        if (it.type === 'category') {
+          if (it.link && it.link.href && !(it.link.href in sidebarPaths)) sidebarPaths[it.link.href] = p;
+          walkTree(it.items || [], p);
+        } else if (it.type === 'doc' && it.href && !(it.href in sidebarPaths)) {
+          sidebarPaths[it.href] = p;
+        }
+      }
+    };
+    walkTree(tree, []);
+  }
+  for (const [url, info] of Object.entries(pages)) {
+    if (info.sidebar !== null && sidebarPaths[url]) info.path = sidebarPaths[url];
+  }
+
   // Navbar / footer mirroring docusaurus.config.ts
   const firstDocOfSidebar = (sideId) => {
     const flat = sidebarFlats[sideId];

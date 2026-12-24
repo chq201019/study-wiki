@@ -1,10 +1,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
-  {{ with .Description }}<meta name="description" content="{{ . }}">{{ else }}{{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}{{ end }}
+  {{- $title := "" -}}
+  {{- if .IsHome -}}
+    {{- $title = .Site.Title -}}
+  {{- else if eq .Kind "404" -}}
+    {{- $title = printf "找不到页面 | %s" .Site.Title -}}
+  {{- else -}}
+    {{- $title = printf "%s | %s" .Title .Site.Title -}}
+  {{- end -}}
+  <title>{{ $title }}</title>
+  {{- if .Params.noindex }}
+  <meta name="robots" content="noindex, follow">
+  {{- end }}
+  {{- with .Description }}
+  <meta name="description" content="{{ . }}">
+  {{- else }}
+  <meta name="description" content="{{ .Site.Params.description }}">
+  {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="/img/favicon.ico">
-  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/chroma-light.css">
+  <link rel="stylesheet" href="/css/chroma-dark.css">
+  <link rel="stylesheet" href="/css/site.css">
+  {{- $isDocLike := and .IsPage (not (or (eq .Layout "tag") (eq .Layout "tags") (eq .Layout "search"))) }}
+  {{- if $isDocLike }}
+    {{- $raw := .RawContent }}
+    {{- if or (strings.Contains $raw "$") (strings.Contains $raw "\\(") (strings.Contains $raw "\\[") }}
+  <script src="/vendor/katex/katex.min.js" defer></script>
+  <script src="/vendor/katex/auto-render.min.js" defer></script>
+    {{- end }}
+    {{- if strings.Contains .Content "language-mermaid" }}
+  <script src="/vendor/mermaid.min.js" defer></script>
+    {{- end }}
+  {{- end }}
+  <script src="/js/site.js" defer></script>
 </head>

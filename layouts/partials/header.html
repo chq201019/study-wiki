@@ -1,5 +1,69 @@
-<header class="site-header" data-pagefind-ignore>
-  <div class="site-header-inner">
-    <a class="site-title" href="/">{{ .Site.Title }}</a>
+{{- $nav := hugo.Data.nav.navbar -}}
+<header class="navbar" data-pagefind-ignore>
+  <div class="navbar-inner">
+    <button class="navbar-toggle" type="button" aria-label="切换导航栏" aria-expanded="false" data-drawer-toggle>
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 7h22M4 15h22M4 23h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="navbar-brand" href="/">
+      <img class="navbar-logo" src="{{ $nav.logo.src }}" alt="{{ $nav.logo.alt }}" width="32" height="32">
+      <span class="navbar-title">{{ $nav.title }}</span>
+    </a>
+    <nav class="navbar-links" aria-label="主导航">
+      {{- range $nav.items }}
+        {{- if .items }}
+      <div class="navbar-item dropdown">
+        <button class="navbar-link dropdown-toggle" type="button" aria-expanded="false">
+          <span>{{ .label }}</span>
+          <svg class="caret-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dropdown-menu">
+          {{- range .items }}
+          <a class="dropdown-link" href="{{ .href }}">{{ .label }}</a>
+          {{- end }}
+        </div>
+      </div>
+        {{- else }}
+      <a class="navbar-link navbar-link-right" href="{{ .href }}">{{ .label }}</a>
+        {{- end }}
+      {{- end }}
+    </nav>
+    <div class="navbar-actions">
+      <button class="navbar-icon-btn search-open" type="button" aria-label="搜索文档" title="搜索文档 (Ctrl+K)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="navbar-icon-btn theme-toggle" type="button" aria-label="切换深色/浅色主题" title="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a7 7 0 108.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+<div class="mobile-drawer-backdrop" data-drawer-close hidden></div>
+<aside class="mobile-drawer" id="mobile-drawer" aria-label="移动导航" data-pagefind-ignore>
+  <div class="mobile-drawer-head">
+    <a class="navbar-brand" href="/">
+      <img class="navbar-logo" src="{{ $nav.logo.src }}" alt="{{ $nav.logo.alt }}" width="32" height="32">
+      <span class="navbar-title">{{ $nav.title }}</span>
+    </a>
+    <button class="navbar-icon-btn" type="button" data-drawer-close aria-label="关闭导航">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-drawer-nav">
+    {{- range $nav.items }}
+      {{- if .items }}
+    <details class="mobile-group">
+      <summary>{{ .label }}</summary>
+      <div class="mobile-group-links">
+        {{- range .items }}
+        <a href="{{ .href }}">{{ .label }}</a>
+        {{- end }}
+      </div>
+    </details>
+      {{- else }}
+    <a class="mobile-top-link" href="{{ .href }}">{{ .label }}</a>
+      {{- end }}
+    {{- end }}
+    <button class="mobile-search-btn search-open" type="button">搜索文档…</button>
+  </nav>
+</aside>

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="search-page">
+  <div class="search-page-inner">
+    <h1 class="search-page-title">搜索文档</h1>
+    <div class="search-page-box">
+      <svg class="search-input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search-page-input" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" aria-label="搜索文档">
+    </div>
+    <div class="search-status" id="search-page-status"></div>
+    <div class="search-results" id="search-page-results"></div>
+  </div>
+</div>
+{{ end }}

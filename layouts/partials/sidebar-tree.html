@@ -1,0 +1,47 @@
+{{- $items := .items -}}
+{{- $path := .path -}}
+{{- $depth := .depth -}}
+{{- $current := .current -}}
+{{- $prefix := .prefix | default "" -}}
+<ul class="menu-list{{ if gt $depth 0 }} menu-nested{{ end }}">
+{{- range $idx, $item := $items }}
+  {{- if eq $item.type "category" }}
+    {{- $activePath := false -}}
+    {{- if and $path (gt (len $path) $depth) -}}
+      {{- if eq (int (index $path $depth)) $idx -}}{{- $activePath = true -}}{{- end -}}
+    {{- end -}}
+    {{- $hasActiveChild := and $activePath (gt (len $path) (add $depth 1)) -}}
+    {{- $open := or $hasActiveChild (not $item.collapsed) -}}
+    {{- $catPath := cond (eq $prefix "") (printf "%d" $idx) (printf "%s,%d" $prefix $idx) -}}
+  <li class="menu-item menu-category{{ if $open }} open{{ else }} collapsed{{ end }}{{ if $activePath }} active-path{{ end }}" data-cat-path="{{ $catPath }}">
+    <div class="menu-cat-row">
+      {{- if $item.link }}
+      <a class="menu-link category-link{{ if eq $item.link.href $current }} active{{ end }}" href="{{ $item.link.href }}">{{ $item.label }}</a>
+      <button class="menu-caret" type="button" aria-label="展开或折叠" aria-expanded="{{ if $open }}true{{ else }}false{{ end }}"></button>
+      {{- else }}
+      <button class="menu-link category-toggle" type="button" aria-expanded="{{ if $open }}true{{ else }}false{{ end }}"><span class="menu-label">{{ $item.label }}</span></button>
+      {{- end }}
+    </div>
+    {{- if $open }}
+      {{- if and $hasActiveChild (eq (len $path) (add $depth 2)) (gt (len $item.items) 120) }}
+        {{- $activeIdx := int (index $path (add $depth 1)) }}
+        {{- $activeItem := index $item.items $activeIdx }}
+        {{- $aHref := $activeItem.href }}
+        {{- if eq $activeItem.type "category" }}{{ with $activeItem.link }}{{ $aHref = .href }}{{ end }}{{ end }}
+        <ul class="menu-list menu-nested menu-window">
+          <li class="menu-item"><a class="menu-link active" aria-current="page" href="{{ $aHref }}">{{ $activeItem.label }}</a></li>
+        </ul>
+        <button class="menu-expand-all" type="button" data-expand-path="{{ $catPath }}">展开全部 {{ len $item.items }} 篇</button>
+      {{- else }}
+        {{- partial "sidebar-tree.html" (dict "items" $item.items "path" $path "depth" (add $depth 1) "current" $current "prefix" $catPath) }}
+      {{- end }}
+    {{- end }}
+  </li>
+  {{- else }}
+    {{- $active := eq $item.href $current -}}
+  <li class="menu-item">
+    <a class="menu-link{{ if $active }} active{{ end }}"{{ if $active }} aria-current="page"{{ end }} href="{{ $item.href }}">{{ $item.label }}</a>
+  </li>
+  {{- end }}
+{{- end }}
+</ul>

@@ -90,6 +90,7 @@ function collectDocHtml() {
     const parent = e.parentPath || e.path;
     const abs = path.join(parent, e.name);
     const rel = path.relative(BUILD_DIR, abs).split(path.sep).join('/');
+    if (rel.startsWith('docs/tags/')) continue;
     files.push({rel, abs, size: fs.statSync(abs).size});
   }
   files.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0));
@@ -306,6 +307,13 @@ function main() {
     'User-agent: *\nAllow: /\nSitemap: https://study.chennet.dpdns.org/sitemap.xml\n',
     'utf8',
   );
+  // Per-sidebar JSON for client-side lazy expansion of collapsed categories.
+  const navData = JSON.parse(fs.readFileSync(path.join(SITE_BUILD, 'data', 'nav.json'), 'utf8'));
+  const sidebarsOut = path.join(BUILD_DIR, 'data', 'sidebars');
+  fs.mkdirSync(sidebarsOut, {recursive: true});
+  for (const [id, tree] of Object.entries(navData.sidebars)) {
+    fs.writeFileSync(path.join(sidebarsOut, `${id}.json`), JSON.stringify(tree), 'utf8');
+  }
   timings.push(['extras', Date.now() - tExtra]);
 
   return runPagefind(pagefind).then(() => {

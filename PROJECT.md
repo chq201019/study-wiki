@@ -4,7 +4,7 @@
 
 - 线上：<https://study.chennet.dpdns.org>
 - 后台：<https://study.chennet.dpdns.org/admin/>
-- 仓库根目录即 Docusaurus 源码
+- 仓库根目录即站点源码（Hugo + Node 构建脚本）
 
 ---
 
@@ -156,8 +156,8 @@ L0 预备 → L1 硬件与工程 → L2 编程模型（FreeRTOS / 组件 / 分�
 
 | 层 | 选型 | 说明 |
 | --- | --- | --- |
-| 框架 | Docusaurus 3.10 + TypeScript | 文档站标配，SSG 纯静态 |
-| 搜索 | `@easyops-cn/docusaurus-search-local` | 本地索引，国内不用依赖 Algolia |
+| 框架 | Hugo 0.172 + Goldmark | 纯静态 SSG，构建快、内存占用低 |
+| 搜索 | Pagefind（分片合并索引） | 本地索引，不依赖 Algolia |
 | 样式 | 系统字体 + 自定义 CSS | **不用 Google Fonts**，避免境外依赖 |
 | 图 | mermaid | 时序/流程图直接写在 md 里 |
 | 部署 | nginx 静态托管 + Cloudflare Tunnel | 无服务器计算依赖 |

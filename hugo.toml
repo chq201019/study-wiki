@@ -33,3 +33,7 @@ description = 'chennet 的学习站：软件与硬件双主线中文学习笔记
     codeFences = true
     guessSyntax = false
     lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false

@@ -1,7 +1,148 @@
 {{ define "main" }}
-<div class="home" data-pagefind-ignore>
-  <h1>{{ .Site.Title }}</h1>
-  <p>{{ .Site.Params.tagline }}</p>
-  <p>文档入口：<a href="/docs/software/">软件编程</a> · <a href="/docs/hardware/">硬件开发</a> · <a href="/docs/ai-coding/">AI 辅助开发</a> · <a href="/docs/reference/">速查表</a> · <a href="/docs/subjects/">学科</a></p>
+<div class="home">
+  <header class="hero">
+    <div class="home-container">
+      <div class="hero-inner">
+        <p class="hero-kicker">软件编程 · 硬件开发</p>
+        <h1 class="hero-title">chennet 的学习站</h1>
+        <p class="hero-subtitle">
+          一条路学软件：<a href="/docs/software/python/">Python</a>、<a href="/docs/software/c/">C</a>、<a href="/docs/software/cpp/">C++</a>；
+          一条路学硬件：<a href="/docs/hardware/esp/">ESP</a>、<a href="/docs/hardware/stm/">STM</a>、<a href="/docs/hardware/linux/">Linux</a>。
+          每条主线都从原理讲到应用再到进阶，代码示例尽量实测。
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary btn-lg" href="/docs/software/">学软件编程</a>
+          <a class="btn btn-secondary btn-lg" href="/docs/hardware/">学硬件开发</a>
+        </div>
+        <p class="hero-spec">原理 → 可运行代码 + 真实输出 → 验证 → 常见坑 → 自检清单</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-container home-tracks">
+    <div class="tracks-grid">
+      <a class="card track-card track-card-primary" href="/docs/software/">
+        <div class="card-head">
+          <h3>软件编程</h3>
+          <span class="card-tag">Python / C / C++</span>
+        </div>
+        <p class="card-meta">适用：想真正会用一门语言</p>
+        <p class="card-desc">把语言本身学透。不教框架怎么调 API，讲的是这门语言为什么这样设计——因为只有懂了原理，遇到没见过的报错才知道往哪查。</p>
+        <ul class="card-items">
+          <li>Python：语法 → 数据类型 → 进阶 → 并发 → 工程化</li>
+          <li>C：指针、内存模型、位运算、嵌入式 C、未定义行为</li>
+          <li>C++：RAII、移动语义、模板、STL、嵌入式 C++</li>
+          <li>每条线都从原理讲到应用再到进阶</li>
+        </ul>
+        <span class="btn btn-primary btn-lg card-btn">进入软件编程</span>
+      </a>
+      <a class="card track-card" href="/docs/hardware/">
+        <div class="card-head">
+          <h3>硬件开发</h3>
+          <span class="card-tag">ESP / STM / Linux</span>
+        </div>
+        <p class="card-meta">适用：做设备、做产品</p>
+        <p class="card-desc">让代码真正控制物理世界。硬件写错可能烧芯片、变砖，所以格外强调原理：电流走哪、寄存器怎么被改、芯片按什么顺序启动。</p>
+        <ul class="card-items">
+          <li>ESP 系列：ESP32-S3，自带 WiFi，生态最好</li>
+          <li>STM 系列：STM32，实时性强，工业主流</li>
+          <li>Linux 系列：交叉编译、内核驱动、启动全链</li>
+          <li>四层纵深：硬件 → 外设 → 系统 → 工程化</li>
+        </ul>
+        <span class="btn btn-primary btn-lg card-btn">进入硬件开发</span>
+      </a>
+      <a class="card track-card" href="/docs/quickstart/">
+        <div class="card-head">
+          <h3>快速上手</h3>
+          <span class="card-tag">只教怎么用</span>
+        </div>
+        <p class="card-meta">适用：现在就要出成果</p>
+        <p class="card-desc">面向完全零基础。全程米思齐拖积木不写代码，只教接线、拼积木、调通。2~3 天做出能演示能联网的完整小项目。</p>
+        <ul class="card-items">
+          <li>先避坑：USB 口、禁用引脚、供电</li>
+          <li>装驱动让电脑认出板子</li>
+          <li>装米思齐跑通第一个程序</li>
+          <li>WiFi 配网 + MQTT 上云</li>
+        </ul>
+        <span class="btn btn-primary btn-lg card-btn">进入快速上手</span>
+      </a>
+      <a class="card track-card" href="/docs/ai-coding/">
+        <div class="card-head">
+          <h3>AI 辅助开发</h3>
+          <span class="card-tag">Agent 流</span>
+        </div>
+        <p class="card-meta">适用：提升开发效率</p>
+        <p class="card-desc">用 agent 干活，不是用网页聊天。目标写清楚、验收标准定好，改代码跑编译让 agent 自己转，人只做裁决和上机验证。</p>
+        <ul class="card-items">
+          <li>为什么 agent 优于网页端</li>
+          <li>提示词工程：五类技巧包</li>
+          <li>agent 开发工作流与 AGENTS.md</li>
+          <li>识别 AI 幻觉与作弊式编译</li>
+        </ul>
+        <span class="btn btn-primary btn-lg card-btn">进入AI 辅助开发</span>
+      </a>
+    </div>
+  </main>
+
+  <section class="home-strip">
+    <div class="home-container">
+      <h3 class="strip-title">六条主线，按你的方向挑</h3>
+      <div class="strip-groups">
+        <div class="strip-group">
+          <p class="strip-label">软件编程</p>
+          <div class="mini-grid">
+            <a class="card mini-card" href="/docs/software/python/">
+              <h4>Python</h4>
+              <p>上手最快，写工具、跑数据、做 AI</p>
+            </a>
+            <a class="card mini-card" href="/docs/software/c/">
+              <h4>C</h4>
+              <p>嵌入式地基，指针与内存的真相</p>
+            </a>
+            <a class="card mini-card" href="/docs/software/cpp/">
+              <h4>C++</h4>
+              <p>在 C 之上做零开销抽象</p>
+            </a>
+          </div>
+        </div>
+        <div class="strip-group">
+          <p class="strip-label">硬件开发</p>
+          <div class="mini-grid">
+            <a class="card mini-card" href="/docs/hardware/esp/">
+              <h4>ESP 系列</h4>
+              <p>ESP32-S3，自带 WiFi，入门首选</p>
+            </a>
+            <a class="card mini-card" href="/docs/hardware/stm/">
+              <h4>STM 系列</h4>
+              <p>STM32，实时性强，工业主流</p>
+            </a>
+            <a class="card mini-card" href="/docs/hardware/linux/">
+              <h4>Linux 系列</h4>
+              <p>交叉编译、内核驱动、启动全链</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-strip">
+    <div class="home-container">
+      <div class="why-grid">
+        <div class="why-col">
+          <h3>为什么代码要贴真实输出</h3>
+          <p>教程最常见的错误不是讲错概念，而是给了一段跑不起来或者早就过时的代码。本站示例尽量在本机实测，输出直接贴原文，你能对照着确认自己走对了。</p>
+        </div>
+        <div class="why-col">
+          <h3>为什么不直接上框架</h3>
+          <p>会调 API 不等于会用。时序错了就是调不通，内存越界了就是莫名其妙重启——这些必须靠原理解决。每页都从「为什么是这样设计的」讲起。</p>
+        </div>
+        <div class="why-col">
+          <h3>零基础该从哪进</h3>
+          <p>想三天出成果：走<a href="/docs/quickstart/">快速上手</a>。想真学会：先<a href="/docs/software/python/">Python</a>建立编程直觉，或直接从<a href="/docs/software/c/">C</a>开始打地基。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 {{ end }}
