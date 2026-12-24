@@ -4,6 +4,12 @@
 # Production
 /build
 
+# Hugo staging / build artifacts
+/.site-build/
+/tools/
+/.hugo_build.lock
+/resources/
+
 # Generated files
 .docusaurus
 .cache-loader

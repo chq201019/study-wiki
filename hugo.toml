@@ -1,0 +1,35 @@
+baseURL = 'https://study.chennet.dpdns.org/'
+locale = 'zh-CN'
+title = 'chennet 的学习站'
+hasCJKLanguage = true
+
+contentDir = '.site-build/content'
+dataDir = '.site-build/data'
+i18nDir = '.site-build/i18n'
+publishDir = 'build'
+resourceDir = '.site-build/resources'
+
+disableKinds = ['taxonomy', 'term', 'section', 'rss']
+buildDrafts = true
+buildFuture = true
+buildExpired = true
+
+[params]
+tagline = '软件与硬件双主线：Python / C / C++ · ESP / STM / Linux'
+description = 'chennet 的学习站：软件与硬件双主线中文学习笔记与速查表。'
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions.passthrough]
+      enable = true
+      [markup.goldmark.extensions.passthrough.delimiters]
+        block = [['$$', '$$']]
+        inline = [['$', '$']]
+  [markup.highlight]
+    noClasses = false
+    style = 'github'
+    codeFences = true
+    guessSyntax = false
+    lineNos = false

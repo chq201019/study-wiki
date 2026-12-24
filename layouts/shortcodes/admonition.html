@@ -1,0 +1,9 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := "" -}}
+{{- with .Get "title" -}}{{- $title = . | base64Decode -}}{{- end -}}
+<div class="admonition admonition-{{ $type }}" role="note">
+<p class="admonition-title">{{ $title | markdownify }}</p>
+<div class="admonition-body">
+{{ .Inner | markdownify }}
+</div>
+</div>
