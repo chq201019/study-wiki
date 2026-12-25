@@ -213,7 +213,7 @@ cargo check --all-targets
 
 学完「错误案例：E0382 into_iter 消费后复用集合」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。把「错误案例：E0382 into_iter 消费后复用集合」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md) ｜ [下一节：错误案例：E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md) ｜ [下一节：错误案例：E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

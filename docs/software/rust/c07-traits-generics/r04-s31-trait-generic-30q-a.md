@@ -200,7 +200,7 @@ cargo test --all-targets
 
 围绕「trait/泛型 30 题精讲（上）概念与签名」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。下一节将继续围绕本章主题推进，遇到与「trait/泛型 30 题精讲（上）概念与签名」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md) ｜ [下一节：trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md) ｜ [下一节：trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

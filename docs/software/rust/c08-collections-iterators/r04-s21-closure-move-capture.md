@@ -207,7 +207,7 @@ cargo test --all-targets
 
 围绕「move 闭包所有权转移与线程使用」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。下一节将继续围绕本章主题推进，遇到与「move 闭包所有权转移与线程使用」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md) ｜ [下一节：Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md) ｜ [下一节：Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

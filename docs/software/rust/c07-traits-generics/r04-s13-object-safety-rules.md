@@ -203,7 +203,7 @@ cargo test --all-targets
 
 本节通过规则拆解、示例验证与分层练习梳理了「对象安全三条核心规则核对」，完成学习目标后应能独立写出并调试相关代码。把「对象安全三条核心规则核对」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md) ｜ [下一节：静态分发与动态分发性能取舍](./r04-s14-static-vs-dynamic-dispatch.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md) ｜ [下一节：静态分发与动态分发性能取舍](./r04-s14-static-vs-dynamic-dispatch.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

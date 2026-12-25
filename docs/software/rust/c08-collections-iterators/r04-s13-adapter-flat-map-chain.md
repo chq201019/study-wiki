@@ -188,7 +188,7 @@ cargo test --all-targets
 
 本节给出的「flat_map 与 chain 展开合并序列」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。下一节将继续围绕本章主题推进，遇到与「flat_map 与 chain 展开合并序列」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md) ｜ [下一节：zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md) ｜ [下一节：zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

@@ -203,7 +203,7 @@ cargo test --all-targets
 
 本节对「章末项目「插件式存储抽象」复盘与迁移验收」的讲解到此结束，下一节会在此基础上继续推进，如有疑问建议重新运行示例观察输出变化。在进入下一节之前，请把「章末项目「插件式存储抽象」复盘与迁移验收」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

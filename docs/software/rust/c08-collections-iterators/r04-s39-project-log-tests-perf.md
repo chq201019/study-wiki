@@ -205,7 +205,7 @@ cargo test --all-targets
 
 「章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。在进入下一节之前，请把「章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」错误处理与输出](./r04-s38-project-log-errors-output.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单](./r04-s40-project-log-acceptance.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」错误处理与输出](./r04-s38-project-log-errors-output.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单](./r04-s40-project-log-acceptance.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

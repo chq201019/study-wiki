@@ -197,7 +197,7 @@ cargo test --all-targets
 
 围绕「章末项目「日志聚合器 / 词频统计 CLI」需求与解析」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。建议把「章末项目「日志聚合器 / 词频统计 CLI」需求与解析」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」集合建模](./r04-s36-project-log-collections.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」集合建模](./r04-s36-project-log-collections.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

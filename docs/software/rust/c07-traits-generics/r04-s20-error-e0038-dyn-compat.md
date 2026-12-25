@@ -205,7 +205,7 @@ cargo check --all-targets
 
 本节给出的「常见错误 E0038 对象安全破坏修复」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。把「常见错误 E0038 对象安全破坏修复」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md) ｜ [下一节：高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md) ｜ [下一节：高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

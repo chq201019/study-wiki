@@ -193,7 +193,7 @@ cargo test --all-targets
 
 「章末项目「插件式存储抽象」单元测试与契约测试」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。继续前进前，可用一句话总结「章末项目「插件式存储抽象」单元测试与契约测试」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」错误枚举与重试](./r04-s38-project-plugin-error-model.md) ｜ [下一节：章末项目「插件式存储抽象」复盘与迁移验收](./r04-s40-project-plugin-review.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」错误枚举与重试](./r04-s38-project-plugin-error-model.md) ｜ [下一节：章末项目「插件式存储抽象」复盘与迁移验收](./r04-s40-project-plugin-review.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

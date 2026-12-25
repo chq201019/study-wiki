@@ -203,7 +203,7 @@ cargo test --all-targets
 
 学完「词频统计 CLI 预备：集合选型与文本规范化」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。在进入下一节之前，请把「词频统计 CLI 预备：集合选型与文本规范化」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md) ｜ [下一节：调试案例：词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md) ｜ [下一节：调试案例：词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

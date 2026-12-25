@@ -199,7 +199,7 @@ cargo test --all-targets
 
 本节给出的「多重 trait 约束与能力组合」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。继续前进前，可用一句话总结「多重 trait 约束与能力组合」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md) ｜ [下一节：supertrait 继承与父 trait 方法调用](./r04-s09-supertrait-requirements.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md) ｜ [下一节：supertrait 继承与父 trait 方法调用](./r04-s09-supertrait-requirements.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

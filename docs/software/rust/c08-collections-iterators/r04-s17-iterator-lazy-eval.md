@@ -201,7 +201,7 @@ cargo test --all-targets
 
 本节给出的「迭代器惰性求值与副作用时机」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。下一节将继续围绕本章主题推进，遇到与「迭代器惰性求值与副作用时机」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md) ｜ [下一节：DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md) ｜ [下一节：DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

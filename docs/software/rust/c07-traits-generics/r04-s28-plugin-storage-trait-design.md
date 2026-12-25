@@ -191,7 +191,7 @@ cargo test --all-targets
 
 把「插件式存储抽象 trait 边界设计」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。继续前进前，可用一句话总结「插件式存储抽象 trait 边界设计」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md) ｜ [下一节：插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md) ｜ [下一节：插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

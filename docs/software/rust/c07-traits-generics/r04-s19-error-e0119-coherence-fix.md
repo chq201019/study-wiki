@@ -204,7 +204,7 @@ cargo check --all-targets
 
 围绕「常见错误 E0119 冲突实现修复路径」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。下一节将继续围绕本章主题推进，遇到与「常见错误 E0119 冲突实现修复路径」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md) ｜ [下一节：常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md) ｜ [下一节：常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

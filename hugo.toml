@@ -15,8 +15,8 @@ buildFuture = true
 buildExpired = true
 
 [params]
-tagline = '软件与硬件双主线：Python / C / C++ · ESP / STM / Linux'
-description = 'chennet 的学习站：软件与硬件双主线中文学习笔记与速查表。'
+tagline = '软件与硬件双主线 · 多平台开发板引脚与错误码速查'
+description = 'chennet 的学习站：软件与硬件双主线中文教程与多平台速查表（ESP32 / STM32 / RP2040 / nRF52 / AVR / 8051 / MSP430 / Linux）。'
 
 [markup]
   [markup.goldmark]

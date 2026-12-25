@@ -205,7 +205,7 @@ cargo test --all-targets
 
 完成「章末项目「插件式存储抽象」内存与文件后端实现」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。把「章末项目「插件式存储抽象」内存与文件后端实现」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md) ｜ [下一节：章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md) ｜ [下一节：章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

@@ -208,7 +208,7 @@ cargo test --all-targets
 
 完成「zip、take、skip 对齐与截断」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。如果时间允许，把「zip、take、skip 对齐与截断」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md) ｜ [下一节：collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md) ｜ [下一节：collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

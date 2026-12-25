@@ -184,7 +184,7 @@ cargo test --all-targets
 
 学完「impl Trait 参数位置与返回位置差异」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。建议把「impl Trait 参数位置与返回位置差异」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md) ｜ [下一节：GAT 关联类型泛型预览与实践](./r04-s23-gat-associated-type-preview.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md) ｜ [下一节：GAT 关联类型泛型预览与实践](./r04-s23-gat-associated-type-preview.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

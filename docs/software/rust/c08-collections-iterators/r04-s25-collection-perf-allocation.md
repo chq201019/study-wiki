@@ -204,7 +204,7 @@ cargo test --all-targets
 
 本节给出的「集合预分配、引用复用与分配计数」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。在进入下一节之前，请把「集合预分配、引用复用与分配计数」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md) ｜ [下一节：错误案例：E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md) ｜ [下一节：错误案例：E0507 借用元素移出](./r04-s26-error-e0507-borrowed-move.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

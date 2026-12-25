@@ -194,7 +194,7 @@ cargo test --all-targets
 
 本节对「闭包不可变借用捕获与环境观察」的讲解到此结束，下一节会在此基础上继续推进，如有疑问建议重新运行示例观察输出变化。如果时间允许，把「闭包不可变借用捕获与环境观察」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md) ｜ [下一节：闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：DoubleEndedIterator 与 rev 双向消费](./r04-s18-double-ended-iterator.md) ｜ [下一节：闭包可变借用捕获与调用约束](./r04-s20-closure-capture-mut.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

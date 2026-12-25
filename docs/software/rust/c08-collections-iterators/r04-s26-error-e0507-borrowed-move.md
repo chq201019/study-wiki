@@ -219,7 +219,7 @@ cargo check --all-targets
 
 「错误案例：E0507 借用元素移出」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。如果时间允许，把「错误案例：E0507 借用元素移出」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md) ｜ [下一节：错误案例：E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md) ｜ [下一节：错误案例：E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

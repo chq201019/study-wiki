@@ -35,7 +35,7 @@ AI 写代码已经不是新鲜事，但**用网页聊天框辅助开发是明显
 嵌入式是 AI 辅助的重灾区兼高价值区：芯片型号庞杂、API 方言林立，agent 恰好最擅长"替你读文档、替你试错"；但它也最爱在这里**一本正经地编造不存在的寄存器和 API**，所以验收比提问更重要。这个专栏教你在嵌入式场景里把 agent 用对。
 
 :::tip[读者假设]
-你已经（或正在）跟完本站[快速上手](../quickstart/)或[完整教程](../course/)。agent 不能替代"你知道点灯是怎么回事"——它替代的是"你背不下 HAL 库的函数签名"和"你在编译报错里来回挣扎"。
+你已经（或正在）跟完本站[完整教程](../course/)。agent 不能替代"你知道点灯是怎么回事"——它替代的是"你背不下 HAL 库的函数签名"和"你在编译报错里来回挣扎"。
 :::
 
 ## 1. 先立三条原则
@@ -119,11 +119,11 @@ agent 偶尔会为"让编译通过"做错误但合法的改写（注释失败测
 
 ## 学习路径
 
-**起点**：从[提示词工程：任务书与技巧](./prompting)开始，前提是已经跟完[快速上手](../quickstart/)或[完整教程](../course/)的一部分——你得先知道点灯是怎么回事｜**总时长**：约 2～3 周
+**起点**：从[提示词工程：任务书与技巧](./prompting)开始，前提是已经跟完[完整教程](../course/)的一部分——你得先知道点灯是怎么回事｜**总时长**：约 2～3 周
 
 | 阶段 | 读什么 | 学完能做到 | 时长 |
 | --- | --- | --- | --- |
-| 0 · 准备 | [AI 辅助开发](./)、[快速上手](../quickstart/) | 能说出手上这个任务该用网页端聊天还是终端 agent，并装好 dsh 或 opencode 跑通一次 | 约 2 小时 |
+| 0 · 准备 | [AI 辅助开发](./) | 能说出手上这个任务该用网页端聊天还是终端 agent，并装好 dsh 或 opencode 跑通一次 | 约 2 小时 |
 | 1 · 任务书 | [提示词工程：任务书与技巧](./prompting) | 能对任意一个嵌入式小需求写出含目标、约束、验收标准的任务书，交给 agent 不需要返工补充 | 约 3 天 |
 | 2 · 融入流程 | [agent 开发工作流](./workflow)、[AI 辅助开发](./) | 能在自己的练习仓库跑完一轮「任务书 → agent 迭代 → 你验收 → 小步提交」，并留下可复用的仓库记忆文件 | 约 1 周 |
 | 3 · 验收 | [验证与快速排错](./pitfalls)、[错误码速查](../reference/error-codes) | 能按核对清单逐行审 agent 的 diff，并挑出它「编译通过但语义错误」的改写 | 约 1 周 |
@@ -142,26 +142,3 @@ agent 偶尔会为"让编译通过"做错误但合法的改写（注释失败测
 
 - [提示词工程：任务书与技巧](./prompting)——任务书写法 + 五个技巧包
 - [验证与快速排错](./pitfalls)——验收时对照核对清单
-
-## 模块目录（D01–D20）
-
-- [D01 总览与工具选型](./d01-overview-tools/index.md)（621 篇）
-- [D02 上下文与提示工程](./d02-context-prompting/index.md)（753 篇）
-- [D03 规格驱动开发](./d03-spec-driven/index.md)（528 篇）
-- [D04 编辑器与 CLI 代理实战](./d04-editor-cli-agents/index.md)（640 篇）
-- [D05 AI 辅助调试](./d05-ai-debugging/index.md)（443 篇）
-- [D06 AI 辅助测试](./d06-ai-testing/index.md)（493 篇）
-- [D07 AI 辅助代码审查](./d07-ai-code-review/index.md)（414 篇）
-- [D08 AI 辅助重构与迁移](./d08-ai-refactoring/index.md)（388 篇）
-- [D09 MCP / 工具调用 / Agent / Skills](./d09-mcp-agent-skills/index.md)（175 篇）
-- [D10 知识库与 RAG](./d10-knowledge-rag/index.md)（150 篇）
-- [D11 本地与云端模型选型](./d11-model-selection/index.md)（149 篇）
-- [D12 成本与配额管理](./d12-cost-quota/index.md)（150 篇）
-- [D13 安全、隐私与合规许可](./d13-security-compliance/index.md)（155 篇）
-- [D14 幻觉与事实核验](./d14-hallucination-verification/index.md)（177 篇）
-- [D15 嵌入式与硬件开发场景](./d15-embedded-hardware/index.md)（177 篇）
-- [D16 团队流程与治理](./d16-team-governance/index.md)（151 篇）
-- [D17 实测案例库](./d17-case-studies/index.md)（165 篇）
-- [D18 清单与模板库](./d18-checklists-templates/index.md)（178 篇）
-- [D19 评测与持续改进](./d19-evaluation-improvement/index.md)（157 篇）
-- [D20 维护与误区](./d20-maintenance-antipatterns/index.md)（142 篇）

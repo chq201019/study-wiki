@@ -201,7 +201,7 @@ cargo test --all-targets
 
 围绕「高阶生命周期约束 for 与回调 trait」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。如果时间允许，把「高阶生命周期约束 for 与回调 trait」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) ｜ [下一节：impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md) ｜ [下一节：impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

@@ -206,7 +206,7 @@ cargo test --all-targets
 
 围绕「map 与 filter 惰性适配器组合」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。继续前进前，可用一句话总结「map 与 filter 惰性适配器组合」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md) ｜ [下一节：flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md) ｜ [下一节：flat_map 与 chain 展开合并序列](./r04-s13-adapter-flat-map-chain.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

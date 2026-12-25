@@ -204,7 +204,7 @@ cargo test --all-targets
 
 「HashSet 与 BTreeSet 去重与集合运算」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。在进入下一节之前，请把「HashSet 与 BTreeSet 去重与集合运算」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md) ｜ [下一节：VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md) ｜ [下一节：VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

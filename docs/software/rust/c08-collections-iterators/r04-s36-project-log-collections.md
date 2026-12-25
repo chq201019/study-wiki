@@ -185,7 +185,7 @@ cargo test --all-targets
 
 本节给出的「章末项目「日志聚合器 / 词频统计 CLI」集合建模」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。在进入下一节之前，请把「章末项目「日志聚合器 / 词频统计 CLI」集合建模」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」迭代器管线](./r04-s37-project-log-iterators.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」迭代器管线](./r04-s37-project-log-iterators.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

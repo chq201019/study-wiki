@@ -190,7 +190,7 @@ cargo test --all-targets
 
 「VecDeque 环形缓冲与 rotate 操作」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。继续前进前，可用一句话总结「VecDeque 环形缓冲与 rotate 操作」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：HashSet 与 BTreeSet 去重与集合运算](./r04-s08-hashset-btreeset-ops.md) ｜ [下一节：哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：HashSet 与 BTreeSet 去重与集合运算](./r04-s08-hashset-btreeset-ops.md) ｜ [下一节：哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

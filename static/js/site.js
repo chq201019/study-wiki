@@ -383,9 +383,14 @@
     mermaidBlocks.forEach(function (b) {
       seq = seq.then(function () {
         return window.mermaid
-          .render(b.id + '-' + theme, b.src)
+          .parse(b.src)
+          .then(function () {
+            return window.mermaid.render(b.id + '-' + theme, b.src);
+          })
           .then(function (res) {
-            b.holder.innerHTML = res && res.svg ? res.svg : String(res || '');
+            var svg = res && res.svg ? res.svg : String(res || '');
+            if (/Syntax error in text|mermaid version/i.test(svg)) throw new Error('mermaid returned error svg');
+            b.holder.innerHTML = svg;
           })
           .catch(function (err) {
             console.warn('Mermaid render failed', err);

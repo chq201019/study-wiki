@@ -183,7 +183,7 @@ cargo test --all-targets
 
 本节通过规则拆解、示例验证与分层练习梳理了「闭包与迭代器管线组合实践」，完成学习目标后应能独立写出并调试相关代码。如果时间允许，把「闭包与迭代器管线组合实践」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md) ｜ [下一节：Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：Fn、FnMut、FnOnce 三阶闭包 trait](./r04-s22-fn-fnmut-fnonce-traits.md) ｜ [下一节：Cow 借用或拥有数据切换与 to_mut](./r04-s24-cow-borrow-or-owned.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

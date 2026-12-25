@@ -201,7 +201,7 @@ cargo test --all-targets
 
 完成「静态分发与动态分发性能取舍」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。下一节将继续围绕本章主题推进，遇到与「静态分发与动态分发性能取舍」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：对象安全三条核心规则核对](./r04-s13-object-safety-rules.md) ｜ [下一节：blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：对象安全三条核心规则核对](./r04-s13-object-safety-rules.md) ｜ [下一节：blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

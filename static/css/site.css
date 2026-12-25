@@ -31,9 +31,9 @@
   --sidebar-width: 300px;
   --toc-width: 240px;
   --navbar-height: 60px;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+  --font-sans: 'LXGW WenKai', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --font-mono: 'LXGW WenKai Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   --admonition-tip-bg: #e6f4ea;
   --admonition-tip-border: #2e8540;
   --admonition-note-bg: #e8f4fd;

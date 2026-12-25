@@ -200,7 +200,7 @@ cargo test --all-targets
 
 完成「迭代器改写循环 20 题精讲（下）」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。下一节将继续围绕本章主题推进，遇到与「迭代器改写循环 20 题精讲（下）」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md) ｜ [下一节：调试案例：日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md) ｜ [下一节：调试案例：日志聚合器设计与 E0502 借用冲突](./r04-s31-debug-log-aggregator-e0502.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

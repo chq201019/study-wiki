@@ -1,48 +1,55 @@
 ---
 title: 速查表
 sidebar_position: 1
-description: 引脚映射、API 对照、错误码、参考示例库与库版本清单：写代码卡住时按主题查，不需要按顺序读，每张表都标明适用型号与版本。
+description: 多平台软硬件速查总入口：引脚映射（每块开发板一页）、错误码、模块接线、跨平台 API 对照、库与版本清单、跨平台移植与参考示例。
 ---
 
 # 速查表
 
-查东西的地方，不需要按顺序读。
+查东西的地方，不需要按顺序读。所有速查表都按 **ESP32、STM32、RP2040/RP2350、nRF52、AVR/ATmega、8051/STC、MSP430、Linux 开发板** 多平台整理。
 
 | 页面 | 什么时候用 |
 | --- | --- |
-| [引脚映射](./pinout) | 接任何模块前先确认引脚能不能用 |
-| [常用模块接线速查](./module-wiring) | **拿到一个模块不知道怎么接的时候** |
-| [Arduino ↔ IDF API 对照](./api-map) | 需要用 IDF 重写 Arduino 代码时 |
-| [错误码速查](./error-codes) | **出现报错时第一个查的地方** |
-| [参考示例库](./examples) | 不知道从哪开始写时，直接抄官方例程 |
-| [库与版本清单](./libraries) | 装库、选版本、排查版本差异 |
-| [跨型号移植指南](./porting) | 换 ESP32 家族内型号时 |
-| [其他芯片专栏](../chips/) | **换 STM32 等其他主流芯片时** |
+| [引脚映射](./pinout/) | 接线前确认引脚能不能用；覆盖 36 块开发板，每块板子一页 |
+| [错误码速查](./error-codes/) | 出现报错、启动失败、总线无应答时先查这里 |
+| [常用模块接线速查](./module-wiring/) | 拿到模块不知道怎么接、I2C 上拉/电平怎么处理时 |
+| [跨平台 API 对照](./api-map/) | 把代码从 Arduino / ESP-IDF 换到 STM32、Pico SDK、Zephyr、AVR/8051/MSP430 或 Linux 时 |
+| [库与版本清单](./libraries/) | 装 SDK、选库、查版本搭配与版本查询命令时 |
+| [跨型号/跨平台移植指南](./porting/) | 换芯片、换厂商、换架构时逐项核对差异 |
+| [参考示例库](./examples/) | 不知道从哪开始写时，直接找各平台官方例程 |
+| [开发板图鉴](../hardware/boards/) | 看某块板子的完整介绍、开箱验证与实机坑 |
 | [AI 辅助开发专栏](../ai-coding/) | 用 AI 辅助开发、想拦住 AI 幻觉时 |
 
-## 全站通用约定
+## 平台覆盖
 
-| 项 | 值 |
-| --- | --- |
-| 芯片 | ESP32-S3-WROOM-1 |
-| 调试串口 | GPIO43(TX) / GPIO44(RX)，115200 8N1 |
-| Arduino 核心 | arduino-esp32 3.3.x |
-| ESP-IDF | v5.5.x |
-| **禁止使用** | **GPIO35 / GPIO36 / GPIO37**（Flash/PSRAM 占用） |
-| 深度睡眠可唤醒引脚 | GPIO0～GPIO21（RTC 域） |
+| 平台组 | 代表型号 / 开发板 | 从哪进入 |
+| --- | --- | --- |
+| ESP32 家族 | ESP32-S3、ESP32-C3、ESP32-C6、ESP32-S2、ESP32-CAM、WROOM-1 | [ESP 引脚映射](./pinout/#esp32-家族10-块) · [ESP32 零基础](../hardware/esp-basics/) |
+| STM32 | F103C8T6 蓝板、F4、G4、H7、L4、NUCLEO、最小系统板 | [STM32 引脚映射](./pinout/#stm32-系列8-块) · [STM32 深讲](../chips/stm32/) |
+| RP2040 / RP2350 | Raspberry Pi Pico / Pico W / Pico 2、RP2040 参考设计 | [RP2040/RP2350 引脚映射](./pinout/#mcu-与其他芯片10-块) |
+| nRF52 / nRF54 | nRF52840 DK、Dongle、nRF52 开发板 | [nRF52 引脚映射](./pinout/#mcu-与其他芯片10-块) |
+| AVR / 8051 / MSP430 | Arduino UNO（ATmega328P）、ATmega328P、STC8051、STC 最小系统板、MSP430G2553 | [MCU 引脚映射](./pinout/#mcu-与其他芯片10-块) |
+| Linux 开发板 | 树莓派 4B/5/Zero、香橙派、RK3568、ROCK Pi、全志 H 系列 | [Linux 开发板引脚映射](./pinout/#linux-开发板8-块) |
 
-## 学习路径
+## 全站版本基线（2026-12）
 
-速查表不是顺序阅读线——它按「你正卡在哪一步」来用。下面五个阶段只要查对应那一行的表，前后顺序不重要；想按页读一条完整的学习线，去[完整教程](../course/)的学习路径｜**总时长**：查表本身几分钟，随用随查
+| 平台 | 教程基线 | 说明 |
+| --- | --- | --- |
+| ESP32 | ESP-IDF v5.5.x · arduino-esp32 3.3.x | 主推 ESP32-S3；换型号查[移植指南](./porting/) |
+| STM32 | STM32CubeF1/F4/G4/H7/L4 · HAL/LL | 以具体系列固件包与参考手册为准 |
+| RP2040 / RP2350 | Pico SDK 2.x · CMake + Ninja | 开发板默认 CDC 串口与 SWD |
+| nRF52 | nRF Connect SDK（Zephyr）· nrfx | 目标板与外设引脚以 devicetree 为准 |
+| AVR | avr-gcc / avr-libc / avrdude | UNO 默认 5 V 逻辑电平 |
+| 8051 | SDCC / Keil C51 / STC-ISP | STC 系列注意冷启动下载与 5 V 供电 |
+| MSP430 | MSP430 GCC / TI CCS / Energia | LaunchPad 板载调试器可直接下载 |
+| Linux 开发板 | 内核 + libgpiod · i2c-tools · spidev | 用户态优先 libgpiod / i2c-dev，别依赖已弃用 sysfs |
 
-| 阶段 | 读什么 | 学完能做到 | 时长 |
-| --- | --- | --- | --- |
-| 0 · 刚装环境 | [库与版本清单](./libraries)、[ESP 系列开发板](../hardware/boards/esp/) | 能在自己的电脑上确认 ESP-IDF 与 arduino-esp32 版本匹配，并认出自己手上是哪块板 | 约 1 小时 |
-| 1 · 第一次接线 | [引脚映射](./pinout)、[电平与接口](../hardware/power-levels) | 接模块前能自己核对引脚是否被 Flash/PSRAM 占用、电平是否匹配，不烧器件 | 约 1 小时 |
-| 2 · 第一次报错 | [错误码速查](./error-codes)、[ESP-IDF 常用外设代码手册](../hardware/esp-idf-peripherals) | 拿到任意一条编译错误或 panic，能在两分钟内查到原因并给出修复动作 | 约 2 小时 |
-| 3 · 写不动了 | [参考示例库](./examples)、[Arduino ↔ IDF API 对照](./api-map)、[硬件开发](../hardware/) | 能从官方例程改出自己要的功能，并把 Arduino 写法逐行翻成 IDF | 约 3 天 |
-| 4 · 换芯片移植 | [跨型号移植指南](./porting)、[其他芯片](../chips/) | 换一块 ESP32 家族型号或其他厂商芯片时，能列出必须改的引脚、外设与工具链清单 | 约 1 天 |
+## 怎么用
 
-**卡住怎么办**：本页表格里没找到入口，就去[软件编程](../software/)按主题找；想系统学而不是查，回[完整教程](../course/)按阶段走。
+1. **先查引脚**：拿到任何板子先看 [引脚映射](./pinout/) 对应板页，确认电源、地、strapping/禁止脚，再分总线。
+2. **再查接线**：模块供电电压、上拉、共地、电平转换见 [常用模块接线速查](./module-wiring/)。
+3. **报错先查错误码**：[错误码速查](./error-codes/) 按平台给出常见返回码、启动失败与排查步骤。
+4. **写代码卡住查 API / 版本 / 例程**：[API 对照](./api-map/)、[库与版本清单](./libraries/)、[参考示例库](./examples/)。
+5. **换平台查移植清单**：[跨型号/跨平台移植指南](./porting/)。
 
-**学完之后**：查表查顺了之后，把踩过的坑补进[错误码速查](./error-codes)——这是全站复用率最高的页面。
+**学完或卡住**：系统学习从 [完整教程](../course/) 或 [硬件开发](../hardware/) 进；软件语言从 [软件编程](../software/) 进。

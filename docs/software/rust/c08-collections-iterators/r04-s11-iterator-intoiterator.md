@@ -214,7 +214,7 @@ cargo test --all-targets
 
 回顾「Iterator 与 IntoIterator 的 for 循环脱糖」的关键在于把规则、报错与验收命令对应起来，建议不看答案重做一次编程任务。把「Iterator 与 IntoIterator 的 for 循环脱糖」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md) ｜ [下一节：map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：哈希随机种子与稳定输出排序策略](./r04-s10-collection-hash-order.md) ｜ [下一节：map 与 filter 惰性适配器组合](./r04-s12-adapter-map-filter.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

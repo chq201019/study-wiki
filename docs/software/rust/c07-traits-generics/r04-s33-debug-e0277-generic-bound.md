@@ -207,7 +207,7 @@ cargo check --all-targets
 
 完成「调试案例：E0277 泛型约束与关联类型缺失」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。继续前进前，可用一句话总结「调试案例：E0277 泛型约束与关联类型缺失」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md) ｜ [下一节：调试案例：E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md) ｜ [下一节：调试案例：E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

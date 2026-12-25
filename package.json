@@ -6,7 +6,8 @@
     "build": "node scripts/build-site.mjs",
     "prepare:content": "node scripts/prepare-content.mjs",
     "build:nav": "node scripts/build-nav.mjs",
-    "rewrite:links": "node scripts/rewrite-links.mjs"
+    "rewrite:links": "node scripts/rewrite-links.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "katex": "^0.16.47",

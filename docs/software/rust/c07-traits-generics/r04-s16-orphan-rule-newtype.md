@@ -194,7 +194,7 @@ cargo test --all-targets
 
 完成「孤儿规则与 newtype 本地包装实现」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。继续前进前，可用一句话总结「孤儿规则与 newtype 本地包装实现」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md) ｜ [下一节：关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md) ｜ [下一节：关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

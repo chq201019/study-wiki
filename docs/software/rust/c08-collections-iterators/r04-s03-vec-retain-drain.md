@@ -193,7 +193,7 @@ cargo test --all-targets
 
 本节给出的「Vec retain 与 drain 批量清理」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。把「Vec retain 与 drain 批量清理」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md) ｜ [下一节：String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md) ｜ [下一节：String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

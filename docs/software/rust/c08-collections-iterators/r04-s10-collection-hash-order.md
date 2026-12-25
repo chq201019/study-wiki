@@ -190,7 +190,7 @@ cargo test --all-targets
 
 本节对「哈希随机种子与稳定输出排序策略」的讲解到此结束，下一节会在此基础上继续推进，如有疑问建议重新运行示例观察输出变化。如果时间允许，把「哈希随机种子与稳定输出排序策略」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md) ｜ [下一节：Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：VecDeque 环形缓冲与 rotate 操作](./r04-s09-vecdeque-ring-buffer.md) ｜ [下一节：Iterator 与 IntoIterator 的 for 循环脱糖](./r04-s11-iterator-intoiterator.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

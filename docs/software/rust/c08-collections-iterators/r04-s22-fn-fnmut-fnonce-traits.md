@@ -201,7 +201,7 @@ cargo test --all-targets
 
 「Fn、FnMut、FnOnce 三阶闭包 trait」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。如果时间允许，把「Fn、FnMut、FnOnce 三阶闭包 trait」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) ｜ [下一节：闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) ｜ [下一节：闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

@@ -203,7 +203,7 @@ cargo test --all-targets
 
 把「trait 关联函数与构造器约定」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。如果时间允许，把「trait 关联函数与构造器约定」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：默认方法定义与实现类型覆盖策略](./r04-s02-default-method-override.md) ｜ [下一节：关联类型声明与 impl 中的具体类型绑定](./r04-s04-associated-type-basics.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：默认方法定义与实现类型覆盖策略](./r04-s02-default-method-override.md) ｜ [下一节：关联类型声明与 impl 中的具体类型绑定](./r04-s04-associated-type-basics.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

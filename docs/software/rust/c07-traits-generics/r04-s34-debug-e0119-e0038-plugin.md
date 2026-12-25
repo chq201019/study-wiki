@@ -228,7 +228,7 @@ cargo check --all-targets
 
 把「调试案例：E0119 冲突实现与 E0038 对象安全」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。继续前进前，可用一句话总结「调试案例：E0119 冲突实现与 E0038 对象安全」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md) ｜ [下一节：章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md) ｜ [下一节：章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

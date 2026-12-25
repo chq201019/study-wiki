@@ -192,7 +192,7 @@ cargo test --all-targets
 
 把「trait/泛型 30 题精讲（下）找错与实现」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。建议把「trait/泛型 30 题精讲（下）找错与实现」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md) ｜ [下一节：调试案例：E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md) ｜ [下一节：调试案例：E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

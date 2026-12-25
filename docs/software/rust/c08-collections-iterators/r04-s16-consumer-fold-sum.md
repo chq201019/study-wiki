@@ -220,7 +220,7 @@ cargo test --all-targets
 
 「fold 与 sum 状态折叠和类型标注」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。下一节将继续围绕本章主题推进，遇到与「fold 与 sum 状态折叠和类型标注」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md) ｜ [下一节：迭代器惰性求值与副作用时机](./r04-s17-iterator-lazy-eval.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：collect 目标类型推断与 Turbofish](./r04-s15-consumer-collect.md) ｜ [下一节：迭代器惰性求值与副作用时机](./r04-s17-iterator-lazy-eval.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

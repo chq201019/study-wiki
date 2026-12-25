@@ -222,7 +222,7 @@ cargo check --all-targets
 
 回顾「错误案例：E0502 闭包捕获与集合借用冲突」的关键在于把规则、报错与验收命令对应起来，建议不看答案重做一次编程任务。把「错误案例：E0502 闭包捕获与集合借用冲突」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md) ｜ [下一节：迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0382 into_iter 消费后复用集合](./r04-s27-error-e0382-intoiter-reuse.md) ｜ [下一节：迭代器改写循环 20 题精讲（上）](./r04-s29-iterator-rewrite-20q-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

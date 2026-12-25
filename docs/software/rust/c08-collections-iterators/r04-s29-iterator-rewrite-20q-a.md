@@ -214,7 +214,7 @@ cargo test --all-targets
 
 把「迭代器改写循环 20 题精讲（上）」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。建议把「迭代器改写循环 20 题精讲（上）」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md) ｜ [下一节：迭代器改写循环 20 题精讲（下）](./r04-s30-iterator-rewrite-20q-b.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：错误案例：E0502 闭包捕获与集合借用冲突](./r04-s28-error-e0502-closure-capture.md) ｜ [下一节：迭代器改写循环 20 题精讲（下）](./r04-s30-iterator-rewrite-20q-b.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

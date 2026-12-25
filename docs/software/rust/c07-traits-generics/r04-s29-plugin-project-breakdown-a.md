@@ -189,7 +189,7 @@ cargo test --all-targets
 
 回顾「插件式存储抽象项目拆解（一）需求与接口」的关键在于把规则、报错与验收命令对应起来，建议不看答案重做一次编程任务。如果时间允许，把「插件式存储抽象项目拆解（一）需求与接口」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md) ｜ [下一节：调试案例：多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md) ｜ [下一节：调试案例：多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

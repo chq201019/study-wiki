@@ -207,7 +207,7 @@ cargo check --all-targets
 
 回顾「调试案例：日志聚合借用链 E0505」的关键在于把规则、报错与验收命令对应起来，建议不看答案重做一次编程任务。继续前进前，可用一句话总结「调试案例：日志聚合借用链 E0505」最重要的不变量，并确认自己知道违反它时的报错信号。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：词频统计 collect 类型推断 E0282](./r04-s33-debug-wordfreq-collect-e0282.md) ｜ [下一节：章末项目「日志聚合器 / 词频统计 CLI」需求与解析](./r04-s35-project-log-spec-parsing.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

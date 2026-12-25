@@ -188,7 +188,7 @@ cargo test --all-targets
 
 学完「章末项目「插件式存储抽象」错误枚举与重试」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。在进入下一节之前，请把「章末项目「插件式存储抽象」错误枚举与重试」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md) ｜ [下一节：章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md) ｜ [下一节：章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

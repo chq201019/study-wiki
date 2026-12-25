@@ -197,7 +197,7 @@ cargo test --all-targets
 
 完成「Cow 借用或拥有数据切换与 to_mut」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。在进入下一节之前，请把「Cow 借用或拥有数据切换与 to_mut」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md) ｜ [下一节：集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：闭包与迭代器管线组合实践](./r04-s23-closure-iterator-pipeline.md) ｜ [下一节：集合预分配、引用复用与分配计数](./r04-s25-collection-perf-allocation.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

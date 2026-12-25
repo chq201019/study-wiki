@@ -203,7 +203,7 @@ cargo test --all-targets
 
 本节通过规则拆解、示例验证与分层练习梳理了「泛型结构体字段与 impl 约束」，完成学习目标后应能独立写出并调试相关代码。建议把「泛型结构体字段与 impl 约束」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：泛型函数单 trait 约束写法](./r04-s05-generic-function-bound.md) ｜ [下一节：where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：泛型函数单 trait 约束写法](./r04-s05-generic-function-bound.md) ｜ [下一节：where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

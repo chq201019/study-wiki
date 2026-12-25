@@ -205,7 +205,7 @@ cargo test --all-targets
 
 学完「HashMap entry API 一次查找更新」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。把「HashMap entry API 一次查找更新」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：String 拼接、format 与 parse 转换](./r04-s05-string-push-format-parse.md) ｜ [下一节：BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：String 拼接、format 与 parse 转换](./r04-s05-string-push-format-parse.md) ｜ [下一节：BTreeMap 有序遍历与范围查询](./r04-s07-btreemap-ordered-iteration.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

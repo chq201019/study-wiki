@@ -212,7 +212,7 @@ cargo test --all-targets
 
 本节给出的「切片索引、get 与 split_at 边界」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。建议把「切片索引、get 与 split_at 边界」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：Vec 容量、扩容策略与 with_capacity](./r04-s01-vec-capacity-growth.md) ｜ [下一节：Vec retain 与 drain 批量清理](./r04-s03-vec-retain-drain.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：Vec 容量、扩容策略与 with_capacity](./r04-s01-vec-capacity-growth.md) ｜ [下一节：Vec retain 与 drain 批量清理](./r04-s03-vec-retain-drain.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

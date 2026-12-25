@@ -183,7 +183,7 @@ cargo test --all-targets
 
 「为自定义类型实现 Iterator 与 Item」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。如果时间允许，把「为自定义类型实现 Iterator 与 Item」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) ｜ [下一节：插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) ｜ [下一节：插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

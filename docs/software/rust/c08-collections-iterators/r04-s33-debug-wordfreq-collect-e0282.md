@@ -224,7 +224,7 @@ cargo check --all-targets
 
 把「调试案例：词频统计 collect 类型推断 E0282」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。下一节将继续围绕本章主题推进，遇到与「调试案例：词频统计 collect 类型推断 E0282」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：词频统计 CLI 预备：集合选型与文本规范化](./r04-s32-wordfreq-cli-prep.md) ｜ [下一节：调试案例：日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：词频统计 CLI 预备：集合选型与文本规范化](./r04-s32-wordfreq-cli-prep.md) ｜ [下一节：调试案例：日志聚合借用链 E0505](./r04-s34-debug-log-borrow-chain-e0505.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

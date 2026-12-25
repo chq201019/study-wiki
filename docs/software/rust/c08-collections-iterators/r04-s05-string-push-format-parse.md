@@ -214,7 +214,7 @@ cargo test --all-targets
 
 本节对「String 拼接、format 与 parse 转换」的讲解到此结束，下一节会在此基础上继续推进，如有疑问建议重新运行示例观察输出变化。下一节将继续围绕本章主题推进，遇到与「String 拼接、format 与 parse 转换」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) ｜ [下一节：HashMap entry API 一次查找更新](./r04-s06-hashmap-entry-api.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：String 与 &str 的 UTF-8 边界和切片风险](./r04-s04-string-str-utf8.md) ｜ [下一节：HashMap entry API 一次查找更新](./r04-s06-hashmap-entry-api.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

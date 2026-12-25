@@ -186,7 +186,7 @@ cargo test --all-targets
 
 回顾「TryFrom 与 TryInto 可失败转换」的关键在于把规则、报错与验收命令对应起来，建议不看答案重做一次编程任务。下一节将继续围绕本章主题推进，遇到与「TryFrom 与 TryInto 可失败转换」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：From 与 Into 转换 trait 设计](./r04-s25-conversion-from-into.md) ｜ [下一节：为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：From 与 Into 转换 trait 设计](./r04-s25-conversion-from-into.md) ｜ [下一节：为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

@@ -206,7 +206,7 @@ cargo test --all-targets
 
 把「Vec 容量、扩容策略与 with_capacity」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。在进入下一节之前，请把「Vec 容量、扩容策略与 with_capacity」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [下一节：切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [下一节：切片索引、get 与 split_at 边界](./r04-s02-vec-slice-indexing.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

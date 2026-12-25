@@ -219,7 +219,7 @@ cargo test --all-targets
 
 学完「From 与 Into 转换 trait 设计」后，请把示例输出与错误清单整理进个人笔记，遇到相邻章节问题时可以快速回查。在进入下一节之前，请把「From 与 Into 转换 trait 设计」的关键命令与预期输出记录到实验笔记中，便于后续复现。
 
-- [本章目录](./index.mdx) ｜ [上一节：运算符重载 Add 与 Mul 实现](./r04-s24-operator-overloading-add-mul.md) ｜ [下一节：TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：运算符重载 Add 与 Mul 实现](./r04-s24-operator-overloading-add-mul.md) ｜ [下一节：TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

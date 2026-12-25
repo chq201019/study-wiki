@@ -195,7 +195,7 @@ cargo test --all-targets
 
 本节对「supertrait 继承与父 trait 方法调用」的讲解到此结束，下一节会在此基础上继续推进，如有疑问建议重新运行示例观察输出变化。把「supertrait 继承与父 trait 方法调用」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：多重 trait 约束与能力组合](./r04-s08-multiple-trait-bounds.md) ｜ [下一节：静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：多重 trait 约束与能力组合](./r04-s08-multiple-trait-bounds.md) ｜ [下一节：静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

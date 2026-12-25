@@ -213,7 +213,7 @@ cargo test --all-targets
 
 「collect 目标类型推断与 Turbofish」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。建议把「collect 目标类型推断与 Turbofish」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) ｜ [下一节：fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：zip、take、skip 对齐与截断](./r04-s14-adapter-zip-take-skip.md) ｜ [下一节：fold 与 sum 状态折叠和类型标注](./r04-s16-consumer-fold-sum.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

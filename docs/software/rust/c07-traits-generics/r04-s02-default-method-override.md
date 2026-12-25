@@ -197,7 +197,7 @@ cargo test --all-targets
 
 「默认方法定义与实现类型覆盖策略」的学习以可验证输出收尾，若预期输出与实际结果不一致，请回到示例说明处逐段核对。建议把「默认方法定义与实现类型覆盖策略」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：trait 定义与为自定义类型实现基础方法](./r04-s01-trait-definition-impl-basics.md) ｜ [下一节：trait 关联函数与构造器约定](./r04-s03-associated-function-constructor.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：trait 定义与为自定义类型实现基础方法](./r04-s01-trait-definition-impl-basics.md) ｜ [下一节：trait 关联函数与构造器约定](./r04-s03-associated-function-constructor.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

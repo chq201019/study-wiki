@@ -190,7 +190,7 @@ cargo test --all-targets
 
 围绕「章末项目「插件式存储抽象」trait 契约设计」的知识已经覆盖概念、示例、坑点与练习，接下来可把其中一条检查项带入真实项目试跑。建议把「章末项目「插件式存储抽象」trait 契约设计」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：调试案例：E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md) ｜ [下一节：章末项目「插件式存储抽象」内存与文件后端实现](./r04-s36-project-plugin-backends.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：调试案例：E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md) ｜ [下一节：章末项目「插件式存储抽象」内存与文件后端实现](./r04-s36-project-plugin-backends.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

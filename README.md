@@ -1,69 +1,84 @@
-# chennet 的学习站 · ESP32 / 编程中文教程
+# chennet 的学习站 · 软件 / 硬件 / 多平台速查
 
-一个开源的**中文编程与嵌入式教程站**源码。用 [Hugo](https://gohugo.io/) 构建（配套 Node 脚本做内容预处理、导航生成、链接重写与 Pagefind 分片搜索索引），纯静态、无后端依赖。
+一个开源的**中文编程与嵌入式教程站**源码，使用 [Hugo](https://gohugo.io/) 构建，配套 Node 脚本完成内容预处理、导航生成、链接重写与 Pagefind 分片搜索索引，纯静态、无后端依赖。
 
-> **线上站点**：<https://study.chennet.dpdns.org>
-> **内容后台**：<https://study.chennet.dpdns.org/admin/>
-> **仓库地址**：<https://github.com/chq201019/study-wiki>
+> **线上站点**：<https://study.chennet.dpdns.org>  
+> **内容后台**：<https://study.chennet.dpdns.org/admin/>  
+> **GitHub 仓库**：<https://github.com/chq201019/study-wiki>
 
-## 这个站讲什么
+## 这个站有什么
 
-两条主线，各自独立成篇：
-
-| 主线 | 内容 | 入口 |
+| 板块 | 内容 | 入口 |
 | --- | --- | --- |
-| **软件编程** | Python · C · C++，从语法到内存模型、并发、工程化 | `docs/software/` |
-| **硬件开发** | ESP32（S3 主线）· STM32 · Linux 嵌入式 | `docs/hardware/` |
+| **软件编程** | Python / C / C++ / Rust 四门语言主线（含零基础教程）＋ 算法、系统网络、测试、安全、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh | `docs/software/` |
+| **硬件开发** | ESP32（S3 主线 + ESP32 零基础）、STM32（零基础）、Linux 嵌入式；25 个硬件专题；开发板图鉴（36 块板卡） | `docs/hardware/` |
+| **完整教程** | ESP32-S3 完整教程 L0～L7（预备知识 → 工程化与毕业项目） | `docs/course/` |
+| **其他芯片** | STM32 深讲专栏、AVR/8051/MSP430/国产 MCU 等 | `docs/chips/` |
+| **AI 辅助开发** | 提示词工程（任务书与技巧）、agent 开发工作流、验证与快速排错 | `docs/ai-coding/` |
+| **多平台速查表** | 引脚映射（36 块开发板，每块一页）、错误码、模块接线、API 对照、库与版本、跨平台移植、参考示例 | `docs/reference/` |
 
-外加：
+### 多平台覆盖
 
-- **快速上手**（`docs/quickstart/`）：全程米思齐拖积木，零基础做出能跑的东西，不讲原理
-- **速查表**（`docs/reference/`）：引脚映射、常用模块接线、API 对照、错误码、示例库、库版本
-- **实战项目**（`docs/course/l7-engineering/projects/`）：五个可直接动手的完整项目，接线 + 代码 + 验收标准
-- **AI 辅助开发**（`docs/ai-coding/`）：怎么让 agent 真正干活，而不是产出一堆看起来对的代码
-- **学科专区**（`docs/subjects/`）：高中数学 / 物理 / 化学复习专题，考点、公式、例题与易错点
+ESP32 家族（S3 / C3 / C6 / S2 / classic / CAM / WROOM）、STM32（F103 Blue Pill / F4 / G4 / H7 / L4 / NUCLEO / 最小系统板）、RP2040/RP2350（Pico / Pico 2）、nRF52/nRF52840 DK、AVR/ATmega328P（Arduino UNO）、8051/STC（STC89C52RC / STC8H）、MSP430G2553、Linux 开发板（树莓派 4B/5/Zero、香橙派、RK3568、ROCK Pi、全志 H 系列）。
 
 ## 内容原则
 
-这个站的代码示例尽量**在本机实测**过，输出直接贴原文；凡是无法实测的地方会明确标注依据来源。勘误时优先修「读者照着做会出错」的问题——比如错误的引脚号、编译不过的分区表、说反的机制。
-
-每页统一结构：目标 → 原理 → 接线/配置 → 代码 → 验证 → 常见坑 → 下一步。
+- 代码示例尽量**本机实测**，输出贴原文；无法实测处注明依据来源。
+- 每页统一结构：目标 → 原理 → 接线/配置 → 代码 → 验证 → 常见坑 → 下一步。
+- 速查表按“引脚/错误码/接线/API/移植”组织，所有平台口径统一、可互相跳转。
 
 ## 本地开发
 
 ```bash
-npm install          # 安装 KaTeX / Mermaid / Pagefind
-npm run build        # 内容预处理 → Hugo → 链接重写 → Pagefind 分片索引，产出 build/
+npm install
+npm run build        # 内容预处理 → 导航生成 → Hugo → 链接重写 → Pagefind 分片索引，产出 build/
+npm run check:links  # 检查站内链接与静态资源引用
 ```
 
-Hugo 可执行文件默认放在 `tools/bin/hugo.exe`（Windows）或 `tools/bin/hugo`（Linux），也可用环境变量 `HUGO_BIN` 指定；需要 Hugo v0.172.x。
-构建脚本会按 24MB/4000 页把文档切成多个分片分别建立 Pagefind 索引，避免整站索引内存占用过高。
-
-技术栈：Hugo 0.172 + Goldmark + Node 构建脚本 + Pagefind 分片搜索 + KaTeX + Mermaid。
+Hugo 可执行文件默认使用 PATH 中的 `hugo`（或通过 `HUGO_BIN` 指定），需要 Hugo v0.172.x。Pagefind 会按 24MB/4000 页自动分片索引。
 
 ## 目录结构
 
 ```text
 docs/
-├── software/            Python / C / C++（每条线有「零基础」与「进阶」两档）
+├── software/            Python / C / C++ / Rust 主线、零基础教程与横向专题
 ├── hardware/
-│   ├── esp-basics/      ESP32 零基础
-│   ├── stm-basics/      STM32 零基础
-│   └── linux/           Linux 进阶（含 linux-basics/）
-├── course/              ESP32 完整教程 L0~L7（l7-engineering/projects/ 为五个实战项目）
+│   ├── esp/             ESP 系列导览
+│   ├── esp-basics/      ESP32 零基础完整教程
+│   ├── stm/             硬件 STM32 系列导览
+│   ├── stm-basics/      STM32 零基础完整教程
+│   ├── linux/           Linux 嵌入式深入
+│   ├── linux-basics/    Linux 零基础完整教程
+│   ├── boards/          开发板图鉴（36 块板卡）
+│   └── ...              25 个硬件专题（电源、PCB、射频、电机、BMS 等）
+├── course/              ESP32 完整教程 L0～L7
 ├── chips/               STM32 深讲 + 其他芯片
-├── quickstart/          米思齐快速上手
-├── reference/           速查表
-├── subjects/            学科专区（数学 / 物理 / 化学）
-└── ai-coding/           AI 辅助开发
+├── ai-coding/           AI 辅助开发（总览 + 提示词 + 工作流 + 排错）
+└── reference/           多平台速查表
+    ├── pinout/          每块开发板一页引脚映射（36 页）
+    ├── error-codes/     多平台错误码
+    ├── module-wiring/   多平台模块接线
+    ├── api-map/         跨平台 API 对照
+    ├── porting/         跨型号 / 跨平台移植
+    ├── libraries/       多平台库与版本清单
+    └── examples/        多平台官方示例入口
 
-static/img/diagrams/     示意图（由 scripts/gen_diagrams*.py 生成，可重跑）
-scripts/                 示意图生成器 + 内容校验脚本
+layouts/                 Hugo 模板
+static/css/site.css      站点样式（字体：霞鹜文楷 / 霞鹜文楷 Mono，自托管于 static/fonts/）
+static/js/site.js        主题、侧栏、KaTeX、Mermaid、搜索交互
+scripts/                 构建与校验脚本
+  build-site.mjs         prepare-content → build-nav → Hugo → rewrite-links → Pagefind
+  build-nav.mjs          生成导航与侧边栏数据（scripts/sidebars.cjs 定义侧栏结构）
+  check-links.mjs        站内链接与静态资源检查
 ```
+
+## 字体
+
+全站正文与标题使用 **霞鹜文楷（LXGW WenKai）**，代码使用 **霞鹜文楷 Mono（LXGW WenKai Mono）**；字体文件已自托管在 `static/fonts/lxgw-wenkai/`，许可证见同目录 `OFL.txt`。字体按 unicode-range 分片，不依赖外部 CDN。
 
 ## 部署
 
-站点已从 Docusaurus 迁移到 Hugo（2026-12-24）。线上服务器 `/opt/study-wiki/` 的目录约定：
+线上服务器 `/opt/study-wiki/` 的目录约定：
 
 ```text
 workspace/   站点源码（Hugo + Node 构建脚本），内容后台读写这里
@@ -72,24 +87,7 @@ publish.sh   发布脚本：替换 www + 预压缩 + reload nginx
 admin/       内容后台服务（零依赖 Node）
 ```
 
-本地或服务器构建都需要 Node.js >= 20，以及 Hugo v0.172.x（Windows 放 `tools/bin/hugo.exe`，Linux 放 `/usr/local/bin/hugo`）。
-
-### 方式一：内容后台（只改 `docs/` 时最快）
-
-打开 <https://study.chennet.dpdns.org/admin/> → 输密码 → 点页面 → 改 → **保存并发布**。
-
-后台自动完成：备份旧版到 `backups/` → `npm run build`（Hugo + Pagefind）→ `publish.sh build` 替换 `www/` 并重载 nginx。**构建失败不会影响线上**，仍是上一个可用版本。编辑框上方有「选择图片」，上传后自动插入 `![说明](路径)`。
-
-> ⚠️ 后台只接受 `docs/**/*.md` / `.mdx`。改模板、脚本或配置（`layouts/`、`scripts/`、`hugo.toml` 等）要走方式二。
-
-### 方式二：本地改完推送
-
-```bash
-npm install
-npm run build                          # 本地确认构建通过
-```
-
-同步源码到服务器 `/opt/study-wiki/workspace`，然后在服务器构建并发布：
+构建并发布：
 
 ```bash
 cd /opt/study-wiki/workspace
@@ -97,11 +95,9 @@ npm run build
 sh /opt/study-wiki/publish.sh build
 ```
 
-服务器重建前请留意磁盘空间：`build/` 约 7GB，`www/` 约 8GB，`publish.sh` 采用同盘替换，不额外复制整份产物。
+后台每次保存只接受 `docs/**/*.md|mdx`；改模板、样式、脚本或 `hugo.toml` 需要走本地/服务器源码构建。
 
 ### 回滚
-
-后台每次保存都在 `backups/` 留了旧版，覆盖回 `workspace/docs/` 后重新构建发布即可：
 
 ```bash
 ls -t /opt/study-wiki/backups/ | head
@@ -109,55 +105,14 @@ cp /opt/study-wiki/backups/<文件名>.bak /opt/study-wiki/workspace/docs/<原�
 cd /opt/study-wiki/workspace && npm run build && sh /opt/study-wiki/publish.sh build
 ```
 
-### 常见故障
-
-| 现象 | 原因 | 处理 |
-| --- | --- | --- |
-| 发布后页面没变化 | 只改了 `docs/` 之外的文件 | 配置类改动走方式二，后台不处理 |
-| 构建内存不足 | Pagefind 分片并发过高 | 加 `PAGEFIND_SHARDS_CONCURRENCY=1` 重跑 |
-| 后台打不开 | `study-admin` 服务挂了 | `systemctl status study-admin` / `journalctl -u study-admin -f` |
-| 站点 502 | nginx 或 cloudflared 异常 | `nginx -t && systemctl reload nginx` |
-
-### 部署前自检
-
-本地 `npm run build` 必须通过——确认 `build/index.html`、`build/docs/*/index.html`、`build/pagefind/shards.json` 均生成。
-
-## 内容校验
-
-提交前跑这几个脚本（本地几秒钟，能拦下绝大多数构建失败）：
-
-```bash
-node scripts/check_sidebar.js         # sidebars.ts 语法
-python scripts/check_docid.py         # doc id 与文件名一致
-python scripts/check_jsx_safe.py      # 正文裸 < 会被当 JSX
-python scripts/check_links.py         # 相对链接是否指向真实页面
-python scripts/check_mdx_all.py       # admonition ::: 配对
-python scripts/check_frontmatter.py   # frontmatter 合法性
-```
-
-示意图可重跑生成：
-
-```bash
-python scripts/gen_diagrams.py        # 输出到 static/img/diagrams/
-```
-
 ## 约定
 
-- 每页 frontmatter 必须有 `title` / `sidebar_position` / `description`
-- `index.mdx` 不要写 `id:`（会整体替换路径 id，多个 index 会撞车）
-- 站内链接指向目录首页写 `../xxx/`，不写 `../xxx/index`
-- admonition 用方括号标题语法 `:::tip[标题]`；MDX 不支持 `<!-- -->` 注释
-- 数学公式用 KaTeX：行内 `$...$`，块级 `$$...$$`（`remark-math` + `rehype-katex`，CSS 在 `src/client/katex-css.ts` 引入，字体随构建自托管）
-- 正文里要写**字面美元符号**必须转义成 `\$`（否则会被当成公式起始）
-- 一页不超过约 2000 行，超了就拆
+- 每页 frontmatter 必须有 `title` / `description`（可选 `sidebar_position`）。
+- 站内链接指向目录首页写 `../xxx/` 或 `../xxx/index.mdx`，不需要写旧 Docusaurus 的 `id:`。
+- 提示块使用 `:::tip[标题]`、`:::warning[...]`、`:::danger[...]`、`:::info[...]` 等语法。
+- 数学公式用 KaTeX：`$...$` / `$$...$$`；正文中的字面美元符号写成 `\$`。
+- 一页建议不超过约 2000 行，超了就拆页。
 
 ## 许可
 
 本仓库**全部内容**（教程文字、图片、脚本、站点代码）统一采用 [MIT License](./LICENSE)。
-
-这意味着你可以自由地：**使用、复制、修改、合并、发布、分发、再许可、销售** —— 包括商业用途，
-无需通知作者、无需分成。唯一要求是保留版权声明与许可声明。
-
-> 本项目此前对教程内容使用 CC BY-NC-SA 4.0（禁止商业使用）。
-> 自本次提交起统一改为 MIT，**此前的非商业限制不再适用于后续版本**。
-

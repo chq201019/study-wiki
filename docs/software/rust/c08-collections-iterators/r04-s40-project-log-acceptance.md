@@ -208,7 +208,7 @@ cargo test --all-targets
 
 完成「章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单」后，可以尝试把代码改成一个失败变体再修复，这能加深对编译器提示与规则依据的记忆。建议把「章末项目「日志聚合器 / 词频统计 CLI」验收与交付清单」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘](./r04-s39-project-log-tests-perf.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：章末项目「日志聚合器 / 词频统计 CLI」测试与性能复盘](./r04-s39-project-log-tests-perf.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

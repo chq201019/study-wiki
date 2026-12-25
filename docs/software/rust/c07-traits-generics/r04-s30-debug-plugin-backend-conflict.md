@@ -221,7 +221,7 @@ cargo check --all-targets
 
 把「调试案例：多后端返回类型冲突与泛型封装」的示例与本章主题对照，能更清楚看到它在整体工程流程中的位置与作用。建议把「调试案例：多后端返回类型冲突与泛型封装」练习中的失败案例保留下来，它们是后续复习与代码评审时最有价值的清单来源。
 
-- [本章目录](./index.mdx) ｜ [上一节：插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md) ｜ [下一节：trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md) ｜ [下一节：trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

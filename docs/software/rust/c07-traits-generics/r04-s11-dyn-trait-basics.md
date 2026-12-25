@@ -191,7 +191,7 @@ cargo test --all-targets
 
 本节给出的「trait object 与 dyn Trait 引用语义」验证命令可直接复用，建议连同工具链版本一起保存到实验记录。如果时间允许，把「trait object 与 dyn Trait 引用语义」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md) ｜ [下一节：Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md) ｜ [下一节：Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

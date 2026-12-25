@@ -23,7 +23,7 @@
         </div>
       </div>
         {{- else }}
-      <a class="navbar-link navbar-link-right" href="{{ .href }}">{{ .label }}</a>
+      <a class="navbar-link navbar-link-right" href="{{ .href }}"{{ if strings.HasPrefix .href "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
         {{- end }}
       {{- end }}
     </nav>
@@ -61,7 +61,7 @@
       </div>
     </details>
       {{- else }}
-    <a class="mobile-top-link" href="{{ .href }}">{{ .label }}</a>
+    <a class="mobile-top-link" href="{{ .href }}"{{ if strings.HasPrefix .href "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
       {{- end }}
     {{- end }}
     <button class="mobile-search-btn search-open" type="button">搜索文档…</button>

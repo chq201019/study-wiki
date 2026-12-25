@@ -202,7 +202,7 @@ cargo test --all-targets
 
 「关联类型与泛型参数建模对照」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。如果时间允许，把「关联类型与泛型参数建模对照」示例改写成带测试的小模块，再对照下一节主题观察扩展方式。
 
-- [本章目录](./index.mdx) ｜ [上一节：孤儿规则与 newtype 本地包装实现](./r04-s16-orphan-rule-newtype.md) ｜ [下一节：常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：孤儿规则与 newtype 本地包装实现](./r04-s16-orphan-rule-newtype.md) ｜ [下一节：常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

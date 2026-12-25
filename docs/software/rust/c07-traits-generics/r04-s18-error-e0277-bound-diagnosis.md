@@ -204,7 +204,7 @@ cargo check --all-targets
 
 「常见错误 E0277 trait 约束不满足诊断」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。把「常见错误 E0277 trait 约束不满足诊断」与相邻章节知识点联系起来，尝试画出输入、处理与输出的简单关系图。
 
-- [本章目录](./index.mdx) ｜ [上一节：关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md) ｜ [下一节：常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md) ｜ [下一节：常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 

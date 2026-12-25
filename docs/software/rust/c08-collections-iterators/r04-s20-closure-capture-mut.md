@@ -214,7 +214,7 @@ cargo test --all-targets
 
 「闭包可变借用捕获与调用约束」的重点落在可运行示例与可复现验收上，继续下一节前请确认自己能解释关键约束与边界。下一节将继续围绕本章主题推进，遇到与「闭包可变借用捕获与调用约束」相关的前置概念不清时，可随时返回本节重读。
 
-- [本章目录](./index.mdx) ｜ [上一节：闭包不可变借用捕获与环境观察](./r04-s19-closure-capture-borrow.md) ｜ [下一节：move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../cheatsheets/platforms/index.md)
+- [本章目录](./index.mdx) ｜ [上一节：闭包不可变借用捕获与环境观察](./r04-s19-closure-capture-borrow.md) ｜ [下一节：move 闭包所有权转移与线程使用](./r04-s21-closure-move-capture.md) ｜ [Rust 教程总入口](../index.mdx) ｜ [嵌入式 Rust 专栏](../../rust-embedded/index.mdx) ｜ [参考栏目：通信总线入口](../../../reference/index.mdx) ｜ [硬件速查表入口](../../../reference/index.mdx)
 
 ---
 
