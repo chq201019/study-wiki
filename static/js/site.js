@@ -54,12 +54,14 @@
   function openDrawer() {
     if (!drawer) return;
     drawer.classList.add('open');
+    doc.body.classList.add('drawer-open');
     if (drawerBackdrop) drawerBackdrop.hidden = false;
     $$('[data-drawer-toggle]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
   }
   function closeDrawer() {
     if (!drawer) return;
     drawer.classList.remove('open');
+    doc.body.classList.remove('drawer-open');
     if (drawerBackdrop) drawerBackdrop.hidden = true;
     $$('[data-drawer-toggle]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
   }
@@ -238,11 +240,13 @@
   function openSidebar() {
     if (!docSidebar) return;
     docSidebar.classList.add('open');
+    doc.body.classList.add('sidebar-open');
     if (sidebarBackdrop) sidebarBackdrop.hidden = false;
   }
   function closeSidebar() {
     if (!docSidebar) return;
     docSidebar.classList.remove('open');
+    doc.body.classList.remove('sidebar-open');
     if (sidebarBackdrop) sidebarBackdrop.hidden = true;
   }
   $$('[data-sidebar-toggle]').forEach(function (btn) {
@@ -663,8 +667,28 @@
     pageInput.focus();
   }
 
+  /* ------------------------------------------------------- responsive tweaks */
+  function wrapTables() {
+    $$('.markdown table').forEach(function (table) {
+      if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+      var wrap = doc.createElement('div');
+      wrap.className = 'table-scroll';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
+  }
+
+  function closeMobileOverlays() {
+    if (window.innerWidth > 996) {
+      closeDrawer();
+      closeSidebar();
+    }
+  }
+  window.addEventListener('resize', closeMobileOverlays);
+
   /* ------------------------------------------------------------- kick off */
   function boot() {
+    wrapTables();
     initMath();
     initMermaid();
   }

@@ -35,6 +35,8 @@
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4a7 7 0 108.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
+      {{ partial "github-badge.html" (dict "class" "github-badge--header") }}
+      <a class="github-icon-link" href="{{ (hugo.Data.nav.github).html_url | default "https://github.com/chq201019/study-wiki" }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库">{{ partial "github-icon.html" . }}</a>
     </div>
   </div>
 </header>
@@ -65,5 +67,6 @@
       {{- end }}
     {{- end }}
     <button class="mobile-search-btn search-open" type="button">搜索文档…</button>
+    <div class="mobile-drawer-github">{{ partial "github-badge.html" (dict "class" "github-badge--drawer") }}</div>
   </nav>
 </aside>

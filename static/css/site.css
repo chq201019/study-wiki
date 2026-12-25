@@ -100,6 +100,8 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--navbar-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -109,6 +111,7 @@ body {
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -427,6 +430,10 @@ kbd {
 /* Mobile drawer */
 .mobile-drawer-backdrop {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 400;
   background: rgba(0, 0, 0, 0.45);
@@ -550,6 +557,7 @@ kbd {
   flex: 0 0 var(--sidebar-width);
   width: var(--sidebar-width);
   height: calc(100vh - var(--navbar-height));
+  height: calc(100dvh - var(--navbar-height));
   position: sticky;
   top: var(--navbar-height);
   overflow-y: auto;
@@ -713,6 +721,10 @@ kbd {
 
 .sidebar-backdrop {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 340;
   background: rgba(0, 0, 0, 0.45);
@@ -731,8 +743,9 @@ kbd {
 
 .doc-topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.35rem 0.75rem;
   padding: 0.85rem 0 0.25rem;
 }
 
@@ -754,6 +767,7 @@ kbd {
 }
 
 .breadcrumbs {
+  min-width: 0;
   padding: 0.25rem 0;
   font-size: 0.84rem;
 }
@@ -832,6 +846,7 @@ kbd {
   position: sticky;
   top: calc(var(--navbar-height) + 1rem);
   max-height: calc(100vh - var(--navbar-height) - 2rem);
+  max-height: calc(100dvh - var(--navbar-height) - 2rem);
   overflow-y: auto;
   padding: 0.25rem 0 1rem 1rem;
   border-left: 1px solid var(--border-subtle);
@@ -884,10 +899,13 @@ kbd {
    -------------------------------------------------------------------------- */
 
 .markdown {
+  min-width: 0;
+  max-width: 100%;
   color: var(--text);
   font-size: 1rem;
   line-height: 1.78;
   word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .markdown > :first-child {
@@ -903,6 +921,7 @@ kbd {
   margin: 1.6em 0 0.6em;
   line-height: 1.35;
   font-weight: 700;
+  overflow-wrap: break-word;
   scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
@@ -986,9 +1005,28 @@ kbd {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   border-collapse: collapse;
   margin: 1.1rem 0;
   font-size: 0.92rem;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.1rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.table-scroll > table {
+  display: table;
+  width: 100%;
+  min-width: max-content;
+  margin: 0;
+  overflow: visible;
 }
 
 .markdown th,
@@ -1006,6 +1044,7 @@ kbd {
 }
 
 .markdown tr:nth-child(2n) td {
+  background: var(--bg-subtle);
   background: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
 }
 
@@ -1022,9 +1061,11 @@ kbd {
 }
 
 .markdown pre {
+  max-width: 100%;
   margin: 1rem 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 8px;
   background: var(--code-bg);
   border: 1px solid var(--border-subtle);
@@ -1191,6 +1232,7 @@ kbd {
   margin: 1rem 0;
   padding: 0.75rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   background: var(--bg-elevated);
@@ -1327,7 +1369,7 @@ kbd {
 
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(250px, 1.35fr);
   gap: 1.5rem 1.25rem;
 }
 
@@ -1482,9 +1524,10 @@ kbd {
 
 .card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem 0.5rem;
   margin-bottom: 0.5rem;
 }
 
@@ -1500,7 +1543,7 @@ kbd {
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-size: 0.75rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .card-meta {
@@ -1688,12 +1731,20 @@ kbd {
 
 .search-modal {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 700;
 }
 
 .search-overlay {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(2px);
@@ -1991,5 +2042,290 @@ kbd {
   .search-dialog {
     margin-top: 4vh;
     max-height: 88vh;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   GitHub badge & responsive compatibility fixes
+   -------------------------------------------------------------------------- */
+
+body.search-modal-open,
+body.drawer-open,
+body.sidebar-open {
+  overflow: hidden;
+}
+
+.github-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1a8ec9 0%, #14608a 100%);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(20, 96, 138, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.github-badge:hover {
+  color: #ffffff;
+  text-decoration: none;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(20, 96, 138, 0.35);
+}
+
+.github-badge-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #167eb5;
+}
+
+.github-badge-logo svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.github-badge-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.github-badge-name {
+  max-width: 172px;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.github-badge-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.github-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  white-space: nowrap;
+}
+
+.github-meta-item svg {
+  width: 11px;
+  height: 11px;
+}
+
+.github-badge--header {
+  flex: 0 0 auto;
+}
+
+.github-icon-link {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #1a8ec9 0%, #14608a 100%);
+  color: #ffffff;
+}
+
+.github-icon-link:hover {
+  color: #ffffff;
+  filter: brightness(1.06);
+}
+
+.github-icon-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.footer-github {
+  margin-top: 0.85rem;
+}
+
+.github-badge--footer {
+  width: 100%;
+  max-width: 260px;
+  padding: 0.55rem 0.7rem;
+}
+
+.github-badge--drawer {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+}
+
+.mobile-drawer-github {
+  padding: 0.85rem 0.25rem 0;
+}
+
+@media (max-width: 1100px) {
+  .footer-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 996px) {
+  .doc-sidebar {
+    height: auto;
+    max-height: calc(100vh - var(--navbar-height));
+    max-height: calc(100dvh - var(--navbar-height));
+  }
+}
+
+@media (max-width: 860px) {
+  .github-badge--header {
+    display: none;
+  }
+  .github-icon-link {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 720px) {
+  .doc-main {
+    padding: 0 0.85rem 2.25rem;
+  }
+  .markdown {
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+  .markdown h1 {
+    font-size: 1.55rem;
+  }
+  .markdown h2 {
+    font-size: 1.28rem;
+  }
+  .markdown th,
+  .markdown td {
+    padding: 0.42rem 0.55rem;
+  }
+  .markdown table {
+    font-size: 0.85rem;
+  }
+  .markdown pre {
+    padding: 0.8rem 0.85rem;
+    font-size: 0.82rem;
+  }
+  .search-dialog {
+    width: 94vw;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin-top: 3vh;
+  }
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-col:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --navbar-height: 54px;
+  }
+  .navbar-inner {
+    gap: 0.35rem;
+    padding: 0 0.5rem;
+  }
+  .navbar-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .navbar-brand {
+    gap: 0.4rem;
+    font-size: 0.92rem;
+  }
+  .navbar-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .navbar-title {
+    max-width: 30vw;
+  }
+  .navbar-actions {
+    gap: 0;
+  }
+  .navbar-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .github-icon-link {
+    width: 34px;
+    height: 34px;
+  }
+  .hero-inner {
+    padding: 2rem 0 1.8rem;
+  }
+  .hero-title {
+    font-size: 1.65rem;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+  .hero-buttons .btn {
+    width: 100%;
+  }
+  .card {
+    padding: 1.15rem;
+  }
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+  .footer-col:last-child {
+    grid-column: auto;
+  }
+  .doc-tags {
+    align-items: flex-start;
+  }
+}
+
+/* iOS / touch momentum scrolling & safe areas */
+.doc-sidebar,
+.mobile-drawer,
+.toc-inner,
+.search-results {
+  -webkit-overflow-scrolling: touch;
+}
+
+.navbar-inner {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.footer-inner {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (max-width: 480px) {
+  .navbar-inner {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
   }
 }

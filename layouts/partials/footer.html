@@ -10,6 +10,9 @@
           <li><a href="{{ .href }}"{{ if strings.HasPrefix .href "mailto:" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a></li>
           {{- end }}
         </ul>
+        {{- if .githubUnderEmail }}
+        <div class="footer-github">{{ partial "github-badge.html" (dict "class" "github-badge--footer") }}</div>
+        {{- end }}
       </div>
       {{- end }}
     </div>

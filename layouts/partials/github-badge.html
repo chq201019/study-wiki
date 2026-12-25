@@ -1,0 +1,18 @@
+{{- $gh := hugo.Data.nav.github -}}
+{{- $cls := .class | default "" -}}
+{{- $name := $gh.full_name | default "chq201019/study-wiki" -}}
+{{- $url := $gh.html_url | default "https://github.com/chq201019/study-wiki" -}}
+{{- $license := $gh.license | default "MIT" -}}
+{{- $stars := $gh.stars | default 0 -}}
+{{- $forks := $gh.forks | default 0 -}}
+<a class="github-badge {{ $cls }}" href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库：{{ $name }}">
+  <span class="github-badge-logo" aria-hidden="true">{{ partial "github-icon.html" . }}</span>
+  <span class="github-badge-body">
+    <span class="github-badge-name">{{ $name }}</span>
+    <span class="github-badge-meta">
+      <span class="github-meta-item" title="许可证"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="7" r="1.4" fill="currentColor"/></svg>{{ $license }}</span>
+      <span class="github-meta-item" title="Stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>{{ $stars }}</span>
+      <span class="github-meta-item" title="Forks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="19" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 7.2v2.3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.2M12 12.5v4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>{{ $forks }}</span>
+    </span>
+  </span>
+</a>

@@ -104,7 +104,7 @@ function readFrontmatter(abs) {
   }
 }
 
-function main() {
+async function main() {
   const rawSidebars = require('./sidebars.cjs');
   const docs = walkDocs();
   const docsById = new Map();
@@ -239,6 +239,34 @@ function main() {
   };
   const toNav = (to, label) => ({label, href: normalizeHref(to)});
   const GITHUB_URL = 'https://github.com/chq201019/study-wiki';
+  const github = {
+    full_name: 'chq201019/study-wiki',
+    html_url: GITHUB_URL,
+    stars: 1,
+    forks: 0,
+    license: 'MIT',
+    branch: 'main',
+  };
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    const resp = await fetch('https://api.github.com/repos/chq201019/study-wiki', {
+      headers: {'User-Agent': 'study-wiki-build', Accept: 'application/vnd.github+json'},
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (resp.ok) {
+      const data = await resp.json();
+      github.full_name = data.full_name || github.full_name;
+      github.html_url = data.html_url || github.html_url;
+      github.stars = Number.isFinite(data.stargazers_count) ? data.stargazers_count : github.stars;
+      github.forks = Number.isFinite(data.forks_count) ? data.forks_count : github.forks;
+      github.license = (data.license && (data.license.spdx_id || data.license.name)) || github.license;
+      github.branch = data.default_branch || github.branch;
+    }
+  } catch (err) {
+    console.warn('[nav] GitHub metadata fallback:', err && err.message ? err.message : err);
+  }
 
   const navbar = {
     title: 'chennet 的学习站',
@@ -292,7 +320,6 @@ function main() {
           docNav('reference/examples', '参考示例库（多平台）'),
         ],
       },
-      {label: 'GitHub', href: GITHUB_URL},
     ],
   };
 
@@ -336,11 +363,11 @@ function main() {
       links: [
         toNav('/docs/chips/', '其他芯片'),
         toNav('/docs/ai-coding/', 'AI 辅助开发'),
-        {label: 'GitHub 仓库', href: GITHUB_URL},
       ],
     },
     {
       title: '联系',
+      githubUnderEmail: true,
       links: [{label: '邮箱 chq201019@163.com', href: 'mailto:chq201019@163.com'}],
     },
   ];
@@ -376,6 +403,7 @@ function main() {
     pages,
     navbar,
     footer,
+    github,
   };
   fs.mkdirSync(DATA_DIR, {recursive: true});
   fs.writeFileSync(OUT_FILE, JSON.stringify(nav), 'utf8');
@@ -384,4 +412,7 @@ function main() {
   console.log(`[nav] ${Object.keys(sidebarTrees).length} sidebars, ${docs.length} pages, duplicate sidebar docs: ${duplicateAssignments}, nav.json ${sizeKb}KB (${secs}s)`);
 }
 
-main();
+main().catch((err) => {
+  console.error("[nav] failed:", err && err.message ? err.message : err);
+  process.exit(1);
+});
