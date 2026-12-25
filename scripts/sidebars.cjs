@@ -266,9 +266,9 @@ const REFERENCE_SIDEBAR = [
 
 const AI_SIDEBAR = [
   {type: 'doc', id: 'ai-coding/index', label: 'AI 辅助开发总览'},
-  {type: 'doc', id: 'ai-coding/prompting', label: '提示词工程：任务书与技巧'},
-  {type: 'doc', id: 'ai-coding/workflow', label: 'agent 开发工作流'},
-  {type: 'doc', id: 'ai-coding/pitfalls', label: '验证与快速排错'},
+  {type: 'doc', id: 'ai-coding/prompting', label: '任务书模板与常用提示词'},
+  {type: 'doc', id: 'ai-coding/workflow', label: '开发流程与实战示例'},
+  {type: 'doc', id: 'ai-coding/pitfalls', label: '验收清单与排错'},
 ];
 
 const rawSidebars = {

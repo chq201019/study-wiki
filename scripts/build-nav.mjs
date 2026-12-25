@@ -301,9 +301,9 @@ async function main() {
         label: 'AI 辅助开发',
         items: [
           docNav('ai-coding/index', 'AI 辅助开发总览'),
-          docNav('ai-coding/prompting', '提示词工程：任务书与技巧'),
-          docNav('ai-coding/workflow', 'agent 开发工作流'),
-          docNav('ai-coding/pitfalls', '验证与快速排错'),
+          docNav('ai-coding/prompting', '任务书模板与常用提示词'),
+          docNav('ai-coding/workflow', '开发流程与实战示例'),
+          docNav('ai-coding/pitfalls', '验收清单与排错'),
         ],
       },
       {
