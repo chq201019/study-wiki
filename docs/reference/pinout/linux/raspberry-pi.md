@@ -1,7 +1,8 @@
 ---
 title: "树莓派（Raspberry Pi 5 / 4B） 引脚映射"
-sidebar_label: "树莓派（Raspberry Pi 5 / 4B）"
 description: "树莓派（Raspberry Pi 5 / 4B） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 3
+tags: ["速查表"]
 ---
 
 # 树莓派（Raspberry Pi 5 / 4B） 引脚映射

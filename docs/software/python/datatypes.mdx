@@ -1,46 +1,877 @@
 ---
-category: software
-description: 深讲 str/list/dict/set/tuple 的 CPython 实现：list 动态数组与扩容策略、dict 开放寻址与哈希冲突、set 原理、切片协议、深浅拷贝、推导式与排序。
-id: datatypes
+title: "内建数据类型"
+description: "深讲 str/list/dict/set/tuple 的 CPython 实现：list 动态数组与扩容策略、dict 开放寻址与哈希冲突、set 原理、切片协议、深浅拷贝、推导式与排序。"
 sidebar_position: 4
-sources:
-- FreeRTOS Official Documentation and Kernel Source
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-06
-- 基础入门
-- GPIO/中断/定时器
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/python
-- inplace
-title: 内建数据类型（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 内建数据类型
+
+本章按主题分为 3 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 内建数据类型
+
+**本页学什么**：不只学会用这五种容器，而是搞清**它们各自的实现方式**——由此你才能回答「这个场景该用哪个」「为什么这样写快、那样写慢」。
+
+这一页是本线最重要的原理页之一。**选错容器带来的性能差距，可以轻松到 10 万倍**（本页有实测数据）。
+
+### 1. list：CPython 的动态数组
+
+![Python list 内部结构：list 对象 → ob_item 指针 → 已分配槽位数组，len 与实际容量的区别](/img/diagrams/python-list-growth.svg)
 
 
+#### 结构
 
-# 内建数据类型（分页版）
+![Python dict 内部结构：索引数组存 entries 下标，entries 数组按插入顺序排列，冲突用开放寻址探测](/img/diagrams/py-dict-hashtable.svg)
 
-本页原为 838 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
 
-| # | 页面 |
-| --- | --- |
-| 1 | [内建数据类型](./datatypes-01) |
-| 2 | [dict：哈希表](./datatypes-02) |
-| 3 | [tuple：不可变序列](./datatypes-03) |
+Python 的 `list` 不是链表，而是**动态数组**——一块连续的内存，里面存的不是对象本身，而是**指向对象的指针**。
+
+```mermaid
+flowchart LR
+    subgraph L["list 对象"]
+        H["ob_item 指针数组<br/>容量 allocated=8"]
+        N["ob_size = 5<br/>（实际长度）"]
+    end
+    H --> P0["→ 对象 0"]
+    H --> P1["→ 对象 1"]
+    H --> P2["→ 对象 2"]
+    H --> P3["→ 对象 3"]
+    H --> P4["→ 对象 4"]
+    H --> E5["空槽"]
+    H --> E6["空槽"]
+    H --> E7["空槽"]
+```
+
+理解「存的是指针」这一点，能解释三件事：
+
+1. 列表可以装**不同类型**的东西（指针大小固定，指向什么无所谓）
+2. `[1, "a", [2]]` 合法
+3. 列表本身占用的是**连续内存**，所以按下标访问是 O(1)——和 C 数组一样快
+
+#### 为什么必须扩容
+
+![Python list 容量增长：第一次 append 分配 4 个槽位，之后按约 1.125 倍加常数扩容，均摊 O(1) 但偶发 O(n)](/img/diagrams/py-list-growth-curve.svg)
+
+
+数组容量固定，而 `append` 要不断加元素。最简单的做法是每次 append 都重新分配一块更大的内存、把旧数据拷过去——但那样每次都是 O(n)，n 次 append 就是 O(n²)，非常慢。
+
+CPython 用的是**过分配（over-allocation）**：每次扩容分配**比需要更多**的空间，把后续多次 append 的成本摊平。这就是常说的**均摊 O(1)**。
+
+实测扩容过程（监听 `sys.getsizeof` 的变化）：
+
+```python
+import sys
+
+lst = []
+prev = sys.getsizeof(lst)
+print(f"len=0  sizeof={prev}")
+for i in range(1, 40):
+    lst.append(i)
+    size = sys.getsizeof(lst)
+    if size != prev:
+        print(f"len={len(lst):2}  sizeof: {prev} -> {size}")
+        prev = size
+```
+
+```text
+len=0  sizeof=56
+len=1  sizeof: 56 -> 88
+len=5  sizeof: 88 -> 120
+len=9  sizeof: 120 -> 184
+len=17 sizeof: 184 -> 248
+len=25 sizeof: 248 -> 312
+len=33 sizeof: 312 -> 376
+```
+
+观察容量变化（每个指针 8 字节，减去 56 字节的对象头）：
+
+| 触发扩容时的长度 | 新容量（元素数） | 增长规律 |
+| --- | --- | --- |
+| 0 → 1 | 4 | 首次分配 4 |
+| 4 → 5 | 8 | 8 |
+| 8 → 9 | 16 | 16 |
+| 16 → 17 | 24 | +8 |
+| 24 → 25 | 32 | +8 |
+| 32 → 33 | 40 | +8 |
+
+CPython 的实际策略是 `new_allocated = (size + (size >> 3) + 6) & ~3`，也就是**大约 1/8 的额外余量**（再向下对齐到 4 的倍数），前期近似翻倍、后期按 1/8 增长。它比「每次翻倍」更省内存（翻倍可能造成近 50% 的浪费）。
+
+:::info[均摊 O(1) 是什么意思]
+单次 `append` 偶尔是 O(n)（要拷贝），但把 n 次 append 加起来是 O(n)，所以**平均每次是 O(1)**。这就是「均摊分析」。
+
+对比一下：如果每次都精确分配（不留余量），n 次 append 是 O(n²)。过分配把这个降到了 O(n)。
+:::
+
+#### 缩容：pop 会释放内存吗
+
+```python
+import sys
+
+big = list(range(1000))
+print("1000 个元素:", sys.getsizeof(big))
+
+while big:
+    big.pop()
+print("全部 pop 后:", sys.getsizeof(big))
+```
+
+```text
+1000 个元素: 8056
+全部 pop 后: 56
+```
+
+**会释放。** 但注意：缩容的触发条件是长度降到**容量的一半以下**，而且不会缩到比原长度更小。所以 `pop` 大量元素确实能回收内存——这点和其他一些语言的实现不同。
+
+:::warning[`clear()` 和 `del lst[:]` 才真正清空]
+如果你只是想清空并立刻回收内存，用 `lst.clear()`。而 `lst = []` 是**绑定一个新列表**，旧列表要等没有引用后才被回收——如果还有别的标签指着它，内存不会释放。
+:::
+
+#### 时间复杂度速查
+
+| 操作 | 复杂度 | 说明 |
+| --- | --- | --- |
+| `lst[i]` 按下标访问 | O(1) | 连续内存直接偏移 |
+| `lst.append(x)` | 均摊 O(1) | 可能触发扩容拷贝 |
+| `lst.pop()` 尾部 | O(1) | |
+| `lst.pop(0)` / `insert(0, x)` | **O(n)** | 要整体搬移元素 |
+| `x in lst` | **O(n)** | 线性扫描 |
+| `lst[i] = x` | O(1) | |
+| `del lst[i]` | O(n) | 搬移 |
+| `len(lst)` | O(1) | 直接读 `ob_size` |
+
+**`pop(0)` 是 O(n)** 这一点值得单独记住：它要把它后面所有元素往前挪一位。需要频繁从头部取元素时，用 `collections.deque`（第 9 页讲）。
+
+实测差距：
+
+```python
+import timeit
+
+t_list = timeit.timeit("l.pop(0)", setup="l=list(range(10000))", number=2000)
+t_deque = timeit.timeit("d.popleft()",
+                        setup="from collections import deque; d=deque(range(10000))",
+                        number=2000)
+print(f"list.pop(0)   = {t_list:.4f}s")
+print(f"deque.popleft = {t_deque:.4f}s")
+print(f"慢了 {t_list / t_deque:.0f} 倍")
+```
+
+```text
+list.pop(0)   = 0.0020s
+deque.popleft = 0.0000s
+慢了 51 倍
+```
+
+### 2. 切片：协议与细节
+
+切片语法 `[start:stop:step]`，**左闭右开**（含 start，不含 stop）。
+
+```python
+s = [0, 1, 2, 3, 4, 5]
+print("s[1:4]  ", s[1:4])      # [1, 2, 3]
+print("s[:3]   ", s[:3])       # [0, 1, 2]
+print("s[3:]   ", s[3:])       # [3, 4, 5]
+print("s[::2]  ", s[::2])      # [0, 2, 4]
+print("s[::-1] ", s[::-1])     # [5, 4, 3, 2, 1, 0]
+print("s[-2:]  ", s[-2:])      # [4, 5]
+print("s[:-2]  ", s[:-2])      # [0, 1, 2, 3]
+print("s[10:20]", s[10:20])    # []  越界不报错
+```
+
+```text
+s[1:4]   [1, 2, 3]
+s[:3]    [0, 1, 2]
+s[3:]    [3, 4, 5]
+s[::2]   [0, 2, 4]
+s[::-1]  [5, 4, 3, 2, 1, 0]
+s[-2:]   [4, 5]
+s[:-2]   [0, 1, 2, 3]
+s[10:20] []
+```
+
+**越界不报错**，静默截断到边界——这是切片和索引的关键区别（`s[10]` 会抛 `IndexError`）。
+
+#### `slice` 对象
+
+方括号里的 `1:4:2` 实际上会构造一个 `slice` 对象：
+
+```python
+sl = slice(1, 4, 2)
+print(sl, "| indices(6):", sl.indices(6))
+print([0,1,2,3,4,5][sl])
+```
+
+```text
+slice(1, 4, 2) | indices(6): (1, 4, 2)
+[1, 3]
+```
+
+这让你能把切片**存起来复用**或传给函数，也可以让自定义类支持切片（第 7 页的 `__getitem__`）。
+
+#### 切片赋值
+
+```python
+a = list(range(5))
+a[1:3] = ["x", "y", "z"]      # 长度可以改变
+print(a)
+```
+
+```text
+[0, 'x', 'y', 'z', 3, 4]
+```
+
+**但带步长的切片赋值，长度必须严格相等**：
+
+```python
+a = list(range(5))
+a[::2] = [0, 0, 0]
+print(a)
+
+a = list(range(5))
+a[::2] = [0, 0]               # 数量对不上
+```
+
+```text
+[0, 1, 0, 3, 0]
+ValueError: attempt to assign sequence of size 2 to extended slice of size 3
+```
+
+#### 切片是浅拷贝
+
+`lst[:]` 生成一个新列表，但里面的元素还是同一批对象：
+
+```python
+s = [0, 1, 2]
+print("s[:] is s :", s[:] is s)     # False，是新列表
+```
+
+```text
+s[:] is s : False
+```
+
+### 3. 深浅拷贝：嵌套结构的头号坑
+
+![浅拷贝与深拷贝对比：浅拷贝只新建外层容器，内层仍指向原对象；深拷贝递归复制成全新对象](/img/diagrams/python-copy-depth.svg)
+
+
+**浅拷贝**：只复制最外层容器，里面的元素还是共享的。
+
+```python
+import copy
+
+orig = [[1, 2], [3, 4]]
+shallow = copy.copy(orig)        # 或 orig[:] 或 list(orig)
+deep = copy.deepcopy(orig)
+
+shallow[0].append(99)            # 改浅拷贝里的子列表
+
+print("orig    :", orig)         # 原始对象也被改了！
+print("deep    :", deep)         # 深拷贝不受影响
+```
+
+```text
+orig    : [[1, 2, 99], [3, 4]]
+deep    : [[1, 2], [3, 4]]
+```
+
+```mermaid
+flowchart TD
+    subgraph SH["浅拷贝"]
+        O1["orig 外层列表"] --> I1["子列表 A"]
+        O1 --> I2["子列表 B"]
+        S1["shallow 外层列表<br/>（新对象）"] --> I1
+        S1 --> I2
+    end
+    subgraph DP["深拷贝"]
+        O2["orig"] --> J1["子列表 A"]
+        D2["deep<br/>（新对象）"] --> J3["子列表 A 的副本"]
+        D2 --> J4["子列表 B 的副本"]
+    end
+```
+
+| 方式 | 效果 | 适用 |
+| --- | --- | --- |
+| `b = a` | 不复制，只加标签 | 几乎所有情况都不是你要的 |
+| `a.copy()` / `list(a)` / `a[:]` | 浅拷贝 | 一维且元素不可变时够用 |
+| `copy.copy(a)` | 浅拷贝（通用） | 同上 |
+| `copy.deepcopy(a)` | 深拷贝，递归复制 | 嵌套可变结构 |
+
+:::danger[二维列表的经典陷阱]
+```python
+m = [[0]] * 3        # 三行其实是同一个列表对象！
+m[0].append(1)
+print(m)
+```
+
+```text
+[[0, 1], [0, 1], [0, 1]]
+```
+
+你只想改第一行，结果三行全变了。因为 `*` 复制的是**引用**，不是内容。
+
+正确写法用推导式，每次循环都新建一个列表：
+
+```python
+m = [[0] for _ in range(3)]
+m[0].append(1)
+print(m)
+```
+
+```text
+[[0, 1], [0], [0]]
+```
+
+这个坑在写棋盘、矩阵、动态规划表时必踩一次。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 dict：哈希表
+
+### 结构
+
+`dict` 是**哈希表**。3.6 起 CPython 重写了实现，改为「**紧凑型哈希表**」：一个稀疏的索引数组 + 一个紧凑的条目数组。
+
+```mermaid
+flowchart LR
+    subgraph D["dict 内部结构"]
+        IDX["索引数组 indices[]<br/>按 hash 定位<br/>稀疏，存条目下标"]
+        ENT["条目数组 entries[]<br/>紧凑，按插入顺序<br/>[hash, key, value]"]
+    end
+    K["key 'name'"] -->|"hash(key) % 表大小"| IDX
+    IDX -->|"下标 i"| ENT
+    ENT --> V["value"]
+```
+
+这个设计带来两个好处：
+
+1. **内存更省**（紧凑数组只存实际条目）
+2. **天然保持插入顺序**——所以 3.7+ 的 dict 保证按插入顺序遍历（3.6 是 CPython 实现细节，3.7 才成为语言规范）
+
+### 哈希与相等：两个必须同时满足的条件
+
+dict 的查找靠两步：**先比哈希，再比相等**。
+
+```mermaid
+flowchart TD
+    A["d[key] 查找"] --> B["计算 hash(key)"]
+    B --> C["定位到槽位"]
+    C --> D{"槽位为空?"}
+    D -->|是| E["KeyError"]
+    D -->|否| F{"已存 key 的 hash<br/>与目标 hash 相同?"}
+    F -->|否| G["探测下一个槽位<br/>（开放寻址）"]
+    G --> D
+    F -->|是| H{"key == 目标 key?"}
+    H -->|否| G
+    H -->|是| I["返回值"]
+```
+
+由此推出 dict 键的两条铁律：
+
+1. **键必须可哈希**（实现 `__hash__`）
+2. **相等的对象必须有相等的哈希值**
+
+```python
+try:
+    hash([1, 2])
+except TypeError as e:
+    print("hash(list) ->", e)
+
+try:
+    hash({"a": 1})
+except TypeError as e:
+    print("hash(dict) ->", e)
+```
+
+```text
+hash(list) -> unhashable type: 'list'
+hash(dict) -> unhashable type: 'dict'
+```
+
+`list` 和 `dict` 不可哈希，因为它们**可变**——如果内容变了哈希也变，dict 就再也找不到它了。要用可变类型当键，转成 `tuple` 或 `frozenset`：
+
+```python
+print(hash((1, 2)) is not None)          # tuple 可哈希
+print(hash(frozenset([1, 2])) is not None)  # frozenset 可哈希
+
+try:
+    hash((1, [2]))                       # 里面装了 list 就不行
+except TypeError as e:
+    print("hash((1, [2])) ->", e)
+```
+
+```text
+True
+True
+hash((1, [2])) -> unhashable type: 'list'
+```
+
+### 一个反直觉的现象：`1`、`1.0`、`True` 是同一个键
+
+```python
+print("1 == 1.0 :", 1 == 1.0)
+print("hash 相同:", hash(1) == hash(1.0))
+print({1: "int", 1.0: "float"})
+print({True: "t", 1: "one"})
+```
+
+```text
+1 == 1.0 : True
+hash 相同: True
+{1: 'float'}
+{True: 'one'}
+```
+
+后写的值覆盖前面的——因为 `1`、`1.0`、`True` 三者**相等且哈希相同**，dict 认为它们是同一个键。**如果你的字典键混用了 bool 和 int，这个坑会非常隐蔽。**
+
+### 扩容
+
+dict 在**填充率超过约 2/3** 时扩容（翻倍），把所有条目重新哈希一遍。所以 dict 也会「偶尔慢一下」，同样是均摊 O(1)。
+
+```python
+import sys
+
+d = {}
+prev = sys.getsizeof(d)
+print(f"size=0 -> {prev}")
+for i in range(1, 30):
+    d[i] = i
+    size = sys.getsizeof(d)
+    if size != prev:
+        print(f"插入第 {i:2} 个 -> {prev} -> {size}")
+        prev = size
+```
+
+```text
+size=0 -> 64
+insert  1 -> 64 -> 224
+insert  6 -> 224 -> 352
+insert 11 -> 352 -> 632
+insert 22 -> 632 -> 1168
+```
+
+### 常用方法与惯用法
+
+```python
+d = {"b": 2, "a": 1}
+
+print("遍历保持插入顺序:", list(d))
+print("get 缺失:", d.get("zzz"), "| 带默认值:", d.get("zzz", "N/A"))
+print("setdefault:", d.setdefault("c", 3), "->", d)
+print("pop:", d.pop("a"), "| pop 带默认:", d.pop("nope", "DEF"))
+print("popitem（删最后一对）:", d.popitem(), "->", d)
+print("fromkeys:", dict.fromkeys(["a", "b"], 0))
+print("keys 支持集合运算:", {"a": 1, "b": 2}.keys() & {"b": 9}.keys())
+```
+
+```text
+遍历保持插入顺序: ['b', 'a']
+get 缺失: None | 带默认值: N/A
+setdefault: 3 -> {'b': 2, 'a': 1, 'c': 3}
+pop: 1 | pop 带默认: DEF
+popitem（删最后一对）: ('c', 3) -> {'b': 2}
+fromkeys: {'a': 0, 'b': 0}
+keys 支持集合运算: {'b'}
+```
+
+**分组惯用法**——用 `setdefault` 一行搞定：
+
+```python
+rows = [("a", 1), ("b", 2), ("a", 3)]
+groups: dict[str, list[int]] = {}
+for k, v in rows:
+    groups.setdefault(k, []).append(v)
+print(groups)
+```
+
+```text
+{'a': [1, 3], 'b': [2]}
+```
+
+第 9 页会介绍更地道的 `collections.defaultdict`，但 `setdefault` 不引入新类型，在这里更轻量。
+
+:::caution[`.keys()` 返回的是视图，不是列表]
+`d.keys()` 返回的是**动态视图**——原 dict 改了，视图跟着变。需要快照就 `list(d.keys())`：
+
+```python
+d = {"a": 1}
+view = d.keys()
+d["b"] = 2
+print(list(view))        # ['a', 'b']，视图跟着变了
+```
+
+另外，**遍历 dict 时不能增删键**，否则 `RuntimeError: dictionary changed size during iteration`。要删就先收集：`for k in list(d): ...`。
+:::
+
+### 5. set：只有键的哈希表
+
+`set` 的内部实现和 dict 几乎一样——**它就是没有 value 的 dict**。所以同样要求元素可哈希，同样是无序的（遍历顺序取决于哈希，不要依赖）。
+
+```python
+a = {1, 2, 3}
+b = {2, 3, 4}
+
+print("交集 a & b:", a & b)
+print("并集 a | b:", a | b)
+print("差集 a - b:", a - b)
+print("对称差 a ^ b:", a ^ b)
+print("子集 a <= {1,2,3}:", a <= {1, 2, 3})
+print("真子集:", {1, 2} < {1, 2, 3})
+```
+
+```text
+交集 a & b: {2, 3}
+并集 a | b: {1, 2, 3, 4}
+差集 a - b: {1}
+对称差 a ^ b: {1, 4}
+子集 a <= {1,2,3}: True
+真子集: True
+```
+
+`discard` 和 `remove` 的区别：
+
+```python
+s = {1, 2, 3}
+s.discard(99)          # 不存在也不报错
+print("discard 不报错，s =", s)
+
+try:
+    s.remove(99)       # 不存在则 KeyError
+except KeyError as e:
+    print("remove ->", type(e).__name__)
+```
+
+```text
+discard 不报错，s = {1, 2, 3}
+remove -> KeyError
+```
+
+#### 为什么 `in` 用 set 快 10 万倍
+
+```python
+import timeit
+
+t_list = timeit.timeit("999999 in l", setup="l=list(range(1000000))", number=200)
+t_set = timeit.timeit("999999 in s", setup="s=set(range(1000000))", number=200)
+
+print(f"list: {t_list:.5f}s")
+print(f"set : {t_set:.5f}s")
+print(f"快 {t_list / t_set:.0f} 倍")
+```
+
+```text
+list: 0.81829s
+set : 0.00001s
+快 103581 倍
+```
+
+**这就是本页最实用的一条结论**：需要反复做成员判断（`in`）时，先把 list 转成 set。这是一个字符的改动，换来几个数量级的性能。
+
+:::tip[去重也用它]
+```python
+items = [1, 2, 2, 3, 3, 3]
+print("去重:", list(set(items)))              # 顺序会丢
+print("保序去重:", list(dict.fromkeys(items))) # 3.7+ 保持原顺序
+```
+
+```text
+去重: [1, 2, 3]
+保序去重: [1, 2, 3]
+```
+
+`set` 去重会打乱顺序；要保序就用 `dict.fromkeys`。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 tuple：不可变序列
+
+```python
+t = (1, 2, [3])
+
+try:
+    t[0] = 9
+except TypeError as e:
+    print("赋值 ->", e)
+
+t[2].append(4)          # 里面的 list 可以改
+print(t)
+```
+
+```text
+赋值 -> 'tuple' object does not support item assignment
+(1, 2, [3, 4])
+```
+
+**「不可变」指的是tuple 本身的结构不能变**（不能增删改元素），但**它指向的对象可以是可变的**。这是 tuple 最容易引起误解的地方。
+
+### 单元素元组必须写逗号
+
+```python
+print((1), type((1)).__name__)
+print((1,), type((1,)).__name__)
+print((), type(()).__name__)
+```
+
+```text
+1 int
+(1,) tuple
+() tuple
+```
+
+`(1)` 只是「加了括号的整数」，**逗号才是元组的标志**。空元组写 `()`。
+
+### tuple 的三个用途
+
+1. **作 dict 的键**（因为可哈希）：`locations[(x, y)] = value`
+2. **多返回值**（Python 的 `return a, b` 实际返回的就是 tuple）
+3. **保护数据不被误改**（比 list 更安全，且占用内存更少）
+
+### 7. str：不可变与驻留
+
+字符串**不可变**——所有「修改」方法都返回新字符串：
+
+```python
+s = "python"
+print(s.upper(), "| 原字符串:", s)
+print(s.replace("p", "P"), "| 原字符串:", s)
+```
+
+```text
+PYTHON | 原字符串: python
+Python | 原字符串: python
+```
+
+#### 字符串驻留（interning）
+
+```python
+import sys
+
+a = "hello world!"
+b = "hello world!"
+print("相同字面量 is:", a is b)
+print("sys.intern 强制:", sys.intern(a) is sys.intern(b))
+```
+
+```text
+相同字面量 is: True
+intern 强制: True
+```
+
+CPython 会自动驻留**看起来像标识符的字符串**（字母、数字、下划线），以节省内存并加速比较。含空格或标点的字符串不一定驻留——但**比较字符串永远用 `==`，不要用 `is`**，驻留只是实现细节。
+
+:::info[str 与 bytes 的分界]
+`str` 是 Unicode 文本，`bytes` 是字节序列。**读写文件、网络传输统统是 bytes**，必须显式编解码：
+
+```python
+print("中".encode("utf-8"))       # str -> bytes
+print(len("中"), len("中".encode("utf-8")))   # 字符数 vs 字节数
+```
+
+```text
+b'\xe4\xb8\xad'
+1 3
+```
+
+一个汉字是 1 个字符、3 个 UTF-8 字节。搞混这两者在处理中文和网络协议时会出各种乱码。
+:::
+
+### 8. 推导式
+
+推导式是 Python 的标志性语法，比 `map` + `lambda` 更快也更好读。
+
+```python
+print("列表:", [x * x for x in range(5)])
+print("带过滤:", [x for x in range(10) if x % 3 == 0])
+print("嵌套循环:", [(x, y) for x in range(2) for y in range(2)])
+print("字典:", {x: x * x for x in range(3)})
+print("集合:", {x % 3 for x in range(6)})
+print("带三元:", ["e" if x % 2 == 0 else "o" for x in range(4)])
+print("生成器（惰性）:", sum(x * x for x in range(5)))
+```
+
+```text
+列表: [0, 1, 4, 9, 16]
+带过滤: [0, 3, 6, 9]
+嵌套循环: [(0, 0), (0, 1), (1, 0), (1, 1)]
+字典: {0: 0, 1: 1, 2: 4}
+集合: {0, 1, 2}
+带三元: ['e', 'o', 'e', 'o']
+生成器（惰性）: 30
+```
+
+**嵌套循环的顺序**和写成 `for` 时一致—`for x ... for y ...` 里 x 是外层：
+
+```python
+matrix = [[1, 2], [3, 4]]
+print("展平:", [v for row in matrix for v in row])
+```
+
+```text
+展平: [1, 2, 3, 4]
+```
+
+:::info[推导式有自己的作用域]
+列表推导式在 Python 3 里有独立作用域，**不会污染外部变量**：
+
+```python
+x = "outer"
+result = [x for x in range(2)]
+print(result, "| 外部 x 仍是:", x)
+```
+
+```text
+[0, 1] | 外部 x 仍是: outer
+```
+
+但**生成器表达式不同**——它是惰性求值的，会延迟绑定外部变量（第 5 页讲闭包时会再遇到这个问题）。
+:::
+
+:::warning[推导式别写太长]
+超过两层循环或两个条件时，推导式会从「优雅」变成「折磨」。这时候老老实实写 `for` 循环：
+
+```python
+# 难以阅读
+result = [f(x, y) for x in xs if p(x) for y in ys if q(y)]
+
+# 更清楚
+result = []
+for x in xs:
+    if not p(x):
+        continue
+    for y in ys:
+        if q(y):
+            result.append(f(x, y))
+```
+:::
+
+### 9. 排序：`key` 函数与稳定性
+
+`sorted()` 返回新列表，`list.sort()` 原地排序（返回 `None`）。
+
+```python
+data = [("bob", 70), ("amy", 90), ("cy", 70)]
+
+print("按分数:", sorted(data, key=lambda r: r[1]))
+print("分数降序、同分按名:", sorted(data, key=lambda r: (-r[1], r[0])))
+```
+
+```text
+按分数: [('bob', 70), ('cy', 70), ('amy', 90)]
+分数降序、同分按名: [('amy', 90), ('bob', 70), ('cy', 70)]
+```
+
+两个要点：
+
+- **`key` 函数只调用一次每个元素**（Schwartzian 变换），所以里面放复杂计算也不慢
+- **排序是稳定的**——键相等时保持原有相对顺序。上面 `bob` 和 `cy` 都是 70 分，排序后 `bob` 仍在 `cy` 前面
+
+降序且键是数字时，用 `key=lambda r: -r[1]` 比 `reverse=True` 更好——因为后者会把**所有**键的顺序都反过来（包括你想保持升序的第二键）。
+
+```python
+print(sorted(["10", "9"]))     # 字符串按字典序
+print(sorted([10, 9]))         # 数字按数值
+```
+
+```text
+['10', '9']
+[9, 10]
+```
+
+**字符串排序是字典序**，所以 `"10" < "9"`。处理文件名、版本号时经常要补零或拆分。
+
+### 10. 容器选型：一张决策表
+
+| 需求 | 用什么 | 原因 |
+| --- | --- | --- |
+| 有序、可变的序列 | `list` | 动态数组，按下标 O(1) |
+| 有序、不改动的序列 | `tuple` | 可哈希、省内存、防误改 |
+| 键值映射 | `dict` | 哈希，查找 O(1) |
+| 去重、成员判断 | `set` | 哈希，`in` 是 O(1) |
+| 频繁头尾增删 | `collections.deque` | 双端队列，两端都是 O(1) |
+| 固定长度的数值数组 | `array.array` | 存值不存指针，省内存 |
+| 计数 | `collections.Counter` | 见第 9 页 |
+| 带默认值的 dict | `collections.defaultdict` | 见第 9 页 |
+
+### 11. 验证：预测这些输出
+
+```python
+m = [[0]] * 2
+m[0].append(1)
+print(m)
+
+d = {}
+d[1] = "a"
+d[1.0] = "b"
+d[True] = "c"
+print(d)
+
+print(sorted(["10", "9", "1"]))
+print({x % 3 for x in range(6)})
+```
+
+:::info[答案]
+```text
+[[0, 1], [0, 1]]
+{1: 'c'}
+['1', '10', '9']
+{0, 1, 2}
+```
+
+1. `[[0]] * 2` 的两行是同一个列表，改一个全变
+2. `1`、`1.0`、`True` 相等且哈希相同 → 同一个键，最后写入的 `"c"` 胜出
+3. 字符串按字典序，`"1"` 小于 `"10"` 小于 `"9"`
+4. `x % 3` 的结果只有 0/1/2，集合去重后三个元素
+:::
+
+### 常见坑
+
+| 现象 | 真实原因 | 解决 |
+| --- | --- | --- |
+| 改 `y` 后 `x` 也变了 | `y = x` 只加标签 | `x.copy()` / `list(x)` |
+| 嵌套列表改一处全变 | 浅拷贝共享子对象 | `copy.deepcopy()` |
+| `[[0]] * 3` 三行一起变 | `*` 复制引用 | `[[0] for _ in range(3)]` |
+| `dict` 遍历时增删键报 `RuntimeError` | 遍历中改变大小 | `for k in list(d)` |
+| `hash(list)` 报 `unhashable` | 可变对象不可哈希 | 转 `tuple` / `frozenset` |
+| `{1: "a", 1.0: "b"}` 只剩一个键 | 相等的对象哈希必相同 | 别混用 `bool`/`int` 作键 |
+| `pop(0)` 在长列表上很慢 | O(n)，要搬移全部元素 | 用 `deque.popleft()` |
+| `lst.sort()` 返回 `None` | 原地排序 | 先 `sort()` 再用 `lst`；或 `sorted(lst)` |
+| 字符串排序顺序不对 | 字典序不是数值序 | `key=int` 或补零 |
+| `s[10]` 报错但 `s[10:20]` 不报 | 索引越界报错，切片静默截断 | 这是设计，按需选择 |
+| 循环里 `s += x` 越来越慢 | 字符串不可变，反复新建 | `"".join(...)` |
+| `set` 遍历顺序每次不一样 | 顺序取决于哈希 | 不要依赖 set 顺序；要顺序用 list |
+| 中文长度算不对 | 字符数 ≠ 字节数 | `len(s)` vs `len(s.encode("utf-8"))` |
+
+### 自检清单
+
+- [ ] 能画出 list 的内部结构（指针数组 + `ob_size` + 容量）
+- [ ] 能解释「均摊 O(1)」，并说出扩容策略大约是什么
+- [ ] 知道 `pop(0)` 是 O(n) 以及替代方案
+- [ ] 能说清 dict 查找的两步（比哈希 + 比相等）和键的两条铁律
+- [ ] 能解释为什么 `1`、`1.0`、`True` 是同一个 dict 键
+- [ ] 能解释浅拷贝与深拷贝的区别，并举出会踩坑的场景
+- [ ] 知道 `[[0]] * n` 的陷阱和正确写法
+- [ ] 知道 `in` 用 set 比 list 快几个数量级（有实测直觉）
+- [ ] 能解释「tuple 不可变」到底指什么（结构不变，元素可变）
+- [ ] 会写列表/字典/集合推导式，知道嵌套循环的书写顺序
+- [ ] 知道排序是稳定的，以及 `key=lambda r: -r[1]` 的作用
+
+### 下一步
+
+容器用熟了，接下来把逻辑装进函数：[函数与作用域](./functions)。
+
+**参考链接**：[内建类型文档](https://docs.python.org/zh-cn/3/library/stdtypes.html) · [dict 实现说明](https://docs.python.org/zh-cn/3/faq/design.html#how-are-dictionaries-implemented-in-cpython) · [时间复杂度表](https://wiki.python.org/moin/TimeComplexity) · [copy 模块](https://docs.python.org/zh-cn/3/library/copy.html)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

@@ -1,71 +1,76 @@
 ---
-title: "C21 测试、调试与性能 · 章节索引"
-description: "C21 测试、调试与性能章节索引：面向嵌入式与桌面 Rust 的调试方法、mock HAL 测试、panic 定位、二进制体积分析、基准与 CI 矩阵"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C21 测试、调试与性能"
+description: "日志/defmt、probe-rs 与 GDB 调试、单元/集成测试、基准测试与性能剖析、栈/堆监控。"
+sidebar_position: 21
+tags: ["软件编程"]
 ---
 
 # C21 测试、调试与性能
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 用 `log`/`defmt` 打关键日志，用 `probe-rs`/`gdb` 定位崩溃与寄存器问题。
+- 会为性能敏感代码写基准与测量（`criterion`、`perf`、`std::time::Instant`），用数据验证优化。
+- 调试栈溢出、死锁、忙等与内存分配问题。
 
-## 实验（12 节）
+## 1. 主机端日志与调试
 
-1. [实验 01 · C21 测试、调试与性能 mock HAL 显示驱动单元测试实验](./r08-lab-01.md)
-2. [实验 02 · C21 测试、调试与性能音频缓冲属性测试实验](./r08-lab-02.md)
-3. [实验 03 · C21 测试、调试与性能摄像头帧解析黄金样本测试实验](./r08-lab-03.md)
-4. [实验 04 · C21 测试、调试与性能 panic hook 定位与回溯实验](./r08-lab-04.md)
-5. [实验 05 · C21 测试、调试与性能 cargo nextest 分区与重试实验](./r08-lab-05.md)
-6. [实验 06 · C21 测试、调试与性能 binary size 与符号体积分析实验](./r08-lab-06.md)
-7. [实验 07 · C21 测试、调试与性能帧率与延迟基准测量实验](./r08-lab-07.md)
-8. [实验 08 · C21 测试、调试与性能音频吞吐 criterion 基准实验](./r08-lab-08.md)
-9. [实验 09 · C21 测试、调试与性能模型推理基准与量化对比实验](./r08-lab-09.md)
-10. [实验 10 · C21 测试、调试与性能 CI 目标矩阵构建实验](./r08-lab-10.md)
-11. [实验 11 · C21 测试、调试与性能 mock I2C 错误注入实验](./r08-lab-11.md)
-12. [实验 12 · C21 测试、调试与性能覆盖率报告与未测分支分析实验](./r08-lab-12.md)
+```rust
+fn main() {
+    env_logger::init();
+    log::info!("starting");
+    log::warn!("retry {}", 2);
+}
+```
 
-## 错误案例（6 节）
+```toml
+[dependencies]
+log = "0.4"
+env_logger = "0.11"
+```
 
-1. [错误案例 01 · 基准测试受 CPU 噪声干扰](./r08-err-01.md)
-2. [错误案例 02 · 属性测试生成越界帧长度](./r08-err-02.md)
-3. [错误案例 03 · mock HAL 状态未复位](./r08-err-03.md)
-4. [错误案例 04 · panic 信息被优化裁剪丢失](./r08-err-04.md)
-5. [错误案例 05 · CI 缓存污染旧编译器](./r08-err-05.md)
-6. [错误案例 06 · 基准计时包含初始化开销](./r08-err-06.md)
+- 库代码用 `log`/`defmt` 门面，不直接依赖具体输出；`RUST_LOG=debug cargo run` 控制级别。
+- 嵌入式用 `defmt` + `defmt-rtt`/`panic-probe`：`defmt::info!("value={}", x)`，配合 `probe-rs run` 解码 RTT。
 
-## API 与工具链（4 节）
+## 2. 调试崩溃与并发问题
 
-1. [API 与工具链 01 · C21 测试、调试与性能 cargo test bench doc 子命令接口](./r08-api-01.md)
-2. [API 与工具链 02 · C21 测试、调试与性能 proptest 策略与收缩接口](./r08-api-02.md)
-3. [API 与工具链 03 · C21 测试、调试与性能 criterion group sample_size 接口](./r08-api-03.md)
-4. [API 与工具链 04 · C21 测试、调试与性能 cargo llvm-cov nextest 报告接口](./r08-api-04.md)
+| 现象 | 工具 | 步骤 |
+| --- | --- | --- |
+| 主机 panic/崩溃 | `RUST_BACKTRACE=1 cargo run`、gdb | 先看 backtrace 与最小复现，必要时 `cargo test -- --nocapture` |
+| 嵌入式 HardFault/panic | `probe-rs run`/gdb、`defmt` panic-probe | 保存 panic 信息/PC/LR/栈，查 `memory.x`、栈大小、越界/空指针 |
+| 死锁/卡住 | `gdb` attach、`perf top`、日志埋点 | 看锁顺序与阻塞点；减少持锁，确保通道接收端存在 |
+| 数据竞争 | `miri`、`loom`（模型化测试） | 缩小并发单元测试，检查 unsafe/原子内存序 |
+| 内存泄漏/分配频繁 | DHAT、heaptrack、`stats_alloc`、目标端 `defmt` 计数 | 减少堆分配，改用固定/栈上缓冲，检查 `Rc` 循环引用 |
 
-## 习题讲解（3 节）
+## 3. 性能测量
 
-1. [习题讲解 01 · 确定性测试与硬件时序边界](./r08-ex-01.md)
-2. [习题讲解 02 · 测试共享全局状态顺序依赖](./r08-ex-02.md)
-3. [习题讲解 03 · 帧解析器属性测试与基准](./r08-ex-03.md)
+```rust
+use std::time::Instant;
 
-## 本章要点
+fn main() {
+    let data: Vec<u8> = (0..1_000_000).map(|i| i as u8).collect();
+    let t = Instant::now();
+    let sum: u64 = data.iter().map(|&b| b as u64).sum();
+    println!("sum={sum} elapsed={:?}", t.elapsed());
+}
+```
 
-- 嵌入式调试常用 defmt 与 RTT 或串口日志定位问题，probe-rs 负责烧录、复位与日志解码，断点调试可用 probe-rs gdb 或 IDE 集成。
-- panic 定位依赖符号与回溯，release 构建默认剥离调试信息，排查时可临时保留 debug 或使用 panic-probe 捕获位置。
-- 固件体积由代码段、只读数据、初始化数据与栈堆配置共同决定，cargo size 与 llvm-size 可以按段查看占用。
-- release profile 中的 opt-level、lto、codegen-units 与 panic=abort 会显著影响体积和性能，应通过基准与实测验证。
-- mock HAL 通过实现 embedded-hal trait 模拟引脚、I2C 设备或延迟，使驱动逻辑可以在主机上快速单元测试。
-- CI 矩阵覆盖主机测试、交叉编译、clippy 与格式检查，可以及早发现平台相关回归，缓存要按 target 与 lockfile 精确划分。
-- QEMU 可以运行部分 Cortex-M 目标，适合无硬件时的启动与基础逻辑测试，但外设行为与真实芯片仍有差异。
-- 覆盖率与基准数据应与提交记录关联，性能优化前先建立可信基线，避免凭直觉引入不必要的复杂度。
+- 基准测试用 `criterion`，先测基线再改代码，记录编译配置（debug 与 release 差异巨大）。
+- `perf record -g ./target/release/app` + `perf report` 找热点；嵌入式用 GPIO 翻转 + 示波器/逻辑分析仪测真实耗时。
+- 优化前先确认瓶颈；避免为了“看起来快”牺牲可读性。
 
-## 常见错误与排查提示
+## 4. 常见错误
 
-- 只看 debug 构建判断固件体积，release 优化后代码段大小可能明显不同。
-- 在中断处理中调用耗时格式化操作，拉长中断延迟并影响实时性。
-- release 模式下 debug_assert 被关闭导致边界检查失效，关键检查应使用普通断言或显式错误处理。
-- 测试依赖真实时钟或固定延时导致偶发失败，应注入可控的时钟或延迟抽象。
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| release 与 debug 结果不同 | debug 溢出检查/优化级别不同 | 明确用 `--release` 复现，检查溢出与未定义行为 |
+| 基准结果抖动大 | 没预热/CPU 频率/后台负载 | 多轮采样取中位数，固定输入与线程数，关闭无关服务 |
+| 日志过多导致超时 | 高频日志阻塞/占满缓冲 | 分级日志、限流、只在关键路径埋点 |
+| 中断/信号破坏调试 | 断点导致外设超时 | 用跟踪/RTT 替代长时间停住内核，记录原始输入输出 |
 
----
+## 练习
 
-**上一章**：[C20 网络与系统编程 · 章节索引](../c20-network-systems/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C22 实战项目 · 章节索引](../c22-projects/index.mdx)
+1. 为一段排序函数写 `criterion` 基准，比较 `sort_unstable` 与 `sort` 在 1 万随机数上的耗时。
+2. 在嵌入式工程里用 `defmt` 打印启动、每 1 秒心跳和 panic 信息，并用 `probe-rs run` 验证。
+
+**上一章**：[C20 网络与系统编程](../c20-network-systems/index.mdx) ｜ **下一章**：[C22 实战项目](../c22-projects/index.mdx)

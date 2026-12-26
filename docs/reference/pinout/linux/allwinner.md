@@ -1,7 +1,8 @@
 ---
 title: "全志 H 系列（香橙派 Orange Pi） 引脚映射"
-sidebar_label: "全志 H 系列（香橙派 Orange Pi）"
 description: "全志 H 系列（香橙派 Orange Pi） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 1
+tags: ["速查表"]
 ---
 
 # 全志 H 系列（香橙派 Orange Pi） 引脚映射

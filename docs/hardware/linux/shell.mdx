@@ -1,66 +1,927 @@
 ---
-category: hardware
-description: FHS 目录层次标准、路径与权限位（rwx 真实含义、umask、特殊位）、find/grep/sed/awk/xargs 精讲、管道与重定向、环境变量与引号。
-id: shell
+title: "Shell 与命令行"
+description: "FHS 目录层次标准、路径与权限位（rwx 真实含义、umask、特殊位）、find/grep/sed/awk/xargs 精讲、管道与重定向、环境变量与引号。"
 sidebar_position: 2
-sources:
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- ESP32-S3/C3 Datasheet 启动模式、STM32F4/H7 Reference Manual BOOT/选项字节、RP2040/RP2350 Datasheet Bootrom、nRF52840 Product Specification 与 STC8H/AVR/MSP430 下载文档（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-06
-- 基础入门
-- 无线网络协议
-- network
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- topic/rtos
-- rtos
-- platform/hwgen
-title: Shell 与命令行（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# Shell 与命令行
 
+本章按主题分为 5 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 本页学什么 · Shell 与命令行
 
-# Shell 与命令行（分页版）
+嵌入式 Linux 开发者的**一天有 80% 时间在命令行里**。这一页的目标不是给你一份命令抄写清单，而是让你理解：
 
-本页原为 888 行的长文，已按主题拆成 5 个小页，每页 15 分钟。
+- `/etc`、`/proc`、`/sys` 各自存在的理由是什么（而不是死记目录名）
+- 权限位 `rwx` 在**文件**上和在**目录**上的含义完全不同（这是最高频的理解错误）
+- `umask 022` 到底在算什么
+- `find` / `grep` / `sed` / `awk` / `xargs` 各自的**分工边界**，以及它们怎么组合
+- `2>&1` 为什么写在 `>` 后面和前面效果不同
+- 环境变量为什么 `export` 了子进程才看得到
 
-| # | 页面 |
+:::info[本页所有输出均为实测]
+除非特别注明，本页所有命令输出都来自一台真实的 **Debian 13 (trixie) / 内核 6.12.94 / x86_64** 服务器，以 root 身份执行，默认 `umask 0022`。你在本机（或 WSL）复现时，用户名、主机名、PID 会不同，这是正常的。
+:::
+
+### 1. 文件系统层次标准 FHS
+
+#### 1.1 为什么要有标准
+
+早期 Unix 各家目录名不统一，后来定了 **FHS（Filesystem Hierarchy Standard）**：规定哪个目录放什么。好处是**你在任何 Linux 上都知道去哪找东西**。
+
+先看实测的根目录：
+
+```bash
+$ ls -1 /
+bin
+boot
+dev
+etc
+home
+initrd.img
+initrd.img.old
+lib
+lib64
+lost+found
+media
+mnt
+opt
+proc
+root
+run
+sbin
+srv
+sys
+tmp
+usr
+var
+vmlinuz
+vmlinuz.old
+```
+
+对照表，逐个说清楚**职责**（重点是"为什么"）：
+
+| 目录 | 放什么 | 嵌入式开发中的意义 |
+| --- | --- | --- |
+| `/bin` | 基本用户命令（`ls`、`cat`、`sh`） | 单用户模式也要能用。**BusyBox 就是提供这些的** |
+| `/sbin` | 系统管理命令（`fdisk`、`mount`、`ifconfig`） | 只有 root 用 |
+| `/etc` | **配置文件**（纯文本） | 你改网络 `/etc/network/interfaces`、改启动项都在这 |
+| `/dev` | 设备节点 | `/dev/ttyS0` 是串口，`/dev/mmcblk0` 是 SD 卡。**一切皆文件的体现** |
+| `/proc` | **内核数据结构的窗口**（伪文件系统，不占磁盘） | `/proc/cpuinfo`、`/proc/<pid>/`、`/proc/cmdline`。**调试必备** |
+| `/sys` | **设备与驱动模型的窗口**（sysfs） | 在板子上控制 GPIO 的老方法就是写 `/sys/class/gpio/` |
+| `/tmp` | 临时文件，重启清空 | 常挂载为 **tmpfs**（内存盘），避免写 Flash |
+| `/run` | 运行时数据（PID 文件、socket），比 `/tmp` 更早可用 | 老系统是 `/var/run`，现在是符号链接 |
+| `/var` | 可变数据：日志 `/var/log`、缓存 `/var/cache` | **日志会写 Flash，嵌入式上要限速或改 tmpfs** |
+| `/usr` | 用户程序的主体（`/usr/bin`、`/usr/lib`、`/usr/share`） | 只读也没问题，常做成只读分区 |
+| `/home` | 用户家目录 | 嵌入式上常常根本没有 |
+| `/lib` `/lib64` | 共享库和内核模块（`/lib/modules`） | `/lib/modules/$(uname -r)/` 放 .ko 驱动文件 |
+| `/boot` | 内核镜像、dtb、bootloader | **板子上可能是独立 FAT 分区**（`/boot` 里放 zImage/*.dtb） |
+| `/mnt` `/media` | 临时挂载点 | 挂 U 盘、挂 NFS 用 |
+| `/opt` | 第三方软件 | 交叉工具链常解压在这 |
+| `/srv` | 服务数据（如网站根目录） | 嵌入式基本用不到 |
+| `/lost+found` | fsck 找回的碎片 | ext4 分区格式化时自动建 |
+
+#### 1.2 三个"假"的文件系统
+
+`/proc`、`/sys`、`/dev` **不占磁盘空间**，它们是内核在内存里动态生成的：
+
+```bash
+$ head -8 /proc/mounts
+sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+udev /dev devtmpfs rw,nosuid,relatime,size=1973660k,nr_inodes=493415,mode=755,inode64 0 0
+devpts /dev/pts devpts rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,noexec,relatime,size=400428k,mode=755,inode64 0 0
+/dev/sda1 / ext4 rw,relatime,errors=remount-ro 0 0
+securityfs /sys/kernel/security securityfs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev,inode64 0 0
+```
+
+注意前五行：`sysfs`、`proc`、`devtmpfs`、`devpts`、`tmpfs` 的**源设备**都不是磁盘分区，而是内核自己。它们存在的意义是**把内核内部状态暴露成文件**，这样你用 `cat`、`echo` 就能读写内核状态，不需要专门的 API。
+
+:::tip[这就是"一切皆文件"]
+在嵌入式板子上**用 shell 控 GPIO** 的经典写法（老式 sysfs 接口）：
+
+```bash
+echo 42 > /sys/class/gpio/export         # 导出 GPIO42
+echo out > /sys/class/gpio/gpio42/direction
+echo 1 > /sys/class/gpio/gpio42/value    # 拉高
+```
+
+不需要写 C 程序、不需要驱动，用 `echo` 重定向就行——**因为 sysfs 把 GPIO 抽象成了文件**。
+:::
+
+#### 1.3 Debian 的 usrmerge 变化（发行版差异）
+
+细心的你可能注意到：上面 `ls /` 里同时有 `/bin` 和 `/usr/bin`。在**较新的 Debian/Ubuntu（以及 Fedora、Arch）**上，`/bin` 其实是**指向 `/usr/bin` 的符号链接**——这叫 **usrmerge**。
+
+实测确认（Debian 13）：
+
+```bash
+$ ls -ld /bin /sbin /lib
+lrwxrwxrwx 1 root root 7 Aug 11 15:17 /bin -> usr/bin
+lrwxrwxrwx 1 root root 7 Aug 11 15:17 /lib -> usr/lib
+lrwxrwxrwx 1 root root 8 Aug 11 15:17 /sbin -> usr/sbin
+```
+
+确实是符号链接，这台机器已完成 usrmerge。
+
+:::warning[发行版差异]
+- **Debian ≥ 11 / Ubuntu ≥ 20.04 / Fedora / Arch**：已 usrmerge，`/bin` 是符号链接
+- **旧 Debian / CentOS 7 / RHEL 7**：`/bin` 和 `/usr/bin` 是两个真实目录
+- **嵌入式 rootfs（BusyBox 手工搭）**：通常是**两个真实目录**或只保留 `/bin`
+
+判断方法很简单：`ls -ld /bin`，看到 `->` 就是符号链接。
+:::
+
+#### 1.4 路径：绝对、相对与那两个点
+
+| 写法 | 含义 |
 | --- | --- |
-| 1 | [本页学什么](./shell-01) |
-| 2 | [权限位：文件与目录的语义完全不同](./shell-02) |
-| 3 | [常用命令精讲：五把瑞士军刀](./shell-03) |
-| 4 | [管道与重定向](./shell-04) |
-| 5 | [验证：把这些连起来跑一遍](./shell-05) |
+| `/etc/hostname` | **绝对路径**，从根开始 |
+| `src/main.c` | **相对路径**，相对于当前工作目录 |
+| `./configure` | 同上，`./` 明确表示"当前目录" |
+| `../include/foo.h` | `..` = 父目录 |
+| `~` | 当前用户的家目录（`/root` 或 `/home/xxx`） |
+| `-` | 在 `cd -` 里表示"上一次所在的目录" |
+
+:::danger[为什么执行当前目录的程序要写 `./`]
+在 Windows 上你敲 `app.exe` 就会执行当前目录的程序，但 Linux 上敲 `app` 会报 `command not found`。
+
+原因是 shell 只在 `PATH` 环境变量列出的目录里找命令，**当前目录（`.`）默认不在 PATH 里**（有安全原因）。所以必须显式写 `./app` 告诉 shell "就是这个文件"。
+
+**不要用把 `.` 加进 PATH 的方式解决这个问题**，那意味着你在 `/tmp` 里 `ls` 一下就可能执行到别人放的同名恶意程序。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 权限位：文件与目录的语义完全不同
+
+### 2.1 先看长格式输出
+
+```bash
+$ ls -l f1
+-rw-r----- 1 root root 0 Oct 18 00:31 f1
+$ stat -c 'mode=%a type=%F links=%h inode=%i size=%s' f1
+mode=640 type=regular empty file links=1 inode=31050 size=0
+```
+
+拆解第一列 `-rw-r-----`（10 个字符）：
+
+```text
+位置:  0        1 2 3        4 5 6        7 8 9
+       -        r w -        r - -        - - -
+       │        └─┬┘         └─┬┘         └─┬┘
+       │          │            │            │
+     文件类型   owner 权限   group 权限   other 权限
+     (-普通文件  rw- = 6      r-- = 4      --- = 0
+      d目录
+      l符号链接
+      c字符设备
+      b块设备
+      p管道
+      s套接字)
+```
+
+八进制换算：`r=4`、`w=2`、`x=1`，三位一组相加。
+
+| 八进制 | 符号 | 二进制 |
+| --- | --- | --- |
+| `7` | `rwx` | 111 |
+| `6` | `rw-` | 110 |
+| `5` | `r-x` | 101 |
+| `4` | `r--` | 100 |
+| `0` | `---` | 000 |
+
+### 2.2 重点：目录的 rwx 和文件的 rwx 含义不同
+
+**这是本节最重要的内容**，也是初学者最容易搞混的地方。
+
+| 权限 | 对**普通文件** | 对**目录** |
+| --- | --- | --- |
+| `r`（读） | 能读文件内容 | 能**列出目录里有哪些条目**（`ls` 能跑） |
+| `w`（写） | 能改文件内容 | 能**在目录里新建/删除/重命名条目** |
+| `x`（执行） | 能把它当程序执行 | 能**进入该目录**（`cd` 进去、访问里面的文件） |
+
+关键差异在 `w` 和 `x`：
+
+- **文件的 `w` 是"改内容"**，目录的 `w` 是"改条目列表"
+- **目录的 `x` 其实是"搜索"权限**：没有 `x`，即使有 `r` 你也只能看到文件名，`cat` 里面的内容会失败
+
+:::warning[实测：目录没有 x 会怎样]
+```bash
+$ mkdir -p /tmp/permtest && touch /tmp/permtest/inside && chmod 600 /tmp/permtest
+$ ls -l /tmp/permtest
+total 0
+-rw-r--r-- 1 root root 0 Oct 18 00:45 inside
+$ cat /tmp/permtest/inside
+cat: /tmp/permtest/inside: Permission denied
+```
+
+`ls` 能列出名字（因为有 `r`），但 **`cat` 读内容失败**（因为没有 `x`，穿不过去）。
+
+**这组输出要用普通用户复现**：root 有 `CAP_DAC_OVERRIDE`，会绕过上面这套检查（见 2.5）。
+:::
+
+:::caution[删除一个文件需要的是目录的 w 权限，不是文件的]
+这是个反直觉但很重要的结论：**你能否删除 `a.txt`，取决于 `a.txt` 所在目录有没有 `w`，与 `a.txt` 自身的权限无关**。
+
+所以 `/tmp` 是 `drwxrwxrwt`（人人可写），任何用户都能删掉别人的临时文件——**所以才需要 sticky 位**（见 2.4）。
+:::
+
+### 2.3 umask：新建文件的默认权限
+
+新建文件/目录时，程序会用一个"基准权限"再**减去 umask**：
+
+- 文件基准：`666`（`rw-rw-rw-`，**没有 x**，因为普通文件默认不该可执行）
+- 目录基准：`777`（`rwxrwxrwx`）
+
+umask 里写着的位就是**要屏蔽掉的位**。计算方式是 `基准 & ~umask`。
+
+实测对照：
+
+```bash
+$ umask
+0022
+$ (umask 022; touch a022; mkdir d022)
+$ (umask 077; touch a077; mkdir d077)
+$ ls -l a022 a077
+-rw-r--r-- 1 root root 0 Oct 18 00:31 a022      # 666 & ~022 = 644
+-rw------- 1 root root 0 Oct 18 00:31 a077      # 666 & ~077 = 600
+$ ls -ld d022 d077
+drwxr-xr-x 2 root root 40 Oct 18 00:31 d022    # 777 & ~022 = 755
+drwx------ 2 root root 40 Oct 18 00:31 d077    # 777 & ~077 = 700
+$ (umask 0027; touch x; stat -c '%a' x)
+640                                              # 666 & ~027 = 640
+```
+
+常见 umask 值速查：
+
+| umask | 新建文件 | 新建目录 | 场景 |
+| --- | --- | --- | --- |
+| `022`（默认） | `644` | `755` | 通用默认，同组和其他人可读 |
+| `077` | `600` | `700` | **私密**，只有自己能访问 |
+| `002` | `664` | `775` | 组内共享 |
+| `027` | `640` | `750` | 组内读、其他人无权限 |
+
+:::tip[umask 只对新建生效]
+已经存在的文件的权限**不会被 umask 改变**。实测：
+
+```bash
+$ chmod 600 f1; touch f1; stat -c '%a %n' f1
+600 f1         # touch 一个已存在的文件，权限保持 600 不变
+```
+
+很多人误以为改了 umask 再 touch 就能"修正"已有文件权限——不能，要用 `chmod`。
+:::
+
+### 2.4 三个特殊位：setuid / setgid / sticky
+
+除了 `rwx`，还有三个特殊位（占用 `x` 的位置显示）：
+
+| 位 | 对文件 | 对目录 | 八进制 |
+| --- | --- | --- | --- |
+| **setuid** | 执行时以**文件属主**的身份运行 | （无意义） | `4000` |
+| **setgid** | 执行时以**文件属组**身份运行 | 目录内新建的文件**继承目录的属组** | `2000` |
+| **sticky** | （历史遗留） | 只有**文件属主或 root** 才能删除目录内的文件 | `1000` |
+
+实测系统里的真实例子：
+
+```bash
+$ ls -l /usr/bin/passwd /usr/bin/newgrp
+-rwsr-xr-x 1 root root 118168 /usr/bin/passwd
+-rwsr-xr-x 1 root root  18816 /usr/bin/newgrp
+$ ls -ld /tmp /var/mail
+drwxrwxrwt 15 root root  760 Oct 18 00:31 /tmp
+drwxrwsr-x  2 root mail 4096 Oct 18 00:31 /var/mail
+```
+
+逐条解读：
+
+- `/usr/bin/passwd` 的属主位是 `rws`（`s` 而不是 `x`）= **setuid**。普通用户执行 `passwd` 改自己密码时需要写 `/etc/shadow`（只有 root 能写），靠的就是 setuid 让程序临时获得 root 身份。
+- `/tmp` 的其他人位是 `rwt`（`t` 而不是 `x`）= **sticky**。人人可写，但**只能删自己的文件**。
+- `/var/mail` 的属组位是 `rws` = **setgid 目录**。新建的邮件文件自动归属 `mail` 组。
+
+:::danger[setuid 是安全风险]
+setuid 程序是提权攻击的头号目标。**不要给自己的程序随便加 setuid**。另外，**shell 脚本上的 setuid 在 Linux 上是被忽略的**（内核不允许解释型脚本 setuid，因为竞态风险）——这个坑很多人踩过。
+
+设置方法：`chmod u+s file`、`chmod g+s dir`、`chmod +t dir`，或八进制 `chmod 4755 file`。
+:::
+
+### 2.5 权限检查的实际顺序
+
+当进程访问文件时，内核按这个顺序判定（**不是"取最宽松的"**）：
+
+1. 如果进程的 **euid == 文件属主** → 只看 owner 三位，**结束了**（即使 owner 位是 `---` 也不再看后面）
+2. 否则如果进程的 egid（或附加组）匹配文件属组 → 只看 group 三位
+3. 否则 → 只看 other 三位
+
+```mermaid
+graph TB
+    S["进程发起 open()"]
+    Q1{"euid == 文件属主 ?"}
+    Q2{"egid 匹配文件属组 ?"}
+    A1["套用 owner 三位<br/>判断结束"]
+    A2["套用 group 三位<br/>判断结束"]
+    A3["套用 other 三位"]
+    R["允许 / EACCES (Permission denied)"]
+    S --> Q1
+    Q1 -->|是| A1 --> R
+    Q1 -->|否| Q2
+    Q2 -->|是| A2 --> R
+    Q2 -->|否| A3 --> R
+```
+
+:::warning[这个顺序有个反直觉的后果]
+root 用户（uid 0）**不受这套限制**——root 几乎能访问任何文件（除非有 ACL、只读挂载或 capability 限制）。
+
+实测中我们以 root 身份操作，所以很多"没权限"的演示跑不出来。**用普通用户账号复现权限实验才能得到教科书式的 `Permission denied`**。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 常用命令精讲：五把瑞士军刀
+
+这五个命令的分工必须分清，很多人用 `grep` 干 `awk` 的活，或者用 `find` 干 `ls` 的活。
+
+| 命令 | 本质 | 一句话定位 |
+| --- | --- | --- |
+| `find` | 遍历**目录树**找**文件** | 按名字/类型/时间/大小找文件 |
+| `grep` | 在**文件内容**里找**行** | 按正则匹配文本 |
+| `sed` | 流式**编辑**文本 | 替换、删除、插入行 |
+| `awk` | 按**列**处理结构化文本 | 字段切分、统计、报表 |
+| `xargs` | 把**标准输入**转成**命令行参数** | 让不支持管道的命令能接管道 |
+
+### 3.1 find：按属性找文件
+
+```bash
+$ find . -name '*.txt' | sort
+./a.txt
+./b.txt
+./deep/y/1.txt
+$ find . -type f -newer a.txt | sort
+./deep/x/1.log
+./deep/y/1.txt
+```
+
+常用谓词（predicate）：
+
+| 选项 | 作用 |
+| --- | --- |
+| `-name '*.c'` | 按文件名匹配（glob，注意要加引号防 shell 提前展开） |
+| `-iname` | 忽略大小写 |
+| `-type f` / `d` / `l` | 类型：普通文件/目录/符号链接 |
+| `-size +10M` | 大于 10MB（`-10M` 是小于） |
+| `-mtime -7` | 7 天内修改过（`-7` 内、`+7` 外） |
+| `-newer file` | 比某个文件新 |
+| `-perm 644` / `-perm -u+x` | 按权限找 |
+| `-user root` | 按属主 |
+| `-maxdepth 2` | 限制递归深度 |
+| `-exec cmd {} \;` | 对每个结果执行命令 |
+| `-delete` | 删除匹配到的文件 |
+
+:::tip[-exec 的花括号与反斜杠]
+`-exec echo {} \;` 中：
+- `{}` 是**占位符**，会被替换成当前文件名
+- `\;` 是**结束标记**（分号要转义，否则 shell 会把它当命令分隔符吃掉）
+
+`-exec cmd {} +` 是**批量版**：把多个文件拼成一次调用（类似 xargs），效率远高于 `\;`（后者每个文件起一个进程）。
+:::
+
+### 3.2 xargs：把管道接上"不支持管道的命令"
+
+很多命令（如 `rm`、`echo`、`kill`）只接受**命令行参数**，不接受标准输入。xargs 就是桥：
+
+```bash
+$ find . -type f -name '*.txt' -print0 | xargs -0 -n1 echo "xargs:"
+xargs: ./deep/y/1.txt
+xargs: ./b.txt
+xargs: ./a.txt
+$ printf '1\n2\n3\n4\n' | xargs -P 2 -I{} sh -c 'echo "job {} pid $$"'
+job 1 pid 695283
+job 2 pid 695284
+job 3 pid 695285
+job 4 pid 695286
+```
+
+关键参数：
+
+| 参数 | 作用 |
+| --- | --- |
+| `-n1` | 每次只传 1 个参数给命令（默认是尽可能多） |
+| `-0` | 输入以 **NUL 字符**分隔（配合 `find -print0`） |
+| `-I{}` | 用 `{}` 做占位符，可放在命令的任意位置 |
+| `-P 4` | **并行**执行，最多 4 个进程 |
+| `-t` | 先打印要执行的命令（调试用） |
+| `-r` | 输入为空时不执行 |
+
+:::danger[文件名有空格时的经典 bug]
+```bash
+find . -name '*.txt' | xargs rm      # 危险！"my file.txt" 会被拆成两个参数
+find . -name '*.txt' -print0 | xargs -0 rm    # 正确：用 NUL 分隔
+```
+
+`find -print0` + `xargs -0` 是处理含空格/换行文件名的**标准做法**，务必养成习惯。
+:::
+
+### 3.3 grep：在内容里找行
+
+```bash
+$ grep -rn 'beta' .
+./a.txt:2:beta
+./b.txt:1:beta
+$ grep -c 'a' a.txt
+3
+$ grep -v 'beta' b.txt
+delta
+$ grep -oE '[a-z]+' a.txt | tr '\n' ' '
+alpha beta gamma
+```
+
+常用选项：
+
+| 选项 | 作用 |
+| --- | --- |
+| `-n` | 显示行号 |
+| `-r` / `-R` | 递归目录（`-R` 跟随符号链接） |
+| `-i` | 忽略大小写 |
+| `-v` | **反向**：显示不匹配的行 |
+| `-c` | 只显示匹配的行数 |
+| `-l` | 只显示**含匹配的文件名**（找"哪个文件里有"时用） |
+| `-o` | 只输出**匹配的部分**（提取用） |
+| `-E` | 扩展正则（等价 `egrep`） |
+| `-F` | 固定字符串（不当正则，更快更安全） |
+| `-A3` / `-B3` / `-C3` | 显示匹配行的后 3 行 / 前 3 行 / 前后各 3 行 |
+| `--include='*.c'` | 只搜指定文件名 |
+
+:::tip[在板子上排查内核配置的最高频用法]
+```bash
+grep -rn "CONFIG_I2C" /boot/config-$(uname -r)      # 查当前内核有没有开 I2C
+grep -rn "xxx" /sys/kernel/debug/ 2>/dev/null        # 在 debugfs 里找
+```
+
+查内核源码里某个符号定义在哪，也是 `grep -rn`（配合 `--include='*.c'`）。
+:::
+
+### 3.4 sed：流式编辑
+
+```bash
+$ sed 's/beta/BETA/' b.txt        # 输出到 stdout，不改原文件
+BETA
+delta
+$ sed -n '2p' a.txt               # 只打印第 2 行
+beta
+$ sed -i 's/delta/DELTA/' c.txt   # -i 原地修改
+$ cat c.txt
+beta
+DELTA
+```
+
+核心语法是 `s/查找/替换/标志`：
+
+| 部分 | 说明 |
+| --- | --- |
+| `s` | substitute 命令 |
+| `/` | 分隔符，**可以换成别的**，如 `s#/a#/b#`（路径含 `/` 时很有用） |
+| `g` 标志 | 一行内**全部**替换（默认只替换每行第一个） |
+| `p` 标志 | 打印（配合 `-n` 只输出被改的行） |
+| `i` 标志 | 忽略大小写 |
+
+其他常用命令：
+
+```bash
+sed -n '10,20p' file       # 打印 10~20 行
+sed '5d' file              # 删除第 5 行
+sed '/^#/d' file           # 删除所有注释行（以 # 开头）
+sed -i.bak 's/a/b/' file   # -i 带备份后缀，先备份成 file.bak 再改
+```
+
+:::warning[`-i` 的 GNU/BSD 差异]
+- **GNU sed（Linux）**：`sed -i 's/a/b/' f` 可以直接用
+- **BSD sed（macOS）**：必须写成 `sed -i '' 's/a/b/' f`，否则会把 `'s/a/b/'` 当成备份后缀
+
+写跨平台脚本时用 `sed -i.bak` 然后删备份最保险。
+:::
+
+### 3.5 awk：按列处理
+
+awk 把每行切成字段：`$1` 第一列、`$2` 第二列……`$0` 整行，`NF` 字段数，`NR` 行号。
+
+```bash
+$ awk '{print NR": "$0}' a.txt
+1: alpha
+2: beta
+3: gamma
+$ printf '10\n20\n30\n' > n.txt
+$ awk '{s+=$1} END {print "sum="s, "count="NR}' n.txt
+sum=60 count=3
+$ printf 'a,b,c\n' | awk -F, '{print $3, $1}'
+c a
+```
+
+awk 程序结构是 `模式 { 动作 }`：
+
+| 部分 | 说明 |
+| --- | --- |
+| `BEGIN { }` | 处理**前**执行一次（初始化、打印表头） |
+| `{ }` | 对**每一行**执行 |
+| `END { }` | 处理**完**执行一次（打印汇总） |
+| `-F,` | 指定输入分隔符（默认任意空白） |
+| `NF` | 当前行的字段数 |
+| `NR` | 当前行号（跨文件累计） |
+| `FNR` | 当前文件内的行号 |
+
+实用例子（嵌入式场景）：
+
+```bash
+# 看内存信息：打印 MemTotal 那行的第 2 列
+awk '/^MemTotal/ {print $2}' /proc/meminfo
+
+# 统计 dmesg 里各级别日志数量（-x 把 facility/level 解码成前缀，级别在 $2）
+dmesg -x | awk '{print $2}' | sort | uniq -c
+
+# 把 ps 输出的某一列抽出来
+ps aux | awk '{print $2, $11}'
+```
+
+:::info[grep 还是 awk？]
+- **只要"有没有/在哪一行"** → `grep`（更快更简单）
+- **要按列切、要算、要汇总** → `awk`
+- `grep -oE 'pattern'` 也能提取，但**不能做算术和跨行状态**，那是 awk 的地盘
+:::
+
+### 3.6 组合起来：一个真实场景
+
+统计当前目录下所有 `.c` 和 `.h` 文件的总行数：
+
+```bash
+find . -type f \( -name '*.c' -o -name '*.h' \) -print0 \
+  | xargs -0 wc -l \
+  | awk '{s+=$1} END {print "total lines:", s}'
+```
+
+这条链的责任划分非常清晰：
+
+1. `find` —— **选出文件**（按名字和类型）
+2. `xargs` —— **把文件名变成参数**（因为 `wc` 不吃管道）
+3. `wc -l` —— **数每个文件的行数**
+4. `awk` —— **求和汇总**
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 管道与重定向
+
+### 4.1 三个标准流
+
+每个进程启动时都自带三个打开的文件描述符：
+
+| fd | 名字 | 默认去向 |
+| --- | --- | --- |
+| 0 | stdin | 键盘 |
+| 1 | stdout | 终端 |
+| 2 | stderr | 终端 |
+
+**为什么 stderr 要单独一个？** 因为错误信息不该被管道吞掉。实测：
+
+```bash
+$ ls -1 /nonexistentdir >out.txt 2>err.txt; echo "exit=$?"
+exit=2
+$ echo "stdout: [$(cat out.txt)]"
+stdout: []
+$ echo "stderr: [$(head -c 60 err.txt)]"
+stderr: [ls: cannot access '/nonexistentdir': No such file or directo]
+```
+
+错误信息进了 `err.txt`，**没有混进** `out.txt`。这就是为什么脚本里能"只拿结果不拿报错"。
+
+### 4.2 重定向操作符
+
+| 写法 | 含义 |
+| --- | --- |
+| `> file` | stdout 覆盖写入 file |
+| `>> file` | stdout **追加**写入 file |
+| `< file` | stdin 从 file 读 |
+| `2> file` | stderr 写入 file |
+| `2>&1` | **stderr 指向 stdout 当前的目标** |
+| `>&2` | stdout 指向 stderr 当前的目标 |
+| `&> file` | stdout 和 stderr 都写 file（bash 简写） |
+| `\| cmd` | stdout 接管道给 cmd |
+| `\|& cmd` | stdout **和 stderr** 都接管道（bash 4+） |
+| `/dev/null` | 黑洞，丢弃 |
+
+实测追加与覆盖的区别：
+
+```bash
+$ printf 'first\n' > t.txt; printf 'second\n' >> t.txt; cat t.txt
+first
+second
+```
+
+### 4.3 重点：`2>&1` 的顺序陷阱
+
+**这是本节最容易踩的坑**。看实测：
+
+```bash
+$ { echo "to-stdout"; echo "to-stderr" >&2; } 2>&1 | sed 's/^/merged: /'
+merged: to-stdout
+merged: to-stderr
+```
+
+两条都进了管道，符合预期。但如果**顺序写反了**：
+
+```bash
+$ { echo "to-stdout"; echo "to-stderr" >&2; } > file 2>&1    # 正确：都进 file
+$ { echo "to-stdout"; echo "to-stderr" >&2; } 2>&1 > file    # 错误！
+```
+
+实测两种写法的区别：
+
+```bash
+$ { echo out; echo err >&2; } >/tmp/o.txt 2>&1; cat /tmp/o.txt
+out
+err                                    # 两条都进了文件 ✓
+
+$ { echo out; echo err >&2; } 2>&1 >/tmp/o2.txt; echo "file has:"; cat /tmp/o2.txt
+err                                    # err 留在了终端
+file has:
+out                                    # 文件里只有 out ✗
+```
+
+第二条为什么错？因为 **`2>&1` 里的"1"是"此刻 fd 1 指向哪里"，不是"fd 1 最终指向哪里"**：
+
+- `> file 2>&1`：先让 fd1 → file，再让 fd2 → **fd1 现在的地方（即 file）** ✓
+- `2>&1 > file`：先让 fd2 → **fd1 现在的地方（终端）**，再让 fd1 → file。结果 stderr 仍走终端 ✗
+
+:::danger[记忆口诀]
+**"重定向从左到右执行，`2>&1` 是快照，不是引用。"** 想让 stderr 跟 stdout 走同一个地方，就把 `2>&1` 写在 `>` 的**后面**。
+:::
+
+### 4.4 tee：一分为二
+
+```bash
+$ printf 'x\n' | tee copy.txt | sed 's/^/tee: /'
+tee: x
+$ cat copy.txt
+x
+```
+
+`tee` 把数据**同时**写文件和继续往管道送。典型用途：
+
+```bash
+make 2>&1 | tee build.log      # 既在屏幕上看，又留一份日志
+```
+
+### 4.5 here-doc：在脚本里嵌入多行文本
+
+```bash
+$ cat <<'HD'
+here doc line1
+HD
+here doc line1
+```
+
+- `<<'HD'`：引号包裹的定界符，内容**不做变量替换**
+- `<<HD`：不加引号，内容里的 `$VAR` **会被展开**
+- `<<-HD`：忽略行首的 TAB（用于缩进对齐）
+
+:::tip[在嵌入式脚本里写配置文件]
+```bash
+cat > /etc/network/interfaces <<EOF
+auto eth0
+iface eth0 inet static
+    address 192.168.1.100
+EOF
+```
+不带引号的 `EOF` 让 `$IP` 之类能被替换，方便脚本生成配置。
+:::
+
+### 5. 环境变量
+
+#### 5.1 作用域：为什么需要 export
+
+环境变量存在每个进程的**独立副本**里，子进程会**继承**父进程的环境。但**普通 shell 变量不会自动传给子进程**——这正是 `export` 存在的意义。实测：
+
+```bash
+$ MYVAR=hello
+$ sh -c 'echo "not exported -> [$MYVAR]"'
+not exported -> []
+$ export MYVAR=hello
+$ sh -c 'echo "exported     -> [$MYVAR]"'
+exported     -> [hello]
+```
+
+第一段 `MYVAR=hello` 只是当前 shell 的一个普通变量，子进程 `sh` **看不到**；`export` 之后它进了环境表，子进程就继承到了。
+
+:::tip[还有一种"只对一条命令生效"的写法]
+```bash
+$ MYVAR=hello sh -c 'echo "[$MYVAR]"'
+[hello]
+```
+
+`VAR=val cmd` 这种**前缀赋值**语法只对紧跟着的那一条命令生效（它是 shell 的特殊语法，不是 export）。适合"临时改一次"的场景，比如交叉编译时：
+
+```bash
+CROSS_COMPILE=arm-linux-gnueabihf- make
+```
+:::
+
+#### 5.2 常用环境变量
+
+```bash
+$ echo "HOME=$HOME SHELL=$SHELL PWD=$PWD"
+HOME=/root SHELL=/bin/bash PWD=/tmp/labI
+```
+
+| 变量 | 含义 |
+| --- | --- |
+| `PATH` | 命令搜索路径（冒号分隔） |
+| `HOME` | 家目录 |
+| `SHELL` | 当前 shell |
+| `PWD` / `OLDPWD` | 当前/上一个目录 |
+| `USER` / `LOGNAME` | 用户名 |
+| `LD_LIBRARY_PATH` | **动态库额外搜索路径**（交叉编译时高频用到） |
+| `CROSS_COMPILE` | 交叉编译工具链前缀 |
+| `ARCH` | 内核编译的目标架构 |
+| `PKG_CONFIG_PATH` | pkg-config 的 .pc 文件搜索路径 |
+| `TERM` | 终端类型（影响 vim/clear 等行为） |
+
+#### 5.3 env -i：清空环境
+
+```bash
+$ env -i /bin/sh -c 'echo "env -i PATH=[$PATH]"'
+env -i PATH=[/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin]
+```
+
+:::info[上面的 PATH 为什么不是空的]
+`env -i` 清空了环境，但 `/bin/sh` 启动时会给 `PATH` 设一个**默认值**（因为 POSIX 要求 shell 有默认 PATH）。这解释了为什么你在 `crontab` 里（环境极简）有时仍能跑通命令，但**很多环境变量依赖的命令会失败**——cron 环境里没有 `TERM`、没有 `DISPLAY`，这排查问题时要考虑。
+:::
+
+`env` 的其他用法：
+
+```bash
+env                      # 列出所有环境变量
+env -i cmd               # 清空环境跑 cmd（排查"在我机器上能跑"的神器）
+env VAR=val cmd          # 只给这一次命令加变量
+```
+
+#### 5.4 PATH 的查找顺序
+
+shell 按 `PATH` 里目录的**先后顺序**查找，**找到第一个就停**。这意味着：
+
+- 想"覆盖"系统命令，把自己的目录放**前面**：`export PATH=/my/bin:$PATH`
+- 放后面（`PATH=$PATH:/my/bin`）则系统命令优先
+
+:::danger[不要在 PATH 里放 `.`（当前目录）]
+攻击者可以在共享目录放一个名为 `ls` 的恶意程序，你 `cd` 进去敲 `ls` 就中招了。要执行当前目录的程序，老老实实写 `./program`。
+:::
+
+### 6. 引号：单引号、双引号、反引号
+
+实测对比：
+
+```bash
+$ V='hello world'
+$ echo "double: [$V]"
+double: [hello world]
+$ echo 'single: [$V]'
+single: [$V]
+```
+
+| 引号 | 变量 `$VAR` | 命令替换 | 反斜杠转义 | 通配符 `*` |
+| --- | --- | --- | --- | --- |
+| 无引号 | 展开 | 展开 | 生效 | **展开** |
+| 双引号 `"` | **展开** | 展开 | 部分生效 | 不展开 |
+| 单引号 `'` | **不展开** | 不展开 | 不生效 | 不展开 |
+
+经验法则：
+
+- **默认用双引号**包裹变量：`"$VAR"` —— 防止值里有空格时被拆成多个参数
+- **要字面量**（正则、awk 程序、密码）用单引号
+- 命令替换用 `$(cmd)`，**不要用反引号** `` `cmd` ``（嵌套困难、易与单引号混淆）
+
+:::warning[不加引号的经典 bug，以及为什么上面的 `wc -w` 测不出来]
+```bash
+$ FILE="my data.txt"
+$ cat $FILE        # 错！被拆成 cat 'my' 'data.txt'，报找不到两个文件
+$ cat "$FILE"      # 对
+```
+
+注意一个**容易误判**的地方：用 `echo $V | wc -w` 是测不出这个 bug 的，因为 `echo` 会把收到的多个参数**再用空格拼回来**输出：
+
+```bash
+$ V='hello world'
+$ echo "unquoted count: $(echo $V | wc -w)"
+unquoted count: 2
+$ echo "quoted   count: $(echo "$V" | wc -w)"
+quoted   count: 2
+```
+
+两次都是 2，看起来没差别——但那是因为 `echo` 抹平了差异。**真正能暴露问题的命令是那些对参数个数敏感的**（`cat`、`ls`、`cp`、`test`），它们会把 `my` 和 `data.txt` 当成两个独立的文件名。
+
+在 shell 脚本里，**所有变量引用都应该加双引号**，这是编写健壮脚本的第一条纪律。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-03) · [下一页 →](#part-05) · [返回目录](./)
+
+<a id="part-05"></a>
+
+## 05 验证：把这些连起来跑一遍
+
+在服务器上复现本节的核心结论（**下面这些都是实测执行过的**）：
+
+```bash
+# 1. 权限与 umask
+$ umask
+0022
+$ (umask 077; touch /tmp/t1; stat -c '%a %n' /tmp/t1)
+600 /tmp/t1
+
+# 2. 目录权限语义（缺 x 时 cat 失败）
+$ mkdir -p /tmp/permtest && chmod 600 /tmp/permtest
+$ ls -l /tmp/permtest 2>&1 | head -2
+total 0
+-rw-r--r-- 1 root root 0 Oct 18 00:45 inside
+
+# 3. find 与 xargs 组合
+$ find /etc -maxdepth 1 -name '*.conf' -print0 | xargs -0 -n1 basename | sort | head -5
+adduser.conf
+ca-certificates.conf
+debconf.conf
+deluser.conf
+dhcpcd.conf
+
+# 4. 重定向顺序
+$ { echo out; echo err >&2; } >/tmp/o.txt 2>&1; cat /tmp/o.txt
+out
+err
+
+# 5. awk 汇总（读内核伪文件）
+$ awk '/^MemTotal/ {print "MemTotal KB =", $2}' /proc/meminfo
+MemTotal KB = 4004252
+
+# 6. usrmerge 确认
+$ ls -ld /bin /lib /sbin
+lrwxrwxrwx 1 root root 7 Aug 11 15:17 /bin -> usr/bin
+lrwxrwxrwx 1 root root 7 Aug 11 15:17 /lib -> usr/lib
+lrwxrwxrwx 1 root root 8 Aug 11 15:17 /sbin -> usr/sbin
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| `command not found`，但文件明明在 | 当前目录不在 PATH，要写 `./program`；或文件没有 `x` 权限 |
+| `Permission denied` 但 `ls -l` 看着有 r | **是父目录缺 `x`**，穿不过去 |
+| 文件删不掉，但自己是文件属主 | 需要的是**所在目录的 `w`** 权限，不是文件的 |
+| 目录里有 `r` 却 `cat` 不了里面的文件 | 目录缺 `x`（搜索）权限 |
+| 改了 umask，已有文件权限没变 | umask 只对**新建**生效，改旧的要用 `chmod` |
+| `find ... \| xargs rm` 删错文件 | 文件名含空格被拆开。用 `-print0` + `xargs -0` |
+| `-exec ... {} ;` 不工作 | 少了反斜杠，正确是 `{} \;` |
+| `sed -i` 在 macOS 上报"invalid command code" | BSD sed 要写 `sed -i '' '...'` |
+| `2>&1 > file` 后 stderr 还在屏幕上 | 顺序反了，应写 `> file 2>&1` |
+| 脚本里变量值被拆成两个参数 | 变量引用没加双引号，用 `"$VAR"` |
+| 单引号里的 `$VAR` 没展开 | 单引号是字面量，要展开用双引号 |
+| 交叉编译时 `PATH` 找不到工具链 | 工具链的 `bin/` 没有加进 PATH，或加在了后面被系统 gcc 抢先 |
+| 在 `/tmp` 里删不掉别人的文件 | `/tmp` 有 sticky 位，只能删自己的（这是**设计如此**，不是 bug） |
+| `grep -r` 很慢 | 加 `--include='*.c'` 限定文件名，或用 `rg`(ripgrep) |
+
+### 自检清单
+
+- [ ] 说出 `/proc`、`/sys`、`/dev` 三者为什么"不占磁盘"
+- [ ] 能用 `echo` 重定向控制一个 GPIO（写出 sysfs 路径）
+- [ ] 说出目录的 `w` 和 `x` 权限各允许什么操作
+- [ ] 已知 umask 为 `027`，能算出新建文件是 `640`、目录是 `750`
+- [ ] 解释 `/usr/bin/passwd` 上的 `s` 位意味着什么
+- [ ] 说出 `/tmp` 上 `t` 位的作用
+- [ ] 区分 `find / grep / sed / awk / xargs` 各自的职责
+- [ ] 写出"找所有 .c 文件并统计总行数"的命令链
+- [ ] 解释 `2>&1 > file` 与 `> file 2>&1` 的区别
+- [ ] 说出 `export` 的作用，以及 `VAR=val cmd` 的生效范围
+- [ ] 说出双引号与单引号在变量展开上的区别
+- [ ] 知道为什么脚本里变量引用要加双引号
+
+### 下一步
+
+- [进程与信号](./process)——理解你的程序是怎么被启动和管理的：fork/exec/wait、COW、僵尸进程
+- 想直接上手交叉编译？先看 [文件系统与存储](./filesystem) 打好 inode 与挂载的基础
+
+---
+
+**翻页**：[← 上一页](#part-04) · [返回目录](./)

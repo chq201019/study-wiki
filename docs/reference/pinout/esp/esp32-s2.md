@@ -1,7 +1,8 @@
 ---
 title: "ESP32-S2（ESP32-S2-Saola-1） 引脚映射"
-sidebar_label: "ESP32-S2（ESP32-S2-Saola-1）"
 description: "ESP32-S2（ESP32-S2-Saola-1） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 7
+tags: ["速查表"]
 ---
 
 # ESP32-S2（ESP32-S2-Saola-1） 引脚映射

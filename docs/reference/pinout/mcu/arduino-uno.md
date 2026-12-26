@@ -1,7 +1,8 @@
 ---
 title: "Arduino UNO R3（板卡页） 引脚映射"
-sidebar_label: "Arduino UNO R3（板卡页）"
 description: "Arduino UNO R3（板卡页） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 1
+tags: ["速查表"]
 ---
 
 # Arduino UNO R3（板卡页） 引脚映射

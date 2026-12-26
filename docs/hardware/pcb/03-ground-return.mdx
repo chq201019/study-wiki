@@ -1,44 +1,11 @@
 ---
-category: hardware
-description: 从回流电流选最小阻抗路径讲起，解释完整地平面的作用、地分割的误区、星形地与单点接地、过孔对回流的影响，并给出混合信号接地的判据表。
-id: 03-ground-return
+title: "地平面与回流：很多'干扰'其实是回流没走对"
+description: "从回流电流选最小阻抗路径讲起，解释完整地平面的作用、地分割的误区、星形地与单点接地、过孔对回流的影响，并给出混合信号接地的判据表。"
 sidebar_position: 3
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- IEC 61000-4-2/4-4/4-5 与存储接口 EMC/ESD 设计应用笔记（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-08
-- 基础入门
-- 通信总线
-- bus
-- i2c
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- topic/emc
-- emc
-- platform/hwgen
-- inplace
-title: 地平面与回流：很多'干扰'其实是回流没走对
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# 地平面与回流：很多"干扰"其实是回流没走对
+# 地平面与回流：很多'干扰'其实是回流没走对
 
 板子上的"干扰"有一大类根本不是干扰源太强，而是**回流没路可走**：信号从芯片出来，沿着走线到了负载，回来的时候被迫绕开一条地槽、穿过一个连接器、或者挤过唯一一个地过孔。回路面积一大，它就开始收发噪声。
 

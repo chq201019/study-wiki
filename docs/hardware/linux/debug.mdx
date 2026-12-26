@@ -1,67 +1,858 @@
 ---
-category: hardware
-description: 串口控制台、gdb 与 gdbserver 远程调试、dmesg 与 printk 等级、性能工具（top/vmstat/slabtop）、系统卡死排查思路、常见坑全集。
-id: debug
+title: "调试与优化"
+description: "串口控制台、gdb 与 gdbserver 远程调试、dmesg 与 printk 等级、性能工具（top/vmstat/slabtop）、系统卡死排查思路、常见坑全集。"
 sidebar_position: 11
-sources:
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-04
-- 基础入门
-- 通信总线
-- bus
-- uart
-- 无线网络协议
-- network
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/camera
-- camera
-- topic/mipi
-- mipi
-- topic/mipi-csi
-- mipi-csi
-- topic/lens
-- lens
-- platform/hwgen
-title: 调试与优化（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 调试与优化
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 本页学什么 · 调试与优化
 
+这是 Linux 主线的**收尾页**，也是你在板子上遇到问题时最该回来翻的一页。
 
-# 调试与优化（分页版）
+- **串口控制台**：嵌入式唯一的交互通道，怎么配怎么用
+- **gdb 与 core dump**：本机调试（实测演示）
+- **gdbserver 远程调试**：板子上跑、PC 上调试（嵌入式的标准姿势）
+- **dmesg 与 printk 等级**
+- **性能工具**：哪些装了、哪些没装、没装时用什么替代
+- **系统卡死排查**：一套固定的排查顺序
+- **本主线的常见坑全集**
 
-本页原为 826 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+:::info[实测环境]
+Debian 13 / 内核 6.12.94 / gdb 16.3。
+实测工具可用性：`gdb` ✅、`top` ✅、`vmstat` ✅、`slabtop` ✅、`ss` ✅、`ip` ✅、**ASan** ✅。
+**未安装**：`perf`、`strace`、`ltrace`、`iostat`、`htop`、`tcpdump`、`gdbserver`。我会给出替代方案。
+:::
 
-| # | 页面 |
+### 1. 串口控制台
+
+#### 1.1 为什么串口是嵌入式的命脉
+
+开发板通常**没有显示器和键盘**，串口是唯一的：
+
+1. **bootloader 命令行**（U-Boot）
+2. **内核启动日志**（printk 输出）
+3. **登录 shell**（getty）
+
+```mermaid
+graph LR
+    PC["PC<br/>USB 转串口模块"]
+    TX["TX"]
+    RX["RX"]
+    GND["GND"]
+    B1["板子 RX"]
+    B2["板子 TX"]
+    B3["板子 GND"]
+    PC -->|"TX 发"| B1
+    B2 -->|"TX 发"| PC
+    PC -.-|"共地"| B3
+```
+
+**接线铁律**：
+
+| 连接 | 说明 |
 | --- | --- |
-| 1 | [本页学什么](./debug-01) |
-| 2 | [性能工具：有什么用什么](./debug-02) |
-| 3 | [系统卡死排查思路](./debug-03) |
-| 4 | [本主线常见坑全集](./debug-04) |
+| 模块 TX → 板子 RX | **交叉** |
+| 模块 RX → 板子 TX | **交叉** |
+| 模块 GND → 板子 GND | **必须共地**，否则通信不可靠 |
+
+:::danger[最常见的两个低级错误]
+1. **TX/RX 没交叉**——接成 TX→TX、RX→RX，完全无输出
+2. **没接 GND**——可能出现乱码或时断时续
+
+另外注意**电平**：开发板串口通常是 **TTL 3.3V**（部分老板子 5V），**不要直接接 RS232 的 ±12V**，会烧芯片。USB 转串口模块要选 TTL 电平的（CH340/CP2102/FT232）。
+:::
+
+#### 1.2 串口参数
+
+**115200-8-N-1** 是最常见的配置：
+
+| 参数 | 常见值 |
+| --- | --- |
+| 波特率 | **115200**（最常见），但 RK/全志部分板子是 **1500000** |
+| 数据位 | 8 |
+| 校验 | None（无） |
+| 停止位 | 1 |
+| 流控 | **None**（务必关闭 RTS/CTS） |
+
+PC 端工具：
+
+| 平台 | 工具 |
+| --- | --- |
+| Windows | PuTTY、SecureCRT、MobaXterm、串口调试助手 |
+| Linux | `minicom`、`screen /dev/ttyUSB0 115200`、`picocom`、`tio` |
+| macOS | `screen /dev/cu.usbserial-xxx 115200` |
+
+```bash
+# Linux 上最简单的方式
+screen /dev/ttyUSB0 115200
+# 退出：Ctrl+A 然后按 K 再按 Y
+
+# picocom（更好用）
+picocom -b 115200 /dev/ttyUSB0
+# 退出：Ctrl+A 然后 Ctrl+X
+```
+
+:::tip[让内核也用串口做控制台]
+内核启动参数里必须有 `console=ttyS0,115200`（设备名因板而异，可能是 `ttyS0`、`ttyAMA0`、`ttySAC0`）。
+
+没有这个参数，内核日志不会从串口输出——你会看到 U-Boot 的输出但内核起来后就没动静了。
+:::
+
+### 2. gdb 本地调试与 core dump
+
+#### 2.1 实测：gdb 断点调试
+
+```c
+/* t.c */
+#include <stdio.h>
+int add(int a,int b){return a+b;}
+int main(void){int r=add(2,3); printf("r=%d\n",r); return 0;}
+```
+
+```bash
+$ gcc -g -O0 -o /tmp/t /tmp/t.c
+$ cat > /tmp/g.txt <<'EOF'
+set pagination off
+break add
+run
+print a
+print b
+backtrace
+continue
+quit
+EOF
+$ gdb -q -batch -x /tmp/g.txt /tmp/t
+Breakpoint 1 at 0x1143: file /tmp/t.c, line 2.
+Breakpoint 1, add (a=2, b=3) at /tmp/t.c:2
+#0  add (a=2, b=3) at /tmp/t.c:2
+r=5
+```
+
+**要点**：
+
+- **编译必须加 `-g`**（生成调试信息）
+- **调试时用 `-O0`**——优化后变量可能被优化掉，单步执行会"跳来跳去"
+- `-batch -x cmdfile` 是**非交互模式**，适合脚本化/在没有终端的环境（如 SSH 里）使用
+
+#### 2.2 core dump：崩溃后现场还原
+
+**core dump 是进程崩溃时的内存快照**，可以事后分析。
+
+实测本机的配置：
+
+```bash
+$ cat /proc/sys/kernel/core_pattern
+core
+$ ulimit -c
+0
+```
+
+**`ulimit -c` 是 0 意味着不生成 core 文件**。这是 Debian 的默认设置，调试时必须打开：
+
+```bash
+ulimit -c unlimited          # 当前 shell 生效
+# 永久生效：写入 /etc/security/limits.conf 或用 systemd 的 LimitCORE
+```
+
+`core_pattern` 是**生成路径的模板**：
+
+| 值 | 含义 |
+| --- | --- |
+| `core` | 当前目录下生成 `core.<pid>` |
+| `core.%e.%p.%t` | 按程序名.PID.时间戳命名 |
+| `\|/usr/lib/systemd/systemd-coredump %P` | **管道给 systemd-coredump**（现代发行版常见） |
+
+常用占位符：`%e` 程序名、`%p` PID、`%t` 时间戳、`%s` 信号号。
+
+```bash
+# 分析 core 文件
+gdb ./myapp core.12345
+(gdb) bt              # 看崩溃时的调用栈
+(gdb) frame 0
+(gdb) print variable
+```
+
+:::warning[嵌入式板子上 core dump 的两个问题]
+1. **存储空间**：core 文件可能几十 MB，板子 Flash 装不下 → 写到 tmpfs 或 NFS 目录
+2. **落盘慢**：崩溃时写大文件可能很慢
+
+替代方案：让程序自己捕获 `SIGSEGV` 打印回溯（用 `backtrace()` / `backtrace_symbols()`），或者直接看内核打印的 oops 信息。
+:::
+
+### 3. gdbserver 远程调试（嵌入式标准姿势）
+
+#### 3.1 为什么
+
+板子上跑 gdb 太重（gdb 二进制几十 MB），而且板子可能没有足够的存储空间和终端。
+
+**标准做法**：
+
+```mermaid
+graph LR
+    subgraph PC["开发机（PC）"]
+        GDB["交叉 gdb<br/>aarch64-linux-gnu-gdb"]
+        SRC["带调试信息的程序副本<br/>与源码"]
+    end
+    subgraph BOARD["开发板"]
+        GS["gdbserver :2345 ./myapp"]
+        APP["被调试的 myapp<br/>（可以是 strip 过的）"]
+    end
+    GDB -->|"TCP 2345<br/>GDB Remote Serial Protocol"| GS
+    GS --> APP
+    SRC --> GDB
+```
+
+- **板子上**：跑 `gdbserver`（几百 KB，轻量）
+- **PC 上**：跑**交叉编译版 gdb**，加载带调试信息的程序副本和源码
+
+#### 3.2 操作步骤（📋 示例，本机无 gdbserver）
+
+```bash
+# ===== 板子上 =====
+gdbserver :2345 ./myapp
+# 或附加到已运行的进程
+gdbserver :2345 --attach $(pidof myapp)
+
+# ===== PC 上 =====
+aarch64-linux-gnu-gdb ./myapp        # 注意：这份 myapp 要有 -g 调试信息
+(gdb) set sysroot /opt/sysroot/aarch64
+(gdb) target remote 192.168.1.100:2345
+(gdb) break main
+(gdb) continue
+```
+
+:::warning[两端程序的版本必须一致]
+PC 上 gdb 加载的程序，**必须和板子上跑的是同一次编译的产物**（或至少符号完全对应）。
+
+**常见错误**：板子上跑了 strip 过的版本，PC 上却加载未 strip 的——这通常没问题（因为 strip 只删符号表不影响代码）。但**反过来**（代码不同）就会看到错乱的栈。
+
+更稳妥的做法：**板子上也部署带 `-g` 的版本**（不 strip），调试完再换 strip 版。
+:::
+
+实测：本机没有 gdbserver
+
+```bash
+$ command -v gdbserver
+gdbserver MISSING
+```
+
+安装方式：`apt install gdbserver`（板子上）或 `apt install gdb-multiarch`（PC 上，多架构 gdb）。
+
+### 4. dmesg 与 printk 等级
+
+（详见 [内核与驱动入门](./kernel)，这里只列排查时的操作要点）
+
+```bash
+# 实时跟踪内核日志（最常用）
+dmesg -w
+
+# 显示可读时间戳
+dmesg -T
+
+# 只看错误级别
+dmesg -l err
+dmesg -l err,warn
+
+# 打开所有级别的输出（调试必备）
+dmesg -n 8
+# 或
+echo 8 > /proc/sys/kernel/printk
+```
+
+实测（本机的 err/warn 级别日志）：
+
+```bash
+$ dmesg -l err,warn 2>/dev/null | tail -5
+[    6.194267] systemd[1]: /etc/systemd/system/1panel-core.service:12: Unknown key 'StartLimitIntervalSec' in
+[    6.196456] systemd[1]: /etc/systemd/system/1panel-agent.service:12: Unknown key 'StartLimitIntervalSec' in
+[    9.146944] at24 0-0051: supply vcc not found, using dummy regulator
+[   22.728139] kauditd_printk_skb: 95 callbacks suppressed
+[ 5581.389356] hrtimer: interrupt took 532452 ns
+```
+
+**注意最后一条**：`hrtimer: interrupt took 532452 ns`——这是一个**中断处理耗时过长**的警告（532 微秒），在实时性要求高的场景下要关注。这类信息**只在 warn 级别出现**，用默认级别（4）也能看到，但用 `dmesg -l` 过滤能快速聚焦。
+
+:::tip[printk 等级与排查]
+`/proc/sys/kernel/printk` 的第一个数字是 **console_loglevel**，实测本机是 4。
+
+**只有级别数字小于 4 的消息才会在控制台显示**——也就是说 `KERN_INFO`(6) 和 `KERN_DEBUG`(7) **不会显示**。
+
+**板子上调试时第一件事**：`dmesg -n 8`。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 性能工具：有什么用什么
+
+### 5.1 实测工具可用性
+
+```bash
+$ for t in top htop iostat vmstat mpstat sar perf strace ltrace tcpdump slabtop; do ... done
+top       OK
+htop      MISSING
+iostat    MISSING
+vmstat    OK
+mpstat    MISSING
+sar       MISSING
+perf      MISSING
+strace    MISSING
+ltrace    MISSING
+tcpdump   MISSING
+slabtop   OK
+```
+
+| 工具 | 属于哪个包 | 用途 |
+| --- | --- | --- |
+| `top` | procps | 实时进程 CPU/内存 |
+| `vmstat` | procps | 进程/内存/IO/CPU 汇总 |
+| `slabtop` | procps | **内核 slab 缓存**（查内核内存泄漏） |
+| `iostat` / `mpstat` | **sysstat** | 磁盘 IO / 每核 CPU |
+| `perf` | **linux-perf**（包名因版本而异） | **性能剖析**，火焰图 |
+| `strace` | strace | 系统调用追踪 |
+| `tcpdump` | tcpdump | 抓包 |
+
+**安装**：
+
+```bash
+apt install sysstat strace tcpdump linux-perf    # Debian/Ubuntu 包名可能随版本变化
+```
+
+### 5.2 没有工具时的替代方案
+
+**这是本页最实用的一节**——板子上往往什么都没装。
+
+| 想看什么 | 没工具时的做法 |
+| --- | --- |
+| **CPU 占用** | `cat /proc/stat`（算两次差值）；`ps -eo pcpu,comm` |
+| **内存** | `cat /proc/meminfo`；`grep VmRSS /proc/<pid>/status` |
+| **每进程内存** | `cat /proc/<pid>/status` 的 `VmRSS` / `VmSize` |
+| **IO** | `cat /proc/<pid>/io`；`cat /proc/diskstats` |
+| **系统调用** | **`strace` 没有就用 gdb 的 `catch syscall`**（第 5 页演示过） |
+| **进程卡在哪** | **`cat /proc/<pid>/wchan`**（见下节）；`cat /proc/<pid>/stack` |
+| **打开文件** | `ls -l /proc/<pid>/fd` |
+| **内存映射** | `cat /proc/<pid>/maps` |
+| **网络连接** | `cat /proc/net/tcp`；`ss`（属于 iproute2 包） |
+| **内核内存** | `cat /proc/slabinfo`；`cat /proc/meminfo` 的 `Slab` 项 |
+| **中断** | `cat /proc/interrupts`；`cat /proc/softirqs` |
+
+### 5.3 实测：/proc 提供的性能数据
+
+```bash
+$ cat /proc/loadavg
+0.10 0.13 0.37 1/636 700238
+```
+
+四个字段：**1分钟/5分钟/15分钟平均负载**、**运行进程数/总进程数**、**最后创建的 PID**。
+
+```bash
+$ grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached)' /proc/meminfo
+MemTotal:        4004252 kB
+MemFree:          658432 kB
+MemAvailable:    2112672 kB
+Buffers:           28968 kB
+Cached:          1059660 kB
+```
+
+:::warning[不要只看 MemFree]
+`MemFree`(658MB) 看起来不多，但 **`MemAvailable`(2112MB) 才是真正可用的**——因为 `Buffers` + `Cached`（约 1GB）是可以回收的页缓存。
+
+嵌入式上内存紧张时，**Cached 大是好事**（说明缓存命中率高），不是问题。
+:::
+
+```bash
+$ cat /proc/stat | head -1
+cpu  4693243 714824 1898273 132271835 81731 0 61272 0 0 0
+```
+
+`/proc/stat` 的 cpu 行各字段（单位通常是 jiffies）：**user、nice、system、idle、iowait、irq、softirq、steal、guest、guest_nice**。
+
+**CPU 使用率 = 1 - idle增量 / 总增量**，取两次采样计算：
+
+```bash
+# 简易 CPU 使用率（两次采样间隔 1 秒）
+a=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat); sleep 1
+b=$(awk '/^cpu /{print $2+$3+$4+$5+$6+$7+$8, $5}' /proc/stat)
+# 计算 1 - idle差/总差
+```
+
+### 5.4 实测：进程状态与排序
+
+```bash
+$ ps -eo pid,ppid,stat,ni,pri,%cpu,%mem,etime,comm --sort=-%cpu --no-headers | head -5
+ 700241  700228 R      0  19  400  0.0       00:00 ps
+ 700199       1 Ss     0  19 56.4  0.3       00:01 systemd
+ 700228  700225 S      0  19  4.4  0.0       00:00 bash
+ 700194     680 Ss     0  19  3.7  0.2       00:02 sshd-session
+    660       1 Ssl    0  19  2.5  2.4  4-02:24:35 dockerd
+```
+
+（注意 `%cpu` 列是这个进程**整个生命周期的平均**占用，不是瞬时值；要看瞬时用 `top`）
+
+常用 ps 组合：
+
+```bash
+ps -eo pid,ppid,stat,comm --forest     # 树形显示进程关系
+ps -eo pid,etime,cmd                   # 看进程跑了多久
+ps -eLf                                # 显示线程
+ps -eo pid,stat,wchan:30,comm          # ★ 看进程卡在哪个内核函数
+```
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 系统卡死排查思路
+
+**这是嵌入式最棘手的问题类型**。建立一套固定顺序，不要乱猜。
+
+```mermaid
+graph TB
+    S["现象：系统卡死/无响应"]
+    Q1{"还能敲命令吗？<br/>（shell 有响应）"}
+    Q2{"串口还有输出吗？"}
+    Q3{"是内核 panic 还是 hang？"}
+    A1["能 → 用户态问题"]
+    A2["不能 → 内核态或硬件"]
+    A3["有输出 → 看日志停在哪个阶段"]
+    A4["完全无输出 → 串口/供电/BootROM"]
+    A5["panic：有 Call trace<br/>→ 按栈定位驱动"]
+    A6["hang（无 panic）<br/>→ 死锁/死循环/D 状态"]
+    A7["查 D 状态进程<br/>ps -eo stat,pid,comm | grep ' D'"]
+    A8["查 /proc/&lt;pid&gt;/wchan<br/>看卡在哪个内核函数"]
+    A9["查 loadavg 是否飙升<br/>（D 状态会推高负载）"]
+    S --> Q2 --> A3
+    S --> Q1
+    Q1 --> A1
+    Q1 --> A2
+    Q2 --> A4
+    A3 --> Q3
+    Q3 --> A5
+    Q3 --> A6
+    A6 --> A7 --> A8 --> A9
+```
+
+### 6.1 卡死的三种类型
+
+| 类型 | 现象 | 常见原因 |
+| --- | --- | --- |
+| **内核 panic** | 串口打印 `Kernel panic` + Call trace，**系统停止** | 驱动空指针、内存破坏、严重硬件错误 |
+| **内核 hang（挂起）** | 无任何输出，但也不重启 | **死锁**、中断风暴、死循环关中断 |
+| **用户态卡死** | shell 有响应，但某程序不动 | 进程死锁、D 状态、资源耗尽 |
+
+### 6.2 第一步：看 D 状态进程
+
+```bash
+ps -eo stat,pid,comm --no-headers | awk '$1 ~ /D/'
+```
+
+**D 状态 = 不可中断睡眠**，通常是等 IO（磁盘/网络/Flash）。
+
+**D 状态进程 `kill -9` 杀不掉**。实测本机的进程状态分布：
+
+```bash
+$ ps -eo stat --no-headers | sort | uniq -c | sort -rn | head -8
+     55 S
+     36 I<
+     32 Sl
+     23 I
+     17 Ssl
+     14 Ss
+      4 Z          ← 有 4 个僵尸进程
+      2 SN
+```
+
+（这台机器上有 **4 个僵尸**——它们占着 PID，虽然无害但说明有程序没正确 wait）
+
+### 6.3 第二步：wchan——看进程卡在哪个内核函数
+
+**这是最被低估的调试手段**。
+
+```bash
+$ cat /proc/1/wchan
+do_epoll_wait
+```
+
+**`/proc/<pid>/wchan` 显示进程当前阻塞在哪个内核函数**。上面显示 PID 1（systemd）正阻塞在 `do_epoll_wait`——完全正常，它在等待事件。
+
+批量查看：
+
+```bash
+for p in $(ls /proc | grep -E '^[0-9]+$'); do
+    printf "%-8s %-20s %s\n" "$p" "$(cat /proc/$p/comm 2>/dev/null)" "$(cat /proc/$p/wchan 2>/dev/null)"
+done
+```
+
+:::tip[wchan 的判读]
+| wchan 显示 | 含义 |
+| --- | --- |
+| `do_epoll_wait` / `do_select` | 正常等待 IO 事件 |
+| `futex_wait` | 等待锁/条件变量（**大量进程卡这 = 死锁嫌疑**） |
+| `wait_on_page_bit` / `__lock_page` | **等页 IO**（存储慢或卡住） |
+| `nfs_wait_bit_killable` | **NFS 服务端失联** |
+| `pipe_wait` | 等管道数据 |
+| （空） | 正在运行或不可中断 |
+
+**大量进程卡在存储相关函数 → 存储硬件或驱动问题**，这是嵌入式板子卡死的高频原因（SD 卡坏、eMMC 虚焊）。
+:::
+
+### 6.4 第三步：内核 hang 检测机制
+
+内核有内建的** hung task 检测**（需要开启 `CONFIG_DETECT_HUNG_TASK`）：
+
+```bash
+$ cat /proc/sys/kernel/hung_task_timeout_secs
+120
+```
+
+**默认 120 秒**：如果一个任务在 D 状态超过 120 秒，内核会打印警告和堆栈：
+
+```text
+INFO: task myapp:1234 blocked for more than 120 seconds.
+      Tainted: G
+Call Trace:
+ [<...>] __mutex_lock_slowpath+...
+```
+
+**这个输出直接告诉你卡在哪个锁**，是排查死锁最有力的证据。
+
+### 6.5 第四步：Magic SysRq（系统完全无响应时的救命稻草）
+
+**即使系统看起来完全卡死，内核可能还活着**——可以用 SysRq 组合键强制它做事。
+
+实测本机的 SysRq 开关：
+
+```bash
+$ cat /proc/sys/kernel/sysrq
+438
+```
+
+**438** 是位掩码（十进制），换算成二进制是 `110110110`，表示启用了多项功能。
+
+启用全部：
+
+```bash
+echo 1 > /proc/sys/kernel/sysrq      # 全部开启
+```
+
+| SysRq 组合 | 作用 | 记忆 |
+| --- | --- | --- |
+| **`Alt+SysRq+b`** | **立即重启**（不 sync，可能丢数据） | **b**oot |
+| `Alt+SysRq+t` | **打印所有进程的堆栈**（排查卡死的神器） | **t**hread |
+| `Alt+SysRq+w` | 打印**处于不可中断状态**的进程 | — |
+| `Alt+SysRq+m` | 打印内存信息 | **m**emory |
+| `Alt+SysRq+l` | 打印所有 CPU 的 backtrace | — |
+| `Alt+SysRq+s` | **sync**（同步磁盘） | **s**ync |
+| `Alt+SysRq+u` | 重新挂载所有文件系统为只读 | **u**mount |
+| **`Alt+SysRq+reisub`** | **安全重启**的完整序列 | 倒着拼 "busier" |
+
+:::tip[串口上怎么用 SysRq]
+开发板没有键盘，但**可以通过串口发送 BREAK 信号**触发 SysRq（需要内核开启 `CONFIG_MAGIC_SYSRQ_SERIAL`）：
+
+```bash
+# 真正的 BREAK 无法用 echo 写一个字节来模拟——用 minicom/screen 的"发送 break"功能
+# 也可以在程序里用 termios 的 tcsendbreak() 发出真正的 BREAK
+```
+
+或者直接从 shell 写：
+
+```bash
+echo t > /proc/sysrq-trigger      # 打印所有进程堆栈
+echo w > /proc/sysrq-trigger      # 打印 D 状态进程
+echo b > /proc/sysrq-trigger      # 立即重启
+```
+
+**`echo t > /proc/sysrq-trigger` 是排查系统卡死的第一手段**——它会把所有进程的调用栈打到 dmesg，你能直接看到谁卡在哪。
+:::
+
+### 6.6 第五步：看是不是 OOM
+
+```bash
+$ cat /proc/vmstat | grep oom_kill
+oom_kill 0
+```
+
+如果 `oom_kill` 计数增加，说明内核因为**内存耗尽**杀过进程。查详细信息：
+
+```bash
+dmesg | grep -i "out of memory"
+dmesg | grep -i "killed process"
+```
+
+**OOM killer 的输出会告诉你谁被杀了、当时内存状态如何**：
+
+```text
+Out of memory: Killed process 1234 (myapp) total-vm:500000kB, anon-rss:480000kB
+```
+
+实测本机的内存压力指标（PSI，Pressure Stall Information，Linux 4.20+）：
+
+```bash
+$ cat /sys/fs/cgroup/memory.pressure
+some avg10=0.00 avg60=0.00 avg300=0.00 total=6869371
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5617456
+```
+
+`some` = 至少有一个任务因内存受阻的时间比例；`full` = 所有任务都受阻（真正的停顿）。
+
+:::info[PSI 是比 loadavg 更好的指标]
+**loadavg 包含 D 状态进程**，所以存储卡死时 loadavg 会飙升，但你不知道是不是 CPU 真的忙。
+
+**PSI（`/proc/pressure/` 或 cgroup 的 `*.pressure`）直接告诉你"有多少比例的时间任务因为 CPU/内存/IO 而停顿"**，是 Linux 4.20 引入的现代指标。嵌入式上排查卡顿优先看它。
+:::
+
+### 6.7 第六步：看硬件错误
+
+```bash
+# 存储错误
+dmesg | grep -iE "i/o error|exception|mmc|nand|ata"
+
+# 温度（很多 SoC 会过热降频）
+cat /sys/class/thermal/thermal_zone*/temp
+
+# 电压/欠压（树莓派等板子常见问题）
+dmesg | grep -i "under-voltage"
+```
+
+:::danger[嵌入式卡死最常见的三个硬件原因]
+1. **供电不足**——SD 卡/USB 设备启动时电流不够，电压跌落导致 SD 卡控制器复位（表现为莫名的 IO error）
+2. **SD 卡损坏/劣质卡**——用久了出现坏块，ext4 会转只读
+3. **过热**——SoC 降频或复位。加散热片
+
+**这三样能解释大部分"莫名其妙的卡死"**，先排除它们再去查软件。
+:::
+
+### 7. 用户态调试的利器：Sanitizer
+
+实测本机 **ASan 可用**：
+
+```bash
+$ gcc -fsanitize=address -o /tmp/as_test t.c
+$ ls -l /tmp/as_test
+-rwxr-xr-x 1 root root 25056 /tmp/as_test
+ASan 可用
+```
+
+| Sanitizer | 检测什么 | 编译选项 |
+| --- | --- | --- |
+| **ASan** | 内存越界、use-after-free、double-free | `-fsanitize=address` |
+| **UBSan** | 未定义行为（整数溢出、空指针解引用等） | `-fsanitize=undefined` |
+| **TSan** | 数据竞争（多线程） | `-fsanitize=thread` |
+| **LSan** | 内存泄漏（已含在 ASan 里） | `-fsanitize=leak` |
+
+:::tip[开发期用 ASan，发布时去掉]
+ASan 会让程序**慢 2～3 倍、内存占用增加数倍**，但能抓到绝大多数内存 bug。
+
+**交叉编译时也能用**（工具链支持的话）：
+
+```bash
+aarch64-linux-gnu-gcc -fsanitize=address -g -o myapp myapp.c
+# 需要把 libasan.so 也拷到板子上
+```
+
+**嵌入式上的替代**：`valgrind`（板子上太慢但能用）、或自己写内存分配的 wrapper 统计。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 本主线常见坑全集
+
+把 11 页里最容易踩的坑汇总在这里。
+
+### 8.1 环境与命令
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| `Permission denied` 但看着有权限 | **父目录缺 `x`** | [shell](./shell) |
+| 文件删不掉 | 需要的是**目录的 w** 权限 | [shell](./shell) |
+| 改 umask 后已有文件权限没变 | umask 只对新建生效 | [shell](./shell) |
+| `find \| xargs` 删错文件 | 文件名含空格，用 `-print0`/`-0` | [shell](./shell) |
+| `2>&1 > file` stderr 仍在屏幕 | 顺序反了 | [shell](./shell) |
+| 变量被拆成两个参数 | 没加双引号 | [shell](./shell) |
+
+### 8.2 进程
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| fork 后输出重复 | 子进程用了 `exit()` 而非 `_exit()` | [process](./process) |
+| 僵尸 `kill -9` 杀不掉 | 僵尸已死，杀**父进程** | [process](./process) |
+| `kill -9` 也杀不掉进程 | **D 状态**（等 IO） | [process](./process) |
+| 退出码不对 | 退出码只有 8 位 | [process](./process) |
+| 后台程序串口断开后死了 | 收到 SIGHUP，用 `nohup` | [process](./process) |
+
+### 8.3 文件系统
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| 磁盘满但 `df -h` 有空间 | **inode 耗尽**，`df -i` | [filesystem](./filesystem) |
+| `rm` 了文件空间没释放 | 文件仍被进程打开 | [filesystem](./filesystem) |
+| Raw NAND 用 ext4 几个月变砖 | 必须 UBIFS | [filesystem](./filesystem) |
+| `mount` 报 device is busy | 有进程在用 | [filesystem](./filesystem) |
+
+### 8.4 编程与构建
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| 改了 `.h` 没重编 | 缺 `-MMD -MP` | [build-system](./build-system) |
+| `missing separator` | 用了空格不是 TAB | [build-system](./build-system) |
+| printf 输出在崩溃时丢失 | 全缓冲未 flush | [sysprog](./sysprog) |
+| ET 模式数据读不全 | 必须循环读到 `EAGAIN` | [sysprog](./sysprog) |
+
+### 8.5 交叉编译
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| `Exec format error` | 架构不对 | [cross-compile](./cross-compile) |
+| 文件存在却报 No such file | **ld.so 路径不对** | [cross-compile](./cross-compile) |
+| `GLIBC_2.xx not found` | 工具链 glibc 比 rootfs 新 | [cross-compile](./cross-compile) |
+| 浮点结果错但不报错 | `gnueabi`/`gnueabihf` 混用 | [cross-compile](./cross-compile) |
+| `LD_LIBRARY_PATH` 无效 | 程序用的是 RPATH | [cross-compile](./cross-compile) |
+
+### 8.6 内核与启动
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| 串口乱码 | 波特率不对 | [boot](./boot) |
+| 串口完全无输出 | 供电/接线/启动介质 | [boot](./boot) |
+| `VFS: Unable to mount root fs` | `root=` 错或存储驱动缺失 | [boot](./boot) |
+| `Starting kernel...` 后死寂 | `console=` 错，加 `earlyprintk` | [boot](./boot) |
+| 改了 U-Boot 变量重启丢失 | 忘了 `saveenv` | [boot](./boot) |
+
+### 8.7 rootfs
+
+| 症状 | 病根 | 详见 |
+| --- | --- | --- |
+| `unable to open an initial console` | 缺 `/dev/console` | [rootfs](./rootfs) |
+| 进了 shell 但命令不存在 | BusyBox 链接没建 | [rootfs](./rootfs) |
+| `error while loading shared libraries` | 库没拷进 rootfs | [rootfs](./rootfs) |
+| overlayfs 挂载失败 | workdir/upperdir 不同文件系统 | [rootfs](./rootfs) |
+
+### 9. 验证
+
+```bash
+# === 本机可做（实测）===
+
+# 1. gdb 批处理调试
+gcc -g -O0 -o /tmp/t /tmp/t.c
+gdb -q -batch -x /tmp/g.txt /tmp/t
+
+# 2. core dump 配置检查
+cat /proc/sys/kernel/core_pattern
+ulimit -c                      # 0 表示不生成，要改
+
+# 3. 看进程卡在哪
+cat /proc/1/wchan
+ps -eo pid,stat,wchan:30,comm --no-headers | head
+
+# 4. D 状态进程
+ps -eo stat,pid,comm --no-headers | awk '$1 ~ /D/'
+
+# 5. 内存
+grep -E 'MemTotal|MemAvailable|Cached' /proc/meminfo
+cat /proc/vmstat | grep oom_kill
+
+# 6. 内核日志
+dmesg -l err,warn | tail
+dmesg -n 8                     # 打开全部级别
+
+# 7. SysRq（谨慎！b 会重启）
+cat /proc/sys/kernel/sysrq
+echo t > /proc/sysrq-trigger   # 打印进程堆栈到 dmesg
+
+# 8. 资源与限制
+cat /proc/sys/fs/file-nr
+cat /proc/sys/fs/file-max
+cat /proc/loadavg
+
+# 9. Sanitizer
+gcc -fsanitize=address -g -o /tmp/as_test /tmp/t.c && /tmp/as_test
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| 串口全是乱码 | 波特率错（115200 最常见，有 1500000 的板子） |
+| 串口无输出 | TX/RX 没交叉；没共地；电平不对（TTL vs RS232） |
+| `screen` 连上串口没反应 | 流控没关；或波特率错 |
+| gdb 里变量显示 `<optimized out>` | 编译时用了 `-O2`。调试用 `-O0 -g` |
+| gdb 提示 no debugging symbols | 没有 `-g`，或被 strip 了 |
+| core 文件没生成 | `ulimit -c` 是 0。改 `ulimit -c unlimited` |
+| core 文件生成了但 gdb 打不开 | gdb 加载的程序与产生 core 的程序不匹配 |
+| gdbserver 连不上 | 板子防火墙/网络；或端口被占；确认 IP |
+| 远程调试栈是乱的 | 两端程序版本不一致，或 sysroot 没设对 |
+| `dmesg` 报 Operation not permitted | `dmesg_restrict=1`，非 root 不能读 |
+| 内核日志看不到 `pr_info` | console_loglevel 太低，`dmesg -n 8` |
+| 系统卡死但 loadavg 很高 | 可能有 D 状态进程。查 `ps` 和 `wchan` |
+| `kill -9` 杀不掉 | D 状态。查存储/NFS |
+| 卡死但完全没线索 | 用 SysRq：`echo t > /proc/sysrq-trigger` |
+| 程序运行一段时间被杀，无日志 | **OOM killer**。查 `dmesg \| grep -i oom` |
+| 板子莫名重启 | 供电不足、过热、看门狗、或 `panic=N` 参数 |
+| 间歇性 IO error | 供电不足（SD 卡启动时电流峰值）；或劣质 SD 卡 |
+| perf 装不上 | 需要**与内核版本匹配**的 perf，且要有内核调试符号才能解析函数 |
+| strace 在板子上没有 | 用 gdb 的 `catch syscall` 替代 |
+| top 显示 CPU 100% 但 load 不高 | 单线程死循环；看 `%CPU` 定位进程 |
+
+### 自检清单
+
+- [ ] 说出串口接线的三条规则（TX/RX 交叉、共地、TTL 电平）
+- [ ] 说出最常见的串口波特率，以及一个例外值
+- [ ] 说出编译调试版程序的两个必要选项（`-g`、`-O0`）
+- [ ] 说出打开 core dump 的方法（`ulimit -c unlimited`）
+- [ ] 解释 gdbserver 远程调试的分工（板子跑什么、PC 跑什么）
+- [ ] 说出 `dmesg -n 8` 的作用
+- [ ] 说出 `/proc/sys/kernel/printk` 第一个数字的含义
+- [ ] 说出没有 `strace` 时追踪系统调用的替代方法
+- [ ] 说出没有 `iostat` 时查 IO 的替代方法
+- [ ] 区分内核 panic 与内核 hang
+- [ ] 说出排查卡死的六步顺序中至少四步
+- [ ] 解释 `/proc/<pid>/wchan` 的用途，并能判读 `futex_wait`、`__lock_page` 的含义
+- [ ] 说出 D 状态为什么杀不掉
+- [ ] 说出 SysRq 的 `t` 和 `b` 各做什么，以及无键盘时怎么触发
+- [ ] 说出嵌入式卡死最常见的三个硬件原因
+- [ ] 说出 PSI 相比 loadavg 的优势
+- [ ] 说出 ASan 能检测什么，以及它的代价
+
+### 下一步
+
+你已经走完了整条 Linux 主线。接下来：
+
+**继续深入**：
+- [内核与驱动入门](./kernel)——写一个真正的字符设备驱动
+- [根文件系统](./rootfs)——用 Buildroot 自动化生成完整系统
+
+**回到其他主线**：
+- [硬件总览](../../hardware/)——ESP32、STM32 与 Linux 的定位对比
+- [完整编程课程](../../course/)——补全 C 语言与嵌入式基础
+- [芯片选型](../../chips/)——挑选你的下一块板子
+
+**实践建议**：
+
+:::tip[学完之后做什么]
+1. **买一块板子**（树莓派、NanoPi、RK3566 开发板均可，几十到几百元）
+2. **用 Buildroot 构建一个最小系统**并烧录启动
+3. **写一个字符设备驱动**并 `insmod` 进去
+4. **交叉编译一个带第三方依赖的应用**跑到板子上
+5. 把每一页的"常见坑"当成 checklist，遇到问题时回来对照
+
+**没有板子，这套知识会一直停留在纸面。**
+:::
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

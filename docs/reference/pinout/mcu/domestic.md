@@ -1,7 +1,8 @@
 ---
 title: "GD32 / CH32 / AT32（国产 MCU 三家） 引脚映射"
-sidebar_label: "GD32 / CH32 / AT32（国产 MCU 三家）"
 description: "GD32 / CH32 / AT32（国产 MCU 三家） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 3
+tags: ["速查表"]
 ---
 
 # GD32 / CH32 / AT32（国产 MCU 三家） 引脚映射

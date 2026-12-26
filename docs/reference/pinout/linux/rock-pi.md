@@ -1,7 +1,8 @@
 ---
 title: "ROCK Pi（以及其他 RK 方案板） 引脚映射"
-sidebar_label: "ROCK Pi（以及其他 RK 方案板）"
 description: "ROCK Pi（以及其他 RK 方案板） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 6
+tags: ["速查表"]
 ---
 
 # ROCK Pi（以及其他 RK 方案板） 引脚映射

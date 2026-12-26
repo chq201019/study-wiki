@@ -1,54 +1,9 @@
 ---
-category: hardware
-description: 会 ESP32 的人学 STM32 最容易翻车的六件事——工具链、入口函数、库体系、时钟、引脚复用、动态分配。
-id: 02-vs-esp32
+title: "02 和 ESP32 的关键区别"
+description: "会 ESP32 的人学 STM32 最容易翻车的六件事——工具链、入口函数、库体系、时钟、引脚复用、动态分配。"
 sidebar_position: 2
-sources:
-- JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Nordic Semiconductor nRF52/53/54 Product Specification 与 nRF Connect SDK/Zephyr 文档
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记（核验日期 2026-12-17）
-- IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- 晶振频偏与时钟抖动应用笔记、示波器探头接地与低噪声测量指南（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-09
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/battery
-- battery
-- topic/motor
-- topic/power
-- motor
-- power
-- platform/esp
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/safety
-- safety
-title: 02 和 ESP32 的关键区别
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # 02 和 ESP32 的关键区别
 

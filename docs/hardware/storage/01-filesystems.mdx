@@ -1,50 +1,9 @@
 ---
-category: hardware
-description: LittleFS 的 metadata pair、copy-on-bounded-writes 与 CTZ 跳表，FAT 的目录项与簇链，SPIFFS 的硬伤，以及 ESP-IDF 与 Zephyr 上怎么挂、空间与写放大怎么算。
-id: 01-filesystems
+title: "文件系统：LittleFS、FAT 与 SPIFFS"
+description: "LittleFS 的 metadata pair、copy-on-bounded-writes 与 CTZ 跳表，FAT 的目录项与簇链，SPIFFS 的硬伤，以及 ESP-IDF 与 Zephyr 上怎么挂、空间与写放大怎么算。"
 sidebar_position: 1
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-10
-- 基础入门
-- 无线网络协议
-- network
-- inplace
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/i2s
-- i2s
-- topic/audio-dsp
-- audio-dsp
-- topic/quantization
-- quantization
-- topic/measurement
-- measurement
-- platform/hwgen
-title: 文件系统：LittleFS、FAT 与 SPIFFS
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 文件系统：LittleFS、FAT 与 SPIFFS
 

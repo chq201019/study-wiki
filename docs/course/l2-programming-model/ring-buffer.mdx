@@ -1,39 +1,9 @@
 ---
-category: course
-description: 串口粘包、采样丢点、ISR 里不能做的事——根源都是数据流没设计。给出三种环形缓冲实现（单生产单消费无锁、加锁版、DMA 版）与容量估算方法。
-id: ring-buffer
+title: "环形缓冲：中断与任务之间怎么传数据"
+description: "串口粘包、采样丢点、ISR 里不能做的事——根源都是数据流没设计。给出三种环形缓冲实现（单生产单消费无锁、加锁版、DMA 版）与容量估算方法。"
 sidebar_position: 6
-sources:
-- study.chennet.dpdns.org 既有课程 L0–L7 与公开嵌入式教学资料
-- study.chennet.dpdns.org 既有 L0–L7 课程与公开嵌入式总线教学资料
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- study.chennet.dpdns.org 既有 L0–L7 课程体系与公开嵌入式无线/网络/协议教学资料（核验日期 2026-12-16）
-- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
-- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-tags:
-- course
-- cr-01
-- 基础入门
-- 通信总线
-- bus
-- platform/course
-- i2c
-- 无线网络协议
-- topic/network
-- network
-- inplace
-title: 环形缓冲：中断与任务之间怎么传数据
-updated: '2026-12-16'
-values_source: calculated
-verified_at: '2026-12-16'
+tags: ["完整教程"]
 ---
-
-
-
 
 # 环形缓冲：中断与任务之间怎么传数据
 

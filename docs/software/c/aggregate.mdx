@@ -1,49 +1,710 @@
 ---
-category: software
-description: 结构体内存布局与 padding 的 offsetof 实测（12→8→7 字节完整对比）、联合体与类型双关、位域的真实布局、枚举、typedef 与函数指针 typedef、柔性数组成员。
-id: aggregate
+title: "复合类型"
+description: "结构体内存布局与 padding 的 offsetof 实测（12→8→7 字节完整对比）、联合体与类型双关、位域的真实布局、枚举、typedef 与函数指针 typedef、柔性数组成员。"
 sidebar_position: 6
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-01
-- 基础入门
-- 通信总线
-- bus
-- platform/c
-- i2c
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- inplace
-title: 复合类型（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 复合类型
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
-# 复合类型（分页版）
+## 01 复合类型
 
-本页原为 683 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+**本页学什么**
 
-| # | 页面 |
+- 结构体在内存里到底怎么排布——用 `offsetof` 和 `sizeof` **实测**每一个字节
+- padding 的三条规则，以及**重排成员省 33% 内存**的实测
+- `#pragma pack` / `__attribute__((packed))` 的效果与代价
+- 联合体的真实用途，以及它是 C 中**合法的类型双关**手段
+- 位域的布局是**实现定义的**，实测告诉你本机会怎么排
+- `typedef` 的三类用法，尤其函数指针 `typedef`
+
+这页的所有数字都是本机 `offsetof` 实测输出，不是推算的。
+
+### 一、结构体的内存布局
+
+结构体成员**按声明顺序**在内存中排列，但要满足每条的对齐要求，中间会插入 padding。
+
+#### 实测：三种排列的完整对比
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+#include <stdint.h>
+
+struct Packed3    { uint8_t a; uint32_t b; uint16_t c; };
+struct Reordered3 { uint32_t b; uint16_t c; uint8_t  a; };
+
+#pragma pack(push, 1)
+struct Packed1    { uint8_t a; uint32_t b; uint16_t c; };
+#pragma pack(pop)
+
+int main(void) {
+    printf("Packed3    : size=%zu align=%zu  a@%zu b@%zu c@%zu\n",
+           sizeof(struct Packed3), _Alignof(struct Packed3),
+           offsetof(struct Packed3, a), offsetof(struct Packed3, b), offsetof(struct Packed3, c));
+    printf("Reordered3 : size=%zu align=%zu  b@%zu c@%zu a@%zu\n",
+           sizeof(struct Reordered3), _Alignof(struct Reordered3),
+           offsetof(struct Reordered3, b), offsetof(struct Reordered3, c), offsetof(struct Reordered3, a));
+    printf("Packed1    : size=%zu align=%zu  a@%zu b@%zu c@%zu\n",
+           sizeof(struct Packed1), _Alignof(struct Packed1),
+           offsetof(struct Packed1, a), offsetof(struct Packed1, b), offsetof(struct Packed1, c));
+    return 0;
+}
+```
+
+```bash
+gcc -std=c17 -Wall agg.c -o agg.exe && ./agg.exe
+```
+
+```text
+=== padding comparison ===
+Packed3    : size=12 align=4  a@0 b@4 c@8
+Reordered3 : size=8 align=4  b@0 c@4 a@6
+Packed1    : size=7 align=1  a@0 b@1 c@5
+```
+
+三个结构体**成员完全一样**（1 个 `uint8_t` + 1 个 `uint32_t` + 1 个 `uint16_t`，理论最小 7 字节），大小却是 **12 / 8 / 7**。
+
+#### 逐个画出布局
+
+下图**每个格子就是一个字节**，宽度按真实字节数等比绘制——这是看懂 padding 的关键，别把它当示意图：
+
+![结构体 padding 布局对比：Packed3 12 字节、Reordered3 8 字节、Packed1 7 字节，粉色为 padding](/img/diagrams/struct-padding.svg)
+
+三个结构体的对比一眼就能看出：**改成员声明顺序，白送你 33% 的内存**。
+
+```mermaid
+flowchart LR
+    A["按对齐从大到小声明"] --> B["padding 最少"]
+    B --> C["但成员的逻辑顺序可能变难读"]
+    C --> D["折中：用编译器告警<br/>-Wpadded 检查"]
+```
+
+**`Packed3`（声明顺序 a,b,c）→ 12 字节**
+
+- `a` 在 0（对齐 1）
+- `b` 需要对齐 4 → 跳过 1～3，放在 4
+- `c` 需要对齐 2 → 8 正好是 2 的倍数，放在 8
+- 总大小当前是 10，但结构体对齐是 4（最大成员 `uint32_t`），**向上取整到 12**
+
+**`Reordered3`（按对齐从大到小 b,c,a）→ 8 字节**
+
+- `b` 在 0
+- `c` 在 4（对齐 2，满足）
+- `a` 在 6（对齐 1）
+- 当前 7，向上取整到 8
+
+**省了 4 字节（33%）**——仅仅改变了声明顺序。
+
+**`Packed1`（`#pragma pack(1)`）→ 7 字节**
+
+- 所有 padding 被移除，`a@0 b@1 c@5`
+- **但 `_Alignof` 变成了 1**——整个结构体的对齐要求降级了
+
+#### padding 的三条规则（总结）
+
+1. **成员偏移**：每个成员放在**满足其对齐要求的第一个可用偏移**
+2. **成员间 padding**：为满足上一条插入的空隙
+3. **尾部 padding**：结构体总大小向上取整到**最大成员对齐值**的整数倍
+
+第三条为什么必要？因为数组：
+
+```c
+struct S { char c; int i; };   /* size = 8 */
+struct S arr[2];
+/* arr[1].i 必须在 4 的倍数上 → arr[1] 起始偏移必须是 8，不是 5 */
+```
+
+如果没有尾部 padding（`size=5`），`arr[1]` 在偏移 5，`arr[1].i` 在偏移 6——不是 4 的倍数，违反对齐。
+
+:::tip[省内存的实用准则]
+**按成员对齐值从大到小声明。**
+
+```c
+/* 坏：12 字节 */
+struct Bad  { uint8_t a; uint32_t b; uint16_t c; };
+
+/* 好：8 字节 */
+struct Good { uint32_t b; uint16_t c; uint8_t a; };
+```
+
+在 ESP32 上，一个有几万个实例的结构体省下 4 字节就是几十 KB。ESP-IDF 的源码里成员顺序就是按这个原则排的。
+
+**验证手段**：用 `_Static_assert` 把期望大小钉死：
+```c
+_Static_assert(sizeof(struct Good) == 8, "layout changed!");
+```
+这样以后有人改动成员顺序会被立刻发现。
+:::
+
+### 二、`#pragma pack` 与 `__attribute__((packed))`
+
+两种方式都能消除 padding：
+
+```c
+/* MSVC / gcc / clang 都支持（gcc 方言扩展） */
+#pragma pack(push, 1)
+struct Wire { uint8_t cmd; uint32_t addr; uint16_t len; };
+#pragma pack(pop)
+
+/* GCC / Clang 风格 */
+struct __attribute__((packed)) Wire2 { uint8_t cmd; uint32_t addr; uint16_t len; };
+```
+
+:::warning[`#pragma pack` 和 `packed` 都不是标准 C]
+`#pragma` 本身就是**实现定义**的机制（标准只规定：未识别的 `#pragma` 必须被忽略，不能报错）。`#pragma pack` 是 MSVC 起源、gcc/clang 兼容的方言扩展。
+
+`__attribute__((packed))` 是 GCC 扩展，clang 支持，MSVC 不支持。
+
+**跨平台代码要包一层宏**：
+```c
+#if defined(__GNUC__)
+#  define PACKED __attribute__((packed))
+#elif defined(_MSC_VER)
+#  define PACKED /* 用 #pragma pack 替代 */
+#else
+#  error "unsupported compiler"
+#endif
+```
+:::
+
+#### packed 的真实代价
+
+实测对比显示 `Packed1` 的 `_Alignof` 从 4 变成了 **1**。这意味着：
+
+```mermaid
+flowchart LR
+    A["packed 结构体<br/>align=1"] --> B["作为数组元素<br/>addr 成员可能非 4 对齐"]
+    B --> C["&p.addr 不是 4 的倍数"]
+    C --> D["*(uint32_t*)&p.addr = x"]
+    D --> E["x86: 慢一点<br/>ARM Cortex-M: HardFault<br/>RISC-V: 可能异常"]
+```
+
+:::danger[不要取 packed 结构体成员的地址]
+```c
+struct __attribute__((packed)) P { uint8_t a; uint32_t b; };
+struct P p;
+p.b = 1;            /* 安全：编译器知道它非对齐，会生成安全的访问序列 */
+uint32_t *bp = &p.b;  /* 危险：指针类型是 uint32_t*，编译器假设它 4 对齐 */
+*bp = 1;            /* 可能崩 */
+```
+
+编译器会警告（`-Waddress-of-packed-member`）。
+
+**正确用法**：packed 只用于**精确匹配外部二进制格式**（网络报文头、Flash 存储结构、硬件寄存器映射），访问时用 `memcpy` 搬运：
+
+```c
+uint32_t val;
+memcpy(&val, &p.b, sizeof(val));   /* 安全，编译器会优化成一条指令 */
+```
+:::
+
+#### 什么时候该用 packed
+
+| 场景 | 该不该用 |
 | --- | --- |
-| 1 | [复合类型](./aggregate-01) |
-| 2 | [位域（bit-field）](./aggregate-02) |
-| 3 | [结构体赋值与比较](./aggregate-03) |
+| 网络协议报文头（如 TCP/IP 头） | **该用**——字节布局必须精确 |
+| 持久化到 Flash/EEPROM 的数据结构 | **该用**——否则换编译器后布局可能变 |
+| 硬件寄存器映射结构体 | **该用**（配合 `volatile`）——详见 [嵌入式 C](./embedded) |
+| 普通内存中的数据结构 | **不该用**——重排成员即可，无副作用 |
+| 需要跨编译器 ABI 兼容的结构体 | 该用（但更要注意大小端和类型宽度） |
+
+### 三、联合体（union）
+
+联合体的所有成员**共享同一块内存**，大小等于**最大成员的大小**（并向上取整到最大对齐值）。
+
+#### 实测
+
+```c
+union U {
+    uint32_t u32;
+    uint16_t u16[2];
+    uint8_t  u8[4];
+    float    f;
+};
+
+union U u;
+u.u32 = 0x01020304u;
+printf("union size=%zu\n", sizeof(union U));
+printf("u32=0x%08X  u16[0]=0x%04X u16[1]=0x%04X\n", u.u32, u.u16[0], u.u16[1]);
+printf("u8 = %02X %02X %02X %02X\n", u.u8[0], u.u8[1], u.u8[2], u.u8[3]);
+```
+
+```text
+=== union ===
+union size=4
+u32=0x01020304  u16[0]=0x0304 u16[1]=0x0102
+u8 = 04 03 02 01
+```
+
+三条实测结论：
+
+1. **`sizeof(union U)` 是 4**——等于最大成员 `uint32_t`/`float` 的大小，不是所有成员之和（那会是 4+4+4+4=16）
+2. **`u8 = 04 03 02 01`**——本机的字节序是**小端**（little-endian）：`0x01020304` 的最低有效字节 `0x04` 存在最低地址
+3. `u16[0] = 0x0304` 也印证了小端
+
+#### 联合体的三种正当用途
+
+##### 1. 节省内存（互斥成员）
+
+```c
+struct Event {
+    int type;
+    union {
+        int      ival;
+        float    fval;
+        char    *sval;
+        struct { uint8_t x, y; } coord;
+    } data;    /* 只占最大成员的空间，不是累加 */
+};
+```
+
+一个事件要么是 int 要么是 float 要么是指针，不同时存在——用 union 省空间。
+
+##### 2. 类型双关（type punning）——**合法**的做法
+
+[指针页](./pointers)说过：`*(unsigned int *)&float_var` 违反严格别名规则，是 UB。**union 是标准的替代方案**：
+
+```c
+union FloatBits { float f; uint32_t u; };
+union FloatBits fb;
+fb.f = 3.14f;
+printf("0x%08X\n", fb.u);   /* 合法 */
+```
+
+:::info[标准怎么说]
+C99 的 TC3（技术勘误 3）和 C11 明确加了脚注：**通过 union 的一个成员写入、通过另一个成员读取"位模式重新解释"的部分，是实现定义的行为**（不是 UB）。
+
+严格说它仍是"实现定义"，但比 UB 好得多，且所有主流编译器都按"重新解释位模式"实现。这是嵌入式里查看浮点位表示、拆分/组合字节的标准手法。
+
+另一种**完全可移植**的做法是 `memcpy`（[指针页](./pointers)实测过）。两者选一即可，`memcpy` 更严格安全，union 更直观。
+:::
+
+##### 3. 检测字节序
+
+```c
+union { uint16_t v; uint8_t b[2]; } e;
+e.v = 0x0102;
+if (e.b[0] == 0x02) { /* little-endian */ }
+```
+
+这是经典的运行时字节序检测。详见 [位运算页](./bitops)。
+
+#### 使用联合体要注意
+
+:::caution[联合体不记录"当前哪个成员有效"]
+```c
+union U u;
+u.u32 = 0x01020304;
+float f = u.f;    /* 合法读取，但值是"把 0x01020304 的位模式当 float 解释" */
+```
+编译器不知道你存的是哪个成员，也不会检查。**必须自己用一个外部标签记录**（就是"标签联合"/tagged union 模式）：
+
+```c
+struct Value {
+    enum { V_INT, V_FLOAT, V_STR } kind;   /* 标签 */
+    union { int i; float f; char *s; } v;
+};
+```
+:::
+
+另外：
+- **读取一个从未写入的成员**是 UB（如果读的是"陷阱表示"）
+- union 的初始化只能用**第一个成员**的值，或用**指定初始化器**
+- C11 起支持**匿名 union**（成员直接暴露在外层作用域）
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 位域（bit-field）
+
+位域允许你指定一个成员**占多少位**，用于紧凑地打包标志位。
+
+### 实测
+
+```c
+struct Bits {
+    uint8_t flag : 1;
+    uint8_t mode : 3;
+    uint8_t rsv  : 4;
+};
+
+struct BitsWide {
+    uint32_t low  : 4;
+    uint32_t mid  : 16;
+    uint32_t high : 12;
+};
+
+struct Bits bs = {0};
+bs.flag = 1;
+bs.mode = 5;
+printf("Bits      : size=%zu  value=0x%02X\n", sizeof(struct Bits), *(uint8_t *)&bs);
+
+struct BitsWide bw = {0};
+bw.low = 0xA; bw.mid = 0xBEEF; bw.high = 0xCDE;
+uint32_t raw;
+memcpy(&raw, &bw, sizeof(raw));
+printf("BitsWide packed raw = 0x%08X\n", raw);
+```
+
+```text
+=== bitfields ===
+Bits      : size=1  value=0x0B
+BitsWide  : size=4
+BitsWide packed raw = 0xCDEBEEFA
+```
+
+解读：
+
+**`struct Bits` = 1 字节，`value = 0x0B`**
+
+`0x0B` = 二进制 `0000 1011`。`flag:1` = 1，`mode:3` = 5（`101`），`rsv:4` = 0。所以位模式是 `rsv(0000) mode(101) flag(1)` = `00001011` = `0x0B`。
+
+**注意排列方向：第一个声明的位域 `flag` 在最低位**（bit 0）。这是 **gcc/clang 在小端机器上的行为**。
+
+**`struct BitsWide` = 4 字节，`raw = 0xCDEBEEFA`**
+
+`low=0xA`(4位) + `mid=0xBEEF`(16位) + `high=0xCDE`(12位) = 32 位，正好塞进一个 `uint32_t`：
+`high(0xCDE) << 20 | mid(0xBEEF) << 4 | low(0xA)` = `0xCDEBEEFA`。
+
+实测值 `0xCDEBEEFA` 完全吻合——**位域从低位向高位依次排列，紧邻无间隙**。
+
+:::danger[位域的布局是**实现定义的**，不能跨平台依赖]
+标准明确说：位域的分配顺序、是否跨存储单元边界、对齐方式，全部**实现定义**。具体：
+
+- **位的排列方向**（从低到高还是从高到低）：实现定义。本实测（x86-64 gcc/clang）是**从低到高**
+- **是否跨越存储单元**：实现定义。如果 `uint8_t a:6; uint8_t b:4;` 总共 10 位，编译器可能让 `b` 跨到下一个字节，也可能拆开
+- **基础类型的作用**：用 `uint32_t` 还是 `int` 会影响分配单元大小
+- **signed 位域**：`int x:1` 只能表示 0 和 -1（有符号），不是 0 和 1
+
+**这意味着：位域绝对不能用于需要跨编译器/跨平台一致的二进制格式。**
+:::
+
+### 位域 vs 位掩码
+
+| 维度 | 位域 | 位掩码 |
+| --- | --- | --- |
+| 可读性 | 高（`reg.enable = 1`） | 中（`reg OR_EQ (1u << 3)`） |
+| 布局确定性 | **实现定义**，不可移植 | **完全可控** |
+| 原子性 | 读改写由编译器生成，非原子 | 同样非原子，但你可控 |
+| 硬件寄存器 | **有风险**（生成的代码不一定是你想要的） | **推荐** |
+| 内存紧凑 | 好 | 一样好 |
+| 跨编译器 ABI | 不能依赖 | 可以（用定宽类型） |
+
+:::warning[硬件寄存器不要用位域]
+这是嵌入式的一条重要准则。原因：
+
+1. 位域的读改写由编译器生成，你无法保证它生成的是"正确的单次 32 位访问"——有些编译器会生成 8 位访问再合并，**而很多硬件寄存器不支持字节访问**
+2. 布局是实现定义的，换编译器就错
+3. 无法精确控制"写 1 清零"这类特殊寄存器语义
+
+**寄存器一律用位掩码**，见 [位运算页](./bitops)。
+
+位域适合**纯内存的紧凑标志结构**（不映射硬件），且不需要跨编译器兼容的场景。
+:::
+
+### 位域的其他限制
+
+- **不能取地址**：`&bs.flag` 是语法错误（位没有独立地址）
+- **不能用 `sizeof`/`offsetof`** 作用于单个位域
+- **不能是数组**
+- `:0` 是特殊语法：强制下一个位域从新的存储单元开始
+
+### 五、枚举（enum）
+
+```c
+enum Color { RED = 1, GREEN = 2, BLUE = 4 };
+```
+
+实测：
+
+```text
+=== enum ===
+sizeof(enum Color)=4 RED=1 GREEN=2 BLUE=4
+cc=4
+```
+
+:::caution[枚举的底层类型是实现定义的]
+标准说枚举类型要与 **`char`、一个有符号整型、或一个无符号整型**兼容，具体选哪个由实现决定（且要能装下所有枚举值）。
+
+本机实测 `sizeof(enum Color) == 4`（选了 `int`）。换了编译器或加了 `-fshort-enums`（ARM 工具链常用）可能变成 1 字节。
+
+**这意味着：枚举的大小不能写进跨编译器的二进制格式。** 需要确定大小时用 `uint32_t` 显式承载。
+
+C23 新增了显式指定底层类型的语法：`enum E : uint8_t { ... }`。C17 没有。
+:::
+
+#### 枚举的实用要点
+
+1. **枚举常量是 `int` 类型**，不是枚举类型—`sizeof(RED) == 4`
+2. **可以省略赋值**，从 0 开始递增；后续未赋值的从上一个 +1
+3. **枚举变量可以赋任意整型**（C 不做类型检查），这是它不如 C++ `enum class` 的地方
+4. **用于位标志时显式写 2 的幂**：`RED=1, GREEN=2, BLUE=4`，配合 `|` 使用
+
+```c
+enum Color { RED = 1, GREEN = 2, BLUE = 4 };
+enum Color c = RED | BLUE;   /* 合法，值为 5 */
+```
+
+:::tip[嵌入式里枚举的常见用法]
+ESP-IDF 里大量用枚举做错误码和模式选择：
+
+```c
+typedef enum {
+    ESP_OK = 0,
+    ESP_FAIL = -1,
+    ESP_ERR_NO_MEM = 0x101,
+    ESP_ERR_INVALID_ARG = 0x102,
+} esp_err_t;
+```
+
+**注意 `ESP_OK = 0`**——这样 `if (err)` 就能判断失败，是 C 的惯例（0 表示成功，非 0 表示失败）。
+:::
+
+### 六、`typedef`
+
+`typedef` 给类型起别名。它**不创建新类型**，只是同义词——这一点很重要（`typedef int MyInt;` 后 `MyInt` 和 `int` 完全等价，可以互相赋值、混用）。
+
+#### 三类主要用途
+
+##### 1. 简写复杂类型
+
+```c
+typedef unsigned long ulong;              /* 简写 */
+typedef struct Packed3 Packed3_t;         /* 省掉 struct 关键字 */
+typedef enum Color Color_t;
+```
+
+实测：
+
+```text
+sizeof(Packed3_t)=12
+```
+
+##### 2. 函数指针类型（最有价值）
+
+```c
+typedef int (*handler_t)(int, void *);
+```
+
+实测：
+
+```text
+sizeof(handler_t)=8 h=0000000000000000
+```
+
+没有 `typedef` 的话，每次声明一个回调函数都要写：
+
+```c
+void register_cb(int (*cb)(int, void *));          /* 不用 typedef */
+void register_cb(handler_t cb);                     /* 用 typedef */
+void (*table[10])(int, void *);                     /* 不用 typedef：函数指针数组 */
+handler_t table[10];                                /* 用 typedef：清晰得多 */
+```
+
+**函数指针 typedef 是嵌入式代码的标配**——驱动抽象层、中断向量表、回调注册到处都是。
+
+##### 3. 提高可移植性
+
+```c
+typedef uint32_t tick_t;    /* 换平台时改一处即可 */
+```
+
+:::warning[不要 typedef 指针（通常）]
+```c
+typedef char *str_t;
+const str_t s;     /* 这是 char * const（常量指针），不是 const char *！ */
+```
+因为 `typedef` 是文本别名，`const str_t` 展开成 `const (char *)`，作用于指针本身而非指向的内容。这个坑非常隐蔽。
+
+**例外**：**不透明指针**（opaque pointer）是正当用法——隐藏实现细节：
+
+```c
+/* 头文件：只暴露不完整的类型 */
+typedef struct uart_dev uart_dev_t;
+uart_dev_t *uart_open(int port);
+void uart_close(uart_dev_t *dev);
+
+/* 源文件里才定义 struct uart_dev 的真实内容 */
+```
+这是 ESP-IDF 的 `spi_device_handle_t`、`i2c_master_bus_handle_t` 等句柄的标准实现方式。
+:::
+
+### 七、C99 高级初始化
+
+#### 指定初始化器（designated initializer）
+
+实测：
+
+```c
+struct Packed3 di = {.c = 3, .a = 1};
+printf("di.a=%u di.b=%u di.c=%u\n", di.a, di.b, di.c);
+```
+
+```text
+di.a=1 di.b=0 di.c=3
+```
+
+用 `.成员名 = 值` 指定，**顺序可以任意**，未指定的成员**零初始化**。
+
+```c
+int arr[10] = {[3] = 7, [8] = 9};   /* 数组也能用索引指定 */
+```
+
+这在大型配置结构体里非常好用——不用记住成员顺序，改结构体定义时也不会错位。
+
+#### 复合字面量（compound literal）
+
+实测：
+
+```c
+struct Packed3 cl = (struct Packed3){.b = 7};
+```
+
+```text
+cl.a=0 cl.b=7 cl.c=0
+```
+
+语法是 `(类型){初始化列表}`，产生一个该类型的**匿名对象**。可以取地址：
+
+```c
+foo(&(struct Point){.x = 1, .y = 2});   /* 传一个临时的结构体 */
+```
+
+作用域：块内产生自动存储期对象，文件作用域产生静态存储期对象。
+
+#### 柔性数组成员（flexible array member, C99）
+
+```c
+struct Flex {
+    size_t len;
+    int data[];      /* 不指定大小，必须是最后一个成员 */
+};
+```
+
+实测：
+
+```c
+struct Flex *fx = malloc(sizeof(struct Flex) + 4 * sizeof(int));
+fx->len = 4;
+for (int i = 0; i < 4; i++) fx->data[i] = i * i;
+```
+
+```text
+=== flexible array member (C99) ===
+Flex sizeof=8 data=0 1 4 9
+```
+
+**注意 `sizeof(struct Flex) == 8`**——只有 `len`（`size_t`，8 字节）的大小，**不包含数组部分**。
+
+这是 C99 引入的特性，取代了经典的"大小为 1 的数组"hack（`int data[1]`）。用途是**变长结构体**：一次 `malloc` 同时分配头部和数据，减少一次分配、提高 locality。
+
+:::caution[柔性数组成员的规则]
+1. 必须是**最后一个**成员
+2. 结构体**至少要有另一个**命名成员
+3. `sizeof` **不包含**数组部分
+4. 不能作为数组元素或其他结构体的成员（不能嵌套）
+5. C99 引入；之前是 gcc 扩展（`int data[0]`）。**C89 代码里看到的 `data[1]` 是老 hack**，现代代码用 `data[]`
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 结构体赋值与比较
+
+### 赋值是值拷贝
+
+```c
+struct Point a = {1, 2}, b;
+b = a;    /* 合法！整个结构体按成员拷贝 */
+```
+
+标准保证结构体赋值会拷贝**所有成员**（包括 padding 里的字节？——不，padding 的内容是**未指定**的，可能不拷贝）。
+
+:::warning[不能用 `==` 比较结构体]
+```c
+if (a == b) { }   /* 语法错误 */
+```
+C 没有结构体比较运算符。要自己写比较函数，或用 `memcmp`（**但 padding 字节内容未指定，`memcmp` 可能给出错误结果**——两个逻辑相等的结构体，padding 里可能是垃圾）。
+
+**正确做法：逐成员比较。**
+:::
+
+### 结构体传参
+
+```c
+void f(struct Big s);     /* 值传递：整个结构体被拷贝到栈上 */
+void f(struct Big *s);    /* 指针传递：只拷 8 字节 */
+```
+
+实测：
+
+```c
+struct Big { char buf[64]; };
+printf("sizeof(struct Big)=%zu\n", sizeof(struct Big));
+```
+
+```text
+sizeof(struct Big)=64
+```
+
+值传递一个 64 字节的结构体会拷贝 64 字节到栈上——**嵌入式上通常用 `const struct Big *` 代替**，除非结构体很小。
+
+### 常见坑
+
+| 陷阱 | 现象 | 原因 | 正确做法 |
+| --- | --- | --- | --- |
+| 结构体比预期大 | 内存浪费 | padding | 按对齐从大到小重排成员 |
+| 以为结构体布局固定 | 换编译器后错位 | 布局实现定义 | 需要确定布局时用 packed + 定宽类型 + `_Static_assert` |
+| 取 packed 成员地址 | 某些架构 HardFault | 非对齐访问 | 用 `memcpy` |
+| 用位域映射硬件寄存器 | 生成错误的访问宽度 | 布局实现定义 + 编译器自由 | 用位掩码 |
+| 依赖位域的位序 | 换编译器/平台位序变 | 实现定义 | 不要跨编译器依赖 |
+| `int x:1` 以为能存 1 | 只能存 0 和 -1 | 有符号位域 | 用 `unsigned x:1` 或 `uint32_t` |
+| 取位域地址 | 语法错误 | 位没有地址 | 无法取地址，改用掩码 |
+| 用 `memcmp` 比结构体 | padding 字节不同导致误判 | padding 内容未指定 | 逐成员比较 |
+| `typedef` 指针后加 `const` | 语义变成常量指针 | typedef 是文本别名 | 不要 typedef 指针（除句柄） |
+| 依赖 `sizeof(enum)` | 换编译器后变 | 底层类型实现定义 | 需要固定大小用 `uint32_t` 承载 |
+| union 读未写入的成员 | 值无意义 / UB | union 不记录有效成员 | 用标签字段记录 |
+| 大结构体值传递 | 栈消耗大、慢 | 值拷贝 | 用 `const struct *` |
+| C89 的 `data[1]` hack | 非标准 | C99 之前的变通 | 用柔性数组成员 `data[]` |
+| 忘记柔性数组必须是最后成员 | 编译错误 | 标准规定 | 放最后 |
+
+### 自检清单
+
+- [ ] 能说出 padding 的三条规则吗？为什么需要尾部 padding？
+- [ ] 能解释为什么 `struct{uint8_t;uint32_t;uint16_t;}` 是 12 字节而重排后是 8 字节吗？
+- [ ] `_Alignof` 在 packed 之后变成了什么？为什么？
+- [ ] 知道什么时候该用 packed、什么时候不该用吗？
+- [ ] packed 结构体取成员地址有什么风险？正确做法是什么？
+- [ ] 能用 union 做类型双关吗？标准对它是怎么规定的？
+- [ ] union 的大小怎么算？能解释本页实测的 `u8 = 04 03 02 01` 吗？
+- [ ] 位域的布局是标准规定的吗？实测本机是怎么排的？
+- [ ] 为什么硬件寄存器不能用位域？
+- [ ] `sizeof(enum)` 是固定的吗？C23 有什么改进？
+- [ ] 能写出一个函数指针 `typedef` 吗？
+- [ ] 为什么一般不要 `typedef` 指针？什么例外？
+- [ ] 柔性数组成员的规则是什么？`sizeof` 包含它吗？
+- [ ] 能用指定初始化器和复合字面量吗？
+- [ ] 结构体能用 `==` 比较吗？`memcmp` 有什么问题？
+
+### 下一步
+
+- [内存模型](./memory) —— padding 的成因（对齐）在这页讲得更细
+- [位运算与寄存器](./bitops) —— 位掩码 vs 位域的实战对比，寄存器映射结构体
+- [嵌入式 C](./embedded) —`volatile` + 内存映射 IO 的真实写法
+- [指针专章](./pointers) —— 结构体指针与成员访问
+- [回到导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

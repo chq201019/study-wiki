@@ -1,58 +1,9 @@
 ---
-category: hardware
-description: 从去耦回路电感讲起：自谐振频率如何决定每个容值的作用频段，大小电容并联为什么会出现反谐振峰，MLCC 的直流偏压降容怎么吃掉标称值，磁珠和共模电感的副作用，以及每个电源引脚该配什么的决策表。
-id: 04-decoupling-filter
+title: "去耦与滤波：电容不是越多越好"
+description: "从去耦回路电感讲起：自谐振频率如何决定每个容值的作用频段，大小电容并联为什么会出现反谐振峰，MLCC 的直流偏压降容怎么吃掉标称值，磁珠和共模电感的副作用，以及每个电源引脚该配什么的决策表。"
 sidebar_position: 4
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- NXP I2C-bus Specification UM10204、CAN 2.0B 与各协议官方规范
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- FCC Part 15 Subpart C、EN 300 328、EN 301 893、SRRC 2019-52 号与 IEC 61000-4-2/4-4/4-5 测试规范（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范（MIPI DSI/CSI-2、I2S/TDM、V4L2、ALSA、LVGL、TFLite Micro、ONNX Runtime，核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-08
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- network
-- inplace
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/audio-dsp
-- audio-dsp
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- topic/linux
-- linux
-- platform/emc
-title: 去耦与滤波：电容不是越多越好
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # 去耦与滤波：电容不是越多越好
 

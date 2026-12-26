@@ -1,61 +1,9 @@
 ---
-category: hardware
-description: 反接、过压、浪涌、ESD 四类威胁各自的器件选择与放置位置，PPTC 与 TVS 怎么配合，以及为什么加了保护器件设备还是一样坏。
-id: 06-protection
+title: "保护电路：反接、过压、浪涌与 ESD"
+description: "反接、过压、浪涌、ESD 四类威胁各自的器件选择与放置位置，PPTC 与 TVS 怎么配合，以及为什么加了保护器件设备还是一样坏。"
 sidebar_position: 6
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- 各芯片厂商数据手册/参考手册/勘误表与多媒体接口规范（MIPI DSI/CSI-2、I2S/TDM、V4L2、ALSA、LVGL、TFLite Micro、ONNX Runtime，核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-08
-- 基础入门
-- 模拟电源电机电池
-- motor
-- power
-- inplace
-- RTOS并发调度
-- rtos-kernel
-- safety
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- topic/emc
-- emc
-- platform/emc
-title: 保护电路：反接、过压、浪涌与 ESD
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # 保护电路：反接、过压、浪涌与 ESD
 

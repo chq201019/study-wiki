@@ -1,71 +1,100 @@
 ---
-title: "C19 嵌入式驱动与 HAL · 章节索引"
-description: "C19 嵌入式驱动与 HAL 章节索引：围绕 embedded-hal trait、可复用驱动、RTIC 对照、PAC 与寄存器访问，建立分层清晰的固件架构"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C19 嵌入式驱动与 HAL"
+description: "embedded-hal 的 GPIO/I2C/SPI/Delay trait、平台适配、传感器驱动分层与错误处理。"
+sidebar_position: 19
+tags: ["软件编程"]
 ---
 
 # C19 嵌入式驱动与 HAL
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 理解 `embedded-hal` 只定义 trait，不绑定芯片；驱动 crate 面向 trait 编程，HAL 实现 trait。
+- 会用 `OutputPin`、`I2c`、`DelayNs`/`DelayUs`、`SpiDevice` 写可移植驱动。
+- 知道总线共享（同一 I2C 多设备）、地址、超时、错误传播与测试桩。
 
-## 实验（12 节）
+## 1. 驱动只依赖 trait
 
-1. [实验 01 · C19 嵌入式驱动与 HAL embedded-hal OutputPin 背光控制实验](./r08-lab-01.md)
-2. [实验 02 · C19 嵌入式驱动与 HAL embedded-hal I2c 触摸屏读取实验](./r08-lab-02.md)
-3. [实验 03 · C19 嵌入式驱动与 HAL embedded-hal SpiDevice SPI 屏命令实验](./r08-lab-03.md)
-4. [实验 04 · C19 嵌入式驱动与 HAL embedded-hal 音频 I2S 帧写入实验](./r08-lab-04.md)
-5. [实验 05 · C19 嵌入式驱动与 HAL embedded-graphics DrawTarget 帧缓冲实验](./r08-lab-05.md)
-6. [实验 06 · C19 嵌入式驱动与 HAL 摄像头 DVP 并行接口采样模型实验](./r08-lab-06.md)
-7. [实验 07 · C19 嵌入式驱动与 HAL 传感器错误类型与重试实验](./r08-lab-07.md)
-8. [实验 08 · C19 嵌入式驱动与 HAL embedded-hal-bus 共享 SPI 总线实验](./r08-lab-08.md)
-9. [实验 09 · C19 嵌入式驱动与 HAL DelayNs 时序与复位脉冲实验](./r08-lab-09.md)
-10. [实验 10 · C19 嵌入式驱动与 HAL embedded-io 流式解码实验](./r08-lab-10.md)
-11. [实验 11 · C19 嵌入式驱动与 HAL RTIC 资源划分与显示任务实验](./r08-lab-11.md)
-12. [实验 12 · C19 嵌入式驱动与 HAL HAL mock 驱动单元测试实验](./r08-lab-12.md)
+```rust
+use embedded_hal::i2c::I2c;
 
-## 错误案例（6 节）
+pub struct Sht40<I> {
+    i2c: I,
+    addr: u8,
+}
 
-1. [错误案例 01 · SpiError 未区分模式错误](./r08-err-01.md)
-2. [错误案例 02 · I2C NACK 重试无限循环](./r08-err-02.md)
-3. [错误案例 03 · embedded-hal trait 方法未导入](./r08-err-03.md)
-4. [错误案例 04 · DrawTarget 坐标越界裁剪](./r08-err-04.md)
-5. [错误案例 05 · 共享总线 RefCell 借用冲突](./r08-err-05.md)
-6. [错误案例 06 · 摄像头帧同步丢失行](./r08-err-06.md)
+impl<I: I2c> Sht40<I> {
+    pub fn new(i2c: I, addr: u8) -> Self {
+        Self { i2c, addr }
+    }
 
-## API 与工具链（4 节）
+    pub fn read_id(&mut self) -> Result<[u8; 3], I::Error> {
+        let mut id = [0u8; 3];
+        self.i2c.write(self.addr, &[0x89, 0xBE])?;
+        self.i2c.read(self.addr, &mut id)?;
+        Ok(id)
+    }
+}
+```
 
-1. [API 与工具链 01 · C19 嵌入式驱动与 HAL embedded-hal digital OutputPin DelayNs 接口](./r08-api-01.md)
-2. [API 与工具链 02 · C19 嵌入式驱动与 HAL embedded-hal i2c spi traits 接口](./r08-api-02.md)
-3. [API 与工具链 03 · C19 嵌入式驱动与 HAL embedded-graphics DrawTarget Drawable 接口](./r08-api-03.md)
-4. [API 与工具链 04 · C19 嵌入式驱动与 HAL embedded-hal-bus RefCellDevice MutexDevice 接口](./r08-api-04.md)
+- 驱动具体实现（读写命令、CRC、换算）与平台解耦；STM32 HAL、ESP-IDF、RP2040 HAL、Linux 适配层都可以实现对应 trait。
+- 若使用 `embedded-hal` 1.0，方法名以对应版本 trait 定义为准（如 `I2c::write`/`read`；`SpiDevice::transfer_in_place`）。
 
-## 习题讲解（3 节）
+## 2. GPIO、SPI、延时
 
-1. [习题讲解 01 · HAL trait 与具体芯片解耦](./r08-ex-01.md)
-2. [习题讲解 02 · 驱动错误类型被 unwrap 吞掉](./r08-ex-02.md)
-3. [习题讲解 03 · SPI 屏驱动与 mock 测试](./r08-ex-03.md)
+```rust
+use embedded_hal::digital::OutputPin;
+use embedded_hal::delay::DelayNs;
 
-## 本章要点
+fn blink<L: OutputPin, D: DelayNs>(led: &mut L, delay: &mut D) {
+    let _ = led.set_high();
+    delay.delay_ms(500);
+    let _ = led.set_low();
+    delay.delay_ms(500);
+}
+```
 
-- embedded-hal 定义平台无关的 GPIO、I2C、SPI、延迟与串口 trait，驱动库面向 trait 编写即可跨芯片复用。
-- 驱动通常把具体 HAL 类型参数化或接收实现 trait 的泛型，测试时可以用内存中的 mock 实现替换真实外设。
-- embedded-hal 1.0 的 I2C 采用事务模型，把写与读组合在一次总线事务中，避免多主设备抢占导致寄存器地址错位。
-- PAC 暴露寄存器块与外设单例，HAL 在其上保证引脚复用、时钟与所有权安全，二者是分层关系而非竞争关系。
-- RTIC 以静态优先级和资源所有权组织中断与任务，编译期检查共享资源访问冲突，与 embassy 的协作式模型互补。
-- 寄存器访问通常通过 PAC 的 read/write 方法完成，直接解引用普通指针可能被优化掉或产生未定义行为。
-- 驱动状态机应把初始化、就绪、错误与重试显式建模，避免隐式全局标志导致并发访问问题。
-- 异步驱动使用 embedded-hal-async trait，适合与 embassy 等异步执行器配合，但会增加代码体积与 trait 复杂度。
+错误处理：`OutputPin::set_high` 可能返回错误（如总线扩展 IO），不要随意 `.ok()` 吞掉；可用 `Result<(), HalError>` 统一传播。
 
-## 常见错误与排查提示
+## 3. 测试驱动：用 mock 而不是硬件
 
-- 两个对象同时持有同一引脚导致所有权冲突，需要在初始化时统一拆分外设并只分发一次。
-- 自定义引脚类型未实现 embedded-hal 所需 trait，泛型驱动实例化时触发 E0277 bound 未满足。
-- I2C 总线无应答时未处理 NAK 错误，程序持续重试或静默返回错误数据。
-- 在中断与主循环共享寄存器却未做临界区保护，导致读取到不一致的组合状态。
+```rust
+struct MockI2c { data: Vec<u8> }
 
----
+impl embedded_hal::i2c::ErrorType for MockI2c {
+    type Error = embedded_hal::i2c::ErrorKind;
+}
 
-**上一章**：[C18 Embassy 与异步嵌入式 · 章节索引](../c18-embassy-async-embedded/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C20 网络与系统编程 · 章节索引](../c20-network-systems/index.mdx)
+impl I2c for MockI2c {
+    fn transaction(&mut self, _addr: u8, ops: &mut [embedded_hal::i2c::Operation<'_>]) -> Result<(), Self::Error> {
+        for op in ops {
+            match op {
+                embedded_hal::i2c::Operation::Write(_) => {}
+                embedded_hal::i2c::Operation::Read(buf) => {
+                    for b in buf.iter_mut() { *b = self.data.pop().unwrap_or(0); }
+                }
+            }
+        }
+        Ok(())
+    }
+}
+```
+
+把 CRC/换算/解析写成纯函数，在主机测试；I2C 交互用 mock 测命令序列；实机上再验证时序与电平。
+
+## 4. 常见问题
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| 驱动编译报 trait 未实现 | HAL 版本与驱动要求不一致 | 查看 `embedded-hal` 1.0/0.2 与 HAL 版本，固定兼容版本 |
+| 同一 I2C 总线多设备借用冲突 | 每个设备都拿走 I2C 所有权 | 用 `embedded-hal-bus` 的共享总线/RefCell 或平台 `I2cBus` 抽象 |
+| 读回 CRC 错误 | 时序、上拉、地址、命令错误 | 查数据手册命令/CRC 多项式，逐字节打印原始读数并对照 |
+| 低电平/高电平不动作 | 开漏需要上拉、逻辑电压不匹配 | 查引脚模式、上拉电阻、3.3V/5V 电平 |
+| 只在某芯片工作 | 驱动里硬编码了 HAL 类型 | 驱动只依赖 trait，平台适配留在 main/board crate |
+
+## 练习
+
+1. 为某个 I2C 传感器写一个只依赖 `embedded_hal::i2c::I2c` 的驱动，并用手写 mock 测成功/错误响应。
+2. 把同一驱动接到两种 HAL（如 STM32 与 RP2040）上，只改初始化代码不改驱动核心。
+
+**上一章**：[C18 Embassy 与异步嵌入式](../c18-embassy-async-embedded/index.mdx) ｜ **下一章**：[C20 网络与系统编程](../c20-network-systems/index.mdx)

@@ -1,32 +1,9 @@
 ---
-category: chips
-description: 最小系统必须有的六样东西、去耦电容怎么放、晶振与负载电容、复位电路、BOOT0 跳线、以及打板前必须自查的清单。
-id: hardware-design
+title: "17 硬件设计要点"
+description: "最小系统必须有的六样东西、去耦电容怎么放、晶振与负载电容、复位电路、BOOT0 跳线、以及打板前必须自查的清单。"
 sidebar_position: 17
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-tags:
-- chips
-- ch-02
-- 基础入门
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/stm
-- inplace
-title: 17 硬件设计要点
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["其他芯片"]
 ---
-
-
 
 # 17 硬件设计要点
 

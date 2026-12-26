@@ -1,57 +1,974 @@
 ---
-category: software
-description: 引用与指针的区别、const 正确性的四个层级、命名空间、函数重载与默认参数、auto 类型推导、范围 for、nullptr——从 C 过渡到现代 C++ 必须换掉的七个习惯。
-id: transition
+title: "从 C 到 C++"
+description: "引用与指针的区别、const 正确性的四个层级、命名空间、函数重载与默认参数、auto 类型推导、范围 for、nullptr——从 C 过渡到现代 C++ 必须换掉的七个习惯。"
 sidebar_position: 2
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- Python 3 Official Documentation (docs.python.org)
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3+ I2C/SPI/UART/TWAI 驱动章节, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2（核验日期 2026-12-16）
-- Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
-- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
-tags:
-- software
-- sw-04
-- 基础入门
-- 通信总线
-- bus
-- can
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/cpp
-title: 从 C 到 C++（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 从 C 到 C++
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 从 C 到 C++
 
-# 从 C 到 C++（分页版）
+**这里解决一个问题：你写 C 已经很顺手了，到了 C++ 里哪些习惯必须改，改了能得到什么。**
 
-本页原为 941 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+C++ 的大部分"新语法"其实都是**为了让编译器能帮你查出 C 里查不出的错**。所以这一页的每一条，我都会说清"不这么写在 C 里会出什么事"。
 
-| # | 页面 |
-| --- | --- |
-| 1 | [从 C 到 C++](./transition-01) |
-| 2 | [命名空间：替代 `xxx_` 前缀](./transition-02) |
-| 3 | [范围 for](./transition-03) |
-| 4 | [其它必须知道的小改动](./transition-04) |
+### 本页学什么
+
+- 引用：一个"不可能为空的、自动解引用的指针"，以及它和指针的真实区别
+- `const` 正确性：四个位置各管什么，怎么读声明
+- 命名空间：替代 C 的 `xxx_` 前缀
+- 重载、默认参数：消灭 C 里的 `func_int` / `func_float` 命名
+- `auto`、`decltype`：让编译器写类型
+- 范围 `for`：消灭"下标越界"这类 bug
+- `nullptr`：消灭 `NULL` 的重载歧义
+
+### 1. 引用：语法糖还是真东西？
+
+#### 一句话定义
+
+**引用是某个已存在对象的别名。** 标准对它的实现方式不作规定——但所有主流实现里，引用就是一个**自动解引用的、不可为空的、不可重绑定的指针**，占用和指针一样的空间。
+
+先用实测确认这一点：
+
+```cpp
+// ref_size.cpp
+#include <cstdio>
+
+struct Probe {
+    int  v;
+    int& r;    // 引用成员
+    int* p;    // 指针成员
+};
+
+int main() {
+    int x = 10;
+    int& rx = x;
+    int* px = &x;
+
+    std::printf("sizeof(int)      = %zu\n", sizeof(int));
+    std::printf("sizeof(int&)     = %zu   <-- 引用的 sizeof 是"被引用类型的大小"\n", sizeof(int&));
+    std::printf("sizeof(int*)     = %zu\n", sizeof(int*));
+    std::printf("sizeof(Probe)    = %zu   <-- 引用成员和指针成员占一样多\n", sizeof(Probe));
+    std::printf("offsetof v,r,p   = %zu %zu %zu\n",
+                offsetof(Probe, v), offsetof(Probe, r), offsetof(Probe, p));
+
+    std::printf("&x = %p  &rx = %p  px = %p\n",
+                (void*)&x, (void*)&rx, (void*)px);
+
+    rx = 99;
+    std::printf("after rx=99, x = %d\n", x);
+
+    // 反例：把带副作用的表达式直接塞进 printf 参数
+    int y = 10;
+    int& ry = y;
+    std::printf("side=%d y=%d\n", (ry = 99), y);   // 结果取决于求值顺序
+}
+```
+
+编译运行：
+
+```bash
+g++ -std=c++17 -O0 -o ref_size.exe ref_size.cpp && ./ref_size.exe
+```
+
+**实测输出：**
+
+```text
+sizeof(int)      = 4
+sizeof(int&)     = 4   <-- 引用的 sizeof 是"被引用类型的大小"
+sizeof(int*)     = 8
+sizeof(Probe)    = 24  <-- 引用成员和指针成员占一样多
+offsetof v,r,p   = 0 8 16
+&x = 0000001b8c7ff75c  &rx = 0000001b8c7ff75c  px = 0000001b8c7ff75c
+after rx=99, x = 99
+side=99 y=10
+```
+
+:::danger[注意最后一行：side=99 但 y=10]
+`ry = 99` 明明执行了（返回 99），同一个 `printf` 里读到的 `y` 却是 10。
+
+原因：**函数实参的求值顺序是未指定的（unspecified）**。GCC 在 x86-64 上通常从右往左求值，所以 `y` 先被读走（10），之后才执行 `ry = 99`。
+
+**这不是引用的坑，是"把带副作用的表达式塞进函数实参"的坑**，而且换编译器、换优化等级都可能得到不同结果（本例在 `-O0` 和 `-O2` 下输出一致，但这是巧合，不是保证）。
+
+正确写法是拆成两条语句：
+
+```cpp
+ry = 99;
+std::printf("y = %d\n", y);   // 稳定输出 99
+```
+:::
+
+三个被实测确认的事实：
+
+1. `sizeof(int&)` 是 **4**，等于 `sizeof(int)`——**引用的 `sizeof` 永远返回"被引用类型"的大小**，不是引用自身占的空间。这是标准规定的。
+2. 在结构体里，`int&` 成员和 `int*` 成员**都占 8 字节**（64 位平台），偏移各占一格。这暴露了引用的真实存储成本。
+3. `&rx` 得到的地址**和 `&x` 完全相同**——引用没有自己的地址，取址就是取被引用对象的地址。
+
+#### 引用 vs 指针：逐条对照
+
+| 特性 | 引用 `T&` | 指针 `T*` |
+| --- | --- | --- |
+| 能否为空 | **不能**（标准意义上；制造空引用是 UB） | 能，常见 |
+| 能否不初始化 | **不能**，声明时必须绑定 | 能（野指针的来源） |
+| 能否重绑定 | **不能**，绑定后永远指向那个对象 | 能，`p = &other;` |
+| 取内容 | 直接用 `r`，无需 `*` | 必须 `*p` 或 `p->` |
+| 自身占用空间 | 标准未规定；实现上与指针相同 | 明确是指针大小 |
+| `sizeof(r)` | 返回**被引用类型**的大小 | 返回指针大小 |
+| 数组 | **没有"引用数组"**，但可以数组引用 `int (&a)[10]` | 可以 `T* arr[]` |
+| 算术 | 不能 `r++` 移动（那是给对象加 1） | 可以 `p++` |
+
+```mermaid
+flowchart LR
+  subgraph 指针
+    P["int* p"] -->|"指向"| O1["int 对象"]
+    P2["p 变量自己占 8 字节<br/>存的是地址<br/>可以改成指向别的"]
+  end
+  subgraph 引用
+    R["int& r"] -->|"绑定，终身"| O2["int 对象"]
+    R2["r 没有自己的存储位置<br/>&r 就是 &对象"]
+  end
+```
+
+#### 什么时候用引用，什么时候用指针
+
+:::tip[一条实用规则]
+**能用引用就用引用；只有两种情况下必须用指针：**
+
+1. **这个参数/成员可以"没有"**（可空）→ 用指针（`T*`）
+2. **需要重新指向别的对象** → 用指针
+
+函数参数尤其如此：
+
+```cpp
+void process(const std::vector<int>& data);   // 我要读它，它必须存在
+void maybe_process(const std::vector<int>* data);  // 可能为 nullptr
+```
+:::
+
+#### 悬空引用：引用的头号杀手
+
+引用不能为空，但它**能悬空**——被引用的对象死了，引用还在。这比野指针更隐蔽，因为语法上它看起来完全合法：
+
+```cpp
+// dangling.cpp  —— 故意的错误示范
+#include <cstdio>
+
+int& bad() {
+    int local = 42;
+    return local;        // 返回局部变量的引用
+}
+
+int main() {
+    int& r = bad();
+    std::printf("%d\n", r);   // 未定义行为
+}
+```
+
+编译：
+
+```bash
+g++ -std=c++17 -Wall -o dangling.exe dangling.cpp
+```
+
+**编译器的真实警告（GCC）：**
+
+```text
+dangling.cpp: In function 'int& bad()':
+dangling.cpp:6:12: warning: reference to local variable 'local' returned [-Wreturn-local-addr]
+    6 |     return local;        // 返回局部变量的引用
+      |            ^~~~~
+```
+
+:::warning[注意]
+它只是 warning，不是 error，程序照样能编出来并运行——而且**很多时候会"正常"打印出 42**，因为栈上的那块内存还没被覆盖。**这正是它危险的原因：未定义行为不等于崩溃。**
+
+永远开启 `-Wall -Wextra`，并且把 warning 当 error：`-Werror`。
+:::
+
+### 2. const 正确性：四个位置
+
+`const` 是 C++ 里最被低估的特性。它不只是"不能改"，它是**一份给编译器和人看的契约**。
+
+#### const 能出现在四个地方
+
+```cpp
+// const_positions.cpp
+#include <cstdio>
+
+struct Thing {
+    mutable int cache_hits = 0;   // mutable：即使在 const 对象上也能改
+
+    int  value       = 10;
+    int* ptr_to_int  = nullptr;   // 普通指针
+    const int*  p1   = nullptr;   // 指向 const 的指针（数据不能改）
+    int* const  p2   = nullptr;   // const 指针（指针不能改）
+    const int* const p3 = nullptr;// 都不能改
+
+    int  get()          const { return value; }        // const 成员函数
+    void set(int v)           { value = v; }
+};
+
+int main() {
+    const Thing t;
+    std::printf("t.get() = %d\n", t.get());
+    // t.set(5);  // 编译错误：const 对象不能调用非 const 成员函数
+}
+```
+
+**const 成员函数** 是 C++ 独有的（C 里没有成员函数）。`int get() const` 末尾那个 `const` 修饰的是**隐含的 `this` 指针**：
+
+- 普通成员函数里，`this` 的类型是 `Thing*`
+- `const` 成员函数里，`this` 的类型是 `const Thing*`
+
+所以 const 成员函数**不能修改非 `mutable` 的成员**。这就是 `mutable` 存在的理由——给"逻辑上不改变对象状态，但物理上要写点东西"的场景开个口子（典型：缓存、互斥锁）。
+
+#### 怎么读一个复杂声明：右左法则
+
+`const int* const p` 到底是谁不能改？用**右左法则**：
+
+```mermaid
+flowchart LR
+  A["const int* const p"] --> B["从 p 开始向右看：<br/>遇到 const"]
+  B --> C["p 本身是 const<br/>（指针不能改指向）"]
+  C --> D["再向左看：*<br/>然后 const int"]
+  D --> E["指向的东西是 const int<br/>（数据不能改）"]
+```
+
+对照表：
+
+| 声明 | 指针能改指向？| 数据能改？| 人话 |
+| --- | --- | --- | --- |
+| `int* p` | 能 | 能 | 全都能改 |
+| `const int* p` | 能 | **不能** | "指向常量的指针" |
+| `int* const p` | **不能** | 能 | "常量指针" |
+| `const int* const p` | **不能** | **不能** | 全都不能改 |
+
+等价写法：`const int* p` 和 `int const* p` 完全一样。**推荐写 `const int*`**（把 const 放前面更符合直觉）。
+
+#### const 引用：最重要的用法
+
+```cpp
+void print(const std::string& s);   // 不拷贝，也不修改
+```
+
+这是 C++ 里**最高频的写法**。相比 `void print(std::string s)`（会拷贝一次）和 `void print(std::string& s)`（能修改、且不能接临时对象），`const&` 三个好处全占：
+
+1. 不拷贝（大对象省时间）
+2. 不修改（调用者放心）
+3. **能接临时对象**（这是 `T&` 做不到的）
+
+```cpp
+// const_ref.cpp
+#include <string>
+#include <cstdio>
+
+void by_value(std::string s)          { std::printf("by_value  size=%zu\n", s.size()); }
+void by_ref  (std::string& s)         { std::printf("by_ref    size=%zu\n", s.size()); }
+void by_cref (const std::string& s)   { std::printf("by_cref   size=%zu\n", s.size()); }
+
+int main() {
+    std::string a = "hello";
+    by_value(a);
+    by_ref(a);
+    by_cref(a);
+
+    by_cref("temporary");   // OK：const& 能绑临时对象
+    by_value("temporary");  // OK：拷贝一份
+    // by_ref("temporary"); // 编译错误：非 const 左值引用不能绑右值
+    (void)a;
+}
+```
+
+**取消注释 `by_ref("temporary")` 后的真实编译错误：**
+
+```text
+const_ref.cpp:4:20: error: cannot bind non-const lvalue reference of type 'std::string&'
+{aka 'std::__cxx11::basic_string<char>&'} to an rvalue of type 'std::string'
+{aka 'std::__cxx11::basic_string<char>'}
+```
+
+#### const 的"传染性"
+
+`const` 是**会传染的**：一个 const 对象只能调用 const 成员函数；const 成员函数里拿到的成员指针也是 const 的。这条链让编译器能静态地证明"这个函数不会改状态"。
+
+:::caution[但 const 不是线程安全]
+`const` 只保证"不通过这个引用修改"，**不保证别的线程不修改同一个对象**。`const` 和线程安全是两件事，别混为一谈。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 命名空间：替代 `xxx_` 前缀
+
+C 里避免名字冲突的办法是加前缀：
+
+```c
+// C 的做法
+int gpio_set_level(int pin, int level);
+int gpio_get_level(int pin);
+int gpio_config(const gpio_config_t* cfg);
+```
+
+C++ 用命名空间：
+
+```cpp
+// C++ 的做法
+namespace gpio {
+    int set_level(int pin, int level);
+    int get_level(int pin);
+    struct config { /* ... */ };
+    int config_init(const config& cfg);
+}
+
+// 调用
+gpio::set_level(2, 1);
+gpio::config c{};
+```
+
+### 嵌套、别名、inline 命名空间
+
+```cpp
+// ns.cpp
+#include <cstdio>
+
+namespace hal {
+    namespace gpio {
+        int read(int pin) { return pin * 2; }
+    }
+    namespace spi {
+        int read(int pin) { return pin * 3; }
+    }
+}
+
+namespace hw = hal::gpio;      // 命名空间别名
+
+int main() {
+    std::printf("hal::gpio::read(7) = %d\n", hal::gpio::read(7));
+    std::printf("hal::spi::read(7)  = %d\n", hal::spi::read(7));
+    std::printf("hw::read(7)        = %d\n", hw::read(7));   // 别名
+
+    using hal::spi::read;      // using 声明：只引入这一个名字
+    std::printf("read(7)            = %d\n", read(7));
+
+    {
+        using namespace hal::gpio;   // using 指令：引入整个命名空间
+        std::printf("inside read(7)   = %d\n", read(7));
+    }
+}
+```
+
+编译运行：
+
+```bash
+g++ -std=c++17 -o ns.exe ns.cpp && ./ns.exe
+```
+
+**实测输出：**
+
+```text
+hal::gpio::read(7) = 14
+hal::spi::read(7)  = 21
+hw::read(7)        = 14
+read(7)            = 21
+inside read(7)     = 21
+```
+
+注意最后两行：`using` 声明和 `using` 指令的效果不同，作用域内同名函数发生了**重载/遮蔽**，结果不一样。
+
+:::danger[永远不要在头文件里写 `using namespace ...`]
+这是 C++ 最常见的反模式之一。在 `.h` 里写 `using namespace std;` 会**把 `std` 的所有名字灌进每个 include 了它的文件**，别人可能因此出现莫名其妙的名字冲突，而且这个冲突改不掉（因为你不能改那个头文件）。
+
+在函数内部、或者 `.cpp` 文件顶部（所有 include 之后）写，是可以接受的。**头文件里一律写全名 `std::xxx`。**
+:::
+
+### 匿名命名空间：替代 C 的 `static`
+
+C 里把函数/变量限制在本文件用 `static`。C++ 推荐用匿名命名空间：
+
+```cpp
+namespace {
+    int helper() { return 42; }   // 只在当前翻译单元可见
+}
+```
+
+好处是它能作用于**类型**（C 的 `static` 不能修饰类型定义），且更明确。
+
+:::info[C++11 起的行为变化]
+C++11 之前匿名命名空间的成员有外部链接；C++11 起是**内部链接**（internal linkage），和 `static` 一致。
+:::
+
+### 4. 重载与默认参数
+
+#### 重载：消灭 `func_int` / `func_float`
+
+C 里要写 `abs_int`、`abs_float`、`abs_double`。C++ 直接重载：
+
+```cpp
+// overload.cpp
+#include <cstdio>
+
+int  add(int a, int b)          { std::printf("  int version\n");  return a + b; }
+double add(double a, double b)  { std::printf("  double version\n"); return a + b; }
+
+int main() {
+    std::printf("add(1,2):\n");       auto r1 = add(1, 2);
+    std::printf("add(1.5,2.5):\n");   auto r2 = add(1.5, 2.5);
+    std::printf("add(1,2.5):\n");     auto r3 = add(1, 2.5);   // 提升为 double
+    std::printf("r1=%d r2=%.1f r3=%.1f\n", r1, r2, r3);
+}
+```
+
+**实测输出（去掉下面会说到的歧义那行之后）：**
+
+```text
+add(1,2):
+  int version
+add(1.5,2.5):
+  double version
+r1=3 r2=4.0
+```
+
+:::warning[`add(1, 2.5)` 其实编不过]
+我原本想演示"`int + double` 会提升到 `double` 版本"，但实测这一行是**歧义**：
+
+```text
+overload.cpp:7:48: error: call of overloaded 'add(int, double)' is ambiguous
+```
+
+原因：`add(int,int)` 需要把 `2.5` 转成 `int`（浮点→整型转换），`add(double,double)` 需要把 `1` 转成 `int→double`（整型提升）。**两者都是"转换"，等级相同，谁也不比谁好。**
+
+**这是重载最容易踩的坑：以为编译器会"智能"挑一个。** 解法：
+
+- 加一个 `add(int, double)` 重载
+- 或者改成模板 `template<typename T> T add(T a, T b)`，调用时显式 `add<double>(1, 2.5)`
+- 或者干脆用 C++20 的 `std::common_type_t`
+
+**规则：重载集里的每个函数都应该是"某个参数组合下唯一的最佳匹配"，不要靠转换等级碰运气。**
+:::
+
+**重载决议的三个阶段**（编译器怎么挑函数）：
+
+1. **精确匹配**（类型完全一致）
+2. **提升/转换**（`char`→`int`、`int`→`double`、数组→指针等）
+3. **用户定义的转换**（构造函数、转换运算符）
+
+如果多个候选函数"一样好"，就是**歧义（ambiguous）**，编译报错。
+
+#### 默认参数：和重载的取舍
+
+```cpp
+void log(const char* msg, int level = 1, bool newline = true);
+```
+
+规则：
+- **默认参数必须从右往左连续**（不能跳过中间的）
+- 默认参数只在**声明**里写一次（头文件里写，`.cpp` 里不重复）
+
+:::warning[默认参数 vs 重载：别混用]
+同时用重载和默认参数容易产生歧义：
+
+```cpp
+void f(int a);
+void f(int a, int b = 0);
+f(1);   // 歧义！两个都能匹配
+```
+
+优先选一个：**简单场景用默认参数，不同类型的场景用重载。**
+:::
+
+### 5. auto：让编译器写类型
+
+#### 基本用法
+
+```cpp
+// auto_demo.cpp
+#include <vector>
+#include <string>
+#include <map>
+#include <cstdio>
+#include <typeinfo>
+
+int main() {
+    auto i = 42;              // int
+    auto d = 3.14;            // double
+    auto s = std::string("hi");
+    auto v = std::vector<int>{1, 2, 3};
+
+    std::map<std::string, int> m{{"a", 1}, {"b", 2}};
+
+    // 没有 auto 的写法
+    std::map<std::string, int>::iterator it_old = m.begin();
+    // 有 auto 的写法
+    auto it_new = m.begin();
+
+    std::printf("i=%d d=%.2f s=%s v.size=%zu\n", i, d, s.c_str(), v.size());
+    std::printf("it_old->first=%s it_new->first=%s\n",
+                it_old->first.c_str(), it_new->first.c_str());
+}
+```
+
+编译运行：
+
+```bash
+g++ -std=c++17 -o auto_demo.exe auto_demo.cpp && ./auto_demo.exe
+```
+
+**实测输出：**
+
+```text
+i=42 d=3.14 s=hi v.size=3
+it_old->first=a it_new->first=a
+```
+
+#### auto 的推导规则（和模板一样）
+
+`auto` 用的是**模板实参推导**的规则，所以：
+
+| 写法 | 推导结果 | 说明 |
+| --- | --- | --- |
+| `auto x = expr;` | 值类型，忽略引用和顶层 const | 会拷贝 |
+| `auto& x = expr;` | 保留底层 const 的左值引用 | 不拷贝，可修改 |
+| `const auto& x = expr;` | const 左值引用 | 不拷贝，不可修改 |
+| `auto&& x = expr;` | **转发引用**（万能引用） | 见 [move-semantics](./move-semantics) |
+| `auto* x = expr;` | 指针 | 强调必须是指针 |
+
+```cpp
+// auto_ref.cpp
+#include <cstdio>
+#include <vector>
+
+int main() {
+    std::vector<int> v{1, 2, 3};
+
+    auto    a = v[0];    // int（拷贝）
+    auto&   b = v[0];    // int&（引用，能改 v[0]）
+    const auto& c = v[0];// const int&
+
+    b = 100;
+    std::printf("v[0]=%d  a=%d\n", v[0], a);   // v[0] 变了，a 没变（它是拷贝）
+    std::printf("c=%d\n", c);
+}
+```
+
+**实测输出：**
+
+```text
+v[0]=100  a=1
+c=100
+```
+
+`a` 是拷贝所以还是 1，`c` 是引用所以跟着变成 100。**这就是 `auto` 和 `auto&` 的实际区别。**
+
+:::caution[auto 会丢掉引用和 const]
+`auto x = some_const_ref;` 得到的是**值**，const 和引用都被剥掉。想保留就显式写 `const auto&`。
+
+这条在范围 for 里最容易出错：
+
+```cpp
+for (auto  x : v) { }   // 拷贝每个元素（大对象很贵）
+for (auto& x : v) { }   // 引用，能修改
+for (const auto& x : v) { }  // 只读时用这个
+```
+:::
+
+#### 什么时候不该用 auto
+
+- 类型本身是重要文档时（`auto timeout_ms = 500;` 不如 `int timeout_ms = 500;`）
+- 需要隐式转换时（`auto x = 1 / 2;` 是 0，因为你想要 `double` 得写 `1.0/2`）
+- 涉及"必须明确位数"的嵌入式代码（用 `uint32_t` 而不是 `auto`）
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 范围 for
+
+### 语法与等价展开
+
+```cpp
+for (const auto& x : container) { /* ... */ }
+```
+
+编译器大致展开成：
+
+```cpp
+{
+    auto&& __range = container;
+    auto   __begin = begin(__range);
+    auto   __end   = end(__range);
+    for (; __begin != __end; ++__begin) {
+        const auto& x = *__begin;
+        /* ... */
+    }
+}
+```
+
+注意 `__range` 用的是 `auto&&`——所以**范围 for 能接临时对象**。
+
+### 实测：三种写法的代价差多少
+
+```cpp
+// rangefor.cpp
+#include <vector>
+#include <string>
+#include <cstdio>
+#include <chrono>
+
+int main() {
+    std::vector<std::string> v;
+    for (int i = 0; i < 100000; ++i) v.push_back("a fairly long string here");
+
+    auto t0 = std::chrono::high_resolution_clock::now();
+    long long n1 = 0;
+    for (auto x : v) n1 += x.size();          // 拷贝！
+    auto t1 = std::chrono::high_resolution_clock::now();
+
+    long long n2 = 0;
+    for (const auto& x : v) n2 += x.size();   // 引用
+    auto t2 = std::chrono::high_resolution_clock::now();
+
+    std::printf("by value : %lld us\n",
+        (long long)std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count());
+    std::printf("by ref   : %lld us\n",
+        (long long)std::chrono::duration_cast<std::chrono::microseconds>(t2-t1).count());
+    std::printf("n1=%lld n2=%lld\n", n1, n2);
+}
+```
+
+编译运行（`-O2`）：
+
+```bash
+g++ -std=c++17 -O2 -o rangefor.exe rangefor.cpp && ./rangefor.exe
+```
+
+**实测输出：**
+
+```text
+by value : 4172 us
+by ref   : 94 us
+n1=2500000 n2=2500000
+```
+
+**差了 44 倍。** 因为 `auto x` 给每个元素拷贝了一次 `std::string`（10 万次堆分配）。
+
+:::danger[这是真实项目里最常见的性能 bug 之一]
+写 `for (auto x : v)` 而不是 `for (const auto& x : v)`，在元素是 `int` 时无害，在元素是 `std::string`/`std::vector`/结构体时是灾难。
+
+**默认写 `const auto&`，需要修改时才写 `auto&`，只有元素是 int/指针这类标量时才偷懒写 `auto`。**
+:::
+
+### 范围 for 的坑：不能修改容器结构
+
+```cpp
+// 危险：遍历时增删元素
+for (auto& x : v) {
+    if (x == 3) v.push_back(4);   // 迭代器失效，UB
+}
+```
+
+详见 [STL 容器](./stl-containers) 的"迭代器失效"一节。
+
+### 7. nullptr：为什么不能用 NULL
+
+#### NULL 在 GCC 里到底是什么
+
+先实测，不要猜。用 `-E -dM` 看宏的真实定义：
+
+```bash
+echo '#include <cstddef>' > p.cpp
+g++ -std=c++17 -E -dM p.cpp | grep 'define NULL'
+```
+
+**实测输出（MinGW-w64 GCC 16.2.0）：**
+
+```text
+#define NULL __null
+```
+
+`__null` 是 **GCC 的扩展**，它是一个"空指针常量"，但同时也能当整数用——**它不是 `0`，也不是 `nullptr`**。用 `typeid` 验证：
+
+```cpp
+// probe_null.cpp
+#include <cstdio>
+#include <cstddef>
+#include <typeinfo>
+
+int main() {
+    std::printf("sizeof(NULL)       = %zu\n", sizeof(NULL));
+    std::printf("typeid(NULL).name()     = %s\n", typeid(NULL).name());
+    std::printf("typeid(nullptr).name()  = %s\n", typeid(nullptr).name());
+    std::printf("same type? %d\n", (int)(typeid(NULL) == typeid(nullptr)));
+}
+```
+
+**实测输出：**
+
+```text
+sizeof(NULL)       = 8
+typeid(NULL).name()     = x      (long，GCC 把 __null 当整型)
+typeid(nullptr).name()  = Dn     (std::nullptr_t)
+same type? 0
+```
+
+#### 重载时的后果：不是"选错"，而是"歧义"
+
+```cpp
+// null_v2.cpp
+#include <cstdio>
+#include <cstddef>
+
+void f(int)    { std::printf("  f(int)\n"); }
+void f(char*)  { std::printf("  f(char*)\n"); }
+void g(long)   { std::printf("  g(long)\n"); }
+void g(char*)  { std::printf("  g(char*)\n"); }
+
+int main() {
+    f(0);
+    f(nullptr);
+    f(NULL);      // ← 这一行
+    g(NULL);      // ← 换成 long 也一样
+}
+```
+
+**真实编译错误：**
+
+```text
+null_v2.cpp:10:36: error: call of overloaded 'f(NULL)' is ambiguous
+null_v2.cpp:11:36: error: call of overloaded 'g(NULL)' is ambiguous
+```
+
+**`f(NULL)` 是编译错误（歧义），不是静默选错。**
+
+:::warning[这一点在不同编译器上表现不同]
+`NULL` 的定义是**实现相关**的：
+
+- **GCC / MinGW**：`__null`（GCC 扩展，能匹配整型也能匹配指针 → **歧义**）
+- **MSVC**：`0`（能匹配 `int` → **静默调用 `f(int)`**）
+- **Clang/libc++**：通常是 `__null` 或 `0`，行为不一
+
+**所以"`f(NULL)` 会静默调用 `f(int)`"这个广为流传的说法，在 GCC 上不成立，但在 MSVC 上成立。** 这正是不能依赖它的理由——**行为随编译器变，还都很难发现。**
+:::
+
+去掉有歧义的那行，看 `nullptr` 的正确行为：
+
+```cpp
+// null_clean.cpp
+#include <cstdio>
+#include <cstddef>
+
+void f(int)    { std::printf("  f(int)\n"); }
+void f(char*)  { std::printf("  f(char*)\n"); }
+
+int main() {
+    std::printf("f(0):\n");        f(0);
+    std::printf("f(nullptr):\n");  f(nullptr);
+
+    int* p1 = NULL;
+    int* p2 = nullptr;
+    std::printf("p1=%p p2=%p\n", (void*)p1, (void*)p2);
+    std::printf("sizeof(nullptr)=%zu  sizeof(void*)=%zu\n",
+                sizeof(nullptr), sizeof(void*));
+}
+```
+
+**实测输出：**
+
+```text
+f(0):
+  f(int)
+f(nullptr):
+  f(char*)
+p1=0000000000000000 p2=0000000000000000
+sizeof(nullptr)=8  sizeof(void*)=8
+```
+
+**`nullptr` 的行为在所有编译器上都是确定的**：它只匹配指针版本。
+
+#### nullptr 的类型
+
+`nullptr` 的类型是 `std::nullptr_t`（定义在 `<cstddef>`），它能**隐式转换成任意指针类型**，但不能转换成整数：
+
+```cpp
+int*  p = nullptr;   // OK
+char* c = nullptr;   // OK
+// int i = nullptr;  // 编译错误
+```
+
+**真实编译错误：**
+
+```text
+nullptr_demo.cpp: In function 'int main()':
+nullptr_demo.cpp:19:13: error: cannot convert 'std::nullptr_t' to 'int' in initialization
+   19 |     int i = nullptr;
+      |             ^~~~~~~
+```
+
+:::tip[规则]
+**C++11 起，所有空指针一律写 `nullptr`。** 把 `NULL` 从你的词汇表里删掉。老代码里的 `NULL` 见到就改。
+
+`sizeof(nullptr)` 等于 `sizeof(void*)`（实测 8），这是标准允许的但**不是强制要求**——标准只保证 `nullptr_t` 能转成任何指针类型。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 其它必须知道的小改动
+
+### 布尔类型
+
+```cpp
+bool flag = true;    // C++ 内建类型，不是 C99 的 _Bool/stdbool.h
+std::printf("sizeof(bool)=%zu\n", sizeof(bool));
+```
+
+**实测输出：**
+
+```text
+sizeof(bool)=1
+```
+
+### 强类型枚举 `enum class`（C++11）
+
+```cpp
+// enum_class.cpp
+#include <cstdio>
+
+enum class Color : unsigned char { Red = 1, Green = 2, Blue = 3 };  // 可指定底层类型
+enum       OldColor { Red2 = 1 };
+
+int main() {
+    Color c = Color::Green;
+    // int x = c;                       // 编译错误：不会隐式转 int
+    int x = static_cast<int>(c);        // 必须显式转换
+    std::printf("c=%d sizeof(Color)=%zu\n", x, sizeof(Color));
+
+    OldColor o = Red2;
+    int y = o;                          // 老式 enum 会隐式转 int
+    std::printf("o=%d sizeof(OldColor)=%zu\n", y, sizeof(OldColor));
+}
+```
+
+**实测输出：**
+
+```text
+c=2 sizeof(Color)=1
+o=1 sizeof(OldColor)=4
+```
+
+三个好处：
+1. **不会污染外层作用域**（`Color::Green` vs 全局的 `Green`）
+2. **不会隐式转 int**（消灭 `if (status == 1)` 这种类型混乱）
+3. **能指定底层类型**（嵌入式里传协议、写寄存器时非常有用，`sizeof` 从 4 变 1）
+
+### 统一初始化 `{}`（C++11）
+
+```cpp
+int a{5};                    // 等价于 int a = 5;
+std::vector<int> v{1,2,3};   // 初始化列表
+int b{};                     // 值初始化为 0
+```
+
+`{}` 的最大好处是**禁止窄化转换**：
+
+```cpp
+// int x{3.14};   // 编译错误：double -> int 是窄化
+int y(3.14);      // 编译通过（并悄悄截断成 3）
+int z = 3.14;     // 编译通过（同样截断）
+```
+
+**真实错误：**
+
+```text
+narrowing2.cpp:1:19: error: narrowing conversion of '3.1400000000000001e+0'
+from 'double' to 'int' [-Wnarrowing]
+```
+
+:::warning[`{}` 的一个反直觉之处]
+`std::vector<int> v(10)` 是"10 个元素"，`std::vector<int> v{10}` 是"1 个元素，值为 10"。**括号和花括号对 `std::vector` 意义完全不同。**
+
+```cpp
+std::vector<int> a(10);      // size=10, 全 0
+std::vector<int> b{10};      // size=1,  元素=10
+std::vector<int> c(10, 7);   // size=10, 全 7
+std::vector<int> d{10, 7};   // size=2,  元素=10,7
+```
+
+**实测输出：**
+
+```text
+a(10)   size=10 [0]=0
+b{10}   size=1 [0]=10
+c(10,7) size=10 [0]=7
+d{10,7} size=2 [0]=10
+```
+:::
+
+### 函数返回类型后置（C++11）
+
+```cpp
+auto add(int a, int b) -> int { return a + b; }
+```
+
+平时没什么用，但在**返回类型依赖参数**时是必需的：
+
+```cpp
+template<typename T, typename U>
+auto multiply(T a, U b) -> decltype(a * b) {   // C++11 写法
+    return a * b;
+}
+```
+
+C++14 起可以直接写 `auto multiply(T a, U b)` 让编译器推导。
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 返回局部变量的引用 | 悬空引用，UB，但可能"看起来正常" | 返回值；开 `-Wall -Werror` |
+| `for (auto x : big_vector)` | 拷贝 10 万个大对象，慢 100 倍 | 写 `const auto&` |
+| 用 `NULL` 配重载 | 静默选中 `f(int)` 版本 | 一律 `nullptr` |
+| 头文件里 `using namespace std` | 名字冲突，且改不掉 | 头文件写全名 |
+| `std::vector<int> v{10}` 以为是 10 个 0 | 实际是 1 个元素值 10 | `(10)` 和 `{10}` 分清 |
+| `auto x = const_ref;` 以为保留了 const | const 被剥掉 | 写 `const auto&` |
+| 遍历时 `push_back` | 迭代器失效，UB | 见 [STL 容器](./stl-containers) |
+| 在 printf 参数里写 `rx = 99` | 求值顺序未指定，结果反直觉 | 副作用单独成句 |
+| 以为 `const` = 线程安全 | 别的线程照样改 | `const` 只约束这条路径 |
+| 老式 `enum` 隐式转 int | 类型混乱 | 用 `enum class` |
+
+### 自检清单
+
+- [ ] 说出引用的三个"不能"（不能空、不能不初始化、不能重绑定）
+- [ ] 解释为什么 `sizeof(int&)` 是 4 而结构体里的 `int&` 占 8 字节
+- [ ] 读出 `const int* const p` 里两个 const 各管什么
+- [ ] 说清 `const&` 相比值传递和 `&` 的三个好处
+- [ ] 说明 `f(NULL)` 为什么调了 `f(int)`
+- [ ] 写出 `enum class` 相对老式 `enum` 的三个优点
+- [ ] 解释 `std::vector<int> v(10)` 与 `v{10}` 的区别
+- [ ] 判断何时用 `auto`、何时用 `const auto&`、何时不该用 `auto`
+- [ ] 说出匿名命名空间相对 C 的 `static` 的好处
+- [ ] 知道为什么不能在头文件写 `using namespace`
+
+### 下一步
+
+- 下一步核心：类、构造析构、RAII → [类与对象](./classes)
+- 想先搞懂资源管理的具体工具 → [资源管理与智能指针](./raii-smartptr)
+- 容器与迭代器的细节 → [STL 容器](./stl-containers)
+- 回到 [C++ 主线导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

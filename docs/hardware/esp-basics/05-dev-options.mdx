@@ -1,60 +1,9 @@
 ---
-category: hardware
-description: 米思齐、Arduino IDE、ESP-IDF 三种方式的真实差异、学习曲线和适用场景，以及推荐的进阶路径。
-id: 05-dev-options
+title: "05 三种开发方式怎么选"
+description: "米思齐、Arduino IDE、ESP-IDF 三种方式的真实差异、学习曲线和适用场景，以及推荐的进阶路径。"
 sidebar_position: 5
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000 与器件官方数据手册
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- Micron MT29F4G08 NAND、Winbond W25N01GV SPI NAND 数据手册与 ONFI 规范（页/OOB/ECC/坏块管理，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- network
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/display
-- display
-- topic/spi-lcd
-- spi-lcd
-- topic/touch
-- touch
-- topic/backlight
-- backlight
-- platform/esp
-title: 05 三种开发方式怎么选
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
-
 
 # 05 三种开发方式怎么选
 

@@ -1,54 +1,9 @@
 ---
-category: hardware
-description: TCP 生命周期与 TIME_WAIT、SO_REUSEADDR/REUSEPORT、短读短写、epoll 的 LT/ET、TCP 选项、错误码与粘包分帧。
-id: sockets
+title: "Socket 编程陷阱"
+description: "TCP 生命周期与 TIME_WAIT、SO_REUSEADDR/REUSEPORT、短读短写、epoll 的 LT/ET、TCP 选项、错误码与粘包分帧。"
 sidebar_position: 36
-sources:
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-06
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- mqtt
-- network
-- inplace
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- platform/hwgen
-title: Socket 编程陷阱
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # Socket 编程陷阱
 

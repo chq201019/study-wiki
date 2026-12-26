@@ -1,50 +1,9 @@
 ---
-category: software
-description: 插入、归并、快排、堆排的适用面，qsort 比较函数的溢出与严格弱序陷阱，稳定性对多关键字排序的意义，以及定长数组排序与性能对比的测量方法。
-id: 09-sorting
+title: "排序：什么时候不该自己写"
+description: "插入、归并、快排、堆排的适用面，qsort 比较函数的溢出与严格弱序陷阱，稳定性对多关键字排序的意义，以及定长数组排序与性能对比的测量方法。"
 sidebar_position: 9
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-tags:
-- software
-- sw-01
-- 基础入门
-- 通信总线
-- bus
-- i2c
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/i2s
-- i2s
-- topic/audio-dsp
-- audio-dsp
-- topic/measurement
-- measurement
-- topic/rtos
-- rtos
-- platform/c
-- inplace
-title: 排序：什么时候不该自己写
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # 排序：什么时候不该自己写
 

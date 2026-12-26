@@ -1,7 +1,8 @@
 ---
 title: "STM32F103C8T6 蓝板（Blue Pill） 引脚映射"
-sidebar_label: "STM32F103C8T6 蓝板（Blue Pill）"
 description: "STM32F103C8T6 蓝板（Blue Pill） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 1
+tags: ["速查表"]
 ---
 
 # STM32F103C8T6 蓝板（Blue Pill） 引脚映射

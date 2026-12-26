@@ -1,44 +1,9 @@
 ---
-bench_review:
-category: hardware
-description: PHY 到网线之间的最后一段：网络变压器的四个作用与关键参数、中心抽头两种接法、Bob Smith 端接、RJ45 线序、802.3af/at 与 TPS2375 取电、隔离与浪涌。
-id: 02-magnetics-poe
+title: "变压器、RJ45 与 PoE：隔离与供电"
+description: "PHY 到网线之间的最后一段：网络变压器的四个作用与关键参数、中心抽头两种接法、Bob Smith 端接、RJ45 线序、802.3af/at 与 TPS2375 取电、隔离与浪涌。"
 sidebar_position: 2
-sources:
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-04
-- 基础入门
-- 通信总线
-- bus
-- platform/mixed
-- spi
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/hwgen
-- inplace
-title: 变压器、RJ45 与 PoE：隔离与供电
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 变压器、RJ45 与 PoE：隔离与供电
 

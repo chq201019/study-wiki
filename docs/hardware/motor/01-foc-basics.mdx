@@ -1,41 +1,9 @@
 ---
-category: hardware
-description: 三相逆变桥的八个开关状态怎么变成两个直流量、Clarke 与 Park 的系数为什么是 2/3、SVPWM 比正弦 PWM 多出的电压从哪来、单双三电阻采样各自能测到什么、以及从开环强拖到电流环闭环的验收判据。
-id: 01-foc-basics
+title: "FOC 基础：从三相电流到 dq 轴"
+description: "三相逆变桥的八个开关状态怎么变成两个直流量、Clarke 与 Park 的系数为什么是 2/3、SVPWM 比正弦 PWM 多出的电压从哪来、单双三电阻采样各自能测到什么、以及从开环强拖到电流环闭环的验收判据。"
 sidebar_position: 1
-sources:
-- ESP-IDF RF 设计与天线匹配应用笔记 / 器件官方 RF 指南
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- FCC Part 15 Subpart C、EN 300 328、EN 301 893、SRRC 2019-52 号与 IEC 61000-4-2/4-4/4-5 测试规范（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- USB 2.0/Type-C 规范、USB DFU 1.1、USB Mass Storage Class Bulk-Only Transport 1.0 与 STM32/ESP32 USB 外设文档（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-07
-- 基础入门
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: FOC 基础：从三相电流到 dq 轴
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # FOC 基础：从三相电流到 dq 轴
 

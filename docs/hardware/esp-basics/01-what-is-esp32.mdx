@@ -1,62 +1,9 @@
 ---
-bench_review:
-category: hardware
-description: 芯片、模组、开发板三层怎么分，型号命名怎么读，ESP32 与 S3 的片上资源，和电脑、Arduino、STM32、树莓派的定位差异。
-id: 01-what-is-esp32
+title: "01 ESP32 是什么"
+description: "芯片、模组、开发板三层怎么分，型号命名怎么读，ESP32 与 S3 的片上资源，和电脑、Arduino、STM32、树莓派的定位差异。"
 sidebar_position: 1
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- power
-- inplace
-- RTOS并发调度
-- rtos-kernel
-- 显示音频摄像头边缘AI
-- topic/display
-- display
-- topic/spi-lcd
-- spi-lcd
-- topic/touch
-- touch
-- topic/backlight
-- backlight
-- topic/measurement
-- measurement
-- platform/esp
-title: 01 ESP32 是什么
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
-
 
 # 01 ESP32 是什么
 

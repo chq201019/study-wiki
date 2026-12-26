@@ -1,49 +1,9 @@
 ---
-category: software
-description: 可迭代对象与迭代器的区别、生成器表达式与列表推导的内存差异、itertools 的七个必会工具、以及迭代器只能消费一次的坑。
-id: iterators
+title: "迭代器协议与 itertools"
+description: "可迭代对象与迭代器的区别、生成器表达式与列表推导的内存差异、itertools 的七个必会工具、以及迭代器只能消费一次的坑。"
 sidebar_position: 18
-sources:
-- FreeRTOS Official Documentation and Kernel Source
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0（kernel/timers/workqueue）
-- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-06
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/pwm
-- pwm
-- platform/rtos
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/python
-title: 迭代器协议与 itertools
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
-
 
 # 迭代器协议与 itertools
 
@@ -256,4 +216,4 @@ list(islice(nums, 5))        # ✅ [1,2,3,4,5]
 
 ## 下一步
 
-[生成器与惰性求值](./adv-02-generator) 讲了 `yield` 的内部机制。
+[生成器与惰性求值](./advanced#part-02) 讲了 `yield` 的内部机制。

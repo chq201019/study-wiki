@@ -1,51 +1,9 @@
 ---
-category: chips
-description: DWT 与 GPIO 翻转如何精确测量、被中断干扰时怎么排除、编译优化对测量的影响、以及嵌入式性能优化的三条实用路径。
-id: profiler
+title: "嵌入式性能测量：DWT 与 GPIO 翻转"
+description: "DWT 与 GPIO 翻转如何精确测量、被中断干扰时怎么排除、编译优化对测量的影响、以及嵌入式性能优化的三条实用路径。"
 sidebar_position: 16
-sources:
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Nordic Semiconductor nRF52840 Product Specification v1.11（SAADC/PWM/PPI/TIMER/POWER/CLOCK）与 nRF Connect SDK v3.0.x / nrfx 文档
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-tags:
-- chips
-- ch-04
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/power
-- power
-- topic/pwm
-- topic/adc
-- pwm
-- adc
-- platform/nrf
-- inplace
-- RTOS并发调度
-- topic/isr-priority
-- isr-priority
-- topic/trace
-- trace
-- topic/cortex-m
-- cortex-m
-- topic/interrupt
-- interrupt
-- platform/stm
-title: 嵌入式性能测量：DWT 与 GPIO 翻转
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["其他芯片"]
 ---
-
-
-
-
 
 # 嵌入式性能测量：DWT 与 GPIO 翻转
 

@@ -1,39 +1,9 @@
 ---
-category: software
-description: C10K 为什么逼出多路复用：select 的 FD_SETSIZE、poll 的数组接口、epoll 的注册与就绪链表、LT/ET 的读法、epoll_wait 返回值、EPOLLONESHOT/EXCLUSIVE、惊群与 ET 饥饿，附可编译的 C epoll echo 服务端。
-id: 07-io-multiplexing
+title: "IO 多路复用：select、poll 与 epoll"
+description: "C10K 为什么逼出多路复用：select 的 FD_SETSIZE、poll 的数组接口、epoll 的注册与就绪链表、LT/ET 的读法、epoll_wait 返回值、EPOLLONESHOT/EXCLUSIVE、惊群与 ET 饥饿，附可编译的 C epoll echo 服务端。"
 sidebar_position: 7
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- USB 2.0/Type-C 规范、USB DFU 1.1、USB Mass Storage Class Bulk-Only Transport 1.0 与 STM32/ESP32 USB 外设文档（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- GPIO/中断/定时器
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/linux
-- inplace
-title: IO 多路复用：select、poll 与 epoll
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # IO 多路复用：select、poll 与 epoll
 

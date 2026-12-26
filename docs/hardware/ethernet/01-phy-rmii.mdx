@@ -1,46 +1,9 @@
 ---
-category: hardware
-description: 把 MAC 到变压器之间这段接对：MII/RMII/RGMII 的区别、RMII 九根线与 50 MHz 参考时钟、MDIO 读写与 PHY 地址、复位与自协商、选型与布局、上电调试顺序。
-id: 01-phy-rmii
+title: "PHY 与 RMII：MAC 到变压器之间的那段"
+description: "把 MAC 到变压器之间这段接对：MII/RMII/RGMII 的区别、RMII 九根线与 50 MHz 参考时钟、MDIO 读写与 PHY 地址、复位与自协商、选型与布局、上电调试顺序。"
 sidebar_position: 1
-sources:
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Nordic Semiconductor nRF52/53/54 Product Specification 与 nRF Connect SDK/Zephyr 文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- TI INA219/INA226/INA240、ADI MAX31855/MAX31865、HX711 与 ACS712 官方数据手册（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-04
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/adc
-- adc
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: PHY 与 RMII：MAC 到变压器之间的那段
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # PHY 与 RMII：MAC 到变压器之间的那段
 

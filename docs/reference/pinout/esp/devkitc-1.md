@@ -1,7 +1,8 @@
 ---
 title: "ESP32-S3-DevKitC-1 引脚映射"
-sidebar_label: "ESP32-S3-DevKitC-1"
 description: "ESP32-S3-DevKitC-1 完整引脚映射：J1/J3 排针、禁用脚、Strapping、ADC/触摸通道、JTAG、外设默认脚与供电。"
+sidebar_position: 1
+tags: ["速查表"]
 ---
 
 # ESP32-S3-DevKitC-1 引脚映射

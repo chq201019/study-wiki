@@ -1,7 +1,8 @@
 ---
 title: "嵌入式 Rust：从 no_std 到 async"
-sidebar_position: 0
 description: "用所有权和类型系统写固件的专线：先搞清 no_std、cortex-m-rt 与 probe-rs，再用 embassy 的 async 任务处理多个外设的等待，附与 C 主线和 RTIC 的分工。"
+sidebar_position: 0
+tags: ["软件编程"]
 ---
 
 # 嵌入式 Rust：从 no_std 到 async
@@ -87,7 +88,7 @@ probe-rs run --chip nRF52840_xxAA
 
 如果你是从零开始系统学 Rust，先读 [完整 Rust 教程](../rust/index.mdx)：C01 安装与 Cargo、C02 语法基础，以及 C03–C24 的所有权、借用、trait、并发、async、no_std 与 Embassy 章节；本栏的 [no_std 起步](./01-no-std) 与 [embassy](./02-embassy) 对应完整教程的 C17–C19，可配合查阅。
 
-- [完整 Rust 教程总入口（1730 节）](../rust/index.mdx)
+- [完整 Rust 教程总入口](../rust/index.mdx)
 - [C03 所有权与移动](../rust/c03-ownership-move/index.mdx) ｜ [C04 借用与引用](../rust/c04-borrowing-references/index.mdx)
 - [C17 no_std 与嵌入式基础](../rust/c17-no-std-embedded/index.mdx) ｜ [C18 Embassy 与异步嵌入式](../rust/c18-embassy-async-embedded/index.mdx) ｜ [C19 嵌入式驱动与 HAL](../rust/c19-embedded-drivers-hal/index.mdx)
-- 专题：[X-01 综合实验课（150 篇）](../rust/r08-labs/index.mdx) ｜ [X-02 错误图鉴（120 篇）](../rust/r08-errors/index.mdx) ｜ [X-03 API 深挖（100 篇）](../rust/r08-api/index.mdx) ｜ [X-04 习题讲解（90 篇）](../rust/r08-exercises/index.mdx) ｜ [X-05 版本与工具链（80 篇）](../rust/r08-toolchain/index.mdx)
+- 专题：[X-01 综合实验课](../rust/r08-labs/index.mdx) ｜ [X-02 错误图鉴](../rust/r08-errors/index.mdx) ｜ [X-03 API 深挖](../rust/r08-api/index.mdx) ｜ [X-04 习题讲解](../rust/r08-exercises/index.mdx) ｜ [X-05 版本与工具链](../rust/r08-toolchain/index.mdx)

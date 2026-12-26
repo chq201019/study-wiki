@@ -1,32 +1,9 @@
 ---
-category: hardware
-description: 界面能显示但滑动拖影、切页闪一下、日志偶尔 malloc 失败。这页把一帧拆成渲染与传输两段，算清 SPI 与 RGB 的带宽账，给出双缓冲加 DMA 的接线方式、FPS 与总线占用率的测量方法，以及一张按现象定位瓶颈的排查表。
-id: 02-lvgl-performance
+title: "LVGL 性能：刷新率、撕裂与内存"
+description: "界面能显示但滑动拖影、切页闪一下、日志偶尔 malloc 失败。这页把一帧拆成渲染与传输两段，算清 SPI 与 RGB 的带宽账，给出双缓冲加 DMA 的接线方式、FPS 与总线占用率的测量方法，以及一张按现象定位瓶颈的排查表。"
 sidebar_position: 2
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- 模拟电源电机电池
-- topic/power
-- power
-- platform/bench
-- inplace
-title: LVGL 性能：刷新率、撕裂与内存
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["硬件开发"]
 ---
-
-
 
 # LVGL 性能：刷新率、撕裂与内存
 

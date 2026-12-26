@@ -1,114 +1,88 @@
 ---
-title: "C16 Unsafe 与 FFI · 章节索引"
-description: "C16 Unsafe 与 FFI 章节索引：理解 unsafe 契约、裸指针与切片构造、extern C 与 repr C、cbindgen 以及 Miri 检查，安全地跨越边界"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C16 Unsafe 与 FFI"
+description: "unsafe 块的安全前提、裸指针、MaybeUninit、extern C/CString/CStr、bindgen/cbindgen 与 UB 检查。"
+sidebar_position: 16
+tags: ["软件编程"]
 ---
 
 # C16 Unsafe 与 FFI
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 理解 `unsafe` 不是关闭检查，而是把“由你证明安全不变量”的代码局部圈出来。
+- 会写安全封装（safe wrapper）包住 unsafe，不在业务代码散落裸指针。
+- 能与 C 互调：`extern "C"`、`#[no_mangle]`、`CString`/`CStr`、结构布局与 ABI 注意。
 
-## 主线正文（40 节）
+## 1. unsafe 能做什么
 
-1. [s01 · C16 Unsafe 与 FFI Unsafe 必要性与安全契约边界](./r08-s01-unsafe.md)
-2. [s02 · C16 Unsafe 与 FFI 裸指针 *const 与 *mut 基础操作](./r08-s02-const-mut.md)
-3. [s03 · C16 Unsafe 与 FFI unsafe 块 unsafe fn unsafe trait 与 unsafe impl](./r08-s03-unsafe-unsafe-fn-unsafe-trait-unsafe-imp.md)
-4. [s04 · C16 Unsafe 与 FFI addr_of 与 addr_of_mut 避免临时引用](./r08-s04-addr-of-addr-of-mut.md)
-5. [s05 · C16 Unsafe 与 FFI 指针算术 offset add sub 边界](./r08-s05-offset-add-sub.md)
-6. [s06 · C16 Unsafe 与 FFI 内存对齐 align_of 与 offset_of](./r08-s06-align-of-offset-of.md)
-7. [s07 · C16 Unsafe 与 FFI 栈堆布局与 repr C repr transparent](./r08-s07-repr-c-repr-transparent.md)
-8. [s08 · C16 Unsafe 与 FFI 别名规则与引用有效性约束](./r08-s08-section.md)
-9. [s09 · C16 Unsafe 与 FFI 未定义行为清单与可观察症状](./r08-s09-section.md)
-10. [s10 · C16 Unsafe 与 FFI 悬垂指针与释放后使用案例](./r08-s10-section.md)
-11. [s11 · C16 Unsafe 与 FFI 越界指针与切片长度不变量](./r08-s11-section.md)
-12. [s12 · C16 Unsafe 与 FFI 未初始化内存与 MaybeUninit](./r08-s12-maybeuninit.md)
-13. [s13 · C16 Unsafe 与 FFI MaybeUninit 初始化与 assume_init 审查](./r08-s13-maybeuninit-assume-init.md)
-14. [s14 · C16 Unsafe 与 FFI ManuallyDrop 与手动析构顺序](./r08-s14-manuallydrop.md)
-15. [s15 · C16 Unsafe 与 FFI Drop 与 unsafe 析构安全](./r08-s15-drop-unsafe.md)
-16. [s16 · C16 Unsafe 与 FFI 内部可变性 UnsafeCell 封装](./r08-s16-unsafecell.md)
-17. [s17 · C16 Unsafe 与 FFI UnsafeCell 与 Cell RefCell 边界](./r08-s17-unsafecell-cell-refcell.md)
-18. [s18 · C16 Unsafe 与 FFI NonNull 与 Option 空指针优化](./r08-s18-nonnull-option.md)
-19. [s19 · C16 Unsafe 与 FFI Send Sync 手动实现的安全论证](./r08-s19-send-sync.md)
-20. [s20 · C16 Unsafe 与 FFI Miri 与 sanitizer 检测数据竞争](./r08-s20-miri-sanitizer.md)
-21. [s21 · C16 Unsafe 与 FFI extern C 与 unsafe extern 块](./r08-s21-extern-c-unsafe-extern.md)
-22. [s22 · C16 Unsafe 与 FFI unsafe no_mangle 导出符号](./r08-s22-unsafe-no-mangle.md)
-23. [s23 · C16 Unsafe 与 FFI ABI 与 repr C 结构体布局](./r08-s23-abi-repr-c.md)
-24. [s24 · C16 Unsafe 与 FFI CStr 与 CString 字符串所有权](./r08-s24-cstr-cstring.md)
-25. [s25 · C16 Unsafe 与 FFI c_char 数组与字节串转换](./r08-s25-c-char.md)
-26. [s26 · C16 Unsafe 与 FFI 回调函数指针与 context 指针](./r08-s26-context.md)
-27. [s27 · C16 Unsafe 与 FFI 错误码映射与 errno 约定](./r08-s27-errno.md)
-28. [s28 · C16 Unsafe 与 FFI bindgen 生成 C 绑定流程](./r08-s28-bindgen-c.md)
-29. [s29 · C16 Unsafe 与 FFI cbindgen 生成 C 头文件流程](./r08-s29-cbindgen-c.md)
-30. [s30 · C16 Unsafe 与 FFI C 库安全封装设计检查表](./r08-s30-c.md)
-31. [s31 · C16 Unsafe 与 FFI C 调用 Rust 回调与 panic 隔离](./r08-s31-c-rust-panic.md)
-32. [s32 · C16 Unsafe 与 FFI 指针与 FFI 练习题组精讲](./r08-s32-ffi.md)
-33. [s33 · C 库安全封装与回调](./r08-s33-c.md)
-34. [s34 · 安全 API 边界与文档](./r08-s34-api.md)
-35. [s35 · Miri 测试与回归验证](./r08-s35-miri.md)
-36. [s36 · 结构体布局与对齐不一致](./r08-s36-section.md)
-37. [s37 · CString 临时值悬垂](./r08-s37-cstring.md)
-38. [s38 · FFI 回调跨边界 panic](./r08-s38-ffi-panic.md)
-39. [s39 · MaybeUninit 部分初始化](./r08-s39-maybeuninit.md)
-40. [s40 · unsafe 审查清单与迁移](./r08-s40-unsafe.md)
+`unsafe` 允许五类操作：解引用裸指针、调用 unsafe 函数、访问/修改可变 static、实现 unsafe trait、访问 union 字段。它仍受借用/类型检查约束。
 
-## 实验（12 节）
+```rust
+fn sum_raw(ptr: *const i32, len: usize) -> i32 {
+    let mut total = 0;
+    for i in 0..len {
+        // SAFETY: 调用方保证 ptr 指向至少 len 个有效 i32
+        total += unsafe { *ptr.add(i) };
+    }
+    total
+}
 
-1. [实验 01 · C16 Unsafe 与 FFI raw pointer 读取模拟 Flash 寄存器页实验](./r07-lab-01.md)
-2. [实验 02 · C16 Unsafe 与 FFI read_volatile 轮询 Flash 忙状态实验](./r07-lab-02.md)
-3. [实验 03 · C16 Unsafe 与 FFI MaybeUninit 读取未初始化扇区缓冲实验](./r07-lab-03.md)
-4. [实验 04 · C16 Unsafe 与 FFI repr C 结构体 offset_of 对照分区头实验](./r07-lab-04.md)
-5. [实验 05 · C16 Unsafe 与 FFI extern C 回调模拟存储完成中断实验](./r07-lab-05.md)
-6. [实验 06 · C16 Unsafe 与 FFI CString 生成设备路径并校验 NUL 实验](./r07-lab-06.md)
-7. [实验 07 · C16 Unsafe 与 FFI unsafe 封装 Flash 写函数与 Safety 文档实验](./r07-lab-07.md)
-8. [实验 08 · C16 Unsafe 与 FFI union 查看寄存器字与字节视图实验](./r07-lab-08.md)
-9. [实验 09 · C16 Unsafe 与 FFI ManuallyDrop 控制 DMA 缓冲释放实验](./r07-lab-09.md)
-10. [实验 10 · C16 Unsafe 与 FFI NonNull 句柄包装与 Send 边界实验](./r07-lab-10.md)
-11. [实验 11 · C16 Unsafe 与 FFI Miri 检查别名与未初始化读取实验](./r07-lab-11.md)
-12. [实验 12 · C16 Unsafe 与 FFI catch_unwind 跨 FFI 边界保护实验](./r07-lab-12.md)
+fn main() {
+    let data = [1, 2, 3, 4];
+    assert_eq!(sum_raw(data.as_ptr(), data.len()), 10);
+}
+```
 
-## 错误案例（6 节）
+**安全封装规则**：在 `unsafe` 前写 `// SAFETY:` 说明为什么满足条件；安全函数如果调用方可能传错指针，应改用切片或返回 `Result`。
 
-1. [错误案例 01 · E0133 存储寄存器解引用缺少 unsafe](./r07-err-01.md)
-2. [错误案例 02 · E0658 存储 FFI extern 块未标 unsafe](./r07-err-02.md)
-3. [错误案例 03 · E0512 存储回调结构体尺寸不匹配](./r07-err-03.md)
-4. [错误案例 04 · E0507 未对齐缓冲移动错误](./r07-err-04.md)
-5. [错误案例 05 · E0373 extern 回调借用逃逸](./r07-err-05.md)
-6. [错误案例 06 · panic 跨越 extern C 边界中止](./r07-err-06.md)
+## 2. 与 C 互调
 
-## API 与工具链（4 节）
+```rust
+use std::ffi::{CStr, CString};
+use std::os::raw::c_char;
 
-1. [API 与工具链 01 · C16 Unsafe 与 FFI std::ptr read_volatile write_volatile 接口](./r07-api-01.md)
-2. [API 与工具链 02 · C16 Unsafe 与 FFI std::mem MaybeUninit offset_of 接口](./r07-api-02.md)
-3. [API 与工具链 03 · C16 Unsafe 与 FFI std::ffi CStr CString 与 NUL 校验接口](./r07-api-03.md)
-4. [API 与工具链 04 · C16 Unsafe 与 FFI std::alloc Layout 与 NonNull 接口](./r07-api-04.md)
+unsafe extern "C" {
+    fn strlen(s: *const c_char) -> usize;
+}
 
-## 习题讲解（3 节）
+fn c_strlen(s: &str) -> usize {
+    let c = CString::new(s).expect("string contains interior NUL");
+    // SAFETY: CString 保证以 NUL 结尾且生命周期覆盖调用
+    unsafe { strlen(c.as_ptr()) }
+}
 
-1. [习题讲解 01 · unsafe 契约与最小安全封装边界](./r07-ex-01.md)
-2. [习题讲解 02 · FFI 结构体布局与生命周期误用](./r07-ex-02.md)
-3. [习题讲解 03 · 不安全的 Flash 页写封装与 Miri 检查](./r07-ex-03.md)
+#[no_mangle]
+pub extern "C" fn rust_add(a: i32, b: i32) -> i32 { a + b }
 
-## 本章要点
+fn main() {
+    assert_eq!(c_strlen("hello"), 5);
+    let c = CString::new("abc").unwrap();
+    let s = unsafe { CStr::from_ptr(c.as_ptr()) }.to_str().unwrap();
+    println!("{s}");
+}
+```
 
-- unsafe 块表示开发者承担编译器无法验证的契约，并不会关闭借用检查或类型检查。
-- 裸指针允许绕过借用规则，但解引用、偏移与转换为引用都必须满足对齐、非空与初始化要求。
-- slice::from_raw_parts 要求指针有效且指向连续初始化元素，长度不能超过分配范围，否则属于未定义行为。
-- extern "C" 声明 C ABI 函数，调用外部函数需要 unsafe，Rust 2024 要求使用 unsafe extern 块语法。
-- no_mangle 与 extern "C" 可以导出供 C 调用的符号，repr(C) 保证结构体字段布局与 C 兼容。
-- std::ffi 的 CStr 与 CString 负责在 Rust 字符串与以 NUL 结尾的 C 字符串之间安全转换。
-- MaybeUninit 用于延迟初始化，读取前必须确保已经写入值，避免读取未初始化内存的未定义行为。
-- Miri 可以解释执行测试并检测悬垂指针、越界访问与未初始化读取等未定义行为，是 unsafe 代码的重要检查工具。
+注意：
 
-## 常见错误与排查提示
+- C 字符串必须以 NUL 结尾；Rust `String` 可能包含内部 NUL。
+- 返回给 C 的指针不能指向调用结束后释放的局部变量；用 `Box::into_raw`/`CString::into_raw` 并约定释放函数。
+- `#[repr(C)]` 用于需要与 C 共享布局的结构体；不要假设 Rust 默认布局。
 
-- 解引用未对齐、悬垂或空裸指针，Miri 会直接报告未定义行为。
-- 忘记为跨 FFI 的结构体添加 repr(C)，导致字段布局与 C 侧不一致。
-- Rust 2024 中 extern 块缺少 unsafe 关键字，或导出符号命名与 C 头文件不匹配。
-- 在 unsafe 中创建内部可变引用别名，破坏借用规则并引入难以复现的优化错误。
+## 3. 常见未定义行为
 
----
+| 错误 | 说明 | 避免 |
+| --- | --- | --- |
+| 解引用空指针/悬垂指针 | 指针不指向有效对象 | 用引用/切片，检查边界与生命周期 |
+| 创建未对齐引用 | 指针未对齐或别名冲突 | 用 `read_unaligned`/`MaybeUninit`，遵循别名规则 |
+| 未初始化读取 | 读取未初始化内存 | 用 `MaybeUninit` + `assume_init` 前确保已初始化 |
+| 数据竞争 | 多线程无同步访问同一内存 | 用原子/Mutex；裸指针不豁免并发规则 |
+| C 释放 Rust 内存错误 | 分配器不匹配 | 明确谁分配谁释放，提供配对的 free 函数 |
 
-**上一章**：[C15 宏与元编程 · 章节索引](../c15-macros-metaprogramming/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C17 no_std 与嵌入式基础 · 章节索引](../c17-no-std-embedded/index.mdx)
+调试工具：`cargo +nightly miri test` 能发现部分 UB；ASan/UBSan 配合 C 代码测试。
+
+## 练习
+
+1. 给 C 暴露一个 `extern "C"` 的 CRC32 函数，并用 Rust 测试与 C 小程序各调用一次。
+2. 用 `MaybeUninit<[u8; 8]>` 实现一个安全封装 `read_exact_8`，确保未初始化前不读取。
+
+**上一章**：[C15 宏与元编程](../c15-macros-metaprogramming/index.mdx) ｜ **下一章**：[C17 no_std 与嵌入式基础](../c17-no-std-embedded/index.mdx)

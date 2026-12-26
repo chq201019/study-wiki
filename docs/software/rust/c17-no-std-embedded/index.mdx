@@ -1,71 +1,99 @@
 ---
-title: "C17 no_std 与嵌入式基础 · 章节索引"
-description: "C17 no_std 与嵌入式基础章节索引：从 core 与 panic_handler、链接脚本与 cortex-m-rt，到 PAC/HAL 点灯、defmt 日志与 probe-rs 烧录"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C17 no_std 与嵌入式基础"
+description: "no_std/no_main、panic_handler、启动流程、cortex-m-rt、memory.x 与 PAC/HAL/BSP 分层。"
+sidebar_position: 17
+tags: ["软件编程"]
 ---
 
 # C17 no_std 与嵌入式基础
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 理解 `#![no_std]` 与 `#![no_main]` 的原因，以及 `core`/`alloc` 的取舍。
+- 知道嵌入式最小可执行程序：向量表、入口、栈、`memory.x`、`panic_handler`。
+- 能用 `cortex-m-rt` + HAL 在开发板上点亮 LED，并用 `probe-rs` 烧录/看日志。
 
-## 实验（12 节）
+## 1. no_std 最小骨架
 
-1. [实验 01 · C17 no_std 与嵌入式基础 core/alloc 与 no_std 显示驱动裁剪实验](./r08-lab-01.md)
-2. [实验 02 · C17 no_std 与嵌入式基础 panic_handler 与 defmt 日志体积实验](./r08-lab-02.md)
-3. [实验 03 · C17 no_std 与嵌入式基础链接脚本 FLASH RAM 区域与帧缓冲布局实验](./r08-lab-03.md)
-4. [实验 04 · C17 no_std 与嵌入式基础 cortex-m-rt 启动与内存初始化实验](./r08-lab-04.md)
-5. [实验 05 · C17 no_std 与嵌入式基础 probe-rs 烧录与 RTT 日志实验](./r08-lab-05.md)
-6. [实验 06 · C17 no_std 与嵌入式基础 memory.x 对齐与只读数据放置实验](./r08-lab-06.md)
-7. [实验 07 · C17 no_std 与嵌入式基础 global_allocator 与静态帧缓冲实验](./r08-lab-07.md)
-8. [实验 08 · C17 no_std 与嵌入式基础中断向量表与显示刷新中断实验](./r08-lab-08.md)
-9. [实验 09 · C17 no_std 与嵌入式基础 critical-section 临界区保护共享缓冲实验](./r08-lab-09.md)
-10. [实验 10 · C17 no_std 与嵌入式基础编译期常量与寄存器布局检查实验](./r08-lab-10.md)
-11. [实验 11 · C17 no_std 与嵌入式基础缺少 panic_handler 链接错误排查实验](./r08-lab-11.md)
-12. [实验 12 · C17 no_std 与嵌入式基础固件镜像 section 大小统计实验](./r08-lab-12.md)
+```rust
+#![no_std]
+#![no_main]
 
-## 错误案例（6 节）
+use panic_halt as _;            // 提供 panic_handler
+use cortex_m_rt::entry;
+use stm32f1xx_hal::{pac, prelude::*};
 
-1. [错误案例 01 · cortex-m-rt 入口符号重复](./r08-err-01.md)
-2. [错误案例 02 · 链接区域流出 FLASH 溢出](./r08-err-02.md)
-3. [错误案例 03 · 目标缺少 core crate 构建失败](./r08-err-03.md)
-4. [错误案例 04 · global_allocator 缺失堆分配崩溃](./r08-err-04.md)
-5. [错误案例 05 · defmt 日志缓冲溢出丢帧](./r08-err-05.md)
-6. [错误案例 06 · probe-rs 芯片名不匹配连接失败](./r08-err-06.md)
+#[entry]
+fn main() -> ! {
+    let dp = pac::Peripherals::take().unwrap();
+    let mut rcc = dp.RCC.constrain();
+    let mut gpioc = dp.GPIOC.split(&mut rcc.apb2);
+    let mut led = gpioc.pc13.into_push_pull_output(&mut gpioc.crh);
+    loop {
+        led.set_high();
+        cortex_m::asm::delay(8_000_000);
+        led.set_low();
+        cortex_m::asm::delay(8_000_000);
+    }
+}
+```
 
-## API 与工具链（4 节）
+要点：
 
-1. [API 与工具链 01 · C17 no_std 与嵌入式基础 core::panic PanicInfo 与 panic_handler 接口](./r08-api-01.md)
-2. [API 与工具链 02 · C17 no_std 与嵌入式基础 cortex-m-rt entry interrupt memory 接口](./r08-api-02.md)
-3. [API 与工具链 03 · C17 no_std 与嵌入式基础 probe-rs run attach info 命令接口](./r08-api-03.md)
-4. [API 与工具链 04 · C17 no_std 与嵌入式基础 defmt 日志宏与时间戳接口](./r08-api-04.md)
+- 没有操作系统：没有 `std`、`main` 入口、默认堆分配器和 `println!`。
+- `#[panic_handler]` 必须由 `panic-halt`、`panic-probe`、`defmt` 等提供。
+- 中断/异常由向量表处理，`cortex-m-rt` 负责启动初始化。
 
-## 习题讲解（3 节）
+## 2. 目标与链接配置
 
-1. [习题讲解 01 · no_std 与 core alloc std 边界](./r08-ex-01.md)
-2. [习题讲解 02 · panic_handler 重复定义与条件编译](./r08-ex-02.md)
-3. [习题讲解 03 · 静态帧缓冲与段布局校验](./r08-ex-03.md)
+`memory.x` 指定 Flash/RAM 起始与大小（按芯片手册改写）：
 
-## 本章要点
+```text
+MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 64K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 20K
+}
+```
 
-- no_std 程序链接 core 而非 std，没有堆分配、文件、线程与 println!，需要自行提供入口、panic_handler 与内存布局。
-- cortex-m-rt 通过入口属性与链接脚本接管复位向量和内存初始化，memory.x 描述 Flash 与 RAM 的起始地址和长度。
-- panic_handler 必须在程序中唯一实现，常用 panic-halt 或 panic-probe 在崩溃时停机或输出诊断信息。
-- 目标三元组必须与内核匹配，Cortex-M3 使用 thumbv7m-none-eabi，带 FPU 的 M4F 使用 thumbv7em-none-eabihf，选错会导致非法指令或 HardFault。
-- PAC 提供寄存器级外设结构，HAL 在 PAC 之上封装类型安全接口，BSP 再封装具体板卡引脚与时钟配置。
-- defmt 通过编译期格式串与 RTT 传输日志，占用空间小且无需完整格式化设施，但需要配合 probe-rs 解码。
-- heapless 提供固定容量的 Vec、String 与队列，避免动态内存分配带来的不确定性与碎片。
-- 链接脚本与栈大小设置决定程序能否放得下，内存区域溢出错误通常表示 Flash 或 RAM 超出芯片容量。
+`Cargo.toml` 与 `.cargo/config.toml` 片段：
 
-## 常见错误与排查提示
+```toml
+[target.thumbv7m-none-eabi]
+runner = "probe-rs run --chip STM32F103C8"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+```
 
-- 未提供 panic_handler 导致重复语言项错误，或同时引入两个 panic 处理 crate 产生冲突。
-- memory.x 中的地址与芯片实际 Flash/RAM 不一致，程序烧录后无法启动或触发 HardFault。
-- 把依赖 std 的类型误带入 no_std 编译，出现 can't find crate for std。
-- 中断处理函数未清除标志位导致反复进入中断，主循环看起来像卡死。
+```bash
+rustup target add thumbv7m-none-eabi
+cargo build --release --target thumbv7m-none-eabi
+probe-rs run --chip STM32F103C8 target/thumbv7m-none-eabi/release/app
+```
 
----
+内核与 target 对应：Cortex-M0/M0+ → `thumbv6m-none-eabi`；M3 → `thumbv7m-none-eabi`；M4/M7（带 FPU）→ `thumbv7em-none-eabihf`；RISC-V → `riscv32imac-unknown-none-elf` 等。
 
-**上一章**：[C16 Unsafe 与 FFI · 章节索引](../c16-unsafe-ffi/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C18 Embassy 与异步嵌入式 · 章节索引](../c18-embassy-async-embedded/index.mdx)
+## 3. PAC / HAL / BSP 分层
+
+| 层 | 作用 | 例子 |
+| --- | --- | --- |
+| PAC | 芯片寄存器访问（自动生成） | `stm32f1xx-pac` |
+| HAL | 类型安全外设 API | `stm32f1xx-hal` / `embassy-stm32` |
+| BSP/board | 特定板卡初始化与引脚映射 | 板级 crate 或项目内 `board.rs` |
+| 驱动 crate | 跨芯片外设驱动 | `embedded-hal` 生态（SHT4x、SSD1306 等） |
+
+## 4. 常见问题
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| `can't find crate for core` | 没安装目标 target | `rustup target add <target>` |
+| `no global memory allocator` | `#![no_std]` 下用了 `Vec/String` | 启用 `extern crate alloc` + 提供 allocator，或改用固定数组/heapless |
+| `duplicate lang item panic_impl` | 多个 panic handler | 只保留一个，如 `panic-halt` 或 `panic-probe` |
+| 烧录后没反应 | 链接地址/启动模式/时钟配置错误 | 查 `memory.x`、BOOT 引脚、`link.x` 与 vector table，先跑官方例程 |
+| `probe-rs` 找不到芯片 | SWD 接线/供电/芯片型号 | 查 SWDIO/SWCLK/GND/3.3V、目标供电，确认芯片字符串 |
+
+## 练习
+
+1. 用 `probe-rs` 在 STM32F103 或 RP2040 上跑通 LED 闪烁，并记录 target、linker 与烧录命令。
+2. 把 `delay` 循环改成基于 SysTick 的非阻塞计时，说明为什么不要依赖空循环延长时间。
+
+**上一章**：[C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx) ｜ **下一章**：[C18 Embassy 与异步嵌入式](../c18-embassy-async-embedded/index.mdx)

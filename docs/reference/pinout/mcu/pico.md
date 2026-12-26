@@ -1,7 +1,8 @@
 ---
 title: "Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板） 引脚映射"
-sidebar_label: "Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）"
 description: "Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 7
+tags: ["速查表"]
 ---
 
 # Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板） 引脚映射

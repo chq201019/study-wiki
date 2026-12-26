@@ -1,36 +1,11 @@
 ---
-category: hardware
-description: 板载 ST-LINK/V2-1 省掉买调试器的钱、一根 USB 就能烧能调；Arduino 兼容排针与 ST morpho 排针两套怎么用、IDD 电流测量跳线怎么接、中间核心板能掰下来复用、常见型号怎么选、买到手先跑什么验证板子是好的
+title: "ST 官方 NUCLEO 开发板（NUCLEO-64 系列）"
+description: "板载 ST-LINK/V2-1 省掉买调试器的钱、一根 USB 就能烧能调；Arduino 兼容排针与 ST morpho 排针两套怎么用、IDD 电流测量跳线怎么接、中间核心板能掰下来复用、常见型号怎么选、买到手先跑什么验证板子是好的"
 sidebar_position: 3
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/stm
-- inplace
-title: ST 官方 NUCLEO 开发板（NUCLEO-64 系列）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-# ST 官方 NUCLEO 开发板
+# ST 官方 NUCLEO 开发板（NUCLEO-64 系列）
 
 **如果你只想知道这块板值不值得买：值得，尤其对新手。** NUCLEO 是 ST（意法半导体，STM32 芯片的原厂）自己出的官方开发板，最大的价值是**板载了 ST-LINK 调试器**——别人买 STM32 最小系统板还得再花二十块买个 ST-Link V2，NUCLEO 一根 USB 线插上就能烧录、能单步调试、能看变量。相当于把调试器的钱算进板价里了。
 

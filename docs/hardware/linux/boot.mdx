@@ -1,56 +1,1006 @@
 ---
-category: hardware
-description: 上电 → BootROM → SPL/U-Boot → 内核 → init/根文件系统的完整链路，U-Boot 常用命令与环境变量，以及常见启动失败的排查方法。
-id: boot
+title: "启动流程全链"
+description: "上电 → BootROM → SPL/U-Boot → 内核 → init/根文件系统的完整链路，U-Boot 常用命令与环境变量，以及常见启动失败的排查方法。"
 sidebar_position: 9
-sources:
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-04
-- 基础入门
-- 通信总线
-- bus
-- can
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: 启动流程全链（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 启动流程全链
+
+本章按主题分为 3 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 本页学什么 · 启动流程全链
+
+嵌入式 Linux 最折磨人的时刻是：**板子上电，串口什么都没有，或者卡在某句话不动了**。
+
+要排查，你必须知道整条链路上**每一环负责什么、失败时长什么样**。这一页给出：
+
+- 从上电到 shell 的完整链路，五个阶段各自的职责
+- **BootROM 是什么**（芯片里固化的一段代码，你改不了）
+- **SPL 为什么存在**（因为 DRAM 还没初始化！）
+- U-Boot 的定位、常用命令与环境变量
+- 内核启动的三个里程碑（解压、init、挂载 rootfs）
+- initramfs 的作用
+- **启动日志停在哪就说明问题在哪**的对照表
+
+:::info[实测说明]
+本服务器是 **x86_64 + GRUB + systemd** 的 PC 架构，**没有 U-Boot 和 BootROM**（那是 ARM 板子的东西）。
+
+所以本页分两类：
+- **✅ 实测**：内核启动阶段、`/boot` 内容、initramfs 结构、`systemd-analyze` 耗时分析、内核启动参数、根文件系统挂载事件——这些在 x86 上完全可见，已实测
+- **📋 讲解**：BootROM / SPL / U-Boot 部分是**原理与标准命令**，无法在本机验证
+:::
+
+### 1. 完整链路总览
+
+![Linux 启动链：BootROM → SPL/U-Boot → Kernel → init(PID 1) → 用户进程，含各阶段存放位置与常见失败点](/img/diagrams/linux-boot-chain.svg)
 
 
+```mermaid
+graph TB
+    PWR["① 上电 / 复位<br/>CPU 从芯片内置的固定地址取第一条指令"]
+    ROM["② BootROM（芯片厂商固化在硅片里）<br/>· 初始化最少的时钟<br/>· 从启动介质读一小段代码到内部 SRAM<br/>· 决定启动介质（拨码开关 / eFuse / 依次尝试）"]
+    SPL["③ SPL（Secondary Program Loader）<br/>· 运行在芯片内部 SRAM（几十 KB）<br/>· ★ 最关键的使命：初始化 DRAM ★<br/>· 然后加载真正的 U-Boot 到 DRAM"]
+    UB["④ U-Boot（完整 bootloader）<br/>· 初始化更多外设（网卡、USB、显示）<br/>· 提供命令行（可交互）<br/>· 加载内核 + dtb + initramfs<br/>· 传递 bootargs 给内核<br/>· 跳转执行内核"]
+    KER["⑤ Linux 内核<br/>· 自解压<br/>· 初始化子系统（调度、内存、中断、驱动）<br/>· 挂载根文件系统"]
+    INIT["⑥ init 进程（PID 1）<br/>· 用户态第一个进程<br/>· 启动服务、拉起应用"]
+    APP["⑦ 你的应用"]
+    PWR --> ROM --> SPL --> UB --> KER --> INIT --> APP
 
+    ROM -.->|"启动介质：SD / eMMC / NAND / SPI NOR / UART / USB"| SPL
+    UB -.->|"传递：bootargs + dtb 地址"| KER
+    KER -.->|"root= 指定根文件系统"| INIT
+```
 
-# 启动流程全链（分页版）
+#### 为什么分这么多层？
 
-本页原为 601 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+**因为每一层都受限于它运行时可用的资源**：
 
-| # | 页面 |
+| 阶段 | 可用的内存 | 能做的事 |
+| --- | --- | --- |
+| BootROM | **无 DRAM**（只有内部 SRAM，几 KB～几十 KB） | 只能读一小块代码 |
+| SPL | 内部 SRAM（几十 KB） | **只能初始化 DRAM**，装不下完整 U-Boot |
+| U-Boot | **DRAM（几百 MB）** | 什么都能干：网卡、USB、文件系统、命令行 |
+
+:::tip[核心洞察：SPL 存在的唯一理由]
+**SPL 的唯一使命就是初始化 DRAM。**
+
+原因是个鸡生蛋问题：**DRAM 需要初始化才能用，但初始化 DRAM 的代码需要内存才能运行**。
+
+解法就是先在**芯片内部 SRAM**（上电即可用，无需初始化）里跑一小段代码（SPL），它把 DRAM 配好，然后才能把大的 U-Boot 加载进 DRAM 运行。
+
+这就是为什么 SPL 的代码被压缩到极致（有些 SoC 的 SPL 必须小于 32KB）。
+:::
+
+### 2. 阶段一：BootROM
+
+#### 2.1 它是什么
+
+**BootROM 是芯片出厂时固化在硅片里的一段代码，你无法修改它。**
+
+它的职责：
+
+1. CPU 一复位就从固定地址（通常是 `0x00000000` 或 `0xFFFF0000`）执行它
+2. 初始化最基本的时钟
+3. **检测启动介质**并从中读取一段代码到内部 SRAM
+4. 跳转到那段代码
+
+#### 2.2 启动介质的选择
+
+不同 SoC 策略不同：
+
+| SoC | 启动介质选择方式 |
 | --- | --- |
-| 1 | [本页学什么](./boot-01) |
-| 2 | [阶段四：内核启动](./boot-02) |
-| 3 | [验证](./boot-03) |
+| 全志（Allwinner） | 依次尝试：SD 卡 → NAND → SPI NOR → USB（**FEL 模式**，用于救砖） |
+| 瑞芯微（Rockchip） | 同上有多种顺序，也有 MaskROM/loader 模式 |
+| NXP i.MX | **拨码开关**（boot mode pins）或 eFuse 熔丝决定 |
+| 树莓派（BCM） | 先读 SD 卡上的 `bootcode.bin`（较新型号已改为片内 BootROM + EEPROM） |
+| TI AM335x（BeagleBone） | 启动引脚顺序 |
+
+**BootROM 只知道从"某个固定的物理偏移"读多少字节**：
+
+- SD 卡：通常从第 8KB（扇区 16）偏移处读
+- SPI NOR：通常从 0 地址读
+- eMMC：从 boot 分区读
+
+:::danger[这是"完全无输出"故障的主要排查点]
+BootROM 阶段失败时，**串口完全没有任何输出**——因为它还没初始化串口。
+
+排查清单：
+
+1. **供电**：电压够吗？电流够吗？（板子峰值电流可能 1A+）
+2. **串口接线**：TX/RX 是否**交叉**接（板子 TX → PC RX）？波特率对吗？
+3. **启动介质**：SD 卡烧录正确吗？烧的是**整卡镜像**（`.img`）还是只拷了文件？
+4. **拨码开关**：启动模式选对了吗？
+5. **焊接**：SoC 虚焊（自己焊的板子常见问题）
+
+如果确认以上都 OK 且**有厂商工具**（如全志的 FEL、Rockchip 的 rkdeveloptool），可以用 USB 方式强制进入下载模式验证芯片是否活着。
+:::
+
+### 3. 阶段二与三：SPL 与 U-Boot
+
+#### 3.1 U-Boot 是什么
+
+**U-Boot（Das U-Boot）是嵌入式领域事实标准的 bootloader**，等价于 PC 上的 GRUB/BIOS，但功能更强（有命令行、网络、脚本）。
+
+源码 `https://www.denx.de/wiki/U-Boot/` 或 GitHub 上的 `u-boot/u-boot` 仓库
+
+#### 3.2 U-Boot 常用命令（📋 标准命令，本机无 U-Boot）
+
+```bash
+# === 信息类 ===
+printenv                  # 打印所有环境变量（最常用）
+printenv bootargs         # 只看某一个
+version                   # U-Boot 版本
+bdinfo                    # 板子信息（DRAM 大小、波特率）
+dm tree                   # 设备模型树（新版本）
+
+# === 环境变量操作 ===
+setenv bootargs 'console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait'
+setenv ipaddr 192.168.1.100
+saveenv                   # ★ 保存到持久存储（不执行的话重启就丢）
+env default -a            # 恢复默认
+
+# === 存储访问 ===
+mmc list                  # 列出 MMC/SD 设备
+mmc dev 0                 # 切换到设备 0
+mmc part                  # 列出分区
+fatls mmc 0:1             # 列出 FAT 分区内容（通常是 boot 分区）
+ext4ls mmc 0:2            # 列出 ext4 分区内容
+fatload mmc 0:1 0x42000000 zImage    # 从 FAT 分区加载内核到内存地址
+ext4load mmc 0:2 0x43000000 /boot/dtb
+
+# === 网络（开发期极其方便）===
+setenv serverip 192.168.1.10
+tftpboot 0x42000000 zImage           # 从 TFTP 服务器下载内核
+dhcp                                 # 自动获取 IP
+
+# === 启动 ===
+bootm 0x42000000 - 0x43000000        # 启动内核（地址 - dtb地址）
+bootz 0x42000000 - 0x43000000        # 启动 zImage
+run bootcmd                          # 执行 bootcmd 变量定义的启动流程
+boot                                 # 同上
+
+# === 内存与调试 ===
+md 0x42000000 10          # 显示内存内容（memory display）
+mw 0x42000000 0x1234      # 写内存
+reset                     # 重启
+```
+
+#### 3.3 关键环境变量
+
+| 变量 | 作用 |
+| --- | --- |
+| **`bootcmd`** | **自动执行的启动命令**。倒计时内不按键就跑它 |
+| **`bootargs`** | **传给内核的命令行参数**（最重要，见下节） |
+| `bootargs` 里的 `console=` | 内核控制台用哪个串口、什么波特率 |
+| `bootargs` 里的 `root=` | 根文件系统在哪 |
+| `bootargs` 里的 `rootwait` | 等待存储设备就绪（SD 卡必需） |
+| `bootargs` 里的 `init=` | 指定 init 程序（默认是 `/sbin/init`） |
+| `bootargs` 里的 `rw` / `ro` | 根文件系统读写/只读 |
+| `ipaddr` / `serverip` | 网络下载用 |
+| `bootdelay` | 倒计时秒数（设为 -1 禁止打断） |
+| `fdt_addr` / `fdt_addr_r` | 设备树加载地址 |
+| `kernel_addr_r` | 内核加载地址 |
+
+#### 3.4 bootargs 详解（重点）
+
+`bootargs` 是 **bootloader 与内核之间的契约**。实测本机的内核命令行：
+
+```bash
+$ cat /proc/cmdline
+BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=d45532a8-f577-4a6a-80a2-7bf9cbc61058 ro quiet
+$ tr ' ' '\n' < /proc/cmdline
+BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64
+root=UUID=d45532a8-f577-4a6a-80a2-7bf9cbc61058
+ro
+quiet
+```
+
+嵌入式板子上典型的 `bootargs`：
+
+```text
+console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait rw earlyprintk
+```
+
+| 参数 | 作用 |
+| --- | --- |
+| `console=ttyS0,115200` | **内核日志与登录终端**走串口 0，波特率 115200 |
+| `root=/dev/mmcblk0p2` | 根文件系统在 SD 卡第 2 分区 |
+| `root=UUID=xxx` | 或用 UUID（更稳，PC 上常见） |
+| `root=PARTUUID=xxx` | 或按分区 UUID（U-Boot 常用） |
+| **`rootwait`** | **等待存储设备就绪**。SD 卡/eMMC 异步初始化时**不加就会挂载失败** |
+| `ro` / `rw` | 只读 / 读写挂载 |
+| `init=/bin/sh` | **救援用**：直接进 shell，不跑 init 系统 |
+| `earlyprintk` | **尽早**输出内核日志（排查早期崩溃必备） |
+| `quiet` | 减少控制台输出（实测本机有这个） |
+| `panic=N` | 内核 panic 后 N 秒自动重启 |
+| `mem=512M` | 限制内核可见内存（调试用） |
+| `nfsroot=..., nfs` | 从 NFS 挂载根文件系统（**开发神器**） |
+
+:::tip[开发期强烈推荐 NFS 根文件系统]
+```bash
+setenv bootargs 'console=ttyS0,115200 root=/dev/nfs nfsroot=192.168.1.10:/srv/nfs/rootfs,tcp,v3 rw ip=dhcp'
+```
+
+好处：**改了 rootfs 不用重新烧卡**，板子直接挂载 PC 上的目录。开发迭代速度提升一个数量级。
+
+代价：需要网络，且内核必须编入网卡驱动（不能是模块）。
+:::
+
+#### 3.5 U-Boot 的启动流程（自动模式）
+
+```mermaid
+graph TB
+    S["U-Boot 启动"]
+    D["bootdelay 倒计时（默认 2~3 秒）"]
+    K{"有按键？"}
+    C["进入命令行<br/>（手动输入命令）"]
+    A["执行 bootcmd"]
+    A1["1. 加载内核到 kernel_addr_r"]
+    A2["2. 加载 dtb 到 fdt_addr_r"]
+    A3["3. （可选）加载 initramfs"]
+    A4["4. bootm/bootz 启动内核<br/>并传递 bootargs 与 dtb 地址"]
+    S --> D --> K
+    K -->|有| C
+    K -->|无| A
+    A --> A1 --> A2 --> A3 --> A4
+```
+
+一个典型的 `bootcmd`：
+
+```text
+bootcmd=load mmc 0:1 ${kernel_addr_r} zImage;
+        load mmc 0:1 ${fdt_addr_r} ${fdtfile};
+        bootz ${kernel_addr_r} - ${fdt_addr_r}
+```
+
+**或更现代的 `extlinux.conf` / `boot.scr` 方式**：把启动配置放文件里，U-Boot 读取执行（类似 GRUB 的配置）。
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 阶段四：内核启动
+
+### 4.1 内核镜像的形态
+
+PC 上：
+
+```bash
+$ file /boot/vmlinuz-6.12.94+deb13-amd64
+/boot/vmlinuz-6.12.94+deb13-amd64: Linux kernel x86 boot executable, bzImage, version 6.12.94+deb13-amd64
+$ ls -lh /boot/vmlinuz-$(uname -r) /boot/initrd.img-$(uname -r)
+-rw-r--r-- 1 root root 50M Sep 19 23:03 /boot/initrd.img-6.12.94+deb13-amd64
+-rw-r--r-- 1 root root 12M Jun 20 15:03 /boot/vmlinuz-6.12.94+deb13-amd64
+```
+
+**注意 vmlinuz 是压缩过的**（名字里的 `z` = zImage/compressed）。内核会**自解压**。
+
+嵌入式上的几种镜像格式：
+
+| 格式 | 说明 |
+| --- | --- |
+| **`zImage`** | ARM 上的**自解压**压缩内核（老式，ARM32 常用） |
+| **`uImage`** | zImage + **64 字节 U-Boot 头**（含校验和、加载地址）。老教程里 `mkimage` 生成 |
+| **`Image`** | **未压缩**的内核（ARM64 常用，因为现在的存储够大且启动更快） |
+| **`Image.gz` / `Image.lz4`** | 压缩的 ARM64 内核 |
+| **`bzImage`** | x86 的压缩内核（big zImage） |
+
+:::info[uImage 与 zImage 的选择]
+现代 U-Boot 可以直接启动 zImage/Image（`bootz`/`booti` 命令），**不需要** uImage 的那层包装了。但老教程和某些 BSP 还在用 `mkimage`。
+
+ARM64 上用 `booti` 命令启动 `Image`，ARM32 上用 `bootz` 启动 `zImage`。
+:::
+
+### 4.2 内核启动的三个里程碑
+
+实测本机 dmesg 里的关键事件：
+
+```text
+[    0.000000] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=... ro quiet
+[    1.686094] Run /init as init process
+[    4.580146] EXT4-fs (sda1): mounted filesystem d45532a8-... ro with ordered data mode.
+[    6.951342] EXT4-fs (sda1): re-mounted d45532a8-... r/w.
+```
+
+```mermaid
+gantt
+    title 内核启动时间线（本机实测时间）
+    dateFormat X
+    axisFormat %Ss
+    section 内核
+    自解压与早期初始化 :0, 1590
+    子系统初始化与驱动 probe :1590, 1686
+    启动 /init (PID 1) :1686, 4577
+    section 用户态
+    initramfs 阶段挂载根 :1686, 4580
+    切换到真实根文件系统 :4580, 6951
+    systemd 服务启动 :4580, 44750
+```
+
+**里程碑解读**：
+
+| 时间戳（本机） | 事件 | 含义 |
+| --- | --- | --- |
+| `0.000000` | `Kernel command line` | 内核开始跑，打印启动参数 |
+| `1.595168` | `Freeing unused kernel image (initmem)` | 内核初始化完成，释放 init 段内存 |
+| **`1.686094`** | **`Run /init as init process`** | **★ 进入用户态 ★**，PID 1 启动 |
+| `4.580146` | `EXT4-fs (sda1): mounted filesystem ... ro` | 根文件系统挂载（**只读**） |
+| `6.951342` | `re-mounted ... r/w` | 重新挂载为**读写**（因为 cmdline 里有 `ro`，initramfs 阶段处理） |
+
+:::tip[这三个时间戳是排查的黄金坐标]
+- **日志停在自解压之后、没有任何输出** → 内核崩溃在最早期（`earlyprintk` 可以救）
+- **日志到 `Run /init` 之前** → 内核问题（驱动、时钟、内存）
+- **日志过了 `Run /init` 但之后卡住** → **用户态问题**（init 不存在、rootfs 缺库、fstab 错）
+- **日志停在 "Waiting for root device"** → 根文件系统设备没找到（存储驱动是模块但没进 initramfs，或 `root=` 写错）
+:::
+
+### 4.3 initramfs / initrd：为什么要它
+
+**问题**：内核要挂载根文件系统才能跑 init，但根文件系统在 SD 卡上，而**SD 卡驱动可能被编译成了模块（.ko），模块又在根文件系统里**——死锁。
+
+**解法：initramfs**——一个**临时的内存根文件系统**，里面装着挂载真实根所必需的驱动模块和工具。
+
+```mermaid
+graph TB
+    K["内核启动"]
+    IR["加载 initramfs 到内存<br/>（bootloader 加载，或编译进内核）"]
+    I1["执行 initramfs 里的 /init<br/>（一个脚本或小程序）"]
+    I2["1. 加载存储驱动模块<br/>（ext4/ mmc / usb / dm-crypt...）"]
+    I3["2. 找到真实根设备（按 root= 参数）"]
+    I4["3. 挂载真实根到 /new_root"]
+    I5["4. switch_root 切换根目录"]
+    RI["执行真实根里的 /sbin/init（PID 1 延续）"]
+    K --> IR --> I1 --> I2 --> I3 --> I4 --> I5 --> RI
+```
+
+实测本机的 initramfs 结构：
+
+```bash
+$ lsinitramfs /boot/initrd.img-6.12.94+deb13-amd64 | head -10
+kernel
+kernel/x86
+kernel/x86/microcode
+kernel/x86/microcode/.enuineIntel.align.0123456789abc
+kernel/x86/microcode/GenuineIntel.bin
+.
+usr
+usr/lib
+usr/lib/modules
+usr/lib/modules/6.12.94+deb13-amd64
+```
+
+注意开头是 CPU 微码（microcode），然后是完整的目录结构 —— **initramfs 本身就是一个小的根文件系统**。
+
+:::warning[initrd 与 initramfs 不是一回事]
+| | initrd（老） | initramfs（新） |
+| --- | --- | --- |
+| 本质 | **块设备镜像**（需要 ext2 等文件系统 + ramdisk 驱动） | **cpio 归档**，直接解压到 page cache |
+| 大小 | 固定（浪费内存） | **动态**（按需） |
+| 现状 | 已废弃 | **现代标准** |
+
+虽然大家还习惯说 "initrd"，但 Debian 现在的 `/boot/initrd.img-*` 实际是 **initramfs**。
+:::
+
+**嵌入式上**：很多板子**不用 initramfs**，因为驱动全部编译进内核（`=y` 而不是 `=m`），内核直接就能挂载根。这更简单也更快。
+
+### 4.4 内核启动参数里那些"安静"的选项
+
+实测本机 cmdline 里有 `quiet`。
+
+**`quiet` 会压低 console_loglevel，导致大量内核信息不显示**。在开发板上排查问题时，务必把它去掉，并加上：
+
+```text
+earlyprintk          # 尽早输出（在串口初始化前用，排查早期崩溃）
+ignore_loglevel      # 忽略级别限制，全部输出
+initcall_debug       # 打印每个 initcall 的耗时（★★ 排查启动卡住的神器）
+```
+
+:::tip[initcall_debug 是排查启动卡住的终极武器]
+启动时加 `initcall_debug`，内核会打印**每一个子系统初始化函数的耗时**：
+
+```text
+[    1.234567] calling  spi_init+0x0/0x100 @ 1
+[    1.240000] initcall spi_init+0x0/0x100 returned 0 after 5000 usecs
+```
+
+如果启动卡住，**最后打印的那一行就是卡住的那个驱动**——直接定位到具体模块。
+:::
+
+### 5. 阶段五：init 与用户态
+
+#### 5.1 PID 1
+
+实测：
+
+```bash
+$ ps -p 1 -o pid,ppid,comm= | cat
+    PID    PPID
+      1       0 systemd
+$ readlink /proc/1/exe
+/usr/lib/systemd/systemd
+```
+
+内核启动的第一个用户态程序（PID 1），按这个顺序找：
+
+1. `init=` 内核参数指定的程序（最高优先）
+2. `/sbin/init`
+3. `/etc/init`
+4. `/bin/init`
+5. `/bin/sh`（最后的兜底）
+
+**找不到就 panic**：`Kernel panic - not syncing: No working init found.`
+
+#### 5.2 initramfs 的 /init vs 真实 init
+
+注意实测日志里是 `Run /init as init process`——**先跑 initramfs 里的 `/init`**，它完成挂载真实根后调用 `switch_root`，最终执行真实根里的 `/sbin/init`。
+
+**整个过程 PID 一直是 1**（`switch_root` 是在同一个进程里 exec 到新根中的 init，不是新创建一个进程）。
+
+#### 5.3 systemd 启动分析（实测）
+
+```bash
+$ systemd-analyze
+Startup finished in 4.982s (kernel) + 39.768s (userspace) = 44.750s
+graphical.target reached after 39.763s in userspace.
+```
+
+**这个命令对优化启动时间极有价值**：
+
+- `kernel` 部分 = 内核从启动到 PID 1 的时间
+- `userspace` 部分 = init 系统把所有服务拉起来的时间
+
+找出最慢的服务：
+
+```bash
+$ systemd-analyze blame | head -6
+14min 28.372s cf-youxuan.service
+      27.290s docker.service
+      23.554s r2-backup.service
+       7.215s networking.service
+       6.616s cloudflared.service
+       2.621s dev-sda1.device
+```
+
+（这台服务器上有个服务耗时 14 分钟，明显是卡住过的——**这正是 `blame` 要发现的异常**）
+
+```bash
+$ systemctl get-default
+graphical.target
+```
+
+:::tip[嵌入式启动时间优化]
+产品要求启动 `< 3` 秒时，`systemd-analyze blame` 是第一步。常见优化：
+
+1. **删掉不需要的服务**（`systemctl disable xxx`）
+2. 关闭 `systemd-udev-settle`、`NetworkManager-wait-online` 这类"等待型"服务
+3. 用 `systemd-analyze critical-path` 看关键路径
+4. 实在不行就**不用 systemd，改用 BusyBox init**（见 [根文件系统](./rootfs)）
+
+另外内核侧：关掉不用的驱动、减少 `initcall_debug` 开销、用压缩率/速度更合适的内核压缩算法（lz4 比 gzip 快很多）。
+:::
+
+### 6. 启动失败排查对照表
+
+**这是本页最实用的一节。按串口上最后一条日志定位问题。**
+
+| 串口最后的日志 | 问题在哪一层 | 排查方向 |
+| --- | --- | --- |
+| **完全没有任何输出** | BootROM 之前 | 供电、串口接线（TX/RX 交叉）、波特率、启动介质、拨码开关 |
+| 乱码 | 串口 | **波特率不对**（115200 最常见，但有 1.5M 的板子） |
+| U-Boot 的 `Hit any key to stop autoboot` 后卡住 | U-Boot 的 bootcmd | bootcmd 里的文件不存在/路径错 |
+| `** Unable to read file zImage **` | U-Boot 加载阶段 | 内核文件不在 boot 分区；分区号错；FAT/ext4 驱动未编入 U-Boot |
+| `Wrong Image Format for bootm command` | U-Boot | 镜像格式不匹配（`bootm` vs `bootz` vs `booti` 用错） |
+| `Bad Linux ARM zImage magic!` | U-Boot | 用了 `bootz` 启动非 zImage（ARM64 该用 `booti`） |
+| **`Starting kernel ...` 之后无任何输出** | **内核最早期** | 内核没配 console；`bootargs` 的 `console=` 错；**内核崩溃在极早期**（加 `earlyprintk`） |
+| `Uncompressing Linux... done, booting the kernel.` 后无输出 | 内核早期 | 同上；也可能是 **dtb 不对**导致串口驱动没匹配 |
+| `Kernel panic - not syncing: VFS: Unable to mount root fs` | **根文件系统** | `root=` 参数错；存储驱动没编进内核/没进 initramfs；rootfs 镜像没烧 |
+| `Waiting for root device /dev/mmcblk0p2...`（反复） | 存储 | SD 卡/eMMC 驱动缺失（`rootwait` 没加？驱动是模块？） |
+| `Kernel panic - not syncing: No working init found` | init | rootfs 里没有 init 程序，或 `init=` 指向的文件不存在 |
+| `-/bin/sh: can't access tty; job control turned off` | init/终端 | 控制台设备节点不存在（rootfs 里缺 `/dev/console`、`/dev/ttyS0`） |
+| 进了 shell 但缺一堆命令 | rootfs | BusyBox 没装全，或 `PATH` 不对 |
+| 服务起来但应用没启动 | 用户态 | init 脚本/systemd unit 配置问题 |
+| 卡在某个驱动 probe（日志停在某行） | 内核驱动 | 加 `initcall_debug` 定位到具体 initcall |
+
+#### 6.1 排查心法：三条原则
+
+```mermaid
+graph TB
+    P1["原则一：有输出就是好消息<br/>能打印说明前面所有层都活过来了<br/>→ 问题在当前层或之后"]
+    P2["原则二：串口是唯一的真相来源<br/>先确保能看到串口日志，<br/>再谈其他排查"]
+    P3["原则三：二分法定位<br/>先确认能否进 U-Boot 命令行<br/>（能进 = BootROM/SPL 都 OK）<br/>再手动加载内核<br/>（能起 = bootcmd 有问题）"]
+    style P1 fill:#e8f5e9
+    style P2 fill:#e3f2fd
+    style P3 fill:#fff3e0
+```
+
+**具体做法**：卡在自动启动时，**按任意键进 U-Boot 命令行**，然后手动一步步执行：
+
+```bash
+# 1. 先看存储能不能访问
+mmc list
+mmc dev 0
+fatls mmc 0:1
+
+# 2. 手动加载内核（看是不是文件不存在）
+fatload mmc 0:1 0x42000000 zImage
+
+# 3. 手动加载 dtb
+fatload mmc 0:1 0x43000000 sun8i-h3-nanopi-neo.dtb
+
+# 4. 手动启动（加上更详细的参数）
+setenv bootargs 'console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait rw earlyprintk ignore_loglevel'
+bootz 0x42000000 - 0x43000000
+```
+
+**每一步都能验证一层**，卡在哪一步就知道问题在哪。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 验证
+
+串口有输出、最后进了登录界面，不等于启动链是"对"的。真正要回答的是三个可测的问题：内核拿到的参数是不是你以为的那一份、时间花在哪个阶段、卡住时最后还活着的是谁。
+
+这页把 [02 阶段四：内核启动](#part-02) 讲的链路变成 6 个可复现实验，每个都给命令、预期输出和判据。链路本身怎么走、每一段在内核里做什么，不在这里重复。
+
+:::tip[这页的分工]
+01 讲链路有哪几段，02 讲每段在内核里干什么，03 只讲怎么证明它对或不对。命令都在目标板上以 root 执行；读不到 dmesg 时先看 `kernel.dmesg_restrict`。
+:::
+
+### 原理
+
+#### 三条时间基准，不要混用
+
+- **内核 printk 时钟**：从内核开始执行算起。`dmesg --time-format=raw` 打的就是"自启动以来的秒数"，这是 dmesg(1) 对 raw 格式的定义。
+- **挂钟时间**：`dmesg -T` 把它换算成日历时间。dmesg(1) 明确提醒：挂起/恢复之后这个时间不再准确，只有恢复后新打印的消息才对得上。
+- **systemd 的用户态时钟**：`systemd-analyze time` 把启动切成 kernel、initrd、userspace 三段，切点是 systemd 自己接管的时刻。
+
+判据很直接：`systemd-analyze time` 报的 kernel 段，应当和 dmesg 里 PID 1 启动那一行的时间戳对得上（差的只是内核最后一点收尾时间）。对不上，先怀疑你手里不是同一份日志——比如从 journalctl 里捞的、或者跨了一次重启。
+
+#### 观测手段各自覆盖哪一段
+
+| 手段 | 覆盖阶段 | 时间基准 | 局限 |
+| --- | --- | --- | --- |
+| `/proc/cmdline` | 全链路（参数是输入） | 无 | 只显示内核最终收到的，不显示是谁改的 |
+| `/proc/bootconfig` | 内核参数与 init 参数 | 无 | 内核没开 `CONFIG_BOOT_CONFIG` 或 cmdline 没带 `bootconfig` 时不存在 |
+| `dmesg` 时间戳 | 内核整个阶段 | 内核 printk 时钟 | 环形缓冲区小了会覆盖早期日志 |
+| `initcall_debug` | 内核初始化函数级 | 内核 printk 时钟 | 日志量暴涨，必须加大缓冲区 |
+| `systemd-analyze` | initrd 之后到 userspace | systemd 自己的时间戳 | 只测到"所有服务被拉起"，不等于初始化完成、磁盘空闲 |
+| `systemd-analyze plot` | 同上，逐 unit | 同上 | 只反映最近一次启动的 per-unit 计时 |
+
+#### 六个实验在链路上的位置
+
+```mermaid
+flowchart TD
+    A["上电"] --> B["BootROM"]
+    B --> C["SPL 与 U-Boot"]
+    C --> D["内核解压与初始化"]
+    D --> E["initramfs 里的 /init"]
+    E --> F["真实根上的 PID 1"]
+    F --> G["target 达成 登录提示"]
+    C -.-> X1["实验 1 cmdline 与 bootconfig"]
+    D -.-> X2["实验 2 dmesg 时间戳"]
+    D -.-> X3["实验 3 initcall_debug"]
+    E -.-> X4["实验 4 systemd-analyze 三段耗时"]
+    F -.-> X5["实验 5 plot 时间线"]
+    F -.-> X6["实验 6 init 等于 bin/sh 与 emergency"]
+```
+
+#### 有 `init=` 和没有 `init=`，走的是两条路
+
+后面实验 6 要在这三种模式之间切换，先把分叉画清楚：有没有 `init=` 决定了 PID 1 是谁；`systemd.unit=` 只在 systemd 真的当上 PID 1 之后才有意义。
+
+```mermaid
+flowchart TD
+    K["内核拿到 cmdline"] --> Q{"有 init= 吗"}
+    Q -->|"有"| A["直接执行指定程序<br/>PID 1 就是它 没有 systemd"]
+    Q -->|"没有"| B["依次尝试 sbin/init 等路径"]
+    B --> C{"systemd 当上 PID 1"}
+    C -->|"systemd.unit=emergency.target"| D["只拉 emergency.target 和一个 shell"]
+    C -->|"systemd.unit=rescue.target 或 1"| E["挂文件系统 起最基础的服务"]
+    C -->|"默认"| F["按 default.target 正常启动"]
+```
+
+#### cmdline 和 bootconfig 不是一回事
+
+`/proc/cmdline` 是一条空格分隔的字符串，内核按位置解析；`/proc/bootconfig` 是按键值对展开的树，用 `.` 分层。两者会合并成一份最终命令行，内核文档给的顺序是：
+
+```text
+[bootconfig params][cmdline params] -- [bootconfig init params][cmdline init params]
+```
+
+后半段（`--` 之后）传给 PID 1。合并方向决定了**后面的覆盖前面的**，所以"我在 bootconfig 里改了却没生效"，最常见的原因是 cmdline 里又写了一遍同名参数。bootconfig 还有硬限制：整个文件最大 32KB，键节点最多 1024 个。
+
+判据：`/proc/cmdline` 里的出现顺序就是解析顺序，最后出现的那个值生效。查"参数到底进没进内核"，只看这一个文件，不要看你改的那个配置文件。
+
+#### 本页会用到的参数速查
+
+| 参数 | 作用 | 用在哪 | 依据 |
+| --- | --- | --- | --- |
+| `init=` | 指定 PID 1 执行的程序 | 实验 6 | bootparam(7) |
+| `systemd.unit=` | 指定 systemd 启动到哪个 target | 实验 6 | kernel-command-line(7) |
+| `emergency` / `rescue` | `systemd.unit=` 的兼容缩写 | 实验 6 | kernel-command-line(7) |
+| `initcall_debug` | 打印每个 initcall 的调用与耗时 | 实验 3 | eLinux Initcall Debug |
+| `log_buf_len=` | 加大 printk 环形缓冲区 | 实验 3 | eLinux Initcall Debug 的 Notes |
+| `ignore_loglevel` | 忽略级别限制，全部打到控制台 | 实验 3 | 前面的 02 页 |
+| `bootconfig` | 让内核去 initrd 尾部找 bootconfig | 实验 1 | 内核 bootconfig 文档 |
+
+### 怎么做
+
+1. **固定变量**：一次只改一个参数，改完重启测一轮。同时改三个参数，出了问题不知道是谁的。
+2. **先落盘再分析**：串口抓全量日志，或者进系统后立刻用 `dmesg` 存文件。板上电到登录之间的日志，进系统后第一件事就存，晚了会被覆盖。
+3. **先跑基线**：不改任何参数跑一遍，把 `/proc/cmdline`、`dmesg`、`systemd-analyze` 的输出存到一个目录，作为对照。
+4. **记录版本**：`uname -r` 和 `systemd --version` 一起存。不同版本输出格式会变，跨机器对比时这是必需信息。
+5. **破坏性实验放最后**：`init=/bin/sh` 和 `emergency` 会让系统没有网络、没有服务，先确认手边有物理复位手段再做。
+
+顺序建议：实验 0、1、2、4、5 都是只读操作，随时可做；实验 3 要改 cmdline，会刷大量日志；实验 6 会打断正常启动，放最后。
+
+### 代码
+
+#### 一键采集这轮启动的证据
+
+放在板上跑，产物是一个目录，方便和基线对比。
+
+```bash
+#!/bin/sh
+# 采集一轮启动的可对比证据
+set -u
+
+out="/tmp/boot-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out"
+
+uname -a                                  > "$out/uname.txt"
+cat /proc/cmdline                         > "$out/cmdline.txt"
+if [ -r /proc/bootconfig ]; then
+    cat /proc/bootconfig                  > "$out/bootconfig.txt"
+fi
+
+# 自启动以来的秒数，不受挂起恢复影响
+dmesg --time-format=raw                   > "$out/dmesg.raw.txt" 2>/dev/null \
+    || dmesg                              > "$out/dmesg.raw.txt"
+
+systemd-analyze time                      > "$out/analyze-time.txt" 2>&1
+systemd-analyze blame | head -20          > "$out/blame.txt" 2>&1
+systemd-analyze critical-chain            > "$out/critical-chain.txt" 2>&1
+
+echo "wrote $out"
+```
+
+#### 把 initcall 按耗时从大到小排
+
+`initcall_debug` 的每一行结尾是 `after N usecs`，把 N 提到行首再排序就行。
+
+```bash
+dmesg --time-format=raw \
+  | grep -E 'initcall .* returned .* after -?[0-9]+ usecs' \
+  | sed -E 's/.*after (-?[0-9]+) usecs.*/\1 &/' \
+  | sort -rn \
+  | head -20
+```
+
+#### 找 dmesg 里最大的时间空档
+
+启动"卡住"在日志上的表现，往往是两行之间隔了很久。这个脚本只算相邻两行的间隔，不依赖 gawk 的扩展函数。
+
+```bash
+dmesg --time-format=raw | awk '
+  /^\[/ {
+    ts = $1
+    if (ts == "[") ts = $2
+    gsub(/[^0-9.]/, "", ts)
+    t = ts + 0
+    if (n++ > 0 && t - prev > max) { max = t - prev; at = t; line = $0 }
+    prev = t
+  }
+  END { printf("max gap = %.3f s, ends at t=%.3f s\n%s\n", max, at, line) }
+'
+```
+
+#### 把三个里程碑压成一行，方便多轮对比
+
+改参数前后各跑一次，把两行并排看，比翻几千行 dmesg 快。
+
+```bash
+dmesg --time-format=raw | awk '
+  function ts() {
+    t = $1
+    if (t == "[") t = $2
+    gsub(/[^0-9.]/, "", t)
+    return t
+  }
+  /Kernel command line/         { k = ts() }
+  /Freeing unused kernel image/ { f = ts() }
+  /Run \/.* as init process/    { i = ts() }
+  END { printf "cmdline=%s free_initmem=%s init=%s\n", k, f, i }
+'
+```
+
+#### 往内核命令行里加参数
+
+U-Boot 下改完必须 `saveenv`，否则复位就丢。
+
+```text
+setenv bootargs ${bootargs} ignore_loglevel log_buf_len=4M
+saveenv
+reset
+```
+
+GRUB 下是在菜单里按 `e`，在 `linux` 那行末尾追加，`Ctrl-x` 启动——只对这一次生效，适合做破坏性实验。
+
+### 验证
+
+| 实验 | 回答什么问题 | 要改 cmdline | 会不会打断启动 |
+| --- | --- | --- | --- |
+| 0 对齐两份日志 | 我看到的日志全不全 | 否 | 否 |
+| 1 cmdline | 内核收到的参数对不对 | 否 | 否 |
+| 2 dmesg 时间戳 | 时间花在哪一段 | 否 | 否 |
+| 3 initcall_debug | 哪个初始化函数慢或卡住 | 是 | 否 |
+| 4 systemd-analyze | 用户态哪一环在拖 | 否 | 否 |
+| 5 plot | 谁在等谁 | 否 | 否 |
+| 6 init 与 emergency | 最小系统能不能起来 | 是 | 是 |
+
+#### 实验 0：先对齐两份日志
+
+**命令**
+
+```bash
+journalctl -k -b -o short-monotonic | head -20
+journalctl -b -o short-monotonic | grep -n 'Reached target' | head
+```
+
+**预期输出**
+
+内核消息前面是 monotonic 时间戳（与 dmesg raw 同一基准），用户态消息也带同一基准，两类消息能直接按时间轴对齐。`-b` 选第几次启动，`-b -1` 是上一次。
+
+**判据**
+
+- 同一次启动里，journalctl 的 monotonic 时间戳应当和 dmesg raw 基本一致；
+- journald 启动时会把 `/dev/kmsg` 当时还剩下的内容抄进 journal 并持续跟随。所以它的**起点**和直接 dmesg 差不多，但**已经落盘、不会被后续输出覆盖**——实验 3 那种刷屏场景，事后分析以 journal 为准；
+- 比 journald 更早的那一段，只有串口日志能救。板上电到 journald 启动之间如果出问题，别指望事后从系统里捞；
+- `journalctl -k` 只筛内核消息，和混在一起看相比更接近 dmesg 的视角。
+
+#### 实验 1：`/proc/cmdline` 是内核真正收到的那份
+
+**命令**
+
+```bash
+cat /proc/cmdline
+tr ' ' '\n' < /proc/cmdline | nl
+cat /proc/bootconfig 2>/dev/null || echo "no bootconfig"
+```
+
+**预期输出**
+
+第一行是一条空格分隔的长字符串；拆行加序号后每个参数一行，便于逐条核对。第二个文件只有在内核开了 `CONFIG_BOOT_CONFIG`、且 cmdline 带 `bootconfig` 时才存在，内容是 `key = "value"` 形式，每行一个键值（内核文档 `/proc/bootconfig` 一节给了这个格式）。
+
+**判据**
+
+- `root=` 指向的设备（或 UUID/PARTUUID）与 `/etc/fstab` 里的 `/` 一致；
+- `console=` 的设备名和波特率与你实际接的串口一致；
+- 排查期间不应该出现 `quiet`；
+- 参数条数和顺序，与你在 U-Boot 里 `printenv bootargs` 看到的完全一致。不一致 → 你改的不是当前生效的那份，或者改完没 `saveenv`。
+
+#### 实验 2：用 dmesg 时间戳切分阶段
+
+**命令**
+
+```bash
+dmesg --time-format=raw | head -5
+dmesg --time-format=raw \
+  | grep -nE 'Kernel command line|Freeing unused kernel image|Run /.* as init process'
+```
+
+**预期输出**
+
+每行形如 `[    0.000000] ...`，方括号里是自启动以来的秒数。`Kernel command line` 在最前面，`Run /init as init process` 是内核把控制权交给用户态的分界。注意这一行的路径会变：内核找不到 `init=` 指定的程序时，会依次尝试 `/sbin/init`、`/etc/init`、`/bin/init`、`/bin/sh`，全部失败才 panic（bootparam(7) 的 `init=` 一节）。
+
+**判据**
+
+- 三条里程碑的时间戳单调递增，且 `Run ... as init process` 的秒数与 `systemd-analyze time` 的 kernel 段数量级一致；
+- 有 `Run ...` 但之后再无任何输出 → PID 1 起来了却一个字都没写，查 init 程序的动态库和 console 设置；
+- 没有 `Run ...` 却出现 `Kernel panic` → 问题在内核或根文件系统，不在用户态；
+- 用 `-T` 换算出来的时间如果和实际对不上，先想这台机器有没有挂起恢复过（dmesg(1) 对 `-T` 的限制）；
+- 板上的 `dmesg` 如果是 BusyBox 精简版，可能不认 `--time-format` 和 `-T`。采集脚本里的 `|| dmesg` 就是为这种情况准备的，回退之后默认输出的仍然是自启动秒数。
+
+#### 实验 3：`initcall_debug` 找慢的初始化和卡住的落点
+
+先用上一节的代码块加参数，重启之后再跑：
+
+```bash
+dmesg --time-format=raw | grep -c 'initcall .* returned'
+dmesg --time-format=raw | grep -E 'calling  |initcall .* returned' | head -20
+```
+
+**预期输出**
+
+初始化函数成对出现，形如 `calling  foo_init+0x0/0x100 @ 1` 和 `initcall foo_init+0x0/0x100 returned 0 after 5000 usecs`。这个形状来自 eLinux 的 Initcall Debug 页给出的样例；单位是微秒，返回非 0 的会带错误码。
+
+**判据**
+
+- 每个 `calling` 都该有配对的 `returned`。**只有 `calling` 没有 `returned` 的那一个，就是卡住或崩溃的位置**；
+- 排序后头部几项如果超过你给这块板定的启动预算，就是优化对象（改异步 probe、挪到模块、砍掉不用的驱动）；
+- 计数为 0 → 参数没生效，回实验 1 看 cmdline；
+- 日志里是裸地址而不是函数名 → 内核没开 `CONFIG_KALLSYMS`（eLinux 页的 Notes 提到这一点）；
+- 日志被截断 → 缓冲区不够，加 `log_buf_len`，这一项在实验 3 里是必须的。
+
+#### 实验 4：`systemd-analyze` 三段耗时
+
+**命令**
+
+```bash
+systemd-analyze time
+systemd-analyze blame | head -20
+systemd-analyze critical-chain
+systemd-analyze critical-chain multi-user.target
+```
+
+**预期输出**
+
+`time` 给一行三段式汇总。systemd 文档里的示例是：
+
+```text
+Startup finished in 2.584s (kernel) + 19.176s (initrd) + 47.847s (userspace) = 1min 9.608s
+multi-user.target reached after 47.820s in userspace
+```
+
+这是文档示例，不是本机数据。没有 initrd 的嵌入式系统通常只有 kernel 和 userspace 两段——文档里容器场景就只报 userspace 一段。
+
+`critical-chain` 的格式是 `unit @时刻 +自身耗时`，文档示例：
+
+```text
+multi-user.target @47.820s
+└─pmie.service @35.968s +548ms
+  └─pmcd.service @33.715s +2.247s
+```
+
+**判据**
+
+- kernel 段与实验 2 的时间戳对得上；
+- `blame` 只统计 unit 处于 activating 的时间，**不含排队等待**，也**不显示 `Type=simple` 的服务**（文档明确写了这两条）。所以某个服务没出现在 blame 里，不代表它不慢；
+- `critical-chain` 里 `@` 是该 unit 变为 active 的时刻，`+` 是它自己启动花的时间。从 target 往下逐层看，`+` 突然变大的那一环就是关键路径上的开销；
+- 启动还没结束就执行会得到"启动尚未完成"之类的提示，先等 `systemctl is-system-running` 给出 `running` 或 `degraded`。
+
+#### 实验 5：bootchart，把整条时间线画出来
+
+`systemd-analyze plot` 输出的就是 systemd 文档里称为 bootchart 的那张图，不用装额外工具。
+
+**命令**
+
+```bash
+systemd-analyze plot > /tmp/bootup.svg
+ls -l /tmp/bootup.svg
+```
+
+**预期输出**
+
+一个 SVG 文件，横轴是时间，每个 unit 一根横条，条的长度是它的启动耗时。文档 Example 5 的标题就是 Plot a bootchart。
+
+**判据**
+
+- 横条起点相同的一批 unit 是并行拉起的，首尾相接排成阶梯的就是依赖链——这张图回答的是"谁在等谁"，`blame` 回答不了；
+- 图里没有的 unit，要么没进这次 boot transaction，要么已经退出并被 systemd 卸载（文档提到这种 unit 不会出现在图里）；
+- 图用的是**最近一次**的 per-unit 计时，unit 被重启过就会覆盖掉第一次的数据，所以要开机后立刻抓；
+- 对比基线图和改参数后的图，条形的左边缘有没有整体左移，比看单个数字更直观。
+
+#### 实验 6：`init=/bin/sh` 与 emergency，最小系统
+
+先做 `init=/bin/sh`。它让内核跳过整个用户态，直接执行你指定的程序。
+
+```text
+setenv bootargs ${bootargs} init=/bin/sh
+saveenv
+reset
+```
+
+进去之后：
+
+```bash
+ps -p 1 -o pid,comm=
+readlink /proc/1/exe
+mount | head -3
+mount -o remount,rw /
+```
+
+**预期输出**
+
+PID 1 是 `sh`（或 busybox 提供的 shell），没有 getty、没有 journald、没有 udev。根文件系统很可能还是只读，写入前要 `remount,rw`。
+
+**判据**
+
+- `ps -p 1 -o comm=` 输出 `sh` 而不是 `systemd` → 内核直接执行了你给的 init，成功绕过了用户态；
+- 此时能做的验证：`cat /etc/fstab`、`ls /lib/modules`、remount 后 `touch /tmp/x`。根分区的文件系统类型和驱动是否编进内核，在这一步就能确认；
+- **不要 `exit`**：PID 1 退出后内核会 panic，因为再没有别的进程可调度。验证完用 `exec /sbin/init` 交回去，或者直接复位。
+
+再做 emergency。
+
+```text
+setenv bootargs ${bootargs} systemd.unit=emergency.target
+saveenv
+reset
+```
+
+**预期输出**
+
+PID 1 仍然是 systemd，但只拉起 emergency.target 和一个 root shell，控制台会提示进入了 emergency mode；如果 root 设了密码，会先要求输入。
+
+**判据**
+
+- `ps -p 1 -o comm=` 还是 `systemd` → 这是 systemd 的受限模式，不是 `init=/bin/sh`；
+- `systemctl is-active emergency.target` 返回 `active`；
+- `systemctl list-units --type=target --state=active` 里只剩极少数 target；
+- 记住 emergency.target **不拉任何其他服务和挂载**（systemd.special 原文），所以根可能仍是只读，网络大概率不可用。想挂好文件系统、起最基础的服务，用 `rescue.target`（cmdline 里写 `systemd.unit=rescue.target`，或用别名 `1`），它是单用户模式的等价物；
+- systemd.special 也点明了 emergency 与 `init=/bin/sh` 的差别：前者保留了 systemd，可以按需 `systemctl start` 单个 unit 一步步把启动接下去；后者只有一个 shell。
+
+### 自检清单
+
+- [ ] 按顺序列出从上电到应用的 5～7 个阶段
+- [ ] 说出 BootROM 的特点（固化、不可改、无串口输出）
+- [ ] 解释 **SPL 为什么必须存在**（DRAM 鸡生蛋问题）
+- [ ] 说出 U-Boot 相对于 SPL 能提供什么（DRAM 可用后的完整能力）
+- [ ] 说出 `bootcmd` 和 `bootargs` 各自的作用
+- [ ] 解释 `rootwait` 的必要性
+- [ ] 说出 `console=ttyS0,115200` 各部分含义
+- [ ] 说出 zImage / uImage / Image 的区别
+- [ ] 解释 **initramfs 解决什么问题**（驱动模块在根文件系统里的死锁）
+- [ ] 说出 initrd 与 initramfs 的区别
+- [ ] 看着 dmesg 说出 `Run /init as init process` 意味着什么
+- [ ] 说出内核找 init 程序的顺序
+- [ ] 日志停在 `Starting kernel ...` 之后无输出，该往哪个方向查
+- [ ] 说出 `VFS: Unable to mount root fs` 的三种常见原因
+- [ ] 说出排查启动卡住的"二分法"具体做法
+- [ ] 说出 `systemd-analyze blame` 的用途
+- [ ] 说出 `earlyprintk`、`ignore_loglevel`、`initcall_debug` 各自的用途
+- [ ] 能说出 dmesg 的 raw 时间戳与 `-T` 的区别，以及后者什么时候不可信
+- [ ] 能解释 `systemd-analyze time` 的三段分别对应链路哪一段
+- [ ] 能说清 `init=/bin/sh`、`emergency.target`、`rescue.target` 三者的区别
+- [ ] 能说出为什么 `blame` 里看不到某个慢服务
+
+### 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| dmesg 只有开头几条，后面的初始化全没了 | 环形缓冲区太小，`initcall_debug` 一开就刷爆 | 加 `log_buf_len=4M`（还嫌少就继续加），或改 `CONFIG_LOG_BUF_SHIFT` |
+| 只有 `calling` 没有 `returned` | initcall 之后卡死或 panic，日志断在那里 | 最后一条 `calling` 就是嫌疑函数；配合 `earlyprintk`、`ignore_loglevel` 让它早点打出来 |
+| `initcall_debug` 加了但计数为 0 | 参数没进内核命令行 | 回实验 1，用 `/proc/cmdline` 确认；U-Boot 下改完记得 `saveenv` |
+| `blame` 里找不到某个明显很慢的服务 | 该 unit 是 `Type=simple`，systemd 认为它一启动就完成，测不到耗时 | 改用 `systemd-analyze plot` 看时间线，或看该服务自己的日志 |
+| `blame` 排序和实际感受不一致 | 它只统计 activating 时间，不含排队等待和硬件等待 | 用 `critical-chain` 看依赖链，用 `plot` 看并行关系 |
+| `systemd-analyze` 报启动尚未完成 | 启动事务还在跑 | 等 `systemctl is-system-running` 变成 `running` 或 `degraded` 再测 |
+| `dmesg -T` 的时间和挂钟差出好几秒 | 机器挂起恢复过，ctime 不会为挂起期间补时间 | 做相对比较时用 raw 时间戳，别拿 `-T` 当绝对时间用 |
+| `/proc/bootconfig` 不存在 | 内核没开 `CONFIG_BOOT_CONFIG`，或 cmdline 没带 `bootconfig` | 不是故障；参数核对看 `/proc/cmdline` 即可 |
+| bootconfig 里改了参数却没生效 | cmdline 里又写了一遍，后面的覆盖前面的 | 删掉 cmdline 里的同名参数，或直接改 cmdline |
+| `init=/bin/sh` 进去后写文件报只读 | 根仍是只读挂载 | `mount -o remount,rw /` 后再写 |
+| 进了 emergency 以为系统坏了 | 这个 target 本来就不拉服务和挂载 | 要基本服务用 `rescue.target`；要完整系统就正常启动 |
+| 串口日志里 initcall 行数比 dmesg 少 | 输出太快压垮串口，或流控没开 | 提高波特率、存文件后再分析，别只盯着串口刷屏 |
+
+### 下一步
+
+- [01 本页学什么 · 启动流程全链](#part-01)——把六个实验对回链路的六个阶段
+- [02 阶段四：内核启动](#part-02)——每个里程碑在内核里对应什么代码路径
+- [根文件系统](./rootfs)——内核交棒之后，rootfs 是怎么被做出来的
+- [systemd：单元与依赖](./systemd)——看懂 `critical-chain` 里的依赖关系
+- [日志与 journalctl](./tools-journal)——把内核日志和用户态日志按时间轴对齐
+- [系统故障排查](./troubleshoot)——验证失败之后的排查流程
+- [性能分析：perf 与火焰图](./performance)——启动优化进入用户态之后用得上
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)
+
+### 参考资料
+
+- [Boot Configuration — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/bootconfig.html)：`/proc/bootconfig` 的键值格式、bootconfig 与 cmdline 的合并顺序、32KB 与 1024 节点上限。
+- [systemd-analyze(1)](https://www.freedesktop.org/software/systemd/man/latest/systemd-analyze.html)：`time` 的三段含义、`blame` 只统计 activating 且不含 `Type=simple`、`critical-chain` 的 `@` 与 `+`、`plot` 生成 bootchart 的用法与"只反映最近一次"的限制。
+- [bootparam(7)](https://man7.org/linux/man-pages/man7/bootparam.7.html)：`init=` 的语义与内核找 init 的顺序、`root=`、`ro`/`rw`、`panic=`、`debug`。
+- [kernel-command-line(7)](https://man7.org/linux/man-pages/man7/kernel-command-line.7.html)：`/proc/cmdline` 作为命令行入口、`emergency`/`rescue`/`single` 与 `systemd.unit=` 的写法。
+- [systemd.special(7)](https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html)：`emergency.target` 不拉服务与挂载、根可能只读、与 `init=/bin/sh` 及 `rescue.target` 的区别。
+- [dmesg(1)](https://man7.org/linux/man-pages/man1/dmesg.1.html)：raw/ctime/delta 时间格式的定义，以及 `-T` 在挂起恢复后不可信的说明。
+- [Initcall Debug — eLinux.org](https://elinux.org/Initcall_Debug)：`calling`/`returned ... after N usecs` 的输出形状、加 `log_buf_len` 的理由、需要 `CONFIG_KALLSYMS` 才有函数名。

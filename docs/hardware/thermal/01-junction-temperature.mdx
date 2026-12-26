@@ -1,34 +1,9 @@
 ---
-category: hardware
-description: 把数据手册的热阻数字变成可用的结温：θJA/θJC/θJB/ψJT 的定义与测试条件、功耗的四种算法、AMS1117/F103/S3 三个算例，以及瞬态与降额判断。
-id: 01-junction-temperature
+title: "结温与热阻：θJA、θJC 与 Tj 怎么算"
+description: "把数据手册的热阻数字变成可用的结温：θJA/θJC/θJB/ψJT 的定义与测试条件、功耗的四种算法、AMS1117/F103/S3 三个算例，以及瞬态与降额判断。"
 sidebar_position: 1
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-10
-- 基础入门
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/hwgen
-- inplace
-title: 结温与热阻：θJA、θJC 与 Tj 怎么算
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
 
 # 结温与热阻：θJA、θJC 与 Tj 怎么算
 

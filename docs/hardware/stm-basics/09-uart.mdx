@@ -1,45 +1,9 @@
 ---
-category: hardware
-description: CubeMX 配 USART1、HAL_UART_Transmit 用法、printf 重定向的两种写法、为什么 printf 会阻塞，以及串口乱码怎么查。
-id: 09-uart
+title: "09 串口与 printf 重定向"
+description: "CubeMX 配 USART1、HAL_UART_Transmit 用法、printf 重定向的两种写法、为什么 printf 会阻塞，以及串口乱码怎么查。"
 sidebar_position: 9
-sources:
-- JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-09
-- 基础入门
-- 模拟电源电机电池
-- topic/battery
-- battery
-- topic/motor
-- topic/power
-- motor
-- power
-- inplace
-- 存储文件系统OTA
-- topic/sdcard
-- sdcard
-- platform/stm
-title: 09 串口与 printf 重定向
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 09 串口与 printf 重定向
 

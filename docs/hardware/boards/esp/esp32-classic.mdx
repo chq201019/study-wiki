@@ -1,51 +1,11 @@
 ---
-category: hardware
-description: 双核 LX6 240MHz、520KB SRAM、34 个 GPIO：6 到 11 接 Flash 碰了不启动、34 到 39 仅输入无上拉、ADC2 开 WiFi 就读不了、两路 8 位 DAC 只有经典和 S2 有、没有原生 USB 靠 CH340 或 CP2102 转串口
+title: "ESP32（ESP32-DevKitC V4）"
+description: "双核 LX6 240MHz、520KB SRAM、34 个 GPIO：6 到 11 接 Flash 碰了不启动、34 到 39 仅输入无上拉、ADC2 开 WiFi 就读不了、两路 8 位 DAC 只有经典和 S2 有、没有原生 USB 靠 CH340 或 CP2102 转串口"
 sidebar_position: 1
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
-- Nordic Semiconductor nRF52840 Product Specification v1.11（SAADC/PWM/PPI/TIMER/POWER/CLOCK）与 nRF Connect SDK v3.0.x / nrfx 文档
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-01
-- 基础入门
-- 模拟电源电机电池
-- topic/battery
-- battery
-- topic/power
-- topic/adc
-- power
-- adc
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/esp
-title: ESP32（ESP32-DevKitC V4）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# ESP32（经典）
+# ESP32（ESP32-DevKitC V4）
 
 **如果你现在只想知道该不该买：新项目不优先选它。** 经典 ESP32 是乐鑫 2016 年的第一代 WiFi + 蓝牙 SoC，资料最多、价格最低，至今仍是网上绝大多数入门教程默认的板子。但站在 2026 年回头看，它的短板已经很明确：没有原生 USB、GPIO 偏少、片内内存不大、没有向量指令。**要长期玩、要做大项目，优先看 [ESP32-S3](./esp32-s3)；只有下面三类场景，经典 ESP32 仍然划算**：需要输出真正的模拟电压（两路 DAC）、需要连经典蓝牙设备（A2DP 音箱等）、或者手上已经有一块现成的板子跟着老教程学。
 

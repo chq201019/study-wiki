@@ -1,43 +1,11 @@
 ---
-category: hardware
-description: 手上这块 Pico 的实操说明：Pico / Pico W / Pico 2 三个版本怎么一眼认出来、为什么必须按住 BOOTSEL 再上电才出现 RPI-RP2 盘、Pico W 的板载 LED 根本不在 GP25、40 针排针是空焊盘要自己焊、3V3(OUT) 只够 300 mA 量级、MicroPython 和 C SDK 两条路怎么起步
+title: "Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）"
+description: "手上这块 Pico 的实操说明：Pico / Pico W / Pico 2 三个版本怎么一眼认出来、为什么必须按住 BOOTSEL 再上电才出现 RPI-RP2 盘、Pico W 的板载 LED 根本不在 GP25、40 针排针是空焊盘要自己焊、3V3(OUT) 只够 300 mA 量级、MicroPython 和 C SDK 两条路怎么起步"
 sidebar_position: 1
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- 模拟电源电机电池
-- topic/power
-- power
-- platform/rp
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-title: Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# Raspberry Pi Pico / Pico W / Pico 2
+# Raspberry Pi Pico / Pico W / Pico 2（树莓派官方开发板）
 
 **如果你现在只想知道手上这块板怎么用：从第五节开始。** 这一页只讲实物——排针怎么焊、哪个键是 BOOTSEL、插上 USB 为什么等不到盘、板载灯到底在哪个脚。
 

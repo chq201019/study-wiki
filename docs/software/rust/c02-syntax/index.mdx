@@ -1,77 +1,103 @@
 ---
-title: "C02 基础语法与类型 · 章节索引"
-description: "C02 基础语法与类型章节索引：覆盖变量、标量、复合类型、函数、控制流、模式匹配、格式化与字符串，形成可独立编写 CLI 工具的语言基础"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C02 基础语法与类型"
+description: "变量与可变性、基础类型、函数与表达式、控制流、元组/数组与模式匹配入门。"
+sidebar_position: 2
+tags: ["软件编程"]
 ---
 
 # C02 基础语法与类型
 
-> 本章共 **40 节**：主线正文 40 节 + 支撑页 0 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 区分 `let` 的不可变绑定、`mut` 可变绑定和 shadowing。
+- 熟悉整数/浮点/布尔/字符/元组/数组，以及函数返回值与表达式块。
+- 能用 `if`、`loop`、`while`、`for` 与基础 `match` 写小算法。
 
-## 主线正文（40 节）
+## 1. 变量与类型
 
-1. [s01 · 变量与可变性](./r01-s01-variables-mutability.md)
-2. [s02 · 标量类型](./r01-s02-scalar-types.md)
-3. [s03 · 元组与数组](./r01-s03-tuples-arrays.md)
-4. [s04 · 类型推断与显式标注](./r01-s04-type-inference.md)
-5. [s05 · 常量与静态量](./r01-s05-const-static.md)
-6. [s06 · 整数溢出与 checked/wrapping](./r01-s06-integer-overflow.md)
-7. [s07 · 类型转换 as/From/TryFrom](./r01-s07-type-conversion.md)
-8. [s08 · 布尔与字符](./r01-s08-bool-char.md)
-9. [s09 · 函数定义与调用](./r01-s09-functions.md)
-10. [s10 · 参数与返回值](./r01-s10-params-return.md)
-11. [s11 · 语句与表达式](./r01-s11-statements-expressions.md)
-12. [s12 · if/else 与条件表达式](./r01-s12-if-else.md)
-13. [s13 · loop 与返回值](./r01-s13-loop.md)
-14. [s14 · while 循环](./r01-s14-while-loop.md)
-15. [s15 · for 循环与 Range](./r01-s15-for-range.md)
-16. [s16 · break/continue 与标签](./r01-s16-break-continue.md)
-17. [s17 · match 基础](./r01-s17-match-basic.md)
-18. [s18 · 模式解构](./r01-s18-pattern-destructure.md)
-19. [s19 · if let 与 let else](./r01-s19-if-let-let-else.md)
-20. [s20 · Option 初识](./r01-s20-option-intro.md)
-21. [s21 · Result 初识](./r01-s21-result-intro.md)
-22. [s22 · 模式守卫与绑定 at](./r01-s22-match-guard-binding.md)
-23. [s23 · 匹配绑定与忽略](./r01-s23-match-ignore-binding.md)
-24. [s24 · match 穷尽性与常见报错](./r01-s24-match-exhaustive-errors.md)
-25. [s25 · println! 与 format!](./r01-s25-println-format.md)
-26. [s26 · 格式化占位符与精度](./r01-s26-format-placeholders.md)
-27. [s27 · 标准输入与输出](./r01-s27-stdio.md)
-28. [s28 · 命令行参数读取](./r01-s28-cli-args.md)
-29. [s29 · 文件读写入门](./r01-s29-file-io.md)
-30. [s30 · 路径与错误处理](./r01-s30-path-errors.md)
-31. [s31 · 字符串与 UTF-8](./r01-s31-strings-utf8.md)
-32. [s32 · String 与 str 转换](./r01-s32-string-conversions.md)
-33. [s33 · 字符串切片与边界](./r01-s33-string-slicing.md)
-34. [s34 · 调试打印 Debug 与 Display](./r01-s34-debug-display.md)
-35. [s35 · 调试案例一：类型不匹配](./r01-s35-debug-type-mismatch.md)
-36. [s36 · 调试案例二：可变性缺失](./r01-s36-debug-missing-mut.md)
-37. [s37 · 调试案例三：所有权移动](./r01-s37-debug-move.md)
-38. [s38 · 调试案例四：Option 解包](./r01-s38-debug-option-unwrap.md)
-39. [s39 · 章末项目设计：CLI 单位换算器](./r01-s39-project-design.md)
-40. [s40 · 章末项目实现、测试与复盘](./r01-s40-project-impl.md)
+```rust
+fn main() {
+    let x = 42;              // 不可变
+    // x = 43;              // 编译错误：cannot assign twice
+    let mut count = 0;
+    count += 1;
 
-## 本章要点
+    let x = "shadowed";      // shadowing：可以改变类型
+    println!("{x}, {count}");
 
-- let 绑定默认不可变，需要修改时必须显式声明 let mut，编译器会拒绝未声明可变性的赋值。
-- Rust 整数类型具有固定位宽，debug 构建检查溢出并 panic，release 构建按二进制补码回绕，需要明确语义时应使用 checked_、wrapping_ 或 saturating_ 系列方法。
-- 元组长度固定但元素类型可以不同，数组长度是类型的一部分，切片则是运行时长度并通过引用借用底层连续内存。
-- 语句以分号结尾并返回单元值，表达式不带分号返回其值，因此 if、match 与块表达式都可以直接作为右值。
-- match 必须穷尽所有模式，编译器会在编译期检查遗漏分支，Option 与 Result 让空值和错误进入类型系统。
-- String 拥有可在堆上增长的 UTF-8 缓冲，&str 是对 UTF-8 字节序列的借用视图，字符串切片下标按字节计算且必须落在字符边界。
-- println! 与 format! 使用格式串和命名捕获，`{}` 调用 Display，`{:?}` 调用 Debug，格式化参数在编译期接受类型检查。
-- 标准输入输出与文件读写返回 Result，用 ? 或 match 显式处理错误比直接 unwrap 更适合命令行工具。
+    let n: u32 = 7;
+    let pi = 3.14_f64;
+    let ok: bool = n > 3;
+    let ch: char = '中';
+    println!("{n} {pi} {ok} {ch}");
+}
+```
 
-## 常见错误与排查提示
+整数溢出：debug 会 panic，release 默认回绕；需要明确语义时用 `wrapping_*`、`checked_*`、`saturating_*`、`overflowing_*`。
 
-- 把比较运算符 == 误写成赋值 =，或者忘记在赋值目标前加 mut 导致不可变变量报错。
-- 整数类型推断在多处使用中被拉到不一致的类型，显式标注 i32、u64 或 usize 可以迅速消除歧义。
-- 在函数参数里混用 String 与 &str 导致所有权移动或类型不匹配，借用方优先接受 &str 更通用。
-- 对包含中文的字符串按字节下标随意切片，可能落在非字符边界触发运行时 panic。
+## 2. 函数、表达式与元组
 
----
+```rust
+fn add(a: i32, b: i32) -> i32 {
+    a + b                 // 末尾表达式作为返回值，不加分号
+}
 
-**上一章**：[C01 安装与 Cargo · 章节索引](../c01-install-cargo/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C03 所有权与移动 · 章节索引](../c03-ownership-move/index.mdx)
+fn swap_pair(p: (i32, &str)) -> (&str, i32) {
+    (p.1, p.0)
+}
+
+fn main() {
+    let sum = add(2, 3);
+    let (name, n) = swap_pair((1, "esp32"));
+    println!("{sum} {name} {n}");
+}
+```
+
+数组长度是类型的一部分；切片 `&arr[1..3]` 是视图，不复制元素。
+
+```rust
+let arr: [i32; 4] = [10, 20, 30, 40];
+let slice: &[i32] = &arr[1..3];
+assert_eq!(slice, &[20, 30]);
+```
+
+## 3. 控制流
+
+```rust
+fn fib(n: u32) -> u64 {
+    let (mut a, mut b) = (0u64, 1u64);
+    for _ in 0..n {
+        let next = a + b;
+        a = b;
+        b = next;
+    }
+    a
+}
+
+fn classify(n: i32) -> &'static str {
+    match n {
+        0 => "zero",
+        x if x < 0 => "negative",
+        1..=9 => "small",
+        _ => "large",
+    }
+}
+```
+
+`if`、`match` 都是表达式，可以直接赋值；`loop` 可以用 `break value` 返回值。
+
+## 4. 常见错误
+
+| 现象 | 原因 | 修复 |
+| --- | --- | --- |
+| `cannot assign twice to immutable variable` | 默认不可变 | 需要修改时加 `mut`，或重新 `let` shadowing |
+| `mismatched types` | 整数默认 `i32` 与其他类型混用 | 显式标注 `u8`/`usize` 或转换 |
+| `cannot infer type` | 只创建容器没有使用信息 | 标注类型或用具体元素 |
+| `index out of bounds` | 运行时下标越界 | 用 `get()` 返回 `Option`，或先检查长度 |
+
+## 练习
+
+1. 写一个函数统计字符串中元音字母数量，并给出 3 个测试用例。
+2. 用 `match` 实现四则运算解析：输入 `(op, a, b)`，除零返回 `None`。
+
+**上一章**：[C01 安装与 Cargo](../c01-install-cargo/index.mdx) ｜ **下一章**：[C03 所有权与移动](../c03-ownership-move/index.mdx)

@@ -1,73 +1,841 @@
 ---
-category: software
-description: algorithm 库全览、lambda 表达式深度（捕获规则与生命周期陷阱）、std::function 的代价、C++20 ranges 管道式组合。
-id: stl-algorithms
+title: "STL 算法与函数对象"
+description: "algorithm 库全览、lambda 表达式深度（捕获规则与生命周期陷阱）、std::function 的代价、C++20 ranges 管道式组合。"
 sidebar_position: 7
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- Python 3 Official Documentation 与 libgpiod/gpiozero 官方文档
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- RT-Thread 5.1 官方文档与编程指南（线程/调度器/邮箱/事件集/内存管理，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-04
-- 基础入门
-- GPIO/中断/定时器
-- RTOS并发调度
-- rtos-kernel
-- safety
-- inplace
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/i2s
-- i2s
-- topic/codec
-- codec
-- topic/amplifier
-- amplifier
-- topic/audio-dsp
-- audio-dsp
-- topic/thermal-power
-- thermal-power
-- topic/measurement
-- measurement
-- topic/rtos
-- rtos
-- platform/cpp
-title: STL 算法与函数对象（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# STL 算法与函数对象
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 STL 算法与函数对象
 
-# STL 算法与函数对象（分页版）
+**这里解决一个问题：为什么你手写的 `for` 循环应该换成 `std::sort` / `std::find_if`，以及 lambda 里的捕获什么时候会让你崩。**
 
-本页原为 808 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+算法库是 STL 里"性价比最高"的部分——约 100 个算法，覆盖了 90% 的数据处理需求，且每个都经过几十年的优化和验证。lambda 则是让这些算法好用的粘合剂。
 
-| # | 页面 |
+### 本页学什么
+
+- `<algorithm>` / `<numeric>` 的算法分类与选型
+- lambda 的完整语法：捕获列表的五种形式
+- **捕获的生命周期陷阱**（悬空引用，最容易出的隐蔽 bug）
+- `std::function` 的代价（什么时候不该用）
+- C++20 ranges：管道式组合
+
+### 1. 算法全览
+
+#### 按功能分类
+
+```mermaid
+flowchart TD
+  A["&lt;algorithm&gt; 约 100 个算法"] --> B["不修改序列<br/>find / count / all_of / search"]
+  A --> C["修改序列<br/>copy / transform / replace / fill"]
+  A --> D["排序相关<br/>sort / stable_sort / nth_element"]
+  A --> E["重排<br/>reverse / rotate / shuffle"]
+  A --> F["划分/堆<br/>partition / make_heap"]
+  A --> G["最值<br/>min_element / max_element / clamp"]
+  A --> H["集合（有序）<br/>set_union / set_intersection"]
+  A --> I["&lt;numeric&gt;<br/>accumulate / reduce / iota"]
+```
+
+| 分类 | 常用算法 | 头文件 |
+| --- | --- | --- |
+| 查找 | `find` `find_if` `find_if_not` `search` `binary_search` `lower_bound` | `<algorithm>` |
+| 计数/判定 | `count` `count_if` `all_of` `any_of` `none_of` | `<algorithm>` |
+| 遍历 | `for_each` | `<algorithm>` |
+| 复制/变换 | `copy` `copy_if` `transform` `move` | `<algorithm>` |
+| 填充/替换 | `fill` `generate` `replace` `replace_if` | `<algorithm>` |
+| 删除 | `remove` `remove_if` `unique` | `<algorithm>` |
+| 排序 | `sort` `stable_sort` `partial_sort` `nth_element` | `<algorithm>` |
+| 重排 | `reverse` `rotate` `shuffle` | `<algorithm>` |
+| 划分 | `partition` `stable_partition` | `<algorithm>` |
+| 最值 | `min` `max` `min_element` `max_element` `minmax_element` `clamp`（C++17） | `<algorithm>` |
+| 堆 | `make_heap` `push_heap` `pop_heap` `sort_heap` | `<algorithm>` |
+| 集合 | `set_union` `set_intersection` `set_difference` `merge` `includes` | `<algorithm>` |
+| 数值 | `accumulate` `reduce`（C++17） `iota` `inner_product` `partial_sum` | `<numeric>` |
+| 排列 | `next_permutation` `prev_permutation` | `<algorithm>` |
+
+#### 关键：算法操作的是迭代器，不是容器
+
+```cpp
+std::sort(v.begin(), v.end());             // 对整个 vector
+std::sort(v.begin(), v.begin() + 5);       // 只排前 5 个
+std::sort(arr, arr + 10);                  // C 数组也行（指针就是迭代器）
+```
+
+**这是 STL 最重要的设计决策之一**：算法和容器解耦。同一个 `std::sort` 可以排 `vector`、`deque`、C 数组。
+
+代价是：**算法不知道容器，所以不能改变容器大小**。`std::remove` 不会真的删除元素——见下面。
+
+#### remove 不删除元素：经典陷阱
+
+```cpp
+// remove_demo.cpp
+#include <vector>
+#include <algorithm>
+#include <cstdio>
+
+int main() {
+    std::vector<int> v{1, 2, 3, 2, 4, 2, 5};
+    std::printf("before: ");                 for (int x : v) std::printf("%d ", x);
+    std::printf("  (size=%zu)\n", v.size());
+
+    auto new_end = std::remove(v.begin(), v.end(), 2);
+
+    std::printf("after remove: ");
+    for (int x : v) std::printf("%d ", x);
+    std::printf("  (size=%zu -- 没变！)\n", v.size());
+    std::printf("logical end offset = %zu\n", new_end - v.begin());
+
+    v.erase(new_end, v.end());   // 真正删除
+    std::printf("after erase:  ");
+    for (int x : v) std::printf("%d ", x);
+    std::printf("  (size=%zu)\n", v.size());
+}
+```
+
+**实测输出：**
+
+```text
+before: 1 2 3 2 4 2 5   (size=7)
+after remove: 1 3 4 5 4 2 5   (size=7 -- 没变！)
+logical end offset = 4
+after erase:  1 3 4 5   (size=4)
+```
+
+**`remove` 只是把"不该删的"往前搬，返回新的逻辑终点；容器的 `size` 不变。** 必须配合 `erase`——这就是著名的 **erase-remove 惯用法**：
+
+```cpp
+v.erase(std::remove(v.begin(), v.end(), 2), v.end());
+```
+
+C++20 起，`std::erase`（非成员函数）把这个惯用法直接封装了：
+
+```cpp
+std::erase(v, 2);                        // C++20，等价于上面的写法
+std::erase_if(v, [](int x){ return x % 2 == 0; });
+```
+
+#### 排序算法的复杂度与稳定性
+
+| 算法 | 平均复杂度 | 稳定？| 说明 |
+| --- | --- | --- | --- |
+| `std::sort` | O(n log n) | **否** | 通常是 introsort（快排 + 堆排兜底） |
+| `std::stable_sort` | O(n log n)（有额外内存时） | **是** | 归并排序，需要内存 |
+| `std::partial_sort` | O(n log k) | 否 | 只排前 k 个 |
+| `std::nth_element` | **O(n)** | 否 | 只保证第 n 位就位 |
+
+:::caution[std::sort 的最坏复杂度]
+C++11 起，`std::sort` 的复杂度保证是 **O(n log n) 次比较**（不再是 C++03 的 "平均 O(n log n)"）。这个保证是靠 introsort 实现的——递归深度超过阈值时切换到堆排序。
+
+但**它不稳定**：相等元素的相对顺序可能改变。需要稳定就用 `stable_sort`。
+:::
+
+#### 实测：手写循环 vs std::accumulate
+
+```cpp
+// algo_bench.cpp
+#include <vector>
+#include <numeric>
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+
+template<typename F> long long us(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now(); f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+}
+
+int main() {
+    std::vector<int> v(1000000);
+    for (int i = 0; i < 1000000; ++i) v[i] = i % 100;
+
+    long long hand = 0, stl = 0;
+    long long r1 = 0, r2 = 0;
+    for (int rep = 0; rep < 5; ++rep) {
+        hand += us([&]{ long long s = 0;
+            for (size_t i = 0; i < v.size(); ++i) s += v[i]; r1 = s; });
+        stl  += us([&]{ r2 = std::accumulate(v.begin(), v.end(), 0LL); });
+    }
+    std::printf("hand loop      : %lld us (avg %lld)\n", hand, hand/5);
+    std::printf("std::accumulate: %lld us (avg %lld)\n", stl, stl/5);
+    std::printf("results equal? %s (%lld vs %lld)\n", r1==r2?"yes":"no", r1, r2);
+}
+```
+
+**实测输出（`-O2`）：**
+
+```text
+hand loop      : 678 us (avg 135)
+std::accumulate: 617 us (avg 123)
+results equal? yes (49500000 vs 49500000)
+```
+
+**结论：性能上没有理由拒绝 STL 算法。** 用它们是为了**表达意图**（`accumulate` 一眼看出是求和，`for` 循环要读完才知道在干嘛）。
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 lambda 深度
+
+lambda 是 C++11 引入的**匿名函数对象**。编译器为它生成一个**唯一的闭包类型**（closure type），并重载 `operator()`。
+
+### 完整语法
+
+```cpp
+[capture](parameters) specifiers -> return_type requires-clause { body }
+```
+
+只有 `[]` 和 `{}` 是必须的：
+
+```cpp
+auto f1 = []{ return 1; };                      // 最简
+auto f2 = [](int x){ return x * 2; };
+auto f3 = [](int x) -> double { return x / 2.0; };
+auto f4 = [](int x) mutable { /* 可修改按值捕获的变量 */ };
+auto f5 = [](auto x){ return x + 1; };          // C++14 泛型 lambda
+auto f6 = [](int x) noexcept { return x; };
+```
+
+### 五种捕获形式
+
+```cpp
+// capture.cpp
+#include <cstdio>
+#include <string>
+
+int main() {
+    int a = 1, b = 2;
+    std::string s = "str";
+
+    auto c1 = [ ]        { return 42; };              // 不捕获
+    auto c2 = [a]        { return a; };               // 按值捕获 a
+    auto c3 = [&b]       { return b; };               // 按引用捕获 b
+    auto c4 = [=]        { return a + b; };           // 按值捕获所有（不推荐）
+    auto c5 = [&]        { return a + b; };           // 按引用捕获所有（不推荐）
+    auto c6 = [a, &b]    { return a + b; };           // 混合
+    auto c7 = [=, &b]    { return a + b; };           // 默认按值，b 按引用
+    auto c8 = [&s, a]    { return a + (int)s.size(); };// 显式列出
+
+    std::printf("c1=%d c2=%d c3=%d c4=%d c5=%d c6=%d c7=%d c8=%d\n",
+                c1(), c2(), c3(), c4(), c5(), c6(), c7(), c8());
+
+    // C++14 初始化捕获（捕获移动-only 对象、或重命名）
+    auto c9 = [x = a + 10] { return x; };             // 初始化捕获
+    std::printf("c9=%d\n", c9());
+
+    // 捕获 *this（C++17）
+    struct S {
+        int v = 5;
+        auto getter() { return [*this] { return v; }; }  // C++17：拷贝整个对象
+    };
+    S obj;
+    std::printf("S getter=%d\n", obj.getter()());
+
+    std::printf("sizeof(c1)=%zu sizeof(c2)=%zu sizeof(c8)=%zu\n",
+                sizeof(c1), sizeof(c2), sizeof(c8));
+}
+```
+
+**实测输出：**
+
+```text
+c1=42 c2=1 c3=2 c4=3 c5=3 c6=3 c7=3 c8=4
+c9=11
+S getter=5
+sizeof(c1)=1 sizeof(c2)=4 sizeof(c8)=16
+```
+
+**捕获列表对照：**
+
+| 写法 | 含义 | 版本 |
+| --- | --- | --- |
+| `[]` | 不捕获 | C++11 |
+| `[x]` | 按值捕获 `x` | C++11 |
+| `[&x]` | 按引用捕获 `x` | C++11 |
+| `[=]` | 隐式按值捕获用到的所有自动变量 | C++11（**不推荐**） |
+| `[&]` | 隐式按引用捕获用到的所有自动变量 | C++11（**不推荐**） |
+| `[this]` | 捕获 `this` 指针 | C++11 |
+| `[*this]` | 拷贝整个对象 | C++17 |
+| `[x = expr]` | 初始化捕获 | C++14 |
+| `[=, &x]` | 默认按值，x 按引用 | C++11 |
+
+:::warning[不要用 `[=]` 和 `[&]`]
+`[=]` 的问题：**你以为按值捕获很安全，但它捕获的是 `this` 指针而不是对象**（C++11 到 C++17 中，在成员函数里用 `[=]` 捕获成员变量实际是捕获 `this`）。一旦 lambda 逃出对象生命周期，就是悬空指针。
+
+C++20 起，`[=]` 隐式捕获 `this` **被弃用**（deprecated），应该显式写 `[this]` 或 `[*this]`。
+
+**规则：显式列出你要捕获的每个变量。** 多打几个字符，换来的是"我一眼能看出这个 lambda 依赖什么、生命周期是什么"。
+:::
+
+### lambda 的大小：捕获多少就多大
+
+```cpp
+// lambda_size.cpp
+#include <cstdio>
+#include <string>
+
+int main() {
+    int a = 1;
+    double d = 2.0;
+    std::string s = "hello";
+
+    // 注意：必须写成具名变量再 sizeof —— 直接在 sizeof 里写 lambda 表达式
+    // 在 C++17 下是"未求值上下文中的 lambda"，GCC 会报错（C++20 才允许）
+    auto l0 = []{ };
+    auto l1 = [a]{ return a; };
+    auto l2 = [a, d]{ return a + d; };
+    auto l3 = [s]{ return s; };
+    auto l4 = [&a]{ return a; };
+
+    std::printf("sizeof(empty lambda)      = %zu\n", sizeof(l0));
+    std::printf("sizeof(captures int)      = %zu\n", sizeof(l1));
+    std::printf("sizeof(captures 2 vars)   = %zu\n", sizeof(l2));
+    std::printf("sizeof(captures string)   = %zu\n", sizeof(l3));
+    std::printf("sizeof(ref capture)       = %zu  (引用捕获存的是引用)\n", sizeof(l4));
+}
+```
+
+**实测输出：**
+
+```text
+sizeof(empty lambda)      = 1
+sizeof(captures int)      = 4
+sizeof(captures 2 vars)   = 16
+sizeof(captures string)   = 32
+sizeof(ref capture)       = 8  (引用捕获存的是引用)
+```
+
+**空 lambda 大小是 1**（空类的规则），捕获 `int` 后是 4，捕获 `string` 后是 32。**lambda 就是个带 `operator()` 的结构体**，捕获的变量就是它的成员。
+
+### mutable：按值捕获也能改
+
+默认 lambda 的 `operator()` 是 `const` 的，所以**按值捕获的变量不能修改**：
+
+```cpp
+// mutable_demo.cpp
+#include <cstdio>
+
+int main() {
+    int counter = 0;
+
+    auto inc_bad = [counter]() { /* counter++; */ return counter; };  // 编译错误
+
+    auto inc_ok = [counter]() mutable { return ++counter; };          // OK：改的是副本
+
+    std::printf("inc_ok: %d %d %d\n", inc_ok(), inc_ok(), inc_ok());
+    std::printf("outer counter still = %d\n", counter);   // 外面的没变！
+
+    auto inc_ref = [&counter]() { return ++counter; };    // 按引用：真的改外面的
+    std::printf("inc_ref: %d %d\n", inc_ref(), inc_ref());
+    std::printf("outer counter now = %d\n", counter);
+}
+```
+
+**实测输出：**
+
+```text
+inc_ok: 1 2 3
+outer counter still = 0
+inc_ref: 1 2
+outer counter now = 2
+```
+
+**`mutable` 修改的是闭包里的副本，外面的变量不受影响。** 想影响外面就按引用捕获（但要注意下面说的生命周期）。
+
+### 3. lambda 的生命周期陷阱（最重要）
+
+这是 lambda 最容易出**隐蔽崩溃**的地方。
+
+#### 陷阱一：按引用捕获局部变量，然后 lambda 逃逸
+
+```cpp
+// dangling_lambda.cpp —— 错误示范
+#include <functional>
+#include <cstdio>
+
+std::function<int()> make_lambda() {
+    int local = 42;
+    return [&local]() { return local; };   // 按引用捕获局部变量
+}                                          // local 在这里销毁
+
+int main() {
+    auto f = make_lambda();
+    std::printf("f() = %d   (UB！local 已销毁)\n", f());
+}
+```
+
+**实测输出：**
+
+```text
+f() = 42   (UB！local 已销毁)
+```
+
+**它打印出了 42**——看起来完全正常。但这是**未定义行为**：栈上那块内存还没被覆盖。加个函数调用覆盖栈帧就会变：
+
+```cpp
+int main() {
+    auto f = make_lambda();
+    std::printf("intervening calls...\n");
+    some_other_function();          // 覆盖栈
+    std::printf("f() = %d   (现在是垃圾)\n", f());
+}
+```
+
+:::danger[规则]
+**如果一个 lambda 的生命周期可能超过它所在的作用域，绝对不能按引用捕获局部变量。** 用按值捕获（`[=]` 显式写成 `[local]`）或初始化捕获（移动）。
+:::
+
+#### 陷阱二：捕获 this 指针，对象先死了
+
+```cpp
+// this_dangle.cpp —— 错误示范
+#include <functional>
+#include <cstdio>
+#include <memory>
+
+struct Sensor {
+    int value = 100;
+    auto make_callback() {
+        return [this]() { return value; };   // 捕获 this 指针
+    }
+};
+
+int main() {
+    std::function<int()> cb;
+    {
+        auto s = std::make_unique<Sensor>();
+        cb = s->make_callback();
+    }   // s 在这里析构
+
+    std::printf("cb() = %d   (UB：对象已销毁)\n", cb());
+}
+```
+
+**实测输出：**
+
+```text
+cb() = 1091607712   (UB：对象已销毁)
+```
+
+**解法（C++17）：用 `[*this]` 拷贝整个对象：**
+
+```cpp
+auto make_callback() {
+    return [*this]() { return value; };   // 拷贝对象，安全
+}
+```
+
+或者用 `weak_ptr` / `enable_shared_from_this` 检查对象是否还活着。
+
+#### 陷阱三：异步回调捕获局部状态
+
+```cpp
+// 危险：异步任务捕获局部引用
+void start_async() {
+    RequestData data = build_request();
+    enqueue_task([&data]() { process(data); });   // data 会在函数返回后销毁
+}
+```
+
+**正确：按值或移动捕获：**
+
+```cpp
+void start_async() {
+    RequestData data = build_request();
+    enqueue_task([data = std::move(data)]() { process(data); });   // C++14 初始化捕获
+}
+```
+
+```mermaid
+flowchart TD
+  A["lambda 会逃出当前作用域吗?"] -->|否| B["按引用捕获安全<br/>（但要确认引用本身有效）"]
+  A -->|是| C{"需要修改外部变量?"}
+  C -->|否| D["按值捕获 [x]<br/>或初始化捕获 [x = std::move(x)]"]
+  C -->|是| E["用 shared_ptr / weak_ptr<br/>或重新设计所有权"]
+```
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 std::function：灵活但有代价
+
+### 它能做什么
+
+`std::function<Signature>` 是一个**类型擦除**的可调用对象包装器——能存 lambda、函数指针、仿函数、`bind` 结果，只要签名匹配：
+
+```cpp
+// std_function.cpp
+#include <functional>
+#include <cstdio>
+
+int free_func(int x) { return x * 2; }
+
+struct Functor {
+    int scale;
+    int operator()(int x) const { return x * scale; }
+};
+
+int main() {
+    std::function<int(int)> f;
+
+    f = free_func;                          // 函数指针
+    std::printf("free_func  : %d\n", f(5));
+
+    f = Functor{3};                         // 仿函数
+    std::printf("functor    : %d\n", f(5));
+
+    f = [](int x){ return x + 100; };       // lambda
+    std::printf("lambda     : %d\n", f(5));
+
+    int captured = 7;
+    f = [captured](int x){ return x + captured; };   // 带捕获的 lambda
+    std::printf("capturing  : %d\n", f(5));
+
+    std::printf("sizeof(std::function<int(int)>) = %zu\n", sizeof(f));
+    std::printf("bool(f) = %d\n", (bool)f);
+    f = nullptr;
+    std::printf("after nullptr, bool(f) = %d\n", (bool)f);
+}
+```
+
+**实测输出：**
+
+```text
+free_func  : 10
+functor    : 15
+lambda     : 105
+capturing  : 12
+sizeof(std::function<int(int)>) = 32
+bool(f) = 1
+after nullptr, bool(f) = 0
+```
+
+### 代价：为什么不该到处用
+
+`std::function` 的代价有三层：
+
+1. **大小**：通常是 **32 或 64 字节**（libstdc++ 上是 32），不管你存多小的 lambda
+2. **可能堆分配**：如果捕获的对象太大放不进内嵌缓冲区（SBO），会 `new`
+3. **间接调用**：`operator()` 通常是虚调用或函数指针调用，**不可内联**
+
+**实测对比：**
+
+```cpp
+// function_cost.cpp
+#include <functional>
+#include <chrono>
+#include <cstdio>
+#include <vector>
+
+template<typename F> long long us(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now(); f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+}
+
+int main() {
+    const int N = 100000000;
+    int sink = 0;
+
+    auto lam = [](int x){ return x * 3; };
+
+    // 直接调用 lambda（可内联）
+    long long t_direct = us([&]{
+        for (int i = 0; i < N; ++i) sink += lam(i);
+    });
+
+    // 通过 std::function
+    std::function<int(int)> fn = lam;
+    long long t_fn = us([&]{
+        for (int i = 0; i < N; ++i) sink += fn(i);
+    });
+
+    // 通过函数指针
+    int (*fp)(int) = [](int x){ return x * 3; };
+    long long t_fp = us([&]{
+        for (int i = 0; i < N; ++i) sink += fp(i);
+    });
+
+    std::printf("direct lambda    : %lld us\n", t_direct);
+    std::printf("std::function    : %lld us\n", t_fn);
+    std::printf("function pointer : %lld us\n", t_fp);
+    std::printf("(sink=%d)\n", sink);
+}
+```
+
+**实测输出（`-O2`）：**
+
+```text
+direct lambda    : 22855 us
+std::function    : 135916 us
+function pointer : 137745 us
+```
+
+:::tip[什么时候用 std::function]
+**用 `std::function` 的场景：**
+
+- 需要**存储**回调（成员变量、容器里放一堆回调）
+- 需要**运行时替换**不同的可调用对象
+- 头文件不想暴露模板细节（类型擦除的目的）
+
+**不该用的场景：**
+
+- 函数参数里只是**立即调用**一次 → **用模板参数**（`template<typename F> void f(F&& cb)`）
+- 性能敏感的内循环 → 用 auto 参数（C++20 的 `void f(auto&& cb)`）或模板
+
+```cpp
+// 推荐：模板参数，零开销，可内联
+template<typename Callback>
+void for_each_item(Callback&& cb) { for (auto& x : items_) cb(x); }
+
+// 不推荐（除非确实需要存储）：额外开销
+void for_each_item(std::function<void(Item&)> cb);
+```
+:::
+
+### 陷阱：std::function 抛异常
+
+调用空的 `std::function` 会抛 `std::bad_function_call`：
+
+```cpp
+std::function<void()> f;
+// f();   // 抛 std::bad_function_call
+if (f) f();   // 先检查
+```
+
+### 5. C++20 ranges：管道式组合
+
+ranges 解决的是"算法组合起来很难看"的问题。
+
+#### 老写法 vs 新写法
+
+```cpp
+// ranges_demo.cpp
+#include <vector>
+#include <ranges>
+#include <algorithm>
+#include <cstdio>
+
+int main() {
+    std::vector<int> v{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+    // 老写法：从内往外读
+    std::vector<int> tmp;
+    std::copy_if(v.begin(), v.end(), std::back_inserter(tmp),
+                 [](int x){ return x % 2 == 0; });
+    std::transform(tmp.begin(), tmp.end(), tmp.begin(),
+                   [](int x){ return x * x; });
+    std::printf("old style: ");
+    for (int x : tmp) std::printf("%d ", x);
+    std::printf("\n");
+
+    // C++20 ranges：从左到右读
+    auto result = v
+        | std::views::filter([](int x){ return x % 2 == 0; })
+        | std::views::transform([](int x){ return x * x; });
+
+    std::printf("ranges   : ");
+    for (int x : result) std::printf("%d ", x);
+    std::printf("\n");
+}
+```
+
+编译（**必须 C++20**）：
+
+```bash
+g++ -std=c++20 -o ranges_demo.exe ranges_demo.cpp && ./ranges_demo.exe
+```
+
+**实测输出：**
+
+```text
+old style: 4 16 36 64 100
+ranges   : 4 16 36 64 100
+```
+
+#### ranges 的三个核心优势
+
+1. **组合性**：`|` 管道，从左到右读，符合直觉
+2. **惰性求值**：不产生中间容器，边遍历边计算
+3. **能直接作用于容器**（不必写 `begin()`/`end()`）：`std::ranges::sort(v);`
+
+#### 常用 view
+
+| view | 作用 |
 | --- | --- |
-| 1 | [STL 算法与函数对象](./stl-algorithms-01) |
-| 2 | [lambda 深度](./stl-algorithms-02) |
-| 3 | [std::function：灵活但有代价](./stl-algorithms-03) |
-| 4 | [实战：一个综合例子](./stl-algorithms-04) |
+| `views::filter(pred)` | 过滤 |
+| `views::transform(f)` | 变换 |
+| `views::take(n)` | 取前 n 个 |
+| `views::drop(n)` | 丢前 n 个 |
+| `views::reverse` | 反转 |
+| `views::iota(a, b)` | 生成整数序列 |
+| `views::keys` / `views::values` | 取 map 的键/值 |
+| `views::enumerate`（**C++23**） | 带索引遍历 |
+
+```cpp
+// views_demo.cpp
+#include <vector>
+#include <ranges>
+#include <map>
+#include <cstdio>
+
+int main() {
+    std::vector<int> v{5, 3, 8, 1, 9, 2};
+
+    std::printf("first 3 sorted: ");
+    for (int x : v | std::views::filter([](int n){ return n > 2; })
+                   | std::views::take(3)) std::printf("%d ", x);
+    std::printf("\n");
+
+    std::printf("iota(1,6): ");
+    for (int x : std::views::iota(1, 6)) std::printf("%d ", x);
+    std::printf("\n");
+
+    std::map<std::string, int> m{{"a", 1}, {"b", 2}};
+    std::printf("map keys: ");
+    for (const auto& k : m | std::views::keys) std::printf("%s ", k.c_str());
+    std::printf("\n");
+
+    // 惰性：不会预先计算
+    auto lazy = std::views::iota(1) | std::views::take(5);
+    std::printf("lazy size concept: ");
+    for (int x : lazy) std::printf("%d ", x);
+    std::printf("\n");
+}
+```
+
+**实测输出：**
+
+```text
+first 3 sorted: 5 3 8
+iota(1,6): 1 2 3 4 5
+map keys: a b
+lazy size concept: 1 2 3 4 5
+```
+
+:::warning[view 是惰性的，且可能要求被引用对象存活]
+和 lambda 捕获一样，**view 不拥有数据**。把一个 view 存起来，而原始容器销毁了 → 悬空。
+
+另外部分 view（如 `filter`）的 `begin()` 不是 const 的，某些场景下需要额外注意。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 实战：一个综合例子
+
+```cpp
+// pipeline.cpp
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <numeric>
+#include <cstdio>
+
+struct Reading {
+    std::string sensor;
+    double value;
+    bool   valid;
+};
+
+int main() {
+    std::vector<Reading> data = {
+        {"temp",  23.5, true},
+        {"temp",  -999, false},   // 无效
+        {"humid", 60.0, true},
+        {"temp",  25.1, true},
+        {"humid", 62.3, true},
+        {"temp",  22.9, true},
+    };
+
+    // 1. 过滤出 temp 的有效读数
+    std::vector<double> temps;
+    for (const auto& r : data)
+        if (r.sensor == "temp" && r.valid) temps.push_back(r.value);
+
+    // 2. 统计
+    auto [mn, mx] = std::minmax_element(temps.begin(), temps.end());
+    double avg = std::accumulate(temps.begin(), temps.end(), 0.0) / temps.size();
+
+    std::printf("temp readings: ");
+    for (double t : temps) std::printf("%.1f ", t);
+    std::printf("\n");
+    std::printf("min=%.1f max=%.1f avg=%.2f  n=%zu\n",
+                *mn, *mx, avg, temps.size());
+
+    // 3. 排序后取中位数
+    std::sort(temps.begin(), temps.end());
+    std::printf("median=%.1f\n", temps[temps.size() / 2]);
+
+    // 4. 计数
+    std::printf("valid count   = %zu\n",
+                std::count_if(data.begin(), data.end(),
+                              [](const Reading& r){ return r.valid; }));
+    std::printf("any invalid?  = %s\n",
+                std::any_of(data.begin(), data.end(),
+                            [](const Reading& r){ return !r.valid; }) ? "yes" : "no");
+}
+```
+
+**实测输出：**
+
+```text
+temp readings: 23.5 25.1 22.9
+min=22.9 max=25.1 avg=23.83  n=3
+median=23.5
+valid count   = 5
+any invalid?  = yes
+```
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| `std::remove` 以为删了元素 | `size` 没变 | 用 erase-remove 或 C++20 `std::erase` |
+| 按引用捕获局部变量，lambda 逃逸 | UB，可能"看起来正常" | 按值捕获或初始化捕获 |
+| 捕获 `this`，对象先死 | UB | C++17 用 `[*this]` |
+| `[=]` 在成员函数里以为拷贝了成员 | 实际捕获的是 `this` 指针 | 显式写 `[*this]`（C++17）；C++20 起 `[=]` 捕 this 已弃用 |
+| 到处用 `std::function` | 不必要的间接调用 + 堆分配 | 立即调用的场景用模板参数 |
+| 调用空的 `std::function` | 抛 `bad_function_call` | 先 `if (f)` |
+| `mutable` 以为能改外部变量 | 只改了副本 | 要改外部就按引用捕获 |
+| `std::sort` 以为稳定 | 相等元素顺序改变 | 用 `stable_sort` |
+| ranges view 存起来后原容器销毁 | 悬空 | view 不拥有数据，注意生命周期 |
+| 对未排序容器用 `binary_search` | 结果错误 | 先 `sort` |
+
+### 自检清单
+
+- [ ] 说出算法库按功能分的 6 大类，每类举 2 个例子
+- [ ] 解释为什么 `std::remove` 不删除元素，写出 erase-remove 惯用法
+- [ ] 说出 `sort` / `stable_sort` / `nth_element` 的复杂度和稳定性差异
+- [ ] 列出 lambda 的 5 种捕获写法，并说明各自的生命周期含义
+- [ ] 解释为什么"按引用捕获 + lambda 逃逸"是 UB，即使它当时打印出了正确的值
+- [ ] 说出 `[=]` 在成员函数中的真实行为，以及 C++20 的变化
+- [ ] 说明 `std::function` 的三层代价，并知道何时不该用它
+- [ ] 写出把 lambda 作为函数参数传递的两种正确方式（模板 vs `std::function`）
+- [ ] 用 ranges 写出"过滤 + 变换 + 取前 N 个"的管道
+- [ ] 知道 view 是惰性的，以及它对被引用对象生命周期的要求
+
+### 下一步
+
+- 移动语义的底层 → [移动语义与完美转发](./move-semantics)
+- 泛型与约束 → [模板](./templates)
+- 嵌入式上能不能用 lambda/ranges → [嵌入式 C++ 实战](./embedded-cpp)
+- 回到 [C++ 主线导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

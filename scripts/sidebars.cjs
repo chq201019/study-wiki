@@ -128,8 +128,8 @@ const RUST_TOPICS = [
 ];
 const RUST_SIDEBAR = [
   {type: 'doc', id: 'software/rust/index', label: 'Rust 教程总入口'},
-  {type: 'category', label: 'C01–C24 章节', collapsed: true, items: RUST_CHAPTERS.map((c) => dirCategory('software/rust/' + c, undefined))},
-  {type: 'category', label: 'X-01–X-05 专题', collapsed: true, items: RUST_TOPICS.map(([d, label]) => dirCategory('software/rust/' + d, label))},
+  {type: 'category', label: 'C01–C24 章节', collapsed: true, items: RUST_CHAPTERS.map((c) => 'software/rust/' + c + '/index')},
+  {type: 'category', label: 'X-01–X-05 专题', collapsed: true, items: RUST_TOPICS.map(([d]) => 'software/rust/' + d + '/index')},
   linkItem('返回软件编程总览', '/docs/software/'),
 ];
 

@@ -1,114 +1,91 @@
 ---
-title: "C15 宏与元编程 · 章节索引"
-description: "C15 宏与元编程章节索引：从 macro_rules! 的模式匹配与重复展开，到 derive、属性与函数式过程宏，理解编译期代码生成"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C15 宏与元编程"
+description: "macro_rules 声明宏、匹配规则与卫生性，以及 derive/属性/函数式过程宏的入门结构。"
+sidebar_position: 15
+tags: ["软件编程"]
 ---
 
 # C15 宏与元编程
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 会写简单 `macro_rules!` 宏，理解 `expr`/`ident`/`ty`/`tt` 等片段与重复展开。
+- 知道宏与函数的区别：宏在编译期展开、匹配 token，必须生成合法语法。
+- 知道过程宏需要独立 `proc-macro` crate，能读懂 derive 宏的基本输入输出。
 
-## 主线正文（40 节）
+## 1. 声明宏
 
-1. [s01 · C15 宏与元编程宏的作用边界与函数泛型 trait 选型](./r08-s01-trait.md)
-2. [s02 · C15 宏与元编程 macro_rules 基本声明与调用位置](./r08-s02-macro-rules.md)
-3. [s03 · C15 宏与元编程片段说明符 expr 与表达式优先级](./r08-s03-expr.md)
-4. [s04 · C15 宏与元编程片段说明符 ident ty pat 对比](./r08-s04-ident-ty-pat.md)
-5. [s05 · C15 宏与元编程片段说明符 tt item literal block stmt](./r08-s05-tt-item-literal-block-stmt.md)
-6. [s06 · C15 宏与元编程重复展开 \$(...)* 与 \$(...)+](./r08-s06-section.md)
-7. [s07 · C15 宏与元编程重复分隔符与尾随分隔符规则](./r08-s07-section.md)
-8. [s08 · C15 宏与元编程嵌套重复与笛卡尔展开](./r08-s08-section.md)
-9. [s09 · C15 宏与元编程递归宏与停止条件设计](./r08-s09-section.md)
-10. [s10 · C15 宏与元编程宏展开调试与 cargo expand](./r08-s10-cargo-expand.md)
-11. [s11 · C15 宏与元编程声明宏卫生性与 mixed-site 行为](./r08-s11-mixed-site.md)
-12. [s12 · C15 宏与元编程宏内部局部变量命名与冲突避免](./r08-s12-section.md)
-13. [s13 · C15 宏与元编程 \$crate 路径与跨 crate 导出](./r08-s13-crate-crate.md)
-14. [s14 · C15 宏与元编程 #[macro_export] 作用域与宏重导出](./r08-s14-macro-export.md)
-15. [s15 · C15 宏与元编程宏生成 impl 与访问器方法](./r08-s15-impl.md)
-16. [s16 · C15 宏与元编程宏生成结构体与构造函数](./r08-s16-section.md)
-17. [s17 · C15 宏与元编程宏生成测试表与断言辅助](./r08-s17-section.md)
-18. [s18 · 状态机迷你语法](./r08-s18-dsl.md)
-19. [s19 · 宏展开信息与 compile_error 定位](./r08-s19-compile-error.md)
-20. [s20 · C15 宏与元编程宏与函数泛型 trait 选型对照](./r08-s20-trait.md)
-21. [s21 · C15 宏与元编程过程宏 crate 结构与 proc-macro 标志](./r08-s21-crate-proc-macro.md)
-22. [s22 · C15 宏与元编程过程宏 TokenStream 与 Span 基础](./r08-s22-tokenstream-span.md)
-23. [s23 · C15 宏与元编程 syn 解析 DeriveInput 字段列表](./r08-s23-syn-deriveinput.md)
-24. [s24 · C15 宏与元编程 syn 属性解析与 helper attribute](./r08-s24-syn-helper-attribute.md)
-25. [s25 · C15 宏与元编程 quote 生成代码与插值规则](./r08-s25-quote.md)
-26. [s26 · C15 宏与元编程 quote_spanned 与诊断跨度定位](./r08-s26-quote-spanned.md)
-27. [s27 · C15 宏与元编程 proc-macro2 测试与宿主兼容](./r08-s27-proc-macro2.md)
-28. [s28 · 最小字段统计派生](./r08-s28-derive.md)
-29. [s29 · 函数包装与日志注入](./r08-s29-section.md)
-30. [s30 · 解析键值参数](./r08-s30-section.md)
-31. [s31 · C15 宏与元编程 trybuild 界面测试与快照维护](./r08-s31-trybuild.md)
-32. [s32 · C15 宏与元编程 cargo expand 与 rustc 展开差异](./r08-s32-cargo-expand-rustc.md)
-33. [s33 · C15 宏与元编程 build.rs 代码生成与 rerun-if-changed](./r08-s33-build-rs-rerun-if-changed.md)
-34. [s34 · C15 宏与元编程 build.rs 传递 cfg 与链接搜索路径](./r08-s34-build-rs-cfg.md)
-35. [s35 · C15 宏与元编程 cfg_attr 与条件编译组合宏](./r08-s35-cfg-attr.md)
-36. [s36 · C15 宏与元编程 concat stringify env include 系列宏](./r08-s36-concat-stringify-env-include.md)
-37. [s37 · C15 宏与元编程 recursion_limit 与宏展开体积控制](./r08-s37-recursion-limit.md)
-38. [s38 · 重复定义与展开冲突](./r08-s38-section.md)
-39. [s39 · follow-set 与卫生性错误](./r08-s39-follow-set.md)
-40. [s40 · 声明宏 CRUD 与最小 derive 宏](./r08-s40-crud-derive.md)
+```rust
+macro_rules! square {
+    ($x:expr) => { $x * $x };
+}
 
-## 实验（12 节）
+macro_rules! map_vec {
+    ($($k:expr => $v:expr),* $(,)?) => {{
+        let mut m = std::collections::BTreeMap::new();
+        $( m.insert($k, $v); )*
+        m
+    }};
+}
 
-1. [实验 01 · C15 宏与元编程 macro_rules 生成 Flash 分区常量表实验](./r07-lab-01.md)
-2. [实验 02 · C15 宏与元编程 macro_rules 生成寄存器位域读写实验](./r07-lab-02.md)
-3. [实验 03 · C15 宏与元编程 macro_rules 解析 OTA 帧头字段偏移实验](./r07-lab-03.md)
-4. [实验 04 · C15 宏与元编程 macro_rules 重复展开擦除块测试实验](./r07-lab-04.md)
-5. [实验 05 · C15 宏与元编程 macro_rules 卫生性与局部变量捕获实验](./r07-lab-05.md)
-6. [实验 06 · C15 宏与元编程 macro_rules 可选参数与尾随逗号实验](./r07-lab-06.md)
-7. [实验 07 · C15 宏与元编程 macro_rules 递归计数生成槽位表实验](./r07-lab-07.md)
-8. [实验 08 · C15 宏与元编程 derive 宏生成固件校验和实现实验](./r07-lab-08.md)
-9. [实验 09 · C15 宏与元编程属性宏为存储函数注入耗时日志实验](./r07-lab-09.md)
-10. [实验 10 · C15 宏与元编程函数宏生成协议枚举转换实现实验](./r07-lab-10.md)
-11. [实验 11 · C15 宏与元编程 build.rs 生成 Flash 布局常量表实验](./r07-lab-11.md)
-12. [实验 12 · C15 宏与元编程 cargo expand 审查宏展开与体积实验](./r07-lab-12.md)
+fn main() {
+    assert_eq!(square!(4), 16);
+    let m = map_vec! {"a" => 1, "b" => 2,};
+    println!("{m:?}");
+}
+```
 
-## 错误案例（6 节）
+注意：
 
-1. [错误案例 01 · E0599 宏展开缺少 trait 导入](./r07-err-01.md)
-2. [错误案例 02 · E0425 宏内路径脱离调用点作用域](./r07-err-02.md)
-3. [错误案例 03 · 宏片段说明符后跟随非法 token](./r07-err-03.md)
-4. [错误案例 04 · 递归宏触达 recursion_limit](./r07-err-04.md)
-5. [错误案例 05 · 过程宏 crate 类型配置错误](./r07-err-05.md)
-6. [错误案例 06 · 宏规则顺序导致 OTA 分支未命中](./r07-err-06.md)
+- `$x * $x` 对复杂表达式可能被重复求值/优先级不同，应写成 `($x) * ($x)` 或只算一次。
+- 重复符号 `$(...)*` 支持 `,` `;` 等分隔符；谓词参数校验对类型更友好（如 `$x:ident`）。
+- 宏卫生性：宏内 `let` 变量通常不会与调用点同名变量冲突；需要引用定义点 crate 时用 `$crate`。
 
-## API 与工具链（4 节）
+## 2. 过程宏（derive / attribute / function-like）
 
-1. [API 与工具链 01 · C15 宏与元编程 syn Error to_compile_error 与 span 接口](./r07-api-01.md)
-2. [API 与工具链 02 · C15 宏与元编程 quote quote_spanned 与 TokenStream 接口](./r07-api-02.md)
-3. [API 与工具链 03 · C15 宏与元编程 proc_macro derive 与 helper attribute 接口](./r07-api-03.md)
-4. [API 与工具链 04 · C15 宏与元编程 build.rs OUT_DIR 与 include 生成代码接口](./r07-api-04.md)
+过程宏在独立 crate 中定义：
 
-## 习题讲解（3 节）
+```toml
+[lib]
+proc-macro = true
 
-1. [习题讲解 01 · 声明宏与过程宏生成存储布局的取舍](./r07-ex-01.md)
-2. [习题讲解 02 · 宏展开产生重复分区定义冲突](./r07-ex-02.md)
-3. [习题讲解 03 · OTA 帧头解析宏与边界测试](./r07-ex-03.md)
+[dependencies]
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+```
 
-## 本章要点
+```rust
+use proc_macro::TokenStream;
+use quote::quote;
+use syn::{parse_macro_input, DeriveInput};
 
-- macro_rules! 声明式宏按语法模式匹配并展开为代码，适合消除重复样板和创建领域专用语法。
-- 宏规则按顺序尝试匹配，重复模式可以接收可变数量参数，分隔符必须与调用处保持一致。
-- 声明式宏是卫生的，宏内部定义的变量不会与调用处变量冲突，但传入的标识符可以按预期使用。
-- 过程宏运行在编译期的独立 crate 中，包括 derive、属性宏与函数式宏，常用 syn 解析 TokenStream 并用 quote 生成代码。
-- 过程宏 crate 必须在 Cargo.toml 中设置 proc-macro 标志，且只能导出过程宏，不能同时导出普通函数。
-- cargo expand 可以把宏展开后的代码打印出来，是排查宏卫生性与展开错误的直接工具。
-- format_args!、concat!、stringify! 与 include_str! 等内置宏在编译期完成字符串或参数处理。
-- 宏应保持错误信息清晰，trybuild 可以用界面测试锁定编译失败的预期输出，避免升级后错误信息漂移。
+#[proc_macro_derive(Hello)]
+pub fn hello(input: TokenStream) -> TokenStream {
+    let ast = parse_macro_input!(input as DeriveInput);
+    let name = &ast.ident;
+    quote! {
+        impl #name {
+            pub fn hello() -> &'static str { stringify!(#name) }
+        }
+    }.into()
+}
+```
 
-## 常见错误与排查提示
+使用侧：`#[derive(Hello)] struct Sensor;`。调试过程宏可用 `cargo expand` 看展开结果；解析错误用 `syn::Error::to_compile_error`。
 
-- 宏规则重复模式的分隔符不匹配，调用时出现 no rules expected the token 错误。
-- 过程宏 crate 缺少 proc-macro 配置，编译器提示过程宏必须定义在 proc-macro crate 中。
-- 宏展开后类型不匹配且错误定位指向调用处，需要使用 cargo expand 查看实际展开代码。
-- 在宏中硬编码调用方变量名破坏卫生性或造成作用域混乱，应通过参数传入标识符。
+## 3. 常见错误
 
----
+| 错误 | 原因 | 处理 |
+| --- | --- | --- |
+| `no rules expected the token ...` | 宏模式与实际传入 token 不匹配 | 检查分隔符、末尾逗号与片段类型；先写最小调用例 |
+| `recursion limit reached` | 递归宏展开过深 | 优化展开结构或显式设置 `#![recursion_limit = "..."]` |
+| `macro expansion ignores ...` | 生成的语法不完整或重复定义 | `cargo expand` 查看，确保输出完整 item/表达式 |
+| 过程宏 crate 无法作为普通库 | `proc-macro = true` crate 只能导出过程宏 | 把公共辅助函数拆到普通 crate |
 
-**上一章**：[C14 异步编程 · 章节索引](../c14-async/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C16 Unsafe 与 FFI · 章节索引](../c16-unsafe-ffi/index.mdx)
+## 练习
+
+1. 写 `macro_rules! hashmap!` 支持 `{k => v, ...}` 和尾随逗号。
+2. 写一个 `#[derive(Describe)]` 生成 `fn describe() -> &'static str { "类型名" }`，用测试验证。
+
+**上一章**：[C14 异步编程](../c14-async/index.mdx) ｜ **下一章**：[C16 Unsafe 与 FFI](../c16-unsafe-ffi/index.mdx)

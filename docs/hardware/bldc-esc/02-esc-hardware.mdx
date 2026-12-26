@@ -1,41 +1,9 @@
 ---
-category: hardware
-description: 三相桥怎么选 MOSFET、栅极驱动与电荷泵怎么配、死区与过流保护怎么设、母线电容与布局怎么做、ESC 固件怎么组织：以 DRV8353 为例给出可复算的参数。
-id: 02-esc-hardware
+title: "栅极驱动与保护：把三相桥做稳"
+description: "三相桥怎么选 MOSFET、栅极驱动与电荷泵怎么配、死区与过流保护怎么设、母线电容与布局怎么做、ESC 固件怎么组织：以 DRV8353 为例给出可复算的参数。"
 sidebar_position: 2
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-01
-- 基础入门
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/lowpower
-- lowpower
-- topic/safety
-- safety
-- platform/hwgen
-- inplace
-title: 栅极驱动与保护：把三相桥做稳
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
 
 # 栅极驱动与保护：把三相桥做稳
 

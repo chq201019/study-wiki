@@ -1,56 +1,11 @@
 ---
-bench_review:
-category: reference
-description: 多平台 API 对照：Arduino ↔ ESP-IDF，并补充 STM32 HAL/LL、Pico SDK、Zephyr/nRF、AVR/8051/MSP430 与 Linux 用户态常用 API。
-id: api-map
+title: "Arduino ↔ IDF API 对照"
+description: "多平台 API 对照：Arduino ↔ ESP-IDF，并补充 STM32 HAL/LL、Pico SDK、Zephyr/nRF、AVR/8051/MSP430 与 Linux 用户态常用 API。"
 sidebar_position: 3
-sources:
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet、Pico SDK 2.1.x（cyw43_arch/lwIP）文档与 CYW43439 数据手册
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
-- Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
-- Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet（EEPROM/SPM/Bootloader/熔丝位）与 avr-libc Reference Manual（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-tags:
-- reference
-- rf-01
-- 基础入门
-- 通信总线
-- bus
-- can
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- topic/partition
-- partition
-- platform/avr
-title: Arduino ↔ IDF API 对照
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["速查表"]
 ---
 
-
-
-
-
-# 跨平台 API 对照（Arduino / ESP-IDF / STM32 / Pico SDK / Zephyr / Linux）
+# Arduino ↔ IDF API 对照
 
 ## 1. 程序结构
 

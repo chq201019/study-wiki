@@ -1,66 +1,9 @@
 ---
-category: software
-description: 为什么同样的 O(n) 能差几倍甚至几十倍；怎样用 clock_gettime、perf 和 time.perf_counter 做一次别人能复现的测量，以及摊还分析与嵌入式空间账怎么算。
-id: 01-complexity
+title: "复杂度与实测：O(n) 只是起点"
+description: "为什么同样的 O(n) 能差几倍甚至几十倍；怎样用 clock_gettime、perf 和 time.perf_counter 做一次别人能复现的测量，以及摊还分析与嵌入式空间账怎么算。"
 sidebar_position: 1
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
-- ISO/IEC 14882:2020 C++ 标准、cppreference.com 与 GCC/Clang 工具链文档
-- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-tags:
-- software
-- sw-01
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- motor
-- adc
-- inplace
-- RTOS并发调度
-- rtos-kernel
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- platform/c
-title: 复杂度与实测：O(n) 只是起点
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
-
-
 
 # 复杂度与实测：O(n) 只是起点
 
@@ -409,7 +352,7 @@ for i in range(40):
 - [数组与字符串：连续内存的代价与红利](./02-array-string)：把"缓存行"这件事落到具体的遍历和字符串处理上。
 - [链表：什么时候它真的比数组快](./03-linked-list)：用测量结果检验"链表插入 O(1)"这句话。
 - [Python 性能剖析](../python/perf)：`cProfile`、`timeit`、`py-spy` 的操作细节。
-- [内存错误四大类与检测](../c/memory-03)：测量之外，先保证程序没有越界和 UB。
+- [内存错误四大类与检测](../c/memory#part-03)：测量之外，先保证程序没有越界和 UB。
 
 ## 参考资料
 

@@ -1,41 +1,9 @@
 ---
-category: software
-description: 轮询、中断加标志、RTOS 队列三种事件模型怎么选；有界队列与背压、发布订阅与回调表、状态机三种写法，以及超时、重入、看门狗和事件日志。
-id: 02-events-state
+title: "事件驱动与状态机：把并发和时序写清楚"
+description: "轮询、中断加标志、RTOS 队列三种事件模型怎么选；有界队列与背压、发布订阅与回调表、状态机三种写法，以及超时、重入、看门狗和事件日志。"
 sidebar_position: 2
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- Python 3 Official Documentation 与 libgpiod/gpiozero 官方文档
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-01
-- 基础入门
-- GPIO/中断/定时器
-- RTOS并发调度
-- topic/concurrency
-- concurrency
-- topic/queue
-- queue
-- platform/rtos
-- inplace
-title: 事件驱动与状态机：把并发和时序写清楚
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # 事件驱动与状态机：把并发和时序写清楚
 

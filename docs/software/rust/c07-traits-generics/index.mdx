@@ -1,114 +1,88 @@
 ---
-title: "C07 Trait 与泛型 · 章节索引"
-description: "C07 Trait 与泛型章节索引：用 trait 抽象行为、用泛型约束复用逻辑，理解单态化、trait object、关联类型与孤儿规则"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C07 Trait 与泛型"
+description: "trait 定义与实现、泛型函数/结构体、trait bound、关联类型、impl Trait 与 dyn Trait。"
+sidebar_position: 7
+tags: ["软件编程"]
 ---
 
 # C07 Trait 与泛型
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 定义 trait 并用 `impl` 为类型实现；理解默认方法与 trait bound。
+- 用泛型编写可复用函数/结构体，能读懂 `where` 子句。
+- 区分静态分发 `impl Trait`/泛型与动态分发 `&dyn Trait`/`Box<dyn Trait>`。
 
-## 主线正文（40 节）
+## 1. Trait 与泛型
 
-1. [s01 · C07 Trait 与泛型 trait 定义与为自定义类型实现基础方法](./r04-s01-trait-definition-impl-basics.md)
-2. [s02 · C07 Trait 与泛型默认方法定义与实现类型覆盖策略](./r04-s02-default-method-override.md)
-3. [s03 · C07 Trait 与泛型 trait 关联函数与构造器约定](./r04-s03-associated-function-constructor.md)
-4. [s04 · C07 Trait 与泛型关联类型声明与 impl 中的具体类型绑定](./r04-s04-associated-type-basics.md)
-5. [s05 · C07 Trait 与泛型泛型函数单 trait 约束写法](./r04-s05-generic-function-bound.md)
-6. [s06 · C07 Trait 与泛型泛型结构体字段与 impl 约束](./r04-s06-generic-struct-bound.md)
-7. [s07 · C07 Trait 与泛型 where 子句组织多个 trait 约束](./r04-s07-where-clause-multi-bound.md)
-8. [s08 · C07 Trait 与泛型多重 trait 约束与能力组合](./r04-s08-multiple-trait-bounds.md)
-9. [s09 · C07 Trait 与泛型 supertrait 继承与父 trait 方法调用](./r04-s09-supertrait-requirements.md)
-10. [s10 · C07 Trait 与泛型静态分发与单态化代码生成观察](./r04-s10-static-dispatch-monomorphization.md)
-11. [s11 · C07 Trait 与泛型 trait object 与 dyn Trait 引用语义](./r04-s11-dyn-trait-basics.md)
-12. [s12 · C07 Trait 与泛型 Box dyn Trait 异构集合存储](./r04-s12-boxed-dyn-trait-collection.md)
-13. [s13 · C07 Trait 与泛型对象安全三条核心规则核对](./r04-s13-object-safety-rules.md)
-14. [s14 · C07 Trait 与泛型静态分发与动态分发性能取舍](./r04-s14-static-vs-dynamic-dispatch.md)
-15. [s15 · C07 Trait 与泛型 blanket impl 为受限类型统一扩展方法](./r04-s15-blanket-impl-extension.md)
-16. [s16 · C07 Trait 与泛型孤儿规则与 newtype 本地包装实现](./r04-s16-orphan-rule-newtype.md)
-17. [s17 · C07 Trait 与泛型关联类型与泛型参数建模对照](./r04-s17-associated-type-vs-generic-param.md)
-18. [s18 · C07 Trait 与泛型常见错误 E0277 trait 约束不满足诊断](./r04-s18-error-e0277-bound-diagnosis.md)
-19. [s19 · C07 Trait 与泛型常见错误 E0119 冲突实现修复路径](./r04-s19-error-e0119-coherence-fix.md)
-20. [s20 · C07 Trait 与泛型常见错误 E0038 对象安全破坏修复](./r04-s20-error-e0038-dyn-compat.md)
-21. [s21 · C07 Trait 与泛型高阶生命周期约束 for 与回调 trait](./r04-s21-advanced-bounds-hrtb.md)
-22. [s22 · C07 Trait 与泛型 impl Trait 参数位置与返回位置差异](./r04-s22-impl-trait-argument-return.md)
-23. [s23 · C07 Trait 与泛型 GAT 关联类型泛型预览与实践](./r04-s23-gat-associated-type-preview.md)
-24. [s24 · C07 Trait 与泛型运算符重载 Add 与 Mul 实现](./r04-s24-operator-overloading-add-mul.md)
-25. [s25 · C07 Trait 与泛型 From 与 Into 转换 trait 设计](./r04-s25-conversion-from-into.md)
-26. [s26 · C07 Trait 与泛型 TryFrom 与 TryInto 可失败转换](./r04-s26-conversion-tryfrom-tryinto.md)
-27. [s27 · C07 Trait 与泛型为自定义类型实现 Iterator 与 Item](./r04-s27-custom-iterator-trait-impl.md)
-28. [s28 · C07 Trait 与泛型插件式存储抽象 trait 边界设计](./r04-s28-plugin-storage-trait-design.md)
-29. [s29 · C07 Trait 与泛型插件式存储抽象项目拆解（一）需求与接口](./r04-s29-plugin-project-breakdown-a.md)
-30. [s30 · 多后端返回类型冲突与泛型封装](./r04-s30-debug-plugin-backend-conflict.md)
-31. [s31 · C07 Trait 与泛型 trait/泛型 30 题精讲（上）概念与签名](./r04-s31-trait-generic-30q-a.md)
-32. [s32 · C07 Trait 与泛型 trait/泛型 30 题精讲（下）找错与实现](./r04-s32-trait-generic-30q-b.md)
-33. [s33 · E0277 泛型约束与关联类型缺失](./r04-s33-debug-e0277-generic-bound.md)
-34. [s34 · E0119 冲突实现与 E0038 对象安全](./r04-s34-debug-e0119-e0038-plugin.md)
-35. [s35 · C07 Trait 与泛型章末项目「插件式存储抽象」trait 契约设计](./r04-s35-project-plugin-trait-design.md)
-36. [s36 · C07 Trait 与泛型章末项目「插件式存储抽象」内存与文件后端实现](./r04-s36-project-plugin-backends.md)
-37. [s37 · C07 Trait 与泛型章末项目「插件式存储抽象」泛型封装与 dyn 切换](./r04-s37-project-plugin-generic-wrapper.md)
-38. [s38 · C07 Trait 与泛型章末项目「插件式存储抽象」错误枚举与重试](./r04-s38-project-plugin-error-model.md)
-39. [s39 · C07 Trait 与泛型章末项目「插件式存储抽象」单元测试与契约测试](./r04-s39-project-plugin-tests.md)
-40. [s40 · C07 Trait 与泛型章末项目「插件式存储抽象」复盘与迁移验收](./r04-s40-project-plugin-review.md)
+```rust
+trait Sensor {
+    type Reading;
+    fn read(&mut self) -> Result<Self::Reading, String>;
+}
 
-## 实验（12 节）
+struct FakeTemp { hits: u8 }
 
-1. [实验 01 · C07 Trait 与泛型 trait 对象生命周期默认规则观察](./r03-lab-01.md)
-2. [实验 02 · C07 Trait 与泛型泛型 I2C 总线驱动抽象接口设计](./r03-lab-02.md)
-3. [实验 03 · C07 Trait 与泛型关联类型定义总线事务地址宽度](./r03-lab-03.md)
-4. [实验 04 · C07 Trait 与泛型对象安全约束与 Self 返回限制](./r03-lab-04.md)
-5. [实验 05 · C07 Trait 与泛型单态化后代码体积与调用开销](./r03-lab-05.md)
-6. [实验 06 · C07 Trait 与泛型 where 子句拆分多总线约束](./r03-lab-06.md)
-7. [实验 07 · C07 Trait 与泛型默认方法实现通用重试封装](./r03-lab-07.md)
-8. [实验 08 · C07 Trait 与泛型 impl Trait 参数与返回类型边界](./r03-lab-08.md)
-9. [实验 09 · C07 Trait 与泛型 supertrait 组合总线读写能力](./r03-lab-09.md)
-10. [实验 10 · C07 Trait 与泛型泛型 SPI 设备片选管理抽象](./r03-lab-10.md)
-11. [实验 11 · C07 Trait 与泛型外部类型实现本地扩展 trait](./r03-lab-11.md)
-12. [实验 12 · C07 Trait 与泛型泛型 UART 帧解析器 trait 约束](./r03-lab-12.md)
+impl Sensor for FakeTemp {
+    type Reading = f32;
+    fn read(&mut self) -> Result<f32, String> {
+        self.hits += 1;
+        Ok(25.0 + self.hits as f32)
+    }
+}
 
-## 错误案例（6 节）
+fn read_twice<S: Sensor<Reading = f32>>(s: &mut S) -> Result<f32, String> {
+    let a = s.read()?;
+    let b = s.read()?;
+    Ok((a + b) / 2.0)
+}
 
-1. [错误案例 01 · C07 Trait 与泛型 E0038 dyn 兼容性被泛型方法破坏](./r03-err-01.md)
-2. [错误案例 02 · C07 Trait 与泛型 E0277 I2C 错误类型缺少 From 转换](./r03-err-02.md)
-3. [错误案例 03 · C07 Trait 与泛型 E0207 关联类型未被 impl 约束](./r03-err-03.md)
-4. [错误案例 04 · C07 Trait 与泛型 E0119 本地与外置 trait 实现冲突](./r03-err-04.md)
-5. [错误案例 05 · C07 Trait 与泛型 E0046 trait 实现遗漏必需方法](./r03-err-05.md)
-6. [错误案例 06 · C07 Trait 与泛型 E0597 trait 对象引用的生命周期不足](./r03-err-06.md)
+fn main() {
+    let mut s = FakeTemp { hits: 0 };
+    println!("{:?}", read_twice(&mut s));
+}
+```
 
-## API 与工具链（4 节）
+`where` 子句适合复杂约束：
 
-1. [API 与工具链 01 · C07 Trait 与泛型 embedded-hal I2c trait 方法签名对照](./r03-api-01.md)
-2. [API 与工具链 02 · C07 Trait 与泛型 embedded-hal SpiDevice 事务模型](./r03-api-02.md)
-3. [API 与工具链 03 · C07 Trait 与泛型 PhantomData 在泛型总线句柄中的角色](./r03-api-03.md)
-4. [API 与工具链 04 · C07 Trait 与泛型泛型关联类型与迭代器 trait 组合](./r03-api-04.md)
+```rust
+fn print_all<T>(items: &[T])
+where
+    T: std::fmt::Display,
+{
+    for x in items { println!("{x}"); }
+}
+```
 
-## 习题讲解（3 节）
+## 2. 静态分发 vs 动态分发
 
-1. [习题讲解 01 · 单态化与动态分发取舍](./r03-ex-01.md)
-2. [习题讲解 02 · 对象安全被破坏的 trait](./r03-ex-02.md)
-3. [习题讲解 03 · 统一 I2C SPI UART 驱动门面](./r03-ex-03.md)
+```rust
+fn static_sum<I: Iterator<Item = i32>>(it: I) -> i32 { it.sum() }
 
-## 本章要点
+fn dynamic_sum(it: Box<dyn Iterator<Item = i32>>) -> i32 { it.sum() }
 
-- trait 定义一组共享行为，类型通过 impl Trait for Type 实现方法，默认方法可以减少重复样板代码。
-- 泛型函数在编译期单态化，为每个具体类型生成专用代码，适合零开销抽象和性能敏感路径。
-- trait object dyn Trait 通过虚表实现动态分发，适合运行时多态，但会产生间接调用成本并受对象安全规则限制。
-- 关联类型把 trait 的输出类型交给实现者指定，Iterator 的 Item 与 Deref 的 Target 都是典型例子。
-- where 子句可以集中书写多个 trait 约束与生命周期约束，比在尖括号内堆叠更易读也更容易维护。
-- blanket impl 为满足约束的所有类型统一实现 trait，孤儿规则则限制外部 trait 与外部类型同时出现。
-- impl Trait 作为参数是泛型语法糖，作为返回值表示不透明具体类型，调用者只知道它实现了指定 trait。
-- 静态分发适合性能敏感路径，动态分发适合插件式集合或减少编译期代码膨胀，实际项目常常混合使用。
+fn main() {
+    assert_eq!(static_sum(vec![1, 2, 3].into_iter()), 6);
+    let v = vec![4, 5];
+    assert_eq!(dynamic_sum(Box::new(v.into_iter())), 9);
+}
+```
 
-## 常见错误与排查提示
+- 泛型/`impl Trait`：单态化，性能好，但可能增加编译体积。
+- `dyn Trait`：运行时虚表调用，适合需要混合存放不同类型或减小体积的场景。
 
-- trait bound 未满足触发 E0277，应仔细阅读编译器建议的 help 并检查类型是否实现了必要 trait。
-- trait 含泛型方法或返回 Self 导致无法转为 trait object，需要拆分对象安全方法或改用枚举分发。
-- 为外部类型实现外部 trait 违反孤儿规则，可以通过 newtype 包装类型在本地实现。
-- 多个 impl 出现重叠导致 E0119 冲突，通常需要重新设计 trait 层次或使用标记 trait 区分。
+## 3. 常见错误
 
----
+| 错误 | 原因 | 修复 |
+| --- | --- | --- |
+| `E0277 trait bound ... is not satisfied` | 类型没实现所需 trait | 添加 `#[derive(...)]` 或手写 `impl`，检查是否要加 `where` |
+| `size for values of type ... cannot be known` | 直接存 `dyn Trait` | 用 `&dyn Trait` 或 `Box<dyn Trait>` |
+| 方法在 trait 里默认实现冲突 | 默认方法调用另一个未实现方法 | 补齐依赖方法或调整默认实现 |
+| 返回不同具体类型 | 函数返回位置类型需统一 | 返回 `Box<dyn Trait>` 或枚举分发 |
 
-**上一章**：[C06 结构体、枚举与模式匹配 · 章节索引](../c06-structs-enums-patterns/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C08 集合与迭代器 · 章节索引](../c08-collections-iterators/index.mdx)
+## 练习
+
+1. 为 `Point` 和 `Circle` 实现 `Shape { fn area(&self) -> f64; }`，用 `Vec<Box<dyn Shape>>` 求总面积。
+2. 写泛型函数 `fn max_by_key<T, K: Ord, F: Fn(&T) -> K>(items: &[T], f: F) -> Option<&T>`。
+
+**上一章**：[C06 结构体、枚举与模式匹配](../c06-structs-enums-patterns/index.mdx) ｜ **下一章**：[C08 集合与迭代器](../c08-collections-iterators/index.mdx)

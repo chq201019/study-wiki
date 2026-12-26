@@ -1,53 +1,11 @@
 ---
-category: reference
-description: 多平台移植指南：ESP32、STM32、RP2040/RP2350、nRF52、AVR、8051、MSP430 与 Linux 开发板的移植粒度、差异清单、步骤与验证回退。
+title: "跨型号移植指南"
+description: "多平台移植指南：ESP32、STM32、RP2040/RP2350、nRF52、AVR、8051、MSP430 与 Linux 开发板的移植粒度、差异清单、步骤与验证回退。"
 sidebar_position: 6
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- Microchip AT24C256/25AA256、ST M24C64、ON Semiconductor CAT24M01、Fujitsu MB85RC256V、Infineon FM24CL64B FRAM 数据手册（核验日期 2026-12-17）
-- Saleae Logic 2、Tektronix/Keysight/Rohde & Schwarz 示波器、Keysight N2820A 电流探头、OTII Arc 与程控电源手册（核验日期 2026-12-17）
-tags:
-- reference
-- rf-07
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/motor
-- motor
-- topic/power
-- topic/pwm
-- topic/adc
-- power
-- pwm
-- adc
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/esp
-title: 跨型号移植指南
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["速查表"]
 ---
 
-
-
-
-
-# 跨型号 / 跨平台移植指南
+# 跨型号移植指南
 
 本教程全程基于 **ESP32-S3**，但真实项目里换芯片是常事：缺货、降本、客户指定、性能不够。换型号时最危险的不是"不会写新外设"，而是**以为自己会**——把旧代码原样搬过去，编译能过，运行到某个边界才炸。
 
@@ -383,7 +341,7 @@ flowchart LR
 | 低功耗 |  |  |
 
 ## 遗留问题
-- 
+-
 ```
 
 这份记录的价值在于**"依据"那一列**：写不出型号、文档和章节，就说明这个结论是猜的。

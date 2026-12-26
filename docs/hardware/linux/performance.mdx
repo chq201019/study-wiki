@@ -1,45 +1,9 @@
 ---
-category: hardware
-description: 先测量再优化、perf top/record/report 的用法、火焰图怎么读、strace 与 ltrace 的分工、以及 USE 方法排查系统瓶颈。
-id: performance
+title: "性能分析：perf 与火焰图"
+description: "先测量再优化、perf top/record/report 的用法、火焰图怎么读、strace 与 ltrace 的分工、以及 USE 方法排查系统瓶颈。"
 sidebar_position: 17
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-05
-- 基础入门
-- 通信总线
-- bus
-- platform/mixed
-- uart
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/trace
-- trace
-- platform/hwgen
-- inplace
-title: 性能分析：perf 与火焰图
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 性能分析：perf 与火焰图
 

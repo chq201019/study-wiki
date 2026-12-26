@@ -1,48 +1,11 @@
 ---
-category: hardware
-description: 单核 RISC-V 160MHz、400KB SRAM、22 个 GPIO 里 12 到 17 给 Flash、18/19 是 USB、20/21 是串口、没有 PSRAM 也没有 DAC、ADC2 与 WiFi 共享且部分批次不稳
+title: "ESP32-C3（ESP32-C3-DevKitM-1）"
+description: "单核 RISC-V 160MHz、400KB SRAM、22 个 GPIO 里 12 到 17 给 Flash、18/19 是 USB、20/21 是串口、没有 PSRAM 也没有 DAC、ADC2 与 WiFi 共享且部分批次不稳"
 sidebar_position: 3
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide (v5.3+ I2C/SPI/UART/TWAI 驱动章节, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Raspberry Pi RP2040/RP2350 Datasheet (I2C/SPI/UART/PIO 章节) 与 Pico SDK C/C++ API 文档
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-01
-- 基础入门
-- 通信总线
-- bus
-- platform/esp
-- spi
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/trace
-- trace
-- inplace
-title: ESP32-C3（ESP32-C3-DevKitM-1）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# ESP32-C3
+# ESP32-C3（ESP32-C3-DevKitM-1）
 
 **如果你现在只想知道该不该买：做小联网节点、智能开关、传感器上报，C3 够；要接摄像头、屏幕、音频、跑大缓冲，别买 C3，直接上 [ESP32-S3](./esp32-s3)。** C3 是乐鑫 ESP32 家族里最便宜的「小杯」：一颗单核 RISC-V、WiFi 加 BLE、十几块钱一块板，生态已经成熟，跟着站内教程学完全没问题。
 

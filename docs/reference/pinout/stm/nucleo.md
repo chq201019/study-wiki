@@ -1,7 +1,8 @@
 ---
 title: "ST 官方 NUCLEO 开发板（NUCLEO-64 系列） 引脚映射"
-sidebar_label: "ST 官方 NUCLEO 开发板（NUCLEO-64 系列）"
 description: "ST 官方 NUCLEO 开发板（NUCLEO-64 系列） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 7
+tags: ["速查表"]
 ---
 
 # ST 官方 NUCLEO 开发板（NUCLEO-64 系列） 引脚映射

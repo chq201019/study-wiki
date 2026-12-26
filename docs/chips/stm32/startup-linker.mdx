@@ -1,49 +1,9 @@
 ---
-category: chips
-description: 从上电到 main 之间到底发生了什么、.data 和 .bss 怎么处理、链接脚本怎么读怎么改、栈和堆的大小在哪配置。
-id: startup-linker
+title: "09 启动流程与链接脚本"
+description: "从上电到 main 之间到底发生了什么、.data 和 .bss 怎么处理、链接脚本怎么读怎么改、栈和堆的大小在哪配置。"
 sidebar_position: 9
-sources:
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- STC8H/STC15 Technical Reference Manual and Keil C51 User Guide
-- Texas Instruments MSP430 Family User's Guide (SLAU144) and Device Datasheet
-- Microchip ATmega328P/ATmega2560 Datasheet（ADC、Timer0/1/2、PWM 章节）与 avr-libc Reference Manual
-- STC8H 系列 Technical Reference Manual（ADC、PWM、时钟与低功耗章节）与 Keil C51 / SDCC 用户指南
-- Texas Instruments MSP430x2xx Family User's Guide SLAU144 与 MSP430G2553 Datasheet（ADC10、Timer_A、DTC、低功耗章节）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Microchip ATmega328P/ATmega2560/ATtiny85 Datasheet（SPI/TWI/Timer PWM/ADC）与 avr-libc Reference Manual、U8g2 库文档（核验日期 2026-12-17）
-- STC8H 系列 Technical Reference Manual（SPI/PWM/ADC/IAP）与 Keil C51/SDCC 用户指南（核验日期 2026-12-17）
-- Texas Instruments MSP430x2xx/5xx Family User's Guide（USCI SPI/I2C、Timer_A PWM、ADC12_B）与 MSP430G2553/F5529/FR5969 Datasheet（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
-tags:
-- chips
-- ch-05
-- 基础入门
-- 模拟电源电机电池
-- pwm
-- adc
-- inplace
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/amplifier
-- amplifier
-- topic/audio-dsp
-- audio-dsp
-- topic/measurement
-- measurement
-- platform/stm
-title: 09 启动流程与链接脚本
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["其他芯片"]
 ---
-
-
-
 
 # 09 启动流程与链接脚本
 

@@ -1,53 +1,721 @@
 ---
-category: software
-description: C 的类型系统讲透：定宽类型 stdint.h、整数提升与 usual arithmetic conversions、运算符优先级、控制流，以及 switch 的四个经典陷阱。所有大小都用 sizeof 实测。
-id: syntax
+title: "语法基础"
+description: "C 的类型系统讲透：定宽类型 stdint.h、整数提升与 usual arithmetic conversions、运算符优先级、控制流，以及 switch 的四个经典陷阱。所有大小都用 sizeof 实测。"
 sidebar_position: 3
-sources:
-- The Rust Programming Language / Cargo Book / docs.rust-lang.org
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- Python 3 Official Documentation 与 libgpiod/gpiozero 官方文档
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- The Rust Programming Language（edition 2024, rustc 1.85+）、std::net、tokio 1.x、embedded-io 0.6、embassy-net 0.6 与 rustls 0.23 官方文档（核验日期 2026-12-16）
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
-- The Rust Programming Language（edition 2024，rustc 1.85+）、std::fs、embedded-storage 0.3、littlefs2 0.6、sequential-storage 4.x 与 embedded-rust Book（核验日期 2026-12-17）
-- Embedded Rust Book、embedded-storage 0.3、embedded-hal 1.0、probe-rs 0.27 与 defmt 0.3 官方文档（核验日期 2026-12-17）
-- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-tags:
-- software
-- sw-02
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/c
-title: 语法基础（分页版·C）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 语法基础
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 语法基础（C）
 
-# 语法基础（分页版·C）
+**本页学什么**
 
-本页原为 694 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+- C 的类型系统到底由什么决定——为什么 `int` 的大小"不一定"
+- `stdint.h` 定宽类型为什么是嵌入式的必需品
+- 整数提升（integer promotion）和常规算术转换（usual arithmetic conversions）的真实规则
+- 全部运算符与优先级表
+- 控制流，以及 `switch` 的四个陷阱
+- 哪些行为是"实现定义的"、哪些是"未定义的"
 
-| # | 页面 |
-| --- | --- |
-| 1 | [语法基础](./syntax-01) |
-| 2 | [运算符](./syntax-02) |
-| 3 | [`_Static_assert`：编译期断言](./syntax-03) |
+这页看起来是"基础"，但它是**最容易埋雷的地方**。因为 C 的类型系统有大量"看起来能过、实际是错的"写法——尤其是隐式转换。
+
+### 一、类型系统的第一原则：C 不规定具体大小
+
+这是 C 和 Java/C# 最根本的区别：**C 标准不规定 `int` 占几个字节**，只规定最小范围和大小关系。
+
+标准（C17 5.2.4.2.1 附近的实现定义限制）要求的最小值：
+
+| 类型 | 标准保证的最小范围 | 常见实现 |
+| --- | --- | --- |
+| `char` | 至少 8 位 | 8 位 |
+| `short` | 至少 16 位 | 16 位 |
+| `int` | 至少 16 位 | **32 位**（现代几乎都是） |
+| `long` | 至少 32 位 | **Windows 32 位 / Linux 64 位** |
+| `long long` | 至少 64 位 | 64 位 |
+| 指针 | 不保证与任何整型等宽 | 32/64 位 |
+
+标准只保证大小关系：
+
+```text
+sizeof(char) <= sizeof(short) <= sizeof(int) <= sizeof(long) <= sizeof(long long)
+```
+
+以及 `sizeof(char) == 1`（**这是标准唯一保证的绝对大小**，注意单位是字节不是位）。
+
+#### 实测：本机各类型大小
+
+```bash
+gcc -std=c17 -Wall layout.c -o layout.exe && ./layout.exe
+```
+
+```text
+char=1 short=2 int=4 long=4 longlong=8 ptr=8 float=4 double=8
+```
+
+以及定宽类型：
+
+```text
+int8=1 uint8=1 int16=2 int32=4 int64=8
+intptr=8 size_t=8 intmax=8
+```
+
+:::danger[`long` 是跨平台头号陷阱]
+本机（Windows x86-64，**LLP64** 数据模型）`long` 是 **4 字节**。
+Linux/macOS x86-64（**LP64**）`long` 是 **8 字节**。
+
+```c
+long x = 1L << 40;   /* Windows 上溢出，Linux 上正常 */
+```
+
+**永远不要用 `long` 表示"64 位整数"。** 用 `int64_t`。
+
+ESP32 (Xtensa) 是 32 位，`long` 是 4 字节；ESP32-C3 等 RISC-V 也是 32 位。**在嵌入式上 `int` 和 `long` 常常都是 4 字节**，这又是另一种组合。
+:::
+
+#### 数据模型速查
+
+| 模型 | `int` | `long` | 指针 | 典型平台 |
+| --- | --- | --- | --- | --- |
+| ILP32 | 32 | 32 | 32 | 32 位 MCU、ESP32 |
+| LP64 | 32 | 64 | 64 | Linux/macOS x86-64 |
+| **LLP64** | 32 | **32** | 64 | **Windows x86-64（本机）** |
+
+### 二、`stdint.h`：嵌入式的定宽类型
+
+因为 C 不保证大小，C99 引入了 `<stdint.h>`，提供**保证宽度**的类型。
+
+#### 精确宽度类型（可选，但主流平台全都有）
+
+`int8_t` `int16_t` `int32_t` `int64_t`
+`uint8_t` `uint16_t` `uint32_t` `uint64_t`
+
+标准说这些是**可选**的——只有在实现确实有对应宽度的类型时才提供。但现代平台（含所有 ESP32/STM32 工具链）都有，可以放心用。
+
+#### 最小宽度类型（保证存在）
+
+`int_least8_t` ... `int_least64_t`：至少这么宽，可能更宽。
+
+#### 最快宽度类型
+
+`int_fast8_t` ... `int_fast64_t`：**最快**的、至少这么宽的类型。在 32 位 MCU 上 `int_fast8_t` 常常就是 32 位的 `int`——因为 CPU 处理 32 位最快。
+
+#### 指针宽度整型
+
+- `intptr_t` / `uintptr_t`：能**无损存放一个 void 指针**的整型
+- `intmax_t` / `uintmax_t`：最宽的整型
+
+#### 极限值宏
+
+`INT8_MIN` `INT8_MAX` `UINT8_MAX` `INT32_MAX` `UINT32_MAX` `INT64_MAX` ...
+
+实测：
+
+```text
+INT_MAX=2147483647 INT_MIN=-2147483648 UINT_MAX=4294967295
+CHAR_BIT=8 sizeof(int)=4
+```
+
+`CHAR_BIT` 来自 `<limits.h>`，是"一个字节有多少位"——绝大多数平台是 8，但标准允许更大。**DSP 等特殊硬件上可能是 16 或 32。**
+
+:::tip[嵌入式类型选用准则]
+1. **需要确定宽度时（寄存器、协议报文、持久化数据）→ 用 `uint32_t` 等定宽类型**，绝不用 `int`/`long`
+2. **循环计数、数组下标 → 用 `size_t`**（它是 `sizeof` 的结果类型，无符号）
+3. **只是临时计算、不关心宽度 → 用 `int`**（它是"自然字长"，通常最快）
+4. **存放指针值的整数 → 用 `uintptr_t`**，不要 `unsigned long`
+5. **不要对 `size_t` 做减法比较**（见 [陷阱页](./pitfalls)）
+
+ESP-IDF 源码里 `uint32_t`、`size_t`、`int` 占绝大多数，偶尔见 `uint8_t`。`long` 基本不出现。
+:::
+
+#### `char` 的符号性是实现定义的
+
+这是最容易忽略的一条：**`char` 到底是有符号还是无符号，标准没规定**。
+
+- x86（gcc/clang/MSVC）：`char` **有符号**（范围 -128 ～ 127）
+- ARM：历史上**无符号**，但现代 ARM 编译器（armclang、arm-none-eabi-gcc）默认**有符号**
+- ESP32 (Xtensa gcc)：**有符号**
+
+```c
+char c = 200;      /* 有符号平台上变成 -56 */
+if (c > 100) { }   /* 有符号平台上为假！ */
+```
+
+**正确做法**：需要数值运算时显式写 `signed char` 或 `unsigned char`。处理字节流（串口、网络报文、Flash 数据）一律用 `uint8_t`。
+
+实测字节序时就用 `unsigned char *` 读内存，正是这个原因。
+
+### 三、字符字面量：C 和 C++ 不同
+
+实测：
+
+```text
+sizeof(char)       = 1
+sizeof('a')        = 4  <-- C char literal is int!
+sizeof("abc")      = 4 (includes NUL)
+```
+
+:::warning[C 的字符常量是 `int` 不是 `char`]
+在 C 里 `'a'` 的类型是 **`int`**，所以 `sizeof('a') == 4`（本机）。这和 C++ 不同——C++ 里 `sizeof('a') == 1`。
+
+这条在写跨 C/C++ 的头文件时会造成实际差异，`_Generic` 或模板代码里尤其要小心。
+:::
+
+另外 `"abc"` 是**字符串字面量**，类型是 `char[4]`（含结尾的 `'\0'`），所以 `sizeof("abc") == 4`。而 `strlen("abc") == 3`。
+
+### 四、整数提升与常规算术转换
+
+这是 C 类型系统里**最重要也最反直觉**的部分。
+
+#### 整数提升（integer promotion）
+
+规则：任何表达式中，**比 `int` 窄的整型（`char`、`short`、位域、`enum`、以及它们的 signed/unsigned 版本）会先被转换成 `int`**；如果 `int` 装不下所有值，则转成 `unsigned int`。
+
+```c
+uint8_t a = 200, b = 100;
+uint8_t c = a + b;      /* 实际按 int 计算 300，再截断赋回 uint8_t → 44 */
+```
+
+`a + b` 的类型是 **`int`** 而不是 `uint8_t`。所以运算不会在 8 位处回绕，而是在赋值回 `uint8_t` 时才截断。
+
+#### 常规算术转换（usual arithmetic conversions）
+
+当二元运算符两侧类型不同时，按这个顺序对齐：
+
+```mermaid
+flowchart TD
+    A["两侧类型不同"] --> B{"有一侧是<br/>long double / double / float?"}
+    B -->|是| C["转成其中最大的浮点类型"]
+    B -->|否| D["先对两侧做整数提升"]
+    D --> E{"提升后类型相同?"}
+    E -->|是| F["结束"]
+    E -->|否| G{"同为有符号<br/>或同为无符号?"}
+    G -->|是| H["转成等级较低→较高<br/>的那个"]
+    G -->|否| I{"无符号侧等级<br/>>= 有符号侧?"}
+    I -->|是| J["转成无符号侧的类型"]
+    I -->|否| K{"有符号侧能表示<br/>无符号侧所有值?"}
+    K -->|能| L["转成有符号侧的类型"]
+    K -->|不能| M["转成有符号侧<br/>对应的无符号类型"]
+```
+
+**关键结论**：只要表达式里混进了无符号类型，结果就极可能变成无符号。
+
+#### 实测：混用有符号与无符号
+
+```c
+int i = -1;
+unsigned int ui = 1;
+printf("-1 < 1u        ? %s\n", (-1 < 1u) ? "true" : "false");
+printf("-1 > 0u        ? %s\n", (-1 > 0u) ? "true" : "false");
+printf("i < ui         ? %s\n", (i < ui) ? "true" : "false");
+```
+
+```text
+-1 < 1u        ? false  (because -1 converts to huge unsigned)
+(int)(-1 < 1u) = 0
+-1 > 0u        ? true
+i < ui        ? false
+```
+
+**`-1 < 1u` 是 false！** 因为 `-1` 被转换成 `unsigned int`，变成 4294967295。
+
+:::danger[`sizeof` 与负数比较的经典坑]
+```c
+int n = -1;
+if (sizeof(int) > n) { /* ... */ }
+```
+实测输出：`if (sizeof(int) > n) -> false`
+
+因为 `sizeof` 的结果是 `size_t`（无符号），`n` 被转换成 `size_t` 变成巨值，`4 > 巨大值` 为假。
+
+**正确写法**：`if ((int)sizeof(int) > n)` 或 `if (sizeof(int) > (size_t)n)` 并确认 `n >= 0`。最稳妥是先保证 `n` 非负再用 `size_t`。
+:::
+
+#### 实测：哪些溢出是定义的
+
+```c
+unsigned int u = UINT_MAX;
+printf("UINT_MAX + 1 = %u\n", u + 1u);
+```
+
+```text
+UINT_MAX + 1 = 0
+```
+
+**无符号整数回绕是标准明确规定的**（模 2^N），可以依赖。
+
+而有符号溢出是 **UB**：
+
+```c
+#include <limits.h>
+static int add_wrap(int a, int b) { return a + b; }
+int main(void) {
+    int r = add_wrap(INT_MAX, 1);
+    printf("INT_MAX + 1 = %d\n", r);
+}
+```
+
+在本机 `-O0` 和 `-O2` 下都打印了：
+
+```text
+INT_MAX + 1 = -2147483648
+negative!
+```
+
+但用 UBSan 编译后运行：
+
+```bash
+clang -fsanitize=undefined -fno-sanitize-recover=all -g -O0 sovf.c -o sovf_u.exe
+./sovf_u.exe
+```
+
+```text
+C:\cprobe\sovf.c:4:46: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior C:\cprobe\sovf.c:4:46
+```
+
+:::caution[别被"看起来正确"骗了]
+上面 `-O0`/`-O2` 都打印了 `-2147483648`，这**只是本实现的偶然行为**（编译器恰好用了二补数回绕指令）。标准说的是 UB，编译器完全有权：
+
+- 让这段代码返回任意值
+- 假设它永不发生，从而删掉依赖它的分支
+- 让程序崩溃
+
+**不要依赖它。** 需要回绕语义就用无符号类型；需要检测溢出就在运算前判断或用 `__builtin_add_overflow`。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 运算符（C）
+
+### 优先级表（从高到低）
+
+| 优先级 | 运算符 | 结合性 |
+| --- | --- | --- |
+| 1 | `()` `[]` `->` `.` `++`(后缀) `--`(后缀) | 左 → 右 |
+| 2 | `!` `~` `++`(前缀) `--`(前缀) `+`(一元) `-`(一元) `*` `&` `sizeof` `_Alignof` `(类型)` | 右 → 左 |
+| 3 | `*` `/` `%` | 左 → 右 |
+| 4 | `+` `-` | 左 → 右 |
+| 5 | `<<` `>>` | 左 → 右 |
+| 6 | `<` `<=` `>` `>=` | 左 → 右 |
+| 7 | `==` `!=` | 左 → 右 |
+| 8 | `&` | 左 → 右 |
+| 9 | `^` | 左 → 右 |
+| 10 | `\|` | 左 → 右 |
+| 11 | `&&` | 左 → 右 |
+| 12 | `\|\|` | 左 → 右 |
+| 13 | `?:` | 右 → 左 |
+| 14 | `=` `+=` `-=` `*=` `/=` `%=` `<<=` `>>=` `&=` `^=` `\|=` | 右 → 左 |
+| 15 | `,`（逗号运算符） | 左 → 右 |
+
+:::warning[两个必背的优先级事实]
+1. **`&` 和 `|` 的优先级低于 `==`**。所以 `if (flags & MASK == MASK)` 会被解析成 `flags & (MASK == MASK)`——**必须写括号**：`if ((flags & MASK) == MASK)`
+2. **`<<` `>>` 的优先级低于 `+`**。`1 << 2 + 1` 是 `1 << 3` = 8，不是 `(1 << 2) + 1` = 5
+:::
+
+### 短路求值
+
+`&&` 和 `||` **保证从左到右求值，且短路**：
+
+```c
+if (p != NULL && p->field == 1) { }   /* p 为 NULL 时不会解引用 */
+if (idx < n || expensive_check()) { } /* idx < n 为真时不调用第二个 */
+```
+
+这不只是优化，**是标准保证的语义**，可以安全依赖。逗号运算符 `,`、三元 `?:` 和逻辑运算符是 C 中**仅有的、有明确求值顺序保证**的几个地方。
+
+### 位移运算符的 UB 清单
+
+实测：
+
+```text
+1 << 30     = 1073741824
+1u << 31    = 2147483648
+1 << 31     = -2147483648
+```
+
+注意 `1 << 31` 对有符号 `int` 而言是 **UB**（结果不能被 `int` 表示）。写代码时位移常量一律加 `u` 后缀：`1u << 31`。
+
+位移的 UB / 实现定义清单：
+
+| 情况 | 分类 | 说明 |
+| --- | --- | --- |
+| 左移位数 >= 位宽 | **UB** | 实测：`shift exponent 32 is too large for 32-bit type 'int'` |
+| 左移负数 | **UB** | `-1 << 1` |
+| 左移有符号数导致结果不可表示 | **UB** | `1 << 31`（32 位 int） |
+| 右移负数 | **实现定义** | gcc/clang 用**算术右移**（补符号位） |
+| 右移位数 >= 位宽 | **UB** | 同左移 |
+
+实测右移负数的实现定义行为：
+
+```text
+(int8_t)-1 >> 1      = -1
+(uint8_t)0xFF >> 1   = 127
+(int)0x80000000 >> 1 = -1073741824
+(unsigned)0x80000000u >> 1 = 1073741824
+```
+
+`(int)0x80000000 >> 1` 得到 `-1073741824` 而不是 `1073741824`——因为**算术右移补符号位**；`0x80000000` 这个字面量本身是 `unsigned int`，不加强转就是逻辑右移、得到 `1073741824`。
+
+要逻辑右移（补 0），**先把操作数转成无符号**。
+
+### 序列点：不要在一个表达式里改同一个变量两次
+
+```c
+int x = 1;
+int y = x++ + x++;
+```
+
+编译器警告：
+
+```text
+warning: multiple unsequenced modifications to 'x' [-Wunsequenced]
+```
+
+实测打印了 `y = 3`，但这**是未定义行为**，值完全没保证：不同编译器、不同优化级别可能给不同结果，也可能给 `2` 或 `4`。
+
+:::danger[序列点规则核心]
+C 标准规定：在两个**序列点**之间，一个对象最多只能被修改一次，且如果被修改，则它的值只能被用于"计算新值"这一个目的。违反即为 UB。
+
+序列点出现在：`;` 结尾、`&&`、`||`、`?:`、逗号运算符、函数调用（**所有实参求值完之后**进入函数体之前）。
+
+**注意函数调用不算"每个实参之间的序列点"**——实参的求值顺序是**未指定**的：
+
+```c
+f(g(), h());   /* g 和 h 谁先调用？未指定，不要依赖 */
+printf("%d %d", i++, i++);   /* 未指定顺序 + 两次修改 = UB */
+```
+:::
+
+### 六、控制流
+
+#### 分支
+
+```c
+if (cond1) {
+    /* ... */
+} else if (cond2) {
+    /* ... */
+} else {
+    /* ... */
+}
+```
+
+:::warning[悬空 else（dangling else）]
+`else` 总是绑定到**最近的、未配对的 `if`**，和缩进无关。
+
+实测：
+
+```c
+int a = 1, b = 0;
+if (a)
+    if (b)
+        printf("  inner\n");
+    else
+        printf("  else binds to INNER if (b=%d)\n", b);
+```
+
+输出：
+
+```text
+  else binds to INNER if (b=0)
+```
+
+尽管 `else` 的缩进对齐了外层 `if`，它绑定的仍是内层 `if (b)`。
+
+编译器会警告：
+
+```text
+warning: add explicit braces to avoid dangling else [-Wdangling-else]
+```
+
+**正确做法：永远加花括号**，即使只有一行。这是嵌入式编码规范（MISRA、ESP-IDF 风格）的强制要求。
+:::
+
+#### 循环
+
+```c
+while (cond) { }        /* 先判断 */
+do { } while (cond);    /* 后判断，至少执行一次 */
+for (init; cond; iter) { }
+```
+
+C99 起 `for` 的 `init` 部分可以声明变量，其作用域限于循环：
+
+```c
+for (size_t i = 0; i < n; i++) { }   /* i 只在循环内可见 */
+```
+
+`break` 跳出**最近的一层**循环/switch；`continue` 跳到下一次迭代（在 `for` 中会先执行 `iter` 部分）。
+
+:::tip[遍历数组用 `size_t` 不用 `int`]
+```c
+for (size_t i = 0; i < n; i++) { arr[i] = 0; }
+```
+用 `int` 当 `n` 超过 `INT_MAX` 会溢出；用 `size_t` 与 `sizeof` 结果类型一致，不会有符号/无符号混用警告。
+:::
+
+#### `goto`
+
+C 有 `goto`，在嵌入式里有一个**正当用途**：统一错误清理路径。
+
+```c
+int init_hw(void) {
+    int ret = 0;
+    if (clk_init() != 0) { ret = -1; goto fail_clk; }
+    if (gpio_init() != 0) { ret = -2; goto fail_gpio; }
+    if (dma_init() != 0) { ret = -3; goto fail_dma; }
+    return 0;
+
+fail_dma:
+    gpio_deinit();
+fail_gpio:
+    clk_deinit();
+fail_clk:
+    return ret;
+}
+```
+
+这是 Linux 内核和很多嵌入式代码的标准写法——**只向下跳转做清理**，不要向上跳（会形成难懂的循环）。
+
+### 七、`switch` 的四个陷阱
+
+`switch` 的语义是：把**控制表达式提升为整型**后与各个 `case` 常量比较，跳转到匹配的标签，`case` 标签本身不产生任何代码——它只是**跳转目标**。
+
+#### 陷阱 1：贯穿（fallthrough）
+
+实测代码：
+
+```c
+int v = 1;
+switch (v) {
+    case 1:
+        printf("  case1 runs\n");
+    case 2:
+        printf("  case2 runs (fallthrough!)\n");
+        break;
+    case 3:
+        printf("  case3\n");
+}
+```
+
+输出：
+
+```text
+  case1 runs
+  case2 runs (fallthrough!)
+```
+
+`case 1` 后面没有 `break`，执行流**继续往下掉**进了 `case 2`。`case` 标签不阻断执行。
+
+编译器（`-Wextra -Wimplicit-fallthrough`）会警告：
+
+```text
+C:\cprobe\switch.c:9:9: warning: unannotated fall-through between switch labels [-Wimplicit-fallthrough]
+C:\cprobe\switch.c:9:9: note: insert '__attribute__((fallthrough));' to silence this warning
+```
+
+**每个 case 结尾都要 `break`**，除非你确实要贯穿——那时显式注释或用 `__attribute__((fallthrough));` 标注（C23 有 `[[fallthrough]]`）。
+
+#### 陷阱 2：`default` 可以放在任何位置——但不改变匹配逻辑
+
+实测：
+
+```c
+switch (v) {      /* v == 1 */
+    default:
+        printf("  default hit\n");
+        break;
+    case 1:
+        printf("  case1 hit\n");
+}
+```
+
+输出：
+
+```text
+  case1 hit
+```
+
+`default` 写在最前面**不代表它优先**。匹配规则不变：先找匹配的 `case`，找不到才走 `default`。位置只影响"掉进去"的顺序。
+
+但注意：如果 `default` 在前且**没有 `break`**，执行流会掉进后面的 `case`。所以 `default` 放最后是最安全的习惯。
+
+**建议：总是写 `default`。** 即使只是 `break;`，它能防御未预料的值——在嵌入式里这能防止枚举被内存错误改写后走到不可控分支。
+
+#### 陷阱 3：`case` 标签后不能直接声明变量
+
+错误写法：
+
+```c
+switch (v) {
+    case 1:
+        int local = 42;    /* 编译错误 / 至少是严重警告 */
+        break;
+}
+```
+
+正确写法——加花括号创建块作用域：
+
+```c
+switch (v) {
+    case 1: {
+        int local = 42;
+        printf("  local=%d\n", local);
+        break;
+    }
+    default:
+        break;
+}
+```
+
+实测输出：
+
+```text
+  local=42
+```
+
+原因是"跳过带初始化的声明"是非法的——跳到 `case 2` 会绕过 `local` 的初始化。加 `{}` 限制作用域即可。
+
+#### 陷阱 4：`switch` 只能用于整型
+
+```c
+switch (str) { }         /* 错误：字符串不能用 switch */
+switch (f) { }           /* 错误：浮点不能 */
+switch (ptr) { }         /* 错误：指针不能 */
+```
+
+控制表达式会做**整数提升**，然后与 `case` 的**整型常量表达式**比较。`case` 后面必须是编译期常量，不能是变量。
+
+#### 补充：`switch` 能处理负数
+
+实测：
+
+```c
+int n = -5;
+switch (n) {
+    case 1: printf("  one\n"); break;
+    case 2: printf("  two\n"); break;
+    default: printf("  default for %d\n", n);
+}
+```
+
+```text
+  default for -5
+```
+
+负数完全合法，只是没匹配上走了 `default`。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 `_Static_assert`：编译期断言
+
+C11 引入（**注意下划线**）。本机在 `-std=c17` 下实测通过：
+
+```c
+_Static_assert(sizeof(int) == 4, "int must be 4 bytes");
+```
+
+```text
+_Static_assert passed (C11, __STDC_VERSION__=201710)
+```
+
+`__STDC_VERSION__` 的值：`199901L`(C99) / `201112L`(C11) / `201710L`(C17)。可以用它做条件编译。
+
+:::caution[`_Static_assert` vs `static_assert`]
+- **`_Static_assert`** 是 **C11** 引入的关键字
+- **`static_assert`**（不带下划线）是 **C23** 才成为关键字的；在 C11/C17 里它只是 `<assert.h>` 提供的一个宏
+
+写代码时用 `_Static_assert` 最稳妥，在所有 C11+ 工具链都能用。
+:::
+
+典型用途——**守住你对平台的假设**：
+
+```c
+_Static_assert(sizeof(int) == 4, "this driver assumes 32-bit int");
+_Static_assert(CHAR_BIT == 8, "byte must be 8 bits");
+_Static_assert(sizeof(void *) == 4, "32-bit MCU only");
+```
+
+这是把"我以为"变成"编译期证明"的最有效手段，**在嵌入式里应该大量使用**。
+
+### 九、常量与字面量后缀
+
+| 后缀 | 含义 | 例子 |
+| --- | --- | --- |
+| `u` / `U` | unsigned | `42u` |
+| `l` / `L` | long | `42L` |
+| `ll` / `LL` | long long | `42LL` |
+| `ul` / `UL` | unsigned long | `42UL` |
+| `ull` | unsigned long long | `42ULL` |
+| `f` / `F` | float（默认是 double） | `3.14f` |
+| 无 | double | `3.14` |
+
+整数前缀：`0x` 十六进制、`0` 八进制、`0b` 二进制（**C23 标准；gcc/clang 作为扩展早已支持**）。
+
+:::tip[十六进制常量默认是"能装下的最小有符号类型"链的起点]
+`0x80000000` 在 32 位 `int` 平台上会尝试 `int` → 装不下 → `unsigned int` → `long` → `unsigned long`。所以它的类型可能不是你以为的那个。加 `u` 后缀明确意图。
+
+嵌入式里写寄存器掩码**一律加 `u`**：`0x80000000u`。
+:::
+
+### 常见坑
+
+| 陷阱 | 现象 | 原因 | 正确做法 |
+| --- | --- | --- | --- |
+| 用 `long` 表示 64 位 | Windows 上溢出 | LLP64 vs LP64 | 用 `int64_t` / `uint64_t` |
+| `char` 当数值用 | 200 变成 -56 | `char` 符号性实现定义 | 显式 `signed char` / `unsigned char` / `uint8_t` |
+| `-1 < 1u` 为假 | 比较结果反直觉 | 有符号被转成无符号 | 避免混用；需要时显式转换并先验证非负 |
+| `sizeof(x) > n`（n 为负）| 恒为假 | `n` 转成 `size_t` | 保证 `n` 非负，或显式转换 |
+| `flags & MASK == MASK` | 判断恒错 | `==` 优先级高于 `&` | 写 `(flags & MASK) == MASK` |
+| `1 << 31` | UB / 负数 | 有符号左移溢出 | 用 `1u << 31` |
+| 右移负数 | 得到负值 | 算术右移（实现定义） | 先转无符号再右移 |
+| `i++ + i++` | 结果不可预测 | 序列点违规 UB | 拆成多条语句 |
+| `printf("%d %d", i++, i++)` | 输出顺序奇怪 | 实参求值顺序未指定 + UB | 拆开写 |
+| `switch` 忘 `break` | 多个 case 都执行 | fallthrough | 每个 case 加 `break` |
+| `case` 后直接声明变量 | 编译错误 | 跳过初始化 | 加 `{}` |
+| `if (x = 5)` | 赋值当比较，恒真 | 手误 | 写 `if (x == 5)`，开 `-Wparentheses` |
+| 悬空 `else` | 绑定到错误的 if | 最近未配对原则 | 永远加花括号 |
+| `uint8_t a = 200 + 100;` | 得 44 不是 300 | 整数提升后截断 | 用足够宽的类型接收结果 |
+| 以为 `sizeof` 是函数 | 语法困惑 | 它是运算符 | `sizeof x` 合法，`sizeof(int)` 的括号属于类型名 |
+
+### 自检清单
+
+- [ ] 知道 C 标准唯一保证的绝对大小是 `sizeof(char) == 1` 吗？
+- [ ] 本机 `long` 是几字节？Linux 上是几字节？为什么不同？
+- [ ] 能说出 `int32_t`、`int_least32_t`、`int_fast32_t` 三者的区别吗？
+- [ ] 知道 `char` 的符号性是实现定义的吗？处理字节流该用什么类型？
+- [ ] C 里 `sizeof('a')` 是几？为什么和 C++ 不同？
+- [ ] 整数提升会把 `uint8_t + uint8_t` 变成什么类型的运算？
+- [ ] 能解释为什么 `-1 < 1u` 是 false 吗？
+- [ ] 无符号回绕是定义的还是有符号溢出是定义的？分别是什么？
+- [ ] 能背出 `&` 和 `==` 的优先级关系吗？
+- [ ] 位移运算中哪些情况是 UB？右移负数属于哪一类？
+- [ ] 知道什么是序列点吗？能举出一个违反序列点的例子吗？
+- [ ] `switch` 的四个陷阱分别是什么？
+- [ ] `_Static_assert` 是哪个标准引入的？用在什么场景？
+- [ ] 知道 `__STDC_VERSION__` 在 C99/C11/C17 下的值吗？
+
+### 下一步
+
+- [指针专章](./pointers) —— 类型系统讲完，正好讲"类型如何与地址绑定"
+- [内存模型](./memory) —— 这些类型在运行时存在哪里
+- [位运算与寄存器](./bitops) —— 位移和掩码的实战
+- [未定义行为与陷阱](./pitfalls) —— 本页所有 UB 的系统化总结
+- [回到导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

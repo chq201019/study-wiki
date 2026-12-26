@@ -1,45 +1,9 @@
 ---
-category: hardware
-description: main.c 的四个区块、HAL_Init/SystemClock_Config/MX_xxx_Init 各干什么、USER CODE 保留机制、中断处理函数在哪。
-id: 07-understand-code
+title: "07 读懂生成的代码"
+description: "main.c 的四个区块、HAL_Init/SystemClock_Config/MX_xxx_Init 各干什么、USER CODE 保留机制、中断处理函数在哪。"
 sidebar_position: 7
-sources:
-- JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记（核验日期 2026-12-17）
-- IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- 晶振频偏与时钟抖动应用笔记、示波器探头接地与低噪声测量指南（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-09
-- 基础入门
-- 通信总线
-- bus
-- platform/stm
-- can
-- RTOS并发调度
-- topic/isr-priority
-- isr-priority
-- topic/cortex-m
-- cortex-m
-- topic/interrupt
-- interrupt
-- inplace
-title: 07 读懂生成的代码
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 07 读懂生成的代码
 

@@ -1,48 +1,9 @@
 ---
-bench_review:
-category: hardware
-description: SWD 是什么、为什么 STM32 不能用 USB 直接烧录、完整接线步骤、装 ST-Link 驱动，以及连不上的排查。
-id: 04-hardware
+title: "04 硬件准备与 ST-Link"
+description: "SWD 是什么、为什么 STM32 不能用 USB 直接烧录、完整接线步骤、装 ST-Link 驱动，以及连不上的排查。"
 sidebar_position: 4
-sources:
-- JLCPCB 工艺能力说明与 IPC-A-610 可接受性标准
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H 与 ST/TI 晶振/复位/去耦/热设计应用笔记（核验日期 2026-12-17）
-- IEC 61000-4-2/4-4/4-5 与实时控制 PCB EMC 设计应用笔记（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- 晶振频偏与时钟抖动应用笔记、示波器探头接地与低噪声测量指南（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-09
-- 基础入门
-- 模拟电源电机电池
-- topic/battery
-- battery
-- topic/motor
-- topic/power
-- motor
-- power
-- platform/esp
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/stm
-title: 04 硬件准备与 ST-Link
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 04 硬件准备与 ST-Link
 

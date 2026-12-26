@@ -1,71 +1,737 @@
 ---
-category: hardware
-description: inode 与目录的本质、硬链接 vs 软链接、链接计数、挂载机制、VFS、ext4/f2fs/squashfs/ubifs 选型、MBR 与 GPT 分区。
-id: filesystem
+title: "文件系统与存储"
+description: "inode 与目录的本质、硬链接 vs 软链接、链接计数、挂载机制、VFS、ext4/f2fs/squashfs/ubifs 选型、MBR 与 GPT 分区。"
 sidebar_position: 4
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- IEC 61000-4-2/4-3/4-4/4-5/4-6、CISPR 32 与 MIPI/DSI/CSI、D 类功放、摄像头时钟 EMC 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-05
-- 基础入门
-- 通信总线
-- bus
-- i2c
-- 无线网络协议
-- network
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/i2s
-- i2s
-- topic/amplifier
-- amplifier
-- topic/audio-dsp
-- audio-dsp
-- topic/measurement
-- measurement
-- platform/hwgen
-title: 文件系统与存储（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 文件系统与存储
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 本页学什么 · 文件系统与存储
 
+这一页解决嵌入式 Linux 里**最容易被忽略、但一出问题就要命**的一块：存储。
 
-# 文件系统与存储（分页版）
+- **inode 是什么**？为什么"文件名"和"文件"是两回事？
+- 硬链接和软链接的**本质区别**（不只是"一个能跨分区一个不能"）
+- 为什么新建的**目录**链接数是 2，而不是 1（高频面试题）
+- 挂载到底做了什么？为什么挂载后原目录内容"消失"了？
+- **ext4 / f2fs / squashfs / ubifs / jffs2 / tmpfs** 各自适合什么硬件？
+- MBR vs GPT，fdisk / parted 怎么用
 
-本页原为 712 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+:::info[实测环境]
+Debian 13 (trixie) / 内核 6.12.94 / x86_64。存储为一块 59.6G 的磁盘 `/dev/sda`，`/` 是 ext4，另有 swap 分区。所有输出均为真实执行结果。
+:::
 
-| # | 页面 |
+### 1. inode：文件的"身份证"
+
+#### 1.1 一个反直觉的事实
+
+**inode 里不存文件名。**
+
+这是理解 Linux 文件系统的第一道坎。文件系统把"文件"拆成两部分：
+
+| 部分 | 存什么 | 存在哪 |
+| --- | --- | --- |
+| **inode**（索引节点） | 文件的**元数据**：大小、权限、属主、时间戳、**数据块指针**、链接数 | inode 表 |
+| **目录项（dentry）** | **文件名 → inode 号**的映射 | 目录文件的内容里 |
+
+也就是说，**"文件名"是目录的内容，而不是文件的属性**。文件本身只有一个编号（inode 号）。
+
+```mermaid
+graph TB
+    DIR["目录 /tmp/labC/src/<br/>（它自己也是一个文件，内容是映射表）"]
+    ROW1["'a.txt'  → inode 31065"]
+    ROW2["'hard.txt' → inode 31065"]
+    ROW3["'soft.txt' → inode 31066"]
+    I1["inode 31065<br/>类型=普通文件<br/>权限=0644 大小=12<br/>链接数=2<br/>数据块指针 → 磁盘块"]
+    I2["inode 31066<br/>类型=符号链接<br/>内容='a.txt'（一个路径字符串）<br/>链接数=1"]
+    DATA["磁盘数据块<br/>'hello inode\n'"]
+    DIR --- ROW1
+    DIR --- ROW2
+    DIR --- ROW3
+    ROW1 --> I1
+    ROW2 --> I1
+    ROW3 --> I2
+    I1 --> DATA
+    I2 -.->|"软链接指向路径<br/>解析后才到 inode 31065"| ROW1
+```
+
+这张图直接解释了硬链接和软链接的全部差异——**继续往下看**。
+
+#### 1.2 实测：inode 元数据
+
+```bash
+$ stat /tmp/labC/meta
+  File: /tmp/labC/meta
+  Size: 1         	Blocks: 8          IO Block: 4096   regular file
+Device: 0,39	Inode: 31070       Links: 1
+Access: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)
+Access: 2026-10-18 00:32:09.517165339 +0800
+Modify: 2026-10-18 00:32:09.517165339 +0800
+Change: 2026-10-18 00:32:09.517165339 +0800
+ Birth: 2026-10-18 00:32:09.517165339 +0800
+```
+
+字段解读：
+
+| 字段 | 含义 |
 | --- | --- |
-| 1 | [本页学什么](./filesystem-01) |
-| 2 | [挂载机制](./filesystem-02) |
-| 3 | [分区：MBR vs GPT](./filesystem-03) |
+| `Size` | 文件字节数 |
+| `Blocks` | 实际占用的**磁盘块数**（512 字节为单位）。注意 Size=1 但 Blocks=8，说明**最小分配单位是块** |
+| `IO Block` | 文件系统块大小（4096） |
+| `Inode` | inode 号 **31070** |
+| `Links` | **硬链接计数** |
+| `Access` | 权限位 + 八进制 |
+| `Uid` / `Gid` | 属主/属组 |
+
+#### 1.3 三个时间戳：atime / mtime / ctime
+
+这是高频混淆点：
+
+| 缩写 | 全称 | 什么时候变 | 误称 |
+| --- | --- | --- | --- |
+| **atime** | access time | 读文件内容时（`cat`） | — |
+| **mtime** | **modify** time | **内容**改变时（写入） | 常被误叫"修改时间"但其实 ctime 才是 change |
+| **ctime** | **change** time（不是 create！） | **inode 元数据**改变时（chmod、chown、改链接数） | **常被误认为创建时间** |
+| **Birth** | 创建时间 | 文件创建时 | 真正的"创建时间"，ext4 支持 |
+
+:::warning[ctime 不是创建时间]
+`ctime` = **change time**（inode 变更时间），不是 create time。改权限（`chmod`）会让 ctime 变，但 **mtime 不变**（内容没动）。
+
+而且注意：**读文件会更新 atime**，这会造成额外的磁盘写入。嵌入式上为了减少 Flash 写入，常给挂载加 `noatime` 选项（见第 5 节）。
+:::
+
+#### 1.4 inode 数量是用完的
+
+每个文件系统在创建时就**固定了 inode 总数**。即使磁盘还有空间，**inode 用完也无法新建文件**。
+
+```bash
+$ df -i /tmp
+Filesystem      Inodes IUsed   IFree IUse% Mounted on
+tmpfs          1048576   482 1048094    1% /tmp
+```
+
+名为 "Disk full" 但 `df -h` 显示还有空间？**查 `df -i`**——这就是 inode 耗尽。常见于：
+
+- 邮件服务器（海量小文件）
+- 板子上 log 目录塞满了成千上万个小文件
+- `/tmp` 里堆了大量 session 文件
+
+### 2. 硬链接 vs 软链接
+
+#### 2.1 实测：一眼看穿区别
+
+```bash
+$ ls -li src/
+31065 -rw-r--r-- 2 root root 12 Oct 18 00:32 a.txt
+31067 lrwxrwxrwx 1 root root 19 Oct 18 00:32 abs.txt -> /tmp/labC/src/a.txt
+31065 -rw-r--r-- 2 root root 12 Oct 18 00:32 hard.txt
+31066 lrwxrwxrwx 1 root root  5 Oct 18 00:32 soft.txt -> a.txt
+```
+
+**关键观察**：
+
+- `a.txt` 和 `hard.txt` 的 inode **都是 31065**（同一个文件！），链接数是 **2**
+- `soft.txt` 的 inode 是 **31066**（**独立的文件**），链接数是 1，类型是 `l`，内容是 `a.txt` 这个路径字符串
+- `abs.txt` 是另一个软链接（绝对路径版），inode 31067
+
+#### 2.2 删除源文件后会发生什么
+
+```bash
+$ rm src/a.txt
+$ ls -li src/
+31067 lrwxrwxrwx 1 root root 19 abs.txt -> /tmp/labC/src/a.txt
+31065 -rw-r--r-- 1 root root 12 hard.txt
+31066 lrwxrwxrwx 1 root root  5 soft.txt -> a.txt
+$ cat src/soft.txt
+cat: src/soft.txt: No such file or directory
+$ readlink src/abs.txt
+/tmp/labC/src/a.txt
+```
+
+| | 硬链接 `hard.txt` | 软链接 `soft.txt` |
+| --- | --- | --- |
+| 删除源文件后 | **仍然可用**，数据还在（链接数 2→1） | **悬空（dangling）**，`cat` 报 No such file |
+| inode | 与源文件**相同** | **独立的新 inode** |
+| 存的内容 | 不存内容，只是一个目录项 | **存的是路径字符串** |
+
+**这就是本质区别**：
+
+- 硬链接 = **同一个 inode 的另一个名字**（多了一个目录项，链接数 +1）
+- 软链接 = **一个独立的文件**，它的内容是"请去那个路径找我"
+
+#### 2.3 完整对比表
+
+| 特性 | 硬链接 | 软链接（符号链接） |
+| --- | --- | --- |
+| 命令 | `ln src dst` | `ln -s src dst` |
+| inode | 与源相同 | 独立 inode |
+| **能否跨文件系统/分区** | ❌ **不能**（inode 号只在同分区内有意义） | ✅ 能 |
+| **能否指向目录** | ❌ 通常不能（root 也不行，防止环路） | ✅ 能 |
+| 源文件删除后 | 数据仍可通过硬链接访问 | **悬空失效** |
+| 源文件移动后 | 仍然有效（同一 inode） | 相对链接失效，绝对链接也失效 |
+| `ls -l` 显示 | 普通文件，链接数 `>1` | 类型 `l`，显示 `-> 目标` |
+| 磁盘占用 | 不额外占数据块（多一个目录项） | **占用一个 inode + 存路径的块** |
+
+:::tip[什么时候用哪个]
+- **软链接**是日常默认选择：能跨分区、能指向目录、意图明显（`ls` 一眼看出是链接）
+- **硬链接**的特有价值：**同一个文件在多处出现且必须保持同步**，删除任意一处其他处不受影响。典型场景是 BusyBox（见 [根文件系统](./rootfs)—`/bin/ls`、`/bin/cat` 都是 BusyBox 这个可执行文件的硬链接，靠 `argv[0]` 区分行为）
+:::
+
+#### 2.4 链接计数：为什么空目录是 2
+
+实测：
+
+```bash
+$ mkdir /tmp/labC/d1
+$ stat -c 'dir=%n links=%h inode=%i' /tmp/labC/d1
+dir=/tmp/labC/d1 links=2 inode=31068
+$ mkdir /tmp/labC/d1/sub
+$ stat -c 'dir=%n links=%h inode=%i' /tmp/labC/d1
+dir=/tmp/labC/d1 links=3 inode=31068
+```
+
+**新建目录 links=2，新建一个子目录后变成 3。**
+
+原因：目录的链接数 = **2 + 子目录数**
+
+- 第 1 个：父目录中的条目（`/tmp/labC/d1`）
+- 第 2 个：该目录内部的 `.`（自己）
+- 每多一个子目录：子目录内部的 `..` 也指向它 → **+1**
+
+```text
+/tmp/labC/d1              ← 链接 1（父目录的条目）
+/tmp/labC/d1/.            ← 链接 2（自己）
+/tmp/labC/d1/sub/..       ← 链接 3（子目录的 ..）
+```
+
+:::info[为什么子目录算，子文件不算？]
+因为**只有目录才有 `..`**。普通文件不会产生指回父目录的链接，所以 `touch` 新文件不会增加父目录的链接数。
+
+这也解释了为什么 `.` 和 `..` 是真实存在的目录项——它们是文件系统自动维护的硬链接。
+:::
+
+#### 2.5 什么时候文件才真正被删除
+
+**删除文件的真实过程**：
+
+1. `rm file` 实际上是调用 `unlink()`，删掉**一个目录项**（文件名 → inode 的映射）
+2. inode 的**链接计数减 1**
+3. **只有当链接计数归零，且没有任何进程打开它时**，数据块才会被释放
+
+这产生两个重要现象：
+
+:::warning[现象一：被删除的文件仍占空间]
+```bash
+# 某个进程正打开一个大日志文件，你 rm 了它
+rm /var/log/huge.log
+df -h          # 空间没有释放！
+```
+
+因为进程还持有 fd，inode 没被回收。**解决方法是重启那个进程**，或者清空而不是删除：
+
+```bash
+> /var/log/huge.log     # 截断成 0 字节，空间立即释放，进程 fd 仍有效
+```
+
+这是运维和嵌入式上极常见的"磁盘满了但找不到大文件"谜题的根源。
+:::
+
+:::tip[现象二：/tmp 里"删不掉"的空间]
+同理，用 `du` 和 `df` 看到的空间不一致，往往就是被删除但仍被进程持有的文件。查法：
+
+```bash
+lsof | grep deleted
+```
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 挂载机制
+
+### 3.1 挂载做了什么
+
+**挂载 = 把一个文件系统的根，接到现有目录树的某个目录（挂载点）上。**
+
+挂载后，通过挂载点访问的就是**新文件系统**的内容；挂载点目录**原有的内容被暂时"遮挡"**，卸载后又会显现。
+
+```mermaid
+graph TB
+    subgraph BEFORE["挂载前"]
+        T1["/ (ext4 根文件系统)"]
+        T1 --> M1["/mnt/sd/  ← 空目录"]
+    end
+    subgraph AFTER["挂载后：mount /dev/mmcblk0p1 /mnt/sd"]
+        T2["/ (ext4 根文件系统)"]
+        T2 --> M2["/mnt/sd/  ← 挂载点"]
+        M2 --> F2["/dev/mmcblk0p1 的根<br/>bin/ etc/ home/ ..."]
+    end
+    BEFORE -->|"mount"| AFTER
+```
+
+### 3.2 实测：查看已挂载的文件系统
+
+```bash
+$ findmnt -rno TARGET,SOURCE,FSTYPE,OPTIONS -T /
+/ /dev/sda1 ext4 rw,relatime,errors=remount-ro
+```
+
+```bash
+$ head -8 /proc/mounts
+sysfs /sys sysfs rw,nosuid,nodev,noexec,relatime 0 0
+proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0
+udev /dev devtmpfs rw,nosuid,relatime,size=1973660k,nr_inodes=493415,mode=755,inode64 0 0
+devpts /dev/pts devpts rw,nosuid,noexec,relatime,gid=5,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,nosuid,nodev,noexec,relatime,size=400428k,mode=755,inode64 0 0
+/dev/sda1 / ext4 rw,relatime,errors=remount-ro 0 0
+securityfs /sys/kernel/security securityfs rw,nosuid,nodev,noexec,relatime 0 0
+tmpfs /dev/shm tmpfs rw,nosuid,nodev,inode64 0 0
+```
+
+`/proc/mounts` 每一行格式是：`设备 挂载点 文件系统类型 挂载选项 dump pass`
+
+### 3.3 常用挂载选项（嵌入式很关键）
+
+| 选项 | 作用 | 嵌入式意义 |
+| --- | --- | --- |
+| `ro` / `rw` | 只读 / 读写 | **根文件系统常设 `ro` 保护 Flash** |
+| `noatime` | 不更新 atime | **减少 Flash 写入**，延长寿命 |
+| `nodiratime` | 同上，针对目录 | 同上 |
+| `sync` | 同步写入（不缓存） | 安全但**很慢**，Flash 上一般不用 |
+| `async` | 异步写入（默认） | 快，但掉电可能丢数据 |
+| `noexec` | 禁止执行 | `/tmp` 常设，安全加固 |
+| `nosuid` | 忽略 setuid 位 | 安全加固 |
+| `nodev` | 不解释设备文件 | 安全加固 |
+| `errors=remount-ro` | 出错时**自动转只读** | 实测中 `/` 就有这个，防止文件系统进一步损坏 |
+
+:::tip[嵌入式根文件系统挂载的典型组合]
+```bash
+# 只读根文件系统 + noatime
+/dev/mmcblk0p2 / ext4 ro,noatime 0 1
+```
+配合 [overlayfs](./rootfs) 提供可写层，这是很多路由器/ IoT 设备的标准做法。
+:::
+
+### 3.4 /etc/fstab：开机自动挂载
+
+```bash
+$ cat /etc/fstab
+# /etc/fstab: static file system information.
+UUID=d45532a8-f577-4a6a-80a2-7bf9cbc61058 /               ext4    errors=remount-ro 0       1
+UUID=80af691e-739b-4df2-a2a1-e23a28fc3b44 none            swap    sw              0       0
+```
+
+每行 6 个字段：
+
+| 字段 | 含义 | 例子 |
+| --- | --- | --- |
+| 1 | 设备（**推荐用 UUID**） | `UUID=xxx` 或 `/dev/sda1` |
+| 2 | 挂载点 | `/`、`/boot`、`none`（swap） |
+| 3 | 文件系统类型 | `ext4`、`vfat`、`swap` |
+| 4 | 挂载选项 | `defaults`、`noatime` |
+| 5 | dump 备份标志 | 通常是 0 |
+| 6 | fsck 检查顺序 | `1`=根分区先检，`2`=其他，`0`=不检 |
+
+:::danger[用 UUID 而不是 /dev/sdX]
+`/dev/sda1` 这种名字**可能变**（插拔顺序、多块盘时枚举顺序不固定）。用 `UUID=` 是稳定可靠的做法，这也是 Debian 安装器默认生成 UUID 的原因。
+
+查 UUID：`blkid` 或 `lsblk -f`。
+:::
+
+### 4. VFS：为什么 Linux 能同时用十种文件系统
+
+Linux 能同时挂载 ext4、FAT32、NFS、tmpfs、ubifs，并且用同一套 `open()/read()/write()` 访问它们——靠的是 **VFS（Virtual File System，虚拟文件系统）** 抽象层。
+
+```mermaid
+graph TB
+    APP["用户程序<br/>open() / read() / write()"]
+    GLIBC["glibc 封装"]
+    SYS["系统调用入口"]
+    VFS["VFS 虚拟文件系统层<br/>统一 inode / dentry / file 对象<br/>统一路径解析与权限检查"]
+    subgraph FS["具体文件系统实现"]
+        E1["ext4"]
+        E2["squashfs"]
+        E3["ubifs"]
+        E4["tmpfs"]
+        E5["NFS"]
+        E6["procfs / sysfs"]
+    end
+    subgraph BLK["块层 / 驱动"]
+        B1["块设备驱动<br/>eMMC / SD / SSD"]
+        B2["MTD 驱动<br/>Raw NAND / NOR"]
+        B3["内存"]
+    end
+    APP --> GLIBC --> SYS --> VFS
+    VFS --> E1 & E2 & E3 & E4 & E5 & E6
+    E1 --> B1
+    E2 --> B1
+    E3 --> B2
+    E4 --> B3
+```
+
+**关键分层概念**：
+
+| 层 | 处理什么 |
+| --- | --- |
+| 用户程序 + glibc | 提供 `fopen`/`fread` 等 C 库 API |
+| 系统调用 | 陷入内核 |
+| **VFS** | 路径解析、权限检查、**缓存（dentry cache / page cache）**、把操作分派给具体文件系统 |
+| 具体文件系统 | 实现"inode 号如何映射到磁盘块" |
+| **块层 / MTD 层** | 真正读写硬件 |
+
+:::info[MTD 是什么]
+**MTD（Memory Technology Device）** 是 Linux 为 **Raw Flash（NOR / NAND）** 准备的独立子系统，与"块设备"并列。
+
+- **块设备**（磁盘、eMMC、SD 卡）：有扇区概念，可以随机读写，上层用 ext4/f2fs
+- **MTD 设备**（Raw NAND/NOR）：只能**按擦除块擦除、按页读写**，有坏块，上层用 ubifs/jffs2
+
+这是嵌入式最独特的一层，PC 上完全不存在。
+:::
+
+### 5. 文件系统选型（嵌入式重点）
+
+**这一节是本页最有嵌入式价值的部分**。选错文件系统会直接导致产品寿命问题。
+
+#### 5.1 对比总表
+
+| 文件系统 | 类型 | 可写 | 压缩 | 适用介质 | 典型用途 |
+| --- | --- | --- | --- | --- | --- |
+| **ext4** | 日志型 | ✅ | ❌ | eMMC、SD、SSD、硬盘 | **通用首选**，PC 与嵌入式根分区 |
+| **f2fs** | 日志型（Log-structured） | ✅ | ❌ | eMMC、SD、**SSD** | 为 Flash 优化，随机写性能好 |
+| **squashfs** | 只读压缩 | ❌ **只读** | ✅ | 任何块设备 | **只读根文件系统**、固件、LiveCD |
+| **ubifs** | 日志型（UBI 之上） | ✅ | ✅(可选) | **Raw NAND** | **Raw NAND 首选** |
+| **jffs2** | 日志型 | ✅ | ✅ | **NOR Flash**、小容量 NAND | 老方案，挂载慢（需全盘扫描） |
+| **tmpfs** | 内存 | ✅ | ❌ | **RAM** | `/tmp`、`/run`，重启即失 |
+| **vfat/FAT32** | 简单 | ✅ | ❌ | SD 卡、U 盘 | **Bootloader 分区**（U-Boot/UEFI 要读） |
+| **overlayfs** | 叠加 | ✅ | ❌ | 在其他 FS 之上 | **只读根 + 可写层** |
+| **initramfs/cpio** | 内存 | — | ✅ | RAM | 早期用户态、临时根 |
+
+#### 5.2 按硬件选型（决策树）
+
+```mermaid
+graph TB
+    Q1{"存储介质是什么？"}
+    Q2{"需要可写吗？"}
+    Q3{"容量多大？"}
+    A1["Raw NAND<br/>（无 FTL 的原始闪存）"]
+    A2["eMMC / SD 卡<br/>（自带控制器/FTL）"]
+    A3["NOR Flash / SPI Flash"]
+    A4["内存"]
+    R1["→ UBIFS<br/>（内建坏块管理 + 磨损均衡）"]
+    R2["→ ext4（稳）或 f2fs（快）"]
+    R3["只读 → squashfs<br/>可写 → jffs2（小容量）"]
+    R4["→ tmpfs"]
+    R5["只读 → squashfs + overlayfs"]
+    Q1 --> A1 --> R1
+    Q1 --> A2 --> Q2
+    Q1 --> A3 --> R3
+    Q1 --> A4 --> R4
+    Q2 -->|"否/固件"| R5
+    Q2 -->|"是"| R2
+    A2 --> Q3
+```
+
+:::danger[最重要的一条：Raw NAND 不能用 ext4]
+**ext4 假设底层是"可以随机覆写的块设备"**。Raw NAND 完全不符合这个假设：
+
+| Raw NAND 的特性 | 后果 |
+| --- | --- |
+| **必须先擦除再写**，擦除单位是 block（128KB～），写单位是 page（2KB～） | 不能原地覆写 |
+| **有坏块**，且使用中还会新增 | 需要坏块管理 |
+| **擦写次数有限**（SLC 约 10 万次，MLC 约 1 万次，TLC 更少） | 需要**磨损均衡（wear leveling）** |
+
+ext4 不具备这些能力，直接用在 Raw NAND 上会**很快写坏**。必须用 **UBIFS**（跑在 UBI 层之上，UBI 负责坏块管理和磨损均衡）。
+
+**而 eMMC 和 SD 卡内部已经有控制器（FTL，Flash Translation Layer）做了这些事**，对主机呈现为"普通块设备"，所以用 ext4 没问题。
+:::
+
+:::tip[怎么判断我的是 Raw NAND 还是 eMMC？]
+- 系统里有 `/dev/mtd0`、`/dev/mtdblock0` → **Raw NAND/NOR**，MTD 子系统
+- 系统里有 `/dev/mmcblk0` → **eMMC 或 SD 卡**，块设备
+
+```bash
+cat /proc/mtd          # 有输出 = 有 MTD 设备
+ls /dev/mmcblk*        # 有输出 = eMMC/SD
+```
+:::
+
+#### 5.3 squashfs：只读压缩，嵌入式固件的标配
+
+特点：
+
+- **只读**（不能写，这是设计目标）
+- **高压缩率**（gzip/xz/lzo/zstd），能省一半以上空间
+- 按块解压，读取时按需解压
+
+典型用法：**只读的根文件系统**。固件升级时整块替换，配合 overlayfs 提供可写的上层。
+
+```bash
+# 制作 squashfs 镜像
+mksquashfs rootfs/ rootfs.squashfs -comp xz
+
+# 测试挂载（只读）
+mount -o loop -t squashfs rootfs.squashfs /mnt
+```
+
+#### 5.4 ubifs 与 UBI 的关系
+
+```text
+硬件：Raw NAND
+  ↑
+MTD 子系统        (/dev/mtd0, /dev/mtd1 ...)
+  ↑
+UBI 层            (提供卷管理 + 坏块管理 + 磨损均衡，/dev/ubi0_0)
+  ↑
+UBIFS 文件系统     (在 UBI 卷之上)
+```
+
+**UBI 不是文件系统，是卷管理层**。理解这个层次很重要：
+
+```bash
+ubiformat /dev/mtd0              # 格式化 MTD 设备为 UBI
+ubiattach -m 0 -d 0              # 关联 MTD 设备到 UBI
+ubimkvol /dev/ubi0 -N rootfs -m  # 创建卷
+mount -t ubifs ubi0:rootfs /mnt  # 挂载卷（注意设备名是 ubi0:rootfs 而不是 /dev/xxx）
+```
+
+#### 5.5 tmpfs：把内存当磁盘用
+
+```bash
+$ df -Th
+文件系统       类型   大小  已用  可用 已用% 挂载点
+/dev/sda1      ext4    56G   20G   33G   38% /
+tmpfs          tmpfs  2.0G  6.1M  2.0G    1% /tmp
+```
+
+嵌入式上的价值：
+
+- **日志、临时文件放 tmpfs**，避免反复擦写 Flash
+- 代价：**掉电即失**，不能放需要持久化的数据
+- 大小由 `size=` 选项控制，默认一般是内存的一半
+
+#### 5.6 ext4 vs f2fs（eMMC/SD 场景）
+
+| | ext4 | f2fs |
+| --- | --- | --- |
+| 成熟度 | **极高**，几十年 | 较新（2012 年由三星提出，已进入 mainline 多年） |
+| 随机写性能 | 一般 | **更好**（Log-structured 设计契合 Flash） |
+| 碎片 | 用久后可能碎片化 | 天生抗碎片 |
+| 小分区开销 | 日志区开销明显 | 更省 |
+| 恢复工具 | 成熟 | 较少 |
+
+**务实建议**：eMMC/SD 卡上，**ext4 是安全选择**，f2fs 在你有大量随机小写入（数据库、频繁日志）时才体现出优势。手机厂商普遍用 f2fs（Android 早期就切换过）。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 分区：MBR vs GPT
+
+### 6.1 对比
+
+| | **MBR** | **GPT** |
+| --- | --- | --- |
+| 全称 | Master Boot Record | GUID Partition Table |
+| 最大磁盘 | **2 TB** | 极大（≈ 9.4 ZB） |
+| 主分区数 | **4 个**（或 3 主 + 1 扩展，扩展里再分逻辑分区） | **128 个**（默认） |
+| 位置 | 磁盘第一个扇区 | 头部 + 尾部各一份（**有备份**） |
+| 容错 | 单点损坏即全盘分区表丢失 | **有备份副本**，更健壮 |
+| 启动方式 | BIOS/Legacy | **UEFI 要求 GPT** |
+| 嵌入式常用 | ✅ 常见（sdcard.img 多见） | 逐渐增多 |
+
+:::tip[嵌入式板子的实际分区布局]
+SD 卡启动的板子常见布局（**注意第一个分区通常是 FAT，因为 BootROM 要读它**）：
+
+```text
+/dev/mmcblk0p1  FAT32   128MB   ← boot 分区：内核 zImage/uImage、.dtb、boot.scr
+/dev/mmcblk0p2  ext4    剩余    ← rootfs：根文件系统
+```
+
+第一分区必须是 **BootROM 能识别的文件系统（通常是 FAT32）**，因为芯片内部的固化代码不会解析 ext4。这是硬件限制，不是选择。
+
+有些板子（如使用 SPL+U-Boot 的 Allwinner/Rockchip）则把 U-Boot 写在**扇区级别的固定偏移**（比如 SD 卡第 8KB 处），不在任何分区里。
+:::
+
+### 6.2 分区工具：fdisk vs parted
+
+| 工具 | 支持 | 特点 |
+| --- | --- | --- |
+| `fdisk` | MBR + GPT（新版） | 交互式，**简单直观** |
+| `parted` | MBR + GPT | 支持**脚本化**、支持大于 2TB |
+| `sgdisk` | GPT | 纯命令行，适合自动化脚本 |
+| `sfdisk` | MBR + GPT | 可导入导出分区表，**适合量产** |
+
+常用只读查看命令（**安全，随便跑**）：
+
+```bash
+lsblk                 # 树形列出块设备
+lsblk -f              # 带文件系统类型和 UUID
+blkid                 # 列出所有设备的 UUID 和类型
+fdisk -l /dev/sda     # 列出分区表
+parted -l             # 列出所有磁盘及分区表类型
+findmnt               # 列出挂载关系（树形）
+df -h                 # 磁盘空间
+df -i                 # inode 使用
+du -sh /path          # 某目录占用
+```
+
+实测：
+
+```bash
+$ lsblk -f
+NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+sda
+|-sda1 ext4   1.0         d45532a8-f577-4a6a-80a2-7bf9cbc61058   32.7G    36% /
+`-sda5 swap   1           80af691e-739b-4df2-a2a1-e23a28fc3b44                [SWAP]
+```
+
+注意分区号从 `sda1` 直接跳到 `sda5`：编号 5 起是**逻辑分区**，它挂在扩展分区（`sda2`）里。扩展分区本身只是一个 1K 大小的容器、不承载文件系统，所以上面的输出里没有它——这是 MBR 时代的典型痕迹。
+
+:::danger[分区操作会销毁数据]
+`fdisk`、`parted`、`mkfs`、`dd` 都是**破坏性**操作。写错设备名（比如把 `/dev/sda` 写成你的硬盘而实际想写 SD 卡）会导致**数据无法恢复**。
+
+**操作前必做**：
+1. `lsblk` 确认设备名和容量
+2. 确认设备**未挂载**（`umount`）
+3. 重要数据先备份
+
+本文档中只读命令可以随便跑，**写入类命令请在实验环境执行**。
+:::
+
+### 6.3 df 与 du 的区别
+
+| 命令 | 统计的是什么 | 特点 |
+| --- | --- | --- |
+| `df` | **文件系统层面**的剩余空间（问内核） | 快，反映真实可用空间 |
+| `du` | **逐目录累加文件大小** | 慢，但能定位"哪个目录大" |
+
+两者不一致的常见原因：
+
+1. **被删除但仍被进程打开的文件**（`du` 看不到，`df` 算作占用）
+2. 挂载点遮挡（`du` 会穿过挂载点，`df` 按文件系统算）
+3. 稀疏文件
+4. 文件系统保留块（ext4 默认保留 5% 给 root）
+
+```bash
+du -sh /var/*  | sort -h | tail -10     # 找最大的目录
+du -x -sh /                              # -x 不跨文件系统，只看根分区
+```
+
+### 7. 设备文件与"一切皆文件"
+
+```bash
+$ ls -l /dev/null /dev/zero /dev/random /dev/urandom /dev/tty
+crw-rw-rw- 1 root root 1, 3 Oct 13 22:48 /dev/null
+crw-rw-rw- 1 root root 1, 8 Oct 13 22:48 /dev/random
+crw-rw-rw- 1 root tty  5, 0 Oct 13 22:48 /dev/tty
+crw-rw-rw- 1 root root 1, 9 Oct 13 22:48 /dev/urandom
+crw-rw-rw- 1 root root 1, 5 Oct 13 22:48 /dev/zero
+```
+
+注意：
+
+- 第一列首字符是 **`c`** = 字符设备（**`b`** 是块设备）
+- 文件大小位置显示的是 **`主设备号, 次设备号`**（不是字节数！）
+
+| 设备 | 主,次 | 作用 |
+| --- | --- | --- |
+| `/dev/null` | 1, 3 | 黑洞，写入丢弃，读返回 EOF |
+| `/dev/zero` | 1, 5 | 读出无限个 0 字节 |
+| `/dev/random` | 1, 8 | 真随机（熵池，可能阻塞） |
+| `/dev/urandom` | 1, 9 | 伪随机（不阻塞，**一般用这个**） |
+| `/dev/tty` | 5, 0 | 当前控制终端 |
+
+**主设备号**标识"哪个驱动"，**次设备号**标识"该驱动管理的第几个设备"。内核用这两个号把文件操作路由到对应驱动——这就是"一切皆文件"的落地机制。
+
+嵌入式上的对应物：
+
+```bash
+/dev/ttyS0        # 串口 0（调试串口）
+/dev/mmcblk0      # SD 卡/eMMC（块设备）
+/dev/mtd0         # Raw NAND（MTD 字符设备）
+/dev/i2c-0        # I2C 总线 0
+/dev/spidev0.0    # SPI 设备
+/dev/gpiochip0    # GPIO 控制器（新接口）
+```
+
+### 8. 验证
+
+```bash
+# 1. inode 与硬链接
+mkdir -p /tmp/fs_test && cd /tmp/fs_test
+echo "hello" > a.txt && ln a.txt hard.txt && ln -s a.txt soft.txt
+ls -li                                # 观察 inode 号与链接数
+rm a.txt && ls -li                    # 硬链接仍在，软链接悬空
+
+# 2. 目录链接数
+mkdir d1 && stat -c '%h' d1           # 2
+mkdir d1/sub && stat -c '%h' d1       # 3
+
+# 3. 挂载信息
+findmnt --real                        # 只看真实块设备
+df -hT && df -i
+
+# 4. 存储拓扑
+lsblk -f
+
+# 5. inode 耗尽模拟（看现象即可，别在生产环境）
+df -i /
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| "No space left on device" 但 `df -h` 显示有空间 | **inode 耗尽**，用 `df -i` 确认 |
+| `rm` 了大文件但空间没释放 | 文件仍被进程打开。`lsof | grep deleted`，或改用 `> file` 截断 |
+| 软链接变成红色/失效 | 源文件被删或移动。用 `readlink` 看它指向哪 |
+| 硬链接跨分区失败 `Invalid cross-device link` | 硬链接**不能跨文件系统**，用软链接 |
+| `ln` 指向目录失败 | 硬链接不能指向目录（防环路），用 `ln -s` |
+| 相对软链接移动后失效 | 相对链接按**链接文件所在目录**解析。要稳定就用绝对路径 |
+| 挂载后原目录内容不见了 | 正常，被**遮挡**了。`umount` 后恢复 |
+| `mount: /mnt: device is busy` | 有进程在该挂载点下（或有 cwd 在那里）。`lsof +f -- /mnt` 或 `fuser -m /mnt` 查 |
+| fstab 改错导致**开不了机** | 启动失败会进 emergency mode。用 `UUID` 而非 `/dev/sdX`；改前备份 |
+| Raw NAND 上用 ext4，用几个月变砖 | ext4 **不支持**坏块管理与磨损均衡，Raw NAND 必须用 UBIFS |
+| 板子用了半年变慢/只读 | Flash 磨损或文件系统损坏。检查 `dmesg` 里的 I/O error |
+| 日志把 Flash 写坏了 | 日志应放 tmpfs 或限速。加 `noatime` 挂载选项减少写入 |
+| 分区表写错设备导致数据丢失 | 操作前用 `lsblk` 核对设备名与容量，确认未挂载 |
+| `du` 和 `df` 数字对不上 | 被删除但打开的文件、挂载点遮挡、ext4 保留块 |
+| 误以为 `ctime` 是创建时间 | ctime = change time（inode 变更）。真正的创建时间是 `Birth`（ext4 支持） |
+
+### 自检清单
+
+- [ ] 说出 inode 里存什么、**不存什么**（文件名！）
+- [ ] 解释为什么"文件名"属于目录而不属于文件
+- [ ] 已知硬链接和源文件，说出它们的 inode 关系和链接数
+- [ ] 解释删除源文件后硬链接和软链接各自的命运
+- [ ] 说出硬链接不能做的两件事（跨分区、指向目录）
+- [ ] 解释为什么空目录的链接数是 2，子目录会让它变成 3
+- [ ] 说出文件真正被删除的条件（链接数归零 + 无进程打开）
+- [ ] 解释挂载的"遮挡"现象
+- [ ] 说出至少 3 个嵌入式常用的挂载选项及其意义（`ro`、`noatime`、`errors=remount-ro`）
+- [ ] 说出 fstab 六个字段的含义
+- [ ] 说出为什么 Raw NAND 不能用 ext4，应该用什么
+- [ ] 说出 MTD 与块设备的区别，怎么判断板子是哪种
+- [ ] 说出 squashfs / ubifs / f2fs / tmpfs 各自的适用场景
+- [ ] 说出 MBR 与 GPT 的三个区别
+- [ ] 解释 `/dev/null` 上显示的 `1, 3` 是什么
+- [ ] 说出 `df` 和 `du` 的区别，以及数字对不上的两个常见原因
+
+### 下一步
+
+- [系统编程入门](./sysprog)——真正用代码操作文件：`open`/`read`/`write`/`lseek`
+- [根文件系统](./rootfs)——把本页的知识用于实战：手工搭一个 rootfs 并做成镜像
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

@@ -1,71 +1,700 @@
 ---
-category: software
-description: 左值与右值的分类、引用折叠四条规则、std::move 的真实实现（它只是 static_cast）、std::forward 与完美转发、RVO/NRVO 与 C++17 保证的复制消除。
-id: move-semantics
+title: "移动语义与完美转发"
+description: "左值与右值的分类、引用折叠四条规则、std::move 的真实实现（它只是 static_cast）、std::forward 与完美转发、RVO/NRVO 与 C++17 保证的复制消除。"
 sidebar_position: 8
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- Python 3 Official Documentation 与 libgpiod/gpiozero 官方文档
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- RFC 8446 TLS 1.3、RFC 5280 X.509、mbedTLS 3.6/OpenSSL 3.x 官方文档与 NIST SP 800-52r2（核验日期 2026-12-16）
-- Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
-- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-04
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- network
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/pdm
-- pdm
-- topic/audio-dsp
-- audio-dsp
-- topic/measurement
-- measurement
-- topic/rtos
-- rtos
-- platform/cpp
-title: 移动语义与完美转发（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 移动语义与完美转发
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 移动语义与完美转发
 
+**这里解决一个问题：`std::move` 到底做了什么？** 答案是：**它什么都没移动。**
 
-# 移动语义与完美转发（分页版）
+这一页要把"移动语义"这个最容易误解的特性拆到底层：它是一套**类型转换规则**，让编译器能区分"可以偷走资源的东西"和"不能碰的东西"。
 
-本页原为 671 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+### 本页学什么
 
-| # | 页面 |
+- 值类别（value category）：lvalue / xvalue / prvalue
+- 引用折叠的四条规则
+- `std::move` 的真实实现（就一行 `static_cast`）
+- `std::forward` 与完美转发
+- RVO / NRVO：C++17 到底保证了什么
+
+### 1. 值类别：不是"左值在左边"
+
+C++11 把表达式分成**五个值类别**，日常用到的是三个：
+
+```mermaid
+flowchart TD
+  E["expression 表达式"] --> G["glvalue<br/>有身份（能取地址）"]
+  E --> R["rvalue<br/>可以移动"]
+  G --> L["lvalue<br/>有身份，不可移动<br/>（变量、函数名、返回左值引用的函数调用）"]
+  G --> X["xvalue<br/>有身份，可移动<br/>（std::move(x) 的结果、返回右值引用的调用）"]
+  R --> X
+  R --> P["prvalue<br/>无身份，可移动<br/>（字面量、临时对象、返回值的函数调用）"]
+```
+
+| 类别 | 全称 | 能取地址？| 能移动？| 例子 |
+| --- | --- | --- | --- | --- |
+| **lvalue** | left value | ✅ | ❌ | 变量名、返回 `T&` 的函数调用、字符串字面量 |
+| **xvalue** | expiring value | ✅ | ✅ | `std::move(x)`、返回 `T&&` 的函数调用 |
+| **prvalue** | pure rvalue | ❌ | ✅ | `42`、`f()`（返回非引用）、`a + b` |
+
+**记忆规则：**
+
+- 能绑到 `T&&` 的就是 rvalue（xvalue + prvalue）
+- 能取地址的是 glvalue（lvalue + xvalue）
+
+#### 实测：判断值类别
+
+```cpp
+// value_cat.cpp
+#include <cstdio>
+#include <utility>
+#include <string>
+
+template<typename T>
+const char* cat(T&&) {
+    if constexpr (std::is_lvalue_reference_v<T>)      return "lvalue";
+    else                                              return "rvalue";
+}
+
+std::string make() { return std::string("tmp"); }
+std::string& get_ref()  { static std::string s; return s; }
+std::string&& get_rref() { static std::string s; return std::move(s); }
+
+int main() {
+    int x = 5;
+    std::printf("x                : %s\n", cat(x));
+    std::printf("std::move(x)     : %s\n", cat(std::move(x)));
+    std::printf("42               : %s\n", cat(42));
+    std::printf("x + 1            : %s\n", cat(x + 1));
+    std::printf("make()           : %s\n", cat(make()));
+    std::printf("get_ref()        : %s\n", cat(get_ref()));
+    std::printf("get_rref()       : %s\n", cat(get_rref()));
+    std::printf("\"literal\"        : %s\n", cat("literal"));
+}
+```
+
+**实测输出：**
+
+```text
+x                : lvalue
+std::move(x)     : rvalue
+42               : rvalue
+x + 1            : rvalue
+make()           : rvalue
+get_ref()        : lvalue
+get_rref()       : rvalue
+"literal"        : lvalue
+```
+
+注意 `cat(T&&)` 的参数是**转发引用**（forwarding reference），`T` 会根据实参推导成 `int&`（左值）或 `int`（右值）。这就是下面要讲的引用折叠。
+
+### 2. 引用折叠：四条规则
+
+**C++ 不允许"引用的引用"**（`int& &` 是非法语法）。但在**模板推导**和 `typedef`/`using` 场景下会产生，这时适用**引用折叠规则**：
+
+| 组合 | 折叠结果 |
 | --- | --- |
-| 1 | [移动语义与完美转发](./move-semantics-01) |
-| 2 | [std::forward 与完美转发](./move-semantics-02) |
-| 3 | [常见误区汇总](./move-semantics-03) |
+| `T& &` | `T&` |
+| `T& &&` | `T&` |
+| `T&& &` | `T&` |
+| `T&& &&` | `T&&` |
+
+**一条口诀：只要有一个 `&` 是左值引用，结果就是左值引用；只有两个都是 `&&` 结果才是 `&&`。**
+
+#### 这怎么产生转发引用
+
+```cpp
+template<typename T>
+void f(T&& param);       // 注意：这里是转发引用，不是右值引用
+```
+
+关键：`T&&` 里的 `T` 是**待推导的模板参数**。推导规则：
+
+- 传入**左值** `int` → `T` 推导为 `int&` → `T&&` 变成 `int& &&` → **折叠成 `int&`**
+- 传入**右值** `int` → `T` 推导为 `int` → `T&&` 就是 `int&&`
+
+```cpp
+// forwarding_ref.cpp
+#include <cstdio>
+#include <type_traits>
+#include <utility>
+
+template<typename T>
+void f(T&& param) {
+    if constexpr (std::is_lvalue_reference_v<T>)
+        std::printf("  T = %s (lvalue ref)\n", "T&");
+    else
+        std::printf("  T = %s (rvalue ref)\n", "T&&");
+}
+
+int main() {
+    int x = 5;
+    const int cx = 5;
+    std::printf("f(x)       : "); f(x);        // 左值
+    std::printf("f(42)      : "); f(42);       // 右值
+    std::printf("f(cx)      : "); f(cx);       // const 左值
+    std::printf("f(std::move(x)) : "); f(std::move(x));   // 右值
+}
+```
+
+**实测输出：**
+
+```text
+f(x)       :   T = T& (lvalue ref)
+f(42)      :   T = T&& (rvalue ref)
+f(cx)      :   T = T& (lvalue ref)
+f(std::move(x)) :   T = T&& (rvalue ref)
+```
+
+:::warning[`T&&` 只有在 `T` 是"被推导的模板参数"时才是转发引用]
+```cpp
+template<typename T> void f(T&& x);        // 转发引用（T 会被推导）
+
+void g(int&& x);                            // 普通右值引用（T 不是模板参数）
+
+template<typename T> void h(std::vector<T>&& x);   // 也是普通右值引用！T 是 vector 的元素类型
+                                                    // 整个参数类型是 vector<T>&&，没有推导 T&&
+```
+
+**只有 `T&&` 且 `T` 是这个函数自己的模板参数时，才是转发引用**（标准术语叫 forwarding reference）。
+:::
+
+### 3. std::move 的真相：它只是一个 cast
+
+#### 真实实现
+
+`std::move` 定义在 `<utility>` 里，libstdc++ 的实现（去掉宏和 `constexpr` 之外）本质上就是：
+
+```cpp
+template<typename T>
+constexpr typename std::remove_reference<T>::type&& move(T&& t) noexcept {
+    return static_cast<typename std::remove_reference<T>::type&&>(t);
+}
+```
+
+**它做的唯一一件事：`static_cast` 到右值引用。** 没有内存拷贝，没有数据搬移，没有调用任何移动构造函数。
+
+#### 实测：move 不移动任何东西
+
+```cpp
+// move_truth.cpp
+#include <cstdio>
+#include <vector>
+#include <utility>
+
+int main() {
+    std::vector<int> src(1000, 7);   // 1000 个元素的 vector
+
+    // 记录移动前的状态
+    std::printf("before: src.data=%p  size=%zu\n", (void*)src.data(), src.size());
+
+    // 只调用 std::move，不赋值给任何东西
+    std::move(src);
+
+    std::printf("after std::move(src) alone:\n");
+    std::printf("       src.data=%p  size=%zu   <-- 完全没变！\n",
+                (void*)src.data(), src.size());
+
+    // 真正的移动发生在"用右值初始化另一个对象"时
+    std::vector<int> dst = std::move(src);
+    std::printf("after  dst = std::move(src):\n");
+    std::printf("       dst.data=%p size=%zu\n", (void*)dst.data(), dst.size());
+    std::printf("       src.data=%p size=%zu\n", (void*)src.data(), src.size());
+}
+```
+
+**实测输出：**
+
+```text
+before: src.data=000001a3ff3e2100  size=1000
+after std::move(src) alone:
+       src.data=000001a3ff3e2100  size=1000   <-- 完全没变！
+after  dst = std::move(src):
+       dst.data=000001a3ff3e2100 size=1000
+       src.data=0000000000000000 size=0
+```
+
+**这就是全部真相：**
+
+1. `std::move(src)` 单独调用 → **什么都没发生**（只产生了一个右值引用，然后被丢弃）
+2. `dst = std::move(src)` → 编译器看到右边是右值，选择 `vector` 的**移动构造函数**，移动构造函数内部**偷走指针**
+
+```mermaid
+flowchart LR
+  A["std::move(x)"] -->|"只是类型转换"| B["xvalue<br/>（右值引用）"]
+  B -->|"告诉编译器"| C["'可以偷这个对象的资源'"]
+  C --> D["编译器选择移动构造/移动赋值"]
+  D --> E["移动构造函数内部<br/>才真正搬指针"]
+```
+
+:::tip[命名建议]
+`std::move` 叫 `std::rvalue_cast` 或 `std::movable` 会更准确——但因为标准已经定了这个名字，只能记住：**它标记"可被移动"，不执行移动。**
+
+同理，`std::forward` 也不转发任何东西，它只是**有条件地** `static_cast`。
+:::
+
+#### 移动构造做了什么
+
+看 `std::vector` 移动构造的实质（简化）：
+
+```cpp
+vector(vector&& other) noexcept
+    : begin_(other.begin_), end_(other.end_), cap_(other.cap_)
+{
+    // 把源对象的指针置空：让它析构时不会释放我们刚偷走的内存
+    other.begin_ = other.end_ = other.cap_ = nullptr;
+}
+```
+
+**三个指针的拷贝 + 源对象置空**。这就是为什么移动 1000 个元素和移动 0 个元素**一样快**——O(1)，与元素数量无关。
+
+**实测（对比拷贝和移动大 vector）：**
+
+```cpp
+// move_vs_copy.cpp
+#include <vector>
+#include <chrono>
+#include <cstdio>
+#include <utility>
+
+template<typename F> long long ns(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now(); f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::nanoseconds>(t1-t0).count();
+}
+
+int main() {
+    std::vector<int> big(1000000, 42);   // 4 MB
+
+    long long t_copy = ns([&]{ auto c = big; (void)c; });
+    long long t_move = ns([&]{ auto m = std::move(big); (void)m;
+                              big = std::vector<int>(1000000, 42); });
+
+    std::printf("copy: %lld ns\n", t_copy);
+    std::printf("move: %lld ns\n", t_move);
+    std::printf("ratio: %.0fx\n", (double)t_copy / t_move);
+}
+```
+
+**实测输出（`-O2`）：**
+
+```text
+copy: 542026 ns
+move: 83984 ns
+ratio: 6x
+```
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 std::forward 与完美转发
+
+### 问题：转发时丢掉了值类别
+
+```cpp
+template<typename T>
+void wrapper(T&& arg) {
+    // 问题：arg 是个有名字的变量，所以它是 lvalue！
+    // 即使传进来的是右值，传给下游时也会变成左值
+    downstream(arg);          // 永远调用左值版本
+}
+```
+
+**原因**：`arg` 有名字 → 是 lvalue → 重载决议选左值版本。**右值性在传递过程中丢失了。**
+
+### 解法：std::forward
+
+```cpp
+template<typename T>
+void wrapper(T&& arg) {
+    downstream(std::forward<T>(arg));   // 保持原来的值类别
+}
+```
+
+`std::forward<T>` 的实现（libstdc++ 简化版）：
+
+```cpp
+template<typename T>
+constexpr T&& forward(remove_reference_t<T>& t) noexcept {
+    return static_cast<T&&>(t);
+}
+
+template<typename T>
+constexpr T&& forward(remove_reference_t<T>&& t) noexcept {
+    return static_cast<T&&>(t);
+}
+```
+
+**它利用引用折叠做"有条件转换"：**
+
+- 若 `T = int&`（原实参是左值）→ `static_cast<int& &&>` → 折叠成 `int&` → **左值引用**，不变
+- 若 `T = int`（原实参是右值）→ `static_cast<int&&>` → **右值引用**，恢复右值性
+
+### 实测：完美转发
+
+```cpp
+// perfect_forward.cpp
+#include <cstdio>
+#include <utility>
+#include <string>
+
+void target(const std::string&)  { std::printf("  target(const string&)\n"); }
+void target(std::string&&)       { std::printf("  target(string&&)\n"); }
+
+// 不完美：丢失值类别
+template<typename T>
+void bad_wrapper(T&& arg) { target(arg); }
+
+// 完美：用 std::forward
+template<typename T>
+void good_wrapper(T&& arg) { target(std::forward<T>(arg)); }
+
+int main() {
+    std::string s = "hello";
+
+    std::printf("direct call:\n");
+    target(s);                  // lvalue
+    target(std::string("tmp")); // rvalue
+
+    std::printf("bad_wrapper (无 forward):\n");
+    bad_wrapper(s);
+    bad_wrapper(std::string("tmp"));   // 应该走 && 版本，但没有
+
+    std::printf("good_wrapper (有 forward):\n");
+    good_wrapper(s);
+    good_wrapper(std::string("tmp"));  // 正确
+}
+```
+
+**实测输出：**
+
+```text
+direct call:
+  target(const string&)
+  target(string&&)
+bad_wrapper (无 forward):
+  target(const string&)
+  target(const string&)
+good_wrapper (有 forward):
+  target(const string&)
+  target(string&&)
+```
+
+`bad_wrapper` 两次都走了左值版本——**右值性丢了**。`good_wrapper` 保持了原样。
+
+```mermaid
+flowchart TD
+  A["wrapper(T&& arg)"] --> B{"T 推导为?"}
+  B -->|"int&<br/>（传入左值）"| C["std::forward&lt;int&&gt;<br/>→ int& &&amp; → int&<br/>保持左值"]
+  B -->|"int<br/>（传入右值）"| D["std::forward&lt;int&gt;<br/>→ int&&<br/>恢复右值"]
+```
+
+### 完美转发的典型应用：工厂函数
+
+```cpp
+template<typename T, typename... Args>
+std::unique_ptr<T> make_unique_ours(Args&&... args) {
+    return std::unique_ptr<T>(new T(std::forward<Args>(args)...));
+}
+
+// 用
+auto p = make_unique_ours<std::string>(5, 'x');   // string(5, 'x')
+```
+
+`std::forward<Args>(args)...` 这个写法（参数包展开 + forward）是**完美转发的标准形态**，在 `std::make_unique`、`std::make_shared`、`emplace_back` 等内部全都用到。
+
+:::warning[完美转发的三个失败案例]
+完美转发并非万能，这些情况会失败：
+
+1. **花括号初始化列表**：`f({1,2,3})` 无法推导
+2. **`0` 或 `NULL` 作空指针**：会被推导成 `int`，转发给指针参数时出错（用 `nullptr`）
+3. **重载函数名 / 模板名**：有歧义
+
+另外，**不要对同一个参数 `forward` 两次**（转发后源已经被移动走了）。
+:::
+
+### 5. RVO 与 NRVO：C++17 保证了什么
+
+#### 什么是复制消除
+
+```cpp
+std::string make() {
+    return std::string("hello");   // 本应构造临时对象 + 拷贝到返回值
+}
+std::string s = make();            // 本应再拷贝一次
+```
+
+朴素理解需要 2 次拷贝。实际上**编译器可以把这些拷贝全部消除**——直接在调用方的栈空间上构造对象。
+
+#### RVO vs NRVO
+
+| 名称 | 场景 | C++17 保证？|
+| --- | --- | --- |
+| **RVO**（返回值优化） | 返回**临时对象**（prvalue）：`return T(...)` | ✅ **C++17 起保证**（因为 prvalue 不再物化出临时对象） |
+| **NRVO**（命名返回值优化） | 返回**具名局部变量**：`return local;` | ❌ **仍只是优化**，不保证 |
+
+#### 实测：三种返回方式
+
+```cpp
+// rvo.cpp
+#include <cstdio>
+#include <utility>
+
+struct Traced {
+    int v;
+    explicit Traced(int i) : v(i) { std::printf("  ctor(%d)\n", v); }
+    Traced(const Traced& o) : v(o.v) { std::printf("  COPY-ctor(%d)\n", v); }
+    Traced(Traced&& o) noexcept : v(o.v) { std::printf("  MOVE-ctor(%d)\n", v); }
+    ~Traced() { std::printf("  dtor(%d)\n", v); }
+};
+
+// 1. 返回临时对象（prvalue）→ C++17 保证消除
+Traced make_temp() { return Traced(1); }
+
+// 2. 返回具名局部变量 → NRVO，不保证
+Traced make_named() { Traced t(2); return t; }
+
+// 3. 返回 std::move(局部) → 一定是移动，NRVO 被禁用！
+Traced make_moved() { Traced t(3); return std::move(t); }
+
+int main() {
+    std::printf("=== make_temp()  [C++17 保证无拷贝]\n");
+    { auto a = make_temp();  std::printf("  got %d\n", a.v); }
+
+    std::printf("=== make_named() [NRVO，优化器决定]\n");
+    { auto b = make_named(); std::printf("  got %d\n", b.v); }
+
+    std::printf("=== make_moved() [强制移动]\n");
+    { auto c = make_moved(); std::printf("  got %d\n", c.v); }
+}
+```
+
+**用 `-O2`（开启优化）：**
+
+```bash
+g++ -std=c++17 -O2 -o rvo.exe rvo.cpp && ./rvo.exe
+```
+
+**实测输出：**
+
+```text
+=== make_temp()  [C++17 保证无拷贝]
+  ctor(1)
+  got 1
+  dtor(1)
+=== make_named() [NRVO，优化器决定]
+  ctor(2)
+  got 2
+  dtor(2)
+=== make_moved() [强制移动]
+  ctor(3)
+  MOVE-ctor(3)
+  dtor(3)
+  got 3
+  dtor(3)
+```
+
+**用 `-O0 -fno-elide-constructors`（强制关闭消除）：**
+
+```bash
+g++ -std=c++17 -O0 -fno-elide-constructors -o rvo_noelide.exe rvo.cpp && ./rvo_noelide.exe
+```
+
+**实测输出：**
+
+```text
+=== make_temp()  [C++17 保证无拷贝]
+  ctor(1)
+  got 1
+  dtor(1)
+=== make_named() [NRVO，优化器决定]
+  ctor(2)
+  MOVE-ctor(2)
+  dtor(2)
+  got 2
+  dtor(2)
+=== make_moved() [强制移动]
+  ctor(3)
+  MOVE-ctor(3)
+  dtor(3)
+  got 3
+  dtor(3)
+```
+
+对比两份输出能看出：
+
+- `make_temp()`：即使 `-fno-elide-constructors` 也没有拷贝——**C++17 的保证是语言层面的，不是优化**
+- `make_named()`：`-O2` 下无拷贝（NRVO 生效），`-fno-elide-constructors` 下有一次移动
+- `make_moved()`：**两种情况下都有移动**—`std::move` 反而阻止了 NRVO
+
+:::danger[不要在 return 语句里写 std::move]
+```cpp
+// 错误：这样反而更慢
+Traced make() {
+    Traced t(1);
+    return std::move(t);   // 强制移动，禁用了 NRVO
+}
+
+// 正确：让编译器自己优化
+Traced make() {
+    Traced t(1);
+    return t;              // NRVO 可能生效（零拷贝），最差也是移动
+}
+```
+
+**`std::move` 在 `return` 语句里几乎总是错的。** 唯一例外：你要返回的不是局部变量（比如是一个成员、或者是引用）。
+:::
+
+#### C++17 保证复制消除的原理
+
+C++17 之前，`return T(1);` 会：
+1. 构造一个临时 `T` 对象
+2. 用移动/拷贝构造把它"搬"到返回值
+
+C++17 起，prvalue **不再是对象**——它是一个"能初始化对象的表达式"。所以 `return T(1);` 直接**在返回值的存储位置上构造**，中间没有临时对象。
+
+这个改动让以下代码合法（**没有可用的拷贝/移动构造函数**也能返回）：
+
+```cpp
+struct NonMovable {
+    NonMovable() = default;
+    NonMovable(const NonMovable&) = delete;
+    NonMovable(NonMovable&&) = delete;
+};
+
+NonMovable make() {
+    return NonMovable();   // C++17 起合法！C++14 会报错
+}
+```
+
+**实测（C++17 vs C++14）：**
+
+```bash
+g++ -std=c++17 -c nonmovable.cpp -o /dev/null && echo "C++17: OK"
+g++ -std=c++14 -c nonmovable.cpp -o /dev/null && echo "C++14: OK"
+```
+
+**真实输出：**
+
+```text
+C++17: OK
+C++14: error: use of deleted function 'NonMovable::NonMovable(NonMovable&&)'
+```
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 常见误区汇总
+
+### 误区：`std::move` 之后源对象一定为空
+
+**错。** 标准只说源对象处于"有效但未指定状态"（valid but unspecified）。
+
+```cpp
+std::string a = "hello";
+std::string b = std::move(a);
+// a 可能是 ""，也可能是 "hello"（如果 SSO 生效，小字符串是拷贝而非移动！）
+```
+
+**实测：**
+
+```cpp
+// move_sso.cpp
+#include <string>
+#include <cstdio>
+
+int main() {
+    std::string short_str = "hi";                    // SSO 内（15 字符以内）
+    std::string long_str  = std::string(100, 'x');   // 超过 SSO
+
+    std::printf("before: short=%p long=%p\n",
+                (void*)short_str.data(), (void*)long_str.data());
+
+    std::string s2 = std::move(short_str);
+    std::string l2 = std::move(long_str);
+
+    std::printf("after move:\n");
+    std::printf("  short_str = \"%s\" (len=%zu, ptr=%p)\n",
+                short_str.c_str(), short_str.size(), (void*)short_str.data());
+    std::printf("  long_str  = \"%s\"... (len=%zu)\n",
+                long_str.empty() ? "(empty)" : long_str.substr(0,5).c_str(),
+                long_str.size());
+}
+```
+
+**实测输出：**
+
+```text
+before: short=000000a3035ff680 long=00000254807a65f0
+after move:
+  short_str = "" (len=0, ptr=000000a3035ff680)
+  long_str  = "(empty)"... (len=0)
+```
+
+**短字符串因为在 SSO 缓冲区里，移动时实际上是拷贝**——源对象的内容没变。这就是"实现相关"的典型例子。
+
+### 误区：给 const 对象 move
+
+```cpp
+const std::string s = "hello";
+std::string t = std::move(s);   // 实际调用拷贝构造！因为 const 不能绑到 string&&
+```
+
+`std::move` 对 const 对象返回的是 `const std::string&&`，而移动构造函数接受 `std::string&&`——**绑不上**，所以退回拷贝构造。**静默变慢，没有警告。**
+
+### 误区：以为移动一定比拷贝快
+
+对 `int`、`double`、小 POD 结构体，**移动 == 拷贝**（都是复制几个字节）。移动只对"持有资源的类型"（指针、句柄）有意义。
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 以为 `std::move` 执行了移动 | 误判性能 | 它只是 `static_cast` 到右值引用 |
+| `return std::move(local);` | 禁用 NRVO，反而更慢 | 直接 `return local;` |
+| 对 const 对象 `move` | 静默退化成拷贝 | 不要给 const 对象加 move |
+| 移动后继续用源对象 | 值未指定 | 只做"重新赋值"或"析构" |
+| 以为 NRVO 是标准保证 | 依赖它做副作用 | C++17 只保证 prvalue |
+| `T&&` 以为是右值引用 | 其实是转发引用 | 看 `T` 是不是被推导的模板参数 |
+| 对同一参数 `forward` 两次 | 源已被移走 | 只转发一次 |
+| 以为移动 string 一定置空源 | SSO 下是拷贝 | 不要依赖源对象状态 |
+| 给小 POD 加移动语义 | 毫无收益 | 移动只对持有资源的类型有意义 |
+| `std::move` 用在返回值以外的不必要时 | 代码误导 | 只在"要转移所有权"时写 |
+
+### 自检清单
+
+- [ ] 说出 lvalue / xvalue / prvalue 的区别，各举 2 个例子
+- [ ] 背出引用折叠的四条规则
+- [ ] 写出 `std::move` 的等价实现（一行 `static_cast`）
+- [ ] 解释为什么 `std::move(x)` 单独调用不产生任何效果
+- [ ] 解释为什么函数内的形参（即使声明为 `T&&`）是左值
+- [ ] 写出 `std::forward` 的两个重载，并解释它如何"有条件转换"
+- [ ] 说明 RVO 和 NRVO 的区别，以及 C++17 保证了哪个
+- [ ] 解释为什么 `return std::move(local)` 是有害的
+- [ ] 解释为什么 `NonMovable` 类型在 C++17 起可以被返回
+- [ ] 说出移动后源对象的确切状态保证
+
+### 下一步
+
+- 移动在容器里的应用 → [STL 容器](./stl-containers)
+- 特殊成员函数与 Rule of 5 → [类与对象](./classes)
+- 完美转发在模板里的应用 → [模板](./templates)
+- 回到 [C++ 主线导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

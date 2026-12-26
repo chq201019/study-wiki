@@ -1,57 +1,11 @@
 ---
-category: hardware
-description: 65×30 mm 的树莓派实操页：只有 mini-HDMI 和一个 micro-USB OTG、没有网口也没有安装孔；Zero / Zero W / Zero 2 W 三兄弟怎么从屏蔽罩和 nproc 分辨、micro-USB 供电口与 OTG 口的区别、摄像头要 22 针 0.5 mm 排线而不是标准的 15 针、没有网口时怎么联上网、只能从 microSD 启动救不了 USB 启动
+title: "树莓派 Zero / Zero 2 W（小尺寸板）"
+description: "65×30 mm 的树莓派实操页：只有 mini-HDMI 和一个 micro-USB OTG、没有网口也没有安装孔；Zero / Zero W / Zero 2 W 三兄弟怎么从屏蔽罩和 nproc 分辨、micro-USB 供电口与 OTG 口的区别、摄像头要 22 针 0.5 mm 排线而不是标准的 15 针、没有网口时怎么联上网、只能从 microSD 启动救不了 USB 启动"
 sidebar_position: 2
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- 通信总线
-- bus
-- i2c
-- RTOS并发调度
-- rtos-kernel
-- inplace
-- 显示音频摄像头边缘AI
-- topic/display
-- display
-- topic/spi-lcd
-- spi-lcd
-- topic/touch
-- touch
-- topic/backlight
-- backlight
-- platform/linux
-title: 树莓派 Zero / Zero 2 W（小尺寸板）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-
-# 树莓派 Zero / Zero 2 W
+# 树莓派 Zero / Zero 2 W（小尺寸板）
 
 **如果你现在只想知道该不该买：** 要一块能塞进外壳里的小 Linux 板、跑个传感器上报或 USB 摄像头，买；要接显示器键鼠当小电脑用、要网口、要跑视觉模型，别买 Zero，回去看 [Pi 4B / Pi 5](./raspberry-pi)。
 

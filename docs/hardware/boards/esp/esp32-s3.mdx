@@ -1,55 +1,11 @@
 ---
-category: hardware
-description: 双核 240MHz、512KB SRAM、45 个 GPIO、原生 USB 的主力型号：45 个脚里只有 36 个引到排针、35/36/37 碰了会崩、PSRAM 必须开 Octal 才有 8MB、LEDC 只有 14 位、老教程的 DAC 在 S3 上根本不存在
+title: "ESP32-S3（ESP32-S3-DevKitC-1）"
+description: "双核 240MHz、512KB SRAM、45 个 GPIO、原生 USB 的主力型号：45 个脚里只有 36 个引到排针、35/36/37 碰了会崩、PSRAM 必须开 Octal 才有 8MB、LEDC 只有 14 位、老教程的 DAC 在 S3 上根本不存在"
 sidebar_position: 2
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000 与器件官方数据手册
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
-- Nordic Semiconductor nRF52840 Product Specification v1.11（SAADC/PWM/PPI/TIMER/POWER/CLOCK）与 nRF Connect SDK v3.0.x / nrfx 文档
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-01
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/power
-- power
-- topic/adc
-- adc
-- platform/esp
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-title: ESP32-S3（ESP32-S3-DevKitC-1）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-
-# ESP32-S3
+# ESP32-S3（ESP32-S3-DevKitC-1）
 
 **如果你现在只想知道该不该买：买。** ESP32-S3 是乐鑫 ESP32 家族里外设最全、生态最齐的一代，一块 N16R8 的开发板（16 MB Flash 加 8 MB PSRAM）二三十块钱，双核 240 MHz，自带 WiFi 和蓝牙，一根 USB 线就能烧录。
 

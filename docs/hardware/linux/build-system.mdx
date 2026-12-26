@@ -1,58 +1,784 @@
 ---
-category: hardware
-description: Makefile 原理与实战（变量、模式规则、依赖自动生成）、CMake 与交叉编译 toolchain、pkg-config 原理、构建脚本自动化。
-id: build-system
+title: "构建系统"
+description: "Makefile 原理与实战（变量、模式规则、依赖自动生成）、CMake 与交叉编译 toolchain、pkg-config 原理、构建脚本自动化。"
 sidebar_position: 6
-sources:
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Bluetooth Core Specification 5.4（Vol 6 Core System：GAP/GATT/L2CAP/LL）与 Nordic/Espressif BLE 官方文档（核验日期 2026-12-16）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（RADIO/CCM/AAR/TWIM/SPIM/UARTE/POWER）与 nRF Connect SDK v3.0.x / Zephyr 网络文档
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-04
-- 基础入门
-- 通信总线
-- bus
-- can
-- 无线网络协议
-- network
-- inplace
-- 显示音频摄像头边缘AI
-- topic/camera
-- camera
-- topic/mipi
-- mipi
-- topic/mipi-csi
-- mipi-csi
-- topic/lens
-- lens
-- platform/hwgen
-title: 构建系统（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 构建系统
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 本页学什么 · 构建系统
 
-# 构建系统（分页版）
+写 Hello World 时 `gcc main.c -o app` 就够了。但当一个项目有几十个源文件、依赖第三方库、还要**交叉编译到 ARM 板子**时，手工敲命令就完全不可行了。
 
-本页原为 759 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+这一页解决：
 
-| # | 页面 |
+- **Makefile 的核心机制**：目标/依赖/命令 + 时间戳比较
+- `:=` 和 `=` 的区别（递归展开的坑）
+- 自动变量 `$@`、`$<`、`$^` 到底指什么
+- **头文件依赖自动生成**（`-MMD -MP`）——为什么改了 `.h` 也要重编
+- **CMake** 的定位与 toolchain file
+- **pkg-config** 的原理与交叉编译陷阱
+- 构建脚本自动化
+
+:::info[实测环境]
+Debian 13 (trixie) / GNU Make **4.4.1** / gcc 14.2 / pkg-config **1.8.1**。
+**注意：本服务器没有安装 `cmake`**，所以 CMake 部分只提供**示例代码**，不提供运行输出（我不会给你编造命令输出）。
+:::
+
+### 1. 为什么需要构建系统
+
+#### 1.1 手工命令的三个致命问题
+
+```bash
+gcc -c src/main.c -o build/main.o
+gcc -c src/util.c -o build/util.o
+gcc -o app build/main.o build/util.o
+```
+
+问题：
+
+1. **重复劳动**：每次改代码都要重敲一遍
+2. **全量重编**：改一个文件也要重编所有（大型项目要几十分钟）
+3. **依赖不可见**：改了 `include/util.h`，哪些 `.c` 需要重编？人脑记不住
+
+构建系统解决的核心问题是：**根据依赖关系和时间戳，只重编译真正需要重编的部分**。
+
+#### 1.2 增量编译的判断依据
+
+Make 的逻辑极其简单：
+
+```text
+目标文件不存在       → 必须构建
+目标的任一依赖比目标新 → 必须重建
+否则                 → 跳过
+```
+
+**"新"的比较依据是文件的 mtime（修改时间）**。这就是为什么 `touch` 一个文件能触发重新编译——它只改时间戳不改内容。
+
+:::warning[时间戳的坑]
+- 在**不同机器间拷贝文件**（如 NFS、U 盘）时，若时钟不一致会出现"目标比依赖新"的误判，导致该重编的没重编
+- 解决：先 `make clean` 再全量构建
+- 或者用内容哈希型构建系统（如 `ccache` 配合，或 Bazel/Ninja 的部分模式）
+:::
+
+### 2. Makefile 核心语法
+
+#### 2.1 规则的三段式
+
+```makefile
+目标(target): 依赖(prerequisites)
+	命令(recipe)
+```
+
+**铁律：命令行必须以 TAB 字符开头。**
+
+:::danger[最常见的 Makefile 错误]
+```text
+Makefile:5: *** missing separator.  Stop.
+```
+
+这个错误**最常见的原因**就是命令行前用了**空格**而不是 **TAB**。
+
+很多编辑器会自动把 TAB 转成空格（尤其是 VS Code 的默认设置）。解决办法：
+
+- 在编辑器里显式设置 Makefile 用 TAB
+- 或用 `.editorconfig`：`[Makefile] indent_style = tab`
+- 检查方法：`cat -A Makefile | head`，TAB 显示为 `^I`
+:::
+
+#### 2.2 一个完整可运行的实例
+
+下面是一个**在本服务器上实测跑通**的完整 Makefile 示例。
+
+项目结构：
+
+```text
+项目根/
+├── Makefile
+├── include/
+│   └── util.h
+└── src/
+    ├── main.c
+    └── util.c
+```
+
+源码文件：
+
+```c
+/* include/util.h */
+#ifndef UTIL_H
+#define UTIL_H
+int add(int a, int b);
+#endif
+```
+
+```c
+/* src/util.c */
+#include "util.h"
+int add(int a, int b) { return a + b; }
+```
+
+```c
+/* src/main.c */
+#include <stdio.h>
+#include "util.h"
+int main(void) { printf("add(2,3)=%d\n", add(2, 3)); return 0; }
+```
+
+Makefile：
+
+```makefile
+CC      := gcc
+CFLAGS  := -Wall -Wextra -O2 -Iinclude
+LDFLAGS :=
+SRCDIR  := src
+OBJDIR  := build
+TARGET  := app
+SRCS := $(wildcard $(SRCDIR)/*.c)
+OBJS := $(patsubst $(SRCDIR)/%.c,$(OBJDIR)/%.o,$(SRCS))
+DEPS := $(OBJS:.o=.d)
+
+.PHONY: all clean
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+$(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+
+$(OBJDIR):
+	mkdir -p $(OBJDIR)
+
+-include $(DEPS)
+
+clean:
+	rm -rf $(OBJDIR) $(TARGET)
+```
+
+#### 2.3 实测：`make -n`（干跑）
+
+`-n` 只打印将要执行的命令，**不真正执行**。调试 Makefile 的首选。
+
+```bash
+$ make -n
+mkdir -p build
+gcc -Wall -Wextra -O2 -Iinclude -MMD -MP -c src/main.c -o build/main.o
+gcc -Wall -Wextra -O2 -Iinclude -MMD -MP -c src/util.c -o build/util.o
+gcc -Wall -Wextra -O2 -Iinclude -o app build/main.o build/util.o
+```
+
+#### 2.4 实测：真实构建
+
+```bash
+$ make
+mkdir -p build
+gcc -Wall -Wextra -O2 -Iinclude -MMD -MP -c src/main.c -o build/main.o
+gcc -Wall -Wextra -O2 -Iinclude -MMD -MP -c src/util.c -o build/util.o
+gcc -Wall -Wextra -O2 -Iinclude -o app build/main.o build/util.o
+```
+
+#### 2.5 实测：自动生成的依赖文件
+
+```bash
+$ cat build/main.d
+build/main.o: src/main.c include/util.h
+include/util.h:
+```
+
+**这就是 `-MMD` 的产物**。它记录了 `build/main.o` 依赖 `src/main.c` **和** `include/util.h`。
+
+第二行 `include/util.h:` 是 `-MP` 生成的**伪目标**——作用是：万一 `util.h` 被删除了，make 不会因为"找不到生成 `util.h` 的规则"而报错退出。
+
+:::tip[-MMD 与 -MP 各自的作用]
+| 选项 | 作用 |
 | --- | --- |
-| 1 | [本页学什么](./build-system-01) |
-| 2 | [Makefile 变量与函数](./build-system-02) |
-| 3 | [pkg-config](./build-system-03) |
+| `-MMD` | 编译时**顺便**生成一个 `.d` 文件，内容是该 `.o` 依赖哪些源文件（含头文件） |
+| `-MP` | 为每个头文件额外生成一条**空的伪目标**，防止头文件被删时 make 报错 |
+
+**为什么必须做这件事**：`gcc` 默认只知道 `.c` 依赖啥，不知道 `.c` 里 `#include` 了哪些 `.h`。如果你不加 `-MMD`，**改了头文件不会触发重编译**——这是最隐蔽的构建 bug 之一：你改了 `util.h` 里的结构体，重新 make，什么都没发生，程序行为却是旧的。
+:::
+
+#### 2.6 实测：增量编译
+
+只改动 `util.c`，看 make 重编了什么：
+
+```bash
+$ touch src/util.c && make
+gcc -Wall -Wextra -O2 -Iinclude -MMD -MP -c src/util.c -o build/util.o
+gcc -Wall -Wextra -O2 -Iinclude -o app build/main.o build/util.o
+```
+
+**只重编了 `util.o`，`main.o 没动**，然后重新链接。这正是增量编译的价值。
+
+再跑一次（无变化）：
+
+```bash
+$ make
+make: Nothing to be done for 'all'.
+```
+
+#### 2.7 实测：clean
+
+```bash
+$ make clean
+rm -rf build app
+$ ls -1
+Makefile
+include
+src
+```
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 Makefile 变量与函数
+
+### 3.1 两种赋值：`:=` 与 `=`（重点）
+
+| 写法 | 名称 | 何时求值 | 特点 |
+| --- | --- | --- | --- |
+| `VAR = value` | **递归展开** | **每次使用时**才展开 | 可以引用后面才定义的变量，但**可能无限递归** |
+| `VAR := value` | **简单展开** | **定义时**立即展开 | 快、可预测 |
+| `VAR ?= value` | 条件赋值 | 若未定义才赋值 | 用于"可被覆盖的默认值" |
+| `VAR += value` | 追加 | — | 追加到原值后面 |
+
+**为什么推荐默认用 `:=`**：
+
+```makefile
+# 递归展开的坑
+CFLAGS = $(INCLUDES) -O2
+INCLUDES = -Iinclude
+# 上面没问题，因为 CFLAGS 用到时才展开，此时 INCLUDES 已定义
+
+# 但这样会无限递归：
+CFLAGS = $(CFLAGS) -O2      # 报错：Recursive variable references itself
+
+# 简单展开可避免：
+CFLAGS := $(CFLAGS) -O2     # 先取旧值再追加，安全
+```
+
+:::tip[实战建议]
+- **默认用 `:=`**，行为可预测
+- 需要"引用后面定义的变量"时才用 `=`（很少见）
+- `CFLAGS ?= -O2` 让使用者可以从命令行覆盖：`make CFLAGS="-O0 -g"`
+:::
+
+### 3.2 自动变量（必须记住）
+
+| 变量 | 含义 |
+| --- | --- |
+| `$@` | **目标**文件名 |
+| `$<` | **第一个**依赖文件名 |
+| `$^` | **所有**依赖（去重） |
+| `$+` | 所有依赖（**不去重**，保持顺序） |
+| `$?` | 比目标**新**的那些依赖 |
+| `$*` | 模式规则中 `%` 匹配的部分 |
+
+对照上面的实例：
+
+```makefile
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+#                     ↑  ↑
+#                    app  build/main.o build/util.o
+
+$(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+#                                 ↑     ↑
+#                            src/main.c  build/main.o
+```
+
+### 3.3 常用内置函数
+
+| 函数 | 作用 | 例子 |
+| --- | --- | --- |
+| `$(wildcard pattern)` | 展开通配符 | `$(wildcard src/*.c)` |
+| `$(patsubst from,to,list)` | 模式替换 | `$(patsubst src/%.c,build/%.o,$(SRCS))` |
+| `$(notdir list)` | 去掉目录部分 | `$(notdir src/a.c)` → `a.c` |
+| `$(dir list)` | 取目录部分 | `$(dir src/a.c)` → `src/` |
+| `$(basename list)` | 去后缀 | `$(basename a.c)` → `a` |
+| `$(addprefix pre,list)` | 加前缀 | `$(addprefix -I,$(INCS))` |
+| `$(addsuffix suf,list)` | 加后缀 | — |
+| `$(foreach v,list,body)` | 循环 | `$(foreach d,$(DIRS),$(wildcard $(d)/*.c))` |
+| `$(shell cmd)` | 执行 shell 命令 | `$(shell git describe --tags)` |
+| `$(subst a,b,text)` | 文本替换 | — |
+
+**变量替换的简写**：`$(OBJS:.o=.d)` 等价于 `$(patsubst %.o,%.d,$(OBJS))`。
+
+### 3.4 模式规则与 Order-only 前置条件
+
+```makefile
+$(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
+	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+```
+
+**`| $(OBJDIR)` 里的竖线是 order-only 前置条件**：
+
+- 竖线**左边**的依赖：参与时间戳比较（依赖更新则重建目标）
+- 竖线**右边**的依赖：**只要求它先存在**，不参与时间戳比较
+
+为什么 `build/` 目录需要 order-only？因为**目录的 mtime 会在每次往里放文件时变化**。如果用普通依赖，每次编译后 `build/` 变新，会导致下一轮所有 `.o` 都被误判为"过时"。
+
+### 3.5 .PHONY：伪目标
+
+```makefile
+.PHONY: all clean install
+```
+
+**作用**：告诉 make，`all`、`clean` 这些**不是真实文件名**。
+
+如果不加 `.PHONY`，而目录里恰好有一个叫 `clean` 的文件，那么：
+
+```bash
+$ make clean
+make: 'clean' is up to date.      # 什么都不做！
+```
+
+因为 make 认为目标 `clean` 已存在且没有依赖，所以"最新"。
+
+**规则：所有不产生同名文件的目标都要加 `.PHONY`**。
+
+### 3.6 依赖文件的引入
+
+```makefile
+-include $(DEPS)
+```
+
+前面的**减号**表示"文件不存在也别报错"。第一次构建时 `.d` 文件还没有，没有减号就会报错。
+
+`include` 的语义是"把那个文件的内容插到这里"，所以 `.d` 里写的 `build/main.o: src/main.c include/util.h` 就变成了 Makefile 的一部分。
+
+### 3.7 实测：查看 make 的内置变量
+
+```bash
+$ make -p 2>/dev/null | grep -E '^(CC|RM|MAKE|CXX)\s*='
+MAKE = $(MAKE_COMMAND)
+RM = rm -f
+CXX = g++
+```
+
+`make -p` 打印**所有**规则和变量（包括内置的），是排查"这个变量默认值是什么"的终极手段。注意 `CC` 没在这几行里出现是因为 grep 模式的原因，实际上 `CC` 默认是 `cc`。
+
+:::warning[CC 的默认值不是 gcc]
+`make` 内置的 `CC` 默认值是 **`cc`**（一个通常指向 gcc 的符号链接），不是 `gcc`。交叉编译时你必须显式指定：
+
+```bash
+make CC=arm-linux-gnueabihf-gcc
+```
+
+或在 Makefile 里 `CC := arm-linux-gnueabihf-gcc`。
+:::
+
+### 4. 递归 make vs 单一 Makefile
+
+| 方案 | 做法 | 优点 | 缺点 |
+| --- | --- | --- | --- |
+| **递归 make** | 每个子目录一个 Makefile，顶层 `$(MAKE) -C subdir` | 结构清晰、模块独立 | **依赖关系跨目录不可见**，可能编错顺序；改头文件传播困难 |
+| **单一 Makefile** | 一个顶层 Makefile 管所有 | 依赖关系完整、增量准确 | 单文件可能很大 |
+
+**业界共识（Peter Miller 的经典论文 "Recursive Make Considered Harmful"）**：递归 make 是有害的，因为**它破坏了依赖图的完整性**——子目录 A 不知道子目录 B 的变化，导致该重编的没重编，产生难以排查的"幽灵 bug"。
+
+**务实做法**：中等项目用单一 Makefile（配合 `wildcard` 自动收集源文件），大型项目用 CMake 生成构建文件（CMake 生成的 Ninja/Make 是完整的全局依赖图）。
+
+### 5. CMake
+
+#### 5.1 CMake 解决什么问题
+
+CMake **不是编译器，也不是构建系统**，它是**构建文件的生成器**：
+
+```mermaid
+graph LR
+    SRC["CMakeLists.txt<br/>（你写的）"] --> CMAKE["cmake<br/>生成器"]
+    CMAKE --> MK["Makefile"]
+    CMAKE --> NJ["build.ninja<br/>（Ninja，更快）"]
+    CMAKE --> VS["Visual Studio 工程<br/>（Windows）"]
+    CMAKE --> XC["Xcode 工程<br/>（macOS）"]
+    MK --> B["make → 可执行文件"]
+    NJ --> B2["ninja → 可执行文件"]
+```
+
+价值：**一份 CMakeLists.txt，在 Linux/Windows/macOS 上都能生成对应的原生构建文件**。
+
+#### 5.2 最小 CMakeLists.txt
+
+```cmake
+cmake_minimum_required(VERSION 3.16)
+project(myapp C)
+
+set(CMAKE_C_STANDARD 11)
+
+add_executable(myapp
+    src/main.c
+    src/util.c
+)
+
+target_include_directories(myapp PRIVATE include)
+
+target_link_libraries(myapp PRIVATE m pthread)
+```
+
+核心命令：
+
+| 命令 | 作用 |
+| --- | --- |
+| `cmake_minimum_required()` | 声明最低版本（**通常放在第一行**） |
+| `project(name LANGUAGES)` | 项目名与语言 |
+| `add_executable(target srcs)` | 定义可执行文件 |
+| `add_library(name STATIC/SHARED srcs)` | 定义库 |
+| `target_include_directories()` | 头文件搜索路径 |
+| `target_link_libraries()` | 链接的库 |
+| `target_compile_definitions()` | 宏定义（如 `-DDEBUG`） |
+| `add_subdirectory()` | 加入子目录 |
+| `find_package()` / `find_library()` | 查找外部依赖 |
+
+#### 5.3 out-of-source build（重要）
+
+```bash
+mkdir -p build && cd build
+cmake ..
+cmake --build .
+```
+
+**永远不要在源码目录里直接 `cmake .`**。因为 cmake 会生成大量中间文件（`CMakeCache.txt`、`CMakeFiles/`），污染源码树，且**切换编译器时必须清干净**。
+
+:::tip[为什么交叉编译时尤其要注意]
+`CMakeCache.txt` 会**缓存** `CMAKE_C_COMPILER` 等设置。如果你第一次用本机 gcc 配置过，再切到交叉编译器，**必须删除 build 目录重新来**，否则 CMake 会警告编译器已改变并要求你清空缓存。
+:::
+
+#### 5.4 交叉编译：toolchain file（嵌入式核心）
+
+这是 CMake 在嵌入式 Linux 上**最重要的用途**。
+
+```cmake
+# toolchain-aarch64.cmake
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+
+# 交叉编译器
+set(CMAKE_C_COMPILER   aarch64-linux-gnu-gcc)
+set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
+
+# sysroot：目标板的根目录（头文件和库从这里找）
+set(CMAKE_SYSROOT /opt/sysroot/aarch64)
+
+# 只在 sysroot 里找依赖，不要找宿主机的
+set(CMAKE_FIND_ROOT_PATH ${CMAKE_SYSROOT})
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)   # 工具程序用宿主机的（如 pkg-config）
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)    # 库只在 sysroot 找
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)    # 头文件只在 sysroot 找
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+```
+
+使用：
+
+```bash
+cmake -DCMAKE_TOOLCHAIN_FILE=toolchain-aarch64.cmake ..
+```
+
+**`CMAKE_FIND_ROOT_PATH_MODE_*` 这几个设置是交叉编译成败的关键**：不设的话，CMake 会在宿主机的 `/usr/lib` 找到 x86 的库，链接时才发现架构不对。
+
+:::warning[本节 CMake 命令未经实测]
+**本服务器没有安装 cmake**（`command -v cmake` 无输出），所以上面的 CMakeLists.txt 和 toolchain file 是**标准写法示例**，我**没有**实际运行验证。
+
+**CMake 在不同版本间语法有差异**（尤其是 `cmake_minimum_required` 的策略行为）。使用前请对照你实际的 CMake 版本和官方文档 `https://cmake.org/cmake/help/latest/`
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 pkg-config
+
+### 6.1 解决什么问题
+
+要用一个第三方库，你得知道：
+
+- 头文件在哪 → `-I/usr/include/foo`
+- 库名和路径 → `-L/usr/lib -lfoo`
+- 还要哪些传递依赖 → `-lbar -lbaz`
+
+手工记这些很痛苦。pkg-config 让库自己**声明**这些参数。
+
+### 6.2 实测
+
+```bash
+$ pkg-config --version
+1.8.1
+
+$ pkg-config --exists zlib && echo "zlib found"
+zlib found
+
+$ pkg-config --cflags --libs zlib
+-lz
+
+$ pkg-config --list-all | wc -l
+220
+
+$ pkg-config --variable=pc_path pkg-config
+/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:/usr/local/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig
+```
+
+**注意 `--cflags zlib` 输出为空**：因为 zlib 的头文件在系统默认搜索路径（`/usr/include`），不需要额外的 `-I`。这是正常现象，不是出错。
+
+### 6.3 .pc 文件长什么样
+
+pkg-config 的信息来自 `.pc` 文件：
+
+```ini
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: zlib
+Description: zlib compression library
+Version: 1.3.1
+Libs: -L${libdir} -lz
+Cflags: -I${includedir}
+```
+
+`${libdir}` 这种写法在 .pc 里是变量引用（**注意这是 pkg-config 自己的语法，不是 shell 语法**）。
+
+### 6.4 在 Makefile / CMake 里使用
+
+Makefile：
+
+```makefile
+CFLAGS  += $(shell pkg-config --cflags libfoo)
+LDFLAGS += $(shell pkg-config --libs libfoo)
+```
+
+CMake：
+
+```cmake
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(FOO REQUIRED libfoo)
+target_include_directories(app PRIVATE ${FOO_INCLUDE_DIRS})
+target_link_libraries(app PRIVATE ${FOO_LIBRARIES})
+```
+
+### 6.5 交叉编译时的陷阱（重点）
+
+实测中 `PKG_CONFIG_PATH` 是未设置的：
+
+```bash
+echo "PKG_CONFIG_PATH=${PKG_CONFIG_PATH:-<unset>}"
+PKG_CONFIG_PATH=<unset>
+```
+
+交叉编译时有三个变量要设对：
+
+| 变量 | 作用 | 交叉编译时应该指向 |
+| --- | --- | --- |
+| `PKG_CONFIG_PATH` | 额外的 `.pc` 搜索路径 | **sysroot 里的 pkgconfig 目录** |
+| `PKG_CONFIG_LIBDIR` | **覆盖**默认搜索路径（比 PATH 更强） | sysroot 的 pkgconfig，防止找到宿主机的 |
+| `PKG_CONFIG_SYSROOT_DIR` | 给输出的 `-I`/`-L` 路径**加前缀** | sysroot 根目录 |
+
+典型设置：
+
+```bash
+export PKG_CONFIG_LIBDIR=$SYSROOT/usr/lib/pkgconfig:$SYSROOT/usr/share/pkgconfig
+export PKG_CONFIG_SYSROOT_DIR=$SYSROOT
+```
+
+:::danger[最常见的交叉编译事故]
+不设这些变量，pkg-config 会返回**宿主机**的路径：
+
+```text
+-I/usr/include/foo -L/usr/lib -lfoo      ← 这是 x86 的！
+```
+
+结果链接器要么成功链接了 x86 的库（运行时在板子上崩溃），要么报架构不匹配。**症状是"编译过了但板子上跑不起来"**，非常隐蔽。
+
+**判断方法**：交叉编译前先跑一下 `pkg-config --cflags --libs <库>`，**肉眼看输出路径是不是在 sysroot 里**。
+:::
+
+### 7. 构建脚本自动化
+
+#### 7.1 一个实用的构建脚本骨架
+
+```bash
+#!/bin/sh
+# build.sh —— 嵌入式项目的构建入口
+set -e                      # 任何命令失败立即退出
+set -u                      # 使用未定义变量时报错
+
+# ---- 可配置项（可被环境变量覆盖）----
+: "${ARCH:=aarch64}"
+: "${CROSS_COMPILE:=aarch64-linux-gnu-}"
+: "${SYSROOT:=/opt/sysroot/${ARCH}}"
+: "${BUILD_TYPE:=Release}"
+: "${JOBS:=$(nproc)}"
+
+TOPDIR=$(cd "$(dirname "$0")" && pwd)
+BUILDDIR="${TOPDIR}/build-${ARCH}"
+INSTALLDIR="${TOPDIR}/output-${ARCH}"
+
+echo "=== 构建配置 ==="
+echo "  ARCH          = ${ARCH}"
+echo "  CROSS_COMPILE = ${CROSS_COMPILE}"
+echo "  SYSROOT       = ${SYSROOT}"
+echo "  JOBS          = ${JOBS}"
+
+# ---- 版本信息注入 ----
+GIT_VER=$(git -C "${TOPDIR}" describe --tags --dirty --always 2>/dev/null || echo "unknown")
+BUILD_TIME=$(date '+%Y-%m-%d %H:%M:%S')
+echo "  VERSION       = ${GIT_VER}"
+
+# ---- 生成版本头文件 ----
+cat > "${TOPDIR}/src/version.h" <<EOF
+#ifndef VERSION_H
+#define VERSION_H
+#define APP_VERSION  "${GIT_VER}"
+#define BUILD_TIME   "${BUILD_TIME}"
+#define TARGET_ARCH  "${ARCH}"
+#endif
+EOF
+
+# ---- 构建 ----
+mkdir -p "${BUILDDIR}"
+cd "${BUILDDIR}"
+
+cmake "${TOPDIR}" \
+    -DCMAKE_TOOLCHAIN_FILE="${TOPDIR}/toolchain-${ARCH}.cmake" \
+    -DCMAKE_BUILD_TYPE="${BUILD_TYPE}" \
+    -DCMAKE_INSTALL_PREFIX="${INSTALLDIR}"
+
+cmake --build . -- -j"${JOBS}"
+cmake --install .
+
+echo "=== 完成，产物在 ${INSTALLDIR} ==="
+```
+
+**脚本里的关键实践**：
+
+| 技巧 | 作用 |
+| --- | --- |
+| `set -e` | 任何命令失败立即退出，**不要让错误静默传播** |
+| `set -u` | 使用未定义变量时报错（防止 `${SYSROOT}` 为空导致路径变成 `/usr/...`） |
+| `: "${VAR:=default}"` | 给变量设默认值，且**允许外部环境变量覆盖** |
+| `$(nproc)` | 自动取 CPU 核数做并行度 |
+| `dirname "$0"` | 让脚本在任何目录下被调用都能找到自己的位置 |
+| 版本注入 | 把 git 版本和构建时间编译进程序，板子上 `./app --version` 能查 |
+
+#### 7.2 交叉编译的目录规范
+
+推荐布局：
+
+```text
+project/
+├── build-x86/          # 本机构建（用于单元测试、快速迭代）
+├── build-aarch64/      # 交叉构建
+├── output-aarch64/     # 安装产物（这个目录的内容直接拷到板子）
+│   ├── bin/
+│   ├── lib/
+│   └── share/
+├── toolchain-aarch64.cmake
+└── build.sh
+```
+
+**`output/` 目录的设计原则**：它的内容应该可以**整个 rsync 到板子的根目录**，不留多余文件。
+
+#### 7.3 辅助工具
+
+| 工具 | 用途 |
+| --- | --- |
+| `ccache` | **编译缓存**，重复编译相同代码时秒过。交叉编译大型项目必备 |
+| `distcc` | 分布式编译，把编译任务分发到多台机器 |
+| `ninja` | 比 make 快的构建器（CMake 用 `-G Ninja` 生成） |
+| `bear` | 生成 `compile_commands.json`，供 clangd/VSCode 做代码补全和跳转 |
+
+:::tip[ccache 在交叉编译中收益极大]
+```bash
+export CCACHE_DIR=/tmp/ccache
+export CMAKE_C_COMPILER_LAUNCHER=ccache
+```
+
+反复 `make clean && make` 时，ccache 能命中缓存直接返回之前的 `.o`，把几十分钟的构建压到几十秒。**改代码时只重编变化的少数文件，其余全部命中缓存**。
+:::
+
+### 8. 验证
+
+```bash
+# 1. 复现本页的 Makefile 实验
+mkdir -p /tmp/mk/src /tmp/mk/include && cd /tmp/mk
+# （按第 2.2 节创建源文件和 Makefile）
+make -n              # 干跑，看会执行什么
+make                 # 构建
+cat build/main.d     # 看自动生成的依赖
+touch src/util.c && make   # 验证增量编译
+make                 # 应输出 "Nothing to be done"
+make clean
+
+# 2. 检查 TAB 缩进（排查 missing separator）
+cat -A Makefile | grep -n '^\^I' | head
+cat -A Makefile | sed -n '20,25p'    # TAB 显示为 ^I
+
+# 3. pkg-config
+pkg-config --version
+pkg-config --list-all | wc -l
+pkg-config --cflags --libs zlib
+echo "PKG_CONFIG_PATH=${PKG_CONFIG_PATH:-<unset>}"
+
+# 4. 交叉编译时必查
+echo "sysroot 的 .pc 路径是否存在："
+ls /opt/sysroot/*/usr/lib/pkgconfig 2>/dev/null || echo "（未安装 sysroot）"
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| `*** missing separator. Stop.` | 命令行前用了**空格**不是 **TAB**。这是 Makefile 第一大错 |
+| 改了 `.h` 文件但没重新编译 | 没有 `-MMD -MP` 生成依赖，make 不知道 `.c` 依赖头文件 |
+| 删除头文件后 make 报 "No rule to make target" | 少了 `-MP`（它为每个头文件生成伪目标） |
+| 每次 make 都全量重编 | `build/` 目录用了普通依赖而非 order-only（`\|`），目录 mtime 一直变 |
+| `make clean` 提示 up to date | 没加 `.PHONY: clean`，且目录里有同名文件 |
+| 变量值不是预期的 | `=` 是递归展开，用到时才求值。改用 `:=` |
+| `Recursive variable references itself` | `VAR = $(VAR) xxx` 造成无限递归，改用 `:=` 或 `+=` |
+| 交叉编译后链接的是 x86 库 | pkg-config 没设 `PKG_CONFIG_LIBDIR`/`SYSROOT_DIR`，返回了宿主机路径 |
+| CMake 切换编译器后报错 | `CMakeCache.txt` 缓存了旧编译器。**删掉 build 目录重来** |
+| 在源码目录直接 `cmake .` | 污染源码树。应该 `mkdir build && cd build && cmake ..` |
+| 构建产物混在源码里 | 没有 out-of-tree build，`.gitignore` 也难写 |
+| 换了机器后增量编译结果不对 | 文件 mtime 不一致（NFS/拷贝）。先 `make clean` |
+| `CC` 不是 gcc 导致找不到编译器 | make 内置 `CC` 默认是 `cc`。交叉编译时显式指定 |
+| 脚本里变量为空导致路径变成 `/usr/include` | 没用 `set -u`，拼出了错误路径。加上 `set -u` 并给默认值 |
+| 并行编译偶发失败 | 依赖关系写错（缺依赖）。`-j1` 能过、`-j8` 挂，基本就是依赖缺失 |
+
+### 自检清单
+
+- [ ] 说出 make 判断"是否需要重建"的依据
+- [ ] 说出 Makefile 命令行前必须是 TAB
+- [ ] 写出一个带 `-MMD -MP` 的模式规则
+- [ ] 解释 `-MMD` 和 `-MP` 各自解决什么问题
+- [ ] 说出 `$@`、`$<`、`$^` 分别是什么
+- [ ] 说出 `:=` 与 `=` 的区别，以及为什么推荐 `:=`
+- [ ] 解释 order-only 前置条件（`|`）的用途
+- [ ] 说出 `.PHONY` 的作用
+- [ ] 解释 `-include` 前面减号的含义
+- [ ] 说出递归 make 的主要缺点
+- [ ] 说出 CMake 的定位（不是编译器而是生成器）
+- [ ] 说出 toolchain file 里 `CMAKE_FIND_ROOT_PATH_MODE_LIBRARY` 的作用
+- [ ] 说出交叉编译时 pkg-config 要设置的变量及其作用
+- [ ] 说出 `set -e` 和 `set -u` 在构建脚本里的作用
+- [ ] 知道本页 CMake 部分**未经实测**（服务器无 cmake），使用前需自行验证
+
+### 下一步
+
+- [交叉编译与工具链](./cross-compile)——工具链三元组、sysroot、动静态链接、第三方库移植
+- [系统编程入门](./sysprog)——回顾本页构建的那些程序到底在调用什么
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

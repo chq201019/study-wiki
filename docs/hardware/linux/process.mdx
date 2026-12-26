@@ -1,56 +1,758 @@
 ---
-category: hardware
-description: 进程生命周期与状态机、fork/exec/wait 三部曲、写时复制 COW 原理、僵尸与孤儿进程、信号机制、作业控制、nice 优先级。
-id: process
+title: "进程与信号"
+description: "进程生命周期与状态机、fork/exec/wait 三部曲、写时复制 COW 原理、僵尸与孤儿进程、信号机制、作业控制、nice 优先级。"
 sidebar_position: 3
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-05
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/motor
-- motor
-- topic/pwm
-- pwm
-- platform/bench
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/hwgen
-title: 进程与信号（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 进程与信号
+
+本章按主题分为 3 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 本页学什么 · 进程与信号
+
+在单片机上，你的 `main()` 就是世界的起点。在 Linux 上，**你的程序只是内核管理的成百上千个进程之一**。这一页回答：
+
+- 进程到底是什么？内核拿什么描述它？
+- `fork()` 之后为什么父子进程的变量会"分家"？（**写时复制 COW**）
+- shell 敲一个命令背后的 `fork`+`exec`+`wait` 三部曲
+- 僵尸进程和孤儿进程各自是什么、哪个有害
+- 信号是什么？为什么 `Ctrl+C` 能杀掉程序而 `kill -9` 一定杀得掉
+- 后台运行、`Ctrl+Z`、作业控制是怎么回事
+- `nice` 优先级怎么影响调度
+
+:::info[实测环境]
+Debian 13 (trixie) / 内核 `6.12.94+deb13-amd64` / x86_64 / gcc 14.2 / glibc 2.41，PID 1 是 `systemd 257`。所有 C 示例代码都在该服务器上编译运行过。
+:::
+
+### 1. 进程是什么
+
+#### 1.1 两个视角的定义
+
+- **用户视角**：进程 = 一个正在运行的程序实例
+- **内核视角**：进程 = 内核里一个 `struct task_struct` 对象 + 它拥有的资源集合
+
+`task_struct`（定义在内核源码 `include/linux/sched.h`）是内核描述进程的核心数据结构，包含：
+
+| 类别 | 字段（概念） | 作用 |
+| --- | --- | --- |
+| 标识 | `pid`、`tgid` | 进程 ID、线程组 ID |
+| 状态 | `state` | 运行/睡眠/僵尸等 |
+| 关系 | `parent`、`children` | 父子关系，构成进程树 |
+| 内存 | `mm` | 指向地址空间（mm_struct，含页表） |
+| 文件 | `files` | 打开的文件描述符表 |
+| 文件系统 | `fs` | 根目录、当前工作目录 |
+| 信号 | `signal`、`sighand` | 未决信号、信号处理函数 |
+| 调度 | `prio`、`se` | 优先级、调度实体 |
+| 凭证 | `cred` | uid/gid、capabilities |
+
+:::tip[进程 vs 线程]
+在 Linux 内核里**线程和进程用同一个结构体表示**，都是 `task_struct`，区别只在**是否共享地址空间**：
+
+- `fork()` 创建的新任务是**独立地址空间** → 我们叫"进程"
+- `pthread_create()` / `clone(CLONE_VM)` 创建的是**共享地址空间** → 我们叫"线程"
+
+内核调度的基本单位叫 **task（任务）**，线程常被称为 **轻量级进程 LWP**。这解释了为什么 `ps -eLf` 里线程也有自己的 PID（其实是 TID）。
+:::
+
+#### 1.2 每个进程拥有的资源
+
+![虚拟内存与页表：两个进程的同一虚拟地址映射到不同物理页，附虚拟地址空间布局](/img/diagrams/linux-virtual-memory.svg)
 
 
+一个进程"拥有"的东西（也是它退出时要回收的东西）：
 
+1. **独立的虚拟地址空间**（32 位系统是 4GB，x86_64 上是 128TB，通过页表映射到物理内存）
+2. **文件描述符表**（fd 0/1/2 及打开的文件）
+3. **信号处理程序表**
+4. **当前工作目录、根目录**
+5. **环境变量副本**
+6. **进程凭证**（uid/gid）
+7. **CPU 上下文**（寄存器、程序计数器、栈）
 
-# 进程与信号（分页版）
+注意 **虚拟地址空间是隔离的**：进程 A 的 `0x7ffcd3280128` 和进程 B 的同名地址**是不同的物理内存**。这正是后面 fork COW 实验的基础。
 
-本页原为 727 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+#### 1.3 `/proc/<pid>/`：内核把进程内部暴露成文件
 
-| # | 页面 |
+```bash
+$ ls -1 /proc/self/
+arch_status attr autogroup auxv cgroup clear_refs cmdline comm coredump_filter
+cpu_resctrl_groups cpuset cwd environ exe fd fdinfo gid_map io ksm_merging_pages
+ksm_stat limits loginuid map_files maps mem ...
+```
+
+几个高频入口：
+
+| 路径 | 内容 |
 | --- | --- |
-| 1 | [本页学什么](./process-01) |
-| 2 | [fork / exec / wait 三部曲](./process-02) |
-| 3 | [信号机制](./process-03) |
+| `/proc/<pid>/status` | 人类可读的汇总（Name/State/Pid/PPid/VmRSS/Threads） |
+| `/proc/<pid>/cmdline` | 启动命令行（NUL 分隔） |
+| `/proc/<pid>/cwd` | 符号链接，指向当前工作目录 |
+| `/proc/<pid>/exe` | 符号链接，指向可执行文件 |
+| `/proc/<pid>/fd/` | 打开的文件描述符 |
+| `/proc/<pid>/maps` | 内存映射区域（**查内存泄漏、看库加载地址**） |
+| `/proc/<pid>/stat` | 机器可读的统计（空格分隔，ps/top 的数据源） |
+| `/proc/<pid>/stack` | 内核栈（需权限，排查卡死） |
+
+实测：
+
+```bash
+$ grep -E '^(Name|State|Pid|PPid|Threads|VmRSS)' /proc/self/status
+Name:	grep
+State:	R (running)
+Pid:	694820
+PPid:	694766
+VmRSS:	    1912 kB
+Threads:	1
+```
+
+### 2. 进程状态机
+
+```mermaid
+stateDiagram-v2
+    [*] --> 新建: fork() / clone()
+    新建 --> 就绪: 加入运行队列
+    就绪 --> 运行: 被调度器选中
+    运行 --> 就绪: 时间片用完 / 被抢占
+    运行 --> 可中断睡眠: 等待事件<br/>read/select/nanosleep
+    运行 --> 不可中断睡眠: 等待硬件 IO<br/>D 状态，kill -9 无效
+    可中断睡眠 --> 就绪: 事件发生 / 收到信号
+    不可中断睡眠 --> 就绪: IO 完成
+    运行 --> 僵尸: exit() / 被信号终止
+    僵尸 --> [*]: 父进程 wait() 收尸
+    运行 --> 停止: SIGSTOP / SIGTSTP (Ctrl+Z)
+    停止 --> 就绪: SIGCONT
+```
+
+| `ps` 的 STAT 字符 | 含义 | 能否被信号打断 |
+| --- | --- | --- |
+| `R` | Running / Runnable（在运行或就绪队列） | — |
+| `S` | Interruptible Sleep（可中断睡眠） | **能** |
+| `D` | Uninterruptible Sleep（不可中断睡眠，通常等磁盘/网络 IO） | **不能，连 `kill -9` 都不行** |
+| `T` | Stopped（被 SIGSTOP/Ctrl+Z 暂停） | — |
+| `Z` | Zombie（僵尸，已退出等待父进程收尸） | 已经死了 |
+| `I` | Idle（内核线程空闲） | — |
+| `<` | 高优先级（nice 为负） | — |
+| `N` | 低优先级（nice 为正） | — |
+| `s` | Session leader | — |
+| `+` | 前台进程组成员 | — |
+
+实测系统里的进程状态：
+
+```bash
+$ ps -eo pid,ppid,stat,comm --no-headers | head -8
+      1       0 Ss   systemd
+      2       0 S    kthreadd
+      3       2 S    pool_workqueue_release
+      4       2 I<   kworker/R-kvfree_rcu_reclaim
+      5       2 I<   kworker/R-rcu_gp
+      6       2 I<   kworker/R-slub_flushwq
+      7       2 I<   kworker/R-netns
+      8       2 I<   kworker/0:0H-events_highpri
+```
+
+- PID 1 是 `systemd`，STAT = `Ss`（睡眠 + session leader）
+- PID 2 是 `kthreadd`，**所有内核线程的祖先**
+- `kworker/...` 是内核工作队列线程，`I<` = 空闲 + 高优先级
+
+:::danger[D 状态是排查重点]
+如果板子上出现 `D` 状态进程且长时间不退出，通常是**存储卡死**（eMMC/SD 卡硬件故障、驱动 bug）或 **NFS 服务端失联**。
+
+**`kill -9` 杀不掉 D 状态进程**，因为它不响应信号。只能等 IO 完成，或者重启。见 [调试与优化](./debug)。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 fork / exec / wait 三部曲
+
+### 3.1 shell 是怎么运行一条命令的
+
+你在 shell 里敲 `ls -l`，背后发生的是：
+
+1. **fork**：shell 复制自己，创建一个子进程
+2. **exec**：子进程把 `ls` 的程序加载进来，**替换掉自己的地址空间**
+3. **wait**：shell（父进程）等待子进程结束，收集退出状态
+
+```mermaid
+sequenceDiagram
+    participant SH as Shell (bash)
+    participant CH as 子进程
+    Note over SH: 读取命令行 "ls -l"
+    SH->>CH: fork() —— 复制出一个几乎一样的自己
+    Note over CH: 此时 CH 还是 bash 的一份拷贝
+    CH->>CH: execve("/bin/ls", ...) —— 地址空间被 ls 替换
+    Note over CH: 现在 CH 是 ls 了，PID 不变
+    CH->>SH: exit(0) —— 变成僵尸，等收尸
+    SH->>SH: wait() —— 拿到退出码，回收
+    Note over SH: 打印提示符，等待下一条命令
+```
+
+**为什么必须分两步（先 fork 再 exec），而不是直接创建进程？**
+
+因为 fork 和 exec 分开，中间那段时间允许你做很多事：
+
+```c
+pid_t pid = fork();
+if (pid == 0) {
+    // 子进程：在 exec 之前可以改自己的东西
+    close(1);                       // 关闭标准输出
+    open("/tmp/log", O_WRONLY);     // 让 fd 1 指向文件 → 这就实现了 shell 的 > 重定向！
+    setuid(1000);                   // 降权
+    execl("/bin/ls", "ls", NULL);   // 再加载程序
+}
+```
+
+**shell 的 `>` 重定向、管道、后台运行，全都是靠"fork 之后、exec 之前"这个窗口实现的**。这是 Unix 设计的精髓。
+
+### 3.2 fork 与写时复制 COW
+
+![fork 与写时复制：fork 后父子指向同一物理页，子进程写入时才真正复制该页](/img/diagrams/linux-fork-cow.svg)
+
+
+`fork()` 看起来要"复制整个进程的内存"，如果真这么做，开销巨大（几百 MB 内存要逐字节拷贝）。
+
+Linux 用的是 **COW（Copy-On-Write，写时复制）**：
+
+1. `fork()` 时，内核**只复制页表**（虚拟地址→物理地址的映射表），不复制物理内存
+2. 父子进程的页表**指向同一批物理页**，并且这些页被标记为**只读**
+3. 当**任何一方**试图写入某页时，CPU 触发**缺页异常（page fault）**
+4. 内核发现这是 COW 页，于是**分配一个新的物理页、复制内容、更新写入方的页表为可写**
+5. 然后重新执行那条写指令
+
+结果是：**只读的部分始终共享，只有被写的页才会真正复制**。而 fork 之后绝大多数情况立刻 exec，所以几乎不产生拷贝。
+
+#### 实测：同一个虚拟地址，两个不同的值
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(void) {
+    int shared = 100;
+    pid_t pid = fork();
+    if (pid < 0) { perror("fork"); return 1; }
+    if (pid == 0) {
+        shared = 999;
+        printf("child  pid=%d ppid=%d shared=%d addr=%p\n",
+               getpid(), getppid(), shared, (void *)&shared);
+        fflush(stdout);
+        _exit(0);
+    } else {
+        int st; waitpid(pid, &st, 0);
+        printf("parent pid=%d child=%d shared=%d addr=%p exit=%d\n",
+               getpid(), pid, shared, (void *)&shared, WEXITSTATUS(st));
+        fflush(stdout);
+    }
+    return 0;
+}
+```
+
+实测输出：
+
+```text
+child  pid=696791 ppid=696790 shared=999 addr=0x7ffcd3280128
+parent pid=696790 child=696791 shared=100 addr=0x7ffcd3280128 exit=0
+```
+
+**注意这两行的关键证据**：
+
+- 虚拟地址 `addr` **完全相同**（都是 `0x7ffcd3280128`）
+- 但 `shared` 的值**不同**：子进程是 999，父进程是 100
+
+这就是 COW 的直接证据：**虚拟地址一样（因为页表是复制的），但物理页已经分家了（因为子进程写了）**。如果它们是同一块物理内存，父进程看到的必然也是 999。
+
+:::tip[为什么子进程要用 `_exit()` 而不是 `exit()`]
+- `exit()` 会**刷新 stdio 缓冲区**并执行 `atexit` 注册的函数
+- `_exit()` 直接进内核，**不碰缓冲区**
+
+在 fork 出来的子进程里，stdio 缓冲区是**从父进程复制来的**。如果用 `exit()`，子进程退出时会把父进程缓冲区里的内容**再打印一遍**，造成重复输出。
+
+**规则：fork 后的子进程分支里用 `_exit()`，正常程序结尾用 `exit()`。**
+:::
+
+### 3.3 exec：替换地址空间
+
+`execve()` 做的事：
+
+- **加载新的可执行文件**到内存
+- **替换掉**代码段、数据段、堆、栈
+- **保留**：PID、打开的文件描述符（除非设了 `FD_CLOEXEC`）、信号处理中设为 `SIG_IGN` 的部分
+
+实测：PID 不变，程序变了
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+int main(void) {
+    printf("before exec: pid=%d\n", getpid()); fflush(stdout);
+    execl("/bin/echo", "echo", "AFTER exec: same pid, new program", (char *)NULL);
+    perror("execl failed");
+    return 1;
+}
+```
+
+```text
+before exec: pid=696816
+AFTER exec: same pid, new program
+```
+
+`exec` 家族有多个变体，命名规律：
+
+| 函数 | 参数形式 | 是否查 PATH |
+| --- | --- | --- |
+| `execl` | 参数列表（list） | 否 |
+| `execlp` | 列表 | **是** |
+| `execv` | 参数数组（vector） | 否 |
+| `execvp` | 数组 | **是** |
+| `execve` | 数组 + 环境变量 | 否（**唯一真正的系统调用**，其他都是它的封装） |
+
+命名助记：`l`=list、`v`=vector、`p`=PATH、`e`=environment。
+
+### 3.4 wait：收尸与拿退出状态
+
+父进程必须调用 `wait()` / `waitpid()` 来：
+
+1. **回收子进程残留的资源**（内核里的 `task_struct`）
+2. **拿到子进程的退出状态**
+
+退出状态是一个 16 位整数，编码了"怎么死的"：
+
+```text
+位 15......8 | 位 7 | 位 6.....0
+  退出码     | core |  信号编号
+（正常退出时）      （被信号杀死时）
+```
+
+用宏解码（**不要自己移位**）：
+
+| 宏 | 含义 |
+| --- | --- |
+| `WIFEXITED(st)` | 是否正常退出（exit 或 return） |
+| `WEXITSTATUS(st)` | 正常退出时的退出码（低 8 位） |
+| `WIFSIGNALED(st)` | 是否被信号杀死 |
+| `WTERMSIG(st)` | 杀死它的信号编号 |
+| `WCOREDUMP(st)` | 是否产生了 core dump |
+
+实测：
+
+```c
+pid_t p1 = fork(); if (p1 == 0) { exit(42); }
+pid_t p2 = fork(); if (p2 == 0) { raise(9); }
+waitpid(p1, &st, 0);
+waitpid(p2, &st, 0);
+```
+
+```text
+exit(42):  WIFEXITED=1 WEXITSTATUS=42
+SIGKILL:   WIFSIGNALED=1 WTERMSIG=9
+```
+
+:::warning[退出码只有 8 位]
+`exit(300)` 实际拿到的是 `300 & 0xFF = 44`。**退出码范围是 0～255**，超过会回绕。这是 shell 里 `$?` 常见困惑的来源。
+:::
+
+### 4. 僵尸进程与孤儿进程
+
+这两个概念名字像，但**成因和危害完全不同**。
+
+#### 4.1 僵尸进程（Zombie）
+
+**成因**：子进程已经退出，但**父进程没有调用 `wait()`**。
+
+内核必须保留这个子进程的 `task_struct`（里面存着退出状态、CPU 时间统计），等父进程来取。这段时间这个进程就是**僵尸**。
+
+实测（父进程 sleep 20 秒不 wait）：
+
+```bash
+$ ps -o pid,ppid,stat,comm -e | grep zombie
+    PID    PPID STAT COMMAND
+ 694425  694400 S    zombie          # 父进程，还在跑
+ 694427  694425 Z    zombie          # 子进程，STAT=Z，僵尸
+```
+
+| 属性 | 僵尸进程 |
+| --- | --- |
+| STAT | `Z` |
+| 占内存吗 | **几乎不占**（地址空间已释放，只剩 `task_struct`） |
+| 占 CPU 吗 | 不占 |
+| 能被 `kill -9` 杀掉吗 | **不能**，它已经死了 |
+| 危害 | **占用 PID**。僵尸太多会耗尽 PID 空间，导致无法创建新进程 |
+
+:::danger[僵尸进程怎么清理]
+1. **正确做法**：父进程调用 `wait()` / `waitpid()`
+2. **自动做法**：注册 `SIGCHLD` 处理函数，或设 `SIGCHLD` 为 `SIG_IGN`（内核会自动回收）
+3. **粗暴做法**：**杀掉父进程**。父进程死了，僵尸变成孤儿，被 PID 1 收养，PID 1 会 `wait` 它们，于是被清理
+
+```bash
+# 找出僵尸及其父进程
+ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'
+# 杀父进程（谨慎！）
+```
+:::
+
+#### 4.2 孤儿进程（Orphan）
+
+**成因**：父进程**先于**子进程退出。
+
+这时子进程失去父亲，内核会把它**过继给 PID 1**（systemd 或 init），由 PID 1 负责 `wait` 它。
+
+实测（父进程立即退出，子进程 sleep 2 秒看 ppid 变化）：
+
+```text
+parent=696823 exiting immediately
+[before] child=696824 ppid=696823
+[after ] child=696824 ppid=1
+```
+
+**`ppid` 从 696823 变成了 1**，这就是 reparent（重新挂载父节点）。
+
+```bash
+$ ps -p 1 -o pid,ppid,comm= | cat
+    PID    PPID
+      1       0 systemd
+```
+
+| 属性 | 孤儿进程 |
+| --- | --- |
+| 危害 | **基本无害**，这是正常机制 |
+| 谁收尸 | PID 1（systemd）会定期 `wait` |
+| 典型用途 | **守护进程（daemon）就是故意做成孤儿的** |
+
+:::tip[daemon 的套路]
+守护进程的经典写法（"double fork"）：
+
+1. `fork()` 一次，父进程退出 → 子进程成孤儿，脱离原会话
+2. 子进程调 `setsid()` → 成为新会话首进程，脱离控制终端
+3. （可选）再 `fork()` 一次并退出，确保永远不会重新获得终端
+4. 关掉 fd 0/1/2，重定向到 `/dev/null` 或日志文件
+5. `chdir("/")` 避免占用可卸载的目录
+
+这就是为什么 daemon 的 PPID 通常是 1。
+:::
+
+#### 4.3 对比表
+
+| | 僵尸 | 孤儿 |
+| --- | --- | --- |
+| 谁先死 | **子**进程先死 | **父**进程先死 |
+| 状态 | 已死但未被收尸（`Z`） | 活着，只是换了父亲 |
+| 父进程 | 还活着，但没 `wait` | 已死，被 PID 1 收养 |
+| 有害吗 | **有害**（占 PID） | 无害 |
+| 怎么解决 | 父进程 `wait`，或杀父进程 | 不用解决 |
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 信号机制
+
+### 5.1 信号是什么
+
+信号是**软件层面的中断**：内核给进程发一个异步通知，进程可以：
+
+- 执行默认动作（终止、忽略、停止、core dump）
+- 执行自定义的处理函数
+- 显式忽略
+
+### 5.2 常见信号表
+
+实测的 `kill -l` 输出（x86_64 Linux）：
+
+```text
+ 1) SIGHUP   2) SIGINT   3) SIGQUIT  4) SIGILL   5) SIGTRAP  6) SIGABRT  7) SIGBUS   8) SIGFPE
+ 9) SIGKILL 10) SIGUSR1 11) SIGSEGV 12) SIGUSR2 13) SIGPIPE 14) SIGALRM 15) SIGTERM 16) SIGSTKFLT
+17) SIGCHLD 18) SIGCONT 19) SIGSTOP 20) SIGTSTP 21) SIGTTIN 22) SIGTTOU 23) SIGURG  24) SIGXCPU
+25) SIGXFSZ 26) SIGVTALRM 27) SIGPROF 28) SIGWINCH 29) SIGIO 30) SIGPWR 31) SIGSYS
+34) SIGRTMIN 35) SIGRTMIN+1 ... 42) SIGRTMIN+8
+```
+
+| 信号 | 编号 | 默认动作 | 说明 |
+| --- | --- | --- | --- |
+| `SIGHUP` | 1 | 终止 | 终端挂断。常用来**让 daemon 重读配置** |
+| `SIGINT` | 2 | 终止 | **`Ctrl+C`**，可捕获 |
+| `SIGQUIT` | 3 | 终止 + core | `Ctrl+\` |
+| `SIGKILL` | 9 | 终止 | **不可捕获、不可忽略**，最后的手段 |
+| `SIGSEGV` | 11 | 终止 + core | 段错误（野指针、栈溢出） |
+| `SIGPIPE` | 13 | 终止 | 往已关闭的管道写。网络编程高频 |
+| `SIGALRM` | 14 | 终止 | `alarm()` 定时器 |
+| `SIGTERM` | 15 | 终止 | **优雅退出**，可捕获（先于 SIGKILL 用） |
+| `SIGCHLD` | 17 | 忽略 | 子进程退出时通知父进程 |
+| `SIGCONT` | 18 | 继续 | 恢复被停止的进程 |
+| `SIGSTOP` | 19 | **停止** | 不可捕获，`Ctrl+Z` 用的是 20 不是它 |
+| `SIGTSTP` | 20 | 停止 | **`Ctrl+Z`**，可捕获 |
+
+:::danger[两个不可捕获的信号]
+`SIGKILL`(9) 和 `SIGSTOP`(19) **无法被捕获、阻塞或忽略**。内核把它们硬编码为必定执行。
+
+这是设计上的必要性：如果进程能屏蔽所有信号，一个死循环程序就永远杀不掉了。
+
+**但要注意**：`kill -9` 是**最后手段**。因为它不给程序清理的机会（不 flush 缓冲区、不关闭文件、不释放锁）。正确顺序是先 `kill -15`（SIGTERM），等几秒，不行再 `kill -9`。
+
+另外 `kill -9` **杀不掉 D 状态（不可中断睡眠）的进程**，因为它不响应任何信号。
+:::
+
+### 5.3 注册信号处理：用 sigaction，不要用 signal
+
+```c
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+#include <string.h>
+
+static void on_int(int s)  { write(1, "got SIGINT\n", 11); }
+static void on_term(int s) { write(1, "got SIGTERM\n", 12); }
+
+int main(void) {
+    struct sigaction sa;
+    memset(&sa, 0, sizeof sa);
+    sa.sa_handler = on_int;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = SA_RESTART;
+    if (sigaction(SIGINT, &sa, NULL) == -1) { perror("sigaction"); return 1; }
+    sa.sa_handler = on_term;
+    if (sigaction(SIGTERM, &sa, NULL) == -1) { perror("sigaction"); return 1; }
+    printf("pid=%d ready\n", getpid());
+    fflush(stdout);
+    for (;;) pause();
+    return 0;
+}
+```
+
+实测：
+
+```text
+pid=694783 ready
+got SIGINT
+got SIGTERM
+SIGKILL cannot be caught (process died)
+```
+
+发送 SIGKILL 后进程直接死亡，处理函数**没有**被调用——证明 SIGKILL 不可捕获。
+
+**为什么用 `sigaction` 而不是 `signal`**：
+
+| 方面 | `signal()` | `sigaction()` |
+| --- | --- | --- |
+| 可移植性 | 各 Unix 行为**不一致** | POSIX 标准，行为确定 |
+| 能否控制 `SA_RESTART` | 不能 | **能** |
+| 能否设置信号掩码 | 不能 | **能**（`sa_mask`） |
+
+:::tip[SA_RESTART 很重要]
+默认情况下，当进程阻塞在 `read()`、`accept()` 这类"慢系统调用"时收到信号，系统调用会被打断并返回 `EINTR` 错误。
+
+设了 `SA_RESTART` 后，**内核会自动重启被打断的系统调用**，你就不用写一堆 `if (errno == EINTR) retry;` 了。
+
+不设的话，网络程序里会频繁遇到莫名的 `EINTR`，这是经典坑。
+:::
+
+### 5.4 信号处理函数的限制（异步信号安全）
+
+信号处理函数是**异步执行**的，它可能打断你程序的任何位置（包括 `malloc` 执行到一半的时候）。因此只能用**异步信号安全（async-signal-safe）**的函数：
+
+- ✅ 可以：`write()`、`_exit()`、设置一个 `volatile sig_atomic_t` 标志
+- ❌ 禁止：`printf()`、`malloc()`、`free()`、加锁（可能死锁）
+
+注意上面示例代码用的是 `write()` 而不是 `printf()`，正是这个原因。
+
+### 6. 作业控制
+
+#### 6.1 前台与后台
+
+| 操作 | 效果 |
+| --- | --- |
+| `cmd &` | **后台运行** |
+| `Ctrl+Z` | **暂停**当前前台进程（发 SIGTSTP） |
+| `jobs` | 列出当前 shell 的作业 |
+| `fg %1` | 把作业 1 拿到前台 |
+| `bg %1` | 让作业 1 在后台继续跑 |
+| `cmd &` + `disown` | 脱离 shell 管理，shell 退出也不受影响 |
+| `nohup cmd &` | 忽略 SIGHUP，shell 退出后继续跑 |
+
+实测：
+
+```bash
+$ bash -c 'sleep 30 & sleep 30 & jobs -l; echo "---"; kill %1 %2 2>/dev/null; true'
+[1]- 694818 Running                 sleep 30 &
+[2]+ 694819 Running                 sleep 30 &
+---
+```
+
+`[1]-` 和 `[2]+` 中的 `+` 表示"当前作业"（`fg` 不带参数时操作它），`-` 表示"上一个作业"。
+
+#### 6.2 进程组与会话
+
+```bash
+$ ps -o pid,ppid,pgid,sid,comm -p $$ | cat
+    PID    PPID    PGID     SID COMMAND
+ 694766  694763  694763  694763 bash
+```
+
+| 概念 | 含义 | 作用 |
+| --- | --- | --- |
+| **PID** | 进程 ID | 唯一标识 |
+| **PPID** | 父进程 ID | 构成进程树 |
+| **PGID** | 进程组 ID | **一条管道线上的所有进程同组**，方便一起发信号 |
+| **SID** | 会话 ID | 一个终端登录对应一个会话 |
+
+**为什么要分组？** 因为 `Ctrl+C` 需要发给"当前管道线上的所有进程"，而不只是一个。终端驱动把 SIGINT 发给**整个前台进程组**。
+
+```bash
+$ cat bigfile | grep foo | wc -l
+# Ctrl+C 时，这三个进程都要收到 SIGINT
+```
+
+#### 6.3 nohup 与 & 的区别
+
+| 方式 | shell 退出后还活着吗 |
+| --- | --- |
+| `cmd &` | **不一定**。shell 退出时会发 SIGHUP，进程可能死 |
+| `nohup cmd &` | **活着**。nohup 让进程忽略 SIGHUP |
+| `setsid cmd` | **活着**。直接脱离会话 |
+
+:::tip[嵌入式场景：让程序在板子上常驻]
+在开发板上后台跑程序，最稳妥的写法：
+
+```bash
+nohup ./myapp > /tmp/myapp.log 2>&1 &
+```
+
+或者用 `setsid`。如果要在开机时自动跑，那是 init 系统的活（见 [根文件系统](./rootfs)）。
+:::
+
+### 7. nice 优先级
+
+#### 7.1 NI 与 PRI
+
+- **NI（nice 值）**：用户**可以调整**的优先级偏移，范围 **-20（最高优先）～ +19（最低优先）**，默认 0
+- **PRI（priority）**：内核（或工具）呈现的优先级
+
+**只有 root 能把 nice 调成负值**（提高优先级），普通用户只能调低自己的优先级。
+
+实测：
+
+```bash
+$ nice -n 10 sh -c 'echo "nice -n 10 -> $(nice)"'
+nice -n 10 -> 10
+
+$ renice -n 5 -p 694766
+694766 (process ID) old priority 0, new priority 5
+$ ps -o pid,ni,pri,comm -p $$ | cat
+    PID  NI PRI COMMAND
+ 694766   5  14 bash
+```
+
+:::warning[PRI 与 NI 的换算随工具而异]
+注意上面 `NI=5` 时 `PRI=14`。`ps` 和 `top` 对 PRI 的换算**不一样**，不同内核调度器下也不完全一样。
+
+**不要编造固定公式**。你只需要记住：
+- **NI 小 = 优先级高**（NI=-20 最优先）
+- **PRI 小 = 优先级高**（在 `ps` 里）
+- 两者正相关，具体数值换算取决于工具实现
+
+嵌入式上的实用结论：把**不重要的后台任务**（日志压缩、数据上传）`nice -n 19`，避免它抢 CPU 影响实时任务。
+:::
+
+#### 7.2 CFS 调度器（概念）
+
+现代 Linux 默认调度器是 **CFS（Completely Fair Scheduler，完全公平调度器）**：
+
+- 目标是让每个进程**公平地**分到 CPU 时间
+- nice 值影响的是**权重**（weight），nice 每减 1，权重约乘以 1.25（**非线性**）
+- 内核用**红黑树**管理可运行进程，挑"虚拟运行时间最小"的来跑
+
+:::info[嵌入式实时性]
+**标准 Linux 内核不是硬实时操作系统**。如果你需要严格的时间保证（比如电机控制、硬实时采样），需要：
+
+- `CONFIG_PREEMPT_RT` 补丁（PREEMPT_RT，现已在 mainline 中逐步合入）
+- 或用 `SCHED_FIFO` / `SCHED_RR` 实时调度策略（需要 `CAP_SYS_NICE`）
+- 或双内核方案（Xenomai）
+
+这属于进阶话题，本页不展开。
+:::
+
+### 8. 验证
+
+复现本页关键结论（**这些都在服务器上跑过**）：
+
+```bash
+# 1. COW：同一虚拟地址、不同值
+gcc -O0 -o fork fork.c && ./fork
+
+# 2. 退出状态解码
+gcc -O0 -o status status.c && ./status
+
+# 3. 制造一个僵尸（父进程不 wait）
+gcc -O0 -o zombie zombie.c && ./zombie &
+sleep 1
+ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'
+
+# 4. 孤儿被 reparent 到 PID 1
+gcc -O0 -o orphan orphan.c && ./orphan
+
+# 5. 信号不可捕获验证
+gcc -O0 -o sig sig.c && ./sig &
+kill -INT  $!; sleep 0.4
+kill -TERM $!; sleep 0.4
+kill -KILL $!
+
+# 6. 进程状态一览
+ps -eo pid,ppid,stat,comm --no-headers | head -10
+
+# 7. 看某个进程的内存映射
+cat /proc/self/maps | head -5
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| fork 后输出**重复打印两遍** | 子进程用了 `exit()` 而不是 `_exit()`，把父进程复制来的 stdio 缓冲区又刷了一遍 |
+| fork 后父子顺序不确定 | **这是正常的**，父子进程调度顺序由内核决定。要顺序就得 `wait` |
+| 僵尸进程 `kill -9` 杀不掉 | 僵尸已经死了，`kill` 无效。**杀它的父进程** |
+| 系统 PID 耗尽，无法创建新进程 | 僵尸太多。查 `ps -eo stat | grep Z` 找父进程 |
+| `kill` 了程序但没死 | 可能是 `D` 状态（不可中断睡眠，等 IO）；或程序忽略了信号 |
+| 用 `signal()` 注册，行为在不同平台上不一致 | 改用 `sigaction()` |
+| 信号处理函数里 `printf` 导致诡异崩溃 | 处理函数只能用**异步信号安全**函数，用 `write()` |
+| 阻塞的 `read()` 被信号打断返回 `EINTR` | 没设 `SA_RESTART`，或没处理 `EINTR` |
+| `exit(300)` 拿到的退出码是 44 | 退出码只有 8 位，`300 & 255 = 44` |
+| 后台程序在串口断开后死了 | 收到 `SIGHUP`。用 `nohup` 或 `setsid` |
+| `nice` 调不上去（负值失败） | 只有 root 能降低 nice 值（提高优先级） |
+| daemon 的父进程是 1 但以为它崩了 | 正常，孤儿被 systemd 收养 |
+| 子进程继承了父进程打开的 fd 导致文件关不掉 | fork 会**复制 fd 表**。不需要的 fd 要 `close()`，或设 `FD_CLOEXEC` |
+| 程序在板子上跑着跑着消失，无任何日志 | 可能被 OOM killer 杀了。查 `dmesg | grep -i oom` |
+
+### 自检清单
+
+- [ ] 说出 `task_struct` 是什么，以及进程与线程在内核里的区别
+- [ ] 看着 `ps` 的 STAT 列，能说出 `R`/`S`/`D`/`T`/`Z` 各自含义
+- [ ] 解释为什么 `kill -9` 杀不掉 `D` 状态进程
+- [ ] 说出 shell 运行一条命令的 fork/exec/wait 三步
+- [ ] 解释"fork 之后、exec 之前"这个窗口能干什么（举出重定向的例子）
+- [ ] 用一句话解释 COW，并说明为什么 fork 很便宜
+- [ ] 看着父子进程输出**同一虚拟地址但不同值**，能解释原因
+- [ ] 说出 fork 后为什么要用 `_exit()` 而不是 `exit()`
+- [ ] 区分僵尸与孤儿：谁先死、谁有害、怎么清理
+- [ ] 说出 `SIGKILL` 和 `SIGSTOP` 为什么特殊
+- [ ] 说出 `SIGTERM` 与 `SIGKILL` 的使用顺序及原因
+- [ ] 解释 `SA_RESTART` 解决什么问题
+- [ ] 说出 `Ctrl+C`、`Ctrl+Z`、`Ctrl+\` 分别发什么信号
+- [ ] 说出 `nohup cmd &` 与 `cmd &` 的区别
+- [ ] 说出 nice 的范围，以及谁能设负值
+
+### 下一步
+
+- [文件系统与存储](./filesystem)——理解 inode、硬/软链接、挂载与嵌入式文件系统选型
+- [系统编程入门](./sysprog)——真正动手写 fork 之外的系统调用：文件 IO 与 epoll
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

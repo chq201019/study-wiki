@@ -1,48 +1,9 @@
 ---
-category: hardware
-description: 从单台插调试器点到产线批量烧录：时间被哪几步吃掉、四条烧录通路各自的瓶颈、治具的探针与压合怎么定、一键脚本怎么写序列号与防错、治具靠什么点检才不会偶发失败。
-id: 02-programming-fixture
+title: "烧录与测试治具：产线节拍怎么定"
+description: "从单台插调试器点到产线批量烧录：时间被哪几步吃掉、四条烧录通路各自的瓶颈、治具的探针与压合怎么定、一键脚本怎么写序列号与防错、治具靠什么点检才不会偶发失败。"
 sidebar_position: 2
-sources:
-- ESP-IDF RF 设计与天线匹配应用笔记 / 器件官方 RF 指南
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Nordic Semiconductor nRF52/53/54 Product Specification 与 nRF Connect SDK/Zephyr 文档
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- USB 2.0/Type-C 规范、USB DFU 1.1、USB Mass Storage Class Bulk-Only Transport 1.0 与 STM32/ESP32 USB 外设文档（核验日期 2026-12-17）
-- SD Association SD Physical Layer Simplified Specification 9.x、JEDEC JESD84-B51 eMMC 5.1、SD Host Controller 规范与 STM32 SDMMC/ESP32 SDMMC 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-07
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/motor
-- motor
-- topic/power
-- power
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: 烧录与测试治具：产线节拍怎么定
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
-
-
 
 # 烧录与测试治具：产线节拍怎么定
 

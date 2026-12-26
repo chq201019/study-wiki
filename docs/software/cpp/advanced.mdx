@@ -1,68 +1,1422 @@
 ---
-category: software
-description: 异常安全的三大保证、constexpr/consteval 编译期计算、decltype 类型推导、虚函数表 vtable 的内存布局原理、dynamic_cast 的代价与替代方案。
-id: advanced
+title: "进阶特性"
+description: "异常安全的三大保证、constexpr/consteval 编译期计算、decltype 类型推导、虚函数表 vtable 的内存布局原理、dynamic_cast 的代价与替代方案。"
 sidebar_position: 9
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
-- ISO/IEC 14882:2020 C++ 标准（filesystem/fstream/span）、cppreference.com 与 Qt 6 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- LittleFS 2.9 设计文档与源码、FatFs R0.15 官方文档、SPIFFS 1.5、Linux ext4/Btrfs/UBIFS 文档与 POSIX.1-2017 文件同步语义（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 文件 API、GCC 13 与 FatFs/LittleFS 官方实现（核验日期 2026-12-17）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（PIO/DVI、I2S/PWM、PWM 音频、DMA、MicroPython machine.I2S/PWM/ADC，核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-tags:
-- software
-- sw-03
-- 基础入门
-- 模拟电源电机电池
-- adc
-- inplace
-- 存储文件系统OTA
-- filesystem
-- 显示音频摄像头边缘AI
-- topic/display
-- display
-- topic/spi-lcd
-- spi-lcd
-- topic/i2c-oled
-- i2c-oled
-- topic/touch
-- touch
-- topic/backlight
-- backlight
-- topic/rtos
-- rtos
-- platform/cpp
-title: 进阶特性（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 进阶特性
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 进阶特性：异常安全与 noexcept
 
-# 进阶特性（分页版）
+**本课目标**：说清「异常安全」到底承诺了什么；能写出提供强保证的赋值；知道 `noexcept` 不是编译期检查而是运行时的终止契约；知道析构函数为什么默认 `noexcept`；在关闭异常的嵌入式构建里怎么组织错误处理；以及异常与 C 代码的边界在哪里。
 
-本页原为 917 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+本页的编译与运行输出来自 llvm-mingw clang 23.1.1（Windows x64）；GCC/libstdc++ 的提示文字与终止信息可能不同，但标准语义一致。
 
-| # | 页面 |
+### 异常安全不是「不抛异常」
+
+`throw` 是控制流：它从当前点直接跳到匹配的 `catch`，中间的语句一条都不会执行。所以任何一个「先改状态、再做可能失败的操作」的函数，在异常路径上都会留下半成品：
+
+```cpp
+void append_all(std::vector<std::string>& dst, const std::vector<std::string>& src) {
+    for (const auto& s : src) dst.push_back(s);   // 中途抛：dst 已多出一部分
+}
+```
+
+这个函数不会泄漏，但调用者看到的 `dst` 既不是原样，也不是完整追加——这就是「没有强保证」。异常安全讨论的不是「要不要用异常」，而是**抛出之后对象还剩下什么状态**。
+
+### 理论：三种保证（外加一种「无保证」）
+
+```mermaid
+flowchart LR
+  N["nothrow / nofail<br/>一定成功且不抛"] --> S["strong<br/>失败则完全回滚"]
+  S --> B["basic<br/>不泄漏、不变量完整<br/>但状态可能改变"]
+  B --> X["no guarantee<br/>可能泄漏或状态损坏"]
+```
+
+| 等级 | 承诺 | 典型例子 | 怎么验证 |
+| --- | --- | --- | --- |
+| nothrow | 不抛异常（错误用其他方式报告或隐藏） | 析构、栈展开期间调用的函数 | `static_assert(std::is_nothrow_...)` |
+| nofail | 不抛异常，而且一定成功 | `swap`、移动构造 | `static_assert(std::is_nothrow_...)` 加语义审查 |
+| strong | 抛异常时回滚到调用前 | copy-and-swap 的拷贝赋值、`vector::push_back`（可拷贝元素） | 注入一个会抛的拷贝，检查原对象 |
+| basic | 不泄漏资源，所有对象仍满足不变量 | 大多数容器操作 | 异常后继续使用对象，检查不变量 |
+| 无保证 | 可能泄漏、可能破坏不变量 | 手写的裸资源管理 | 代码审查 |
+
+cppreference 的 Exceptions 页列出四个等级，并特别指出：**nothrow 是析构函数与栈展开期间被调用函数的期望；nofail 是 `swap`、移动构造这类为强保证服务的操作的期望。**
+
+:::tip[basic 不是「随便」]
+basic 保证仍然要求「不泄漏、不变量完整」。它允许状态改变，但不允许对象变成不可用。很多人把「没崩溃」当成 basic，其实泄漏了内存就已经低于 basic。
+:::
+
+### 强保证：copy-and-swap
+
+强保证的标准实现套路是：**把所有可能失败的操作做在一个临时对象上，成功后用不抛的 `swap` 一次性提交。**
+
+```cpp
+// copy_swap.cpp
+#include <cstdio>
+#include <utility>
+#include <vector>
+
+class Buffer {
+    std::vector<int> data_;
+public:
+    explicit Buffer(std::size_t n, int v = 0) : data_(n, v) {}
+    std::size_t size() const { return data_.size(); }
+
+    void swap(Buffer& o) noexcept { data_.swap(o.data_); }
+
+    Buffer& operator=(const Buffer& other) {
+        if (this != &other) {
+            Buffer tmp(other);   // 可能抛，但 *this 还没动
+            swap(tmp);           // noexcept 提交
+        }
+        return *this;
+    }
+};
+
+int main() {
+    Buffer a(3, 1), b(5, 2);
+    std::printf("a.size=%zu b.size=%zu\n", a.size(), b.size());
+    a = b;
+    std::printf("after a=b: a.size=%zu\n", a.size());
+}
+```
+
+```bash
+g++ -std=c++23 -O1 -o copy_swap.exe copy_swap.cpp && ./copy_swap.exe
+```
+
+本机输出：
+
+```text
+a.size=3 b.size=5
+after a=b: a.size=5
+```
+
+三个细节决定它是否真的成立：
+
+1. **`swap` 必须 `noexcept`**。如果交换本身可能抛，提交步骤就会失败，强保证立刻破产。
+2. **自赋值可以直接返回**。copy-and-swap 本身能安全处理自赋值（先拷贝再交换），但多做一次拷贝；对大对象不划算，所以用 `if (this != &other)` 跳过。
+3. **代价是一次额外拷贝**。大对象、高频赋值的场景，强保证可能不划算；这时应明确降级到 basic，并在文档里写清楚。
+
+`std::vector::push_back` 在扩容时用的就是同一套路：先分配新块、把元素搬过去，全部成功后才替换指针。区别是它还要决定「搬」用移动还是拷贝——见下面的 `noexcept` 一节。
+
+#### 验证强保证：注入一个会抛的拷贝
+
+只读代码看不出保证是否成立，要让它真的抛一次：
+
+```cpp
+// strong_guarantee.cpp
+#include <cstdio>
+#include <stdexcept>
+#include <vector>
+
+struct ThrowOnCopy {
+    static inline int copies = 0;
+    int v = 0;
+    ThrowOnCopy() = default;
+    explicit ThrowOnCopy(int x) : v(x) {}
+    ThrowOnCopy(const ThrowOnCopy& o) : v(o.v) {
+        if (++copies == 2) throw std::runtime_error("copy failed");
+    }
+};
+
+class Stable {
+    std::vector<ThrowOnCopy> data_;
+public:
+    explicit Stable(std::size_t n) : data_(n) {}
+    std::size_t size() const { return data_.size(); }
+    void swap(Stable& o) noexcept { data_.swap(o.data_); }
+    Stable& operator=(const Stable& o) {
+        if (this != &o) { Stable tmp(o); swap(tmp); }
+        return *this;
+    }
+};
+
+int main() {
+    Stable a(3), b(5);
+    ThrowOnCopy::copies = 0;
+    try {
+        a = b;
+        std::puts("assignment succeeded");
+    } catch (const std::exception& e) {
+        std::printf("caught: %s\n", e.what());
+    }
+    std::printf("a.size=%zu (unchanged)\n", a.size());
+}
+```
+
+本机输出：
+
+```text
+caught: copy failed
+a.size=3 (unchanged)
+```
+
+拷贝第 2 个元素时抛，`Stable tmp(o)` 构造失败，`a` 完全没变。如果赋值写成 `data_ = o.data_`，失败时 `a` 可能已经处于「前两个元素被换掉、后面还是旧值」的半成品状态——这就是有没有强保证的区别。
+
+#### 异常中立：模板不要吞异常
+
+cppreference 还列出一个「异常中立保证」：泛型组件从模板参数（比如 `std::sort` 的比较函数、`make_shared` 里 `T` 的构造）收到异常时，应当原样向上传播，不改变异常类型、不吞掉。写法很朴素：**在没有业务含义的地方不要 `catch (...)`**。只有边界层（线程入口、C 接口、事件循环）才把异常转成错误码或日志。
+
+### `noexcept`：语义不是「不会抛」
+
+`noexcept` 是**函数类型的一部分**（C++17 起），写法有两种：
+
+```cpp
+void a() noexcept;                    // 等价于 noexcept(true)
+template <class T>
+void b(T&& x) noexcept(noexcept(use(x)));   // 条件 noexcept
+```
+
+它的真实语义是：**如果异常试图穿过这个函数的边界，调用 `std::terminate`**。cppreference 明确写着：`noexcept` 不是编译期检查，只是程序员告诉编译器「这个函数不应该抛」；编译器可以据此优化，也可以据此实现 `noexcept` 运算符。
+
+```cpp
+// noexcept_throw.cpp
+#include <cstdio>
+
+void f() noexcept { throw 42; }
+
+int main() {
+    try { f(); } catch (...) { std::puts("caught"); }
+}
+```
+
+```bash
+g++ -std=c++23 -O1 -o noexcept_throw.exe noexcept_throw.cpp
+./noexcept_throw.exe
+```
+
+本机编译时已经给出警告（`-Wexceptions`）：
+
+```text
+noexcept_throw.cpp:3:21: warning: 'f' has a non-throwing exception specification but can still throw [-Wexceptions]
+```
+
+运行时输出（libc++abi；GCC 的 libstdc++ 会打印 `terminate called after throwing an instance of 'int'`）：
+
+```text
+libc++abi: terminating due to uncaught exception of type int
+```
+
+进程在本机（Windows）下以 `0xC0000409`（fail-fast）结束，`catch (...)` 根本没有机会执行；Linux 上对应的是 `SIGABRT`。**这就是 `noexcept` 的代价：它把「异常」变成了「终止」。**
+
+#### 什么时候该标
+
+| 场景 | 建议 | 原因 |
+| --- | --- | --- |
+| 移动构造、移动赋值 | 标 | 容器扩容才会用移动；否则退化成拷贝 |
+| `swap` | 标 | 强保证的提交步骤必须不抛 |
+| 析构函数 | 默认就是 | C++11 起隐式 `noexcept(true)` |
+| 简单 getter、纯计算 | 可标 | 便于 `noexcept` 运算符传播 |
+| 会分配内存、会调用未知回调 | 不要标 | 抛了就是 `terminate` |
+| 为了「性能」给所有函数加 | 不要 | 没有收益，还把可恢复错误变成崩溃 |
+
+:::warning[虚函数上的 `noexcept` 是契约]
+基类的虚函数声明为 `noexcept` 后，所有覆盖者都必须也是 `noexcept`，否则编译失败。反过来，基类可能抛、派生类不抛是允许的。设计接口时不要把 `noexcept` 当装饰器随手加。
+:::
+
+#### 它对容器做了什么：`move_if_noexcept`
+
+```cpp
+// noexcept_vector.cpp
+#include <cstdio>
+#include <vector>
+
+struct NoexceptMove {
+    NoexceptMove() = default;
+    NoexceptMove(const NoexceptMove&) { std::puts("  copy"); }
+    NoexceptMove(NoexceptMove&&) noexcept { std::puts("  MOVE"); }
+};
+
+struct ThrowingMove {
+    ThrowingMove() = default;
+    ThrowingMove(const ThrowingMove&) { std::puts("  copy"); }
+    ThrowingMove(ThrowingMove&&) { std::puts("  move(no noexcept)"); }
+};
+
+template <class T> void grow(const char* title) {
+    std::printf("=== %s\n", title);
+    std::vector<T> v;
+    v.reserve(1);
+    v.emplace_back();
+    v.emplace_back();
+    v.emplace_back();
+}
+
+int main() {
+    grow<NoexceptMove>("NoexceptMove");
+    grow<ThrowingMove>("ThrowingMove");
+}
+```
+
+本机输出：
+
+```text
+=== NoexceptMove
+  MOVE
+  MOVE
+  MOVE
+=== ThrowingMove
+  copy
+  copy
+  copy
+```
+
+`std::move_if_noexcept` 的规则是：移动构造不抛（或类型不可拷贝）时返回右值，否则返回 `const T&`。`vector` 扩容时用它决定搬移方式；如果拷贝构造也不可用，标准允许放弃强保证、改用可能抛的移动。**所以「给移动构造加 `noexcept`」不是风格问题，是容器会不会用移动的开关。**
+
+### 析构函数与异常
+
+C++11 起，析构函数默认是 `noexcept(true)`——除非某个成员或基类的析构是 `noexcept(false)`。这意味着两件事：
+
+1. 在析构函数里直接 `throw`，会在抛出点立刻触发 `terminate`（不是「等栈展开时再炸」）。
+2. 如果析构函数显式声明 `noexcept(false)`，并且在**栈展开期间**抛出第二个异常，也会 `terminate`。
+
+```cpp
+// dtor_noexcept.cpp：默认 noexcept，throw 直接终止
+struct Bad { ~Bad() { throw 1; } };
+
+// dtor_unwind.cpp：显式 noexcept(false)，栈展开时抛出第二个异常
+struct Bad2 { ~Bad2() noexcept(false) { throw 1; } };
+```
+
+两个程序在本机的输出相同：
+
+```text
+libc++abi: terminating due to uncaught exception of type int
+```
+
+但原因不同：
+
+| 写法 | 结果 | 原因 |
+| --- | --- | --- |
+| `~Bad() { throw 1; }` | terminate | 析构隐式 `noexcept(true)`，异常穿出即终止 |
+| `~Bad() noexcept(false) { throw 1; }`，栈展开中 | terminate | 已有异常未处理，第二个异常触发终止 |
+| `~Bad() noexcept(false) { throw 1; }`，无栈展开 | 异常可被捕获 | 没有「双重异常」问题 |
+
+**工程规则：析构函数不抛。** 必须做的清理（关闭文件、记录日志）用 `try/catch` 包住，失败也只能记录，不能再抛。
+
+### 嵌入式取舍：`-fno-exceptions` 与错误码
+
+`-fno-exceptions` 会让 `throw`、`try`、`catch` 直接编译失败（下面是 Clang 的提示；GCC 也会拒绝编译，措辞不同）：
+
+```text
+noexc.cpp:3:11: error: cannot use 'throw' with exceptions disabled
+noexc.cpp:3:5: error: cannot use 'try' with exceptions disabled
+```
+
+这不是「异常变慢」，而是**这套控制流不存在**。取舍如下：
+
+| 维度 | 异常 | 错误码 / `std::expected` |
+| --- | --- | --- |
+| 代码体积 | 需要 unwind 表与运行时 | 小 |
+| 错误传播 | 自动向上，不能忽略 | 每层都要检查 |
+| 构造函数失败 | 自然（抛） | 只能用工厂函数 |
+| 与 C 互操作 | 需要小心的边界 | 天然一致 |
+| 目标板支持 | 多数 ARM 工具链支持，但占空间 | 无要求 |
+
+关闭异常后，构造函数不能「失败返回」，常见写法是工厂函数：
+
+```cpp
+#include <optional>
+
+struct Device {
+    int id;
+    explicit Device(int i) : id(i) {}
+};
+
+std::optional<Device> open_device(int id) {
+    if (id < 0) return std::nullopt;   // 失败用空 optional 表达
+    return Device{id};
+}
+```
+
+如果错误需要携带原因，用 `std::expected<T, E>`（C++23）；站点里 [错误处理与 std::expected](./error-handling) 一页讲了完整设计。
+
+#### 与 C 代码的边界
+
+GCC 手册对 `-fexceptions` 的说明是：C 默认不生成异常传播所需的栈展开信息；**当 C 代码需要与 C++ 的异常处理器正确互操作时，需要用 `-fexceptions` 编译 C 代码**。实践上更稳妥的规则是：不要让异常穿过 `extern "C"` 边界，在边界处 `catch (...)` 并转换成错误码。
+
+```cpp
+#include <cstddef>
+#include <cstdio>
+#include <exception>
+
+// 片段：open_impl 由你的实现提供
+extern "C" int api_open(const char* path, char* err, std::size_t n) noexcept {
+    try {
+        open_impl(path);
+        return 0;
+    } catch (const std::exception& e) {
+        std::snprintf(err, n, "%s", e.what());
+        return -1;
+    } catch (...) {
+        std::snprintf(err, n, "unknown error");
+        return -2;
+    }
+}
+```
+
+`noexcept` 在这里的作用是：**边界函数自己保证不把异常放出去**；里面的 `catch (...)` 已经兜住了所有情况。
+
+### 验证：让编译器和运行时替你作证
+
+```cpp
+// traits.cpp
+#include <cstdio>
+#include <type_traits>
+
+struct A { A(A&&) noexcept; A(const A&); };
+struct B { B(B&&); B(const B&); };
+static_assert(std::is_nothrow_move_constructible_v<A>);
+static_assert(!std::is_nothrow_move_constructible_v<B>);
+static_assert(std::is_nothrow_destructible_v<A>);
+
+int main() { std::puts("static_assert ok"); }
+```
+
+本机输出：
+
+```text
+static_assert ok
+```
+
+| 验证项 | 命令 / 断言 | 期望 |
+| --- | --- | --- |
+| 移动构造是否 `noexcept` | `is_nothrow_move_constructible_v` | 与声明一致 |
+| 析构是否 `noexcept` | `is_nothrow_destructible_v` | true |
+| `noexcept` 函数抛异常 | 运行上面的 `noexcept_throw` | 非 0 退出 |
+| 析构中抛异常 | 运行 `dtor_noexcept` | 非 0 退出 |
+| `-fno-exceptions` 构建 | 编译含 `throw` 的文件 | 编译失败 |
+| 强保证 | 注入会抛的拷贝，检查原对象 | 原对象不变 |
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 以为 `noexcept` 是编译期检查 | 运行时直接 terminate | 只在确定不抛时标 |
+| 给会分配内存的函数标 `noexcept` | `bad_alloc` 变成崩溃 | 去掉 `noexcept` |
+| 移动构造忘了 `noexcept` | 容器扩容全走拷贝 | 显式 `noexcept` |
+| 析构函数里 `throw` | 程序直接终止 | 析构不抛，内部 catch |
+| 拷贝赋值不检查自赋值 | 直接释放旧资源再拷贝的写法会释放后使用 | `if (this != &other)` 或 copy-and-swap |
+| 强保证用「先改再回滚」 | 回滚代码本身又抛 | copy-and-swap |
+| `swap` 可能抛 | 强保证失效 | `swap` 标 `noexcept` |
+| 异常穿过 C 边界 | 未定义行为或 terminate | 边界 `catch (...)` 转错误码 |
+| `-fno-exceptions` 后仍调用会抛的库 | 链接或运行期终止 | 选 `-fno-exceptions` 友好的库 |
+| 把异常当 `goto` 用 | 控制流难追踪、性能差 | 只用于错误报告 |
+
+### 下一步
+
+- 编译期把能算的算完 → [constexpr](#part-02)
+- 多态对象的布局与 vtable → [vtable：多态的实现原理](#part-03)
+- 不抛异常的错误处理 → [错误处理与 std::expected](./error-handling)
+- 资源管理的系统做法 → [RAII 与资源管理](./raii-extended)
+- 移动语义的完整规则 → [移动语义与完美转发](./move-semantics#part-01)
+- 回到 [C++ 主线导读](./)
+
+### 参考资料
+
+1. cppreference，Exceptions：四种异常保证的定义，以及 nothrow/nofail 分别适用于析构、`swap`、移动构造的说明。[Exceptions](https://en.cppreference.com/w/cpp/language/exceptions)
+2. cppreference，`noexcept` specifier：函数类型的一部分、抛出即 `std::terminate`、可能不展开栈、虚函数覆盖规则。[noexcept specifier](https://en.cppreference.com/w/cpp/language/noexcept_spec)
+3. cppreference，`std::move_if_noexcept`：返回左值还是右值的条件，以及 `vector::resize` 的使用方式。[move_if_noexcept](https://en.cppreference.com/w/cpp/utility/move_if_noexcept)
+4. GCC 手册，Code Gen Options：`-fexceptions` 对 C 代码与 C++ 异常处理器互操作的说明。[GCC Code Gen Options](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html)
+5. C++ Core Guidelines：E.6（用 RAII 防泄漏）、E.12（不能抛时标 `noexcept`）、C.37（析构函数标 `noexcept`）。[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 constexpr：编译期计算
+
+### 演进
+
+| 版本 | 能力 |
 | --- | --- |
-| 1 | [进阶特性](./advanced-01) |
-| 2 | [constexpr：编译期计算](./advanced-02) |
-| 3 | [vtable：多态的实现原理](./advanced-03) |
-| 4 | [虚调用的代价](./advanced-04) |
+| **C++11** | `constexpr` 函数体只能是**一条 return 语句** |
+| **C++14** | 放宽：可以有变量、循环、多个语句 |
+| **C++17** | `constexpr` lambda、`if constexpr` |
+| **C++20** | `consteval`（强制编译期）、`constinit`（强制编译期初始化）、`constexpr` 容器（vector/string）、虚函数调用、`try-catch` |
+| **C++23** | 进一步放宽（如 `constexpr` 里的静态变量） |
+
+### 基本用法
+
+```cpp
+// constexpr_demo.cpp
+#include <cstdio>
+#include <array>
+
+// C++14：可以是复杂函数体
+constexpr int factorial(int n) {
+    int r = 1;
+    for (int i = 2; i <= n; ++i) r *= i;
+    return r;
+}
+
+// 编译期斐波那契
+constexpr long long fib(int n) {
+    return n <= 1 ? n : fib(n - 1) + fib(n - 2);
+}
+
+// constexpr 变量必须在编译期可求值
+constexpr int f10 = factorial(10);
+constexpr long long fib30 = fib(30);
+
+// C++20：constexpr 容器
+#if __cplusplus >= 202002L
+constexpr int vector_sum() {
+    std::array<int, 5> a{1,2,3,4,5};
+    int s = 0;
+    for (int x : a) s += x;
+    return s;
+}
+constexpr int vs = vector_sum();
+#endif
+
+int main() {
+    std::printf("factorial(10) = %d\n", f10);
+    std::printf("fib(30)       = %lld\n", fib30);
+    std::printf("factorial(5) at runtime = %d\n", factorial(5));
+
+    // 证明它是编译期算出来的：用在需要常量表达式的地方
+    std::array<int, factorial(5)> arr{};      // 数组大小必须是常量
+    std::printf("array size    = %zu\n", arr.size());
+
+    static_assert(factorial(5) == 120, "must be 120");
+    std::printf("static_assert passed\n");
+}
+```
+
+**实测输出：**
+
+```text
+factorial(10) = 3628800
+fib(30)       = 832040
+factorial(5) at runtime = 120
+array size    = 120
+static_assert passed
+```
+
+### 证明它真的是编译期算的
+
+最硬的证据：**看汇编里有没有这个函数调用**。
+
+```bash
+g++ -std=c++17 -O2 -S -o constexpr.s constexpr_demo.cpp
+grep -c 'call' constexpr.s
+```
+
+**更直接的测试：把结果当模板参数用**（模板参数必须是编译期常量）：
+
+```cpp
+// constexpr_proof.cpp
+#include <cstdio>
+
+constexpr int fib(int n) { return n <= 1 ? n : fib(n-1) + fib(n-2); }
+
+// 用编译期计算结果作为非类型模板参数 —— 只有编译期常量才能这么做
+template<int N> struct Tag { static constexpr int value = N; };
+
+int main() {
+    Tag<fib(20)> t;              // 必须编译期求值
+    std::printf("fib(20) as template arg = %d\n", t.value);
+
+    int runtime_n = 10;
+    std::printf("fib(runtime) = %d\n", fib(runtime_n));   // 同一函数，运行时调用
+}
+```
+
+**实测输出：**
+
+```text
+fib(20) as template arg = 6765
+fib(runtime) = 55
+```
+
+**同一个 `fib` 函数，既能编译期求值也能运行时求值**——取决于上下文是否需要常量。这是 `constexpr` 的关键特性。
+
+### C++20 的 consteval 与 constinit
+
+```cpp
+// eval_init.cpp
+#include <cstdio>
+
+constexpr int maybe_compiletime(int n) { return n * 2; }   // 可编译期，也可运行时
+
+consteval int must_be_compiletime(int n) { return n * 3; }  // C++20：必须编译期求值
+
+constinit int global_counter = 100;    // C++20：必须在编译期完成初始化
+
+int main() {
+    constexpr int a = maybe_compiletime(5);
+    int b = maybe_compiletime(5);              // 也行（运行时）
+    std::printf("a=%d b=%d\n", a, b);
+
+    constexpr int c = must_be_compiletime(5);
+    std::printf("c=%d\n", c);
+
+    // int d = must_be_compiletime(5);  // 编译错误！consteval 必须产生常量
+    // int e = must_be_compiletime(some_runtime_value);  // 同样错误
+
+    std::printf("global_counter=%d\n", global_counter);
+}
+```
+
+**实测输出：**
+
+```text
+a=10 b=10
+c=15
+global_counter=100
+```
+
+**取消注释那两行的真实错误：**
+
+```text
+(consteval 函数用运行时值调用时的错误）
+error: call to consteval function 'must_be_compiletime(...)' is not a constant expression
+```
+
+三个关键字的区别：
+
+| 关键字 | 修饰 | 含义 | 版本 |
+| --- | --- | --- | --- |
+| `constexpr` | 变量 / 函数 | **可以**在编译期求值（但不强制） | C++11 |
+| `consteval` | 函数 | **必须**在编译期求值，否则编译错误 | C++20 |
+| `constinit` | 变量 | 必须在编译期完成**初始化**（但之后可以改） | C++20 |
+
+:::tip[constinit 解决什么问题]
+**静态初始化顺序灾难**（Static Initialization Order Fiasco）：不同编译单元的全局变量初始化顺序未定义，一个全局变量可能用到另一个**还没初始化**的全局变量。
+
+`constinit` 强制变量在编译期初始化（之后是常量初始化阶段，早于动态初始化），从根上避免这个问题。
+
+```cpp
+constinit int g_config = 42;    // 编译期初始化，绝对安全
+int g_other = g_config;         // 如果 g_config 没加 constinit，这里顺序未定义
+```
+:::
+
+### 3. decltype 与类型推导
+
+#### decltype 的规则
+
+`decltype(expr)` 返回表达式的**声明类型**，规则比 `auto` 更"忠实"：
+
+| 表达式 | `decltype` 结果 | 说明 |
+| --- | --- | --- |
+| `decltype(x)`（变量名） | `x` 的声明类型（**保留 const 和引用**） | |
+| `decltype((x))`（加括号） | `T&`（**左值表达式**） | 括号让它变成表达式而非名字 |
+| `decltype(f())`（返回 `T`） | `T`（prvalue） | |
+| `decltype(f())`（返回 `T&`） | `T&` | 保留引用 |
+
+```cpp
+// decltype_demo.cpp
+#include <cstdio>
+#include <type_traits>
+#include <vector>
+
+int  g_int = 0;
+int& ret_ref()  { return g_int; }
+int  ret_val()  { return g_int; }
+
+int main() {
+    int x = 5;
+    const int cx = 10;
+    int& rx = x;
+
+    std::printf("decltype(x)        is int?        %d\n",
+                std::is_same_v<decltype(x), int>);
+    std::printf("decltype((x))      is int&?       %d\n",
+                std::is_same_v<decltype((x)), int&>);
+    std::printf("decltype(cx)       is const int?  %d\n",
+                std::is_same_v<decltype(cx), const int>);
+    std::printf("decltype(rx)       is int&?       %d\n",
+                std::is_same_v<decltype(rx), int&>);
+    std::printf("decltype(ret_ref())is int&?       %d\n",
+                std::is_same_v<decltype(ret_ref()), int&>);
+    std::printf("decltype(ret_val())is int?        %d\n",
+                std::is_same_v<decltype(ret_val()), int>);
+
+    // 对比 auto：auto 会剥掉引用和顶层 const
+    auto a = rx;            // int
+    decltype(rx) b = rx;    // int&
+    std::printf("auto a       is int?  %d\n", std::is_same_v<decltype(a), int>);
+    std::printf("decltype(rx) is int&? %d\n", std::is_same_v<decltype(b), int&>);
+}
+```
+
+**实测输出：**
+
+```text
+decltype(x)        is int?        1
+decltype((x))      is int&?       1
+decltype(cx)       is const int?  1
+decltype(rx)       is int&?       1
+decltype(ret_ref())is int&?       1
+decltype(ret_val())is int?        1
+auto a       is int?  1
+decltype(rx) is int&? 1
+```
+
+#### decltype(auto)（C++14）
+
+`auto` 做返回类型推导时会剥掉引用，`decltype(auto)` 则完全保留：
+
+```cpp
+// decltype_auto.cpp
+#include <cstdio>
+#include <type_traits>
+#include <vector>
+
+int  g = 0;
+
+auto          f_auto()  { return g; }          // 返回 int（拷贝）
+decltype(auto) f_decl() { return g; }          // 返回 int（g 是 int）
+
+auto          r_auto()  { return (g); }        // 返回 int（剥掉引用！危险）
+decltype(auto) r_decl() { return (g); }        // 返回 int&（保留）
+
+int main() {
+    std::printf("f_auto  -> int?   %d\n", std::is_same_v<decltype(f_auto()), int>);
+    std::printf("f_decl  -> int?   %d\n", std::is_same_v<decltype(f_decl()), int>);
+    std::printf("r_auto  -> int?   %d  (auto 剥掉了引用)\n",
+                std::is_same_v<decltype(r_auto()), int>);
+    std::printf("r_decl  -> int&?  %d\n", std::is_same_v<decltype(r_decl()), int&>);
+
+    // 典型陷阱：返回容器元素的引用
+    std::vector<int> v{1,2,3};
+    auto get_auto  = [&v]() -> auto          { return v[0]; };   // int（拷贝）
+    auto get_decl  = [&v]() -> decltype(auto) { return v[0]; };  // int&（引用！）
+    std::printf("get_auto -> int?  %d\n", std::is_same_v<decltype(get_auto()), int>);
+    std::printf("get_decl -> int&? %d\n", std::is_same_v<decltype(get_decl()), int&>);
+}
+```
+
+**实测输出：**
+
+```text
+f_auto  -> int?   1
+f_decl  -> int?   1
+r_auto  -> int?   1  (auto 剥掉了引用)
+r_decl  -> int&?  1
+get_auto -> int?  1
+get_decl -> int&? 1
+```
+
+:::danger[decltype(auto) 的悬空引用风险]
+`decltype(auto)` 保留引用，也就可能返回**局部变量的引用**：
+
+```cpp
+decltype(auto) bad() {
+    int local = 42;
+    return local;      // 返回 int（局部变量是 prvalue，OK）
+}
+decltype(auto) worse() {
+    int local = 42;
+    return (local);    // 返回 int& —— 悬空引用！
+}
+```
+
+**用 `decltype(auto)` 时要格外小心返回的是什么。**
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 vtable：多态的实现原理
+
+标准**不规定**多态怎么实现（只规定行为），但主流编译器都用虚函数表（vtable / virtual method table）。本页用 GCC/Clang 的 Itanium ABI 实现和本机实测，把「对象里到底存了什么」讲清楚；所有布局结论都标注了来源，换编译器（例如 MSVC）时不要直接套用。
+
+![多态对象布局：对象首部是 vptr，指向只读数据段的 vtable，表项是函数指针](/img/diagrams/cpp-vtable.svg)
+
+**本课目标**：
+
+- 能算出加了虚函数、空基类、不同成员顺序之后的对象大小
+- 能说出 vptr 指向哪里、vtable 前后两项是什么
+- 能解释多重继承下 `B*` 与 `C*` 为什么地址不同、thunk 做了什么
+- 能解释虚继承的 vbase offset 与 vcall offset
+- 知道 RTTI 的代价和 `-fno-rtti` 的边界
+- 会用 `-fdump-record-layouts` / `-fdump-vtable-layouts` 验证，而不是靠猜
+
+### 先分清：对象表示、对齐与布局
+
+cppreference 对「对象表示」的定义是：一个完整对象类型 `T` 占用的 `sizeof(T)` 个 `unsigned char`；不参与表示值的位叫填充位（padding bits）。标准只规定**大小、对齐、生命周期和可观察行为**，没有规定成员之间怎么排、有没有 vptr。
+
+- **Itanium C++ ABI**：GCC、Clang 在 Linux/macOS/Android/MinGW 上使用，本页讲的就是它。
+- **MSVC ABI**：vtable 布局、RTTI 结构、虚基类偏移都不同，本文的偏移数字不适用。
+
+所以「打印 vptr 地址」可以用来教学和调试，**不能写进产品逻辑**。
+
+### 对象大小：vptr、对齐与填充
+
+```cpp
+// vtable_layout.cpp
+#include <cstddef>
+#include <cstdio>
+#include <typeinfo>
+
+struct NoVirtual { int a; int b; void f() {} };
+struct OneVirtual {
+    int a; int b;
+    virtual void f() {}
+    virtual ~OneVirtual() {}
+};
+struct Derived : OneVirtual { int c; void f() override {} };
+
+template <class T>
+const void* vptr_of(const T& obj) {
+    return *reinterpret_cast<const void* const*>(&obj);
+}
+
+int main() {
+    std::printf("sizeof(NoVirtual)  = %zu\n", sizeof(NoVirtual));
+    std::printf("sizeof(OneVirtual) = %zu\n", sizeof(OneVirtual));
+    std::printf("sizeof(Derived)    = %zu\n", sizeof(Derived));
+
+    OneVirtual o1, o2;
+    Derived d;
+    const void* p1 = vptr_of(o1);
+    const void* p2 = vptr_of(o2);
+    const void* pd = vptr_of(d);
+    std::printf("o1/o2 share vtable = %d\n", p1 == p2);
+    std::printf("o1/d  share vtable = %d\n", p1 == pd);
+
+    const std::ptrdiff_t* vt = static_cast<const std::ptrdiff_t*>(p1);
+    std::printf("vtable[-2] offset-to-top = %td\n", vt[-2]);
+    const std::type_info* ti = reinterpret_cast<const std::type_info*>(vt[-1]);
+    std::printf("vtable[-1] typeinfo name = %s\n", ti->name());
+    std::printf("typeid(o1).name()        = %s\n", typeid(o1).name());
+}
+```
+
+```bash
+g++ -std=c++23 -O1 -o vtable_layout.exe vtable_layout.cpp && ./vtable_layout.exe
+```
+
+本机输出（64 位 Windows，llvm-mingw clang 23.1.1）：
+
+```text
+sizeof(NoVirtual)  = 8
+sizeof(OneVirtual) = 16
+sizeof(Derived)    = 24
+o1/o2 share vtable = 1
+o1/d  share vtable = 0
+vtable[-2] offset-to-top = 0
+vtable[-1] typeinfo name = 10OneVirtual
+typeid(o1).name()        = 10OneVirtual
+```
+
+四件事一次看清：
+
+1. 加虚函数后对象多 8 字节（64 位），这就是 vptr。
+2. 同一类的对象共享一张 vtable（`o1` 和 `o2` 的 vptr 相同）。
+3. 示例里 `Derived` 覆盖了 `f`，所以有不同 vtable；即使派生类不覆盖任何虚函数，它也会有一张自己的 vtable—`-1` 槽的 typeinfo 必须指向派生类的 RTTI（实测两者的 vptr 不同，`typeid` 也给出派生类名）。
+4. vptr 指向的地址**前面**还有两项：`-2` 是 offset-to-top，`-1` 是 typeinfo 指针。
+
+`10OneVirtual` 是 Itanium ABI 的名字改编（`10` 是长度前缀）。`typeid(o1).name()` 返回同一个字符串，说明 vtable 里的 typeinfo 就是 RTTI 用的那份。
+
+#### 用编译器 dump 验证，不靠猜
+
+```bash
+clang++ -std=c++23 -Xclang -fdump-record-layouts -c vtable_layout.cpp -o vl.o
+```
+
+本机输出（只摘本页的类）：
+
+```text
+0 | struct OneVirtual
+0 |   (OneVirtual vtable pointer)
+8 |   int a
+12 |   int b
+  | [sizeof=16, dsize=16, align=8]
+
+0 | struct Derived
+0 |   struct OneVirtual (primary base)
+0 |     (OneVirtual vtable pointer)
+8 |     int a
+12 |     int b
+16 |   int c
+  | [sizeof=24, dsize=20, align=8]
+```
+
+`dsize` 是数据大小、`sizeof` 含尾部填充；两者不同不代表布局有问题，只说明尾部有填充字节。GCC 没有同名的 `-fdump-record-layouts`，可以用 `pahole` 或 `offsetof` + `static_assert` 做同类验证。
+
+### 对齐与填充：顺序真的会影响大小
+
+```cpp
+struct P1 { char a; int b; char c; };
+struct P2 { int b; char a; char c; };
+```
+
+本机输出：
+
+```text
+sizeof(P1) = 12  offsets: a=0 b=4 c=8
+sizeof(P2) = 8   offsets: b=0 a=4 c=5
+alignof(P1) = 4
+```
+
+`P1` 在 `a` 后补 3 字节、在 `c` 后补 3 字节；`P2` 只在末尾补 2 字节。**把对齐要求大的成员放前面**是最简单的省内存手段，不需要 `#pragma pack`。
+
+:::warning[`#pragma pack` 的代价]
+压缩结构体会产生「成员不在自然对齐地址」的对象。访问未对齐数据在 C++ 里是未定义行为，在部分架构上直接触发异常（具体以内核手册为准），在 x86 上则可能变慢或引发原子操作失效。协议解析可以 `pack`，但解析完要拷进自然对齐的结构再用。
+:::
+
+`offsetof` 也不是随便用的：cppreference 明确规定，`type` 不是 standard-layout 时，C++17 前结果未定义，C++17 起是 conditionally-supported。带虚函数、有虚基类、数据成员访问级别不一致、有多个基类的类通常都不是 standard-layout。
+
+### 空基类优化：空类不等于零字节
+
+```cpp
+struct Empty {};
+struct HolderMember { Empty e; int x; };
+struct HolderBase : Empty { int x; };
+struct HolderNoUnique { [[no_unique_address]] Empty e; int x; };
+```
+
+本机输出：
+
+```text
+sizeof(Empty)        = 1
+sizeof(HolderMember) = 8
+sizeof(HolderBase)   = 4
+sizeof(HolderNoUnique) = 4
+```
+
+- 空类大小至少是 1（主流实现就是 1），否则两个同类型对象会有相同地址，无法区分。
+- 作为**基类**时，空基类可以占 0 字节（empty base optimization，EBO），所以 `HolderBase` 只有 4 字节。
+- 作为**成员**时，空类仍占 1 字节并引入填充（`HolderMember` 8 字节）；C++20 的 `[[no_unique_address]]` 允许成员与相邻成员共享地址，`HolderNoUnique` 回到 4 字节。
+
+`offsetof` 的 Notes 还指出：standard-layout 类型的首成员偏移保证为 0，而且**空基类优化是强制的**（empty-base optimization is mandatory）；空基类可以和首成员同址，两者并不冲突（`struct S : Empty { int x; }` 实测 `sizeof(S)==4`、`offsetof(S,x)==0`）。
+
+### vtable 的结构
+
+```mermaid
+flowchart LR
+  O["对象<br/>偏移 0: vptr"] -->|"指向 address point"| V0["slot 0: f()"]
+  V0 --> V1["slot 1: ~OneVirtual()"]
+  V0 -.->|"slot -1"| TI["typeinfo 指针"]
+  V0 -.->|"slot -2"| OT["offset-to-top"]
+```
+
+Itanium ABI 第 2.5.2 节规定 vtable 各组件的相对顺序：vcall offsets、vbase offsets、offset-to-top、typeinfo 指针、虚函数指针。对单继承、无虚基类的类，实际就是：
+
+| 位置 | 内容 | 本机实测 |
+| --- | --- | --- |
+| `-2` | offset-to-top（到完整对象顶部的偏移） | `0` |
+| `-1` | typeinfo 指针 | `10OneVirtual` |
+| `0`、`1`… | 虚函数指针，按声明顺序 | `f`、`~OneVirtual` |
+
+对象里的 vptr 指向**虚函数指针区的第一项**（ABI 称为 address point），所以 `-1`、`-2` 是负下标。ABI 同时说明：typeinfo 指针「总是存在」，对非多态类为零；offset-to-top「总是存在」，用于从任意基类子对象找回完整对象（`dynamic_cast<void*>` 需要它）。
+
+一次虚调用要做：读 vptr → 读 slot → 间接调用。它在编译器无法去虚化时通常不能内联、也难做常量传播，分支预测还可能失败。具体慢多少、`final` 能救回多少，见 [虚调用的代价](#part-04)。
+
+### 多重继承：this 调整与 thunk
+
+```cpp
+// multi_inherit.cpp
+struct A { virtual void fa() {} int a = 1; virtual ~A() = default; };
+struct B { virtual void fb() {} int b = 2; virtual ~B() = default; };
+struct C : A, B { int c = 3; void fa() override {} void fb() override {} };
+```
+
+本机输出：
+
+```text
+sizeof(A)=16 sizeof(B)=16 sizeof(C)=32
+offset A subobject = 0
+offset B subobject = 16
+offset B via C cast = 16
+offset B via reinterpret = 0
+```
+
+- `C` 里有两个 vptr：主基类 `A` 的子对象在偏移 0，`B` 的子对象在偏移 16。
+- `static_cast<B*>(&c)` 会加上 16；**C 风格强转 `(B*)&c` 在这里也走 `static_cast` 语义，同样加 16**。
+- 真正错的是 `reinterpret_cast<B*>(&c)`：它保持地址不变，得到一个「指向 A 子对象却当成 B」的指针，调用 `fb()` 就是未定义行为。Clang 对此有专门警告：
+
+```text
+warning: 'reinterpret_cast' from class 'C *' to its base at non-zero offset 'B *' behaves differently from 'static_cast' [-Wreinterpret-base-class]
+```
+
+:::danger[「C 风格强转在多重继承下会错」是不准确的]
+C 风格强转会在 `const_cast`、`static_cast`、`reinterpret_cast` 的各种组合里按规则挑选；向上转型会选中 `static_cast`，因此会正确调整偏移。**会错的是 `reinterpret_cast`、通过 `void*` 中转、以及把基类指针当成派生类指针；不要把锅算到 C 风格强转头上。**
+:::
+
+#### 编译器看到的 vtable
+
+```bash
+clang++ -std=c++23 -Xclang -fdump-vtable-layouts -c multi_inherit.cpp -o mi.o
+```
+
+本机输出（只摘 `C`）：
+
+```text
+Vtable for 'C' (11 entries).
+   0 | offset_to_top (0)
+   1 | C RTTI
+       -- (A, 0) vtable address --
+   2 | void C::fa()
+   3 | C::~C() [complete]
+   4 | C::~C() [deleting]
+   5 | void C::fb()
+   6 | offset_to_top (-16)
+   7 | C RTTI
+       -- (B, 16) vtable address --
+   8 | void C::fb()
+       [this adjustment: -16 non-virtual] method: void B::fb()
+   9 | C::~C() [complete]
+       [this adjustment: -16 non-virtual] method: B::~B()
+  10 | C::~C() [deleting]
+       [this adjustment: -16 non-virtual] method: B::~B()
+```
+
+第二张表（B 子对象对应的 secondary vtable）的 `offset_to_top` 是 `-16`，`fb` 槽里不是 `C::fb` 本身，而是一段先做 `this -= 16` 再跳转的代码——这就是 **thunk**。Itanium ABI 对 thunk 的定义是：代替目标函数被调用、用于修改参数（例如 `this`）或环境的一小段代码。
+
+| 转换方式 | 结果偏移 | 安全性 |
+| --- | --- | --- |
+| `static_cast<B*>(&c)` | 16 | 正确 |
+| `(B*)&c` | 16 | 正确（走 `static_cast`） |
+| `reinterpret_cast<B*>(&c)` | 0 | 未定义行为 |
+| `static_cast<B*>(static_cast<void*>(&c))` | 0 | 未定义行为 |
+
+### 虚继承：共享同一个基类
+
+```cpp
+struct VBase { int v = 0; virtual void f() {} virtual ~VBase() = default; };
+struct L : virtual VBase { int l = 1; };
+struct R : virtual VBase { int r = 2; };
+struct D : L, R { int d = 3; };
+```
+
+本机输出：
+
+```text
+sizeof(VBase)=16 sizeof(L)=32 sizeof(R)=32 sizeof(D)=48
+offset VBase from D = 32
+same VBase from L and R: 1
+```
+
+`D` 里只有一份 `VBase`（从 `L*` 和 `R*` 转换得到同一个地址），代价是 `L`、`R` 各多一个 vptr，`D` 48 字节。虚基类的位置不能在编译期固定（取决于完整对象），所以访问它要**再查一次表**：
+
+```text
+Vtable for 'D' (17 entries).
+   0 | vbase_offset (32)
+   1 | offset_to_top (0)
+   2 | D RTTI
+   3 | D::~D() [complete]
+   ...
+  10 | vcall_offset (-32)
+  11 | vcall_offset (0)
+  12 | offset_to_top (-32)
+  13 | D RTTI
+       -- (VBase, 32) vtable address --
+  14 | void VBase::f()
+```
+
+- **vbase offset**：从当前 vptr 加到虚基类子对象的偏移（这里是 32）。
+- **vcall offset**：通过虚基类调用被覆盖的虚函数时，用来把 `this` 调整回派生类。
+- **offset-to-top**：从该子对象回到完整对象。
+
+| 术语 | 作用 | 代价 |
+| --- | --- | --- |
+| vbase offset | 找到虚基类子对象 | 每次访问多一次表查找 |
+| vcall offset | 虚基类调用时调整 `this` | 多一次间接寻址 |
+| offset-to-top | 从任意子对象找回完整对象 | 多一项表数据 |
+
+**建议**：接口用虚继承（或纯虚接口 + 单继承）没问题；数据成员用虚继承要谨慎，对象会变大、构造顺序也更绕（虚基类最先构造）。
+
+### RTTI：`typeid` 与 `dynamic_cast`
+
+```cpp
+// rtti.cpp
+#include <cstdio>
+#include <typeinfo>
+
+struct B { virtual ~B() = default; };
+struct D : B { void hello() { std::puts("D::hello"); } };
+struct X : B {};
+
+int main() {
+    D d;
+    B* p = &d;
+    std::printf("typeid(*p).name() = %s\n", typeid(*p).name());
+    std::printf("dynamic_cast<D*> ok   = %d\n", dynamic_cast<D*>(p) != nullptr);
+    std::printf("dynamic_cast<X*> null = %d\n", dynamic_cast<X*>(p) == nullptr);
+}
+```
+
+本机输出：
+
+```text
+typeid(*p).name() = 1D
+dynamic_cast<D*> ok   = 1
+dynamic_cast<X*> null = 1
+```
+
+- `typeid(*p)` 对多态类型读 vtable 的 typeinfo 指针，不比较字符串，比较的是 `type_info` 对象地址。
+- `dynamic_cast` 需要沿继承图检查，比 `static_cast` 慢；失败时对指针返回 `nullptr`，对引用抛 `std::bad_cast`。
+- `-fno-rtti` 会关掉 `typeid` 和**需要运行时类型信息**的 `dynamic_cast`；转向 `void*` 或无歧义基类的 `dynamic_cast` 不需要 RTTI，仍可编译。Clang 的报错（GCC 的措辞不同）：
+
+```text
+dyncast.cpp:3:37: error: use of dynamic_cast requires -frtti
+norrti.cpp:5:49: error: use of typeid requires -frtti
+```
+
+GCC 手册补充：异常处理也会用到同样的类型信息，但 G++ 会按需生成；所以 `-fno-rtti` 不等于「异常也不能用」。GCC 手册还明确写了 `dynamic_cast` 到 `void*` 或无歧义基类不需要 RTTI——本机 clang 23 用 `-fno-rtti` 编译这两种转换也通过。
+
+### 用工具验证布局
+
+```cpp
+#include <cstddef>
+#include <type_traits>
+
+// 放在前面的类型定义之后
+static_assert(sizeof(OneVirtual) == 16);
+static_assert(sizeof(Derived) == 24);
+static_assert(offsetof(P1, b) == 4);
+static_assert(std::is_standard_layout_v<P1>);
+static_assert(!std::is_standard_layout_v<OneVirtual>);
+```
+
+| 手段 | 能回答什么 | 注意 |
+| --- | --- | --- |
+| `sizeof` / `alignof` / `offsetof` | 大小、对齐、成员偏移 | `offsetof` 只对 standard-layout 可靠 |
+| `-fdump-record-layouts`（Clang） | 每个成员的偏移、vptr、dsize | GCC 无同名选项 |
+| `-fdump-vtable-layouts`（Clang） | vtable 槽位、thunk、vbase/vcall offset | 实现细节，别写进产品 |
+| `nm -C` / `objdump -d` | vtable 符号、thunk 代码 | 需要会看符号表 |
+| `static_assert` | 把布局假设变成编译错误 | 首选，能进 CI |
+
+### 嵌入式取舍
+
+- 每个多态对象多一个 vptr：64 位 8 字节、32 位 4 字节；对象越多，RAM 越紧张。
+- 每个多态类一张 vtable，放在只读数据段（Flash）；类越多，Flash 越大。
+- 虚调用在无法去虚化时通常不能内联，热路径上可能比 `switch` 或模板静态分派慢；先用 [虚调用的代价](#part-04) 的方法量，再决定。
+- 不需要 RTTI 时用 `-fno-rtti` 省 typeinfo 与相关代码；但先确认没有需要 RTTI 的 `dynamic_cast`/`typeid`。
+- 不需要异常时用 `-fno-exceptions`；两者常一起开，但要逐项验证第三方库。
+- 想「零开销多态」用 CRTP 或 concepts，见 [CRTP：编译期多态](./templates#part-04)。
+
+| 手段 | 收益 | 风险 |
+| --- | --- | --- |
+| `final` + 去虚拟化 | 恢复内联与常量传播 | 依赖编译器，不保证 |
+| `-fno-rtti` | 去掉 RTTI 数据与代码 | 需要 RTTI 的 `dynamic_cast`/`typeid` 编译失败 |
+| `-fno-exceptions` | 去掉 unwind 表 | 不能再用 `throw` |
+| CRTP / concepts | 静态分派、可内联 | 代码体积、编译时间上升 |
+| 接口窄化（少虚函数） | vtable 小、缓存友好 | 设计要提前想清楚 |
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 用 `reinterpret_cast` 向上转型 | 偏移没调整，调用错函数 | 用 `static_cast` |
+| 以为 C 风格强转一定错 | 与 `static_cast` 混淆 | 向上转型会选中 `static_cast` |
+| 对非 standard-layout 用 `offsetof` | 结果未定义/条件支持 | 改用 `static_assert` + 编译器 dump |
+| `memset(this, 0, sizeof(*this))` | 清掉 vptr，后续虚调用崩溃 | 用成员初始化 |
+| 基类析构不虚 | `delete base_ptr` 未定义行为 | 基类析构 public virtual 或 protected 非虚 |
+| 以为所有基类子对象都在偏移 0 | 多重继承下第二个基类有偏移 | 用 `static_cast`，别假设地址相等 |
+| `memcpy` 多态对象 | 不是 trivially copyable | 禁止按字节拷贝 |
+| `#pragma pack` 套在多态类上 | vptr 可能未对齐 | 只对纯数据协议结构使用 |
+| `-fno-rtti` 后仍用需要 RTTI 的 `dynamic_cast`/`typeid` | 编译失败 | 改设计或保留 RTTI |
+| 跨 DLL/共享库比较 `type_info` | 可能不相等 | 避免跨边界比较 RTTI，边界只传枚举或字符串 |
+
+### 下一步
+
+- 虚调用到底慢多少、怎么量 → [虚调用的代价](#part-04)
+- 编译期多态与 CRTP → [CRTP：编译期多态](./templates#part-04)
+- 对象生命周期与构造顺序 → [类与对象](./classes#part-01)
+- 智能指针与多态对象的销毁 → [shared_ptr：控制块与引用计数](./raii-smartptr#part-02)
+- 编译期计算 → [constexpr](#part-02)
+- 回到 [C++ 主线导读](./)
+
+### 参考资料
+
+1. Itanium C++ ABI，§2.5.2 Virtual Table Components and Order：offset-to-top、typeinfo、虚函数指针、vcall/vbase offset 的顺序与含义，以及 thunk 的定义。[Itanium C++ ABI](https://itanium-cxx-abi.github.io/cxx-abi/abi.html)
+2. cppreference，Objects：对象表示、值表示、填充位与对齐要求。[Objects](https://en.cppreference.com/w/cpp/language/object)
+3. cppreference，`offsetof`：standard-layout 要求，以及 C++17 起「conditionally-supported」的规定。[offsetof](https://en.cppreference.com/w/cpp/types/offsetof)
+4. GCC 手册，C++ Dialect Options：`-fno-rtti` 关闭 `dynamic_cast`/`typeid`，异常处理按需生成类型信息的说明。[GCC C++ Dialect Options](https://gcc.gnu.org/onlinedocs/gcc/C_002b_002b-Dialect-Options.html)
+5. C++ Core Guidelines：C.35（基类析构 public virtual 或 protected 非虚）、C.121（接口用纯抽象类）、C.132（不要重载虚函数）。[C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 虚调用的代价
+
+```cpp
+// virtual_cost.cpp
+#include <chrono>
+#include <cstdio>
+#include <vector>
+
+struct Base     { virtual int calc(int x) const { return x + 1; } virtual ~Base() = default; };
+struct Derived1 : Base { int calc(int x) const override { return x * 2; } };
+struct Derived2 : Base { int calc(int x) const override { return x + 7; } };
+struct Plain    { int calc(int x) const { return x + 1; } };
+
+template<typename F> long long us(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now(); f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+}
+
+volatile int g_acc = 0;   // volatile：让每次累加都可观测，防止被优化掉
+
+int main() {
+    const int N = 20000000;
+    Plain p;
+    Derived1 d1;
+    Base* mono = &d1;                 // 单一类型（分支预测友好）
+    std::vector<Base*> poly;          // 3 种类型混合（分支预测失效）
+    for (int i = 0; i < 64; ++i)
+        poly.push_back((i%3==0) ? (Base*)new Base()
+                     : (i%3==1) ? (Base*)new Derived1()
+                                : (Base*)new Derived2());
+
+    long long t_direct=0, t_mono=0, t_poly=0;
+    for (int r = 0; r < 3; ++r) {
+        t_direct += us([&]{ int s=0;
+            for (int i=0;i<N;++i){ s+=p.calc(i); if((i&0xFFFF)==0) g_acc=s; } g_acc=s; });
+        t_mono   += us([&]{ int s=0;
+            for (int i=0;i<N;++i){ s+=mono->calc(i); if((i&0xFFFF)==0) g_acc=s; } g_acc=s; });
+        t_poly   += us([&]{ int s=0; for (int i=0;i<N;++i){
+            s += poly[i%poly.size()]->calc(i); if((i&0xFFFF)==0) g_acc=s; } g_acc=s; });
+    }
+    std::printf("direct (non-virtual) : %lld us (avg of 3)\n", t_direct/3);
+    std::printf("virtual (single type): %lld us\n", t_mono/3);
+    std::printf("virtual (3 types)    : %lld us\n", t_poly/3);
+    std::printf("poly / direct ratio  : %.1fx\n", (double)t_poly/t_direct);
+}
+```
+
+**实测输出（`-O2`）：**
+
+```text
+direct (non-virtual) : 4690 us (avg of 3)
+virtual (single type): 9193 us
+virtual (3 types)    : 36112 us
+poly / direct ratio  : 7.7x
+```
+
+**结论（数字来自上表）：**
+
+- **单态虚调用**（同一类型反复调）相对直接调用慢约 **2 倍**（9193 vs 4690 us）——现代 CPU 的间接分支预测很准，主要代价是**失去内联机会**
+- **多态调用**（3 种类型混合）慢约 **7.7 倍**（36112 vs 4690 us）——分支预测频繁失效 + 无法内联 + 指令缓存压力
+- **虚函数真正的代价往往不是"那一次跳转"，而是"不能内联"**：`calc` 这种一行函数被内联后整个循环能被大幅优化，变成虚调用后这些优化全部失效
+
+:::info[别拿这个倍数吓唬人]
+上面的场景是"循环两千万次调用一个一行的函数"——**刻意放大了调用开销**。真实程序里函数体更大、调用更分散，虚函数的相对代价会小得多。**用它理解趋势，不要用它做绝对判断。**
+
+另外一个真实发现：我第一版测试里 `direct` 和 `virtual (mono)` 都被优化成了 0 us（编译器发现结果可预测就整个删掉了）。**基准测试必须确保结果可观测**（本例用 `volatile` 累加器 + 多种派生类型），否则你测的是"优化器有多聪明"，不是"代码有多快"。
+:::
+
+:::caution[别过早害怕虚函数]
+一次虚调用的典型代价在**纳秒级**。除非在每秒调用千万次以上的热路径，否则**不值得为了性能放弃多态**。
+
+真正该关心虚函数的场景是嵌入式：**每个对象多 8 字节 vptr、每张 vtable 占 flash、且 `-fno-rtti` 下部分功能受限**。见 [嵌入式 C++](./embedded-cpp)。
+:::
+
+### final 与去虚拟化
+
+```cpp
+struct A { virtual void f(); };
+struct B final : A { void f() override; };   // B 不能再被继承
+
+// 编译器知道 B* 指向的一定是 B，可以去掉虚调用
+B* p = get_b();
+p->f();    // 可能直接调用 B::f()，不走 vtable
+```
+
+`final` 也能用于单个虚函数：
+
+```cpp
+struct C : A { void f() override final; };   // f 不能再被覆盖
+```
+
+### 5. dynamic_cast 的代价
+
+`dynamic_cast` 是**运行时**的类型安全转换，用于多态类型的向下转换（downcast）或交叉转换（cross-cast）。
+
+#### 三种用法
+
+| 用法 | 失败时 | 需要 RTTI |
+| --- | --- | --- |
+| `dynamic_cast<T*>(ptr)` | 返回 `nullptr` | 是 |
+| `dynamic_cast<T&>(ref)` | 抛 `std::bad_cast` | 是 |
+| `static_cast<T*>(ptr)` | **UB**（不检查） | 否 |
+
+```cpp
+// dynamic_cast.cpp
+#include <cstdio>
+#include <typeinfo>
+#include <chrono>
+#include <vector>
+
+struct Base { virtual ~Base() = default; int b = 1; };
+struct D1 : Base { int d1 = 2; };
+struct D2 : Base { int d2 = 3; };
+struct D11 : D1 { int d11 = 4; };   // 更深的继承
+
+int main() {
+    Base* b1 = new D1();
+    Base* b2 = new D2();
+    Base* b3 = new D11();
+
+    // 向下转换
+    D1* d = dynamic_cast<D1*>(b1);
+    std::printf("b1 -> D1 : %s\n", d ? "ok" : "null");
+    std::printf("b2 -> D1 : %s\n", dynamic_cast<D1*>(b2) ? "ok" : "null");
+    std::printf("b3 -> D11: %s  (跨越两层也行)\n",
+                dynamic_cast<D11*>(b3) ? "ok" : "null");
+
+    // 引用版本会抛异常
+    try {
+        D1& r = dynamic_cast<D1&>(*b2);   // b2 实际是 D2
+        (void)r;
+    } catch (const std::bad_cast& e) {
+        std::printf("caught bad_cast: %s\n", e.what());
+    }
+
+    // typeid
+    std::printf("typeid(*b1).name() = %s\n", typeid(*b1).name());
+    std::printf("typeid(*b2).name() = %s\n", typeid(*b2).name());
+
+    delete b1; delete b2; delete b3;
+}
+```
+
+**实测输出：**
+
+```text
+b1 -> D1 : ok
+b2 -> D1 : null
+b3 -> D11: ok  (跨越两层也行)
+caught bad_cast: std::bad_cast
+typeid(*b1).name() = 2D1
+typeid(*b2).name() = 2D2
+```
+
+#### 代价实测
+
+```cpp
+// dyncast_cost.cpp
+#include <chrono>
+#include <cstdio>
+
+struct B { virtual ~B() = default; };
+struct D0 : B {}; struct D1 : D0 {}; struct D2 : D1 {};
+struct D3 : D2 {}; struct D4 : D3 {};   // 5 层继承链
+
+template<typename F> long long us(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now(); f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+}
+
+int main() {
+    const int N = 20000000;
+    D4 obj;
+    B* base = &obj;
+    long long sink = 0;
+
+    long long t_static = us([&]{
+        for (int i = 0; i < N; ++i) sink += (static_cast<D4*>(base) != nullptr);
+    });
+    long long t_dynamic = us([&]{
+        for (int i = 0; i < N; ++i) sink += (dynamic_cast<D4*>(base) != nullptr);
+    });
+
+    std::printf("static_cast  : %lld us\n", t_static);
+    std::printf("dynamic_cast : %lld us  (5 层继承链)\n", t_dynamic);
+    std::printf("ratio        : %.1fx  (sink=%lld)\n",
+                (double)t_dynamic / t_static, sink);
+}
+```
+
+**实测输出（`-O2`）：**
+
+```text
+static_cast  : 10519 us
+dynamic_cast : 414388 us  (5 层继承链)
+ratio        : 39.4x  (sink=40000000)
+```
+
+#### 为什么慢，以及替代方案
+
+`dynamic_cast` 需要在运行时遍历继承层次、比较 `type_info`。继承链越深越慢。
+
+:::warning[用 dynamic_cast 通常意味着设计问题]
+大量使用 `dynamic_cast` 是**"用 RTTI 模拟虚函数"**的味道。更好的设计：
+
+```cpp
+// 不好：用 dynamic_cast 分派
+void handle(Base* b) {
+    if (auto* d1 = dynamic_cast<D1*>(b))      d1->do_d1();
+    else if (auto* d2 = dynamic_cast<D2*>(b)) d2->do_d2();
+    else if (auto* d3 = dynamic_cast<D3*>(b)) d3->do_d3();
+}
+
+// 好：用虚函数分派
+struct Base { virtual void handle() = 0; };
+void handle(Base* b) { b->handle(); }   // 一次虚调用搞定
+```
+
+**如果确实需要"访问者模式"式的双分派，用 CRTP 或静态分发**（见 [模板](./templates)）。
+
+只在"无法修改类层次"（比如第三方库）时才该依赖 `dynamic_cast`。
+:::
+
+#### 关闭 RTTI
+
+```bash
+g++ -fno-rtti ...
+```
+
+关闭后 `dynamic_cast` 和 `typeid` **不可用**（编译错误），但对象大小不变（vptr 还在，只是 vtable 里的 typeinfo 指针没了/不用了）。这能省 flash——**嵌入式常用**，见 [嵌入式 C++](./embedded-cpp)。
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 析构函数抛异常 | `std::terminate` | 析构永远不抛 |
+| 乱加 `noexcept` | 抛异常 → terminate | 只在确实不抛时加 |
+| 移动构造没加 `noexcept` | vector 扩容退化成拷贝 | 移动操作一律 `noexcept` |
+| `decltype(auto)` 返回局部引用 | 悬空引用 | 检查返回的是什么 |
+| `decltype(x)` vs `decltype((x))` | 括号改变结果 | 记住括号 = 表达式 |
+| `consteval` 函数传运行时值 | 编译错误 | consteval 必须产生常量 |
+| 以为虚函数只是"多一次跳转" | 低估"不能内联"的代价 | 热路径才需要担心 |
+| 滥用 `dynamic_cast` | 慢 + 设计味道 | 用虚函数分派 |
+| 多重继承用 C 风格强转 | 地址偏移错误 | 用 `static_cast` |
+| 依赖 vtable 具体布局 | 换编译器就废 | 只用于理解，不用于代码 |
+
+### 自检清单
+
+- [ ] 说出异常安全的三个保证等级，各举一个例子
+- [ ] 解释为什么 `vector::push_back` 能提供强保证
+- [ ] 说明 `noexcept` 对 `std::vector` 扩容行为的实际影响
+- [ ] 说出 `constexpr` / `consteval` / `constinit` 的区别和各自的版本
+- [ ] 解释 `decltype(x)` 和 `decltype((x))` 的差异
+- [ ] 画出带虚函数的对象内存布局（vptr 在哪、占多少）
+- [ ] 解释为什么同一类的对象共享同一张 vtable
+- [ ] 说明多重继承下 `B*` 和 `C*` 地址不同的原因
+- [ ] 说出虚函数的真正代价是什么（不只是跳转）
+- [ ] 说明 `dynamic_cast` 为什么慢，以及通常的替代设计
+
+### 下一步
+
+- 编译期计算的嵌入式应用 → [嵌入式 C++ 实战](./embedded-cpp)
+- 编译流程与 RTTI 开关 → [构建与工具链](./build)
+- 静态多态替代虚函数 → [模板](./templates)
+- 回到 [C++ 主线导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

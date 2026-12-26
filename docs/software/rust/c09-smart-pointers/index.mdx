@@ -1,114 +1,97 @@
 ---
-title: "C09 智能指针 · 章节索引"
-description: "C09 智能指针章节索引：理解 Box、Rc、Arc、RefCell、Cell 与 Weak 的所有权模型，处理递归类型、共享可变状态与引用循环"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C09 智能指针"
+description: "Box、Rc、RefCell、Arc、Mutex 与 Deref/Drop，理解堆分配与共享所有权的边界。"
+sidebar_position: 9
+tags: ["软件编程"]
 ---
 
 # C09 智能指针
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 知道何时用 `Box<T>` 做堆分配/递归类型，何时用 `Rc`/`Arc` 共享所有权。
+- 理解 `RefCell`/`Mutex` 提供内部可变性，以及运行时借用检查的代价。
+- 掌握 `Deref`、`Drop` 与循环引用问题。
 
-## 主线正文（40 节）
+## 1. Box 与递归类型
 
-1. [s01 · C09 智能指针 Box 堆分配与递归消息帧](./r05-s01-box-heap-recursive-frame.md)
-2. [s02 · C09 智能指针 Box Deref 解引用与自动转换](./r05-s02-box-deref-auto-conversion.md)
-3. [s03 · C09 智能指针 Box Drop 析构顺序与显式释放](./r05-s03-box-drop-order-explicit.md)
-4. [s04 · C09 智能指针 Rc 共享所有权与克隆计数](./r05-s04-rc-shared-ownership-clone.md)
-5. [s05 · C09 智能指针 Rc strong_count 与 weak_count 观察](./r05-s05-rc-strong-weak-count-observe.md)
-6. [s06 · C09 智能指针 Rc 单线程限制与 Send 诊断](./r05-s06-rc-single-thread-send-diag.md)
-7. [s07 · C09 智能指针 Arc 原子引用计数与线程共享](./r05-s07-arc-atomic-refcount-thread.md)
-8. [s08 · C09 智能指针 Arc 与 Mutex 共享网关配置](./r05-s08-arc-mutex-gateway-config.md)
-9. [s09 · C09 智能指针 Arc 与 RwLock 多读者路由表](./r05-s09-arc-rwlock-routing-table.md)
-10. [s10 · C09 智能指针 Weak 弱引用打破双向链表循环](./r05-s10-weak-break-linked-list-cycle.md)
-11. [s11 · C09 智能指针 Weak upgrade 与父子节点回收](./r05-s11-weak-upgrade-parent-reclaim.md)
-12. [s12 · C09 智能指针 RefCell 运行时借用守卫](./r05-s12-refcell-runtime-borrow-guard.md)
-13. [s13 · C09 智能指针 RefCell try_borrow 错误处理](./r05-s13-refcell-try-borrow-error.md)
-14. [s14 · C09 智能指针 RefCell 双重借用 panic 定位](./r05-s14-refcell-double-borrow-panic.md)
-15. [s15 · C09 智能指针 Cell 复制值读写与替换](./r05-s15-cell-copy-value-replace.md)
-16. [s16 · C09 智能指针 Rc RefCell 共享会话状态](./r05-s16-rc-refcell-session-state.md)
-17. [s17 · C09 智能指针 Arc Mutex 共享连接计数器](./r05-s17-arc-mutex-connection-counter.md)
-18. [s18 · C09 智能指针 Ref RefMut 守卫作用域与投影](./r05-s18-ref-refmut-guard-projection.md)
-19. [s19 · C09 智能指针运行时借用检查与编译期借用对照](./r05-s19-runtime-vs-compile-borrow.md)
-20. [s20 · C09 智能指针 Rc RefCell 树形路由表共享](./r05-s20-rc-refcell-tree-router-share.md)
-21. [s21 · C09 智能指针 Rc RefCell 图结构环检测](./r05-s21-rc-refcell-graph-cycle-detect.md)
-22. [s22 · C09 智能指针 Cow 写时克隆配置覆盖](./r05-s22-cow-write-clone-config.md)
-23. [s23 · C09 智能指针 Cow 与路径规范化延迟分配](./r05-s23-cow-path-normalize-lazy.md)
-24. [s24 · C09 智能指针内存泄漏与引用循环排查](./r05-s24-memory-leak-cycle-investigate.md)
-25. [s25 · C09 智能指针 Rc Arc 性能与分配开销测量](./r05-s25-rc-arc-perf-allocation-cost.md)
-26. [s26 · C09 智能指针 Box dyn Trait 协议处理器分发](./r05-s26-box-dyn-trait-protocol-handler.md)
-27. [s27 · C09 智能指针 Arc dyn Trait 跨线程事件处理器](./r05-s27-arc-dyn-trait-thread-event.md)
-28. [s28 · C09 智能指针 Pin 与自引用类型预览](./r05-s28-pin-self-referential-preview.md)
-29. [s29 · C09 智能指针自定义智能指针 Deref 与 Drop 实践](./r05-s29-custom-smart-pointer-deref-drop.md)
-30. [s30 · C09 智能指针 Drop 顺序与资源句柄释放案例](./r05-s30-drop-order-resource-handle.md)
-31. [s31 · E0382 Box 解引用移动后复用](./r05-s31-error-e0382-box-deref-move.md)
-32. [s32 · E0505 借用期间移动 Box 值](./r05-s32-error-e0505-move-during-borrow.md)
-33. [s33 · E0502 借用冲突与内部可变性替代](./r05-s33-error-e0502-borrow-interior-mut.md)
-34. [s34 · E0716 临时 Ref 守卫提前释放](./r05-s34-error-e0716-temp-ref-drop.md)
-35. [s35 · C09 智能指针智能指针选择 15 题精讲（上）](./r05-s35-smart-pointer-15q-a.md)
-36. [s36 · C09 智能指针智能指针选择 15 题精讲（下）](./r05-s36-smart-pointer-15q-b.md)
-37. [s37 · C09 智能指针章末项目「共享树结构」需求与所有权建模](./r05-s37-project-shared-tree-ownership.md)
-38. [s38 · C09 智能指针章末项目「共享树结构」Weak 父子导航与删除](./r05-s38-project-shared-tree-weak-nav.md)
-39. [s39 · C09 智能指针章末项目「共享树结构」环检测与泄漏诊断测试](./r05-s39-project-shared-tree-cycle-diagnose.md)
-40. [s40 · C09 智能指针章末项目「共享树结构」性能复盘与接口验收](./r05-s40-project-shared-tree-review.md)
+```rust
+#[derive(Debug)]
+enum List {
+    Cons(i32, Box<List>),
+    Nil,
+}
 
-## 实验（12 节）
+fn main() {
+    let list = List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))));
+    println!("{list:?}");
+}
+```
 
-1. [实验 01 · C09 智能指针 Box 递归 AST 表达式枚举与求值](./r04-lab-01.md)
-2. [实验 02 · C09 智能指针 Rc 引用计数节点树共享所有权](./r04-lab-02.md)
-3. [实验 03 · C09 智能指针 Arc 原子计数跨线程共享采样配置](./r04-lab-03.md)
-4. [实验 04 · C09 智能指针 RefCell 运行时借用计数观察](./r04-lab-04.md)
-5. [实验 05 · C09 智能指针 Cell 标志位与计数器更新](./r04-lab-05.md)
-6. [实验 06 · C09 智能指针 Weak 父子导航防循环引用](./r04-lab-06.md)
-7. [实验 07 · C09 智能指针 Rc RefCell 总线仲裁器状态共享](./r04-lab-07.md)
-8. [实验 08 · C09 智能指针 Arc Mutex 多任务电机状态快照](./r04-lab-08.md)
-9. [实验 09 · C09 智能指针 Box dyn Storage 插件对象分发](./r04-lab-09.md)
-10. [实验 10 · C09 智能指针 Cow 配置覆盖与延迟克隆](./r04-lab-10.md)
-11. [实验 11 · C09 智能指针 OnceLock 延迟初始化 ADC 校准表](./r04-lab-11.md)
-12. [实验 12 · C09 智能指针 ManuallyDrop 与 drop 顺序观察](./r04-lab-12.md)
+`Box<T>` 把值放堆上，适合递归类型、大对象转移所有权、trait object。
 
-## 错误案例（6 节）
+## 2. Rc 与 RefCell
 
-1. [错误案例 01 · C09 智能指针 E0072 递归枚举缺少 Box 间接层](./r04-err-01.md)
-2. [错误案例 02 · C09 智能指针 E0382 Box 解引用移动后的所有权丢失](./r04-err-02.md)
-3. [错误案例 03 · C09 智能指针 E0505 RefCell borrow_mut 期间移动值](./r04-err-03.md)
-4. [错误案例 04 · C09 智能指针 E0502 借用 Cell 字段跨越可变修改](./r04-err-04.md)
-5. [错误案例 05 · C09 智能指针 E0277 Rc 状态无法跨线程 Send](./r04-err-05.md)
-6. [错误案例 06 · C09 智能指针 E0716 Ref 临时守卫提前释放](./r04-err-06.md)
+```rust
+use std::cell::RefCell;
+use std::rc::Rc;
 
-## API 与工具链（4 节）
+fn main() {
+    let shared = Rc::new(RefCell::new(vec![1, 2]));
+    let clone = Rc::clone(&shared);
+    clone.borrow_mut().push(3);
+    println!("{:?}", shared.borrow());
+    println!("strong count = {}", Rc::strong_count(&shared));
+}
+```
 
-1. [API 与工具链 01 · C09 智能指针 Rc strong_count 与 Weak upgrade 接口](./r04-api-01.md)
-2. [API 与工具链 02 · C09 智能指针 RefCell borrow borrow_mut try_borrow 对照](./r04-api-02.md)
-3. [API 与工具链 03 · C09 智能指针 Arc Mutex RwLock 锁守卫与 poison](./r04-api-03.md)
-4. [API 与工具链 04 · C09 智能指针 OnceLock get_or_init 与 LazyLock 选择](./r04-api-04.md)
+- `Rc<T>` 单线程引用计数共享；跨线程用 `Arc<T>`。
+- `RefCell<T>` 把借用检查推迟到运行时：同时 `borrow()`/`borrow_mut()` 冲突会 panic；不要用 RefCell 绕开所有借用规则。
 
-## 习题讲解（3 节）
+## 3. Arc 与 Mutex
 
-1. [习题讲解 01 · Box Rc Arc 所有权模型对照](./r04-ex-01.md)
-2. [习题讲解 02 · RefCell 双重可变借用运行时 panic](./r04-ex-02.md)
-3. [习题讲解 03 · 共享状态总线仲裁器实现](./r04-ex-03.md)
+```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
 
-## 本章要点
+fn main() {
+    let counter = Arc::new(Mutex::new(0));
+    let mut handles = Vec::new();
+    for _ in 0..4 {
+        let c = Arc::clone(&counter);
+        handles.push(thread::spawn(move || {
+            let mut guard = c.lock().unwrap();
+            *guard += 1;
+        }));
+    }
+    for h in handles { h.join().unwrap(); }
+    assert_eq!(*counter.lock().unwrap(), 4);
+}
+```
 
-- `Box<T>` 把值分配到堆上并在离开作用域时自动释放，常用于递归类型、大对象以及 trait object。
-- Deref 与 DerefMut 让智能指针像引用一样使用，编译器会在需要时自动插入解引用转换。
-- `Rc<T>` 通过非原子引用计数实现单线程共享所有权，Rc::clone 只增加计数而不会复制底层数据。
-- `RefCell<T>` 把借用检查推迟到运行时，borrow 与 borrow_mut 冲突会直接 panic，适合单线程内部可变性。
-- `Rc<RefCell<T>>` 常被用来搭建可共享修改的图或树，但父子双向引用容易形成循环导致内存无法释放。
-- `Weak<T>` 不增加强引用计数，通过 upgrade 尝试获取临时 Rc，是打破循环引用的标准工具。
-- `Arc<T>` 提供线程安全的原子引用计数，常与 Mutex 或 RwLock 搭配在多个线程之间共享可变状态。
-- `Cell<T>` 适用于 Copy 类型的内部可变性且没有运行时借用检查开销，适合计数器与缓存字段。
+## 4. Deref、Drop 与循环引用
 
-## 常见错误与排查提示
+- 智能指针通过 `Deref`/`DerefMut` 解引用到内部值。
+- `Drop` 在离开作用域时释放资源；释放顺序与声明顺序相反。
+- `Rc<RefCell<Node>>` 父子节点互相引用会泄漏；用 `Weak` 打破循环。
 
-- 忘记 clone Rc 就把它移动进闭包或结构体，后续继续使用原变量会触发 E0382 错误。
-- 在同一个 RefCell 上同时持有 borrow 与 borrow_mut 导致运行时 panic，应缩小守卫作用域。
-- 试图把 Rc 发送到另一个线程，编译器会因为不满足 Send 而拒绝，需要改用 Arc 并处理内部可变性。
-- Weak::upgrade 返回 Option，未检查 None 就 unwrap 会在对象已释放时 panic。
+```rust
+use std::rc::Weak;
+struct Node { next: Option<std::rc::Rc<Node>>, parent: Option<Weak<Node>> }
+```
 
----
+## 5. 常见错误
 
-**上一章**：[C08 集合与迭代器 · 章节索引](../c08-collections-iterators/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C10 错误处理 · 章节索引](../c10-error-handling/index.mdx)
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| `already borrowed: BorrowMutError` | 同一 `RefCell` 同时存在借用冲突 | 缩小 `borrow()`/`borrow_mut()` 临时守卫作用域 |
+| `Rc<...>` 不能 `Send` | `Rc` 非线程安全 | 多线程用 `Arc`，并配合 `Mutex`/原子类型 |
+| 内存泄漏 | 循环引用或 `Box::leak` | 用 `Weak` 打破循环；避免无必要泄露 |
+| `Deref` 混淆 | 自动解引用导致方法调用意外 | 显式 `&*x`/`as_ref()`，看清类型 |
+
+## 练习
+
+1. 用 `Box` 实现二叉搜索树节点并插入 5 个值，中序遍历输出有序序列。
+2. 用 `Arc<Mutex<Vec<i32>>>` 开两个线程分别 push 数据，最后断言长度。
+
+**上一章**：[C08 集合与迭代器](../c08-collections-iterators/index.mdx) ｜ **下一章**：[C10 错误处理](../c10-error-handling/index.mdx)

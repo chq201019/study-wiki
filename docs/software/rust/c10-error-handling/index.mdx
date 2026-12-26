@@ -1,114 +1,96 @@
 ---
-title: "C10 错误处理 · 章节索引"
-description: "C10 错误处理章节索引：用 Result、问号运算符、自定义错误与上下文包装构建清晰的错误链，区分可恢复错误与 panic 边界"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C10 错误处理"
+description: "panic 与 Result 的边界、? 运算符、自定义错误枚举、From 转换与 anyhow/thiserror 的取舍。"
+sidebar_position: 10
+tags: ["软件编程"]
 ---
 
 # C10 错误处理
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 区分不可恢复错误（panic）和可恢复错误（`Result`）。
+- 会用 `?`、`From` 转换和自定义错误类型，在库与二进制程序中做不同取舍。
+- 避免 `.unwrap()` 滥用与吞掉错误。
 
-## 主线正文（40 节）
+## 1. Result 与 ?
 
-1. [s01 · C10 错误处理 Result 与 Option 的边界选择](./r05-s01-result-option-boundary.md)
-2. [s02 · C10 错误处理问号运算符与错误传播链](./r05-s02-question-mark-error-chain.md)
-3. [s03 · C10 错误处理 From 错误自动转换与实现约定](./r05-s03-from-error-auto-conversion.md)
-4. [s04 · C10 错误处理 Box dyn Error 边界与应用错误](./r05-s04-box-dyn-error-app-boundary.md)
-5. [s05 · C10 错误处理 std::error::Error trait 实现](./r05-s05-std-error-trait-impl.md)
-6. [s06 · C10 错误处理自定义错误枚举与 Display](./r05-s06-custom-error-enum-display.md)
-7. [s07 · C10 错误处理 panic 与 Result 的职责边界](./r05-s07-panic-result-responsibility.md)
-8. [s08 · C10 错误处理错误上下文与 map_err 包装](./r05-s08-map-err-context-wrap.md)
-9. [s09 · C10 错误处理 anyhow 风格上下文链手写模拟](./r05-s09-anyhow-style-context-manual.md)
-10. [s10 · C10 错误处理 thiserror 风格派生宏手写模拟](./r05-s10-thiserror-style-derive-manual.md)
-11. [s11 · C10 错误处理 source 方法逐层打印根因链](./r05-s11-source-root-cause-print.md)
-12. [s12 · C10 错误处理错误链与 cause 遍历记录](./r05-s12-error-chain-cause-loop.md)
-13. [s13 · C10 错误处理 IO 读写错误建模与 ErrorKind](./r05-s13-io-error-kind-model.md)
-14. [s14 · C10 错误处理解析错误与位置范围标注](./r05-s14-parse-error-position-span.md)
-15. [s15 · C10 错误处理网络错误与超时重试分类](./r05-s15-network-timeout-retry-classify.md)
-16. [s16 · C10 错误处理串口帧错误与校验失败建模](./r05-s16-serial-frame-checksum-error.md)
-17. [s17 · C10 错误处理 ADC 采样超时错误枚举](./r05-s17-adc-timeout-error-enum.md)
-18. [s18 · C10 错误处理 PWM 配置越界错误校验](./r05-s18-pwm-range-error-validate.md)
-19. [s19 · C10 错误处理幂等重试与指数退避错误处理](./r05-s19-idempotent-retry-backoff.md)
-20. [s20 · C10 错误处理回退降级策略与错误状态机](./r05-s20-fallback-degrade-state-machine.md)
-21. [s21 · C10 错误处理 main 返回 Result 与退出码](./r05-s21-main-result-exit-code.md)
-22. [s22 · C10 错误处理结构化错误日志字段设计](./r05-s22-structured-error-log-field.md)
-23. [s23 · C10 错误处理用户可读诊断与开发者详情分层](./r05-s23-user-diag-dev-detail-split.md)
-24. [s24 · C10 错误处理 unwrap expect 使用边界审查](./r05-s24-unwrap-expect-boundary-review.md)
-25. [s25 · C10 错误处理 catch_unwind 与线程边界 panic](./r05-s25-catch-unwind-thread-boundary.md)
-26. [s26 · C10 错误处理 panic abort 与嵌入式错误策略](./r05-s26-panic-abort-embedded-policy.md)
-27. [s27 · C10 错误处理错误测试断言与错误快照](./r05-s27-error-test-assert-snapshot.md)
-28. [s28 · E0277 错误类型转换诊断](./r05-s28-error-e0277-from-missing.md)
-29. [s29 · E0308 错误分支返回类型修复](./r05-s29-error-e0308-return-branch.md)
-30. [s30 · E0599 自定义错误缺少 source](./r05-s30-error-e0599-source-missing.md)
-31. [s31 · E0507 错误值与移动案例](./r05-s31-error-e0507-error-move.md)
-32. [s32 · E0382 match 后重复使用错误值](./r05-s32-error-e0382-match-reuse-error.md)
-33. [s33 · C10 错误处理配置加载器错误体系设计（上）](./r05-s33-config-loader-error-design-a.md)
-34. [s34 · C10 错误处理配置加载器错误体系设计（下）](./r05-s34-config-loader-error-design-b.md)
-35. [s35 · 概念与分类](./r05-s35-error-handling-20q-a.md)
-36. [s36 · 找错与修复](./r05-s36-error-handling-20q-b.md)
-37. [s37 · C10 错误处理章末项目「配置加载器错误体系」输入格式与错误枚举](./r05-s37-project-config-error-enum.md)
-38. [s38 · C10 错误处理章末项目「配置加载器错误体系」上下文与用户诊断](./r05-s38-project-config-context-diag.md)
-39. [s39 · C10 错误处理章末项目「配置加载器错误体系」重试回退与测试](./r05-s39-project-config-retry-tests.md)
-40. [s40 · C10 错误处理章末项目「配置加载器错误体系」错误文档与验收复盘](./r05-s40-project-config-review-accept.md)
+```rust
+use std::fs;
+use std::num::ParseIntError;
 
-## 实验（12 节）
+fn read_port(path: &str) -> Result<u16, Box<dyn std::error::Error>> {
+    let text = fs::read_to_string(path)?;      // io::Error 自动转成 Box<dyn Error>
+    let port = text.trim().parse::<u16>()?;    // ParseIntError 同样 ?
+    Ok(port)
+}
 
-1. [实验 01 · C10 错误处理 Result 问号运算符与 From 自动转换](./r04-lab-01.md)
-2. [实验 02 · C10 错误处理 ADC 采样超时错误枚举建模](./r04-lab-02.md)
-3. [实验 03 · C10 错误处理 PWM 占空比越界错误与校验](./r04-lab-03.md)
-4. [实验 04 · C10 错误处理电源欠压错误分级与恢复策略](./r04-lab-04.md)
-5. [实验 05 · C10 错误处理电机堵转错误状态机](./r04-lab-05.md)
-6. [实验 06 · C10 错误处理 thiserror 风格错误枚举手写实现](./r04-lab-06.md)
-7. [实验 07 · C10 错误处理 anyhow 风格上下文链主机模拟](./r04-lab-07.md)
-8. [实验 08 · C10 错误处理错误链 source 逐层打印](./r04-lab-08.md)
-9. [实验 09 · C10 错误处理 catch_unwind 边界日志记录](./r04-lab-09.md)
-10. [实验 10 · C10 错误处理驱动层错误与协议层错误映射](./r04-lab-10.md)
-11. [实验 11 · C10 错误处理结构化错误日志字段输出](./r04-lab-11.md)
-12. [实验 12 · C10 错误处理错误分支表驱动测试](./r04-lab-12.md)
+fn main() {
+    match read_port("port.txt") {
+        Ok(p) => println!("port = {p}"),
+        Err(e) => eprintln!("failed: {e}"),
+    }
+}
+```
 
-## 错误案例（6 节）
+`?` 只能用在返回 `Result`/`Option`（或其他实现 `FromResidual` 类型）的函数中。
 
-1. [错误案例 01 · C10 错误处理 E0277 问号缺少 From 错误转换](./r04-err-01.md)
-2. [错误案例 02 · C10 错误处理 E0308 错误返回类型分支不一致](./r04-err-02.md)
-3. [错误案例 03 · C10 错误处理 E0599 自定义错误缺少 source 方法](./r04-err-03.md)
-4. [错误案例 04 · C10 错误处理 E0282 错误类型推断需要标注](./r04-err-04.md)
-5. [错误案例 05 · C10 错误处理 E0507 错误枚举移动非 Copy 字段](./r04-err-05.md)
-6. [错误案例 06 · C10 错误处理 E0382 match 后重复使用错误值](./r04-err-06.md)
+## 2. 自定义错误
 
-## API 与工具链（4 节）
+```rust
+use std::fmt;
 
-1. [API 与工具链 01 · C10 错误处理 std::error::Error source 与 downcast 接口](./r04-api-01.md)
-2. [API 与工具链 02 · C10 错误处理 Result map_err and_then or_else 组合](./r04-api-02.md)
-3. [API 与工具链 03 · C10 错误处理 From 与 TryFrom 错误转换约定](./r04-api-03.md)
-4. [API 与工具链 04 · C10 错误处理 std::io::ErrorKind 与自定义错误映射](./r04-api-04.md)
+#[derive(Debug)]
+enum ConfigError {
+    Io(std::io::Error),
+    Parse(std::num::ParseIntError),
+    Invalid(String),
+}
 
-## 习题讲解（3 节）
+impl fmt::Display for ConfigError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            ConfigError::Io(e) => write!(f, "io error: {e}"),
+            ConfigError::Parse(e) => write!(f, "parse error: {e}"),
+            ConfigError::Invalid(msg) => write!(f, "invalid config: {msg}"),
+        }
+    }
+}
 
-1. [习题讲解 01 · 库错误枚举与应用错误上下文取舍](./r04-ex-01.md)
-2. [习题讲解 02 · unwrap 在驱动热路径导致 panic](./r04-ex-02.md)
-3. [习题讲解 03 · ADC PWM 统一错误类型与日志](./r04-ex-03.md)
+impl std::error::Error for ConfigError {}
 
-## 本章要点
+impl From<std::io::Error> for ConfigError {
+    fn from(e: std::io::Error) -> Self { Self::Io(e) }
+}
 
-- `Result<T, E>` 把可恢复错误编码进返回值类型，调用方必须显式处理 Ok 与 Err，避免静默忽略失败。
-- 问号运算符在 Err 时提前返回并通过 From trait 转换错误类型，在 Option 上下文中也可以传播 None。
-- 自定义错误类型通常实现 Display 与 std::error::Error，字段中保留上下文信息便于定位根因。
-- `Box<dyn std::error::Error>` 适合应用层快速收集不同错误，但库的公共 API 更推荐具体错误枚举或 thiserror。
-- panic 用于不可恢复的程序错误，可以通过 catch_unwind 在边界捕获，但不应把 panic 当作常规控制流。
-- Option::ok_or 与 ok_or_else 把缺失值转换为错误，Result::map_err 则在不破坏成功路径的前提下转换错误类型。
-- main 函数可以返回 `Result<(), E>`，返回 Err 时进程以非零状态退出并打印 Debug 形式的错误。
-- anyhow 提供 Context 与 bail 等便利工具，适合二进制应用聚合上下文，而 thiserror 适合定义稳定的库错误类型。
+impl From<std::num::ParseIntError> for ConfigError {
+    fn from(e: std::num::ParseIntError) -> Self { Self::Parse(e) }
+}
+```
 
-## 常见错误与排查提示
+库代码通常暴露明确错误类型（可手写或用 `thiserror`）；应用入口/原型可用 `anyhow::Result` 汇总上下文。
 
-- 在返回单元类型的 main 或普通函数中直接使用问号运算符，触发器要求返回 Result 或 Option 的错误。
-- 用 unwrap 处理用户输入、文件或网络结果，导致可恢复错误变成进程 panic。
-- 自定义错误未实现 Display 与 Error，导致无法转换为 `Box<dyn Error>` 或在问号传播时失败。
-- 忽略 must_use 的 Result 警告，重要失败路径被静默丢弃。
+## 3. Option 与失败值
 
----
+`Option<T>` 表示“可能没有值”，不是“出错了”。需要区分原因时用 `Result`；返回 `Option` 的函数用 `ok_or` / `ok_or_else` 转成 `Result`。
 
-**上一章**：[C09 智能指针 · 章节索引](../c09-smart-pointers/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C11 模块与 Crate · 章节索引](../c11-modules-crates/index.mdx)
+```rust
+fn find_user(id: u32) -> Option<String> { (id == 1).then(|| "Ada".into()) }
+let name = find_user(2).ok_or("user not found")?;
+```
+
+## 4. 常见错误
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| `? couldn't convert the error` | 缺少 `From` 实现或函数返回类型不匹配 | 实现 `From` 或用 `map_err` 转换 |
+| `unwrap() called on None/Err` | 把可恢复错误变成 panic | 生产代码改用 `match`/`?`/`unwrap_or_else` 并记录上下文 |
+| 错误被吞掉 | `let _ = do_work();` | 至少记录日志或在合适层级返回错误 |
+| `main` 返回 `Result` 不直观 | 错误打印格式不理想 | 用 `fn main() -> Result<(), Box<dyn Error>>` 或自己处理并 exit code |
+
+## 练习
+
+1. 实现 `fn parse_kv(line: &str) -> Result<(String, i32), ConfigError>`，支持 `key=value` 并给出 `Invalid`/`Parse` 错误。
+2. 对比同一函数用 `Box<dyn Error>`、自定义 `enum ConfigError`、`anyhow::Result` 三种写法的优缺点。
+
+**上一章**：[C09 智能指针](../c09-smart-pointers/index.mdx) ｜ **下一章**：[C11 模块与 Crate](../c11-modules-crates/index.mdx)

@@ -1,58 +1,68 @@
 ---
-title: "完整 Rust 教程"
-description: "从安装与 Cargo 到所有权、trait、并发、async、unsafe、no_std/Embassy 与实战项目的完整 Rust 教程"
-sidebar_label: "教程总入口"
+title: "Rust 教程"
+description: "面向有编程基础的读者：24 章系统讲解所有权、借用、类型系统、并发、async、宏、unsafe 与嵌入式 Rust，附 5 个专题。"
 sidebar_position: 1
+tags: ["软件编程"]
 ---
 
-# 完整 Rust 教程
+# Rust 教程
 
-> 面向已经会至少一门编程语言的读者。按 **24 章 + 5 类专题** 组织，共 **1730 节**。适用 Rust edition 2024 · rustc 1.85+ stable。每节按「学习目标 → 核心概念 → 可运行示例 → 常见坑 → 练习与验收」组织。
+面向已经会至少一门编程语言的读者。按 **C01–C24 章节 + X-01–X-05 专题** 组织，每章一个完整页面：概念 → 可运行代码 → 常见错误 → 练习。
 
-返回 [软件编程专栏](../index.mdx) ｜ [嵌入式 Rust 专线](../rust-embedded/index.mdx)
+适用基线：Rust edition 2024 · rustc 1.85+ stable。返回 [软件编程总览](../index.mdx) ｜ [嵌入式 Rust 专线](../rust-embedded/index.mdx)
 
 ## 章节（C01–C24）
 
-| 章 | 主题 | 节数 | 入口 |
-| --- | --- | ---: | --- |
-| C01 | 安装与 Cargo | 40 | [c01-install-cargo](./c01-install-cargo/index.mdx) |
-| C02 | 基础语法与类型 | 40 | [c02-syntax](./c02-syntax/index.mdx) |
-| C03 | 所有权与移动 | 65 | [c03-ownership-move](./c03-ownership-move/index.mdx) |
-| C04 | 借用与引用 | 65 | [c04-borrowing-references](./c04-borrowing-references/index.mdx) |
-| C05 | 生命周期 | 65 | [c05-lifetimes](./c05-lifetimes/index.mdx) |
-| C06 | 结构体、枚举与模式匹配 | 65 | [c06-structs-enums-patterns](./c06-structs-enums-patterns/index.mdx) |
-| C07 | Trait 与泛型 | 65 | [c07-traits-generics](./c07-traits-generics/index.mdx) |
-| C08 | 集合与迭代器 | 65 | [c08-collections-iterators](./c08-collections-iterators/index.mdx) |
-| C09 | 智能指针 | 65 | [c09-smart-pointers](./c09-smart-pointers/index.mdx) |
-| C10 | 错误处理 | 65 | [c10-error-handling](./c10-error-handling/index.mdx) |
-| C11 | 模块与 Crate | 65 | [c11-modules-crates](./c11-modules-crates/index.mdx) |
-| C12 | 测试与质量 | 65 | [c12-testing-quality](./c12-testing-quality/index.mdx) |
-| C13 | 并发编程 | 65 | [c13-concurrency](./c13-concurrency/index.mdx) |
-| C14 | 异步编程 | 65 | [c14-async](./c14-async/index.mdx) |
-| C15 | 宏与元编程 | 65 | [c15-macros-metaprogramming](./c15-macros-metaprogramming/index.mdx) |
-| C16 | Unsafe 与 FFI | 65 | [c16-unsafe-ffi](./c16-unsafe-ffi/index.mdx) |
-| C17 | no_std 与嵌入式基础 | 25 | [c17-no-std-embedded](./c17-no-std-embedded/index.mdx) |
-| C18 | Embassy 与异步嵌入式 | 25 | [c18-embassy-async-embedded](./c18-embassy-async-embedded/index.mdx) |
-| C19 | 嵌入式驱动与 HAL | 25 | [c19-embedded-drivers-hal](./c19-embedded-drivers-hal/index.mdx) |
-| C20 | 网络与系统编程 | 25 | [c20-network-systems](./c20-network-systems/index.mdx) |
-| C21 | 测试、调试与性能 | 25 | [c21-testing-debug-perf](./c21-testing-debug-perf/index.mdx) |
-| C22 | 实战项目 | 25 | [c22-projects](./c22-projects/index.mdx) |
-| C23 | 跨平台与部署 | 25 | [c23-cross-platform-deploy](./c23-cross-platform-deploy/index.mdx) |
-| C24 | 综合复习与迁移 | 25 | [c24-review-migration](./c24-review-migration/index.mdx) |
+| 章 | 主题 | 入口 |
+| --- | --- | --- |
+| C01 |  安装与 Cargo | [进入](./c01-install-cargo/index.mdx) |
+| C02 |  基础语法与类型 | [进入](./c02-syntax/index.mdx) |
+| C03 |  所有权与移动 | [进入](./c03-ownership-move/index.mdx) |
+| C04 |  借用与引用 | [进入](./c04-borrowing-references/index.mdx) |
+| C05 |  生命周期 | [进入](./c05-lifetimes/index.mdx) |
+| C06 |  结构体、枚举与模式匹配 | [进入](./c06-structs-enums-patterns/index.mdx) |
+| C07 |  Trait 与泛型 | [进入](./c07-traits-generics/index.mdx) |
+| C08 |  集合与迭代器 | [进入](./c08-collections-iterators/index.mdx) |
+| C09 |  智能指针 | [进入](./c09-smart-pointers/index.mdx) |
+| C10 |  错误处理 | [进入](./c10-error-handling/index.mdx) |
+| C11 |  模块与 Crate | [进入](./c11-modules-crates/index.mdx) |
+| C12 |  测试与质量 | [进入](./c12-testing-quality/index.mdx) |
+| C13 |  并发编程 | [进入](./c13-concurrency/index.mdx) |
+| C14 |  异步编程 | [进入](./c14-async/index.mdx) |
+| C15 |  宏与元编程 | [进入](./c15-macros-metaprogramming/index.mdx) |
+| C16 |  Unsafe 与 FFI | [进入](./c16-unsafe-ffi/index.mdx) |
+| C17 |  no_std 与嵌入式基础 | [进入](./c17-no-std-embedded/index.mdx) |
+| C18 |  Embassy 与异步嵌入式 | [进入](./c18-embassy-async-embedded/index.mdx) |
+| C19 |  嵌入式驱动与 HAL | [进入](./c19-embedded-drivers-hal/index.mdx) |
+| C20 |  网络与系统编程 | [进入](./c20-network-systems/index.mdx) |
+| C21 |  测试、调试与性能 | [进入](./c21-testing-debug-perf/index.mdx) |
+| C22 |  实战项目 | [进入](./c22-projects/index.mdx) |
+| C23 |  跨平台与部署 | [进入](./c23-cross-platform-deploy/index.mdx) |
+| C24 |  综合复习与迁移 | [进入](./c24-review-migration/index.mdx) |
 
 ## 专题（X-01–X-05）
 
-| 编号 | 专题 | 篇数 | 入口 |
-| --- | --- | ---: | --- |
-| X-01 | 综合实验课 | 150 | [r08-labs](./r08-labs/index.mdx) |
-| X-02 | 错误图鉴 | 120 | [r08-errors](./r08-errors/index.mdx) |
-| X-03 | API 深挖 | 100 | [r08-api](./r08-api/index.mdx) |
-| X-04 | 习题讲解 | 90 | [r08-exercises](./r08-exercises/index.mdx) |
-| X-05 | 版本与工具链 | 80 | [r08-toolchain](./r08-toolchain/index.mdx) |
+| 编号 | 专题 | 入口 |
+| --- | --- | --- |
+| X-01 | 综合实验课 | [进入](./r08-labs/index.mdx) |
+| X-02 | 错误图鉴 | [进入](./r08-errors/index.mdx) |
+| X-03 | API 深挖 | [进入](./r08-api/index.mdx) |
+| X-04 | 习题讲解 | [进入](./r08-exercises/index.mdx) |
+| X-05 | 版本与工具链 | [进入](./r08-toolchain/index.mdx) |
 
 ## 怎么读
 
-1. 先按 C01 → C16 顺序打基础：安装、语法、所有权、借用、生命周期、类型系统、集合、智能指针、错误处理、模块、测试、并发、异步、宏、unsafe。
-2. 再按目标选嵌入式章节 C17 → C19（no_std、Embassy、HAL 驱动），或系统方向 C20 → C24。
-3. 每章的「实验 / 错误案例 / API 与工具链 / 习题讲解」是配套支撑页；遇到编译报错先查【错误案例】。
-4. 五类专题 X-01–X-05 汇总跨章节的实验课、错误图鉴、API 深挖、习题讲解与工具链速查。
+```mermaid
+flowchart LR
+  A["C01–C02<br/>工具链与语法"] --> B["C03–C05<br/>所有权·借用·生命周期"]
+  B --> C["C06–C08<br/>类型·trait·集合"]
+  C --> D["C09–C12<br/>智能指针·错误·模块·测试"]
+  D --> E["C13–C16<br/>并发·async·宏·unsafe"]
+  D --> F["C17–C19<br/>no_std·Embassy·HAL"]
+  E --> G["C20–C24<br/>网络·调试·项目·部署·复习"]
+  F --> G
+```
+
+1. 先按 C01 → C12 打基础，所有权与借用卡住时回 C03–C05 重读示例、跑通代码。
+2. 按目标选方向：嵌入式走 C17–C19；系统/网络/并发走 C13–C20–C21；想先做小项目看 C22。
+3. C23/C24 收尾：交叉编译、发布检查与复习清单；配合 [X-01 实验](./r08-labs/index.mdx)、[X-02 错误图鉴](./r08-errors/index.mdx)、[X-03 API](./r08-api/index.mdx)、[X-04 习题](./r08-exercises/index.mdx)、[X-05 工具链](./r08-toolchain/index.mdx) 使用。

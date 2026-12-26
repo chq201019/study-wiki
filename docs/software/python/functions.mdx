@@ -1,56 +1,741 @@
 ---
-category: software
-description: 函数参数机制（位置/关键字/仅位置/仅关键字）、默认参数求值时机、LEGB 作用域与闭包、global 与 nonlocal、UnboundLocalError、函数是一等对象。
-id: functions
+title: "函数与作用域"
+description: "函数参数机制（位置/关键字/仅位置/仅关键字）、默认参数求值时机、LEGB 作用域与闭包、global 与 nonlocal、UnboundLocalError、函数是一等对象。"
 sidebar_position: 5
-sources:
-- FreeRTOS Official Documentation and Kernel Source
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- FreeRTOS Kernel V11 Reference Manual 与 Zephyr Project Documentation 4.0（kernel/timers/workqueue）
-- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-06
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/pwm
-- pwm
-- platform/rtos
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- platform/python
-title: 函数与作用域（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 函数与作用域
+
+本章按主题分为 3 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 函数与作用域
+
+**本页学什么**：函数是 Python 里组织逻辑的基本单位，而**「一个名字到底指向什么」**是理解 Python 全部高级特性的地基。这一页把这两件事讲透。
+
+很多人写了很久 Python 仍然会对着 `UnboundLocalError` 发懵，或者被闭包捕获到「最后一个值」坑一次。它们其实都是同一个机制的两种表现——看完这页你会觉得它们理所当然。
+
+### 1. 函数是一等对象
+
+在 Python 里，函数**就是一个普通对象**：能赋值给变量、能当参数传、能放进列表、能作为返回值。
+
+```python
+def greet(name):
+    return f"hi {name}"
+
+say = greet                 # 不是调用，是「把函数对象绑到另一个名字」
+print(say("bob"))
+
+def apply(fn, value):
+    return fn(value)
+
+print(apply(abs, -3))
+print("函数有属性:", hasattr(abs, "__name__"), abs.__name__)
+```
+
+```text
+hi bob
+3
+函数有属性: True abs
+```
+
+注意 `say = greet` **没有括号**——带括号是「调用函数并拿返回值」，不带括号是「函数对象本身」。
+
+这个特性是**装饰器**（第 7 页）、回调函数、策略模式的共同基础：因为函数能被传来传去，才能写出「接收一个函数、返回一个新函数」的东西。
+
+### 2. 参数机制：五种形态
+
+Python 的参数系统是所有主流语言里最灵活的。完整的函数签名可以长这样：
+
+```python
+def f(a, b, /, c, d, *, e, g):
+    return (a, b, c, d, e, g)
+```
+
+`/` 和 `*` 是**分隔符**，把参数分成三组：
+
+| 位置 | 类型 | 调用方式 | 名字能被外部使用吗 |
+| --- | --- | --- | --- |
+| `/` 之前 | 仅位置参数 positional-only | 只能按位置传 | 不能 |
+| 中间 | 普通参数 | 位置或关键字都行 | 能 |
+| `*` 之后 | 仅关键字参数 keyword-only | 只能按关键字传 | 必须写名字 |
+
+```python
+import inspect
+
+def f(a, b, /, c, d, *, e, g):
+    return (a, b, c, d, e, g)
+
+print(f(1, 2, 3, 4, e=5, g=6))
+print(inspect.signature(f))
+
+try:
+    f(1, b=2, c=3, d=4, e=5, g=6)    # b 是仅位置参数，不能写名字
+except TypeError as e:
+    print("->", e)
+```
+
+```text
+(1, 2, 3, 4, 5, 6)
+(a, b, /, c, d, *, e, g)
+-> f() got some positional-only arguments passed as keyword arguments: 'b'
+```
+
+:::info[为什么要有「仅位置参数」]
+因为它给了库作者**重命名参数的自由**。
+
+如果参数只能按位置传，那么作者把 `def f(old_name)` 改成 `def f(better_name)` 时，**不会破坏任何调用方**——因为没人能用 `old_name=` 这种写法。标准库里大量使用，比如 `len(obj)` 不能写成 `len(obj=...)`。
+
+你自己写函数时不必强求，但要知道 `/` 和 `*` 长什么样——读标准库签名时天天见。
+:::
+
+#### 仅关键字参数（`*`）
+
+单独一个 `*` 后面全是仅关键字参数。**这是最实用的一条**，它强制调用方写清楚名字：
+
+```python
+def connect(host, *, port=80, timeout=5, ssl=False):
+    return f"{host}:{port} timeout={timeout} ssl={ssl}"
+
+print(connect("a.com", port=443, ssl=True))
+```
+
+```text
+a.com:443 timeout=5 ssl=True
+```
+
+`port` 和 `timeout` 必须写名字，读者一眼能看出 `443` 是端口。这对于有多个布尔开关的函数尤其重要—`connect("a.com", True, False)` 谁也看不懂。
+
+#### `*args` 与 `**kwargs`
+
+```python
+def var(a, *args, **kwargs):
+    print("  a =", a)
+    print("  args =", args, "（多余的位置参数，收成元组）")
+    print("  kwargs =", kwargs, "（多余的关键字参数，收成字典）")
+
+var(1, 2, 3, k=4, m=5)
+```
+
+```text
+  a = 1
+  args = (2, 3) （多余的位置参数，收成元组）
+  kwargs = {'k': 4, 'm': 5} （多余的关键字参数，收成字典）
+```
+
+命名约定：`*args` 和 `**kwargs` 里的 `args`/`kwargs` 只是习惯名，**起作用的是星号**。写成 `*rest` 也完全可以。
+
+#### 调用时解包
+
+`*` 和 `**` 在**调用侧**做相反的事——把序列/字典展开成参数：
+
+```python
+def add3(a, b, c):
+    return a + b + c
+
+print(add3(*[1, 2, 3]))              # 展开列表
+print(add3(**{"a": 1, "b": 2, "c": 3}))  # 展开字典
+```
+
+```text
+6
+6
+```
+
+### 3. 默认参数：只求值一次（头号坑）
+
+:::danger[永远不要用可变对象作默认值]
+```python
+def bad(x, acc=[]):
+    acc.append(x)
+    return acc
+
+print("bad(1):", bad(1))
+print("bad(2):", bad(2))
+print("bad(3):", bad(3))
+```
+
+你可能以为每次都是新列表，实际输出：
+
+```text
+bad(1): [1]
+bad(2): [1, 2]
+bad(3): [1, 2, 3]
+```
+
+**为什么？** 因为默认参数的值在**函数定义时**就被求值并创建，之后每次调用复用同一个对象。可以查看它：
+
+```python
+print(bad.__defaults__)
+```
+
+```text
+([1, 2],)
+```
+
+这个列表就活在函数对象身上，调用只是往里追加。
+:::
+
+正确写法——用 `None` 作哨兵，在函数体内新建：
+
+```python
+def good(x, acc=None):
+    if acc is None:
+        acc = []
+    acc.append(x)
+    return acc
+
+print("good(1):", good(1))
+print("good(2):", good(2))
+```
+
+```text
+good(1): [1]
+good(2): [2]
+```
+
+```mermaid
+flowchart TD
+    A["def f(x, acc=[]):"] --> B["定义时：立即创建 []"]
+    B --> C["函数对象.__defaults__ = ([],)"]
+    D["调用 f(1)"] --> E["复用同一个列表<br/>append(1)"]
+    E --> F["__defaults__ = ([1],)"]
+    G["调用 f(2)"] --> H["再 append(2)"]
+    H --> I["__defaults__ = ([1, 2],)"]
+```
+
+:::tip[如果调用方需要「沿用上一次」，显式传进去]
+```python
+result = []
+good(1, result)
+good(2, result)
+print(result)      # [1, 2]，意图明确
+```
+
+同一个可变默认值的**复用**特性并非全是坏处——有人拿它做缓存。但那是耍花招，别在生产代码里这么干。
+:::
+
+### 4. LEGB 规则：名字是怎么被找到的
+
+Python 查找一个名字时，按顺序查四个作用域：
+
+```mermaid
+flowchart TD
+    L["L - Local 局部<br/>函数内部，包括参数"] --> E["E - Enclosing 闭包<br/>外层函数的作用域"]
+    E --> G["G - Global 全局<br/>模块顶层"]
+    G --> B["B - Built-in 内建<br/>len / print / abs ..."]
+    B --> N["找不到 → NameError"]
+```
+
+```python
+g = "global"
+
+def outer():
+    e = "enclosing"
+    def inner():
+        l = "local"
+        print("  inner 能看到的:", l, e, g, len)
+    inner()
+
+outer()
+```
+
+```text
+  inner 能看到的: local enclosing global <built-in function len>
+```
+
+`inner` 里没有定义 `e`、`g`、`len`，但它们沿着 LEGB 链被找到了。
+
+:::caution[「闭包」这一层只在嵌套函数里存在]
+如果 `inner` 不是在 `outer` 里面定义的，就没有 E 这一层。类体（class body）的作用域**不会**形成闭包——第 6 页讲类时会再提这个区别。
+:::
+
+#### 作用域是「编译时决定的」
+
+这是理解后面所有现象的关键：**一个名字属于哪个作用域，在函数定义时（编译成字节码时）就定死了**，不取决于运行时是否执行到赋值语句。
+
+由此推出两条重要规则：
+
+1. **函数内任何位置对某名字赋值，该名字就是局部变量**（除非声明了 `global` / `nonlocal`）
+2. 局部名字在赋值前被读取 → `UnboundLocalError`
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 `global` 与 `nonlocal`
+
+函数内**赋值**默认只创建/修改局部变量，不会影响全局：
+
+```python
+counter = 0
+
+def bump_no():
+    counter = 1          # 这只是创建了一个局部变量
+    print("  函数内:", counter)
+
+bump_no()
+print("  函数外:", counter)
+```
+
+```text
+  函数内: 1
+  函数外: 0
+```
+
+要真的改全局变量，用 `global` 声明：
+
+```python
+counter = 0
+
+def bump_global():
+    global counter
+    counter += 1
+
+bump_global()
+bump_global()
+print("  global counter:", counter)
+```
+
+```text
+  global counter: 2
+```
+
+而 `nonlocal` 用于**闭包**里修改外层函数的变量（不是全局）：
+
+```python
+def make_counter():
+    count = 0
+    def inc():
+        nonlocal count      # 声明：我要改外层那个 count
+        count += 1
+        return count
+    return inc
+
+c = make_counter()
+print(c(), c(), c())
+```
+
+```text
+1 2 3
+```
+
+这就是**闭包**的经典用法：函数 `inc` 「记住」了外层作用域的 `count`，即使 `make_counter` 已经返回，那个变量还活着。
+
+| 声明 | 作用 | 不写会怎样 |
+| --- | --- | --- |
+| `global x` | 指向模块全局的 `x` | 赋值只改局部，全局不变 |
+| `nonlocal x` | 指向**外层函数**作用域的 `x` | 报 `UnboundLocalError`（或只改局部） |
+
+:::warning[少用 `global`]
+`global` 让函数有了「隐式输入和输出」，测试和调试都会变困难——任何一个函数都可能悄悄改全局状态。
+
+真正需要跨函数共享状态时，**用类**（第 6 页）或者**用闭包**（如上例）。`global` 的合理场景主要是模块级的配置常量。
+:::
+
+### 6. `UnboundLocalError`：读完这节就不再怕它
+
+```python
+x = 10
+
+def broken():
+    print(x)      # 想读全局的 x
+    x = 5         # 但这行让 x 变成了局部变量
+
+broken()
+```
+
+```text
+UnboundLocalError: cannot access local variable 'x' where it is not associated with a value
+```
+
+**为什么？** 因为函数体里出现了 `x = 5`，编译器就把 `x` 标记成局部变量。于是第一行的 `print(x)` 也去查局部作用域——而那时 `x` 还没被赋值。
+
+注意：**全局的 `x = 10` 完全没有被考虑**，因为 LEGB 一旦在某个作用域找到这个名字的「声明」，就不再往外找了。
+
+```mermaid
+flowchart TD
+    A["def broken():"] --> B{"函数体里有 x = 5 ?"}
+    B -->|"有"| C["编译期决定：<br/>x 是局部变量"]
+    C --> D["print(x) 查 Local"]
+    D --> E{"Local 里有值?"}
+    E -->|"还没赋值"| F["UnboundLocalError"]
+    B -->|"没有"| G["x 是全局引用"]
+    G --> H["查 Global → 找到 10"]
+```
+
+**解决办法**：
+
+- 想改全局 → 加 `global x`
+- 只是想读、函数里不该有同名赋值 → 改掉局部赋值，或给局部换个名字
+- 在闭包里改外层 → 加 `nonlocal x`
+
+### 7. 闭包与晚绑定：第二个头号坑
+
+**闭包**（closure）指：内层函数引用了外层函数的变量，且外层函数已经返回，那个变量依然被「关」在里面。
+
+先看晚绑定的坑：
+
+```python
+funcs = [lambda: i for i in range(3)]
+print([f() for f in funcs])
+```
+
+你可能期待 `[0, 1, 2]`，实际：
+
+```text
+[2, 2, 2]
+```
+
+**为什么？** 这三个 lambda 都引用了**同一个名字 `i`**，而 `i` 在循环结束后是 `2`。lambda 只在**被调用时**才去查 `i` 的值——那时循环早跑完了。
+
+可以直接看闭包里存的是什么：
+
+```python
+print([f.__closure__[0].cell_contents for f in funcs])
+```
+
+```text
+[2, 2, 2]
+```
+
+三个闭包的 cell 都指向同一个值 `2`。
+
+:::caution[闭包捕获的是「变量」，不是「值」]
+这是理解一切晚绑定现象的核心：闭包保存的是**对变量的引用**，不是变量当时的快照。变量后来变了，闭包读到的就是新值。
+:::
+
+#### 三种修法
+
+**方法一（最常用）**：用默认参数在定义时把值固化下来。
+
+```python
+funcs = [lambda i=i: i for i in range(3)]
+print([f() for f in funcs])
+```
+
+```text
+[0, 1, 2]
+```
+
+`i=i` 的含义是「给这个 lambda 一个默认参数 `i`，其值在**每次定义时**求值并绑定」——这就实现了早绑定。
+
+**方法二**：用工厂函数包一层，每次调用创建独立作用域。
+
+```python
+def make_func(n):
+    return lambda: n
+
+funcs = [make_func(i) for i in range(3)]
+print([f() for f in funcs])
+```
+
+```text
+[0, 1, 2]
+```
+
+**方法三**：用 `functools.partial`（第 9 页详讲）。
+
+```python
+from functools import partial
+
+def show(n):
+    return n
+
+funcs = [partial(show, i) for i in range(3)]
+print([f() for f in funcs])
+```
+
+```text
+[0, 1, 2]
+```
+
+#### 另一个常见场景：循环里创建带参数的函数
+
+```python
+def make_adders():
+    return [lambda v: v + n for n in range(3)]
+
+adders = make_adders()
+print([a(10) for a in adders])
+```
+
+```text
+[12, 12, 12]
+```
+
+全是 `10 + 2`。同样的晚绑定，同样的修法：`lambda v, n=n: v + n`。
+
+### 8. 返回值
+
+Python 的 `return a, b` 实际返回的是一个**元组**，只是语法上省略了括号：
+
+```python
+def minmax(xs):
+    return min(xs), max(xs)
+
+lo, hi = minmax([1, 5, 2])
+print(lo, hi)
+print("返回类型:", type(minmax([1, 2])).__name__)
+```
+
+```text
+1 5
+返回类型: tuple
+```
+
+**没有 `return` 或 `return` 后面没值，函数返回 `None`**：
+
+```python
+def no_return():
+    pass
+
+print(no_return())
+```
+
+```text
+None
+```
+
+:::warning[「返回 None」和「没有返回值」在 Python 里是一回事]
+这导致一类隐蔽 bug：你以为函数返回了东西，实际忘了写 `return`。
+
+```python
+def find(items, target):
+    for i, v in enumerate(items):
+        if v == target:
+            print(i)      # 忘了 return！
+    # 走到这里返回 None
+
+result = find([1, 2], 2)
+print("result =", result)
+```
+
+```text
+1
+result = None
+```
+
+静态类型检查工具（mypy）能抓到这类问题——第 10 页讲。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 类型注解
+
+注解是**可选的元数据**，Python 运行时**不会**检查它：
+
+```python
+def ann(a: int, b: str = "x") -> bool:
+    return True
+
+print(ann.__annotations__)
+print(ann("这不是 int"))      # 运行时照跑，不报错
+```
+
+```text
+{'a': <class 'int'>, 'b': <class 'str'>, 'return': <class 'bool'>}
+True
+```
+
+注解存在 `__annotations__` 里，供 **mypy / IDE / 文档生成器**使用。它不校验、不转换——**只有第三方类型检查器会看它**。
+
+:::info[注解的三个实际价值]
+1. **IDE 自动补全和跳转**准确得多
+2. **mypy 能在你运行前发现 bug**（第 10 页）
+3. **它就是最好的文档**—`def load(path: Path) -> dict[str, Record]:` 一眼看懂
+
+从今天起给新函数写注解，收益远超成本。
+:::
+
+### 10. lambda：只用于简单的单行
+
+```python
+print(sorted([(1, "b"), (1, "a")], key=lambda t: t[1]))
+```
+
+```text
+[(1, 'a'), (1, 'b')]
+```
+
+lambda 的限制：**只能写一个表达式**，不能有多条语句、不能有 `return`（它自动返回表达式的值）。
+
+需要多行逻辑就写普通 `def`，或者用第 9 页的 `operator.itemgetter` 替代：
+
+```python
+from operator import itemgetter
+print(sorted([(1, "b"), (1, "a")], key=itemgetter(1)))
+```
+
+```text
+[(1, 'a'), (1, 'b')]
+```
+
+`itemgetter` 比 lambda 更快也更清晰，排序场景优先用它。
+
+### 11. 递归与限制
+
+```python
+import sys
+print("默认递归深度限制:", sys.getrecursionlimit())
+```
+
+```text
+默认递归深度限制: 1000
+```
+
+Python **没有尾递归优化**，递归深度超过限制会 `RecursionError`。处理深结构（比如解析嵌套 JSON）时，要么改成迭代，要么谨慎调整限制——但调得太高会真的耗尽 C 栈并崩溃。
+
+### 12. 命名空间：三个字典
+
+LEGB 里的 G 和 L 具体实现为字典：
+
+```python
+print("globals 里有 __name__:", "__name__" in globals())
+print("内建名字数量:", len(dir(__builtins__)))
+```
+
+```text
+globals 里有 __name__: True
+内建名字数量: 158
+```
+
+- `globals()`：模块级命名空间（一个字典）
+- `locals()`：当前局部命名空间（函数内是**快照**，修改它往往无效）
+- `builtins`：内建名字（`len`、`print` 等）
+
+:::danger[不要依赖修改 `locals()` 的返回值]
+在函数里 `locals()` 返回的是一个**快照字典**，改它**不会**影响真正的局部变量。官方文档明确说明这个行为不可依赖。想动态读写变量请用字典。
+:::
+
+### 13. 一个完整例子：用闭包实现计数器与缓存
+
+把这一页的机制串起来：
+
+```python
+from typing import Callable
 
 
+def make_counter(start: int = 0, step: int = 1) -> Callable[[], int]:
+    """返回一个每次调用加 step 的计数器。"""
+    count = start - step          # 闭包变量
+
+    def inc() -> int:
+        nonlocal count
+        count += step
+        return count
+
+    return inc
 
 
-# 函数与作用域（分页版）
+def make_key_func(*fields: str) -> Callable[[dict], tuple]:
+    """生成一个从字典里取指定字段的排序键函数。"""
+    def key(row: dict) -> tuple:
+        return tuple(row[f] for f in fields)   # 捕获 fields，不会晚绑定问题
+    return key
 
-本页原为 714 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
 
-| # | 页面 |
-| --- | --- |
-| 1 | [函数与作用域](./functions-01) |
-| 2 | [`global` 与 `nonlocal`](./functions-02) |
-| 3 | [类型注解](./functions-03) |
+if __name__ == "__main__":
+    c1 = make_counter()
+    c2 = make_counter(100, 10)
+    print("c1:", c1(), c1(), c1())
+    print("c2:", c2(), c2())
+
+    rows = [
+        {"name": "bob", "score": 70},
+        {"name": "amy", "score": 90},
+        {"name": "cy", "score": 70},
+    ]
+    by_score_then_name = make_key_func("score", "name")
+    for r in sorted(rows, key=lambda row: (-row["score"], row["name"])):
+        print(f"  {r['name']:4} {r['score']}")
+```
+
+预期输出：
+
+```text
+c1: 0 1 2
+c2: 100 110
+  amy 90
+  bob 70
+  cy  70
+```
+
+注意 `c1` 和 `c2` 各自持有**独立的** `count`——每次调用 `make_counter` 都创建了新的闭包。这就是闭包能替代简单类的原因。
+
+### 14. 验证：预测这些输出
+
+```python
+def f(x, acc=[]):
+    acc.append(x)
+    return acc
+
+print(f(1), f(2))
+
+x = 5
+def g():
+    return x
+x = 10
+print(g())
+
+funcs = [lambda: i * 2 for i in range(3)]
+print([fn() for fn in funcs])
+```
+
+:::info[答案]
+```text
+[1] [1, 2]
+10
+[4, 4, 4]
+```
+
+1. 默认列表被复用，第二次调用时里面已经有 `1`
+2. `g()` 在**调用时**才查全局 `x`，那时已经是 `10`
+3. 晚绑定：三个 lambda 都读到循环结束后的 `i == 2`，`2 * 2 == 4`
+:::
+
+### 常见坑
+
+| 现象 | 真实原因 | 解决 |
+| --- | --- | --- |
+| 默认列表「记住」了上次的内容 | 默认值在定义时求值一次 | 用 `None` 作哨兵，函数内新建 |
+| `UnboundLocalError` | 函数内有赋值 → 该名字是局部的，读取时还没值 | 加 `global` / `nonlocal`，或改局部名 |
+| 循环里创建的 lambda 全返回最后的值 | 闭包捕获变量而非值，晚绑定 | `lambda i=i:` 或用工厂函数 |
+| 函数里改了全局变量但外面没变 | 没写 `global`，只是建了局部变量 | 加 `global x`（但优先重新设计） |
+| 觉得函数返回了东西，实际是 `None` | 忘了写 `return` | 用 mypy 检查 |
+| `f(a, b=1)` 报「positional-only」 | 参数在 `/` 之前 | 只能按位置传 |
+| 想让参数必须写名字 | 没用 `*` | 把参数放到 `*` 后面 |
+| 递归深了报 `RecursionError` | Python 无尾递归优化，默认限 1000 | 改迭代，或谨慎调 `setrecursionlimit` |
+| 类型注解写了但传错类型不报错 | 注解运行时不检查 | 用 mypy（第 10 页） |
+| 改 `locals()` 返回的字典无效 | 它是快照 | 不要依赖它 |
+
+### 自检清单
+
+- [ ] 能说出 LEGB 四个字母分别代表什么，以及查找顺序
+- [ ] 能解释为什么可变默认参数会「记住」上次的值，并写出正确写法
+- [ ] 知道 `global` 和 `nonlocal` 的区别与各自适用场景
+- [ ] 能解释 `UnboundLocalError` 的真正成因（编译期决定作用域）
+- [ ] 能解释闭包晚绑定，并给出至少一种修法
+- [ ] 能区分「仅位置参数」和「仅关键字参数」，知道 `/` 和 `*` 的作用
+- [ ] 知道 `*args` / `**kwargs` 分别在定义侧和调用侧的行为
+- [ ] 知道注解运行时不生效，以及它的真正价值
+- [ ] 知道没有 `return` 时函数返回 `None`
+- [ ] 能写一个返回闭包的函数（如计数器）
+
+### 下一步
+
+逻辑装进函数了，接下来把状态装进类：[面向对象](./oop)。
+
+**参考链接**：[函数定义文档](https://docs.python.org/zh-cn/3/tutorial/controlflow.html#defining-functions) · [作用域与命名空间](https://docs.python.org/zh-cn/3/tutorial/classes.html#python-scopes-and-namespaces) · [函数式编程指引](https://docs.python.org/zh-cn/3/howto/functional.html)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

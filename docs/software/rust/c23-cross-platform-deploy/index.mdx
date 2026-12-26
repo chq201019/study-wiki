@@ -1,71 +1,108 @@
 ---
-title: "C23 跨平台与部署 · 章节索引"
-description: "C23 跨平台与部署章节索引：覆盖交叉编译、musl 静态链接、Docker 多阶段构建、CI 矩阵、发布打包、供应链审计与回滚演练"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C23 跨平台与部署"
+description: "交叉编译目标、静态链接/musl、ARM Linux 与嵌入式目标、CI 矩阵和发布产物检查。"
+sidebar_position: 23
+tags: ["软件编程"]
 ---
 
 # C23 跨平台与部署
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 为不同目标三元组安装标准库并交叉编译：x86_64/aarch64 Linux、Windows、裸机嵌入式。
+- 知道 glibc/musl、动态/静态链接、链接器与 sysroot 的差异。
+- 用 CI 矩阵保证多平台构建，检查发布产物（strip、大小、版本、校验）。
 
-## 实验（12 节）
+## 1. 目标三元组
 
-1. [实验 01 · C23 跨平台与部署 thumbv7m-none-eabi 交叉编译实验](./r08-lab-01.md)
-2. [实验 02 · C23 跨平台与部署 x86_64 musl 静态发布实验](./r08-lab-02.md)
-3. [实验 03 · C23 跨平台与部署 Docker 多阶段构建实验](./r08-lab-03.md)
-4. [实验 04 · C23 跨平台与部署 cargo vendor 离线依赖镜像实验](./r08-lab-04.md)
-5. [实验 05 · C23 跨平台与部署 CI 矩阵与缓存键实验](./r08-lab-05.md)
-6. [实验 06 · C23 跨平台与部署 release LTO strip 体积对比实验](./r08-lab-06.md)
-7. [实验 07 · C23 跨平台与部署 cargo package 打包清单实验](./r08-lab-07.md)
-8. [实验 08 · C23 跨平台与部署 cargo audit 与 deny 审计实验](./r08-lab-08.md)
-9. [实验 09 · C23 跨平台与部署模型资源与固件制品清单实验](./r08-lab-09.md)
-10. [实验 10 · C23 跨平台与部署制品 SHA256 与签名校验实验](./r08-lab-10.md)
-11. [实验 11 · C23 跨平台与部署版本回滚与健康检查实验](./r08-lab-11.md)
-12. [实验 12 · C23 跨平台与部署目标 cfg 与特性裁剪实验](./r08-lab-12.md)
+```bash
+rustup target list --installed
+rustup target add aarch64-unknown-linux-gnu
+rustup target add x86_64-unknown-linux-musl
+rustup target add thumbv7em-none-eabihf
+```
 
-## 错误案例（6 节）
+常见目标：
 
-1. [错误案例 01 · 交叉目标缺少 rust-std](./r08-err-01.md)
-2. [错误案例 02 · Exec format error 架构不匹配](./r08-err-02.md)
-3. [错误案例 03 · 发布镜像带入调试符号](./r08-err-03.md)
-4. [错误案例 04 · vendor 目录遗漏可选依赖](./r08-err-04.md)
-5. [错误案例 05 · 模型资源未打包发布失败](./r08-err-05.md)
-6. [错误案例 06 · 回滚后配置格式不兼容](./r08-err-06.md)
+| 目标 | 场景 | 注意 |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` | 桌面/服务器 Linux | 依赖系统 glibc 版本 |
+| `x86_64-unknown-linux-musl` | 静态链接、容器/老旧系统 | 纯静态二进制，注意 DNS/依赖差异 |
+| `aarch64-unknown-linux-gnu` | ARM64 Linux 开发板 | 需要交叉链接器与 sysroot |
+| `thumbv7em-none-eabihf` | Cortex-M4F 裸机 | `no_std`，无默认链接器脚本 |
+| `riscv32imac-unknown-none-elf` | RISC-V MCU | 按芯片目标选择 |
 
-## API 与工具链（4 节）
+```bash
+cargo build --release --target x86_64-unknown-linux-musl
+cargo build --release --target aarch64-unknown-linux-gnu
+file target/x86_64-unknown-linux-musl/release/app
+```
 
-1. [API 与工具链 01 · C23 跨平台与部署 rustup target toolchain 命令接口](./r08-api-01.md)
-2. [API 与工具链 02 · C23 跨平台与部署 cargo build locked offline config 接口](./r08-api-02.md)
-3. [API 与工具链 03 · C23 跨平台与部署 cargo metadata audit deny 接口](./r08-api-03.md)
-4. [API 与工具链 04 · C23 跨平台与部署 Dockerfile 多阶段与 strip 接口](./r08-api-04.md)
+## 2. 交叉编译配置
 
-## 习题讲解（3 节）
+在 `.cargo/config.toml` 指定链接器：
 
-1. [习题讲解 01 · 可复现构建需要固定哪些输入](./r08-ex-01.md)
-2. [习题讲解 02 · 缓存键遗漏目标三元组](./r08-ex-02.md)
-3. [习题讲解 03 · 交叉编译发布包与校验清单](./r08-ex-03.md)
+```toml
+[target.aarch64-unknown-linux-gnu]
+linker = "aarch64-linux-gnu-gcc"
+```
 
-## 本章要点
+安装交叉工具链（Debian/Ubuntu 示例）：
 
-- 交叉编译需要安装目标标准库、匹配的链接器与必要 sysroot，.cargo/config.toml 可以为目标固定 linker 与 runner。
-- 静态链接 musl 目标可减少目标机器 glibc 版本依赖，但需要确认许可证、DNS 解析与本地化行为符合部署环境。
-- Docker 多阶段构建把编译环境与运行镜像分离，可以显著缩小最终镜像并减少工具链泄漏风险。
-- CI 构建矩阵应覆盖目标三元组、特性组合与最低支持 Rust 版本 MSRV，缓存键要包含 Cargo.lock 与工具链版本。
-- 发布产物应包含版本号、校验和、许可证与变更记录，二进制文件可附带软件物料清单方便供应链审计。
-- 配置应按环境分层，密钥通过环境变量或密钥管理注入，不能写进镜像与仓库历史。
-- 回滚方案要在发布前演练，明确旧版本保留位置、数据库迁移兼容性与流量切换步骤。
-- cargo audit 与依赖审查可以发现已知漏洞，但版本锁定、最小权限构建与可复现构建同样重要。
+```bash
+sudo apt install gcc-aarch64-linux-gnu
+```
 
-## 常见错误与排查提示
+- `cargo-zigbuild` 可简化 C 依赖交叉编译；
+- C 依赖需要对应架构的 sysroot/库；
+- 嵌入式目标不需要 `std`，但仍需要 `memory.x` 与链接脚本（见 [C17](../c17-no-std-embedded/index.mdx)）。
 
-- 目标机器 glibc 版本低于构建环境导致程序启动失败，应考虑 musl 或更低基线镜像。
-- Docker 构建缓存未利用依赖层导致每次修改源码都重新下载编译全部依赖。
-- 发布标签与 Cargo.toml 版本不一致，导致二进制版本号与发布记录混乱。
-- 把调试符号与密钥打进生产镜像，增加镜像体积并带来泄露风险。
+## 3. 发布检查与 CI
 
----
+```bash
+cargo build --release
+strip target/release/app          # 或 [profile.release] strip = true
+ls -lh target/release/app
+sha256sum target/release/app
+```
 
-**上一章**：[C22 实战项目 · 章节索引](../c22-projects/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C24 综合复习与迁移 · 章节索引](../c24-review-migration/index.mdx)
+`Cargo.toml`：
+
+```toml
+[profile.release]
+opt-level = "z"     # 体积优先常用 s/z；性能优先 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"     # 确认项目/依赖可接受时
+```
+
+CI 矩阵（GitHub Actions 示例）：
+
+```yaml
+strategy:
+  matrix:
+    target: [x86_64-unknown-linux-gnu, aarch64-unknown-linux-gnu]
+steps:
+  - uses: actions/checkout@v4
+  - uses: dtolnay/rust-toolchain@stable
+  - run: cargo test --all-targets
+  - run: cargo build --release --target ${{ matrix.target }}
+```
+
+## 4. 常见错误
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| `linking with cc failed` | 未配置交叉链接器 | 在 `.cargo/config.toml` 设置对应 `linker` |
+| `cannot find -lc` / 缺 sysroot | 只装了 rust target，没有 C 库 | 安装交叉 GCC/glibc/musl 工具链 |
+| musl 构建 DNS/证书异常 | 动态加载/依赖差异 | 测试实际运行环境；必要时使用 `rustls` 等纯 Rust 依赖 |
+| 产物在旧系统跑不了 | 依赖高版本 glibc | 用 musl 静态构建或旧 sysroot 构建 |
+| 嵌入式 binary 太大 | 没开 LTO/未 strip、debug 信息 | 配置 release profile，检查 `size`/`llvm-size` |
+
+## 练习
+
+1. 为当前 CLI 构建 x86_64-musl 与 aarch64 版本，记录 `file`、大小与运行结果。
+2. 加一个 CI workflow，在 push 时运行 fmt、clippy、测试与 release 构建。
+
+**上一章**：[C22 实战项目](../c22-projects/index.mdx) ｜ **下一章**：[C24 综合复习与迁移](../c24-review-migration/index.mdx)

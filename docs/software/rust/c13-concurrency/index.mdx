@@ -1,114 +1,101 @@
 ---
-title: "C13 并发编程 · 章节索引"
-description: "C13 并发编程章节索引：掌握线程、mpsc 通道、Mutex、RwLock、Arc、Send/Sync 与原子类型，写出无数据竞争的并发程序"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C13 并发编程"
+description: "线程、Arc/Mutex、mpsc 通道、Send/Sync 与常见数据竞争/死锁排查。"
+sidebar_position: 13
+tags: ["软件编程"]
 ---
 
 # C13 并发编程
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 用 `thread::spawn` 创建线程并 `join` 等待，理解闭包 `move` 捕获。
+- 用 `Arc<Mutex<T>>` 共享可变状态、`mpsc` 传递消息，知道何时用通道而非共享内存。
+- 理解 `Send`/`Sync` 标记 trait 与 `Rc`/`RefCell` 为什么不能跨线程。
 
-## 主线正文（40 节）
+## 1. 线程与 join
 
-1. [s01 · C13 并发编程线程创建、join 与线程标识基础实验](./r07-s01-thread-spawn-join-ids.md)
-2. [s02 · C13 并发编程 move 闭包捕获与所有权转移规则](./r07-s02-move-closure-capture.md)
-3. [s03 · C13 并发编程 Arc 共享所有权与强引用计数实验](./r07-s03-arc-shared-ownership.md)
-4. [s04 · C13 并发编程 Mutex 加锁、守卫作用域与临界区](./r07-s04-mutex-lock-guard-scope.md)
-5. [s05 · C13 并发编程 RwLock 读写锁与并发读实验](./r07-s05-rwlock-read-write-locks.md)
-6. [s06 · C13 并发编程 Mutex 中毒成因与恢复策略](./r07-s06-mutex-poison-recovery.md)
-7. [s07 · C13 并发编程死锁与固定锁顺序设计](./r07-s07-deadlock-lock-ordering.md)
-8. [s08 · C13 并发编程 mpsc 多生产者单消费者通道基础](./r07-s08-mpsc-channel-basics.md)
-9. [s09 · C13 并发编程 sync_channel 有界通道与背压](./r07-s09-sync-channel-backpressure.md)
-10. [s10 · C13 并发编程通道断开与发送接收错误处理](./r07-s10-channel-disconnect-errors.md)
-11. [s11 · C13 并发编程 Send 含义与 unsafe 实现边界](./r07-s11-send-trait-boundary.md)
-12. [s12 · C13 并发编程 Sync 含义与共享引用跨线程规则](./r07-s12-sync-trait-shared-ref.md)
-13. [s13 · C13 并发编程 AtomicUsize 与 AtomicBool 基础操作](./r07-s13-atomic-usize-bool.md)
-14. [s14 · C13 并发编程 Ordering 五种内存序语义对照](./r07-s14-memory-ordering-model.md)
-15. [s15 · C13 并发编程 Acquire/Release 标志发布与读取实验](./r07-s15-happens-before-flag.md)
-16. [s16 · C13 并发编程 compare_exchange 实现自旋锁](./r07-s16-spinlock-cas.md)
-17. [s17 · C13 并发编程 fetch_update 无锁计数更新](./r07-s17-lockfree-counter-update.md)
-18. [s18 · C13 并发编程 Condvar 条件变量与谓词循环](./r07-s18-condvar-wait-loop.md)
-19. [s19 · C13 并发编程 Barrier 多阶段线程同步](./r07-s19-barrier-phase-sync.md)
-20. [s20 · C13 并发编程伪共享与缓存行填充观察](./r07-s20-false-sharing-padding.md)
-21. [s21 · C13 并发编程 thread::scope 作用域线程借用局部变量](./r07-s21-scoped-threads-borrow.md)
-22. [s22 · C13 并发编程数据并行分块与归并统计](./r07-s22-data-parallel-chunks.md)
-23. [s23 · C13 并发编程多生产者多消费者任务扇入](./r07-s23-mpmc-worker-fanin.md)
-24. [s24 · C13 并发编程线程池与共享任务队列](./r07-s24-thread-pool-queue.md)
-25. [s25 · C13 并发编程异步任务与阻塞线程边界模型](./r07-s25-async-thread-boundary.md)
-26. [s26 · Relaxed 可见性导致数据竞争](./r07-s26-debug-relaxed-race.md)
-27. [s27 · 双锁顺序反转死锁](./r07-s27-debug-double-lock-deadlock.md)
-28. [s28 · 写者优先与读者饥饿](./r07-s28-debug-writer-starvation.md)
-29. [s29 · 通道发送端未释放导致阻塞](./r07-s29-debug-channel-sender-drop.md)
-30. [s30 · C13 并发编程线程安全有界队列数据结构](./r07-s30-threadsafe-bounded-queue.md)
-31. [s31 · C13 并发编程线程安全缓存与失效策略](./r07-s31-threadsafe-cache-invalidation.md)
-32. [s32 · C13 并发编程多线程下载器离线模拟](./r07-s32-multithread-downloader.md)
-33. [s33 · C13 并发编程多线程采集器聚合模型](./r07-s33-multithread-collector.md)
-34. [s34 · C13 并发编程并发测试策略与 loom 模型概念](./r07-s34-concurrency-testing-loom.md)
-35. [s35 · C13 并发编程章末项目「多线程采集/下载器」需求与任务分发](./r07-s35-project-collector-requirements.md)
-36. [s36 · C13 并发编程章末项目「多线程采集/下载器」共享状态与限流](./r07-s36-project-collector-shared-state.md)
-37. [s37 · C13 并发编程章末项目「多线程采集/下载器」超时与取消](./r07-s37-project-collector-timeout-cancel.md)
-38. [s38 · C13 并发编程章末项目「多线程采集/下载器」错误聚合与重试](./r07-s38-project-collector-retry-errors.md)
-39. [s39 · C13 并发编程章末项目「多线程采集/下载器」测试与基准](./r07-s39-project-collector-tests-bench.md)
-40. [s40 · C13 并发编程章末项目「多线程采集/下载器」复盘与验收](./r07-s40-project-collector-review.md)
+```rust
+use std::thread;
+use std::time::Duration;
 
-## 实验（12 节）
+fn main() {
+    let handle = thread::spawn(|| {
+        for i in 1..=3 {
+            println!("worker {i}");
+            thread::sleep(Duration::from_millis(50));
+        }
+        42
+    });
+    let result = handle.join().expect("thread panicked");
+    println!("result = {result}");
+}
+```
 
-1. [实验 01 · C13 并发编程线程栈大小与 Builder 名称观测实验](./r06-lab-01.md)
-2. [实验 02 · C13 并发编程 available_parallelism 并行度探测实验](./r06-lab-02.md)
-3. [实验 03 · C13 并发编程 JoinHandle is_finished 轮询与 join 实验](./r06-lab-03.md)
-4. [实验 04 · C13 并发编程 rendezvous 零容量通道握手实验](./r06-lab-04.md)
-5. [实验 05 · C13 并发编程 try_send 满队列与断开分支实验](./r06-lab-05.md)
-6. [实验 06 · C13 并发编程 recv_timeout 超时与断开区分实验](./r06-lab-06.md)
-7. [实验 07 · C13 并发编程 Mutex 中毒恢复与 clear_poison 实验](./r06-lab-07.md)
-8. [实验 08 · C13 并发编程 RwLock try_write 非阻塞刷新实验](./r06-lab-08.md)
-9. [实验 09 · C13 并发编程 OnceLock 多线程单次初始化实验](./r06-lab-09.md)
-10. [实验 10 · C13 并发编程 LazyLock 静态调度表白名单实验](./r06-lab-10.md)
-11. [实验 11 · C13 并发编程 AtomicBool compare_exchange 停止标志实验](./r06-lab-11.md)
-12. [实验 12 · C13 并发编程 Barrier 与 spin_loop 同步实验](./r06-lab-12.md)
+## 2. 共享状态：Arc<Mutex<T>>
 
-## 错误案例（6 节）
+```rust
+use std::sync::{Arc, Mutex};
+use std::thread;
 
-1. [错误案例 01 · C13 并发编程 E0277 线程 spawn 捕获非 Send 类型修复](./r06-err-01.md)
-2. [错误案例 02 · C13 并发编程 E0499 双可变借用与锁守卫作用域修复](./r06-err-02.md)
-3. [错误案例 03 · C13 并发编程 E0502 共享切片与后台线程写冲突修复](./r06-err-03.md)
-4. [错误案例 04 · C13 并发编程 E0373 闭包借用局部配置逃逸修复](./r06-err-04.md)
-5. [错误案例 05 · C13 并发编程 E0382 通道发送端 clone 前误移动修复](./r06-err-05.md)
-6. [错误案例 06 · C13 并发编程 E0716 临时锁守卫提前释放修复](./r06-err-06.md)
+fn main() {
+    let counter = Arc::new(Mutex::new(0u32));
+    let mut handles = Vec::new();
+    for _ in 0..4 {
+        let c = Arc::clone(&counter);
+        handles.push(thread::spawn(move || {
+            for _ in 0..1000 {
+                let mut n = c.lock().unwrap();
+                *n += 1;
+            }
+        }));
+    }
+    for h in handles { h.join().unwrap(); }
+    assert_eq!(*counter.lock().unwrap(), 4000);
+}
+```
 
-## API 与工具链（4 节）
+- 锁守卫 `guard` 离开作用域自动释放；尽量缩短持锁时间，不要在持锁时做 I/O。
+- `Mutex::lock()` 可能因 poisoning 返回 `Err`：明确 `.unwrap()` 还是处理 panic 后的状态。
+- 只读共享用 `Arc<T>`，不需要 `Mutex`；原子计数用 `AtomicUsize` 更轻量。
 
-1. [API 与工具链 01 · C13 并发编程 thread Builder spawn 与 available_parallelism 接口](./r06-api-01.md)
-2. [API 与工具链 02 · C13 并发编程 sync_channel try_send recv_timeout 接口](./r06-api-02.md)
-3. [API 与工具链 03 · C13 并发编程 OnceLock LazyLock 与 Once 初始化接口](./r06-api-03.md)
-4. [API 与工具链 04 · C13 并发编程 Mutex poison clear_poison 与 RwLock try 接口](./r06-api-04.md)
+## 3. 消息传递：mpsc
 
-## 习题讲解（3 节）
+```rust
+use std::sync::mpsc;
+use std::thread;
 
-1. [习题讲解 01 · Relaxed 与 Acquire Release 配对](./r06-ex-01.md)
-2. [习题讲解 02 · Barrier 计数与线程数量不匹配](./r06-ex-02.md)
-3. [习题讲解 03 · 有界通道采集聚合器并发模型](./r06-ex-03.md)
+fn main() {
+    let (tx, rx) = mpsc::channel();
+    for id in 0..3 {
+        let tx = tx.clone();
+        thread::spawn(move || tx.send((id, id * 10)).unwrap());
+    }
+    drop(tx);
+    let mut values: Vec<_> = rx.iter().collect();
+    values.sort();
+    assert_eq!(values, vec![(0, 0), (1, 10), (2, 20)]);
+}
+```
 
-## 本章要点
+## 4. Send / Sync 与常见坑
 
-- std::thread::spawn 创建操作系统线程，闭包默认需要 static 与 Send 约束，因此通常配合 move 转移所有权。
-- mpsc 通道支持多个生产者与单个消费者，Sender 可以 clone，所有 Sender 释放后接收端的迭代自然结束。
-- `Mutex<T>` 把数据与锁绑定在一起，锁守卫 Drop 时自动释放，避免忘记解锁，锁中毒通过 PoisonError 表示。
-- RwLock 允许多个读者或一个写者，读多写少场景优于 Mutex，但写者可能饥饿且运行时开销更高。
-- `Arc<Mutex<T>>` 是多线程共享可变状态的基本组合，克隆 Arc 增加计数，锁内临界区应当尽量短。
-- 原子类型提供无锁计数与标志位，内存序 Relaxed、Acquire、Release 与 SeqCst 需要按同步需求选择。
-- thread::scope 允许线程借用栈上作用域内的数据，无需 Arc 或 static，适合 fork-join 形式的并行计算。
-- Send 表示类型可以跨线程转移所有权，Sync 表示共享引用可以跨线程使用，Rc 与 RefCell 不满足这些约束。
+- `Send`：所有权可安全转移到另一个线程；`Sync`：共享引用 `&T` 可安全跨线程。
+- `Rc<T>`/`RefCell<T>` 不是 `Sync`，多线程应使用 `Arc` + 同步原语。
+- 死锁常见原因：持锁顺序不一致、同线程重复 lock 非可重入锁、通道阻塞且无人接收。
 
-## 常见错误与排查提示
+## 5. 常见错误
 
-- 忘记 clone Arc 就把它移动进第一个线程，后续循环无法继续使用原变量。
-- 持锁期间执行阻塞输入输出或长时间计算，其他线程只能排队等待，吞吐显著下降。
-- 在锁内再次获取同一把锁造成死锁，或在两个锁之间形成循环等待。
-- 用 Mutex 保护只读数据造成不必要竞争，实际上 Arc 本身即可共享只读访问。
+| 错误/现象 | 原因 | 处理 |
+| --- | --- | --- |
+| `Rc<T> cannot be sent between threads safely` | 用了线程不安全的智能指针 | 改为 `Arc`（共享所有权）+ `Mutex`/原子 |
+| 数据竞争导致计数偏小 | 无同步地修改共享状态 | 用 `Mutex`/原子操作；注意临界区范围 |
+| 程序卡住不退出 | 通道发送端未 drop 或接收端阻塞 | 显式 `drop(tx)`，或设置超时/关闭逻辑 |
+| 死锁 | 两线程以相反顺序锁两个 mutex | 固定锁顺序；缩短持锁；尽量用消息传递 |
 
----
+## 练习
 
-**上一章**：[C12 测试与质量 · 章节索引](../c12-testing-quality/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C14 异步编程 · 章节索引](../c14-async/index.mdx)
+1. 用 `mpsc` 实现 4 个生产者、1 个消费者汇总整数求和，并断言结果。
+2. 用 `AtomicUsize` 替换 `Arc<Mutex<u32>>` 实现计数，比较锁与原子版本的代码和性能。
+
+**上一章**：[C12 测试与质量](../c12-testing-quality/index.mdx) ｜ **下一章**：[C14 异步编程](../c14-async/index.mdx)

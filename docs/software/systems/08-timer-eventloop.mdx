@@ -1,43 +1,9 @@
 ---
-category: software
-description: 时间源该选 CLOCK_MONOTONIC 还是 REALTIME、最小堆与时间轮怎么管大量定时器、周期定时器为什么必然漂移、回调里阻塞一下会晚多少、signalfd 与 self-pipe 怎么把信号接进事件循环，附 C 最小堆实现与 asyncio 对照。
-id: 08-timer-eventloop
+title: "定时器与事件循环：把'到点做事'做准"
+description: "时间源该选 CLOCK_MONOTONIC 还是 REALTIME、最小堆与时间轮怎么管大量定时器、周期定时器为什么必然漂移、回调里阻塞一下会晚多少、signalfd 与 self-pipe 怎么把信号接进事件循环，附 C 最小堆实现与 asyncio 对照。"
 sidebar_position: 8
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
-- ISO/IEC 14882:2020 C++ 标准、cppreference.com 与 GCC/Clang 工具链文档
-- Linux Kernel Documentation（IIO、PWM、thermal、regulator、power_supply 子系统）与 Raspberry Pi / Rockchip RK3568 TRM / 全志 H616 文档
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- 模拟电源电机电池
-- topic/pwm
-- pwm
-- platform/c
-- inplace
-- RTOS并发调度
-- topic/scheduling
-- scheduling
-- topic/scheduler
-- scheduler
-title: 定时器与事件循环：把'到点做事'做准
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # 定时器与事件循环：把'到点做事'做准
 

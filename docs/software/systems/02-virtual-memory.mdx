@@ -1,36 +1,9 @@
 ---
-category: software
-description: 讲清虚拟地址到物理地址的翻译过程、三类缺页的来源、mmap 文件映射与匿名映射的用法，以及如何用 maps 和 smaps 判断进程内存到底花在哪。
-id: 02-virtual-memory
+title: "虚拟内存：页表、缺页与 mmap"
+description: "讲清虚拟地址到物理地址的翻译过程、三类缺页的来源、mmap 文件映射与匿名映射的用法，以及如何用 maps 和 smaps 判断进程内存到底花在哪。"
 sidebar_position: 2
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/lowpower
-- lowpower
-- platform/c
-- inplace
-title: 虚拟内存：页表、缺页与 mmap
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
 
 # 虚拟内存：页表、缺页与 mmap
 
@@ -40,7 +13,7 @@ verified_at: '2026-12-17'
 
 要回答这个问题，得先知道 `RSS` 里到底装了什么、缺页是谁触发的、`mmap` 映射的页算在谁头上。**这页从地址翻译讲到 `smaps` 判读**，最后落到嵌入式和数据库里两种典型用法。
 
-和站内其他页的分工：[Linux 内存深潜](../../hardware/linux/memory-deep) 讲分配器、OOM、回收策略；[Linux 进程与信号](../../hardware/linux/process-01) 讲进程地址空间的整体布局。这页只钻一个点：**虚拟地址是怎么变成物理页的，以及这个过程的成本怎么观测**。
+和站内其他页的分工：[Linux 内存深潜](../../hardware/linux/memory-deep) 讲分配器、OOM、回收策略；[Linux 进程与信号](../../hardware/linux/process#part-01) 讲进程地址空间的整体布局。这页只钻一个点：**虚拟地址是怎么变成物理页的，以及这个过程的成本怎么观测**。
 
 ## 原理
 
@@ -371,7 +344,7 @@ END {
 - [进程与线程：隔离与共享的代价](./01-process-thread)：页表是进程隔离的基础，COW 是 fork 便宜的原因。
 - [文件 IO：缓冲、fsync 与原子写](./03-file-io)：`mmap` 省掉的拷贝，最终仍要经过页缓存和 writeback。
 - [Linux 内存深潜](../../hardware/linux/memory-deep)：分配器、OOM killer、内存回收的完整链路。
-- [C 内存管理](../c/memory-01)：`malloc` 拿到的地址在页表层面是怎么落到物理页的。
+- [C 内存管理](../c/memory#part-01)：`malloc` 拿到的地址在页表层面是怎么落到物理页的。
 
 ## 参考资料
 

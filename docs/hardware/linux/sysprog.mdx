@@ -1,49 +1,1477 @@
 ---
-category: hardware
-description: 系统调用与文件 IO、fd 本质、标准 IO 缓冲、strace/gdb 调试、select/poll/epoll 演进与 LT/ET 触发模式。
-id: sysprog
+title: "系统编程入门"
+description: "系统调用与文件 IO、fd 本质、标准 IO 缓冲、strace/gdb 调试、select/poll/epoll 演进与 LT/ET 触发模式。"
 sidebar_position: 5
-sources:
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- ESP32-S3/C3 Datasheet 启动模式、STM32F4/H7 Reference Manual BOOT/选项字节、RP2040/RP2350 Datasheet Bootrom、nRF52840 Product Specification 与 STC8H/AVR/MSP430 下载文档（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（QSPI XIP/Bootrom/UF2/flash_range_erase/LittleFS，核验日期 2026-12-17）
-tags:
-- hardware
-- hw-06
-- 基础入门
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: 系统编程入门（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 系统编程入门
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
-# 系统编程入门（分页版）
+## 01 本页学什么 · 系统编程入门
 
-本页原为 761 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+前面几页都在"用" Linux：改配置、看日志、查谁占了 CPU。从这页开始换成"写"——你的程序要自己去要文件、要内存、要 socket。
 
-| # | 页面 |
+这页不讲具体 API 怎么调（那是 [02 文件 IO](#part-02) 的事），只做三件事：把**系统调用、libc、errno、文件描述符**这几个词摆到正确的位置上；给你一套查证工具（man、strace、/proc）；给整个四页系列画一张地图。学完你应该能回答：`printf` 为什么可能"没有输出"、`read` 返回 0 和 -1 分别意味着什么、`errno` 什么时候才可信。
+
+一个真实场景：板子上的采集程序跑了一夜，日志里一行数据都没有，进程还活着。你在循环里加了两行 `printf`，重定向到文件后顺序全乱；换成 `fwrite` 也没好转。这时候继续猜没有意义，你需要的是**证据**——程序到底调用了哪些系统调用、返回了什么、`errno` 是多少。本页就是把"拿到证据"这套动作建立起来。
+
+:::tip[本页和系列总览的分工]
+本页只负责建立概念地图和第一个可复现的实验，不铺开 `open/read/write` 的参数细节，也不讲 `epoll`。
+:::
+
+### 原理
+
+#### 一次 write 穿过了哪几层
+
+```mermaid
+flowchart TD
+    APP["你的代码：write 一个缓冲区"]
+    subgraph U["用户态 ring 3"]
+        STDIO["stdio 缓冲：printf 先攒在 FILE 里"]
+        WRAP["libc 封装：write 或 syscall"]
+    end
+    subgraph K["内核态 ring 0"]
+        ENTRY["陷入指令进入内核"]
+        TBL["按系统调用编号查表"]
+        VFS["VFS：file 结构体里记着 offset"]
+        DRV["文件系统与设备驱动"]
+    end
+    HW["硬件：磁盘、串口、屏幕"]
+    APP -->|"直接调 write"| WRAP
+    APP --> STDIO
+    STDIO -->|"缓冲满或遇到换行"| WRAP
+    WRAP -->|"保存寄存器后陷入"| ENTRY
+    ENTRY --> TBL --> VFS --> DRV --> HW
+    DRV -.->|"实际写入的字节数"| WRAP
+    WRAP -.->|"返回值，或 -1 加 errno"| APP
+```
+
+这张图有两个关键点，后面的坑几乎都能从这里解释：
+
+1. `printf` **不一定**立刻进内核。它先把格式化结果放进 `FILE` 结构体的缓冲区，等缓冲满、遇到换行（终端模式）、或调用 `fflush` 时才变成一次 `write`。
+2. 你写的 `write` 和内核收到的系统调用**可能不叫同一个名字**。glibc 的 `open()` 从 2.26 起内部走的是 `openat` 系统调用，不是内核的 `open`（见 [open(2)](https://man7.org/linux/man-pages/man2/open.2.html) 的 C library/kernel differences 一节）。所以你在 strace 里看到 `openat` 不是你写错了。
+
+#### 用户态和内核态的边界
+
+CPU 有特权级之分：应用跑在用户态（x86 上叫 ring 3），内核跑在内核态（ring 0）。用户态程序不能直接碰硬件寄存器，也不能读写内核内存；**要资源只能申请，不能自己拿**。系统调用就是那个主动申请的入口——除此之外，用户态和内核之间就只剩中断、异常这类被动切换了。
+
+代价是每次调用都要切换栈、保存和恢复寄存器、做权限检查。开销比一次普通函数调用大得多，但"大多少"没有跨平台通用的数字：不同 CPU、不同内核配置、有没有开启缓解措施都会变。要数字就在自己的板子上量（`strace -c` 看次数，`perf stat` 看周期），不要照抄别人文章里的纳秒数。
+
+陷入的指令和传参寄存器按架构不同，这是 [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html) 里那张表的原文：
+
+| 架构 | 陷入指令 | 编号放在 | 参数放在 | 返回值 |
+| --- | --- | --- | --- | --- |
+| x86-64 | `syscall` | `rax` | `rdi`、`rsi`、`rdx`、`r10`、`r8`、`r9` | `rax` |
+| arm64 | `svc #0` | `x8` | `x0` 到 `x5` | `x0` |
+| i386 | `int $0x80` | `eax` | `ebx`、`ecx`、`edx`、`esi`、`edi`、`ebp` | `eax` |
+| riscv64 | `ecall` | `a7` | `a0` 到 `a5` | `a0` |
+
+:::warning[编号不是通用的]
+同一个系统调用，不同架构的编号完全不同。下面这几个数字分别来自内核源码 `arch/x86/entry/syscalls/syscall_64.tbl` 和 `include/uapi/asm-generic/unistd.h`（arm64、riscv64 用后者）：
+
+| 系统调用 | x86-64 | arm64 |
+| --- | --- | --- |
+| `read` | 0 | 63 |
+| `write` | 1 | 64 |
+| `close` | 3 | 57 |
+| `ioctl` | 16 | 29 |
+| `openat` | 257 | 56 |
+| `gettid` | 186 | 178 |
+
+所以跨平台代码只写 `write(...)`，别自己内联汇编传编号；确实要用没有封装的调用时，用 `syscall(SYS_xxx, ...)` 里的 `SYS_xxx` 宏，让头文件去挑数字。
+:::
+
+#### errno 的正确读法
+
+内核在失败时返回一个负的错误号（有些架构用单独的寄存器或标志位）。libc 的封装函数做的是：把这个负数取反、写进 `errno`、然后给你返回 -1（见 [syscalls(2)](https://man7.org/linux/man-pages/man2/syscalls.2.html) 的描述）。这一步是理解所有返回值的起点：**你看到的 -1 是 libc 翻译过的结果，真正的错误号在 `errno` 里**。
+
+[errno(3)](https://man7.org/linux/man-pages/man3/errno.3.html) 定了三条容易踩的规则：
+
+- 只有返回值表明失败时，`errno` 才有意义（大多数系统调用失败返回 -1，库函数可能是 -1 或 NULL）。
+- **成功的调用也允许改 `errno`**，而且任何系统调用/库函数都不会把它清零。所以 `if (errno != 0)` 这种判断是错的。
+- `errno` 是线程局部的，一个线程改它不影响另一个线程；`pthread_*` 系列更特殊，它们不设 `errno`，而是把错误码当返回值。
+
+三种返回值对应三种含义，混在一起看就会漏掉 EOF 和短读：
+
+| 返回值 | 含义 | 要不要看 errno |
+| --- | --- | --- |
+| 大于 0 | 实际完成的字节数，可能少于请求 | 不用 |
+| 0 | `read` 的 EOF；`write` 的 0 字节写入 | 不用 |
+| -1 | 失败 | 要，而且立刻抄走 |
+
+正确的写法只有一种形状：
+
+```c
+int fd = open(path, O_RDONLY);
+if (fd == -1) {
+    int e = errno;                  /* 第一件事：抄一份 */
+    fprintf(stderr, "open %s: %s\n", path, strerror(e));
+    return -1;
+}
+```
+
+为什么必须先抄一份？因为 `printf`、`fprintf` 这类函数自己也可能改 `errno`。errno(3) 的 NOTES 里专门给了这个反例：先打印日志、再去比较 `errno`，比较的已经是别的东西了。
+
+还有一个习惯要早点改掉：不要写 `if (errno == 2)`。错误号的数值在不同架构上可能不同，代码里永远用 `ENOENT`、`EACCES`、`EBADF` 这些宏。
+
+#### man 手册先找对章节
+
+同一个名字在不同章节是不同东西。`printf` 既是 shell 命令（第 1 节）也是 C 函数（第 3 节），直接 `man printf` 命中的是命令。各章节的定义见 [man-pages(7)](https://man7.org/linux/man-pages/man7/man-pages.7.html)：
+
+| 章节 | 内容 | 例子 |
+| --- | --- | --- |
+| 1 | 用户命令 | `man 1 ls` |
+| 2 | 系统调用（内核提供的） | `man 2 read`、`man 2 openat` |
+| 3 | 库函数（不含系统调用封装） | `man 3 printf`、`man 3 strerror` |
+| 4 | 设备文件 | `man 4 tty` |
+| 5 | 文件格式与配置 | `man 5 proc` |
+| 7 | 综述、约定、机制 | `man 7 epoll`、`man 7 signal` |
+| 8 | 系统管理命令 | `man 8 mount` |
+
+几个具体用法：
+
+- `man 2 read` 讲系统调用，`man 3 fread` 讲 stdio 那一层，两者不是一回事。
+- `man 2 syscall` 是那个通用入口函数；`man 2 syscalls`（复数）是系统调用总表，查"有没有这个调用"用它。
+- 每个手册页里 **RETURN VALUE** 和 **ERRORS** 两节最值钱，先读这两节再读参数说明。
+- 查不到手册页通常是没装 man 页：Debian/Ubuntu 上是 `manpages` 和 `manpages-dev` 两个包，容器镜像里默认常常没有。
+
+#### 文件描述符是下标，不是文件
+
+[open(2)](https://man7.org/linux/man-pages/man2/open.2.html) 的定义很干脆：返回值是一个小的非负整数，它是**进程的文件描述符表里的一个下标**，而且是当前未用的最小编号。三层结构是这样的：
+
+| 层 | 是什么 | 谁共享 |
+| --- | --- | --- |
+| 进程 fd 表 | 一个数组，表项指向打开文件描述 | `fork` 后父子各有一份表，但指向同一批描述 |
+| 打开文件描述 | 系统级对象，记着文件偏移和状态标志 | `dup`、`fork` 出来的 fd 共享同一个 |
+| inode | 文件本身：大小、权限、数据块位置 | 所有打开这个文件的人共享 |
+
+这个模型直接解释了两个常见困惑：
+
+- `dup` 出来的两个 fd 读同一个文件会"接力"往下走，因为它们共享同一个偏移；而同一个文件 `open` 两次得到两个独立偏移，可以各自从头读。
+- `close(fd)` 只是把你表里那一格清空，内核对象要等最后一个引用关掉才释放。所以关掉 fd 之后那个数字会立刻被下一次 `open` 复用，拿旧 fd 去读写就是经典的"串台" bug。
+
+`/proc/<pid>/fd/` 就是这张表的可读版本，`/proc/<pid>/fdinfo/<fd>` 里还能看到当前的偏移 `pos` 和标志 `flags`（open(2) 的 NOTES 指向 proc(5)）。调试"这个进程到底打开了什么"时，这比翻源码快。
+
+#### 卡住时该翻哪一页
+
+这四页不是按 API 罗列切分的，而是按"你手上是什么问题"切分的。对不上症状时，先看这张表：
+
+| 你遇到的现象 | 该去 | 那一页回答什么 |
+| --- | --- | --- |
+| 不知道某个函数是库函数还是系统调用，手册查不到 | 就是本页 | 分层、man 章节、返回值与 errno |
+| 文件读写少读了、写丢了、偏移不对、fd 用串了 | [02 文件 IO](#part-02) | `open/read/write/lseek/close` 的参数与语义、fd 三层结构 |
+| 一个线程盯多个 fd，CPU 空转或者卡在某个连接上 | [03 多路复用](#part-03) | `select/poll/epoll` 的差别、LT 与 ET |
+| 现象在板子上复现、在开发机上不复现 | [04 验证](#part-04) | strace、ltrace、perf、/proc 交叉取证 |
+
+先建立这张地图再看 API，比按字母顺序背参数有用：同一个现象背后往往是不同层的问题，找错层就会在错误的地方改代码。
+
+### 怎么做
+
+1. **确认工具在位。** 需要 C 编译器、man 页、strace。最小化的容器镜像里常常只有第一个。
+2. **补 man 页。** Debian/Ubuntu：`sudo apt install manpages manpages-dev`。装不上就在 man7.org 上查，页面内容是一样的。
+3. **写第一个程序**（下面的代码一），用 `-Wall -Wextra` 编译，先把返回值检查写对。
+4. **用 strace 看它到底调了什么。** 先只看 `write`，再加上 `openat`，观察哪些调用来自你的代码、哪些来自动态链接器加载共享库。
+5. **没有 strace 时的兜底**：用 gdb 的 `catch syscall`。这不需要装新工具，只是慢、且一次只能盯一两个调用。
+
+`strace` 的常用开关（语义见 [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html)）：
+
+| 开关 | 作用 |
 | --- | --- |
-| 1 | [本页学什么](./sysprog-01) |
-| 2 | [文件 IO：open / read / write / lseek / close](./sysprog-02) |
-| 3 | [多路复用 IO：select / poll / epoll 的演进](./sysprog-03) |
-| 4 | [验证](./sysprog-04) |
+| `-e trace=write,read` | 只看这几个调用，输出量立刻可读 |
+| `-f` | 跟到 fork/clone 出来的子进程和线程，行首会带 pid |
+| `-c` | 不打印每一行，最后给一张按调用汇总的表 |
+| `-o file` | 写到文件，避免和程序自己的输出混在一起 |
+| `-s 200` | 字符串默认只打印前 32 字节，调大才能看全路径 |
+
+一次完整的取证流程就三条命令，顺序不要乱：
+
+```bash
+$ gcc -Wall -Wextra -O2 -o hello_write hello_write.c   # 先确保能编译通过
+$ ./hello_write                                        # 再确保行为符合预期
+$ strace -f -e trace=openat,read,write -s 200 -o trace.log ./hello_write
+```
+
+先跑通、再追踪。不要一上来就 `strace ./prog` 直接看几千行输出——那里面大部分是动态链接器和运行时启动的调用，淹掉你自己那几行。用 `-e trace=` 把窗口缩到你要看的那几个调用，是这套工具里最省时间的一个动作。
+
+### 代码
+
+#### 代码一：write 的返回值、errno、以及 fd 从几开始
+
+```c
+/* hello_write.c — 只用 write，不经过 stdio 缓冲
+ * 编译：gcc -Wall -Wextra -O2 -o hello_write hello_write.c
+ */
+#include <fcntl.h>
+#include <unistd.h>
+#include <errno.h>
+#include <string.h>
+#include <stdio.h>
+
+static void try_open(const char *path)
+{
+    int fd = open(path, O_RDONLY);
+    if (fd == -1) {
+        int e = errno;                      /* 先抄一份，再调库函数 */
+        fprintf(stderr, "open %s: %s\n", path, strerror(e));
+        return;
+    }
+    fprintf(stderr, "open %s: ok (fd=%d)\n", path, fd);
+    close(fd);
+}
+
+int main(void)
+{
+    const char msg[] = "hello\n";
+    ssize_t n;
+
+    try_open("/no/such/file");              /* 预期失败 */
+    try_open("/etc/passwd");                /* 预期成功，fd 多半是 3 */
+
+    n = write(STDOUT_FILENO, msg, sizeof msg - 1);
+    if (n == -1) {
+        int e = errno;
+        fprintf(stderr, "write: %s\n", strerror(e));
+        return 1;
+    }
+    if (n != (ssize_t)(sizeof msg - 1)) {
+        /* 管道、终端、信号都可能造成短写，协议上要循环写完 */
+        fprintf(stderr, "short write: %zd of %zu\n", n, sizeof msg - 1);
+        return 1;
+    }
+    return 0;
+}
+```
+
+三个观察点：`strerror(e)` 拿到的描述就是 `errno.h` 里那个错误名的英文（`ENOENT` 对应 "No such file or directory"，与 errno(3) 里的 `errno -l` 输出一致）；成功的那个 `open` 拿到的 fd 通常是 3，因为 0、1、2 已经被占用；`write` 的返回值是实际写进去的字节数，不是"成功/失败"两个值。
+
+#### 代码二：混用 write 和 printf，顺序会变
+
+```c
+/* mix.c — 同样的三条输出，两条不同的路径 */
+#include <unistd.h>
+#include <stdio.h>
+
+int main(void)
+{
+    write(STDOUT_FILENO, "A\n", 2);   /* 立刻进内核 */
+    printf("B\n");                    /* 先进 stdio 缓冲区 */
+    write(STDOUT_FILENO, "C\n", 2);   /* 立刻进内核 */
+    return 0;
+}
+```
+
+这就是"日志顺序诡异"的最小复现。输出到终端时是 `A B C`；重定向到文件时是 `A C B`，因为 `printf` 的 `B` 一直躺在缓冲区里，直到进程退出才被 flush 出去。C 标准只规定标准输出"可以"缓冲，具体策略由 libc 决定；glibc 的做法是接终端时行缓冲、接文件或管道时全缓冲。如果你的环境是 musl 或别的 libc，顺序可能不同，但"混用两层 IO 会乱序"这个结论不变。
+
+推论很实际：诊断日志、要立刻可见的输出、要保证顺序的输出，用 `write`（或 `dprintf` 加 `fflush`），别指望 `printf` 的即时性。
+
+#### 代码三：绕开封装，直接进内核
+
+```c
+/* raw_gettid.c — 用 syscall() 调一个 libc 封装之外的调用
+ * 编译：gcc -Wall -Wextra -O2 -o raw_gettid raw_gettid.c
+ */
+#define _GNU_SOURCE
+#include <sys/syscall.h>
+#include <unistd.h>
+#include <stdio.h>
+
+int main(void)
+{
+    long tid = syscall(SYS_gettid);     /* SYS_gettid 由 <sys/syscall.h> 给出 */
+    printf("tid = %ld\n", tid);
+    return 0;
+}
+```
+
+`syscall()` 是 libc 提供的薄封装，负责保存寄存器、把参数摆到该在的位置、并在返回后设置 `errno`（syscall(2) 的 DESCRIPTION 原文）。它存在的意义是：对于没有专门封装函数的系统调用，你仍然能调。写业务代码时不该常用它——参数类型和架构细节都要自己扛。
+
+### 验证
+
+#### 1. 编译并运行代码一
+
+```bash
+$ gcc -Wall -Wextra -O2 -o hello_write hello_write.c
+$ ./hello_write; echo "exit=$?"
+open /no/such/file: No such file or directory
+open /etc/passwd: ok (fd=3)
+hello
+exit=0
+```
+
+判据：第一条是 `ENOENT` 的英文描述，说明 `open` 返回 -1 且 `errno` 被正确取出；第二条的 `fd=3` 说明 0、1、2 已被占用，内核给的是最小可用编号（open(2) 的 RETURN VALUE 语义）；`hello` 之后退出码是 0，说明 `write` 返回了 6 而不是 -1。
+
+#### 2. 看 write 这一次调用
+
+```bash
+$ strace -e trace=write ./hello_write
+write(1, "hello\n", 6) = 6
++++ exited with 0 +++
+```
+
+判据：strace 每行的格式是"调用名（参数）= 返回值"（strace(1) 的 DESCRIPTION）；`1` 是 fd，`"hello\n"` 是被打印的字符串，`6` 是长度也是返回值。如果你的输出里 write 出现了多次，说明还有别的地方在写 fd 1——通常是 `fprintf(stderr, ...)` 被你重定向到了同一个文件。
+
+#### 3. 看加载阶段都打开了什么
+
+```bash
+$ strace -e trace=openat,write ./hello_write 2>&1 | head -n 8
+```
+
+预期：前面若干行 `openat` 的路径是 `/etc/ld.so.cache`、`libc.so.6` 这类，不是你的代码打开的。判据：程序还没执行到 `main`，动态链接器就要先加载共享库，而现代 64 位系统上这些打开动作本来就用 `openat` 这个系统调用。看到不认识的文件名先别怀疑自己的代码，往下翻到你熟悉的那个路径为止。
+
+#### 4. 统计调用次数
+
+```bash
+$ strace -c ./hello_write
+```
+
+预期：最后打印一张按系统调用汇总的表，`write` 那一行 `calls` 列是 1。判据：本程序只有一次 `write` 调用，其余行是启动和退出阶段的 `mmap`、`brk`、`close` 等。这张表的价值在于排序——按次数或耗时排在前面的，才是优化的目标。
+
+#### 5. 验证缓冲造成的乱序
+
+```bash
+$ gcc -Wall -Wextra -O2 -o mix mix.c
+$ ./mix
+A
+B
+C
+$ ./mix > out.txt
+$ cat out.txt
+A
+C
+B
+```
+
+判据：接终端时行缓冲，`printf` 的换行触发 flush，所以顺序正常；重定向到文件时全缓冲，`B` 被推迟到退出，于是排到了 `C` 后面。
+
+#### 6. 用 strace 抓住这次"迟到"
+
+```bash
+$ strace -e trace=write ./mix > out.txt 2> trace.txt
+$ cat trace.txt
+write(1, "A\n", 2)                      = 2
+write(1, "C\n", 2)                      = 2
+write(1, "B\n", 2)                      = 2
++++ exited with 0 +++
+```
+
+判据：`B` 的 `write` 排在最后，而不是介于 A 和 C 之间—`printf` 的缓冲在进程退出时才被 flush 成一次真正的 `write`。这行输出就是第 5 步那个 `A C B` 的直接证据：顺序不是"输出"的顺序，而是"写进内核"的顺序。
+
+#### 7. 看 fd 表本身
+
+```bash
+$ ls -l /proc/self/fd
+```
+
+预期：0、1、2 指向你当前的终端（形如 `/dev/pts/2`），另外还会多出一个条目指向 `/proc/<数字>/fd`，那个数字是 `ls` 自己的 pid——它打开目录也要占一个 fd。判据：这个目录就是进程 fd 表的投影（open(2) NOTES 指向 proc(5)），所以它列出来的条目数就是"当前打开的文件数"。
+
+#### 8. 没有 strace 时用 gdb
+
+```bash
+$ gdb -q -batch \
+    -ex 'catch syscall write' \
+    -ex 'run' \
+    -ex 'bt 1' \
+    -ex 'continue' \
+    ./hello_write
+```
+
+预期：先打印 `Catchpoint 1 (syscall 'write' [1])`，`run` 之后停在 write 入口，`bt 1` 显示调用来自 libc；`continue` 之后会命中"returned from syscall"那一侧。判据：x86-64 上 `write` 的编号是 1（见上面的编号表），gdb 能解出名字和编号，说明它读到了同一张系统调用表。注意 gdb 每个调用会停两次（进入和返回），比 strace 啰嗦得多。
+
+#### 9. 确认裸 syscall 真的进了内核
+
+```bash
+$ gcc -Wall -Wextra -O2 -o raw_gettid raw_gettid.c
+$ strace -e trace=gettid ./raw_gettid
+gettid() = 30481
+tid = 30481
++++ exited with 0 +++
+```
+
+判据：strace 能把这次调用解成 `gettid`，说明它确实经过了内核，而不是被 libc 在用户态"优化"掉了；两个数字相同，说明返回值原样传了回来。编号是 x86-64 的 186 和 arm64 的 178（见上面的编号表），但代码里用的是 `SYS_gettid`，换架构不用改。
+
+### 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| 重定向到文件后 `printf` 的输出"丢了"或顺序错乱 | 标准输出接文件时全缓冲，退出才 flush；崩溃时缓冲区直接丢失 | 诊断输出改用 `write`，或每次 `fflush(stdout)`，或崩溃前确保日志已落盘 |
+| 看到 `errno` 非零就断定刚才失败了 | 成功的调用也允许改 `errno`，而且没人会把它清零 | 只在返回 -1 或 NULL 后立刻读 `errno`，并先抄到局部变量 |
+| 打完日志再比较 `errno`，分支永远进不去 | `printf`/`fprintf` 自己可能修改 `errno` | `int e = errno;` 之后所有判断都用 `e`，日志里也打印 `e` |
+| `read` 返回 3（小于请求的 100）就报错退出 | 短读不是错误：管道、终端、信号打断都会造成 | 循环读到返回 0，累计偏移；`-1` 时判 `EINTR` 再决定重试 |
+| strace 看不到子进程或线程的系统调用 | 没加 `-f`，默认只跟主线程 | `strace -f -e trace=...`，输出行首会带 `[pid N]` |
+| 交叉编译后照抄 x86 的 syscall 编号 | 编号按架构不同（`write` 在 x86-64 是 1，在 arm64 是 64） | 只用 libc 封装；必须裸调时用 `SYS_xxx` 宏 |
+| `man 2 printf` 查不到手册页 | `printf` 是第 3 节的库函数，不是系统调用 | `man 3 printf`；用 `man -k` 按关键字搜 |
+
+### 下一步
+
+- [02 文件 IO：open / read / write / lseek / close](#part-02)：把本页提到的返回值、偏移、fd 语义落到具体 API 上。
+- [03 多路复用 IO：select / poll / epoll 的演进](#part-03)：fd 多了以后怎么同时等。
+- [系统编程 04 验证](#part-04)：用 strace、ltrace、perf 交叉验证，把本页的实验扩展成一套方法。
+- [嵌入式 Linux 课程导读](./)：回到上级栏目，补 shell、进程、文件系统这些背景。
+
+:::tip[学完自检]
+合上页面，试着回答这五个问题。答不上的那一条，就是该回去补的小节。
+
+- `printf` 的输出在什么情况下不会立刻出现在屏幕上？（stdio 缓冲那一节）
+- `read` 返回 0、返回 3、返回 -1 分别意味着什么？（三种返回值那张表）
+- 为什么 `int e = errno;` 必须写在 `fprintf` 前面？（errno 的 NOTES）
+- 你在代码里调 `open()`，为什么 strace 里出现的是 `openat`？（glibc 2.26 起换了底层系统调用）
+- 两个 fd 会共享文件偏移的前提是什么？（它们指向同一个打开文件描述）
+:::
+
+### 参考资料
+
+- [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html) 与 [syscalls(2)](https://man7.org/linux/man-pages/man2/syscalls.2.html)：前者给出各架构的陷入指令、编号寄存器、参数寄存器约定；后者明确写了 libc 封装把内核返回的负错误号取反、写进 `errno`、再返回 -1 的过程。支撑"用户态和内核态的边界"的表格与 errno 一节的前半段。
+- [errno(3)](https://man7.org/linux/man-pages/man3/errno.3.html)：`errno` 只在失败时有意义、成功调用可改 `errno`、永不清零、线程局部、打印前需保存。支撑 errno 的三条规则和 `ENOENT` 的文案。
+- [read(2)](https://man7.org/linux/man-pages/man2/read.2.html)：返回值 0 表示 EOF、短读不算错误、`EINTR`/`EBADF` 的含义，以及 Linux 单次传输上限 0x7ffff000 字节。支撑"短读"那条坑。
+- [open(2)](https://man7.org/linux/man-pages/man2/open.2.html)：fd 是进程 fd 表的下标且取最小可用编号、open file description 的共享规则、`/proc/pid/fd`、以及 glibc 2.26 起 `open()` 改用 `openat` 系统调用。支撑 fd 模型和"看到 openat 不是 bug"。
+- [man-pages(7)](https://man7.org/linux/man-pages/man7/man-pages.7.html)：手册 1 到 8 节的官方定义。支撑章节表。
+- [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html)：输出行格式（调用名、参数、返回值）、`-e trace=`、`-f`、`-c`、字符串默认截断到 32 字节。支撑验证里的命令和预期。
+- 内核源码的系统调用编号表：[`arch/x86/entry/syscalls/syscall_64.tbl`](https://raw.githubusercontent.com/torvalds/linux/master/arch/x86/entry/syscalls/syscall_64.tbl) 与 [`include/uapi/asm-generic/unistd.h`](https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/asm-generic/unistd.h)，支撑编号对照表。
+
+<a id="part-02"></a>
+
+## 02 文件 IO：open / read / write / lseek / close
+
+### 2.1 文件描述符 fd 的本质
+
+![文件描述符的三层结构：进程 fd 表 → 系统打开文件表（offset）→ inode，以及 dup2 如何实现 shell 重定向](/img/diagrams/linux-fd-table.svg)
+
+
+`open()` 返回一个**非负整数**叫文件描述符。它是什么？
+
+**fd 是当前进程"打开文件表"的一个下标（index）。**
+
+```mermaid
+graph TB
+    P["进程 task_struct"]
+    FDT["files_struct<br/>（该进程的文件描述符表）"]
+    IDX["fd 表<br/>0 → 文件对象 A<br/>1 → 文件对象 B<br/>2 → 文件对象 C<br/>3 → 文件对象 D ← 你 open 的"]
+    OF["struct file<br/>（打开的文件实例）<br/>含读写偏移量 f_pos、<br/>访问模式、指向 inode"]
+    INODE["inode（磁盘上的文件本体）"]
+    P --> FDT --> IDX --> OF --> INODE
+```
+
+**重要推论**：
+
+- fd 是**进程局部**的。你的 fd 3 和另一个进程的 fd 3 完全无关
+- fd 0/1/2 是启动时就开好的：**stdin / stdout / stderr**
+- 每次 `open` 后拿到的是**当前最小可用的** fd 编号
+- 一个文件可以被 `open` 多次，每次得到**独立的 fd 和独立的文件偏移量**
+
+实测：看进程的 fd 表
+
+```bash
+$ ls -l /proc/self/fd
+total 0
+lr-x------ 1 root root 64 Oct 18 00:34 0 -> pipe:[2980869]
+l-wx------ 1 root root 64 Oct 18 00:34 1 -> pipe:[2979438]
+l-wx------ 1 root root 64 Oct 18 00:34 2 -> pipe:[2978513]
+lr-x------ 1 root root 64 Oct 18 00:34 3 -> /proc/694858/fd
+```
+
+前三个是标准流（这里因为通过 SSH 管道执行，所以指向 `pipe:`）。
+
+```bash
+$ bash -c 'exec 7</etc/hostname; ls -l /proc/$$/fd | grep " 7 ->"'
+lr-x------ 1 root root 64 Oct 18 00:34 7 -> /etc/hostname
+```
+
+`exec 7<file` 是 shell 里手动打开 fd 的语法——**这证明 fd 就是个下标，你可以直接指定编号**。
+
+### 2.2 open：flags 与 mode
+
+```c
+#include <fcntl.h>
+int fd = open(const char *pathname, int flags, mode_t mode);
+```
+
+`flags`（可组合，用 `|`）必须**三选一**指定访问模式：
+
+| 访问模式（三选一） | 含义 |
+| --- | --- |
+| `O_RDONLY` | 只读 |
+| `O_WRONLY` | 只写 |
+| `O_RDWR` | 读写 |
+
+常用可选标志：
+
+| 标志 | 作用 |
+| --- | --- |
+| `O_CREAT` | 不存在则**创建**（此时必须传第三个参数 `mode`） |
+| `O_EXCL` | 配合 `O_CREAT`，**文件已存在则失败**（用于安全地创建，避免竞态） |
+| `O_TRUNC` | 若已存在且可写，则**截断为 0 长度** |
+| `O_APPEND` | 追加模式，每次写前自动移到文件尾 |
+| `O_NONBLOCK` | 非阻塞（对 FIFO、设备、socket 关键） |
+| `O_CLOEXEC` | exec 时自动关闭（**避免 fd 泄漏到子进程**，现代代码应默认加） |
+
+实测 `O_CREAT|O_EXCL` 的原子性：
+
+```c
+int fd = open("/tmp/labQ/created.txt", O_WRONLY|O_CREAT|O_EXCL, 0644);
+```
+
+```text
+O_CREAT|O_EXCL first: fd=3 errno=0
+O_CREAT|O_EXCL again: fd=-1 errno=17 (File exists)
+```
+
+第二次返回 `-1` 且 `errno=17`。**`O_EXCL` 保证了"检查是否存在"和"创建"是一个原子操作**——这是实现文件锁（lock file）的正确方式。
+
+:::warning[open 失败返回 -1，不是 0]
+`open` 成功返回**非负 fd**（可能是 0！），失败返回 **-1** 并设置 `errno`。
+
+**正确的判错写法是 `if (fd < 0)`，不是 `if (fd == 0)` 也不是 `if (!fd)`**。
+:::
+
+### 2.3 errno：错误码的正确用法
+
+```c
+#include <errno.h>       // errno 变量
+#include <string.h>      // strerror()
+int fd = open("/no/such/file", O_RDONLY);
+if (fd < 0) {
+    fprintf(stderr, "open failed: errno=%d (%s)\n", errno, strerror(errno));
+    // 或者更简洁：perror("open");
+}
+```
+
+实测：
+
+```text
+open failed: errno=2 (No such file or directory)
+```
+
+**errno 的两条铁律**：
+
+1. **只在函数返回错误时才有意义**。成功的函数也可能**顺手修改** errno，不要凭 errno 判断成败
+2. **errno 是线程局部的**（每个线程有独立副本），所以多线程下安全
+
+常见 errno：
+
+| errno | 值 | 含义 |
+| --- | --- | --- |
+| `EPERM` | 1 | 权限不足 |
+| `ENOENT` | 2 | 文件或目录不存在 |
+| `EINTR` | 4 | 被信号打断（**慢系统调用常见，需重试**） |
+| `EAGAIN` | 11 | 非阻塞下"暂时无数据"（与 `EWOULDBLOCK` 通常同值） |
+| `EACCES` | 13 | Permission denied |
+| `EEXIST` | 17 | 文件已存在 |
+| `EINVAL` | 22 | 无效参数 |
+
+### 2.4 read / write 的返回值陷阱
+
+```c
+ssize_t read(int fd, void *buf, size_t count);
+```
+
+返回值 `ssize_t`（**有符号**）：
+
+| 返回值 | 含义 |
+| --- | --- |
+| `> 0` | 实际读到的字节数。**可能小于你要求的 count！** |
+| `0` | **到达文件末尾（EOF）**（对 socket 表示对方关闭连接） |
+| `-1` | 出错，查 errno |
+
+实测：
+
+```c
+write(fd, "abc", 3);
+lseek(fd, 0, SEEK_SET);
+ssize_t n = read(fd, b, 10);   // 请求 10 字节，只有 3 字节
+n = read(fd, b, 10);           // 再次读
+```
+
+```text
+read -> 3 (bytes available)
+read at EOF -> 0 (0 means EOF)
+```
+
+:::danger["短读"是常态，不是异常]
+`read(fd, buf, 4096)` **不保证**返回 4096。它可能因为：
+
+- 文件只剩 3 字节 → 返回 3
+- 网络包只到了一部分 → 返回部分
+- 被信号打断 → 返回 -1/EINTR
+
+**正确写法是循环读**，尤其是网络编程：
+
+```c
+ssize_t read_full(int fd, void *buf, size_t count) {
+    size_t got = 0;
+    while (got < count) {
+        ssize_t n = read(fd, (char *)buf + got, count - got);
+        if (n < 0) {
+            if (errno == EINTR) continue;   // 被信号打断，重试
+            return -1;
+        }
+        if (n == 0) break;                  // EOF
+        got += n;
+    }
+    return got;
+}
+```
+:::
+
+### 2.5 lseek：移动文件偏移量
+
+```c
+off_t lseek(int fd, off_t offset, int whence);
+```
+
+| `whence` | 含义 |
+| --- | --- |
+| `SEEK_SET` | 从文件开头算 |
+| `SEEK_CUR` | 从当前位置算 |
+| `SEEK_END` | 从文件末尾算 |
+
+实测：
+
+```c
+int fd = open("seek.txt", O_RDWR|O_CREAT|O_TRUNC, 0644);
+write(fd, "ABCDEFGH", 8);
+// 写完后偏移量自动前进
+```
+
+```text
+after write  off=8
+read 4 -> ABCD off=4
+SEEK_END off=8
+```
+
+**要点**：`write` 和 `read` 都会**自动推进文件偏移量**。这就是为什么连续 `read` 会读到后续内容，而不需要你手动 seek。
+
+特殊用法：
+
+```c
+lseek(fd, 0, SEEK_END);          // 获取文件大小（返回值就是大小）
+off_t hole = lseek(fd, 1000000, SEEK_END);  // 可以 seek 到文件末尾之后，制造"空洞"（稀疏文件）
+```
+
+### 3. 标准 IO 与缓冲
+
+#### 3.1 三层关系
+
+| 层次 | API | 特点 |
+| --- | --- | --- |
+| 系统调用 | `open` `read` `write` `close` | 无缓冲，每次调用进内核 |
+| **标准 IO（stdio）** | `fopen` `fread` `fwrite` `printf` `fprintf` | **带缓冲**，减少系统调用次数 |
+| fd 层 | `fdopen` `fileno` | 两者互转 |
+
+标准 IO 的核心价值：**缓冲**。写 1000 次 1 字节，系统调用版要进内核 1000 次；stdio 版攒够缓冲区（通常 4096 字节）才 flush 一次。
+
+#### 3.2 三种缓冲模式
+
+| 模式 | 何时真正写入 | 典型对象 |
+| --- | --- | --- |
+| **全缓冲 `_IOFBF`** | 缓冲区满，或显式 `fflush` | **普通文件**（重定向到文件时） |
+| **行缓冲 `_IOLBF`** | 遇到 `\n`，或缓冲区满 | **终端**（tty） |
+| **无缓冲 `_IONBF`** | 立即写 | **stderr**（默认） |
+
+**并且这个模式是自动切换的**：`stdout` 连到终端时是行缓冲，重定向到文件/管道时变成**全缓冲**。
+
+实测三种模式：
+
+```c
+#include <stdio.h>
+#include <unistd.h>
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);      /* 无缓冲 */
+    printf("[unbuffered]");
+    setvbuf(stdout, NULL, _IOLBF, 0);      /* 行缓冲 */
+    printf("[line]\n");
+    setvbuf(stdout, NULL, _IOFBF, 0);      /* 全缓冲 */
+    printf("[full-no-newline]");
+    fflush(stdout);
+    printf("[full-flushed]\n");
+    return 0;
+}
+```
+
+```text
+[unbuffered][line]
+[full-no-newline][full-flushed]
+```
+
+#### 3.3 经典谜题：程序输出"不见了"
+
+**场景**：板子上跑一个程序，串口能看到输出；但你把它重定向到文件，文件里**空的**。或者反过来：程序崩溃了，日志里少了最后几句。
+
+**原因**：`printf` 是全缓冲（重定向到文件时），缓冲区没满也没 `fflush` 时，数据还在用户态内存里没进内核。程序若异常终止（`_exit`、`abort`、被 `kill -9`），**缓冲区数据就丢了**。
+
+```mermaid
+graph TB
+    A["printf('hello')"] --> B{"缓冲区满了吗？"}
+    B -->|否| C["留在用户态缓冲区<br/>（进程内存里）"]
+    B -->|是| D["调用 write() 进内核"]
+    C --> E{"程序怎么结束的？"}
+    E -->|"正常 return/exit<br/>会 flush"| D
+    E -->|"崩溃 / _exit / kill -9<br/>不 flush"| F["数据丢失 ✗"]
+    D --> G["内核 → 文件/终端"]
+```
+
+**解决方案**：
+
+1. 关键日志后加 `fflush(stdout)`
+2. 设为无缓冲：`setvbuf(stdout, NULL, _IONBF, 0)`
+3. 用 `stderr`（默认无缓冲）写日志
+4. 用行缓冲：`setvbuf(stdout, NULL, _IOLBF, 0)`
+
+:::tip[嵌入式调试建议]
+板子上调试用串口时，如果 printf 输出看着"延迟"或"缺尾部"，**第一件事就是加 `fflush(stdout)` 或改用 `stderr`**。这个问题在嵌入式上特别常见，因为很多程序是"跑着跑着被断电"的。
+
+写 daemon 时更要注意：**不要用 printf 写日志而不 flush**，用 `syslog` 或显式 `fflush`。
+:::
+
+#### 3.4 stderr 为什么默认无缓冲
+
+**为了错误信息不丢**。程序崩溃时，你最需要的就是错误信息，如果它还在缓冲区里就本末倒置了。
+
+实测（前面出现过的现象）：
+
+```bash
+$ ./buf
+no newline
+[stderr unbuffered]
+```
+
+注意 stderr 的内容虽然写在后面，但**先出现**（因为它立即输出，而 stdout 的内容是程序退出时才 flush 的）。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 多路复用 IO：select / poll / epoll 的演进
+
+### 4.1 问题：怎么同时监听多个 fd
+
+写一个服务器要同时处理多个客户端，或者一个嵌入式程序要同时监听**串口 + 网络 + 按键**，怎么办？
+
+| 方案 | 问题 |
+| --- | --- |
+| 每个 fd 一个进程/线程 | 开销大，线程多了调度成本上升 |
+| **非阻塞 + 轮询（busy loop）** | CPU 100% 空转 |
+| **多路复用（select/poll/epoll）** | ✅ 一个线程监听多个 fd，有事件才唤醒 |
+
+### 4.2 select：最老的方案
+
+```c
+fd_set readfds;
+FD_ZERO(&readfds);
+FD_SET(fd1, &readfds);
+FD_SET(fd2, &readfds);
+struct timeval tv = { .tv_sec = 1, .tv_usec = 0 };
+int n = select(maxfd + 1, &readfds, NULL, NULL, &tv);
+if (FD_ISSET(fd1, &readfds)) { /* fd1 可读 */ }
+```
+
+**select 的三个致命缺点**：
+
+1. **fd 数量有硬上限 `FD_SETSIZE`（1024）**
+2. **每次调用都要把 fd 集合从用户态拷贝到内核态**（`fd_set` 是位图）
+3. **返回后你不知道哪些就绪，必须从头到尾遍历所有 fd**（`FD_ISSET` 一个个问）
+
+实测 `fd_set` 的大小：
+
+```text
+sizeof(fd_set)=128 -> FD_SETSIZE=1024
+```
+
+128 字节 × 8 bit = 1024 位 = **最多监听 1024 个 fd**。这是编译期固定的，**改不了**（除非重编内核和 glibc）。
+
+### 4.3 poll：去掉了数量限制
+
+```c
+struct pollfd fds[2];
+fds[0].fd = fd1; fds[0].events = POLLIN;
+fds[1].fd = fd2; fds[1].events = POLLIN;
+int n = poll(fds, 2, 1000);          // 超时 1000ms
+if (fds[0].revents & POLLIN) { /* fd1 可读 */ }
+```
+
+改进：
+
+- ✅ **没有 1024 限制**（用数组）
+- ✅ 用 `revents` 分离"关注的事件"和"发生的事件"，不用每次重建集合
+- ❌ **仍然要每次拷贝整个数组到内核**
+- ❌ **返回后仍要线性扫描**（O(n)）
+
+实测：
+
+```text
+poll(1 fd)   -> 1 revents=0x1
+```
+
+`revents=0x1` 就是 `POLLIN`。
+
+### 4.4 epoll：真正的 O(就绪数)
+
+![select / poll / epoll 监听大量 fd 的差别：前两者每次全量扫描，epoll 靠回调把就绪 fd 放进链表](/img/diagrams/linux-epoll.svg)
+
+
+epoll 把"注册"和"等待"**分开**：
+
+```c
+int ep = epoll_create1(0);                     // 1. 创建 epoll 实例（内核里建红黑树 + 就绪链表）
+struct epoll_event ev = { .events = EPOLLIN, .data.fd = fd1 };
+epoll_ctl(ep, EPOLL_CTL_ADD, fd1, &ev);        // 2. 注册关注的 fd（只需一次！）
+
+struct epoll_event out[8];
+int n = epoll_wait(ep, out, 8, 100);           // 3. 等待，返回就绪的事件
+for (int i = 0; i < n; i++) {                  //    只需遍历就绪的 n 个
+    handle(out[i].data.fd);
+}
+```
+
+**epoll 为什么快？**
+
+| 方面 | select/poll | epoll |
+| --- | --- | --- |
+| 注册 | **每次调用都要传全部 fd 集合** | **注册一次**（`epoll_ctl`），内核记在红黑树里 |
+| 内核查找 | 每次线性扫描所有 fd | 红黑树 O(log n) 查找 |
+| 就绪通知 | 全量扫描才知道谁就绪 | **就绪链表**直接给出就绪的 fd |
+| 返回后 | 要遍历**所有** fd 找就绪的 | 只遍历**就绪的** n 个 |
+| 复杂度 | **O(n)**（n = 监听的 fd 总数） | **O(就绪数)** |
+| fd 上限 | 1024（select） | 受 `ulimit -n` 限制，通常十万级 |
+
+```mermaid
+graph TB
+    subgraph EP["epoll 内核对象"]
+        RB["红黑树 rbr<br/>存放所有注册的 fd<br/>O(log n) 增删查"]
+        RD["就绪链表 rdllist<br/>事件发生时内核回调把 fd 挂进来"]
+    end
+    CTL["epoll_ctl(ADD/MOD/DEL)<br/>只调用一次"] --> RB
+    HW["硬件中断 / 数据到达"] --> CB["ep_poll_callback<br/>（挂在 fd 的等待队列上）"]
+    CB --> RD
+    WAIT["epoll_wait()<br/>直接检查 rdllist 是否非空"] --> RD
+    WAIT --> RET["返回就绪事件数组<br/>O(就绪数)"]
+```
+
+**关键洞察**：epoll 不需要"轮询检查"，而是**事件驱动**——数据到达时硬件中断触发内核回调，把对应 fd 挂进就绪链表。`epoll_wait` 只需要看链表空不空。
+
+实测三者对比：
+
+```text
+select(1 fd) -> 1
+poll(1 fd)   -> 1 revents=0x1
+epoll fd=3 -> 0 events
+sizeof(fd_set)=128 -> FD_SETSIZE=1024
+sizeof(struct epoll_event)=12
+```
+
+### 4.5 epoll 事件常量（实测值）
+
+```text
+EPOLLIN=0x1 EPOLLOUT=0x4 EPOLLERR=0x8 EPOLLHUP=0x10
+EPOLLET=0x80000000 EPOLLONESHOT=0x40000000 EPOLLRDHUP=0x2000
+EPOLL_CTL_ADD=1 DEL=2 MOD=3
+```
+
+| 常量 | 含义 |
+| --- | --- |
+| `EPOLLIN` | 可读（有数据或对方关闭） |
+| `EPOLLOUT` | 可写（发送缓冲区有空间） |
+| `EPOLLRDHUP` | **对端关闭了写（半关闭）**。（Linux 2.6.17 起） |
+| `EPOLLERR` | 出错（**即使没注册也会返回**） |
+| `EPOLLHUP` | 挂断 |
+| `EPOLLET` | **边沿触发**模式 |
+| `EPOLLONESHOT` | 只触发一次，之后需重新注册（多线程场景用） |
+
+### 4.6 LT vs ET：实测差异（重点）
+
+- **LT（Level Triggered，水平触发）**：**默认模式**。只要 fd 处于"可读"状态，每次 `epoll_wait` 都会通知你。你这次没读完？**下次还会再通知**。
+- **ET（Edge Triggered，边沿触发）**：只在**状态发生变化**时通知一次（比如"从不可读变成可读"）。如果你这次没读完，**不会再通知**。
+
+实测程序：向 pipe 写入 10 字节，但每次只读 4 字节，观察 epoll 是否继续通知。
+
+```c
+static void run(int edge) {
+    int pfd[2];
+    pipe(pfd);
+    set_nonblock(pfd[0]);
+    int ep = epoll_create1(0);
+    struct epoll_event ev;
+    ev.events = EPOLLIN | (edge ? EPOLLET : 0);
+    ev.data.fd = pfd[0];
+    epoll_ctl(ep, EPOLL_CTL_ADD, pfd[0], &ev);
+
+    write(pfd[1], "0123456789", 10);   /* 写入 10 字节，但只读 4 字节 */
+
+    struct epoll_event out[4];
+    for (int round = 1; round <= 3; round++) {
+        int n = epoll_wait(ep, out, 4, 100);
+        if (n <= 0) { printf("  round %d: epoll_wait -> %d (timeout/end)\n", round, n); break; }
+        char buf[5];
+        ssize_t r = read(out[0].data.fd, buf, 4);
+        buf[r > 0 ? r : 0] = 0;
+        printf("  round %d: epoll_wait -> %d, read %zd bytes: \"%s\"\n", round, n, r, buf);
+    }
+}
+```
+
+**实测输出**：
+
+```text
+LT (level-triggered, 默认):
+  round 1: epoll_wait -> 1, read 4 bytes: "0123"
+  round 2: epoll_wait -> 1, read 4 bytes: "4567"
+  round 3: epoll_wait -> 1, read 2 bytes: "89"
+ET (edge-triggered, EPOLLET):
+  round 1: epoll_wait -> 1, read 4 bytes: "0123"
+  round 2: epoll_wait -> 0 (timeout/end)
+```
+
+**对比极其清晰**：
+
+- **LT**：三次 `epoll_wait` 都返回 1，把 10 字节分三次读完（4+4+2）
+- **ET**：第一次返回 1，读走 4 字节；第二次**超时返回 0**——剩下的 6 字节**永远不会被通知**
+
+:::danger[ET 模式的铁律：必须一次读完]
+如果你用 ET 模式，**收到通知后必须循环读到 `EAGAIN`**，否则剩下的数据会"卡死"（除非有新数据到达再次触发边沿）。
+
+```c
+// ET 模式下的正确读法
+while (1) {
+    ssize_t n = read(fd, buf, sizeof buf);
+    if (n > 0) { process(buf, n); continue; }
+    if (n < 0 && errno == EAGAIN) break;   // 读完了
+    if (n == 0) { /* 对端关闭 */ break; }
+    // 其他错误
+}
+```
+
+**并且 ET 模式必须配合非阻塞 fd**（`O_NONBLOCK`），否则最后一次 `read` 会阻塞住整个循环。
+:::
+
+:::tip[什么时候用 ET？]
+- **LT 是默认，也是绝大多数场景的正确选择**：更简单、更安全
+- **ET 的优势**：减少事件触发次数，在高并发下略省开销（nginx 用了 ET）
+- 代价是代码复杂度大幅上升，漏读一次就是难以排查的 bug
+
+**建议**：除非你明确知道自己在做什么并且有性能压测数据，否则用 LT。
+:::
+
+### 5. 其他常用系统调用
+
+#### 5.1 ioctl：设备的万能接口
+
+`read/write` 只能传数据流，设备还需要"控制"操作（设置波特率、查询 GPIO 方向、获取屏幕分辨率），这些走 `ioctl`：
+
+```c
+int ioctl(int fd, unsigned long request, ...);
+```
+
+- 每个设备驱动定义自己的 `request` 命令码
+- 这是"一切皆文件"里**不优雅但必需**的补充
+
+嵌入式例子：I2C 通过 `/dev/i2c-0` + `ioctl(I2C_RDWR)` 通信；SPI 通过 `/dev/spidev0.0` + `ioctl(SPI_IOC_MESSAGE)`。
+
+#### 5.2 mmap：把文件映射到内存
+
+```c
+void *addr = mmap(NULL, length, PROT_READ|PROT_WRITE, MAP_SHARED, fd, offset);
+```
+
+映射后**像访问内存数组一样访问文件内容**，省去 read/write 的拷贝。嵌入式上常用于：
+
+- 访问**硬件寄存器**（把 `/dev/mem` 的物理地址映射进来，用户态直接操作寄存器）
+- 大文件随机访问
+- 进程间共享内存（`MAP_SHARED` + 匿名映射）
+
+:::warning[mmap 硬件寄存器不是好做法]
+用户态 mmap `/dev/mem` 直接操作寄存器虽然方便，但**绕过了内核驱动的所有保护**，多个进程互相打架，且不可移植。
+
+正确做法是**写内核驱动**（见 [内核与驱动入门](./kernel)），用户态只通过 `read/write/ioctl` 交互。只有快速原型验证时才用 mmap 寄存器。
+:::
+
+#### 5.3 动态加载：dlopen / dlsym
+
+运行时加载共享库（插件机制的底层）。实测：
+
+```c
+void *h = dlopen("/tmp/labM/libadd.so", RTLD_NOW);
+int (*add)(int, int) = dlsym(h, "add");
+printf("dlsym add -> %p, add(3,4)=%d\n", (void*)add, add(3,4));
+```
+
+```text
+dlsym add -> 0x7f0f319e70f9, add(3,4)=7
+```
+
+编译时**不需要**链接该库，但要加 `-ldl`。
+
+#### 5.4 资源限制 ulimit
+
+```bash
+$ ulimit -a | head -8
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 15417
+max locked memory           (kbytes, -l) 8192
+max memory size             (kbytes, -m) unlimited
+```
+
+嵌入式上最常调的是：
+
+| 项 | 意义 |
+| --- | --- |
+| `-n`（open files） | **最大打开文件数**，高并发服务器必调，也是 epoll 能监听的 fd 上限 |
+| `-c`（core file） | core dump 大小，**调试段错误时要 `ulimit -c unlimited`** |
+| `-s`（stack size） | 栈大小 |
+
+注意上面 `core file size` 是 **0**，意味着**崩溃时不产生 core 文件**——这是 Debian 默认，调试时要手动打开。
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 系统编程 04 验证
+
+板子上跑着你自己写的采集程序：日志里没有报错，但就是没有数据。你加了几行 `printf`，输出时有时无；换一台机器又正常。到这一步继续读源码收益很低，你需要的是**证据**：程序到底调用了哪些系统调用、哪个返回了什么 `errno`、在哪儿阻塞了多久。
+
+这页是 sysprog 系列的收尾：[01](#part-01) 讲系统调用是什么，[02](#part-02) 讲文件 IO 怎么写，[03](#part-03) 讲多路复用怎么选；本页只讲**怎么验证它们真的按你以为的方式发生了**。同一条命令在开发机和板子上跑出来的结果不一样，往往就是这页要解释的东西。
+
+:::tip[读法]
+不要把本页当成工具参数手册。每个实验都按"目的 → 命令 → 预期 → 判断依据 → 失败对照"组织，先想清楚要看哪一层，再选工具。工具之间的结论要能互相印证，单一工具的输出了不起是线索。
+:::
+
+### 原理
+
+#### 四个观测层
+
+系统调用是用户态和内核态之间的一条窄缝。你能站的位置只有四个，越往下越接近真相，也离自己的代码越远。
+
+| 观测层 | 代表工具 | 能看到什么 | 代价与限制 |
+| --- | --- | --- | --- |
+| C 库调用 | `ltrace`、gdb 断点 | 函数名、参数、返回值 | 只对动态链接有效；`ltrace` 依赖原型库才能正确打印参数 |
+| 系统调用边界 | `strace`、gdb `catch syscall` | 调用名、寄存器参数、返回值、`errno` | 基于 `ptrace`，每次进出都停，目标明显变慢；被跟踪的 setuid 程序拿不到有效特权 |
+| 内核 tracepoint | `perf trace`、ftrace、eBPF | 全系统或指定进程的调用流与耗时 | 需要权限；非特权用户读 `raw_syscalls` 会被 `perf_event_paranoid` 挡住 |
+| 进程当下状态 | `/proc/PID/syscall`、`fd`、`fdinfo` | 此刻阻塞在哪个调用、参数是什么、打开了哪些 fd | 只是快照；进程在跑时文件里只有 `running` |
+
+`strace` 和 `ltrace` 都在用户态借 `ptrace` 让目标在边界上停下来，所以它们看到的是"程序真的执行了什么"，而不是"源码写了什么"。[01](#part-01) 已经用 gdb 演示过这个机制，本页把它变成可复用的排查流程。
+
+#### 两种让目标停下的方式
+
+```mermaid
+flowchart TD
+    A["程序调用 printf"] --> B["glibc 缓冲区"]
+    B --> C["write 封装函数"]
+    C --> D["syscall 指令陷入内核"]
+    D --> E["内核 sys_write"]
+    E --> F["VFS 到驱动"]
+    L1["ltrace 或 gdb 断点：看 C 库调用"] -.-> B
+    L2["strace 或 gdb catch syscall：看入口与返回值"] -.-> D
+    L3["perf trace：内核 tracepoint 记录"] -.-> E
+    L4["/proc/PID/syscall：采样当前阻塞点"] -.-> D
+```
+
+`ptrace` 模式的本质是：目标每执行一次系统调用，内核在**入口**和**出口**各让它停一次，跟踪器读完寄存器再放行。`strace` 把这两次合并成一行打印；gdb 则老老实实停两次，所以批处理脚本里 `continue` 的次数要对得上。`perf trace` 走的是另一条路：打开 `raw_syscalls` tracepoint，由内核把事件写进环形缓冲区，跟踪器不参与每次切换，开销小得多，但代价是需要权限。
+
+#### 三个必须先接受的语义
+
+1. **工具显示的是 ABI，不是你的源码。** 你写 `open`，`strace` 里通常是 `openat`；你写 `printf`，`strace` 里只有 `write`。这不是工具出错，是 glibc 把封装拆成了更适合内核接口的形式。
+2. **一次调用在 gdb 里是两次停顿。** `catch syscall` 默认同时抓"进入"和"返回"，所以"抓到一次 write"实际会停两回。
+3. **全量输出没有用，过滤才是技能。** 一个动态链接程序启动阶段就有几十次 `openat`，不会过滤的 `strace` 输出等于没有输出。
+
+#### 先问自己怀疑哪一层
+
+| 症状 | 先看的层 | 理由 |
+| --- | --- | --- |
+| 配置文件打不开、路径不对 | `strace -e trace=%file` | 每次 `openat` 的完整路径和 `errno` 都在 |
+| 日志丢了、顺序乱了 | `strace -e trace=write` 加 [02](#part-02) 的缓冲知识 | `printf` 不过边界，只有 `write` 算数 |
+| 库函数参数不对、返回值怪 | `ltrace -e '函数名'` | 停在 PLT，参数和返回值都能打印 |
+| 进程卡住不动 | `/proc/PID/syscall` | 直接看它阻塞在哪个调用、参数是什么 |
+| 偶发慢、抖动 | `perf trace -s` 或 `--duration 1` | 单次调用耗时和分布比"感觉慢"可靠 |
+| 子进程行为异常 | `strace -f` | 不加 `-f` 只跟主线程，子进程一行都没有 |
+
+### 怎么做
+
+#### 第 0 步：准备环境
+
+```bash
+$ gcc --version | head -1
+$ command -v strace ltrace gdb perf
+$ strace -V | head -1
+$ perf version
+$ cat /proc/sys/kernel/perf_event_paranoid
+```
+
+缺 `strace` / `ltrace` / `gdb` 就用发行版的包管理器装。`perf` 在 Debian/Ubuntu 上通常来自 `linux-perf` 包，具体包名和版本以你的发行版为准；`perf` 与内核版本不匹配时，部分事件可能不可用。
+
+编译统一用 `-O0 -g -Wall`：
+
+```bash
+$ gcc -O0 -g -Wall -o /tmp/sw/probe /tmp/sw/probe.c
+```
+
+`-O0` 不是为了"好调试"这种笼统理由，而是因为 `-O2` 会把局部变量优化掉、把调用内联，断点和打印的对应关系就断了。板子上交叉编译时换成 `aarch64-linux-gnu-gcc` 加同样参数，调试端用 `gdb-multiarch` 连 `gdbserver`，细节见[调试与优化](./debug)。
+
+#### 第 1 步：写一个最小复现程序
+
+原则只有三条：一个程序只做一件可疑的事；输入固定（本页用 `/tmp/sw/data.txt`）；输出路径固定。下一节给了三个这样的程序，加起来不到 60 行，覆盖失败 `open`、短读、`malloc`、`write`、阻塞 `read` 五类现场。
+
+#### 第 2 步：用 strace 看边界
+
+```bash
+$ strace -P /tmp/sw/data.txt -s 32 /tmp/sw/probe       # 只看这个路径相关的调用
+$ strace -e trace=%file -f -o /tmp/sw/t.log /tmp/sw/probe
+$ strace -tt -T -e trace=read,write /tmp/sw/probe      # 时间戳 + 单次耗时
+$ strace -c -e trace=openat,read,write,close /tmp/sw/probe
+$ strace -y -e trace=read /tmp/sw/probe                # fd 旁标出路径
+$ strace -p $(pgrep -n probe)                          # 附加到已经在跑的进程
+```
+
+几个默认值要知道，否则会误判：跟踪输出默认写到 **stderr**（用 `-o` 改）；字符串默认只打印 **32 字节**，更长的部分显示成 `...`（用 `-s` 改）；不加 `-f` 不跟子进程。
+
+#### 第 3 步：用 ltrace 看库函数层
+
+```bash
+$ ltrace -e 'malloc+free' -o /tmp/sw/lt.log /tmp/sw/probe
+$ ltrace -S -e 'read+write' /tmp/sw/probe     # 同时打印系统调用与库调用
+$ ltrace -l libc.so.6 -e 'printf' /tmp/sw/probe
+```
+
+`ltrace` 跟踪的是 PLT 跳转，也就是"动态库调用"。静态链接的程序没有 PLT，它会提示无法跟踪或者干脆没有输出，这不是工具坏了，换 `strace` 即可。它还需要原型库（prototype library）才能把参数按类型打印出来，参数显示成裸数字时先怀疑原型库缺失。
+
+#### 第 4 步：没有 strace 时用 gdb 兜底
+
+很多嵌入式根文件系统里根本没有 `strace`。gdb 的 `catch syscall` 一样能停在边界上：
+
+```bash
+$ gdb -q -batch -x /tmp/sw/w.gdb /tmp/sw/onewrite
+```
+
+脚本见下一节。要点有三个：`catch syscall write` 按名字抓，名字来自 gdb 内置的系统调用数据库；也可以写编号（如 `catch syscall 1`），在 gdb 不认识名字时反而可靠；一次调用会停两次，脚本里的 `continue` 要成对安排。
+
+#### 第 5 步：用 perf trace 看全局
+
+```bash
+$ perf trace -e openat,read,close --max-events 200 /tmp/sw/probe
+$ perf trace -s -e openat,read,write /tmp/sw/probe    # 按线程汇总次数与耗时
+$ perf trace -p $(pgrep -n probe)                     # 附加到运行中的进程
+$ perf trace -F all --max-events 5 /tmp/sw/probe      # 顺带看缺页
+```
+
+非特权用户读 `raw_syscalls` tracepoint 会被 `perf_event_paranoid` 挡住。内核文档写得很清楚：值为 `-1` 时不做限制；大于等于 0 时就把 raw tracepoint 和 ftrace 函数跟踪排除在外。所以要么用 root，要么给 perf 可执行文件 `CAP_PERFMON`，要么临时 `sudo perf trace`。不要为了省事把 `-1` 永久写进 `sysctl.conf`，那等于关掉了这类数据的访问控制。
+
+#### 第 6 步：用 /proc 做零工具快照
+
+板子上什么工具都没有时，`/proc` 仍然在：
+
+```bash
+$ /tmp/sw/blocked & pid=$!
+$ cat /proc/$pid/syscall
+$ ls -l /proc/$pid/fd
+$ cat /proc/$pid/fdinfo/3
+$ kill $pid
+```
+
+`/proc/PID/syscall` 的格式是"调用号 + 六个参数寄存器 + 栈指针 + 程序计数器"，进程在运行而没有阻塞时内容只有 `running`，阻塞在非系统调用处时调用号显示 `-1`。这个文件要求 `CONFIG_HAVE_ARCH_TRACEHOOK`，并且读取权限受 ptrace 访问模式检查。
+
+### 代码
+
+三个程序都只依赖 libc，在 x86_64 和 ARM64 上都能编译；文中标注的寄存器名和调用号差异只影响观察方式，不影响程序本身。
+
+#### probe.c：一次失败 open、一次短读、一次 malloc、一次 write
+
+```c
+/* probe.c
+ * 编译：gcc -O0 -g -Wall -o /tmp/sw/probe /tmp/sw/probe.c
+ * 准备：mkdir -p /tmp/sw && printf '0123456789ABCDEF' > /tmp/sw/data.txt
+ */
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main(void) {
+    int bad = open("/tmp/sw/missing.conf", O_RDONLY);
+    printf("bad open -> %d, errno=%d\n", bad, errno);
+
+    int fd = open("/tmp/sw/data.txt", O_RDONLY);
+    if (fd < 0) {
+        perror("open data.txt");
+        return 1;
+    }
+
+    char buf[64];
+    ssize_t n = read(fd, buf, sizeof buf);
+    printf("read %zd of %zu\n", n, sizeof buf);
+    close(fd);
+
+    void *p = malloc(32);
+    printf("malloc -> %p\n", p);
+    free(p);
+
+    write(1, "done\n", 5);
+    return 0;
+}
+```
+
+#### onewrite.c：只做一次 write，方便 gdb 数停点
+
+```c
+/* onewrite.c
+ * 编译：gcc -O0 -g -o /tmp/sw/onewrite /tmp/sw/onewrite.c
+ */
+#include <unistd.h>
+
+int main(void) {
+    write(1, "hi\n", 3);
+    return 0;
+}
+```
+
+#### blocked.c：阻塞在 read，供 /proc 采样
+
+```c
+/* blocked.c
+ * 编译：gcc -O0 -g -o /tmp/sw/blocked /tmp/sw/blocked.c
+ */
+#include <unistd.h>
+
+int main(void) {
+    int p[2];
+    if (pipe(p) != 0) return 1;
+    char b[8];
+    read(p[0], b, sizeof b);   /* 自己持有写端，数据永远不会来 */
+    return 0;
+}
+```
+
+#### w.gdb：gdb 批处理脚本
+
+```text
+set pagination off
+catch syscall write
+run
+printf "enter: fd=%d buf=%p len=%ld\n", $rdi, $rsi, $rdx
+continue
+printf "return: rax=%ld\n", $rax
+continue
+quit
+```
+
+上面四个 `$rdi` / `$rsi` / `$rdx` / `$rax` 是 x86_64 的写法。ARM64 上前三个参数在 `x0`～`x2`，返回值在 `x0`，同一份脚本要改寄存器名；各架构的参数寄存器表见 [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html)。
+
+#### 一次性编译并跑起来
+
+```bash
+$ mkdir -p /tmp/sw
+$ printf '0123456789ABCDEF' > /tmp/sw/data.txt
+$ gcc -O0 -g -Wall -o /tmp/sw/probe     /tmp/sw/probe.c
+$ gcc -O0 -g -Wall -o /tmp/sw/onewrite  /tmp/sw/onewrite.c
+$ gcc -O0 -g -Wall -o /tmp/sw/blocked   /tmp/sw/blocked.c
+$ /tmp/sw/probe
+```
+
+预期现象：`/tmp/sw/probe` 先打印一行 `bad open -> -1, errno=2`，再打印 `read 16 of 64`，中间还会打印一个 `malloc -> 0x...` 的地址，最后打印 `done`。判断依据：`/tmp/sw/data.txt` 内容正好 16 字节，而 `read` 请求 64 字节，所以返回值是 16 而不是 64；`open` 失败返回 -1，`errno` 被置为 `ENOENT`（值为 2）。
+
+### 验证
+
+#### 实验 1：strace 定位"文件没打开"
+
+目的：确认失败发生在哪个路径、返回了什么错误，而不是靠猜。
+
+```bash
+$ strace -P /tmp/sw/data.txt -s 32 /tmp/sw/probe
+```
+
+预期输出（`-P` 把无关调用都滤掉了）：
+
+```text
+openat(AT_FDCWD, "/tmp/sw/data.txt", O_RDONLY) = 3
+read(3, "0123456789ABCDEF", 64) = 16
+close(3) = 0
++++ exited with 0 +++
+```
+
+判断依据：`openat` 返回 3 说明 fd 3 是本次打开拿到的（0/1/2 已被标准流占用）；`read` 请求 64 只返回 16，是文件只有 16 字节导致的**短读**，不是错误；`close` 返回 0。把 `-P` 去掉再看一次，会多出动态链接器打开 libc 的一串 `openat`，那是启动阶段的行为，与 `main` 无关。
+
+用 `-y` 可以让 fd 后面直接跟出路径，避免"3 到底是哪个文件"的猜测：
+
+```text
+read(3</tmp/sw/data.txt>, "0123456789ABCDEF", 64) = 16
+```
+
+要回答"到底调了多少次"，用汇总而不是肉眼数：
+
+```bash
+$ strace -c -w -e trace=openat,read,write,close /tmp/sw/probe
+```
+
+`-c` 的表里 `calls` 是次数、`errors` 是失败次数；默认统计的是系统调用时间，加 `-w` 才按墙钟统计，比较阻塞类调用时别把两者混着看。
+
+失败对照：
+
+- 只写 `-e trace=open` 却一行都抓不到：glibc 把 `open` 实现成 `openat`，改成 `-e trace=openat` 或 `-e trace=%file`。
+- 把 `openat` 的返回值 `3` 当成"打开了 3 个文件"：返回值是 fd，不是计数。
+- 看到 `= -1 ENOENT` 就去改权限：`ENOENT` 是路径不存在，权限问题会是 `EACCES`。
+
+#### 实验 2：ltrace 与 strace 分层对账
+
+目的：证明"库函数调用"和"系统调用"不是一一对应的。
+
+```bash
+$ ltrace -e 'malloc+free' -o /tmp/sw/lt.log /tmp/sw/probe
+$ grep 'malloc(32)' /tmp/sw/lt.log
+$ strace -e trace=brk,mmap -o /tmp/sw/st.log /tmp/sw/probe
+```
+
+预期输出（地址随进程变化，这里用 `...` 代替）：
+
+```text
+malloc(32) = 0x55a1c0e2a2a0
+free(0x55a1c0e2a2a0) = <void>
+```
+
+判断依据：`malloc` 返回的指针和 `free` 收到的指针是同一个；而在 `strace` 的 `brk`/`mmap` 记录里，通常找不到与这次 32 字节分配一一对应的行。原因不是 `strace` 漏了，而是 glibc 的小对象分配走的是堆内的空闲链表，只有堆不够用时才向内核要内存。
+
+失败对照：
+
+- `ltrace` 一行都没有：程序是静态链接的，没有 PLT 可拦；改用 `strace` 或 gdb。
+- `grep 'malloc(32)'` 匹配到多条：`printf` 第一次输出时会自己分配缓冲区，也会调用 `malloc`，按参数值区分哪条是你的。
+- 认为"没有 `mmap` 就是没分配内存"：`brk` 扩堆同样能拿到内存，两个都要看。
+
+#### 实验 3：gdb catch syscall 抓参数与返回值
+
+目的：在没有 `strace` 的环境里，仍然能拿到"哪个 fd、多少字节、返回多少"。
+
+```bash
+$ gdb -q -batch -x /tmp/sw/w.gdb /tmp/sw/onewrite
+```
+
+预期输出（地址与 pid 随环境不同，下面用 `...` 表示）：
+
+```text
+Catchpoint 1 (syscall 'write' [1])
+Catchpoint 1 (call to syscall write), 0x00007f... in write () from /lib/x86_64-linux-gnu/libc.so.6
+enter: fd=1 buf=0x7ffd... len=3
+hi
+Catchpoint 1 (returned from syscall write), 0x00007f... in write () from /lib/x86_64-linux-gnu/libc.so.6
+return: rax=3
+[Inferior 1 (process ...) exited normally]
+```
+
+判断依据：两次 `Catchpoint 1` 分别是进入和返回；进入时 `$rdi` 是 fd 1（stdout）、`$rdx` 是长度 3；返回时 `$rax` 是实际写入字节数 3，与请求一致。`hi` 出现在两次停顿之间，说明程序确实执行到了写操作。
+
+失败对照：
+
+- 在第一次停顿就打印 `$rax` 当返回值：此时调用还没执行，`$rax` 是旧值；返回值要等第二次停。
+- ARM64 上 `$rdi` 报 "Value can't be converted"：寄存器名不对，换 `$x0`～`$x2`。
+- `catch syscall write` 之后提示找不到名字：gdb 编译时没带 expat，或该架构没有系统调用 XML 文件；这时按编号抓，`catch syscall 1` 在 x86_64 上就是 `write`。
+
+#### 实验 4：perf trace 看调用流与耗时
+
+目的：不改变程序运行方式，拿到带时间戳的调用序列；顺便确认权限边界。
+
+```bash
+$ perf trace -e openat --max-events 200 /tmp/sw/probe 2>&1 | grep -E 'missing.conf|data.txt'
+$ perf trace -s -e openat,read,close /tmp/sw/probe
+```
+
+预期输出（时间、pid、耗时随环境变化）：
+
+```text
+     0.418 ( 0.003 ms): probe/5210 openat(dfd: CWD, filename: /tmp/sw/missing.conf) = -1 ENOENT (No such file or directory)
+     0.421 ( 0.002 ms): probe/5210 openat(dfd: CWD, filename: /tmp/sw/data.txt) = 3
+```
+
+判断依据：每行开头是相对时间戳，括号里是该次系统调用的耗时，后面是"进程名/pid + 调用名 + 参数 + 返回值"。`-s` **只输出**按线程的汇总，给出每个系统调用的调用次数和 min/avg/max 耗时；想同时看调用流和汇总用 `-S`，适合判断"慢在哪个调用"。
+
+失败对照：
+
+- 命令非 0 退出并提示无权访问 tracepoint：`perf_event_paranoid` 不是 `-1`，非特权用户读不到 `raw_syscalls`；用 root 或带 `CAP_PERFMON` 的 perf 重试。
+- `--max-events` 太小，全被启动阶段的 `openat` 占满：调大上限，或者用 `grep` 按路径筛。
+- 只看总耗时就说"这个调用慢"：单次耗时受缓存、调度影响，至少结合 `-s` 的 max 和次数一起看。
+
+#### 用 /proc 交叉验证阻塞点
+
+```bash
+$ /tmp/sw/blocked & pid=$!
+$ cat /proc/$pid/syscall
+0 0x3 0x7ffd1a2b3c40 0x8 0x0 0x0 0x0 0x7ffd1a2b3d10 0x7f3c1e4f2e87
+$ ls -l /proc/$pid/fd
+lr-x------ 1 root root 64 ... 0 -> /dev/pts/0
+l-wx------ 1 root root 64 ... 1 -> /dev/pts/0
+l-wx------ 1 root root 64 ... 2 -> /dev/pts/0
+lr-x------ 1 root root 64 ... 3 -> pipe:[1234567]
+l-wx------ 1 root root 64 ... 4 -> pipe:[1234567]
+$ kill $pid
+```
+
+预期输出（示意：地址、inode、终端设备随环境变化，字段个数不变）。判断依据：第一列是调用号，x86_64 上 `read` 是 0，ARM64 上是 63，**不要跨架构照抄**；第二列 `0x3` 是 fd，与 `pipe(p)` 之后 `p[0]` 拿到 3 一致；第三列是缓冲区地址，第四列 `0x8` 是请求长度；中间三个 `0x0` 是 `read` 没用到的参数寄存器；最后两列是栈指针和程序计数器。fd 表里 3 和 4 指向同一个 pipe，说明读写两端都在本进程，所以这次 `read` 会永远等下去。
+
+#### 判据速查
+
+| 实验 | 一条命令 | 成功判据 |
+| --- | --- | --- |
+| strace | `strace -P /tmp/sw/data.txt /tmp/sw/probe` | 看到 `openat` 返回 3、`read` 返回 16 |
+| ltrace | `ltrace -e 'malloc+free' -o lt.log /tmp/sw/probe` | `malloc(32)` 的指针与 `free` 的实参相同 |
+| gdb | `gdb -q -batch -x w.gdb /tmp/sw/onewrite` | 停两次，返回时 `$rax=3` |
+| perf | `perf trace -e openat /tmp/sw/probe` | 两行 `openat`，一行失败一行成功 |
+| /proc | `cat /proc/$pid/syscall` | 首列为 `read` 的调用号，第二列为 3 |
+
+做完这五个检查，你应该能回答：失败的系统调用叫什么、参数是什么、返回值和 `errno` 是什么、进程当时阻塞在哪。如果答不上来，说明观测层选错了，而不是程序没问题。
+
+#### 自检
+
+- [ ] 能说出 `strace`、`ltrace`、`perf trace` 各自停在哪个边界上
+- [ ] 能解释为什么 `strace` 里看不到 `printf`，只看到 `write`
+- [ ] 能解释为什么一次 `write` 在 gdb 里会停两次
+- [ ] 能说明 `read` 返回 16 而不是 64 的原因，并指出这不是错误
+- [ ] 能说出 `perf trace` 为什么需要特权，以及 `perf_event_paranoid` 在其中的作用
+- [ ] 能在没有 strace 的板子上用 `/proc/PID/syscall` 判断进程阻塞在哪个调用
+
+### 常见坑
+
+| 现象 | 原因 | 处理 |
+| --- | --- | --- |
+| strace 里完全没有子进程的记录 | 没加 `-f`，只跟了主线程 | 加 `-f`；要分开写文件用 `-ff -o 前缀` |
+| 字符串显示成 `"..."` | 默认只打印 32 字节 | 加 `-s 256` 按需放大 |
+| 抓 `open` 一行都没有 | glibc 用 `openat` 实现 `open` | 用 `-e trace=openat` 或 `-e trace=%file` |
+| `openat` 返回 0 被当成失败 | fd 0 是合法值，stdin 关闭后 `open` 会拿到 0 | 判错看返回值是否小于 0，不看是否等于 0 |
+| 附加太晚，什么也没抓到 | 短命进程在 `strace -p` 生效前就退出了 | 用 `strace ./prog` 直接启动，别附加 |
+| 出现 `= ? ERESTARTSYS` 就以为调用失败 | 被信号打断后内核会重启该调用 | 往下看是否出现 resumed 的同一调用，别据此判错 |
+| attach 之后目标偶发 `EINTR` 或明显变慢 | `ptrace` 每次进出都停，且附加瞬间可能打断不可重启的调用 | 生产环境别长期 attach；用 `-e trace=` 收窄，或改用 `perf trace` |
+| ltrace 没有任何输出 | 程序静态链接，没有 PLT 跳转 | 改用 strace 或 gdb 断点 |
+| gdb 只显示调用号、没有名字 | gdb 缺 expat，或该架构没有 syscall XML | 按编号抓，或换 gdb-multiarch |
+| ARM64 上 `$rdi` 读不出来 | 参数寄存器随架构不同 | 用 `x0`～`x5`，返回值看 `x0` |
+| perf trace 报权限错误 | `perf_event_paranoid` 排除了 raw tracepoint | 用 root 或 `CAP_PERFMON`；不要长期设 `-1` |
+| `/proc/PID/syscall` 只有 `running` | 进程正在用户态跑，没有阻塞在系统调用里 | 多采样几次；阻塞时才看得到调用号和参数 |
+
+### 下一步
+
+- [构建系统：Makefile](./build-system#part-02)——把本页的一次性编译命令固化成可重复的规则
+- [调试与优化](./debug)——gdbserver 远程调试、core dump 分析，板子上没有 strace 时的完整套路
+- [性能分析：perf 与火焰图](./performance)——本页只用了 `perf trace`，`perf record`/`report` 解决的是"慢在哪一行"
+- [eBPF 与可观测性](./ebpf)——把系统调用统计搬进内核，避开 `ptrace` 带来的开销
+
+### 参考资料
+
+- [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html)：支撑 `-e trace`、`-P`、`-f`、`-s`、`-T`、`-c`、`-o`、`-p` 的语义，输出格式（含 `ERESTARTSYS`），退出码与被跟踪进程一致的规则，以及 BUGS 里关于性能开销和 setuid 的说明。
+- [GDB: Setting Catchpoints](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Set-Catchpoints.html)：支撑 `catch syscall` 按名字/编号/组抓取、每次调用"进入和返回"各停一次，以及缺 expat 或 syscall XML 时无法显示名字的限制。
+- [perf-trace(1)](https://man7.org/linux/man-pages/man1/perf-trace.1.html)：支撑 `perf trace` 的事件选择、`-s` 汇总、`--max-events`、`-p` 附加，以及输出里 `openat(dfd: CWD, filename: ...)` 的格式示例。
+- [ltrace(1)](https://man7.org/linux/man-pages/man1/ltrace.1.html)：支撑"跟踪动态库调用"、`-e`/`-x`/`-l`/`-S` 过滤器、原型库机制，以及 `-o` 输出到文件。
+- [proc_pid_syscall(5)](https://man7.org/linux/man-pages/man5/proc_pid_syscall.5.html)：支撑 `/proc/PID/syscall` 的字段顺序（调用号、六个参数寄存器、栈指针、程序计数器）、`running` 与 `-1` 的含义、`CONFIG_HAVE_ARCH_TRACEHOOK` 与 ptrace 权限检查。
+- [Perf events and tool security](https://www.kernel.org/doc/html/latest/admin-guide/perf-security.html)：支撑 `perf_event_paranoid` 取值语义（`-1` 不限制，大于等于 0 排除 raw tracepoint）、root 与 `CAP_PERFMON` 的差别。
+- [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html)：支撑 x86-64 与 arm64 的系统调用参数寄存器、返回值寄存器对照表。
+
+:::tip[版本说明]
+本页命令面向 Debian 13（x86_64）一类的环境编写，ARM64 的差异（调用号、寄存器名、`gdb-multiarch`）在对应段落单独标注。工具输出中的地址、pid、耗时每次都会变，判断时只看结构与返回值。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

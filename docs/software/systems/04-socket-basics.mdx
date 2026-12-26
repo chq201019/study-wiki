@@ -1,41 +1,9 @@
 ---
-category: software
-description: TCP 最小实现、字节序与地址结构、阻塞与非阻塞、SIGPIPE 与 EPIPE、TIME_WAIT 与 SO_REUSEADDR、close 与 shutdown 的区别、TCP_NODELAY 与缓冲区背压，附 C 与 Python 互通的 echo 示例。
-id: 04-socket-basics
+title: "Socket 编程：从连接到关闭的完整生命周期"
+description: "TCP 最小实现、字节序与地址结构、阻塞与非阻塞、SIGPIPE 与 EPIPE、TIME_WAIT 与 SO_REUSEADDR、close 与 shutdown 的区别、TCP_NODELAY 与缓冲区背压，附 C 与 Python 互通的 echo 示例。"
 sidebar_position: 4
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Linux Kernel Documentation (i2c/spi/serial/socketcan 子系统) 与 Raspberry Pi/Rockchip/全志官方文档
-- The Rust Programming Language（edition 2024，rustc 1.85+）、std::fs、embedded-storage 0.3、littlefs2 0.6、sequential-storage 4.x 与 embedded-rust Book（核验日期 2026-12-17）
-- Python 3.11 官方文档（os/io/mmap/struct/csv/json/hashlib）、pyserial 3.5、PyQt6 与 pytest 8 文档（核验日期 2026-12-17）
-- ESP-IDF 5.5 OTA/分区表文档、MCUboot 1.7 设计文档、U-Boot 2024.04 bootcount/altbootcmd、Android A/B 与 RAUC/swupdate 文档（核验日期 2026-12-17）
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- USB 2.0/Type-C 规范、USB DFU 1.1、USB Mass Storage Class Bulk-Only Transport 1.0 与 STM32/ESP32 USB 外设文档（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- 通信总线
-- bus
-- i2c
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/rust
-- inplace
-title: Socket 编程：从连接到关闭的完整生命周期
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # Socket 编程：从连接到关闭的完整生命周期
 

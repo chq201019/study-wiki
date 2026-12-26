@@ -1,43 +1,11 @@
 ---
-category: hardware
-description: 手上这块 STC89C52RC 最小系统板的实操说明：板载 CH340 还是 PL2303 怎么认、PL2303HXA 在 Win11 上为什么报黄叹号、冷启动下载"先点下载再上电"的时序、11.0592 MHz 与 12 MHz 晶振差在哪、P0 没上拉排阻为什么灯不亮、Keil 到 stc-isp 的完整链路、十几块钱之外的配件清单
+title: "STC 8051 最小系统板（十几块钱那块小板）"
+description: "手上这块 STC89C52RC 最小系统板的实操说明：板载 CH340 还是 PL2303 怎么认、PL2303HXA 在 Win11 上为什么报黄叹号、冷启动下载\"先点下载再上电\"的时序、11.0592 MHz 与 12 MHz 晶振差在哪、P0 没上拉排阻为什么灯不亮、Keil 到 stc-isp 的完整链路、十几块钱之外的配件清单"
 sidebar_position: 3
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- 模拟电源电机电池
-- topic/power
-- power
-- platform/mcu8051
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-title: STC 8051 最小系统板（十几块钱那块小板）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# STC 8051 最小系统板
+# STC 8051 最小系统板（十几块钱那块小板）
 
 **如果你现在只想知道手上这块板怎么用：从第五节开始。** 这一页只讲实物——那块巴掌不到的小板子上每颗元件是干什么的、USB 口旁边那颗串口芯片是 CH340 还是 PL2303、点了下载为什么一直卡在"正在检测目标单片机"、P0 排针上为什么焊着一排电阻。
 

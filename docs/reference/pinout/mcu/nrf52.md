@@ -1,7 +1,8 @@
 ---
 title: "nRF52（nRF52840 Dongle / 开发板） 引脚映射"
-sidebar_label: "nRF52（nRF52840 Dongle / 开发板）"
 description: "nRF52（nRF52840 Dongle / 开发板） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 6
+tags: ["速查表"]
 ---
 
 # nRF52（nRF52840 Dongle / 开发板） 引脚映射

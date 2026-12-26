@@ -1,114 +1,102 @@
 ---
-title: "C12 测试与质量 · 章节索引"
-description: "C12 测试与质量章节索引：覆盖单元测试、集成测试、文档测试、mock、属性测试、基准测试以及 fmt/clippy 质量门禁"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C12 测试与质量"
+description: "单元测试、集成测试、文档测试、断言宏、测试组织与 fmt/clippy/Miri 的质量闭环。"
+sidebar_position: 12
+tags: ["软件编程"]
 ---
 
 # C12 测试与质量
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 写 `#[cfg(test)]` 单元测试、`tests/` 集成测试与文档测试。
+- 用 `assert_eq!`/`assert!`/`should_panic` 与结果断言覆盖正常/边界/错误路径。
+- 把 `cargo fmt`、`cargo clippy`、`cargo test` 作为提交前固定门禁。
 
-## 主线正文（40 节）
+## 1. 单元测试
 
-1. [s01 · C12 测试与质量单元测试模块内可见性与私有函数测试](./r06-s01-unit-test-private-visibility.md)
-2. [s02 · C12 测试与质量测试函数返回 Result 与错误传播写法](./r06-s02-test-return-result-error.md)
-3. [s03 · C12 测试与质量 should_panic expected 文本与 panic 定位](./r06-s03-should-panic-expected-location.md)
-4. [s04 · C12 测试与质量集成测试独立 crate 与公共 API 覆盖](./r06-s04-integration-test-public-api.md)
-5. [s05 · C12 测试与质量测试夹具 Drop 清理与临时目录隔离](./r06-s05-fixture-drop-tempdir-cleanup.md)
-6. [s06 · C12 测试与质量测试命名与行为断言可读性规范](./r06-s06-test-naming-behavior-assert.md)
-7. [s07 · C12 测试与质量测试替身 fake stub mock spy 选择](./r06-s07-test-double-fake-stub-mock-spy.md)
-8. [s08 · C12 测试与质量依赖注入与时钟随机源注入测试](./r06-s08-di-clock-random-injection.md)
-9. [s09 · C12 测试与质量边界值等价类与错误分支矩阵](./r06-s09-boundary-equivalence-error-matrix.md)
-10. [s10 · C12 测试与质量测试数据构造器与确定性生成](./r06-s10-test-data-builder-deterministic.md)
-11. [s11 · C12 测试与质量属性测试策略生成与收缩复现](./r06-s11-property-strategy-shrink-repro.md)
-12. [s12 · C12 测试与质量 proptest-regressions 最小反例固化](./r06-s12-proptest-regressions-seed.md)
-13. [s13 · C12 测试与质量基准测试预热采样与噪声控制](./r06-s13-bench-warmup-sample-noise.md)
-14. [s14 · C12 测试与质量 black_box 与迭代器管线基准](./r06-s14-bench-black-box-iterator-pipeline.md)
-15. [s15 · C12 测试与质量基准回归阈值与 CI 噪声容忍](./r06-s15-bench-regression-threshold-ci.md)
-16. [s16 · C12 测试与质量 mutation 测试与断言强度评估](./r06-s16-mutation-test-assertion-strength.md)
-17. [s17 · C12 测试与质量 cargo nextest 进程隔离与重试配置](./r06-s17-nextest-process-isolation-retry.md)
-18. [s18 · C12 测试与质量 cargo llvm-cov 行覆盖与分支覆盖](./r06-s18-llvm-cov-line-branch-coverage.md)
-19. [s19 · C12 测试与质量文档测试 no_run compile_fail 属性](./r06-s19-doctest-no-run-compile-fail.md)
-20. [s20 · C12 测试与质量文档示例隐藏初始化与可复制运行](./r06-s20-doctest-hidden-setup-runnable.md)
-21. [s21 · C12 测试与质量测试 feature 组合与 no-default-features](./r06-s21-test-feature-matrix-no-default.md)
-22. [s22 · C12 测试与质量跨平台 cfg 测试与目标条件门禁](./r06-s22-cfg-target-platform-test-gate.md)
-23. [s23 · C12 测试与质量并发测试屏障通道与超时设计](./r06-s23-concurrency-test-barrier-timeout.md)
-24. [s24 · C12 测试与质量异步测试 start_paused 与虚拟时间](./r06-s24-async-test-paused-virtual-time.md)
-25. [s25 · C12 测试与质量 flaky 测试定位与隔离重跑策略](./r06-s25-flaky-test-isolate-rerun.md)
-26. [s26 · C12 测试与质量 clippy lint 分级与团队规则集](./r06-s26-clippy-lint-level-team-rules.md)
-27. [s27 · C12 测试与质量 rustfmt 配置与格式检查流水线](./r06-s27-rustfmt-config-format-pipeline.md)
-28. [s28 · C12 测试与质量 cargo deny 许可证公告与来源审计](./r06-s28-cargo-deny-license-source-audit.md)
-29. [s29 · E0277 断言类型缺少 Debug](./r06-s29-e0277-assert-missing-debug.md)
-30. [s30 · E0308 测试返回类型不匹配](./r06-s30-e0308-test-return-type-mismatch.md)
-31. [s31 · E0061 测试辅助函数参数漂移](./r06-s31-e0061-test-helper-args-drift.md)
-32. [s32 · 并行测试共享环境变量污染](./r06-s32-parallel-test-env-pollution.md)
-33. [s33 · 固定端口测试在 CI 偶发失败](./r06-s33-fixed-port-test-ci-flaky.md)
-34. [s34 · 文档测试缺少隐藏初始化失败](./r06-s34-doctest-missing-hidden-setup.md)
-35. [s35 · C12 测试与质量章末项目「属性测试与基准套件」测试策略](./r06-s35-project-property-bench-strategy.md)
-36. [s36 · C12 测试与质量章末项目「属性测试与基准套件」属性生成器设计](./r06-s36-project-property-bench-generator.md)
-37. [s37 · C12 测试与质量章末项目「属性测试与基准套件」基准与回归阈值](./r06-s37-project-property-bench-threshold.md)
-38. [s38 · C12 测试与质量章末项目「属性测试与基准套件」CI 测试矩阵](./r06-s38-project-property-bench-ci-matrix.md)
-39. [s39 · C12 测试与质量章末项目「属性测试与基准套件」flaky 治理复盘](./r06-s39-project-property-bench-flaky-review.md)
-40. [s40 · C12 测试与质量章末项目「属性测试与基准套件」质量门禁验收](./r06-s40-project-property-bench-quality-gate.md)
+```rust
+pub fn add(a: i32, b: i32) -> i32 { a + b }
 
-## 实验（12 节）
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-1. [实验 01 · C12 测试与质量单元测试 cfg(test) 私有模块隔离实验](./r05-lab-01.md)
-2. [实验 02 · C12 测试与质量集成测试 tests 目录公共接口实验](./r05-lab-02.md)
-3. [实验 03 · C12 测试与质量属性测试生成网络帧边界样本实验](./r05-lab-03.md)
-4. [实验 04 · C12 测试与质量 mock 协议层注入超时与错误实验](./r05-lab-04.md)
-5. [实验 05 · C12 测试与质量 mock 串口帧解析器断言实验](./r05-lab-05.md)
-6. [实验 06 · C12 测试与质量文档测试固定 API 示例输出实验](./r05-lab-06.md)
-7. [实验 07 · C12 测试与质量基准测试对比迭代器解析管线实验](./r05-lab-07.md)
-8. [实验 08 · C12 测试与质量快照测试固定错误日志字段实验](./r05-lab-08.md)
-9. [实验 09 · C12 测试与质量测试夹具 Drop 清理临时资源实验](./r05-lab-09.md)
-10. [实验 10 · C12 测试与质量参数化测试表驱动边界矩阵实验](./r05-lab-10.md)
-11. [实验 11 · C12 测试与质量 llvm-cov 覆盖率行分支检查实验](./r05-lab-11.md)
-12. [实验 12 · C12 测试与质量 CI 测试矩阵多目标检查实验](./r05-lab-12.md)
+    #[test]
+    fn add_works() {
+        assert_eq!(add(2, 3), 5);
+    }
 
-## 错误案例（6 节）
+    #[test]
+    #[should_panic(expected = "overflow")]
+    fn overflow_is_rejected() {
+        let _ = add(i32::MAX, 1);
+    }
+}
+```
 
-1. [错误案例 01 · C12 测试与质量 E0425 测试模块未导入被测函数](./r05-err-01.md)
-2. [错误案例 02 · C12 测试与质量 E0433 集成测试未引入 crate 名](./r05-err-02.md)
-3. [错误案例 03 · C12 测试与质量 E0308 断言比较类型不一致修复](./r05-err-03.md)
-4. [错误案例 04 · C12 测试与质量 E0277 断言类型缺少 Debug 输出修复](./r05-err-04.md)
-5. [错误案例 05 · C12 测试与质量 E0061 测试辅助函数参数数量修复](./r05-err-05.md)
-6. [错误案例 06 · C12 测试与质量 E0599 测试 trait 方法未导入修复](./r05-err-06.md)
+错误路径返回 `Result` 的测试：
 
-## API 与工具链（4 节）
+```rust
+fn parse_port(s: &str) -> Result<u16, std::num::ParseIntError> { s.parse() }
 
-1. [API 与工具链 01 · C12 测试与质量 #[test] 与 #[should_panic] 属性接口](./r05-api-01.md)
-2. [API 与工具链 02 · C12 测试与质量 assert! 家族与自定义断言宏](./r05-api-02.md)
-3. [API 与工具链 03 · C12 测试与质量 cargo test 过滤 nocapture 参数](./r05-api-03.md)
-4. [API 与工具链 04 · C12 测试与质量 cargo bench 与 black_box 接口](./r05-api-04.md)
+#[test]
+fn rejects_bad_port() {
+    assert!(parse_port("99999").is_err());
+}
+```
 
-## 习题讲解（3 节）
+## 2. 集成测试与文档测试
 
-1. [习题讲解 01 · 单元测试与集成测试边界](./r05-ex-01.md)
-2. [习题讲解 02 · 随机测试缺少固定种子](./r05-ex-02.md)
-3. [习题讲解 03 · 协议帧解析属性测试套件](./r05-ex-03.md)
+`tests/integration.rs` 只能使用库的公开 API：
 
-## 本章要点
+```rust
+// tests/integration.rs
+use my_crate::add;
 
-- 单元测试放在与实现相同的文件中的测试模块里，可以访问私有项，适合验证内部不变量与边界条件。
-- 集成测试放在 tests 目录，只能使用库的公开 API，因此能发现对外接口设计和使用方式的问题。
-- 文档测试直接运行文档注释中的代码示例，确保示例与真实 API 保持同步并具有可执行性。
-- 断言宏在失败时打印表达式值，应为关键边界补充自定义错误消息，避免只看布尔值难以定位原因。
-- 测试默认并行执行且顺序不确定，共享全局状态或临时文件路径可能造成偶发失败，需要使用唯一路径或同步原语。
-- 属性测试通过随机输入验证性质，基准测试则衡量性能回归，二者适合放在独立测试目标或基准目录中。
-- cargo test 支持按名称过滤、显示输出、串行执行等常用参数，是定位失败与复现竞态的入口。
-- clippy 与 rustfmt 把常见错误模式和代码风格自动化，CI 中应使用拒绝警告的参数保证问题不会累积。
+#[test]
+fn integration_add() {
+    assert_eq!(add(10, 20), 30);
+}
+```
 
-## 常见错误与排查提示
+文档注释里的代码会自动跑测试：
 
-- 浮点数断言直接比较相等，应使用误差范围或整数化比较避免舍入误差造成偶发失败。
-- 测试依赖固定端口或固定临时文件名，并行执行时互相干扰并表现为随机失败。
-- 文档测试使用不运行的标记掩盖真实失败，导致示例代码长期过时却无人察觉。
-- 测试只覆盖正常路径，忽略空输入、边界值与错误分支，导致上线后暴露低级缺陷。
+```rust
+/// 返回两个数之和。
+///
+/// ```
+/// assert_eq!(my_crate::add(1, 2), 3);
+/// ```
+pub fn add(a: i32, b: i32) -> i32 { a + b }
+```
 
----
+## 3. 质量工具
 
-**上一章**：[C11 模块与 Crate · 章节索引](../c11-modules-crates/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C13 并发编程 · 章节索引](../c13-concurrency/index.mdx)
+```bash
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
+cargo test --doc
+rustup component add miri && cargo +nightly miri test   # 检查部分未定义行为（按需）
+```
+
+- `#[ignore]` 标记慢测试，通过 `cargo test -- --ignored` 单独跑。
+- 测试中使用固定输入/固定种子，避免依赖当前时间、网络或随机端口。
+- 对硬件相关逻辑：把协议换算、CRC、解析拆成纯函数做主机测试；实机验证单独记录。
+
+## 4. 常见错误
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| 测试互相影响 | 共享全局状态/文件/端口 | 每个测试独立临时目录/随机端口，避免全局可变状态 |
+| 只测 happy path | 漏边界和错误路径 | 加空输入、最大/最小值、非法输入、超时测试 |
+| 集成测试访问私有项 | 集成测试在 crate 外部 | 只通过公开 API 测；私有逻辑放单元测试 |
+| clippy 警告当没看见 | 隐藏真实 bug | 修代码优先，确需忽略时局部 `#[allow(...)]` 并说明理由 |
+
+## 练习
+
+1. 给 `word_count` 添加空字符串、重复词、标点词 3 个测试。
+2. 建 `tests/` 集成测试，验证库的公开 API；再用 `cargo doc --open` 确认文档测试通过。
+
+**上一章**：[C11 模块与 Crate](../c11-modules-crates/index.mdx) ｜ **下一章**：[C13 并发编程](../c13-concurrency/index.mdx)

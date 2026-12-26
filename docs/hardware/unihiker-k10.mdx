@@ -1,43 +1,11 @@
 ---
-category: hardware
-description: 行空板 K10 的真实引脚能力、FQBN 与 BSP 差异、MicroPython 与 Arduino 两套 API、板载传感器与 AI 功能。重点写清"哪些脚是全功能、哪些只能数字读写"这个最容易踩错的点。
+title: "行空板 K10 开发指南（ESP32-S3 / MicroPython / Arduino）"
+description: "行空板 K10 的真实引脚能力、FQBN 与 BSP 差异、MicroPython 与 Arduino 两套 API、板载传感器与 AI 功能。重点写清\"哪些脚是全功能、哪些只能数字读写\"这个最容易踩错的点。"
 sidebar_position: 10
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- 示波器/万用表/逻辑分析仪厂商操作手册与器件数据手册
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3+ I2C/SPI/UART/TWAI 驱动章节, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- LoRaWAN Link Layer Specification 1.0.4 / 1.1、Semtech SX1262/SX1276/SX1302 数据手册与 LoRa 调制应用笔记（核验日期 2026-12-16）
-- ITU-R 建议、IEEE Std 145-2013 天线术语、天线与匹配网络应用笔记（Johanson/ST/TI AN5129 等）与 IPC-2221B（核验日期 2026-12-16）
-tags:
-- hardware
-- hw-10
-- 基础入门
-- 通信总线
-- bus
-- platform/esp
-- i2c
-- 无线网络协议
-- topic/network
-- network
-- inplace
-title: 行空板 K10 开发指南（ESP32-S3 / MicroPython / Arduino）
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# 行空板 K10 开发指南
+# 行空板 K10 开发指南（ESP32-S3 / MicroPython / Arduino）
 
 > 资料依据：DFRobot 官方 Wiki 整页归档（`unihiker.com.cn/wiki/k10/*`，抓取于 2026-11-19），
 > 共 23 篇。本文只写**能从官方原文里找到依据**的内容，推断的部分单独标明。

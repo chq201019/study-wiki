@@ -1,56 +1,11 @@
 ---
-category: hardware
-description: 按工作模式列电流表、用占空比加权算平均电流、按温度和老化降额换算续航，再校验峰值电流与电容，最后给出用万用表、电流探头和 INA219 实测时的量程与采样陷阱。
-id: 03-power-budget
+title: "功耗预算：把'能用多久'算清楚"
+description: "按工作模式列电流表、用占空比加权算平均电流、按温度和老化降额换算续航，再校验峰值电流与电容，最后给出用万用表、电流探头和 INA219 实测时的量程与采样陷阱。"
 sidebar_position: 3
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-08
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/battery
-- battery
-- topic/motor
-- topic/power
-- motor
-- power
-- platform/bench
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/lowpower
-- lowpower
-- platform/hwgen
-title: 功耗预算：把'能用多久'算清楚
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-
-# 功耗预算：把"能用多久"算清楚
+# 功耗预算：把'能用多久'算清楚
 
 **这页解决什么问题**：项目评审时被问"这块电池能用多久"，你回答"大概一个月"，对方追问"怎么算的"，你答不上来。或者你按标称容量算出来 90 天，实际 40 天就没电了，却不知道差在哪。
 

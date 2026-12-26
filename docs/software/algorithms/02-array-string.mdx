@@ -1,50 +1,15 @@
 ---
-category: software
-description: 二维数组为什么换一种遍历顺序就慢一个数量级、越界为什么调试时看不出来、C 字符串与 Python str 的长度语义差在哪，以及嵌入式里用定长缓冲替代 strlen 的写法。
-id: 02-array-string
+title: "数组与字符串：连续内存的代价与红利"
+description: "二维数组为什么换一种遍历顺序就慢一个数量级、越界为什么调试时看不出来、C 字符串与 Python str 的长度语义差在哪，以及嵌入式里用定长缓冲替代 strlen 的写法。"
 sidebar_position: 2
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899:2018 C 标准、GCC 13 手册与 STM32/ESP-IDF/AVR 官方 SDK 文档
-- ISO/IEC 14882:2020 C++ 标准、cppreference.com 与 GCC/Clang 工具链文档
-- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-01
-- 基础入门
-- 模拟电源电机电池
-- topic/motor
-- motor
-- topic/adc
-- adc
-- platform/python
-- inplace
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-title: 数组与字符串：连续内存的代价与红利
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # 数组与字符串：连续内存的代价与红利
 
 **这页解决什么问题**：你在 MCU 上解析一帧串口数据，循环里写 `for (i = 0; i < strlen(buf); i++)`，帧长 200 字节时看不出问题，帧长 2KB 时 CPU 占用突然上去了；或者你写 `a[n] = x` 越界了一个元素，程序没有立刻崩，而是另一个变量莫名其妙变了。数组和字符串是"看起来最简单、实际最容易踩内存"的两块内容。
 
-这页和 [字符串基础](../c-basics/13-string) 的分工：那页讲 C 字符串的语法和常用库函数，这页讲**连续内存的物理代价**——行主序、缓存行、越界与 UB、长度语义，以及工程上怎么把它写对。Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 [Python 数据类型](../python/datatypes-01)。
+这页和 [字符串基础](../c-basics/13-string) 的分工：那页讲 C 字符串的语法和常用库函数，这页讲**连续内存的物理代价**——行主序、缓存行、越界与 UB、长度语义，以及工程上怎么把它写对。Python 侧只讲和 C 交互时会踩的语义差异，语言基础见 [Python 数据类型](../python/datatypes#part-01)。
 
 ## 原理
 
@@ -378,8 +343,8 @@ gcc -std=c11 -O2 -fstack-protector-strong arrstr.c -o arrstr_sp
 ## 下一步
 
 - [链表：什么时候它真的比数组快](./03-linked-list)：连续内存的反面，看看指针追逐的代价。
-- [C 指针（下）](../c/pointers-02)：数组退化、指针算术、`const` 与传参的细节。
-- [内存错误四大类与检测](../c/memory-03)：越界、use-after-free、泄漏的系统性排查。
+- [C 指针（下）](../c/pointers#part-02)：数组退化、指针算术、`const` 与传参的细节。
+- [内存错误四大类与检测](../c/memory#part-03)：越界、use-after-free、泄漏的系统性排查。
 - [嵌入式 C 关键](../c/embedded)：把定长缓冲放进真实的 MCU 工程时还要注意什么。
 
 ## 参考资料

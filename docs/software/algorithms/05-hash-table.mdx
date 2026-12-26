@@ -1,46 +1,15 @@
 ---
-category: software
-description: 哈希函数只负责把键摊开，真正决定性能与实现复杂度的是冲突处理。对比链地址与开放寻址，讲透墓碑与装载因子，并给出一个零 malloc 的定长 C 实现。
-id: 05-hash-table
+title: "哈希表：冲突处理决定一切"
+description: "哈希函数只负责把键摊开，真正决定性能与实现复杂度的是冲突处理。对比链地址与开放寻址，讲透墓碑与装载因子，并给出一个零 malloc 的定长 C 实现。"
 sidebar_position: 5
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 14882 C++ Standard and cppreference.com
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档（核验日期 2026-12-16）
-- Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-tags:
-- software
-- sw-01
-- 基础入门
-- 通信总线
-- bus
-- platform/c
-- uart
-- 无线网络协议
-- topic/network
-- network
-- inplace
-title: 哈希表：冲突处理决定一切
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["软件编程"]
 ---
-
-
-
 
 # 哈希表：冲突处理决定一切
 
 30 条串口命令，用 `if-else` 链平均要做 15 次字符串比较；换成一张 64 槽的哈希表，一次哈希加平均一两次比较就能定位。看起来是白捡的便宜，但真正让哈希表在 MCU 上难用的是另外两件事：**删除**，和**没有 malloc**。
 
-分工：[dict：哈希表](../python/datatypes-02) 讲 Python `dict` 的用法、键规则与 `1`/`1.0`/`True` 这类坑；[STL 容器 02](../cpp/stl-containers-02) 讲 `std::map` 与 `unordered_map` 的工程取舍。这页讲数据结构本身：哈希函数、冲突处理、墓碑，以及定长内存上怎么落地。
+分工：[dict：哈希表](../python/datatypes#part-02) 讲 Python `dict` 的用法、键规则与 `1`/`1.0`/`True` 这类坑；[STL 容器 02](../cpp/stl-containers#part-02) 讲 `std::map` 与 `unordered_map` 的工程取舍。这页讲数据结构本身：哈希函数、冲突处理、墓碑，以及定长内存上怎么落地。
 
 ## 原理
 
@@ -467,8 +436,8 @@ cc -std=c11 -g -fsanitize=address,undefined hash_fixed.c -o hash_asan && ./hash_
 
 - 哈希表不保序，需要按序遍历时换树：[二叉树：遍历、平衡与嵌入式里的替代方案](./06-tree)
 - 哈希之前的数据从哪来：[栈与队列](./04-stack-queue)
-- Python `dict` 的用法与键规则：[dict：哈希表](../python/datatypes-02)
-- C++ 侧的哈希容器取舍：[STL 容器 02](../cpp/stl-containers-02)
+- Python `dict` 的用法与键规则：[dict：哈希表](../python/datatypes#part-02)
+- C++ 侧的哈希容器取舍：[STL 容器 02](../cpp/stl-containers#part-02)
 
 ## 参考资料
 

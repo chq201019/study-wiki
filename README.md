@@ -10,7 +10,7 @@
 
 | 板块 | 内容 | 入口 |
 | --- | --- | --- |
-| **软件编程** | Python / C / C++ / Rust 四门语言主线（含零基础教程）＋ 算法、系统网络、测试、安全、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh | `docs/software/` |
+| **软件编程** | Python / C / C++ / Rust 四门语言主线（含零基础教程，章节合并为完整长文）＋ 算法、系统网络、测试、安全、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh | `docs/software/` |
 | **硬件开发** | ESP32（S3 主线 + ESP32 零基础）、STM32（零基础）、Linux 嵌入式；25 个硬件专题；开发板图鉴（36 块板卡） | `docs/hardware/` |
 | **完整教程** | ESP32-S3 完整教程 L0～L7（预备知识 → 工程化与毕业项目） | `docs/course/` |
 | **其他芯片** | STM32 深讲专栏、AVR/8051/MSP430/国产 MCU 等 | `docs/chips/` |
@@ -20,6 +20,13 @@
 ### 多平台覆盖
 
 ESP32 家族（S3 / C3 / C6 / S2 / classic / CAM / WROOM）、STM32（F103 Blue Pill / F4 / G4 / H7 / L4 / NUCLEO / 最小系统板）、RP2040/RP2350（Pico / Pico 2）、nRF52/nRF52840 DK、AVR/ATmega328P（Arduino UNO）、8051/STC（STC89C52RC / STC8H）、MSP430G2553、Linux 开发板（树莓派 4B/5/Zero、香橙派、RK3568、ROCK Pi、全志 H 系列）。
+
+## 内容组织与统一风格
+
+- 全站 **660 篇**文档统一 frontmatter：`title` / `description` / `tags`（按板块统一为软件编程、硬件开发、完整教程、其他芯片、速查表、AI 辅助开发）。
+- 所有页面标题层级统一：H1 与 `title` 一致，章节用 H2/H3，页面不再保留轮次批注、生成尾注或「分页版」中间页。
+- 语言主线原先拆成多页的小节已合并为完整章节页（Python / C / C++ / 嵌入式 Linux / L0 C 语言核心），减少跳转。
+- Rust 教程重写为 24 章完整章节 + 5 个专题（每章一页），删除冗长重复的生成页。
 
 ## 内容原则
 

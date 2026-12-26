@@ -1,55 +1,11 @@
 ---
-category: hardware
-description: 64 MHz Cortex-M4F，52832 是 512KB Flash 加 64KB RAM、52840 是 1MB 加 256KB RAM；必须 SWD 加 J-Link 烧录、不能串口直烧；SoftDevice 先占掉一段 Flash 和 RAM；GPIO 写成 P0.00 这种编号；52832 不支持 802.15.4
+title: "nRF52（nRF52840 Dongle / 开发板）"
+description: "64 MHz Cortex-M4F，52832 是 512KB Flash 加 64KB RAM、52840 是 1MB 加 256KB RAM；必须 SWD 加 J-Link 烧录、不能串口直烧；SoftDevice 先占掉一段 Flash 和 RAM；GPIO 写成 P0.00 这种编号；52832 不支持 802.15.4"
 sidebar_position: 5
-sources:
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Sitronix ST7789V、Ilitek ILI9341/ILI9488、Solomon SSD1306、GalaxyCore GC9A01、Sitronix ST7735S、MIPI DSI-2 与 LVDS/eDP 规范、XPT2046/FT6236/GT911/CST816S 数据手册（核验日期 2026-12-17）
-- TI TPS61165、AWINIC AW9364、TI LM3630A、PT4115、MP3302、SY7201、CAT4139 背光驱动数据手册与 IPC-2221B 热设计规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H、MIPI D-PHY 布局指南与 ST/TI/Espressif 显示、音频、摄像头 FPC/去耦/ESD 应用笔记（核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（I2S/PDM/SAADC/SPIM/SAADC）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-02
-- 基础入门
-- 模拟电源电机电池
-- battery
-- power
-- pwm
-- adc
-- inplace
-- 显示音频摄像头边缘AI
-- topic/display
-- display
-- topic/spi-lcd
-- spi-lcd
-- topic/i2c-oled
-- i2c-oled
-- topic/touch
-- touch
-- topic/backlight
-- backlight
-- topic/thermal-power
-- thermal-power
-- topic/rtos
-- rtos
-- platform/nrf
-title: nRF52（nRF52840 Dongle / 开发板）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# nRF52
+# nRF52（nRF52840 Dongle / 开发板）
 
 **如果你现在只想知道该不该买：做 BLE 产品就买，只想连个手机玩玩先看 ESP32。** nRF52 是 Nordic（北欧半导体）的超低功耗蓝牙 SoC 家族，手环、信标、传感器标签、HID 键盘鼠标背后大量用的都是它。它的射频和功耗表现是 BLE 产品圈的事实标准，但芯片本身不便宜、开发工具链比 ESP32 重、烧录必须走 SWD。站内对比口径见 [ESP32-S3](../esp/esp32-s3) 与 [ESP32-C6](../esp/esp32-c6)。
 

@@ -1,96 +1,90 @@
 ---
 title: "X-05 版本与工具链"
-description: "X-05 版本与工具链：80 篇专题文章"
-sidebar_label: "专题索引"
+description: "rustup/cargo 工具链、常用 cargo 子命令、嵌入式目标与 probe-rs/defmt、Cargo.toml release 配置与版本记录。"
+sidebar_position: 5
+tags: ["软件编程"]
 ---
 
 # X-05 版本与工具链
 
-> 共 **80 篇**。返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+## 版本基线
 
-## 专题目录（80 篇）
+| 项 | 推荐 |
+| --- | --- |
+| Rust | stable，edition 2024（`rustc >= 1.85`） |
+| 组件 | `rustfmt`、`clippy`、按需 `rust-src`、`llvm-tools`、`miri`（nightly） |
+| 嵌入式目标 | 按内核选择：`thumbv6m-none-eabi` / `thumbv7m-none-eabi` / `thumbv7em-none-eabihf` / `riscv32imac-unknown-none-elf` |
+| 烧录调试 | `probe-rs-tools`（ST-Link/J-Link/DAPLink 视探针支持）、`defmt` + `defmt-rtt` |
+| 常用工具 | `cargo-expand`、`cargo-flamegraph`、`cargo-audit`、`cargo-deny`、`cargo-zigbuild`（按需） |
 
-1. [01 · X-05 版本与工具链 edition 2024 unsafe extern 核验](./r08-tc-01.md)
-2. [02 · X-05 版本与工具链 edition 2024 unsafe no_mangle 核验](./r08-tc-02.md)
-3. [03 · X-05 版本与工具链 edition 2024 临时值作用域核验](./r08-tc-03.md)
-4. [04 · X-05 版本与工具链 edition 2024 impl Trait 捕获核验](./r08-tc-04.md)
-5. [05 · X-05 版本与工具链 edition 2024 gen 关键字核验](./r08-tc-05.md)
-6. [06 · X-05 版本与工具链 rustc 1.85.0 版本核验](./r08-tc-06.md)
-7. [07 · X-05 版本与工具链 rustup toolchain 安装核验](./r08-tc-07.md)
-8. [08 · X-05 版本与工具链 rustup component 安装核验](./r08-tc-08.md)
-9. [09 · X-05 版本与工具链 rustup target 安装核验](./r08-tc-09.md)
-10. [10 · X-05 版本与工具链 rust-toolchain.toml 钉扎核验](./r08-tc-10.md)
-11. [11 · X-05 版本与工具链 rustc --print cfg 核验](./r08-tc-11.md)
-12. [12 · X-05 版本与工具链 rustc --explain 错误码核验](./r08-tc-12.md)
-13. [13 · X-05 版本与工具链 rustc -Zunpretty 展开核验](./r08-tc-13.md)
-14. [14 · X-05 版本与工具链 rustdoc 文档生成核验](./r08-tc-14.md)
-15. [15 · X-05 版本与工具链 rustfmt 版本核验](./r08-tc-15.md)
-16. [16 · X-05 版本与工具链 clippy 版本与 lint 核验](./r08-tc-16.md)
-17. [17 · X-05 版本与工具链 rust-analyzer 工具链核验](./r08-tc-17.md)
-18. [18 · X-05 版本与工具链 cargo --version 核验](./r08-tc-18.md)
-19. [19 · X-05 版本与工具链本机工具链清单记录](./r08-tc-19.md)
-20. [20 · X-05 版本与工具链 MSRV 字段与依赖核验](./r08-tc-20.md)
-21. [21 · X-05 版本与工具链 Cargo.toml 元数据核验](./r08-tc-21.md)
-22. [22 · X-05 版本与工具链 Cargo.lock 锁定核验](./r08-tc-22.md)
-23. [23 · X-05 版本与工具链 workspace resolver 核验](./r08-tc-23.md)
-24. [24 · X-05 版本与工具链 feature 统一核验](./r08-tc-24.md)
-25. [25 · X-05 版本与工具链 build.rs rerun 指令核验](./r08-tc-25.md)
-26. [26 · X-05 版本与工具链 cargo fetch 离线核验](./r08-tc-26.md)
-27. [27 · X-05 版本与工具链 cargo vendor 目录核验](./r08-tc-27.md)
-28. [28 · X-05 版本与工具链 cargo tree 特性核验](./r08-tc-28.md)
-29. [29 · X-05 版本与工具链 cargo metadata 依赖图核验](./r08-tc-29.md)
-30. [30 · X-05 版本与工具链 cargo check 缓存核验](./r08-tc-30.md)
-31. [31 · X-05 版本与工具链 cargo test 文档测试核验](./r08-tc-31.md)
-32. [32 · X-05 版本与工具链 cargo nextest 配置核验](./r08-tc-32.md)
-33. [33 · X-05 版本与工具链 cargo llvm-cov 报告核验](./r08-tc-33.md)
-34. [34 · X-05 版本与工具链 cargo deny 许可证核验](./r08-tc-34.md)
-35. [35 · X-05 版本与工具链 cargo audit 公告核验](./r08-tc-35.md)
-36. [36 · X-05 版本与工具链 cargo package 清单核验](./r08-tc-36.md)
-37. [37 · X-05 版本与工具链 GitHub Actions 工具链核验](./r08-tc-37.md)
-38. [38 · X-05 版本与工具链交叉编译 linker 核验](./r08-tc-38.md)
-39. [39 · X-05 版本与工具链 release LTO strip 核验](./r08-tc-39.md)
-40. [40 · X-05 版本与工具链制品 SHA256 核验](./r08-tc-40.md)
-41. [41 · X-05 版本与工具链 syn 2.x 版本核验](./r08-tc-41.md)
-42. [42 · X-05 版本与工具链 quote 1.x 版本核验](./r08-tc-42.md)
-43. [43 · X-05 版本与工具链 proc-macro2 版本核验](./r08-tc-43.md)
-44. [44 · X-05 版本与工具链 proc-macro crate 配置核验](./r08-tc-44.md)
-45. [45 · X-05 版本与工具链 syn DeriveInput API 核验](./r08-tc-45.md)
-46. [46 · X-05 版本与工具链 syn parse_macro_input 核验](./r08-tc-46.md)
-47. [47 · X-05 版本与工具链 quote_spanned 核验](./r08-tc-47.md)
-48. [48 · X-05 版本与工具链 trybuild 版本核验](./r08-tc-48.md)
-49. [49 · X-05 版本与工具链 cargo expand 版本核验](./r08-tc-49.md)
-50. [50 · X-05 版本与工具链 bindgen 版本核验](./r08-tc-50.md)
-51. [51 · X-05 版本与工具链 bindgen Builder 选项核验](./r08-tc-51.md)
-52. [52 · X-05 版本与工具链 cbindgen 版本核验](./r08-tc-52.md)
-53. [53 · X-05 版本与工具链 cbindgen Config 选项核验](./r08-tc-53.md)
-54. [54 · X-05 版本与工具链 cc crate 版本核验](./r08-tc-54.md)
-55. [55 · X-05 版本与工具链 libc crate 类型核验](./r08-tc-55.md)
-56. [56 · X-05 版本与工具链 Miri 组件核验](./r08-tc-56.md)
-57. [57 · X-05 版本与工具链 cargo miri 测试核验](./r08-tc-57.md)
-58. [58 · X-05 版本与工具链 sanitizer 工具链核验](./r08-tc-58.md)
-59. [59 · X-05 版本与工具链 FFI 布局测试核验](./r08-tc-59.md)
-60. [60 · X-05 版本与工具链宏展开快照测试核验](./r08-tc-60.md)
-61. [61 · X-05 版本与工具链 embedded-hal 1.0 版本核验](./r08-tc-61.md)
-62. [62 · X-05 版本与工具链 embedded-hal-async 版本核验](./r08-tc-62.md)
-63. [63 · X-05 版本与工具链 embedded-hal-bus 版本核验](./r08-tc-63.md)
-64. [64 · X-05 版本与工具链 embedded-graphics 版本核验](./r08-tc-64.md)
-65. [65 · X-05 版本与工具链 embedded-io 版本核验](./r08-tc-65.md)
-66. [66 · X-05 版本与工具链 embedded-storage 版本核验](./r08-tc-66.md)
-67. [67 · X-05 版本与工具链 embassy-executor 版本核验](./r08-tc-67.md)
-68. [68 · X-05 版本与工具链 embassy-time 版本核验](./r08-tc-68.md)
-69. [69 · X-05 版本与工具链 embassy-sync 版本核验](./r08-tc-69.md)
-70. [70 · X-05 版本与工具链 embassy-stm32 版本核验](./r08-tc-70.md)
-71. [71 · X-05 版本与工具链 embassy-rp 版本核验](./r08-tc-71.md)
-72. [72 · X-05 版本与工具链 embassy-nrf 版本核验](./r08-tc-72.md)
-73. [73 · X-05 版本与工具链 cortex-m 版本核验](./r08-tc-73.md)
-74. [74 · X-05 版本与工具链 cortex-m-rt 版本核验](./r08-tc-74.md)
-75. [75 · X-05 版本与工具链 critical-section 版本核验](./r08-tc-75.md)
-76. [76 · X-05 版本与工具链 defmt 版本核验](./r08-tc-76.md)
-77. [77 · X-05 版本与工具链 panic-probe 版本核验](./r08-tc-77.md)
-78. [78 · X-05 版本与工具链 probe-rs 版本核验](./r08-tc-78.md)
-79. [79 · X-05 版本与工具链 RTIC 版本核验](./r08-tc-79.md)
-80. [80 · X-05 版本与工具链 heapless 版本核验](./r08-tc-80.md)
+## 常用命令速查
 
----
+```bash
+rustup show
+rustup update stable
+rustup component add rustfmt clippy
+rustup target add thumbv7em-none-eabihf
 
-**上一专题**：[X-01 综合实验课](../r08-labs/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx)
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
+cargo doc --no-deps --open
+cargo tree -d
+cargo tree -e features
+cargo build --release --target thumbv7em-none-eabihf
+cargo install cargo-expand --locked
+cargo expand
+cargo install probe-rs-tools --locked
+probe-rs list
+probe-rs run --chip STM32F103C8 target/thumbv7m-none-eabi/release/app
+```
+
+未来版本/子命令可能变化，以 `cargo --help`、`rustup --help` 和官方文档为准。
+
+## Cargo.toml 片段
+
+```toml
+[package]
+name = "firmware"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+defmt = "0.3"
+defmt-rtt = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+strip = true
+```
+
+```toml
+# .cargo/config.toml
+[target.thumbv7m-none-eabi]
+runner = "probe-rs run --chip STM32F103C8"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+```
+
+## 版本与可复现检查
+
+- 提交 `Cargo.lock`；记录 `rustc --version`、target、HAL/RTOS crate 版本。
+- 用 `cargo metadata`/`cargo tree` 检查依赖树与重复版本；用 `cargo audit` 检查已知漏洞。
+- 嵌入式板卡还需记录：板卡 revision、探针型号、`memory.x`、HAL/SDK feature、烧录命令与结果。
+- 不要把 `target/`、`vendor/` 中无用产物或本机绝对路径提交到仓库。
+
+## 常见问题
+
+| 现象 | 排查 |
+| --- | --- |
+| 切换目录后 `cargo` 找不到 | PATH 未加载 `~/.cargo/env` |
+| 交叉编译链接失败 | 是否设置 `linker`/`rustflags`/`memory.x` |
+| `probe-rs` 找不到目标 | SWD/GND/3.3V 接线、供电、芯片名与 `--chip` 是否一致 |
+| 依赖编译慢/磁盘大 | 使用共享 `CARGO_TARGET_DIR`、清理旧 target，检查重复依赖 |
+| CI 与本机行为不同 | 对齐 toolchain 版本、feature、target、环境变量 |
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [C23 跨平台与部署](../c23-cross-platform-deploy/index.mdx)

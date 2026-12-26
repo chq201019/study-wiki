@@ -1,7 +1,8 @@
 ---
-title: L2 编程模型
+title: "L2 编程模型"
+description: "整套教程的核心——FreeRTOS、组件模型、事件循环、分区表与日志系统。"
 sidebar_position: 1
-description: 整套教程的核心——FreeRTOS、组件模型、事件循环、分区表与日志系统。
+tags: ["完整教程"]
 ---
 
 # L2 编程模型
@@ -48,7 +49,7 @@ flowchart TB
     A[app_main] --> B[创建各种子系统]
   end
   subgraph 运行时
-    C[Main Task<br/>app_main 所在] 
+    C[Main Task<br/>app_main 所在]
     D[其他应用任务<br/>你自己创建]
     E[WiFi 任务]
     F[蓝牙任务]

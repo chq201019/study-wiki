@@ -1,11 +1,11 @@
 ---
 title: "引脚映射"
-sidebar_label: "引脚映射总览"
 description: "多平台开发板引脚映射总览：ESP32、STM32、RP2040、nRF52、AVR/8051/MSP430 与 Linux 开发板，每块板子一页引脚速查。"
 sidebar_position: 2
+tags: ["速查表"]
 ---
 
-# 引脚映射（多平台）
+# 引脚映射
 
 > 覆盖开发板图鉴中的全部 **36** 块板卡，每块板子都有独立引脚映射页；所有引脚表均与站内开发板页同源。接线前请以实物丝印、板卡 revision 与官方数据手册为准。
 
@@ -83,4 +83,3 @@ sidebar_position: 2
 - [跨型号移植指南](../porting/)
 - [库与版本清单](../libraries/)
 - [参考示例库](../examples/)
-

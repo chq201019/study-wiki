@@ -1,43 +1,9 @@
 ---
-category: software
-description: 请求行与头部解析、Content-Length 与 chunked 的定界差异、keep-alive 的前提、状态码用法、Python http.server 与 C 手写响应对照，以及为什么要放在 nginx 之后。
-id: 06-http-server
+title: "HTTP 服务：从手写报文到反向代理"
+description: "请求行与头部解析、Content-Length 与 chunked 的定界差异、keep-alive 的前提、状态码用法、Python http.server 与 C 手写响应对照，以及为什么要放在 nginx 之后。"
 sidebar_position: 6
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Linux Kernel Documentation (i2c/spi/serial/socketcan 子系统) 与 Raspberry Pi/Rockchip/全志官方文档
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- Python 3.11 官方文档（threading/asyncio/queue/sched）、pyserial 3.5、PyQtGraph 0.13 与 pytest 8 文档（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- Linux Kernel Documentation（PREEMPT_RT、sched、IRQ affinity、GIC、cpufreq、watchdog）与 cyclictest/rt-tests 2.6、perf、ftrace 文档（核验日期 2026-12-17）
-- Keysight/Rohde & Schwarz 示波器与电流探头手册、Saleae Logic 2、SEGGER SystemView/Ozone、Percepio Tracealyzer 与 rt-tests cyclictest 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- 通信总线
-- bus
-- platform/c
-- uart
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/safety
-- safety
-- inplace
-title: HTTP 服务：从手写报文到反向代理
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
 
 # HTTP 服务：从手写报文到反向代理
 

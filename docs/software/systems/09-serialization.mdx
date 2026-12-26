@@ -1,55 +1,9 @@
 ---
-category: software
-description: 文本与二进制的取舍在哪、JSON 的 2^53 精度与 NaN 坑、CBOR 的紧凑编码怎么读、Protobuf 的字段号与兼容演进规则、嵌入式为什么偏爱 TLV，并给出一份可跑的体积与解析耗时对照脚本。
-id: 09-serialization
+title: "序列化选型：JSON、CBOR 与 Protobuf"
+description: "文本与二进制的取舍在哪、JSON 的 2^53 精度与 NaN 坑、CBOR 的紧凑编码怎么读、Protobuf 的字段号与兼容演进规则、嵌入式为什么偏爱 TLV，并给出一份可跑的体积与解析耗时对照脚本。"
 sidebar_position: 9
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- The Rust Programming Language、embedded-hal/Embassy 文档与 docs.rust-lang.org
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-- Tektronix/Keysight/Rohde & Schwarz 示波器、Saleae Logic Pro 16、Audio Precision APx515、SoundCheck、Konica Minolta CA-410 色彩分析仪、积分球、Test Charts 与 OTII Arc 功耗分析仪手册（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- OmniVision OV2640/OV5640/OV7670/OV9281、GalaxyCore GC2145、SmartSens SC030IOT、Sony IMX219/IMX477/IMX708、onsemi AR0234、Aptina MT9V034 数据手册、MIPI CSI-2 v3.0 与 DVP 并口时序规范（核验日期 2026-12-17）
-tags:
-- software
-- sw-09
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- mqtt
-- network
-- inplace
-- 显示音频摄像头边缘AI
-- topic/camera
-- camera
-- topic/mipi
-- mipi
-- topic/mipi-csi
-- mipi-csi
-- topic/lens
-- lens
-- topic/linux
-- linux
-- platform/c
-title: 序列化选型：JSON、CBOR 与 Protobuf
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
-
-
-
-
 
 # 序列化选型：JSON、CBOR 与 Protobuf
 

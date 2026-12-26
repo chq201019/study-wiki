@@ -1,37 +1,9 @@
 ---
-bench_review:
-category: hardware
-description: 把引脚配成输入并选对上下拉，理解按键抖动为何必须消抖，对照延时、状态机、边沿检测三种写法，再做长按与双击。
-id: 09-gpio-input
+title: "09 GPIO 输入与按键消抖"
+description: "把引脚配成输入并选对上下拉，理解按键抖动为何必须消抖，对照延时、状态机、边沿检测三种写法，再做长按与双击。"
 sidebar_position: 9
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（FreeRTOS/SMP/Task Watchdog/esp_timer/esp_pm/Interrupt Allocation，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C6 Technical Reference Manual（核验日期 2026-12-17）
-- Raspberry Pi RP2040 Datasheet、RP2350 Datasheet 与 Pico SDK 2.1.x 文档（multicore/SIO FIFO/spinlock/hardware_alarm/PIO/FreeRTOS SMP 端口，核验日期 2026-12-17）
-- Nordic Semiconductor nRF52840/nRF5340/nRF54L15 Product Specification（NVIC/RTC/TIMER/PPI/IPC/EGU/SPM/POWER）与 nRF Connect SDK v3.0 / Zephyr 4.0 文档（核验日期 2026-12-17）
-- STC8H 系列 Technical Reference Manual（中断优先级 IP/IPH、Timer0-2、WDT、RTC、低功耗）与 Keil C51/SDCC 用户指南（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-03
-- 基础入门
-- RTOS并发调度
-- topic/scheduling
-- scheduling
-- topic/scheduler
-- scheduler
-- platform/esp
-- inplace
-title: 09 GPIO 输入与按键消抖
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
-
-
 
 # 09 GPIO 输入与按键消抖
 

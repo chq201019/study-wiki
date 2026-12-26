@@ -1,71 +1,107 @@
 ---
-title: "C20 网络与系统编程 · 章节索引"
-description: "C20 网络与系统编程章节索引：覆盖 std::net、TCP/UDP、HTTP 解析、serde、CLI、tracing 日志、子进程与环境配置等系统编程基础"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C20 网络与系统编程"
+description: "std::net TCP/UDP、阻塞 I/O 与超时、协议分帧、文件与进程调用，以及 async 网络的边界。"
+sidebar_position: 20
+tags: ["软件编程"]
 ---
 
 # C20 网络与系统编程
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 用 `std::net::TcpListener/TcpStream` 写最小 echo 服务与客户端，并设置读写超时。
+- 理解 TCP 字节流没有消息边界，需要长度前缀/分隔符/固定格式做分帧。
+- 会在 Rust 中调用外部进程、读写文件与传递错误，知道何时的 `tokio` 更合适。
 
-## 实验（12 节）
+## 1. TCP 回显服务器
 
-1. [实验 01 · C20 网络与系统编程 std::net TcpListener 回环实验](./r08-lab-01.md)
-2. [实验 02 · C20 网络与系统编程 TcpStream 超时与读写实验](./r08-lab-02.md)
-3. [实验 03 · C20 网络与系统编程 HTTP 请求解析与响应生成实验](./r08-lab-03.md)
-4. [实验 04 · C20 网络与系统编程 serde 配置序列化实验](./r08-lab-04.md)
-5. [实验 05 · C20 网络与系统编程 clap 命令行参数解析实验](./r08-lab-05.md)
-6. [实验 06 · C20 网络与系统编程 std::fs 音视频文件分块读取实验](./r08-lab-06.md)
-7. [实验 07 · C20 网络与系统编程 std::process 子进程管道实验](./r08-lab-07.md)
-8. [实验 08 · C20 网络与系统编程 tracing 结构化日志实验](./r08-lab-08.md)
-9. [实验 09 · C20 网络与系统编程音视频分块上传客户端实验](./r08-lab-09.md)
-10. [实验 10 · C20 网络与系统编程网关路由与帧转发实验](./r08-lab-10.md)
-11. [实验 11 · C20 网络与系统编程文件路径规范化与校验实验](./r08-lab-11.md)
-12. [实验 12 · C20 网络与系统编程优雅关闭与连接排空实验](./r08-lab-12.md)
+```rust
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::time::Duration;
 
-## 错误案例（6 节）
+fn handle(mut stream: TcpStream) -> std::io::Result<()> {
+    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
+    let mut buf = [0u8; 1024];
+    loop {
+        let n = stream.read(&mut buf)?;
+        if n == 0 { break; }
+        stream.write_all(&buf[..n])?;
+    }
+    Ok(())
+}
 
-1. [错误案例 01 · TcpStream 未设超时永久阻塞](./r08-err-01.md)
-2. [错误案例 02 · HTTP Content-Length 不一致](./r08-err-02.md)
-3. [错误案例 03 · serde 字段缺失解析失败](./r08-err-03.md)
-4. [错误案例 04 · 子进程输出管道死锁](./r08-err-04.md)
-5. [错误案例 05 · 文件分块上传偏移错位](./r08-err-05.md)
-6. [错误案例 06 · 网关连接泄漏耗尽描述符](./r08-err-06.md)
+fn main() -> std::io::Result<()> {
+    let listener = TcpListener::bind("127.0.0.1:7878")?;
+    println!("listening on {}", listener.local_addr()?);
+    for stream in listener.incoming() {
+        match stream {
+            Ok(s) => { std::thread::spawn(move || { let _ = handle(s); }); }
+            Err(e) => eprintln!("accept error: {e}"),
+        }
+    }
+    Ok(())
+}
+```
 
-## API 与工具链（4 节）
+客户端可用 `nc 127.0.0.1 7878` 或 Rust `TcpStream::connect` 测试。生产代码应限制线程数/使用线程池，或改用 async。
 
-1. [API 与工具链 01 · C20 网络与系统编程 std::net TcpListener TcpStream 接口](./r08-api-01.md)
-2. [API 与工具链 02 · C20 网络与系统编程 std::io Read Write BufReader 接口](./r08-api-02.md)
-3. [API 与工具链 03 · C20 网络与系统编程 serde JSON 序列化属性接口](./r08-api-03.md)
-4. [API 与工具链 04 · C20 网络与系统编程 tracing span event 过滤接口](./r08-api-04.md)
+## 2. 分帧示例：长度前缀
 
-## 习题讲解（3 节）
+```rust
+use std::io::{self, Read, Write};
 
-1. [习题讲解 01 · 阻塞 IO 与异步 IO 取舍](./r08-ex-01.md)
-2. [习题讲解 02 · 读取长度字段未限幅](./r08-ex-02.md)
-3. [习题讲解 03 · 分块上传与校验恢复](./r08-ex-03.md)
+fn write_frame(w: &mut impl Write, payload: &[u8]) -> io::Result<()> {
+    let len = u32::try_from(payload.len()).map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "too large"))?;
+    w.write_all(&len.to_be_bytes())?;
+    w.write_all(payload)
+}
 
-## 本章要点
+fn read_frame(r: &mut impl Read) -> io::Result<Vec<u8>> {
+    let mut len_buf = [0u8; 4];
+    r.read_exact(&mut len_buf)?;
+    let len = u32::from_be_bytes(len_buf) as usize;
+    if len > 1024 * 1024 { return Err(io::Error::new(io::ErrorKind::InvalidData, "frame too large")); }
+    let mut data = vec![0u8; len];
+    r.read_exact(&mut data)?;
+    Ok(data)
+}
+```
 
-- std::net 提供阻塞式 TCP 与 UDP 基础类型，TcpListener::bind 绑定地址端口，accept 返回连接与对端地址。
-- TcpStream 的 read 与 write 需要循环处理部分读写，设置读写超时可以避免网络异常时程序永久阻塞。
-- HTTP 是基于文本头的请求响应协议，解析时要处理请求行、头部大小写、Content-Length 与分块编码等细节。
-- serde 通过 Serialize 与 Deserialize trait 在 Rust 类型与 JSON、TOML 等格式之间转换，字段缺失与类型不匹配会返回明确错误。
-- tracing 提供结构化日志与 span 上下文，配合 tracing-subscriber 可按级别与模块过滤输出，比 println! 更适合服务端程序。
-- std::process::Command 启动子进程并捕获输出，调用后应检查退出状态并处理非 UTF-8 输出。
-- 命令行参数可以通过 std::env::args 手工解析，也可以使用 clap 等库获得帮助信息与类型校验。
-- 优雅退出需要处理信号、关闭监听套接字并等待在途请求完成，长期运行服务还应设置日志与指标。
+- `read()` 可能只返回部分字节；必须用 `read_exact` 或循环累计。
+- `write_all()` 处理部分写入；不要假设一次 `write()` 写完。
+- 限制最大帧长度，防止恶意/损坏数据导致内存耗尽。
 
-## 常见错误与排查提示
+## 3. 文件、进程与环境
 
-- 未设置读写超时导致对端异常时网络读永久阻塞，整个服务线程无法回收。
-- 解析请求体时忽略 Content-Length 或传输编码，导致短包、粘包或半包被当成完整请求。
-- 子进程输出未按字节处理，遇到非 UTF-8 内容时直接转为字符串触发 panic。
-- 端口被占用时未给出清晰错误提示，或把监听地址硬编码为公网地址带来安全风险。
+```rust
+use std::process::Command;
 
----
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let out = Command::new("git").args(["rev-parse", "--short", "HEAD"]).output()?;
+    if !out.status.success() {
+        return Err(format!("git failed: {}", String::from_utf8_lossy(&out.stderr)).into());
+    }
+    println!("commit = {}", String::from_utf8_lossy(&out.stdout).trim());
+    Ok(())
+}
+```
 
-**上一章**：[C19 嵌入式驱动与 HAL · 章节索引](../c19-embedded-drivers-hal/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C21 测试、调试与性能 · 章节索引](../c21-testing-debug-perf/index.mdx)
+读取文件优先 `fs::read_to_string`；路径拼接用 `PathBuf`；不要把用户输入直接拼进 shell 命令，应使用 `Command` 的参数列表。
+
+## 4. 常见错误
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| 读到一半数据 | `Read::read` 不保证读满 | 用 `read_exact`，或在循环中处理 EOF |
+| 服务端阻塞不响应 | 单线程同步处理长连接 | 每连接线程/线程池，或 async + tokio |
+| 地址已被占用 | 端口未释放/已有进程 | `bind` 返回 `AddrInUse`，检查进程或改用 `:0` 测试 |
+| DNS/连接超时很久 | 未设置超时 | `TcpStream::connect_timeout` 与 `set_read_timeout` |
+| 线程 panic 导致服务不稳 | 线程内错误未处理 | 捕获错误并记录；用 `join` 检查结果或使用 actor/消息模型 |
+
+## 练习
+
+1. 给 echo 服务器加长度前缀协议，写一个客户端发送 100 条消息并断言回显一致。
+2. 写一个 CLI：从文件读取 IP:PORT 列表并发起连接，汇总成功/失败结果并以退出码区分。
+
+**上一章**：[C19 嵌入式驱动与 HAL](../c19-embedded-drivers-hal/index.mdx) ｜ **下一章**：[C21 测试、调试与性能](../c21-testing-debug-perf/index.mdx)

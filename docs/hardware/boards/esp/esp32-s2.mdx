@@ -1,45 +1,11 @@
 ---
-category: hardware
-description: 单核 LX7 240MHz、320KB SRAM、43 个 GPIO，只有 WiFi 无蓝牙；USB 只有 OTG 没有 Serial/JTAG，一根线看日志不成立；ADC 是 12 位（13 位只对 v0.0 老片成立），两路 DAC 在 GPIO17/18，22～25 号 GPIO 不存在
+title: "ESP32-S2（ESP32-S2-Saola-1）"
+description: "单核 LX7 240MHz、320KB SRAM、43 个 GPIO，只有 WiFi 无蓝牙；USB 只有 OTG 没有 Serial/JTAG，一根线看日志不成立；ADC 是 12 位（13 位只对 v0.0 老片成立），两路 DAC 在 GPIO17/18，22～25 号 GPIO 不存在"
 sidebar_position: 5
-sources:
-- Espressif ESP-IDF Programming Guide (v5.3/v6.x, docs.espressif.com)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- Raspberry Pi RP2040 / RP2350 Datasheet and SDK Documentation
-- Nordic Semiconductor nRF52/nRF53 Product Specification and nRF Connect SDK docs
-- Microchip ATmega/ATtiny Datasheet and AVR Libc Reference Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- Espressif ESP-IDF Programming Guide v5.5（ADC oneshot/continuous、LEDC、MCPWM、Temperature Sensor 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ADC/DAC/OPAMP/COMP/TIM1/TIM8/HRTIM 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Raspberry Pi RP2040 Datasheet（ADC/PWM/Clocks/Resets 章节）、RP2350 Datasheet 与 Pico SDK 2.1.x C/C++ API 文档
-- Nordic Semiconductor nRF52840 Product Specification v1.11（SAADC/PWM/PPI/TIMER/POWER/CLOCK）与 nRF Connect SDK v3.0.x / nrfx 文档
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-tags:
-- hardware
-- hw-01
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/power
-- power
-- topic/adc
-- adc
-- platform/esp
-- inplace
-title: ESP32-S2（ESP32-S2-Saola-1）
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# ESP32-S2
+# ESP32-S2（ESP32-S2-Saola-1）
 
 **如果你现在只想知道该不该买：新项目不要买 S2。** 它是乐鑫 2020 年前后的过渡型号，单核、没有蓝牙、没有向量指令，如今在 [02 型号怎么选](../../esp-basics/02-choose-board) 里被明确标为「过渡产品，不推荐」。同价位能买到 [ESP32-S3](./esp32-s3)（双核 + BLE + 8 MB PSRAM）或 [ESP32-C3](./esp32-c3)（便宜 RISC-V），没有理由新开坑选 S2。
 

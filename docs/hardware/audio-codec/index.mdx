@@ -1,7 +1,8 @@
 ---
 title: "音频编解码器：寄存器、时钟与 ASoC/ESP-ADF"
-sidebar_position: 0
 description: "从 codec 芯片内部到 Linux ASoC 与 ESP-ADF：ADC/DAC/PGA/AGC/耳放与 mic bias、MCLK/BCLK/LRCK 与 PLL、寄存器初始化序列、DAPM 通路与驱动排查。"
+sidebar_position: 0
+tags: ["硬件开发"]
 ---
 
 # 音频编解码器：寄存器、时钟与 ASoC/ESP-ADF
@@ -41,7 +42,7 @@ flowchart LR
 
 - [语音输入输出（I2S）](../audio-i2s)：INMP441、MAX98357A、PCM5102 三个模块的接线与 I2S 参数，是这一栏的前置。
 - [FIR 与 IIR：把滤波器放到单片机上](../../software/mcu-dsp/01-filters) 与 [FFT 实战](../../software/mcu-dsp/02-fft)：拿到 PCM 之后怎么处理，是这一栏的后置。
-- [03 写一个完整的内核模块](../linux/kernel-03)：想自己写 codec 驱动之前，先把内核模块的编译与加载走一遍。
+- [03 写一个完整的内核模块](../linux/kernel#part-03)：想自己写 codec 驱动之前，先把内核模块的编译与加载走一遍。
 - [电源完整性](../power/05-power-integrity)：codec 的底噪有一半来自供电与地，不在本栏重复。
 
 ## 最小可用链路

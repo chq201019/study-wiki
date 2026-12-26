@@ -1,50 +1,979 @@
 ---
-category: software
-description: 类与实例的模型、类属性与实例属性的区别、继承与 MRO（C3 线性化）、super 协作式调用、魔术方法全表、属性协议与描述符、dataclass、__slots__、抽象基类。
-id: oop
+title: "面向对象"
+description: "类与实例的模型、类属性与实例属性的区别、继承与 MRO（C3 线性化）、super 协作式调用、魔术方法全表、属性协议与描述符、dataclass、__slots__、抽象基类。"
 sidebar_position: 6
-sources:
-- ISO/IEC 9899 C Standard and GCC Manual
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- Pro Git (2nd Edition) and Git Official Documentation
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation (I2C/SPI/UART/CAN 驱动模型)
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Keysight/Rohde & Schwarz 频谱仪与矢量网络分析仪操作手册、Wireshark 4.2、iperf3 3.16 与 RF 测试应用笔记（核验日期 2026-12-16）
-- Python 3.11 官方文档（socket/ssl/asyncio）、paho-mqtt 2.1、pyserial 3.5、scapy 2.5、cryptography 43 与 pytest 官方文档（核验日期 2026-12-16）
-- Linux Kernel Documentation（cfg80211/mac80211、Bluetooth、networking、phylib、Device Tree）与 wpa_supplicant、BlueZ、iproute2、nftables、tcpdump、Raspberry Pi / Rockchip RK3568 TRM / 全志文档
-- OASIS MQTT Version 3.1.1 与 MQTT Version 5.0 标准、RFC 9110/9112 HTTP、RFC 7252 CoAP、RFC 6455 WebSocket、RFC 8446 TLS 1.3（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-tags:
-- software
-- sw-07
-- 基础入门
-- 通信总线
-- bus
-- platform/c
-- uart
-- 无线网络协议
-- topic/network
-- network
-- platform/python
-- inplace
-title: 面向对象（分页版）
-updated: '2026-12-16'
-values_source: calculated
-verified_at: '2026-12-16'
+tags: ["软件编程"]
 ---
 
+# 面向对象
+
+本章按主题分为 4 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 面向对象
+
+**本页学什么**：类不只是「把函数和数据打包」，它是一套**属性查找协议**。理解这套协议，你才能看懂 MRO、描述符、`dataclass`，以及为什么 Django ORM 和 pydantic 能那样工作。
+
+### 1. 类与实例：两个命名空间
+
+```python
+class Dog:
+    kind = "犬科"            # 类属性：属于类，所有实例共享
+
+    def __init__(self, name):
+        self.name = name     # 实例属性：每个实例独一份
+
+    def bark(self):
+        return f"{self.name}: 汪"
+
+d1 = Dog("小黑")
+d2 = Dog("小白")
+
+print(d1.bark())
+print("实例属性:", d1.name, d2.name)
+print("类属性:", d1.kind, d2.kind, Dog.kind)
+print("d1.__dict__:", d1.__dict__)
+print("Dog.__dict__ keys:", [k for k in Dog.__dict__ if not k.startswith("_")])
+```
+
+```text
+小黑: 汪
+实例属性: 小黑 小白
+类属性: 犬科 犬科 犬科
+d1.__dict__: {'name': '小黑'}
+Dog.__dict__ keys: ['kind', '__init__', 'bark']
+```
+
+每个对象都有一个 `__dict__` 存放自己的属性。`d1.__dict__` 里只有 `name`，而 `kind` 和 `bark` 在类的 `__dict__` 里。
+
+#### 属性查找链
+
+```mermaid
+flowchart TD
+    A["d1.kind"] --> B{"实例 __dict__ 里有?"}
+    B -->|"有"| C["返回实例属性"]
+    B -->|"没有"| D{"类 __dict__ 里有?"}
+    D -->|"有"| E["返回类属性"]
+    D -->|"没有"| F{"按 MRO 查父类?"}
+    F -->|"有"| G["返回父类的"]
+    F -->|"没有"| H["调 __getattr__<br/>（若定义）"]
+    H --> I["AttributeError"]
+```
+
+**实例属性遮蔽类属性**——这点非常实用（可用来给单个实例开特例），但也带来本页第一个大坑。
+
+:::danger[类属性是可变的 → 所有实例共享]
+```python
+class Shared:
+    items = []          # 定义在类体里，所有实例共享同一个列表
+
+a1, a2 = Shared(), Shared()
+a1.items.append(1)
+print("a2 看到的:", a2.items)
+print("是同一个对象吗:", a1.items is a2.items)
+```
+
+```text
+a2 看到的: [1]
+是同一个对象吗: True
+```
+
+这和上一页「可变默认参数」是**同一个模式**：定义在类体时执行一次，之后所有人共用。
+
+**可变的东西（list、dict、set）一定要放进 `__init__`**：
+
+```python
+class Correct:
+    def __init__(self):
+        self.items = []     # 每个实例一份
+
+b1, b2 = Correct(), Correct()
+b1.items.append(1)
+print("b2 看到的:", b2.items)
+```
+
+```text
+b2 看到的: []
+```
+
+**规则**：不可变的常量（字符串、数字、元组）放类体当默认值很好；可变容器一律放 `__init__`。
+:::
+
+### 2. 方法：`self` 到底是什么
+
+```python
+d = Dog("小黑")
+print(d.bark)          # 绑定方法
+print(Dog.bark)        # 普通函数
+print(d.bark())
+print(Dog.bark(d))     # 等价！手动传入实例
+```
+
+```text
+<bound method Dog.bark of <__main__.Dog object at 0x...>>
+<function Dog.bark at 0x...>
+小黑: 汪
+小黑: 汪
+```
+
+`self` **不是关键字**，只是约定的名字。`d.bark()` 等价于 `Dog.bark(d)`——Python 自动把实例作为第一个参数传进去。
+
+这种「通过类访问得到函数、通过实例访问得到已绑定方法」的机制叫**描述符协议**，第 7 页会揭开它的实现。
+
+### 3. 三种方法：`@classmethod` 与 `@staticmethod`
+
+```python
+class DateUtil:
+    kind = "date"
+
+    def __init__(self, value):
+        self.value = value
+
+    @classmethod
+    def from_str(cls, s):        # cls 是类本身，不是实例
+        print("  cls =", cls.__name__)
+        return cls(int(s))       # 用 cls 构造，子类会自动用子类的类型
+
+    @staticmethod
+    def is_leap(year):           # 不接收 self 也不接收 cls
+        return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+d = DateUtil.from_str("2024")
+print("类型:", type(d).__name__, "| 值:", d.value)
+print("2024 闰年:", DateUtil.is_leap(2024), "| 2100 闰年:", DateUtil.is_leap(2100))
+```
+
+```text
+  cls = DateUtil
+类型: DateUtil | 值: 2024
+2024 闰年: True | 2100 闰年: False
+```
+
+| 类型 | 第一个参数 | 用途 |
+| --- | --- | --- |
+| 实例方法 | `self`（实例） | 需要读写实例状态 |
+| `@classmethod` | `cls`（类） | **替代构造器**；需要用到类本身 |
+| `@staticmethod` | 无 | 只是逻辑上属于这个类，不需要实例或类 |
+
+`@classmethod` 最重要的用途是**替代构造器**。因为用 `cls(...)` 而不是硬编码类名，子类继承后自动返回子类实例：
+
+```python
+class MyDate(DateUtil):
+    pass
+
+print(type(MyDate.from_str("2025")).__name__)   # MyDate，不是 DateUtil
+```
+
+```text
+MyDate
+```
+
+如果写成硬编码 `return DateUtil(int(s))`，子类就永远返回父类类型了。
+
+:::tip[`@staticmethod` 用得太多是坏味道]
+如果一个函数既不需要 `self` 也不需要 `cls`，它往往**本来就该是个模块级函数**。Python 不像 Java 那样强制一切放进类里，模块就是天然的命名空间。
+:::
+
+### 4. 继承与 MRO
+
+#### 单继承很简单
+
+```python
+class Animal:
+    def speak(self):
+        return "..."
+
+class Dog(Animal):
+    def speak(self):
+        return "汪"
+
+print(Dog().speak())
+print("MRO:", [c.__name__ for c in Dog.__mro__])
+```
+
+```text
+汪
+['Dog', 'Animal', 'object']
+```
+
+#### 多继承与 C3 线性化
+
+多继承时，方法查找顺序由 **MRO（Method Resolution Order）** 决定，CPython 用 **C3 线性化算法**生成。
+
+```python
+class A:
+    def who(self): return "A"
+class B(A):
+    def who(self): return "B"
+class C(A):
+    def who(self): return "C"
+class D(B, C):
+    pass
+
+print("D 的 MRO:", [c.__name__ for c in D.__mro__])
+print("D().who():", D().who())
+```
+
+```text
+D 的 MRO: ['D', 'B', 'C', 'A', 'object']
+D().who(): B
+```
+
+```mermaid
+flowchart TD
+    O["object"] --> A["A"]
+    A --> B["B"]
+    A --> C["C"]
+    B --> D["D"]
+    C --> D
+    style D fill:#ffe
+```
+
+查找顺序是 `D → B → C → A`。注意 **`A` 在 `B` 和 `C` 之后**——这正是 C3 算法的关键：**一个类的所有父类，必须排在它自己之后**（单调性）。
+
+C3 的两个约束：
+
+1. **子类优先于父类**
+2. **多个父类保持声明顺序**（`class D(B, C)` 里 B 在 C 前）
+
+如果这两个约束冲突，Python 直接拒绝创建这个类：
+
+```python
+try:
+    class E(A, B):      # A 是 B 的父类，但这里把 A 写在 B 前面
+        pass
+except TypeError as e:
+    print("->", e)
+```
+
+```text
+-> Cannot create a consistent method resolution order (MRO) for bases A, B
+```
+
+因为 `class E(A, B)` 要求「A 在 B 前」，但 A 是 B 的父类，要求「B 在 A 前」，自相矛盾。
+
+### 5. `super()`：不是「调用父类」
+
+`super()` 的含义是「**按 MRO 找下一个**」，不是「调用父类」。这个区别在多重继承里至关重要。
+
+```python
+class Base:
+    def __init__(self, **kw):
+        print("  Base.__init__", kw)
+        super().__init__()
+
+class L(Base):
+    def __init__(self, **kw):
+        print("  L.__init__")
+        super().__init__(**kw)      # 沿 MRO 往下走
+
+class R(Base):
+    def __init__(self, **kw):
+        print("  R.__init__")
+        super().__init__(**kw)
+
+class Leaf(L, R):
+    def __init__(self, **kw):
+        print("  Leaf.__init__")
+        super().__init__(**kw)
+
+Leaf()
+print("Leaf MRO:", [c.__name__ for c in Leaf.__mro__])
+```
+
+```text
+  Leaf.__init__
+  L.__init__
+  R.__init__
+  Base.__init__ {}
+Leaf MRO: ['Leaf', 'L', 'R', 'Base', 'object']
+```
+
+注意 `L.__init__` 里的 `super().__init__()` 调用的是 **`R.__init__`，不是 `Base.__init__`**——因为 Leaf 的 MRO 里 L 后面是 R。
+
+这就是**协作式多重继承**：每个类的 `__init__` 都调用 `super().__init__()` 并透传剩余参数，控制流沿着 MRO 走一遍，每个类的初始化代码都恰好执行一次。
+
+```mermaid
+flowchart TD
+    A["Leaf.__init__<br/>super() →"] --> B["L.__init__<br/>super() →"]
+    B --> C["R.__init__<br/>super() →"]
+    C --> D["Base.__init__<br/>super() →"]
+    D --> E["object.__init__<br/>（终点）"]
+```
+
+:::caution[协作式继承的两个纪律]
+1. **每个类都调用 `super().__init__()`**，哪怕它的父类是 `object`
+2. **用 `**kwargs` 透传**并各自取走自己需要的参数，不要写死参数列表
+
+不遵守的话会出现「某个父类的 `__init__` 根本没被调用」或 `TypeError`。这也是为什么多继承容易出问题——**优先用组合（把对象作为属性）而不是继承**，多继承主要用于 mixin（小的、无状态的功能块）。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 魔术方法：让自定义类型像内建类型
+
+魔术方法（dunder = double underscore）是 Python 的**运算符重载**与**协议**机制。下面是一个较完整的例子：
+
+```python
+class Vec:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __repr__(self):
+        return f"Vec({self.x}, {self.y})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Vec):
+            return NotImplemented        # 交给对方处理
+        return (self.x, self.y) == (other.x, other.y)
+
+    def __hash__(self):
+        return hash((self.x, self.y))    # 定义了 __eq__ 就得定义 __hash__
+
+    def __add__(self, other):
+        return Vec(self.x + other.x, self.y + other.y)
+
+    def __len__(self):
+        return 2
+
+    def __bool__(self):
+        return bool(self.x or self.y)
+
+    def __getitem__(self, i):
+        return (self.x, self.y)[i]
+
+    def __iter__(self):
+        return iter((self.x, self.y))
+
+    def __lt__(self, other):
+        return (self.x ** 2 + self.y ** 2) < (other.x ** 2 + other.y ** 2)
+```
+
+```python
+v = Vec(1, 2)
+print("repr   :", repr(v))
+print("==     :", v == Vec(1, 2))
+print("hash   :", hash(v) == hash(Vec(1, 2)))
+print("+      :", v + Vec(1, 1))
+print("len    :", len(v))
+print("bool   :", bool(v), "| bool(Vec(0,0)):", bool(Vec(0, 0)))
+print("索引   :", v[0])
+print("迭代   :", list(v))
+print("<      :", Vec(1, 1) < Vec(2, 2))
+print("去重   :", {Vec(1, 2), Vec(1, 2)})     # 靠 __hash__ + __eq__
+print("跨类型 :", v == "x")
+```
+
+```text
+repr   : Vec(1, 2)
+==     : True
+hash   : True
++      : Vec(2, 3)
+len    : 2
+bool   : True | bool(Vec(0,0)): False
+索引   : 1
+迭代   : [1, 2]
+<      : True
+去重   : {Vec(1, 2)}
+跨类型 : False
+```
+
+### 常用魔术方法速查
+
+| 类别 | 方法 | 触发 |
+| --- | --- | --- |
+| 构造 | `__init__` / `__new__` | 初始化 / 创建实例 |
+| 表示 | `__repr__` / `__str__` | `repr()` / `str()`、`print()` |
+| 比较 | `__eq__` `__lt__` `__le__` `__gt__` `__ge__` | `==` `<` `<=` `>` `>=` |
+| 哈希 | `__hash__` | `hash()`、作 dict 键、进 set |
+| 真假 | `__bool__` / `__len__` | `bool()`、条件判断 |
+| 算术 | `__add__` `__sub__` `__mul__` `__truediv__` | `+` `-` `*` `/` |
+| 反向算术 | `__radd__` 等 | 左操作数不支持时 |
+| 容器 | `__len__` `__getitem__` `__setitem__` `__contains__` `__iter__` | `len()` `x[i]` `x[i]=v` `in` `for` |
+| 调用 | `__call__` | `obj()` |
+| 上下文 | `__enter__` / `__exit__` | `with` |
+| 属性 | `__getattr__` `__getattribute__` `__setattr__` | 属性访问（第 7 页） |
+
+### `__repr__` vs `__str__`
+
+```python
+import datetime
+
+d = datetime.date(2024, 1, 1)
+print("repr:", repr(d))
+print("str :", str(d))
+print("列表里的元素用 repr:", [d])
+```
+
+```text
+repr: datetime.date(2024, 1, 1)
+str : 2024-01-01
+列表里的元素用 repr: [datetime.date(2024, 1, 1)]
+```
+
+- **`__repr__`**：给开发者看，目标是**无歧义**，理想情况下能 `eval` 回来
+- **`__str__`**：给用户看，目标是**可读**
+
+没定义 `__str__` 时，`str()` 会退回用 `__repr__`。**写类时至少定义 `__repr__`**，调试时收益巨大。
+
+### `NotImplemented`：比较的正确写法
+
+```python
+class N:
+    def __eq__(self, other):
+        return NotImplemented
+
+print(N() == 5)
+```
+
+```text
+False
+```
+
+二元运算符找不到实现时，Python 会：先试左边的 `__eq__`，返回 `NotImplemented` 就试右边的 `__eq__`（反射），两边都不行则返回 `False`（比较）或抛 `TypeError`（算术）。
+
+**所以比较方法遇到不认识的类型，要返回 `NotImplemented`，不要抛异常或硬返回 `False`。**
+
+下图是 Python 执行一次比较时找实现的完整顺序。
+
+```mermaid
+flowchart TD
+  A["执行一次比较"] --> B["先试左边对象的 __eq__"]
+  B --> C{"左边返回 NotImplemented 吗"}
+  C -- "否" --> G["直接得到结果"]
+  C -- "是" --> D["再试右边对象的 __eq__ 反射"]
+  D --> E{"右边也返回 NotImplemented 吗"}
+  E -- "否" --> G
+  E -- "是" --> F["比较返回 False 算术抛 TypeError"]
+```
+
+:::danger[定义了 `__eq__` 就必须定义 `__hash__`]
+Python 的规则：**一旦你在类里定义了 `__eq__` 而没定义 `__hash__`，`__hash__` 会被自动设为 `None`**，实例立刻变成不可哈希。
+
+```python
+class P:
+    def __eq__(self, other):
+        return True
+
+print("__hash__:", P.__hash__)       # None
+```
+
+进 set 或作 dict 键时会报 `TypeError: unhashable type`。想要可哈希就同时实现：
+
+```python
+def __hash__(self):
+    return hash((self.x, self.y))    # 用决定相等性的那批字段
+```
+
+**并且哈希必须基于相等的那些字段**——否则会违反「相等的对象哈希必相同」这条铁律（第 4 页）。
+:::
+
+### 7. `property`：把方法伪装成属性
+
+```python
+class Circle:
+    def __init__(self, radius):
+        self._radius = radius
+
+    @property
+    def radius(self):
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):
+        if value < 0:
+            raise ValueError("半径必须 >= 0")
+        self._radius = value
+
+    @property
+    def area(self):
+        return 3.14159 * self._radius ** 2
+
+c = Circle(2)
+print("radius:", c.radius, "| area:", round(c.area, 3))
+c.radius = 5
+print("改后:", c.radius)
+
+try:
+    c.radius = -1
+except ValueError as e:
+    print("->", e)
+
+try:
+    c.area = 1          # 没有 setter 的属性是只读的
+except AttributeError as e:
+    print("只读 ->", type(e).__name__)
+```
+
+```text
+radius: 2 | area: 12.566
+改后: 5
+-> 半径必须 >= 0
+只读 -> AttributeError
+```
+
+**`property` 的最大价值是向后兼容**：一开始直接用普通属性 `self.radius`，后来需要加校验或计算时，改成 `property` 而**调用方代码一行都不用改**。在 Java 里这就必须预先写 `getRadius()`/`setRadius()`，Python 不需要。
+
+`property` 本身就是一个**描述符**（第 7 页讲原理），`@property` 是它的语法糖。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 dataclass：告别样板代码
+
+写「主要用来装数据」的类时，`__init__`、`__repr__`、`__eq__` 全是重复的样板。`dataclass` 帮你生成。
+
+```python
+from dataclasses import dataclass, field, asdict, astuple, replace, fields
+
+@dataclass
+class Point:
+    x: float
+    y: float = 0.0
+    tags: list[str] = field(default_factory=list)
+
+p = Point(1.0)
+print("repr :", repr(p))
+print("eq   :", Point(1.0) == Point(1.0))
+print("asdict :", asdict(p))
+print("astuple:", astuple(p))
+print("replace:", replace(p, y=9))
+print("fields :", [(f.name, f.default) for f in fields(Point)])
+```
+
+```text
+repr : Point(x=1.0, y=0.0, tags=[])
+eq   : True
+asdict : {'x': 1.0, 'y': 0.0, 'tags': []}
+astuple: (1.0, 0.0, [])
+replace: Point(x=1.0, y=9, tags=[])
+fields : [('x', 0.0, ...), ('y', 0.0, ...), ('tags', ...)]
+```
+
+### 参数对照
+
+| 参数 | 默认 | 效果 |
+| --- | --- | --- |
+| `init` | `True` | 生成 `__init__` |
+| `repr` | `True` | 生成 `__repr__` |
+| `eq` | `True` | 生成 `__eq__` |
+| `order` | `False` | 生成 `<` `<=` `>` `>=` |
+| `frozen` | `False` | 实例不可变，并生成 `__hash__` |
+| `slots` | `False` | 生成 `__slots__`（3.10+） |
+| `match_args` | `True` | 支持 `match` 位置模式（3.10+） |
+
+验证几个关键行为：
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class P:
+    x: int
+
+print("order=False 时生成 __lt__ 了吗:", "__lt__" in P.__dict__)
+print("默认生成 __eq__ 了吗:", "__eq__" in P.__dict__)
+print("__hash__ 被置为 None 了吗:", P.__hash__ is None)
+
+@dataclass(order=True)
+class Q:
+    x: int
+print("order=True 时生成 __lt__ 了吗:", "__lt__" in Q.__dict__)
+
+@dataclass(frozen=True)
+class R:
+    x: int
+print("frozen=True 时生成 __hash__ 了吗:", "__hash__" in R.__dict__)
+```
+
+```text
+order=False 时生成 __lt__ 了吗: False
+默认生成 __eq__ 了吗: True
+__hash__ 被置为 None 了吗: True
+order=True 时生成 __lt__ 了吗: True
+frozen=True 时生成 __hash__ 了吗: True
+```
+
+:::caution[dataclass 默认不可哈希]
+因为它默认生成了 `__eq__`，按上一节的规则 `__hash__` 就成了 `None`。要能进 set / 当 dict 键，用 `@dataclass(frozen=True)`（同时得到不可变性）或 `@dataclass(eq=False)`（保留默认哈希）。
+
+另外，`frozen=True` **不是深度冻结**——里面的 list 字段照样能改：
+
+```python
+@dataclass(frozen=True)
+class Box:
+    items: list
+
+b = Box([1])
+b.items.append(2)      # 可以，因为改的是列表本身
+print(b)               # Box(items=[1, 2])
+```
+:::
+
+### `field` 与 `default_factory`
+
+```python
+from dataclasses import dataclass, field
+
+@dataclass
+class Config:
+    name: str
+    values: list[int] = field(default_factory=list)      # 每次新建
+    meta: dict = field(default_factory=dict, repr=False)  # 不显示在 repr 里
+    _cache: dict = field(default_factory=dict, init=False)  # 不进 __init__
+```
+
+**为什么必须用 `default_factory`？** 因为直接写 `values: list = []` 会触发 dataclass 的显式检查：
+
+```text
+ValueError: mutable default <class 'list'> for field values is not allowed
+```
+
+dataclass 主动拦住了第 5 页那个坑——这是它比手写类更好的地方之一。
+
+### `__post_init__`：生成后的钩子
+
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Range:
+    lo: int
+    hi: int
+
+    def __post_init__(self):
+        if self.lo > self.hi:
+            raise ValueError(f"lo({self.lo}) 不能大于 hi({self.hi})")
+
+try:
+    Range(5, 1)
+except ValueError as e:
+    print("->", e)
+```
+
+```text
+-> lo(5) 不能大于 hi(1)
+```
+
+`__post_init__` 在生成的 `__init__` 末尾被调用，适合放校验和派生字段。
+
+### `InitVar`：只在初始化时用的参数
+
+```python
+from dataclasses import dataclass, InitVar, fields
+from typing import ClassVar
+
+@dataclass
+class Cfg:
+    scale: InitVar[int] = 1       # 传给 __post_init__，但不存为字段
+    unit: ClassVar[str] = "mm"    # 类变量，不是字段
+    value: int = 0
+
+    def __post_init__(self, scale):
+        self.value *= scale
+
+c = Cfg(scale=10, value=3)
+print(c, "| unit:", Cfg.unit)
+print("字段列表:", [f.name for f in fields(Cfg)])
+```
+
+```text
+Cfg(value=30) | unit: mm
+字段列表: ['value']
+```
+
+:::warning[`InitVar` 在 `dataclasses` 里，不在 `typing` 里]
+我第一次写这段代码时写成了 `from typing import InitVar`，直接报错：
+
+```text
+ImportError: cannot import name 'InitVar' from 'typing'
+```
+
+`ClassVar` 在两个模块里都有，但 **`InitVar` 只在 `dataclasses` 里**。这是个很容易记混的点。
+:::
+
+### 9. `__slots__`：省内存与防拼写错误
+
+默认情况下每个实例都有一个 `__dict__`，能随时加属性——灵活但费内存。
+
+```python
+import sys
+
+class Point:
+    __slots__ = ("x", "y")
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+class Normal:
+    pass
+
+p = Point(1, 2)
+n = Normal(); n.x = 1; n.y = 2
+
+print("slots 实例有 __dict__ 吗:", hasattr(p, "__dict__"))
+print("slots 实例大小:", sys.getsizeof(p))
+print("普通实例大小:", sys.getsizeof(n), "+ __dict__:", sys.getsizeof(n.__dict__))
+
+try:
+    p.z = 3        # 不在 __slots__ 里的名字直接拒绝
+except AttributeError as e:
+    print("->", e)
+```
+
+```text
+slots 实例有 __dict__ 吗: False
+slots 实例大小: 48
+普通实例大小: 56 + __dict__: 296
+-> 'Point' object has no attribute 'z'
+```
+
+**内存省了约 85%**（48 vs 56+296）。当你有上百万个同类对象时（解析大文件、树节点、ORM 行）这个差距非常可观。
+
+另一个好处：**拼写错误会立刻报错**而不是悄悄创建一个新属性。
+
+:::caution[`__slots__` 的三个限制]
+1. 不能动态加新属性（上面已演示）
+2. **子类也要声明 `__slots__`**，否则子类又会有 `__dict__`，白省了
+3. 需要弱引用时要显式加 `"__weakref__"` 到 slots 里
+
+```python
+import weakref
+
+class W:
+    __slots__ = ("a", "__weakref__")
+
+w = W()
+print("弱引用可用:", weakref.ref(w)() is w)
+```
+
+```text
+弱引用可用: True
+```
+
+dataclass 用户直接写 `@dataclass(slots=True)`（3.10+）即可。
+:::
+
+### 10. 抽象基类（ABC）
+
+```python
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self) -> float:
+        ...
+
+try:
+    Shape()          # 抽象类不能实例化
+except TypeError as e:
+    print("->", e)
+
+class Square(Shape):
+    def __init__(self, side): self.side = side
+    def area(self): return self.side ** 2
+
+print("具体类 OK:", Square(4).area())
+```
+
+```text
+-> Can't instantiate abstract class Shape with abstract method area
+具体类 OK: 16
+```
+
+`@abstractmethod` 的作用是**强制子类实现**，漏实现会在实例化时报错（而不是调用时才炸）。
+
+:::info[Python 的鸭子类型与 ABC 的关系]
+Python 崇尚「鸭子类型」——「如果它走起来像鸭子、叫起来像鸭子，那它就是鸭子」，不需要显式继承某个接口。
+
+ABC 的价值在于**明确契约**和**提前报错**，适合框架代码。日常小项目不必给每个类都配一个 ABC——那会把 Python 写成 Java。
+
+另外 `collections.abc` 提供了一堆现成的抽象基类（`Iterable`、`Mapping`、`Sequence`），可以用 `isinstance` 做能力检查，比检查具体类型灵活。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 私有与名称改写
+
+Python **没有真正的私有**。约定是单下划线 `_x` 表示「内部用，别碰」。
+
+双下划线 `__x` 会触发**名称改写**（name mangling）：
+
+```python
+class Bank:
+    def __init__(self):
+        self.__bal = 0
+    def deposit(self, n):
+        self.__bal += n
+    def get(self):
+        return self.__bal
+
+b = Bank()
+b.deposit(10)
+print("余额:", b.get())
+print("实例里的属性名:", list(vars(b)))
+print("仍可访问:", b._Bank__bal)
+```
+
+```text
+余额: 10
+实例里的属性名: ['_Bank__bal']
+仍可访问: True（值是 10）
+```
+
+`self.__bal` 被改写成 `self._Bank__bal`。**目的是避免子类意外覆盖父类的属性，不是安全机制**——外面照样能访问。
+
+### 12. 一个完整例子
+
+把本页串起来：一个用 dataclass + property + 魔术方法实现的购物车。
+
+```python
+from dataclasses import dataclass, field
+from typing import Iterable
 
 
+@dataclass(frozen=True)
+class Item:
+    """不可变的商品条目（可哈希，能进 set）。"""
+    sku: str
+    name: str
+    price: int          # 用「分」为单位，避免浮点误差
 
-# 面向对象（分页版）
 
-本页原为 933 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+@dataclass
+class Cart:
+    items: list[tuple[Item, int]] = field(default_factory=list)
 
-| # | 页面 |
-| --- | --- |
-| 1 | [面向对象](./oop-01) |
-| 2 | [魔术方法：让自定义类型像内建类型](./oop-02) |
-| 3 | [dataclass：告别样板代码](./oop-03) |
-| 4 | [私有与名称改写](./oop-04) |
+    def add(self, item: Item, qty: int = 1) -> None:
+        if qty <= 0:
+            raise ValueError("数量必须为正")
+        for i, (it, q) in enumerate(self.items):
+            if it.sku == item.sku:
+                self.items[i] = (it, q + qty)
+                return
+        self.items.append((item, qty))
+
+    @property
+    def total(self) -> int:
+        return sum(it.price * q for it, q in self.items)
+
+    def __len__(self) -> int:
+        return sum(q for _, q in self.items)
+
+    def __iter__(self) -> Iterable[tuple[Item, int]]:
+        return iter(self.items)
+
+    def __repr__(self) -> str:
+        return f"Cart({len(self)} 件, 合计 {self.total} 分)"
+
+
+if __name__ == "__main__":
+    apple = Item("A1", "苹果", 500)
+    milk = Item("M1", "牛奶", 800)
+
+    cart = Cart()
+    cart.add(apple, 2)
+    cart.add(milk)
+    cart.add(apple, 1)
+
+    print(cart)
+    print("总件数:", len(cart))
+    print("总价:", cart.total, "分")
+    for it, q in cart:
+        print(f"  {it.name} x{q} = {it.price * q}")
+    print("apple 可哈希:", hash(apple) is not None)
+    print("去重:", len({Item('A1','苹果',500), Item('A1','苹果',500)}))
+```
+
+预期输出：
+
+```text
+Cart(4 件, 合计 2300 分)
+总件数: 4
+总价: 2300 分
+  苹果 x3 = 1500
+  牛奶 x1 = 800
+apple 可哈希: True
+去重: 1
+```
+
+注意总件数是 **4**（苹果 3 + 牛奶 1）—`add` 方法对同 SKU 是累加而不是新增一行，这是它合并条目的效果。
+
+这里体现了本页要点：`frozen=True` 使 Item 可哈希且能去重；`field(default_factory=list)` 避开共享可变默认；`property` 提供计算属性；`__len__`/`__iter__` 让 Cart 用起来像内建容器。
+
+### 13. 验证：预测这些输出
+
+```python
+class S:
+    items = []
+
+a, b = S(), S()
+a.items.append(1)
+print(b.items)
+
+class P:
+    def __eq__(self, o): return True
+print(P.__hash__)
+```
+
+:::info[答案]
+```text
+[1]
+None
+```
+
+1. 类属性 `items` 被所有实例共享，改一个全变
+2. 定义了 `__eq__` 却没定义 `__hash__` → `__hash__` 被置为 `None`，实例不可哈希
+:::
+
+### 常见坑
+
+| 现象 | 真实原因 | 解决 |
+| --- | --- | --- |
+| 改一个实例，另一个也变了 | 可变类属性被共享 | 可变容器放进 `__init__` |
+| `TypeError: unhashable type` | 定义了 `__eq__` 导致 `__hash__` 变 `None` | 同时定义 `__hash__`，或用 `frozen=True` |
+| 多继承报「Cannot create a consistent MRO」 | 父类顺序自相矛盾 | 调整基类顺序 |
+| 某个父类的 `__init__` 没被调用 | 中间类没调 `super().__init__()` | 协作式继承，全部透传 |
+| `dataclass` 报「mutable default not allowed」 | 直接写了 `= []` | 用 `field(default_factory=list)` |
+| `ImportError: cannot import InitVar from typing` | `InitVar` 在 `dataclasses` 里 | `from dataclasses import InitVar` |
+| `frozen=True` 但列表字段还能改 | 冻结是浅层的 | 需要深不可变就用 tuple |
+| 加 `__slots__` 后不能加新属性 | 这是设计目的 | 需要动态属性就别用 slots |
+| 子类加了属性但父类有 slots | 子类没声明 `__slots__`，又有了 `__dict__` | 子类也声明 |
+| `@classmethod` 里返回了父类实例 | 硬编码了类名 | 用 `cls(...)` |
+| 比较时返回 `False` 而不是 `NotImplemented` | 阻断了反射调用 | 返回 `NotImplemented` |
+| 以为 `__x` 是私有的 | 只是名称改写 | 别用它做安全边界 |
+
+### 自检清单
+
+- [ ] 能画出属性查找链（实例 → 类 → MRO → `__getattr__`）
+- [ ] 能解释为什么可变类属性会共享，并知道正确写法
+- [ ] 知道 `super()` 是「沿 MRO 找下一个」而不是「调父类」
+- [ ] 能对一个菱形继承手算出 MRO 顺序
+- [ ] 知道定义 `__eq__` 会导致 `__hash__` 变 `None`，以及如何修复
+- [ ] 能说出至少 8 个魔术方法及其触发场景
+- [ ] 知道 `__repr__` 和 `__str__` 的分工
+- [ ] 会用 `@dataclass`，知道 `frozen` / `order` / `slots` 的作用
+- [ ] 知道 `field(default_factory=...)` 为什么必须存在
+- [ ] 知道 `__slots__` 的收益与三个限制
+- [ ] 能解释名称改写（name mangling）的真实目的
+
+### 下一步
+
+类的机制清楚了，接下来看 Python 最强大的一批特性：[进阶特性](./advanced)。
+
+**参考链接**：[类官方文档](https://docs.python.org/zh-cn/3/tutorial/classes.html) · [dataclasses 文档](https://docs.python.org/zh-cn/3/library/dataclasses.html) · [数据模型（魔术方法全表）](https://docs.python.org/zh-cn/3/reference/datamodel.html) · [MRO 说明](https://docs.python.org/zh-cn/3/howto/mro/)
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

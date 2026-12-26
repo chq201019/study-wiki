@@ -1,35 +1,15 @@
 ---
-category: software
-description: 从工具链三元组与 sysroot 讲起，说清动态链接与静态链接（glibc/musl）在部署上的差别、ARM 浮点 ABI 不一致为什么不报错、怎么用 ldd/readelf 检查库依赖，再给出 CMake 工具链文件、release 目录与符号链接回滚、systemd 看门狗的完整落地流程。
-id: 12-cross-compile-deploy
+title: "交叉编译与部署：让二进制在目标板上跑起来"
+description: "从工具链三元组与 sysroot 讲起，说清动态链接与静态链接（glibc/musl）在部署上的差别、ARM 浮点 ABI 不一致为什么不报错、怎么用 ldd/readelf 检查库依赖，再给出 CMake 工具链文件、release 目录与符号链接回滚、systemd 看门狗的完整落地流程。"
 sidebar_position: 12
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Python 3 Official Documentation 与 smbus2/pyserial/python-can/spidev 官方文档
-- ISO/IEC 14882 C++ Standard 与 cppreference.com
-- Linux Kernel Documentation (i2c/spi/serial/socketcan 子系统) 与 Raspberry Pi/Rockchip/全志官方文档
-tags:
-- software
-- sw-09
-- 基础入门
-- 通信总线
-- bus
-- platform/c
-- uart
-title: 交叉编译与部署：让二进制在目标板上跑起来
-updated: '2026-12-16'
-verified_at: '2026-12-16'
+tags: ["软件编程"]
 ---
-
-
 
 # 交叉编译与部署：让二进制在目标板上跑起来
 
 **这页解决什么问题**：你在 x86 上交叉编译出 `gateway`，`scp` 到板子上，`./gateway` 报 `No such file or directory`——文件明明就在那里。换了个工具链，报 `GLIBC_2.34 not found`。好不容易跑起来，浮点计算结果全错，还不报错。上线靠手动覆盖文件，回滚靠"我记得上一版叫什么"。
 
-这页和 [交叉编译与工具链](../../hardware/linux/cross-compile-01) 的分工：那一页把三元组、sysroot、`ld.so` 查找顺序的原理讲透了，这一页只做一件事——**把产物可靠地送上板子、跑起来、出问题时退得回去**。静态链接与 glibc NSS 的细节在 [静态链接 vs 动态链接](../../hardware/linux/cross-compile-02)，CMake 基础在 [CMake 构建](../cpp-basics/25-cmake)。
+这页和 [交叉编译与工具链](../../hardware/linux/cross-compile#part-01) 的分工：那一页把三元组、sysroot、`ld.so` 查找顺序的原理讲透了，这一页只做一件事——**把产物可靠地送上板子、跑起来、出问题时退得回去**。静态链接与 glibc NSS 的细节在 [静态链接 vs 动态链接](../../hardware/linux/cross-compile#part-02)，CMake 基础在 [CMake 构建](../cpp-basics/25-cmake)。
 
 ## 原理
 
@@ -346,7 +326,7 @@ ssh "$BOARD" "
 
 ## 下一步
 
-部署完成、服务跑起来之后，现场出问题要靠日志定位，见 [日志与可观测性](./10-logging-observability)；怀疑性能问题时看 [性能剖析：从计数器到火焰图](./11-profiling)。想补齐 `ld.so` 查找顺序和 RPATH/RUNPATH 的细节，回看 [静态链接 vs 动态链接](../../hardware/linux/cross-compile-02)；systemd 单元的更多写法在 [systemd 实战](../../hardware/linux/systemd)。
+部署完成、服务跑起来之后，现场出问题要靠日志定位，见 [日志与可观测性](./10-logging-observability)；怀疑性能问题时看 [性能剖析：从计数器到火焰图](./11-profiling)。想补齐 `ld.so` 查找顺序和 RPATH/RUNPATH 的细节，回看 [静态链接 vs 动态链接](../../hardware/linux/cross-compile#part-02)；systemd 单元的更多写法在 [systemd 实战](../../hardware/linux/systemd)。
 
 ## 参考资料
 

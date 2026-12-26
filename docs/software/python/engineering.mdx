@@ -1,61 +1,812 @@
 ---
-category: software
-description: pytest 测试（fixture/参数化/mock/覆盖率）、mypy 类型检查、项目结构与 pyproject.toml、依赖管理（uv/pip/venv）、日志规范、打包与发布。
-id: engineering
+title: "工程化"
+description: "pytest 测试（fixture/参数化/mock/覆盖率）、mypy 类型检查、项目结构与 pyproject.toml、依赖管理（uv/pip/venv）、日志规范、打包与发布。"
 sidebar_position: 10
-sources:
-- FreeRTOS Official Documentation and Kernel Source
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3+ I2C/SPI/UART/TWAI 驱动章节, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- Linux Kernel Documentation (i2c/spi/serial/socketcan 子系统) 与 Raspberry Pi/Rockchip/全志官方文档
-- TensorFlow Lite Micro 2.x、ONNX Runtime 1.20、NCNN 2025、Espressif ESP-DL、Arm CMSIS-NN、ST Edge AI Core、Rockchip RKNN Toolkit2、Google Coral Edge TPU、Hailo-8、NVIDIA Jetson Orin、STM32N6 应用笔记（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-06
-- 基础入门
-- 通信总线
-- bus
-- can
-- 显示音频摄像头边缘AI
-- topic/edge-ai
-- edge-ai
-- topic/npu
-- npu
-- topic/quantization
-- quantization
-- topic/memory-bandwidth
-- memory-bandwidth
-- topic/thermal-power
-- thermal-power
-- topic/measurement
-- measurement
-- topic/linux
-- linux
-- platform/python
-- inplace
-title: 工程化（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 工程化
+
+本章按主题分为 3 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 工程化
+
+**本页学什么**：前面九页教你「把代码写对」，这一页教你「把代码交付出去」——测试、类型检查、项目结构、依赖管理、日志规范、打包。
+
+这是 Python 主线的最后一页。学完它，你能从零建一个别人可以接手的项目。
+
+### 1. 项目结构：src 布局
+
+一个现代 Python 项目的标准骨架：
+
+```text
+my_project/
+├── pyproject.toml          # 项目元数据与依赖声明（唯一的配置入口）
+├── README.md
+├── .gitignore              # 必须忽略 .venv/ __pycache__/ dist/
+├── src/
+│   └── my_package/         # 源码放 src/ 下
+│       ├── __init__.py
+│       ├── core.py
+│       └── cli.py
+├── tests/
+│   ├── test_core.py
+│   └── test_cli.py
+└── .venv/                  # 虚拟环境（不提交）
+```
+
+:::info[为什么用 `src/` 布局]
+这是一个被低估的实践。如果包目录直接放在项目根目录（比如 `my_package/`），那么你在项目根目录跑 `pytest` 时，**导入的是源码目录里的包，而不是安装后的包**——测试通过了，但用户安装后可能因为打包配置漏文件而失败。
+
+`src/` 布局强制你必须**先安装**（`pip install -e .`）才能导入，于是测试的就是真实安装结果。这个差别能提前暴露打包错误。
+
+代价是开发时要先装一次 `pip install -e .`（可编辑安装），改动会实时生效，不需要重装。
+:::
+
+#### `pyproject.toml`：唯一的配置文件
+
+3.11 时代，`pyproject.toml` 已经统一了所有工具的配置：
+
+```toml
+[project]
+name = "my-package"
+version = "0.1.0"
+description = "一句话说明这个包做什么"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Your Name", email = "you@example.com"}]
+dependencies = [
+    "requests>=2.31",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov",
+    "mypy>=1.8",
+    "ruff",
+]
+
+[project.scripts]
+mytool = "my_package.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+```
+
+一个文件搞定项目元数据、依赖、命令行入口、以及三个工具的配置。**不再需要 `setup.py`、`setup.cfg`、`pytest.ini`、`mypy.ini`、`.flake8`**。
+
+安装开发依赖：
+
+```bash
+python -m pip install -e ".[dev]"      # -e 可编辑模式，[dev] 开发依赖
+```
+
+### 2. pytest：写测试
+
+#### 最基础的测试
+
+约定：文件名 `test_*.py` 或 `*_test.py`，函数名以 `test_` 开头。
+
+```python
+# tests/test_core.py
+from my_package.core import normalize
 
 
+def test_normalize_strips_whitespace():
+    assert normalize("  a  ") == "a"
 
-# 工程化（分页版）
 
-本页原为 785 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+def test_normalize_lowercases():
+    assert normalize("ABC") == "abc"
+```
 
-| # | 页面 |
+运行：
+
+```bash
+python -m pytest                    # 自动发现并运行
+python -m pytest tests/test_core.py # 只跑一个文件
+python -m pytest -k "normalize"     # 只跑名字匹配的
+python -m pytest -v                 # 显示每个用例的名字
+```
+
+**用 `assert` 就行**——pytest 会在失败时展开表达式给你看，不需要记 `assertEqual` 之类的 API。
+
+#### pytest 的失败信息有多好
+
+断言失败时 pytest 会重写 assert，显示每个子表达式的值：
+
+```text
+    def test_merge():
+        result = {"a": 1, "b": 2}
+>       assert result == {"a": 1, "b": 3}
+E       AssertionError: assert {'a': 1, 'b': 2} == {'a': 1, 'b': 3}
+E         Differing items:
+E         {'b': 2} != {'b': 3}
+```
+
+它直接告诉你是 `'b'` 这一项不同——这就是不用 `unittest` 那套 API 的原因。
+
+#### fixture：复用测试资源
+
+```python
+import pytest
+
+
+@pytest.fixture
+def sample_data():
+    """每个测试函数调用一次，返回干净的数据。"""
+    return {"users": [{"id": 1, "name": "bob"}]}
+
+
+def test_count(sample_data):
+    assert len(sample_data["users"]) == 1
+
+
+def test_first_name(sample_data):
+    assert sample_data["users"][0]["name"] == "bob"
+```
+
+**fixture 的价值在于隔离**：每个测试拿到的是**新构造**的对象，测试之间不会互相污染。
+
+用 `tmp_path` 做文件测试（pytest 内置，自动清理）：
+
+```python
+def test_write_config(tmp_path):
+    config_file = tmp_path / "config.json"
+    config_file.write_text('{"debug": true}', encoding="utf-8")
+    assert config_file.exists()
+    # 测试结束后 tmp_path 自动删除
+```
+
+#### 参数化：一份代码测多组数据
+
+```python
+import pytest
+
+
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        ("  a  ", "a"),
+        ("ABC", "abc"),
+        ("", ""),
+        ("a\tb", "a b"),
+    ],
+)
+def test_normalize_cases(raw, expected):
+    assert normalize(raw) == expected
+```
+
+四组数据跑四次，报告里分别显示。**比写四个几乎相同的测试函数好得多。**
+
+#### 异常与 mock
+
+```python
+import pytest
+
+
+def test_divide_by_zero():
+    with pytest.raises(ZeroDivisionError):
+        1 / 0
+
+
+def test_error_message():
+    with pytest.raises(ValueError, match="must be positive"):
+        parse_count("-1")
+```
+
+`match` 用正则匹配异常消息——顺便验证错误消息本身。
+
+替换外部依赖用 `monkeypatch`（pytest 内置，不需要 `unittest.mock`）：
+
+```python
+def test_fetch_uses_cache(monkeypatch):
+    calls = []
+
+    def fake_get(url):
+        calls.append(url)
+        return "cached"
+
+    monkeypatch.setattr("my_package.core.requests.get", fake_get)
+
+    result = fetch("http://example.com")
+    assert result == "cached"
+    assert calls == ["http://example.com"]
+```
+
+`monkeypatch` 在测试结束后**自动还原**，比 `unittest.mock.patch` 的装饰器更安全。
+
+:::tip[测试要测行为，不要测实现]
+```python
+# 不好：测的是内部调用了哪个方法
+def test_bad(monkeypatch):
+    monkeypatch.setattr(obj, "_helper", lambda: 1)
+    assert obj.process() == 1
+
+# 好：只测输入输出
+def test_good():
+    assert obj.process() == expected_output
+```
+
+测实现细节的测试会在你重构时全部失效，**反而阻碍改进**。测行为（给定输入得到什么输出）的测试则能在重构后继续保护你。
+
+例外：外部 IO（网络、数据库）该 mock，因为它慢且不稳定。
+:::
+
+#### 覆盖率
+
+```bash
+python -m pip install pytest-cov
+python -m pytest --cov=my_package --cov-report=term-missing
+```
+
+`term-missing` 会列出**没被覆盖的行号**，比一个笼统的百分比有用得多。
+
+:::caution[覆盖率 100% 不等于没 bug]
+覆盖率只告诉你「哪些行被执行过」，不告诉你「断言是否正确」。一个全是 `assert True` 的测试套件能有 100% 覆盖率但什么也没验证。
+
+**关注未覆盖的分支比追求数字更重要**。70～85% 且覆盖了关键路径，通常比 100% 但断言敷衍要好。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 mypy：静态类型检查
+
+```bash
+python -m pip install mypy
+python -m mypy src/
+```
+
+mypy 读你的类型注解，**在运行前**发现错误：
+
+```python
+# 有 bug 的代码
+def greet(name: str) -> str:
+    return "hi " + name
+
+greet(123)          # mypy 报错，运行时也会崩
+```
+
+```text
+error: Argument 1 to "greet" has incompatible type "int"; expected "str"
+```
+
+### 严格模式
+
+建议新项目直接开 `strict = true`（在 `pyproject.toml` 的 `[tool.mypy]` 里）。它包含：
+
+| 选项 | 效果 |
 | --- | --- |
-| 1 | [工程化](./engineering-01) |
-| 2 | [mypy：静态类型检查](./engineering-02) |
-| 3 | [完整例子：从零建一个项目](./engineering-03) |
+| `disallow_untyped_defs` | 函数必须写注解 |
+| `disallow_any_generics` | 不能写裸 `list`，要写 `list[int]` |
+| `warn_return_any` | 返回 `Any` 会警告 |
+| `warn_unused_ignores` | 多余的 `# type: ignore` 会警告 |
+| `no_implicit_optional` | 默认参数 `= None` 必须显式写 `Optional` |
+
+渐进式采用（老项目）：先用默认级别，只检查新增文件，逐步收紧。
+
+```toml
+[tool.mypy]
+files = ["src"]
+# 先不严，逐个模块开启
+[[tool.mypy.overrides]]
+module = "my_package.core"
+strict = true
+```
+
+:::info[mypy 抓不到的三类问题]
+1. **运行时数据问题**：从 JSON 读来的内容 mypy 不知道真实类型
+2. **逻辑错误**：类型对了但算法错了
+3. **第三方库没注解**：会退化成 `Any`，检查失效（装 `types-requests` 之类的 stub 包能补上）
+
+所以 **mypy 是测试的补充，不是替代**。两个都要有。
+:::
+
+### 常见注解写法
+
+```python
+from typing import TypeVar, Callable, ParamSpec, Concatenate
+
+T = TypeVar("T")
+P = ParamSpec("P")          # 3.10+，用于给装饰器保留签名
+
+
+def retry(fn: Callable[P, T]) -> Callable[P, T]:
+    """保留原函数参数类型的装饰器。"""
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
+        return fn(*args, **kwargs)
+    return wrapper
+```
+
+`ParamSpec` 让装饰器**不丢失**被装饰函数的参数类型——第 7 页那些 `@functools.wraps` 的装饰器，加上它就能保住签名。
+
+### 4. 依赖管理：怎么锁死版本
+
+#### 两套清单的分工（第 2 页回顾）
+
+| 文件 | 写什么 | 例子 |
+| --- | --- | --- |
+| `pyproject.toml` | **意图**（兼容范围） | `requests>=2.31` |
+| `requirements.txt` | **精确版本**（可复现） | `requests==2.31.0` |
+
+**库和应用的策略不同**：
+
+- **应用/服务**：必须锁死全部（含间接依赖），保证线上环境可复现 → 用 `requirements.txt` 或 `uv.lock`
+- **库**：只声明兼容下限（`>=`），别锁死，否则会和使用者的其他依赖冲突 → 只写 `pyproject.toml`
+
+#### 生成锁定清单
+
+```bash
+# 方式一：pip freeze（简单，但会混入无关包）
+python -m pip freeze > requirements.txt
+
+# 方式二：uv（推荐，只会锁定真正需要的）
+uv pip compile pyproject.toml -o requirements.txt
+uv pip sync requirements.txt      # 严格同步：会卸载多余的
+```
+
+`uv pip sync` 比 `pip install -r` 更严格——它保证环境**精确等于**清单，多出来的包会被卸载。
+
+#### uv 的项目流程
+
+```bash
+uv init my-project        # 生成 pyproject.toml 骨架
+cd my-project
+uv add requests           # 装包并写入 pyproject.toml
+uv add --dev pytest mypy  # 开发依赖
+uv run pytest             # 自动建环境、装依赖、运行（不用手动激活）
+uv lock                   # 生成 uv.lock（跨平台锁定，比 requirements.txt 强）
+```
+
+`uv run` 是最舒服的一点——**不用记着激活环境**，它自己搞定。
+
+:::tip[把 `uv.lock` 提交到版本库]
+`uv.lock` 记录了所有依赖的精确版本和哈希，且是**跨平台**的（不像 `requirements.txt` 在 Windows/Linux 上可能解出不同结果）。
+
+应用项目提交它，能保证团队每个人、每台 CI 机器装出**完全一致**的环境。
+:::
+
+### 5. 日志规范
+
+#### 库和应用的区别
+
+```python
+import logging
+
+log = logging.getLogger(__name__)     # 库：只获取，不配置
+```
+
+**库永远不要调 `basicConfig()` 或添加 handler**——那是应用的事。库只管 `log.info(...)`，让使用者决定日志去哪。
+
+应用才配置：
+
+```python
+import logging
+import sys
+
+def setup_logging(level: int = logging.INFO) -> None:
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        stream=sys.stderr,        # 日志走 stderr，stdout 留给程序输出
+        force=True,               # 3.8+，覆盖已有配置
+    )
+
+
+if __name__ == "__main__":
+    setup_logging()
+```
+
+#### 三条硬规范
+
+1. **用 `%s` 惰性格式化**（第 9 页已讲，这里重申）
+
+```python
+log.info("处理了 %d 条", n)        # 好
+log.info(f"处理了 {n} 条")         # 不好：被过滤时也拼接了字符串
+```
+
+2. **异常要带堆栈**
+
+```python
+try:
+    risky()
+except Exception:
+    log.exception("处理失败")       # 自动附带 traceback
+    # 等价于 log.error("处理失败", exc_info=True)
+    raise
+```
+
+`log.exception()` 只能在 `except` 块里用，它会把完整堆栈写进去——排查线上问题时这是救命信息。
+
+3. **日志走 stderr，程序输出走 stdout**
+
+这样 `python tool.py > out.txt` 时日志不会污染结果文件，管道也能正常工作。
+
+:::warning[不要在日志里记敏感信息]
+密码、token、身份证号、完整请求体……日志经常会被收集到集中式系统里留存很久，而且访问权限比数据库宽得多。
+
+```python
+log.info("登录失败 user=%s", username)          # 可以
+log.info("登录失败 user=%s pwd=%s", u, pwd)     # 灾难
+```
+:::
+
+### 6. 打包与发布
+
+#### 构建
+
+```bash
+python -m pip install build
+python -m build          # 生成 dist/xxx.whl 和 dist/xxx.tar.gz
+```
+
+产出两个文件：
+
+- **wheel**（`.whl`）：预编译分发包，装得快，优先用它
+- **sdist**（`.tar.gz`）：源码分发，wheel 不合适时的退路
+
+#### 本地先验证
+
+```bash
+# 在干净环境里装一次，确认没漏文件
+python -m venv /tmp/test-install
+/tmp/test-install/Scripts/python.exe -m pip install dist/*.whl
+/tmp/test-install/Scripts/python.exe -c "import my_package; print(my_package.__file__)"
+```
+
+**这一步能抓住「忘了把数据文件打进 wheel」这类问题**——直接跑测试发现不了（因为 `src` 布局下测试用的是源码目录）。
+
+#### 发布到 PyPI
+
+```bash
+python -m pip install twine
+python -m twine check dist/*
+python -m twine upload --repository testpypi dist/*   # 先传测试站
+python -m twine upload dist/*                          # 再传正式站
+```
+
+**先传 TestPyPI** 验证一遍，别直接传正式站——PyPI 上的版本号**不能重复使用**，传错了只能发新版本。
+
+:::danger[永远不要把 token 写进代码]
+用 `~/.pypirc` 或环境变量 `TWINE_USERNAME` / `TWINE_PASSWORD`，并且**用 API token 而不是密码**。token 可以随时吊销，密码泄露等于账号泄露。
+
+记得把 `.pypirc` 加进 `.gitignore`。
+:::
+
+### 7. 其他必备工具
+
+| 工具 | 作用 | 命令 |
+| --- | --- | --- |
+| **Ruff** | lint + 格式化（比 flake8+black 快百倍） | `ruff check .` / `ruff format .` |
+| **pre-commit** | 提交前自动跑检查 | `pre-commit install` |
+| **tox / nox** | 多 Python 版本测试 | `tox` |
+| **pip-audit** | 检查依赖的已知漏洞 | `pip-audit` |
+
+Ruff 现在是事实标准（Rust 写的，秒级完成）：
+
+```bash
+python -m pip install ruff
+ruff check .        # 查问题
+ruff check --fix .  # 自动修能修的
+ruff format .       # 格式化（兼容 black 风格）
+```
+
+`.pre-commit-config.yaml`：
+
+```yaml
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.11.2
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-requests]
+```
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 完整例子：从零建一个项目
+
+把这一页全部串起来。用一个真实可跑的小项目演示。
+
+### 目录结构
+
+```text
+calc/
+├── pyproject.toml
+├── src/
+│   └── calc/
+│       ├── __init__.py
+│       └── core.py
+└── tests/
+    └── test_core.py
+```
+
+### `src/calc/core.py`
+
+```python
+"""一个简单的表达式计算器，演示工程化实践。"""
+from __future__ import annotations
+
+import logging
+from typing import Final
+
+log = logging.getLogger(__name__)
+
+VALID_OPS: Final = frozenset({"+", "-", "*", "/"})
+
+
+def calculate(left: float, op: str, right: float) -> float:
+    """执行二元运算。
+
+    Raises:
+        ValueError: 运算符不支持。
+        ZeroDivisionError: 除数为零。
+    """
+    if op not in VALID_OPS:
+        raise ValueError(f"不支持的运算符: {op!r}")
+
+    log.debug("计算 %s %s %s", left, op, right)
+
+    if op == "+":
+        return left + right
+    if op == "-":
+        return left - right
+    if op == "*":
+        return left * right
+    if right == 0:
+        raise ZeroDivisionError("除数不能为零")
+    return left / right
+
+
+def evaluate(tokens: list[str]) -> float:
+    """依次计算 token 列表，如 ['1', '+', '2', '*', '3']。"""
+    if len(tokens) < 3 or len(tokens) % 2 == 0:
+        raise ValueError(f"token 数量不对: {len(tokens)}")
+
+    result = float(tokens[0])
+    for i in range(1, len(tokens), 2):
+        op = tokens[i]
+        right = float(tokens[i + 1])
+        result = calculate(result, op, right)
+    return result
+```
+
+### `tests/test_core.py`
+
+```python
+import pytest
+
+from calc.core import calculate, evaluate
+
+
+@pytest.mark.parametrize(
+    "left,op,right,expected",
+    [
+        (1, "+", 2, 3),
+        (5, "-", 3, 2),
+        (4, "*", 2.5, 10.0),
+        (9, "/", 3, 3),
+    ],
+)
+def test_calculate_basic(left, op, right, expected):
+    assert calculate(left, op, right) == expected
+
+
+def test_unsupported_op():
+    with pytest.raises(ValueError, match="不支持的运算符"):
+        calculate(1, "%", 2)
+
+
+def test_divide_by_zero():
+    with pytest.raises(ZeroDivisionError, match="除数不能为零"):
+        calculate(1, "/", 0)
+
+
+def test_evaluate_chain():
+    assert evaluate(["1", "+", "2", "*", "3"]) == 9.0   # 从左到右，不是优先级
+
+
+def test_evaluate_bad_tokens():
+    with pytest.raises(ValueError, match="token 数量不对"):
+        evaluate(["1", "+"])
+```
+
+注意 `test_evaluate_chain` 断言的是 **9.0 而不是 7.0**——因为 `evaluate` 是从左到右依次计算（`(1+2)*3`），**没有**实现乘除优先。这个测试把「当前行为」固定下来，防止以后有人改动时意外破坏。
+
+### `pyproject.toml`
+
+```toml
+[project]
+name = "calc-demo"
+version = "0.1.0"
+description = "演示项目结构的计算器"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov", "mypy>=1.8", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+```
+
+### 跑一遍
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1              # Windows
+python -m pip install -e ".[dev]"
+
+python -m pytest -v
+```
+
+预期输出（pytest 版本不同会略有差异）：
+
+```text
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\...\calc
+configfile: pyproject.toml
+collected 8 items
+
+tests/test_core.py::test_calculate_basic[1-+-2-3] PASSED           [ 12%]
+tests/test_core.py::test_calculate_basic[5---3-2] PASSED           [ 25%]
+tests/test_core.py::test_calculate_basic[4-*-2.5-10.0] PASSED      [ 37%]
+tests/test_core.py::test_calculate_basic[9-/-3-3] PASSED           [ 50%]
+tests/test_core.py::test_unsupported_op PASSED                     [ 62%]
+tests/test_core.py::test_divide_by_zero PASSED                     [ 75%]
+tests/test_core.py::test_evaluate_chain PASSED                     [ 87%]
+tests/test_core.py::test_evaluate_bad_tokens PASSED                [100%]
+
+============================== 8 passed in 0.09s =============================
+```
+
+**8 个用例**：4 个来自参数化（4 组数据），加上 4 个独立测试。注意参数化的用例名里带上了具体的参数值（`[1-+-2-3]`），失败时能一眼看出是哪组数据。
+
+再跑类型检查和 lint：
+
+```bash
+python -m mypy src/
+python -m ruff check .
+```
+
+mypy 在 `strict = true` 下的实测输出：
+
+```text
+Success: no issues found in 2 source files
+```
+
+:::tip[把这个流程固化成脚本]
+在项目里放一个 `Makefile`（Linux/macOS）或 `scripts/check.ps1`（Windows）：
+
+```powershell
+# scripts/check.ps1
+$ErrorActionPreference = "Stop"
+python -m ruff check .
+python -m ruff format --check .
+python -m mypy src/
+python -m pytest --cov=calc --cov-report=term-missing
+Write-Host "全部检查通过" -ForegroundColor Green
+```
+
+一条命令跑完所有检查，提交前必跑。配合 pre-commit 更省心。
+:::
+
+### 9. 验证：检查你的项目
+
+对着这个清单自查：
+
+```bash
+# 1. 能在干净环境装上去吗？
+python -m venv /tmp/check && /tmp/check/Scripts/python.exe -m pip install -e .
+
+# 2. 测试通过吗？
+python -m pytest
+
+# 3. 类型没问题吗？
+python -m mypy src/
+
+# 4. 依赖锁定了吗？
+python -m pip freeze > requirements.txt
+
+# 5. 敏感信息没进版本库吗？
+git status        # 确认没有 .env / .pypirc / 密钥文件
+```
+
+### 常见坑
+
+| 现象 | 真实原因 | 解决 |
+| --- | --- | --- |
+| 测试通过但用户装了跑不起来 | 包直接放根目录，测试导入的是源码 | 用 `src/` 布局 |
+| `ModuleNotFoundError` | 没做可编辑安装 | `pip install -e .` |
+| pytest 找不到测试 | 文件名不是 `test_*.py` | 改名，或在 `pyproject.toml` 配 `python_files` |
+| mypy 报第三方库缺 stub | 库没类型注解 | 装 `types-xxx`，或加 `ignore_missing_imports` |
+| `requirements.txt` 几百行 | 忘激活虚拟环境 | 确认 `(.venv)` 前缀 |
+| 两个 Python 版本串了 | PATH 命中了错的 | Windows 用 `py -3.11`，看 `python -m pip --version` |
+| 上传到 PyPI 失败说版本已存在 | 版本号不能重用 | 升版本号 |
+| 日志没输出 | 库不该配 `basicConfig`，或没配 | 应用侧配置；加 `force=True` |
+| 覆盖率很高但仍有 bug | 覆盖率只说明执行过 | 关注断言质量和未覆盖分支 |
+| `pip install -e .` 报 build 失败 | 缺 `build-system` 段 | 在 `pyproject.toml` 里加 hatchling |
+
+### 自检清单
+
+- [ ] 能用 `src/` 布局从零搭一个项目
+- [ ] 会写 `pyproject.toml`（元数据 + 依赖 + 工具配置）
+- [ ] 能写 pytest 测试：参数化、fixture、`pytest.raises`、monkeypatch
+- [ ] 知道测试应该测行为而不是实现
+- [ ] 知道覆盖率数字不等于质量
+- [ ] 会配并运行 mypy，知道 `strict` 包含什么
+- [ ] 知道库和应用在依赖锁定上的策略差异
+- [ ] 知道 `uv.lock` / `requirements.txt` 的用途
+- [ ] 知道日志要用惰性 `%s`、异常要带堆栈、stdout 与 stderr 要分开
+- [ ] 知道库不应该配置 logging
+- [ ] 能构建 wheel 并在干净环境验证安装
+- [ ] 知道发布前先传 TestPyPI、token 不能进代码
+
+### 下一步
+
+十页主线到此结束。接下来可以：
+
+- 想搞懂底层 → [C 主线](../c/)，尤其是内存模型和指针
+- 想学现代 C++ → [C++ 主线](../cpp/)
+- 想把 Python 用到板子上 → [硬件开发](../../hardware/)，Python 适合写上位机工具
+- 想提高用 AI 写代码的水平 → [AI 辅助开发](../../ai-coding/)
+
+---
+
+**Python 主线导航**：[导读](./) · [环境](./environment) · [语法](./syntax) · [数据类型](./datatypes) · [函数](./functions) · [面向对象](./oop) · [进阶](./advanced) · [并发](./concurrency) · [标准库](./stdlib) · 工程化（本页）
+
+**参考链接**：[pytest 文档](https://docs.pytest.org/) · [mypy 文档](https://mypy.readthedocs.io/) · [打包用户指南](https://packaging.python.org/) · [pyproject.toml 规范](https://packaging.python.org/en/latest/specifications/pyproject-toml/) · [logging 指引](https://docs.python.org/zh-cn/3/howto/logging.html) · [Ruff](https://docs.astral.sh/ruff/)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

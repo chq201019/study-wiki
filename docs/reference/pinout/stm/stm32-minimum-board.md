@@ -1,7 +1,8 @@
 ---
 title: "STM32 最小系统板（非蓝板形态） 引脚映射"
-sidebar_label: "STM32 最小系统板（非蓝板形态）"
 description: "STM32 最小系统板（非蓝板形态） 引脚映射速查：引脚定义、电源约束、复用功能与禁区。"
+sidebar_position: 8
+tags: ["速查表"]
 ---
 
 # STM32 最小系统板（非蓝板形态） 引脚映射

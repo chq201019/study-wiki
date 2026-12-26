@@ -1,63 +1,774 @@
 ---
-category: software
-description: RAII 深入、unique_ptr/shared_ptr/weak_ptr 的实现原理与控制块、循环引用问题、自定义删除器、make_shared 为什么更高效。
-id: raii-smartptr
+title: "资源管理与智能指针"
+description: "RAII 深入、unique_ptr/shared_ptr/weak_ptr 的实现原理与控制块、循环引用问题、自定义删除器、make_shared 为什么更高效。"
 sidebar_position: 4
-sources:
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- Python 3 Official Documentation (docs.python.org)
-- ISO/IEC 14882:2020 C++ 标准（thread/mutex/atomic/condition_variable）、cppreference.com 与 Qt 6 线程文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Zephyr Project Documentation 4.0（Kernel Services、Threads、Semaphores、Timers、Scheduling，CONFIG_NUM_PREEMPT_PRIORITIES，核验日期 2026-12-17）
-- RT-Thread 5.1 官方文档与编程指南（线程/调度器/邮箱/事件集/内存管理，核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 pthreads、GCC 13 与 ARM Compiler 文档（核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-- Maxim MAX98357A、TI PCM5102A、Everest ES8388/ES7210、Wolfson WM8960、TI TLV320AIC3104、NXP SGTL5000、InvenSense INMP441、Knowles SPH0645/SPH0641、ST MP34DT05、PAM8403/PAM8302、TPA3116D2、LM386 数据手册与 I2S/TDM 规范（核验日期 2026-12-17）
-- ISO/IEC 9899:2018 C 标准、LVGL 9.2、Linux V4L2/ALSA 头文件、TFLite Micro C API 与 FatFs/FreeRTOS 示例（核验日期 2026-12-17）
-- ISO/IEC 14882:2020 C++ 标准、OpenCV 4.10、Qt 6.7 Multimedia/Qt Quick、ONNX Runtime C++ API 与 GStreamer 1.24（核验日期 2026-12-17）
-- Python 3.11 官方文档、OpenCV-Python 4.10、PyAudio 0.2.14、sounddevice 0.5、NumPy 2.1、PyQt6 6.7、pytest 8 与 pyserial 3.5（核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（esp_lcd、LCD_CAM、I2S/PDM、esp_camera、ESP-DL、ESP32-P4 MIPI DSI/CSI）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（LTDC/DCMI/SAI/I2S/DMA2D/GPU/ST Edge AI/NPU 章节，核验日期 2026-12-17）
-- Linux Kernel Documentation（DRM/KMS、ALSA SoC、V4L2、media controller、IIO、RGA、Rockchip RKNN）、GStreamer 1.24、PipeWire、OpenCV 4.10 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- software
-- sw-04
-- 基础入门
-- RTOS并发调度
-- rtos-kernel
-- inplace
-- 显示音频摄像头边缘AI
-- topic/audio
-- audio
-- topic/framebuffer
-- framebuffer
-- topic/i2s
-- i2s
-- topic/audio-dsp
-- audio-dsp
-- topic/thermal-power
-- thermal-power
-- topic/measurement
-- measurement
-- topic/rtos
-- rtos
-- platform/cpp
-title: 资源管理与智能指针（分页版）
-updated: '2026-12-17'
-values_source: calculated
-verified_at: '2026-12-17'
+tags: ["软件编程"]
 ---
 
+# 资源管理与智能指针
 
+本章按主题分为 3 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
-# 资源管理与智能指针（分页版）
+## 01 资源管理与智能指针
 
-本页原为 747 行的长文，已按主题拆成 3 个小页，每页 15 分钟。
+**这里解决一个问题：`new` 出来的对象，怎么保证一定被 `delete`。**
 
-| # | 页面 |
+C++11 的答案是不让你写 `new`——用 `std::make_unique` / `std::make_shared` 创建，用智能指针持有，所有权规则由类型系统表达。这一页讲清这三个智能指针**内部到底长什么样**，因为"知道它多大、几个指针"比"会调用 `.get()`"重要得多。
+
+### 本页学什么
+
+- RAII 的三种资源：内存、文件句柄、锁
+- `unique_ptr`：零开销的独占所有权
+- `shared_ptr`：控制块、引用计数、`make_shared` 为什么更快
+- `weak_ptr`：打破循环引用
+- 自定义删除器：管理非内存资源
+- 所有权语义怎么在 API 里表达
+
+### 1. RAII 深入：不止是内存
+
+RAII 管的不只是内存。任何"获取了必须归还"的东西都是资源：
+
+| 资源 | 获取 | 释放 | C++ 的 RAII 封装 |
+| --- | --- | --- | --- |
+| 堆内存 | `new` / `malloc` | `delete` / `free` | `std::unique_ptr` / `std::vector` |
+| 文件句柄 | `fopen` | `fclose` | `std::fstream` 或自定义删除器 |
+| 互斥锁 | `lock()` | `unlock()` | `std::lock_guard` / `std::scoped_lock`（C++17） |
+| 网络 socket | `socket()` | `close()` | 自定义删除器 |
+| 硬件外设 | `i2c_master_bus_add_device` | `..._rm_device` | 自定义删除器（嵌入式常见） |
+| 线程 | 创建 | `join` | `std::jthread`（C++20，析构自动 join） |
+
+#### 锁的 RAII：一个必须讲的例子
+
+```cpp
+// lock_raii.cpp
+#include <mutex>
+#include <cstdio>
+
+std::mutex g_mtx;
+int g_counter = 0;
+
+void bad_increment() {
+    g_mtx.lock();
+    ++g_counter;
+    if (g_counter == 2) return;    // 忘记 unlock！死锁
+    g_mtx.unlock();
+}
+
+void good_increment() {
+    std::lock_guard<std::mutex> guard(g_mtx);   // 构造时 lock
+    ++g_counter;
+    if (g_counter == 2) return;                 // 安全：析构时 unlock
+}
+
+int main() {
+    good_increment();
+    std::printf("counter = %d\n", g_counter);
+    good_increment();
+    std::printf("counter = %d, mutex still usable\n", g_counter);
+}
+```
+
+**实测输出：**
+
+```text
+counter = 1
+counter = 2, mutex still usable
+```
+
+`std::lock_guard` 就是"锁版本的 RAII"：构造函数 `lock()`，析构函数 `unlock()`。**无论函数从哪个出口离开，锁一定被释放。**
+
+C++17 起用 `std::scoped_lock` 更好——它能一次锁多个互斥量且避免死锁：
+
+```cpp
+std::scoped_lock lock(mtx1, mtx2);   // C++17，用 std::lock 算法避免死锁
+```
+
+### 2. unique_ptr：零开销的独占所有权
+
+#### 它有多大？实测
+
+```cpp
+// ptr_sizes.cpp
+#include <memory>
+#include <cstdio>
+#include <string>
+
+struct Big { char pad[64]; };
+
+int main() {
+    std::printf("sizeof(void*)            = %zu\n", sizeof(void*));
+    std::printf("sizeof(unique_ptr<int>)  = %zu\n", sizeof(std::unique_ptr<int>));
+    std::printf("sizeof(shared_ptr<int>)  = %zu\n", sizeof(std::shared_ptr<int>));
+    std::printf("sizeof(weak_ptr<int>)    = %zu\n", sizeof(std::weak_ptr<int>));
+    std::printf("sizeof(raw int*)         = %zu\n", sizeof(int*));
+
+    // 带自定义删除器（无状态 lambda）
+    auto del = [](int* p) { delete p; };
+    std::printf("sizeof(unique_ptr<int, lambda-del>) = %zu\n",
+                sizeof(std::unique_ptr<int, decltype(del)>));
+
+    // 带函数指针删除器
+    std::printf("sizeof(unique_ptr<int, fn-ptr-del>) = %zu\n",
+                sizeof(std::unique_ptr<int, void(*)(int*)>));
+}
+```
+
+编译运行：
+
+```bash
+g++ -std=c++17 -O2 -o ptr_sizes.exe ptr_sizes.cpp && ./ptr_sizes.exe
+```
+
+**实测输出（x86_64）：**
+
+```text
+sizeof(void*)            = 8
+sizeof(unique_ptr<int>)  = 8
+sizeof(shared_ptr<int>)  = 16
+sizeof(weak_ptr<int>)    = 16
+sizeof(raw int*)         = 8
+sizeof(unique_ptr<int, lambda-del>) = 8
+sizeof(unique_ptr<int, fn-ptr-del>) = 16
+```
+
+三个关键事实：
+
+1. **`unique_ptr` 的大小 == 裸指针大小**（8 字节）。这就是"零开销"的实证——它只是一个带自动 `delete` 的指针，没有引用计数，没有控制块。
+2. **`shared_ptr` 是裸指针的两倍**（16 字节）——因为它有两个指针：**对象指针 + 控制块指针**。
+3. **`weak_ptr` 也是 16 字节**——它同样持有控制块指针。
+4. **无状态的 lambda 删除器不增加 `unique_ptr` 的大小**（EBO 空基类优化）；**函数指针删除器会让 `unique_ptr` 变成 16 字节**（多存一个函数指针）。
+
+```mermaid
+flowchart LR
+  subgraph unique_ptr
+    U["unique_ptr&lt;T&gt;"] --> U1["T* ptr"]
+    U --> U2["（无控制块）"]
+  end
+  subgraph shared_ptr
+    S["shared_ptr&lt;T&gt;"] --> S1["T* ptr"]
+    S --> S2["control_block*"]
+    S2 --> CB["控制块:<br/>强计数 use_count<br/>弱计数 weak_count<br/>删除器<br/>分配器"]
+    S1 --> OBJ["T 对象"]
+  end
+```
+
+#### unique_ptr 的所有权语义
+
+```cpp
+// unique_demo.cpp
+#include <memory>
+#include <cstdio>
+#include <utility>
+
+struct Res {
+    int id;
+    explicit Res(int i) : id(i) { std::printf("  Res(%d) created\n", id); }
+    ~Res() { std::printf("  Res(%d) destroyed\n", id); }
+};
+
+void take_ownership(std::unique_ptr<Res> r) {          // 值传递 = 所有权转移
+    std::printf("  inside take_ownership, id=%d\n", r->id);
+}                                                       // 离开时析构
+
+void borrow(const Res& r) {                            // 借用：用引用
+    std::printf("  borrowing id=%d\n", r.id);
+}
+
+int main() {
+    auto p = std::make_unique<Res>(1);
+    std::printf("use_count style: p.get()=%p\n", (void*)p.get());
+
+    borrow(*p);                        // 借用，p 仍拥有
+
+    // take_ownership(p);              // 编译错误：unique_ptr 不可拷贝
+    take_ownership(std::move(p));      // 必须显式 move
+    std::printf("after move, p.get()=%p (null)\n", (void*)p.get());
+    std::printf("p == nullptr? %s\n", p ? "no" : "yes");
+
+    auto q = std::make_unique<Res>(2);
+    Res* raw = q.release();            // 交出所有权，返回裸指针
+    std::printf("released raw=%p, q=%p\n", (void*)raw, (void*)q.get());
+    delete raw;                        // 现在必须手动 delete
+}
+```
+
+**实测输出：**
+
+```text
+  Res(1) created
+use_count style: p.get()=0000028f7dbc4f80
+  borrowing id=1
+  inside take_ownership, id=1
+  Res(1) destroyed
+after move, p.get()=0000000000000000 (null)
+p == nullptr? yes
+  Res(2) created
+released raw=0000028f7dbc4f80, q=0000000000000000
+  Res(2) destroyed
+```
+
+#### 把 unique_ptr 用作 API 契约
+
+这是现代 C++ 里**最重要的 API 设计手法**——用参数类型表达所有权：
+
+| 参数类型 | 含义 | 调用方怎么写 |
+| --- | --- | --- |
+| `T*` | **借用**，不接管所有权，可能为 null | `f(p.get())` 或 `f(raw)` |
+| `T&` | **借用**，不接管，不可为 null | `f(*p)` |
+| `std::unique_ptr<T>`（值） | **接管所有权** | `f(std::move(p))` |
+| `std::unique_ptr<T>&`（引用） | **可能修改这个指针本身**（少见） | `f(p)` |
+| `const std::unique_ptr<T>&` | 只读借用，但绑定到智能指针（不推荐） | — |
+
+:::tip[一条简单规则]
+**函数不需要所有权时，参数用 `T*` 或 `T&`，不要用智能指针。**
+
+理由：如果你写 `void f(const std::unique_ptr<T>& p)`，调用方**必须**有一个 `unique_ptr`，传不了栈上的对象、也传不了 `shared_ptr`。而 `void f(const T&)` 谁都能传。**用最宽松的类型表达你的真实需求。**
+:::
+
+#### 数组版本
+
+```cpp
+auto arr = std::make_unique<int[]>(10);   // C++14 起，对应 delete[]
+arr[0] = 1;
+// 注意：unique_ptr<T[]> 没有 operator*，只有 operator[]
+```
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 shared_ptr：控制块与引用计数
+
+### 内存布局与控制块
+
+`shared_ptr<T>` 内部持有两个指针：
+
+1. 指向 `T` 对象的指针
+2. 指向**控制块（control block）**的指针
+
+控制块里通常包含：
+
+- **强引用计数**（`use_count`）：有多少个 `shared_ptr` 活着
+- **弱引用计数**（`weak_count`）：有多少个 `weak_ptr` 活着（+1 表示"强计数还没归零"）
+- 删除器（deleter）
+- 分配器（allocator）
+
+```cpp
+// shared_layout.cpp
+#include <memory>
+#include <cstdio>
+
+struct Thing { int v = 7; virtual ~Thing() = default; };
+
+int main() {
+    auto sp = std::make_shared<Thing>();
+    std::weak_ptr<Thing> wp = sp;
+
+    std::printf("sizeof(shared_ptr)     = %zu\n", sizeof(sp));
+    std::printf("sizeof(weak_ptr)       = %zu\n", sizeof(wp));
+    std::printf("sizeof(Thing)          = %zu\n", sizeof(Thing));
+
+    std::printf("sp.get()               = %p\n", (void*)sp.get());
+    std::printf("use_count              = %ld\n", sp.use_count());
+
+    {
+        auto sp2 = sp;
+        auto sp3 = sp2;
+        std::printf("after two copies, use_count = %ld\n", sp.use_count());
+    }
+    std::printf("back to use_count      = %ld\n", sp.use_count());
+
+    std::printf("wp.expired()           = %s\n", wp.expired() ? "yes" : "no");
+    if (auto locked = wp.lock()) {
+        std::printf("wp.lock() -> v=%d\n", locked->v);
+    }
+    sp.reset();
+    std::printf("after reset, wp.expired() = %s\n", wp.expired() ? "yes" : "no");
+}
+```
+
+**实测输出：**
+
+```text
+sizeof(shared_ptr)     = 16
+sizeof(weak_ptr)       = 16
+sizeof(Thing)          = 16
+sp.get()               = 0000020b8b1c81b0
+use_count              = 1
+after two copies, use_count = 3
+back to use_count      = 1
+wp.expired()           = no
+wp.lock() -> v=7
+after reset, wp.expired() = yes
+```
+
+### 引用计数的线程安全性
+
+:::info[标准怎么说的]
+标准保证的是：**不同线程对不同 `shared_ptr` 实例的引用计数操作是安全的**（引用计数的增减是原子操作）。
+
+具体来说，标准保证 `use_count()` 的变化以及控制块的生命周期管理是线程安全的。多个不同的 `shared_ptr` 对象（即使指向同一个控制块）可以被不同线程**同时读写**（拷贝、赋值、析构）。
+
+**但以下两件事不保证：**
+
+1. **`shared_ptr` 指向的那个对象本身**不是线程安全的——两个线程同时通过各自（或同一个）`shared_ptr` 写 `*sp`，需要你加锁
+2. **同一个 `shared_ptr` 实例**被多线程并发写（一个线程在 `sp = other`，另一个在读 `sp`）不是线程安全的——这是任何类型都一样的规则
+
+（对应标准中 shared_ptr 的线程安全相关条款；cppreference 的表述是：所有成员函数（含拷贝构造和拷贝赋值）都能被不同线程在不同的 `shared_ptr` 对象上调用，无需额外同步。）
+:::
+
+### make_shared 为什么更快
+
+两种创建方式的差别：
+
+```cpp
+// A：两次分配
+std::shared_ptr<Thing> p1(new Thing());
+
+// B：一次分配
+auto p2 = std::make_shared<Thing>();
+```
+
+```mermaid
+flowchart TB
+  subgraph A["shared_ptr(new T) —— 两次分配"]
+    A1["第 1 次 new: T 对象"]
+    A2["第 2 次 new: 控制块"]
+    A3["控制块里的指针指回 T"]
+  end
+  subgraph B["make_shared&lt;T&gt;() —— 一次分配"]
+    B1["一次 new: 一块连续内存<br/>| 控制块 | T 对象 |"]
+  end
+```
+
+**`make_shared` 的三个优势：**
+
+1. **一次内存分配而不是两次**——分配是昂贵操作
+2. **缓存局部性更好**——控制块和对象在同一块内存里
+3. **异常安全**——见下
+
+第三个优势值得单独说。看这个调用：
+
+```cpp
+void f(std::shared_ptr<A> a, std::shared_ptr<B> b);
+
+f(std::shared_ptr<A>(new A()), std::shared_ptr<B>(new B()));   // 可能泄漏！
+```
+
+C++17 之前，**函数参数的求值顺序未指定**。编译器可能这样做：
+
+1. `new A()` ← 分配了
+2. `new B()` ← 分配了
+3. 构造 `shared_ptr<A>`
+4. 构造 `shared_ptr<B>` ← **这里抛异常（比如内存不足）**
+
+那么步骤 1 里 `new A()` 的指针还没被任何 `shared_ptr` 接管，就泄漏了。
+
+用 `make_shared` 就没有这个问题（C++17 起参数求值顺序规则也更严格了，但 `make_shared` 依然是推荐写法）：
+
+```cpp
+f(std::make_shared<A>(), std::make_shared<B>());   // 安全
+```
+
+### 实测：make_shared vs shared_ptr(new)
+
+```cpp
+// make_shared_bench.cpp
+#include <memory>
+#include <chrono>
+#include <cstdio>
+
+struct Node { int a, b, c, d; };
+
+template<typename F>
+long long time_it(F&& f) {
+    auto t0 = std::chrono::high_resolution_clock::now();
+    f();
+    auto t1 = std::chrono::high_resolution_clock::now();
+    return std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+}
+
+int main() {
+    const int N = 2000000;
+    long long t_new = time_it([&]{
+        for (int i = 0; i < N; ++i) {
+            std::shared_ptr<Node> p(new Node());
+            (void)p;
+        }
+    });
+    long long t_make = time_it([&]{
+        for (int i = 0; i < N; ++i) {
+            auto p = std::make_shared<Node>();
+            (void)p;
+        }
+    });
+    std::printf("shared_ptr(new) : %lld us\n", t_new);
+    std::printf("make_shared     : %lld us\n", t_make);
+    std::printf("ratio           : %.2fx\n", (double)t_new / t_make);
+}
+```
+
+编译运行：
+
+```bash
+g++ -std=c++17 -O2 -o make_shared_bench.exe make_shared_bench.cpp && ./make_shared_bench.exe
+```
+
+**实测输出：**
+
+```text
+shared_ptr(new) : 119016 us
+make_shared     : 57283 us
+ratio           : 2.08x
+```
+
+:::warning[make_shared 的一个缺点]
+因为 `make_shared` 把控制块和对象放在**同一块内存**，所以：
+
+- **只要还有一个 `weak_ptr` 活着，整块内存就不能释放**（控制块要留着，而它和对象是一体的）
+- 用 `shared_ptr(new T)` 时，对象内存会在强计数归零时立即释放，只有控制块留到弱计数归零
+
+对于**很大的对象** + **长期存活的 `weak_ptr`（如缓存）**，这个差异会导致内存滞留。这种情况下考虑 `shared_ptr(new T)`。
+:::
+
+### enable_shared_from_this
+
+一个常见需求：对象内部要拿到指向自己的 `shared_ptr`。**不能**这样写：
+
+```cpp
+// 错误！创建了第二个独立控制块，会 double-delete
+auto sp = std::shared_ptr<MyClass>(this);
+```
+
+正确做法是继承 `std::enable_shared_from_this`：
+
+```cpp
+// shared_from_this.cpp
+#include <memory>
+#include <cstdio>
+
+class Session : public std::enable_shared_from_this<Session> {
+public:
+    int id;
+    explicit Session(int i) : id(i) {}
+    void start() {
+        auto self = shared_from_this();   // 拿到共享同一控制块的 shared_ptr
+        std::printf("  Session %d started, use_count=%ld\n", id, self.use_count());
+    }
+};
+
+int main() {
+    auto s = std::make_shared<Session>(1);
+    std::printf("before start: use_count=%ld\n", s.use_count());
+    s->start();
+    std::printf("after start : use_count=%ld\n", s.use_count());
+}
+```
+
+**实测输出：**
+
+```text
+before start: use_count=1
+  Session 1 started, use_count=2
+after start : use_count=1
+```
+
+:::danger[shared_from_this 的前提]
+必须在对象**已经被某个 `shared_ptr` 持有**之后才能调用 `shared_from_this()`。在构造函数里调用会抛 `std::bad_weak_ptr`——因为那时控制块还没建立。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 weak_ptr：打破循环引用
+
+### 循环引用是怎么泄漏的
+
+```cpp
+// cycle.cpp —— 泄漏版
+#include <memory>
+#include <cstdio>
+
+struct B;
+struct A {
+    std::shared_ptr<B> b;
+    ~A() { std::printf("  ~A\n"); }
+};
+struct B {
+    std::shared_ptr<A> a;      // 相互持有 shared_ptr
+    ~B() { std::printf("  ~B\n"); }
+};
+
+int main() {
+    {
+        auto pa = std::make_shared<A>();
+        auto pb = std::make_shared<B>();
+        pa->b = pb;
+        pb->a = pa;
+        std::printf("  pa.use_count=%ld pb.use_count=%ld\n",
+                    pa.use_count(), pb.use_count());
+    }
+    std::printf("--- scope left: 注意看有没有 ~A / ~B 输出\n");
+}
+```
+
+**实测输出：**
+
+```text
+  pa.use_count=2 pb.use_count=2
+--- scope left: 注意看有没有 ~A / ~B 输出
+```
+
+**没有 `~A` / `~B` 输出——两个对象都泄漏了。**
+
+```mermaid
+flowchart LR
+  PA["栈上 pa<br/>(已销毁)"] -->|"曾经指向"| A["对象 A"]
+  A -->|"shared_ptr b"| B["对象 B"]
+  B -->|"shared_ptr a"| A
+  style A fill:#fdd
+  style B fill:#fdd
+```
+
+原因：
+- `pa` 销毁 → A 的计数从 2 变 1（因为 B 还持有它）
+- `pb` 销毁 → B 的计数从 2 变 1（因为 A 还持有它）
+- **两个计数都永远 >= 1，谁也不会被释放**
+
+### 用 weak_ptr 打破
+
+```cpp
+// cycle_fixed.cpp
+#include <memory>
+#include <cstdio>
+
+struct B;
+struct A {
+    std::shared_ptr<B> b;
+    ~A() { std::printf("  ~A\n"); }
+};
+struct B {
+    std::weak_ptr<A> a;        // 改成 weak_ptr：不增加强计数
+    ~B() { std::printf("  ~B\n"); }
+    void use_a() {
+        if (auto sp = a.lock()) {          // lock() 提升为 shared_ptr
+            std::printf("  B can see A, use_count=%ld\n", sp.use_count());
+        } else {
+            std::printf("  A is gone\n");
+        }
+    }
+};
+
+int main() {
+    {
+        auto pa = std::make_shared<A>();
+        auto pb = std::make_shared<B>();
+        pa->b = pb;
+        pb->a = pa;
+        std::printf("  pa.use_count=%ld pb.use_count=%ld\n",
+                    pa.use_count(), pb.use_count());
+        pb->use_a();
+    }
+    std::printf("--- scope left\n");
+}
+```
+
+**实测输出：**
+
+```text
+  pa.use_count=1 pb.use_count=2
+  B can see A, use_count=2
+  ~A
+  ~B
+--- scope left
+```
+
+现在 `pa` 销毁时 A 的计数真的归零 → A 析构 → A 的成员 `b` 析构 → B 的计数归零 → B 析构。**链条被正确解开。**
+
+### weak_ptr 的三个操作
+
+| 操作 | 作用 |
 | --- | --- |
-| 1 | [资源管理与智能指针](./raii-smartptr-01) |
-| 2 | [shared_ptr：控制块与引用计数](./raii-smartptr-02) |
-| 3 | [weak_ptr：打破循环引用](./raii-smartptr-03) |
+| `wp.expired()` | 对象是否已销毁（等价于 `use_count() == 0`） |
+| `wp.lock()` | **原子地**返回一个 `shared_ptr`；若对象已销毁返回空 |
+| `wp.use_count()` | 当前强引用计数 |
+
+:::tip[永远用 `lock()` 而不是 `expired()` + `lock()`]
+```cpp
+// 错误：检查和使用之间有竞态（多线程下 expired() 之后对象可能被销毁）
+if (!wp.expired()) { use(*wp.lock()); }
+
+// 正确：lock() 一次完成检查和提升
+if (auto sp = wp.lock()) { use(*sp); }
+```
+:::
+
+### 什么时候用 weak_ptr
+
+1. **打破循环引用**（父子关系中，子持有父用 `weak_ptr`）
+2. **缓存**：缓存持有 `weak_ptr`，对象没人用就自动失效
+3. **观察者模式**：观察者不延长被观察者的生命周期
+
+### 5. 自定义删除器
+
+`unique_ptr` 和 `shared_ptr` 的删除器用法**不一样**，这是容易搞混的点：
+
+- **`unique_ptr`**：删除器是**类型的一部分**（`unique_ptr<T, Deleter>`）
+- **`shared_ptr`**：删除器**不是类型的一部分**（类型擦除，存在控制块里）
+
+```cpp
+// deleter_demo.cpp
+#include <memory>
+#include <cstdio>
+#include <cstdlib>
+
+struct FileCloser {
+    void operator()(std::FILE* f) const {
+        if (f) { std::printf("  [deleter] fclose\n"); std::fclose(f); }
+    }
+};
+
+int main() {
+    std::printf("sizeof(unique_ptr<FILE, FileCloser>) = %zu\n",
+                sizeof(std::unique_ptr<std::FILE, FileCloser>));
+    std::printf("sizeof(unique_ptr<FILE>)             = %zu\n",
+                sizeof(std::unique_ptr<std::FILE>));
+    std::printf("sizeof(shared_ptr<FILE>)             = %zu (删除器在控制块里)\n",
+                sizeof(std::shared_ptr<std::FILE>));
+
+    // unique_ptr: 删除器类型是模板参数
+    std::unique_ptr<std::FILE, FileCloser> uf(std::fopen("deleter_demo.cpp", "r"));
+    std::printf("  unique file ptr = %p\n", (void*)uf.get());
+
+    // shared_ptr: 删除器是构造参数，类型不变
+    std::shared_ptr<std::FILE> sf(std::fopen("deleter_demo.cpp", "r"), FileCloser{});
+    std::printf("  shared file ptr = %p\n", (void*)sf.get());
+
+    // shared_ptr 也可以传 lambda
+    std::shared_ptr<int> si(new int(5), [](int* p) {
+        std::printf("  [lambda deleter] delete %d\n", *p); delete p; });
+
+    // unique_ptr 传 lambda 必须用 decltype
+    auto lam = [](int* p) { delete p; };
+    std::unique_ptr<int, decltype(lam)> ul(new int(6), lam);
+    std::printf("  sizeof(unique_ptr with lambda deleter) = %zu\n", sizeof(ul));
+}
+```
+
+**实测输出：**
+
+```text
+sizeof(unique_ptr<FILE, FileCloser>) = 8
+sizeof(unique_ptr<FILE>)             = 8
+sizeof(shared_ptr<FILE>)             = 16 (删除器在控制块里)
+  unique file ptr = 000001d5d70e2d60
+  shared file ptr = 000001d5d7103640
+  sizeof(unique_ptr with lambda deleter) = 8
+  [lambda deleter] delete 5
+  [deleter] fclose
+  [deleter] fclose
+```
+
+:::info[为什么 unique_ptr 的删除器是类型的一部分？]
+为了**零开销**。把删除器编码进类型，编译器就能内联它、并且空删除器不占空间（EBO）。代价是 `unique_ptr<T, D1>` 和 `unique_ptr<T, D2>` 是**不同类型**，不能互相赋值。
+
+`shared_ptr` 选择类型擦除（存在控制块），代价是多一次间接调用 + 控制块空间，好处是类型统一、可以放进容器。
+
+**这个取舍本身就是 C++ 设计哲学的缩影：能静态决定就静态（零开销），需要运行时灵活才付代价。**
+:::
+
+#### 嵌入式场景：管理硬件资源
+
+这是自定义删除器最有价值的地方之一（详见 [嵌入式 C++](./embedded-cpp)）：
+
+```cpp
+// 伪代码示意：ESP-IDF 的 I2C 设备句柄
+using I2cDevice = std::unique_ptr<i2c_master_dev_t, decltype([](i2c_master_dev_t* d){
+    i2c_master_bus_rm_device(d);
+})>;
+
+auto dev = I2cDevice(handle);   // 离开作用域自动移除设备
+```
+
+### 6. 常见坑与误用
+
+#### 坑一：同一个裸指针构造多个 shared_ptr
+
+```cpp
+// 错误：两个独立控制块，会 delete 两次
+int* raw = new int(5);
+std::shared_ptr<int> p1(raw);
+std::shared_ptr<int> p2(raw);   // 灾难
+
+// 正确
+auto p1 = std::make_shared<int>(5);
+auto p2 = p1;                    // 共享控制块
+```
+
+#### 坑二：shared_ptr 的 this 泄漏
+
+见前面 `enable_shared_from_this` 一节。
+
+#### 坑三：混用智能指针和裸指针 ownership
+
+```cpp
+auto p = std::make_unique<Foo>();
+Foo* raw = p.get();
+// ... 某处 delete raw;   → 之后 p 析构时再 delete 一次 → double free
+```
+
+**规则：一旦交给智能指针，就不要再手动 delete。**
+
+#### 坑四：把智能指针当"万能药"
+
+`shared_ptr` 用多了是设计问题。**默认用 `unique_ptr`**，只在确实需要共享所有权时才升级到 `shared_ptr`。判断标准：
+
+- 这个资源同时被多处持有、且没有明确的"主人" → `shared_ptr`
+- 有明确的主人/作用域 → `unique_ptr`
+- 只是看看，不拥有 → `T*` 或 `T&`
+
+### 常见坑
+
+| 坑 | 现象 | 解法 |
+| --- | --- | --- |
+| 同一裸指针构造多个 shared_ptr | double delete | 用 `make_shared` + 拷贝 |
+| 相互 shared_ptr | 内存泄漏（永不析构） | 一方改 `weak_ptr` |
+| 误以为 shared_ptr 让对象线程安全 | 数据竞争 | 对象本身仍需加锁 |
+| `wp.expired()` 后再 `lock()` | 竞态 | 直接 `if (auto sp = wp.lock())` |
+| 析构里手动 delete 智能指针管的资源 | double free | 交给智能指针就别管 |
+| 函数参数用 `const unique_ptr<T>&` | 调用方被绑死 | 用 `T&` / `T*` |
+| 构造函数里调 `shared_from_this()` | 抛 `bad_weak_ptr` | 构造完成后再调 |
+| 忘记 `make_unique` 是 C++14 | C++11 下编译失败 | 自己写一个（3 行） |
+| 大对象 + 长期 weak_ptr | 内存滞留 | 用 `shared_ptr(new T)` |
+| `unique_ptr` 带函数指针删除器 | 大小翻倍到 16 | 用无状态 lambda 或空类 |
+
+### 自检清单
+
+- [ ] 说出 `unique_ptr` / `shared_ptr` / `weak_ptr` 各自的实测大小，并解释差异
+- [ ] 画出 `shared_ptr` 的内存布局（对象指针 + 控制块指针 + 控制块内容）
+- [ ] 解释 `make_shared` 的三个优势和一个缺点
+- [ ] 解释循环引用为什么导致泄漏，以及 `weak_ptr` 怎么打破它
+- [ ] 说明为什么 `unique_ptr` 的删除器是类型的一部分而 `shared_ptr` 不是
+- [ ] 说出 `shared_ptr` 线程安全保证的**确切边界**
+- [ ] 为"借用"、"接管所有权"、"共享所有权"各写出正确的参数类型
+- [ ] 知道 `weak_ptr::lock()` 相对 `expired()` + `get()` 的优势
+- [ ] 能用自定义删除器封装一个非内存资源（如 FILE*）
+- [ ] 判断给定场景该用哪种智能指针（或根本不该用）
+
+### 下一步
+
+- 移动语义的底层机制 → [移动语义与完美转发](./move-semantics)
+- 容器内部的资源管理 → [STL 容器](./stl-containers)
+- 智能指针在嵌入式上的取舍 → [嵌入式 C++ 实战](./embedded-cpp)
+- 回到 [C++ 主线导读](./)
+
+---
+
+**翻页**：[← 上一页](#part-02) · [返回目录](./)

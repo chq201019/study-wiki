@@ -1,106 +1,79 @@
 ---
 title: "X-04 习题讲解"
-description: "X-04 习题讲解：90 篇专题文章"
-sidebar_label: "专题索引"
+description: "12 道覆盖所有权、借用、错误、迭代器、并发与嵌入式的练习题，附思路提示与验收点。"
+sidebar_position: 4
+tags: ["软件编程"]
 ---
 
 # X-04 习题讲解
 
-> 共 **90 篇**。返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+## 基础题
 
-## 专题目录（90 篇）
+### 1. 所有权：三个版本
 
-1. [01 · 声明宏与过程宏适用边界](./r08-ex-01.md)
-2. [02 · macro_rules 卫生性含义](./r08-ex-02.md)
-3. [03 · follow-set 限制原因](./r08-ex-03.md)
-4. [04 · 过程宏 crate 编译阶段](./r08-ex-04.md)
-5. [05 · derive 宏输入输出](./r08-ex-05.md)
-6. [06 · 属性宏与函数式宏差异](./r08-ex-06.md)
-7. [07 · build.rs 执行时机](./r08-ex-07.md)
-8. [08 · recursion_limit 作用](./r08-ex-08.md)
-9. [09 · syn quote 分工](./r08-ex-09.md)
-10. [10 · trybuild 测试价值](./r08-ex-10.md)
-11. [11 · 宏重复分隔符不匹配](./r08-ex-11.md)
-12. [12 · 宏参数重复求值](./r08-ex-12.md)
-13. [13 · 宏卫生性变量捕获](./r08-ex-13.md)
-14. [14 · proc-macro crate 配置缺失](./r08-ex-14.md)
-15. [15 · derive 缺少字段约束](./r08-ex-15.md)
-16. [16 · quote 插值错误](./r08-ex-16.md)
-17. [17 · build.rs 未声明 rerun-if](./r08-ex-17.md)
-18. [18 · 声明宏生成常量表](./r08-ex-18.md)
-19. [19 · 声明宏生成 CRUD](./r08-ex-19.md)
-20. [20 · derive 宏字段统计](./r08-ex-20.md)
-21. [21 · 属性宏计时包装](./r08-ex-21.md)
-22. [22 · 函数式宏键值解析](./r08-ex-22.md)
-23. [23 · trybuild 快照测试](./r08-ex-23.md)
-24. [24 · unsafe 契约三要素](./r08-ex-24.md)
-25. [25 · 裸指针与引用区别](./r08-ex-25.md)
-26. [26 · MaybeUninit 必要性](./r08-ex-26.md)
-27. [27 · ManuallyDrop 用途](./r08-ex-27.md)
-28. [28 · UnsafeCell 内部可变性](./r08-ex-28.md)
-29. [29 · repr C 与默认布局](./r08-ex-29.md)
-30. [30 · Send Sync 手动实现条件](./r08-ex-30.md)
-31. [31 · Miri 能检出哪些 UB](./r08-ex-31.md)
-32. [32 · extern C ABI 约定](./r08-ex-32.md)
-33. [33 · CString 与 CStr 所有权](./r08-ex-33.md)
-34. [34 · 裸指针解引用缺检查](./r08-ex-34.md)
-35. [35 · MaybeUninit 未初始化读取](./r08-ex-35.md)
-36. [36 · CString 临时值悬垂](./r08-ex-36.md)
-37. [37 · FFI 结构体缺少 repr C](./r08-ex-37.md)
-38. [38 · 回调 panic 跨边界](./r08-ex-38.md)
-39. [39 · extern 块缺少 unsafe](./r08-ex-39.md)
-40. [40 · from_raw_parts 长度错误](./r08-ex-40.md)
-41. [41 · ManuallyDrop 泄漏](./r08-ex-41.md)
-42. [42 · 安全切片封装](./r08-ex-42.md)
-43. [43 · C 库安全封装](./r08-ex-43.md)
-44. [44 · Rust 导出 C 回调](./r08-ex-44.md)
-45. [45 · Miri 审查练习](./r08-ex-45.md)
-46. [46 · 混合站点卫生性](./r08-ex-46.md)
-47. [47 · Span 与错误定位](./r08-ex-47.md)
-48. [48 · 指针别名模型 Stacked Borrows](./r08-ex-48.md)
-49. [49 · 未初始化字节与 MaybeUninit](./r08-ex-49.md)
-50. [50 · 析构与 panic 安全](./r08-ex-50.md)
-51. [51 · FFI unwind 边界](./r08-ex-51.md)
-52. [52 · opaque 句柄设计](./r08-ex-52.md)
-53. [53 · ABI 兼容性检查](./r08-ex-53.md)
-54. [54 · transmute 尺寸不一致](./r08-ex-54.md)
-55. [55 · zeroed 生成无效引用](./r08-ex-55.md)
-56. [56 · static mut 数据竞争](./r08-ex-56.md)
-57. [57 · ptr offset 越界](./r08-ex-57.md)
-58. [58 · UnsafeCell 双重可变借用](./r08-ex-58.md)
-59. [59 · 回调 context 生命周期](./r08-ex-59.md)
-60. [60 · bindgen 对齐假设错误](./r08-ex-60.md)
-61. [61 · C 枚举非法判别值](./r08-ex-61.md)
-62. [62 · Box into_raw 句柄接口](./r08-ex-62.md)
-63. [63 · 安全回调注册表](./r08-ex-63.md)
-64. [64 · C 错误码转错误枚举](./r08-ex-64.md)
-65. [65 · C 数组到切片校验](./r08-ex-65.md)
-66. [66 · FFI 字符串往返](./r08-ex-66.md)
-67. [67 · 量化 int8 点积](./r08-ex-67.md)
-68. [68 · RGB565 帧缓冲校验](./r08-ex-68.md)
-69. [69 · I2S 环形缓冲](./r08-ex-69.md)
-70. [70 · 摄像头帧头解析](./r08-ex-70.md)
-71. [71 · HAL trait 如何隔离硬件](./r08-ex-71.md)
-72. [72 · 嵌入式错误类型设计](./r08-ex-72.md)
-73. [73 · 显示驱动状态机](./r08-ex-73.md)
-74. [74 · 音频缓冲欠载处理](./r08-ex-74.md)
-75. [75 · 摄像头帧队列背压](./r08-ex-75.md)
-76. [76 · 模型推理错误分类](./r08-ex-76.md)
-77. [77 · SPI 错误被 unwrap](./r08-ex-77.md)
-78. [78 · I2C 重试无上限](./r08-ex-78.md)
-79. [79 · 帧缓冲越界写](./r08-ex-79.md)
-80. [80 · I2S 双缓冲半帧提交](./r08-ex-80.md)
-81. [81 · DVP 同步丢失未检测](./r08-ex-81.md)
-82. [82 · 推理输入尺寸未校验](./r08-ex-82.md)
-83. [83 · SPI 屏 mock 驱动](./r08-ex-83.md)
-84. [84 · 音频音量安全缩放](./r08-ex-84.md)
-85. [85 · 帧队列丢旧实现](./r08-ex-85.md)
-86. [86 · 量化参数反量化](./r08-ex-86.md)
-87. [87 · 分类 argmax 与阈值](./r08-ex-87.md)
-88. [88 · FFI 错误码封装](./r08-ex-88.md)
-89. [89 · 驱动错误重试退避](./r08-ex-89.md)
-90. [90 · 模型资源清单校验](./r08-ex-90.md)
+写 `fn first_word(s: String) -> String`、`fn first_word_ref(s: &str) -> &str`、`fn first_word_owned(s: &str) -> String`，说明各自适用场景与调用成本。
 
----
+思路：返回 `&str` 需要输入生命周期；需要长期保存或跨线程再 `to_owned()`。
 
-**上一专题**：[X-02 错误图鉴](../r08-errors/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一专题**：[X-01 综合实验课](../r08-labs/index.mdx)
+### 2. 借用修复
+
+```rust
+fn main() {
+    let mut v = vec![1, 2, 3];
+    let first = &v[0];
+    v.push(4); // 报 E0502
+    println!("{first}");
+}
+```
+
+修复：先用 `let first = v[0];`（Copy）或 `println!` 提前结束借用；说明为什么不能同时持有 `&v[0]` 和 push。
+
+### 3. 生命周期
+
+实现 `fn split_once<'a>(s: &'a str, sep: char) -> Option<(&'a str, &'a str)>`，并在 `None`、分隔符在开头/结尾/中间四种输入上测试。
+
+### 4. 错误处理
+
+把 `fn read_port(path: &str) -> Result<u16, ConfigError>` 写成：文件读取、去空白、解析 `u16`、范围 1..=65535，错误分为 `Io/Parse/Invalid`；用 `?` 传播前两类错误。
+
+### 5. 模式匹配
+
+定义 `enum Command { Ping, Echo(String), Set { key: String, value: i32 } }`，实现 `fn parse(s: &str) -> Result<Command, String>`，支持 `ping` / `echo xxx` / `set k 3`。
+
+### 6. 集合与迭代器
+
+读取一行逗号分隔整数，忽略非法项，返回 `(合法值 Vec<i64>, 错误个数)`；再统计合法值的中位数（排序后取中间）。
+
+## 进阶题
+
+### 7. Trait 与动态分发
+
+定义 `trait Shape { fn area(&self) -> f64; }`，为圆、矩形、三角形实现；写函数接收 `&[Box<dyn Shape>]` 返回总面积，另写泛型版本比较差异。
+
+### 8. 智能指针
+
+用 `Rc<RefCell<Vec<String>>>` 让两个“观察者”共享写入列表；再说明多线程场景应如何改成 `Arc<Mutex<...>>`。
+
+### 9. 并发
+
+4 个线程各自向 `Arc<Mutex<Vec<u32>>>` 写入 10 个数字并排序输出；再用 `mpsc` 实现同样功能，比较两种方式的锁竞争。
+
+### 10. 异步超时
+
+用 Tokio 写 `async fn fetch(id: u32) -> u32`（内部 `sleep` 模拟 100*id ms），`main` 用 `timeout` 限制 250 ms，打印每个成功/超时结果。
+
+### 11. 嵌入式驱动 mock
+
+写一个只依赖 `embedded-hal::i2c::I2c` 的驱动读取 2 字节原始值并做 `raw_to_celsius(raw: u16) -> f32` 换算；用 mock I2C 测正常与错误（NACK）路径。
+
+### 12. no_std 检查
+
+在一个 `#![no_std]` 工程里使用 `heapless::Vec<u8, 32>` 收集最多 32 个字节并计算校验和，编译目标 `thumbv7em-none-eabihf`；解释为什么不能用 `Vec<u8>` 而没有 allocator。
+
+## 自测方式
+
+- 每题写出代码 + 至少 2 个测试（正常/边界或错误）。
+- 能用自己的话解释编译错误/运行时行为，而不是只说“能跑”。
+- 所有代码通过 `cargo fmt --check`、`cargo clippy -- -D warnings`、`cargo test`。
+
+返回 [Rust 教程总入口](../index.mdx) ｜ [C24 综合复习与迁移](../c24-review-migration/index.mdx)

@@ -1,41 +1,9 @@
 ---
-category: hardware
-description: ESP32 五种功耗模式的实际电流量级、深度睡眠下 RTC 内存能存什么、为什么 WiFi 保持连接极其耗电、以及一块电池能用多久的算法。
-id: 31-lowpower
+title: "31 低功耗与深度睡眠"
+description: "ESP32 五种功耗模式的实际电流量级、深度睡眠下 RTC 内存能存什么、为什么 WiFi 保持连接极其耗电、以及一块电池能用多久的算法。"
 sidebar_position: 31
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- IPC-2221/IPC-A-610、IEC 61000-4-2/4-4 与接口收发器官方数据手册
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide v5.5（Wi-Fi/Bluetooth LE/802.15.4/ESP-NETIF/ESP-TLS/MQTT 章节，docs.espressif.com）与 ESP32/ESP32-S3/ESP32-C3/ESP32-C6 Technical Reference Manual
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-tags:
-- hardware
-- hw-03
-- 基础入门
-- 通信总线
-- bus
-- platform/mixed
-- uart
-- 无线网络协议
-- topic/network
-- network
-- platform/esp
-- inplace
-title: 31 低功耗与深度睡眠
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["硬件开发"]
 ---
-
-
-
 
 # 31 低功耗与深度睡眠
 
@@ -220,7 +188,7 @@ void app_main(void)
 ```text
 每次唤醒的电荷量 = Σ(各阶段电流 × 该阶段时长)
 
-续航时间 = 电池容量(mAh) / (每次电荷量(mAh) × 每天唤醒次数) 
+续航时间 = 电池容量(mAh) / (每次电荷量(mAh) × 每天唤醒次数)
 ```
 
 **举一个具体例子**（ESP32 + 2000mAh 电池，每 60 秒醒一次，每小时联网一次）：

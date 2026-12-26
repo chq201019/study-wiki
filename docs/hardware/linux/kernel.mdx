@@ -1,54 +1,945 @@
 ---
-category: hardware
-description: 内核分层架构、设备树 Device Tree 的由来与作用、字符设备驱动模型、file_operations、内核模块编写与加载、printk 与调试。
-id: kernel
+title: "内核与驱动入门"
+description: "内核分层架构、设备树 Device Tree 的由来与作用、字符设备驱动模型、file_operations、内核模块编写与加载、printk 与调试。"
 sidebar_position: 8
-sources:
-- IPC-2221 通用 PCB 设计规范摘要与器件官方数据手册
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- IPC-2221/IPC-A-610、IEC 61000 与器件官方数据手册
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与射频/以太网 PCB 布局应用笔记（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-- STMicroelectronics STM32 Reference Manual 与 Datasheet（ETH/RMII/MII/SPI/USART/FDCAN/FLASH/RCC 章节；RM0008/RM0433/RM0440/RM0460/RM0478 等，按具体型号）及 STM32Cube HAL/LL 文档
-- Winbond W25Q128JV/W25Q64JV、GigaDevice GD25Q128E、Macronix MX25L25645G、ISSI IS25LP128、Infineon S25FL256S 数据手册与 JEDEC JESD216 SFDP 规范（核验日期 2026-12-17）
-- IPC-2221B、IPC-A-610H 与 ST/TI 去耦/复位/掉电保持/ESD 应用笔记（核验日期 2026-12-17）
-- STMicroelectronics STM32F0/F1/F4/F7/G0/G4/H5/H7/L0/L1/L4/L5/U0/U5/WB/WL/MP1 Reference Manual 与 HAL/LL 文档（FLASH/QUADSPI/SDMMC/USB DFU/RDP/PCROP 章节，核验日期 2026-12-17）
-- Espressif ESP-IDF Programming Guide v5.5（分区表/OTA/NVS/SPIFFS/LittleFS/Flash 加密/安全启动）与 ESP32/S2/S3/C3/C6/C2/C5/C61/H2/P4 Technical Reference Manual（核验日期 2026-12-17）
-- Linux Kernel Documentation（MTD/UBI/UBIFS/ext4/mmc/block/device tree）、U-Boot 2024.04 与 RK3568/RK3588/全志 BSP 文档（核验日期 2026-12-17）
-tags:
-- hardware
-- hw-05
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- topic/network
-- network
-- inplace
-- 存储文件系统OTA
-- topic/filesystem
-- filesystem
-- platform/hwgen
-title: 内核与驱动入门（分页版）
-updated: '2026-12-17'
-values_source: datasheet
-verified_at: '2026-12-17'
+tags: ["硬件开发"]
 ---
 
+# 内核与驱动入门
 
+本章按主题分为 4 部分，可使用右侧目录跳转。
 
+<a id="part-01"></a>
 
+## 01 本页学什么 · 内核与驱动入门
 
-# 内核与驱动入门（分页版）
+这一页进入 Linux 最"硬"的部分——**内核空间**。前面的知识都在用户态，从这里开始你要写能直接操作硬件的代码。
 
-本页原为 914 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+- 内核的分层架构，驱动处在哪个位置
+- **设备树（Device Tree）到底是什么，为什么 ARM 必须有它**（这是嵌入式 Linux 的标志性设计）
+- **字符设备驱动模型**：主次设备号、`cdev`、`file_operations`
+- 一个能 `insmod` 的完整内核模块
+- `printk` 与内核日志级别
+- 内核态编程的**铁律**（没有 libc、不能睡眠的上下文……）
 
-| # | 页面 |
+:::warning[本页的实测边界]
+本服务器是 **x86_64 虚拟机**，有两个限制必须先说明：
+
+1. **没有设备树**——x86 用 ACPI 描述硬件，`/proc/device-tree` 不存在。所以设备树部分只能讲原理和 `.dts` 语法，**无法在本机实测**。
+2. **没有内核头文件**（`/lib/modules/$(uname -r)/build` 不存在），**无法在本机编译内核模块**。模块代码是标准写法示例。
+
+但以下内容是**实测**的：`lsmod`/`modinfo` 的模块依赖关系、`/sys` 与 `/sys/bus` 的真实结构、`printk` 的日志级别数值、内核启动参数、sysfs 设备模型。
+:::
+
+### 1. 内核分层架构
+
+```mermaid
+graph TB
+    subgraph U["用户态 User Space"]
+        APP["应用程序<br/>open() / read() / ioctl()"]
+        LIBC["glibc"]
+    end
+    subgraph K["内核态 Kernel Space"]
+        SC["系统调用接口 SCI"]
+        subgraph CORE["内核核心"]
+            PM["进程管理<br/>调度、fork、信号"]
+            MM["内存管理<br/>页表、slab、vmalloc"]
+            VFS["虚拟文件系统 VFS"]
+            NET["网络协议栈"]
+            IPC["进程间通信"]
+        end
+        subgraph DRV["设备驱动（本页重点）"]
+            CHR["字符设备驱动<br/>串口、GPIO、I2C"]
+            BLK["块设备驱动<br/>eMMC、SD"]
+            NETD["网络设备驱动<br/>网卡、WiFi"]
+        end
+        ARCH["体系结构相关层 arch/<br/>（ARM / x86 / RISC-V）"]
+    end
+    HW["硬件"]
+    APP --> LIBC --> SC
+    SC --> PM & MM & VFS & NET & IPC
+    VFS --> CHR & BLK
+    NET --> NETD
+    CHR --> ARCH
+    BLK --> ARCH
+    NETD --> ARCH
+    ARCH --> HW
+```
+
+**关键理解**：
+
+| 层 | 职责 | 谁写 |
+| --- | --- | --- |
+| 内核核心 | 与硬件无关的通用机制（调度、内存、VFS） | 内核社区 |
+| **设备驱动** | **把具体硬件"翻译"成内核的统一接口** | **你（或者芯片厂商）** |
+| 体系结构层 | CPU 相关的底层（中断、页表、上下文切换） | 内核社区 |
+
+**驱动的本质**：实现内核核心定义好的一组"回调函数"，让上层可以用统一的 `open/read/write/ioctl` 访问你的硬件。
+
+### 2. 设备树 Device Tree
+
+#### 2.1 它解决了什么问题
+
+**这是嵌入式 Linux 最重要的一个设计，没有之一。**
+
+##### 历史：ARM 的"板级文件地狱"
+
+在设备树出现之前（Linux 3.x 之前），ARM 内核里是这样描述硬件的：
+
+```c
+/* arch/arm/mach-omap2/board-omap3beagle.c —— 老内核里的真实代码风格 */
+static struct i2c_board_info __initdata beagle_i2c_boardinfo[] = {
+    {
+        I2C_BOARD_INFO("tps65950", 0x48),
+        .irq = INT_34XX_SYS_NIRQ,
+    },
+};
+static struct platform_device beagle_gpio_leds = {
+    .name = "leds-gpio",
+    .id   = -1,
+    .dev  = { .platform_data = &gpio_leds_pdata },
+};
+MACHINE_START(OMAP3_BEAGLE, "OMAP3 Beagle Board")
+    .atag_offset    = 0x100,
+    .init_irq       = omap3_beagle_init_irq,
+    .init_machine   = omap3_beagle_init,
+MACHINE_END
+```
+
+每块开发板都有一个这样的 C 文件，**硬编码**了：
+
+- UART 控制器的寄存器物理地址
+- I2C 上挂了什么设备、地址是多少
+- GPIO 怎么连的 LED
+
+后果：
+
+1. 内核源码里塞了**几百个** board file，绝大多数代码彼此无关
+2. **同一颗 SoC 用在 10 块板子上，就要写 10 份几乎重复的代码**
+3. 换一个电阻改一个引脚就得**重新编译内核**
+4. Linus Torvalds 在 2011 年的邮件里对此爆发了著名的批评（"this whole ARM thing is a f*cking pain in the ass"）
+
+##### 设备树的解法
+
+**把硬件描述从 C 代码里剥离出来，变成一个独立的数据文件**。
+
+- 硬件描述写成 `.dts`（Device Tree Source，可读的文本）
+- 编译成 `.dtb`（Device Tree Blob，二进制）
+- 由 **bootloader（U-Boot）在启动内核时把 .dtb 传给内核**
+- 内核解析 .dtb，从中得知"我跑在什么板子上、有什么硬件"
+
+```mermaid
+graph LR
+    DTS["xxx.dts<br/>（人类可读的文本）<br/>描述 SoC 与板级硬件"]
+    DTC["dtc<br/>设备树编译器"]
+    DTB["xxx.dtb<br/>（二进制 blob）"]
+    UB["U-Boot<br/>bootm 加载内核与 dtb"]
+    KER["内核<br/>解析 dtb → 生成 platform_device"]
+    DRV["驱动通过 of_* API<br/>读取属性并完成 probe"]
+    DTS --> DTC --> DTB --> UB --> KER --> DRV
+```
+
+**结果**：同一份内核二进制 + 不同的 .dtb = 支持不同的板子。**不需要改一行 C 代码**。
+
+:::tip[一句话记住设备树]
+设备树就是**硬件的"配置文件"**，把"板子上有什么、连在哪里"从内核代码里搬到了数据文件里。
+
+类比：内核是**程序**，设备树是它的**配置**。改配置不用重编程序。
+:::
+
+#### 2.2 设备树的文件组织
+
+| 文件 | 作用 |
 | --- | --- |
-| 1 | [本页学什么](./kernel-01) |
-| 2 | [Linux 设备的三类](./kernel-02) |
-| 3 | [写一个完整的内核模块](./kernel-03) |
-| 4 | [内核态编程的铁律](./kernel-04) |
+| `.dts` | 板级描述（一个板子一份） |
+| `.dtsi` | **SoC 级**公共描述，被多个 `.dts` 用 `/include/` 包含（类似 C 的头文件） |
+| `.dtb` | 编译后的二进制 |
+| `.dtbo` | **设备树覆盖（overlay）**，运行时叠加（树莓派的 HAT 就是这么识别的） |
+
+典型包含关系：
+
+```text
+sun8i-h3.dtsi            ← SoC 级（全志 H3 的所有外设控制器）
+    ↑ /include/
+sun8i-h3-nanopi-neo.dts  ← 板级（NanoPi NEO 用了哪些外设、GPIO 怎么接）
+```
+
+#### 2.3 .dts 语法示例
+
+```dts
+/dts-v1/;
+#include "sun8i-h3.dtsi"
+
+/ {
+    model = "FriendlyARM NanoPi NEO";
+    compatible = "friendlyarm,nanopi-neo", "allwinner,sun8i-h3";
+
+    chosen {
+        /* 内核启动参数（U-Boot 也可覆盖） */
+        bootargs = "console=ttyS0,115200 root=/dev/mmcblk0p2 rootwait";
+        stdout-path = "serial0:115200n8";
+    };
+
+    leds {
+        compatible = "gpio-leds";
+        pwr_led {
+            label = "nanopi:green:pwr";
+            gpios = <&pio 0 10 GPIO_ACTIVE_HIGH>;  /* PA10 */
+            default-state = "on";
+        };
+    };
+};
+
+/* 引用 SoC 里已定义的 UART 控制器，启用它 */
+&uart0 {
+    status = "okay";
+    pinctrl-names = "default";
+    pinctrl-0 = <&uart0_pins>;
+};
+
+/* 禁用 SoC 里默认启用但本板没接的设备 */
+&hdmi {
+    status = "disabled";
+};
+```
+
+**核心语法元素**：
+
+| 元素 | 含义 |
+| --- | --- |
+| `/ { }` | 根节点 |
+| `node@address { }` | 带地址的节点（地址是**寄存器物理地址**） |
+| `compatible = "..."` | **最关键的属性**：驱动的匹配依据 |
+| `reg = <addr len>` | 寄存器物理地址范围 |
+| `interrupts = <...>` | 中断号 |
+| `status = "okay"/"disabled"` | 启用/禁用 |
+| `&label { }` | **引用并覆盖**已有节点 |
+| `phandle` / `<&node>` | 节点间的引用（如上面的 `&pio`） |
+
+#### 2.4 compatible：设备树与驱动的桥梁
+
+```mermaid
+graph TB
+    DTS["设备树节点<br/>compatible = &quot;fsl,imx6q-uart&quot;, &quot;arm,pl011&quot;"]
+    OF["内核启动时把节点转成 platform_device<br/>并带上 compatible 属性"]
+    DRVTAB["驱动的 of_device_id 表<br/>{ .compatible = &quot;fsl,imx6q-uart&quot; }"]
+    MATCH["匹配：字符串完全相等"]
+    PROBE["调用驱动的 .probe() 函数"]
+    DTS --> OF --> MATCH
+    DRVTAB --> MATCH
+    MATCH --> PROBE
+```
+
+驱动里声明：
+
+```c
+static const struct of_device_id my_uart_of_match[] = {
+    { .compatible = "fsl,imx6q-uart", },
+    { .compatible = "arm,pl011",     },
+    { /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(of, my_uart_of_match);
+
+static struct platform_driver my_uart_driver = {
+    .probe  = my_uart_probe,
+    .driver = {
+        .name           = "my-uart",
+        .of_match_table = my_uart_of_match,
+    },
+};
+```
+
+**匹配成功后内核调用 `.probe()`**，驱动在 probe 里从设备树读出寄存器地址、中断号，然后初始化硬件。
+
+`compatible` 的命名约定：**`"厂商,型号"`**，从具体到通用排列（先匹配最具体的）。
+
+#### 2.5 在板子上查看设备树
+
+```bash
+# 运行时可以看到内核解析后的设备树
+ls /proc/device-tree/          # x86 上不存在，ARM 板子上有
+ls /sys/firmware/devicetree/base/
+
+# 查看某个节点的属性
+cat /sys/firmware/devicetree/base/model
+
+# 反编译 dtb 回 dts（调试必备）
+dtc -I dtb -O dts /boot/sun8i-h3-nanopi-neo.dtb -o /tmp/out.dts
+```
+
+:::warning[x86 上没有设备树]
+实测确认：
+
+```bash
+$ ls -1 /sys/firmware/
+acpi dmi memmap
+$ ls -1 /proc/device-tree
+（无此目录）
+```
+
+x86 用 **ACPI** 完成同样的工作（由 BIOS/UEFI 提供）。设备树是 **ARM / RISC-V / PowerPC** 等嵌入式架构的方案。**所以你在 PC 上永远看不到 `/proc/device-tree`**。
+:::
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 Linux 设备的三类
+
+| 类型 | 访问方式 | 例子 |
+| --- | --- | --- |
+| **字符设备** | **按字节流**顺序访问 | 串口 `/dev/ttyS0`、GPIO、I2C、键盘 |
+| **块设备** | **按固定大小的块**随机访问 | 硬盘 `/dev/sda`、eMMC `/dev/mmcblk0` |
+| **网络设备** | **不走文件接口**，走 socket | `eth0`、`wlan0` |
+
+本页聚焦**字符设备**（嵌入式最常用、最容易上手）。
+
+### 4. 字符设备驱动模型
+
+#### 4.1 主设备号与次设备号
+
+```bash
+$ ls -l /dev/ | awk '/^c/ {print $5, $6, $NF}' | head -8
+10, 235 autofs
+10, 234 btrfs-control
+5, 1 console
+10, 259 cpu_dma_latency
+10, 203 cuse
+1, 7 full
+10, 229 fuse
+244, 0 hidraw0
+```
+
+| 概念 | 含义 |
+| --- | --- |
+| **主设备号（major）** | 标识**哪个驱动** |
+| **次设备号（minor）** | 标识该驱动管理的**第几个设备** |
+
+例如 `1, 7` 是 `/dev/full`——主设备号 1 是"内存设备"驱动，次设备号 7 区分 `null(3)`、`zero(5)`、`full(7)`、`random(8)` 等。
+
+**内核用这两个号把 `open("/dev/xxx")` 路由到正确的驱动**。
+
+```bash
+# 查看系统已分配的主设备号
+cat /proc/devices
+```
+
+#### 4.2 核心数据结构
+
+```mermaid
+graph TB
+    APP["用户程序 open(&quot;/dev/mydev&quot;)"]
+    NODE["设备节点 /dev/mydev<br/>（含主次设备号）"]
+    CDEV["struct cdev<br/>（字符设备对象）<br/>持有 file_operations 指针"]
+    FOPS["struct file_operations<br/>{ .open, .read, .write,<br/>.release, .unlocked_ioctl }"]
+    IMPL["你的实现函数<br/>mydev_open / mydev_read ..."]
+    HW["硬件寄存器"]
+    APP --> NODE
+    NODE -->|"主次设备号查表"| CDEV
+    CDEV --> FOPS
+    FOPS --> IMPL
+    IMPL --> HW
+```
+
+| 结构体 | 作用 |
+| --- | --- |
+| `struct cdev` | 内核里的**字符设备对象**，注册到内核后与设备号关联 |
+| `struct file_operations` | **回调函数集合**，驱动的核心——实现它就是实现驱动 |
+| `struct file` | 每次 `open` 的实例（含 `f_pos` 偏移量、`private_data`） |
+| `struct inode` | 文件的静态信息（含设备号） |
+
+#### 4.3 file_operations 常用成员
+
+```c
+struct file_operations {
+    struct module *owner;              /* 通常是 THIS_MODULE */
+    int    (*open)    (struct inode *, struct file *);
+    int    (*release) (struct inode *, struct file *);
+    ssize_t(*read)    (struct file *, char __user *, size_t, loff_t *);
+    ssize_t(*write)   (struct file *, const char __user *, size_t, loff_t *);
+    loff_t (*llseek)  (struct file *, loff_t, int);
+    long   (*unlocked_ioctl)(struct file *, unsigned int, unsigned long);
+    __poll_t (*poll)  (struct file *, struct poll_table_struct *);
+    int    (*mmap)    (struct file *, struct vm_area_struct *);
+};
+```
+
+:::danger[演进：ioctl 与 llseek 的接口变更]
+- 老教程里的 `.ioctl` 已被 **`.unlocked_ioctl`** 取代（去掉了 BKL 大内核锁）
+- 部分回调还多了一个参数（如 `.read` 现在有 `loff_t *`）
+
+**照抄几年前的教程会编译失败**。请以你实际内核的 `include/linux/fs.h` 为准。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 写一个完整的内核模块
+
+下面是一个**最小可加载**的字符设备驱动（📋 代码为**标准示例，本机未编译**——服务器无内核头文件）。
+
+```c
+/*
+ * mydev.c —— 最小字符设备驱动示例
+ * 实现一个"回显"设备：写入什么，读出来就是什么（存在内核缓冲区里）
+ */
+#include <linux/module.h>
+#include <linux/kernel.h>
+#include <linux/fs.h>
+#include <linux/cdev.h>
+#include <linux/device.h>
+#include <linux/uaccess.h>      /* copy_to_user / copy_from_user */
+#include <linux/slab.h>         /* kmalloc / kfree */
+
+#define DEV_NAME  "mydev"
+#define BUF_SIZE  1024
+
+static int    major;                 /* 主设备号（动态分配） */
+static struct cdev   my_cdev;
+static struct class *my_class;
+static char  *dev_buf;               /* 内核缓冲区 */
+
+static int mydev_open(struct inode *inode, struct file *filp)
+{
+    pr_info("mydev: opened\n");
+    return 0;
+}
+
+static int mydev_release(struct inode *inode, struct file *filp)
+{
+    pr_info("mydev: closed\n");
+    return 0;
+}
+
+static ssize_t mydev_read(struct file *filp, char __user *buf,
+                          size_t count, loff_t *ppos)
+{
+    int len = strlen(dev_buf);
+    if (*ppos >= len)
+        return 0;                     /* EOF */
+    if (count > len - *ppos)
+        count = len - *ppos;
+
+    /* 关键：内核空间 → 用户空间，必须用 copy_to_user，不能直接 memcpy */
+    if (copy_to_user(buf, dev_buf + *ppos, count))
+        return -EFAULT;
+
+    *ppos += count;
+    return count;
+}
+
+static ssize_t mydev_write(struct file *filp, const char __user *buf,
+                           size_t count, loff_t *ppos)
+{
+    if (count > BUF_SIZE - 1)
+        count = BUF_SIZE - 1;
+
+    if (copy_from_user(dev_buf, buf, count))
+        return -EFAULT;
+
+    dev_buf[count] = '\0';
+    pr_info("mydev: got %zu bytes: %s\n", count, dev_buf);
+    return count;
+}
+
+/* 回调函数表 —— 驱动的核心 */
+static const struct file_operations mydev_fops = {
+    .owner   = THIS_MODULE,
+    .open    = mydev_open,
+    .release = mydev_release,
+    .read    = mydev_read,
+    .write   = mydev_write,
+};
+
+static int __init mydev_init(void)
+{
+    dev_t devno;
+    int ret;
+
+    /* 1. 动态申请设备号（推荐，避免冲突） */
+    ret = alloc_chrdev_region(&devno, 0, 1, DEV_NAME);
+    if (ret < 0) {
+        pr_err("mydev: alloc_chrdev_region failed\n");
+        return ret;
+    }
+    major = MAJOR(devno);
+
+    /* 2. 初始化并添加 cdev */
+    cdev_init(&my_cdev, &mydev_fops);
+    my_cdev.owner = THIS_MODULE;
+    ret = cdev_add(&my_cdev, devno, 1);
+    if (ret < 0) {
+        unregister_chrdev_region(devno, 1);
+        return ret;
+    }
+
+    /* 3. 创建设备类与设备节点（配合 udev/mdev 自动生成 /dev/mydev） */
+    my_class = class_create(DEV_NAME);
+    device_create(my_class, NULL, devno, NULL, DEV_NAME);
+
+    /* 4. 分配内核缓冲区 */
+    dev_buf = kmalloc(BUF_SIZE, GFP_KERNEL);
+    if (!dev_buf)
+        return -ENOMEM;
+
+    pr_info("mydev: loaded, major=%d\n", major);
+    return 0;
+}
+
+static void __exit mydev_exit(void)
+{
+    dev_t devno = MKDEV(major, 0);
+    kfree(dev_buf);
+    device_destroy(my_class, devno);
+    class_destroy(my_class);
+    cdev_del(&my_cdev);
+    unregister_chrdev_region(devno, 1);
+    pr_info("mydev: unloaded\n");
+}
+
+module_init(mydev_init);
+module_exit(mydev_exit);
+
+MODULE_LICENSE("GPL");
+MODULE_AUTHOR("your name");
+MODULE_DESCRIPTION("A minimal echo character device");
+```
+
+### 5.1 关键 API 说明
+
+| API | 作用 |
+| --- | --- |
+| `alloc_chrdev_region()` | **动态**申请设备号（推荐） |
+| `register_chrdev_region()` | 静态指定设备号（容易冲突） |
+| `cdev_init()` | 把 `file_operations` 绑到 `cdev` |
+| `cdev_add()` | 注册到内核，**之后才会响应 open** |
+| `class_create()` / `device_create()` | 在 `/sys/class/` 建条目，**触发 udev 自动创建 `/dev/xxx`** |
+| `copy_to_user()` / `copy_from_user()` | **内核↔用户数据交换的唯一合法方式** |
+| `kmalloc()` | 内核态分配内存（`GFP_KERNEL` 可睡眠） |
+
+:::danger[永远不要直接解引用用户空间指针]
+```c
+/* ❌ 致命错误 */
+char c = *user_ptr;
+strcpy(kernel_buf, user_ptr);
+
+/* ✅ 正确 */
+copy_from_user(kernel_buf, user_ptr, count);
+```
+
+原因：
+1. 用户空间指针**可能是恶意的/无效的**，直接访问会导致内核 oops
+2. 用户态页面**可能已被换出**，访问会触发无法在内核上下文处理的缺页
+3. 在有 SMAP（Supervisor Mode Access Prevention）的 CPU 上，**硬件会直接拒绝**内核访问用户页
+
+`copy_*_user` 会做地址合法性检查，失败返回**未拷贝的字节数**（非 0 就返回 `-EFAULT`）。
+:::
+
+### 5.2 模块的 Makefile
+
+```makefile
+# 在内核源码树外编译模块的标准写法
+KDIR ?= /lib/modules/$(shell uname -r)/build
+PWD  := $(shell pwd)
+
+obj-m += mydev.o
+
+all:
+	$(MAKE) -C $(KDIR) M=$(PWD) modules
+
+clean:
+	$(MAKE) -C $(KDIR) M=$(PWD) clean
+```
+
+**交叉编译时**：
+
+```bash
+make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- \
+     KDIR=/path/to/kernel/source \
+     -C /path/to/kernel/source M=$(pwd) modules
+```
+
+**关键**：`KDIR` 必须使用**与目标板运行的内核完全相同的、已编译过的内核源码树**。版本不匹配会报 `Invalid module format`。
+
+### 5.3 加载与卸载
+
+```bash
+insmod mydev.ko              # 加载（不处理依赖）
+modprobe mydev               # 加载（自动处理依赖，推荐）
+lsmod                        # 查看已加载
+rmmod mydev                  # 卸载
+modinfo mydev.ko             # 查看模块信息
+dmesg | tail                 # 看 printk 输出
+
+# 创建设备节点（若 udev 没自动做）
+mknod /dev/mydev c <major> 0
+```
+
+### 5.4 实测：系统里的模块与依赖关系
+
+```bash
+$ lsmod | head -6
+Module                  Size  Used by
+tcp_diag               12288  0
+udp_diag               12288  0
+inet_diag              28672  2 tcp_diag,udp_diag
+nf_conntrack_netlink    61440  0
+xt_nat                 12288  45
+```
+
+`Used by` 列是**引用计数**：`inet_diag` 被 2 个模块引用（`tcp_diag` 和 `udp_diag`），**引用计数非 0 时无法卸载**。
+
+```bash
+$ modinfo ext4 | grep -E 'filename|softdep|depends|license|description'
+filename:       /lib/modules/6.12.94+deb13-amd64/kernel/fs/ext4/ext4.ko.xz
+softdep:        pre: crypto-crc32c
+license:        GPL
+description:    Fourth Extended Filesystem
+depends:        jbd2,crc16,mbcache
+```
+
+- `depends` = 硬依赖，**加载 ext4 前必须先加载 `jbd2`、`crc16`、`mbcache`**（`modprobe` 会自动处理，`insmod` 不会）
+- `softdep pre:` = 软依赖，建议先加载但不是必须
+
+模块目录结构：
+
+```bash
+$ ls -1 /lib/modules/6.12.94+deb13-amd64/
+kernel
+modules.alias
+modules.alias.bin
+modules.builtin
+modules.builtin.alias.bin
+modules.builtin.bin
+modules.builtin.modinfo
+modules.dep
+modules.dep.bin
+modules.devname
+
+$ ls -1 /lib/modules/6.12.94+deb13-amd64/kernel/
+arch block crypto drivers fs lib mm net sound virt
+```
+
+`modules.dep` 是 `depmod` 生成的**依赖关系数据库**，记录了哪个模块依赖哪个：
+
+```bash
+$ head -2 /lib/modules/6.12.94+deb13-amd64/modules.dep
+kernel/arch/x86/events/amd/power.ko.xz:
+kernel/arch/x86/events/intel/intel-uncore.ko.xz:
+```
+
+:::tip[模块文件是 .ko.xz？]
+注意上面是 `.ko.xz`——Debian 把模块**压缩**了以节省空间。内核加载时会自动解压。嵌入式 rootfs 上常见同样做法（配合 `CONFIG_MODULE_COMPRESS`），或干脆不压缩换取更快的加载速度。
+:::
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 内核态编程的铁律
+
+这是内核开发和用户态开发**最本质的区别**，也是最常犯的错误来源。
+
+### 6.1 没有 libc
+
+内核**不能链接 glibc**，也没有 `printf`、`malloc`、`memcpy`（部分有等价物）：
+
+| 用户态 | 内核态替代 |
+| --- | --- |
+| `printf()` | **`printk()`**（或 `pr_info()` 等封装） |
+| `malloc()` / `free()` | **`kmalloc()` / `kfree()`**（还有 `vmalloc`、`kzalloc`） |
+| `memcpy()` | `memcpy()`（内核有实现） |
+| 浮点格式化（`%f`） | **内核不支持浮点运算**（需显式保存 FPU 状态） |
+| `sleep()` | `msleep()` / `mdelay()` |
+| `pthread_create()` | `kthread_run()` |
+
+### 6.2 栈极小
+
+用户态栈通常 8MB，**内核栈只有 8KB（或 16KB，取决于配置）**。
+
+```c
+/* ❌ 内核里绝对不要这样 */
+char big_buf[65536];      /* 直接爆栈 → 内核 oops */
+
+/* ✅ 用 kmalloc */
+char *buf = kmalloc(65536, GFP_KERNEL);
+```
+
+### 6.3 两个上下文：能不能睡眠是关键
+
+```mermaid
+graph TB
+    CTX["代码运行在哪个上下文？"]
+    PC["进程上下文<br/>（系统调用、驱动 read/write）"]
+    IC["中断上下文<br/>（中断处理函数 ISR）"]
+    PC --> A1["✅ 可以睡眠（调用可能阻塞的函数）<br/>✅ 可以用 GFP_KERNEL<br/>✅ 可以访问用户空间"]
+    IC --> A2["❌ 绝对不能睡眠<br/>❌ 只能用 GFP_ATOMIC<br/>❌ 不能访问用户空间<br/>❌ 不能调用可能阻塞的函数<br/>⏱ 必须尽快返回"]
+    style A2 fill:#ffebee
+    style A1 fill:#e8f5e9
+```
+
+**在中断上下文里调用 `kmalloc(GFP_KERNEL)` 会导致内核崩溃**，因为 `GFP_KERNEL` 在内存不足时可能触发页面回收（睡眠），而中断上下文不能被调度走。
+
+正确做法：中断上下文用 `kmalloc(size, GFP_ATOMIC)`（不睡眠，失败立即返回 NULL）。
+
+### 6.4 错误处理：goto 是标准写法
+
+内核里没有 C++ 异常，错误处理的标准范式是 `goto`：
+
+```c
+static int mydev_init(void)
+{
+    int ret;
+    ret = alloc_chrdev_region(&devno, 0, 1, DEV_NAME);
+    if (ret < 0)
+        goto err_region;
+
+    dev_buf = kmalloc(BUF_SIZE, GFP_KERNEL);
+    if (!dev_buf) {
+        ret = -ENOMEM;
+        goto err_alloc;
+    }
+    return 0;
+
+err_alloc:
+    unregister_chrdev_region(devno, 1);
+err_region:
+    return ret;
+}
+```
+
+**这是内核代码风格，不是坏味道**——Linus 本人认可这种写法（内核编码风格文档有论述）。
+
+### 6.5 其他要点
+
+| 要点 | 说明 |
+| --- | --- |
+| **不能有 main** | 入口是 `module_init()` 注册的初始化函数 |
+| **必须声明 LICENSE** | 不写 `MODULE_LICENSE("GPL")` 会导致内核"被污染（tainted）"，且**无法使用 GPL-only 的符号**（如 `EXPORT_SYMBOL_GPL` 导出的） |
+| **返回值约定** | 成功返回 0，失败返回**负的 errno**（如 `-ENOMEM`、`-EINVAL`） |
+| **并发** | 必须考虑多个进程同时 open/read。用 `mutex`、`spinlock` 保护共享数据 |
+| **字节序** | 读硬件寄存器要注意大小端，用 `ioread32`/`iowrite32` 这类 API |
+
+### 7. printk 与内核日志
+
+#### 7.1 日志级别
+
+`printk` 需要指定级别：
+
+```c
+printk(KERN_ERR "something failed\n");
+printk(KERN_INFO "device probed\n");
+
+/* 现代推荐用 pr_* 宏（自动带级别） */
+pr_err("something failed\n");
+pr_info("device probed\n");
+pr_debug("debug info\n");     /* 需要开启 DEBUG 才输出 */
+pr_warn("warning\n");
+```
+
+八个级别（从高到低）：
+
+| 宏 | 级别值 | 含义 |
+| --- | --- | --- |
+| `KERN_EMERG` | 0 | 系统不可用 |
+| `KERN_ALERT` | 1 | 必须立即处理 |
+| `KERN_CRIT` | 2 | 严重错误 |
+| `KERN_ERR` | 3 | 错误 |
+| `KERN_WARNING` | 4 | 警告 |
+| `KERN_NOTICE` | 5 | 正常但重要 |
+| `KERN_INFO` | 6 | 信息 |
+| `KERN_DEBUG` | 7 | 调试 |
+
+#### 7.2 实测：/proc/sys/kernel/printk
+
+```bash
+$ cat /proc/sys/kernel/printk
+4	4	1	7
+```
+
+四个数字：
+
+| 位置 | 含义 | 实测值 |
+| --- | --- | --- |
+| 1 | **console_loglevel** —— 级别**小于**此值才打印到控制台 | 4 |
+| 2 | **default_message_loglevel** —— 没写级别时的默认级别 | 4 |
+| 3 | minimum_console_loglevel —— console_loglevel 可设的最小值 | 1 |
+| 4 | default_console_loglevel —— 启动时的默认 console 级别 | 7 |
+
+**关键规则**：消息级别 **数字小于** `console_loglevel` 才会在控制台显示。
+
+实测值 4 意味着：只有 `KERN_EMERG(0)` ～ `KERN_ERR(3)` 会打到控制台，`KERN_INFO(6)` 和 `KERN_DEBUG(7)` **不会显示**（但仍进 dmesg 缓冲区）。
+
+:::tip[调试时打开所有日志]
+```bash
+echo 8 > /proc/sys/kernel/printk       # 全部级别都显示
+# 或
+dmesg -n 8
+```
+
+嵌入式开发时**强烈建议**打开，否则 `pr_debug` 和 `pr_info` 的输出你根本看不到，会误以为代码没执行。
+
+另外注意 `quiet` 内核启动参数会**压低** console_loglevel——实测本机的启动参数里就有 `quiet`（见第 9 页）。
+:::
+
+#### 7.3 dmesg
+
+```bash
+$ dmesg | head -3
+[    0.000000] Linux version 6.12.94+deb13-amd64 (debian-kernel@lists.debian.org)
+[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.12.94+deb13-amd64 root=UUID=... ro quiet
+[    0.000000] Disabled fast string operations
+```
+
+方括号里的数字是**自启动以来的秒数**（不是墙钟时间）——这在嵌入式上很有用，能看出某件事发生在启动后多久。
+
+常用选项：
+
+```bash
+dmesg -w                  # 实时跟踪（像 tail -f）
+dmesg -T                  # 显示可读时间戳
+dmesg -l err              # 只显示 err 级别（-l 后可接 emerg/alert/crit/err/warn/notice/info/debug）
+dmesg -C                  # 清空环形缓冲区
+dmesg | grep -i usb       # 过滤
+```
+
+:::warning[dmesg_restrict]
+实测本机的 `/proc/sys/kernel/dmesg_restrict` 值为 **1**，表示**非 root 用户不能读 dmesg**（防信息泄漏）。
+
+在嵌入式板子上调试时，如果普通用户跑 `dmesg` 报 `Operation not permitted`，就是这个开关。设为 0 可关闭。
+:::
+
+#### 7.4 sysfs：驱动的另一种出口
+
+除了 `/dev` 设备节点，驱动还通过 **sysfs** 暴露属性（`/sys/class/...`）：
+
+```bash
+$ ls -1 /sys/class/ | head -14
+accel ata_device ata_link ata_port backlight bdi block bsg devcoredump devfreq devlink dma dma_heap dmi
+$ ls -1 /sys/bus/
+acpi auxiliary clockevents clocksource container coreboot cpu cxl dax edac event_source gpio hdaudio hid
+i2c isa machinecheck mdio_bus memory memory_tiering mipi-dsi node nvmem pci pci_express platform pnp scsi
+serial serial-base serio spi usb virtio wmi workqueue xen xen-backend
+```
+
+注意里面有 **`gpio`、`i2c`、`spi`** ——这是新一代 GPIO/I2C/SPI 的用户态接口（取代老的 sysfs GPIO）。
+
+驱动里创建 sysfs 属性：
+
+```c
+static ssize_t my_attr_show(struct device *dev,
+                            struct device_attribute *attr, char *buf)
+{
+    return sprintf(buf, "%d\n", some_value);
+}
+static DEVICE_ATTR_RO(my_attr);      /* 只读属性 */
+
+/* 在 probe 里创建 */
+device_create_file(&pdev->dev, &dev_attr_my_attr);
+```
+
+用户态就能：
+
+```bash
+cat /sys/class/myclass/mydev/my_attr
+```
+
+:::tip[能用 sysfs 就别用 ioctl]
+对于简单的"读一个值/设一个值"的需求，**sysfs 属性比 ioctl 好得多**：
+
+- 不需要写专门的用户态程序，`cat`/`echo` 就能用
+- 有标准的文件权限控制
+- 可发现（用户能 `ls` 看见有哪些属性）
+
+`ioctl` 适合复杂的、需要传结构体的控制操作。
+:::
+
+### 8. 验证
+
+```bash
+# === 本机可做的（实测）===
+
+# 1. 模块依赖与信息
+lsmod | head -10
+modinfo ext4 | grep -E 'depends|softdep|license'
+
+# 2. 模块目录结构
+ls /lib/modules/$(uname -r)/
+ls /lib/modules/$(uname -r)/kernel/
+
+# 3. printk 级别
+cat /proc/sys/kernel/printk
+
+# 4. 设备模型
+ls /sys/class/ | head
+ls /sys/bus/ | grep -E 'i2c|spi|gpio|platform'
+
+# 5. 设备号
+cat /proc/devices
+ls -l /dev/ | awk '/^c/' | head
+
+# 6. 内核日志级别调整
+dmesg -n 8      # 打开全部日志
+
+# === 需要板子/内核源码（📋 示例，本机无法执行）===
+# make -C /path/to/kernel M=$(pwd) modules
+# insmod mydev.ko && dmesg | tail
+# mknod /dev/mydev c $(grep mydev /proc/devices | awk '{print $1}') 0
+```
+
+### 常见坑
+
+| 症状 | 病根 |
+| --- | --- |
+| `Invalid module format` | 编译模块用的内核源码与**板子上运行的内核不是同一份**（版本或配置不同） |
+| `Unknown symbol in module` | 依赖的符号没导出，或依赖模块没先加载。用 `modprobe` 而非 `insmod` |
+| `insmod` 成功但 `/dev` 下没有设备节点 | 没有 `class_create`+`device_create`，或 udev/mdev 没运行。可手动 `mknod` |
+| 模块卸载不了（`rmmod: Resource temporarily unavailable`） | **引用计数非 0**。查 `lsmod` 的 Used by 列 |
+| 内核 oops（崩溃） | 通常是**空指针**或**直接访问用户空间指针**。看 oops 里的 RIP 和 Call trace |
+| `copy_from_user` 总是失败 | 检查用户态传的指针和长度；返回非 0 表示有字节没拷成功 |
+| 在中断里调 `kmalloc(GFP_KERNEL)` 导致崩溃 | 中断上下文不能睡眠。用 `GFP_ATOMIC` |
+| 内核栈溢出（莫名其妙的 oops） | 用了大局部变量（内核栈只有 8KB）。改用 `kmalloc` |
+| `printk` 的输出看不到 | 级别高于 `console_loglevel`。`dmesg -n 8` 打开，或改用 `pr_err` |
+| 模块编译报 `MODULE_LICENSE` 相关 tainted 警告 | 没声明 `MODULE_LICENSE("GPL")`，且会**失去访问 GPL-only 符号的权限** |
+| 驱动 probe 从未被调用 | **设备树 compatible 不匹配**，或 `status` 不是 `"okay"` |
+| 设备树改了但没生效 | 没重新编译 dtb，或 U-Boot 加载的是旧的 dtb，**或 `fdt_addr` 环境变量不对** |
+| 硬件寄存器读出来是 0xFFFFFFFF | 时钟没开 / 电源域没开 / 引脚复用（pinctrl）没配 |
+| 驱动加载成功但读写硬件无反应 | 通常是 **pinctrl 没配**（引脚还在 GPIO 模式）或**时钟未使能** |
+| 多进程同时访问设备导致数据错乱 | 没有加锁。用 `mutex`（可睡眠上下文）或 `spinlock`（不可睡眠） |
+
+### 自检清单
+
+- [ ] 说出内核的三类驱动（字符/块/网络）及其访问方式
+- [ ] 解释设备树解决了 ARM 的什么问题（硬编码板级信息）
+- [ ] 说出 `.dts`、`.dtsi`、`.dtb` 各自的作用
+- [ ] 解释 `compatible` 属性如何把设备树与驱动关联起来
+- [ ] 说出为什么 x86 上没有 `/proc/device-tree`
+- [ ] 说出主设备号与次设备号的作用
+- [ ] 说出 `struct cdev` 与 `struct file_operations` 的关系
+- [ ] 说出为什么必须用 `copy_to_user`/`copy_from_user` 而不是直接解引用
+- [ ] 说出内核态没有 libc 时的替代（`printk`、`kmalloc`）
+- [ ] 说出内核栈的大小量级，以及大缓冲该怎么做
+- [ ] 区分进程上下文与中断上下文，说出中断上下文的两个禁止项
+- [ ] 说出 `GFP_KERNEL` 与 `GFP_ATOMIC` 的使用场景差异
+- [ ] 说出 `printk` 的八个级别中最高和最低的
+- [ ] 看着 `/proc/sys/kernel/printk` 的四个数字，说出第一个的含义
+- [ ] 解释为什么 `pr_info` 的输出可能看不到
+- [ ] 说出模块加载失败 `Invalid module format` 的原因
+- [ ] 说出 `.ko.xz` 后缀说明什么
+- [ ] 说出 sysfs 相比 ioctl 的优势
+
+### 下一步
+
+- [启动流程全链](./boot)——你的内核和 dtb 是怎么被加载起来的
+- [根文件系统](./rootfs)——驱动写好了，程序放哪？BusyBox 与 rootfs 构建
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

@@ -1,31 +1,9 @@
 ---
-category: software
-description: TCP 只交付字节流，消息边界必须由应用层协议定义。讲清定长、分隔符、长度前缀三种分帧的取舍，长度校验与半包处理，环形缓冲与可恢复的解析状态机，以及心跳、超时与重连的工程写法。
-id: 05-tcp-framing
+title: "TCP 粘包与协议设计：消息边界到底该谁定"
+description: "TCP 只交付字节流，消息边界必须由应用层协议定义。讲清定长、分隔符、长度前缀三种分帧的取舍，长度校验与半包处理，环形缓冲与可恢复的解析状态机，以及心跳、超时与重连的工程写法。"
 sidebar_position: 5
-sources:
-- Python 3 Official Documentation (docs.python.org)
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- NXP I2C-bus Specification UM10204 / CAN 2.0B / RS-485 TIA-485
-- Python 3.11 官方文档、NumPy 2.x、SciPy 1.14、pyserial 3.5、smbus2 0.4、python-can 4.x 官方文档
-- ISO/IEC 14882:2020 C++ 标准、cppreference.com 与 GCC/Clang 工具链文档
-- Linux Kernel Documentation（IIO、PWM、thermal、regulator、power_supply 子系统）与 Raspberry Pi / Rockchip RK3568 TRM / 全志 H616 文档
-tags:
-- software
-- sw-09
-- 基础入门
-- 模拟电源电机电池
-- topic/adc
-- adc
-- platform/c
-- inplace
-title: TCP 粘包与协议设计：消息边界到底该谁定
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["软件编程"]
 ---
-
-
 
 # TCP 粘包与协议设计：消息边界到底该谁定
 

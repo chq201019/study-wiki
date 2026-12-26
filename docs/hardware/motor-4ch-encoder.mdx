@@ -1,42 +1,11 @@
 ---
-category: hardware
-description: 松甲四路编码器电机驱动模块的串口与 IIC 指令表、ESP32 接线与示例代码、编码器测速与闭环调参、总线舵机扩展。做四驱小车、循迹车、需要测速定距的底盘时看这篇。
+title: "四路编码器电机驱动模块（松甲 V1.2）开发指南"
+description: "松甲四路编码器电机驱动模块的串口与 IIC 指令表、ESP32 接线与示例代码、编码器测速与闭环调参、总线舵机扩展。做四驱小车、循迹车、需要测速定距的底盘时看这篇。"
 sidebar_position: 12
-sources:
-- ESP-IDF RF 设计与天线匹配应用笔记 / 器件官方 RF 指南
-- Espressif ESP32 Technical Reference Manual / ESP32-S3 TRM
-- IEC 61000 系列与 FCC Part 15 通用 EMC 设计指南
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Raspberry Pi RP2040/RP2350 Datasheet 与 Pico SDK C/C++ API 文档
-- IPC-2221B、IPC-A-610H、IEC 61000-4-2/4-4/4-5 与开关电源布局/热设计应用笔记（核验日期 2026-12-16）
-- TI/ADI/MPS 电源器件官方数据手册（TPS5430、TPS63020、MP1584、LM2596、MT3608、AMS1117、TPS2595 等，核验日期 2026-12-16）
-- TI DRV8833/DRV8301、Allegro A4988、Trinamic TMC2209、Toshiba TB6612FNG 官方数据手册（核验日期 2026-12-16）
-tags:
-- hardware
-- hw-07
-- 基础入门
-- GPIO/中断/定时器
-- 模拟电源电机电池
-- topic/motor
-- motor
-- topic/power
-- topic/pwm
-- power
-- pwm
-- platform/bench
-- inplace
-title: 四路编码器电机驱动模块（松甲 V1.2）开发指南
-updated: '2026-12-16'
-values_source: datasheet
-verified_at: '2026-12-16'
+tags: ["硬件开发"]
 ---
 
-
-
-
-# 四路编码器电机驱动模块开发指南
+# 四路编码器电机驱动模块（松甲 V1.2）开发指南
 
 > 资料依据：杭州松甲科技《四路编码器电机驱动模块使用手册 V1.2》（12 页）+ 官方
 > `esp32uart.ino` 示例代码 + B 站教程视频

@@ -1,45 +1,9 @@
 ---
-bench_review:
-category: chips
-description: 通道映射表与冲突、普通模式与循环模式、半传输中断做双缓冲、优先级与仲裁，以及 F7/H7 的 Cache 一致性问题。
-id: dma-deep
+title: "04 DMA 深入"
+description: "通道映射表与冲突、普通模式与循环模式、半传输中断做双缓冲、优先级与仲裁，以及 F7/H7 的 Cache 一致性问题。"
 sidebar_position: 4
-sources:
-- STMicroelectronics STM32 Reference Manual (RM0008 / RM0351 / RM0433)
-- STMicroelectronics STM32 Datasheet (st.com, 按具体型号)
-- STMicroelectronics STM32 Reference Manual (I2C/SPI/USART/FDCAN 章节, RM0008/RM0433/RM0440 等，按具体型号) 与 HAL/LL 驱动文档
-- 器件官方数据手册、参考手册与应用笔记（核验日期 2026-12-16）
-- NXP I2C-bus Specification UM10204、CAN 2.0B/CAN FD ISO 11898、TIA-485/EIA-232 与 Modbus 官方规范
-- STMicroelectronics STM32 Reference Manual 与 HAL/LL 文档（NVIC/SysTick/RCC/PWR/IWDG/WWDG/DMA/TIM/ADC 章节，按 F1/F4/H7/L4/G4/U5/WB/MP1 型号；核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 官方文档与源码（tasks.c/queue.c/timers.c/port.c，configTICK_RATE_HZ、configMAX_PRIORITIES、configCHECK_FOR_STACK_OVERFLOW，核验日期 2026-12-17）
-- Arm Cortex-M4/M7/M33 Technical Reference Manual、ARMv7-M/ARMv8-M Architecture Reference Manual（NVIC/SysTick/PendSV/MPU/DWT/ITM/ETM，核验日期 2026-12-17）
-- FreeRTOS Kernel V11.1 Reference Manual（任务/队列/信号量/互斥量/定时器/Tickless 章节，freertos.org）、Zephyr Project Documentation 4.0（kernel/scheduling/threads，docs.zephyrproject.org）与 RT-Thread 5.x 文档（核验日期 2026-12-17）
-tags:
-- chips
-- ch-01
-- 基础入门
-- 通信总线
-- bus
-- platform/stm
-- can
-- RTOS并发调度
-- topic/rtos-kernel
-- rtos-kernel
-- topic/dma
-- dma
-- topic/lowpower
-- lowpower
-- topic/queue
-- queue
-- inplace
-title: 04 DMA 深入
-updated: '2026-12-17'
-values_source: bench
-verified_at: '2026-12-17'
+tags: ["其他芯片"]
 ---
-
-
-
 
 # 04 DMA 深入
 

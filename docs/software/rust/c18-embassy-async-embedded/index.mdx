@@ -1,71 +1,108 @@
 ---
-title: "C18 Embassy 与异步嵌入式 · 章节索引"
-description: "C18 Embassy 与异步嵌入式章节索引：用 embassy executor、GPIO、UART、I2C、SPI、定时器与 Channel 构建协作式多任务固件，并与低功耗结合"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C18 Embassy 与异步嵌入式"
+description: "用 embassy-executor 组织异步任务：Timer、Channel、select、低功耗与多任务协作。"
+sidebar_position: 18
+tags: ["软件编程"]
 ---
 
 # C18 Embassy 与异步嵌入式
 
-> 本章共 **25 节**支撑页（实验 / 错误案例 / API 与工具链 / 习题讲解；暂无主线正文）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 理解嵌入式 async 执行器如何在没有操作系统的条件下调度多个 Future。
+- 会用 `#[embassy_executor::main]`、`Timer`、`Channel` 编写周期性任务。
+- 知道中断/DMA 驱动与 async 任务如何衔接，以及低功耗等待的基本思路。
 
-## 实验（12 节）
+## 1. 最小 Embassy 工程
 
-1. [实验 01 · C18 Embassy 与异步嵌入式 embassy_executor 启动与显示任务实验](./r08-lab-01.md)
-2. [实验 02 · C18 Embassy 与异步嵌入式 GPIO 背光 PWM 异步任务实验](./r08-lab-02.md)
-3. [实验 03 · C18 Embassy 与异步嵌入式 I2C SPI 显示总线异步初始化实验](./r08-lab-03.md)
-4. [实验 04 · C18 Embassy 与异步嵌入式 UART 调试日志任务实验](./r08-lab-04.md)
-5. [实验 05 · C18 Embassy 与异步嵌入式 embassy_time Timer 周期采样实验](./r08-lab-05.md)
-6. [实验 06 · C18 Embassy 与异步嵌入式 embassy_sync Channel 音频块传递实验](./r08-lab-06.md)
-7. [实验 07 · C18 Embassy 与异步嵌入式 Signal 配置更新共享实验](./r08-lab-07.md)
-8. [实验 08 · C18 Embassy 与异步嵌入式摄像头帧就绪中断通知实验](./r08-lab-08.md)
-9. [实验 09 · C18 Embassy 与异步嵌入式多任务优先级与让出点观察实验](./r08-lab-09.md)
-10. [实验 10 · C18 Embassy 与异步嵌入式低功耗等待与唤醒源实验](./r08-lab-10.md)
-11. [实验 11 · C18 Embassy 与异步嵌入式音频双缓冲 ping-pong 任务实验](./r08-lab-11.md)
-12. [实验 12 · C18 Embassy 与异步嵌入式显示刷新与音频消费协作实验](./r08-lab-12.md)
+```toml
+[dependencies]
+embassy-executor = { version = "0.7", features = ["arch-cortex-m", "executor-thread", "executor-interrupt"] }
+embassy-time = { version = "0.4", features = ["tick-hz-1_000_000"] }
+embassy-stm32 = { version = "0.2", features = ["stm32f103c8", "time-driver-any"] }
+cortex-m-rt = "0.7"
+panic-probe = { version = "0.3", features = ["print-defmt"] }
+defmt = "0.3"
+defmt-rtt = "0.4"
+```
 
-## 错误案例（6 节）
+```rust
+#![no_std]
+#![no_main]
 
-1. [错误案例 01 · embassy 任务池不足 spawn 失败](./r08-err-01.md)
-2. [错误案例 02 · 阻塞 Flash 写拖住执行器](./r08-err-02.md)
-3. [错误案例 03 · 定时器相位漂移导致音频欠载](./r08-err-03.md)
-4. [错误案例 04 · Channel 满时音频丢块](./r08-err-04.md)
-5. [错误案例 05 · 中断优先级与临界区死锁](./r08-err-05.md)
-6. [错误案例 06 · 低功耗模式唤醒源未配置](./r08-err-06.md)
+use embassy_executor::Spawner;
+use embassy_time::{Duration, Timer};
+use panic_probe as _;
 
-## API 与工具链（4 节）
+#[embassy_executor::task]
+async fn heartbeat() {
+    loop {
+        defmt::info!("tick");
+        Timer::after(Duration::from_millis(500)).await;
+    }
+}
 
-1. [API 与工具链 01 · C18 Embassy 与异步嵌入式 embassy_executor Spawner task 宏接口](./r08-api-01.md)
-2. [API 与工具链 02 · C18 Embassy 与异步嵌入式 embassy_time Timer Ticker Instant 接口](./r08-api-02.md)
-3. [API 与工具链 03 · C18 Embassy 与异步嵌入式 embassy_sync Channel Signal Mutex 接口](./r08-api-03.md)
-4. [API 与工具链 04 · C18 Embassy 与异步嵌入式 embedded-hal-async I2c Spi 接口](./r08-api-04.md)
+#[embassy_executor::main]
+async fn main(spawner: Spawner) {
+    let _ = spawner.spawn(heartbeat());
+    loop {
+        Timer::after(Duration::from_secs(1)).await;
+    }
+}
+```
 
-## 习题讲解（3 节）
+具体 crate 版本与 feature 名称会变化，以 `cargo add` 或官方示例为准。
 
-1. [习题讲解 01 · 协作式执行器与中断优先级](./r08-ex-01.md)
-2. [习题讲解 02 · 异步任务中阻塞延时](./r08-ex-02.md)
-3. [习题讲解 03 · 显示刷新与音频播放双任务](./r08-ex-03.md)
+## 2. 任务间通信
 
-## 本章要点
+```rust
+use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, channel::Channel};
 
-- embassy-executor 以协作式调度运行静态分配的 Future，任务在 await 点让出，空闲时通过 WFE 睡眠降低功耗。
-- embassy 的 HAL 按芯片家族分 crate，embassy-nrf、embassy-stm32 与 embassy-rp 分别提供异步外设接口与底层 PAC。
-- embassy-time 依赖 HAL 提供的时基驱动，例如 nRF 的 RTC 时间驱动，缺少对应 feature 会在链接阶段报符号缺失。
-- spawn 的任务必须满足 static 且通常通过值捕获外设单例，任务返回值被忽略，panic 会按配置终止或重启。
-- embassy-sync 的 Channel 与 Signal 用于任务间通信，发送与接收都是 async 操作，不依赖堆分配。
-- 中断驱动的外设操作通过 Future 封装，等待引脚变化与定时器到期不会阻塞其他任务。
-- select 与 join 等组合器来自 embassy-futures，可以在单任务内同时等待多个事件并处理超时。
-- 读取数据手册确认引脚编号、外设实例与复用功能，是 embassy 工程配置中最容易出错也最不可省略的一步。
+static CHANNEL: Channel<CriticalSectionRawMutex, u32, 8> = Channel::new();
 
-## 常见错误与排查提示
+#[embassy_executor::task]
+async fn producer() {
+    let mut n = 0u32;
+    loop {
+        CHANNEL.send(n).await;
+        n = n.wrapping_add(1);
+        Timer::after(Duration::from_millis(100)).await;
+    }
+}
 
-- 缺少时间驱动 feature 导致链接阶段符号缺失，或时基 tick 配置与定时器需求不匹配。
-- spawn 的任务 Future 过大耗尽 RAM，链接器报内存区域溢出，需要拆分任务或减小局部状态。
-- 在任务中阻塞轮询破坏协作调度，其他任务长期得不到执行机会。
-- 同一外设被两个任务同时取得所有权导致编译错误，需要通过资源拆分或 Channel 传递消息。
+#[embassy_executor::task]
+async fn consumer() {
+    loop {
+        let v = CHANNEL.receive().await;
+        defmt::info!("got {}", v);
+    }
+}
+```
 
----
+`select!` 等待多个 Future 中最先完成的分支，适合“按键或超时”：
 
-**上一章**：[C17 no_std 与嵌入式基础 · 章节索引](../c17-no-std-embedded/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C19 嵌入式驱动与 HAL · 章节索引](../c19-embedded-drivers-hal/index.mdx)
+```rust
+use embassy_futures::select::{select, Either};
+
+match select(button.wait_for_press(), Timer::after(Duration::from_secs(5))).await {
+    Either::First(_) => defmt::info!("pressed"),
+    Either::Second(_) => defmt::info!("timeout"),
+}
+```
+
+## 3. 常见错误
+
+| 问题 | 原因 | 处理 |
+| --- | --- | --- |
+| 任务不运行 | spawn 返回错误/未启用 executor 空间 | 给 `embassy-executor` 配置足够 task 空间，检查 spawn 结果 |
+| 使用 std 锁跨 await | `std::sync::Mutex` 不是 async | 用 `embassy-sync` 的 Mutex/Channel；缩短锁范围 |
+| 定时不准 | tick 频率/时钟源配置不对 | 检查 `time-driver` feature 与 `embassy-time` 的 tick 配置 |
+| 程序不进入 main | 启动/时钟/链接配置或 `memory.x` 错 | 先用官方 board example 对照 `memory.x`、`.cargo/config.toml` 和 probe 芯片型号 |
+| 低功耗没降下来 | 定时器持续唤醒或调试外设开启 | 检查唤醒源、RTT/defmt 与未用外设时钟 |
+
+## 练习
+
+1. 实现两个异步任务：一个每 200 ms 读按键并发送消息，另一个每 500 ms 闪灯并接收消息打印。
+2. 用 `select` 实现按键 3 秒无操作后进入低功耗（`Waker`/park 或芯片低功耗 API 按具体板卡实现）。
+
+**上一章**：[C17 no_std 与嵌入式基础](../c17-no-std-embedded/index.mdx) ｜ **下一章**：[C19 嵌入式驱动与 HAL](../c19-embedded-drivers-hal/index.mdx)

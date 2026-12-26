@@ -1,47 +1,1658 @@
 ---
-category: software
-description: GIL 为什么存在、何时释放、什么场景真正能加速；threading 的竞态与锁；multiprocessing 与 spawn/fork；asyncio 事件循环原理、TaskGroup、什么时候该用哪种并发。
-id: concurrency
+title: "并发"
+description: "GIL 为什么存在、何时释放、什么场景真正能加速；threading 的竞态与锁；multiprocessing 与 spawn/fork；asyncio 事件循环原理、TaskGroup、什么时候该用哪种并发。"
 sidebar_position: 8
-sources:
-- FreeRTOS Official Documentation and Kernel Source
-- Raspberry Pi Documentation / Rockchip RK3568 TRM / Linux Kernel Documentation
-- ISO/IEC 9899 C Standard and GCC Manual
-- ISO/IEC 9899 C Standard、GCC Manual 与 cppreference.com
-- FreeRTOS Reference Manual 与 Zephyr Project Documentation
-- STMicroelectronics STM32 Reference Manual (RM0008/RM0351/RM0433 等，按具体型号) 与 HAL/LL 驱动文档
-- Espressif ESP-IDF Programming Guide (v5.3–v6.x, docs.espressif.com) 与 ESP32 系列 Technical Reference Manual
-- FreeRTOS Kernel V11 Reference Manual、Zephyr Project Documentation 4.0（networking/net_mgmt/sockets）与 lwIP 2.2.x 文档（核验日期 2026-12-16）
-- ISO/IEC 9899:2018 C 标准、POSIX.1-2017 sockets、lwIP 2.2.x 与 GCC 13 官方文档（核验日期 2026-12-16）
-- IEEE 802.11-2020/802.11ax-2021 标准、Wi-Fi Alliance 认证规范与 ESP-IDF/Wi-Fi 模组官方文档（核验日期 2026-12-16）
-- IEEE 802.3-2022（Clause 22/28/45 MDIO、1000BASE-T、PoE 802.3af/at/bt）与 TI/Realtek/Microchip PHY 数据手册（核验日期 2026-12-16）
-- 器件官方数据手册、参考手册、协议规范与应用笔记（核验日期 2026-12-16）
-tags:
-- software
-- sw-06
-- 基础入门
-- GPIO/中断/定时器
-- 无线网络协议
-- topic/network
-- network
-- platform/python
-- inplace
-title: 并发（分页版）
-updated: '2026-12-16'
-values_source: calculated
-verified_at: '2026-12-16'
+tags: ["软件编程"]
 ---
 
+# 并发
+
+本章按主题分为 4 部分，可使用右侧目录跳转。
+
+<a id="part-01"></a>
+
+## 01 并发
+
+**本页学什么**：Python 并发是最容易被误解的一块——网上充满了「Python 多线程没用」这类半错的话。这一页用**本机实测数据**告诉你 GIL 到底限制什么、不限制什么，以及四种并发模型该怎么选。
+
+本页所有性能数字都是在这台机器上真跑出来的（12 逻辑 CPU，Python 3.11.9），不同机器数值会变，但**相对关系**是稳定的。
+
+### 1. GIL 是什么
+
+![GIL 对两种负载的影响：CPU 密集时线程轮流用 CPU（并行度 1），IO 密集时等待会释放 GIL（并行度 2）](/img/diagrams/python-gil.svg)
 
 
+**GIL（Global Interpreter Lock，全局解释器锁）** 是 CPython 解释器里的一把互斥锁，它规定：**同一时刻只有一个线程能执行 Python 字节码**。
 
-# 并发（分页版）
+```mermaid
+flowchart TD
+    A["线程 1 想执行字节码"] --> B{"能拿到 GIL?"}
+    B -->|"拿到了"| C["执行字节码<br/>（持有 GIL）"]
+    C --> D{"时间片到了<br/>或遇到 IO/阻塞?"}
+    D -->|"是"| E["释放 GIL"]
+    E --> F["线程 2 拿到 GIL"]
+    F --> C
+    D -->|"否"| C
+    B -->|"没拿到"| G["等待"]
+    G --> B
+```
 
-本页原为 933 行的长文，已按主题拆成 4 个小页，每页 15 分钟。
+#### 为什么要有它
 
-| # | 页面 |
+这不是设计失误，而是一个**明确的工程权衡**：
+
+1. **CPython 的内存管理不是线程安全的**。它用**引用计数**管理对象生命周期——每个对象记着「有几个引用」，减到 0 就回收。如果两个线程同时改同一个对象的引用计数，计数会错乱，导致**内存泄漏或提前释放（段错误）**
+2. 给每个对象都加锁（细粒度锁）会让单线程性能**大幅下降**，而且极易死锁
+3. GIL 是一个**粗粒度但极快**的方案：单线程性能几乎无损，写 C 扩展也简单
+
+**代价**：纯 Python 的 CPU 密集任务无法用多线程利用多核。
+
+:::info[GIL 保护的是「解释器」，不是你的数据]
+这是最关键的澄清。GIL 保证的是「字节码执行不会把解释器搞崩」，**它完全不保证你的业务逻辑是原子的**。
+
+`a += 1` 看着是一行，实际是「读 → 加 → 写」三步字节码，中间随时可能被切走。本页第 4 节会用实测证明它确实会出错。
+:::
+
+#### GIL 何时释放
+
+这是实用价值最高的一节：
+
+| 情况 | 释放 GIL 吗 | 意味着 |
+| --- | --- | --- |
+| 时间片用完（默认 5 ms） | ✅ | 长时间计算会被打断，让别的线程跑 |
+| **IO 操作**（文件、网络） | ✅ | **IO 密集多线程有效** |
+| `time.sleep()` | ✅ | 睡眠时不占 GIL |
+| **C 扩展的长时间计算**（numpy、hashlib） | ✅（扩展主动释放） | **numpy 多线程真的能并行** |
+| 纯 Python 计算循环 | ❌（只在时间片边界切换） | **无法多核并行** |
+
+```python
+import sys
+print("切换间隔（秒）:", sys.getswitchinterval())
+sys.setswitchinterval(0.001)        # 可调
+print("改后:", sys.getswitchinterval())
+```
+
+```text
+切换间隔（秒）: 0.005
+改后: 0.001
+```
+
+`sys.getswitchinterval()` 默认 0.005 秒（5 毫秒）——线程最多连续执行这么久就让出 GIL。**调小它会让线程切换更频繁、响应更快，但整体吞吐下降**（切换本身有成本）。
+
+### 2. 实测：三种负载下的表现
+
+这是本页的核心证据。同一台机器，12 个逻辑 CPU。
+
+#### IO 密集：多线程大胜
+
+```python
+import threading, time
+
+def io_task():
+    time.sleep(0.5)
+
+start = time.perf_counter()
+io_task(); io_task()
+print(f"串行两次: {time.perf_counter() - start:.3f}s")
+
+start = time.perf_counter()
+threads = [threading.Thread(target=io_task) for _ in range(2)]
+for t in threads: t.start()
+for t in threads: t.join()
+print(f"两个线程: {time.perf_counter() - start:.3f}s")
+```
+
+```text
+串行两次: 1.001s
+两个线程: 0.501s
+```
+
+**加速比 2.0x（理想值）。** 因为 `time.sleep()` 会释放 GIL，两个线程的等待时间完全重叠。
+
+**结论：IO 密集（爬虫、文件读写、网络请求、数据库查询）用多线程，收益接近线性。**
+
+#### CPU 密集：多线程反而更慢
+
+```python
+import threading, time
+
+def cpu_task(n=30_000_000):
+    s = 0
+    for i in range(n):
+        s += i
+    return s
+
+start = time.perf_counter()
+cpu_task(); cpu_task()
+print(f"串行两次: {time.perf_counter() - start:.3f}s")
+
+start = time.perf_counter()
+threads = [threading.Thread(target=cpu_task) for _ in range(2)]
+for t in threads: t.start()
+for t in threads: t.join()
+print(f"两个线程: {time.perf_counter() - start:.3f}s")
+```
+
+```text
+串行两次: 1.592s
+两个线程: 1.738s
+```
+
+**不仅没加速，还慢了 9%。** 慢是因为两个线程轮流拿 GIL，**平白多了上下文切换的开销**，收益却是零。
+
+更重的负载也一样（用 `math.sqrt` 做浮点计算）：
+
+```text
+线程版: 1.075s（串行 0.954s，慢 13%）
+```
+
+#### CPU 密集：多进程真加速
+
+```python
+import multiprocessing as mp
+import math, time
+
+def heavy(n=8_000_000):
+    s = 0.0
+    for i in range(1, n):
+        s += math.sqrt(i)
+    return s
+
+if __name__ == "__main__":
+    start = time.perf_counter()
+    heavy(); heavy()
+    serial = time.perf_counter() - start
+    print(f"串行: {serial:.3f}s")
+
+    start = time.perf_counter()
+    with mp.Pool(2) as pool:
+        pool.map(heavy, [8_000_000, 8_000_000])
+    parallel = time.perf_counter() - start
+    print(f"两进程: {parallel:.3f}s  加速比 {serial / parallel:.2f}x")
+```
+
+```text
+串行: 0.954s
+两进程: 0.646s  加速比 1.48x
+```
+
+**每个进程有独立的 GIL，所以能真正用上多核。**
+
+:::warning[但多进程不是免费的]
+注意加速比是 **1.48x 而不是 2x**，差额来自：
+
+1. **进程启动开销**：Windows 上用 `spawn`，要重新导入主模块（本机约 0.1～0.2 秒）
+2. **数据序列化**：参数和返回值要在进程间 pickle 传递，大对象很贵
+3. **内存**：每个进程都有独立的 Python 解释器，10 个进程就是 10 份内存
+
+**任务太小时，多进程比串行还慢。** 前面 `cpu_task`（3 千万次整数加法）那次实测就是：串行 1.613s，进程池 1.756s——**更慢**，因为任务本身不够重，撑不起启动成本。
+
+判断标准：**单个任务的计算时间要远大于 0.1 秒**，多进程才划算。
+:::
+
+#### 汇总表
+
+| 负载类型 | 多线程 | 多进程 | asyncio |
+| --- | --- | --- | --- |
+| IO 密集 | ✅ **最佳**（2.0x） | ⚠️ 能行但笨重 | ✅ **最佳**（几千并发） |
+| CPU 密集（纯 Python） | ❌ 反而变慢 | ✅ **唯一选择**（1.48x） | ❌ 无效 |
+| CPU 密集（numpy/C 扩展） | ✅ 有效（扩展释放 GIL） | ✅ 有效 | ❌ 无效 |
+| 高并发长连接 | ⚠️ 线程太多会耗尽内存 | ❌ | ✅ **最佳** |
+
+### 3. threading：正确的用法
+
+```python
+import threading
+
+results = {}
+
+def worker(name, delay):
+    import time
+    time.sleep(delay)
+    results[name] = f"{name} 完成"
+
+threads = [
+    threading.Thread(target=worker, args=("A", 0.3)),
+    threading.Thread(target=worker, args=("B", 0.2)),
+]
+for t in threads:
+    t.start()
+for t in threads:      # join 等所有线程结束
+    t.join()
+
+print(results)
+```
+
+```text
+{'B': 'B 完成', 'A': 'A 完成'}
+```
+
+#### 用 `ThreadPoolExecutor` 更省事
+
+手写 `Thread` 太底层，标准库封装了线程池：
+
+```python
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+def fetch(url_id):
+    return f"result-{url_id}"
+
+with ThreadPoolExecutor(max_workers=4) as executor:
+    futures = [executor.submit(fetch, i) for i in range(5)]
+    for fut in as_completed(futures):      # 谁先完成先处理谁
+        print(fut.result())
+```
+
+```text
+result-0
+result-1
+result-2
+result-3
+result-4
+```
+
+或者更简单：
+
+```python
+with ThreadPoolExecutor(2) as ex:
+    print(list(ex.map(lambda i: i * i, [1, 2, 3])))
+```
+
+```text
+[1, 4, 9]
+```
+
+`map` 保证**按输入顺序**返回，`as_completed` 按**完成顺序**返回。
+
+#### 线程安全：queue 是首选
+
+多线程共享数据时，用 `queue.Queue`——它内部已经加了锁：
+
+```python
+import queue
+
+q = queue.Queue(maxsize=2)
+q.put(1)
+q.put(2)
+print("大小:", q.qsize(), "| 满了:", q.full())
+print("取:", q.get())
+
+print("可用类型:", [n for n in ("Queue", "LifoQueue", "PriorityQueue", "SimpleQueue")
+                    if hasattr(queue, n)])
+```
+
+```text
+大小: 2 | 满了: True
+取: 1
+可用类型: ['Queue', 'LifoQueue', 'PriorityQueue', 'SimpleQueue']
+```
+
+**生产者-消费者模式**用它最省心：`Queue` 是线程安全的，用它传数据就基本不用自己加锁了。
+
+---
+
+**翻页**：[下一页 →](#part-02) · [返回目录](./)
+
+<a id="part-02"></a>
+
+## 02 竞态：GIL 不保护你的逻辑
+
+这一节用两段可复现的代码说明「GIL 保证线程安全」错在哪：GIL 只在**字节码之间**切换，一次「读-改-写」它管不了。GIL 是什么、什么时候释放，见 [01 并发](#part-01)；这里只关心它对你自己那点共享数据意味着什么。
+
+### 第一次实测：居然没出错？
+
+```python
+import threading
+
+counter = 0
+
+def bump():
+    global counter
+    for _ in range(200_000):
+        counter += 1
+
+threads = [threading.Thread(target=bump) for _ in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+
+print("counter =", counter, "期望 800000")
+```
+
+在这台机器（Python 3.11.9）上跑出来的结果：
+
+```text
+counter = 800000 期望 800000
+```
+
+**居然是对的！** 很多教程会告诉你这里一定出错，但 3.11 上它碰巧没出错。
+
+**为什么？** 看字节码就明白了（下面是 CPython 3.11.9 的 `dis.dis` 输出，略去开头的 `RESUME 0`；行号和偏移量随版本变，别照抄）：
+
+```python
+import dis
+
+def bump():
+    global counter
+    for _ in range(200000):
+        counter += 1
+
+dis.dis(bump)
+```
+
+```text
+  5           2 LOAD_GLOBAL              1 (NULL + range)
+             14 LOAD_CONST               1 (200000)
+             16 PRECALL                  1
+             20 CALL                     1
+             30 GET_ITER
+        >>   32 FOR_ITER                12 (to 58)
+             34 STORE_FAST               0 (_)
+
+  6          36 LOAD_GLOBAL              2 (counter)
+             48 LOAD_CONST               2 (1)
+             50 BINARY_OP               13 (+=)
+             54 STORE_GLOBAL             1 (counter)
+             56 JUMP_BACKWARD           13 (to 32)
+```
+
+文档口径只有一句：线程切换**只发生在字节码之间**，不会停在一条字节码中间（[Library FAQ](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe)）。至于「到底在哪几条指令的边界上检查要不要切换」——CPython 里叫 eval breaker——属于实现细节。3.11 上这个循环的切换点落在 `FOR_ITER` / `JUMP_BACKWARD` 上，**恰好不在 `LOAD_GLOBAL` 和 `STORE_GLOBAL` 之间**，所以这一次「读-改-写」没被打断。这是 dis 输出加运行结果得出的观察，不是文档承诺的行为。
+
+:::danger[这是运气，不是保证]
+这依赖的是**当前 CPython 版本的实现细节**：
+
+- 换一个 Python 版本 → 行为可能变
+- 循环体换一个写法 → 行为可能变
+- 系统负载不同、线程数不同 → 行为可能变
+
+**绝不能依赖它。** 下面这个版本就能稳定复现竞态。
+:::
+
+### 切换间隔：sys.setswitchinterval
+
+时间片多长由解释器的「线程切换间隔」决定，可以读出来：CPython 3.11.9 上 `sys.getswitchinterval()` 返回 `0.005`（5 ms）。文档的措辞很保守——它是「分配给并发 Python 线程的**理想**时间片时长」，实际值可能更长，而且下一个该谁跑是**操作系统**的决定，解释器没有自己的调度器（[sys 文档](https://docs.python.org/3/library/sys.html#sys.setswitchinterval)）。
+
+```python
+import sys
+
+print("默认切换间隔:", sys.getswitchinterval(), "秒")   # 3.11.9 上输出 0.005
+sys.setswitchinterval(0.0001)                          # 改成 0.1 ms
+print("改后:", sys.getswitchinterval(), "秒")
+```
+
+:::warning[调小间隔并不能制造竞态]
+把间隔从 5 ms 压到 0.1 ms 甚至 10 µs，本节第一段代码**仍然输出 800000**（在 3.11.9 上验证过）。原因就是上一段说的：能不能切走还要看在指令边界上有没有检查 eval breaker，间隔只决定「最多等多久」，不保证「到点就切」。
+
+反过来也别因为「间隔 5 ms、我这个循环快得多」就认为安全：真正的切换点取决于你那几行代码编出来的字节码落在哪。
+:::
+
+选型上的结论不变：**纯 Python 的 CPU 密集任务，多线程不会变快**（同一解释器同一时刻只有一个线程执行字节码）；IO 密集的任务可以，因为「GIL 在做 IO 时总是被释放」（[glossary](https://docs.python.org/3/glossary.html#term-global-interpreter-lock)）。
+
+### 稳定复现的版本
+
+在「读」和「写」之间插一个**会让出 GIL 的操作**（比如 `time.sleep(0)`）：
+
+```python
+import threading, time
+
+counter = {"n": 0}
+
+def bump_slow():
+    for _ in range(50_000):
+        v = counter["n"]          # 读
+        time.sleep(0)             # 让出 GIL，别的线程趁机插进来
+        counter["n"] = v + 1      # 写
+
+threads = [threading.Thread(target=bump_slow) for _ in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+
+print(f"结果 {counter['n']}，期望 200000")
+```
+
+在 Python 3.11.9 上跑三次，每次数值都不同（这本身就是竞态的特征）：
+
+```text
+结果 50065，期望 200000
+结果 50115，期望 200000
+结果 50000，期望 200000
+```
+
+**丢掉了约 75% 的增量。** 稳定丢四分之三，不是"偶尔差一两个"——典型的「check-then-act」竞态：多个线程读到同一个旧值，各自加一后写回，后写的覆盖先写的。
+
+```mermaid
+sequenceDiagram
+    participant A as 线程 A
+    participant M as 共享 counter
+    participant B as 线程 B
+    A->>M: 读到 0
+    B->>M: 读到 0（A 还没写回）
+    A->>M: 写入 1
+    B->>M: 写入 1（覆盖了 A 的结果）
+    Note over M: 两次自增，结果只 +1
+```
+
+### 用锁修好它
+
+```python
+import threading, time
+
+lock = threading.Lock()
+counter = 0
+
+def bump_locked():
+    global counter
+    for _ in range(50_000):
+        with lock:              # 同一时刻只有一个线程能进
+            counter += 1
+
+threads = [threading.Thread(target=bump_locked) for _ in range(4)]
+for t in threads: t.start()
+for t in threads: t.join()
+
+print("counter =", counter, "期望 200000")
+```
+
+```text
+counter = 200000 期望 200000
+```
+
+:::caution[锁的四条纪律]
+1. **用 `with lock:` 而不是 `lock.acquire()` / `lock.release()`**——前者保证异常时也会释放
+2. **锁要保护完整的临界区**，不能只锁「写」不锁「读」
+3. **减小锁的粒度**：只锁真正需要互斥的部分，锁住整个函数等于退回串行
+4. **避免死锁**：多个锁要按**固定顺序**获取；或用 `RLock`（可重入锁）处理同一线程重入
+
+`threading` 提供的原语：
+
+```python
+import threading
+print([n for n in ("Lock", "RLock", "Event", "Condition", "Semaphore", "Barrier", "Timer")
+       if hasattr(threading, n)])
+```
+
+```text
+['Lock', 'RLock', 'Event', 'Condition', 'Semaphore', 'Barrier', 'Timer']
+```
+
+- `Lock`：基本互斥锁
+- `RLock`：同一线程可多次获取（递归函数里用）
+- `Event`：一个线程等另一个线程发信号
+- `Condition`：复杂的等待/通知
+- `Semaphore`：限制并发数量（连接池限流）
+- `Barrier`：多线程在某点汇合
+:::
+
+:::info[哪些操作实际上是原子的]
+判断依据是同一句话：切换只发生在字节码之间，所以**一条字节码，以及它直接调用的那段不释放 GIL 的 C 代码**，在 Python 层看起来是原子的。FAQ 里逐条列过哪些操作满足这个条件（前提是内置类型、键也是内置类型）：
+
+- `L.append(x)`、`x = L.pop()`、`L1.extend(L2)`、`L.sort()`
+- `x = L[i]`、`D[x] = y`、`D1.update(D2)`、`D.keys()`
+- `x = y`、`x.field = y`
+- `collections.deque` 的 `append()` / `appendleft()` / `pop()` / `popleft()`——deque 文档直接写明这几个操作是 thread-safe 的
+
+`d.get(k)`、`x = d[k]` 这类内置读操作同样按上面那条推（单条指令 + C 代码），只是 FAQ 没有逐条点名；不确定就加锁。
+
+**但这不是语言保证**：glossary 明确说"原子性只在明确文档化的地方成立"，而且上述操作一旦碰到你自定义对象的 `__hash__` / `__eq__` / `__del__`，执行的就是 Python 代码，随时可能被打断。
+
+复合操作一律不安全：`counter += 1`、`i = i + 1`、`L.append(L[-1])`、`L[i] = L[j]`、`d[k] = d.get(k, 0) + 1`。
+
+**实际规则**：别背指令表，只问一句"这段中间会不会跑到别的 Python 代码、或者让出 GIL"——会，就必须加锁。想知道某段代码到底由几条字节码组成，用 `dis.dis()` 看。
+:::
+
+### multiprocessing：绕开 GIL
+
+```python
+import multiprocessing as mp
+import os, time
+
+def worker(n):
+    time.sleep(0.2)                        # 让两个 worker 都有活干
+    return n * n, os.getpid()
+
+if __name__ == "__main__":                 # Windows 上必须有这行！
+    with mp.Pool(2) as pool:
+        results = pool.map(worker, [1, 2, 3, 4], chunksize=1)
+    print(results)
+    print("主进程 PID:", os.getpid())
+    print("启动方式:", mp.get_start_method())
+```
+
+```text
+[(1, 20448), (4, 20300), (9, 20448), (16, 20300)]
+主进程 PID: 19984
+启动方式: spawn
+```
+
+同一台机器上跑出来大致就是这个形状（PID 每次不同，是示意）：两个 worker 各领两个任务，返回的 PID 有两个不同的值，且都不等于主进程 PID——确实在别的进程里跑。
+
+:::warning[别用"PID 不一样"来证明多进程生效]
+如果任务很短、又没设 `chunksize=1`，很可能**一个 worker 把 4 个任务全接走**，这时你只看到一个 worker 的 PID（我在这台机器上第一次跑就是这样）。要确认并行，让任务慢一点、或按 PID 分组统计，别只看一眼列表。
+:::
+
+#### 三种启动方式
+
+| 方式 | 平台 | 行为 |
+| --- | --- | --- |
+| `spawn` | **Windows / macOS 默认** | 全新 Python 解释器，重新导入主模块 |
+| `fork` | Linux 默认（3.13 及以前；3.14 起不再是任何平台的默认） | 复制父进程内存，快，但会继承锁状态 |
+| `forkserver` | 3.14 起 Linux 等 POSIX 平台的默认 | 预先起一个干净的服务进程，再从中 fork |
+
+:::danger[Windows 上必须写 `if __name__ == "__main__":`]
+`spawn` 会**重新导入你的主模块**来执行子进程。如果顶层就有创建进程的代码，子进程会再创建子进程，无限递归。
+
+典型报错（在 Windows 上跑没加保护的代码）：
+
+```text
+RuntimeError:
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+```
+
+忘加保护时还会看到一大片重复的 `spawn_main` traceback——那就是无限递归的表现。
+
+**把创建进程的代码放进 `if __name__ == "__main__":` 里，这是硬性要求。**
+:::
+
+#### 进程间通信
+
+进程之间**默认不共享 Python 对象**，要传数据必须序列化（`Value` / `Array` 走共享内存，是例外）：
+
+```python
+from multiprocessing import Queue, Value, Array
+import multiprocessing as mp
+
+def producer(q):
+    for i in range(3):
+        q.put(i)
+
+def consumer(q):
+    out = []
+    while True:
+        item = q.get()
+        if item is None:       # 哨兵表示结束
+            break
+        out.append(item)
+    return out
+
+if __name__ == "__main__":
+    q = Queue()
+    p = mp.Process(target=producer, args=(q,))
+    p.start(); p.join()
+    print("收到:", [q.get() for _ in range(3)])
+```
+
+可用的通信方式：
+
+| 方式 | 适用 | 说明 |
+| --- | --- | --- |
+| `Queue` | 任意 Python 对象 | 基于 pickle，最常用 |
+| `Pipe` | 两个进程点对点 | 少一层队列，通常更轻；只支持两端 |
+| `Value` / `Array` | 简单数值/数组 | **共享内存**，无序列化开销 |
+| `Manager` | 需要共享复杂状态 | 慢，但支持 dict/list |
+
+:::warning[传给进程的东西必须可 pickle]
+**模块级的普通函数可以 pickle**（按名字序列化，子进程 import 得到就行），这些不行：lambda、函数内部的局部函数/局部类、真实的文件对象、socket 连接。
+
+报错类型还不统一，实测（3.11.9）：
+
+```text
+PicklingError: Can't pickle <function <lambda> at 0x...>: attribute lookup <lambda> on __main__ failed
+AttributeError: Can't pickle local object 'outer.<locals>.inner'
+TypeError: cannot pickle 'socket' object
+```
+
+解决办法：用模块级的普通函数，不要用 lambda；用 `pathos`/`dill` 库可以放宽限制，但优先改代码结构。
+:::
+
+### free-threading：GIL 可以关掉，但还不是默认
+
+PEP 703 已经在落地，所以「Python 有 GIL」这句话要带上版本：
+
+- **3.13**：可以编译出 free-threaded 版本（源码构建加 `--disable-gil`，官方 Windows/macOS 安装包里有可选项），GIL 能真的关掉，多个线程同时执行字节码。这种构建的 ABI 标签带 `t`（所以解释器常叫 `python3.13t`），内部把 pymalloc 换成 mimalloc、引用计数改成偏向引用计数——这些改动都是为了让「没有 GIL」不至于把解释器搞崩。
+- **3.14**：free-threaded 构建转为官方正式支持，但**仍然不是默认构建**，python.org 的默认下载照旧带 GIL（[Library FAQ](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe)）。
+- 代价有三条：单线程变慢（文档给的 pyperformance 数据是平均 1%～8%，随平台和负载变）、内存占用更高、C 扩展要重新适配。所以这不是「改个开关就白拿多核」。
+
+最容易踩的一条：**导入一个没标记支持 free-threading 的 C 扩展时，运行时会把 GIL 自动重新打开**，并打印一条警告（[free-threading HOWTO](https://docs.python.org/3/howto/free-threading-python.html)）。也就是说你装了个老库，就可能悄悄退回带 GIL 的模式。
+
+判断手上的解释器到底什么状态，别猜，直接问它：
+
+```python
+import sys, sysconfig
+
+print(sys.version)                                        # free-threaded 构建会带 "free-threading build" 字样
+print("构建支持 free-threading:", sysconfig.get_config_var("Py_GIL_DISABLED"))  # 1 = 支持
+if hasattr(sys, "_is_gil_enabled"):                       # 3.13 起才有
+    print("当前进程 GIL 是否启用:", sys._is_gil_enabled())
+```
+
+:::tip[对你的代码意味着什么]
+在 free-threaded 构建上，`counter += 1` 这种竞态**更容易**出现（真的并行了），锁一行都不能省；内置容器内部有自己的锁，但文档仍然建议用 `threading.Lock` 而不是依赖它们。反过来说，你按本页写的锁在两种构建上都是对的——**先写对，再谈性能**。
+:::
+
+### 参考资料
+
+- [Python Glossary: global interpreter lock](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) —— GIL 的定义（同一时刻只有一个线程执行字节码）、"GIL 在做 IO 时总是被释放"、3.13 起可用 `--disable-gil` 构建关闭它。本页「GIL 不保护你的逻辑」与 free-threading 两节依据此条。
+- [Python Glossary: atomic operation](https://docs.python.org/3/glossary.html#term-atomic-operation) —`x += 1` 不是原子操作；"原子性只在明确文档化的地方成立"。
+- [Library FAQ: What kinds of global value mutation are thread-safe?](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe) —— "线程只在字节码之间切换"、原子操作清单（`L.append(x)` / `D[x] = y` …）与反例（`i = i + 1` / `D[x] = D[x] + 1`）、free-threaded 构建自 3.14 起正式支持。本页「哪些操作实际上是原子的」逐条对照此表。
+- [sys — setswitchinterval / getswitchinterval](https://docs.python.org/3/library/sys.html#sys.setswitchinterval) —— 切换间隔的含义：理想时间片、实际可能更长、下一个线程由操作系统决定。本页「切换间隔」一节。
+- [PEP 703 – Making the Global Interpreter Lock Optional in CPython](https://peps.python.org/pep-0703/) —`--disable-gil`、ABI 标签 `t`、mimalloc 与偏向引用计数、`Py_mod_gil` 槽位，以及"GIL 也不保证容器操作原子"。
+- [Python support for free threading (HOWTO)](https://docs.python.org/3/howto/free-threading-python.html) —— 用 `sys._is_gil_enabled()` / `sysconfig.get_config_var("Py_GIL_DISABLED")` 判断构建、导入未标记兼容的 C 扩展会自动重新启用 GIL、单线程开销 1%～8%（pyperformance）。本页 free-threading 一节依据此条。
+- [multiprocessing — Contexts and start methods](https://docs.python.org/3/library/multiprocessing.html#contexts-and-start-methods) —`spawn` 在 Windows/macOS 是默认；`fork` 自 3.14 起不再是任何平台的默认；`forkserver` 自 3.14 起是 Linux 等 POSIX 平台的默认。本页启动方式那张表。
+- [collections — deque](https://docs.python.org/3/library/collections.html#collections.deque) —— "Deques support thread-safe ... appends and pops from either side"；本页原子操作清单里 deque 那条。
+
+---
+
+**翻页**：[← 上一页](#part-01) · [下一页 →](#part-03) · [返回目录](./)
+
+<a id="part-03"></a>
+
+## 03 asyncio：单线程并发
+
+### 原理
+
+asyncio 用**一个线程 + 一个事件循环**实现并发。它不做并行，做的是「**在等待的时候去干别的**」。
+
+```mermaid
+flowchart TD
+    A["事件循环启动"] --> B["任务队列里有待办?"]
+    B -->|有| C["取出一个任务执行"]
+    C --> D{"遇到 await（IO 等待）?"}
+    D -->|是| E["挂起该任务<br/>注册到 IO 多路复用"]
+    E --> B
+    D -->|否| F["继续执行直到完成或 await"]
+    F --> B
+    B -->|空| G["循环结束 / 等待 IO 事件"]
+    G --> B
+```
+
+**核心**：`await` 是**主动让出控制权**的点。只有遇到会挂起的 `await`（等 IO、`await asyncio.sleep(...)`），别的协程才有机会运行；纯计算段不会让出。
+
+### 协程不是线程
+
+```python
+import asyncio, time
+
+async def work(name, delay):
+    await asyncio.sleep(delay)
+    return f"{name} 在 {delay}s 后完成"
+
+async def main():
+    start = time.perf_counter()
+    results = await asyncio.gather(work("a", 0.4), work("b", 0.4), work("c", 0.4))
+    print("并发:", results, f"耗时 {time.perf_counter() - start:.3f}s")
+
+    start = time.perf_counter()
+    await work("s1", 0.3)
+    await work("s2", 0.3)
+    await work("s3", 0.3)
+    print(f"串行 await 耗时 {time.perf_counter() - start:.3f}s")
+
+asyncio.run(main())
+```
+
+```text
+并发: ['a 在 0.4s 后完成', 'b 在 0.4s 后完成', 'c 在 0.4s 后完成'] 耗时 0.400s
+串行 await 耗时 0.905s
+```
+
+`gather` 让三个 0.4 秒的任务总共只花 0.4 秒。而逐个 `await` 是串行，花了 0.9 秒。
+
+**关键区别**：`await` 一个协程是「等它做完」；`gather` / `create_task` 才是「并发跑」。
+
+### `asyncio.run()` 的生命周期
+
+本页所有例子都用 `asyncio.run(main())` 收尾。它替你做的事情（官方文档 *Runners* 一节）：
+
+- 新建一个事件循环（默认走 `asyncio.new_event_loop()`），把 `main()` 包成 Task 跑完，返回它的结果；
+- 结束时**收尾异步生成器**、**关闭默认执行器**（3.9 起，最多等 5 分钟，超时会告警）、最后**关闭事件循环**；
+- 所以它适合在程序入口调用一次；**不能在已有事件循环运行的线程里再调**，否则抛 `RuntimeError`。
+
+推论（也是常见 bug）：
+
+- 用 `create_task()` 起的后台任务，`main()` 返回前没 await 完，就别指望 `run()` 帮你等——要等的显式 await，或用 `TaskGroup` 包起来。
+- `create_task()` 的返回值必须**存住引用**。文档明确警告：事件循环只持**弱引用**，没人引用的任务可能在跑完之前就被 GC 掉。要"发射后不管"就把任务放进集合，并在 `add_done_callback` 里移除。
+
+### asyncio 不能加速 CPU 密集任务
+
+```python
+import asyncio, time
+
+def burn(n=8_000_000):
+    s = 0.0
+    for i in range(1, n):
+        s += i ** 0.5
+    return s
+
+async def main():
+    loop = asyncio.get_running_loop()
+    start = time.perf_counter()
+    # 用线程池执行，但仍是线程 → 仍受 GIL 限制
+    await asyncio.gather(
+        loop.run_in_executor(None, burn),
+        loop.run_in_executor(None, burn),
+    )
+    print(f"两个 CPU 任务: {time.perf_counter() - start:.3f}s")
+
+asyncio.run(main())
+```
+
+```text
+两个 CPU 任务: 1.424s
+```
+
+跟串行差不多（本机输出，数字随机器波动；重点是两个任务并没有真的并行）——因为 `run_in_executor(None, ...)` 默认用**线程池**，仍然受 GIL 限制。
+
+**CPU 密集任务要用 `ProcessPoolExecutor`**：
+
+```python
+from concurrent.futures import ProcessPoolExecutor
+
+async def main():
+    loop = asyncio.get_running_loop()
+    with ProcessPoolExecutor() as pool:
+        await asyncio.gather(
+            loop.run_in_executor(pool, burn),
+            loop.run_in_executor(pool, burn),
+        )
+
+if __name__ == "__main__":     # 进程池必须有入口保护
+    asyncio.run(main())
+```
+
+:::danger[事件循环最怕阻塞]
+一个协程里如果调用**同步阻塞**函数（`time.sleep`、`requests.get`、CPU 密集计算），**整个事件循环都会卡住**——所有其他协程一起停摆。
+
+实测输出（本机 3.11 跑出 0.351s，数字随机器波动）：
+
+```python
+async def blocker():
+    time.sleep(0.3)          # 同步阻塞！应该用 await asyncio.sleep(0.3)
+
+async def victim():
+    await asyncio.sleep(0.05)
+    print("victim 醒了")
+
+async def main():
+    start = time.perf_counter()
+    await asyncio.gather(blocker(), victim())
+    print(f"耗时 {time.perf_counter() - start:.3f}s")
+
+asyncio.run(main())
+```
+
+```text
+victim 醒了
+耗时 0.351s
+```
+
+本来 0.05 秒就该醒的 `victim`，被拖到 0.3 秒后才执行——**因为 `time.sleep` 卡住了整个循环**。
+
+**规则**：asyncio 代码里**不要直接**调用同步 IO 和 `time.sleep`。要慢就用 `await asyncio.sleep()`；要发 HTTP 就用异步客户端（`aiohttp`，或 `httpx` 的 async 接口）而不是 `requests`。实在躲不开的同步库，用下面的 `asyncio.to_thread()` 包一层。
+:::
+
+### 阻塞调用：`asyncio.to_thread()`
+
+碰到改不动的同步库（`requests`、文件读写、老 SDK），用 `asyncio.to_thread()`（**3.9+**）把函数丢到线程里执行，事件循环就不会被卡住：
+
+```python
+import asyncio
+import requests
+
+def fetch_sync(url: str) -> str:
+    return requests.get(url, timeout=5).text     # 同步阻塞
+
+async def main():
+    html = await asyncio.to_thread(fetch_sync, "https://example.com")
+    print(len(html))
+
+asyncio.run(main())
+```
+
+这段要跑通需要 `pip install requests` 且能联网；只想看效果，把 `fetch_sync` 里的请求换成 `time.sleep(1); return "x" * 100` 也一样。
+
+文档给的边界很清楚：因为 GIL，`to_thread()` **一般只能救 IO 密集**的同步函数；CPU 密集还是要进程池。另外它会传播 `contextvars` 上下文，并把 `*args/**kwargs` 原样传给函数。
+
+### `TaskGroup`（3.11+）
+
+比 `gather` 更安全的写法——**任一任务失败会自动取消其他任务**：
+
+```python
+import asyncio
+
+async def one():
+    await asyncio.sleep(0.1)
+    return 1
+
+async def two():
+    await asyncio.sleep(0.1)
+    return 2
+
+async def main():
+    async with asyncio.TaskGroup() as tg:
+        t1 = tg.create_task(one())
+        t2 = tg.create_task(two())
+    print("结果:", t1.result(), t2.result())
+
+asyncio.run(main())
+```
+
+```text
+结果: 1 2
+```
+
+错误传播的示例（配合第 7 页的 `except*`）：
+
+```python
+async def main():
+    async def bad():
+        await asyncio.sleep(0.05)
+        raise ValueError("出错了")
+
+    async def slow():
+        try:
+            await asyncio.sleep(5)
+            return "永远不会到这里"
+        except asyncio.CancelledError:
+            return "被取消了"
+
+    try:
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(bad())
+            task = tg.create_task(slow())
+    except* ValueError as eg:
+        print("异常组:", [type(e).__name__ for e in eg.exceptions])
+    print("slow 的结局:", task.result())
+
+asyncio.run(main())
+```
+
+```text
+异常组: ['ValueError']
+slow 的结局: 被取消了
+```
+
+**`bad()` 一失败，`slow()` 就收到了取消（`CancelledError`）**——这正是 `gather` 做不到的（`gather` 默认不取消其他任务，它们会继续跑）。这个「结构化并发」特性让资源不会泄漏。
+
+但 `slow()` 里那句 `except CancelledError: return "被取消了"` 属于**吞掉取消**：任务会正常返回（`task.cancelled()` 是 `False`），取消状态也没清干净。文档明确说抑制取消是「不常见且被主动不推荐」的做法，确实要抑制时必须再调 `Task.uncancel()`。生产代码应当清理完资源后 `raise` 继续抛。
+
+3.11 同期新增的还有 `asyncio.timeout()`（超时上下文）。注意 `asyncio.to_thread()` **不是** 3.11 才有的，它从 **3.9** 就存在；所以 `hasattr` 探测在 3.10 上会得到 `timeout: False`、`to_thread: True`。
+
+```python
+import asyncio
+print("TaskGroup:", hasattr(asyncio, "TaskGroup"))
+print("timeout:", hasattr(asyncio, "timeout"))
+print("to_thread:", hasattr(asyncio, "to_thread"))
+```
+
+```text
+TaskGroup: True
+timeout: True
+to_thread: True
+```
+
+### 取消与超时
+
+`Task.cancel()` 不是"杀线程"，而是**往协程里抛一个 `CancelledError`**，让它在下一个 `await` 处收到：
+
+```python
+import asyncio
+
+async def worker():
+    try:
+        await asyncio.sleep(3600)
+    except asyncio.CancelledError:
+        print("清理资源")
+        raise                 # 清理完必须继续抛
+    finally:
+        print("finally 一定执行")
+
+async def main():
+    t = asyncio.create_task(worker())
+    await asyncio.sleep(0.1)
+    t.cancel()
+    try:
+        await t
+    except asyncio.CancelledError:
+        print("已取消, cancelled =", t.cancelled())
+
+asyncio.run(main())
+```
+
+要点（对应官方 *Coroutines and tasks* / *Exceptions* 两节）：
+
+- `CancelledError` 从 3.8 起直接继承 `BaseException`，`except Exception` 抓不到它；
+- 文档要求：捕获后一般**必须重新抛出**；确实要抑制时，还要调 `Task.uncancel()` 才能清掉取消状态；
+- `cancel()` **不保证**任务真被取消——协程可以吞掉异常正常返回，此时 `cancelled()` 是 `False`（所以「主动吞取消」被文档明确不推荐）；
+- `gather` / `TaskGroup` / `timeout()` 内部都用取消实现，吞掉 `CancelledError` 会让它们行为异常。
+
+超时用 `asyncio.timeout()`（3.11+）：
+
+```python
+import asyncio
+
+async def main():
+    try:
+        async with asyncio.timeout(0.1):
+            await asyncio.sleep(5)
+    except TimeoutError:
+        print("超时了")
+
+asyncio.run(main())
+```
+
+`timeout()` 的做法是取消当前任务、再把 `CancelledError` 换成 `TimeoutError`，**所以 `TimeoutError` 只能在 `async with` 外面捕获**。老写法 `asyncio.wait_for(aw, timeout)` 语义类似：超时会取消 `aw` 并抛 `TimeoutError`；不想让它被取消，就用 `asyncio.shield()` 包一层。
+
+### 选型决策树
+
+```mermaid
+flowchart TD
+    A["需要并发"] --> B{"任务是 CPU 密集<br/>还是 IO 密集?"}
+    B -->|"CPU 密集"| C{"能否用 numpy<br/>等释放 GIL 的库?"}
+    C -->|能| D["threading<br/>或直接用库的并行"]
+    C -->|不能| E["multiprocessing<br/>或 ProcessPoolExecutor"]
+    B -->|"IO 密集"| F{"并发量多大?"}
+    F -->|"几十个"| G["ThreadPoolExecutor<br/>最简单"]
+    F -->|"成百上千<br/>长连接"| H["asyncio<br/>内存最省"]
+    F -->|"要兼容<br/>同步代码"| G
+```
+
+实操建议（按优先级）：
+
+1. **先确认真的需要并发**。很多时候代码优化（换 set、用 join）带来的加速比并发大得多，而且没有并发的复杂度
+2. **IO 密集、量不大** → `ThreadPoolExecutor`，最简单，改几行就行
+3. **IO 密集、量大** → `asyncio`
+4. **CPU 密集** → `ProcessPoolExecutor`（记得 `if __name__ == "__main__"`）
+5. **CPU 密集且能向量化** → 先试 numpy：向量化运算多数会释放 GIL，多线程就能吃到并行
+
+### 一个完整例子：三种方式抓同一批 URL
+
+用「模拟网络请求」演示三种并发模型（不依赖网络，本机可跑）：
+
+```python
+import asyncio
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
+
+
+URLS = [f"http://example.com/{i}" for i in range(8)]
+
+
+def fetch_sync(url: str) -> str:
+    """模拟一次网络请求。"""
+    time.sleep(0.05)
+    return f"{url} -> 200"
+
+
+def run_serial() -> list[str]:
+    return [fetch_sync(u) for u in URLS]
+
+
+def run_threads() -> list[str]:
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return list(pool.map(fetch_sync, URLS))
+
+
+async def fetch_async(url: str) -> str:
+    await asyncio.sleep(0.05)          # 非阻塞等待
+    return f"{url} -> 200"
+
+
+async def run_asyncio() -> list[str]:
+    return await asyncio.gather(*(fetch_async(u) for u in URLS))
+
+
+def cpu_bound(n: int) -> int:
+    return sum(i * i for i in range(n))
+
+
+def run_cpu_threads() -> list[int]:
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(cpu_bound, [2_000_000] * 4))
+
+
+def run_cpu_processes() -> list[int]:
+    with ProcessPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(cpu_bound, [2_000_000] * 4))
+
+
+def timeit(label: str, fn) -> float:
+    start = time.perf_counter()
+    fn()
+    elapsed = time.perf_counter() - start
+    print(f"  {label:24} {elapsed:.3f}s")
+    return elapsed
+
+
+if __name__ == "__main__":
+    print("IO 密集（8 个 0.05s 的请求）:")
+    s = timeit("串行", run_serial)
+    t = timeit("线程池(8)", run_threads)
+    a = timeit("asyncio", lambda: asyncio.run(run_asyncio()))
+    print(f"  线程池加速 {s / t:.1f}x，asyncio 加速 {s / a:.1f}x")
+
+    print("\nCPU 密集（4 个计算任务）:")
+    ct = timeit("线程池(4)", run_cpu_threads)
+    cp = timeit("进程池(4)", run_cpu_processes)
+    print(f"  进程池 vs 线程池: {ct / cp:.2f}x")
+```
+
+预期输出（数字随机器波动）：
+
+```text
+IO 密集（8 个 0.05s 的请求）:
+  串行                     0.403s
+  线程池(8)                0.053s
+  asyncio                  0.052s
+  线程池加速 7.7x，asyncio 加速 7.8x
+
+CPU 密集（4 个计算任务）:
+  线程池(4)                0.511s
+  进程池(4)                0.372s
+  进程池 vs 线程池: 1.37x
+```
+
+**这就是本页的结论浓缩**：IO 密集时线程池和 asyncio 都快了近 8 倍（两者几乎打平）；CPU 密集时只有进程池有效，快约 1.4 倍（比理论值低是因为进程启动和序列化开销）。
+
+### 参考资料
+
+- [Coroutines and tasks — Python 文档](https://docs.python.org/3/library/asyncio-task.html)：协程/Task 调度、`create_task` 的弱引用警告、`gather` 不取消其他任务、`TaskGroup` 失败即取消其余任务与 `ExceptionGroup` 聚合、`CancelledError` 处理约定与 `uncancel()`、`timeout()` 把取消转成 `TimeoutError`、`to_thread()` 语义。
+- [Event loop — Python 文档](https://docs.python.org/3/library/asyncio-eventloop.html)：`run_in_executor(None, ...)` 的默认执行器是懒初始化的 `ThreadPoolExecutor`；CPU 密集建议进程池；`set_default_executor` 要求 `ThreadPoolExecutor`（3.11+）。
+- [Exceptions — Python 文档](https://docs.python.org/3/library/asyncio-exceptions.html)：`CancelledError` 自 3.8 起继承 `BaseException`、必须重新抛出；`asyncio.TimeoutError` 自 3.11 起是内置 `TimeoutError` 的别名。
+- [Runners — Python 文档](https://docs.python.org/3/library/asyncio-runner.html)：`asyncio.run()` 建循环/收尾异步生成器/关默认执行器（5 分钟上限）/关循环，不能嵌套调用；`Runner` 的 `close()` 行为。
+- [Coroutines and Tasks — Python 3.9 文档](https://docs.python.org/3.9/library/asyncio-task.html)：`to_thread()` 标注 "New in version 3.9" 及其 GIL 限制；`Task.cancel()` 不保证取消、`cancelled()` 的定义；`asyncio.run()` "always creates a new event loop and closes it at the end"。
+
+---
+
+**翻页**：[← 上一页](#part-02) · [下一页 →](#part-04) · [返回目录](./)
+
+<a id="part-04"></a>
+
+## 04 验证：预测这些行为
+
+前三页讲的是模型。这一页只做一件事：**把你的预测和机器的实际行为对齐**。方法固定成四步——**先写预测 → 跑一遍 → 对着判据看 → 解释偏差**。预测错了比预测对了更有价值，因为错的预测就是以后会在生产里踩的坑。
+
+六个实验全部在本机几十秒内跑完，不联网、不装第三方库。本页所有数字都是在下面这台机器上跑出来的：
+
+```text
+Windows 10 · CPython 3.11.9 · 12 逻辑核
+```
+
+换一台机器，**形状不变、具体数字会变**——所以每个实验给的是判据（等式、不等式、区间），不是让你背输出。
+
+### 问题场景
+
+先看原题。这是本页的起点，也是一道最容易骗人的自测题：
+
+```python
+import threading
+
+counter = 0
+def bump():
+    global counter
+    for _ in range(100_000):
+        counter += 1
+
+ts = [threading.Thread(target=bump) for _ in range(4)]
+for t in ts: t.start()
+for t in ts: t.join()
+print(counter)          # 一定是 400000 吗？
+```
+
+:::info[答案]
+**不一定，而且你绝不能依赖它。** 在本机 CPython 3.11.9 上跑，这段代码确实输出 `400000`。
+
+看起来很安全，其实是运气：线程切换**只发生在字节码之间**，而这个循环的切换点恰好没落在「读 `counter`」和「写 `counter`」中间。换个版本、往循环体里加一个函数调用、换台负载不同的机器，结论就可能反过来。
+
+**正确的心态**：把 `counter += 1` 视为不安全，一律加锁或用 `queue`。靠运气正确的代码，是最难排查的 bug 来源——它会在你最不期待的时候失败。
+:::
+
+这个「碰巧正确」正是本页要拆解的对象。它给了你一个危险信号：**跑一次得到期望值，什么都不能证明**。所以下面每个实验都要求你先写下预测，再写判据，最后才允许看输出。
+
+### 原理
+
+预测之所以会错，是因为脑子里默认了三件不成立的事。
+
+#### 假设一：GIL 保护我的数据
+
+GIL 保证的是「同一时刻只有一个线程执行字节码」，不是「你的 `+=` 不会被切开」。文档的口径很窄：Python 只在**字节码指令之间**切换线程，切换频率由 `sys.setswitchinterval()` 控制，因此一条字节码（以及它直接调用的、不释放 GIL 的 C 代码）在 Python 层看是原子的。
+
+于是原子性的分界线是「一条字节码」，而不是「一行代码」，更不是「一个业务操作」：
+
+| 在 CPython 里是原子的 | 不是原子的 |
 | --- | --- |
-| 1 | [并发](./concurrency-01) |
-| 2 | [竞态：GIL 不保护你的逻辑](./concurrency-02) |
-| 3 | [asyncio：单线程并发](./concurrency-03) |
-| 4 | [验证：预测这些行为](./concurrency-04) |
+| `L.append(x)` | `counter += 1` |
+| `x = L[i]`、`D[x] = y` | `i = i + 1`、`D[x] = D[x] + 1` |
+
+左列的前提是内置类型；一旦 `__hash__` / `__eq__` / `__del__` 是你的 Python 代码，随时可能被打断。
+
+#### 假设二：一行代码 = 一个操作
+
+`counter += 1` 在 3.11.9 上编译成四条字节码（本机 `dis.dis` 输出，缩略）：
+
+```text
+LOAD_GLOBAL   0 (counter)
+LOAD_CONST    1 (1)
+BINARY_OP     13 (+=)
+STORE_GLOBAL  0 (counter)
+```
+
+读和写是两条独立指令。只要切换发生在 `LOAD_GLOBAL` 之后、`STORE_GLOBAL` 之前，另一个线程就会拿着同一个旧值去加一——两个线程各加一次，结果只 +1。3.10 及更早版本这里是 `INPLACE_ADD`，指令名随版本变，**「读和写分属两条指令」这一点不变**。
+
+#### 假设三：`await` 就会并发，`cancel()` 就会停
+
+`await` 是「把控制权交回事件循环」，不是「开一个新线程」。协程里一旦调用同步阻塞函数（`time.sleep`、`requests.get`、大循环计算），事件循环整个停摆，所有协程一起等。
+
+`cancel()` 同样不是「杀线程」，而是**在下一个 `await` 处抛 `CancelledError`**；协程可以吞掉它正常返回，此时 `cancelled()` 是 `False`。
+
+#### 六个实验各自检验哪条假设
+
+```mermaid
+flowchart TD
+    A["你的预测"] --> B{"错在哪一层?"}
+    B -->|"以为 += 安全"| C["实验 1<br/>GIL 竞态的量级"]
+    B -->|"以为加锁就万事大吉"| D["实验 2<br/>不可重入 / 死锁"]
+    B -->|"以为共享变量只能加锁"| E["实验 3<br/>队列交接"]
+    B -->|"以为多线程能加速计算"| F["实验 4<br/>线程池 vs 进程池"]
+    B -->|"以为 await 不会阻塞"| G["实验 5<br/>事件循环停摆"]
+    B -->|"以为取消立刻生效"| H["实验 6<br/>超时与取消的时序"]
+    C --> I["判据：能不能写等号"]
+    D --> I
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I --> J["能写等号 = 确定性<br/>只能写区间 = 概率性"]
+```
+
+最后那一格是本页真正的结论：**先判断一件事是确定性的还是概率性的，再决定判据怎么写**。这是所有并发验证的分水岭。
+
+### 怎么做
+
+四条规则，缺一条实验就白做：
+
+1. **先写预测，再跑**。预测要具体：「400000」「大约 5 万」「0.05 秒内醒」，不接受「应该差不多」。
+2. **一次只改一个变量**。同一份脚本里放多个变体，但每个变体只动一处（加锁 / 换队列 / 换进程池），否则出错时归不了因。
+3. **记录环境**。跑之前先 `python -VV`，把版本、平台、核数抄进实验记录；这些数字离开环境就没有意义。
+4. **判据先于输出**。写下「等于多少算对 / 落在什么区间算对 / 大于多少就算错」，而不是看到输出再解释。
+
+六个实验放在同一个空目录里，互不干扰：`exp1_race.py`、`exp2_lock.py`、`exp3_queue.py`、`exp4_pool.py`、`exp5_asyncio.py`、`exp6_cancel.py`。每个都能单独 `python expN_xxx.py` 跑。**进程池那个必须带 `if __name__ == "__main__":`**，Windows 上不加会直接报 bootstrapping 错。
+
+### 代码
+
+#### 实验 1：竞态到底丢多少
+
+**预测**：4 个线程各做 50 000 次「读 → 让出 → 写」，期望 200000。先写下你的预测：接近 200000、接近 100000，还是接近 50000？并写下理由。
+
+**怎么跑**：`python exp1_race.py`，连跑三次。用 `time.sleep(0)` 在读写之间开一个最大的窗口，让竞态必然发生——这样测的就不是「会不会错」，而是「错多少」。
+
+```python
+import threading
+import time
+
+counter = 0
+N, T = 50_000, 4
+
+def bump_racy():
+    global counter
+    for _ in range(N):
+        v = counter          # 读
+        time.sleep(0)        # 让出 GIL：把窗口开到最大
+        counter = v + 1      # 写
+
+for trial in range(3):
+    counter = 0
+    ts = [threading.Thread(target=bump_racy) for _ in range(T)]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    print(f"第 {trial + 1} 次: {counter} / {N * T}")
+```
+
+**看到什么算对**（本机实测）：
+
+```text
+第 1 次: 50118 / 200000
+第 2 次: 50000 / 200000
+第 3 次: 50190 / 200000
+```
+
+**判据**：
+
+- 结果**必须显著小于** 200000（本机约为期望值的四分之一）；
+- 三次结果**互不相同**——数值会漂，但量级稳定，这才是竞态的样子；
+- 如果某次恰好等于 200000，不要改判据，先检查 `time.sleep(0)` 有没有被优化掉、线程是否真的并发了。
+
+**为什么是这个量级**：`sleep(0)` 期间四个线程几乎都读到了同一个值，只有最后写入的那个生效，前面三次写入全被覆盖。所以剩下的增量大约等于「一个线程做完的量」= 50 000。**丢掉约 75%，不是偶尔差一两个**——这正说明它是结构性的顺序问题，而不是浮点误差那种噪声。
+
+顺带记住反面：把 `sleep(0)` 去掉、改回紧凑循环 `counter += 1`，本机 3.11.9 会输出 400000（4 × 100 000）。两次结果一个「对」一个「错」，差别只在一条 `sleep(0)`：**能不能被切开，取决于切换点落在哪两条字节码之间**，而不取决于你写了什么业务语义。
+
+#### 实验 2：加锁之后，能写等号吗
+
+**预测**：加锁后结果是不是「一定」等于 400000？两把锁被两个线程按**相反顺序**获取，1 秒后会怎样？
+
+**怎么跑**：`python exp2_lock.py`。死锁部分用 `join(timeout=1.0)` 加 `is_alive()` **探测**，不要 `join()` 干等——否则实验就变成你的终端卡死。
+
+```python
+import threading
+import time
+
+counter = 0
+N, T = 100_000, 4
+lock = threading.Lock()
+
+def bump_locked():
+    global counter
+    for _ in range(N):
+        with lock:
+            counter += 1
+
+ts = [threading.Thread(target=bump_locked) for _ in range(T)]
+for t in ts: t.start()
+for t in ts: t.join()
+print("加锁结果:", counter, "期望:", N * T)
+
+A, B = threading.Lock(), threading.Lock()
+
+def lock_in_order(first, second, tag):
+    with first:
+        time.sleep(0.05)
+        with second:
+            print(tag, "拿到两把锁")
+
+t1 = threading.Thread(target=lock_in_order, args=(A, B, "left_right"), daemon=True)
+t2 = threading.Thread(target=lock_in_order, args=(B, A, "right_left"), daemon=True)
+t1.start(); t2.start()
+t1.join(timeout=1.0); t2.join(timeout=1.0)
+print("1 秒后 t1 还活着:", t1.is_alive(), " t2 还活着:", t2.is_alive())
+```
+
+**看到什么算对**（本机实测）：
+
+```text
+加锁结果: 400000 期望: 400000
+1 秒后 t1 还活着: True  t2 还活着: True
+```
+
+**判据**：
+
+- 加锁版**必须精确等于** 400000。这是本页少数允许写等号的实验——临界区里只有一个线程在动，结果与调度顺序无关，是确定性的；
+- 两个线程 1 秒后都还活着 = 死锁（`daemon=True` 保证进程能退出，不会挂住终端）；
+- 如果打印出了「拿到两把锁」，说明没死锁——通常是两个线程没真正交错，把 `sleep(0.05)` 调大再试。
+
+**为什么**：`Lock` 是**没有所有者**的原语锁（文档原话：not owned by a particular thread），谁都能 `release()`；同一线程再次 `acquire()` 会去等一个永远不会来的释放，所以 `Lock` 不可重入。`RLock` 才记录 owner 和递归层数，同一线程嵌套 `with` 不阻塞。而死锁的成因是获取顺序不一致：A 等 B、B 等 A，两边都在等对方手里的那把。诊断时把 `acquire()` 换成 `acquire(blocking=False)` 或 `acquire(timeout=0.1)`，拿到 `False` 就说明锁被别人占着——**用它把「卡住」变成「可判断的返回值」**，比盯着终端猜强。
+
+#### 实验 3：用队列交接，而不是共享变量
+
+**预测**：4 个生产者各放 5 000 个数字，1 个消费者求和，完全不加锁。总和会不会少？`q.join()` 返回时能保证什么？`qsize()` 是精确值吗？
+
+**怎么跑**：`python exp3_queue.py`。
+
+```python
+import queue
+import threading
+
+WORKERS, PER_WORKER = 4, 5_000
+q = queue.Queue(maxsize=200)
+out = {}
+DONE = object()
+
+def producer(pid):
+    for i in range(PER_WORKER):
+        q.put((pid, i))
+
+def consumer():
+    total = count = 0
+    while True:
+        item = q.get()
+        if item is DONE:
+            q.task_done()
+            out["total"], out["count"] = total, count
+            return
+        pid, i = item
+        total += i
+        count += 1
+        q.task_done()
+
+c = threading.Thread(target=consumer)
+c.start()
+ps = [threading.Thread(target=producer, args=(k,)) for k in range(WORKERS)]
+for p in ps: p.start()
+for p in ps: p.join()
+q.put(DONE)
+c.join()
+q.join()
+
+expected = WORKERS * sum(range(PER_WORKER))
+print("total =", out["total"], "expected =", expected, "相等:", out["total"] == expected)
+print("count =", out["count"], "expected =", WORKERS * PER_WORKER)
+print("qsize =", q.qsize(), "unfinished =", q.unfinished_tasks)
+```
+
+**看到什么算对**（本机实测）：
+
+```text
+total = 49990000 expected = 49990000 相等: True
+count = 20000 expected = 20000
+qsize = 0 unfinished = 0
+```
+
+**判据**：四个值全部对上。这里**允许写等号**，因为队列把一个「共享变量的读-改-写」换成了「取走一个元素、处理、标记完成」，每个元素只有一个消费者，不存在覆盖。
+
+**为什么**：`queue.Queue` 内部自带锁（文档：*implements all the required locking semantics*），`put()` / `get()` 各自是原子的；`task_done()` 与 `join()` 维护的是未完成任务计数，计数归零 `join()` 才返回。这条链上有三处常见误判：
+
+- `qsize()` 只是**近似值**，文档明确说 `qsize() > 0` 不保证下一次 `get()` 不阻塞；
+- `task_done()` 调用次数多于 `put()` 会抛 `ValueError`；
+- 队列不会更快，它只是**更安全**。想快就减少任务粒度，而不是去掉队列。
+
+#### 实验 4：线程池 vs 进程池，加速比该是多少
+
+**预测**：4 个 CPU 密集任务（本机 12 核）。线程池会快几倍？进程池会不会正好 4 倍？
+
+**怎么跑**：`python exp4_pool.py`。**必须有 `if __name__ == "__main__":`**。
+
+```python
+import os
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+
+N = 6_000_000
+G = 0
+
+def cpu(n):
+    s = 0
+    for i in range(n):
+        s += i * i
+    return s
+
+def bump_global(_):
+    global G
+    G += 1
+    return (os.getpid(), G)
+
+def timed(label, fn):
+    t = time.perf_counter()
+    fn()
+    print(f"{label:12} {time.perf_counter() - t:.3f}s")
+
+if __name__ == "__main__":
+    tasks = [N] * 4
+    timed("串行", lambda: [cpu(N) for _ in range(4)])
+    with ThreadPoolExecutor(4) as pool:
+        timed("线程池(4)", lambda: list(pool.map(cpu, tasks)))
+    with ProcessPoolExecutor(4) as pool:
+        timed("进程池(4)", lambda: list(pool.map(cpu, tasks)))
+
+    with ProcessPoolExecutor(2) as pool:
+        print("子进程里的 G:", list(pool.map(bump_global, [0, 0])))
+    print("父进程的 G:", G)
+
+    try:
+        with ProcessPoolExecutor(2) as pool:
+            list(pool.map(lambda x: x, [1, 2]))
+    except Exception as e:
+        print("lambda:", type(e).__name__, "|", str(e).splitlines()[0])
+```
+
+**看到什么算对**（本机实测，12 核）：
+
+```text
+串行         0.993s
+线程池(4)    1.034s
+进程池(4)    0.510s
+子进程里的 G: [(21872, 1), (21872, 2)]
+父进程的 G: 0
+lambda: PicklingError | Can't pickle <function <lambda> at 0x0000023EB012F7E0>: attribute lookup <lambda> on __main__ failed
+```
+
+**判据**：
+
+- `线程池 / 串行 < 1.3` 就算「没有加速」（本机 1.034 / 0.993 ≈ 1.04，还略慢一点）；
+- 进程池**必须明显快于串行**，但**不要**把「必须 4 倍」写成判据。本机是 2 倍左右，缺口来自进程启动、pickle 传输和 worker 预热这些固定成本；任务越大越接近理论上限；
+- `子进程里的 G` 一定不是 0，`父进程的 G` 一定是 0；
+- lambda 必须抛 `PicklingError`。
+
+**为什么**：线程池里四个任务共享一个解释器、一把 GIL，同一时刻只有一个线程执行字节码，所以加速比是 1——**前面几页的结论在这里被量化了**。进程池每个 worker 是独立解释器，各自有一把 GIL，才能真正并行；代价是内存独立（`G` 在子进程里从 0 开始，改不回父进程）和参数必须可 pickle（lambda、局部函数没有可导入的模块级名字，序列化时按名字找不到）。输出里 `子进程里的 G` 是 `(21872, 1), (21872, 2)`：**两个任务落到了同一个 worker**，所以 PID 重复、`G` 从 1 涨到 2。这不是 bug，是进程池的复用行为——判断「是否真的多进程」要看 PID 是否不同于父进程，而不是「每个任务一个 PID」。
+
+#### 实验 5：asyncio 里混进一个 `time.sleep`
+
+**预测**：`gather` 里一个协程执行 `time.sleep(0.3)`，另一个 `await asyncio.sleep(0.05)`。后者多久才醒？总耗时又是多少？
+
+**怎么跑**：`python exp5_asyncio.py`。除了计时，再挂一个每 10 ms 跳一次的「心跳」协程，记录**最大间隔**——这是判断事件循环有没有停摆的关键指标。
+
+```python
+import asyncio
+import time
+
+T0 = time.perf_counter()
+
+async def blocker():
+    time.sleep(0.3)                  # 同步阻塞：事件循环被卡住
+
+async def slow_async():
+    await asyncio.sleep(0.3)         # 非阻塞：同一段时间别的协程还能跑
+
+async def victim(tag):
+    await asyncio.sleep(0.05)
+    print(f"  victim({tag}) 在 {time.perf_counter() - T0:.3f}s 醒来")
+
+async def heartbeat(stop):
+    gaps, last = [], time.perf_counter()
+    while not stop.is_set():
+        await asyncio.sleep(0.01)
+        now = time.perf_counter()
+        gaps.append(now - last)
+        last = now
+    return max(gaps)
+
+async def scenario(name, fast):
+    global T0
+    T0 = time.perf_counter()
+    stop = asyncio.Event()
+    hb = asyncio.create_task(heartbeat(stop))
+    await asyncio.gather(fast(), victim(name))
+    stop.set()
+    gap = await hb
+    print(f"  总耗时 {time.perf_counter() - T0:.3f}s，心跳最大间隔 {gap:.3f}s")
+
+async def main():
+    print("A. 协程里调用 time.sleep(0.3)：")
+    await scenario("阻塞版", blocker)
+    print("B. 改成 await asyncio.sleep(0.3)：")
+    await scenario("async 版", slow_async)
+    print("C. 用 asyncio.to_thread 兜住同步调用：")
+    await scenario("to_thread 版", lambda: asyncio.to_thread(time.sleep, 0.3))
+
+asyncio.run(main())
+```
+
+**看到什么算对**（本机实测）：
+
+```text
+A. 协程里调用 time.sleep(0.3)：
+  victim(阻塞版) 在 0.346s 醒来
+  总耗时 0.346s，心跳最大间隔 0.301s
+B. 改成 await asyncio.sleep(0.3)：
+  victim(async 版) 在 0.045s 醒来
+  总耗时 0.290s，心跳最大间隔 0.016s
+C. 用 asyncio.to_thread 兜住同步调用：
+  victim(to_thread 版) 在 0.051s 醒来
+  总耗时 0.305s，心跳最大间隔 0.016s
+```
+
+**判据**：
+
+- 阻塞版的 `victim` 必须**晚于 0.3 秒**才醒（本机 0.346s），正常版应在 0.05s 附近；
+- 阻塞版的**心跳最大间隔 ≈ 0.3s**（一个 `sleep(0.01)` 的 30 倍），正常版 ≈ 0.01s 量级；
+- **不要用总耗时当判据**。三种写法的总耗时分别是 0.346 / 0.290 / 0.305 秒，肉眼看几乎一样——因为阻塞的那 0.3 秒本来就要花掉。停摆只体现在**时间线**上：谁在什么时候才轮到。
+
+**为什么**：事件循环是单线程的，`time.sleep` 释放了 GIL，但**没有把控制权交回循环**，循环在该协程返回前无法调度别的任务。`asyncio.to_thread()` 把同步函数丢进线程池，循环立刻能继续跑——所以 C 的总耗时和 A 一样长，但 `victim` 准时醒了。
+
+#### 实验 6：超时与取消的时序
+
+**预测**：`asyncio.timeout(0.1)` 里的 `except TimeoutError` 写在 `async with` 里面能不能抓到？`t.cancel()` 之后、`await t` 之前，`cancelled()` 是 `True` 还是 `False`？`TaskGroup` 里一个任务抛异常，兄弟会怎样？`gather` 呢？
+
+**怎么跑**：`python exp6_cancel.py`。
+
+```python
+import asyncio
+
+async def bad():
+    await asyncio.sleep(0.05)
+    raise ValueError("boom")
+
+async def slow_taskgroup():
+    try:
+        await asyncio.sleep(5)
+    except asyncio.CancelledError:
+        print("  slow 收到取消，清理后重新抛出")
+        raise
+
+async def slow_gather():
+    try:
+        await asyncio.sleep(0.2)
+        print("  slow2 自然跑完（gather 没取消我）")
+    except asyncio.CancelledError:
+        print("  slow2 被取消")
+        raise
+
+async def worker():
+    try:
+        await asyncio.sleep(10)
+    finally:
+        print("  worker 的 finally 执行了")
+
+async def main():
+    try:
+        async with asyncio.timeout(0.1):
+            await asyncio.sleep(5)
+    except TimeoutError:
+        print("1) timeout 在 with 外面捕获到了 TimeoutError")
+
+    t = asyncio.create_task(worker())
+    await asyncio.sleep(0.05)
+    print("2) cancel() 之前 cancelled() =", t.cancelled())
+    t.cancel()
+    try:
+        await t
+    except asyncio.CancelledError:
+        print("3) await 之后 cancelled() =", t.cancelled())
+
+    try:
+        async with asyncio.TaskGroup() as tg:
+            tg.create_task(bad())
+            tg.create_task(slow_taskgroup())
+    except* ValueError as eg:
+        print("4) TaskGroup 异常组:", [type(e).__name__ for e in eg.exceptions])
+
+    try:
+        await asyncio.gather(bad(), slow_gather())
+    except ValueError:
+        print("5) gather 抛出第一个异常")
+    await asyncio.sleep(0.4)
+
+asyncio.run(main())
+```
+
+**看到什么算对**（本机实测）：
+
+```text
+1) timeout 在 with 外面捕获到了 TimeoutError
+2) cancel() 之前 cancelled() = False
+  worker 的 finally 执行了
+3) await 之后 cancelled() = True
+  slow 收到取消，清理后重新抛出
+4) TaskGroup 异常组: ['ValueError']
+5) gather 抛出第一个异常
+  slow2 自然跑完（gather 没取消我）
+```
+
+**判据**：
+
+- 第 1 条：`except TimeoutError` **只写在 `async with` 外面才有效**。写在里面永远抓不到——把 `try` 挪进去，这条输出会消失，`TimeoutError` 会冒到外面；
+- 第 2、3 条：`cancel()` 前 `False`、`await` 后 `True`，且中间的 `finally` 一定打印。顺序错了就是理解错了取消的时序（顺带记住 `CancelledError` 直接继承 `BaseException`，`except Exception` 抓不到它）；
+- 第 4 条：兄弟 `slow` 收到取消并**重新抛出**，最终异常组里只有 `ValueError`；
+- 第 5 条：`gather` 的兄弟 `slow2` **没有被取消**，0.2 秒后自然跑完。
+
+**为什么**：`asyncio.timeout()` 的做法是取消当前任务、再把 `CancelledError` **转换成** `TimeoutError`，转换发生在离开 `async with` 的时候，所以只能在外面捕。`TaskGroup` 是结构化并发：任一任务失败就取消其余任务，并把非取消类异常聚合成 `ExceptionGroup`（用 `except*` 接）。`gather` 没有这个保证——文档写得很直白：第一个异常立刻传给调用者，**其余 awaitable 不会被取消**。这就是同一段代码用 `gather` 会泄漏、用 `TaskGroup` 不会的原因。
+
+### 验证
+
+一次全跑，先记环境再跑：
+
+```bash
+python -VV                       # 先记环境
+for f in exp*.py; do echo "== $f"; python "$f"; done
+```
+
+Windows 上用 `Get-ChildItem exp*.py` 配合 `ForEach-Object` 逐个执行，效果相同。
+
+**预期输出的形状**（数字随机器和版本变，形状不变）。下面每个实验的输出都来自本机的一次真实运行；同一台机器重复跑，小数会小幅抖动，判据不受影响：
+
+| 实验 | 关键输出 | 通过判据 | 不通过说明什么 |
+| --- | --- | --- | --- |
+| 1 竞态 | `≈50000 / 200000` | 明显小于期望，三次互不相同 | 若等于期望，竞态没被触发，先确认 `sleep(0)` 还在 |
+| 2 锁 | `400000`，两个 `True` | 精确相等，且死锁可探测 | 不相等说明临界区没包住读-改-写 |
+| 3 队列 | `49990000`、`20000`、`0/0` | 四个值全部对上 | 少一个说明哨兵或 `task_done` 漏了 |
+| 4 池 | 线程池≈串行，进程池明显更快 | 线程池/串行小于 1.3，进程池/串行小于 0.7 | 进程池没变快，先看任务是否太小 |
+| 5 阻塞 | `0.346s` vs `0.045s`，间隔 `0.301` vs `0.016` | victim 时间差 > 0.25s | 差异不明显，说明阻塞时间太短 |
+| 6 取消 | 五条输出齐全 | 顺序与内容都对 | 少一条说明某个 except 放错了位置 |
+
+#### 什么情况算「其实没通过」
+
+- **输出对了但方法错了**：没写预测就跑，看到 400000 就收工。这时候你不知道自己是「对了」还是「运气好」；
+- **用概率性结果写断言**：把「不加锁版本必然小于 400000」写进 CI，它会在某台机器上变红——那是测试的错，不是代码的错。概率性实验只适合人工观察，或者写成「跑 N 次至少失败一次」的统计判据；
+- **只在一种环境下跑过**：换 Python 版本、换核数、换负载，结论可能变。本页所有「实测」都绑定在 `CPython 3.11.9 / Windows 10 / 12 核` 上；
+- **判据是「看起来对」**：没有等式、不等式或区间，等于没有判据。
+
+想把其中确定性的部分固化成回归测试（锁版本计数、队列总数、进程池结果的正确性），见 [pytest 与测试设计](./testing)；想知道并发收益怎么量化、`timeit` 怎么用，见 [性能剖析与优化](./perf)。
+
+### 自检清单
+
+- [ ] 能默写 `counter += 1` 的四条字节码，并指出切换可能落在哪两条之间
+- [ ] 能说出「原子」的操作至少 3 个、「不原子」的至少 2 个，并说明前提是内置类型
+- [ ] 能解释为什么加锁版可以断言等号，不加锁版不能
+- [ ] 能说清 `Lock` 与 `RLock` 的所有权差异，以及为什么 `Lock` 不可重入
+- [ ] 能说出 `put` / `get` / `task_done` / `join` 各自的语义，以及 `qsize()` 为什么只是近似
+- [ ] 能解释进程池加速比不到核数的两个原因（启动与序列化）
+- [ ] 能解释 Windows 上 `spawn` 为什么要 `if __name__ == "__main__":`
+- [ ] 能说出判断事件循环停摆该看哪个指标，以及为什么总耗时看不出来
+- [ ] 知道 `TimeoutError` 只能在 `async with` 外面捕获、`TaskGroup` 与 `gather` 在失败时的差别
+- [ ] 知道 `cancel()` 是请求而非立即终止，以及吞掉 `CancelledError` 的后果
+
+### 常见坑
+
+| 现象 | 真实原因 | 解决 |
+| --- | --- | --- |
+| 多线程跑 CPU 任务反而更慢 | GIL 下同一时刻只有一个线程执行字节码，外加切换开销 | 用 `ProcessPoolExecutor` |
+| Windows 上多进程报 bootstrapping 错 | `spawn` 重新导入主模块，模块级代码又执行一次 | 进程创建代码放进 `if __name__ == "__main__":` |
+| `PicklingError: Can't pickle <lambda>` | 子进程靠 pickle 按名字找函数，lambda / 局部函数没有可导入的模块级名字 | 改成模块级函数 |
+| asyncio 里所有任务一起卡住 | 用了 `time.sleep` / `requests` 等同步阻塞调用 | `await asyncio.sleep` / `asyncio.to_thread` |
+| `await coro` 没有并发效果 | `await` 是等待，不是并发 | `gather` / `create_task` / `TaskGroup` |
+| 共享计数器结果偏小 | 读-改-写跨多条字节码，中间被切走 | 加锁，或改用 `queue` |
+| 多进程改了全局变量没生效 | 每个进程内存独立，`spawn` 下还会重新导入主模块 | `Queue` / `Value` / `Array` / `Manager` |
+| 线程数开到几百后变慢甚至失败 | 线程栈大小由平台决定（`threading.stack_size()` 可调，最小 32 KiB），且调度开销大 | 用线程池限制并发数，或转 asyncio |
+| 死锁 | 多把锁获取顺序不一致 | 固定获取顺序；或 `acquire(timeout=...)` 探测 |
+| 以为 GIL 保证线程安全 | GIL 只保证单条字节码原子，不保护业务逻辑 | 复合操作一律加锁 |
+| 超时「没生效」 | `TimeoutError` 写在 `async with` 里，转换发生在退出时 | 把 `try` 包在 `async with` 外面 |
+| `cancel()` 之后任务还在跑 | 取消是请求，要等下一个 `await`；协程可能吞掉它 | 清理后 `raise`，别吞 `CancelledError` |
+| 拿一次运行结果当结论 | 竞态是概率性的，一次通过不代表正确 | 先写判据，再换环境复跑 |
+
+### 下一步
+
+- 把实验里确定性的部分写成测试：[pytest 与测试设计](./testing)
+- 想知道并发到底带来多少收益、怎么正确测量：[性能剖析与优化](./perf)
+- 回到模型与选型的全景对比：[并发模型对比](./concurrency-models)
+- 继续下一章：[标准库精讲](./stdlib)
+
+### 参考资料
+
+- [threading — Thread-based parallelism](https://docs.python.org/3/library/threading.html) —— 支撑「原理·假设一」与实验 2：CPython 因 GIL 同一时刻只有一个线程执行字节码（并注明 3.13 起可用 free-threaded 构建关闭它）；`Lock` 不记录所有者、可被任意线程 `release()`；`RLock` 用「所有者 + 递归层数」实现可重入；`acquire(blocking=False)` 与 `timeout` 的返回值语义；`stack_size()` 最小 32 KiB，「常见坑」表中线程栈那条据此改写。
+- [multiprocessing — Process-based parallelism](https://docs.python.org/3/library/multiprocessing.html) —— 支撑实验 4 与「常见坑」：通过子进程绕开 GIL；`spawn` 是 Windows / macOS 默认、`fork` 自 3.14 起不再是任何平台的默认；子进程需要能导入主模块，故必须 `if __name__ == "__main__":`；`Process` 的参数必须可 pickle；进程之间不共享 Python 对象。
+- [Coroutines and tasks — asyncio](https://docs.python.org/3/library/asyncio-task.html) —— 支撑实验 5、6：`timeout()` 内部取消当前任务并把 `CancelledError` 转成 `TimeoutError`，只能在 `async with` 外面捕获；`wait_for()` 超时会取消并等取消真正完成；`gather()` 的首个异常立刻传播且**不取消**其余 awaitable；`TaskGroup` 任一任务失败即取消其余并聚合为 `ExceptionGroup`；`CancelledError` 直接继承 `BaseException`、捕获后一般应重新抛出；`cancel()` 在下一个机会点才生效。
+- [queue — A synchronized queue class](https://docs.python.org/3/library/queue.html) —— 支撑实验 3：`Queue` 实现所需的全部锁语义，内部用锁阻塞竞争线程且**不支持线程内重入**；`maxsize <= 0` 表示无限；`put` / `get` 的 `block` / `timeout` 语义；`task_done()` 与 `join()` 的未完成任务计数；`qsize()` 是近似值。
+- [Library FAQ — What kinds of global value mutation are thread-safe?](https://docs.python.org/3/faq/library.html#what-kinds-of-global-value-mutation-are-thread-safe) —— 支撑「原理·假设一/二」：线程只在字节码指令之间切换，频率由 `sys.setswitchinterval()` 设定；原子操作清单（`L.append(x)`、`x = L[i]`、`D[x] = y` …）与反例（`i = i + 1`、`D[x] = D[x] + 1` …）；以及 free-threaded 构建自 3.13 起可选、3.14 起正式支持但非默认。
+- [dis — Disassembler for Python bytecode](https://docs.python.org/3/library/dis.html) —— 支撑「原理·假设二」与实验 1：用来查看 `counter += 1` 实际编译出的 `LOAD_GLOBAL` / `LOAD_CONST` / `BINARY_OP` / `STORE_GLOBAL`；指令名随版本变化（3.11 起为 `BINARY_OP`，更早为 `INPLACE_ADD`），所以本页不把偏移量当结论。
+
+---
+
+**翻页**：[← 上一页](#part-03) · [返回目录](./)

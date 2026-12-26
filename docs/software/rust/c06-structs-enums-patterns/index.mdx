@@ -1,114 +1,89 @@
 ---
-title: "C06 结构体、枚举与模式匹配 · 章节索引"
-description: "C06 结构体、枚举与模式匹配章节索引：用结构体组织数据、用枚举表达状态、用模式匹配安全拆解，并掌握 derive、方法与字段所有权细节"
-sidebar_label: "章节索引"
-sidebar_position: 1
+title: "C06 结构体、枚举与模式匹配"
+description: "定义 struct/enum、impl 方法、Option/Result、match/if let/let else 与常用模式匹配。"
+sidebar_position: 6
+tags: ["软件编程"]
 ---
 
 # C06 结构体、枚举与模式匹配
 
-> 本章共 **65 节**：主线正文 40 节 + 支撑页 25 节（实验 / 错误案例 / API 与工具链 / 习题讲解）。适用 Rust edition 2024 · rustc 1.85+ stable。
+## 学习目标
 
-返回 [Rust 教程总入口](../index.mdx) ｜ [软件栏目首页](../../index.mdx)
+- 定义具名结构体、元组结构体与枚举，并理解内存布局基础。
+- 为类型实现方法与关联函数，区分 `self`/`&self`/`&mut self`。
+- 熟练使用 `match`、`if let`、`let ... else` 与 `Option`/`Result`。
 
-## 主线正文（40 节）
+## 1. 结构体与方法
 
-1. [s01 · C06 结构体、枚举与模式匹配结构体字段设计与命名约束](./r03-s01-struct-design-fields.md)
-2. [s02 · C06 结构体、枚举与模式匹配结构体实例化的可变绑定与字段更新](./r03-s02-instantiate-mut-update.md)
-3. [s03 · C06 结构体、枚举与模式匹配元组结构体的 newtype 包装实践](./r03-s03-tuple-struct-newtype-a.md)
-4. [s04 · C06 结构体、枚举与模式匹配元组结构体解构与字段访问](./r03-s04-tuple-struct-destructure.md)
-5. [s05 · C06 结构体、枚举与模式匹配单元结构体作为标记类型的使用边界](./r03-s05-unit-struct-markers.md)
-6. [s06 · C06 结构体、枚举与模式匹配方法与关联函数的职责划分](./r03-s06-methods-associated-fn.md)
-7. [s07 · C06 结构体、枚举与模式匹配 self、&self 与 &mut self 的接收者选择](./r03-s07-self-receiver-forms.md)
-8. [s08 · C06 结构体、枚举与模式匹配构造器与字段校验失败返回 Result](./r03-s08-constructor-validation.md)
-9. [s09 · C06 结构体、枚举与模式匹配字段可见性与 getter/setter 设计](./r03-s09-getter-setter-visibility.md)
-10. [s10 · C06 结构体、枚举与模式匹配结构体持有借用字段的接口预览](./r03-s10-struct-lifetime-preview.md)
-11. [s11 · C06 结构体、枚举与模式匹配枚举变体的多种负载形态](./r03-s11-enum-variants-payload.md)
-12. [s12 · C06 结构体、枚举与模式匹配用枚举思维理解 Option 与 Result](./r03-s12-option-result-enum-model.md)
-13. [s13 · C06 结构体、枚举与模式匹配 match 穷尽性检查与新增变体影响](./r03-s13-match-exhaustiveness.md)
-14. [s14 · C06 结构体、枚举与模式匹配嵌套结构体枚举元组的解构](./r03-s14-nested-pattern-destructure.md)
-15. [s15 · C06 结构体、枚举与模式匹配 if let、while let 与 let else 链式用法](./r03-s15-if-let-while-let-chain.md)
-16. [s16 · C06 结构体、枚举与模式匹配 let else 的提前返回与发散分支](./r03-s16-let-else-early-return.md)
-17. [s17 · C06 结构体、枚举与模式匹配 match 守卫的条件判断边界](./r03-s17-match-guard-conditional.md)
-18. [s18 · C06 结构体、枚举与模式匹配 @ 绑定与切片模式捕获](./r03-s18-at-binding-slice-pattern.md)
-19. [s19 · C06 结构体、枚举与模式匹配下划线、rest 与忽略字段规则](./r03-s19-ignore-values-patterns.md)
-20. [s20 · C06 结构体、枚举与模式匹配或模式合并多分支与绑定限制](./r03-s20-or-patterns-combination.md)
-21. [s21 · C06 结构体、枚举与模式匹配 Debug 派生与 Display 手写的选择](./r03-s21-derive-debug-display.md)
-22. [s22 · C06 结构体、枚举与模式匹配 Clone 与 Copy 派生的语义边界](./r03-s22-derive-clone-copy-tradeoff.md)
-23. [s23 · C06 结构体、枚举与模式匹配 Eq、Hash 与相等性契约](./r03-s23-derive-eq-hash-contract.md)
-24. [s24 · C06 结构体、枚举与模式匹配 Default 派生与构建器模式](./r03-s24-derive-default-builder.md)
-25. [s25 · C06 结构体、枚举与模式匹配枚举状态机建模协议事件](./r03-s25-enum-state-machine-events.md)
-26. [s26 · C06 结构体、枚举与模式匹配错误枚举与外部错误映射](./r03-s26-error-enum-mapping.md)
-27. [s27 · C06 结构体、枚举与模式匹配命令行词法单元与枚举建模](./r03-s27-command-lexer-enums.md)
-28. [s28 · C06 结构体、枚举与模式匹配命令解析器的模式匹配实现](./r03-s28-command-parser-match.md)
-29. [s29 · C06 结构体、枚举与模式匹配枚举状态机 10 题精讲（上）](./r03-s29-state-machine-10-drills-a.md)
-30. [s30 · C06 结构体、枚举与模式匹配枚举状态机 10 题精讲（下）](./r03-s30-state-machine-10-drills-b.md)
-31. [s31 · 新增变体导致非穷尽匹配](./r03-s31-debug-case-non-exhaustive.md)
-32. [s32 · match 分支部分移动后的复用](./r03-s32-debug-case-partial-move-match.md)
-33. [s33 · let else 分支未发散](./r03-s33-debug-case-let-else-divergence.md)
-34. [s34 · C06 结构体、枚举与模式匹配与 C 联合体及函数指针表的对比](./r03-s34-c-union-fnptr-contrast.md)
-35. [s35 · 命令解析与状态机需求分析](./r03-s35-project-parser-requirements.md)
-36. [s36 · 词法单元枚举与扫描器](./r03-s36-project-parser-lexer.md)
-37. [s37 · 语法分析与命令枚举](./r03-s37-project-parser-grammar.md)
-38. [s38 · 状态转换与错误处理](./r03-s38-project-parser-state.md)
-39. [s39 · 测试用例与边界输入](./r03-s39-project-parser-tests.md)
-40. [s40 · 重构复盘与验收清单](./r03-s40-project-parser-review.md)
+```rust
+#[derive(Debug, Clone, PartialEq)]
+struct Point {
+    x: f64,
+    y: f64,
+}
 
-## 实验（12 节）
+impl Point {
+    fn origin() -> Self { Self { x: 0.0, y: 0.0 } }
 
-1. [实验 01 · C06 结构体、枚举与模式匹配方法接收者 self 与 &self 的调用差异](./r02-lab-01.md)
-2. [实验 02 · C06 结构体、枚举与模式匹配字段 move 后访问未移动字段实验](./r02-lab-02.md)
-3. [实验 03 · C06 结构体、枚举与模式匹配枚举状态机建模按键空闲与抖动](./r02-lab-03.md)
-4. [实验 04 · C06 结构体、枚举与模式匹配 match 守卫与 @ 绑定解析事件](./r02-lab-04.md)
-5. [实验 05 · C06 结构体、枚举与模式匹配 let else 提前返回解析错误](./r02-lab-05.md)
-6. [实验 06 · C06 结构体、枚举与模式匹配 derive Clone 与 PartialEq 的边界验证](./r02-lab-06.md)
-7. [实验 07 · C06 结构体、枚举与模式匹配 newtype 包装引脚编号与毫秒数](./r02-lab-07.md)
-8. [实验 08 · C06 结构体、枚举与模式匹配结构体更新语法与 Drop 限制实验](./r02-lab-08.md)
-9. [实验 09 · C06 结构体、枚举与模式匹配 if let 链与嵌套模式拆解](./r02-lab-09.md)
-10. [实验 10 · C06 结构体、枚举与模式匹配元组结构体与单元结构体区分](./r02-lab-10.md)
-11. [实验 11 · C06 结构体、枚举与模式匹配字段级解构与部分移动组合](./r02-lab-11.md)
-12. [实验 12 · C06 结构体、枚举与模式匹配中断事件枚举的 match 穷尽性实验](./r02-lab-12.md)
+    fn distance(&self, other: &Point) -> f64 {
+        let dx = self.x - other.x;
+        let dy = self.y - other.y;
+        (dx * dx + dy * dy).sqrt()
+    }
+}
+```
 
-## 错误案例（6 节）
+`#[derive(...)]` 自动实现常用 trait；需要自定义行为时手动 `impl`。
 
-1. [错误案例 01 · C06 结构体、枚举与模式匹配 E0004 match 未覆盖全部枚举变体](./r02-err-01.md)
-2. [错误案例 02 · C06 结构体、枚举与模式匹配 E0063 结构体初始化缺少字段](./r02-err-02.md)
-3. [错误案例 03 · C06 结构体、枚举与模式匹配 E0509 从实现 Drop 的类型移出字段](./r02-err-03.md)
-4. [错误案例 04 · C06 结构体、枚举与模式匹配 E0382 在 match 分支后重复使用被移动变量](./r02-err-04.md)
-5. [错误案例 05 · C06 结构体、枚举与模式匹配 E0433 未导入枚举变体路径](./r02-err-05.md)
-6. [错误案例 06 · C06 结构体、枚举与模式匹配 E0277 缺少 PartialEq 派生无法比较](./r02-err-06.md)
+## 2. 枚举与模式匹配
 
-## API 与工具链（4 节）
+```rust
+#[derive(Debug)]
+enum Event {
+    Boot,
+    Sensor { id: u8, value: i32 },
+    Error(String),
+}
 
-1. [API 与工具链 01 · C06 结构体、枚举与模式匹配 std::mem::discriminant 比较枚举变体](./r02-api-01.md)
-2. [API 与工具链 02 · C06 结构体、枚举与模式匹配 matches! 宏与模式判断](./r02-api-02.md)
-3. [API 与工具链 03 · C06 结构体、枚举与模式匹配 Default 派生与结构体更新语法](./r02-api-03.md)
-4. [API 与工具链 04 · C06 结构体、枚举与模式匹配 std::ops 为 newtype 实现加法](./r02-api-04.md)
+fn describe(ev: Event) -> String {
+    match ev {
+        Event::Boot => "boot".into(),
+        Event::Sensor { id, value } if value > 100 => format!("sensor {id} high {value}"),
+        Event::Sensor { id, value } => format!("sensor {id} = {value}"),
+        Event::Error(msg) => format!("error: {msg}"),
+    }
+}
+```
 
-## 习题讲解（3 节）
+`Option<T>` 与 `Result<T, E>` 就是枚举；不要用特殊值（如 -1）表达失败。
 
-1. [习题讲解 01 · 枚举与字符串状态的取舍](./r02-ex-01.md)
-2. [习题讲解 02 · 方法借用与字段修改](./r02-ex-02.md)
-3. [习题讲解 03 · 按键事件状态机枚举](./r02-ex-03.md)
+```rust
+fn parse_port(s: &str) -> Result<u16, std::num::ParseIntError> {
+    s.parse::<u16>()
+}
 
-## 本章要点
+fn main() {
+    if let Some(v) = Some(3) { println!("{v}"); }
+    let Some(port) = parse_port("8080").ok() else {
+        println!("bad port");
+        return;
+    };
+    println!("{port}");
+}
+```
 
-- 结构体把相关字段组合成具名类型，impl 块为其定义方法与关联函数，构造器通常返回 Self 并完成字段校验。
-- 枚举的每个变体可以携带不同类型的数据，match 在编译期强制穷尽所有变体，非常适合表达状态机与协议消息。
-- 元组结构体与单元结构体适合轻量包装或标记类型，newtype 模式还能在不增加运行开销的前提下提升类型安全。
-- derive 宏可以为类型自动实现 Debug、Clone、Copy、PartialEq、Eq、Hash 与 Default 等常用 trait，但语义正确性仍需开发者判断。
-- 字段更新语法使用双点号继承其余字段，但当类型实现 Drop 或字段已被部分移动时编译器会拒绝。
-- 模式匹配支持解构、守卫条件、@ 绑定与或模式，可以让复杂条件判断保持声明式并且避免重复读取字段。
-- if let 与 while let 适合只关心单个变体的场景，let else 用于在模式不匹配时提前返回或 panic。
-- 方法接收者 self、&self 与 &mut self 分别表示消耗、共享借用和独占借用，选择时需要考虑调用后的可用性。
+## 3. 常见错误
 
-## 常见错误与排查提示
+| 问题 | 说明 | 处理 |
+| --- | --- | --- |
+| `match` 不穷尽 | 漏掉枚举分支 | 补全分支或用 `_ =>`（确认确实不需要区分） |
+| 借用字段冲突 | 同时可变借用结构体整体和字段 | 先拆分字段或缩短借用作用域；必要时用解构 |
+| `..` 语法 | `match` 中忽略剩余字段 | `Point { x, .. }` |
+| 部分移动 | 从结构体移出字段后使用整体 | 使用引用、克隆或重构所有权 |
 
-- match 分支漏掉新加入的枚举变体触发 E0004，应尽量让枚举保持小而完整并避免通配符掩盖问题。
-- 结构体字段私有而缺少公开构造器，导致其他模块无法创建实例，需要在 API 设计阶段提供 new 或 builder。
-- 为包含 String 或 Vec 字段的类型盲目派生 Copy，或者希望 derive Clone 自动处理共享语义。
-- 在实现了 Drop 的类型上使用字段更新语法或整体移动字段，编译器会报 cannot move out of type。
+## 练习
 
----
+1. 定义一个 `Command` 枚举（Ping/Publish/Subscribe），写函数解析字符串并返回 `Result<Command, String>`。
+2. 为 `Point` 实现 `Add` 运算符（`impl Add for Point`）并写断言测试。
 
-**上一章**：[C05 生命周期 · 章节索引](../c05-lifetimes/index.mdx) ｜ **返回目录**：[Rust 教程总入口](../index.mdx) ｜ **下一章**：[C07 Trait 与泛型 · 章节索引](../c07-traits-generics/index.mdx)
+**上一章**：[C05 生命周期](../c05-lifetimes/index.mdx) ｜ **下一章**：[C07 Trait 与泛型](../c07-traits-generics/index.mdx)
