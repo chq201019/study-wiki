@@ -1,0 +1,218 @@
+---
+title: "上电时序与电压监控：让多路电源按顺序起来"
+description: "多轨系统的上电/掉电顺序、使能与 Power Good 级联、RC 延时计算、复位监控芯片、欠压/过压门限与去抖，以及用示波器做时序验收的完整方法。"
+sidebar_position: 7
+tags: ["硬件开发"]
+---
+
+# 上电时序与电压监控：让多路电源按顺序起来
+
+**这页解决什么问题**：板子单板测试都正常，装进整机偶尔不开机；3.3 V 和 1.8 V 同时上电，芯片发烫甚至 IO 倒灌；电池电压缓慢下降时 MCU 反复重启、配置写坏；复位键按一下能好，冷启动十次有一次黑屏。
+
+**和站内其他页的分工**：[电源完整性](./05-power-integrity) 讲电源轨干不干净，[保护电路](./06-protection) 讲反接/浪涌/ESD，[电平与接口](../power-levels) 讲信号电平与上电顺序的接口侧问题；这一页只管**多路电源谁先谁后、什么时候允许释放复位、电压掉到多少必须停手**。
+
+## 原理
+
+### 为什么要规定上电时序
+
+单电源系统只要电压够了就启动，多电源系统（核心 + IO + 模拟 + 外设）则常有三类约束：
+
+1. **倒灌与闩锁**：核心电压未建立时 IO 先出现高电平，电流经 IO 保护二极管倒灌进核心域，轻则漏电、重则闩锁或损坏；
+2. **初始化顺序**：芯片要求核心先于 IO，或模拟电源先于数字，具体顺序只能查对应器件手册的 *Power-Up Sequencing*；
+3. **总线状态**：I2C/SPI 外设与主控不在同一时刻上电时，从机可能在上电瞬间误采样到错误起始条件，导致总线卡死。
+
+没有放之四海皆准的顺序，**以芯片数据手册/参考手册为准**。工程上常见的两类是「核心先、IO 后」或「IO 先、核心后」，差别取决于芯片内部 ESD 结构与上电复位设计，不能凭经验拍脑袋。
+
+### 三种常用时序控制手段
+
+| 手段 | 原理 | 优点 | 局限 |
+| --- | --- | --- | --- |
+| **使能级联** | 前一级电源的 Power Good（PG）接后一级的 EN | 简单、跟随真实电压而非固定时间 | 需要 PG 开漏/推挽匹配，级联延迟叠加 |
+| **RC 延时** | EN 脚加 RC，电压过阈值后使能 | 成本最低 | 阈值分散、温漂大、上电复位时电荷残留不可靠 |
+| **专用 sequencer / PMIC** | 芯片内部定时与状态机 | 多路可配置顺序、故障联动 | 成本高，配置与调试复杂 |
+
+```mermaid
+flowchart LR
+  VIN["输入 5V"] --> LDO1["LDO/DCDC 1<br/>3.3V IO"]
+  LDO1 -->|"PG1"| EN2["EN2"]
+  VIN --> LDO2["LDO/DCDC 2<br/>1.8V 核心"]
+  EN2 --> LDO2
+  LDO2 -->|"PG2"| RST["复位监控 / MCU NRST"]
+  LDO1 -->|"电压监测"| SUP["Supervisor<br/>门限 + 延时"]
+  SUP --> RST
+  RST --> MCU["MCU / SoC"]
+```
+
+### RC 延时的估算与误差
+
+EN 脚经电阻 `R` 上拉到输入 `Vin`，经电容 `C` 接地，阈值 `Vth` 时延时约为：
+
+```text
+t ≈ -R · C · ln(1 - Vth / Vin)
+```
+
+例：`R = 100 kΩ`、`C = 1 µF`、`Vin = 3.3 V`、`Vth = 1.2 V` 时，`t ≈ 100k × 1µF × 0.453 ≈ 45 ms`。这个公式只适合粗略估算：电容容差常见 ±20%，EN 阈值随温度和器件批次漂移，GPIO 使能脚还有漏电流，**不要用 RC 去做精确的毫秒级时序**。如果芯片只要求「至少 10 ms」，留 2–3 倍余量；如果要求严格顺序或故障联动，用 supervisor/sequencer。
+
+### Power Good 与复位监控
+
+- **PG 是输出，不是输入**。开漏 PG 必须外接上拉（常见 10 k–100 kΩ 到目标域），忘记上拉会导致后级永远不使能或电平不确定；
+- **PG 极性**：很多芯片 PG 低有效（复位/未就绪时拉低），也有高有效；原理图和丝印要统一标 `/PG` 或 `PG`，不要凭名字猜；
+- **复位监控（Supervisor）** 与 RC 复位不同：它有精确的检测门限、迟滞和固定复位保持时间 `t_reset`，能在电源上电慢、掉电慢、瞬间跌落时都保持可靠复位。选型看四个参数：检测电压与精度、迟滞、复位超时、输出类型（开漏/推挽、低有效/高有效）；
+- **Brownout（欠压）**：电池供电时电压缓慢下降，若 MCU 在低于最低工作电压时仍继续执行，可能写坏 Flash/EEPROM。除了 MCU 内部 BOR/BOD，外部 supervisor 可以更早拉复位；软件侧在 ADC 监测到电压低于阈值时也应停止写操作并进入安全状态。
+
+### 软硬件如何配合
+
+| 层次 | 该做什么 | 验证什么 |
+| --- | --- | --- |
+| 电源电路 | 按手册排上下电顺序；PG 上拉；EN 默认态确定（下拉/上拉不要浮空） | 各级 PG/EN 电平、上电斜率、掉电顺序 |
+| 复位电路 | 选带迟滞的 supervisor，复位保持时间覆盖电源稳定与晶振起振时间 | 慢上电、快上电、短时跌落时复位是否干净 |
+| 固件启动 | 等 `PG` 全部有效再释放外设；启动后读复位原因寄存器 | 复位原因可区分上电/看门狗/欠压 |
+| 运行时监测 | 周期读电源轨 ADC（分压 + 滤波），连续多次低于门限才判定欠压 | 阈值迟滞、去抖时间、写操作前检查 |
+
+## 怎么做
+
+### 第一步：画出时序预算表
+
+把每一路电源的「最小值/典型值/最大值、爬升时间、PG 门限、后级 EN 阈值、允许延迟」列成表。例如：
+
+| 轨 | 标称 | 允许范围 | PG 有效阈值 | 后级要求 |
+| --- | --- | --- | --- | --- |
+| 3V3_IO | 3.3 V | ±3% | > 3.0 V | 上电后 5–20 ms 使能 1V8 |
+| 1V8_CORE | 1.8 V | ±2% | > 1.71 V | 稳定后 ≥ 10 ms 释放复位 |
+| 1V2_ANA | 1.2 V | ±1% | > 1.14 V | 与 1V8 同序或先于 1V8（按手册） |
+
+没有这张表，就无法判断「延时 10 ms 够不够」或「哪一路掉了必须关机」。
+
+### 第二步：原理图检查清单
+
+1. 每路 EN 是否有确定默认态（上电复位期间不能被浮空误导通）；
+2. 开漏 PG 是否上拉到**对应逻辑域**，上拉电阻是否与后级输入漏电流匹配；
+3. 级联时是否考虑前级掉电：后级是否会因 PG 变低而关断，是否存在通过 PG 线反向供电；
+4. supervisor 的 `VDD` 接在哪一路、检测脚接哪一路；检测脚分压电阻精度是否足够；
+5. 大容量负载与 DC-DC 软启动/限流是否匹配，避免前级被拉塌导致后级反复重启；
+6. 复位按钮与 supervisor 输出如何并联，避免按钮按下时把 supervisor 输出短路。
+
+### 第三步：固件里做「带超时的等待」
+
+不要在启动时无限等待 PG 或传感器就绪：
+
+```c
+/* 示意：等待电源轨均就绪，带超时与复位原因记录 */
+#include <stdbool.h>
+#include <stdint.h>
+
+extern bool power_3v3_good(void);
+extern bool power_1v8_good(void);
+extern uint32_t millis(void);
+extern void log_error(const char *msg);
+extern void system_reset(void);
+
+static bool wait_all_rails_ready(uint32_t timeout_ms)
+{
+    const uint32_t t0 = millis();
+    while (!(power_3v3_good() && power_1v8_good())) {
+        if ((uint32_t)(millis() - t0) >= timeout_ms) {
+            log_error("power rails not ready before timeout");
+            return false;
+        }
+        /* 让出 CPU，避免启动阶段忙等触发看门狗或阻塞其他任务 */
+    }
+    return true;
+}
+
+void board_bringup(void)
+{
+    if (!wait_all_rails_ready(200u)) {
+        /* 记录复位/故障标志后进入安全状态或复位 */
+        system_reset();
+    }
+    /* 再释放外设复位、初始化总线与外设 */
+}
+```
+
+:::warning[启动等待里不要喂看门狗]
+如果启动阶段卡在等待某路电源，而看门狗已被提前启动又有人持续喂狗，板子会停在半启动状态既不工作也不复位。让看门狗覆盖启动全过程，或者把等待限制在有明确超时的循环里。
+:::
+
+### 第四步：运行时电压监测（带迟滞与去抖）
+
+ADC 采样有噪声，单次低于阈值就触发欠压会误动作。用「连续 N 次 + 迟滞」：
+
+```c
+#define VBAT_LOW_MV      3300u   /* 进入欠压门限 */
+#define VBAT_RECOVER_MV  3450u   /* 恢复门限，形成迟滞 */
+#define VBAT_CONFIRM_N   5u      /* 连续 5 次确认 */
+
+static bool battery_low = false;
+static uint8_t low_cnt = 0;
+
+void battery_monitor_task(uint32_t vbat_mv)
+{
+    if (!battery_low) {
+        if (vbat_mv < VBAT_LOW_MV) {
+            if (++low_cnt >= VBAT_CONFIRM_N) {
+                battery_low = true;
+                /* 停止 Flash/EEPROM 写入，关闭大负载，发告警 */
+            }
+        } else {
+            low_cnt = 0;
+        }
+    } else if (vbat_mv > VBAT_RECOVER_MV) {
+        battery_low = false;
+        low_cnt = 0;
+    }
+}
+```
+
+## 验证
+
+### 1. 示波器时序验收
+
+至少四通道同时抓：`3V3`、`1V8`、`PG/EN`、`NRST`。触发放在输入电源上升沿，分别测：
+
+| 场景 | 判据 |
+| --- | --- |
+| 正常冷启动 | 各轨顺序正确；前级稳定后才使能后级；NRST 在所有轨稳定 + 规定延时后才释放 |
+| 慢上电（可调电源缓升） | 上电过程中 NRST 始终保持有效，不发生半启动或多次复位 |
+| 掉电 | 掉电顺序符合手册；掉电过程中无 IO 倒灌；再次上电可正常启动 |
+| 短时跌落（brownout） | 跌落低于门限时可靠复位；恢复后复位原因可读；无配置/日志写坏 |
+| 反复开关 100 次 | 启动时间一致，无偶发黑屏/卡死 |
+
+测上电时序时注意探头接地：多个探头地夹接同一地平面，使用短地线，避免把探头电容并在复位或 EN 节点上改变波形（尤其是高阻 RC 节点，10× 探头也可能影响毫秒级延时）。
+
+### 2. 固件判据
+
+- 上电后打印/记录复位原因，能区分 `POR`、`BROWNOUT`、`WATCHDOG`、`SOFTWARE`；
+- 在欠压门限附近用可调电源缓慢上下扫，确认进入/退出欠压状态有迟滞、不抖动；
+- 在欠压状态下触发一次配置保存，确认业务拒绝写或延迟写，数据不损坏。
+
+### 3. 与电源完整性测量配合
+
+纹波、瞬态跌落与负载阶跃的测量方法见 [电源完整性](./05-power-integrity) 和 [示波器与探头](../measurement/01-oscilloscope)；如果跌落只在某个外设开启瞬间发生，先查该外设的浪涌电流与前级限流，而不是盲目加大复位延时。
+
+## 常见坑
+
+- **开漏 PG 忘记上拉**：后级 EN 浮空，表现为「有时能开有时不能」；
+- **RC 复位电容残留电荷**：快速断电再上电时电容没放干净，复位脉冲变窄或消失，MCU 起不来；
+- **复位保持时间不够**：晶振起振慢或电源爬升慢，MCU 在电压不足时就跑起来，表现为偶发 HardFault 或 Flash 读错；
+- **只按标称延时设计**：电容 ±20%、阈值漂移与温度会让 10 ms 变成 5 ms 或 20 ms；
+- **用 GPIO 直接驱动大容量 EN 电容**：浪涌超过 GPIO 限流，或把 GPIO 拉出异常电平；
+- **忽略掉电顺序**：上电顺序对了但掉电时 IO 先掉、核心后掉，仍可能倒灌；
+- **软件单次 ADC 判欠压**：噪声触发误动作，必须加确认次数与迟滞；
+- **低功耗模式误触发复位**：休眠时电源轨被关断，supervisor 拉复位；需要区分「主动断电」与「故障欠压」，查 supervisor 是否支持输出禁用或改由 MCU 控制。
+
+## 下一步
+
+- 检查电源轨噪声与去耦 → [电源完整性](./05-power-integrity)
+- 外部输入保护 → [保护电路](./06-protection)
+- 信号电平与接口 → [电平与接口](../power-levels)
+- 遇到反复重启先按症状查 → [现场排障速查](../../reference/debug-symptoms)
+- 想主动制造欠压验证恢复路径 → [故障注入](../../software/testing/03-fault-injection)
+
+## 参考资料
+
+1. Espressif，*ESP Hardware Design Guidelines*：电源入口、去耦、上电/复位与使能信号的布局与检查建议（具体门限以所用芯片数据手册为准）。[https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32/index.html](https://documentation.espressif.com/esp-hardware-design-guidelines/en/latest/esp32/index.html)
+2. STMicroelectronics，*STM32F10xxx Reference Manual (RM0008)*：电源监控、PVD 可编程电压检测器与欠压复位相关章节。[https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf)
+3. Texas Instruments，*TPS3808 低静态电流复位监控器（产品页与数据手册）*：可调检测门限、迟滞、可编程复位延时与开漏输出等参数示例。[https://www.ti.com/product/TPS3808](https://www.ti.com/product/TPS3808)
+4. Texas Instruments，*Power Supply Sequencing（电源时序设计资料索引）*：多轨系统上电顺序、级联与 sequencer 方案的工程背景。[https://www.ti.com/power-management/power-supply-sequencing/overview.html](https://www.ti.com/power-management/power-supply-sequencing/overview.html)
+5. Arm，*CMSIS-Core / Cortex-M 处理器文档*：复位、异常优先级与系统复位原因相关寄存器说明。[https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html](https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html)

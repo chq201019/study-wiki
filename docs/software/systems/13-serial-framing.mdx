@@ -1,0 +1,312 @@
+---
+title: "串口应用层分帧：帧头、长度、CRC 与状态机解析"
+description: "MCU 之间、MCU 与上位机之间的自定义二进制协议设计：帧头与转义、长度上限、CRC-16 校验范围、半包/粘包/错位重同步、超时与序号重传，以及可单测的状态机解析器。"
+sidebar_position: 13
+tags: ["软件编程"]
+---
+
+# 串口应用层分帧：帧头、长度、CRC 与状态机解析
+
+**这页解决什么问题**：UART 只保证「字节按顺序到」，不保证「一条消息完整到」。你按 `AA 55 01 02 ...` 发一条命令，板子有时收全、有时只收到半条、有时把上一条的尾巴当成新帧头，偶发一次还能靠重启解释，现场每天几十次就变成「设备偶尔不响应」。
+
+这页和 [TCP 分帧](./05-tcp-framing) 的分工：那一页讲流式连接里的三种消息边界；这一页聚焦**嵌入式串口/RS-485 上的二进制协议**，把帧格式、校验、重同步、应答与超时做成一套能写进固件、也能被单测覆盖的方案。串口外设本身的配置见 [I2C / SPI / UART](../../course/l4-peripherals/i2c-spi-uart)，Modbus 这类现成协议见 [Modbus](../../hardware/fieldbus/02-modbus)。
+
+## 问题场景
+
+一条典型的偶发故障长这样：
+
+- 发送端一次写 64 字节，接收端中断每字节进一次，主循环忙的时候一次性读到 12 字节——**半包**；
+- 两条命令背靠背到达，接收缓冲里一次读到 80 字节——**粘包**；
+- 上电时线路上的毛刺或上一帧的残尾被误认成帧头，解析器从此错位——**失步**；
+- 帧头对了、长度也对了，但内容里有一个 bit 翻转，固件仍然照单执行——**缺校验**；
+- 命令发出后应答丢了，发送端无限重发，执行端把同一条「开阀」执行了三次——**缺序号与幂等**。
+
+## 原理
+
+### 帧格式先定死，再写代码
+
+一套够用、好排查的二进制帧至少包含四段：
+
+```text
++------+------+-----+------+---------+-------+--------+
+| SOF0 | SOF1 | LEN | SEQ  | CMD     | DATA  | CRC16  |
+| 0xAA | 0x55 | u16 | u8   | u8      | N B   | 2 B    |
++------+------+-----+------+---------+-------+--------+
+```
+
+| 字段 | 建议 | 作用 |
+| --- | --- | --- |
+| **SOF** | 两个固定字节，例如 `AA 55` | 找帧边界；单字节帧头容易被数据命中，两字节明显更稳 |
+| **LEN** | 固定 2 字节小端，**只表示后续 DATA 长度** | 接收端先判上限，再决定收多少；不要含帧头与 CRC，避免「长度字段算错」引发歧义 |
+| **SEQ** | 0–255 循环序号 | 应答匹配、重复帧识别；比较回绕时用无符号差值，不要写 `seq > last_seq` |
+| **CMD** | 1 字节命令号 | 区分请求/应答/事件；与 DATA 一起纳入校验 |
+| **DATA** | 0–`MAX_PAYLOAD` 字节 | 负载 |
+| **CRC16** | 2 字节，覆盖从 SOF 到 DATA 的全部字节 | 发现位翻转、截断与拼接错误；**不要把 CRC 本身算进去** |
+
+两条硬约束先写进协议文档：
+
+1. **LEN 有明确上限**，例如 `MAX_PAYLOAD = 256`。收到超过上限的 LEN 必须立刻判定为「失步」，丢弃并重新找帧头，绝不能拿去 `malloc` 或读进定长数组；
+2. **CRC 覆盖所有控制字段**。只校验 DATA 不校验 LEN/CMD/SEQ，长度字段被打错时会出现「校验通过但拼出另一条命令」的灾难。
+
+### 三种常见分帧方式的取舍
+
+| 方式 | 例子 | 优点 | 代价 |
+| --- | --- | --- | --- |
+| **分隔符 + 转义** | PPP 的 `7E` 帧界、`7D` 转义（RFC 1662） | 不需要长度字段，天然适合变长文本 | 数据里的特殊字节要转义，最坏长度膨胀约一倍；逃逸逻辑写错会漏帧 |
+| **长度前缀** | 本页 `LEN + DATA + CRC` | 解析简单、可预分配、适合二进制 | 需要防超大 LEN；失步后要靠帧头+CRC 重同步 |
+| **固定长度** | 传感器 8 字节周期帧 | 最容易解析 | 无扩展性，任何字段变化都要改协议版本 |
+
+嵌入式控制命令大多字段固定、载荷不大，**长度前缀 + 双字节帧头 + CRC16** 是成本最低的折中。若走 RS-485 多机总线，还要叠加地址字段与收发器方向切换延时，见 [RS-485](../../hardware/fieldbus/01-rs485)。
+
+### CRC-16 选择与自检向量
+
+不同 CRC 的参数（多项式、初值、是否反射、结果异或）不同，**名字相同也可能参数不同**，协议文档必须写全四项参数。常用的三种：
+
+| 名称 | 多项式 | 初值 | 反射 | 结果异或 | `"123456789"` 的校验值 |
+| --- | --- | --- | --- | --- | --- |
+| CRC-16/CCITT-FALSE | `0x1021` | `0xFFFF` | 否 | `0x0000` | `0x29B1` |
+| CRC-16/XMODEM | `0x1021` | `0x0000` | 否 | `0x0000` | `0x31C3` |
+| CRC-16/MODBUS | `0x8005`（反射 `0xA001`） | `0xFFFF` | 是 | `0x0000` | `0x4B37` |
+
+用 `"123456789"` 的校验值做实现自检：如果代码算出来不是上表对应值，先别急着查串口，**CRC 实现本身就没对齐参数**。
+
+### 接收端状态机：一次处理一个字节
+
+解析器不要写成「读满一整帧再判断」，而是逐字节推进的状态机：
+
+```mermaid
+stateDiagram-v2
+  [*] --> WAIT_SOF0
+  WAIT_SOF0 --> WAIT_SOF1: 收到 0xAA
+  WAIT_SOF1 --> WAIT_SOF0: 不是 0x55
+  WAIT_SOF1 --> LEN_LO: 收到 0x55
+  LEN_LO --> LEN_HI: 收到长度低字节
+  LEN_HI --> WAIT_DATA: 长度 0 且合法 / 长度合法
+  LEN_HI --> WAIT_SOF0: 超 MAX_PAYLOAD
+  WAIT_DATA --> WAIT_DATA: 继续收 DATA
+  WAIT_DATA --> WAIT_CRC_LO: 收满 LEN
+  WAIT_CRC_LO --> WAIT_CRC_HI: 收到 CRC 低字节
+  WAIT_CRC_HI --> DONE: 收到 CRC 高字节
+  DONE --> WAIT_SOF0: 校验通过投递 / 失败丢弃
+```
+
+关键点：
+
+- **重同步靠「错一字节退一字节」**。如果只在整帧失败时清空缓冲，真实帧头可能已经被一起吃掉了。更稳的做法是保存最近收到的字节窗口，校验失败时从头找下一个 `AA 55`，或者干脆让 `WAIT_SOF0` 状态只负责等 `AA`、`WAIT_SOF1` 失败时回到 `WAIT_SOF0` 并重新判断当前字节是不是新的 `AA`；
+- **长度字段先判合法性再接收载荷**。`LEN > MAX_PAYLOAD` 直接丢弃当前候选帧；
+- **收帧超时**。帧内字节间隔超过约 20–50 ms（按波特率与设备响应调整，例如 115200 bps 下 50 ms 足够）就复位状态机，避免半帧永远挂在缓冲里；
+- **解析与业务解耦**。ISR 只把字节写入环形缓冲；主循环或专用任务做状态机解析，校验通过后投递到队列。不要在中断里跑回调、打印日志或做 Flash 写入。
+
+### 应答、重传与幂等
+
+有请求/应答的链路必须回答三个问题：
+
+| 问题 | 做法 |
+| --- | --- |
+| 应答怎么对上请求？ | 应答帧回带同一个 `SEQ`；发送端维护待确认表，收到同序号应答才清除 |
+| 应答丢了怎么办？ | 超时重发，重发次数有上限（例如 3 次）且退避；超过上限上报链路故障并停发，避免雪崩 |
+| 重发导致命令重复执行怎么办？ | 接收端按 `SEQ` + 发送端地址去重：已执行过的序号回「上次结果」而不是再执行一次；写操作必须幂等或带事务号 |
+| 请求发出但设备正在忙？ | 回明确的忙/拒绝应答（带错误码），不要静默丢弃，否则发送端只能等到超时 |
+| 序号回绕怎么比较新旧？ | 用 8 位无符号差值：`(int8_t)(a - b) > 0`，不要直接比较大小 |
+
+协议里还要留**版本字段或命令号区间**：升级后新命令旧设备要能回「不支持」而不是当成未知长度导致失步。
+
+## 怎么做
+
+### 第一步：把帧写成文档
+
+在仓库里放一份 `PROTOCOL.md`，至少写清：
+
+1. 物理层：波特率、数据位、校验位、停止位、是否需要 RS-485 方向控制；
+2. 字节序：多字节字段统一小端或大端；
+3. 帧结构、各字段偏移与长度、最大载荷；
+4. CRC 参数与覆盖范围，附 `"123456789"` 的期望值；
+5. 命令表：命令号、请求载荷、应答载荷、是否幂等、超时与重试次数；
+6. 错误码与失步恢复策略。
+
+### 第二步：先写编解码与测试向量，再接串口
+
+主机测试时不需要真实串口，直接把字节数组喂给解析器。下面是一个可单测的 C 解析器，接口固定为「逐字节喂入 + 成帧时输出一帧」，便于在 PC 上用 Unity 跑测试（参见 [单元测试](../testing/01-unit-test)）。
+
+```c
+#include <stdint.h>
+#include <string.h>
+
+#define FRAME_SOF0      0xAAu
+#define FRAME_SOF1      0x55u
+#define FRAME_MAX_DATA  256u
+/* SOF0 SOF1 LEN(2) SEQ CMD DATA(N) CRC(2) */
+#define FRAME_OVERHEAD  8u
+#define FRAME_MAX_SIZE  (FRAME_OVERHEAD + FRAME_MAX_DATA)
+
+typedef struct {
+    uint8_t  sof0, sof1;
+    uint16_t len;
+    uint8_t  seq, cmd;
+    uint8_t  data[FRAME_MAX_DATA];
+    uint16_t crc;                    /* 在线路上按小端传输 */
+} frame_t;
+
+typedef struct {
+    uint8_t  buf[FRAME_MAX_SIZE];
+    uint16_t len;                    /* 已收集字节数 */
+    uint16_t expected;               /* 收完 LEN 后的整帧长度，0 表示未知 */
+} frame_parser_t;
+
+void frame_parser_init(frame_parser_t *p)
+{
+    p->len = 0;
+    p->expected = 0;
+}
+
+/* CRC-16/CCITT-FALSE: poly 0x1021, init 0xFFFF, no reflect, xorout 0x0000 */
+static uint16_t crc16_ccitt_false(const uint8_t *data, uint16_t len)
+{
+    uint16_t crc = 0xFFFFu;
+    for (uint16_t i = 0; i < len; i++) {
+        crc ^= (uint16_t)data[i] << 8;
+        for (int b = 0; b < 8; b++) {
+            crc = (crc & 0x8000u) ? (uint16_t)((crc << 1) ^ 0x1021u)
+                                  : (uint16_t)(crc << 1);
+        }
+    }
+    return crc;
+}
+
+static void parser_reset(frame_parser_t *p)
+{
+    p->len = 0;
+    p->expected = 0;
+}
+
+/* 校验失败或长度非法时，从已收字节里找下一个可能的帧头，避免连带丢掉后续帧 */
+static void parser_resync(frame_parser_t *p)
+{
+    for (uint16_t i = 1; i < p->len; i++) {
+        if (p->buf[i] != FRAME_SOF0) continue;
+        if (i + 1 < p->len && p->buf[i + 1] != FRAME_SOF1) continue;
+        uint16_t remain = (uint16_t)(p->len - i);
+        memmove(p->buf, p->buf + i, remain);
+        p->len = remain;
+        p->expected = 0;
+        return;
+    }
+    parser_reset(p);
+}
+
+/* 返回 1 表示形成一帧且 CRC 通过，结果写入 out；返回 0 继续收 */
+int frame_parser_feed(frame_parser_t *p, uint8_t byte, frame_t *out)
+{
+    if (p->len == 0 && byte != FRAME_SOF0) return 0;
+    if (p->len >= FRAME_MAX_SIZE) parser_reset(p);
+
+    p->buf[p->len++] = byte;
+
+    if (p->len == 2 && p->buf[1] != FRAME_SOF1) {
+        parser_resync(p);            /* 也处理 AA AA 55 这种情况 */
+        return 0;
+    }
+
+    if (p->len == 4) {
+        uint16_t payload_len = (uint16_t)p->buf[2] | ((uint16_t)p->buf[3] << 8);
+        if (payload_len > FRAME_MAX_DATA) {
+            parser_resync(p);
+            return 0;
+        }
+        p->expected = (uint16_t)(FRAME_OVERHEAD + payload_len);
+    }
+
+    if (p->expected == 0 || p->len < p->expected) return 0;
+
+    uint16_t crc_calc = crc16_ccitt_false(p->buf, (uint16_t)(p->expected - 2u));
+    uint16_t crc_wire = (uint16_t)p->buf[p->expected - 2u]
+                      | ((uint16_t)p->buf[p->expected - 1u] << 8);
+    if (crc_calc != crc_wire) {
+        parser_resync(p);
+        return 0;
+    }
+
+    out->sof0 = p->buf[0];
+    out->sof1 = p->buf[1];
+    out->len  = (uint16_t)(p->expected - FRAME_OVERHEAD);
+    out->seq  = p->buf[4];
+    out->cmd  = p->buf[5];
+    memcpy(out->data, p->buf + 6, out->len);
+    out->crc  = crc_wire;
+    parser_reset(p);
+    return 1;
+}
+```
+
+对应编码函数把 CRC 附在末尾即可：
+
+```c
+/* 返回整帧字节数；buf 容量至少为 8 + data_len */
+uint16_t frame_build(uint8_t *buf, uint8_t seq, uint8_t cmd,
+                     const uint8_t *data, uint16_t data_len)
+{
+    uint16_t total = (uint16_t)(FRAME_OVERHEAD + data_len);
+    buf[0] = FRAME_SOF0;
+    buf[1] = FRAME_SOF1;
+    buf[2] = (uint8_t)(data_len & 0xFFu);
+    buf[3] = (uint8_t)(data_len >> 8);
+    buf[4] = seq;
+    buf[5] = cmd;
+    if (data_len > 0) memcpy(buf + 6, data, data_len);
+    uint16_t crc = crc16_ccitt_false(buf, (uint16_t)(6u + data_len));
+    buf[total - 2u] = (uint8_t)(crc & 0xFFu);
+    buf[total - 1u] = (uint8_t)(crc >> 8);
+    return total;
+}
+```
+
+## 验证
+
+### 1. 主机端测试向量（不接板子也能跑）
+
+| 用例 | 输入 | 期望 |
+| --- | --- | --- |
+| 标准帧 | 合法帧一次喂完 | 返回 1，字段与输入一致 |
+| 逐字节喂 | 把合法帧拆成单字节喂 | 最终仍返回 1，内容一致 |
+| 粘包 | 两条合法帧拼在一起喂 | 连续返回 2 次，各自内容正确 |
+| 帧前噪声 | 在合法帧前加任意非 `AA/55` 字节 | 仍能同步到合法帧 |
+| 假帧头 | `AA AA 55 ...` | 第二个 `AA` 起来后正确识别 |
+| 超大长度 | `LEN = 0xFFFF` | 不越界、不分配、回到找帧头状态 |
+| 位翻转 | DATA 或 LEN 中翻转 1 bit | CRC 拒绝，不投递业务 |
+| 截断 | 帧只发一半后停 50 ms | 超时复位状态机，下一次正常帧可收 |
+| 重复请求 | 相同 SEQ 的请求发两次 | 业务只执行一次，第二次返回缓存结果 |
+
+### 2. 上板/台架验证
+
+1. 用 USB-UART 接 PC，先发单帧确认往返；
+2. 用脚本一次发 1000 条递增 SEQ 的帧，统计丢失率、CRC 错误率与重传次数；
+3. 拔插/短接干扰或人为丢字节，确认解析器能重新同步而不是卡死；
+4. 用逻辑分析仪看实际字节流，确认 RS-485 方向切换时首尾字节没有被截掉（见 [电流测量与逻辑分析仪](../../hardware/measurement/02-current-logic)）；
+5. 把测试固件接上故障注入用例（丢包、延迟、错包），见 [故障注入](../testing/03-fault-injection)。
+
+## 常见坑
+
+- **长度字段包含不包含自身、CRC 覆盖哪些字节没有写清**：发送端和接收端各按各的理解，现场永远差两个字节；
+- **只用单字节帧头**：数据里出现 `0xAA` 就误触发，表现为偶发乱帧；
+- **校验失败后清空整个接收缓冲**：把后面的合法帧一起丢掉；应保留最近窗口重新找帧头；
+- **在 ISR 里调用回调或打印**：中断耗时、重入、栈溢出；ISR 只收字节进环形缓冲；
+- **忽略 `LEN` 上限**：恶意或毛刺长度导致越界/分配失败；
+- **重试没有上限**：对端掉线时发送端被重试占满，连本地其他任务都跑不动；
+- **命令不幂等又直接重发**：现场表现为「偶尔执行两次」；
+- **多字节字段强转指针**：`*(uint16_t*)buf` 在 Cortex-M0/对齐敏感平台上会触发 HardFault 或读到错位数据，应逐字节拼装或使用 `memcpy`；
+- **CRC 参数对不上**：实现的是 XMODEM、文档写的是 CCITT-FALSE，自检向量能第一时间发现。
+
+## 下一步
+
+- 要理解串口外设与中断/DMA：看 [I2C / SPI / UART](../../course/l4-peripherals/i2c-spi-uart)；
+- 要接 TCP/网络侧的分帧与心跳：看 [TCP 粘包与协议设计](./05-tcp-framing) 与 [物联网通信协议](../iot-protocols)；
+- 要验证丢包/错包下的表现：看 [故障注入](../testing/03-fault-injection)；
+- 要让另一个模型做只读评审：看 [只读 Code Review](../../ai-coding/review)。
+
+## 参考资料
+
+1. Modbus 组织，*MODBUS over Serial Line Specification and Implementation Guide V1.02*。支撑本文：串行链路帧边界、地址/功能码/CRC 字段与超时概念。[https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf](https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf)
+2. RFC 1662，*PPP in HDLC-like Framing*。支撑本文：`0x7E` 帧界与 `0x7D` 转义、字节填充与控制字符转义规则。[https://www.rfc-editor.org/rfc/rfc1662](https://www.rfc-editor.org/rfc/rfc1662)
+3. Greg Cook，*Catalogue of parametrised CRC algorithms（CRC-16 部分）*。支撑本文：CRC-16/CCITT-FALSE、CRC-16/XMODEM、CRC-16/MODBUS 的多项式、初值、反射与 `"123456789"` 校验值。[https://reveng.sourceforge.io/crc-catalogue/16.htm](https://reveng.sourceforge.io/crc-catalogue/16.htm)
+4. Linux 内核文档，*TTY & Serial 子系统*。支撑本文：串口驱动分层、线路规程、缓冲与超时处理的背景。[https://docs.kernel.org/driver-api/tty/index.html](https://docs.kernel.org/driver-api/tty/index.html)
+5. FreeRTOS 文档，*Tasks and Queues / Interrupt Management*。支撑本文：ISR 只做简短操作、用队列/环形缓冲把处理交给任务的实践依据。[https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines](https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/00-Tasks-and-co-routines)

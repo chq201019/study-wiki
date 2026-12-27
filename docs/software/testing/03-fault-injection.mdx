@@ -1,0 +1,225 @@
+---
+title: "故障注入：把偶发崩溃变成可复现用例"
+description: "掉电、栈溢出、内存越界、总线丢包与传感器卡死怎么在测试里主动制造：主机替身注入、目标板栈哨兵/MPU/看门狗验证、切电台架、故障注入接口与验收矩阵。"
+sidebar_position: 3
+tags: ["软件编程"]
+---
+
+# 故障注入：把偶发崩溃变成可复现用例
+
+**这页解决什么问题**：实验室里跑一周没事，装到现场一个月坏三块；只在断电瞬间丢配置；通信偶发一帧错误就死机；传感器 I2C 卡死后任务永远等在那里。这些故障靠「多用一会儿」碰不到，靠「小心点写」防不住。
+
+**和站内其他页的分工**：[单元测试](./01-unit-test) 用替身把硬件摘出去，[HIL 与 CI](./02-hil-ci) 把真板子接进回归；这一页只做一件事——**在测试里主动制造故障**，让「要是掉电/丢包/栈溢出会怎样」从口头假设变成有断言、可重复的用例。掉电一致性的原理在 [掉电与寿命](../../hardware/storage/02-powerloss-wear)，看门狗细节在 [08 看门狗](../../chips/stm32/watchdog)。
+
+## 问题场景
+
+三个真实味道很重的问题：
+
+1. **掉电丢配置**：设备每小时写一次配置，现场偶尔停电后再上电恢复成出厂值。你怀疑是 Flash 写一半掉电，但没有一次掉电测试，只能猜；
+2. **栈溢出在远处爆炸**：某个任务偶尔 HardFault，堆栈回溯指向一个完全无关的库函数。增大栈之后「好了」，没人知道原来哪个函数吞掉了栈；
+3. **总线卡死让整机假死**：I2C 从机被静电打懵，SDA 被拉低不放，驱动里的 `while` 等标志位永远不结束，看门狗又因为主循环里有人喂狗而不触发。
+
+它们分别对应三类注入：**存储/电源故障、软件资源故障、外部器件/通信故障**。
+
+## 原理
+
+### 故障注入的三层位置
+
+| 层次 | 注入什么 | 手段 | 能证明什么 | 证明不了什么 |
+| --- | --- | --- | --- | --- |
+| **主机替身层** | 函数返回错误、超时、乱序、空指针 | fake/mock、fault hook、编译期替身 | 业务逻辑对错误的处理路径 | 真实硬件时序与电气问题 |
+| **目标板软件层** | 栈溢出、断言失败、任务卡死、看门狗 | 栈填充、MPU 保护区、故意死循环、断言 | 检测机制与恢复路径生效 | 电源跌落、Flash 半写 |
+| **环境/硬件层** | 掉电、电压跌落、线缆断、总线干扰 | 切电台架、可编程电源、继电器、故障代理 | 掉电一致性、上电复位、重连与恢复 | 长期老化与批次差异（需另做可靠性试验） |
+
+三层缺一不可，但顺序是**先便宜的后贵的**：能在主机上注入的错误不要搬上板子；能在台架上用继电器复现的掉电不要等现场。
+
+### 故障注入要可重复、可关闭
+
+注入点必须满足三条：
+
+- **默认关闭**：正式固件里注入代码不参与或编译期裁剪，不允许「测试用宏」漏进量产；
+- **可指定次数/位置**：例如「第 3 次读 Flash 返回错误」「第 100 次写后切电」，而不是随机碰运气；
+- **有明确预期**：每个注入用例都写清「应进入什么状态、留下什么证据、不允许出现什么」。
+
+```mermaid
+flowchart LR
+  A["测试开始"] --> B["设置故障计划<br/>第 N 次操作失败 / 延时 T 切电"]
+  B --> C["执行业务流程"]
+  C --> D{"命中注入点?"}
+  D -->|是| E["按计划返回错误 / 卡住 / 断电"]
+  D -->|否| C
+  E --> F["观察安全状态<br/>错误码 / 复位原因 / 数据校验"]
+  F --> G{"符合预期?"}
+  G -->|是| H["记录通过"]
+  G -->|否| I["保留日志与波形<br/>修复后重跑"]
+```
+
+### 软件层的四类高频故障
+
+| 故障 | 怎么主动制造 | 应该观察什么 |
+| --- | --- | --- |
+| **栈溢出/踩栈** | 启动时把栈空间填 `0xA5` 并定期检查高水位；触发深层递归或大局部数组 | 栈哨兵是否被改写、溢出钩子是否触发、相邻任务数据是否被破坏 |
+| **堆耗尽/碎片** | 把堆限制到真实上限，循环分配释放不同大小块 | 分配失败是否被检查、是否优雅降级而不是空指针 |
+| **任务卡死/死锁** | 在任务里故意 `while(1)` 不喂狗，或持锁不释放 | 看门狗是否复位、复位原因是否记录、重启后是否恢复服务 |
+| **断言/参数错误** | 传入非法长度、空指针、越界索引 | 返回错误码而不是继续执行；日志能否定位到调用点 |
+
+FreeRTOS 提供了两个常用钩子：`configCHECK_FOR_STACK_OVERFLOW`（方法 1 检查栈指针，方法 2 在任务切换时检查栈末尾哨兵字节）与 `vApplicationStackOverflowHook()`。方法 2 能抓到更多溢出，但需要任务被切出去才检查；**溢出后立即踩坏别的内存时仍可能救不回来**，所以它只能作为最后一道报警，不能替代 MPU 保护区或静态栈分析。
+
+### 掉电测试：关键是切在「正在写」的窗口
+
+Flash 写一次要经历擦除、编程、校验、提交几个阶段，窗口从几毫秒到几百毫秒不等。随机拔电十次常常一次都打不中，需要让切电时刻**扫描式覆盖**整个写入过程：
+
+1. 让设备进入「循环写一条记录」测试模式，每条记录带递增序号和 CRC；
+2. 台架在写入开始后的不同延时（例如 0、5、10、20、50、100、200、400 ms）逐个切电；
+3. 每次上电后读取数据，检查：**至少有一份完整旧记录或新记录、CRC 通过、序号单调、设备能正常启动**；
+4. 每个延时点重复多轮，并记录失败波形。
+
+:::warning[电容会让切电台架「切不干净」]
+只断输入端、不断负载，输入电容和去耦电容可能让板子继续跑几十毫秒，看起来「掉电测试全通过」其实根本没掉到欠压区。台架要在**负载侧**切断，或用可编程电源做快速下降沿并实测 `3V3` 轨跌落时间，确认掉电深度足够触发复位。
+:::
+
+### 通信与传感器故障：用代理，不改业务代码
+
+对上位机/网络链路，可以在主机上做故障代理：
+
+- **丢包**：按比例丢弃请求或应答，验证重试次数与退避；
+- **延迟/乱序**：把应答延迟超过超时，或让两个请求的应答乱序回来；
+- **错包**：翻转 1 bit 或截断长度，验证 CRC/分帧能拒绝（见 [串口应用层分帧](../systems/13-serial-framing)）；
+- **从机卡死**：模拟 SDA 一直被拉低、SPI MISO 恒高/恒低，验证驱动超时与总线恢复（发送 9 个时钟脉冲释放 SDA 等做法要按器件手册确认）。
+
+业务代码只通过统一接口访问外部，例如 `hal_i2c_read(addr, buf, len, timeout_ms)`；测试替身按计划返回 `-ETIMEDOUT`、`-EIO` 或延迟，而不是在业务里写 `#ifdef TEST`。
+
+## 怎么做
+
+### 第一步：列出「故障 × 不变式」清单
+
+不要只写「测试掉电」，要写清设备在任何时刻都必须满足的不变式：
+
+| 故障 | 不变式（必须始终成立） | 证据 |
+| --- | --- | --- |
+| 配置写入途中掉电 | 上电后要么旧配置、要么新配置，CRC 必须正确 | 连续 500 次切电后配置可用且序号非降 |
+| 总线读超时 | 任务在 `timeout_ms` 内返回错误，不永久阻塞 | 超时用例耗时 < 1 s，日志有错误码 |
+| 任务卡死 | 看门狗在设定窗口内复位，重启原因可读 | 串口打印复位原因或寄存器值 |
+| 栈溢出 | 溢出被检测到并进入安全状态（复位/报警），不静默跑飞 | 哨兵检查失败钩子被调用 |
+| 恶意长包 | 解析器丢弃且不越界 | 模糊测试无崩溃，内存检测无报错 |
+
+### 第二步：给测试留最小注入接口
+
+主机侧用一个 fault plan 结构，业务代码完全不感知：
+
+```c
+/* hal_flash.h：业务只依赖这个接口 */
+typedef enum { HAL_OK = 0, HAL_ERR_IO, HAL_ERR_TIMEOUT } hal_status_t;
+hal_status_t hal_flash_write(uint32_t offset, const uint8_t *data, size_t len);
+hal_status_t hal_flash_read(uint32_t offset, uint8_t *data, size_t len);
+
+/* 测试侧替身：按 op 计数，在第 N 次注入错误 */
+typedef struct {
+    int fail_write_at;   /* 0 表示不注入 */
+    int fail_read_at;
+    hal_status_t write_err;
+    hal_status_t read_err;
+    int write_calls;
+    int read_calls;
+} fault_plan_t;
+
+static fault_plan_t g_plan;
+
+hal_status_t hal_flash_write(uint32_t offset, const uint8_t *data, size_t len)
+{
+    (void)offset; (void)data; (void)len;
+    g_plan.write_calls++;
+    if (g_plan.fail_write_at > 0 && g_plan.write_calls == g_plan.fail_write_at) {
+        return g_plan.write_err;
+    }
+    return HAL_OK;
+}
+```
+
+配一条 Unity 用例：
+
+```c
+void test_config_write_retries_on_io_error(void)
+{
+    fake_flash_reset();
+    g_plan.fail_write_at = 3;          /* 前两次失败，第三次成功 */
+    g_plan.write_err = HAL_ERR_IO;
+
+    config_set("night_mode", "1");
+    TEST_ASSERT_EQUAL(HAL_OK, config_commit());
+
+    TEST_ASSERT_EQUAL_INT(3, g_plan.write_calls);
+    TEST_ASSERT_EQUAL_STRING("1", config_get("night_mode"));
+}
+```
+
+目标板上则把「出错路径」变成真实控制流：例如 `vApplicationStackOverflowHook` 里只做最小记录并触发复位，任务卡死用 `while (1) {}` 验证独立看门狗，而不是在调试器里暂停（调试时看门狗往往被停掉，**验证前必须恢复**）。
+
+### 第三步：台架自动化
+
+用一台可控电源或继电器 + 串口控制器搭切电台架，Python 驱动（`pyserial`）做循环：
+
+```python
+import time, serial
+
+ser = serial.Serial("/dev/ttyUSB0", 115200, timeout=2)  # 测试治具的串口
+
+for delay_ms in (0, 5, 10, 20, 50, 100, 200, 400):
+    ok = 0
+    for i in range(20):
+        ser.write(b"START_WRITE\n")          # 让 DUT 开始写一条测试记录
+        time.sleep(delay_ms / 1000.0)
+        ser.write(b"POWER_CUT\n")            # 治具切断 DUT 电源
+        time.sleep(0.2)
+        ser.write(b"POWER_ON\n")
+        time.sleep(1.0)
+        line = ser.readline().decode(errors="replace").strip()
+        if line.startswith("READY") and "crc_ok=1" in line:
+            ok += 1
+    assert ok == 20, f"delay={delay_ms}ms 只有 {ok}/20 次恢复成功"
+```
+
+治具协议只是示例，真实项目换成你自己的继电器板/可编程电源命令即可。**关键不是脚本长短，而是每个延时点都留下结果**；失败时保存该次串口日志与电源波形。
+
+## 验证
+
+一轮故障注入做完，至少交出这些证据：
+
+| 检查项 | 通过标准 |
+| --- | --- |
+| 主机单测 | 每个错误码分支都有用例，故意删掉错误处理后测试变红 |
+| 栈溢出用例 | 溢出钩子被调用或 MPU fault 被捕获，日志/复位原因可读 |
+| 看门狗用例 | 任务卡死后在超时窗口内复位，复位后功能自恢复 |
+| 掉电用例 | 每个延时点重复 20 次以上，数据始终可恢复且 CRC 正确 |
+| 通信故障用例 | 丢包/超时/错包后有限次重试并回到正常状态；无永久阻塞 |
+| 模糊输入 | 随机字节喂解析器 10 万次无越界、无崩溃（主机 ASan/UBSan 跑） |
+| 注入关闭回归 | 关闭注入后的固件正常构建，`git diff` 确认无测试钩子残留或已有配置门控 |
+
+主机侧跑模糊/内存检测时，GCC/Clang 的 `-fsanitize=address,undefined` 能抓住越界与未定义行为；注意它不能替代目标板上的栈与 MPU 检查，因为编译器和运行时都会改变内存布局。
+
+## 常见坑
+
+- **只在测试里注入，却忘了关闭路径**：注入需要编译期或运行时配置门控，量产固件不能带「第 N 次写失败」；
+- **掉电切在主电源入口**：电容让被测板没真正掉电，测试通过是假象；
+- **看门狗在调试暂停时被关掉**：验证前恢复看门狗、拔掉调试器再测；
+- **注入后状态没复位**：一个用例的失败计数污染下一个用例，测试顺序一变就飘；
+- **用随机延时替代扫描**：需要覆盖具体写入窗口时随机很难打中，应该按阶段/延时表扫；
+- **只看「没崩溃」不看数据**：掉电后设备能启动但配置静默丢了默认值，必须在断言里检查数据与序号；
+- **测试替身比真实驱动更宽松**：替身立即返回，真实 I2C 超时是几十毫秒、可能卡在中断里；关键路径仍要在真板上复验；
+- **把故障注入当作功能测试**：它验证的是错误路径和恢复能力，正常路径仍靠单元测试与 HIL。
+
+## 下一步
+
+- 先补主机单元测试与替身：看 [单元测试](./01-unit-test)；
+- 再把真板子接入 CI：看 [HIL 与 CI](./02-hil-ci)；
+- 检查掉电一致性的存储设计：看 [掉电与寿命](../../hardware/storage/02-powerloss-wear)；
+- 看门狗配置与喂狗策略：看 [08 看门狗](../../chips/stm32/watchdog)；
+- 让另一个模型对新增测试做只读评审：看 [只读 Code Review](../../ai-coding/review)。
+
+## 参考资料
+
+1. FreeRTOS 官方文档，*Customisation / Stack Overflow Checking*：`configCHECK_FOR_STACK_OVERFLOW` 的两种方法、`vApplicationStackOverflowHook()` 的触发时机与限制。[https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/02-Customization](https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/02-Customization)
+2. Arm CMSIS-Core 文档，*MPU*：MPU 区域、访问权限与 MemManage fault 的基本概念，用于给栈或只读数据加保护区。[https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html](https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html)
+3. Espressif，*ESP-IDF Programming Guide：Reset Reasons*：`esp_reset_reason()` 可区分的上电、软件、看门狗、欠压等复位原因，适合写进故障恢复断言。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/misc_system_api.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/misc_system_api.html)
+4. Linux 内核文档，*Fault Injection*：内核自带故障注入框架的调试接口与局限性说明，可作为「注入点应可配置、可关闭」的参考实现。[https://docs.kernel.org/fault-injection/fault-injection.html](https://docs.kernel.org/fault-injection/fault-injection.html)
+5. GCC 文档，*Program Instrumentation Options*：`-fsanitize=address`、`-fsanitize=undefined` 的检测范围与运行时限制。[https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)

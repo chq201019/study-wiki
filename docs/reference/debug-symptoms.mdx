@@ -1,0 +1,94 @@
+---
+title: "现场排障速查：复位、通信与电源症状表"
+description: "按症状查层级：反复重启、上电无反应、I2C 无应答、SPI 读数全 0/全 F、UART 乱码、Wi-Fi 掉线、Flash 挂载失败、看门狗误触发；给出先测什么、常见根因与对应专题页。"
+sidebar_position: 8
+tags: ["速查表"]
+---
+
+# 现场排障速查：复位、通信与电源症状表
+
+这一页按**症状**组织，不按芯片型号组织。现场排障的顺序永远是：**先确认供电与复位 → 再确认时钟与启动 → 再查总线/通信 → 最后才怀疑业务代码**。先做最便宜的检查，别一上来就重刷固件。
+
+> 引脚能不能用、模块怎么接线先查 [引脚映射](./pinout/) 与 [常用模块接线速查](./module-wiring/)；具体返回码查 [错误码速查](./error-codes/)；换平台差异查 [跨平台移植](./porting/)。
+
+## 一、五分钟分层定位
+
+```text
+① 量供电：3V3/5V 是否在范围？纹波/跌落多大？
+    └─ 异常 → 查电源、保护、上电时序、负载短路
+② 看复位与启动：NRST 是否释放？启动日志/ROM 输出有没有？
+    └─ 异常 → 查复位电路、BOOT/strapping 脚、晶振、看门狗
+③ 查总线：I2C/SPI/UART 波形与电平是否正确？
+    └─ 异常 → 查上拉、共地、电平、引脚复用、从机地址/片选
+④ 查软件：超时、重试、栈、错误码与日志是否合理？
+    └─ 异常 → 查驱动状态机、故障注入用例、任务栈与死锁
+```
+
+## 二、电源与复位症状
+
+| 症状 | 先测什么 | 常见根因 | 专题页 |
+| --- | --- | --- | --- |
+| 上电完全无反应，指示灯不亮 | 输入电压、保险丝、3V3 轨是否短路 | 反接/过压器件保护性短路、EN 脚悬空未使能、保险丝开路 | [保护电路](../hardware/power/06-protection) · [电源拓扑](../hardware/power/01-topology) |
+| 插 USB 没反应，换根线偶尔好 | VBUS、CC 下拉（USB-C）、D+/D− 与供电 | A-to-C/C-to-C 差异、CC 上 Rd 未接、线缆只充电、连接器虚焊 | [USB-C 受电与 PD](../hardware/usb/03-usb-c-pd) · [USB 排障](../hardware/usb/02-usb-troubleshooting) |
+| 反复重启/上电瞬间闪一下 | 3V3 波形与负载电流、复位脚、看门狗 | 电源限流/跌落、复位保持时间不足、外设浪涌、看门狗误触发 | [上电时序与电压监控](../hardware/power/07-sequencing-supervisor) · [看门狗](../chips/stm32/watchdog) |
+| 电池供电正常，USB 供电异常（或相反） | 两路电源汇合点、压差与倒灌 | 电源路径未隔离、二极管压降、VBUS 与电池互相倒灌 | [供电、电池与低功耗](../hardware/power-battery) · [上电时序与电压监控](../hardware/power/07-sequencing-supervisor) |
+| 冷启动偶发失败，按复位键能好 | 慢上电波形、NRST、晶振起振 | RC 复位电容不足/残留电荷、复位释放早于电源稳定、晶振负载电容不对 | [上电时序与电压监控](../hardware/power/07-sequencing-supervisor) · [STM32 时钟](../hardware/stm-basics/10-clock) |
+| 运行几分钟后死机/重启 | 电流波形、稳压器/芯片温升、欠压监测 | 大负载瞬态拉塌电源、热保护、电池内阻大 | [电源完整性](../hardware/power/05-power-integrity) · [热设计](../hardware/thermal/01-junction-temperature) |
+| 睡眠电流远高于手册 | 分流电阻压降、GPIO 状态、外设供电 | 引脚漏电、上拉未关、LDO 静态电流、外设未断电 | [低功耗设计](../hardware/power/04-lowpower-design) · [电流测量与逻辑分析仪](../hardware/measurement/02-current-logic) |
+
+## 三、启动与存储症状
+
+| 症状 | 先测什么 | 常见根因 | 专题页 |
+| --- | --- | --- | --- |
+| 烧录后不启动，串口无输出 | BOOT/strapping 脚、启动模式、Flash 引脚 | 启动模式选错、GPIO 被外设拉偏、Flash 型号/分区表不匹配、复位向量错 | [ESP32 零基础排错](../hardware/esp-basics/27-troubleshoot) · [STM32 启动与链接脚本](../chips/stm32/startup-linker) |
+| 上电偶尔卡在启动阶段 | 复位原因、看门狗、外设初始化超时 | 等待外设/电源就绪无超时、启动阶段喂狗、Flash 读失败 | [上电时序与电压监控](../hardware/power/07-sequencing-supervisor) · [错误码速查](./error-codes/) |
+| 掉电后配置变默认值/挂载失败 | 写入时机、CRC、文件系统挂载日志 | 写入途中掉电、写后未校验、没有双槽/回滚、把 CRC 失败当空分区 | [掉电与寿命](../hardware/storage/02-powerloss-wear) · [文件系统](../hardware/storage/01-filesystems) |
+| Flash 用久后坏块/写失败 | 擦除次数、是否原地频繁写 | 同一扇区高频写穿、缺少磨损均衡/Wear Leveling、日志无限增长 | [掉电与寿命](../hardware/storage/02-powerloss-wear) · [NVS 保存配置](../hardware/esp-basics/22-nvs) |
+| OTA 后反复回滚/变砖 | 分区表、镜像校验、回滚确认标志 | 新固件未确认、分区大小不够、断电窗口撞上写入 | [OTA 升级与回滚](../software/iot-protocols) · [分区与 OTA](../course/l2-programming-model/partition-ota) |
+
+## 四、总线与通信症状
+
+| 症状 | 先测什么 | 常见根因 | 专题页 |
+| --- | --- | --- | --- |
+| I2C 扫描不到任何设备 | SDA/SCL 空闲电平、上拉电阻、共地、从机供电 | 没上拉或上拉太大、SDA 被拉死、地址 7/8 位混用、从机没供电 | [错误码速查](./error-codes/) · [I2C 地址](../hardware/i2c-addresses) |
+| I2C 偶发 NACK/超时，拔掉某模块就好 | 波形上升沿、总线电容、两个设备地址冲突 | 上拉过大导致上升沿太慢、线太长、地址冲突、从机卡死拉低 SDA | [常用模块接线速查](./module-wiring) |
+| SPI 读数恒为 0 或全 F | CS 是否选中、SCLK 极性/相位、MISO 接线 | CPOL/CPHA 不匹配、CS 接错/未拉低、MISO 悬空、电平不匹配 | [STM32 SPI](../hardware/stm-basics/16-spi) · [ESP32 SPI 深入](../hardware/esp-basics/34-spi-deep) |
+| UART 乱码 | 波特率、共地、电平、数据位/校验位 | 波特率不一致、晶振误差大、5V/3.3V 电平不匹配、串口线 TX/RX 交叉错误 | [ESP32 串口](../hardware/esp-basics/07-serial) · [STM32 UART](../hardware/stm-basics/09-uart) |
+| 串口偶发丢命令/把两条拼成一条 | 实际字节流、帧格式、接收缓冲与超时 | 没做应用层分帧、半包/粘包处理错、ISR 缓冲溢出、超时设置不合理 | [串口应用层分帧](../software/systems/13-serial-framing) · [UART 深入](../hardware/esp-basics/33-uart-deep) |
+| RS-485 多机时好时坏 | A/B 线接反、终端电阻、方向切换时序 | 缺少 120 Ω 终端、上下拉偏置、总线冲突、首尾字节被方向切换截断 | [RS-485](../hardware/fieldbus/01-rs485) · [工业现场总线](../hardware/fieldbus/) |
+| CAN 发不出去/错误帧多 | 终端电阻、共地、位时序、节点 ID | 两端没有 120 Ω、地电位差大、采样点不对、总线关闭未恢复 | [STM32 CAN](../chips/stm32/can) · [CAN 上层协议](../hardware/canopen-lin/) |
+| Wi-Fi 连不上/频繁掉线 | 信号强度、供电、重连日志、AP 信道 | 天线/匹配差、供电跌落、重试无退避、路由器 2.4G/5G 配置 | [ESP32 Wi-Fi 深入](../hardware/esp-basics/38-wifi-deep) · [Wi-Fi 与网络](../course/l5-wireless/wifi) |
+| MQTT 重复收到同一条消息 | QoS 等级、消息 ID、应用去重 | QoS 1 至少一次语义、断线重连后重发、缺少幂等处理 | [物联网通信协议](../software/iot-protocols) · [MQTT 深入](../hardware/esp-basics/37-mqtt) |
+
+## 五、软件与调试症状
+
+| 症状 | 先测什么 | 常见根因 | 专题页 |
+| --- | --- | --- | --- |
+| HardFault/跑飞，定位不到原因 | 故障寄存器、栈帧、栈水位、中断向量表 | 空指针/越界、栈溢出、Bootloader 跳转未设 VTOR、未对齐访问 | [调试进阶](../chips/stm32/debug-advanced) · [SWD 与 JTAG](../hardware/debug-trace/01-swd-jtag) |
+| 调试器连不上 | 共地、供电、SWD 引脚复用、复位方式 | 线序错、没共地、SWD 引脚被改成普通 GPIO、固件关掉调试口 | [SWD 与 JTAG](../hardware/debug-trace/01-swd-jtag) · [CoreSight 与 trace](../hardware/debug-trace/02-trace) |
+| 任务偶发卡死但看门狗不咬 | 谁在喂狗、任务是否阻塞、锁/队列超时 | 主循环或另一任务持续喂狗、`while` 等标志位无超时、死锁 | [看门狗](../chips/stm32/watchdog) · [故障注入](../software/testing/03-fault-injection) |
+| 打印/日志改变时序后故障消失 | 关掉打印复测、逻辑分析仪抓波形 | Heisenbug：阻塞打印掩盖竞态或时序余量不足 | [CoreSight 与 trace](../hardware/debug-trace/02-trace) · [性能剖析](../course/l7-engineering/profiling) |
+| 代码改了但板子行为没变 | 是否真的烧进去、链接/分区、缓存 | 烧错工程/旧 bin、OTA 未切分区、构建缓存或路径不对 | [STM32 工具链](../hardware/stm-basics/05-toolchain) · [交叉编译与部署](../software/systems/12-cross-compile-deploy) |
+| 换一台电脑/一条线就复现不了 | 电源、线缆、主机驱动、接地 | 线缆接触不良、USB 口供电不足、地环路、主机驱动差异 | [USB 排障](../hardware/usb/02-usb-troubleshooting) · [测量与仪器](../hardware/measurement/) |
+
+## 六、现场排查记录模板
+
+每次现场排障留下最小证据，不然问题复发又要从头猜：
+
+```text
+时间/地点：
+设备与固件版本（git sha / 版本号）：
+症状与复现频率：
+供电实测：3V3=____V  5V=____V  峰值电流=____mA
+复位原因寄存器/启动日志：
+关键波形或抓包文件路径：
+已排除项（测了什么、结果）：
+临时处理与后续验证项：
+```
+
+## 下一步
+
+- 电源类问题 → [电源与功耗](../hardware/power/)
+- 通信协议类问题 → [串口应用层分帧](../software/systems/13-serial-framing) · [物联网通信协议](../software/iot-protocols)
+- 需要主动复现故障 → [故障注入](../software/testing/03-fault-injection)
+- 让另一个模型复查修复 → [只读 Code Review](../ai-coding/review)

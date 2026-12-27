@@ -262,6 +262,7 @@ const REFERENCE_SIDEBAR = [
   {type: 'doc', id: 'reference/porting', label: '跨型号 / 跨平台移植指南'},
   {type: 'doc', id: 'reference/libraries', label: '库与版本清单（多平台）'},
   {type: 'doc', id: 'reference/examples', label: '参考示例库（多平台）'},
+  {type: 'doc', id: 'reference/debug-symptoms', label: '现场排障速查（复位/通信/电源）'},
 ];
 
 const AI_SIDEBAR = [
@@ -269,6 +270,7 @@ const AI_SIDEBAR = [
   {type: 'doc', id: 'ai-coding/prompting', label: '任务书模板与常用提示词'},
   {type: 'doc', id: 'ai-coding/workflow', label: '开发流程与实战示例'},
   {type: 'doc', id: 'ai-coding/pitfalls', label: '验收清单与排错'},
+  {type: 'doc', id: 'ai-coding/review', label: '只读 Code Review'},
 ];
 
 const rawSidebars = {

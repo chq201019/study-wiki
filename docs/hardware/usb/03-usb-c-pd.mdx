@@ -1,0 +1,211 @@
+---
+title: "USB-C 受电与 PD 协商：从 5 V 到更高电压"
+description: "USB-C 端口的 CC 上下拉与角色识别、PD 在 CC 上的 BMC 协商、固定电压档位与 PPS/EPR 的边界、受电端 5.1 kΩ 与 E-Marker 线缆、诱骗模块风险与上板验证步骤。"
+sidebar_position: 3
+tags: ["硬件开发"]
+---
+
+# USB-C 受电与 PD 协商：从 5 V 到更高电压
+
+**这页解决什么问题**：板子做成了 USB-C 口，插 USB-A 转 C 线能供电，换一根 C-to-C 线却没反应；想从充电头要 9 V/12 V，买了个「PD 诱骗模块」直接接上，结果后级 3.3 V 稳压器冒烟；用万用表量 VBUS 一直是 5 V，不知道是线、是 CC 电阻还是协议没谈成。
+
+**和站内其他页的分工**：[USB 设备与主机](./) 与 [USB 设备](./01-usb-device) 讲 MCU 作为 USB 数据设备（CDC/HID/MSC）；[USB 排障](./02-usb-troubleshooting) 讲枚举与端点错误。这一页只讲 **USB-C 受电端（Sink）怎么拿到电、怎么谈电压、怎么保护后级**；USB 3.x 数据、Alternate Mode（DP/Thunderbolt）与供电端（Source）设计不在本页范围。
+
+:::danger[先认清风险边界]
+USB PD 可以协商到 9 V、12 V、15 V、20 V，USB PD 3.1 扩展功率范围（EPR）还可到 28 V、36 V、48 V。把高压引到只按 5 V 设计的电路上会直接损坏器件。**做受电端之前，先确认整条电源链（连接器、TVS、保险丝、DC-DC、电容、负载开关）的耐压与电流都按目标最高电压设计。**
+:::
+
+## 原理
+
+### USB-C 口上的两套「语言」
+
+| 通道 | 信号 | 管什么 |
+| --- | --- | --- |
+| **配置通道 CC** | CC1、CC2 | 插头方向检测、角色识别（Source/Sink/DRP）、供电能力广播（Rp/Rd）、PD 协议通信 |
+| **电源** | VBUS、GND | 供电本身；默认 5 V，PD 协商成功后按合同升压/调压 |
+| **数据** | D+/D−、TX/RX 等 | USB 2.0/3.x 数据，与本文的受电协商相互独立 |
+
+USB-C 取代了 USB-A/B 的固定方向与固定 5 V 假设：**插上 C-to-C 线时，供电端要在 CC 上看到受电端的下拉电阻（Rd）才愿意打开 VBUS**。这就是「A-to-C 能供电、C-to-C 没反应」最常见的原因——A-to-C 线缆里自带 Rp 上拉，绕过了板子 CC 上的设计问题。
+
+### Rp / Rd 与默认供电能力
+
+在 USB Type-C 规范里：
+
+- **Source（供电端，DFP）** 在 CC 上提供上拉 `Rp`；`Rp` 的阻值编码广播默认电流能力（USB 默认、1.5 A、3.0 A 三档）；
+- **Sink（受电端，UFP）** 在 CC 上提供下拉 `Rd`，典型值 **5.1 kΩ**；一个纯受电端通常在 **CC1 和 CC2 各自**接一个 5.1 kΩ 到 GND（不能只接一个 CC，否则反插时可能识别不到）；
+- **DRP（双角色）** 在 CC 上周期性切换上下拉，具体时序由控制器完成，不建议用分立电阻硬做。
+
+> 如果使用带 PD 控制器的方案，Rd 可能已集成在芯片内或由芯片自动控制；**是否还需要外置 5.1 kΩ 必须看该芯片数据手册的典型应用图**，不要盲目并两颗电阻。
+
+仅靠 Rd，受电端最多拿到 USB Type-C 默认的 5 V 供电；要拿到 9 V 以上，必须走 PD 协议协商。
+
+### PD 协商在 CC 上做什么
+
+USB PD 使用 **BMC（Bi-phase Mark Coding）** 在 CC 线上通信。一次典型的受电协商流程：
+
+```mermaid
+sequenceDiagram
+    participant S as 供电端 Source
+    participant K as 受电端 Sink
+    S->>K: Source_Capabilities（可提供的 PDO 列表）
+    K->>S: Request（选择某个 PDO 与所需电流/电压）
+    S->>K: Accept
+    S->>S: 调整 VBUS 到目标电压
+    S->>K: PS_RDY（电源已就绪）
+    K->>K: 打开负载开关 / 通知后级
+    Note over K: 拔出或重新协商时先关负载，再回到 5 V 默认态
+```
+
+几个容易混淆的点：
+
+- **PDO（Power Data Object）** 是供电端宣告的档位，分为固定电压（Fixed）、电池（Battery）、可变电压（Variable）与可编程电源（APDO/PPS）。固定电压档最常见（5 V/9 V/12 V/15 V/20 V），PPS 支持更细的调压与恒流；
+- **请求成功 ≠ 立刻可以带载**：必须等到 `PS_RDY`，且 VBUS 实际稳定后才打开后级负载开关；
+- **合同会失效**：拔出、供电端过流/过温、线缆 E-Marker 通信失败都可能让供电端回到 5 V 或关闭 VBUS。受电端必须监测 VBUS 并在合同失效时关断负载/重新协商；
+- **EPR（Extended Power Range）** 是 PD 3.1 引入的扩展功率范围（28 V/36 V/48 V，最高 240 W），需要支持 EPR 的供电端、线缆与受电端控制器，流程比标准功率范围（SPR）多进入/退出 EPR 的握手，**不是所有标称「PD 3.1」的芯片都支持 EPR**。
+
+### 线缆与 E-Marker
+
+| 线缆/场景 | 关键约束 | 说明 |
+| --- | --- | --- |
+| 普通 USB-C 线（3 A） | 通常支持 3 A、20 V（60 W） | 超过 3 A 或进入 EPR 需要电子标记（E-Marker）线缆 |
+| 5 A / 100 W 线缆 | 带 E-Marker，向供电端报告电流能力 | 无 E-Marker 的线被供电端限制在 3 A |
+| EPR 线缆（> 100 W） | 需要支持 EPR 的 E-Marker 与线规 | 假冒/劣质线可能协商成功但压降、发热严重 |
+| A-to-C 线 | 只有 5 V，CC 上由线缆侧 Rp 上拉 | 不要用它验证板子的 CC 下拉是否正常 |
+
+## 怎么做
+
+### 方案选择：先定最高电压，再选电路
+
+| 需求 | 推荐方案 | 关键动作 |
+| --- | --- | --- |
+| 只要 5 V 供电 | 受电端 CC 各接 5.1 kΩ Rd（或使用带 Rd 的控制器/接口芯片） | 确认 CC1/CC2 都下拉、VBUS 加 TVS/限流、反插可用 |
+| 需要 9 V/12 V/15 V/20 V | 专用 USB PD Sink 控制器（I2C 可配置或硬件配置） | 选择不超过后级耐压的 PDO；等 `PS_RDY` 再开负载 |
+| 既要受电还要数据 | PD Sink 控制器 + USB 数据设备栈（见 [USB 设备](./01-usb-device)） | 注意 CC 与 D+/D− 独立，数据与供电可同时工作 |
+| 固定只要某一档（如 12 V） | 协议受电控制 + 固定规格后级，不建议「只靠诱骗板」 | 诱骗板不会保护后级，必须自己有 OVP/保险丝/负载开关 |
+
+**关于「PD 诱骗模块」**：它们通常就是一颗受电控制器，上电后自动请求某个固定档位。优点是省事，风险是：请求的电压可能超过后级耐压、没有软启动与限流、热插拔时后级直接承受高压、输入电容与 TVS 选型不足。若使用，必须把它当成「只负责协商的前端」，后级仍要有完整的过压/过流/浪涌保护与额定耐压。
+
+### 硬件检查清单
+
+1. **连接器**：16 pin 还是 24 pin？只做受电与 USB 2.0 时 16 pin 足够，但要确认 CC1/CC2 都引出；
+2. **CC 走线**：尽量短、远离高速差分与噪声源；CC 上不要挂大电容（会破坏 BMC 波形），如需 ESD 器件要选低电容型号并核对对 CC 信号完整性的影响；
+3. **VBUS 路径**：保险丝/限流开关、TVS、输入电容耐压按最高协商电压留余量（例如目标 20 V 时选 35 V 以上耐压的电容与 TVS，具体按降额规范）；
+4. **负载开关**：受电端在未完成协商/未收到 `PS_RDY` 时不打开后级；拔线时先关断后级，避免后级在电压跌落时反复重启；
+5. **放电**：VBUS 上容量较大时，拔出后需按规范在 VBUS 上放电（具体放电时间与电流要求见 USB Type-C 规范），否则重新插入可能协商异常；
+6. **地与屏蔽**：连接器外壳与信号地的连接方式按产品 EMC/ESD 策略决定；不要在板内把 VBUS 地与大电流负载地随意割裂；
+7. **不要同时用非隔离示波器地夹夹 VBUS 或高压侧**：使用差分探头或隔离电源，避免短路。
+
+### 固件状态机（示意）
+
+PD 控制器通常通过 I2C 提供状态寄存器与事件中断。业务固件只应关心「合同是否有效、当前电压电流是否满足」，不要把协议细节散落到业务里：
+
+```c
+/* 示意：与具体 PD 控制器无关的受电状态机骨架 */
+typedef enum {
+    PD_ST_DETACHED = 0,   /* 未检测到供电端 */
+    PD_ST_ATTACHED,       /* 检测到 Rp，准备发起请求 */
+    PD_ST_NEGOTIATING,    /* 已发 Request，等 Accept / PS_RDY */
+    PD_ST_READY,          /* 合同生效，已打开负载开关 */
+    PD_ST_FAULT           /* 过压/欠压/过流/合同失效，关闭负载 */
+} pd_state_t;
+
+typedef struct {
+    pd_state_t state;
+    uint32_t   contract_mv;   /* 当前合同电压，0 表示无效 */
+    uint32_t   contract_ma;   /* 当前合同电流上限 */
+    uint32_t   t0_ms;
+} pd_sink_t;
+
+/* 由 PD 控制器中断/轮询驱动，实际 API 换成你所用控制器的读写函数 */
+void pd_sink_task(pd_sink_t *s, uint32_t now_ms,
+                  bool attached, bool ps_rdy, uint32_t vbus_mv,
+                  uint32_t max_allowed_mv)
+{
+    switch (s->state) {
+    case PD_ST_DETACHED:
+        if (attached) { s->state = PD_ST_ATTACHED; s->t0_ms = now_ms; }
+        break;
+    case PD_ST_ATTACHED:
+        /* 选择不超过后级耐压的 PDO 发起请求；max_allowed_mv 由硬件设计给定 */
+        pd_request_highest_within(max_allowed_mv);
+        s->state = PD_ST_NEGOTIATING;
+        s->t0_ms = now_ms;
+        break;
+    case PD_ST_NEGOTIATING:
+        if (ps_rdy && vbus_mv > 4500u && vbus_mv <= max_allowed_mv) {
+            load_switch_on();
+            s->state = PD_ST_READY;
+        } else if ((uint32_t)(now_ms - s->t0_ms) > 5000u) {
+            /* 超时：退回 5 V 或报错，不要无限等待 */
+            load_switch_off();
+            s->state = PD_ST_FAULT;
+        }
+        break;
+    case PD_ST_READY:
+        if (!attached || vbus_mv < 4500u || vbus_mv > max_allowed_mv) {
+            load_switch_off();
+            s->state = PD_ST_FAULT;
+        }
+        break;
+    case PD_ST_FAULT:
+        if (!attached) { s->state = PD_ST_DETACHED; }
+        /* 可按控制器事件尝试重新协商，但要限次数并上报 */
+        break;
+    }
+}
+```
+
+示意代码省略了控制器协议细节与 `pd_request_*` 实现；**电压上限 `max_allowed_mv` 必须来自硬件设计评审结果**，不能由软件随意放宽。
+
+## 验证
+
+### 1. 不接后级的空载验证
+
+先把后级负载开关断开，只用 USB 电流表/协议分析仪/示波器验证：
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| CC 下拉 | 万用表/示波器看 CC1、CC2 对地；或用 USB-C 测试仪看角色 | 正反插都能识别为 Sink（UFP），CC 无短路 |
+| C-to-C 5 V | 接 PD 充电头，量 VBUS | 5 V 正常，正反插一致 |
+| A-to-C 5 V | 换 A-to-C 线 | 仍为 5 V（注意：不能只靠 A-to-C 通过就认为 CC 设计正确） |
+| PD 升压 | 接支持 PD 的充电头，观察状态机与 VBUS | 请求 9 V/12 V 等档位后 VBUS 稳定在目标值，纹波可接受 |
+| 反插 | 翻转插头重复以上测试 | 结果一致 |
+| 拔插/合同失效 | 记录 VBUS 跌落与恢复，检查负载开关 | 拔插过程后级不被反复上电；重新插入能重新协商 |
+| 异常供电端 | 用只支持 5 V 的 C 口供电 | 受电端回落到 5 V 或安全报错，不反复重启 |
+
+### 2. 带载与保护验证
+
+接上后级（通过负载开关）后再测：
+
+- 按最大合同电流加载，测 VBUS 压降、连接器与线缆温升；
+- 用电子负载/可调电源模拟 VBUS 跌落、过压（不超过器件绝对最大值），确认负载开关与 TVS/OVP 动作；
+- 反复插拔并同时开启大负载，确认无谐振/过冲导致后级损坏；
+- 在固件里打印/记录每次协商结果（请求 PDO、合同电压电流、是否失败），便于现场定位是线缆、充电头还是板子问题。
+
+## 常见坑
+
+- **只在一个 CC 上接 Rd**：反插或某些线缆下识别不到，正插能用的假象；
+- **用 A-to-C 线验证就以为设计没问题**：A-to-C 不依赖板子的 Rd，C-to-C 才暴露问题；
+- **后级按 5 V 耐压设计却请求 20 V**：诱骗模块一接就烧 DC-DC/电容；
+- **PD 控制器已集成 Rd 又外加**：改变 CC 分压/阻抗，协商不稳定，必须按芯片手册；
+- **CC 上挂大电容或高电容 ESD 器件**：BMC 波形被吞，表现为「有时能协商、有时不能」；
+- **没等 `PS_RDY` 就开负载**：VBUS 还在升压途中带载，过流保护触发或电压塌陷；
+- **拔出/掉电不关负载开关**：后级反复重启，甚至把 Flash 配置写坏；
+- **只看「支持 PD 3.1」宣传**：要确认是否支持所需 EPR 档位与控制器固件；
+- **非隔离示波器直接测 CC/VBUS**：地夹短路风险；高压档位测量用差分探头并确认探头耐压。
+
+## 下一步
+
+- USB 设备协议与枚举 → [USB 设备：描述符、枚举与 CDC/HID/MSC](./01-usb-device)
+- 插上不枚举/传不动 → [USB 排障](./02-usb-troubleshooting)
+- 后级过压与浪涌保护 → [保护电路](../power/06-protection)
+- 多路电源顺序与复位监控 → [上电时序与电压监控](../power/07-sequencing-supervisor)
+- 遇到供电异常先按症状查 → [现场排障速查](../../reference/debug-symptoms)
+
+## 参考资料
+
+1. USB Implementers Forum，*USB Type-C Cable and Connector Specification*：CC 引脚的 Rp/Rd 角色识别、供电能力编码、线缆电子标记（E-Marker）与 VBUS 放电等基础规范。[https://www.usb.org/usbc](https://www.usb.org/usbc)
+2. USB Implementers Forum，*USB Power Delivery Specification*：BMC 通信、Source_Capabilities / Request / PS_RDY 协商流程、固定电压 PDO、PPS 与 EPR 的定义。[https://www.usb.org/document-library/usb-power-delivery](https://www.usb.org/document-library/usb-power-delivery)
+3. USB Implementers Forum，*USB Charger (USB Power Delivery) Compliance / 测试规范资料索引*：协议一致性测试与合规项目入口，选型与送测前可核对控制器支持范围。[https://www.usb.org/compliance](https://www.usb.org/compliance)
+4. Microchip / Texas Instruments 等厂商的 USB PD Sink 控制器数据手册与应用笔记（如 UPD301、TPS6598x/TPS257xx 系列）：CC 上 Rd 是否集成、I2C 事件模型、典型应用原理图与保护器件推荐值——具体设计以所选型号最新版数据手册为准。
+5. USB Type-C 规范中关于 CC 线缆与 E-Marker 的说明汇总，可配合 Android/AOSP 的 USB-C 文档阅读：[https://source.android.com/docs/core/connect/usb/usb-c](https://source.android.com/docs/core/connect/usb/usb-c)
