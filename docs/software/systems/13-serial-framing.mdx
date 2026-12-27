@@ -179,19 +179,28 @@ static void parser_reset(frame_parser_t *p)
     p->expected = 0;
 }
 
-/* 校验失败或长度非法时，从已收字节里找下一个可能的帧头，避免连带丢掉后续帧 */
+/* 校验失败或长度非法时，从头裁掉无效字节，直到剩下的前缀是合法帧头/长度 */
 static void parser_resync(frame_parser_t *p)
 {
-    for (uint16_t i = 1; i < p->len; i++) {
-        if (p->buf[i] != FRAME_SOF0) continue;
-        if (i + 1 < p->len && p->buf[i + 1] != FRAME_SOF1) continue;
-        uint16_t remain = (uint16_t)(p->len - i);
-        memmove(p->buf, p->buf + i, remain);
-        p->len = remain;
+    for (;;) {
+        while (p->len > 0 && p->buf[0] != FRAME_SOF0) {
+            memmove(p->buf, p->buf + 1, --p->len);
+        }
+        if (p->len >= 2 && p->buf[1] != FRAME_SOF1) {
+            memmove(p->buf, p->buf + 1, --p->len);
+            continue;
+        }
         p->expected = 0;
+        if (p->len >= 4) {
+            uint16_t payload_len = (uint16_t)p->buf[2] | ((uint16_t)p->buf[3] << 8);
+            if (payload_len > FRAME_MAX_DATA) {
+                memmove(p->buf, p->buf + 1, --p->len);
+                continue;
+            }
+            p->expected = (uint16_t)(FRAME_OVERHEAD + payload_len);
+        }
         return;
     }
-    parser_reset(p);
 }
 
 /* 返回 1 表示形成一帧且 CRC 通过，结果写入 out；返回 0 继续收 */
@@ -202,26 +211,19 @@ int frame_parser_feed(frame_parser_t *p, uint8_t byte, frame_t *out)
 
     p->buf[p->len++] = byte;
 
-    if (p->len == 2 && p->buf[1] != FRAME_SOF1) {
-        parser_resync(p);            /* 也处理 AA AA 55 这种情况 */
-        return 0;
-    }
-
-    if (p->len == 4) {
-        uint16_t payload_len = (uint16_t)p->buf[2] | ((uint16_t)p->buf[3] << 8);
-        if (payload_len > FRAME_MAX_DATA) {
-            parser_resync(p);
-            return 0;
-        }
-        p->expected = (uint16_t)(FRAME_OVERHEAD + payload_len);
-    }
-
+    /* 统一在每次喂字节后校正帧头/长度：resync 后 remain>=4 时也会重算 expected */
+    parser_resync(p);
     if (p->expected == 0 || p->len < p->expected) return 0;
 
     uint16_t crc_calc = crc16_ccitt_false(p->buf, (uint16_t)(p->expected - 2u));
     uint16_t crc_wire = (uint16_t)p->buf[p->expected - 2u]
                       | ((uint16_t)p->buf[p->expected - 1u] << 8);
     if (crc_calc != crc_wire) {
+        uint16_t frame_len = p->expected;
+        uint16_t remain = (uint16_t)(p->len - frame_len);
+        if (remain > 0) memmove(p->buf, p->buf + frame_len, remain);
+        p->len = remain;
+        p->expected = 0;
         parser_resync(p);
         return 0;
     }
@@ -233,7 +235,15 @@ int frame_parser_feed(frame_parser_t *p, uint8_t byte, frame_t *out)
     out->cmd  = p->buf[5];
     memcpy(out->data, p->buf + 6, out->len);
     out->crc  = crc_wire;
-    parser_reset(p);
+    if (p->len > p->expected) {
+        uint16_t remain = (uint16_t)(p->len - p->expected);
+        memmove(p->buf, p->buf + p->expected, remain);
+        p->len = remain;
+        p->expected = 0;
+        parser_resync(p);
+    } else {
+        parser_reset(p);
+    }
     return 1;
 }
 ```
@@ -271,6 +281,7 @@ uint16_t frame_build(uint8_t *buf, uint8_t seq, uint8_t cmd,
 | 粘包 | 两条合法帧拼在一起喂 | 连续返回 2 次，各自内容正确 |
 | 帧前噪声 | 在合法帧前加任意非 `AA/55` 字节 | 仍能同步到合法帧 |
 | 假帧头 | `AA AA 55 ...` | 第二个 `AA` 起来后正确识别 |
+| 坏帧含伪帧头 | CRC 错误的帧，载荷中带 `AA 55`，后面紧跟合法帧 | 不卡死、不静默丢后续帧，后续合法帧仍能解析 |
 | 超大长度 | `LEN = 0xFFFF` | 不越界、不分配、回到找帧头状态 |
 | 位翻转 | DATA 或 LEN 中翻转 1 bit | CRC 拒绝，不投递业务 |
 | 截断 | 帧只发一半后停 50 ms | 超时复位状态机，下一次正常帧可收 |
