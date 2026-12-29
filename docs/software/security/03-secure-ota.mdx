@@ -166,7 +166,7 @@ flowchart TD
 设备端顺序建议：
 
 ```text
-收到 manifest -> 验签(原始字节) -> 检查 product/hw -> 检查 version >= 当前 && security_version >= 硬件最低值
+收到 manifest -> 验签(原始字节) -> 检查 product/hw -> 检查 version > 当前 && security_version >= 硬件最低值
 -> 检查 size <= 分区容量 -> 下载/读取镜像 -> 计算哈希 == manifest.sha256
 -> 写入非活动槽 -> 回读校验 -> 标记 TRIAL -> 写启动元数据(原子) -> 复位
 ```
@@ -205,7 +205,7 @@ flowchart TD
 下面用 ECDSA P-256 + SHA-256 演示。注意：**签的是 manifest 文件的原始字节**，设备端要保存/校验同一段原始字节，不要解析后重排再验。
 
 ```json
-{"product":"sensor-node","hw":"rev-B","version":2,"min_version":1,"size":21,"sha256":"1fe968c1367f1eca98f15d28cbb97417e5900f4096a6f85d1dbd5885f010d171","key_id":1}
+{"product":"sensor-node","hw":"rev-B","version":2,"min_version":1,"size":23,"sha256":"1fe968c1367f1eca98f15d28cbb97417e5900f4096a6f85d1dbd5885f010d171","key_id":1}
 ```
 
 ```bash
@@ -216,6 +216,7 @@ openssl ec -in signing.key -pubout -out signing.pub 2>/dev/null
 # 2) 对镜像计算哈希，写入清单（示例先固定内容）
 printf 'firmware-image-bytes-v2' > app_v2.bin
 HASH=$(sha256sum app_v2.bin | awk '{print $1}')
+echo "$HASH  app_v2.bin"
 # 将 HASH 填入 manifest.json 的 sha256 字段（实际由发布工具生成）
 
 # 3) 签名与验签

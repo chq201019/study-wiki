@@ -232,11 +232,12 @@ if __name__ == "__main__":
 
 ```text
 Vout = Vref + (Vin - Vref) × (1 + Rf/Rg)      # 以 Vref 为参考的同相放大
-要求：0 < Vin_range × 增益 + Vref < Vcc - Vout_headroom
+令 ΔVin = Vin - Vref，则 Vout = Vref + ΔVin × G
+要求：0 < Vref + ΔVin_range × G < Vcc - Vout_headroom
       且 Vref 与输入共模范围覆盖整个信号摆幅
 ```
 
-例如 3.3 V 单电源、`Vref=1.65 V`、增益 20、输入 ±50 mV：输出范围约 `1.65 ± 1.0 V`，即 0.65～2.65 V，离两轨各 0.65 V，给输出摆幅和失调留了余量；如果增益取 50，输出摆幅会顶到轨附近，需重新选 `Vref`/增益或换低压运放。
+例如 3.3 V 单电源、`Vref=1.65 V`、增益 20、输入 `Vref ± 50 mV`（即 1.60～1.70 V，`ΔVin=±50 mV`）：输出范围 `1.65 ± 1.0 V`，即 0.65～2.65 V，离两轨各 0.65 V，给输出摆幅和失调留了余量；如果增益取 50，输出摆幅会顶到轨附近，需重新选 `Vref`/增益或换低压运放。
 
 ## 验证
 

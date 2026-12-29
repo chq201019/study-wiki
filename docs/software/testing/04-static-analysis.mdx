@@ -114,13 +114,13 @@ Checks: >
   -bugprone-easily-swappable-parameters,
   -cert-err33-c
 WarningsAsErrors: ''
-HeaderFilterRegex: '^(src|include)/'
+HeaderFilterRegex: '(^|/)(src|include)/'
 FormatStyle: none
 ```
 
 说明：
 
-- `WarningsAsErrors: ''` 让工具先完整报告，由基线/差异脚本决定是否阻断；若只对新增代码门禁，可在 CI 命令里加 `--warnings-as-errors='*'` 并只跑改动文件；
+- `WarningsAsErrors: ''` 让工具先完整报告，由基线/差异脚本决定是否阻断；本页 CI 骨架只对改动文件加 `--warnings-as-errors='*'`，让新增告警直接阻断；
 - `HeaderFilterRegex` 只保留项目自己的头文件，外设 SDK 头文件里的模板/宏问题不刷屏；
 - 项目里有历史遗留时，用 `clang-tidy-diff.py`（LLVM 工具链附带）只检查 diff 涉及的行，避免一上来几千条；新增模块则全文件检查；
 - 不理解的告警先查 [checks 列表](https://clang.llvm.org/extra/clang-tidy/checks/list.html)，确认是误报再用 `// NOLINTNEXTLINE(check-name) -- 原因` 局部抑制；`NOLINT` 全局一片等于没开。
@@ -174,7 +174,7 @@ cppcheck --project=build/compile_commands.json \
   --error-exitcode=1 2> build/cppcheck.log || { cat build/cppcheck.log; exit 1; }
 
 git diff --name-only origin/main...HEAD -- '*.c' '*.h' \
-  | xargs -r clang-tidy -p build --quiet
+  | xargs -r clang-tidy -p build --quiet --warnings-as-errors='*'
 ```
 
 ### 第四步：证明门禁真的会拦
