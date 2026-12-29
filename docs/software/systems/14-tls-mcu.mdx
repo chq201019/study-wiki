@@ -1,0 +1,277 @@
+---
+title: "MCU 上的 TLS：mbedTLS 裁剪、证书校验、内存与握手实测"
+description: "为什么 HTTPS/MQTT 在开发板上能连、现场却握手失败或 RAM 爆掉：TLS 1.2/1.3 握手成本、记录缓冲与证书链、CA 与时间校验、SNI/会话恢复、mbedTLS 配置裁剪、熵源与实测方法；附 OpenSSL 本机验证命令。"
+sidebar_position: 14
+tags: ["软件编程"]
+---
+
+# MCU 上的 TLS：mbedTLS 裁剪、证书校验、内存与握手实测
+
+**这页解决什么问题**：在电脑上 `curl https://...` 一切正常，代码搬到 MCU 上就连不上：有的报内存不足，有的卡在握手十几秒，有的换个网络就失败，有的证书过期了才发现固件里「校验被关了」。MCU 跑 TLS 的难点不是「调用一个库」，而是**在几 KB 到几十 KB 的 RAM、没有可靠时钟、算力有限的条件下，把验证链、缓冲区和重试策略都安排明白**。
+
+**和站内其他页的分工**：这一页讲 TLS 协议栈在 MCU 上的**落地与调优**；设备证书/密钥从哪来、如何一机一密与轮换，见 [设备身份与 mTLS](../security/04-device-identity)；固件升级包签名见 [安全 OTA](../security/03-secure-ota)；ESP32 的 HTTP 客户端入门见 [15 HTTP 请求](../../hardware/esp-basics/15-http)，MQTT 基础见 [MQTT 实战](../../hardware/esp-basics/37-mqtt)。
+
+## 问题场景
+
+四个现场常见问题：
+
+1. **握手时堆不够**：日志显示 `mbedtls_ssl_handshake` 返回内存/缓冲错误，或者握手前剩余堆 60 KB、握手后只剩几 KB，业务一跑就崩；
+2. **证书校验失败但不知道怎么查**：服务器换了证书链、中间 CA 缺失、设备时间不对、SNI 没带、或根 CA 不在信任库——现象都是「连不上」，错误码却很难读；
+3. **握手太慢**：每次上报都重新握手，4G/NB-IoT 下延迟叠加，功耗高；开了 TLS 1.3 或换了 ECC/RSA 套件后时间又变了；
+4. **为了「先跑通」关掉校验**：`MBEDTLS_SSL_VERIFY_NONE` 或忽略 hostname，功能演示没问题，上线后等同裸奔。
+
+## 原理
+
+### TLS 握手做了什么，成本在哪
+
+简化流程（以证书认证的 TLS 1.2 ECDHE 为例）：
+
+```mermaid
+sequenceDiagram
+  participant D as 设备 (TLS client)
+  participant S as 服务器
+  D->>S: ClientHello (版本/套件/SNI/随机数)
+  S->>D: ServerHello + Certificate + ServerKeyExchange + ServerHelloDone
+  D->>D: 验证证书链/主机名/有效期
+  D->>S: ClientKeyExchange + ChangeCipherSpec + Finished
+  S->>D: ChangeCipherSpec + Finished
+  D->>S: 应用数据（加密）
+```
+
+TLS 1.3 把密钥交换提前并压缩为 1-RTT 握手，支持会话恢复/PSK 时可进一步减少往返；`0-RTT` 数据存在重放风险，适合幂等请求或需要额外防重放设计，不要默认用于「扣费/开关控制」这类非幂等操作。
+
+成本主要在三处：
+
+| 成本 | 来源 | 在 MCU 上的影响 |
+| --- | --- | --- |
+| **RAM** | 收发记录缓冲区、证书链解析、握手状态、发送/接收队列 | 最硬的约束；默认 16 KB 级记录缓冲 + 证书链可能吃掉几十 KB |
+| **CPU/时间** | 非对称运算（ECDHE/ECDSA/RSA）、证书链验签、对称加解密 | 握手可达数百 ms 到数秒；频繁重连会明显耗电 |
+| **Flash/ROM** | 加密库代码、CA 证书、密码套件 | 裁剪配置可减少，但别裁掉校验与必要套件 |
+
+### 记录缓冲区：mbedTLS 里最大的一块可调内存
+
+mbedTLS 默认的 TLS 记录内容长度上限是 **16 KB**（`MBEDTLS_SSL_IN_CONTENT_LEN` / `MBEDTLS_SSL_OUT_CONTENT_LEN` 默认 16384），收发各一块缓冲时，光这两块就可能占 32 KB 量级。资源紧的 MCU 常见做法：
+
+- 降低 `MBEDTLS_SSL_IN_CONTENT_LEN` / `MBEDTLS_SSL_OUT_CONTENT_LEN`（例如 4096 或更小），但要确认**握手消息和服务器证书链能放得下**；握手时证书链是分片传输的，仍受单条记录与库实现约束，配太小会出现缓冲不足或握手失败，需实测；
+- 协商**最大分片长度扩展**（RFC 6066 `max_fragment_length`）把对端记录也变小：需要将 `MBEDTLS_SSL_MAX_FRAGMENT_LENGTH` 打开并在 `mbedtls_ssl_conf_max_frag_len()` 设置，且服务器必须支持；不支持时不会生效；
+- 使用静态分配/内存池（例如 mbedTLS 自带的内存缓冲区分配或平台自定义分配器），避免握手峰值把堆打碎；配合链接脚本估算最坏情况栈与堆；
+- 保持连接复用（HTTP keep-alive、MQTT 长连接），把一次握手成本摊到多次业务交互上；重连加指数退避+随机抖动，防止服务端抖动时全设备同时重连。
+
+### 证书校验：三件事一件都不能少
+
+设备作为 TLS 客户端必须验证服务器，而不是「有加密就行」：
+
+| 检查 | 作用 | 典型漏法 |
+| --- | --- | --- |
+| **证书链到受信根 CA** | 确认服务器证书由你信任的 CA 签发 | 信任库塞满所有公共根/或只放调试 CA；接受任意证书 |
+| **主机名/SNI 匹配** | 确认连的是目标域名对应的服务器 | 只设了 SNI 不校验主机名；用 IP 连接时证书 SAN 不含该 IP |
+| **有效期** | 拒绝过期/尚未生效证书 | 设备无 RTC 就跳过时间校验 |
+
+mbedTLS 中使用 `MBEDTLS_SSL_VERIFY_REQUIRED`、给配置挂 CA 链（`mbedtls_ssl_conf_ca_chain`）、设置目标主机名（`mbedtls_ssl_set_hostname`，同时用于 SNI 和主机名校验）；验证失败时用 `mbedtls_ssl_get_verify_result` 和 `mbedtls_x509_crt_verify_info` 输出具体 flag，而不是只看「握手失败」。如果确实暂时无法满足校验证书（例如首次配网引导），要限定为明确的引导阶段与引导服务器，不能扩展到业务连接。
+
+### 时间与熵：两个最常被忽略的前提
+
+- **时间**：证书有效期校验需要可信时间。上电先通过 NTP/SNTP、GPS、或已认证的时间源同步时间，再建立业务 TLS；时间同步本身也要有校验（至少验证响应来源/签名或使用带认证的通道），并处理时钟回退。纯离线且无时钟的设备不能假装时间有效，应改用不依赖有效期的设备身份方案并写清威胁模型（见 [设备身份与 mTLS](../security/04-device-identity)）。
+- **随机数/熵**：TLS 的会话密钥、ClientHello 随机数依赖真随机。确认芯片 TRNG/硬件熵源已启用并正确接入 mbedTLS（例如通过 entropy source 回调/ESP-IDF 的随机数接口）；不要用固定种子、`rand()` 或未初始化熵源，否则会话密钥可预测。首次启动时熵池未积攒足够也会导致握手慢或失败，必要时在配网/启动阶段预热熵源。
+
+### 套件与版本怎么选
+
+| 选择 | 优点 | 代价/注意 |
+| --- | --- | --- |
+| **TLS 1.2 + ECDHE-ECDSA (P-256) + AES-GCM** | 兼容性最好，证书/密钥小，握手相对快 | 需要服务器支持 ECC 证书；仍要防降级配置 |
+| **TLS 1.3** | 1-RTT、前向保密默认、握手更简洁 | 库/服务器支持与配置要求更高；会话票据/恢复实现要正确 |
+| RSA-2048/3072 证书 | 兼容老服务器 | 验签/密钥交换计算量大、证书更大；MCU 上通常比 P-256 慢 |
+| 仅 PSK | 无需证书链、资源占用小 | 密钥分发/吊销困难，不适合大规模一机一密；除非有安全元件/预置密钥管理 |
+
+实际选型以服务器与客户端库支持为准：先确认固件里的 mbedTLS 版本支持哪些版本/套件，再让服务器端保留对应配置；不要为了「兼容所有服务器」把弱协议（SSL 3.0、TLS 1.0/1.1）和弱套件全打开。
+
+### 调试与观测：先看错误码，再看握手细节
+
+1. **打开 mbedTLS 调试输出**（仅调试构建）：`MBEDTLS_DEBUG_C` + `mbedtls_ssl_conf_dbg`，级别 1～4 逐级开；生产固件关闭，避免日志泄露证书细节和拖慢时序；
+2. **记录 `mbedtls_ssl_handshake` 返回值**并用 `mbedtls_strerror()` 转成文本；证书校验失败再打印 `mbedtls_ssl_get_verify_result` 的每一位；
+3. **抓包看握手停在哪一步**：ClientHello 后无响应（网络/SNI/防火墙）、ServerHello 后失败（套件/证书/时间）、Finished 失败（密钥/中间盒/内存）；
+4. **在主机上先用 `openssl s_client` 验证服务器证书链与 SNI**，把「服务器问题」和「设备问题」分开；
+5. **测内存峰值**：ESP-IDF 用 `heap_caps_get_free_size`/`heap_caps_get_minimum_free_size` 或在握手前后记录剩余堆；其他平台用链接器 map + 运行时堆水位；把结果写进项目记录，别凭感觉留余量。
+
+## 怎么做
+
+### 第一步：在电脑上先确认服务器证书链
+
+```bash
+# 连接并显示证书链、SNI 与验证结果
+openssl s_client -connect api.example.com:443 -servername api.example.com \
+  -showcerts -verify_return_error < /dev/null
+
+# 只看有效期和 SAN
+openssl x509 -in server.pem -noout -dates -ext subjectAltName
+```
+
+用本机自签测试 CA 验证流程（本机 OpenSSL 1.1.1n 实测）：
+
+```bash
+# 生成测试 CA 与 localhost 服务器证书（SAN 含 localhost / 127.0.0.1）
+openssl ecparam -name prime256v1 -genkey -noout -out ca.key
+openssl req -x509 -new -key ca.key -sha256 -days 365 -subj "/CN=Test Root CA" -out ca.crt
+openssl ecparam -name prime256v1 -genkey -noout -out server.key
+openssl req -new -key server.key -subj "/CN=localhost" -out server.csr
+printf 'basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\nsubjectAltName=DNS:localhost,IP:127.0.0.1\n' > server.ext
+openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial \
+  -days 30 -sha256 -extfile server.ext -out server.crt
+
+# 起一个本地 TLS 1.2 测试服务，再用 s_client 校验
+openssl s_server -accept 9443 -cert server.crt -key server.key -CAfile ca.crt -www -tls1_2 &
+echo | openssl s_client -connect 127.0.0.1:9443 -servername localhost \
+  -CAfile ca.crt -verify_return_error 2>&1 | grep -E 'Verification|Protocol|Cipher|Verify return code'
+```
+
+实际输出关键行：
+
+```text
+Verification: OK
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-ECDSA-AES256-GCM-SHA384
+    Verify return code: 0 (ok)
+```
+
+把设备端信任的根 CA 固定为 `ca.crt`，服务器证书链包含 `server.crt`（和必要的中间 CA）；设备端只信任这一条链，而不是把整个系统根证书库塞进 MCU。
+
+:::warning[根证书不是越多越好]
+每多放一个受信根，攻击面就多一份；公共 CA 根列表几十上百个，既占 Flash 又意味着任何公共 CA 签发的证书都可能被信任。设备只连接固定后端时，**只内置后端使用的根 CA**（或中间 CA 的信任锚），并规划好 CA 轮换时的双信任窗口与固件升级。
+:::
+
+### 第二步：配置 mbedTLS（按目标平台）
+
+典型裁剪思路（`mbedtls_config.h` / ESP-IDF `menuconfig` 中对应项）：
+
+| 配置 | 建议 | 原因 |
+| --- | --- | --- |
+| `MBEDTLS_SSL_PROTO_TLS1_2`（及按需 `TLS1_3`） | 只保留服务器实际支持的版本；禁用 SSL3/TLS1.0/1.1 | 减少代码与降级风险 |
+| `MBEDTLS_SSL_SERVER_NAME_INDICATION` | 开启 | 支持 SNI 与主机名校验 |
+| `MBEDTLS_X509_CRT_PARSE_C` / `MBEDTLS_X509_CRL_PARSE_C` | 开启（CRL 视需要） | 证书链验证；CRL 在 MCU 上通常不实用，改用服务端控制或短有效期 |
+| `MBEDTLS_SSL_IN_CONTENT_LEN` / `OUT_CONTENT_LEN` | 按证书链与业务消息实测后尽量小 | 直接决定收发缓冲 RAM |
+| `MBEDTLS_SSL_MAX_FRAGMENT_LENGTH` | 可按需开启 | 与服务端协商更小分片，降低缓冲 |
+| `MBEDTLS_DEBUG_C` | 仅调试构建开启 | 减少 ROM/RAM 与日志泄露 |
+| 硬件加速（AES/SHA/ECC/RSA） | 按平台启用 | 显著缩短握手；确认配置与驱动匹配 |
+| 熵源/TRNG | 接入硬件熵源 | 保证随机数质量 |
+
+### 第三步：写连接封装，把校验和质量指标做进去
+
+```c
+/* 以 mbedTLS 客户端为例的骨架：省略 socket/BIOS 细节，错误处理要逐项检查 */
+#include "mbedtls/ssl.h"
+#include "mbedtls/x509_crt.h"
+#include "mbedtls/ctr_drbg.h"
+#include "mbedtls/entropy.h"
+
+typedef struct {
+    mbedtls_ssl_context ssl;
+    mbedtls_ssl_config conf;
+    mbedtls_x509_crt ca;
+    mbedtls_ctr_drbg_context drbg;
+    mbedtls_entropy_context entropy;
+} tls_client_t;
+
+int tls_client_init(tls_client_t *c, const char *host, const unsigned char *ca_pem, size_t ca_len)
+{
+    mbedtls_ssl_init(&c->ssl);
+    mbedtls_ssl_config_init(&c->conf);
+    mbedtls_x509_crt_init(&c->ca);
+    mbedtls_ctr_drbg_init(&c->drbg);
+    mbedtls_entropy_init(&c->entropy);
+
+    int rc = mbedtls_x509_crt_parse(&c->ca, ca_pem, ca_len);
+    if (rc != 0) return rc;
+
+    rc = mbedtls_ctr_drbg_seed(&c->drbg, mbedtls_entropy_func, &c->entropy,
+                               (const unsigned char *)"tls-client", 10);
+    if (rc != 0) return rc;
+
+    rc = mbedtls_ssl_config_defaults(&c->conf, MBEDTLS_SSL_IS_CLIENT,
+                                     MBEDTLS_SSL_TRANSPORT_STREAM,
+                                     MBEDTLS_SSL_PRESET_DEFAULT);
+    if (rc != 0) return rc;
+
+    mbedtls_ssl_conf_authmode(&c->conf, MBEDTLS_SSL_VERIFY_REQUIRED); /* 不要设为 NONE */
+    mbedtls_ssl_conf_ca_chain(&c->conf, &c->ca, NULL);
+    mbedtls_ssl_conf_rng(&c->conf, mbedtls_ctr_drbg_random, &c->drbg);
+
+    rc = mbedtls_ssl_setup(&c->ssl, &c->conf);
+    if (rc != 0) return rc;
+
+    /* 同时用于 SNI 和主机名校验；必须是证书 SAN/CN 里的名字 */
+    rc = mbedtls_ssl_set_hostname(&c->ssl, host);
+    if (rc != 0) return rc;
+
+    /* 绑定你的阻塞/非阻塞收发回调：mbedtls_ssl_set_bio(...) */
+    return 0;
+}
+
+int tls_client_connect(tls_client_t *c)
+{
+    int rc = mbedtls_ssl_handshake(&c->ssl);
+    if (rc != 0) {
+        uint32_t flags = mbedtls_ssl_get_verify_result(&c->ssl);
+        if (flags != 0xFFFFFFFFu) {
+            char info[256];
+            mbedtls_x509_crt_verify_info(info, sizeof(info), "verify: ", flags);
+            /* 将 info 与 mbedtls_strerror(rc) 打印到诊断日志（注意不要泄露密钥） */
+        }
+    }
+    return rc;
+}
+```
+
+注意：上面只展示 mbedTLS 的初始化/校验关键调用，socket 绑定、非阻塞状态机、证书材料来源和清理函数要按你的平台补齐；**不要在中断里调用 TLS，也不要把同一个 `mbedtls_ssl_context` 同时给多个任务使用**。
+
+### 第四步：把内存、时间、重试做成可测指标
+
+- 记录每次握手的：耗时（ms）、堆最低水位、结果/错误码、是否会话恢复；
+- 设定重试策略：网络错误/超时指数退避+抖动，证书错误**不要无限重试**（检查时间/证书/配置）；握手连续失败达到阈值上报并降级；
+- 会话恢复/长连接：保存 session（TLS 1.2 session ID/ticket 或 TLS 1.3 PSK）可减少完整握手；保存位置注意安全，别把含密钥的材料明文写日志或未加密 Flash；
+- 低功耗设备：把「同步时间 + 建连 + 批量上报」合并在一个唤醒窗口，减少握手次数；评估耗时对电池的影响。
+
+## 验证
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 证书校验开启 | 代码中无 `MBEDTLS_SSL_VERIFY_NONE` 进入业务路径；错误证书/错误主机名/过期证书被拒 | 负向测试矩阵 + 日志 |
+| 信任库最小化 | 只包含目标后端根 CA；调试 CA 不在量产固件 | 证书清单审计 |
+| 时间处理 | 未同步时间时不发起需校验有效期的业务连接，或能正确报错 | 启动日志/测试 |
+| 熵源正确 | 使用硬件熵源/TRNG；固定种子与 `rand()` 不参与密钥生成 | 配置与代码审查 |
+| 内存预算 | 最坏情况下握手+业务峰值堆/栈有记录并留余量；无碎片导致偶发失败 | 堆水位日志 + map/栈分析 |
+| 性能实测 | 记录握手耗时、重连次数、功耗/唤醒窗口；长连接或会话恢复生效 | 实测表格/波形 |
+| 错误可诊断 | 校验失败能输出 `verify` flags 与可读错误；调试日志仅调试构建开启 | 日志样本 + 构建配置 |
+| 主机对照 | `openssl s_client` 能验证同一服务器证书链与 SNI；设备与主机结果可对照 | 命令输出 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 开发板能连、现场连不上 | 现场网络有代理/防火墙/时间不同步/SNI 被拦 | 抓包定位握手停在哪一步；检查 SNI、时钟、代理与 DNS |
+| 握手后堆几乎耗尽，业务一跑就崩 | 收发缓冲 16 KB×2 + 证书解析 + 业务缓冲叠加 | 降低记录长度、启用 max fragment、静态分配、测峰值并留余量 |
+| `verify failed` 但不知道哪一项 | 没有打印 `verify_result` flags | 输出 `mbedtls_x509_crt_verify_info`，对照根 CA/时间/主机名 |
+| 换了服务器证书后全部设备掉线 | 中间 CA 更换或链不完整 | 发布前用 `openssl s_client -showcerts` 检查链；规划中间 CA 轮换与双信任窗口 |
+| 证书过期导致批量离线 | 无时钟/无续期/有效期太短 | 解决可信时间；提前轮换；监控到期时间 |
+| 握手很慢、功耗高 | 每次上报都新建连接；用了 RSA-3072 或频繁重连 | 长连接/会话恢复+批量上报；ECC P-256；硬件加速；退避抖动 |
+| 关闭校验「先上线」 | 为绕过错误码设 `VERIFY_NONE` 或忽略 hostname | 立即禁止；用测试 CA 在台架把校验走通再上线 |
+| 调试日志打印证书/密钥细节 | `MBEDTLS_DEBUG_C` 进了量产构建或日志级别太高 | 仅调试构建开启；日志脱敏、限制大小与保留 |
+| 多任务共用一个 SSL 上下文 | 一个任务读、一个任务写或并发握手 | 单连接单任务串行化，或每连接独立上下文并加锁 |
+
+## 下一步
+
+- 一机一证、mTLS 与证书轮换：[设备身份与 mTLS](../security/04-device-identity)；
+- 升级包也要验签与防回滚：[安全 OTA](../security/03-secure-ota)；
+- 保护设备里的私钥和固件：[Flash 加密与调试口熔断](../security/02-flash-encryption-debug)；
+- HTTP 客户端与 MQTT 入门：[15 HTTP 请求](../../hardware/esp-basics/15-http)、[37 MQTT 实战](../../hardware/esp-basics/37-mqtt)；
+- 用串口帧/日志定位连接问题：[日志与可观测性](./10-logging-observability)；
+- 回 [系统与网络编程总览](./index.mdx)。
+
+## 参考资料
+
+1. mbed TLS 文档：TLS 客户端/服务端 API、X.509 证书解析与验证、`mbedtls_ssl_conf_authmode`、`mbedtls_ssl_set_hostname`、`mbedtls_ssl_get_verify_result` 等接口说明。[https://www.trustedfirmware.org/projects/mbed-tls/](https://www.trustedfirmware.org/projects/mbed-tls/)
+2. mbed TLS 文档，*Compile-time configuration*：`MBEDTLS_SSL_IN_CONTENT_LEN`、`MBEDTLS_SSL_OUT_CONTENT_LEN`、`MBEDTLS_SSL_MAX_FRAGMENT_LENGTH`、`MBEDTLS_DEBUG_C` 等宏的作用与默认值。[https://mbed-tls.readthedocs.io/en/latest/kb/compiling-and-building/compiling-and-building/](https://mbed-tls.readthedocs.io/en/latest/kb/compiling-and-building/compiling-and-building/)
+3. RFC 8446, *The Transport Layer Security (TLS) Protocol Version 1.3*：1-RTT 握手、PSK/会话恢复、0-RTT 重放风险与证书验证要求。[https://www.rfc-editor.org/rfc/rfc8446](https://www.rfc-editor.org/rfc/rfc8446)
+4. RFC 6066, *Transport Layer Security (TLS) Extensions: Extension Definitions*：SNI 与 `max_fragment_length` 扩展。[https://www.rfc-editor.org/rfc/rfc6066](https://www.rfc-editor.org/rfc/rfc6066)
+5. ESP-IDF 文档，*ESP-TLS* 与 *Certificate Bundle*：ESP 平台上 TLS 连接、证书包/自定义证书与内存相关配置。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/protocols/esp_tls.html)
+6. OpenSSL 文档：`openssl s_client`、`openssl s_server`、`openssl x509` 的证书链与握手调试用法。[https://www.openssl.org/docs/](https://www.openssl.org/docs/)

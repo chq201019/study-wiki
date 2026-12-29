@@ -1,0 +1,325 @@
+---
+title: "USB Host：枚举、描述符解析、HID/MSC 与 VBUS 保护"
+description: "让 MCU 当 USB 主机：VBUS 供电与限流、D+/D- 下拉与 Type-C 角色、复位/取描述符/设地址/设配置的枚举流程、HID 报告与 MSC 批量读写、Hub 与端点预算、TinyUSB/厂商栈骨架和热插拔验收清单。"
+sidebar_position: 4
+tags: ["硬件开发"]
+---
+
+# USB Host：枚举、描述符解析、HID/MSC 与 VBUS 保护
+
+**这页解决什么问题**：MCU 想读 U 盘、接键盘/扫码枪/读卡器，插上设备却毫无反应；或者偶尔能认、换根线/换个低功耗设备就不行；日志只打印「usb host no device」。USB Host 不是把 `VBUS` 接到 5 V 那么简单——**主机要供电、要检测设备、要主导枚举、要分配端点与带宽，还要在过流/热插拔时保护自己**。
+
+**和站内其他页的分工**：这一栏前面三页讲 MCU 作为 USB **设备**（CDC/HID/MSC）、USB 排障与 USB-C PD 受电；这一页讲 MCU 作为 **Host**。角色、速度、描述符基础概念可先看 [USB 设备](./01-usb-device)，不重复复述；设备端/主机端排错思路见 [USB 排障](./02-usb-troubleshooting)，Type-C 受电/供电协商见 [USB-C 受电与 PD 协商](./03-usb-c-pd)。
+
+## 问题场景
+
+| 现象 | 常见根因 | 先查什么 |
+| --- | --- | --- |
+| 插上完全没反应 | VBUS 没供/限流芯片未使能、D+/D- 缺下拉、ID/CC 没配对、芯片不支持 Host | 量 VBUS、D+/D- 电平、查芯片是否具备 Host/OTG 控制器 |
+| 上电瞬间重启/掉压 | 设备插上冲击电流 + VBUS 电容太大、5V 电源余量不足 | 示波器看 VBUS 跌落、限流阈值、软启动/热插拔开关 |
+| 能枚举但一读写就断 | 端点/带宽分配不够、MSC 批量传输超时、设备供电不足 | 看枚举后的端点描述符、电流消耗、逻辑分析仪/USB 抓包 |
+| 换 Hub 或低速度设备不认 | Host 栈不支持 Hub/split transaction 或低速设备 | 查协议栈支持矩阵；先直连全速设备验证 |
+| 偶发枚举失败、重插才好 | 复位时序/去抖不够、VBUS 上升慢、信号完整性差 | 看复位时间、D+ 上拉检测、走线与 ESD 电容 |
+| 接上键盘没数据 | 没解析报告描述符/SET_IDLE/SET_PROTOCOL、没持续轮询中断 IN | 枚举日志 + 抓 GET_DESCRIPTOR(Report) 与控制传输 |
+
+## 原理
+
+### Host、OTG 与设备的角色差异
+
+| 能力 | Device（从设备） | Host（主机） | OTG/双角色 |
+| --- | --- | --- | --- |
+| 谁发起传输 | 只应答 | 全部由 Host 发起 | 按角色切换 |
+| VBUS | 取电（或自供电） | **向外供电**并限流 | 按角色供电/取电 |
+| D+/D- 电阻 | 设备有上拉（FS D+ / LS D-） | 主机有下拉（15 kΩ 到地） | 按角色切换 |
+| 枚举 | 被动应答 | **主动发起复位、读描述符、设地址** | 取决于当前角色 |
+| 典型场景 | 键盘、U 盘、虚拟串口 | 读 U 盘、接 HID、接打印/扫码 | 手机/双角色板 |
+
+选型第一步：确认芯片有没有 USB Host/OTG 控制器和配套 PHY/时钟。只有 Device 控制器的 MCU 不能直接当 Host；可以外挂 SPI/USB 主机控制器芯片（如 MAX3421E 一类），或换带 OTG 的芯片。ESP32-S3 的 USB-OTG 与 USB-Serial-JTAG 共用 PHY，同一时刻只能一个工作，选型时先确认。
+
+### VBUS 与 Type-C：Host 要先当好「电源」
+
+USB 2.0 规范里 Host 负责提供 VBUS：
+
+- **限流与保护**：VBUS 经限流开关/负载开关供电，带过流标志；USB 2.0 端口最大 500 mA（未配置设备默认最多 100 mA，配置后按 `bMaxPower` 声明），实际设计要按设备+线缆留余量；过流时切断并上报，故障解除后可重试；
+- **热插拔与浪涌**：插上设备时 VBUS 电容充电会产生浪涌；用软启动/限流开关、合适容值的储能电容、TVS/ESD 器件（放在连接器附近，注意差分线 ESD 结电容）；
+- **Type-C 主机角色**：Type-C 端口当 Host 时要在 CC 上配置 Rp 广告供电能力（Source），检测到 Sink 的 Rd 才输出 5 V；不能像 Type-A 那样直接常供 5 V 而不做 CC 检测与保护。具体 Rp 档位、供电电流与 PD 协商规则以 USB Type-C/PD 规范为准，简单产品用 Type-A 或固定 5 V Source 方案更省事；
+- **供电开关**：不插设备时可关断 VBUS 省电；但枚举/重枚举前要给设备上电稳定时间，并确认 VBUS 上升沿满足设备要求；
+- **地回路**：Host 地与设备地通过线缆共地，注意地噪声与 ESD 回路，别把 VBUS 大电流路径穿过敏感模拟地。
+
+### 枚举流程：Host 一步步问，设备一步步答
+
+```mermaid
+sequenceDiagram
+  participant H as Host (MCU)
+  participant D as Device
+  H->>D: 打开 VBUS，等待设备上拉稳定
+  H->>D: 检测 D+/D- 上拉（连接）
+  H->>D: Bus Reset (SE0)
+  H->>D: GET_DESCRIPTOR(Device, 8 字节) 获取 bMaxPacketSize0
+  H->>D: SET_ADDRESS(new_addr)
+  H->>D: GET_DESCRIPTOR(Device, 18 字节)
+  H->>D: GET_DESCRIPTOR(Config, 9 字节头) 得到 wTotalLength
+  H->>D: GET_DESCRIPTOR(Config, 全部)
+  H->>D: GET_DESCRIPTOR(String, 可选)
+  H->>D: SET_CONFIGURATION(1)
+  H->>D: 类驱动请求 / 数据端点传输
+```
+
+要点：
+
+1. **检测连接**：全速设备在 D+ 上拉 1.5 kΩ，低速在 D-；Host 侧 D+/D- 有 15 kΩ 下拉，没设备时都是低电平。Type-C 还要看 CC 连接与角色；
+2. **总线复位**：Host 拉低 D+/D-（SE0）足够时间让设备复位到默认地址 0；复位后地址为 0，端点 0 可用；
+3. **第一次只读 8 字节设备描述符**：因为还不知道端点 0 最大包长（`bMaxPacketSize0`，低速固定 8，全速 8/16/32/64，高速 64），先读 8 字节拿到它，再设置新地址；
+4. **SET_ADDRESS**：状态阶段完成后设备才切到新地址；Host 之后所有通信都用新地址；
+5. **读配置描述符**：先读 9 字节配置头拿 `wTotalLength`，再读完整配置（配置描述符 + 所有接口/端点/类特定描述符），一次解析成树；
+6. **字符串描述符**：索引 0 是语言列表，其它是 UTF-16LE 字符串；很多设备没有也不影响基本功能；
+7. **SET_CONFIGURATION**：选定配置 1 后设备接口激活；复合设备可能多个接口（如 HID+CDC+MSC），Host 要按接口类/协议加载对应驱动并申领接口；
+8. **类请求**：HID 常要 GET_DESCRIPTOR(Report)、SET_IDLE、SET_PROTOCOL；MSC 用 Bulk-Only Transport 的 CBW/CSW 与 SCSI 命令；CDC-ACM 用类请求设置串口参数。
+
+### 描述符树：Host 解析时看什么
+
+| 描述符 | 关键字段 | Host 关心什么 |
+| --- | --- | --- |
+| Device（18 B） | `bLength=18`, `bDescriptorType=1`, `bcdUSB`, `bDeviceClass/SubClass/Protocol`, `bMaxPacketSize0`, `idVendor/idProduct`, `bNumConfigurations` | 端点 0 包长、设备类、VID/PID、配置数量 |
+| Config（9 B + 后续） | `wTotalLength`, `bNumInterfaces`, `bConfigurationValue`, `bmAttributes`, `bMaxPower` | 整棵配置树长度、要设的配置号、供电预算（单位 2 mA） |
+| Interface（9 B） | `bInterfaceNumber`, `bAlternateSetting`, `bNumEndpoints`, `bInterfaceClass/SubClass/Protocol` | 匹配驱动（HID=3、MSC=8、CDC=2 等）、接口数量 |
+| Endpoint（7 B） | `bEndpointAddress`（bit7 方向：1=IN）、`bmAttributes`（传输类型）、`wMaxPacketSize`、`bInterval` | 分配 IN/OUT 端点、中断轮询间隔、带宽上限 |
+| IAD（8 B） | 复合设备接口关联 | 把多个接口绑定成一个功能（如 CDC 两个接口） |
+| HID Report（类特定） | 报告项流 | 解析按键/轴/报表位宽；简单键盘鼠标可用 Boot Protocol 降低解析复杂度 |
+
+**端点预算**：Host 控制器的端点/管道数量有限；接口越多、端点越多越容易分配失败。每个端点还要占带宽：全速每帧 1 ms，批量/中断包长上限 64 B；高速每微帧 125 µs，批量包 512 B、中断包可达 1024 B（按端点描述符）。设计前先算设备要几个端点与最大包长，确认 Host 栈和控制器够用。
+
+### 带宽粗算：理论值和实际差多少
+
+USB 2.0 规范给的是上限，实际还要扣协议开销、调度和重试：
+
+| 速率 | 批量理论上限 | 说明 |
+| --- | --- | --- |
+| 全速 12 Mbit/s | 每 1 ms 帧最多 19 个 64 B 包 = 1216 B/帧（约 1.22 MB/s 有效载荷） | 实际通常低于此值，具体看调度与设备 |
+| 高速 480 Mbit/s | 每 125 µs 微帧最多 13 个 512 B 包 = 6656 B/微帧（约 53.2 MB/s 有效载荷） | 实际常见 30～40 MB/s 量级，仍受主机栈、文件系统与存储介质限制 |
+
+端点带宽不够时，MSC 大文件读写会超时/重试，甚至枚举时分配管道失败。下面脚本可算理论上限与中断轮询负载，作为选型起点。
+
+### 类驱动：HID、MSC、CDC 主机侧要点
+
+| 类 | Host 侧要做什么 | 常见坑 |
+| --- | --- | --- |
+| **HID** | 读 Report Descriptor；按报告解析输入；定时/中断 IN 轮询；发送 SET_IDLE/SET_PROTOCOL（按需）；输出报告（键盘 LED 等） | 不解析报告描述符就硬读数据；不持续提交 IN 请求；Boot Protocol 设备没切成 Boot 模式 |
+| **MSC** | Bulk-Only Transport：CBW（31 B）→ 数据阶段（可选）→ CSW（13 B）；SCSI 命令如 INQUIRY、TEST UNIT READY、READ CAPACITY(10)、READ(10)、WRITE(10)、SYNCHRONIZE CACHE(10)；错误用 REQUEST SENSE/复位恢复 | 忽略 CSW 状态/残余长度；写缓存未同步；拔出前不 flush；只支持单块读不会处理 CSW 失败；端点 stall 不恢复 |
+| **CDC-ACM** | 接口联合（IAD）；控制端点类请求设置波特率/线路编码；批量 IN/OUT 收发 | 把 CDC 的两个接口当独立设备；没处理通知端点（中断 IN） |
+| **Hub** | 枚举 Hub、下游端口上电/复位、处理连接变化、分事务（split）访问全速/低速设备 | 很多 MCU Host 栈不支持 Hub 或 split；先直连验证再评估 Hub |
+
+### 软件结构：Host 栈怎么组织
+
+主流方案：
+
+- **TinyUSB Host**：`tuh_*` 接口 + 类驱动回调（HID/MSC/CDC 等），支持多种 MCU 端口；Host 类支持程度与端口有关，使用前查版本支持矩阵；
+- **ESP-IDF USB Host Library**：面向 ESP32-S3 等带 USB-OTG 的芯片，提供设备/接口管理、事件循环与类驱动示例；注意分配/释放设备与接口的时序；
+- **厂商栈（如 STM32 USB Host）**：与 HAL/协议栈集成，USBH 类驱动 + 中断；
+- **外挂控制器**：MCU 无 Host 控制器时，用 SPI/USB 主机芯片（如 MAX3421E）扩展，吞吐与中断开销低于内建 OTG。
+
+不管哪套栈，Host 应用通常包含：
+
+1. **初始化**：Host 控制器、PHY/时钟、VBUS 开关、中断/任务；
+2. **事件循环**：连接/断开事件、枚举完成、类驱动挂载/卸载、传输完成/错误；
+3. **设备管理**：按 VID/PID/类匹配；记录设备地址与接口；断开时释放管道/内存；
+4. **类业务**：HID 轮询解析；MSC 挂载文件系统/读写扇区；CDC 收发；
+5. **异常恢复**：超时、stall、babble、过流、断开重连；必要时总线复位/端口掉电重启。
+
+## 怎么做
+
+### 第 1 步：硬件能力与供电先过关
+
+1. 查芯片是否有 USB Host/OTG 控制器、PHY 与所需时钟；确认引脚复用与 Type-C/Type-A 连接器走线；
+2. VBUS 设计：5 V 电源 → 限流开关（带使能、过流 flag、可调限流）→ 连接器 VBUS；加 TVS/ESD 与合适 bulk 电容；Host 端 D+/D- 15 kΩ 下拉（如芯片未内置）；Type-C 加 CC 配置；
+3. 估算最坏负载：设备自身 + 线损 + 插拔浪涌；用示波器看热插拔时 VBUS 跌落与 3.3 V 轨是否掉出复位门限；
+4. 差分线按 90 Ω 差分阻抗走，ESD 选低电容、靠近连接器；D+/D- 串阻/预留电容位置按芯片硬件指南留。
+
+### 第 2 步：先让枚举日志说话
+
+在 Host 栈里打开枚举日志，至少记录：
+
+- VBUS 开关状态、连接/断开事件；
+- Bus Reset 是否发起、耗时；
+- 设备描述符前 8 字节与完整 18 字节（VID/PID/bcdUSB/bMaxPacketSize0/类）；
+- 配置描述符 `wTotalLength`、接口列表、端点列表（地址/类型/包长/间隔）；
+- SET_ADDRESS / SET_CONFIGURATION 结果、类驱动绑定结果；
+- 失败时的控制传输阶段（SETUP/DATA/STATUS）与错误码。
+
+拿一台 Linux 电脑 `lsusb -v` 或 `dmesg` 看同一设备的描述符作对照，能快速发现「设备是复合的」「接口类不对」「端点包长超预期」等问题。
+
+### 第 3 步：从简单设备与直连开始
+
+先用**直连的全速简单设备**验证链路（如标准 HID 键盘/鼠标或简单 U 盘），不要一上来就接 Hub + 复合设备 + 低速设备。枚举成功后，先只读设备描述符和配置，再做类请求，最后做数据收发。每一步都保存日志，出问题时能定位卡在哪一层。
+
+### 第 4 步：类驱动与文件系统
+
+- **HID**：先读 Report Descriptor；如果是 Boot 键盘/鼠标可用 Boot Protocol 简化实现；持续提交中断 IN 请求，收到报告立即解析并重新提交；
+- **MSC**：实现 BOT 状态机（CBW→数据→CSW），处理短包/零长度包、stall 清除（CLEAR_FEATURE ENDPOINT_HALT）、复位恢复（Bulk-Only Mass Storage Reset + CLEAR_FEATURE）；扇区读写之上再挂 FATFS；写操作完成调用同步缓存命令，拔出前 flush/卸载；
+- **CDC**：按 IAD 绑定，处理通知端点与线路编码请求；
+- **热插拔**：断开时立刻释放端点/文件系统缓存，防止下次枚举用旧指针。
+
+### 第 5 步：鲁棒性与保护验证
+
+- 热插拔 100 次以上、随机间隔；带负载（MSC 读写）时拔线；
+- 过流测试：VBUS 外接可调负载/电子负载拉过限流阈值，确认限流/切断与恢复，主机不复位；
+- 低电量/输入 5 V 跌落测试；同时插拔其他外设看干扰；
+- 接 Hub（若栈支持）、通过转接头接低速设备、接复合设备；不支持的要明确写进规格与文档；
+- ESD：对连接器外壳/引脚做接触放电（按产品标准），观察是否死机、能否自恢复。
+
+## 代码
+
+### 1. 端点带宽粗算（可本机运行）
+
+```python
+#!/usr/bin/env python3
+"""USB 2.0 主机带宽粗算：全速/高速批量上限与中断端点轮询负载。
+仅用于设计起点；协议开销、调度与设备实现会降低实际吞吐。
+"""
+
+def bulk_max_bytes_per_frame(speed):
+    if speed == "full":
+        return 19 * 64          # 每 1ms 帧最多 19 个 64B 批量包
+    if speed == "high":
+        return 8 * 13 * 512     # 每 125us 微帧最多 13 个 512B 包，8 微帧/帧
+    raise ValueError(speed)
+
+def bulk_mbps(speed):
+    return bulk_max_bytes_per_frame(speed) * 1000 * 8 / 1e6
+
+def interrupt_load(speed, binterval, max_packet):
+    if speed == "full":
+        interval_us = binterval * 1000.0              # 全速: bInterval 单位 ms
+    else:
+        interval_us = 125.0 * (2 ** (binterval - 1))  # 高速: 2^(bInterval-1) 个 125us 微帧
+    packets_per_s = 1e6 / interval_us
+    return packets_per_s, packets_per_s * max_packet / 1e6
+
+for sp in ("full", "high"):
+    per_frame = bulk_max_bytes_per_frame(sp)
+    print(f"{sp:4s} 批量理论上限: {per_frame} B/frame, {bulk_mbps(sp):.2f} Mbit/s")
+
+for sp, bi, pkt in (("full", 1, 8), ("full", 10, 64), ("high", 8, 64)):
+    pps, mbps = interrupt_load(sp, bi, pkt)
+    print(f"{sp:4s} 中断端点 bInterval={bi}, maxpacket={pkt}: {pps:.1f} 次/s, 数据率 {mbps:.3f} Mbit/s")
+```
+
+本机 Python 3.7 实测输出：
+
+```text
+full 批量理论上限: 1216 B/frame, 9.73 Mbit/s
+high 批量理论上限: 53248 B/frame, 425.98 Mbit/s
+full 中断端点 bInterval=1, maxpacket=8: 1000.0 次/s, 数据率 0.008 Mbit/s
+full 中断端点 bInterval=10, maxpacket=64: 100.0 次/s, 数据率 0.006 Mbit/s
+high 中断端点 bInterval=8, maxpacket=64: 62.5 次/s, 数据率 0.004 Mbit/s
+```
+
+注意 `bInterval` 的单位：全速中断端点以 ms 计（1～255）；高速中断/等时端点以 `2^(bInterval-1)` 个 125 µs 微帧编码（1～16），所以 `bInterval=8` 不是 1 ms 而是 16 ms，别把轮询间隔算快 16 倍。
+
+### 2. Host 栈初始化与类回调骨架（TinyUSB 风格，示意）
+
+以下只是结构示意，函数名/参数随 TinyUSB 版本与具体端口略有差异，**未在本机编译**；实际使用以所用版本的官方 examples 与头文件为准。
+
+```c
+#include "tusb.h"
+
+/* 设备挂载/卸载事件 */
+void tuh_mount_cb(uint8_t daddr)
+{
+    /* 记录设备地址；可按需打开设备、读取描述符/字符串 */
+    (void)daddr;
+}
+
+void tuh_umount_cb(uint8_t daddr)
+{
+    /* 释放与该设备关联的缓冲/文件系统句柄，避免下次枚举用旧状态 */
+    (void)daddr;
+}
+
+/* HID 接口挂载：发起第一次报告读取 */
+void tuh_hid_mount_cb(uint8_t daddr, uint8_t instance,
+                      uint8_t const *desc_report, uint16_t desc_len)
+{
+    (void)desc_report; (void)desc_len;
+    /* 解析报告描述符；简单键盘/鼠标可按 Boot Protocol 处理 */
+    if (!tuh_hid_receive_report(daddr, instance)) {
+        /* 提交失败：记录错误，稍后重试或忽略该接口 */
+    }
+}
+
+/* 收到 HID 报告后再次提交读取，保持轮询链 */
+void tuh_hid_report_received_cb(uint8_t daddr, uint8_t instance,
+                                uint8_t const *report, uint16_t len)
+{
+    (void)report; (void)len;
+    /* 解析按键/轴数据 */
+    tuh_hid_receive_report(daddr, instance);
+}
+
+int main(void)
+{
+    /* 板级初始化：时钟、VBUS 开关、USB 控制器引脚 */
+    tuh_init(0);                 /* 端口号按板子定义与版本确认 */
+    while (1) {
+        tuh_task();              /* 推进 Host 栈事件与类驱动 */
+        /* 业务任务：HID 解析、MSC 文件操作等 */
+    }
+}
+```
+
+### 3. MSC 关键命令与状态（便于对照抓包）
+
+| 命令 | CDB 长度 | 作用 | 常见返回 |
+| --- | --- | --- | --- |
+| INQUIRY (0x12) | 6 | 读设备厂商/型号 | 36 B 标准 INQUIRY 数据 |
+| TEST UNIT READY (0x00) | 6 | 检查介质是否就绪 | CSW 状态 0 / 失败需 REQUEST SENSE |
+| READ CAPACITY(10) (0x25) | 10 | 读最后 LBA 与块大小 | 8 B：last LBA + block length |
+| READ(10) (0x28) | 10 | 读扇区 | 数据阶段 + CSW |
+| WRITE(10) (0x2A) | 10 | 写扇区 | 数据阶段 + CSW |
+| SYNCHRONIZE CACHE(10) (0x35) | 10 | 刷写设备缓存 | 拔出前调用更稳 |
+| REQUEST SENSE (0x03) | 6 | 读失败原因 | 18 B sense 数据 |
+
+## 验证
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 硬件角色 | 芯片支持 Host/OTG，PHY/时钟/引脚正确；D+/D- 下拉与 Type-C CC 配置正确 | 原理图 + 枚举日志 |
+| VBUS 与保护 | 5 V 在热插拔/满载时不跌落出复位门限；过流能切断并恢复 | 示波器波形 + 过流测试 |
+| 枚举完整 | 能读到 Device/Config 全部描述符并 SET_CONFIGURATION；与 Linux `lsusb -v` 对照一致 | 枚举日志 + 对照记录 |
+| 简单设备直连 | HID 键盘/鼠标或 U 盘直连可稳定工作 | 测试记录 |
+| 类驱动 | HID 持续报告解析正确；MSC 读写/同步/拔出恢复正确；CDC 收发正常 | 功能测试 + 抓包 |
+| 热插拔 | 100 次以上插拔、读写中拔线、随机间隔不泄漏不卡死 | 自动化/手工记录 |
+| 异常恢复 | stall/超时/断开后可重新枚举；过流后能恢复 | 故障注入记录 |
+| 边界说明 | Hub/低速/复合设备支持情况明确，不支持的产品说明书/规格书写清 | 支持矩阵文档 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 设备插上完全无反应 | VBUS 没开/限流芯片没使能，或 D+/D- 没下拉/Type-C 没配 CC | 先量 VBUS 与 D+/D-；确认 Host/OTG 角色配置 |
+| 插上瞬间主板重启 | VBUS 无软启动/限流，冲击电流拉垮 5 V | 加限流开关、软启动、电容与电源余量；实测浪涌 |
+| 枚举偶发失败 | 复位时序不够、D+ 上拉检测去抖不足、VBUS 上升太慢 | 按规范保证复位与上电稳定时间；加状态重试与日志 |
+| 只读 8 字节设备描述符失败 | 端点 0 最大包长未按 8 字节读取，或 SET_ADDRESS 后立刻用旧地址 | 按枚举顺序实现；控制传输检查每个阶段完成 |
+| U 盘读写偶发超时 | 带宽/端点分配不足、CSW 未检查、未处理短包/stall | 算端点预算、正确 BOT 状态机、错误恢复与超时 |
+| 接 Hub 不认设备 | Host 栈不支持 Hub/split transaction | 先直连验证；换支持 Hub 的栈/芯片或明确不支持 |
+| 键盘无数据 | 没读 Report Descriptor/没持续提交中断 IN/没 SET_PROTOCOL | 检查类请求与轮询回调，抓控制传输确认 |
+| 写完拔 U 盘数据丢失 | 设备写缓存未刷新、文件系统未同步卸载 | 写后 SYNCHRONIZE CACHE、unmount/flush，再提示可拔 |
+| 过流烧限流开关/重启 | 无过流保护或保护阈值太高，ESD 路径差 | 选带限流的开关、TVS/ESD、热插拔测试 |
+
+## 下一步
+
+- 先理解描述符与设备角色：[USB 设备](./01-usb-device)；
+- 排查枚举/端点/供电问题：[USB 排障](./02-usb-troubleshooting)；
+- Type-C 供电与 PD 协商：[USB-C 受电与 PD 协商](./03-usb-c-pd)；
+- 文件系统与掉电写保护：[文件系统](../storage/01-filesystems)、[掉电与寿命](../storage/02-powerloss-wear)；
+- 差分走线与 ESD/EMC：[布局规则](../pcb/02-layout-rules)、[保护电路](../power/06-protection)；
+- 回 [USB 设备与主机总览](./index.mdx)。
+
+## 参考资料
+
+1. USB-IF, *USB 2.0 Specification*：Host/Device 角色、VBUS 供电与限流、D+/D- 上下拉、总线复位、枚举、传输类型与带宽上限。[https://www.usb.org/document-library/usb-20-specification](https://www.usb.org/document-library/usb-20-specification)
+2. USB-IF, *Defined Class Codes*：HID（03h）、Mass Storage（08h）、CDC（02h）等类代码与接口关联描述符。[https://www.usb.org/defined-class-codes](https://www.usb.org/defined-class-codes)
+3. TinyUSB 文档：Host 栈（`tuh_*`）、HID/MSC 类驱动、支持的 MCU 端口与示例说明。[https://docs.tinyusb.org/en/latest/](https://docs.tinyusb.org/en/latest/)
+4. Espressif, *ESP-USB: USB Host Stack*：ESP32-S3 等芯片的 USB Host Library、设备/接口管理与类驱动示例。[https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_host.html](https://docs.espressif.com/projects/esp-usb/en/latest/esp32s3/usb_host.html)
+5. USB-IF, *USB Type-C Cable and Connector Specification*：Type-C Source/Sink 角色、CC 上 Rp/Rd 与供电电流广告规则（以规范版本为准）。[https://www.usb.org/usb-type-c](https://www.usb.org/usb-type-c)
+6. USB-IF, *Mass Storage Class Bulk-Only Transport (BOT) Specification*：CBW/CSW 格式、数据阶段与复位恢复流程。[https://www.usb.org/document-library/mass-storage-class-bulk-only-transport-v100](https://www.usb.org/document-library/mass-storage-class-bulk-only-transport-v100)

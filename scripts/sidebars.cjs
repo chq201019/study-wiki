@@ -271,6 +271,8 @@ const AI_SIDEBAR = [
   {type: 'doc', id: 'ai-coding/workflow', label: '开发流程与实战示例'},
   {type: 'doc', id: 'ai-coding/pitfalls', label: '验收清单与排错'},
   {type: 'doc', id: 'ai-coding/review', label: '只读 Code Review'},
+  {type: 'doc', id: 'ai-coding/evaluation', label: '评测与回归'},
+  {type: 'doc', id: 'ai-coding/migration', label: '迁移与批量重构'},
 ];
 
 const rawSidebars = {

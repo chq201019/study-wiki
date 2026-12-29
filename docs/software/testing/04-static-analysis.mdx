@@ -1,0 +1,378 @@
+---
+title: "静态分析与告警门禁：编译警告、Cppcheck 与 clang-tidy"
+description: "把编译器警告、-fanalyzer、Cppcheck、clang-tidy 与 MISRA 检查接进嵌入式项目：先记录存量基线，再只拦新增；规则集怎么选、误报与抑制怎么写理由、CI 分几层跑、MISRA 合规和工具输出差在哪。"
+sidebar_position: 4
+tags: ["软件编程"]
+---
+
+# 静态分析与告警门禁：编译警告、Cppcheck 与 clang-tidy
+
+**这页解决什么问题**：项目里一开 `-Wall -Wextra` 冒出 800 条警告，于是大家把警告关掉；CI 里加了个 `cppcheck`，每天红着没人看，最后被设成 `continue-on-error`；好不容易上了 clang-tidy，它把供应商 SDK 的头文件报了一屏，真问题反而被淹没。
+
+静态分析在嵌入式项目里最容易死在两个极端：**要么不开，要么一上来全开并要求零告警**。存量代码做不到零告警，团队就会绕过门禁。这一页给一套能落地的顺序：**编译器警告打底 → 工具选型 → 基线锁存量 → 只拦新增 → 逐季还债**。
+
+**和站内其他页的分工**：[单元测试](./01-unit-test) 和 [HIL](./02-hil-ci) 用运行发现错误，[故障注入](./03-fault-injection) 主动制造错误；静态分析不运行代码，只根据源码与规则找**模式**，它不能替代测试，也不能证明「没有 bug」。[模糊测试](./05-fuzzing) 是另一条互补路线：用随机输入撞运行时的边界。编译器警告与 sanitizer 的基础见 [C++ 构建与工具链](../cpp/build)。
+
+## 问题场景
+
+三个真实味道很重的场景：
+
+1. **if 里写赋值**：`if (ret = read_sensor())` 编译没报错，逻辑变成「读到任何非零都进分支」；
+2. **隐式截断**：`uint8_t len = payload_len;` 在长度超过 255 时静默回绕，静态分析能直接指出窄化转换，但默认警告不一定开着；
+3. **释放后使用**：中断里释放的缓冲区主循环还在读，单元测试没覆盖到那个时序，编译器看不出来，`clang-tidy` 的 `clang-analyzer-*` 或 Cppcheck 可能能指出路径。
+
+它们分别属于：**编译器就能抓**、**需要开更严的警告**、**需要跨函数路径分析**。按代价从低到高上，不要跳过第一层直接买商业工具。
+
+## 原理
+
+### 四类工具，看的不是同一件事
+
+| 工具 | 看什么 | 优点 | 局限 | 适合跑在哪 |
+| --- | --- | --- | --- | --- |
+| **编译器警告** | 语言规则、类型转换、未初始化、格式串、栈用量 | 最快、零额外依赖、误报相对少 | 基本只看当前函数/翻译单元 | 每次编译 |
+| **GCC `-fanalyzer`** | 过程间路径敏感分析（泄漏、空指针、double-free 等） | GCC 自带、能看跨函数路径 | 较慢、不同 GCC 版本覆盖差异大、C++ 支持有限 | 夜间/发布前，按目录跑 |
+| **Cppcheck** | 语法模式、数据流、资源/边界、可移植性 | 无需编译数据库、上手快、可离线 | 复杂宏/模板、跨文件路径能力有限，有误报 | 每次提交或每日全量 |
+| **clang-tidy** | AST 级规则：bugprone、cert、performance、portability、可读性 | 规则细、能自动修复、可对接 compile_commands | 需要准确的编译数据库；误报和规则噪音需调 | 改动行/新增代码优先，夜间全量 |
+| **MISRA 检查器** | 编码规范符合性（商业工具或 Cppcheck addon） | 可审计、行业认可 | 工具不等同于合规；需要偏差流程与规则裁剪 | 发布/审计节点，先强制规则后逐步扩展 |
+
+### 编译器警告：最便宜的第一道门
+
+嵌入式 C 建议从下面这组起步，按项目噪声逐项加，不要一次全开：
+
+| 选项 | 抓什么 | 噪声/注意 |
+| --- | --- | --- |
+| `-Wall -Wextra` | 未使用变量/参数、括号优先级、隐式声明等基础问题 | 基准，必开 |
+| `-Wshadow` | 局部变量遮蔽外层变量 | 中；老代码可能很多 |
+| `-Wconversion` | 隐式窄化/符号转换 | 高，但嵌入式截断问题很值 |
+| `-Wsign-conversion` | 有符号/无符号混用 | 很高；可先只在新模块开 |
+| `-Wcast-align` | 指针强转导致对齐要求提高 | 中；ARM 非对齐访问要特别小心 |
+| `-Wcast-qual` / `-Wwrite-strings` | 丢掉 `const` 限定 | 中 |
+| `-Wformat=2` | printf 格式串与参数不匹配、危险格式 | 低，必开 |
+| `-Wundef` | `#if` 里用了未定义宏（拼写错误被当成 0） | 低到中 |
+| `-Wstrict-prototypes` / `-Wmissing-prototypes` | 老式无参声明、未在头文件声明的全局函数 | 低到中，适合 C |
+| `-Wdouble-promotion` | `float` 被隐式提升为 `double`，MCU 上可能拉入软件双精度 | 低，嵌入式很值 |
+| `-Wvla` | 变长数组占用运行时栈 | 低，MISRA 也禁止 VLA |
+| `-Wstack-usage=N` | 单函数栈帧超过 N 字节 | 需配合 `-fstack-usage` 看报告 |
+
+几个实践要点：
+
+- **`-Werror` 要不要开**：新项目、CI 里可以开，能防止新增；老项目更稳的是**基线锁新增**，否则换一次编译器版本就全线飘红。开 `-Werror` 时先固定工具链版本，把第三方代码用 `-isystem` 或独立目标隔开。
+- **不要把警告一刀切关掉**：`-Wno-unused-parameter` 这类全局关闭前先看存量有多少；更好的做法是回调签名确需保留参数时写 `(void)param;` 或局部 `#pragma`，而不是全项目静音。
+- **`-fstack-usage` 是静态分析不是运行时**：GCC 会为每个函数生成一条栈用量记录（`.su` 文件），能快速找出「谁吃了 2 KB 栈」。但递归、函数指针、变长数组会让结果不完整，最终仍要靠 FreeRTOS 高水位/运行时栈检查验证，见 [故障注入](./03-fault-injection)。
+
+:::warning[用本机 GCC 验证过的基础告警]
+本页的 GCC 告警示例在 `/tmp` 用 GCC 8.3 实际编译（`-std=c11 -Wall -Wextra -Wconversion -Wformat=2 -Wundef -Wstrict-prototypes -Wmissing-prototypes -Wcast-align -Wdouble-promotion -Wvla`），输出见「代码」一节。不同 GCC/Clang 版本的具体措辞和覆盖可能略有差异，以你项目固定工具链为准。
+:::
+
+### 基线与门禁：存量不清零，增量必须为零
+
+存量代码 800 条警告不是一天造成的，要求一次清零通常会导致「全局 suppress」。可持续的做法是**棘轮（ratchet）**：
+
+1. 用固定工具链、固定规则跑一次全量，把结果存成基线文件并提交进仓库；
+2. CI 拉取请求时只跑同样的规则，**新增指纹或同指纹数量变多就失败**；减少则允许，并提示可以顺便更新基线；
+3. 基线更新单独提交、单独评审，PR 里不允许顺手改基线掩盖新增；
+4. 每季度挑一类高价值告警集中清一批，基线只降不升。
+
+基线按什么做指纹很关键：**不要用行号**。函数里加一行注释就会让所有告警行号偏移，基线天天变。用「文件 + 规则 id + 规范化后的消息文本 + 次数」更稳定；代价是同一文件同消息多处告警只按数量计，仍能拦住「新增一条同样的告警」。下面的 `warn_baseline.py` 就是按这个思路实现的。
+
+### 工具配置：先小后大，先项目后第三方
+
+#### Cppcheck
+
+```bash
+cppcheck --enable=warning,style,performance,portability \
+  --std=c11 --inline-suppr --inconclusive \
+  --suppress=missingIncludeSystem \
+  --template='{file}:{line}:{column}: {severity}: {message} [{id}]' \
+  --error-exitcode=1 \
+  -I include src/
+```
+
+- `--enable=` 先开 `warning,performance,portability`，`style` 里的命名/冗余类噪音大，可单独统计不阻断；
+- `--inline-suppr` 允许在源码里写 `// cppcheck-suppress <id>`，但要求同一行或上一行写理由；无理由抑制在评审中打回；
+- 有 `compile_commands.json` 时用 `--project=build/compile_commands.json`，宏和包含路径更准确，误报更少；
+- 第三方目录用 `-i third_party`（或 `--suppress` 按路径过滤），不要让供应商代码淹没自己的告警；
+- 需要 MISRA 检查时，Cppcheck 提供 addon（具体路径与启用方式以你所用版本的 `--help` 和 addons 目录为准）。它能做规则筛查，但**不自动等于 MISRA 合规**。
+
+#### clang-tidy
+
+先让 CMake 生成编译数据库：
+
+```bash
+cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+```
+
+`.clang-tidy` 起步配置（放在仓库根目录）：
+
+```yaml
+Checks: >
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  performance-*,
+  portability-*,
+  -bugprone-easily-swappable-parameters,
+  -cert-err33-c
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(src|include)/'
+FormatStyle: none
+```
+
+说明：
+
+- `WarningsAsErrors: ''` 让工具先完整报告，由基线/差异脚本决定是否阻断；若只对新增代码门禁，可在 CI 命令里加 `--warnings-as-errors='*'` 并只跑改动文件；
+- `HeaderFilterRegex` 只保留项目自己的头文件，外设 SDK 头文件里的模板/宏问题不刷屏；
+- 项目里有历史遗留时，用 `clang-tidy-diff.py`（LLVM 工具链附带）只检查 diff 涉及的行，避免一上来几千条；新增模块则全文件检查；
+- 不理解的告警先查 [checks 列表](https://clang.llvm.org/extra/clang-tidy/checks/list.html)，确认是误报再用 `// NOLINTNEXTLINE(check-name) -- 原因` 局部抑制；`NOLINT` 全局一片等于没开。
+
+命令示例（单文件与并行）：
+
+```bash
+clang-tidy -p build src/sensor.c
+run-clang-tidy -p build -j"$(nproc)" 'src/.*\.c$'
+```
+
+#### MISRA
+
+MISRA 是编码规范，不是一个能「装完就合规」的开关。落地顺序：
+
+1. 先确认项目适用版本（例如 MISRA C:2012 及其修订、或 MISRA C:2023），由项目/客户合同决定，不要凭印象写；
+2. 先开**强制规则（Mandatory）**，再按要求类别（Required/Advisory）分批推进；别一上来全规则全项目阻断；
+3. 每条偏差（deviation）有记录：规则号、位置、为什么必须偏离、补偿措施（测试/评审/硬件保护）、批准人；
+4. 工具报告只作为证据之一，合规声明需要流程、人员、评审与偏差台账共同支撑；不同检查器对同一规则的支持和解释可能不同，以官方规则原文和工具文档为准。
+
+## 怎么做
+
+### 第一步：先让编译警告可统计
+
+在构建脚本里固定告警选项并把输出落盘（`2> build/warnings.log`）。不要靠 IDE 里肉眼翻，CI 要用同一套编译选项。第三方源码用 `-isystem third_party/include`、独立 CMake target 或 `-w` 隔离，并在文档里写明「第三方不纳入基线」。
+
+### 第二步：生成存量基线并提交
+
+把构建日志喂给 `warn_baseline.py record`，生成 `ci/static-baseline.json` 并提交。基线文件要写清头部信息（工具版本、选项、生成日期）——可以把命令和版本另存 `ci/static-tools.txt`，避免换编译器后基线悄悄失效。
+
+### 第三步：接入 CI，分三层
+
+| 层 | 什么时候跑 | 跑什么 | 能否阻断 |
+| --- | --- | --- | --- |
+| **快速层** | 每次 push / 本地提交前 | 编译警告基线检查；改动文件的 clang-tidy diff | 是 |
+| **全量层** | PR 合并前 / 每日 | 全项目 Cppcheck + clang-tidy（缓存/并行） | 是（新增违规） |
+| **重分析层** | 夜间 / 发布前 | `-fanalyzer`、MISRA 报告、栈用量报告 | 报告+趋势，按项目成熟度决定是否阻断 |
+
+CI 脚本骨架：
+
+```bash
+set -euo pipefail
+cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+cmake --build build -j"$(nproc)" 2> build/warnings.log
+python3 ci/warn_baseline.py check build/warnings.log ci/static-baseline.json
+
+cppcheck --project=build/compile_commands.json \
+  --enable=warning,performance,portability --inconclusive \
+  --suppress=missingIncludeSystem \
+  --template='{file}:{line}:{column}: {severity}: {message} [{id}]' \
+  --error-exitcode=1 2> build/cppcheck.log || { cat build/cppcheck.log; exit 1; }
+
+git diff --name-only origin/main...HEAD -- '*.c' '*.h' \
+  | xargs -r clang-tidy -p build --quiet
+```
+
+### 第四步：证明门禁真的会拦
+
+新接一个门禁，必须做一次「故意注入」验证：改出一个 `if (flag = 0)` 或未使用变量，确认 CI 失败并指出文件/规则；再把基线里某一类允许数量改小，确认存量告警也按预期处理。没做过负向验证的门禁，很可能因为路径、宏或 `|| true` 从来没生效过。
+
+### 第五步：定期还债，而不是长期靠基线
+
+每月看两个数：**当前告警总数**、**基线内未清类别 Top 5**。挑影响最大的类别（例如 `-Wconversion`、空指针、资源泄漏）集中清一批，同时把基线更新为更小的值。清理时同步补单元测试或边界用例，避免「为了消警告改出 bug」。
+
+## 代码
+
+### 1. 会触发告警的示例
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+static int16_t scale(int16_t v, int factor)
+{
+    uint8_t tmp = v * factor;          /* narrowing without cast */
+    int flag = 1;
+    if (flag = 0) {                    /* assignment in condition */
+        printf("%u\n", tmp);
+    }
+    int unused = 42;                   /* set but unused */
+    return tmp;
+}
+
+int main(void)
+{
+    int x = 300;
+    uint8_t narrow = x;                /* conversion */
+    return scale(narrow, 3);
+}
+```
+
+用 GCC 8.3 实际编译，关键输出（省略源码行）：
+
+```text
+$ gcc -std=c11 -Wall -Wextra -Wconversion -Wformat=2 -Wundef \
+    -Wstrict-prototypes -Wmissing-prototypes -Wcast-align \
+    -Wdouble-promotion -Wvla -c demo.c -o demo.o
+demo.c: In function ‘scale’:
+demo.c:6:19: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+demo.c:8:9: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+demo.c:11:9: warning: unused variable ‘unused’ [-Wunused-variable]
+demo.c: In function ‘main’:
+demo.c:18:22: warning: conversion from ‘int’ to ‘uint8_t’ {aka ‘unsigned char’} may change value [-Wconversion]
+
+$ gcc -std=c11 -Wall -fstack-usage -c demo.c -o demo.o
+$ cat demo.su
+demo.c:4:16:scale	48	static
+demo.c:15:5:main	32	static
+```
+
+`demo.su` 的格式是 `文件:行:列:函数 <Tab> 字节数 <Tab> static/dynamic/bounded`；`static` 表示栈用量在编译期确定，`dynamic` 表示含可变长度或动态决定，需要重点复核。
+
+### 2. 告警基线脚本
+
+`warn_baseline.py` 解析 `file:line:col: severity: message [id]` 形式的日志（GCC/Clang 警告，以及按 `--template` 输出的 Cppcheck 条目），按「文件 + 规则 id + 规范化消息」计数，比较时只拦新增或数量变多。
+
+```python
+#!/usr/bin/env python3
+"""把编译器/静态分析告警日志转成可比较的基线，只拦「新增或变多」的告警。
+用法：
+  python3 warn_baseline.py record warnings.log baseline.json
+  python3 warn_baseline.py check  warnings.log baseline.json
+"""
+import json
+import re
+import sys
+from collections import Counter
+
+LINE_RE = re.compile(
+    r"^(?P<file>.+?):(?P<line>\d+):(?:(?P<col>\d+):)?\s*"
+    r"(?P<sev>warning|error|style|performance|portability):\s*"
+    r"(?P<msg>.*?)(?:\s*\[(?P<id>[^\]]+)\])?\s*$"
+)
+
+def parse(path):
+    counts = Counter()
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for raw in f:
+            m = LINE_RE.match(raw.rstrip("\n"))
+            if not m:
+                continue
+            msg = re.sub(r"\s+", " ", m.group("msg")).strip()
+            ident = m.group("id") or "-"
+            key = f"{m.group('file')}|{ident}|{msg}"
+            counts[key] += 1
+    return counts
+
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return Counter(json.load(f))
+
+def main():
+    if len(sys.argv) != 4 or sys.argv[1] not in ("record", "check"):
+        raise SystemExit("用法：warn_baseline.py record|check <warnings.log> <baseline.json>")
+    mode, log_path, base_path = sys.argv[1:]
+    cur = parse(log_path)
+    if mode == "record":
+        with open(base_path, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(cur.items())), f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"已记录 {sum(cur.values())} 条告警（{len(cur)} 类）-> {base_path}")
+        return
+    try:
+        base = load(base_path)
+    except FileNotFoundError:
+        raise SystemExit(f"基线不存在：{base_path}")
+    regressions = []
+    for key, n in sorted(cur.items()):
+        allowed = base.get(key, 0)
+        if n > allowed:
+            regressions.append((key, allowed, n))
+    fixed = sum(max(0, n - cur.get(k, 0)) for k, n in base.items())
+    if regressions:
+        print(f"FAIL：新增/变多告警 {sum(n - a for _, a, n in regressions)} 条（{len(regressions)} 类）")
+        for key, allowed, n in regressions[:30]:
+            print(f"  +{n - allowed} (基线 {allowed}，当前 {n}) {key}")
+        sys.exit(1)
+    print(f"PASS：无新增告警；当前 {sum(cur.values())} 条，较基线减少 {fixed} 条")
+
+if __name__ == "__main__":
+    main()
+```
+
+对上面的 GCC 输出实际运行：
+
+```text
+$ python3 warn_baseline.py record warnings.txt baseline.json
+已记录 4 条告警（3 类）-> baseline.json
+$ python3 warn_baseline.py check warnings.txt baseline.json
+PASS：无新增告警；当前 4 条，较基线减少 0 条
+$ echo "demo.c:20:5: warning: unused parameter 'x' [-Wunused-parameter]" >> warnings.txt
+$ python3 warn_baseline.py check warnings.txt baseline.json; echo "exit=$?"
+FAIL：新增/变多告警 1 条（1 类）
+  +1 (基线 0，当前 1) demo.c|-Wunused-parameter|unused parameter 'x'
+exit=1
+```
+
+### 3. `.clang-tidy` 与局部抑制示例
+
+```c
+/* 只有确实必要、且检查器无法理解硬件约束时才局部抑制，并写理由 */
+// NOLINTNEXTLINE(bugprone-narrowing-conversions) -- 硬件寄存器低 8 位有效，已在上方掩码
+reg = (uint8_t)(value & 0xFFu);
+```
+
+若使用 `--inline-suppr` 的 Cppcheck：
+
+```c
+// cppcheck-suppress unreadVariable -- 该变量由寄存器宏在运行时读取，编译器看不到
+volatile uint32_t status_reg;
+```
+
+## 验证
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 规则固定 | 编译器/工具版本、告警选项写入仓库或 CI 配置 | `ci/static-tools.txt` 或 CI 配置 diff |
+| 基线存在 | 存量告警已记录，第三方目录已显式排除 | `ci/static-baseline.json` |
+| 正向检查 | 当前代码跑检查能输出完整报告，没有 `|| true` 吞掉失败 | CI 日志与退出码 |
+| 负向检查 | 故意注入一条新告警/越界使用，CI 必须失败并指出位置 | 一次失败的 PR/本地运行记录 |
+| 基线纪律 | 改基线单独提交，PR 中没有顺手降低门禁 | `git log -- ci/static-baseline.json` |
+| 抑制可追溯 | 每个 `NOLINT`/`cppcheck-suppress` 都有规则名和理由，无全文件静音 | `rg` 检查结果 |
+| 分层运行 | 快速层、全量层、重分析层职责明确，重分析不拖慢每次提交 | CI 配置与耗时记录 |
+| 与运行时互补 | 文中的栈用量/边界结论有单元测试或目标板高水位验证 | 测试记录/串口日志 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 一开 `-Wconversion` 几百条，团队直接放弃 | 没有基线，存量与新增混在一起 | 先生成基线锁存量，新模块全量开，旧模块分批还债 |
+| 换编译器后基线全红 | 版本升级改变警告措辞或覆盖，基线按消息文本匹配 | 固定工具链；升级工具链单独提交并重录基线、人工过一遍差异 |
+| clang-tidy 报一堆供应商头文件错误 | 没有 `HeaderFilterRegex`，编译数据库包含第三方代码 | 只看项目头文件；SDK 编译参数用 `-isystem` 隔开 |
+| Cppcheck 报 `missingInclude` 淹没真问题 | 没配 include 路径/没用 compile_commands | `--project` 或 `--suppress=missingIncludeSystem` 并记录理由 |
+| 告警数下降但 bug 变多 | 为了消警告乱加强制转换、删边界检查 | 清警告必须同时过测试和评审，禁止用错转换压 `-Wconversion` |
+| 全局 `#pragma GCC diagnostic ignored` | 图省事静音整类警告 | 局部作用域抑制 + 写理由，或改代码 |
+| 以为 MISRA 工具报绿就是合规 | 把工具输出当认证结论 | 规则裁剪、偏差台账、评审流程一起做，按项目适用版本确认 |
+| 门禁只在本地跑得过 | CI 和本地编译选项不一致，或忽略退出码 | CI 固定同一命令；用负向注入验证门禁真的阻断 |
+
+## 下一步
+
+- 用单元测试和运行时检查兜住静态分析看不到的路径：[单元测试](./01-unit-test)；
+- 主动制造错误输入与故障：[故障注入](./03-fault-injection)；
+- 用随机输入验证解析器和协议栈：[模糊测试](./05-fuzzing)；
+- 把真板子接进 CI：[HIL 硬件在环](./02-hil-ci)；
+- 补 C 语言未定义行为与陷阱：[C 陷阱](../c/pitfalls)；
+- 回 [嵌入式测试总览](./index.mdx)。
+
+## 参考资料
+
+1. GCC 文档，*Warning Options*：`-Wall`、`-Wextra`、`-Wconversion`、`-Wcast-align`、`-Wdouble-promotion`、`-Wformat=2`、`-Wvla` 等选项的语义与覆盖范围。[https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html)
+2. GCC 文档，*Static Analyzer Options*：`-fanalyzer` 的过程间路径分析能力、适用场景与限制（GCC 10 起引入）。[https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Static-Analyzer-Options.html)
+3. GCC 文档，*Code Gen Options*：`-fstack-usage` 的 `.su` 输出格式与 `static`/`dynamic` 含义。[https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Code-Gen-Options.html)
+4. Cppcheck 官方手册：`--enable`、`--project`、`--inline-suppr`、`--template`、`--error-exitcode` 与 addon/MISRA 的使用说明（以所用版本为准）。[https://cppcheck.sourceforge.io/manual.pdf](https://cppcheck.sourceforge.io/manual.pdf)
+5. clang-tidy 文档：检查项列表、`-p` 编译数据库、`--warnings-as-errors` 与 `NOLINT` 抑制语法；`clang-tidy-diff.py` 随 LLVM clang-tools-extra 提供。[https://clang.llvm.org/extra/clang-tidy/](https://clang.llvm.org/extra/clang-tidy/)
+6. MISRA 官方：MISRA C 规范、版本与合规/偏差（deviation）相关说明。[https://misra.org.uk/](https://misra.org.uk/)

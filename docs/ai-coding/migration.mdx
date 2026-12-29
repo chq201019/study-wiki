@@ -1,0 +1,323 @@
+---
+title: "AI 辅助迁移与批量重构：小步 diff、双跑对照与回滚"
+description: "跨 SDK/跨平台迁移、批量接口替换与大规模重命名怎么交给 agent 又不失控：冻结基线、行为对照、兼容层、一次一个模式、diff 预算、逐批提交与失败回滚。"
+sidebar_position: 7
+tags: ["AI 辅助开发"]
+---
+
+# AI 辅助迁移与批量重构：小步 diff、双跑对照与回滚
+
+**这页解决什么问题**：仓库里有 120 个文件还在用旧 API，你要迁到新 SDK；或者把一个模块从直接写寄存器改成 HAL 封装；或者从 ESP32 搬到 STM32。把任务丢给 agent，它十分钟交回一个 3000 行的 diff，说「编译通过了」，但行为已经悄悄变了：错误码语义不对、时序少了一个延时、某个中断里多了一次阻塞调用。你不敢合，重来一遍又太贵。
+
+**和站内其他页的分工**：[开发流程](./workflow) 讲单次小任务怎么闭环，[只读 Code Review](./review) 讲怎么独立评审，[评测与回归](./evaluation) 讲怎么比较模型/提示词版本；这一页专门讲**一类特殊任务：大面积、重复性、但必须保持行为的迁移与重构**。
+
+## 问题场景
+
+批量迁移有三个和普通加功能不同的风险：
+
+| 风险 | 典型表现 | 为什么会发生 |
+| --- | --- | --- |
+| **行为漂移** | 编译过、能启动，但边界行为变了：错误码被吞、超时变短、日志格式变了 | 迁移只对齐了「能编译」，没有可执行的旧行为参照 |
+| **范围爆炸** | 任务是替换日志 API，agent 顺手重排了文件夹、升级了依赖、改了构建系统 | 任务书没划边界，diff 没有预算，评审看不过来 |
+| **无法回滚** | 几百个文件一次提交，出问题只能整体 revert，连带丢掉后续修复 | 批太大、提交粒度粗、新旧路径没有并存期 |
+
+还有一类更隐蔽：**机器可改的机械替换和需要人判断的语义变化混在一起**。比如把 `delay_ms(10)` 全部换成 `vTaskDelay(pdMS_TO_TICKS(10))`，语法上对，但原来在中断里调用的几个地方现在会直接断言失败——这属于语义变化，不能交给正则或 agent 批量猜。
+
+## 原理
+
+### 把迁移拆成三层，不要一锅炖
+
+| 层 | 内容 | 适合谁做 | 验证方式 |
+| --- | --- | --- | --- |
+| **机械层** | 改名、头文件路径、常量、函数签名等价替换 | `rg` + 脚本/agent 批量改 | 编译 + 静态检查 + diff 审阅 |
+| **适配层** | 新旧 API 语义不同，用一层薄封装把差异收口 | 人设计接口，agent 填样板 | 主机单测 + 对照旧实现 |
+| **语义层** | 调度上下文、错误模型、时序、并发假设发生变化 | 人逐处判断，agent 只做辅助 | 行为测试/双跑 + 真机验证 |
+
+原则：**同一批改动只碰一层**。机械层和语义层混在一个 commit 里，评审时无法判断哪一行导致了回归，回滚时也只能整坨回滚。
+
+### 行为参照：迁移前先留「旧世界」的证据
+
+迁移的验收标准不是「新代码看起来对」，而是「新旧行为一致」。所以动手前先冻结三类参照：
+
+1. **可执行基线**：现有测试、主机测试、HIL 用例全部先跑绿，记录命令、版本、输出和已知失败项；
+2. **黄金输出**：对一组有代表性的输入（正常、边界、错误、超时、乱序）保存旧实现的输出文件/日志/波形/性能计数；
+3. **不变量清单**：无论实现怎么换都必须成立的性质，例如「写入失败必须返回非 0」「配置提交后掉电，上电要么旧值要么新值」「中断上下文不得阻塞」。
+
+如果旧代码没有测试，先补**特征测试（characterization test）**：不追求覆盖所有分支，只把当前真实行为（哪怕看起来奇怪）钉住。迁移后再决定是否修那些奇怪行为，不要在迁移里顺手修。
+
+```mermaid
+flowchart LR
+  A["冻结基线<br/>测试全绿 + 黄金输出"] --> B["清点调用点<br/>机械 / 适配 / 语义"]
+  B --> C["先做适配层<br/>收口语义差异"]
+  C --> D["机械替换<br/>一次一个模式"]
+  D --> E["单批验证<br/>编译+单测+静态检查"]
+  E --> F{"通过?"}
+  F -- "否" --> G["revert 本批<br/>缩小模式或补适配"]
+  G --> D
+  F -- "是" --> H["小 commit"]
+  H --> I{"还有模式?"}
+  I -- "是" --> D
+  I -- "否" --> J["双跑对照<br/>旧/新同输入"]
+  J --> K{"在容差内?"}
+  K -- "否" --> G
+  K -- "是" --> L["真机冒烟<br/>合并、观察期、删旧路径"]
+```
+
+### 兼容层不是技术债，是安全绳
+
+调用点太多时，不要直接改每一个调用点。更稳的顺序是：
+
+1. 新增一个薄的适配接口（例如 `app_delay_ms()`、`app_log_info()`、`app_i2c_read()`），内部暂时调用旧实现，行为不变；
+2. 把调用点逐步迁到这个接口（机械替换，可批量、可 review）；
+3. 接口内部切到新实现，用测试/双跑验证；
+4. 确认无调用后删除旧接口和旧实现。
+
+这样做的代价是多一层间接调用，收益是**新旧实现可以并存、切换、随时切回**。对性能极敏感的路径要确认这层开销可接受（通常一次函数调用或内联后为零），不能接受时再单独处理少数热点。
+
+### Diff 预算与提交粒度
+
+给 agent 设硬预算，比事后说「你怎么改这么多」有效：
+
+| 预算项 | 建议起点 | 超了怎么办 |
+| --- | --- | --- |
+| 单批文件数 | ≤ 15 个，或 ≤ 10% 仓库 | 按目录/模块拆批 |
+| 单批改动行数 | ≤ 300 行（机械替换除外，按文件数限） | 拆模式、拆目录 |
+| 允许路径 | 明确列目录/glob，其他一律禁止 | 任务书写清；越界直接回滚 |
+| 依赖变更 | 默认禁止；需要时单列任务 | 不要把依赖升级混进迁移 |
+| 每批必须跑 | 构建 + 相关测试 + 静态检查 | 任何一项失败先修或回滚，不带病进下一批 |
+| 每批提交 | 一个独立 commit，message 写模式和范围 | 方便 `git revert` / `git bisect` |
+
+提交信息建议格式：`refactor(migration): 批次 03 将 sensor 模块 log 宏改为 app_log`。这样出问题时可以只回滚某一批，而不是整个迁移。
+
+### 语义差异清单：在改之前先列出来
+
+批量替换前，让 agent（或人）先做**只读清点**，输出一张表，不允许先改代码：
+
+| 旧用法 | 新用法 | 是否等价 | 需要人工确认的点 | 涉及调用点 |
+| --- | --- | --- | --- | --- |
+| `old_read(fd, buf, n)` 返回字节数，`-1` 失败 | `new_read(handle, buf, n)` 返回 `0` 成功，负错误码 | 否 | 错误码映射、0 字节、部分读 | 18 处 |
+| `delay_ms(10)` 可在 ISR 调用 | `vTaskDelay()` 不可在 ISR 调用 | 否 | 找出 ISR 上下文调用点 | 3 处 |
+| 宏 `LOG_I(...)` 自动带模块名 | `esp_log_write()` 需要 tag | 基本等价 | tag 字符串、格式串参数 | 42 处 |
+
+清点时用 `rg` 统计调用点数量，比让 agent 凭记忆列更可靠：
+
+```bash
+rg -n --glob '!build/**' --glob '!third_party/**' 'old_read\s*\(' src/
+rg -n --glob '*.c' --glob '*.h' 'delay_ms\s*\(' src/ | wc -l
+```
+
+## 怎么做
+
+### 第一步：冻结基线并建工作分支
+
+```bash
+cd your-project
+git status --short
+git switch -c migrate/sensor-hal-v2
+./scripts/verify.sh                 # 先确认基线全绿，记录输出
+git rev-parse HEAD > .migration-base
+```
+
+如果构建或测试本来就有失败，先记录「已知失败基线」，不要把它们混进迁移后的失败里。用 `git worktree` 可以同时保留旧版本目录，方便双跑：
+
+```bash
+git worktree add ../project-old "$(cat .migration-base)"
+```
+
+### 第二步：写迁移契约（一页纸）
+
+在任务开始前把下面这张表填完，作为给 agent 的输入和评审依据：
+
+| 项 | 内容 |
+| --- | --- |
+| 目标 | 把 X 从旧 API 迁到新 API，行为保持一致（或明确列出唯一允许的变化） |
+| 不在范围 | 依赖升级、目录重排、功能新增、顺手修 bug、格式化无关文件 |
+| 允许路径 | `src/sensor/**`、`include/sensor/**`（其他禁止） |
+| 兼容策略 | 新增 `app_*` 适配层，旧调用点先迁到适配层 |
+| 批次顺序 | 批次 1 定义适配层 → 批次 2 逐模块替换 → 批次 3 切实现 → 批次 4 删旧路径 |
+| 每批验证 | `./scripts/verify.sh` + `rg` 确认无旧调用残留（除白名单） |
+| 停止条件 | 发现语义不等价且无法用适配层收口 → 停下汇报，不猜 |
+| 回滚 | 每批独立 commit，失败 `git revert <commit>` |
+
+### 第三步：先做只读清点，再让 agent 给计划
+
+给 agent 的指令要明确「先不改」：
+
+```text
+只读分析，不要修改任何文件。任务：把 src/sensor 下旧日志宏 LOG_* 迁移到 app_log。
+请输出：
+1. 所有调用点（文件:行）和总数；
+2. 哪些地方在中断上下文里调用（列出判断依据）；
+3. 你打算分几批、每批改哪些文件、每批验证命令；
+4. 任何语义不等价或你无法确认的地方。
+等我确认计划后再开始第一批。
+```
+
+### 第四步：按批执行，每批一个模式
+
+给 agent 的单批任务书模板：
+
+```text
+范围：只改下列文件（列出文件清单）；其他文件一律不许动。
+模式：只做这一种替换：old_api(args) → new_api(args)，参数顺序不变；不改逻辑、不加功能、不删注释。
+禁止：改依赖、改构建脚本、改测试断言、格式化其他文件、顺手修 bug。
+如果遇到以下情况立即停止并列出位置，不要猜：
+- 调用点处于中断上下文或持锁区；
+- 参数类型/错误码语义无法一一对应；
+- 需要修改公共头文件或接口签名。
+完成后必须给出：
+1. git diff --stat 与完整 diff；
+2. 构建、测试、静态检查的原始输出与退出码；
+3. 未处理/存疑清单。
+```
+
+### 第五步：双跑与差异分析
+
+主机侧能跑的逻辑，用同一批输入分别跑旧版本和新版本，比较输出：
+
+- 数值比较要设容差（浮点/滤波/调度耗时不可能逐位一致）；
+- 结构化输出比日志文本更好比；日志比较前先规范化时间戳、地址、随机 ID；
+- 差异要分类：**可解释差异**（精度、顺序、日志格式）写入迁移记录；**不可解释差异**按失败处理；
+- 真机侧至少覆盖：上电启动、正常业务一轮、错误注入（断连/超时/掉电）、看门狗与复位原因、关键时序/功耗。
+
+### 第六步：清理旧路径与观察期
+
+所有调用点迁移完、双跑通过、真机冒烟通过后，再单独提交「删除旧实现与适配层」。删除前用 `rg` 确认零调用：
+
+```bash
+rg -n 'old_read\s*\(|LOG_[A-Z]' src/ || echo "no old calls"
+```
+
+如果是不常执行的长尾路径（错误恢复、产线模式），保留一个编译期开关至少一个发布周期，确认现场无回退再删。迁移记录写进仓库文档：迁移了什么、哪些行为有意改变、如何回退。
+
+## 代码
+
+### 1. 双跑输出比较器
+
+下面的 `compare_outputs.py` 比较新旧两份 JSON 输出，支持数值容差、忽略指定字段、列出前 N 个差异。只依赖标准库，可直接运行。
+
+```python
+#!/usr/bin/env python3
+"""比较新旧两份 JSON 输出：数值容差、忽略字段、结构化差异报告。
+用法：python3 compare_outputs.py old.json new.json --rtol 1e-6 --atol 1e-6 --ignore timestamp
+"""
+import argparse
+import json
+import math
+import sys
+
+def close(a, b, rtol, atol):
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(float(a), float(b), rel_tol=rtol, abs_tol=atol)
+    return a == b
+
+def compare(old, new, path, ignored, rtol, atol, out, limit):
+    if len(out) >= limit:
+        return
+    if isinstance(old, dict) and isinstance(new, dict):
+        for key in sorted(set(old) | set(new)):
+            if key in ignored:
+                continue
+            p = f"{path}.{key}" if path else key
+            if key not in old:
+                out.append(f"{p}: 仅新输出存在（{new[key]!r}）")
+            elif key not in new:
+                out.append(f"{p}: 仅旧输出存在（{old[key]!r}）")
+            else:
+                compare(old[key], new[key], p, ignored, rtol, atol, out, limit)
+            if len(out) >= limit:
+                return
+    elif isinstance(old, list) and isinstance(new, list):
+        if len(old) != len(new):
+            out.append(f"{path}: 长度不同 old={len(old)} new={len(new)}")
+        for i in range(min(len(old), len(new))):
+            compare(old[i], new[i], f"{path}[{i}]", ignored, rtol, atol, out, limit)
+            if len(out) >= limit:
+                return
+    elif not close(old, new, rtol, atol):
+        out.append(f"{path}: old={old!r} new={new!r}")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("old")
+    ap.add_argument("new")
+    ap.add_argument("--rtol", type=float, default=1e-6)
+    ap.add_argument("--atol", type=float, default=1e-9)
+    ap.add_argument("--ignore", action="append", default=[])
+    ap.add_argument("--limit", type=int, default=20)
+    args = ap.parse_args()
+    with open(args.old, encoding="utf-8") as f:
+        old = json.load(f)
+    with open(args.new, encoding="utf-8") as f:
+        new = json.load(f)
+    diffs = []
+    compare(old, new, "", set(args.ignore), args.rtol, args.atol, diffs, args.limit)
+    if diffs:
+        print(f"FAIL：发现 {len(diffs)}{'（已达上限）' if len(diffs) == args.limit else ''} 处差异：")
+        for d in diffs:
+            print("  -", d)
+        sys.exit(1)
+    print("PASS：新旧输出在给定容差内一致")
+
+if __name__ == "__main__":
+    main()
+```
+
+用一对迷你样本验证：
+
+```bash
+cat > old.json <<'EOF'
+{"temp": 23.4567, "status": "ok", "samples": [1.0, 2.0, 3.0], "timestamp": 1700000000}
+EOF
+cat > new.json <<'EOF'
+{"temp": 23.4569, "status": "ok", "samples": [1.0, 2.0, 3.0], "timestamp": 1700000123}
+EOF
+python3 compare_outputs.py old.json new.json --rtol 1e-4 --atol 1e-4 --ignore timestamp
+# 把 status 改成 error 再跑，会得到非 0 退出码并指出差异路径
+```
+
+## 验证
+
+一批迁移是否算完成，按下面清单逐项打勾：
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 基线可复现 | 迁移前构建/测试输出已存档，已知失败项单列 | 基线日志 + commit |
+| 清点完整 | 旧 API 调用点数量与 `rg` 统计一致；语义差异表已评审 | 清点表 + 评审记录 |
+| 批次隔离 | 每个 commit 只含一个模式/一层改动，无依赖升级混入 | `git log --stat` |
+| 预算受控 | 单批文件数/行数在预算内；越界路径为 0 | diff 统计 |
+| 自动验证 | 每批构建、相关测试、静态检查通过 | 每批原始输出 |
+| 双跑一致 | 代表性输入与错误路径均在容差内一致 | 比较器输出 + 差异说明 |
+| 真机冒烟 | 启动、业务一轮、错误注入、看门狗/复位原因正常 | 串口日志/测试记录 |
+| 旧路径清理 | `rg` 零残留（或白名单有说明），文档已更新 | 清理提交 + 文档 diff |
+| 可回滚 | 任一批可单独 revert；兼容层/开关支持切回旧实现 | 分支与提交记录 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 迁移后问题一堆但每个都「很小」 | 机械替换和语义变化混在一批 | 拆层：先适配层，再机械替换，语义单独立项 |
+| diff 大到没人能审 | 没设文件和行数预算，agent 顺手重构 | 硬预算 + 明确禁止项 + 超限停止 |
+| 测试全绿但现场异常 | 旧代码没有行为测试，只验了编译 | 先补特征测试/黄金输出；真机做错误注入与双跑 |
+| 回滚后后续工作也丢了 | 几百个文件一个 commit | 一批一个 commit，message 标明模式和范围 |
+| 适配层永远删不掉 | 新实现没切、旧调用还在 | 批次 3 单独切实现+验证，批次 4 强制清点删除 |
+| 浮点/耗时输出总有差异 | 容差设置不合理或没规范化日志 | 结构化比较、设合理 rtol/atol、忽略时间戳/地址 |
+| agent 越改越顺手把依赖升了 | 任务书没说禁止，或仓库没有锁版本 | 明确「依赖变更单独立项」，检查 lockfile diff |
+
+## 下一步
+
+- 让独立模型对每批 diff 做只读评审：[只读 Code Review](./review)；
+- 用固定任务集比较不同模型/提示词的迁移能力：[评测与回归](./evaluation)；
+- 单次任务的任务书模板：[任务书模板与常用提示词](./prompting)；
+- 提交前的通用检查：[验收清单与排错](./pitfalls)；
+- 回 [AI 辅助开发总览](./index.mdx)。
+
+## 参考资料
+
+1. Martin Fowler, *StranglerFigApplication*：用兼容层让新旧实现并存、逐步迁移并最终移除旧路径的模式。[https://martinfowler.com/bliki/StranglerFigApplication.html](https://martinfowler.com/bliki/StranglerFigApplication.html)
+2. Git 文档，*git-worktree*：在同一仓库同时检出多个分支/提交，用于新旧版本双跑与对照。[https://git-scm.com/docs/git-worktree](https://git-scm.com/docs/git-worktree)
+3. Git 文档，*git-bisect*：批量迁移出现回归时，在逐批提交中二分定位引入问题的提交。[https://git-scm.com/docs/git-bisect](https://git-scm.com/docs/git-bisect)
+4. Michael C. Feathers, *Working Effectively with Legacy Code*：特征测试（characterization test）与在改动前固定现有行为的经典方法。
+5. ripgrep 文档：`rg` 的 glob 过滤、固定字符串与统计用法，用于迁移前后的调用点清点。[https://github.com/BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep)

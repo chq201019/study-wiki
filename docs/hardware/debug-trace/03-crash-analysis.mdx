@@ -1,0 +1,344 @@
+---
+title: "死机现场分析：Cortex-M 故障寄存器、栈帧回溯与复位原因"
+description: "HardFault 不是一种错误：从 CFSR/HFSR/MMFAR/BFAR 读出精确原因，从 MSP/PSP 栈帧恢复 PC/LR/R0-R3，把现场保存到 noinit 内存、复位后落盘，再用 addr2line/objdump/map 定位源码行；附故障解码器与 ESP32 对照。"
+sidebar_position: 3
+tags: ["硬件开发"]
+---
+
+# 死机现场分析：Cortex-M 故障寄存器、栈帧回溯与复位原因
+
+**这页解决什么问题**：设备在现场偶发死机，串口只留下一次重启或一条「HardFault」；你连上调试器复现不出来，改了几处「可能的地方」后问题还在。只打印 `HardFault!` 等于什么都没留下。真正有用的是**死机那一刻的现场**：哪类故障、出错地址、访问地址、当时的寄存器和栈、是从任务还是中断里崩的、之前有没有看门狗复位。
+
+**和站内其他页的分工**：[SWD 与 JTAG](./01-swd-jtag) 讲怎么连上并暂停、打断点，[CoreSight 与 trace](./02-trace) 讲不暂停地记录执行路径；这一页讲**事后取证**：设备已经复位/重启后，如何靠上一次留下的 dump 还原死在哪儿。HardFault 入门见 [18 调试进阶](../../chips/stm32/debug-advanced)，栈溢出与看门狗验证见 [故障注入](../../software/testing/03-fault-injection)。
+
+## 问题场景
+
+三个常见但难查的死机：
+
+1. **「随机位置」HardFault**：栈溢出把返回地址冲掉，PC 停在完全无关的函数；只打印 PC 往往指向一个看起来没问题的库函数；
+2. **配置类错误**：跳到地址 0、函数指针为 NULL、跳进非 Thumb 代码（EPSR.T=0）、访问了外设时钟未开/未映射地址，表现都是 HardFault，但故障寄存器完全不同；
+3. **带病上线后复位循环**：新固件一启动就崩，看门狗反复复位；没有保存复位原因和崩溃现场，只能看到「设备反复重启」。
+
+## 原理
+
+### Cortex-M 的故障模型：先分大类，再看具体位
+
+Cortex-M3/M4/M7 把可配置故障分成三类，默认如果没使能对应 handler，都会升级成 HardFault 并置 `HFSR.FORCED`：
+
+| 故障类型 | 典型触发 | 状态寄存器 | 单独使能位（可选） |
+| --- | --- | --- | --- |
+| **MemManage** | MPU 禁止访问、执行 XN 区、栈操作失败 | `SCB->CFSR` 低字节（MMFSR）+ `MMFAR` | `SHCSR.MEMFAULTENA` |
+| **BusFault** | 访问不存在/未映射地址、总线错误、取指错误 | `CFSR` 中字节（BFSR）+ `BFAR` | `SHCSR.BUSFAULTENA` |
+| **UsageFault** | 未定义指令、非法状态、未对齐（若开启陷阱）、除零（若开启陷阱） | `CFSR` 高半字（UFSR） | `SHCSR.USGFAULTENA` |
+| **HardFault** | 上述故障升级；或 `VECTTBL` 向量表错误；或直接 HardFault | `HFSR` | 固定使能 |
+
+>  Cortex-M0/M0+ 没有可配置的 MemManage/BusFault/UsageFault 状态寄存器，所有故障都进入 HardFault，可用的诊断信息少得多。下面的位定义与示例面向 **Cortex-M3/M4/M7（ARMv7-M，Thumb-2）**；M0/M0+ 需改用 PC/LR/栈帧与代码审查定位。
+
+关键寄存器（CMSIS 的 `SCB`）：
+
+| 寄存器 | 有效位/含义 | 注意事项 |
+| --- | --- | --- |
+| `SCB->CFSR` | MMFSR（bit0-7）、BFSR（bit8-15）、UFSR（bit16-31） | 读到后最好清零（`SCB->CFSR = cfsr;` 写 1 清）再继续，避免旧状态掩盖下一次 |
+| `SCB->HFSR` | `VECTTBL`(bit1)、`FORCED`(bit30)、`DEBUGEVT`(bit31) | `FORCED=1` 表示有可配置故障升级，必须回看 CFSR |
+| `SCB->MMFAR` | MemManage 访问地址，仅 `MMARVALID`(CFSR bit7) 为 1 时有效 | 未置位时不要打印/相信它的值 |
+| `SCB->BFAR` | BusFault 地址，仅 `BFARVALID`(CFSR bit15) 为 1 时有效 | 非精确 BusFault（IMPRECISERR）时 BFAR 可能无效 |
+| `SCB->DFSR` | 调试事件状态（HALTED/BKPT/DWTTRAP/VCATCH/EXTERNAL） | 排查调试器/断点/观察点导致的事件 |
+| `SCB->SHCSR` | 各可配置故障 handler 使能位 | 想让 MemManage/BusFault/UsageFault 单独进各自 handler 才使能；不使能则升级 HardFault |
+
+CFSR 常用位速查：
+
+| 位 | 名称 | 含义与常见原因 |
+| --- | --- | --- |
+| CFSR bit0 | `IACCVIOL` | 取指访问违规：跳进 MPU 禁止区/XN 区 |
+| bit1 | `DACCVIOL` | 数据访问违规：访问 MPU 禁止区 |
+| bit3 | `MUNSTKERR` | 异常返回时出栈失败（常见于返回时栈指针被破坏） |
+| bit4 | `MSTKERR` | 异常入栈失败（常见于栈溢出到非法地址/MPU 边界） |
+| bit5 | `MLSPERR` | 惰性 FPU 状态保存失败（M4F/M7） |
+| bit7 | `MMARVALID` | MMFAR 有效 |
+| bit8 | `IBUSERR` | 取指出错：PC 跳到非法地址、向量表/函数指针错误 |
+| bit9 | `PRECISERR` | 精确数据总线错误：访问地址可由 BFAR 给出 |
+| bit10 | `IMPRECISERR` | 非精确总线错误：写缓冲延迟报告，BFAR 可能无效 |
+| bit11/12 | `UNSTKERR`/`STKERR` | 异常返回/入栈时总线错误：栈指针损坏、栈落在非法区域 |
+| bit15 | `BFARVALID` | BFAR 有效 |
+| bit16 | `UNDEFINSTR` | 未定义指令：跳进数据区或 CPU 不支持该指令 |
+| bit17 | `INVSTATE` | 非法执行状态：Thumb 位丢失（函数指针最低位为 0、跳到偶数地址/数据） |
+| bit18 | `INVPC` | 非法 PC/EXC_RETURN：异常返回地址/栈帧损坏 |
+| bit19 | `NOCP` | 访问协处理器/FPU 但未使能（`CPACR`/`SCB->CPACR` 没开 FPU） |
+| bit24 | `UNALIGNED` | 非对齐访问且 `SCB->CCR.UNALIGN_TRP=1`（M3/M4 默认允许部分非对齐，开启陷阱后才报） |
+| bit25 | `DIVBYZERO` | 除零且 `SCB->CCR.DIV_0_TRP=1` |
+
+### 栈帧：异常发生时硬件自动压栈了什么
+
+Cortex-M 进入异常时，硬件把被抢占上下文的寄存器压到当时的栈（线程用 PSP 还是 MSP 由 `CONTROL.SPSEL` 决定；中断/异常处理中总是 MSP）。基本帧 8 个字（32 字节），按地址从低到高：
+
+| 偏移 | 寄存器 | 说明 |
+| --- | --- | --- |
+| `+0x00` | R0 | 函数参数/返回值 |
+| `+0x04` | R1 | |
+| `+0x08` | R2 | |
+| `+0x0C` | R3 | |
+| `+0x10` | R12 | |
+| `+0x14` | LR | 返回地址（Thumb 调用置最低位 1） |
+| `+0x18` | PC | 出错指令地址（同步故障）或下一条待执行指令（异步中断） |
+| `+0x1C` | xPSR | 含条件码、Thumb 状态位等 |
+
+几个容易踩的细节：
+
+- **用哪个栈指针**：在 fault handler 入口看 `LR`（`EXC_RETURN`）的 bit2：`0` 表示被抢占时用的是 MSP，`1` 表示用的是 PSP（RTOS 任务通常用 PSP）；bit3：`0` 表示返回到 Handler 模式，`1` 表示返回到 Thread 模式。
+- **FPU 扩展帧**：Cortex-M4F/M7 在 FPU 活动时，`EXC_RETURN` bit4 为 `0`，栈帧在基本 8 字之后还有 S0–S15、FPSCR、保留字（总共 0x68 字节）；bit4 为 `1` 时是基本帧。若开启惰性压栈（lazy stacking），FPU 寄存器内容可能要到 handler 执行 FP 指令时才写入，查看 R0–R3/PC 不受影响，但不要假设扩展帧里的 FPU 值一定已保存完整。
+- **栈对齐**：xPSR 的 bit9 表示入栈时是否插入了 4 字节对齐填充；解析原始栈时不要假设原始 SP 一定 8 字节对齐。
+- **PC 指向哪里**：对于精确故障（如 `PRECISERR`、`UNDEFINSTR`、`INVSTATE`），压栈的 PC 是出错指令地址；对于异步事件，PC 可能指向下一条待执行指令。用 `addr2line` 前对 LR/PC 清掉最低位（Thumb 位）再查更稳。
+
+### 常见根因对照
+
+| 故障位 | 频繁根因 | 下一步看什么 |
+| --- | --- | --- |
+| `INVSTATE` + PC 在数据区/0 | 函数指针未初始化、被写坏、跳转到偶地址；栈返回地址被破坏 | 查 LR/PC 附近符号、栈内容、是否有数组越界/栈溢出 |
+| `IBUSERR` / `IACCVIOL` | 跳到未映射地址、MPU/XN 禁止执行、向量表未重定位 | 查 `SCB->VTOR`、链接脚本、MPU 配置、函数指针 |
+| `PRECISERR` + BFAR | 解引用空/野指针、外设时钟未使能、访问已释放/越界地址 | 打印 BFAR，对照内存映射与 map 文件 |
+| `IMPRECISERR` | 写缓冲导致的延迟总线错误（越界写、未初始化指针写） | BFAR 不可靠；关闭写缓冲/加屏障/二分定位最近写入 |
+| `UNALIGNED` | 强制转换未对齐指针（如 `uint32_t *` 指向奇数地址）后解引用；结构体打包 | 查 PC 处指令与指针来源；检查 `__attribute__((packed))` 与对齐 |
+| `DIVBYZERO` | 开启了除零陷阱且除数为 0 | 查 PC 处除法/取模、分母来源 |
+| `MSTKERR`/`STKERR`/`MUNSTKERR` | 任务栈溢出、栈落到非法/未映射区、栈指针被写坏 | 查栈高水位、MPU 区域、数组越界；见故障注入 |
+| `UNDEFINSTR` | 跳到数据区、二进制损坏、调用了未使能的指令集扩展 | 查 PC 处反汇编与向量表/固件完整性 |
+| `NOCP` | 用了 FPU 但没开 CPACR/FPU 上下文未保存 | 查启动代码 FPU 初始化与 RTOS 上下文切换 |
+
+### 复位原因：死机可能是看门狗、欠压或软件复位
+
+设备「重启了」不等于一定是 HardFault。先把复位来源分清楚，再结合 dump 判断：
+
+- **STM32**：`RCC->CSR` 的复位标志（如 IWDG/WWDG 看门狗、SFTRST 软件、POR/PDR 上电、BOR 欠压、PIN 外部复位）——**读后要清标志**，否则下次无法区分；不同系列位名略有差异，以参考手册 RCC 章节为准。
+- **ESP32**：`esp_reset_reason()` 返回上电、软件、看门狗、深睡、欠压等复位原因。
+- **看门狗**：如果任务卡死触发看门狗，现场不会经过 HardFault handler；要么在故障注入测试里确认看门狗能复位并记录原因，要么让看门狗超时前触发 NMI/中断保存最小现场（需芯片支持）。
+- **欠压/电源跌落**：大量设备在电机启动/射频发射瞬间复位，现象像 HardFault 但其实是 BOR；检查电源瞬态与复位原因，不要只盯代码。
+
+## 怎么做
+
+### 第一步：让 HardFault 留下最小可读现场
+
+目标：**不依赖调试器、不需要在 fault 上下文里用 printf/RTOS**，把关键信息写进 RAM 的 noinit 区域（复位不清零），复位后由正常启动流程读出并打印/落盘。
+
+1. 定义一个放在 `.noinit`/`.uninit` 段（或 RTC 备份寄存器/备份 SRAM）的 `crash_log_t`，带魔数、版本、CRC、构建 ID、复位原因、CFSR/HFSR/MMFAR/BFAR、EXC_RETURN、基本栈帧 8 个字、可选扩展帧、时间戳/任务名指针；
+2. 进入 fault handler 用**极简汇编**选对栈指针（MSP/PSP），把 `EXC_RETURN` 和帧指针传给 C 函数；C 函数只做寄存器快照与写入 noinit、清 CFSR、触发系统复位（或停机等待调试器，按产品策略）；
+3. 不要调用 `printf`、`malloc`、RTOS API、信号量；不要假设调度器还能用；需要串口输出时用轮询寄存器写，但最好只写 RAM，复位后再打印；
+4. 复位后启动早期检查魔数与 CRC：有效则打印/上报/写 Flash 日志，然后清除魔数防止重复上报；
+5. 如果 MSP 已被栈溢出破坏，fault handler 本身可能再次 fault 导致 lockup：可给 fault handler 切换到专用小栈（若芯片允许）或在构建时检查主栈水位；根治仍靠栈监控/MPU（见 [故障注入](../../software/testing/03-fault-injection)）。
+
+### 第二步：复位后读取现场并还原调用栈
+
+- 先读复位原因，判断是看门狗/欠压/软件复位还是 HardFault；
+- 用上面位表解释 CFSR/HFSR（本页代码给了可直接用的 decoder）；
+- 对 PC/LR 用 `arm-none-eabi-addr2line -e build/app.elf -f -C -i <addr>` 查源码行；对 PC 附近反汇编确认指令；用 `arm-none-eabi-nm -n build/app.elf` 或 map 文件找最近符号；
+- 对 `PRECISERR` 看 BFAR 是否落在某个数组/外设/空指针附近；
+- 对 `INVSTATE`/`IBUSERR` 检查函数指针、栈帧里的 LR 链（如果栈可读，可按 AAPCS 帧指针/返回地址逐层回溯，但栈被破坏时不要盲信整个回溯链）；
+- 对任务崩溃，栈帧在 PSP；如果开了 RTOS，可以把 `crash_log.task_name` 在进入 fault 前保存？注意 fault 上下文不能调用 `pcTaskGetName` 等 RTOS API；可在正常上下文的高频钩子里记录当前任务指针，或在故障 handler 里只记录 PSP 地址，复位后与原任务栈范围对比。
+
+### 第三步：可复现化与修复验证
+
+- 如果现场 dump 指向某个输入/时序，把它做成主机单测或故障注入用例；
+- 修复后复跑原语料/注入，并故意再制造一次同类故障（例如空指针解引用、栈溢出）确认 dump 能抓到正确原因；
+- 发布前检查：fault handler 本身有栈空间、noinit 段没有被启动代码清零、魔数/CRC 校验生效、日志上报有大小上限、生产构建没有把调试 printf 留在 fault 路径。
+
+### ESP32 的差异
+
+ESP32（Xtensa/RISC-V）没有 Cortex-M 的 CFSR 那一套，但有自己的现场输出：
+
+- Panic 时默认打印 `Guru Meditation Error`、异常原因、寄存器与 backtrace（由 `CONFIG_ESP_SYSTEM_PANIC_*` 决定打印后重启还是停机）；用 `idf.py monitor` 可自动把地址解码成函数/行号；
+- 需要掉电后仍保留现场时，开启 core dump 到 Flash 分区（`CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH` 等，名称以所用 IDF 版本为准），下次启动用 ESP-IDF 的 core dump 工具解析；
+- 用 `esp_reset_reason()` 区分上电、看门狗、Panic、欠压等；ESP32 的栈溢出/IllegalInstruction/LoadProhibited 等错误原因与 Cortex-M 位定义不同，不要照搬寄存器表。
+
+## 代码
+
+### 1. 对应的极简 fault handler 骨架（Cortex-M3/M4/M7，Thumb-2）
+
+```c
+#include <stdint.h>
+
+typedef struct {
+    uint32_t magic;
+    uint32_t version;
+    uint32_t cfsr, hfsr, mmfar, bfar, dfsr;
+    uint32_t exc_return;
+    uint32_t frame[8];       /* R0,R1,R2,R3,R12,LR,PC,xPSR */
+    uint32_t crc;
+} crash_log_t;
+
+__attribute__((section(".noinit"))) volatile crash_log_t g_crash_log;
+
+/* 由汇编入口调用；sp 指向异常栈帧，exc_return 为进入 handler 时的 LR */
+void hardfault_handler_c(uint32_t *sp, uint32_t exc_return)
+{
+    g_crash_log.magic = 0x43484153u; /* 'CHAS' */
+    g_crash_log.version = 1;
+    g_crash_log.cfsr = SCB->CFSR;
+    g_crash_log.hfsr = SCB->HFSR;
+    g_crash_log.mmfar = SCB->MMFAR;
+    g_crash_log.bfar = SCB->BFAR;
+    g_crash_log.dfsr = SCB->DFSR;
+    g_crash_log.exc_return = exc_return;
+    for (int i = 0; i < 8; i++) {
+        g_crash_log.frame[i] = sp[i];
+    }
+    /* 清状态位，避免复位后误读；写 1 清除 */
+    SCB->CFSR = g_crash_log.cfsr;
+    SCB->HFSR = g_crash_log.hfsr;
+    /* 生产固件：置看门狗/写复位请求或 NVIC_SystemReset()；调试时可停在这里 */
+    NVIC_SystemReset();
+    for (;;) { }
+}
+
+__attribute__((naked)) void HardFault_Handler(void)
+{
+    __asm volatile(
+        "tst lr, #4        \n"   /* EXC_RETURN bit2: 0=MSP, 1=PSP */
+        "ite eq            \n"
+        "mrseq r0, msp     \n"
+        "mrsne r0, psp     \n"
+        "mov r1, lr        \n"   /* 保存 EXC_RETURN，判断线程/中断与 FPU 帧 */
+        "b hardfault_handler_c \n"
+    );
+}
+```
+
+注意：`g_crash_log` 所在 `.noinit` 段必须在链接脚本里排除在启动清零范围之外（否则复位后现场没了）；`hardfault_handler_c` 只写静态内存、不调用库函数；`crc` 可在写入后计算或复位后校验；使用 CMSIS 的 `SCB`/`NVIC_SystemReset` 需要包含对应头文件/启动文件。
+
+### 2. 故障解码器（本机可编译运行）
+
+下面程序用同样的位定义解码 CFSR/HFSR 并打印栈帧，可先在电脑上验证你对现场的理解：
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+
+static void print_cfsr(uint32_t cfsr, uint32_t mmfar, uint32_t bfar)
+{
+    if (cfsr & (1u << 0))  printf("  MMFSR.IACCVIOL  (instruction access violation / XN or MPU)\n");
+    if (cfsr & (1u << 1))  printf("  MMFSR.DACCVIOL  (data access violation / MPU)\n");
+    if (cfsr & (1u << 3))  printf("  MMFSR.MUNSTKERR (unstack failed on exception return)\n");
+    if (cfsr & (1u << 4))  printf("  MMFSR.MSTKERR   (stacking failed on exception entry, stack overflow?)\n");
+    if (cfsr & (1u << 5))  printf("  MMFSR.MLSPERR   (lazy FPU state save failed)\n");
+    if (cfsr & (1u << 7))  printf("  MMFSR.MMARVALID -> MMFAR=0x%08X\n", (unsigned)mmfar);
+
+    if (cfsr & (1u << 8))  printf("  BFSR.IBUSERR    (instruction bus error)\n");
+    if (cfsr & (1u << 9))  printf("  BFSR.PRECISERR  (precise data bus error)\n");
+    if (cfsr & (1u << 10)) printf("  BFSR.IMPRECISERR(imprecise data bus error; BFAR may be invalid)\n");
+    if (cfsr & (1u << 11)) printf("  BFSR.UNSTKERR   (unstack failed on exception return)\n");
+    if (cfsr & (1u << 12)) printf("  BFSR.STKERR     (stacking failed on exception entry, stack overflow?)\n");
+    if (cfsr & (1u << 13)) printf("  BFSR.LSPERR     (lazy FPU state save failed)\n");
+    if (cfsr & (1u << 15)) printf("  BFSR.BFARVALID  -> BFAR=0x%08X\n", (unsigned)bfar);
+
+    if (cfsr & (1u << 16)) printf("  UFSR.UNDEFINSTR (undefined instruction)\n");
+    if (cfsr & (1u << 17)) printf("  UFSR.INVSTATE   (invalid EPSR.T / bad Thumb state)\n");
+    if (cfsr & (1u << 18)) printf("  UFSR.INVPC      (invalid EXC_RETURN/PC)\n");
+    if (cfsr & (1u << 19)) printf("  UFSR.NOCP       (coprocessor/FPU not enabled)\n");
+    if (cfsr & (1u << 24)) printf("  UFSR.UNALIGNED  (unaligned access with UNALIGN_TRP)\n");
+    if (cfsr & (1u << 25)) printf("  UFSR.DIVBYZERO  (divide by zero with DIV_0_TRP)\n");
+}
+
+static void print_hfsr(uint32_t hfsr)
+{
+    if (hfsr & (1u << 1))  printf("  HFSR.VECTTBL    (vector table read fault)\n");
+    if (hfsr & (1u << 30)) printf("  HFSR.FORCED     (configurable fault escalated; check CFSR)\n");
+    if (hfsr & (1u << 31)) printf("  HFSR.DEBUGEVT   (debug event)\n");
+}
+
+static void decode_frame(const uint32_t *sp, uint32_t exc_return)
+{
+    printf("frame @ %p: R0=%08X R1=%08X R2=%08X R3=%08X\n",
+           (const void *)sp, sp[0], sp[1], sp[2], sp[3]);
+    printf("  R12=%08X LR=%08X PC=%08X xPSR=%08X\n", sp[4], sp[5], sp[6], sp[7]);
+    printf("  EXC_RETURN=%08X -> %s stack, %s frame, return to %s mode\n",
+           exc_return,
+           (exc_return & (1u << 2)) ? "PSP" : "MSP",
+           (exc_return & (1u << 4)) ? "basic" : "extended(FPU)",
+           (exc_return & (1u << 3)) ? "Thread" : "Handler");
+}
+
+int main(void)
+{
+    uint32_t cfsr1 = (1u << 24) | (1u << 9) | (1u << 15); /* UNALIGNED + PRECISERR + BFARVALID */
+    uint32_t cfsr2 = (1u << 17);                          /* INVSTATE */
+    printf("case1 CFSR=0x%08X HFSR=0x%08X\n", (unsigned)cfsr1, (unsigned)(1u << 30));
+    print_hfsr(1u << 30);
+    print_cfsr(cfsr1, 0, 0x20001234u);
+
+    printf("case2 CFSR=0x%08X HFSR=0x%08X\n", (unsigned)cfsr2, (unsigned)(1u << 30));
+    print_hfsr(1u << 30);
+    print_cfsr(cfsr2, 0, 0);
+
+    uint32_t frame[8] = {0x11111111u, 0x22222222u, 0x33333333u, 0x44444444u,
+                         0x55555555u, 0x08000123u, 0x08000246u, 0x61000000u};
+    decode_frame(frame, 0xFFFFFFFDu); /* thread, PSP, basic frame */
+    return 0;
+}
+```
+
+本机 GCC 实测输出：
+
+```text
+case1 CFSR=0x01008200 HFSR=0x40000000
+  HFSR.FORCED     (configurable fault escalated; check CFSR)
+  BFSR.PRECISERR  (precise data bus error)
+  BFSR.BFARVALID  -> BFAR=0x20001234
+  UFSR.UNALIGNED  (unaligned access with UNALIGN_TRP)
+case2 CFSR=0x00020000 HFSR=0x40000000
+  HFSR.FORCED     (configurable fault escalated; check CFSR)
+  UFSR.INVSTATE   (invalid EPSR.T / bad Thumb state)
+frame @ 0x...: R0=11111111 R1=22222222 R2=33333333 R3=44444444
+  R12=55555555 LR=08000123 PC=08000246 xPSR=61000000
+  EXC_RETURN=FFFFFFFD -> PSP stack, basic frame, return to Thread mode
+```
+
+### 3. 符号化命令
+
+```bash
+# 查源码行（Thumb 返回地址/LR 建议先清最低位）
+arm-none-eabi-addr2line -e build/app.elf -f -C -i 0x08000246
+# 看 PC 附近指令
+arm-none-eabi-objdump -d build/app.elf --start-address=0x08000230 --stop-address=0x08000270
+# 按地址查最近符号
+arm-none-eabi-nm -n build/app.elf | awk '$1 <= "08000246" {last=$0} END{print last}'
+```
+
+## 验证
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 现场能保存 | 故意触发空指针/除零/未定义指令，复位后能从 noinit 读出正确 CFSR/PC/LR | 串口 dump + decoder 输出 |
+| noinit 不被清零 | 链接脚本与启动代码确认 `.noinit` 不清零、CRC 校验有效 | map 文件 + 冷/热启动测试 |
+| 故障上下文安全 | handler 不调用 malloc/printf/RTOS；不因再次 fault 进入 lockup | 代码审查 + 触发测试 |
+| 复位原因可区分 | 能区分 HardFault、看门狗、欠压、软件复位，不被历史标志干扰 | 读后清标志的日志 |
+| 任务/中断可判断 | EXC_RETURN 解析出 MSP/PSP 与 Thread/Handler；RTOS 任务崩溃能定位到对应任务栈 | dump 字段 + 对照任务栈范围 |
+| 符号化可复现 | PC/LR 能还原到函数与源码行；反汇编与 map 对得上 | addr2line/objdump 输出 |
+| 修复有回归 | 原故障输入变成单测/故障注入用例；修复后不再触发且 dump 仍工作 | 测试记录 |
+| ESP32 对照 | 若项目含 ESP32，确认 panic 输出/core dump/reset reason 的采集路径 | 日志/分区配置 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 复位后 dump 全是 0/随机值 | 结构体放在普通 `.bss` 被启动清零，或掉电后 RAM 丢失 | 放 `.noinit` 并区分软复位/掉电；带魔数+CRC，冷启动视为无效 |
+| HardFault handler 里又 HardFault 进 lockup | MSP 被栈溢出破坏，handler 没有足够栈/调用了库函数 | handler 保持极简、尽量切换独立栈（若支持）；从根上查栈溢出与 MPU |
+| 只看 PC 指向无关库函数 | 返回地址被栈溢出/数组越界改掉 | 同时看 CFSR（MSTKERR/INVSTATE）、栈内容、LR 链与栈水位 |
+| BFAR 打印了但地址看起来无意义 | BFARVALID 未置位，或 IMPRECISERR 时地址不可靠 | 先判有效位；非精确 BusFault 用禁用写缓冲/二分法定位 |
+| 以为是 HardFault，其实是看门狗/欠压 | 复位原因没读或没清，所有重启都归为「死机」 | 启动最早读取并清除复位标志，区分 HardFault/看门狗/掉电复位 |
+| 任务崩了却从 MSP 解析栈帧 | 崩溃发生在任务（PSP）或中断（MSP），没看 EXC_RETURN bit2 | 按 bit2 选栈；记录并区分 Thread/Handler |
+| 开了 FPU 后解析错位 | 扩展帧带 S0-S15/FPSCR，按 8 字就取错后续内容 | 按 `EXC_RETURN` bit4 判断帧类型；基本寄存器仍在偏移 0-0x1C |
+| 生产固件崩在 printf | fault 上下文里调用非可重入/带锁的 printf 或日志 | 只写 RAM，复位后打印；生产关闭调试日志 |
+
+## 下一步
+
+- 把崩溃现场变成可复现用例：[故障注入](../../software/testing/03-fault-injection)；
+- 先学 HardFault 基础与调试器用法：[18 调试进阶](../../chips/stm32/debug-advanced)；
+- 不暂停地看执行路径：[CoreSight 与 trace](./02-trace)；
+- 让栈溢出更早被抓住：[FreeRTOS 深入](../../chips/stm32/freertos-deep)；
+- 看门狗配置与复位原因：[08 看门狗](../../chips/stm32/watchdog)；
+- 回 [调试与追踪总览](./index.mdx)。
+
+## 参考资料
+
+1. Arm, *Armv7-M Architecture Reference Manual*（DDI 0403）：异常模型、栈帧布局、`EXC_RETURN`、CFSR/HFSR/MMFAR/BFAR 位定义与异常入栈/出栈规则。[https://developer.arm.com/documentation/ddi0403/latest/](https://developer.arm.com/documentation/ddi0403/latest/)
+2. Arm CMSIS-Core 文档：`SCB` 寄存器结构（CFSR、HFSR、MMFAR、BFAR、DFSR、SHCSR）、`NVIC_SystemReset` 与内核寄存器访问。[https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html](https://arm-software.github.io/CMSIS_5/latest/Core/html/index.html)
+3. Espressif, *ESP-IDF Programming Guide: Fatal Errors*：ESP32 panic 输出、backtrace、core dump 与复位原因相关说明。[https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/fatal-errors.html)
+4. GNU Binutils 文档，*addr2line*：地址到文件/行号/函数的转换与内联展开选项。[https://sourceware.org/binutils/docs/binutils/addr2line.html](https://sourceware.org/binutils/docs/binutils/addr2line.html)
+5. FreeRTOS 文档，*Stack Overflow Checking*：栈溢出检测钩子与限制，配合崩溃分析判断是否栈溢出。[https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/02-Customization](https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/02-Customization)

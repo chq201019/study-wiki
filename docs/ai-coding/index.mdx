@@ -1,6 +1,6 @@
 ---
 title: "AI 辅助开发"
-description: "面向嵌入式的终端 agent 实用指南：10 分钟装好工具、任务书模板、真实开发流程、编译与上板验收、排错清单。"
+description: "面向嵌入式的终端 agent 实用指南：10 分钟装好工具、任务书模板、真实开发流程、编译与上板验收、排错清单、只读 Code Review、质量评测与批量迁移。"
 sidebar_position: 1
 tags: ["AI 辅助开发"]
 ---
@@ -97,6 +97,8 @@ flowchart LR
 | [开发流程与实战示例](./workflow/) | 从改代码到提交的完整闭环，附 ESP32-S3 SHT40 实战、`AGENTS.md`、`verify.sh` 模板 | 想把 agent 接入日常开发 |
 | [验收清单与排错](./pitfalls/) | agent 常见翻车方式、编译到上板的验证阶梯、排错提示词 | agent 说“完成了”之后 |
 | [只读 Code Review](./review/) | 换一个模型做只读评审：范围、提示词、严重级别、证据要求与复评闭环 | 重大改动合并/发布前 |
+| [评测与回归](./evaluation/) | 固定任务集、分层评分、隐藏测试、安全门禁、Wilson 区间与成本指标 | 换模型/改提示词/升级 agent 前 |
+| [迁移与批量重构](./migration/) | 小步 diff、行为对照、兼容层、diff 预算、双跑比较与逐批回滚 | 跨 SDK/跨平台迁移或大面积替换时 |
 
 ## 开始前准备清单
 
@@ -113,4 +115,6 @@ flowchart LR
 - 看完整实战闭环：[开发流程与实战示例](./workflow/)
 - 准备验收和排错：[验收清单与排错](./pitfalls/)
 - 重大改动做独立只读评审：[只读 Code Review](./review/)
+- 换模型/改提示词前先做量化对比：[评测与回归](./evaluation/)
+- 跨平台迁移或批量替换：[迁移与批量重构](./migration/)
 - 查平台 API / 错误码：[跨平台 API 对照](../reference/api-map/)、[错误码速查](../reference/error-codes/)

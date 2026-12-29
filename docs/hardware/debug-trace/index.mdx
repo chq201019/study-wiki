@@ -1,13 +1,13 @@
 ---
 title: "调试与追踪：SWD/JTAG、CoreSight 与 trace"
-description: "从连不上目标到看清程序跑了哪条路：SWD/JTAG 怎么接、调试器与 OpenOCD 怎么分工、断点为什么不够用、CoreSight 的 ETM/ETB/ITM/DWT 与 SWO/RTT 各自能回答什么问题。"
+description: "从连不上目标到看清程序跑了哪条路：SWD/JTAG 怎么接、调试器与 OpenOCD 怎么分工、断点为什么不够用、CoreSight 的 ETM/ETB/ITM/DWT 与 SWO/RTT 各自能回答什么问题，以及复位后如何靠故障寄存器与栈帧做死机现场分析。"
 sidebar_position: 0
 tags: ["硬件开发"]
 ---
 
 # 调试与追踪：SWD/JTAG、CoreSight 与 trace
 
-**这一栏解决什么问题**：代码能烧进去，不代表你能看见它在干什么。连不上目标、断点打了不生效、程序跑飞后只剩一个 HardFault、加了 printf 时序就变了——这些问题靠「再读一遍代码」解决不了，得让调试器把芯片内部的状态拿出来。这一栏讲两件事：**怎么把调试链路接对**（SWD/JTAG、探针、OpenOCD 与 GDB），以及**断点不够用时怎么拿到执行流**（CoreSight 的 ETM/ETB/ITM/DWT、SWO 与 RTT）。
+**这一栏解决什么问题**：代码能烧进去，不代表你能看见它在干什么。连不上目标、断点打了不生效、程序跑飞后只剩一个 HardFault、加了 printf 时序就变了——这些问题靠「再读一遍代码」解决不了，得让调试器把芯片内部的状态拿出来。这一栏讲三件事：**怎么把调试链路接对**（SWD/JTAG、探针、OpenOCD 与 GDB）、**断点不够用时怎么拿到执行流**（CoreSight 的 ETM/ETB/ITM/DWT、SWO 与 RTT），以及**设备复位后怎么靠保存下来的现场还原死机原因**（CFSR/HFSR、MSP/PSP 栈帧、noinit dump 与符号化）。
 
 ```mermaid
 flowchart LR
@@ -29,6 +29,7 @@ flowchart LR
 | 程序跑飞，想知道死机前最后执行了哪几条指令 | 只有断点不够，需要指令 trace 或 ETB | [02 CoreSight 与 trace](./02-trace) |
 | 中断太频繁、任务切换看不清，printf 又会改变时序 | ITM/SWO、RTT、SystemView 一类事件 trace | [02 CoreSight 与 trace](./02-trace) |
 | 想知道时间花在哪个函数，但不想逐行单步 | 周期计数器、PC 采样、采样剖析 | [02 CoreSight 与 trace](./02-trace) |
+| 设备复位反复重启，连上调试器又复现不了 | 需要保存 HardFault/看门狗复位现场并做符号化 | [03 死机现场分析](./03-crash-analysis) |
 
 ## 硬件调试与 trace 不是一回事
 
@@ -42,12 +43,13 @@ flowchart LR
 
 一句话：**断点回答「现在是什么」，trace 回答「刚才发生了什么」**。绝大多数问题用前者就够；只有当时序、死机现场、偶发中断这类「错过就没了」的问题，才值得上 trace。
 
-## 两页的阅读顺序
+## 三页的阅读顺序
 
 1. 先读 [01 SWD 与 JTAG](./01-swd-jtag)：把线接对、把 OpenOCD 与 GDB 跑起来，知道断点、观察点、flash 断点的数量限制。这一页解决九成的「连不上」和「断点不生效」。
 2. 再读 [02 CoreSight 与 trace](./02-trace)：认清 ETM、ETB、TPIU、ITM、DWT 各自管什么，知道什么时候用 SWO、什么时候用 RTT、什么时候值得上 ETM。
+3. 最后读 [03 死机现场分析](./03-crash-analysis)：把 CFSR/HFSR/MMFAR/BFAR、MSP/PSP 栈帧、noinit 崩溃日志与 addr2line 串起来，解决「现场偶发复位、调试器复现不了」的问题。
 
-还没有板子、或者想先确认手上这块板子的调试排针长什么样，看 [STM32 最小系统板](../boards/stm/stm32-minimum-board)；HardFault 的现场分析在 [调试进阶](../../chips/stm32/debug-advanced)；工具链安装与第一条烧录命令在 [05 装工具链](../stm-basics/05-toolchain)。
+还没有板子、或者想先确认手上这块板子的调试排针长什么样，看 [STM32 最小系统板](../boards/stm/stm32-minimum-board)；HardFault 基础定位见 [调试进阶](../../chips/stm32/debug-advanced)，完整现场分析见 [03 死机现场分析](./03-crash-analysis)；工具链安装与第一条烧录命令在 [05 装工具链](../stm-basics/05-toolchain)。
 
 ## 和站内其他页的分工
 
@@ -82,6 +84,7 @@ Info : stm32f1x.cpu: hardware has 6 breakpoints, 4 watchpoints
 
 - 要接线、选调试器、把断点打对 → [01 SWD 与 JTAG](./01-swd-jtag)
 - 要看执行流、抓死机现场、比较 SWO 与 RTT → [02 CoreSight 与 trace](./02-trace)
+- 程序已经复位/重启，要还原 HardFault 现场 → [03 死机现场分析](./03-crash-analysis)
 - 连 HardFault 都还没定位 → [调试进阶](../../chips/stm32/debug-advanced)
 
 ---

@@ -1,0 +1,341 @@
+---
+title: "模糊测试：给解析器和协议栈喂随机输入"
+description: "把串口帧、TLV、命令解析器等处理外部字节的代码搬到主机上做模糊测试：libFuzzer/AFL++ 覆盖引导、ASan/UBSan、种子语料与字典、崩溃复现与修复回归、CI 时间预算和上板复验。"
+sidebar_position: 5
+tags: ["软件编程"]
+---
+
+# 模糊测试：给解析器和协议栈喂随机输入
+
+**这页解决什么问题**：单元测试只测你想到的输入；协议解析器最危险的 bug 偏偏藏在你没想到的输入里——长度字段写成 65535、嵌套 TLV 少一个字节、CRC 正确但载荷为空、一串噪声里混着半个合法帧。现场偶发死机，日志只留下「收到一串数据后重启」。
+
+**和站内其他页的分工**：[单元测试](./01-unit-test) 用手写用例覆盖已知分支，[故障注入](./03-fault-injection) 主动制造掉电、超时、总线错误，[静态分析](./04-static-analysis) 在不运行代码时找可疑模式；模糊测试是**让机器生成大量畸形输入，在运行时找越界、崩溃、未定义行为和死循环**。串口分帧协议本身见 [串口应用层分帧](../systems/13-serial-framing)。
+
+## 问题场景
+
+四个适合直接上模糊测试的目标：
+
+1. **串口/自定义二进制帧解析器**：帧头、长度、CRC、重同步状态机；
+2. **TLV / 配置项解析**：长度字段和实际剩余字节不匹配、嵌套层数过深、零长度项；
+3. **AT 指令 / CLI 文本解析**：超长参数、缺参数、非数字、引号不闭合；
+4. **压缩/编码/校验实现**：自己写的 Base64、RLE、CRC、校验和、定点解码。
+
+它们共同点：**输入来自外部、不可信、格式不完全由你控制**。而 MCU 上的栈只有几 KB，解析器里一次越界读就可能把返回地址覆盖掉，表现成「随机位置 HardFault」，靠复现日志几乎定位不到。
+
+## 原理
+
+### 模糊测试在做什么
+
+最朴素的模糊测试是随机生成字节喂给程序；现代覆盖率引导的模糊器（libFuzzer、AFL++）在这个基础上加三件事：
+
+1. **插桩**：编译时记录哪条边/基本块被执行过；
+2. **反馈**：某个输入发现了新路径，就把它留下来作为变异种子；
+3. **变异**：对种子做位翻转、字节替换、插入/删除、拼接、字典替换，继续找更深路径。
+
+```mermaid
+flowchart LR
+  C["种子语料<br/>合法帧 + 边界样本"] --> M["变异<br/>翻转/插入/删除/字典"]
+  M --> T["目标函数<br/>parser(data, size)"]
+  T --> S["Sanitizer<br/>ASan / UBSan"]
+  S -- "崩溃/UB" --> R["保存 reproducer<br/>去重、最小化"]
+  T --> K{"覆盖到新路径?"}
+  K -- "是" --> C
+  K -- "否" --> M
+  R --> F["修复 + 加入回归测试<br/>语料库"]
+  F --> C
+```
+
+### 模糊测试、单元测试、故障注入怎么分工
+
+| 手段 | 输入从哪来 | 擅长发现 | 不擅长发现 |
+| --- | --- | --- | --- |
+| 单元测试 | 人手写的典型/边界用例 | 业务规则、已知错误路径 | 没想到的畸形组合 |
+| 模糊测试 | 自动变异 + 覆盖引导 | 越界读写、空指针、整数溢出、死循环、解析器状态错乱 | 电气问题、时序竞态、需求理解错误 |
+| 故障注入 | 按计划的错误/掉电/超时 | 错误恢复、掉电一致性、看门狗 | 纯解析逻辑的畸形输入 |
+| 静态分析 | 源码模式/路径 | 未检查返回值、资源泄漏、危险转换 | 需要具体输入才能触发的运行时行为 |
+
+### 为什么先跑在主机上
+
+MCU 上直接跑模糊测试不是不行，但成本高：烧录慢、异常难抓、没有 ASan、崩溃可能直接把板子变砖。正确顺序是：
+
+1. **把解析器写成不依赖硬件的纯 C 模块**：只接收 `(const uint8_t *data, size_t size)` 和回调/输出缓冲区，不直接读寄存器、不调用 `HAL_`、不依赖 RTOS；
+2. **在主机上用 Clang + libFuzzer（或 GCC + AFL++）跑**，带 ASan/UBSan；
+3. **崩溃输入保存成文件/十六进制数组**，在主机修复并加回归测试；
+4. **回到目标板复验**：同一批语料通过串口/HIL 喂给真实固件，确认 32 位/对齐/编译器差异下也安全（见 [HIL 与 CI](./02-hil-ci)）。
+
+:::warning[主机通过不等于板子上通过]
+主机是 64 位、栈大、内存布局不同；MCU 上 `int` 可能是 32 位、未对齐访问可能直接 HardFault、栈只有几 KB。模糊测试能高效找出逻辑与内存安全 bug，但修复后仍要在目标平台重放语料、检查栈占用，并用 [静态分析](./04-static-analysis) 的 `-fstack-usage` 复核。
+:::
+
+### Sanitizer 是最佳搭档
+
+模糊测试本身只负责「找崩溃」，很多内存越界在裸跑时**不会立刻崩溃**（读到了别的变量、写坏了无关内存）。Sanitizer 把隐藏错误变成可定位的失败：
+
+| 工具 | 抓什么 | 典型编译选项 |
+| --- | --- | --- |
+| AddressSanitizer（ASan） | 堆/栈/全局缓冲区越界、释放后使用、double free | `-fsanitize=address -fno-omit-frame-pointer -g` |
+| UndefinedBehaviorSanitizer（UBSan） | 有符号溢出、移位越界、除零、空指针、对齐问题 | `-fsanitize=undefined -fno-sanitize-recover=all` |
+| MemorySanitizer（MSan） | 未初始化内存读取 | `-fsanitize=memory -fsanitize-memory-track-origins`（需全链路 Clang 插桩） |
+| libFuzzer | 覆盖引导 + 变异引擎 + 崩溃去重 | `-fsanitize=fuzzer` |
+
+`-fno-sanitize-recover=all` 让 UBSan 遇到未定义行为直接终止并返回非零，CI 才能拦住；否则它可能只打印一行继续跑。
+
+## 怎么做
+
+### 第一步：把解析器切出来
+
+解析器接口尽量满足三条：**输入是字节指针 + 长度、输出通过回调或调用方缓冲区、所有全局/静态状态可重置**。如果解析器里有 `static` 状态机或全局缓冲区，给每次调用加 `reset()`，或在 harness 里每次重新初始化；否则上一次模糊输入的残留状态会污染下一次，问题不可复现。
+
+### 第二步：写 harness，遵守四条纪律
+
+以 libFuzzer 的入口为例：
+
+```c
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size);
+```
+
+- **限制最大输入**：例如 `if (size > 4096) return 0;`，防止测试超大输入拖慢或耗尽内存；
+- **每个输入独立**：需要的缓冲区在函数内分配/释放（或使用固定上限的局部数组），不跨输入保存指针；
+- **不要 `printf`**：日志会淹没模糊器输出、拖慢速度；需要观察时用条件开关；
+- **回调里不做真实硬件操作**：校验、累加、拷贝到输出缓冲区即可；检查所有返回值，避免 harness 自己制造未使用变量警告。
+
+### 第三步：准备种子语料与字典
+
+空语料也能跑，但给它几个合法样本能更快进入深层逻辑：
+
+- 一帧最短合法记录（零长度载荷）；
+- 一帧最长/边界长度记录；
+- 两三条记录拼接（测试循环解析）；
+- 已知错误样本（CRC 错、截断头、长度超限）；
+- 字典里加帧头、长度字段、类型枚举等高频字节串。
+
+字典文件每行一个带引号的转义字符串，例如：
+
+```text
+"\x01"
+"\x02"
+"\xff\x00"
+"\xaa\x55"
+```
+
+### 第四步：选择引擎并设时间预算
+
+**Clang + libFuzzer**（首选）：
+
+```bash
+clang -std=c11 -g -O1 -fno-omit-frame-pointer \
+  -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all \
+  parser.c fuzz_tlv.c -o fuzz_tlv
+mkdir -p corpus
+./fuzz_tlv corpus/ -dict=tlv.dict -max_len=4096 -timeout=5 \
+  -rss_limit_mb=512 -max_total_time=60 -print_final_stats=1
+```
+
+**GCC 没有 `-fsanitize=fuzzer`**：用下面的 standalone 驱动 + GCC ASan/UBSan 做冒烟，或换 AFL++ 的 GCC 插件/编译器包装。CI 上建议：
+
+| 阶段 | 时长 | 目标 |
+| --- | --- | --- |
+| PR 冒烟 | 10～30 秒 | 至少跑回归语料 + 短变异，能复现已修复的崩溃 |
+| 夜间 | 10～30 分钟 | 跑完整语料与字典，开启 `-max_total_time` |
+| 发布前 | 按风险加长 | 对改动过的解析器专项跑，保存新语料 |
+
+### 第五步：崩溃 triage 与修复闭环
+
+1. **保存 reproducer**：libFuzzer 崩溃时会写出 `crash-<hash>` 文件；AFL++ 在 `crashes/` 下；
+2. **去重**：同一根因可能有很多变体；按崩溃栈/位置/类型粗略合并；
+3. **最小化**：libFuzzer 用 `-minimize_crash=1 crash-xxx` 缩小输入；AFL++ 用 `afl-tmin`；
+4. **修复根因**：检查长度字段是否在减法前校验、`len - i` 是否下溢、层数/次数是否有上限、整数乘法是否溢出；
+5. **加入回归**：把最小输入写成单元测试（明确断言返回错误码），再把原始输入放进 `corpus/` 目录提交，防止回归；
+6. **上板复验**：把语料通过测试接口喂给目标板，确认不会 HardFault/卡死/破坏其他任务。
+
+### 第六步：把语料库当资产维护
+
+- `corpus/` 和 `crash/` 里的最小样本提交进仓库（体积小、可审计）；
+- 指定一名维护者定期合并新语料、删重复样本；
+- 解析器接口或协议版本变化时更新种子语料；
+- 不要把包含真实密钥/客户数据的抓包直接放进公开语料库，先脱敏。
+
+## 代码
+
+### 1. 被测解析器（带边界检查的正确版本）
+
+一个最小 TLV 解析器：每条记录为 `type(1 字节) + len(2 字节小端) + value(len 字节)`，解析完所有记录返回 0，头部不足返回 -1，长度越界返回 -2。
+
+```c
+#include <stddef.h>
+#include <stdint.h>
+
+typedef int (*record_cb)(uint8_t type, const uint8_t *val, uint16_t len, void *ctx);
+
+int tlv_parse(const uint8_t *buf, size_t len, record_cb cb, void *ctx)
+{
+    size_t i = 0;
+    while (i < len) {
+        if (len - i < 3) {
+            return -1;                      /* truncated header */
+        }
+        uint8_t type = buf[i];
+        uint16_t vlen = (uint16_t)(buf[i + 1] | ((uint16_t)buf[i + 2] << 8));
+        i += 3;
+        if ((size_t)vlen > len - i) {
+            return -2;                      /* length exceeds remaining input */
+        }
+        int rc = cb(type, buf + i, vlen, ctx);
+        if (rc != 0) {
+            return rc;
+        }
+        i += vlen;
+    }
+    return 0;
+}
+```
+
+关键点：用 `len - i < 3` 而不是 `i + 3 > len`，避免 `i` 接近 `SIZE_MAX` 时加法溢出；长度比较在指针推进之后用剩余长度 `len - i`。
+
+### 2. libFuzzer harness（可带 standalone 驱动）
+
+```c
+#include <stdint.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef int (*record_cb)(uint8_t type, const uint8_t *val, uint16_t len, void *ctx);
+int tlv_parse(const uint8_t *buf, size_t len, record_cb cb, void *ctx);
+
+static int checksum_cb(uint8_t type, const uint8_t *val, uint16_t len, void *ctx)
+{
+    uint32_t *sum = (uint32_t *)ctx;
+    for (uint16_t i = 0; i < len; i++) {
+        *sum = (*sum * 33u) ^ val[i] ^ type;
+    }
+    return 0;
+}
+
+int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+{
+    if (size > 4096) {
+        return 0;
+    }
+    uint32_t sum = 0;
+    (void)tlv_parse(data, size, checksum_cb, &sum);
+    return 0;
+}
+
+#ifdef STANDALONE
+static uint64_t rng = 0x9E3779B97F4A7C15ull;
+static uint32_t next_u32(void)
+{
+    rng ^= rng << 13; rng ^= rng >> 7; rng ^= rng << 17;
+    return (uint32_t)rng;
+}
+
+int main(void)
+{
+    enum { MAX_IN = 64 };
+    uint8_t buf[MAX_IN];
+    const long iters = 200000;
+    for (long n = 0; n < iters; n++) {
+        size_t len = next_u32() % (MAX_IN + 1);
+        for (size_t i = 0; i < len; i++) {
+            buf[i] = (uint8_t)next_u32();
+        }
+        /* 混入合法记录，避免只测到截断头 */
+        if ((n & 7) == 0 && len >= 5) {
+            buf[0] = 0x01;
+            buf[1] = 0x02;
+            buf[2] = 0x00;
+            buf[3] = (uint8_t)next_u32();
+            buf[4] = (uint8_t)next_u32();
+        }
+        LLVMFuzzerTestOneInput(buf, len);
+    }
+    puts("standalone mutation loop: OK");
+    return 0;
+}
+#endif
+```
+
+### 3. 本机实测：GCC + ASan/UBSan 的随机变异冒烟
+
+当前服务器没有 Clang，因此用 GCC 8.3 的 ASan/UBSan + standalone 模式验证：
+
+```text
+$ gcc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined \
+    -fno-sanitize-recover=all -DSTANDALONE parser.c fuzz_tlv.c -o fuzz_smoke
+$ ./fuzz_smoke
+standalone mutation loop: OK
+```
+
+20 万次随机输入（含合法记录混合）在 ASan/UBSan 下无报错。注意这只是冒烟，不等于覆盖引导的模糊测试；有 Clang 时请用上面的 `-fsanitize=fuzzer,address,undefined` 跑更长时间。
+
+### 4. 故意去掉边界检查：看 ASan 如何抓到一个越界读
+
+把 `tlv_parse` 里的 `if ((size_t)vlen > len - i) return -2;` 删掉，再用输入 `01 FF 00 42`（声明 255 字节载荷，实际只有 1 字节）调用，ASan 报告（摘录）：
+
+```text
+==15489==ERROR: AddressSanitizer: heap-buffer-overflow on address ...
+READ of size 1 at ...
+    #0 ... in checksum_cb ...
+    #1 ... in tlv_parse .../parser_buggy.c:13
+    #2 ... in main ...
+0x... is located 0 bytes to the right of 4-byte region [...]
+allocated by thread T0 here:
+    #0 ... in __interceptor_malloc ...
+```
+
+这个 4 字节输入可以直接写成回归用例：
+
+```c
+void test_tlv_length_exceeds_input(void)
+{
+    const uint8_t bad[] = {0x01, 0xFF, 0x00, 0x42};
+    uint32_t sum = 0;
+    TEST_ASSERT_EQUAL_INT(-2, tlv_parse(bad, sizeof(bad), checksum_cb, &sum));
+}
+```
+
+## 验证
+
+| 检查项 | 通过标准 | 证据 |
+| --- | --- | --- |
+| 主机可构建 | 解析器不依赖 HAL/RTOS，可用主机编译器 + ASan/UBSan 编译 | 编译命令与二进制 |
+| Harness 纪律 | 限制最大输入、每输入无残留状态、回调不碰硬件、无日志洪水 | harness 代码评审 |
+| 引擎运行 | 至少一种覆盖引导引擎跑过（libFuzzer/AFL++）；无 Clang 时用 standalone 冒烟并注明 | 运行日志/统计 |
+| 语料与字典 | 有合法/边界/错误种子；字典含关键字面量；崩溃样本入库 | `corpus/` 目录与提交记录 |
+| 崩溃闭环 | 每个崩溃有最小 reproducer、根因、修复、回归测试 | issue/提交记录 |
+| CI 有预算 | PR 冒烟与夜间长跑分开，超时/内存上限明确 | CI 配置 |
+| 无发现也要有结论 | 写明运行时长、输入数、覆盖情况与未覆盖部分 | 模糊测试报告 |
+| 上板复验 | 语料经真实接口喂入目标板，无 HardFault/卡死 | 串口/HIL 日志 |
+
+## 常见坑
+
+| 现象 | 原因 | 修正 |
+| --- | --- | --- |
+| 跑了几百万次什么都没发现，就以为没 bug | 输入被 harness 自己限制/提前拒绝，或没开 sanitizer | 检查 `LLVMFuzzerTestOneInput` 是否真的调到解析器；开 ASan/UBSan |
+| 同一崩溃反复出现，修不完 | 没有去重/最小化，一个根因几十个变体 | 按栈/位置去重；用 `-minimize_crash` 或 `afl-tmin` |
+| 崩溃无法复现 | 解析器有全局状态、依赖时间/随机数/上次输入 | 每次迭代重置状态；固定随机种子；禁用外部输入 |
+| 主机没问题，板子上死机 | 主机 64 位/大栈，MCU 栈小、对齐与类型宽度不同 | 上板重放语料；检查整数宽度、对齐、`-fstack-usage`、栈高水位 |
+| 只在本地跑，CI 里从来没跑 | 模糊测试未接入流水线或没有时间预算 | PR 跑回归语料 + 30 秒变异；夜间长跑；超时写清 |
+| 把真实抓包直接放进公开语料 | 可能含密钥、序列号、客户数据 | 脱敏、最小化后再提交 |
+| 只 fuzz 网络层不 fuzz 编解码 | 最危险的整数/长度处理在自研编解码和 CRC | 把每个处理外部字节的纯函数都列出清单逐个覆盖 |
+| 修复后不加入回归语料 | 下次重构又引入同一问题 | 最小 reproducer 同时进单元测试与 `corpus/` |
+
+## 下一步
+
+- 给模糊测试补上主机单元测试与替身：[单元测试](./01-unit-test)；
+- 把崩溃语料接到真板子回归：[HIL 与 CI](./02-hil-ci)；
+- 用故障注入覆盖掉电、超时与总线故障：[故障注入](./03-fault-injection)；
+- 用静态分析与栈用量把剩余风险收口：[静态分析](./04-static-analysis)；
+- 复习串口分帧与重同步实现：[串口应用层分帧](../systems/13-serial-framing)；
+- 回 [嵌入式测试总览](./index.mdx)。
+
+## 参考资料
+
+1. LLVM 文档，*libFuzzer – a library for coverage-guided fuzz testing*：`LLVMFuzzerTestOneInput`、`-max_len`、`-timeout`、`-max_total_time`、`-dict`、`-merge`、`-minimize_crash` 等选项与用法。[https://llvm.org/docs/LibFuzzer.html](https://llvm.org/docs/LibFuzzer.html)
+2. AFL++ 官方仓库与文档：覆盖引导模糊测试、`afl-tmin`、GCC/Clang 插桩模式与 `crashes/` 产物。[https://github.com/AFLplusplus/AFLplusplus](https://github.com/AFLplusplus/AFLplusplus)
+3. OSS-Fuzz 文档：持续模糊测试的工程实践——fuzz target 组织、语料库、崩溃去重与回归。[https://google.github.io/oss-fuzz/](https://google.github.io/oss-fuzz/)
+4. Clang 文档，*AddressSanitizer*：ASan 检测范围、`-fsanitize=address` 与 `-fno-omit-frame-pointer` 的含义。[https://clang.llvm.org/docs/AddressSanitizer.html](https://clang.llvm.org/docs/AddressSanitizer.html)
+5. Clang 文档，*UndefinedBehaviorSanitizer*：`-fsanitize=undefined`、`-fno-sanitize-recover=all` 与各类未定义行为检查。[https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)
+6. GCC 文档，*Program Instrumentation Options*：GCC 下 `-fsanitize=address` 与 `-fsanitize=undefined` 的支持范围与限制。[https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)
