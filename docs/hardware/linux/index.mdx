@@ -224,7 +224,7 @@ PC 上，内核可以通过 ACPI/PCI 枚举"我插了什么硬件"。ARM 开发�
 
 **设备树把硬件描述从内核代码里剥离出来**，变成一个独立的数据文件（`.dts` 编译成 `.dtb`），由 bootloader 传给内核。同一份内核二进制 + 不同的 dtb = 支持不同的板子。
 
-这是嵌入式 Linux **最重要的一个设计**，详见 [内核与驱动入门](./kernel)。
+这是嵌入式 Linux **最重要的一个设计**，详见 [内核与驱动入门](./kernel) 与 [设备树实战](./device-tree)。
 
 ## 4. 一块板子从上电到跑起你的程序
 
@@ -321,6 +321,7 @@ graph LR
 | 页 | 主题 | 学完你应该能做到 |
 | --- | --- | --- |
 | [调试与优化](./debug) | 串口、gdb 远程调试、dmesg、性能工具、死机排查 | 板子出问题时有一套固定的排查顺序 |
+| [设备树实战](./device-tree)（加读专题） | DTS 绑定、compatible/reg/中断/pinctrl/clocks、dtc 与 dtbs_check、overlay、`-EPROBE_DEFER` 与引脚冲突排查 | 能独立改板级 DTS/overlay，并从 `/proc/device-tree`、sysfs、dmesg 定位节点/驱动/引脚问题 |
 
 ## 6. 与其他课程线的关系
 

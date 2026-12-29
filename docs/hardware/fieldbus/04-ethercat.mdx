@@ -1,0 +1,328 @@
+---
+title: "EtherCAT 实战：数据报、WKC、分布时钟与从站调试"
+description: "把 EtherCAT 从“网线插上就能扫到从站”讲到能定位卡在 PREOP/SAFEOP 的原因：EtherCAT 帧与数据报字段、WKC 增量规则、AL 状态机与 ESC 寄存器、SyncManager/FMMU/PDO、DC 分布时钟、100 Mbps 周期预算计算，以及主站扫描、抓包和示波器验收步骤。"
+sidebar_position: 4
+tags: ["硬件开发"]
+---
+
+# EtherCAT 实战：数据报、WKC、分布时钟与从站调试
+
+## 这页解决什么问题
+
+EtherCAT 在自动化现场几乎是“伺服、远程 IO、变频器”的默认总线：一条 100 Mbps 以太网线串起十几个从站，1 ms 甚至 125 μs 周期刷新全部过程数据。但第一次上手常遇到三种卡点：
+
+- 主站扫描不到从站，或者扫描到了但站地址/拓扑对不上；
+- 从站能进 PREOP，切 SAFEOP 或 OP 就失败，主站只报一个 WKC 不匹配或状态机超时；
+- 能进 OP，但偶发丢帧、DC 同步误差大，或换一块 ESC 板就不稳定。
+
+EtherCAT 的调试不是靠反复重启，而是按层看：**物理层链路 → 帧与数据报 → 从站状态机 → SyncManager/FMMU 配置 → 分布时钟**。这一页把这几层的寄存器、字段和算法拆开，并给出可以自己算的周期预算与 WKC 校验。
+
+读完你应该能回答：
+
+- EtherCAT 帧和普通以太网帧的区别是什么？一个帧里为什么能塞多个数据报？
+- WKC 为什么读到 0、比期望少 2 或比期望多 3？分别说明什么？
+- 从站卡在 PREOP / SAFEOP / OP，最该先读哪两个寄存器？
+- 1 ms 周期、8 个从站、64 字节过程数据，100 Mbps 链路够不够？
+- 怎么用 Wireshark 和示波器判断是链路问题、配置问题还是 DC 同步问题？
+
+## 原理
+
+### 拓扑与帧结构：一条“会自己改数据”的以太网帧
+
+EtherCAT 使用标准 IEEE 802.3 以太网物理层（100BASE-TX，全双工），但 EtherType 是 **0x88A4**，不是 IP。主站发一帧，从站按拓扑顺序（IN → OUT）逐个读取/改写帧中的过程数据，帧绕一圈回到主站。每个从站在硬件（ESC，EtherCAT Slave Controller）里处理，不经过从站 MCU 中断，因此延迟只有几百纳秒到几微秒。
+
+```text
+Ethernet header (14 B) | EtherCAT header (2 B) | Datagram 1 | Datagram 2 | ... | FCS (4 B)
+```
+
+EtherCAT 头 2 字节，小端：
+
+| 位 | 字段 | 含义 |
+| --- | --- | --- |
+| 0～10 | Length | 后面所有数据报的总长度（字节） |
+| 11 | Reserved | 保留 |
+| 12～15 | Type | 1 = EtherCAT 命令；其他类型保留 |
+
+一个数据报（Datagram）的结构：
+
+```text
+Cmd(1) | Idx(1) | Addr(4) | Len/Flags(2) | IRQ(2) | Data(0..1486) | WKC(2)
+```
+
+- **Cmd**：命令码，读/写/读写、物理/逻辑/广播寻址；
+- **Idx**：主站用的序号，响应原样带回，用来把响应和请求配对；
+- **Addr**：地址。自动增量物理寻址时是 16 位位置；固定物理寻址是 16 位站地址；逻辑寻址是 32 位逻辑地址（FMMU 映射后的过程数据地址）；
+- **Len/Flags**：低 11 位是数据长度；bit 15 是 M（More，后面还有数据报），bit 14 是 C（Circulating，帧绕行状态）；
+- **IRQ**：中断/事件字段，由从站按 AL Event 置位；
+- **Data**：数据区，最大 1486 字节；
+- **WKC**：Working Counter，2 字节，由从站硬件累加。
+
+常用命令码：
+
+| 码 | 命令 | 寻址方式 | 用途 |
+| --- | --- | --- | --- |
+| 0x01 | APRD | 自动增量物理读 | 扫描拓扑时按位置读 ESC 寄存器 |
+| 0x02 | APWR | 自动增量物理写 | 按位置写寄存器 |
+| 0x03 | APRW | 自动增量物理读写 | 配置节点 |
+| 0x04 / 0x05 / 0x06 | FPRD / FPWR / FPRW | 固定物理地址 | 用配置后的站地址访问寄存器 |
+| 0x07 / 0x08 / 0x09 | BRD / BWR / BRW | 广播 | 所有从站响应 |
+| 0x0A / 0x0B / 0x0C | LRD / LWR / LRW | 逻辑地址 | 周期过程数据，配合 FMMU |
+| 0x0D / 0x0E | ARMW / FRMW | 物理地址 + 逻辑 | 读写多站，用于 DC 系统时间传播 |
+
+### WKC：主站判断“这一帧有没有被正确处理”的唯一依据
+
+WKC（Working Counter）由每个被寻址且成功处理的从站在硬件里累加。规则（ETG.1000 / EtherCAT Compendium §3.9）：
+
+| 命令类型 | 成功操作 | WKC 增量 |
+| --- | --- | --- |
+| 读命令（APRD/FPRD/BRD/LRD） | 至少读到 1 字节 | +1 |
+| 写命令（APWR/FPWR/BWR/LWR） | 至少写入 1 字节 | +1 |
+| 读写命令（APRW/FPRW/BRW/LRW） | 读成功 | +1 |
+| 读写命令 | 写成功 | +2 |
+| 读写命令 | 读和写都成功 | +3 |
+| 任意 | 地址不匹配/访问被拒 | +0 |
+
+所以一个 `LRW` 数据报同时给 3 个从站写输出并读输入，如果三个从站都成功读写，期望 WKC = 3 × 3 = 9；如果只读两个、写一个，期望是 1 + 1 + 1 = 3（读 +1、写 +1）。主站必须按自己配置的 FMMU/过程数据映射算出期望值，再和回帧里的 WKC 比较。
+
+下面这个 Python 脚本能构造并解析一个包含两个数据报的 EtherCAT 帧，同时算期望 WKC 和 100 Mbps 下的周期预算。输出是直接运行得到的：
+
+```python
+import struct
+
+CMDS = {0x01:"APRD",0x04:"FPRD",0x07:"BRD",0x0A:"LRD",0x0C:"LRW",0x0D:"ARMW",0x0E:"FRMW"}
+
+def build_datagram(cmd, idx, addr, data, irq=0, more=False):
+    length_field = len(data) & 0x7FF
+    if more:
+        length_field |= 0x8000          # bit15 = More
+    return struct.pack("<BB I H H", cmd, idx, addr, length_field, irq) \
+           + data + struct.pack("<H", 0)
+
+def build_frame(datagrams):
+    body = b"".join(datagrams)
+    ecat_hdr = struct.pack("<H", (len(body) & 0x7FF) | (1 << 12))
+    eth_hdr = bytes(6) + bytes(6) + struct.pack(">H", 0x88A4)
+    return eth_hdr + ecat_hdr + body
+
+def parse_frame(frame):
+    eth_type = struct.unpack(">H", frame[12:14])[0]
+    if eth_type != 0x88A4:
+        raise ValueError("not EtherCAT")
+    hdr = struct.unpack("<H", frame[14:16])[0]
+    total, typ = hdr & 0x7FF, (hdr >> 12) & 0xF
+    pos, end, out = 16, 16 + total, []
+    while pos < end:
+        cmd, idx, addr, lf, irq = struct.unpack("<BB I H H", frame[pos:pos+10])
+        dlen = lf & 0x7FF
+        data = frame[pos+10:pos+10+dlen]
+        wkc = struct.unpack("<H", frame[pos+10+dlen:pos+12+dlen])[0]
+        out.append(dict(cmd=CMDS.get(cmd, hex(cmd)), idx=idx, addr=addr,
+                        len=dlen, irq=irq, more=bool(lf & 0x8000),
+                        wkc=wkc, data=data.hex()))
+        pos += 12 + dlen
+    return dict(ethertype=hex(eth_type), length=total, type=typ, datagrams=out)
+
+d1 = build_datagram(0x01, 0x01, 0x00000000, bytes.fromhex("00000000"), more=True)
+d2 = build_datagram(0x0C, 0x02, 0x00001000, bytes.fromhex("0102030405060708"))
+frame = build_frame([d1, d2])
+print("frame_len_without_fcs =", len(frame))
+print("ecat_payload_len =", len(frame) - 14)
+for d in parse_frame(frame)["datagrams"]:
+    print("dgram", d["cmd"], "idx", d["idx"], "addr", hex(d["addr"]),
+          "len", d["len"], "more", d["more"])
+
+def expected_wkc(modes):
+    inc = {"R": 1, "W": 1, "RW": 3}
+    return sum(inc[m] for m in modes)
+
+print("expected_wkc 3 slaves RW =", expected_wkc(["RW", "RW", "RW"]))
+print("expected_wkc 2 read + 1 write =", expected_wkc(["R", "R", "W"]))
+
+def wire_time_us(payload_bytes, n_slaves=8, fwd_us=1.0, cable_m=100, phy=100e6):
+    # 8B preamble+SFD, 14B Ethernet, 2B ECAT header, payload, 4B FCS, 12B IPG
+    wire_bytes = 8 + 14 + 2 + payload_bytes + 4 + 12
+    serialization_us = wire_bytes * 8 / phy * 1e6
+    prop_us = (cable_m * 2) * 5e-3      # 5 ns/m, 往返
+    return serialization_us + n_slaves * fwd_us + prop_us, wire_bytes
+
+for payload in (64, 256, 1024):
+    t_us, wb = wire_time_us(payload)
+    print(f"payload={payload:>4}B wire={wb:>4}B serialization={wb*8/100e6*1e6:6.2f}us total={t_us:6.2f}us")
+```
+
+输出：
+
+```text
+frame_len_without_fcs = 52
+ecat_payload_len = 38
+dgram APRD idx 1 addr 0x0 len 4 more True
+dgram LRW idx 2 addr 0x1000 len 8 more False
+expected_wkc 3 slaves RW = 9
+expected_wkc 2 read + 1 write = 3
+payload=  64B wire= 104B serialization=  8.32us total= 17.32us
+payload= 256B wire= 296B serialization= 23.68us total= 32.68us
+payload=1024B wire=1064B serialization= 85.12us total= 94.12us
+```
+
+周期预算的结论（假设 8 个从站、每个转发 1 μs、100 m 线缆往返传播 1 μs）：
+
+| 过程数据总长 | 线上帧字节（含前导/FCS/IPG） | 100 Mbps 串行化时间 | 估算单帧总时间 | 占 1 ms 周期 | 占 250 μs 周期 |
+| --- | --- | --- | --- | --- | --- |
+| 64 B | 104 B | 8.32 μs | 17.32 μs | 1.7% | 6.9% |
+| 256 B | 296 B | 23.68 μs | 32.68 μs | 3.3% | 13.1% |
+| 1024 B | 1064 B | 85.12 μs | 94.12 μs | 9.4% | 37.6% |
+
+实际工程中主站抖动、从站转发延迟、FMMU 数量和 Ethernet 帧最小 60 字节填充会叠加，通常把预算控制在周期的 50% 以内，不要把 1024 B 帧硬塞进 250 μs。若周期不够，优先拆成多个帧分时发送，或减少每周期交换的 PDO 字节数。
+
+### 从站状态机：INIT → PREOP → SAFEOP → OP
+
+每个从站有 AL 状态机（Application Layer State Machine）：
+
+| 状态 | 值（低 4 位） | 能做什么 | 常见卡住原因 |
+| --- | --- | --- | --- |
+| INIT | 0x01 | 无邮箱、无过程数据 | 上电默认或主站复位 |
+| PREOP | 0x02 | 邮箱通信（CoE SDO）可用，过程数据未映射 | 邮箱 SM 配置错、EEPROM/SII 无效 |
+| SAFEOP | 0x04 | 输入可用，输出保持安全状态 | SyncManager 2/3 配置错、PDO 映射错、看门狗超时 |
+| OP | 0x08 | 输入输出都有效，周期通信 | DC 同步未建立、输出看门狗、主站未发周期帧 |
+
+关键寄存器（ESC 寄存器按 ETG.1000，具体型号看 ESC 数据手册）：
+
+| 地址 | 名称 | 说明 |
+| --- | --- | --- |
+| 0x0010:0x0011 | Configured Station Address | 主站配置的站地址，FPRD/FPWR 用它寻址 |
+| 0x0012:0x0013 | Configured Station Alias | 拨码或 SII 里的别名 |
+| 0x0100 | ESC DL Control | 转发规则、回环、别名匹配等 |
+| 0x0110:0x0111 | ESC DL Status | 链路/回环状态（位 0 等） |
+| 0x0120:0x0121 | AL Control | 主站写目标状态；位 4 确认错误 |
+| 0x0130:0x0131 | AL Status | 从站报告当前状态；位 4 错误标志 |
+| 0x0134:0x0135 | AL Status Code | 状态转换失败时从站给出的原因码 |
+| 0x0600 起 | FMMU | 逻辑地址到物理地址的映射，每 FMMU 16 字节 |
+| 0x0800 起 | SyncManager | SM0/1 邮箱、SM2/3 过程数据缓冲配置 |
+| 0x1000 起 | ESC RAM | 过程数据/邮箱缓冲 |
+
+状态转换不是“写一次就完”：主站写 0x0120 请求目标状态，然后轮询 0x0130；从站 MCU 在中断里检查请求、配置对应 SM/FMMU、再写回状态。如果从站拒绝，会置位 0x0130 的 bit4（Error Indication），并把原因写进 0x0134。
+
+**卡在 PREOP → SAFEOP** 时，先读 `0x0130` 和 `0x0134`：如果是 SM2/3 的配置问题，看主站下发的 SM 长度、起始地址、控制字（是否启用缓冲、读写方向、看门狗）是否和从站 ESI/固件期望一致。**卡在 SAFEOP → OP** 时，多半是 DC 没同步或输出看门狗：检查主站是否发出 DC SYNC0，从站是否在预期时间内收到有效过程数据帧。
+
+### SyncManager、FMMU 与 CoE：配置到底在配什么
+
+- **SyncManager（SM）**：把 ESC 内存划分成受保护缓冲区。SM0/SM1 给邮箱（主站 ↔ 从站 MCU 的 SDO 等），SM2 通常是主站 → 从站的输出缓冲，SM3 是从站 → 主站的输入缓冲。主站写 SM 寄存器时设置起始地址、长度、控制字和状态；从站通过 AL Event 得知新数据到达。
+- **FMMU**：Fieldbus Memory Management Unit，把 32 位逻辑地址映射到本地物理地址。周期帧里只写一个逻辑地址，ESC 根据 FMMU 规则把数据放到不同从站的不同物理地址，并决定读/写方向。
+- **CoE（CANopen over EtherCAT）**：对象字典（OD）通过 SDO 读写，PDO 映射通过 OD 的 0x1C12/0x1C13 等对象配置。ESI（EtherCAT Slave Information）XML 文件描述从站支持的对象、PDO 和默认配置；主站扫描时读 EEPROM（SII）里的信息，再匹配 ESI。
+
+所以“主站扫不到 / 扫描到但型号不对”要区分：扫描阶段读的是 EEPROM/SII 和 ESC 寄存器，没有 EEPROM 或 SII 内容不对，主站就识别不出从站；“能进 PREOP 但进不了 OP”则是邮箱之后的过程数据配置或 DC 问题。
+
+### 分布时钟（DC）：为什么偶发丢同步
+
+DC 让所有支持 DC 的从站共享一个系统时间，主站通过 ARMW/FRMW 等命令周期性传播参考时钟，从站测量端口延迟并补偿，最后用 SYNC0/SYNC1 信号在确定时刻锁存输出/采样输入。需要配置的通常是：
+
+1. 参考时钟从站（通常是第一个支持 DC 的从站）；
+2. 各从站的传播延迟（由主站在启动时测量或从站自测）；
+3. 系统时间偏移和漂移补偿（drift compensation）；
+4. SYNC0 周期和起始时间（要与主站周期一致）；
+5. 主站发送周期帧的相位，使从站能在 SYNC0 前收到数据。
+
+现场判断 DC 问题的信号：
+
+- 从站能进 OP 但很快掉回 SAFEOP，`AL Status Code` 指向同步错误；
+- 多轴伺服同时抖动，示波器测 SYNC0 周期有漂移；
+- 主站 DC 诊断里 `diff` 持续增大，或某个从站的 propagation delay 为 0（通信没走通或不支持 DC）。
+
+测量时用示波器/逻辑分析仪看从站 SYNC0 输出（需硬件引出或调试引脚），确认周期等于主站设定值；对比主站发送帧的 SOF 与 SYNC0 的相对相位，留出从站处理时间。100 Mbps 链路的线缆延迟约 5 ns/m，100 m 单程 500 ns，走一圈约 1 μs，主站周期配置里要算进去。
+
+### 硬件与接线：先排除物理层
+
+EtherCAT 从站通常有 IN、OUT 两个 RJ45（或 M8/M12），内部是两颗或三颗 PHY + ESC：
+
+- 主站网口 → 第一个从站 IN；第一个从站 OUT → 第二个从站 IN；最后一个从站 OUT 悬空或接回主站（不支持环网冗余的从站不要随意闭环）；
+- 必须用 100BASE-TX 标准以太网线，工业现场用带屏蔽的 Cat5e 或 M12 D-code；线序错误、只接两对的劣质线会导致链路不通；
+- 每个从站端口 LED 应能看到 LINK/ACT；上电后 ESC 和 PHY 复位、EEPROM 读取需要时间，主站扫描前等 1～2 秒；
+- 从站供电不足会让 PHY 反复掉链，表现为主站扫描时有时无；先用万用表确认 24 V 电源在从站端压降不超过手册范围；
+- 屏蔽层按柜内单点接地，电机动力线与 EtherCAT 线分开走，必要时加磁环；EMC 问题排查见 [PCB 与 EMC](../pcb/05-emc-basics)。
+
+## 怎么做
+
+### 1. 物理层与扫描
+
+```bash
+# Linux 主机确认网卡链路（以实际网卡名为准）
+ip -s link show eth0
+ethtool eth0 | grep -E 'Speed|Duplex|Link detected'
+```
+
+主站侧（TwinCAT/CODESYS/IgH/SOEM）扫描时，先只接第一个从站，确认能识别；再逐个加从站，观察拓扑和站地址是否稳定。扫描不到时优先查：网线是否交叉/直连正确、从站是否上电、EEPROM 是否烧录、网卡是否被 NetworkManager 接管、防火墙是否干扰（EtherCAT 不用 IP，但某些抓包/虚拟网卡配置会改变接口状态）。
+
+### 2. 用 Wireshark 看 EtherCAT 帧
+
+在主机侧对网卡抓包，过滤器写 `ethertype == 0x88a4` 或 `ecat`。重点看：
+
+- 每个数据报的 `Cmd`、`Idx`、`Addr`、`Len`；
+- 回帧的 `WKC` 是否等于期望值；
+- 是否有从站返回错误标志或帧根本没回到主站；
+- 周期帧间隔是否稳定（时间戳抖动）。
+
+若只有去程没有回程，通常是拓扑断（OUT 没接下一站）、从站未供电或端口 PHY/回环转发没起来。若回程 WKC 比期望少，按缺少的增量判断是哪个从站没处理：少 1 可能是某个只读站没读到，少 3 可能是某个读写站完全没响应。
+
+### 3. 读 AL 状态定位卡点
+
+主站诊断界面通常直接显示 AL Status / AL Status Code；也可以在主站发 SDO/寄存器读命令，读 `0x0130`（2 字节）和 `0x0134`（2 字节）。举例：
+
+- `0x0130 = 0x0014`：低 4 位 0x4 = SAFEOP，bit4=1 表示错误，说明请求 OP 失败并停在 SAFEOP；
+- 读 `0x0134` 得到从站给出的原因码，拿这个码查 ETG.1000 或从站手册；
+- 如果 `0x0130 = 0x0002`（PREOP）且没有错误位，说明主站还没请求下一状态，先看主站配置和邮箱通信是否成功。
+
+### 4. 检查 DC 与过程数据配置
+
+- 确认主站周期任务和 EtherCAT 周期一致，主站线程用实时优先级（Linux 下 `chrt`/`PREEMPT_RT`，调优方法见 [性能分析：perf 与火焰图](../linux/performance)）；
+- 确认每个从站的 PDO 映射长度与 ESI 一致，过程数据总长度不超过帧/ESC 缓冲上限；
+- 确认 SM2/SM3 看门狗时间大于主站周期并留 2～3 倍余量；
+- 确认 DC 参考时钟、SYNC0 周期、shift time 配置合理；多轴伺服还要看 CSP/CSV 模式下的插补周期。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 物理链路 | `ethtool` 看 Speed/Duplex/Link；从站端口 LED | 100 Mb/s 全双工，所有链路稳定，无反复 up/down |
+| 扫描拓扑 | 主站扫描/`ethercat slaves`（IgH） | 从站数量、厂商/产品码、站地址与接线顺序一致 |
+| 帧解析 | Wireshark `ecat` 过滤器 | 帧结构、Cmd/Idx/Addr/Len 符合预期，回帧完整 |
+| WKC | 对比主站期望与实际 WKC | 稳态下 WKC 始终等于期望值；错误计数不增长 |
+| 状态机 | 读 0x0130 / 0x0134 | 所有从站到 OP，0x0130 低 4 位=8 且 bit4=0 |
+| 周期抖动 | 抓包时间戳或主站诊断 | 周期抖动远小于控制周期，丢帧/重传为 0 |
+| DC 同步 | 示波器测 SYNC0 / 主站 DC 诊断 | SYNC0 周期准确，各从站同步误差在手册要求内 |
+| 长时间运行 | 连续跑 8 小时，记录 WKC 错误、掉站次数 | 无掉站、无 WKC 错误累积 |
+
+如果主站能提供诊断计数，至少记录：`lost frames`、`RX errors`、`WKC errors`、`working counter mismatch`、`DC diff max`。这些指标比“现在看起来能动”更能说明总线健康。
+
+## 常见坑
+
+| 现象 | 可能原因 | 排查方向 |
+| --- | --- | --- |
+| 扫描完全看不到从站 | 网线/供电/PHY 未起、EEPROM 空、网卡被其他服务占用 | `ethtool`、换短网线直连、读 ESC 0x0010/0x0000、停掉 NetworkManager |
+| 只看到第一个从站 | OUT 到下一站 IN 没接、中间从站未上电 | 逐段查链路 LED，从末端往前查 |
+| 能到 PREOP，SAFEOP 失败 | SM2/SM3 配置或 PDO 映射错、看门狗太短 | 读 0x0134，核对 ESI 与主站 PDO 长度、SM 看门狗 |
+| SAFEOP 能进，OP 失败 | DC 未同步、周期帧未发、输出看门狗 | 查 DC SYNC0 与主站周期、抓包看周期帧 |
+| 偶发 WKC 少 1 | 某个从站未及时处理、链路瞬断、SM 缓冲溢出 | 看诊断哪个数据报/从站，示波器看链路，增大周期 |
+| WKC 比期望多 | 从站重复响应（拓扑成环、广播命令配置错误） | 检查拓扑是否闭环、数据报寻址和 FMMU 映射 |
+| 多轴同步抖动 | DC 未启用、传播延迟未补偿、主站调度抖动 | 看 DC diff、`chrt` 实时优先级、CPU 隔离 |
+| 换一块相同型号从站就异常 | EEPROM/SII 配置不同、固件版本不同、站地址冲突 | 比较 SII、固件版本、站地址与别名 |
+| 抓包看不到 EtherCAT | 抓包位置不对或网卡 offload 影响 | 在从站链路镜像/集线器抓包，关闭无关 offload |
+
+:::warning[不要把 EtherCAT 接到普通交换机或路由器]
+EtherCAT 用标准以太网物理层，但不是 IP 协议，普通交换机会转发广播/未知帧导致行为异常；EtherCAT 从站的 IN/OUT 是链式拓扑，不是普通交换机的任意端口互联。
+:::
+
+## 下一步
+
+- 经典 CAN 与 CAN-FD → [CAN-FD 实战](./03-can-fd) · [CAN 总线](../../chips/stm32/can)
+- 以太网 PHY、变压器与 PoE → [以太网硬件](../ethernet/01-phy-rmii)
+- 实时主站与延迟调优 → [性能分析：perf 与火焰图](../linux/performance)
+- EMC 与接地 → [PCB 与 EMC](../pcb/05-emc-basics)
+- 现场排障速查 → [现场排障速查](../../reference/debug-symptoms)
+
+## 参考资料
+
+- EtherCAT Technology Group，*EtherCAT Compendium*：帧结构、数据报、命令码、Working Counter（§3.9）与 AL 状态机（§8）。
+- Beckhoff，*EtherCAT ESC Datasheet — Section I Technology / Section II Registers*：ESC 寄存器 0x0010、0x0012、0x0120、0x0130、0x0134，WKC 增量表，SyncManager/FMMU 说明。
+- ETG.1000，EtherCAT Specification：AL 状态机、状态码、PDO 映射与分布时钟（DC）。
+- ETG.1020，EtherCAT Protocol Enhancements：显式设备标识、别名与诊断扩展。
+- IgH EtherCAT Master / SOEM 文档与源码：主站扫描、PDO 映射、WKC 期望值计算。

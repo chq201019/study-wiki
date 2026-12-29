@@ -1,0 +1,452 @@
+---
+title: "设备树实战：DTS 绑定、pinctrl 与 overlay 调试"
+description: "节点写了驱动却不 probe？引脚被别的外设抢了？overlay 改了却不生效？把设备树当成“硬件给内核的接口契约”来讲：DTS 语法与完整板级示例、compatible/reg/interrupt/pinctrl/clocks 绑定规则、dtc 编译与 dtbs_check、overlay 片段与 __fixups__、/proc/device-tree 与 sysfs 探针、EPROBE_DEFER 和引脚冲突排查，附可运行节点巡检脚本。"
+sidebar_position: 39
+tags: ["硬件开发"]
+---
+
+# 设备树实战：DTS 绑定、pinctrl 与 overlay 调试
+
+## 这页解决什么问题
+
+换了一块板子，内核能启动、串口有输出，但 I2C 传感器怎么都不出 `/dev/i2c-1` 下的设备；或者 `/sys/bus/i2c/devices/1-0076` 出现了，驱动却没绑定；再或者传感器能读，但一开另一个外设，I2C 就超时——最后发现两个节点抢了同一组引脚。这些问题的根因往往不在驱动代码，而在**设备树（Device Tree）**：节点写了但 `status = "disabled"`、`compatible` 和驱动匹配表对不上、`reg` 地址/中断号写错、pinctrl 没配或冲突、时钟/GPIO 依赖还没就绪导致 `-EPROBE_DEFER`。
+
+这一页不从“设备树是什么”的抽象概念讲起，而是把它当成**硬件和内核之间的接口契约**：硬件原理图上的 I2C 地址、中断线、电源使能、引脚复用，必须在 DTS 里一一对上，驱动才能 probe。关于内核模块、字符设备驱动的骨架见 [内核与驱动入门](./kernel)；启动链路里 DTB 什么时候被加载见 [启动流程全链](./boot)；根文件系统与 sysfs 见 [根文件系统](./rootfs)。
+
+读完你应该能回答：
+
+- `compatible` 字符串怎么决定哪个驱动会匹配？为什么改了 DTS 驱动还是没反应？
+- `#address-cells` / `#size-cells` 和 `reg` 的对应关系是什么？I2C 子节点为什么只写一个地址？
+- `interrupts` 里的数字分别是什么意思？GPIO 中断和高电平/低电平触发怎么配？
+- pinctrl 的 `pinctrl-0`、pinmux 和 GPIO hog 分别解决什么问题？怎么查引脚被谁占了？
+- overlay 的 `target`、`__overlay__`、`__fixups__` 是什么？为什么 `/boot` 里放了 overlay 却不生效？
+- `-EPROBE_DEFER`、`device links`、`of_graph` 在调试什么？
+
+## 原理
+
+### 设备树解决什么问题
+
+ARM 时代之前，板级硬件信息（外设寄存器地址、中断号、GPIO、时钟）被硬编码在 `arch/arm/mach-xxx` 的 C 文件里，一个内核镜像只能配一块板。设备树把硬件描述抽成独立的二进制数据（DTB），内核启动时解析，驱动通过 `compatible` 匹配节点，再用 `of_*` / `device_property_*` API 读取资源。好处是**同一份内核支持多块板**，改硬件只需要换 DTB/overlay。
+
+一条链路要记住：
+
+```text
+.dts / .dtsi 源码 --dtc--> .dtb --bootloader--> 内核解析 --> platform_device/i2c_client --> 驱动 probe()
+                                                                       |
+                                                        /proc/device-tree + /sys/firmware/devicetree
+```
+
+### DTS 语法与一个完整的最小板级树
+
+DTS 是“节点 + 属性 + 子节点”的树。下面这个示例是可独立编译的完整语法（地址和 `compatible` 是演示用占位符，真实项目按 SoC 手册和 bindings 替换）：
+
+```dts
+/dts-v1/;
+
+/ {
+    model = "Example Board";
+    compatible = "example,board", "example,soc";
+    #address-cells = <1>;
+    #size-cells = <1>;
+
+    chosen {
+        stdout-path = &uart0;
+    };
+
+    intc: interrupt-controller@10030000 {
+        compatible = "example,intc";
+        interrupt-controller;
+        #interrupt-cells = <2>;
+        reg = <0x10030000 0x1000>;
+    };
+
+    clk_uart0: clock-controller@100000 {
+        compatible = "fixed-clock";
+        #clock-cells = <0>;
+        clock-frequency = <24000000>;
+    };
+
+    pinctrl: pinctrl@10020000 {
+        compatible = "example,pinctrl";
+        reg = <0x10020000 0x1000>;
+
+        i2c1_pins: i2c1-pins {
+            pins = "GPIO12", "GPIO13";
+            function = "i2c1";
+        };
+    };
+
+    soc {
+        compatible = "simple-bus";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        ranges;
+
+        uart0: serial@10000000 {
+            compatible = "ns16550a";
+            reg = <0x10000000 0x100>;
+            clocks = <&clk_uart0>;
+            interrupts-extended = <&intc 5 1>;
+            status = "okay";
+        };
+
+        i2c1: i2c@10010000 {
+            compatible = "example,i2c";
+            reg = <0x10010000 0x1000>;
+            #address-cells = <1>;
+            #size-cells = <0>;
+            pinctrl-names = "default";
+            pinctrl-0 = <&i2c1_pins>;
+            status = "okay";
+
+            sensor@76 {
+                compatible = "bosch,bme280";
+                reg = <0x76>;
+            };
+        };
+    };
+};
+```
+
+几个关键点：
+
+| 属性 | 含义 | 常见错误 |
+| --- | --- | --- |
+| `compatible` | 驱动匹配依据，格式 `vendor,device`；可多个字符串，从最具体到最通用 | 拼错 vendor、大小写、把通用名写前面；驱动 `of_match_table` 里没有对应项 |
+| `reg` | 寄存器/地址空间，长度由父节点 `#address-cells`/`#size-cells` 决定 | I2C 子节点父节点 `#size-cells = <0>`，所以只写地址；SPI 子节点只写片选；platform 设备写“基址 长度” |
+| `status` | `"okay"` 启用，`"disabled"` 禁用（缺失通常视为 okay，但规范建议显式写） | 改的是 base DTS，实际启动加载的是另一份 DTB/overlay |
+| `#address-cells` / `#size-cells` | 子节点 `reg` 用几个 32 位 cell 表示地址/长度 | 父节点没写或写错，`reg` 被解析成错误值 |
+| `interrupts` / `interrupts-extended` | 中断号与触发类型，由中断控制器 `#interrupt-cells` 决定 | 触发类型写反（边沿/电平）、中断号是控制器内部编号不是 GPIO 编号 |
+| `clocks` / `clock-names` | 时钟句柄，驱动 `clk_get` 用 | 时钟未定义或 clock provider 还没 probe，导致 `-EPROBE_DEFER` |
+| `pinctrl-names` / `pinctrl-0` | 默认引脚复用状态与引脚组 | 只写 pinctrl 节点但外设没引用 `pinctrl-0`，或两个外设引用同一组引脚 |
+| `gpios` / `gpio-names` | GPIO 句柄与极性标志（`GPIO_ACTIVE_LOW` 等） | 极性用反、上拉到错误电压域、GPIO 被别的驱动占用 |
+| `dmas` / `dma-names`、`resets`、`power-domains` | DMA/复位/电源域依赖 | 依赖驱动未 probe，probe 返回 `-EPROBE_DEFER` |
+
+`/dts-v1/;` 后的 `/` 是根节点；`&label` 引用其他节点；`&{/path}` 可按路径引用；`#include "board.dtsi"` 用于共享 SoC/板级公共部分。`/delete-node/`、`/delete-property/` 可覆盖上游配置，但优先用 `status = "disabled"` 或 overlay，减少对公共 dtsi 的侵入。
+
+### 绑定（bindings）：驱动和 DTS 的合同
+
+`compatible` 必须和驱动里的匹配表一致。platform 驱动通常：
+
+```c
+static const struct of_device_id example_i2c_of_match[] = {
+    { .compatible = "example,i2c", },
+    { /* sentinel */ }
+};
+MODULE_DEVICE_TABLE(of, example_i2c_of_match);
+
+static struct platform_driver example_i2c_driver = {
+    .probe = example_i2c_probe,
+    .remove = example_i2c_remove,
+    .driver = {
+        .name = "example-i2c",
+        .of_match_table = example_i2c_of_match,
+    },
+};
+module_platform_driver(example_i2c_driver);
+```
+
+I2C 设备驱动用 `i2c_device_id` 或 `of_match_table`；设备树里 I2C 子节点的 `compatible` 匹配后，内核自动创建 `i2c_client`，驱动 `probe` 时可通过 `client->addr` 拿到地址，也可以用 `device_property_read_u32(dev, "reg", ...)` 或 `of_property_read_u32`。
+
+绑定文档在源码 `Documentation/devicetree/bindings/`，每个 compatible 一般对应一个 YAML schema。提交/修改 DTS 前先跑：
+
+```bash
+# 在 Linux 内核源码树内
+make ARCH=arm64 dtbs_check DT_SCHEMA_FILES=path/to/binding.yaml
+make ARCH=arm64 dt_binding_check DT_SCHEMA_FILES=path/to/binding.yaml
+```
+
+`dtbs_check` 会按照 bindings 检查必需属性、类型、枚举值和子节点结构，比“能编译过”严格得多。自己写新驱动时先写 binding YAML，再写 DTS，最后写驱动，顺序不要反——先写 DTS 再猜驱动需要哪些属性，最后经常会漏掉 `clock-names`、`resets`、`power-domains`。
+
+### 怎么把 DTS 变成 DTB，以及 overlay
+
+**编译单独的 DTS（不在内核树里）：**
+
+```bash
+# 需要 dtc（device-tree-compiler 包）
+dtc -I dts -O dtb -o board.dtb board.dts
+dtc -I dtb -O dts -o board_decompiled.dts board.dtb   # 反编译检查最终结果
+fdtget board.dtb /soc/i2c@10010000 status               # 读属性
+```
+
+**在内核树里：**
+
+```bash
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- dtbs
+# 产物在 arch/arm64/boot/dts/<vendor>/<board>.dtb
+```
+
+**overlay（运行时叠加到基础 DTB）：**
+
+```dts
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&i2c1>;
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "okay";
+
+            light_sensor: light-sensor@44 {
+                compatible = "example,tsl2591";
+                reg = <0x44>;
+            };
+        };
+    };
+};
+```
+
+编译：`dtc -@ -I dts -O dtb -o light-sensor.dtbo light-sensor.dts`（`-@` 在基础 DTB 或 overlay 里保留 symbols；基础 DTB 必须带 `__symbols__`，overlay 里的 `&i2c1` 才能解析）。
+
+Overlay 生效机制：
+
+- 编译后的 overlay 带有 `fragment@0`、`__overlay__` 和 `__fixups__`；
+- bootloader（U-Boot `fdt apply`、Raspberry Pi firmware、UEFI 等）把 fragment 合并进基础 DTB，更新 `__symbols__`/`__fixups__`；
+- 如果基础 DTB 没编译 `-@`，`&i2c1` 没有符号可查，overlay 加载会失败或静默不生效；
+- 改完 overlay 要确认 bootloader 真的加载了它：Raspberry Pi 看 `/boot/firmware/config.txt` 的 `dtoverlay=` 和 `dmesg | grep -i overlay`；U-Boot 看启动日志和 `fdt addr`/`fdt print`；也可以读 `/proc/device-tree` 看合并后的节点是否存在。
+
+### 中断、GPIO 与 pinctrl
+
+**中断**：中断控制器节点有 `interrupt-controller` 和 `#interrupt-cells`。常见 2 cell 写法：
+
+```dts
+sensor@76 {
+    compatible = "bosch,bme280";
+    reg = <0x76>;
+    interrupt-parent = <&intc>;
+    interrupts = <7 2>;   /* 中断号 7，触发类型 2（下降沿） */
+};
+```
+
+触发类型定义（`include/dt-bindings/interrupt-controller/irq.h`）：
+
+| 值 | 宏 | 含义 |
+| --- | --- | --- |
+| 0 | `IRQ_TYPE_NONE` | 未指定 |
+| 1 | `IRQ_TYPE_EDGE_RISING` | 上升沿 |
+| 2 | `IRQ_TYPE_EDGE_FALLING` | 下降沿 |
+| 3 | `IRQ_TYPE_EDGE_BOTH` | 双边沿 |
+| 4 | `IRQ_TYPE_LEVEL_HIGH` | 高电平 |
+| 8 | `IRQ_TYPE_LEVEL_LOW` | 低电平 |
+
+把 GPIO 当外部中断时，常见写法是 `interrupts-extended = <&gpio1 5 IRQ_TYPE_EDGE_FALLING>;`，其中 `gpio1` 本身也是中断控制器（GPIO 控制器节点带 `interrupt-controller` 与 `#interrupt-cells`）。注意：**中断号是控制器输入编号，不是 GPIO 编号**；中断触发方式要和传感器 INT 引脚的极性/输出模式一致（例如传感器配置为开漏低有效，就用电平低或下降沿，别配上升沿）。
+
+**GPIO**：`gpios = <&gpio1 12 GPIO_ACTIVE_LOW>;` 这类属性通常配合 `gpio-names`；老代码用 `gpio`/`gpio-parent`，新代码统一用 `gpios`。驱动里用 `devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH)` 获取；GPIO 已被别的节点占用时返回 `-EBUSY`，dmesg 会看到 `gpio ... already requested`。
+
+**pinctrl**：SoC 的引脚复用通常由 pinctrl 驱动管理，DTS 里定义引脚组：
+
+```dts
+&pinctrl {
+    uart2_pins: uart2-pins {
+        pins = "GPIO8", "GPIO9";
+        function = "uart2";
+        bias-pull-up;
+    };
+
+    uart2_sleep_pins: uart2-sleep-pins {
+        pins = "GPIO8", "GPIO9";
+        function = "gpio";
+        bias-pull-up;
+    };
+};
+
+&uart2 {
+    pinctrl-names = "default", "sleep";
+    pinctrl-0 = <&uart2_pins>;
+    pinctrl-1 = <&uart2_sleep_pins>;
+    status = "okay";
+};
+```
+
+外设 probe 时 `pinctrl` 核心会自动应用 `default` 状态；`sleep` 状态在系统 suspend 时应用（如果驱动调用 `pinctrl_pm_select_sleep_state` 或使用 `dev_pm_ops` 配合）。**没有 `pinctrl-0` 引用，引脚组定义得再对也不会生效**；两个外设引用同一个引脚组则后 probe 的会失败或引脚功能互相覆盖。
+
+## 怎么做
+
+### 1. 先确认当前运行的是哪棵树
+
+```bash
+# 运行中的设备树（只读）
+ls /proc/device-tree
+cat /proc/device-tree/model; echo
+cat /proc/device-tree/compatible | tr '\0' ' '; echo
+# 旧内核可能只有 /sys/firmware/devicetree/base
+readlink -f /sys/firmware/devicetree/base
+
+# 找节点/属性
+find /proc/device-tree -name compatible | head
+cat /proc/device-tree/soc/i2c@10010000/status
+ls /proc/device-tree/soc/i2c@10010000/
+```
+
+如果 `/proc/device-tree` 里根本没有你改的节点，先别动驱动：**DTB 没更新、overlay 没加载，或者 bootloader 用了另一个路径的 dtb**。把启动用的 dtb 从 boot 分区取出来反编译对比：
+
+```bash
+dtc -I dtb -O dts -o /tmp/running.dts /boot/dtbs/<version>/<vendor>/<board>.dtb
+grep -n "i2c@10010000" /tmp/running.dts
+```
+
+### 2. 用脚本巡检节点与状态
+
+linux 的 `/proc/device-tree` 属性是二进制：字符串以 NUL 结尾，`reg` 是 big-endian 32 位 cell。下面脚本递归遍历并打印有 `compatible` 的节点、状态和 `reg`，支持用第二个参数按 compatible 过滤；也可指定一个目录做离线检查：
+
+```python
+#!/usr/bin/env python3
+"""Walk a Linux device-tree sysfs tree (/proc/device-tree) and list nodes."""
+import os, struct, sys
+
+def read_str(path):
+    with open(path, "rb") as f:
+        return f.read().rstrip(b"\x00").decode("utf-8", "replace")
+
+def read_cells(path):
+    with open(path, "rb") as f:
+        raw = f.read()
+    if len(raw) % 4:
+        return None
+    return [struct.unpack(">I", raw[i:i+4])[0] for i in range(0, len(raw), 4)]
+
+def walk(base, node, out):
+    p = os.path.join(base, node)
+    compat = os.path.join(p, "compatible")
+    status, reg = os.path.join(p, "status"), os.path.join(p, "reg")
+    if os.path.isfile(compat):
+        info = {"path": "/" + node, "compatible": read_str(compat)}
+        info["status"] = read_str(status) if os.path.isfile(status) else "okay"
+        info["reg"] = read_cells(reg) if os.path.isfile(reg) else None
+        out.append(info)
+    for name in sorted(os.listdir(p)):
+        cp = os.path.join(p, name)
+        if os.path.isdir(cp):
+            walk(base, os.path.join(node, name), out)
+
+def main(root, filt=None):
+    out = []
+    for name in os.listdir(root):
+        p = os.path.join(root, name)
+        if os.path.isdir(p):
+            walk(root, name, out)
+    for info in out:
+        if filt and filt not in info["compatible"]:
+            continue
+        reg = " ".join(hex(x) for x in info["reg"]) if info["reg"] else "-"
+        print(f"{info['path']}  compatible={info['compatible']!r}  status={info['status']}  reg={reg}")
+
+if __name__ == "__main__":
+    root = sys.argv[1] if len(sys.argv) > 1 else "/proc/device-tree"
+    filt = sys.argv[2] if len(sys.argv) > 2 else None
+    main(root, filt)
+```
+
+用一棵模拟的 sysfs 设备树目录（两个 I2C 传感器，一个禁用）验证输出：
+
+```text
+/soc/i2c@10010000  compatible='example,i2c'  status=okay  reg=0x10010000 0x1000
+/soc/i2c@10010000/sensor@76  compatible='bosch,bme280'  status=okay  reg=0x76
+/soc/i2c@10010000/sensor@77  compatible='bosch,bme280'  status=disabled  reg=0x77
+```
+
+在目标板上直接运行 `python3 dt_inspect.py /proc/device-tree bosch` 就能看到所有 BME280 节点是否启用、`reg` 地址是否和原理图一致。
+
+### 3. 判断“节点有、驱动没起来”卡在哪一层
+
+按顺序查，不要跳步：
+
+```bash
+# a) 节点存在且 status=okay
+cat /proc/device-tree/soc/i2c@10010000/sensor@76/status
+
+# b) I2C 总线本身有没有注册，设备是否挂到总线
+ls -l /sys/bus/i2c/devices/
+ls /sys/bus/i2c/devices/ | grep -E 'i2c-|1-00'
+readlink /sys/bus/i2c/devices/1-0076/of_node
+
+# c) 驱动是否匹配/绑定
+ls -l /sys/bus/i2c/devices/1-0076/driver
+dmesg | grep -iE 'bme280|i2c|probe|defer|error' | tail -50
+
+# d) 延迟 probe 的原因
+cat /sys/kernel/debug/devices_deferred 2>/dev/null
+dmesg | grep -i 'deferred\|supplier\|not ready' | tail -30
+
+# e) pinctrl 实际引脚归属
+ls /sys/kernel/debug/pinctrl/
+cat /sys/kernel/debug/pinctrl/*/pinmux-pins | grep -iE 'GPIO12|GPIO13|i2c'
+```
+
+典型结论：
+
+| 现象 | 位置 | 处理 |
+| --- | --- | --- |
+| `/proc/device-tree` 没有节点 | DTB/overlay 未加载 | 查 bootloader 实际加载的 dtb、overlay 路径、基础 DTB 是否有 `__symbols__` |
+| 节点存在但 `status=disabled` | DTS 配置 | 改 `status = "okay"`；确认改的是实际编译的 dts/dtsi |
+| 有 `1-0076` 但没有 `driver` 链接 | 驱动未匹配/未编译 | 查 `of_match_table` compatible 是否一致、驱动是否编进内核/模块已加载、`/sys/module/*/drivers` |
+| dmesg 有 `-EPROBE_DEFER` 循环 | 依赖资源未就绪 | 查 `devices_deferred`、时钟/GPIO/电源/复位 provider 是否 probe 成功，设备树 phandle 是否指错 |
+| 有 `driver` 链接但 probe 失败 | 驱动内部错误 | 看 dmesg 具体错误码：`-EBUSY`（GPIO/中断被占）、`-EINVAL`（属性缺失/格式错）、I2C NACK |
+| `pinmux-pins` 显示引脚被其他设备占用 | pinctrl 冲突 | 禁用冲突外设或改引脚组；检查 bootloader 是否预先占用（如调试串口复用脚） |
+| 传感器地址无响应 | 硬件/地址/上电时序 | `i2cdetect -y 1` 扫描（先确认总线上没有 0x50 EEPROM 等易误操作地址）、量 SCL/SDA 上拉与电源、查 reset GPIO |
+
+`i2cdetect -y 1` 会向总线上所有地址发探测，某些设备不支持随机读或写 EEPROM 可能被误写，生产/带 EEPROM 的板子先确认地址范围再用；调试时优先用驱动 probe 日志和示波器/逻辑分析仪看实际波形。
+
+### 4. 修改 DTS 的推荐流程
+
+1. 先在内核源码里找到板级 DTS 和 SoC dtsi，确认要改的节点在哪个文件、有没有被别的 dts 覆盖；
+2. 用 `make dtbs` 只编译当前板，减少等待；编译前 `dtbs_check` 过一遍 binding；
+3. 把生成的 `.dtb` 放到板子实际启动读取的位置（确认 bootloader 用的是 `/boot/...` 还是固定分区里的 dtb，别改错文件）；
+4. 重启后先读 `/proc/device-tree` 确认节点/属性真的变了，再看 `dmesg` 驱动 probe；
+5. 需要热改/多板差异时用 overlay，并把 overlay 源文件纳入版本管理，和基础 DTS 一起测；
+6. 硬件变更（换 I2C 地址、改中断脚、换屏/摄像头）必须同步改 DTS，并在原理图/接线表里写清楚对应关系，避免“代码和板子各说各话”。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 节点与绑定 | `dtc` 编译 + `dtbs_check` | 无语法错误；binding 必需属性齐全；无 warning（或已知豁免） |
+| 运行树一致 | 反编译启动 dtb，对比 `/proc/device-tree` | 节点、`reg`、`status`、`compatible` 与源码/DTS 一致 |
+| 驱动匹配 | `/sys/bus/.../devices/.../driver`、`dmesg` | 设备挂到正确驱动，probe 返回 0，无 `-EPROBE_DEFER` 残留 |
+| 中断 | 触发传感器中断，读 `/proc/interrupts` 计数 | 计数随事件增长，无中断风暴/丢失 |
+| pinctrl | `/sys/kernel/debug/pinctrl/*/pinmux-pins` | 每个引脚归属符合设计，没有两个设备争同一 pin |
+| I2C/SPI 通信 | 读写传感器寄存器，逻辑分析仪看波形 | 地址、时序、ACK 正常，CRC/数据与预期一致 |
+| overlay | 改 overlay 后重启，读 `/proc/device-tree` 与 `dmesg` | 合并后节点出现，无 fixup 失败；移除 overlay 恢复原状 |
+| 低功耗状态 | suspend/resume 测试，看 pinctrl sleep 状态 | 休眠电流正常，唤醒后外设通信恢复 |
+
+## 常见坑
+
+| 坑 | 现象 | 解决 |
+| --- | --- | --- |
+| 改了 DTS 但板子没变化 | 编译的 dtb 不是启动加载的那份，或 overlay 没生效 | 反编译 `/boot` 下实际 dtb；检查 config.txt/U-Boot 环境变量、overlay 路径和 `-@` |
+| `compatible` 顺序写反 | 驱动匹配到通用驱动或没匹配 | 最具体 `vendor,device` 放最前；与 `of_match_table` 逐字比对 |
+| I2C 子节点写 `reg = <0x76 0x1>` | 解析地址/长度错，probe 失败 | 父节点 `#size-cells = <0>` 时只写 `<0x76>`；检查父节点 cell 设置 |
+| 节点有 `status="okay"` 但驱动不 probe | 驱动未编译/未加载，或 compatible 不匹配 | 查 `modules.alias`/`/sys/bus/.../drivers`、`modprobe`、驱动的 `of_match_table` |
+| `-EPROBE_DEFER` 无限循环 | 时钟/电源/GPIO/reset provider 缺失或 phandle 写错 | 看 `devices_deferred`，确认依赖节点存在且 probe 成功；检查 `clocks`/`power-domains` 名字 |
+| 中断触发方式写反 | 收不到中断或中断风暴 | 对照传感器 INT 配置（推挽/开漏、高有效/低有效、边沿/电平）改 `interrupts` 类型 |
+| 引脚复用冲突 | 一个外设正常另一个失效，或 dmesg `pin ... already requested` | 查 `pinmux-pins`，禁用冲突节点或换 pinmux 组；检查 bootloader 预配置的调试串口引脚 |
+| GPIO 极性反了 | 复位脚一直拉住/电源使能反相 | 用 `GPIO_ACTIVE_LOW/HIGH` 描述硬件极性，驱动按 `gpiod` 逻辑取值 |
+| overlay 用了 `&label` 但加载失败 | 基础 DTB 无 `__symbols__` | 基础 DTS 编译加 `-@`；或改用 `target-path = "/soc/i2c@..."` |
+| `reg` 地址与单元地址不一致 | dtc warning 或节点找不到 | 节点名 `i2c@10010000` 和 `reg` 基址保持一致；重命名时同步改 |
+| 只改 dtsi 影响其他板 | 其他板编译失败/回归 | 板级差异放 `<board>.dts` 或 overlay；公共 dtsi 改动跑全量 `dtbs_check` |
+| 忘记 `pinctrl-0` 引用 | 引脚组定义了但没应用 | 外设节点加 `pinctrl-names = "default"; pinctrl-0 = <&...>;`，并检查 pinctrl provider 已 probe |
+
+:::warning[改设备树前先备份并确认启动介质]
+嵌入式板子经常从 SD 卡、eMMC、SPI Flash 或网络启动，改错 dtb 可能直接起不来。先把能启动的 dtb/overlay 复制一份到主机，并确认串口控制台和恢复方式（SD 卡启动、U-Boot 命令行、mask ROM 模式）可用，再替换板上的文件。
+:::
+
+## 下一步
+
+- 内核模块、字符设备与 `file_operations` → [内核与驱动入门](./kernel)
+- 启动链路与 DTB 加载 → [启动流程全链](./boot)
+- 根文件系统与 sysfs/procfs → [根文件系统](./rootfs)
+- 系统调试与 dmesg → [调试与优化](./debug)
+- 性能分析 → [性能分析：perf 与火焰图](./performance)
+- 回到 [嵌入式 Linux 课程导读](./)
+
+## 参考资料
+
+- Devicetree Specification（devicetree.org）：DTS 语法、`#address-cells`/`#size-cells`、`reg`、中断、`status`、overlay 与 `__symbols__`/`__fixups__`。
+- Linux 内核文档 `Documentation/devicetree/`：`usage-model.rst`、`overlay-notes.rst`、`bindings/writing-bindings.rst` 与 `dtbs_check`。
+- Linux 内核文档 `Documentation/devicetree/bindings/interrupt-controller/irq.h`：`IRQ_TYPE_*` 触发类型取值。
+- Linux 内核文档 `Documentation/driver-api/pinctl.rst` 与 `Documentation/gpio/consumer.rst`：pinctrl 状态、GPIO descriptor 与极性。
+- Linux 内核文档 `Documentation/admin-guide/ofoverlay.rst` 与 `Documentation/ABI/testing/sysfs-firmware-devicetree`：overlay 与 `/proc/device-tree`。
+- Raspberry Pi / U-Boot 官方文档：`dtoverlay`、`fdt apply` 与基础 DTB 的 `-@` 编译要求。

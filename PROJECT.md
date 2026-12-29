@@ -6,8 +6,8 @@
 
 | 板块 | 路径 | 说明 |
 | --- | --- | --- |
-| 软件编程 | `docs/software/` | Python / C / C++ / Rust 四条主线 + 三套零基础教程 + 算法、系统网络、测试、安全、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh、模块实战 |
-| 硬件开发 | `docs/hardware/` | ESP / STM / Linux 三条主线（含三套零基础教程）、25 个硬件专题、开发板图鉴（36 块板卡） |
+| 软件编程 | `docs/software/` | Python / C / C++ / Rust 四条主线 + 三套零基础教程 + 算法、系统网络（含 RTOS 内存与崩溃调试）、测试、安全（含 SBOM/CVE 管理）、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh、模块实战 |
+| 硬件开发 | `docs/hardware/` | ESP / STM / Linux 三条主线（含三套零基础教程与设备树实战）、25 个硬件专题（含 CAN-FD、EtherCAT、BLE GATT 吞吐）、开发板图鉴（36 块板卡） |
 | 完整教程 | `docs/course/` | ESP32-S3 L0～L7 串行课程 + 5 个毕业项目 |
 | 其他芯片 | `docs/chips/` | STM32 深讲（29 篇）+ 其他主流芯片地图（经典 MCU、国产与特色芯片） |
 | AI 辅助开发 | `docs/ai-coding/` | 终端 agent 上手指南、任务书模板与常用提示词、开发流程与实战示例、验收清单与排错、只读评审、质量评测与批量迁移 |

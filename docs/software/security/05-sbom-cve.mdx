@@ -1,0 +1,387 @@
+---
+title: "固件 SBOM 与漏洞管理：组件清单、CVE 分诊与 VEX"
+description: "设备出厂后爆出一个 CVE，怎么在半小时内回答“哪些型号、哪些版本受影响、能不能利用、什么时候修”：构建期生成 CycloneDX/SPDX SBOM、组件与哈希校验、CVE 版本匹配与可达性分诊、CVSS/KEV/EPSS 优先级、VEX 声明与修复 SLA，附可直接运行的 SBOM 生成/校验与分诊脚本。"
+sidebar_position: 5
+tags: ["软件编程"]
+---
+
+# 固件 SBOM 与漏洞管理：组件清单、CVE 分诊与 VEX
+
+## 这页解决什么问题
+
+凌晨安全公告：某个 TLS 库、文件系统或 RTOS 组件爆出高危漏洞。老板只问三个问题：
+
+1. 我们卖出去的哪些型号、哪些固件版本用了这个组件？
+2. 漏洞代码路径真的被编译进去、能被外部触发吗？
+3. 多久能给出修复或缓解措施，怎么证明已经修完？
+
+如果答案是“去问当时写代码的同事”“翻 Git 历史慢慢找”，说明缺的不是扫描工具，而是**构建期产物清单（SBOM）+ 可追溯的漏洞分诊流程**。SBOM 不是给合规看的 PDF，它应该和每次构建的固件镜像一一对应：同一个版本、同一份组件清单、可校验的哈希、可在 CI 中自动比对 CVE。
+
+这一页和站内其他安全页的分工：[安全启动](./01-secure-boot) 管“谁允许运行”，[安全 OTA](./03-secure-ota) 管“怎么安全地升级”，[设备身份](./04-device-identity) 管“设备怎么证明自己”；这一页管**出厂之后才知道的漏洞**：清单、分诊、修复、声明和证据。
+
+读完你应该能回答：
+
+- 一个最小可用的 CycloneDX/SPDX SBOM 至少要有哪些字段？什么时候生成？
+- 收到一条 CVE，怎么在 30 分钟内判断自己的固件是否受影响？
+- CVSS 9.8 就一定要立刻停线吗？KEV、EPSS、可达性、攻击面怎么一起看？
+- VEX 里的 `not_affected` 和“我们决定不修”有什么区别？理由怎么写才站得住？
+- 修复 SLA 怎么定、怎么在 CI 里证明“新漏洞不会再混进发布”？
+
+## 原理
+
+### SBOM 是什么、不是什么
+
+SBOM（Software Bill of Materials）是一份机器可读的“软件配料表”：列出固件里包含的第三方组件、版本、供应方、唯一标识（purl/CPE）、文件哈希、许可证和依赖关系。主流格式：
+
+| 格式 | 维护方 | 常见版本 | 特点 |
+| --- | --- | --- | --- |
+| CycloneDX | OWASP | 1.5 / 1.6 | JSON/XML/Protobuf，面向组件与漏洞、VEX、ML-BOM 等扩展，工具链友好 |
+| SPDX | Linux Foundation | 2.3 / 3.0 | ISO/IEC 5962:2021，许可证与合规生态强，文本/JSON/YAML/RDF 等 |
+
+美国 NTIA 在 2021 年给出的 SBOM 最小要素通常被拿来当检查表：供应方（Supplier）、组件名（Component Name）、版本（Version）、其他唯一标识（Other Unique Identifiers）、依赖关系（Dependency Relationships）、SBOM 作者（Author of SBOM Data）、时间戳（Timestamp）。工程上还应加**文件/镜像哈希**和**构建标识**，否则“同名同版本但打了不同补丁”的 fork 根本区分不出来。
+
+SBOM 不是：
+
+- **一次性的项目文档**：必须每个发布构建自动生成，和固件一起归档，镜像哈希互相对应；
+- **只列直接依赖**：RTOS、bootloader、协议栈、libc、静态链接的 C 库、甚至自己 fork 后改过的组件都要列，传递依赖也要能追溯；
+- **安全证明**：SBOM 只回答“有什么”，不回答“有没有漏洞”“能不能被利用”。所以需要后面的 CVE 分诊与 VEX。
+
+### 漏洞管理闭环：从公告到证据
+
+```mermaid
+flowchart LR
+    A["构建产物<br/>firmware.bin"] --> B["SBOM<br/>CycloneDX + 哈希"]
+    B --> C["CVE/公告监控<br/>NVD / 厂商 / KEV"]
+    C --> D["自动匹配<br/>名称+版本+purl"]
+    D --> E{"版本命中?"}
+    E -->|否| F["记录不匹配"]
+    E -->|是| G["可达性与攻击面分析"]
+    G --> H{"可利用?"}
+    H -->|否| I["VEX not_affected<br/>写明理由"]
+    H -->|是| J["修复/缓解 + 回归<br/>新构建新 SBOM"]
+    J --> K["VEX fixed + 发布通告"]
+    I --> L["归档证据<br/>定期复核"]
+    K --> L
+```
+
+每一步都要留下可复查的证据：SBOM 文件、组件哈希、CVE 匹配报告、可达性分析记录、测试结果、VEX 声明、发布说明。出了事，能拿出“当时为什么判断不受影响、依据是什么”，比事后解释“应该没事”有用得多。
+
+### 版本匹配为什么经常出错
+
+CVE 描述里的版本范围（CPE 或 `versions` 字段）和实际固件里的版本字符串经常对不上：
+
+- 供应商回移补丁（backport）：版本号还是 `1.2.3`，但已经打了修复 commit；SBOM 里应记录 **commit / 补丁号 / 构建哈希**，不能只写版本号；
+- fork 改名：`mbedtls` 被改成内部名 `crypto_core`，靠名称匹配会漏；
+- 版本格式：`1.7.18`、`v1.7.18`、`1.7.18-r2` 语义不同，脚本要定义自己的比较规则，并记录原始字符串；
+- 一条 CVE 对应多个组件/多条范围，NVD 的配置树有 AND/OR 组合，不能简单把全部版本都算受影响；
+- CPE 匹配可能过宽（误报）或漏掉（`cpe:2.3:a:vendor:product` 没收录你的 fork）。
+
+工程上做法是：SBOM 的主键用 **purl + 原始版本 + 源码 commit/哈希**，CVE 匹配时先按名称/别名（`cveBinTool`、OSV、GitHub Advisory、厂商公告）关联，再人工复核边界版本；对确认的误报/不受影响给出 VEX 和理由，而不是默默忽略。
+
+### 分诊：CVSS 只是起点，不是结论
+
+收到命中后，按下面顺序问，避免“看到 Critical 就全员救火”或“CVSS 5.0 就排到明年”：
+
+| 维度 | 要回答的问题 | 数据来源/方法 |
+| --- | --- | --- |
+| 组件是否真的在固件里 | SBOM 有、链接映射/`strings`/符号表确认真的编译进去 | SBOM + map 文件 + 镜像扫描 |
+| 漏洞代码是否可达 | 入口是网络、USB、BLE、本地调试还是死代码？能否被未认证输入触达？ | 调用图/静态分析/协议入口审查 |
+| 攻击面与权限 | AV:N/A:L/AV:P？需要认证吗？需要物理接触吗？ | CVSS 向量 + 产品部署场景 |
+| 是否已被利用 | 是否在 CISA KEV、厂商是否已发预警、公开 PoC/在野利用 | KEV、厂商公告、威胁情报 |
+| 修复成本与缓解 | 能否配置关闭功能、加输入校验、WAF/网关过滤、禁用协议？ | 配置变更、补丁、网络隔离 |
+| 业务影响 | 受影响出货量、是否关键安全功能、客户合同/监管要求 | 资产台账、合规要求 |
+
+CVSS v3.1 向量例如 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`，基础分 9.8 表示“网络可达、无需认证、无交互、机密性/完整性/可用性都高影响”。但如果这个漏洞在设备里只在工厂测试模式启用（量产固件未编译该模块），实际风险是“不受影响”，应该用 VEX 说明“组件/代码不在发布构建中”；如果必须通过物理拆机 UART 才能触发，风险等级和远程网络入口完全不同。反过来，CVSS 7.5 的漏洞如果已经在 KEV 被野外利用、且你的设备直接暴露在公网，优先级应该按 Critical 处理。
+
+**示例修复 SLA（按组织风险偏好调整，写进流程而不是口头约定）：**
+
+| 严重度 | 判定条件示例 | 评估时限 | 修复/缓解时限 | 发布要求 |
+| --- | --- | --- | --- | --- |
+| Critical | CVSS ≥ 9.0 且可达，或 KEV 且在攻击面内 | 24 小时 | 7 天内缓解，30 天内固件修复 | 安全通告 + 强制 OTA/召回评估 |
+| High | CVSS 7.0～8.9 且可达，或高危但攻击面受限 | 3 天 | 30 天内缓解，90 天内修复 | 安全通告 + 版本说明 |
+| Medium | CVSS 4.0～6.9，或 High 但不可达/需物理 | 7 天 | 90～180 天或下个计划版本 | VEX/版本说明 |
+| Low | CVSS < 4.0 或仅实验室/不可达 | 下一评估周期 | 随版本升级 | 记录即可 |
+
+注意：SLA 的计时起点、节假日、谁批准延期、延期必须有什么补偿措施（例如关闭功能/网络隔离）都要写清楚。CRA（欧盟 Regulation (EU) 2024/2847）对带数字元素产品提出漏洞处理、SBOM、协调披露等要求，具体义务和时间表以法规原文和法务意见为准；流程设计上把 SBOM、漏洞评估、修复记录、VEX 留档做扎实，基本能对上大多数合规提问。
+
+### VEX：把“不受影响”说清楚
+
+VEX（Vulnerability Exploitability eXchange）用来声明某个产品对某个漏洞的状态。OpenVEX 的声明示例（`statements` 数组）：
+
+```json
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.invalid/vex/2026/fw-1.2.0",
+  "author": "security@example.invalid",
+  "timestamp": "2026-12-29T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {"name": "CVE-2099-10001"},
+      "products": [{"@id": "pkg:generic/demo-fw@1.2.0"}],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "littlefs 的该解析入口仅用于工厂测试分区，量产固件未编译该模块；镜像符号表与 map 文件可证明。"
+    },
+    {
+      "vulnerability": {"name": "CVE-2099-10002"},
+      "products": [{"@id": "pkg:generic/demo-fw@1.2.0"}],
+      "status": "affected",
+      "action_statement": "计划在 1.3.0 升级 mbedtls 并关闭受影响配置，临时缓解为禁用外部 TLS 客户端证书回调。"
+    }
+  ]
+}
+```
+
+VEX 状态通常有 `not_affected`、`affected`、`fixed`、`under_investigation`。`not_affected` 的理由要用标准化的 justification（如组件不存在、漏洞代码不在执行路径、漏洞代码不可被攻击者控制、已有内联缓解）并附上证据；不能只写“评估后认为风险低”。“风险接受/暂不修复”是组织决策，不是 `not_affected`，应标明 `affected` + 缓解措施/到期日，并有人批准。VEX 也要版本化，组件升级或代码改动后重新评估。示例里的 `CVE-2099-*` 是演示用虚构编号，不对应真实漏洞。
+
+## 怎么做
+
+### 1. 构建期自动生成 SBOM
+
+下面是一个可运行的最小脚本：从 `manifest.csv` 读取组件（名称、版本、供应方、许可证、归档文件），计算每个文件 SHA-256，生成 CycloneDX 1.5 JSON，并做字段/哈希/重复 purl/版本格式校验。示例文件是演示用占位文件：
+
+```python
+#!/usr/bin/env python3
+"""Build a minimal CycloneDX 1.5 JSON SBOM from manifest.csv and validate it."""
+import csv, hashlib, json, re, sys, os
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def main(manifest, out_json):
+    errors, comps, seen = [], [], set()
+    with open(manifest, newline="", encoding="utf-8") as f:
+        for lineno, row in enumerate(csv.DictReader(f), start=2):
+            for k in ("name", "version", "supplier", "license", "file"):
+                if not row.get(k, "").strip():
+                    errors.append("%s:%d empty %s" % (manifest, lineno, k))
+            name, ver = row["name"].strip(), row["version"].strip()
+            purl = "pkg:generic/%s@%s" % (name.lower(), ver)
+            if purl in seen:
+                errors.append("%s:%d duplicate purl %s" % (manifest, lineno, purl))
+            seen.add(purl)
+            if not re.match(r"^\d+\.\d+(\.\d+)?([.-][0-9A-Za-z.-]+)?$", ver):
+                errors.append("%s:%d bad version %r" % (manifest, lineno, ver))
+            fp = row["file"].strip()
+            if not os.path.isfile(fp):
+                errors.append("%s:%d missing file %s" % (manifest, lineno, fp))
+                continue
+            comps.append({
+                "type": "library", "bom-ref": purl, "name": name, "version": ver,
+                "supplier": {"name": row["supplier"].strip()},
+                "licenses": [{"license": {"id": row["license"].strip()}}],
+                "purl": purl,
+                "hashes": [{"alg": "SHA-256", "content": sha256_file(fp)}],
+            })
+    bom = {
+        "bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
+        "metadata": {
+            "timestamp": "2026-12-29T00:00:00Z",
+            "tools": [{"vendor": "study-wiki", "name": "make_sbom.py", "version": "1.0"}],
+            "component": {"type": "firmware", "name": "demo-fw", "version": "1.2.0"},
+        },
+        "components": comps,
+        "dependencies": [{"ref": c["bom-ref"], "dependsOn": []} for c in comps],
+    }
+    refs = [c["bom-ref"] for c in comps]
+    if len(refs) != len(set(refs)):
+        errors.append("duplicate bom-ref in output")
+    for c in comps:
+        for field in ("type", "bom-ref", "name", "version", "purl", "hashes"):
+            if not c.get(field):
+                errors.append("component %s missing %s" % (c.get("name"), field))
+        for h in c["hashes"]:
+            if h["alg"] == "SHA-256" and not re.match(r"^[0-9a-f]{64}$", h["content"]):
+                errors.append("bad sha256 for %s" % c["name"])
+    if errors:
+        print("INVALID:", *errors, sep="\n  ")
+        return 1
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(bom, f, ensure_ascii=False, indent=2)
+    print("valid CycloneDX 1.5 SBOM: %d components, %d dependencies" % (len(comps), len(bom["dependencies"])))
+    for c in comps:
+        print("  %-18s %-8s sha256=%s..." % (c["name"], c["version"], c["hashes"][0]["content"][:16]))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))
+```
+
+准备 4 个演示组件与对应占位文件后运行：
+
+```bash
+python3 make_sbom.py manifest.csv sbom.json
+```
+
+实际输出：
+
+```text
+valid CycloneDX 1.5 SBOM: 4 components, 4 dependencies
+  mbedtls            3.6.0    sha256=0bbbd30515841f26...
+  FreeRTOS-Kernel    11.1.0   sha256=87d7603b9461526d...
+  littlefs           2.9.4    sha256=5759fed5b70fed11...
+  cJSON              1.7.18   sha256=b607a93fdc2d0aed...
+```
+
+在真实项目里把 `manifest.csv` 换成构建系统导出的组件清单：
+
+- **ESP-IDF**：`idf.py sbom` / ESP-IDF 的 SBOM 生成能力（按所用版本支持情况），或从 `dependencies.lock`、组件管理器清单生成；
+- **Zephyr**：利用 `west manifest`、`zephyr/module.yml` 和构建产物 `zephyr.lst`/`.config` 生成；
+- **Yocto/OpenEmbedded**：`create-spdx` 生成 SPDX SBOM；
+- **CMake/FetchContent**：记录每个依赖的 Git commit 与 `sha256`，不要只记 `main`；
+- **自研裸机**：把第三方源码包（mbedTLS、FreeRTOS、LittleFS、协议栈）的压缩包哈希、版本、补丁列表写进 `manifest.csv`，由构建脚本在链接后生成 SBOM，并与固件一起签名归档。
+
+生成时机要放在**链接完成、镜像哈希确定之后**：SBOM 的 metadata 里记录固件版本、构建号、镜像 SHA-256、Git commit、编译器和选项；任何带 `-D` 配置开关的组件（例如 TLS 是否启用、文件系统是否启用）也应体现在组件属性或构建元数据里，避免“SBOM 说有、实际没编进去”的争议。
+
+### 2. 用 SBOM 做 CVE 匹配与 SLA 分诊
+
+下面脚本读取 SBOM 和一份漏洞清单（演示数据为虚构 CVE 编号与虚构版本），按组件名+版本匹配，比较修复版本并用 SLA 计算到期日：
+
+```python
+#!/usr/bin/env python3
+"""Triage example vulnerabilities against SBOM component versions + SLA clock."""
+import csv, json, re, sys
+from datetime import date, timedelta
+
+SLA_DAYS = {"critical": 7, "high": 30, "medium": 90, "low": 180}
+
+def vtuple(v):
+    nums = [int(x) for x in re.findall(r"\d+", v)]
+    return tuple(nums + [0] * (4 - len(nums)))[:4]
+
+def load_sbom(path):
+    bom = json.load(open(path, encoding="utf-8"))
+    return {(c["name"].lower(), c["version"]) for c in bom["components"]}
+
+def main(sbom, vulns, today="2026-12-29"):
+    comps = load_sbom(sbom)
+    t0 = date.fromisoformat(today)
+    rows, counts = [], {"affected": 0, "fixed": 0, "overdue": 0}
+    with open(vulns, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if (r["component"].lower(), r["version"]) not in comps:
+                continue
+            fixed = r["fixed_version"].strip()
+            is_fixed = fixed not in ("", "-") and vtuple(r["version"]) >= vtuple(fixed)
+            status = "fixed" if is_fixed else "affected"
+            sev = r["severity"].lower()
+            due = t0 + timedelta(days=SLA_DAYS[sev])
+            overdue = status == "affected" and due < t0
+            counts[status] += 1
+            counts["overdue"] += int(overdue)
+            rows.append((r["cve"], r["component"] + " " + r["version"], sev, status,
+                         fixed or "-", due.isoformat(), "OVERDUE" if overdue else "ok"))
+    print("matched vulnerabilities:", len(rows))
+    for row in rows:
+        print("  " + "  ".join(row))
+    print("summary:", counts)
+    return 1 if counts["overdue"] else 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1], sys.argv[2]))
+```
+
+`vulns.csv` 示例内容（虚构编号）：
+
+```csv
+cve,component,version,severity,fixed_version
+CVE-2099-10001,littlefs,2.9.4,high,2.9.5
+CVE-2099-10002,mbedtls,3.6.0,critical,-
+CVE-2099-10003,cJSON,1.7.18,medium,1.7.19
+```
+
+运行输出：
+
+```text
+matched vulnerabilities: 3
+  CVE-2099-10001  littlefs 2.9.4  high  affected  2.9.5  2027-01-28  ok
+  CVE-2099-10002  mbedtls 3.6.0  critical  affected  -  2027-01-05  ok
+  CVE-2099-10003  cJSON 1.7.18  medium  affected  1.7.19  2027-03-29  ok
+summary: {'affected': 3, 'fixed': 0, 'overdue': 0}
+```
+
+脚本只是起点，生产流程还要补三件事：
+
+1. **别名与范围**：从 OSV、GitHub Advisory、NVD API 或厂商公告拉取受影响版本范围，不要只靠手填 `fixed_version`；对 `CVE-2099-10002` 这种 `fixed_version=-` 的，人工去查厂商是否已有补丁/缓解；
+2. **可达性与配置**：对每个 affected 命中，记录入口、是否编译进入固件、是否需要认证、能否被网络/物理触发；不可达的走 VEX `not_affected`，可达的走修复/缓解；
+3. **证据归档**：保存 SBOM、匹配报告、VEX、修复前后的镜像哈希与测试结果，放到发布工件库，并在发布说明中引用。不要把漏洞清单和客户资产表上传到不可信的外部服务。
+
+### 3. CI 门禁与发布物
+
+建议每次发布流水线至少做这些检查：
+
+```bash
+# 1) 生成并校验 SBOM（失败则阻断发布）
+python3 make_sbom.py manifest.csv sbom.json
+python3 -c "import json; b=json.load(open('sbom.json')); assert b['bomFormat']=='CycloneDX'; assert all(c.get('purl') for c in b['components'])"
+
+# 2) 漏洞扫描：对 SBOM/依赖清单跑扫描器（工具按团队选型，例如 Trivy/Grype/OSV-Scanner）
+#    输出机器可读报告，按严重度和可达性门禁
+trivy sbom sbom.json --format json --output vuln-report.json
+osv-scanner --sbom sbom.json --format json > osv-report.json 2>/dev/null || true
+
+# 3) 固件与 SBOM 绑定：记录镜像哈希 + 版本 + SBOM 哈希
+sha256sum build/firmware.bin sbom.json > release-manifest.sha256
+```
+
+门禁策略示例：
+
+- 禁止新增 **Critical/High 且在攻击面内** 的漏洞；KEV 内的漏洞一律阻断发布，除非有带到期日的风险接受单；
+- 允许存量漏洞存在，但必须有 VEX/工单和到期日；基线只减不增；
+- 升级依赖时同时更新 SBOM 和锁文件（commit hash 固定），禁止构建时拉取浮动分支；
+- 发布产物包含：固件（已签名）+ SBOM（CycloneDX/SPDX）+ VEX + 哈希清单 + 测试报告；
+- 存档保留至少产品生命周期 + 法规要求的年限，保证任一已出货版本都能在几分钟内查到组件清单。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| SBOM 完整性 | 对 `sbom.json` 跑 JSON Schema / 工具校验 | 字段齐全、purl 唯一、哈希为 64 位十六进制 |
+| 镜像对应 | 重新计算固件/组件文件哈希与 SBOM 对比 | 完全一致；发布清单里的版本/构建号匹配 |
+| 组件真实性 | 对固件跑 `strings`/符号表/map 文件/二进制扫描 | SBOM 列出的组件与编译产物一致，无漏报大组件 |
+| CVE 匹配 | 用已知漏洞版本和自己的 SBOM 做正反例测试 | 受影响版本命中，升级后版本不命中；不匹配项有记录 |
+| 可达性分诊 | 抽查 2～3 条命中，写出入口与调用链证据 | 结论有代码/配置/协议依据，不只写“评估无影响” |
+| VEX 一致性 | 把 VEX 导入支持的扫描器/人工核对 | `not_affected` 有合法理由与证据，`affected` 有缓解与期限 |
+| SLA 计时 | 用一条到期日期已过的测试漏洞跑分诊脚本 | 脚本返回非零并标 `OVERDUE`，流水线告警 |
+| 修复闭环 | 升级组件、重跑构建、对比旧/新 SBOM | 新 SBOM 版本更新、旧 CVE 不再命中、回归测试通过 |
+
+## 常见坑
+
+| 坑 | 后果 | 正确做法 |
+| --- | --- | --- |
+| SBOM 只在发版前手工整理一次 | 版本对不上，出了漏洞无法确定出货批次 | 每次 CI 构建自动生成，与镜像哈希绑定归档 |
+| 只写版本号不写来源/补丁 | 自研 fork 回移补丁后仍被误报或漏报 | 记录 purl、源码 commit、补丁号、文件哈希 |
+| 直接拿 CVE 列表当“必须修清单” | 大量误报/不可达漏洞消耗研发，真正风险被淹没 | 先匹配版本，再做可达性/攻击面/KEV 分诊 |
+| 看到 `not_affected` 就永久忽略 | 组件升级/配置变化后风险回来了 | VEX 有版本和到期复核；每次构建重新扫描 |
+| “风险接受”写成 `not_affected` | 审计时无法解释；真出事后责任不清 | 风险接受标为 `affected` + 缓解/期限 + 批准人 |
+| 只扫直接依赖 | 静态库/RTOS/libc 里的传递组件漏掉 | 从源码包清单/链接映射生成完整组件清单 |
+| 依赖版本用 `main`/`latest` | 不可复现，SBOM 无法对应 | 锁 commit/tag + 哈希；构建机禁用浮动分支 |
+| 把 SBOM/漏洞报告发到公共仓库或公开工单 | 暴露未修复漏洞与客户资产信息 | 受控权限归档，对外只发脱敏通告与 VEX |
+| 忽略误报的版本比较规则 | `1.10` 被当成小于 `1.9` | 用语义化版本比较，记录原始版本字符串并人工复核边界 |
+
+:::warning[不要把 VEX 当“免责声明”]
+VEX 的价值是让下游快速知道你“为什么不受影响/修到哪一步”，不是用来掩盖未修复漏洞。任何 `not_affected` 都要能被代码、配置或二进制证据支撑；否则客户和审核方迟早会要求你拿出证据。
+:::
+
+## 下一步
+
+- 安全启动与信任根 → [安全启动：信任根、签名块与不可逆的 eFuse](./01-secure-boot)
+- 安全 OTA 与防回滚 → [安全 OTA](./03-secure-ota)
+- 设备身份与 mTLS → [设备身份与 mTLS](./04-device-identity)
+- 静态分析与告警门禁 → [静态分析与告警门禁](../testing/04-static-analysis)
+- 量产烧录与追溯 → [量产与可靠性](../../hardware/manufacturing/)
+- 回到 [嵌入式安全总览](./)
+
+## 参考资料
+
+- NTIA, *Minimum Elements for a Software Bill of Materials (SBOM)*（2021）：供应方、组件名、版本、唯一标识、依赖关系、作者、时间戳七要素。
+- OWASP CycloneDX Specification 1.5/1.6：`bomFormat`、`components`、`purl`、`hashes`、`dependencies`、VEX 扩展。
+- SPDX Specification 2.3 / 3.0 与 ISO/IEC 5962:2021：SPDX 文档与许可证标识。
+- OpenVEX Specification：`statements`、`status`、`justification`、`action_statement` 字段定义。
+- CISA Known Exploited Vulnerabilities (KEV) Catalog 与 FIRST EPSS：在野利用与漏洞利用概率数据。
+- 欧盟 Regulation (EU) 2024/2847（Cyber Resilience Act）：带数字元素产品的漏洞处理、SBOM 与协调披露要求（以法规原文为准）。

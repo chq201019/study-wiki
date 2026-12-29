@@ -1,0 +1,358 @@
+---
+title: "RTOS 内存与崩溃调试：栈水位、堆碎片与 Cortex-M 异常现场"
+description: "FreeRTOS/Zephyr 任务栈怎么算、怎么量水位、溢出钩子为什么不能打印；heap_1～heap_5 与静态分配怎么选；Cortex-M 的 CFSR/HFSR/MMFAR/BFAR 怎么解码，HardFault 现场怎么从 MSP/PSP 栈帧里还原 PC 和 LR。"
+sidebar_position: 15
+tags: ["软件编程"]
+---
+
+# RTOS 内存与崩溃调试：栈水位、堆碎片与 Cortex-M 异常现场
+
+## 这页解决什么问题
+
+设备在实验室跑一天没事，现场跑三天死机；把日志打出来只看到最后一条“传感器读取完成”，没有任何报错；重新上电又好了，过几天再来一次。团队的第一反应通常是“内存不够，把栈加大”，于是所有任务栈加一倍，问题消失两周又出现——因为根因可能是某个任务栈溢出踩了 TCB、堆碎片导致队列创建失败没检查、或者中断里用了 `printf` 把主栈打穿。
+
+这一页讲三件事：
+
+1. **栈**：任务栈到底要多大？怎么用 worst-case 调用链和实测水位把它算准，而不是拍脑袋；
+2. **堆**：RTOS 的堆方案、碎片和分配失败怎么暴露，什么时候应该全部改静态分配；
+3. **崩溃现场**：Cortex-M 进 HardFault 时，寄存器里其实已经留下了出错指令地址和访问地址，怎么在复位前把它保存下来并还原成“哪一行代码”。
+
+和站内其他页的分工：[FreeRTOS 深入](../../chips/stm32/freertos-deep) 讲调度与内存方案原理，[内存分配器与对象池](../../chips/stm32/pool-allocator) 讲池/slab 实现，[崩溃现场分析](../../hardware/debug-trace/03-crash-analysis) 偏硬件调试器与寄存器；这一页把 RTOS 栈/堆/异常现场串成一套可落地的排查流程。
+
+## 原理
+
+### 任务栈里到底装了什么
+
+Cortex-M 上 FreeRTOS 任务栈向低地址增长，任务运行时用 PSP（Process Stack Pointer）。一个任务栈从高地址到低地址可能包含：
+
+| 内容 | 大约占用 | 说明 |
+| --- | --- | --- |
+| 任务入口上下文（首次切换） | 16 字（64 B）或更多 | 端口初始化时伪造的栈帧 |
+| 异常现场（硬件自动压栈） | 8 字 = 32 B | R0-R3、R12、LR、PC、xPSR |
+| FPU 扩展现场（若任务用浮点） | 再加 18 字 = 72 B | S0-S15、FPSCR、保留字；合计 26 字 = 104 B |
+| 函数调用链 | 每层若干字 | 返回地址、保存的寄存器、局部变量、对齐填充 |
+| 最深层局部数组/结构体 | 视代码 | 大数组放栈上是最常见的爆栈来源 |
+| 库函数（`printf`/`snprintf`/`sscanf`） | 几百 B 到 1 KB+ | 格式化库可能用大量栈，嵌入式慎用 |
+| 编译器临时空间 | 视优化与调用 | `-O2` 通常比 `-O0` 栈小，但不能只靠猜 |
+
+**中断的栈帧压在当前被中断任务的 PSP 上**：所以每个任务栈都要为一次异常帧留空间；中断服务程序本身运行在 MSP（主栈）上，主栈还要容纳中断嵌套和 ISR 局部变量。两个栈都要算，只加任务栈不改链接脚本里的主栈，可能在中断风暴时挂掉。
+
+FreeRTOS 的 `configMINIMAL_STACK_SIZE` 只是空闲任务的最小值，单位是**字**（`StackType_t`，Cortex-M 上是 4 字节），不是字节；很多例程写 `128` 实际是 512 字节，不是 128 字节。
+
+### 栈大小怎么算：静态估算 + 实测水位
+
+**第一步：找最坏调用链。** 用 `-fstack-usage` 编译，每个函数会生成 `.su` 文件，记录单独函数的栈帧大小。再结合调用图（`-fcallgraph-info=su` 或人工/脚本）把最深路径相加。禁止递归，禁止在栈上放大数组（`uint8_t buf[1024]` 应改静态或堆/池），禁止在 ISR 里调用阻塞 API。
+
+```bash
+# GCC：每个 .o 旁边生成 .su（函数名、字节数、类型）
+arm-none-eabi-gcc -fstack-usage -fcallgraph-info=su -c app.c
+
+# 也可以在链接时让超预算函数告警（按项目调整阈值）
+arm-none-eabi-gcc -Wstack-usage=512 ...
+```
+
+**第二步：留异常帧和余量。** 一个保守的公式：
+
+```text
+任务栈字节 = (最深调用链字节 + 异常帧字节 × 1 + 库函数预留) × (1 + 安全余量)
+```
+
+例如调用链实测 900 B，任务可能被中断一次，不用 FPU 时异常帧 32 B，考虑嵌套中断与 ISR 不占任务栈但要用主栈；安全余量取 25%，再向上 8 字节对齐：
+
+```text
+(900 + 32) × 1.25 = 1165 B → 对齐到 1168 B（约 292 字）
+```
+
+如果任务用浮点（Cortex-M4F/M7），异常帧按 104 B 算：`(900 + 104) × 1.25 = 1255 B → 1256 B`。这还没算 `printf`；一个 `snprintf` 可能单独吃掉 500 B 以上，能用定点/自定义格式化就别在任务里用标准 `printf`。
+
+**第三步：实测水位，用 fills + 扫描。** 任务创建后先整段填 `0xA5A5A5A5`，运行足够长时间、覆盖所有分支（包括错误路径和 OTA/配网等低频路径），再扫描从低地址开始连续保持 pattern 的字数，得到历史最大使用量。下面这个 C 程序可以直接在主机上验证扫描逻辑（栈向下增长时，低地址未被使用，高地址是已用区）：
+
+```c
+#include <stdint.h>
+#include <stddef.h>
+#include <stdio.h>
+
+#define STACK_WORDS 64
+#define FILL 0xA5A5A5A5u
+
+static uint32_t stack[STACK_WORDS];
+
+static void stack_fill(uint32_t *s, size_t words) {
+    for (size_t i = 0; i < words; ++i) s[i] = FILL;
+}
+
+/* Stack grows down: index 0 is lowest address (deepest possible use). */
+static size_t stack_used_words(const uint32_t *s, size_t words) {
+    size_t unused = 0;
+    while (unused < words && s[unused] == FILL) ++unused;
+    return words - unused;
+}
+
+int main(void) {
+    stack_fill(stack, STACK_WORDS);
+    /* Simulate a call chain using the top 20 words (highest addresses). */
+    for (size_t i = STACK_WORDS - 20; i < STACK_WORDS; ++i)
+        stack[i] = 0x12340000u + (uint32_t)i;
+    size_t used = stack_used_words(stack, STACK_WORDS);
+    printf("used=%zu words (%zu bytes), free=%zu words\n",
+           used, used * sizeof(uint32_t), STACK_WORDS - used);
+    return used == 20 ? 0 : 1;
+}
+```
+
+编译运行（`gcc -std=c11 -Wall -Wextra -Werror -O2 stack_scan.c && ./a.out`）：
+
+```text
+used=20 words (80 bytes), free=44 words
+```
+
+在目标板上把扫描放在空闲任务或调试命令里周期执行，记录“历史最低剩余字数”。FreeRTOS 自带的 `uxTaskGetStackHighWaterMark()` 也做类似的事，但它依赖端口实现且返回值单位是字；较新版本提供 `uxTaskGetStackHighWaterMark2()`（单位/类型按所用版本文档）。**水位小于 20%～30% 就加大栈或削调用链**，不要等它到 0。
+
+### FreeRTOS 栈溢出检测：钩子只能救命，不能替代分析
+
+`FreeRTOSConfig.h` 里打开：
+
+```c
+#define configCHECK_FOR_STACK_OVERFLOW  2
+void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName);
+```
+
+- 设为 `1`：任务切换时检查栈指针是否越界，开销小，只能发现切换瞬间已经越界；
+- 设为 `2`：任务切换时额外检查栈末端填充 pattern 是否被破坏，能发现曾经越界但已恢复的情况，要求端口支持 pattern 填充；
+- 钩子函数里**不要调用 `printf`、不要阻塞、不要分配内存**，因为此时栈可能已经坏了、调度器也可能不可重入。最稳的做法是把任务名/句柄写进 no-init RAM 或看门狗复位原因寄存器，然后复位并在启动后打印；有调试器时直接 `__BKPT(0)` 停下看现场。
+
+堆分配失败同样要装钩子：
+
+```c
+#define configUSE_MALLOC_FAILED_HOOK  1
+void vApplicationMallocFailedHook(void) {
+    /* 记录当前任务名/剩余堆到 no-init 区，然后复位或停机 */
+    taskDISABLE_INTERRUPTS();
+    for (;;) { }
+}
+```
+
+很多“偶发重启”其实是 `xQueueCreate` / `pvPortMalloc` 返回 NULL 没检查，后续解引用空指针进 HardFault。所有创建 API 都必须检查返回值。
+
+### 堆：heap_1 到 heap_5 怎么选
+
+| 方案 | 释放 | 合并相邻块 | 确定性 | 适用 |
+| --- | --- | --- | --- | --- |
+| `heap_1` | 不支持 | — | 最高 | 只在启动时创建任务/队列，永不删除；最安全 |
+| `heap_2` | 支持 | 不合并 | 中 | 老项目兼容；不再推荐新设计（会碎片化） |
+| `heap_3` | 支持 | 依赖 libc `malloc` | 低 | 需要复用 libc 堆，调度器会挂起保护 |
+| `heap_4` | 支持 | 相邻空闲块合并 | 中 | 一般需要动态创建/删除对象的项目 |
+| `heap_5` | 支持 | 同 heap_4 | 中 | 多块不连续 RAM（内部 SRAM + 外部 SDRAM） |
+
+新项目优先路线：**能静态就静态**。打开 `configSUPPORT_STATIC_ALLOCATION`，用 `xTaskCreateStatic`、`xQueueCreateStatic`、`xSemaphoreCreateBinaryStatic`、`xTimerCreateStatic` 等，把任务控制块、栈、队列存储都放进 `.bss`；运行时只剩固定池，没有碎片。确实需要动态大小对象时，按尺寸分固定块池（见 [内存分配器与对象池](../../chips/stm32/pool-allocator)）。
+
+碎片不是“总空闲够就不怕”：`heap_4` 中一个 64 B 的空闲块和一个 48 B 的空闲块加起来 112 B，但请求 80 B 仍然失败。监控这几个值：
+
+```c
+HeapStats_t st;
+vPortGetHeapStats(&st);
+// st.xAvailableHeapSpaceInBytes   当前总空闲
+// st.xSizeOfLargestFreeBlockInBytes 最大连续空闲块（比总空闲更能反映能否分配）
+// st.xNumberOfFreeBlocks          空闲块数量（越多越碎）
+// st.xMinimumEverFreeBytesRemaining 历史最低空闲
+```
+
+当 `xNumberOfFreeBlocks` 持续增长、`xSizeOfLargestFreeBlockInBytes` 持续下降而总空闲没怎么变，就是碎片化信号。压测时同时记录 `xPortGetMinimumEverFreeHeapSize()`，别等 OOM 才发现余量只剩几十字节。
+
+### Cortex-M 异常现场：HardFault 里其实什么都有
+
+Cortex-M 进入异常时，硬件自动把 8 个寄存器压到当前栈（任务态是 PSP，处理态是 MSP），顺序从低地址到高地址：
+
+```text
+[sp+0]  R0     [sp+4]  R1     [sp+8]  R2     [sp+12] R3
+[sp+16] R12    [sp+20] LR     [sp+24] PC     [sp+28] xPSR
+```
+
+如果使用 FPU 且 EXC_RETURN 的 bit4 为 0（扩展帧），栈上还会先放 18 个字的 FPU 上下文（S0-S15、FPSCR、保留），基本帧偏移相应变化。`PC` 就是出错时准备执行的下一条指令地址，`LR` 是返回地址；配合 `.elf` 的 `addr2line` 或调试器 `info line *0x...` 就能定位到源码行。
+
+故障状态寄存器（CMSIS 中 `SCB->CFSR/HFSR/DFSR/MMFAR/BFAR`）：
+
+| 寄存器 | 地址 | 关键位 |
+| --- | --- | --- |
+| `CFSR` | 0xE000ED28 | MemManage（bit0-7）、BusFault（bit8-15）、UsageFault（bit16-25） |
+| `HFSR` | 0xE000ED2C | bit1 VECTTBL、bit30 FORCED、bit31 DEBUGEVT |
+| `DFSR` | 0xE000ED30 | 调试事件（调试器断点/观察点等） |
+| `MMFAR` | 0xE000ED34 | MemManage 访存地址（MMARVALID=1 时有效） |
+| `BFAR` | 0xE000ED38 | BusFault 访存地址（BFARVALID=1 时有效） |
+
+最常遇到的 `CFSR` 位：
+
+- `PRECISERR`（bit9）+ `BFARVALID`（bit15）：精确总线错误，`BFAR` 指向非法地址——空指针、释放后使用、访问未使能时钟的外设、越界数组；
+- `IMPRECISERR`（bit10）：非精确总线错误，错误指令可能已经过去几条，`BFAR` 通常无效，需要看 PC 附近是否有异步写缓冲/外设访问；
+- `STKERR`（bit12）/ `MSTKERR`（bit4）：异常入栈时访存失败，最常见是任务栈指针/主栈已经越界；
+- `INVSTATE`（bit17）：EPSR.T 位为 0 或非法 IT 状态，常见于跳转到 Thumb 地址时丢了最低位 1（函数指针/向量表地址被改坏）；
+- `UNDEFINSTR`（bit16）：执行了未定义指令，常见于函数指针飞掉或 Flash 内容损坏；
+- `DIVBYZERO`（bit25）：除零陷阱打开时触发。
+
+下面这个 Python 解码脚本把寄存器值直接翻译成可读列表：
+
+```python
+#!/usr/bin/env python3
+CFSR_BITS = [
+    (0, "IACCVIOL"), (1, "DACCVIOL"), (3, "MUNSTKERR"), (4, "MSTKERR"),
+    (5, "MLSPERR"), (7, "MMARVALID"), (8, "IBUSERR"), (9, "PRECISERR"),
+    (10, "IMPRECISERR"), (11, "UNSTKERR"), (12, "STKERR"), (13, "LSPERR"),
+    (15, "BFARVALID"), (16, "UNDEFINSTR"), (17, "INVSTATE"), (18, "INVPC"),
+    (19, "NOCP"), (24, "UNALIGNED"), (25, "DIVBYZERO"),
+]
+HFSR_BITS = [(1, "VECTTBL"), (30, "FORCED"), (31, "DEBUGEVT")]
+
+def decode(cfsr, hfsr, mmfar=None, bfar=None):
+    bits = [n for b, n in CFSR_BITS if cfsr & (1 << b)]
+    hbits = [n for b, n in HFSR_BITS if hfsr & (1 << b)]
+    if mmfar is not None and (cfsr & (1 << 7)):
+        bits.append(f"MMFAR=0x{mmfar:08X}")
+    if bfar is not None and (cfsr & (1 << 15)):
+        bits.append(f"BFAR=0x{bfar:08X}")
+    return (f"CFSR=0x{cfsr:08X} [{', '.join(bits) or 'none'}] "
+            f"HFSR=0x{hfsr:08X} [{', '.join(hbits) or 'none'}]")
+
+print(decode(0x00008200, 0x40000000, bfar=0x2000F000))
+print(decode(0x00010000, 0x40000000))
+print(decode(0x00000000, 0x00000000))
+```
+
+输出：
+
+```text
+CFSR=0x00008200 [PRECISERR, BFARVALID, BFAR=0x2000F000] HFSR=0x40000000 [FORCED]
+CFSR=0x00010000 [UNDEFINSTR] HFSR=0x40000000 [FORCED]
+CFSR=0x00000000 [none] HFSR=0x00000000 [none]
+```
+
+`0x00008200` 表示一次精确数据总线错误，访问地址 0x2000F000；如果这个地址落在 SRAM 末尾之外，优先查数组越界或栈指针跑飞。`HFSR.FORCED` 表示这是一个可配置优先级 fault 升级成 HardFault 的结果，需要继续看 CFSR 的子类位，不能只看 HardFault 本身。
+
+## 怎么做
+
+### 1. 在 HardFault 里安全保存现场
+
+HardFault 入口用一段 naked 汇编拿到当前栈指针，再交给 C 函数解析。下面的写法是 Cortex-M 常用模板（CMSIS/GCC）：
+
+```c
+#include <stdint.h>
+#include <string.h>
+
+typedef struct {
+    uint32_t r0, r1, r2, r3, r12, lr, pc, psr;
+} fault_frame_t;
+
+__attribute__((naked)) void HardFault_Handler(void) {
+    __asm volatile(
+        "tst lr, #4\n"
+        "ite eq\n"
+        "mrseq r0, msp\n"
+        "mrsne r0, psp\n"
+        "mov r1, lr\n"
+        "b hardfault_capture\n");
+}
+
+/* 放到 no-init RAM（链接脚本保留、复位不清零）的崩溃记录 */
+typedef struct {
+    uint32_t magic;
+    uint32_t cfsr, hfsr, mmfar, bfar;
+    uint32_t exc_return;
+    fault_frame_t frame;
+    uint32_t valid;
+} crash_record_t;
+
+extern crash_record_t g_crash_record;
+
+void hardfault_capture(uint32_t *sp, uint32_t exc_return) {
+    crash_record_t *rec = &g_crash_record;
+    rec->magic = 0xDEADBEEFu;
+    rec->cfsr = SCB->CFSR;
+    rec->hfsr = SCB->HFSR;
+    rec->mmfar = SCB->MMFAR;
+    rec->bfar = SCB->BFAR;
+    rec->exc_return = exc_return;
+    /* bit4=0 表示扩展帧（含 FPU 18 字），基本帧在栈顶 8 字 */
+    if ((exc_return & (1u << 4)) == 0u) {
+        sp += 18;
+    }
+    memcpy(&rec->frame, sp, sizeof(fault_frame_t));
+    rec->valid = 1u;
+    NVIC_SystemReset();
+}
+```
+
+启动时在初始化早期检查 `g_crash_record.magic/valid`，通过串口或日志打印 `frame.pc`、`frame.lr`、`cfsr`、`bfar`，再清零记录，避免下次误报。注意：`memcpy` 在故障上下文里通常安全（栈没坏时），但不要在 `hardfault_capture` 里用 `printf`、浮点运算或动态内存；如果怀疑栈已坏，先把关键寄存器值写入静态结构再复位。
+
+### 2. 用调试器看现场
+
+有 SWD/JTAG 时，直接断在 HardFault：
+
+```bash
+# OpenOCD + gdb 示例（target/interface 按你的板子替换）
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "init; reset halt"
+arm-none-eabi-gdb build/firmware.elf \
+  -ex "target extended-remote :3333" \
+  -ex "monitor reset halt" -ex "continue"
+# 触发后：
+(gdb) p/x $pc
+(gdb) p/x *(unsigned int*)0xE000ED28   # CFSR
+(gdb) p/x *(unsigned int*)0xE000ED2C   # HFSR
+(gdb) p/x *(unsigned int*)0xE000ED38   # BFAR
+(gdb) info line *$pc
+(gdb) x/8wx $psp                       # 任务栈帧（如当前是任务态）
+```
+
+调试时还要看调用栈是否合理、`$psp` 是否落在任务栈范围内、MPU/FreeRTOS 是否开了栈保护。如果是 bootloader + app 双工程，注意 `.elf` 要匹配当次烧录的固件版本；用错 elf 会把地址翻译到完全无关的函数。
+
+### 3. 把内存风险挡在上板前
+
+- 编译加 `-fstack-usage`，写个脚本把超过阈值（如 256 B）的函数列出来；
+- 任务创建统一走封装，失败就进错误处理；禁止在 ISR 中 `malloc`、`printf`、阻塞等待；
+- 打开 MPU 任务栈守卫（FreeRTOS `configENABLE_MPU` / 端口支持时）或至少在 `vApplicationStackOverflowHook` 里留证据；
+- 所有周期性任务加水位日志，长时间稳定性测试后再定最终栈大小；
+- 用 `-Wl,--wrap=malloc` 或平台内存统计确认运行时动态分配次数；能在链接期固定下来的就静态分配。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 栈水位 | 每个任务运行 24 h + 全路径压测，读 high-water mark | 剩余 ≥ 25%，且无任务接近 0 |
+| 栈溢出检测 | 人为让某任务递归/大数组溢出 | 触发 `vApplicationStackOverflowHook`，能记录任务名并复位 |
+| 堆水位 | 压测时记录 `xMinimumEverFreeHeapSize`、最大连续块 | 最小剩余 ≥ 20%，最大连续块不持续下降 |
+| 分配失败路径 | 把堆调小到必然失败，创建队列/任务 | 走错误处理，不死机；钩子触发 |
+| HardFault 记录 | 人为写空指针/非法地址（测试固件） | 复位后能打印 CFSR/BFAR/PC，`addr2line` 指向测试行 |
+| 主栈 | 最深中断嵌套 + ISR 局部变量测试 | 主栈不越界，链接脚本 `_estack` 余量足够 |
+| 碎片 | 反复创建/删除不同大小对象 10 万次 | 固定池方案无碎片；heap_4 方案能观测最大连续块不归零 |
+
+## 常见坑
+
+| 现象 | 根因 | 解决 |
+| --- | --- | --- |
+| 加任务栈后问题推迟几天再出现 | 栈溢出只是症状，根因是越界写踩了别的任务栈/TCB | 查数组越界、DMA 缓冲区长度、`memcpy` 源长度、MPU |
+| HardFault 里一打印就再次 HardFault | 故障上下文栈已坏、`printf` 用了很大栈或锁 | 只写静态/no-init 记录，复位后再打印 |
+| 水位一直很低，现场仍随机死机 | 没覆盖低频路径（OTA、配网、错误恢复），或中断用主栈爆了 | 压测覆盖全路径；检查主栈与 ISR；查堆碎片与空指针 |
+| `xQueueCreate` 偶发返回 NULL | heap_4 碎片化或总堆不足 | 静态创建队列；统计最大连续块；按对象池分配 |
+| `configCHECK_FOR_STACK_OVERFLOW=2` 没触发但栈已越界 | 端口未实现 pattern 填充，或越界写发生在切换之间 | 自己用固定 pattern 扫描；开 MPU 守卫页；检查端口配置 |
+| `INVSTATE` | 函数指针/回调地址最低位不是 1（Thumb），或跳转表被破坏 | 检查函数指针转换、OTA 镜像校验、向量表偏移 |
+| `IMPRECISERR` 且 BFAR 无效 | 写缓冲异步上报，PC 已漂移 | 看 PC 前几条指令和外设访问；用 MPU/写缓冲屏障定位 |
+| 用了 FPU 后栈需求突然变大 | 异常帧从 8 字变成 26 字，任务栈预留没算 | 按 104 B/帧重算，或给浮点任务单独留足 |
+
+:::danger[不要靠“栈加大一倍”结案]
+栈加大只能把越界点推迟，不能修掉越界写。HardFault 记录里拿到 PC/BFAR 后，必须找到具体越界源并补测试，否则问题会在客户现场以更低概率复现。
+:::
+
+## 下一步
+
+- FreeRTOS 调度、五种内存方案与上下文切换 → [FreeRTOS 深入](../../chips/stm32/freertos-deep)
+- 固定块池、slab、arena 实现 → [内存分配器与对象池](../../chips/stm32/pool-allocator)
+- 链接脚本与内存布局 → [链接脚本与内存布局](../../chips/stm32/link-script)
+- 硬件调试器、CoreSight 与 trace → [崩溃现场分析](../../hardware/debug-trace/03-crash-analysis) · [SWD/JTAG](../../hardware/debug-trace/01-swd-jtag)
+- 故障注入验证错误路径 → [故障注入](../testing/03-fault-injection)
+- 回到 [系统与网络编程总览](./)
+
+## 参考资料
+
+- FreeRTOS 官方文档：Task Stack、`uxTaskGetStackHighWaterMark`、`configCHECK_FOR_STACK_OVERFLOW`、Memory Management（heap_1～heap_5）、`vPortGetHeapStats`。
+- ARM，*Cortex-M3/M4/M7 Devices Generic User Guide*：异常模型、EXC_RETURN、SCB 寄存器（CFSR/HFSR/MMFAR/BFAR）与压栈帧布局。
+- ARM，*Armv7-M Architecture Reference Manual*：UsageFault/BusFault/MemManage 状态位定义、FPU 扩展帧。
+- GCC 文档：`-fstack-usage`、`-fcallgraph-info`、`-Wstack-usage`。
+- Zephyr 文档：`CONFIG_INIT_STACK_ALL_PATTERN`、`k_thread_stack_space_get`、线程分析器（Thread Analyzer）。

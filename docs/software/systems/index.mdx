@@ -1,6 +1,6 @@
 ---
 title: "系统与网络编程"
-description: "十四页讲清进程线程、虚拟内存、文件 IO、Socket、协议分帧、HTTP、epoll、定时器、序列化、日志、性能剖析、交叉编译部署、串口应用层分帧与 MCU 上的 TLS——从写得出到跑得稳。"
+description: "十五页讲清进程线程、虚拟内存、文件 IO、Socket、协议分帧、HTTP、epoll、定时器、序列化、日志、性能剖析、交叉编译部署、串口应用层分帧、MCU 上的 TLS 与 RTOS 内存/崩溃调试——从写得出到跑得稳。"
 sidebar_position: 0
 tags: ["软件编程"]
 ---
@@ -11,7 +11,7 @@ tags: ["软件编程"]
 
 ## 怎么读
 
-前六页是「单机底座」，后八页是「联网、运维、串口与 TLS 协议」。按顺序读最稳：
+前六页是「单机底座」，后九页是「联网、运维、串口、TLS 协议与 RTOS 调试」。按顺序读最稳：
 
 | # | 页面 | 解决什么 |
 | --- | --- | --- |
@@ -29,6 +29,7 @@ tags: ["软件编程"]
 | 12 | [交叉编译与部署：让二进制在目标板上跑起来](./12-cross-compile-deploy) | 工具链三元组、sysroot、glibc/musl、systemd 与回滚 |
 | 13 | [串口应用层分帧：帧头、长度、CRC 与状态机解析](./13-serial-framing) | 自定义二进制帧、CRC 自检向量、半包/粘包与失步重同步、序号重传与幂等 |
 | 14 | [MCU 上的 TLS：mbedTLS 裁剪、证书校验与握手实测](./14-tls-mcu) | 记录缓冲与内存预算、证书链/主机名/时间校验、SNI 与会话恢复、熵源、错误定位与实测 |
+| 15 | [RTOS 内存与崩溃调试：栈水位、堆碎片与 Cortex-M 异常现场](./15-rtos-memory-debug) | 任务栈估算与实测水位、FreeRTOS 溢出钩子与 heap_1～heap_5、静态分配、CFSR/HFSR/BFAR 解码与 HardFault 现场保存 |
 
 :::warning[别跳过第 3 页]
 「写文件」看起来最简单，但掉电丢配置、日志写一半、并发写互相覆盖，全都出在这一页。先把原子写做对，再写业务。
@@ -40,6 +41,7 @@ tags: ["软件编程"]
 - 嵌入式侧的进程、网络与外设在 [Linux 嵌入式](../../hardware/linux/) 与 [ESP32 无线](../../hardware/esp-basics/) 里。
 - 数据结构（环形缓冲、最小堆、哈希）在 [算法与数据结构](../algorithms/)。
 - 设备身份、证书签发与 mTLS 生命周期在 [嵌入式安全](../security/04-device-identity)，TLS 升级包签名见 [安全 OTA](../security/03-secure-ota)。
+- RTOS 调度与内存分配原理在 [FreeRTOS 深入](../../chips/stm32/freertos-deep) 与 [内存分配器与对象池](../../chips/stm32/pool-allocator)；本栏第 15 页把它们和 Cortex-M 异常现场串起来。
 
 ## 下一步
 

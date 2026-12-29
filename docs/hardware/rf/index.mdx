@@ -1,6 +1,6 @@
 ---
 title: "射频与天线"
-description: "五页讲清天线尺寸与增益、50 欧姆与阻抗匹配、2.4G 布局净空、LoRa 扩频与链路预算，以及 SRRC/CE/FCC 认证要看什么。"
+description: "六页讲清天线尺寸与增益、50 欧姆与阻抗匹配、2.4G 布局净空、LoRa 扩频与链路预算、BLE GATT 吞吐与功耗，以及 SRRC/CE/FCC 认证要看什么。"
 sidebar_position: 0
 tags: ["硬件开发"]
 ---
@@ -18,6 +18,7 @@ tags: ["硬件开发"]
 | 3 | [2.4G 射频布局：把天线当模拟器件对待](./03-2g4-layout) | 微带线、地平面、馈线过孔、屏蔽罩、外壳与电池 |
 | 4 | [射频认证与测试：SRRC、CE、FCC 要看什么](./04-certification) | 认证体系、测试项、模组预认证、送测准备 |
 | 5 | [LoRa 与 LoRaWAN：扩频因子、链路预算与入网](./05-lora) | SF 与空中时间、链路预算、SX1262、OTAA 入网与 Class A/B/C |
+| 6 | [BLE GATT 吞吐与功耗：连接参数、MTU 与 2M PHY](./06-ble-gatt-throughput) | 连接间隔/延迟/超时约束、ATT MTU 与 DLE、2M PHY 吞吐与平均电流估算、抓包与功耗验收 |
 
 :::tip[先量再改]
 天线问题里，一半是「净空不够」，另一半是「匹配没调」。先用 VNA 看 S11、再用 RSSI 做 A/B，比反复换天线有效得多。

@@ -1,0 +1,319 @@
+---
+title: "CAN-FD 实战：帧格式、位时序、BRS 与收发器选型"
+description: "经典 CAN 只有 8 字节、1 Mbps，CAN-FD 怎么扩到 64 字节并让数据段跑到 2～5 Mbps：FDF/BRS/ESI 位、DLC 映射、ISO 与 non-ISO 的区别、80 MHz 时钟下的位时序计算、STM32 FDCAN 与 Linux SocketCAN 配置，以及终端、收发器和示波器验收。"
+sidebar_position: 3
+tags: ["硬件开发"]
+---
+
+# CAN-FD 实战：帧格式、位时序、BRS 与收发器选型
+
+## 这页解决什么问题
+
+产线原来跑 500 kbps 经典 CAN，一个 8 字节报文 1 ms 一帧，总线负载已经 70%。现在要传电机三相电流、电池 96 串电压和故障码，8 字节不够，1 Mbps 也不够。换 CAN-FD 后，帧长上限变成 64 字节，数据段可以跑到 2 Mbps、5 Mbps——但把 CAN-FD 当"更快的 CAN"直接替换，通常会踩三个坑：
+
+- 控制器配成 classic 模式，或者收发器只支持经典 CAN，线上根本出不了 FD 帧；
+- 仲裁段 500 kbps、数据段 2 Mbps，收发器环路延迟和采样点没算，短帧能通、长帧报 CRC 错误；
+- 总线上混着经典 CAN 节点和 FD 节点，ISO CAN-FD 与 non-ISO CAN-FD 的 CRC 算法不同，互相听不懂。
+
+这一页按"帧长什么样 → 位时序怎么算 → 控制器和收发器怎么配 → 线上怎么量"的顺序，把 CAN-FD 落到可配置、可测量的参数上。经典 CAN 的仲裁、错误帧、过滤器基础见 [CAN 总线](../../chips/stm32/can)；物理层接线和差分电平与 RS-485 的对照见 [RS-485 物理层](./01-rs485)。
+
+读完你应该能回答：
+
+- 一帧 64 字节的 CAN-FD 报文，DLC 字段填多少？为什么 DLC 15 等于 64 字节而不是 15 字节？
+- BRS 位在什么位置、干什么用？为什么数据段能加速而仲裁段不能？
+- 80 MHz 时钟下要 500 kbps / 2 Mbps，预分频、TSEG1、TSEG2、SJW 分别是多少，采样点是多少？
+- 示波器上怎么确认 FD 帧真的用了 2 Mbps 数据段，而不是全程 500 kbps？
+- 换收发器、加终端电阻、改线束，哪些量必须在现场量？
+
+## 原理
+
+### 从经典 CAN 到 CAN-FD：多了什么
+
+经典 CAN 2.0B 基帧（11 位 ID）的字段顺序是：
+
+```text
+SOF | ID(11) | RTR | IDE | r0 | DLC(4) | Data(0..8) | CRC(15) | CRC delim | ACK | EOF
+```
+
+CAN-FD 帧把其中几个保留位赋予了新含义，并允许更长数据：
+
+| 字段 | 经典 CAN | CAN-FD | 作用 |
+| --- | --- | --- | --- |
+| RTR | 远程帧标志 | 保留为 RRS（显性 0） | FD 不支持远程帧，RRS 固定显性 |
+| IDE | 扩展帧标志 | 不变 | 标准/扩展 ID |
+| r0 | 保留 | **EDL（FDF）** | 隐性表示这是 FD 帧；经典控制器看到隐性 r0 位置会报格式错误 |
+| DLC | 0～8 字节 | 0～64 字节，见下表 | 数据长度编码 |
+| BRS | 无 | 位速率切换 | 隐性 = 数据段切换到更高波特率；显性 = 全程仲裁速率 |
+| ESI | 无 | 错误状态指示 | 显性 = 发送节点处于 error passive |
+| CRC | 15 位 | 17 位（≤16 字节）或 21 位（>16 字节） | 更强的校验；ISO 与 non-ISO 算法不同 |
+
+CAN-FD 帧在 EDL 之后、CRC 之前的一个关键位置是 **BRS 位**（Bit Rate Switch）。发送节点在仲裁段用标称速率（例如 500 kbps），到 BRS 位采样点之后把本节点的位速率切换到数据速率（例如 2 Mbps），在 CRC delimiter 之前切回标称速率。因为仲裁必须所有节点在同一速率下按位比较，所以**仲裁段不能加速；只有已经赢得仲裁的单节点数据段能加速**。这也是"负载越重、帧越长，FD 收益越大"的原因：仲裁段固定开销不变，64 字节数据只占一次仲裁。
+
+### DLC 到长度的映射
+
+经典 CAN 的 DLC 0～8 直接表示字节数。CAN-FD 把 9～15 映射为离散的大长度，不能简单地"DLC×8"：
+
+| DLC | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 字节 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 12 | 16 | 20 | 24 | 32 | 48 | 64 |
+
+发送端要填 13～15 这三个 DLC，才能发 32/48/64 字节；接收端也要按同一张表把 DLC 还原成长度。用脚本来确认映射不出错：
+
+```python
+DLC_TO_LEN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64]
+assert len(DLC_TO_LEN) == 16
+for dlc in (8, 9, 10, 12, 13, 15):
+    print(f"DLC {dlc} -> {DLC_TO_LEN[dlc]} bytes")
+```
+
+输出：
+
+```text
+DLC 8 -> 8 bytes
+DLC 9 -> 12 bytes
+DLC 10 -> 16 bytes
+DLC 12 -> 24 bytes
+DLC 13 -> 32 bytes
+DLC 15 -> 64 bytes
+```
+
+### ISO CAN-FD 与 non-ISO CAN-FD
+
+2012 年的 CAN-FD 初版（常称 non-ISO 或 Bosch CAN-FD 1.0）与 2015 年 ISO 11898-1:2015 定义的 CAN-FD 在 CRC 字段上不兼容：
+
+- non-ISO：CRC 固定 17 位，填充规则与固定填充位位置不同；
+- ISO：≤16 字节用 CRC-17，>16 字节用 CRC-21，CRC 字段内还有固定填充位（stuff count / parity），填充规则也不同。
+
+这两种帧在同一个总线上不能互操作：ISO 节点收到 non-ISO 帧会在 CRC 处报错并回错误帧，反之亦然。买收发器和 IP 核时要确认"支持 ISO 11898-1:2015 CAN-FD"，STM32 的 FDCAN 外设是 ISO 兼容的，但某些老控制器/FPGA IP 默认是 non-ISO，配置里要选 ISO 模式。现场的判断方法：同一块板用 ISO 模式发 8 字节短帧可能通，一发 >16 字节长帧就 CRC 错，先怀疑对端不是 ISO 实现或 CRC 配置不一致。
+
+### 位时序：仲裁段与数据段是两套参数
+
+CAN 位时间由若干个时间份额（TQ，Time Quantum）组成：
+
+```text
+1 bit = SyncSeg (1 TQ) + TSEG1 + TSEG2
+采样点 = (1 + TSEG1) / (1 + TSEG1 + TSEG2)
+波特率 = f_clock / (Prescaler × TQ_count)
+TQ_count = 1 + TSEG1 + TSEG2
+```
+
+CAN-FD 有两套独立的位时序：
+
+- **Nominal（仲裁段）**：通常 500 kbps 或 1 Mbps，采样点推荐 75%～87.5%，长线束取高一些；
+- **Data（数据段）**：通常 2 Mbps、5 Mbps，采样点推荐 70%～80%，但受收发器环路延迟和线缆传播延迟限制，速率越高可用的 TQ 越少。
+
+下面这段 Python 脚本在 80 MHz 外设时钟下，找满足整数分频、采样点误差最小的参数组合。它是可运行的，输出就是 STM32 FDCAN HAL 需要的实际 TQ 数（HAL 内部再减 1 写寄存器）：
+
+```python
+def bit_timing(fclk_hz, bitrate, sample_point, max_tq=64):
+    best = None
+    for prescaler in range(1, 33):
+        tq_count = fclk_hz // (bitrate * prescaler)
+        if fclk_hz != bitrate * prescaler * tq_count:
+            continue
+        if not (8 <= tq_count <= max_tq):
+            continue
+        # SyncSeg 固定 1 TQ；TSEG1 覆盖采样点之前的部分
+        seg1 = round(sample_point * tq_count) - 1
+        seg2 = tq_count - 1 - seg1
+        if seg1 < 1 or seg2 < 1:
+            continue
+        actual_sp = (1 + seg1) / tq_count
+        cand = (abs(actual_sp - sample_point), prescaler, tq_count, seg1, seg2, actual_sp)
+        if best is None or cand < best:
+            best = cand
+    if best is None:
+        raise ValueError("no integer TQ solution")
+    _, prescaler, tq_count, seg1, seg2, actual_sp = best
+    return dict(bitrate=bitrate, prescaler=prescaler, tq_count=tq_count,
+                seg1=seg1, seg2=seg2, sample_point=actual_sp)
+
+for name, rate, sp in [("nominal", 500_000, 0.80), ("data", 2_000_000, 0.75)]:
+    r = bit_timing(80_000_000, rate, sp)
+    print(f"{name:7s} rate={r['bitrate']:>7} p={r['prescaler']} "
+          f"tq={r['tq_count']:>2} seg1={r['seg1']:>2} seg2={r['seg2']:>2} "
+          f"sjw={min(4, r['seg2'])} sample={r['sample_point']*100:.1f}%")
+```
+
+输出：
+
+```text
+nominal rate= 500000 p=4 tq=40 seg1=31 seg2= 8 sjw=4 sample=80.0%
+data    rate=2000000 p=1 tq=40 seg1=29 seg2=10 sjw=4 sample=75.0%
+```
+
+把这两组数写成 STM32H7 HAL 的初始化字段（注意 HAL 里 `TimeSeg1/2` 是实际 TQ 数，不是寄存器减一后的值）：
+
+```c
+FDCAN_HandleTypeDef hfdcan1 = {0};
+
+hfdcan1.Instance = FDCAN1;
+hfdcan1.Init.ClockDivider = FDCAN_CLOCK_DIV1;
+hfdcan1.Init.FrameFormat = FDCAN_FRAME_FD_BRS;   // 允许 FD 帧 + BRS
+hfdcan1.Init.Mode = FDCAN_MODE_NORMAL;
+hfdcan1.Init.AutoRetransmission = ENABLE;
+hfdcan1.Init.TransmitPause = ENABLE;
+hfdcan1.Init.ProtocolException = DISABLE;
+hfdcan1.Init.NominalPrescaler = 4;
+hfdcan1.Init.NominalSyncJumpWidth = 4;
+hfdcan1.Init.NominalTimeSeg1 = 31;
+hfdcan1.Init.NominalTimeSeg2 = 8;
+hfdcan1.Init.DataPrescaler = 1;
+hfdcan1.Init.DataSyncJumpWidth = 4;
+hfdcan1.Init.DataTimeSeg1 = 29;
+hfdcan1.Init.DataTimeSeg2 = 10;
+hfdcan1.Init.StdFiltersNbr = 1;
+hfdcan1.Init.ExtFiltersNbr = 0;
+hfdcan1.Init.TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION;
+if (HAL_FDCAN_Init(&hfdcan1) != HAL_OK) {
+    Error_Handler();
+}
+```
+
+不同 STM32 系列的 FDCAN 时钟源和 TQ 上限不同（例如部分型号 FDCAN 时钟最高 80 MHz，部分为 48 MHz 或 64 MHz），换芯片后要重新算，不能照搬。数据段速率还受收发器最大速率限制：2 Mbps 不是"配了就能到"，收发器必须标注 support CAN FD up to 2/5/8 Mbps。
+
+### 收发器与物理层：FD 真正的瓶颈
+
+CAN-FD 数据段的可达速率由三部分决定：
+
+1. **控制器时钟和位时序**：能不能分频出目标速率、采样点是否合适；
+2. **收发器环路延迟（loop delay）**：信号从 TXD 到总线、再从总线回到 RXD 的延迟，典型几十到几百纳秒，高速数据段会吃掉位时间预算；
+3. **线缆传播延迟与拓扑**：节点间距、支线长度、终端电阻和共模扼流圈都会劣化边沿。
+
+因此经典 CAN 收发器（只标 1 Mbps）不能拿去跑 2 Mbps CAN-FD。选型时看数据手册三个指标：最大数据速率、loop delay（或 max propagation delay）、是否支持 ISO 11898-1:2015。常见做法：
+
+| 场景 | 数据段速率 | 收发器方向 | 备注 |
+| --- | --- | --- | --- |
+| 车内低速控制、线束长 | ≤ 2 Mbps | CAN-FD 收发器，5 Mbps 等级即可 | 预留环路延迟，采样点偏后 |
+| 电机/电池内部短总线 | 2～5 Mbps | 5 Mbps 或 8 Mbps 等级 | 线短、节点少，注意终端 |
+| 实验室点对点验证 | 5～8 Mbps | 8 Mbps 等级收发器 + 短双绞线 | 先确认控制器和示波器带宽 |
+| 与经典 CAN 节点共存 | 经典 CAN 或 FD 仲裁段同速 | 经典节点只能收 classic 帧 | 混跑时 FD 帧会被经典节点报错，需网关隔离 |
+
+**终端和拓扑没有变**：高速 CAN 总线两端各 120 Ω，中间节点不装终端，支线尽量短（高速段建议按节点速率控制 stub 长度）。展频、共模扼流圈、TVS/ESD 保护要按 [保护电路](../power/06-protection) 和 [PCB 布局](../pcb/02-layout-rules) 的规则放在连接器侧，别把保护电容加得过大，否则数据段边沿会被拖慢。
+
+### 位时间预算算例
+
+在 2 Mbps 数据段，1 bit = 500 ns。80 MHz 时钟、40 TQ 下每 TQ = 12.5 ns。假设收发器环路延迟合计 150 ns（TX + RX 各约 75 ns，具体看手册），线缆 10 m 往返传播约 100 ns：
+
+```text
+环路 + 传播 = 250 ns = 20 TQ
+TSEG1 至少要容纳：传播延迟 + 收发器延迟 + 采样点前余量
+TSEG1 = 29 TQ = 362.5 ns
+采样点位置 = (1 + 29) × 12.5 ns = 375 ns（75%）
+```
+
+这还有约 112 ns 余量给边沿和时钟偏差。如果节点更多、线更长，或者收发器 loop delay 更大（有些隔离收发器可达 200～300 ns），2 Mbps 就会吃紧，应该降速到 1 Mbps、加大 TQ 数或换低延迟收发器。**不要只看"波特率算出来是 2 Mbps"，要按最坏节点延时重算 TSEG1。**
+
+## 怎么做
+
+### 1. 先确认总线上每个节点都支持 FD
+
+把 CAN-FD 节点接入现有 CAN 总线前，列一张节点表：
+
+| 节点 | 控制器 | 收发器 | 支持 ISO FD | 最大数据段 | 固件模式 |
+| --- | --- | --- | --- | --- | --- |
+| 主控 | STM32H7 FDCAN | CAN-FD 5 Mbps 等级 | 是 | 5 Mbps | FD + BRS |
+| 电机驱动 | 带 FDCAN 的 MCU | CAN-FD 5 Mbps 等级 | 是 | 2 Mbps | FD + BRS |
+| 老传感器 | 经典 CAN 控制器 | 经典 CAN 收发器 | 否 | 1 Mbps | 经典 CAN |
+
+经典节点会破坏 FD 帧：它把 EDL 位的隐性当成错误，发出错误帧，导致整条总线重传。混合网络的标准做法是加 CAN-FD 网关，把 FD 帧转成经典帧，或者把经典节点换掉；不要指望"FD 帧发慢一点经典节点就能忽略"——协议层就不识别。
+
+### 2. 配置控制器（STM32 HAL / Linux SocketCAN）
+
+STM32 侧除了上面的位时序，还要配置过滤器并启动：
+
+```c
+FDCAN_FilterTypeDef f = {0};
+f.IdType = FDCAN_STANDARD_ID;
+f.FilterIndex = 0;
+f.FilterType = FDCAN_FILTER_MASK;
+f.FilterConfig = FDCAN_FILTER_TO_RXFIFO0;
+f.FilterID1 = 0x100;
+f.FilterID2 = 0x7F0;          // 接收 0x100..0x10F
+HAL_FDCAN_ConfigFilter(&hfdcan1, &f);
+HAL_FDCAN_ConfigGlobalFilter(&hfdcan1, FDCAN_REJECT, FDCAN_REJECT,
+                             FDCAN_REJECT_REMOTE, FDCAN_REJECT_REMOTE);
+HAL_FDCAN_Start(&hfdcan1);
+```
+
+Linux 主机用 SocketCAN 收发 FD 帧（先确认内核启用了 `can`、`can_raw`、`can_dev` 模块和对应网卡驱动）：
+
+```bash
+sudo ip link set can0 down
+sudo ip link set can0 type can \
+  bitrate 500000 dbitrate 2000000 fd on \
+  sample-point 0.800 dsample-point 0.750 restart-ms 100
+sudo ip link set can0 up
+ip -details -statistics link show can0
+
+# 抓包与发送：FD 帧用 ##<flags><数据>，flags 最低位为 BRS（以本机 can-utils 版本文档为准）
+candump -ta can0
+cansend can0 123##1DEADBEEF00112233445566778899AABBCCDDEEFF
+```
+
+发一帧 64 字节，数据段用 BRS=1；再用 `candump` 看接收端是否按 64 字节收到。若只收到 8 字节或报错，先检查对端控制器是否配置为 `FDCAN_FRAME_FD_BRS`，以及 `ip link` 是否真的 `fd on`。
+
+### 3. 收发器与终端检查
+
+断电测电阻：
+
+- 总线两端各 120 Ω，整条总线（断掉所有节点）测 A-B 应在 **60 Ω 左右**；如果测到 120 Ω，缺一端终端；测到 40 Ω，多装了一个。
+- 每个节点 CAN_H、CAN_L 对地不能短路；屏蔽层按整车/设备接地策略单点接地。
+- 上电空闲时 CAN_H≈2.5 V、CAN_L≈2.5 V，差分约 0 V；显性位差分约 2 V。具体电平以收发器手册为准。
+- 检查收发器型号丝印，确认不是"经典 CAN 1 Mbps"料；隔离收发器要确认隔离侧供电和共地方式。
+
+### 4. 用示波器确认 BRS 真的生效
+
+把示波器两通道分别接 CAN_H、CAN_L（或用差分探头），触发在帧起始，看帧中部数据段的位宽：
+
+- 仲裁段 500 kbps：1 bit ≈ 2.0 μs；
+- 数据段 2 Mbps：1 bit ≈ 0.5 μs。
+
+用 `MATH` 做 CAN_H − CAN_L 看差分波形，测帧内连续几个显性/隐性位的宽度；如果全程都是 2 μs，说明 BRS 没生效（可能帧格式没开 FD，或发送时没设 BRS，或对端/收发器把速率限住了）。再检查边沿：2 Mbps 下上升/下降时间应远小于 250 ns，过大的保护电容或长支线会看到圆角。示波器带宽建议 ≥ 100 MHz，探头地线尽量短，测量方法见 [示波器](../measurement/01-oscilloscope)。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 帧格式 | 发送 8 / 12 / 16 / 32 / 64 字节不同 DLC | 接收端长度与 DLC 映射表一致，无格式错误 |
+| 数据段速率 | 示波器测帧内位宽，或 `ip -details -statistics link show can0` | 仲裁段≈2 μs，数据段≈0.5 μs（2 Mbps 时） |
+| BRS 开关 | 同一帧分别用 BRS=1 / BRS=0 发送 | BRS=0 时全程标称速率，BRS=1 时数据段加速 |
+| 错误计数 | 读控制器错误计数寄存器或 `ip -s -d link show can0` | 连续 1 万帧后 TEC/REC 不持续增长，无 bus-off |
+| 总线负载 | 抓包统计每秒帧数 × 帧位数，或主机负载统计 | 最坏突发下负载 < 70%，留出重传余量 |
+| 长线/高温 | 最长线束、最高温度下跑 30 分钟 | 无 CRC/格式错误，采样点余量 ≥ 10% |
+| 终端电阻 | 断电测 A-B | 约 60 Ω（两端各 120 Ω） |
+
+抓包统计脚本可以先用 `candump -ta can0 > fd.log` 录一段，再按 ID 和间隔统计负载；关键指标是**错误帧数量**和**最大帧间隔**，不是只看平均速率。
+
+## 常见坑
+
+| 现象 | 可能原因 | 排查 |
+| --- | --- | --- |
+| 发 FD 帧直接报错，总线上看到错误帧 | 总线上有经典 CAN 节点，或收发器不支持 FD | 逐节点断开；确认 EDL 位与收发器型号 |
+| 经典 CAN 正常，FD 长帧 CRC 错 | ISO / non-ISO 不一致；数据段采样点不对；收发器延迟太大 | 确认 ISO 11898-1:2015；降数据段速率试；量环路延迟 |
+| 只收到 8 字节，后面丢了 | DLC 映射写错或接收缓冲只配置了 8 字节 | 检查 DLC 13/14/15 与 payload 长度，检查 FIFO 元素大小 |
+| 2 Mbps 短帧通、长帧偶发错 | 采样点太靠前或 TSEG2 太小，边沿/延迟没留余量 | 采样点后移到 75%～80%，减小预分频增加 TQ 数 |
+| 加 TVS/滤波电容后高速不通 | 总线电容过大，边沿变缓 | 换低电容 TVS，按数据手册限制总线电容，滤波元件靠近连接器 |
+| 终端电阻测到 40 Ω | 三个节点都装了 120 Ω | 只保留物理两端各一个终端 |
+| `ip link` 显示 `fd off` | 网卡驱动/内核不支持 CAN-FD，或命令参数没写全 | 查驱动 `ethtool -i can0`、内核配置 `CONFIG_CAN_FD`，重新 `ip link set ... fd on` |
+| 温度升高后误码增加 | 收发器共模范围/终端偏置不足，或时钟频偏 | 量共模电压和位宽，检查晶振精度与收发器温漂 |
+
+:::warning[不要带电插拔总线]
+CAN 收发器共模范围有限，带电插拔或接地电位差会通过总线泄放电流。改线、换终端前先断电；跨设备长线使用隔离收发器并确认隔离耐压。
+:::
+
+## 下一步
+
+- 物理层与差分基础 → [RS-485 物理层](./01-rs485)
+- 经典 CAN 仲裁、过滤器与错误处理 → [CAN 总线](../../chips/stm32/can)
+- 工业以太网、EtherCAT → [EtherCAT 实战](./04-ethercat)
+- 车载电源与抛负载保护 → [车载电源](../automotive-power/)
+- 保护器件与布局 → [保护电路](../power/06-protection) · [PCB 布局规则](../pcb/02-layout-rules)
+- 波形与协议解码 → [示波器](../measurement/01-oscilloscope) · [逻辑分析仪与电流测量](../measurement/02-current-logic)
+
+## 参考资料
+
+- ISO 11898-1:2015，Road vehicles — Controller area network (CAN) — Part 1: Data link layer and physical signalling：CAN-FD 帧格式、DLC 映射、ISO CRC 规则。
+- Bosch，CAN with Flexible Data-Rate Specification Version 1.0：CAN-FD 原始帧结构、位速率切换（BRS）与 CRC 字段说明。
+- STMicroelectronics，AN5348 / STM32H7 参考手册 FDCAN 章节：FDCAN 位时序寄存器、过滤器、FIFO 与 HAL 初始化字段。
+- Linux 内核文档 `Documentation/networking/can.rst` 与 `ip-link(8)` CAN 参数：SocketCAN CAN-FD 配置与统计。

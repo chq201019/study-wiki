@@ -1,0 +1,339 @@
+---
+title: "BLE GATT 吞吐与功耗：连接参数、MTU 与 2M PHY"
+description: "BLE 传文件慢、OTA 要几分钟、电池撑不过一周，往往不是射频距离问题，而是连接参数、MTU/DLE 与 PHY 没配对：讲清 connection interval、slave latency、supervision timeout 的约束，ATT MTU 与 LL payload 的换算，2M PHY 与 DLE 的吞吐/功耗计算，附可运行的参数校验与吞吐脚本、ATT 错误码与抓包验收。"
+sidebar_position: 6
+tags: ["硬件开发"]
+---
+
+# BLE GATT 吞吐与功耗：连接参数、MTU 与 2M PHY
+
+## 这页解决什么问题
+
+用 BLE 传 1 MB 固件包，手机 App 显示要 6 分钟；把连接间隔从 100 ms 改成 15 ms，速度只快了一点，功耗却翻了几倍；再开 2M PHY，吞吐没上来，反而偶尔断连。BLE 的吞吐和功耗由四层参数共同决定，改错一层就会“看起来在优化，实际在空转”：
+
+1. **链路层连接参数**：`connection interval`、`slave latency`、`supervision timeout`；
+2. **数据长度**：ATT MTU、L2CAP 头、LL payload（DLE）和每连接事件能发多少个包；
+3. **PHY**：LE 1M、LE 2M、LE Coded（S=2/S=8）的速率与距离取舍；
+4. **应用层 GATT 操作**：notification / indication / write without response，每个 ATT PDU 都带 1 字节 opcode 和 2 字节 handle。
+
+这一页把公式、约束和配置串起来，给出能自己算的脚本与板端/手机端验收方法。BLE 协议栈基础（GAP/GATT、广播、连接）见 [BLE 章节](../../course/l5-wireless/ble) 和 [ESP32 零基础 BLE](../esp-basics/17-ble)；低功耗系统设计见 [低功耗设计](../power/04-lowpower-design) 与 [功耗预算](../power/03-power-budget)。
+
+读完你应该能回答：
+
+- 连接间隔 15 ms、latency 0 时，supervision timeout 最小能配多少？为什么 10 ms 配不出来？
+- MTU 23 和 MTU 247，一条 notification 的应用数据分别是多少字节？多出来的包在哪一层被切掉？
+- 2M PHY + DLE + MTU 247，理论上能到多少 kbps？实际为什么常只有一半？
+- 为什么“连接间隔越短功耗越高”，但把 interval 拉长后 OTA 又容易断？
+- ATT 错误码 `0x0D`、`0x05`、`0x08` 分别该查什么？
+
+## 原理
+
+### 连接参数：三个数互相约束
+
+BLE 连接由 central 发起，几个关键参数：
+
+| 参数 | 范围/步进 | 含义 | 对吞吐/功耗的影响 |
+| --- | --- | --- | --- |
+| Connection Interval | 7.5 ms～4 s，步进 1.25 ms | 两次连接事件之间的间隔 | 越短，事件越密，吞吐越高、功耗越大 |
+| Slave Latency | 0～499 | 从设备可跳过多少个连接事件不发包 | 越大，从设备平均功耗越低，但下行延迟越大 |
+| Supervision Timeout | 10 ms～32 s，步进 10 ms | 多久收不到对端包就认为断连 | 必须大于 `2 × (1 + latency) × interval`；太短容易误断，太长断连发现慢 |
+| Connection Event Length | 控制器/栈决定 | 单次事件内可占用多长时间 | 受 interval、每包空中时间、对端窗口和栈实现限制 |
+
+Supervision timeout 的硬约束（Bluetooth Core Spec Vol 6, Part B）：
+
+```text
+supervision_timeout > 2 × (1 + slave_latency) × connection_interval
+```
+
+这是为了保证在 latency 跳过若干事件、再加上重传时，监督计时器不会把正常链路误判为断开。注意 `supervision_timeout` 必须 **严格大于**，不是大于等于。例如 interval=7.5 ms、latency=0：`2×1×7.5=15 ms`，所以不能填 10 ms，最小可选值是 20 ms？——步进 10 ms 且必须 >15 ms，因此最小是 20 ms。若 latency=4、interval=15 ms：`2×5×15=150 ms`，timeout 至少要 160 ms。
+
+```python
+def validate(interval_ms, latency, timeout_ms):
+    errors = []
+    if not (7.5 <= interval_ms <= 4000) or abs((interval_ms / 1.25) - round(interval_ms / 1.25)) > 1e-9:
+        errors.append("interval must be 7.5..4000 ms in 1.25 ms steps")
+    if not (0 <= latency <= 499):
+        errors.append("latency must be 0..499")
+    if not (10 <= timeout_ms <= 32000) or timeout_ms % 10:
+        errors.append("timeout must be 10..32000 ms in 10 ms steps")
+    if timeout_ms <= 2 * (1 + latency) * interval_ms:
+        errors.append("timeout must be > 2*(1+latency)*interval")
+    return errors
+
+print(validate(15, 0, 2000))
+print(validate(7.5, 0, 10))
+```
+
+输出：
+
+```text
+[]
+['timeout must be > 2*(1+latency)*interval']
+```
+
+实际产品里还要考虑手机/网关的行为：iOS/Android 的连接参数由 central 主导，外设只能发 `Connection Parameter Update Request` 或依赖 GAP 偏好，不能单方面强制；网关/主机如果是 Linux BlueZ 或自研 central，才能完全控制 interval。**先确认谁有权改参数，再谈调优。**
+
+### ATT MTU、L2CAP 与 LL payload：应用数据被切了几刀
+
+默认 ATT_MTU = 23 字节——这是很多设备“BLE 很慢”的根源。各层封装关系：
+
+```text
+应用数据 (N bytes)
+  └─ ATT PDU: opcode(1) + handle(2) + 数据(N)          总长 ≤ ATT_MTU
+       └─ L2CAP Basic Frame: Length(2) + CID(2) + ATT PDU  总长 ≤ LL payload 上限
+            └─ LL Data PDU: header(2) + payload + MIC(4，加密时) + CRC(3)
+                 └─ 空中包: preamble + AA(4) + PDU + CRC
+```
+
+两个关键结论：
+
+1. **ATT 单包应用数据 = ATT_MTU − 3**：Notification（0x1B）或 Write Command（0x52）都占 1 字节 opcode + 2 字节 handle。MTU=23 → 20 字节；MTU=247 → 244 字节。
+2. **LL 单包 payload 上限受 DLE 控制**：未开启 Data Length Extension 时默认 27 字节（正好装下 4 字节 L2CAP 头 + 23 字节 ATT PDU）；开启 DLE 后最大 251 字节（装下 4 字节 L2CAP 头 + 247 字节 ATT PDU）。所以想把 MTU 用到 247，链路层必须同时协商 DLE 到 251；否则 ATT 层以为能发 247，LL 层还是要拆成多个 27 字节包，吞吐上不去。
+
+MTU 协商是 ATT 层 `Exchange MTU Request (0x02)` / `Response (0x03)`，双方取较小值；DLE 是 LL 层 `LL_LENGTH_REQ/RSP` 或 HCI `LE Set Data Length`，双方取较小值。代码里常见错误是只调大 `esp_ble_gatt_set_local_mtu(247)` 或 Zephyr 的 `bt_gatt_exchange_mtu()`，却没让 controller 开启 DLE/设 data length，结果 MTU 上去了、每包还是 20 字节。
+
+### 吞吐怎么算：事件频率 × 每事件包数 × 每包有效载荷
+
+理论最大吞吐（单向）：
+
+```text
+events/s        = 1000 / connection_interval_ms
+payload/packet  = ATT_MTU - 3
+throughput      = events/s × packets_per_event × payload/packet
+```
+
+`packets_per_event` 不是固定值：它受单包空中时间、ACK/IFS、连接事件长度、对端接收窗口和控制器的缓冲/调度限制。下面脚本按 2M PHY、MTU 247、加密（MIC 4 字节）、每包一个 ACK 估算单包占用：
+
+```python
+def att_payload(mtu):
+    return mtu - 3  # ATT opcode(1) + handle(2)
+
+def packet_us(phy, payload, encrypted=True):
+    # preamble + AA(4) + LL header(2) + payload + MIC(4 if encrypted) + CRC(3)
+    preamble = 2 if phy == 2 else 1
+    total_bytes = preamble + 4 + 2 + payload + (4 if encrypted else 0) + 3
+    return total_bytes * (4 if phy == 2 else 8)
+
+def throughput(interval_ms, packets_per_event, mtu=247):
+    per_pkt = att_payload(mtu)
+    events = 1000.0 / interval_ms
+    bps = events * packets_per_event * per_pkt
+    return bps, bps * 8 / 1000.0
+
+print("default 23-byte MTU payload:", att_payload(23), "bytes")
+print("247-byte MTU payload:", att_payload(247), "bytes")
+print("2M LL 251-byte packet time:", packet_us(2, 251), "us")
+print("1M LL 251-byte packet time:", packet_us(1, 251), "us")
+for interval, ppe in [(15, 6), (30, 6), (100, 6)]:
+    bps, kbps = throughput(interval, ppe)
+    print(f"interval={interval:>3}ms ppe={ppe} throughput={bps/1000:6.1f}kB/s ({kbps:6.1f}kbit/s)")
+```
+
+输出：
+
+```text
+default 23-byte MTU payload: 20 bytes
+247-byte MTU payload: 244 bytes
+2M LL 251-byte packet time: 1064 us
+1M LL 251-byte packet time: 2120 us
+interval= 15ms ppe=6 throughput=  97.6kB/s ( 780.8kbit/s)
+interval= 30ms ppe=6 throughput=  48.8kB/s ( 390.4kbit/s)
+interval=100ms ppe=6 throughput=  14.6kB/s ( 117.1kbit/s)
+```
+
+注意：
+
+- 2M PHY 的 251 字节 LL payload 空中时间约 **1064 μs**（加密时含 MIC；实际还受前导/接入地址/CRC 固定开销影响），1M PHY 约 **2120 μs**。加上 150 μs IFS、ACK 空包和事件内调度，一个“数据 + ACK”往返约 1.4 ms（2M）或 2.5 ms（1M）。
+- 15 ms 连接间隔、每事件 6 包，单向吞吐约 98 kB/s（781 kbps）；这已经接近很多手机/网关实际能达到的上限。要再高需要每事件更多包（受栈和控制器限制）或缩短 interval（功耗和稳定性变差）。
+- 同一个连接事件里，central 和 peripheral 交替发；上述是单向数据 + ACK 的理想估算，实际还要扣掉协议开销、重传、应用层分片/确认、通知拥塞（`bt_gatt_notify` 返回 `-ENOMEM` 时要等 `bt_gatt_cb` 的 `sent` 回调再发下一包）。
+
+**优化顺序**（收益从大到小，风险从低到高）：
+
+1. 把 ATT MTU 从 23 提到 247/512，并确认 DLE 生效（有效载荷 20 → 244，提升 12 倍）；
+2. 应用层合并小包：一次 notification 填满 244 字节，不要一个传感器值发一包；
+3. 用 Write Without Response / Notification 替代需要 ACK 的 Indication/Write Request（协议允许时）；
+4. 协商 2M PHY（速率翻倍，但距离/穿墙变差，室内短距 OTA 很划算）；
+5. 缩短连接间隔或增加每事件包数（功耗与断连风险上升，最后再动）；
+6. 长距离场景用 LE Coded PHY（S=2/S=8），速率降到 500 kbps/125 kbps 量级，但灵敏度更高，适合远距遥测而不是文件传输。
+
+### 功耗：连接间隔的代价怎么算
+
+BLE 的平均电流近似：
+
+```text
+I_avg = (I_tx × T_tx + I_rx × T_rx + I_sleep × T_sleep) / T_interval
+```
+
+下面脚本按“每个连接事件 6 个数据包”估算，假设 TX 8 mA、RX 6 mA、睡眠 2 μA（这些是示例量级，具体看芯片数据手册和实测；例如 nRF52/ESP32 系列差异很大，必须用自己的板子测）：
+
+```python
+def packet_us(phy, payload, encrypted=True):
+    preamble = 2 if phy == 2 else 1
+    total_bytes = preamble + 4 + 2 + payload + (4 if encrypted else 0) + 3
+    return total_bytes * (4 if phy == 2 else 8)
+
+def avg_current_ma(interval_ms, packets_per_event, phy=2, mtu=247,
+                   i_tx=8.0, i_rx=6.0, i_sleep=0.002):
+    ll_payload = mtu + 4                     # ATT PDU + L2CAP header
+    tx_us = packets_per_event * packet_us(phy, ll_payload)
+    ack_us = packets_per_event * packet_us(phy, 0, encrypted=False)
+    ifs_us = packets_per_event * 300.0       # 150 us data->ACK + 150 us ACK->next data
+    active_ms = (tx_us + ack_us + ifs_us) / 1000.0
+    charge = i_tx * (tx_us / 1000.0) + i_rx * ((ack_us + ifs_us) / 1000.0)
+    charge += i_sleep * max(0.0, interval_ms - active_ms)
+    return charge / interval_ms, active_ms
+
+for interval in (15, 30, 100):
+    ima, act = avg_current_ma(interval, 6)
+    print(f"interval={interval:>3}ms active={act:5.2f}ms/event avg={ima:5.3f}mA")
+```
+
+输出：
+
+```text
+interval= 15ms active= 8.45ms/event avg=4.231mA
+interval= 30ms active= 8.45ms/event avg=2.117mA
+interval=100ms active= 8.45ms/event avg=0.636mA
+```
+
+可以看到：连接间隔从 15 ms 拉到 100 ms，BLE 射频平均电流从约 4.2 mA 降到 0.64 mA，但吞吐也从 98 kB/s 降到 14.6 kB/s。这还没算 MCU 唤醒、传感器和 DC-DC 静态功耗——实际产品要按 [功耗预算](../power/03-power-budget) 把各模式电流和占空比一起加，并用 [电流测量](../measurement/02-current-logic) 实测验证。
+
+**Slave latency 的正确用法**：传感器每秒上报一次，可以把 latency 设为 `interval × latency ≈ 1 s` 对应的值，让从设备大部分连接事件继续睡；但 central 有下行数据时仍要按协议在有效事件里响应，因此延迟和参数要跟手机/网关联调，别为了省电把 OTA 或控制环路拖死。
+
+### GATT 操作与安全边界
+
+| 操作 | ATT opcode | 需要 ACK | 单包应用数据 | 适用 |
+| --- | --- | --- | --- | --- |
+| Write Command（无响应写） | 0x52 | 否 | MTU−3 | 连续数据流、最高吞吐 |
+| Write Request | 0x12 | 是（Write Response 0x13） | MTU−3 | 配置写入、需要确认 |
+| Notification | 0x1B | 否 | MTU−3 | 传感器推送、OTA 数据块 |
+| Indication | 0x1D | 是（Confirmation 0x1E） | MTU−3 | 关键事件、需要应用层确认 |
+
+CCCD（Client Characteristic Configuration Descriptor，UUID `0x2902`）必须由客户端写 `0x0001`（notification）或 `0x0002`（indication）才会开始推送。MTU 协商通常是客户端发起；服务端可以调用栈 API 提议/响应，但不能强迫客户端接受更大的 MTU。连接建立后，先做 MTU 交换和 DLE 更新，再开始大数据传输，别等 OTA 跑到一半才协商。
+
+配对与加密：
+
+- **LE Secure Connections**（BLE 4.2 起）使用 ECDH P-256，支持 Numeric Comparison / Passkey Entry / OOB，可抵抗被动窃听与 MITM（配合合适配对方式）；Legacy Pairing 不抗 MITM，除非用 OOB/Passkey；
+- **Just Works** 没有 MITM 保护，适合无敏感数据的设备；OTA、门锁、配网凭据必须用带 MITM 保护的配对或应用层签名；
+- 绑定（bonding）会把 LTK/IRK 存到非易失存储，要确认 nRF/ESP32 的 NVS/Flash 加密和绑定表容量；隐私（RPA）需要 IRK，避免固定 MAC 地址被追踪；
+- BLE 只负责传输，OTA 镜像仍需签名校验与防回滚（见 [安全 OTA](../../software/security/03-secure-ota)）。
+
+## 怎么做
+
+### 1. 服务端配置（ESP-IDF / Zephyr）
+
+ESP-IDF（经典 BLE GATT，API 名以所用 IDF 版本为准）：
+
+```c
+// 1) 增大本地 MTU + 开启 DLE（controller 配置里也要允许 BLE 5 / 数据长度）
+ESP_ERROR_CHECK(esp_ble_gatt_set_local_mtu(247));
+// 2) 连接参数由 central 主导：外设可发 Connection Parameter Update Request，
+//    或通过 esp_ble_gap_set_prefer_conn_params 等 GAP 接口提出偏好
+//    （具体签名以所用 IDF 版本头文件为准）。
+// 3) notification 发送前检查返回值；-ENOMEM 表示栈缓冲满，等回调再发
+// esp_ble_gatts_send_indicate(gatts_if, conn_id, char_handle, len, data, false /*need_confirm*/);
+```
+
+Zephyr（GATT 服务端/客户端通用 API）：
+
+```c
+static void exchange_func(struct bt_conn *conn, uint8_t err,
+                          struct bt_gatt_exchange_params *params)
+{
+    if (err) {
+        printk("MTU exchange failed: %u\n", err);
+    }
+}
+
+struct bt_gatt_exchange_params params = { .func = exchange_func };
+int err = bt_gatt_exchange_mtu(conn, &params);   // 客户端发起 MTU 交换
+// 连接参数更新：bt_conn_le_param_update(conn, &param)（外设发请求，最终由 central 决定）
+```
+
+这些 API 只负责“请求/响应”，真正生效要抓包确认：GATT `Exchange MTU Response` 里返回了 247，且 LL 层出现 `LL_LENGTH_REQ/RSP` 把 payload 提到 251。只改代码不看抓包，很容易停在 MTU 23 或 LL payload 27。
+
+### 2. 主机侧（Python / bleak）测吞吐
+
+手机 App 或 Linux 主机用 bleak 写一个最小吞吐测试（UUID 换成你的服务/特征）：
+
+```python
+import asyncio, time
+from bleak import BleakClient
+
+ADDR = "AA:BB:CC:DD:EE:FF"        # 占位地址，替换成你的设备
+CHAR_UUID = "0000fff1-0000-1000-8000-00805f9b34fb"
+
+async def main():
+    async with BleakClient(ADDR) as client:
+        await client.request_mtu(247) if hasattr(client, "request_mtu") else None
+        mtu = client.mtu_size
+        payload = bytes(mtu - 3)
+        start = time.monotonic()
+        total = 0
+        for _ in range(2000):
+            await client.write_gatt_char(CHAR_UUID, payload, response=False)
+            total += len(payload)
+        dt = time.monotonic() - start
+        print(f"mtu={mtu} bytes={total} time={dt:.2f}s throughput={total/dt/1024:.1f} kB/s")
+
+asyncio.run(main())
+```
+
+不同 bleak 版本对大 MTU 的 API 名称略有差异（有的只有 `client.mtu_size`，有的提供 `request_mtu`），以安装版本的文档为准；真正权威的验证还是用 BLE 抓包和板端日志。注意写无响应特征时客户端也要考虑发送频率，避免把协议栈缓冲打满。
+
+### 3. 用抓包与日志确认各层都生效
+
+- **nRF Sniffer + Wireshark**（或 Ellisys/前端蓝牙 HCI snoop）：看 `Exchange MTU` 结果、`LL_LENGTH_REQ/RSP`、PHY Update、每个连接事件内的数据包数量和 ATT 负载；
+- **HCI log**：Android 开发者选项里的“蓝牙 HCI 信息收集日志”、iOS 的 PacketLogger、Linux 的 `btmon`；
+- **板端统计**：记录每连接事件发送包数、`bt_gatt_notify` 返回 `-ENOMEM` 次数、重传/断连次数；
+- **电流**：用功耗分析仪或电流探头测一个 OTA 周期内的平均电流与峰值，验证是否与上面的公式估算同量级；测量方法见 [电流测量与逻辑分析仪](../measurement/02-current-logic)。
+
+## 验证
+
+| 检查项 | 方法 | 通过标准 |
+| --- | --- | --- |
+| 连接参数合法 | 用脚本校验 interval/latency/timeout | 不触发任何约束错误；手机实际协商后参数符合预期 |
+| MTU 协商 | 抓包看 Exchange MTU Response / 服务端日志 | 双方实际 MTU ≥ 247（或你设定的目标值） |
+| DLE 生效 | 抓包看 `LL_LENGTH_REQ/RSP` 或 controller 日志 | LL payload 达到 251，单包不再被拆成 27 字节 |
+| 2M PHY | 抓包看 PHY Update 或 `btmon` | 数据包空中时间约减半，距离够用、误码不升高 |
+| 应用层吞吐 | 传固定 1 MB 文件计时，重复 3 次 | 达到预期（例如 2M+247 在 15 ms interval 下 ≥ 50 kB/s），无 `-ENOMEM` 丢失 |
+| 功耗 | 功耗分析仪测完整 OTA/上报周期 | 平均电流与预算相符，峰值不超过电源设计 |
+| 断连恢复 | 拉远、遮挡、重启手机 | supervision timeout 内发现断连并重连，不丢升级状态 |
+| 安全 | 抓包确认链路加密、配对方式、绑定存储 | 敏感数据不裸奔；Just Works 不用于敏感功能 |
+
+## 常见坑
+
+| 现象 | 根因 | 解决 |
+| --- | --- | --- |
+| 改了 MTU 但吞吐没变 | 只改了本地 MTU，没协商成功或 DLE 没开 | 抓包看 Response 和 LL_LENGTH；controller 开 DLE |
+| 15 ms interval 吞吐仍只有 20 kB/s | 每包有效载荷还是 20 字节，或每事件只发 1～2 包 | 先确认 ATT payload；合并应用数据；查栈缓冲和 `sent` 回调 |
+| 2M PHY 开启后距离明显变短/断连 | 2M 灵敏度低于 1M，穿墙/远距离衰减更大 | 近距 OTA 用 2M，远距/穿墙回退 1M 或 Coded |
+| OTA 到一半断连 | timeout 太短、latency 太大、手机省电策略、应用层没有重试 | timeout 留足余量；latency 不要过大；OTA 断点续传与分块确认 |
+| `supervision timeout` 设 10 ms 总断 | 违反 `> 2×(1+latency)×interval` | 按公式重算；用 100 ms～2 s 的实际值联调 |
+| ATT 错误 `0x0D Invalid Attribute Value Length` | 写入长度超过特征值长度/MTU 不匹配 | 检查特征定义长度与分片，确认 MTU 后再发 |
+| ATT 错误 `0x05 Insufficient Authentication` | 未加密/未配对访问受保护特征 | 先配对/加密，再订阅或写入；检查 CCCD 权限 |
+| ATT 错误 `0x08 Insufficient Authorization` | 认证方式不够（如 Just Works 访问需 MITM 的特征） | 使用带 MITM 保护的配对，检查特征权限 |
+| 手机后台后吞吐骤降/断连 | 系统限制 BLE 扫描/连接，App 被挂起 | 前台服务/后台模式声明、重连与状态恢复；产品设计别依赖后台长连接 |
+| 低功耗场景平均电流仍很高 | interval 太短、latency=0、每事件空转或 GPIO 漏电 | 拉长 interval/设 latency、关闭不用的外设、实测电流拆解 |
+
+:::warning[吞吐不是越高越好]
+BLE 连接间隔、PHY、发射功率都要和产品场景一起定：电池供电的传感器不需要 100 kB/s，持续 2M 高速传输会显著抬高平均电流和温升。先把“要传多少数据、多久一次、允许延迟多少”写进需求，再选参数。
+:::
+
+## 下一步
+
+- BLE 协议基础 → [BLE 章节](../../course/l5-wireless/ble) · [ESP32 零基础 BLE](../esp-basics/17-ble)
+- BLE Mesh 与组网 → [BLE Mesh 配网](../../software/ble-mesh/01-provisioning)
+- 低功耗与功耗预算 → [低功耗设计](../power/04-lowpower-design) · [功耗预算](../power/03-power-budget)
+- 电流测量与逻辑分析 → [电流测量与逻辑分析仪](../measurement/02-current-logic)
+- 安全 OTA 与签名 → [安全 OTA](../../software/security/03-secure-ota)
+- 回到 [射频与天线总览](./)
+
+## 参考资料
+
+- Bluetooth Core Specification（当前版本）Vol 6 Part B：Connection Interval、Slave Latency、Supervision Timeout 范围与约束；Link Layer 控制 PDU（LL_LENGTH_REQ/RSP、LL_PHY_REQ/RSP）。
+- Bluetooth Core Specification Vol 3 Part F：ATT_MTU、Exchange MTU Request/Response、Notification/Indication/Write Command 与 ATT 错误码定义。
+- Bluetooth Core Specification Vol 6 Part A/B：LE 1M、LE 2M、LE Coded PHY 的前导、接入地址、PDU 与 CRC 格式。
+- Zephyr Project Bluetooth 文档：GATT Exchange MTU、Connection Parameters、Data Length Update 与 throughput 示例。
+- Espressif ESP-IDF Bluetooth Low Energy / GATT API 文档：`esp_ble_gatt_set_local_mtu`、连接参数与 GATT 服务端示例。
+- nRF Connect / Nordic nRF Sniffer 文档与 Wireshark BLE dissector：抓包验证 MTU、PHY、DLE。

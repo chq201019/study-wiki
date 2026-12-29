@@ -10,8 +10,8 @@
 
 | 板块 | 内容 | 入口 |
 | --- | --- | --- |
-| **软件编程** | Python / C / C++ / Rust 四门语言主线（含零基础教程，章节合并为完整长文）＋ 算法、系统网络（含 MCU TLS）、测试（含静态分析/模糊测试/故障注入）、安全（含安全 OTA/设备身份 mTLS）、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh | `docs/software/` |
-| **硬件开发** | ESP32（S3 主线 + ESP32 零基础）、STM32（零基础）、Linux 嵌入式；25 个硬件专题（含叠层阻抗、USB Host、编码器测速、运放信号链、死机现场分析等）；开发板图鉴（36 块板卡） | `docs/hardware/` |
+| **软件编程** | Python / C / C++ / Rust 四门语言主线（含零基础教程，章节合并为完整长文）＋ 算法、系统网络（含 MCU TLS、RTOS 内存与崩溃调试）、测试（含静态分析/模糊测试/故障注入）、安全（含安全 OTA/设备身份 mTLS、SBOM 与 CVE 管理）、边缘 AI、嵌入式 Rust/DSP/架构、Matter/Thread、BLE Mesh | `docs/software/` |
+| **硬件开发** | ESP32（S3 主线 + ESP32 零基础）、STM32（零基础）、Linux 嵌入式（含设备树实战）；25 个硬件专题（含叠层阻抗、USB Host、编码器测速、运放信号链、死机现场分析、CAN-FD、EtherCAT、BLE GATT 吞吐等）；开发板图鉴（36 块板卡） | `docs/hardware/` |
 | **完整教程** | ESP32-S3 完整教程 L0～L7（预备知识 → 工程化与毕业项目） | `docs/course/` |
 | **其他芯片** | STM32 深讲专栏、AVR/8051/MSP430/国产 MCU 等 | `docs/chips/` |
 | **AI 辅助开发** | 终端 agent 上手指南、任务书模板与常用提示词、ESP32-S3 实战流程、验收清单与排错、只读 Code Review、质量评测与回归、批量迁移与重构 | `docs/ai-coding/` |
@@ -23,7 +23,7 @@ ESP32 家族（S3 / C3 / C6 / S2 / classic / CAM / WROOM）、STM32（F103 Blue 
 
 ## 内容组织与统一风格
 
-- 全站 **678 篇**文档统一 frontmatter：`title` / `description` / `tags`（按板块统一为软件编程、硬件开发、完整教程、其他芯片、速查表、AI 辅助开发）。
+- 全站 **684 篇**文档统一 frontmatter：`title` / `description` / `tags`（按板块统一为软件编程、硬件开发、完整教程、其他芯片、速查表、AI 辅助开发）。
 - 所有页面标题层级统一：H1 与 `title` 一致，章节用 H2/H3，页面不再保留轮次批注、生成尾注或「分页版」中间页。
 - 语言主线原先拆成多页的小节已合并为完整章节页（Python / C / C++ / 嵌入式 Linux / L0 C 语言核心），减少跳转。
 - Rust 教程重写为 24 章完整章节 + 5 个专题（每章一页），删除冗长重复的生成页。
